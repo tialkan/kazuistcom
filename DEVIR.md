@@ -1,3 +1,9 @@
+## 22 Aralık 2026, veri kaybı ve personel 2FA düzeltmeleri (duzeltme/veri-kaybi-ve-2fa)
+
+- `review.md` A1, C1, C2 ve C3 kapandı; ayrıntı bölüm 4'ün sonunda. Sözleşme, şema ve bağımlılık değişmedi.
+- Yeni personel sırası: önce passkey ve doğrulama uygulaması kurulur, sonra rol verilir. Kurtarma yolu henüz yok.
+- PR #132 bu hâliyle birleştirilmemeli: `infra/karsilama/site` klasörünü siliyor (review.md C4).
+
 ## 22 Aralık 2026, tam proje denetimi (denetim/tam-tarama)
 
 - Sekiz paket alt ajanlarla tarandı; emin olunan hatalar düzeltildi, gerisi karar için listelendi. Tek yönetim dosyası
