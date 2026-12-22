@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
@@ -19,7 +19,10 @@ import {
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
 import type { PmDugum } from '../_cekirdek/analiz.ts';
+import type { Belge } from '../_cekirdek/hesap.ts';
+import { kayitlar, kayitlariBirlestir } from '../_cekirdek/yz-kayit.ts';
 import { Beyan } from './Beyan.tsx';
+import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
 import { KazuyaSor } from './KazuyaSor.tsx';
 
 const Y = tr.yol;
@@ -54,11 +57,12 @@ function yaz(y: Yolculuk): boolean {
   }
 }
 
-export function Yol() {
+export function Yol({ hesapAcik }: { hesapAcik: boolean }) {
   const [hazir, setHazir] = useState(false);
   const [y, setY] = useState<Yolculuk | null>(null);
   const [kuruyor, setKuruyor] = useState(false);
   const [kayitHatasi, setKayitHatasi] = useState(false);
+  const [surum, setSurum] = useState(0);
   // The latest journey: Kazu's answer arrives seconds later and must not undo what was typed meanwhile.
   const son = useRef<Yolculuk | null>(null);
   useEffect(() => {
@@ -72,7 +76,25 @@ export function Yol() {
     son.current = yeni;
     setY(yeni);
     setKayitHatasi(!yaz(yeni));
+    hesap.islem.current?.degisti();
   };
+  /** The account's journey replaces the one on the page; the form fields are drawn again from it. */
+  const hesaptan = (b: Belge) => {
+    const yeni = coz(JSON.stringify(b.body));
+    if (!yeni) return;
+    kayitlariBirlestir(b.body.yz);
+    son.current = yeni;
+    setY(yeni);
+    setKuruyor(false);
+    setSurum((n) => n + 1);
+    setKayitHatasi(!yaz(yeni));
+  };
+  const hesap = useHesap({
+    acik: hesapAcik && !!y,
+    tur: 'yolculuk',
+    icerik: () => ({ title: Y.baslik, body: { ...son.current, yz: kayitlar() } }),
+    uygula: hesaptan,
+  });
   if (!hazir) return <div className="kazu" />;
   return (
     <div className="kazu kazu-yol">
@@ -86,23 +108,33 @@ export function Yol() {
       </header>
       <div role="alert">{kayitHatasi ? <p className="kazu-uyari">{Y.kaydedilemedi}</p> : null}</div>
       <div className="kazu-yol__ic">
+        {y ? <HesapCubugu tur="yolculuk" durum={hesap.durum} islem={hesap.islem} /> : null}
         {!y || kuruyor ? (
           <Kur
             y={y}
+            hesaptan={hesapAcik && !y ? <HesaptanAc tur="yolculuk" onAc={hesaptan} /> : null}
             onKur={(duzey, yariyil) => {
               guncelle(y ? { ...y, duzey, yariyil } : yeniYolculuk(duzey, yariyil));
               setKuruyor(false);
             }}
           />
         ) : (
-          <Harita y={y} guncelle={guncelle} onDegistir={() => setKuruyor(true)} />
+          <Harita key={surum} y={y} guncelle={guncelle} onDegistir={() => setKuruyor(true)} />
         )}
       </div>
     </div>
   );
 }
 
-function Kur({ y, onKur }: { y: Yolculuk | null; onKur: (d: Duzey, yariyil: number) => void }) {
+function Kur({
+  y,
+  hesaptan,
+  onKur,
+}: {
+  y: Yolculuk | null;
+  hesaptan: ReactNode;
+  onKur: (d: Duzey, yariyil: number) => void;
+}) {
   const [duzey, setDuzey] = useState<Duzey>(y?.duzey ?? 'yl');
   const [yariyil, setYariyil] = useState(y?.yariyil ?? 1);
   // One more than the longest programme, so a student past the limit can say so and see the warning.
@@ -145,6 +177,7 @@ function Kur({ y, onKur }: { y: Yolculuk | null; onKur: (d: Duzey, yariyil: numb
       <button type="submit" className="kazu-birincil">
         {Y.kur.basla}
       </button>
+      {hesaptan}
     </form>
   );
 }

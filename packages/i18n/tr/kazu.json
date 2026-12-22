@@ -224,7 +224,7 @@
     "siradaki": "Sıradaki iş",
     "isler": "Yapılacaklar",
     "calisma": "Çalışma alanı",
-    "calismaAlt": "Yazdıklarınız bu cihazda kalır.",
+    "calismaAlt": "Yazdıklarınız bu cihaza kaydedilir.",
     "asamalar": "Aşamalar",
     "tamamla": "Bu aşamayı tamamladım",
     "geriAl": "Tamamlanmadı olarak işaretle",
@@ -536,5 +536,35 @@
       "bolum3": "Düzeltme, paragraf ve cümle",
       "bolum4": "Düzeltme, yazım ve biçim"
     }
+  },
+  "hesap": {
+    "kapali": "Bu çalışma yalnız bu cihazda duruyor.",
+    "sakla": "Hesabımda sakla",
+    "onay": "Çalışmanız Kazuist hesabınızda da saklanır; başka cihazdan açıp sürdürebilirsiniz. Yazdıklarınız, Kazu'nun yorumları ve yapay zekâ kullanım kaydınız sunucumuza gönderilir. Dilediğiniz zaman hesabınızdan kaldırabilirsiniz.",
+    "aydinlatma": "Aydınlatma metni",
+    "onayla": "Hesabıma kaydet",
+    "durum": {
+      "kaydediliyor": "Hesabınıza kaydediliyor.",
+      "kaydedildi": "Hesabınıza kaydedildi.",
+      "oturum": "Hesabınızda saklamak için giriş yapın. Yazdıklarınız bu cihazda duruyor.",
+      "yok": "Bu çalışma bu hesapta bulunamadı. Başka bir cihazdan silinmiş ya da başka bir hesapla kaydedilmiş olabilir. Yazdıklarınız bu cihazda duruyor.",
+      "buyuk": "Çalışma 2 MB sınırını aştığı için hesabınıza kaydedilmedi. Yazdıklarınız bu cihazda duruyor; Word olarak da indirin.",
+      "hata": "Hesabınıza kaydedilemedi. Yazdıklarınız bu cihazda duruyor."
+    },
+    "giris": "Giriş yapın",
+    "yeniKopya": "Bu hesaba yeni kopya olarak kaydet",
+    "yeniden": "Yeniden dene",
+    "sil": "Hesabımdan kaldır",
+    "silOnay": "Hesabınızdaki kopya kalıcı olarak silinir. Bu cihazdaki kopya kalır. Kaldırılsın mı?",
+    "cakisma": "Bu çalışma başka bir sekmede ya da cihazda da değişti.",
+    "cakismaAlt": "Hesabınızdaki kopya {an} tarihinde kaydedildi. Hangisiyle sürdüreceğinizi seçin. Hesaptakini seçerseniz bu cihazdaki metnin bir yedeği tarayıcınızda tutulur; buradakini seçerseniz hesaptaki metnin yerine geçer.",
+    "yedeksiz": "Tarayıcıda yedek için yer yok. Önce bu metni Word olarak indirin.",
+    "hesaptaki": "Hesaptakini aç",
+    "buradaki": "Bu cihazdakini koru",
+    "ac": "Hesabımdaki çalışmayı aç",
+    "bakiliyor": "Hesabınıza bakılıyor.",
+    "liste": "Hesabınızdaki taslaklar",
+    "bos": "Hesabınızda kayıtlı çalışma yok.",
+    "acilamadi": "Hesabınızdaki çalışma açılamadı. Yeniden deneyin."
   }
 }
