@@ -42,7 +42,7 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | D. Ödeme ve temel | `packages/{ledger,contracts,db,log}`, `server/billing`, `(odeme)`, ilgili `api/v1`, worker-node kökü ve `billing` | bitti: 9 düzeltme |
 | E. Python | `services/worker-py`, `eval/anon` | bitti: 14 düzeltme |
 | F. Kabuk ve görünürlük | `packages/{ui,i18n}`, web `(kabuk)`, `(casuist)`, `(seo)`, `_karsilama`, `lansman`, `rehberler`, kök uygulama dosyaları, `public` | bitti: 5 düzeltme |
-| G. Altyapı ve testler | `infra`, `.github`, `scripts`, `tests`, kök yapılandırma, `.env.example`, Dockerfile'lar | bekliyor |
+| G. Altyapı ve testler | `infra`, `.github`, `scripts`, `tests`, kök yapılandırma, `.env.example`, Dockerfile'lar | bitti: 9 düzeltme |
 | H. Belgeler | `plan.md`, `docs`, `content/hukuki`, `CLAUDE.md`, `.claude/agents` ile kodun karşılaştırılması | bekliyor |
 | O. Orkestra | Bağımlılık açıkları, birleştirme, doğrulama | sürüyor |
 
@@ -115,6 +115,17 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - `rehberler`: yüzde işareti Türkçe yazıma göre öne alındı ("%8").
 - `ortak.json`, `rehberler.json`: kullanılmayan 9 anahtar ya da blok silindi.
 - `scripts/karsilama-snapshot.mjs` (orkestra): sayfada `localhost` adresi varsa durur ve eski kopyayı silmez.
+
+### G. Altyapı ve testler
+
+- `tests/e2e/specs/sayfalar.spec.ts`: `/lansman` testi geri sayım bittiği için 12 Aralık'tan beri düşecekti; saat testte
+  sabitlendi. Düzeltilmese ilk PR'da CI kırılırdı.
+- `ci.yml`: worker-py'nin PostgreSQL testleri hiç koşmuyordu; atılabilir veri tabanında koşuyor, atlanan test adımı
+  kırıyor. `eval/rag/olc.ts` ölçümü CI'a eklendi. Atlanan Python testlerinin nedeni yazılıyor.
+- `tests/security/http/yukleme.spec.ts`: uç 404 dönerse yükleme saldırısı testleri sessizce atlanıyordu.
+- `infra/backup/backup.sh`: `init` ve `snapshots` yanlışlıkla "yedek başarısız" bildirimi gönderiyordu.
+  `infra/scripts/dns-export`: token yoksa artık mesajla çıkıyor.
+- `infra/docker/worker-py/Dockerfile`: modül testleri üretim imajına giriyordu. `.env.example`: yanlış S3 açıklaması.
 
 ## 5. Tarık'ın kararını bekleyenler
 
@@ -203,6 +214,18 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | F6 | orta | `yazma.json:79` | "Dosyanız sunucuda saklanmaz; yalnız belleğinizde okunur" yanlış; dosya sunucuya gidip orada bellekte okunuyor | "yalnız bellekte okunur" |
 | F7 | düşük | çeşitli | Paylaşım kartında gizli olan "Atıf ağı"; robots'ta var olmayan `/yonetim`; `global-error` stil yüklemiyor; "Dört görünüm" yazıp beş listeleyen rehber; temizle düğmesinde odak kaybı; hukuki metinler her istekte diskten okunuyor; 120 Hz ekranda sahne iki kat hızlı (olası) | Toplu bakım |
 | F8 | düşük | çeşitli | Kullanılmayan: `IletisimKutusu`, `token()`, `lowerTr`, `contrastRatio`, `fiyatTablosuSurumu`, iki belirteç; `ara`, `pratik`, `yazma` sözlüklerinde 5 anahtar | Silme onayı |
+
+### G. Altyapı ve testler
+
+| # | Önem | Yer | Konu | Öneri |
+|---|---|---|---|---|
+| G1 | orta | `infra/backup/backup.sh:95` | Yarıda ölen yedek restic kilidi bırakır; sonraki yedekler düşebilir (restic kaynağından okundu, denenmedi) | Başta `unlock`; gerçek restic ile denenmeli |
+| G2 | orta, olası | `infra/maintenance/traefik-dynamic.yml:15` | Uygulamanın bilerek döndüğü JSON 503'ler HTML bakım sayfasına dönüşür | 503'ü ya da `/api` yolunu ayırmak |
+| G3 | orta | `infra/karsilama/Dockerfile` | Canlı sitenin imajı CI'da derlenmiyor, sürümü sabit değil, root çalışıyor | CI'da derleyip başlıkları denetlemek, `nginx-unprivileged` |
+| G4 | orta | `ci.yml` | `ner-runtime` ekstrası CI'da kurulmuyor: 5 test atlanıyor, bu paketlerin lisansı denetlenmiyor | Ekstrayı kurmak |
+| G5 | orta | `docxcheck` testleri, `eval/anon/test_export_ner.py` | LibreOffice ve torch isteyen testler CI'da hiç koşmuyor (plan 10.5/8) | Haftalık iş ya da elle kapı |
+| G6 | düşük | `ci.yml` | Taban imajlar ve eylemler özetle sabit değil; main'de sıradaki koşu iptal olabilir (olası); kullanılmayan SeaweedFS başlatılıyor | Toplu bakım |
+| G7 | düşük | `tests`, `eval` | TypeScript dosyaları tip denetiminden geçmiyor; ürün satırı yoksa IDOR testinin bir bölümü sessizce atlanıyor | tsconfig, zorunlu satır |
 
 ## 6. Denetimin sınırları
 
