@@ -67,6 +67,22 @@ export async function getDocument(db: Db, userId: string, id: string): Promise<K
   return r ? ({ ...toMeta(r), body: r.body } as KazuDocument) : null;
 }
 
+/**
+ * Every document for the data export, one at a time and with the body left as JSON text: twenty full bodies parsed at
+ * once took more memory than the web container has.
+ */
+export async function* documentsAsText(db: Db, userId: string) {
+  for (const { id } of await listDocuments(db, userId)) {
+    const [r] = await db
+      .select({ ...metaColumns, body: sql<string>`${T.body}::text` })
+      .from(T)
+      .where(owned(userId, id));
+    if (!r) continue;
+    const { body, ...row } = r;
+    yield { meta: toMeta(row), body };
+  }
+}
+
 /** Null when the account is full: KAZU_MAX_DRAFTS drafts, or one road map (partial unique index). */
 export async function createDocument(
   db: Db,
