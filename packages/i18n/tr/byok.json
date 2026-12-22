@@ -64,7 +64,7 @@
   },
   "ucretsiz": {
     "baslik": "Ücretsiz model uyarısı",
-    "metin": "Adı :free ile biten ücretsiz modellerde OpenRouter'ın kullanım sınırları düşüktür ve sağlayıcı koşulları farklı olabilir. Kazuist veri toplayan sağlayıcıları dışarıda bıraktığı için ücretsiz modeller bazen yanıt vermeyebilir. Hassas ya da yayımlanmamış metin göndermeyin."
+    "metin": "Adı :free ile biten ücretsiz modellerde OpenRouter'ın kullanım sınırları düşüktür ve sağlayıcı koşulları farklı olabilir. Kazuist veri toplayan sağlayıcıları dışarıda bıraktığı için ücretsiz modeller bazen yanıt vermeyebilir. Hassas metin göndermeyin. Kazu, yayımlanmamış metniniz için ayrıca onay ister."
   },
   "ozet": {
     "aktarim": "Kendi anahtarınızla çalışıyor ({model}). Sorunuz Kazuist sunucusunda kişisel verilerden arındırılır; arındırılmış soru ve kaynak pasajları tarayıcınızdan doğrudan OpenRouter'a gönderilir. Anahtarınız Kazuist sunucusuna gönderilmez.",

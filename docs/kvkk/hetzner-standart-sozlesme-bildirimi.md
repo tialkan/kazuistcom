@@ -1,6 +1,7 @@
 # Hetzner ile Standart Sözleşme 2: imza ve Kurum'a bildirim kontrol listesi
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-11-15 (taslak 1). Uyum garantisi vermez; hukukçu görüşünün yerine geçmez.
+TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-23 (taslak 2: Ek I'e hesapta saklanan çalışmalar eklendi, ADR-0042; öncesi
+2026-11-15, taslak 1). Uyum garantisi vermez; hukukçu görüşünün yerine geçmez.
 Bu ajan hiçbir sözleşme imzalamaz, Hetzner'a yazmaz ve Kurum'a bildirim göndermez; aşağıdaki her gönderim ve imza
 Tarık'ındır.
 
@@ -100,11 +101,11 @@ doldurulur ve köşeli parantezli seçenekler seçilir; başka hiçbir ekleme, �
 
 | Ek I başlığı | Taslak içerik |
 |---|---|
-| Veri aktaranın faaliyetleri | Kazuist hukuk araştırma ve öğrenme platformunun işletilmesi: kullanıcı hesabı ve girişi, kaydedilen içerik, yazma araçları, KVKK başvuruları ve kaldırma talepleri, yargı kararlarının toplanması ve anonimleştirilmesi; kredi satışı açıldığında satış kayıtları |
+| Veri aktaranın faaliyetleri | Kazuist hukuk araştırma ve öğrenme platformunun işletilmesi: kullanıcı hesabı ve girişi, kaydedilen içerik, yazma araçları, tez taslaklarının ve tez yol haritasının hesapta saklanması, KVKK başvuruları ve kaldırma talepleri, yargı kararlarının toplanması ve anonimleştirilmesi; kredi satışı açıldığında satış kayıtları |
 | Veri alıcısının faaliyetleri | Bulut sunucu barındırma (Hetzner Cloud, Almanya) ve seçilirse yedek depolama (Hetzner Storage Box); veriyi yalnız veri aktaranın talimatıyla barındırır ve depolar |
-| İlgili kişi grupları | Kullanıcılar; siteyi ziyaret edenler (oturum ve IP bilgisi); KVKK başvurusu ve kaldırma talebi yapanlar; yayımlanmış yargı kararlarında adı geçen üçüncü kişiler (anonimleştirme öncesi ham metin); Kulular'ın yönetici ve editörleri |
-| Aktarılan kişisel veri kategorileri | Kimlik, iletişim, işlem güvenliği, müşteri işlem (kredi satışı açıldığında), kullanıcı içeriği, eğitim bilgisi, pazarlama izni, hukuki işlem (başvuru ve talepler), ham karar metinlerindeki üçüncü kişi verileri (envanter.md satır 1-18, 21-26, 29) |
-| Aktarılan özel nitelikli veri kategorileri | Kullanıcıdan istenmez. Ham karar metinlerinde sağlık, ceza mahkûmiyeti ve güvenlik tedbirleri gibi veriler bulunabilir; anonimleştirmeden önce sunucuda işlenir (envanter.md satır 26, T4 kararı açık) [DOĞRULANACAK: hukukçu; m.6 şartı ve Standart Sözleşme 2 madde 7.7] |
+| İlgili kişi grupları | Kullanıcılar; siteyi ziyaret edenler (oturum ve IP bilgisi); KVKK başvurusu ve kaldırma talebi yapanlar; yayımlanmış yargı kararlarında adı geçen üçüncü kişiler (anonimleştirme öncesi ham metin); kullanıcıların hesaplarında sakladığı çalışmalarda adı geçebilecek üçüncü kişiler; Kulular'ın yönetici ve editörleri |
+| Aktarılan kişisel veri kategorileri | Kimlik, iletişim, işlem güvenliği, müşteri işlem (kredi satışı açıldığında), kullanıcı içeriği (yayımlanmamış tez ve makale taslakları dahil), eğitim bilgisi (program ve yarıyıl dahil), pazarlama izni, hukuki işlem (başvuru ve talepler), ham karar metinlerindeki üçüncü kişi verileri (envanter.md satır 1-18, 21-26, 29, 31) |
+| Aktarılan özel nitelikli veri kategorileri | Kullanıcıdan istenmez. Hesapta saklanan çalışmaya kullanıcı kendisinin ya da başkasının özel nitelikli verisini yazmış olabilir; koşullar başkasınınkini yasaklar, sistem denetlemez (envanter.md satır 31, avukat sorusu açık). Ham karar metinlerinde sağlık, ceza mahkûmiyeti ve güvenlik tedbirleri gibi veriler bulunabilir; anonimleştirmeden önce sunucuda işlenir (envanter.md satır 26, T4 kararı açık) [DOĞRULANACAK: hukukçu; m.6 şartı ve Standart Sözleşme 2 madde 7.7] |
 | Aktarımın hukuki sebebi | m.5/2-(c), (ç), (e), (f); pazarlama izni için m.5/1; ham karar metinleri için [DOĞRULANACAK: hukukçu, m.6/3] |
 | Aktarım sıklığı | Sürekli (barındırma) |
 | İşleme faaliyetinin niteliği | Barındırma, depolama, yedekleme |
