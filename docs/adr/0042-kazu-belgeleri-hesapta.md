@@ -57,8 +57,9 @@ bakmamalıdır, çünkü `jsonb` sırayı korumaz.
 
 ### 4. Sınırlar (sunucuda)
 
-- Gövde en çok 2 MB (2.097.152 bayt UTF-8 JSON, `KAZU_BODY_MAX_BYTES`), fazlası 413. İstek,
-  `Content-Length` bildirilmese de 2 MB ve zarf için 8 KB'tan ötesi okunmadan reddedilir. Yapay bir metinde bu yaklaşık 170 bin kelimedir.
+- Gövde en çok 2 MB (2.097.152 bayt UTF-8 JSON, `KAZU_BODY_MAX_BYTES`), fazlası 413. İstek, `Content-Length`
+  bildirilmese de 2 MB ve zarf için 8 KB'tan ötesi okunmadan reddedilir. Yapay bir metinde 2 MB yaklaşık 170 bin
+  kelimedir.
 - Kullanıcı başına en çok 20 taslak (`KAZU_MAX_DRAFTS`), fazlası 409. Yol haritası sayılmaz; ikincisi de 409'dur. Bu
   yüzden `POST` 409'unun nedeni gönderilen `kind`'dan bellidir ve yeni bir hata kodu gerekmez. Sayım ve ekleme,
   kullanıcı bazlı işlem kilidi (`pg_advisory_xact_lock`) altındadır.
