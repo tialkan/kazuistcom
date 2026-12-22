@@ -22,6 +22,7 @@ import {
   saveByokSettings,
   scrubParts,
   setFilters,
+  streamByokText,
   type ByokClientEvent,
   type ByokSettings,
   type ByokStorages,
@@ -86,6 +87,7 @@ describe('browser entry', () => {
         'types.ts',
         'jsonl.ts',
         'pii.ts',
+        'prompt.ts',
         'routing.ts',
         'byok/settings.ts',
         'byok/client.ts',
@@ -167,6 +169,7 @@ describe('BYOK key settings (plan 8.3)', () => {
     expect(isValidModelId('inclusionai/ling-3.2-flash:free')).toBe(true);
     expect(isValidModelId('https://evil.example/x')).toBe(false);
     expect(isFreeModel('inclusionai/ling-3.2-flash:free')).toBe(true);
+    expect(isFreeModel('openrouter/free')).toBe(true);
     expect(isFreeModel(DEFAULT_BYOK_MODEL)).toBe(false);
     const shown = maskKey(KEY);
     expect(shown.startsWith('sk-or-')).toBe(true);
@@ -239,8 +242,8 @@ function harness(opts: { bundle?: unknown; prepareStatus?: number; providerStatu
   return { sent, kazuist, deps };
 }
 
-async function collect(it: AsyncIterable<ByokClientEvent>): Promise<ByokClientEvent[]> {
-  const out: ByokClientEvent[] = [];
+async function collect<T = ByokClientEvent>(it: AsyncIterable<T>): Promise<T[]> {
+  const out: T[] = [];
   for await (const e of it) out.push(e);
   return out;
 }
@@ -367,6 +370,23 @@ describe('BYOK client protocol (plan 8.1, K-08)', () => {
       },
     };
     expect(await run({ ...harness().deps, adapter: slow })).toMatchObject({ kind: 'zaman_asimi' });
+  });
+
+  it('streamByokText sends a masked prompt without a bundle and refuses an unmasked one', async () => {
+    const h = harness();
+    const input = { settings: settings(), system: 'Kural.', maxOutputTokens: 1200, timeoutMs: 1000 };
+    const text = await collect(streamByokText({ ...input, prompt: 'Metin [KİŞİ-1].' }, h.deps));
+    expect(text.join('')).not.toBe('');
+    const body = JSON.parse(String(h.sent[0]!.init.body)) as { messages: unknown; provider: unknown };
+    expect(body.messages).toEqual([
+      { role: 'system', content: 'Kural.' },
+      { role: 'user', content: 'Metin [KİŞİ-1].' },
+    ]);
+    expect(body.provider).toMatchObject({ data_collection: 'deny' });
+    await expect(
+      collect(streamByokText({ ...input, prompt: 'T.C. 10000000146' }, h.deps)),
+    ).rejects.toMatchObject({ kind: 'maskesiz_metin' });
+    expect(h.sent).toHaveLength(1);
   });
 
   it('a failed verify does not hide a summary the browser already validated', async () => {
