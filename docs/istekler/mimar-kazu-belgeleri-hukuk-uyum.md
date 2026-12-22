@@ -41,3 +41,36 @@ Sunucu kodu bu olmadan birleşebilir (tablo boş kalır). İstemcinin üretimde 
 - Belgeyle birlikte yapay zekâ kullanım kaydı da gider: tarih, adım, model adı ve rastgele bir numara; metin içermez.
 - Yeni `localStorage` anahtarları: `kazu.taslak.yedek.v1` ve `kazu.yolculuk.yedek.v1` (çakışmada seçilmeyen metin).
 - Üretimde kapalıdır; bu istek kapanınca `KAZUIST_KAZU_HESAP=1` ile açılır.
+
+## Durum (hukuk-uyum, 23 Aralık 2026)
+
+Taslaklar yazıldı, sürüm 2026-12-23.1. İstek kapanmadı: Tarık'ın onayı ve aşağıdaki avukat soruları açıktır. O zamana
+kadar `KAZUIST_KAZU_HESAP` üretimde kapalı kalmalıdır.
+
+1. Yapıldı. `docs/kvkk/envanter.md` satır 31 (hesapta saklanan çalışma), satır 29 (yedek kalıntısı). Satır 16
+   bölünmedi; Kalemcik ve kılavuz verisi ayrı akıştır. `aktarim.md` ve Hetzner sözleşmesinin Ek I taslağı da güncellendi.
+2. Yapıldı. `aydinlatma.md` 2. bölümde yeni satır; eski satır /yazma ile sınırlandı.
+3. Yapıldı. `gizlilik.md` 1., 3. ve 4. bölümler; `kosullar.md` 2., 3., 5., 6. ve 7. maddeler. Yedeklerdeki en çok altı ay
+   `docs/runbook/yedek.md`'ye dayanır; sağlayıcının seçilmediği metinde yazılıdır.
+4. Taslak değerlendirme `envanter.md` "Özel nitelikli veri" bölümündedir: koşullardaki yasak tek başına yeterli
+   sayılmamalı, kaydetme anında da uyarı gerekir. Kesin görüş avukatındır.
+5. Yapıldı. `docs/kvkk/app-privacy-taslak.md`, iOS `/kazu`'yu kapsarsa koşuluyla.
+
+Ek: `hesap.onay` denetlendi. Eksikleri: sonraki değişikliklerin kendiliğinden gittiği, sunucunun Almanya'da olduğu ve
+başka kişilerin verisi için uyarı. `hesap.silOnay` yedekteki kalıntıyı söylemiyor. İfade önerileri orkestraya verildi.
+Altı `localStorage` anahtarı `cerezler.md` tablosuna eklendi.
+
+### Avukat soruları (açık)
+
+Madde numaraları 6698 sayılı Kanun'undur (mevzuat.gov.tr, 23 Aralık 2026 okuması).
+
+1. Öğrencinin metninde geçen üçüncü kişilerin verisinde Kulular veri sorumlusu mu, veri işleyen mi (m.3/1-ğ ve ı)?
+2. Bu verinin hesapta saklanmasının dayanağı nedir? m.28/1-(c) bilimsel amaç istisnası, metni yalnız barındıran
+   Kazuist'e uzanır mı?
+3. Öğrenci kendi özel nitelikli verisini yazıp saklarsa açık rıza gerekir mi (m.6/3)? Gerekirse nasıl alınmalı?
+4. Metin veri tabanında alan şifrelemesi olmadan duruyor. m.6/4'teki yeterli önlemler bunu karşılar mı? Kurul'un ilgili
+   kararı doğrulanamadı (kvkk.gov.tr açılmadı).
+5. "Kazu'ya sor"da maskelemeyi ve gönderimi Kazuist'in tarayıcıdaki kodu yapar, metin öğrencinin kendi OpenRouter
+   hesabına gider. Bu, Kulular için m.9 anlamında yurt dışına aktarım mıdır?
+6. `kosullar.md` 6. madde başkasının kişisel verisini "izinsiz" çalışmaya koymayı yasaklar. Her tezde yazar ve hâkim adı
+   geçer; yasak kamuya açık kaynaklardaki adları dışarıda bırakacak biçimde daraltılmalı mı?

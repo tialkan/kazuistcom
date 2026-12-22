@@ -1,6 +1,7 @@
 # content/hukuki
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-11-15 (dar çekirdekli ilk yayın, ADR-0038). Sahibi: hukuk-uyum ajanı
+TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-23 (yazım masası ve tez yol haritası, ADR-0041 ve ADR-0042; öncesi
+2026-11-15 dar çekirdekli ilk yayın, ADR-0038). Sahibi: hukuk-uyum ajanı
 (docs/sahiplik.md).
 
 Hiçbir metin Tarık onaylamadan yayımlanmaz (plan 11). Metinler uyum garantisi vermez.
@@ -57,7 +58,7 @@ Sözleşmeleri Yön. m.5). Yapı kuralları:
 Kazuist yalnız Türkçedir (ADR-0032). İngilizce bilgilendirme sürümleri ve /legal/* adresleri kaldırıldı; yükleyici
 `lang: tr` dışındaki metni reddeder, `alternate` (hreflang eşi) alanı kullanılmaz.
 
-## Ürün davranışıyla tutarlılık (bağımsız denetçi için, 2026-11-15)
+## Ürün davranışıyla tutarlılık (bağımsız denetçi için, 2026-11-15; /kazu satırları 2026-12-23)
 
 Metinlerdeki her olgusal iddia koddaki karşılığıyla eşleştirildi. "Ön koşul" satırları bugün kodda yoktur ve
 yayından önce ilgili paketle gelir; o paket gelmezse metin değişir.
@@ -65,7 +66,16 @@ yayından önce ilgili paketle gelir; o paket gelmezse metin değişir.
 | İddia | Metin | Kanıt | Durum |
 |---|---|---|---|
 | Sunucular Hetzner, Almanya | uyari, aydinlatma 4-5, gizlilik 1 | ADR-0030 madde 2, ADR-0033 | Karar; sunucu siparişi ve m.9 dayanağı yok (ön koşul; docs/kvkk/hetzner-standart-sozlesme-bildirimi.md) |
-| Hizmet yalnız dar çekirdek: Ara ve kaynaklı özet, Kaydettiklerim, Yazma (şablon, kısaltma), Rehberler, /tespit | kosullar 2, uyari, erisilebilirlik, cerezler 2, aydinlatma 2 | (kabuk)/_kabuk/yayin.ts `ertelenenModuller` (pratik, kalemcik, atif-agi; üretimde 404); yazma/page.tsx Kalemcik kartı `modulGorunur` | Doğrulandı. Modül açılırsa (KAZUIST_MODULLER) metinler yeni sürümle güncellenir |
+| "Kazu'ya sor" yalnız düğmeyle ve BYOK ile çalışır; maskelemeyi tarayıcı yapar; istek Kazuist sunucusundan geçmez | yapay-zeka 1, 3, 4; aydinlatma 4; gizlilik 1; kosullar 5 | kazu/_cekirdek/yorum.ts `hazirla`, `sor`; _bilesen/KazuyaSor.tsx | Kod okumasıyla doğrulandı (23 Aralık 2026). Gerçek OpenRouter anahtarıyla denenmedi |
+| Program, yarıyıl ya da çalışma türü de gider, önizlemede görünür | yapay-zeka 4, aydinlatma 4 | KazuyaSor.tsx `baglam`; `Giden` ilk satırda gösterir | Doğrulandı. Önizleme bunu gösterirse metin değişir |
+| En çok dört yorum; alıntısı metinde olmayan yorum gösterilmez; bir istekte en çok 13.000 karakter | yapay-zeka 1 ve 4 | yorum.ts `EN_COK_YORUM`, `KARAKTER_SINIRI` | Doğrulandı. Süzgecin bilinen açığı var (ADR-0041 madde 4); metin "hata yapabilir" der |
+| Ücretsiz modele yayımlanmamış metin baştan kapalı, ayrı onayla açılır | yapay-zeka 4 | ADR-0041 madde 6; KazuyaSor.tsx `izinli`, `ucretsizOnay` | Doğrulandı. byok.json `ucretsiz.metin` hâlâ "yayımlanmamış metin göndermeyin" diyor; arayüz metni orkestranın |
+| Ad maskelemenin sınırları; adres, doğum tarihi ve dosya numarası maskelenmez | yapay-zeka 3 | packages/casuist/src/answer/names.ts, ai-gateway pii.ts | Doğrulandı |
+| Altı `kazu.` anahtarı tarayıcıda; çıkış ve hesap silme bunları kaldırmaz | cerezler 2, gizlilik 3 | hesap.ts `yedekAnahtari`; yz-kayit.ts; anahtarları temizleyen kod yok | Doğrulandı |
+| Hesapta saklama yalnız "Hesabımda sakla" ile başlar, sonraki değişiklikler kendiliğinden gider | aydinlatma 2, gizlilik 1 ve 3, kosullar 7 | hesap.ts; server/kazu/handlers.ts; purge.ts `kazu_documents` adımı; account.ts `exportFile` | Doğrulandı. Üretimde kapalı (`KAZUIST_KAZU_HESAP`) |
+| Silinen veriler yedeklerde en çok altı ay kalabilir | gizlilik 3 | docs/runbook/yedek.md; infra/backup/backup.sh `--keep-monthly 6` | Runbook'a dayanır. Yedek sağlayıcısı seçilmedi; sağlayıcı anlık görüntülerinin süresi bilinmiyor |
+| /kazu ve /kazu/yol sunulur | kosullar 2 ve 3; uyari ve erisilebilirlik bu sayfaları anmaz (15 Kasım sürümü, bu işte değişmedi) | kazu/page.tsx, kazu/yol/page.tsx: üretimde gizleyen koşul yok; yayin.ts yalnız hesapta saklamayı kapatır (`kazuHesabiAcik`) | Kod okumasıyla doğrulandı; canlı ortamda denenmedi |
+| Hizmetin geri kalanı dar çekirdek: Ara ve kaynaklı özet, Kaydettiklerim, Yazma (şablon, kısaltma), Rehberler, /tespit | kosullar 2, uyari, erisilebilirlik, cerezler 2, aydinlatma 2 | (kabuk)/_kabuk/yayin.ts `ertelenenModuller` (pratik, kalemcik, atif-agi; üretimde 404); yazma/page.tsx Kalemcik kartı `modulGorunur` | Doğrulandı. Modül açılırsa (KAZUIST_MODULLER) metinler yeni sürümle güncellenir |
 | Yazma projeleri yalnız Kalemcik arayüzünde | aydinlatma 2 (satır çıkarıldı) | kalemcik/_bilesen/Kalemcik.tsx tek istemci; /api/v1/writing-projects ucu çalışır kalır (ADR-0038 madde 8) | Doğrulandı; uç açık olduğu için docs/kvkk/envanter.md satır 16'da tutuldu |
 | Kredi satışı kapalı | kosullar 1 ve 5, aydinlatma 2-4, gizlilik 3, yapay-zeka 7, iade-ve-kredi giriş, ödeme metinlerinin TASLAK notu | server/billing/acik.ts `odemeAcik` (iyzico anahtarları yoksa false); byok.json `satisKapali` | Doğrulandı |
 | Rehber ilerlemesi localStorage'da; pratik anahtarları üretimde yazılmaz | cerezler 2, aydinlatma 2, gizlilik 1 | rehberler/_alan/ilerleme.ts; pratik rotaları üretimde 404 (yayin.ts) | Doğrulandı |
