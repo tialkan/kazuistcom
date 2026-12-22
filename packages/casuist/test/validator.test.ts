@@ -8,7 +8,13 @@ import {
   type ValidatorPassage,
 } from '../src/answer/validator.ts';
 import { heuristicNames, nameSpans } from '../src/answer/names.ts';
-import { negatedStem, negationMismatch, negations, quotedSpan } from '../src/answer/negation.ts';
+import {
+  negatedStem,
+  negationMismatch,
+  negations,
+  quotedSpan,
+  sentenceRest,
+} from '../src/answer/negation.ts';
 import { numberWordsValue, quantities } from '../src/answer/quantities.ts';
 
 const NOW = new Date('2026-11-07T12:00:00Z');
@@ -290,6 +296,19 @@ describe('line validator: review fixes (künye, quantities, negation, status, se
     ).toMatchObject({ ok: true });
   });
 
+  it('rejects a sentence that flips the verb right after a quote cut short', async () => {
+    const p6: ValidatorPassage = {
+      ...KVKK8,
+      text: 'Kanun\nÖzel nitelikli veriler ilgili kişinin açık rızası olmaksızın işlenemez.',
+      body: 'Özel nitelikli veriler ilgili kişinin açık rızası olmaksızın işlenemez.',
+    };
+    const quote = 'Özel nitelikli veriler ilgili kişinin açık rızası';
+    expect(await check(say('Özel nitelikli veriler açık rızasıyla işlenir.', quote), [p6])).toEqual({
+      ok: false,
+      reason: 'olumsuzluk',
+    });
+  });
+
   it('always warns on a changed, repealed or reversed source, with or without time bound wording', async () => {
     for (const status of ['degisti', 'yururlukten_kalkti', 'bozuldu'] as const) {
       const r = await check(say('Başvuru otuz gün içinde sonuçlandırılır.'), [{ ...KVKK8, status }]);
@@ -410,6 +429,13 @@ describe('quantities and negation helpers', () => {
     expect(negationMismatch('veri aktarılabilir', ['veri aktarılamaz'])).toBe('eksik');
     expect(negationMismatch('veri aktarılamaz', ['veri aktarılabilir'])).toBe('fazla');
     expect(negationMismatch('rıza olmadan işlenemez', ['rızası olmaksızın işlenemez'])).toBeNull();
+    // The verb behind the end of the quote: flipped is caught, left out or kept is not.
+    const kvkk = 'kişisel veriler ilgili kişinin açık rızası olmaksızın işlenemez. veriler silinir.';
+    const rest = sentenceRest(kvkk, 'ilgili kişinin açık rızası');
+    expect(rest.trim()).toBe('olmaksızın işlenemez');
+    expect(negationMismatch('veriler açık rızasıyla işlenir', ['açık rızası'], [rest])).toBe('eksik');
+    expect(negationMismatch('ilgili kişinin açık rızası aranır', ['açık rızası'], [rest])).toBeNull();
+    expect(sentenceRest(kvkk, 'işlenemez.')).toBe('');
     expect(quotedSpan('rıza zorunlu değildir. sonra', 'rıza zorunlu')).toBe('rıza zorunlu değildir');
     expect(quotedSpan('veriler aktarılamaz', 'veriler aktarıla')).toBe('veriler aktarılamaz');
   });
