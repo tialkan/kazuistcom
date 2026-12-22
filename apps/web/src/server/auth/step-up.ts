@@ -1,4 +1,4 @@
-import { and, desc, eq, gt } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray } from 'drizzle-orm';
 import { writeAudit } from './audit.ts';
 import type { AuthContext } from './context.ts';
 import type { Db } from './db.ts';
@@ -73,4 +73,46 @@ export async function confirmSecondStep(
     subjectId: sessionId,
   });
   return true;
+}
+
+const passkeyAddPaths = ['/passkey/generate-register-options', '/passkey/verify-registration'];
+/** Better Auth endpoints that replace, remove or copy one of the two factors the admin panel relies on. */
+const factorPaths = new Set([
+  ...passkeyAddPaths,
+  '/passkey/delete-passkey',
+  '/two-factor/enable',
+  '/two-factor/disable',
+  '/two-factor/generate-backup-codes',
+]);
+export const isFactorPath = (path: string | undefined) => !!path && factorPaths.has(path);
+
+/**
+ * May this session change the factors of its account? For editor and yonetici it must show the factors that are
+ * already enrolled, otherwise a session opened with an e-mail code could replace both and plan 5.6/2 would be worth no
+ * more than the mailbox. A passkey enrolled: a passkey session. TOTP on: a fresh second step. The first passkey of an
+ * account that only has TOTP is the exception, because the second step itself needs a passkey session; TOTP still
+ * guards the panel then. An account with neither factor can enrol: enrol first, give the role after.
+ */
+export async function mayChangeFactors(
+  db: Db,
+  path: string,
+  sessionId: string,
+  userId: string,
+  now: Date,
+): Promise<boolean> {
+  const staff = await db
+    .select({ roleId: schema.userRoles.roleId })
+    .from(schema.userRoles)
+    .where(and(eq(schema.userRoles.userId, userId), inArray(schema.userRoles.roleId, ['editor', 'yonetici'])))
+    .limit(1);
+  if (!staff.length) return true;
+  const passkeys = await db
+    .select({ id: schema.passkeys.id })
+    .from(schema.passkeys)
+    .where(eq(schema.passkeys.userId, userId))
+    .limit(1);
+  const enrolled = passkeys.length > 0;
+  if (enrolled && !(await hasPasskeySession(db, sessionId, userId))) return false;
+  if (!enrolled && passkeyAddPaths.includes(path)) return true;
+  return !(await hasTotpEnabled(db, userId)) || hasSecondStep(db, sessionId, userId, now);
 }

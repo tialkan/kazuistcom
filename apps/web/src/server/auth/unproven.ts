@@ -8,7 +8,7 @@ import { schema, type Db } from './db.ts';
  * open an account on someone else's e-mail and keep a password, sessions, a passkey or a TOTP secret on it. When
  * the mailbox owner first proves control of the address, nothing that predates the proof may stay usable.
  *
- * Better Auth 1.7.11 already strips accounts and sessions on the e-mail code sign in (revokeUnprovenAccountAccess)
+ * Better Auth 1.7.31 already strips accounts and sessions on the e-mail code sign in (revokeUnprovenAccountAccess)
  * and refuses to link Google or Apple to an unverified local account (requireLocalEmailVerified, pinned in
  * auth.ts). It leaves passkeys and the TOTP secret on the e-mail code sign in, and does nothing on
  * /email-otp/verify-email or /email-otp/reset-password. This runs in the users update.before hook, where the

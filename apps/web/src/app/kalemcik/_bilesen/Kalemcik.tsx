@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import tr from '@kazuist/i18n/tr/kalemcik.json';
 import { Dugme, HalkaGrafik } from '@kazuist/ui';
 import { doldur, hataMesaji } from '../../yazma/_bilesen/yardimci.ts';
@@ -60,13 +60,37 @@ export function Kalemcik() {
   const [hata, setHata] = useState('');
   const [onizleme, setOnizleme] = useState(false);
 
+  // Daily record and .docx count of the project on screen; a change of project clears them.
+  const [bugunKelime, setBugunKelime] = useState('');
+  const [dosya, setDosya] = useState<File | null>(null);
+  const [sayim, setSayim] = useState<{ projeId: string; words: number; footnoteWords: number } | null>(null);
+  const [sayimHata, setSayimHata] = useState('');
+
+  // The project chosen last. An answer for another one is late and dropped, so what is on screen, what the buttons
+  // act on (always `detay`) and what is marked in the list stay the same project.
+  const istenen = useRef<string | null>(null);
+  const sec = useCallback((id: string | null) => {
+    if (id !== istenen.current) {
+      setBugunKelime('');
+      setDosya(null);
+      setSayim(null);
+      setSayimHata('');
+    }
+    istenen.current = id;
+    setSeciliId(id);
+    setDetay((d) => (d && d.id === id ? d : null));
+  }, []);
+
   const detayYukle = useCallback(async (id: string) => {
-    const r = await api(`/${id}`);
-    if (r.ok) setDetay((await r.json()) as Detay);
+    const r = await api(`/${id}`).catch(() => null);
+    const veri = r?.ok ? ((await r.json().catch(() => null)) as Detay | null) : null;
+    if (istenen.current !== id) return;
+    if (veri) setDetay(veri);
+    else setHata(r && !r.ok ? await hataMesaji(r, tr.hata.genel) : tr.hata.genel);
   }, []);
 
   const listeYukle = useCallback(
-    async (sec?: string) => {
+    async (hedefId?: string) => {
       const r = await api('');
       if (r.status === 401) {
         setGirisGerek(true);
@@ -80,13 +104,14 @@ export function Kalemcik() {
       }
       const liste = (await r.json()) as Proje[];
       setProjeler(liste);
-      const hedef = sec ?? liste[0]?.id ?? null;
-      setSeciliId(hedef);
+      // Read after the answer: the user may have chosen another project meanwhile.
+      const simdiki = liste.find((p) => p.id === istenen.current)?.id;
+      const hedef = hedefId ?? simdiki ?? liste[0]?.id ?? null;
+      sec(hedef);
       if (hedef) await detayYukle(hedef);
-      else setDetay(null);
       setYuklendi(true);
     },
-    [detayYukle],
+    [detayYukle, sec],
   );
 
   useEffect(() => {
@@ -155,8 +180,8 @@ export function Kalemcik() {
   }
 
   async function projeSil() {
-    if (!seciliId || !window.confirm(tr.projeler.silOnay)) return;
-    const r = await api(`/${seciliId}`, { method: 'DELETE' });
+    if (!detay || !window.confirm(tr.projeler.silOnay)) return;
+    const r = await api(`/${detay.id}`, { method: 'DELETE' });
     if (r.status === 204) {
       setMesaj(tr.projeler.silindi);
       await listeYukle();
@@ -164,51 +189,53 @@ export function Kalemcik() {
   }
 
   // ---- daily record ----
-  const [bugunKelime, setBugunKelime] = useState('');
   async function kayitEkle(e: React.FormEvent) {
     e.preventDefault();
-    if (!seciliId) return;
+    if (!detay) return;
+    const { id } = detay;
     const n = Number(bugunKelime);
     if (!Number.isInteger(n) || n < 0 || n > 100_000) {
       setHata(tr.kayit.hata);
       return;
     }
     setHata('');
-    const r = await api(`/${seciliId}/progress`, { method: 'POST', ...json({ words: n }) });
+    const r = await api(`/${id}/progress`, { method: 'POST', ...json({ words: n }) });
     if (!r.ok) {
       setHata(tr.kayit.hata);
       return;
     }
-    setBugunKelime('');
+    if (istenen.current === id) setBugunKelime('');
     setMesaj(tr.kayit.eklendi);
-    await listeYukle(seciliId);
+    await listeYukle();
   }
 
   // ---- docx count ----
-  const [dosya, setDosya] = useState<File | null>(null);
-  const [sayim, setSayim] = useState<{ words: number; footnoteWords: number } | null>(null);
-  const [sayimHata, setSayimHata] = useState('');
   async function docxSay() {
-    if (!seciliId || !dosya) return;
+    if (!detay || !dosya) return;
+    const { id } = detay;
     setSayimHata('');
     setSayim(null);
     const f = new FormData();
     f.set('file', dosya);
-    const r = await api(`/${seciliId}/docx-count`, { method: 'POST', body: f });
+    const r = await api(`/${id}/docx-count`, { method: 'POST', body: f });
     if (!r.ok) {
-      setSayimHata(await hataMesaji(r, tr.kayit.docx.hata));
+      const m = await hataMesaji(r, tr.kayit.docx.hata);
+      if (istenen.current === id) setSayimHata(m);
       return;
     }
-    setSayim((await r.json()) as { words: number; footnoteWords: number });
+    const s = (await r.json()) as { words: number; footnoteWords: number };
+    if (istenen.current === id) setSayim({ projeId: id, ...s });
   }
-  const fark = sayim && detay ? Math.max(0, sayim.words - detay.currentWords) : 0;
+  const fark =
+    sayim && detay && sayim.projeId === detay.id ? Math.max(0, sayim.words - detay.currentWords) : 0;
   async function farkiEkle() {
-    if (!seciliId || fark <= 0) return;
-    const r = await api(`/${seciliId}/progress`, { method: 'POST', ...json({ words: fark, note: 'docx' }) });
+    if (!detay || fark <= 0) return;
+    const { id } = detay;
+    const r = await api(`/${id}/progress`, { method: 'POST', ...json({ words: fark, note: 'docx' }) });
     if (r.ok) {
-      setSayim(null);
+      if (istenen.current === id) setSayim(null);
       setMesaj(tr.kayit.eklendi);
-      await listeYukle(seciliId);
+      await listeYukle();
     }
   }
 
@@ -256,7 +283,9 @@ export function Kalemcik() {
                   className={styles.projeDugme}
                   aria-pressed={p.id === seciliId}
                   onClick={() => {
-                    setSeciliId(p.id);
+                    if (p.id === detay?.id && p.id === seciliId) return;
+                    setHata('');
+                    sec(p.id);
                     void detayYukle(p.id);
                   }}
                 >
@@ -441,7 +470,7 @@ export function Kalemcik() {
           </section>
         </>
       ) : (
-        <SakinKoc />
+        <SakinKoc yukleniyor={seciliId !== null && !hata} />
       )}
 
       <section className={styles.bolum} aria-labelledby="k-yeni">
