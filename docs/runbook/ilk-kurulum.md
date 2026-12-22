@@ -159,6 +159,7 @@ yere kaydedilmez, Kulular parola yöneticisine yazılır.
 | `KAZUIST_IMAGE_PREFIX` | hayır (öntanım `ghcr.io/tialkan/kazuist`) | değiştirilmez | hepsi |
 | `KAZUIST_ENV` | evet | kapalı provada `staging`, yayın günü `production`. Tek değişken üç hizmete de gider; worker-py imajının öntanımı `production` olduğu için provada `staging` açıkça girilmelidir (dosyada `:?`, boşken dağıtım olmaz) | web, worker-node, worker-py |
 | `KAZUIST_MODULLER` | hayır (öntanım boş) | on-yuz, PR 103 (`apps/web/src/app/(kabuk)/_kabuk/yayin.ts`); boş bırakılır, değer ve anlamı o dosyadan okunur | web |
+| `KAZUIST_KAZU_HESAP` | hayır (öntanım boş) | orkestra, ADR-0042 madde 9; aydınlatma metni ve envanter güncellenmeden `1` yapılmaz (`/kazu` taslağının hesapta saklanması) | web |
 | `APP_URL` | evet | `https://prova.kazuist.com` ya da `https://kazuist.com` (BETTER_AUTH_URL da bundan) | web, worker-node |
 | `POSTGRES_PASSWORD` | evet | `openssl rand -hex 32` (yalnız onaltılık; URL'ye kaçışsız girer) | postgres ve hepsinin DATABASE_URL'si |
 | `VALKEY_PASSWORD` | evet | `openssl rand -hex 32` | valkey, web |

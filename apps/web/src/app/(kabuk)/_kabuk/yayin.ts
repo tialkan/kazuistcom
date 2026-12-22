@@ -54,6 +54,12 @@ export function gizliModuller(env: Env = process.env): ReadonlySet<ErtelenenModu
 /** True when the module is shown in this environment. */
 export const modulGorunur = (modul: ErtelenenModul, env: Env = process.env) => !gizliModuller(env).has(modul);
 
+/**
+ * Storing /kazu documents in the account (ADR-0042 item 9) stays hidden in production until the privacy notice, the
+ * processing inventory and the PostgreSQL log setting are done; then set KAZUIST_KAZU_HESAP=1.
+ */
+export const kazuHesabiAcik = (env: Env = process.env) => !uretimMi(env) || env.KAZUIST_KAZU_HESAP === '1';
+
 /** URL root of each deferred module. */
 export const ertelenenKokler: Record<ErtelenenModul, string> = {
   pratik: '/pratik',

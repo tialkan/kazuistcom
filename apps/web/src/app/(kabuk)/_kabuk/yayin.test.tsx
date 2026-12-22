@@ -9,6 +9,7 @@ import {
   ertelenenModuller,
   gizliModuller,
   gorunenModuller,
+  kazuHesabiAcik,
   modulGorunur,
   uretimMi,
   yolGizli,
@@ -105,4 +106,11 @@ describe('launch module set (yayin.ts)', () => {
     const html = renderToStaticMarkup(<Kabuk oturum={null}>x</Kabuk>);
     for (const m of moduller) expect(html).toContain(`href="${m.href}"`);
   });
+});
+
+it('storing /kazu work in the account stays off in production until it is switched on', () => {
+  expect(kazuHesabiAcik({ NODE_ENV: 'production' })).toBe(false);
+  expect(kazuHesabiAcik({ ...uretim, KAZUIST_KAZU_HESAP: '' })).toBe(false);
+  expect(kazuHesabiAcik({ ...uretim, KAZUIST_KAZU_HESAP: '1' })).toBe(true);
+  expect(kazuHesabiAcik({ NODE_ENV: 'development' })).toBe(true);
 });

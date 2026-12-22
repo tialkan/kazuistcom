@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { Yol } from '../_bilesen/Yol.tsx';
+import { kazuHesabiAcik } from '../../(kabuk)/_kabuk/yayin.ts';
 import '../kazu.css';
 
 export const metadata: Metadata = {
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 
 /** /kazu/yol: the thesis journey, from choosing an advisor to the defence (ADR-0041). */
 export default function KazuYol() {
-  return <Yol />;
+  return <Yol hesapAcik={kazuHesabiAcik()} />;
 }

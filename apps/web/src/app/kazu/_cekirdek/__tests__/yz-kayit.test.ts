@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { izinOku, izinYaz, kayitEkle, kayitlar, kullanimOzeti } from '../yz-kayit.ts';
+import { izinOku, izinYaz, kayitEkle, kayitlar, kayitlariBirlestir, kullanimOzeti } from '../yz-kayit.ts';
 
 const bellek = () => {
   const m = new Map<string, string>();
@@ -37,4 +37,15 @@ it('says when the browser refuses storage', () => {
   };
   expect(kayitEkle({ tarih: '2026-12-23', adim: 'konu', model: 'a/x' }, dolu)).toBe(false);
   expect(izinYaz({ gonderim: '2026-12-23', ucretsiz: false }, null)).toBe(false);
+});
+
+it('joins the list of another device once', () => {
+  const a = bellek();
+  const b = bellek();
+  kayitEkle({ tarih: '2026-12-22', adim: 'konu', model: 'a/x' }, a);
+  kayitEkle({ tarih: '2026-12-20', adim: 'oneri', model: 'a/x' }, b);
+  kayitlariBirlestir(kayitlar(b), a);
+  kayitlariBirlestir(kayitlar(b), a);
+  kayitlariBirlestir([{ no: 'x', tarih: '2026-12-21', adim: 'bilinmeyen', model: 'm' }, null], a);
+  expect(kayitlar(a).map((k) => k.adim)).toEqual(['oneri', 'konu']);
 });
