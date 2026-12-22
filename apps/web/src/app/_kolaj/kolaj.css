@@ -1,9 +1,10 @@
 /* Collage beside a page title: above it on narrow screens, on its right on wide ones. */
 .kolaj {
+  /* A fixed height with the ratio set inline keeps the space before the file arrives (no layout shift). */
   display: block;
   width: auto;
   max-width: 100%;
-  height: auto;
+  object-fit: contain;
 }
 .sayfa-ust:has(> .kolaj) {
   display: flex;
@@ -12,7 +13,7 @@
 }
 .sayfa-ust > .kolaj {
   order: -1;
-  max-height: 9.5rem;
+  height: 9.5rem;
   margin-bottom: var(--kz-space-4);
 }
 @media (min-width: 60rem) {
@@ -28,7 +29,7 @@
     top: 50%;
     right: 0;
     max-width: 27rem;
-    max-height: 21rem;
+    height: 20rem;
     margin: 0;
     transform: translateY(-50%);
   }
@@ -52,5 +53,5 @@
   }
 }
 .kolaj--durum {
-  width: 22rem;
+  height: 18rem;
 }

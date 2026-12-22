@@ -9,7 +9,7 @@ koşul riskleri madde 5).
 
 ## 1. Bağlayıcı kurallar
 
-1. Ürüne YZ çıktısı girmez. Midjourney yalnız yön, kompozisyon ve renk araması ile çizer brifingi içindir. Taslak
+1. Bu dosyadaki marka varlıklarına YZ çıktısı girmez (dekoratif kolajlar: ADR-0043 ve `docs/tasarim/kolaj/`). Midjourney yalnız yön, kompozisyon ve renk araması ile çizer brifingi içindir. Taslak
    görsel depoya, `apps/web/public` altına ya da herhangi bir ürün yüzeyine (site, iOS, e-posta, paylaşım kartı,
    sunum) girmez.
 2. Çizer taslağı kopyalamaz, üzerinden geçmez ve iz sürmez; taslağı yalnız yön örneği olarak görür. Taslağa

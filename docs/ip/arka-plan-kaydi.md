@@ -59,7 +59,7 @@ ve ara dosya ayrıntısı `docs/tasarim/gorsel-istemleri.md`'dedir.
 
 | Varlık | Son dosyayı çizen | Hak devri (sözleşme tarihi, FSEK m.52) | Taslakta kullanılan araç ve koşul sürümü | Teslim tarihi ve commit |
 |---|---|---|---|---|
-| (henüz teslim yok) | | | | |
+| Kolajlar (`apps/web/public/kolaj/`), ADR-0043 "Önerildi" | Midjourney çıktısı (Tarık'ın hesabı); kesim ve düzen betikle, YZ ajanı | Yok | Midjourney, koşul sürümü 27 Mayıs 2026; istemler hesapta | 23 Aralık 2026 |
 
 ## Güncelleme kuralı
 

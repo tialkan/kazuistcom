@@ -62,12 +62,14 @@ Form hatası her zaman var olan aria-live bölgesinde duyurulur, etiket görün�
 
 ## Görseller
 
-YZ ile üretilmiş görsel yoktur. Casuist sayfalarındaki başlık görseli ve program logoları yalın yer tutucuyla
+Sayfa başlıklarının yanında kesilmiş kâğıt kolajlar durur (ADR-0043): baş nesne renkli, yardımcılar noktalı baskı, kâğıt
+kenarı ve düz renk kâğıt. Bileşen `apps/web/src/app/_kolaj/Kolaj.tsx`, üretim `docs/tasarim/kolaj/`. Yazı alanında,
+onay kutusunda ve önizlemede kolaj yoktur. Casuist sayfalarındaki başlık görseli ve program logoları yalın yer tutucuyla
 (alt metin görünür) gösterilir; çizer işi gelene kadar meslek avatarı kesik çizgili boş dairedir.
 
 Marka işareti kenar şerhinin en küçük hâlidir: kâğıt üzerinde mürekkep K, ince ayraç ve aynı hizada lâl şerh
 (`apps/web/src/app/icon.svg`, elle vektör). Favicon, Apple ve manifest simgeleri bu tek çizimden üretilir; paylaşım
-kartı yalnız tipografidir (next/og). Midjourney yalnız taslak ve brifing içindir, ürüne girmez (ADR-0034, seçenek B).
+kartı yalnız tipografidir (next/og). Marka varlıklarında Midjourney yalnız taslak ve brifing içindir (ADR-0034, seçenek B).
 Her varlığın ölçüsü, kabul ölçütü, çizeni ve taslak istemi: `docs/tasarim/gorsel-istemleri.md`.
 
 ## Doğrulama
