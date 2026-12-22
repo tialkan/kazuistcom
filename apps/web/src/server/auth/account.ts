@@ -177,7 +177,10 @@ export async function recordConsent(
   return { kind: row.kind, version: row.version, granted: row.granted, at: row.createdAt.toISOString() };
 }
 
-/** KVKK m.11 data export: everything kimlik holds about the caller. Secrets and hashes are left out. */
+/**
+ * KVKK m.11 data export: everything kimlik holds about the caller and the /kazu documents with their full text
+ * (ADR-0042). Secrets and hashes are left out.
+ */
 export async function exportData(ctx: AuthContext, userId: string) {
   const db = ctx.db;
   const [user] = await db
@@ -222,6 +225,19 @@ export async function exportData(ctx: AuthContext, userId: string) {
     .select()
     .from(schema.notificationPrefs)
     .where(eq(schema.notificationPrefs.userId, userId));
+  const kazuDocuments = await db
+    .select({
+      id: schema.kazuDocuments.id,
+      kind: schema.kazuDocuments.kind,
+      title: schema.kazuDocuments.title,
+      version: schema.kazuDocuments.version,
+      createdAt: schema.kazuDocuments.createdAt,
+      updatedAt: schema.kazuDocuments.updatedAt,
+      body: schema.kazuDocuments.body,
+    })
+    .from(schema.kazuDocuments)
+    .where(eq(schema.kazuDocuments.userId, userId))
+    .orderBy(asc(schema.kazuDocuments.createdAt));
   const activity = await db
     .select({
       action: schema.auditLog.action,
@@ -242,6 +258,7 @@ export async function exportData(ctx: AuthContext, userId: string) {
     eduVerifications: edu,
     consents: await listConsents(ctx, userId),
     notificationPrefs: notificationPrefs ?? null,
+    kazuDocuments,
     activity,
   };
 }

@@ -766,6 +766,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/kazu-documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the caller's Kazu documents without their bodies
+         * @description Last changed first. At most 20 drafts and one road map, so there is no paging.
+         */
+        get: operations["listKazuDocuments"];
+        put?: never;
+        /**
+         * Create a Kazu document
+         * @description The new document has version 1.
+         */
+        post: operations["createKazuDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/kazu-documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** Kazu document with its body */
+        get: operations["getKazuDocument"];
+        /**
+         * Replace title and body of a Kazu document
+         * @description Written only when baseVersion is the version the server holds; the version then goes up by one. Otherwise the answer is 409 with the current version and nothing is changed. A client whose answer was lost and that sends the same update again also gets 409; it can read the document and compare.
+         */
+        put: operations["updateKazuDocument"];
+        post?: never;
+        /**
+         * Delete a Kazu document
+         * @description Final, whatever the version; there is no trash and no earlier version.
+         */
+        delete: operations["deleteKazuDocument"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/decks": {
         parameters: {
             query?: never;
@@ -2208,6 +2259,145 @@ export interface components {
             /** Format: date */
             deadline?: string;
         };
+        /**
+         * @description taslak is a draft of the writing desk, yolculuk the thesis road map (one per user).
+         * @enum {string}
+         */
+        KazuDocumentKind: "taslak" | "yolculuk";
+        /** @description May be empty; kept as sent. */
+        KazuTitle: string;
+        /** @description The version this update is based on. */
+        KazuBaseVersion: number;
+        /** @description Open object: fields the server does not know are kept, at every level (ADR-0042). At most 2 MB of JSON and 200 levels of nesting. Stored as PostgreSQL jsonb: key order is not kept, U+0000 is dropped and a lone surrogate becomes U+FFFD. */
+        KazuTaslakBody: {
+            /**
+             * @description Type of work, an open list.
+             * @example makale
+             * @example tez
+             * @example seminer
+             * @example bildiri
+             */
+            tur: string;
+            /** @description ProseMirror document. */
+            govde: {
+                /** @constant */
+                type: "doc";
+                content?: ({
+                    type: string;
+                } & {
+                    [key: string]: unknown;
+                })[];
+            } & {
+                [key: string]: unknown;
+            };
+            /** @description State of the Kazu panel; absent in older drafts. */
+            calisma?: {
+                [key: string]: unknown;
+            };
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description Open object that belongs to the client; the same limits and storage rules as KazuTaslakBody. */
+        KazuYolculukBody: {
+            [key: string]: unknown;
+        };
+        KazuTaslakCreateInput: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "taslak";
+            title: components["schemas"]["KazuTitle"];
+            body: components["schemas"]["KazuTaslakBody"];
+        };
+        KazuYolculukCreateInput: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "yolculuk";
+            title: components["schemas"]["KazuTitle"];
+            body: components["schemas"]["KazuYolculukBody"];
+        };
+        /** @description Body of createKazuDocument. */
+        KazuDocumentCreateInput: components["schemas"]["KazuTaslakCreateInput"] | components["schemas"]["KazuYolculukCreateInput"];
+        KazuTaslakUpdateInput: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "taslak";
+            baseVersion: components["schemas"]["KazuBaseVersion"];
+            title: components["schemas"]["KazuTitle"];
+            body: components["schemas"]["KazuTaslakBody"];
+        };
+        KazuYolculukUpdateInput: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "yolculuk";
+            baseVersion: components["schemas"]["KazuBaseVersion"];
+            title: components["schemas"]["KazuTitle"];
+            body: components["schemas"]["KazuYolculukBody"];
+        };
+        /** @description Body of updateKazuDocument; kind must be the kind of the stored document. */
+        KazuDocumentUpdateInput: components["schemas"]["KazuTaslakUpdateInput"] | components["schemas"]["KazuYolculukUpdateInput"];
+        /** @description A Kazu document without its body. */
+        KazuDocumentMeta: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["KazuDocumentKind"];
+            title: string;
+            version: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        KazuTaslakDocument: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "taslak";
+            title: string;
+            version: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            body: components["schemas"]["KazuTaslakBody"];
+        };
+        KazuYolculukDocument: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "yolculuk";
+            title: string;
+            version: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            body: components["schemas"]["KazuYolculukBody"];
+        };
+        /** @description A Kazu document with its body. */
+        KazuDocument: components["schemas"]["KazuTaslakDocument"] | components["schemas"]["KazuYolculukDocument"];
+        /** @description The fields of Error and the version the server holds now. */
+        KazuVersionConflict: {
+            /** @constant */
+            code: "conflict";
+            /** @description User facing message; never includes internals. */
+            message: string;
+            requestId: string;
+            currentVersion: number;
+        };
         Deck: {
             /** Format: uuid */
             id: string;
@@ -2445,6 +2635,8 @@ export interface components {
             eduVerifications?: Record<string, never>[];
             consents?: components["schemas"]["Consent"][];
             notificationPrefs?: Record<string, never> | null;
+            /** @description Kazu documents with their bodies (v1.7, ADR-0042). In CSV the body is one JSON cell. */
+            kazuDocuments?: components["schemas"]["KazuDocument"][];
             activity?: Record<string, never>[];
         };
         /** @enum {string} */
@@ -2655,6 +2847,15 @@ export interface components {
         };
         /** @description Upload larger than 20 MB. */
         PayloadTooLarge: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description The body is larger than 2 MB (2097152 bytes of UTF-8 JSON). Nothing was written. */
+        KazuBodyTooLarge: {
             headers: {
                 [name: string]: unknown;
             };
@@ -4038,6 +4239,153 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             402: components["responses"]["PaymentRequired"];
+        };
+    };
+    listKazuDocuments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Documents. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KazuDocumentMeta"][];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    createKazuDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KazuDocumentCreateInput"];
+            };
+        };
+        responses: {
+            /** @description Created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KazuDocumentMeta"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            /** @description Nothing was created. For kind taslak the account already holds 20 drafts; for kind yolculuk it already has its road map (find it in the list). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            413: components["responses"]["KazuBodyTooLarge"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    getKazuDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Document. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KazuDocument"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    updateKazuDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KazuDocumentUpdateInput"];
+            };
+        };
+        responses: {
+            /** @description Saved; the new version is the baseVersion of the next update. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KazuDocumentMeta"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            /** @description The document changed since baseVersion (another tab or device). Nothing was written. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KazuVersionConflict"];
+                };
+            };
+            413: components["responses"]["KazuBodyTooLarge"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    deleteKazuDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     listDecks: {

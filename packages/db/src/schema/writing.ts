@@ -1,4 +1,17 @@
-import { boolean, date, index, integer, jsonb, pgTable, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { kazuDocumentKinds } from '@kazuist/contracts';
+import { sql } from 'drizzle-orm';
+import {
+  boolean,
+  check,
+  date,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core';
 import { users } from './auth.ts';
 import { createdAt, id, ts, updatedAt } from './_common.ts';
 
@@ -106,3 +119,32 @@ export const reminders = pgTable('reminders', {
   enabled: boolean('enabled').notNull().default(true),
   createdAt: createdAt(),
 });
+
+/**
+ * Documents of the writing desk (/kazu) kept in the account (v1.7, ADR-0042): drafts and at most one thesis road map
+ * per user. version is an optimistic lock (one conditional UPDATE), not a history. title and body are the user's
+ * unpublished text: they never go to a log or an error message, and account.purge deletes the rows itself, because a
+ * users row kept for legal retention does not cascade.
+ */
+export const kazuDocuments = pgTable(
+  'kazu_documents',
+  {
+    id: id(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    kind: text('kind', { enum: kazuDocumentKinds }).notNull(),
+    title: text('title').notNull(),
+    body: jsonb('body').notNull(),
+    version: integer('version').notNull().default(1),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index('kazu_documents_user_idx').on(t.userId),
+    uniqueIndex('kazu_documents_yolculuk_uq')
+      .on(t.userId)
+      .where(sql`${t.kind} = 'yolculuk'`),
+    check('kazu_documents_kind', sql`${t.kind} in ('taslak', 'yolculuk')`),
+  ],
+);

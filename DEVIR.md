@@ -1,3 +1,13 @@
+## 23 Aralık 2026, /kazu belgeleri hesapta: sözleşme v1.7 (mimar/kazu-belgeleri)
+
+- ADR-0042, migration 0009 (`kazu_documents`, yalnız ekler) ve `/api/v1/kazu-documents` uçları: taslak ve tez yol haritası
+  hesapta saklanır. `PUT` `baseVersion` ister; belge o arada değiştiyse 409 ve `currentVersion` döner, hiçbir şey ezilmez.
+- Sınırlar: gövde 2 MB (413), 20 taslak ve bir yol haritası (409). Gövdedeki bilinmeyen alanlar saklanır.
+- Belgeler hesap verisi indirmeye girer, hesap silmede `account.purge` ile silinir.
+- İstemci (`apps/web/src/app/kazu`) henüz bağlı değil. Üretimde bağlanmadan önce iki istek kapanmalı: aydınlatma ve
+  envanter (`docs/istekler/mimar-kazu-belgeleri-hukuk-uyum.md`), PostgreSQL yavaş sorgu kaydına metin düşmemesi
+  (`docs/istekler/mimar-kazu-belgeleri-altyapi.md`).
+
 ## 23 Aralık 2026, ürünün ana amacı ve tez yol haritası (feat/kazu-yol)
 
 - Karar: Kazuist'in ana amacı lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlık (ADR-0041, plan K-21,
