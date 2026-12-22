@@ -43,12 +43,10 @@
     "tumu": "Tüm rehberler"
   },
   "ilerleme": {
-    "baslik": "İlerlemeniz",
     "durumAdim": "{yapilan} / {toplam} adım tamamlandı",
     "durumMadde": "{yapilan} / {toplam} madde işaretlendi",
     "cubuk": "Rehber ilerlemesi",
     "temizle": "İşaretleri temizle",
-    "temizlendi": "İşaretler temizlendi.",
     "kaydedilemedi": "İşaretleriniz bu tarayıcıda saklanamadı; sayfayı kapatınca kaybolurlar.",
     "ozetYok": "İşaret yok"
   },
@@ -70,8 +68,7 @@
       "makale-ve-tez": "Makale ve tez",
       "yalniz-tez": "Yalnızca tez"
     },
-    "kural": "Yazım kuralı {no}",
-    "kuralBaglanti": "Kuralı /tespit sayfasında aç"
+    "kural": "Yazım kuralı {no}"
   },
   "etik": {
     "kutuBaslik": "Akademik dürüstlük",
@@ -90,10 +87,6 @@
     "adimlarBaslik": "On iki adım",
     "kaynakBaslik": "Kaynak listesi",
     "kaynakAciklama": "Her dayanağın nasıl doğrulandığı aşağıda yazılıdır. Birincil, kaynağın kendisinin okunduğu; ikincil, kaynağın başka bir yayın ya da kayıt üzerinden doğrulandığı anlamına gelir.",
-    "dogrulama": {
-      "birincil": "Birincil: kaynağın kendisi okundu",
-      "ikincil": "İkincil: başka bir kayıttan doğrulandı"
-    },
     "rozet": {
       "birincil": "Doğrulama: birincil",
       "ikincil": "Doğrulama: ikincil"
@@ -114,7 +107,6 @@
   },
   "ortak": {
     "guncelleme": "Son güncelleme {tarih}",
-    "kaynaklar": "Kaynaklar",
     "okumaTarihi": "okuma {tarih}",
     "cihazNotu": "İşaretleriniz yalnız bu cihazın tarayıcısında saklanır; sunucuya gönderilmez.",
     "tespitNotu": "Metninizin dilini denetlemek için Kazuist yazım kurallarına ve iz denetleyicisine bakın.",

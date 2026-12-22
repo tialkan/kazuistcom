@@ -43,6 +43,7 @@ function SatirGoster({ c }: { c: Satir[] }): ReactNode {
 }
 
 export function BlokGoster({ bloklar, tablo }: { bloklar: Blok[]; tablo: string }): ReactNode {
+  let tabloNo = 0;
   return bloklar.map((b, i) => {
     switch (b.t) {
       case 'baslik': {
@@ -80,8 +81,9 @@ export function BlokGoster({ bloklar, tablo }: { bloklar: Blok[]; tablo: string 
         );
       }
       case 'tablo':
+        tabloNo += 1;
         return (
-          <div key={i} className="hukuki-tablo" role="region" tabIndex={0} aria-label={`${tablo} ${i + 1}`}>
+          <div key={i} className="hukuki-tablo" role="region" tabIndex={0} aria-label={`${tablo} ${tabloNo}`}>
             <table>
               {b.baslik ? (
                 <thead>

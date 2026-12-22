@@ -124,7 +124,7 @@ for (const w of [375, 768, 1440]) {
   await page.goto(base + '/rehberler', { waitUntil: 'load' });
   kontrol(
     `ana sayfa makale ilerlemesini gösterir ${w}`,
-    (await page.locator('main, body').first().innerText()).includes('1 / 12 adım tamamlandı, 8%'),
+    (await page.locator('main, body').first().innerText()).includes('1 / 12 adım tamamlandı, %8'),
   );
 
   // Checklist with the keyboard.

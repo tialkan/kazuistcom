@@ -1,16 +1,25 @@
+import { notFound } from 'next/navigation';
 import { CasuistSayfa, casuistMetadata } from '../../_bilesen/CasuistSayfa.tsx';
 import { trSayfalari } from '../../_bilesen/veri.ts';
 
-type Sayfa = (typeof trSayfalari)[number];
+type Props = { params: Promise<{ sayfa: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => trSayfalari.map((sayfa) => ({ sayfa }));
 
-export async function generateMetadata({ params }: { params: Promise<{ sayfa: Sayfa }> }) {
-  const { sayfa } = await params;
-  return casuistMetadata(`tr/${sayfa}`);
+/**
+ * The page is rendered on demand (the root layout reads the request), so `dynamicParams = false` alone does
+ * not stop an unknown slug: it is a 404, as in /hukuki/[belge].
+ */
+function anahtar(sayfa: string) {
+  const bilinen = trSayfalari.find((s) => s === sayfa);
+  if (!bilinen) notFound();
+  return `tr/${bilinen}` as const;
 }
 
-export default async function TrSayfa({ params }: { params: Promise<{ sayfa: Sayfa }> }) {
-  const { sayfa } = await params;
-  return <CasuistSayfa anahtar={`tr/${sayfa}`} />;
+export async function generateMetadata({ params }: Props) {
+  return casuistMetadata(anahtar((await params).sayfa));
+}
+
+export default async function TrSayfa({ params }: Props) {
+  return <CasuistSayfa anahtar={anahtar((await params).sayfa)} />;
 }
