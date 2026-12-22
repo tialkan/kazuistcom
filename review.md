@@ -38,7 +38,7 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 |---|---|---|
 | A. Kimlik | `apps/web/src/server/auth`, `(hesap)`, `api/auth`, `api/v1/{me,kvkk-requests,professions,notifications,push,takedown-requests,admin}`, `apps/web/src/server/*.ts`, worker-node `notify`, `account` | bitti: 10 düzeltme |
 | B. Arama ve YZ | `packages/{casuist,ai-gateway}`, web `ara`, `kaydettiklerim`, `atif-agi`, ilgili `api/v1`, `eval/{rag,embed,citations}` | bitti: 12 düzeltme |
-| C. Yazma ve öğrenme | web `yazma`, `kalemcik`, `kazu`, `tespit`, `pratik`, ilgili `api/v1`, worker-node `kalemcik`, `eval/rules`, `content/desteler` | bekliyor |
+| C. Yazma ve öğrenme | web `yazma`, `kalemcik`, `kazu`, `tespit`, `pratik`, ilgili `api/v1`, worker-node `kalemcik`, `eval/rules`, `content/desteler` | bitti: 18 düzeltme |
 | D. Ödeme ve temel | `packages/{ledger,contracts,db,log}`, `server/billing`, `(odeme)`, ilgili `api/v1`, worker-node kökü ve `billing` | bitti: 9 düzeltme |
 | E. Python | `services/worker-py`, `eval/anon` | bitti: 14 düzeltme |
 | F. Kabuk ve görünürlük | `packages/{ui,i18n}`, web `(kabuk)`, `(casuist)`, `(seo)`, `_karsilama`, `lansman`, `rehberler`, kök uygulama dosyaları, `public` | bitti: 5 düzeltme |
@@ -82,6 +82,21 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - `scoring.ts`, `labels.ts`: "İçtihatları Birleştirme" ve "BÜYÜK DAİRE" tanınmıyordu. `norms.ts`: "ayrıca m. 5"
   Anayasa m.5 sayılıyordu.
 - `atif-agi`: geçersiz tarih kabulü ve yutulan hata. `eval/citations/olc.py`: kesinlik 0 iken ölçüm geçiyordu.
+
+### C. Yazma ve öğrenme
+
+- `yazma/_cekirdek/{metin-cikarma,kelime-say}.ts`: .docx içinde aynı adla tekrarlanan belge her seferinde yeniden
+  açılıyordu; hazırlanmış bir dosya okuma süresini karesel büyütüyordu. İkisi de reddediliyor ya da doğrusal.
+- Aynı dosyalar: metin kutusundan sonraki metin kayboluyordu, ayrık aksanlı metinde 3 kelime 8 sayılıyordu.
+- `kural-cikarma.ts`: kılavuz alıntısı kayıyordu; sayfa işareti olmayan uzun kılavuz hiç işlenemiyordu.
+- `yazma/_sunucu/projeler.ts`: aynı anda gelen iki kelime kaydından biri kayboluyordu.
+- `kazu/_cekirdek/docx-aktar.ts`: Word çıktısında kod bloğu, alıntı içi liste, altı ve üstü çizili biçim kayboluyor,
+  ikinci numaralı liste birincinin numarasından sürüyordu.
+- `pratik`: süresi dün dolan deneme çalışma serisini sıfırlıyordu; ikinci sekme ilerlemeyi eziyordu; "Süre doldu"
+  iletisi hiç görünmüyordu; yeni sürümde eski onaylar kartı bozuyordu.
+- `tespit/_veri`: "TBK m. 49" iki cümle sayılıyor, 6.26 kuralı "2019-2020 yılları" ifadesini işaretliyordu.
+- `kalemcik/_cekirdek/ozet.ts`, `yazma/_bilesen/yardimci.ts`: başlıktaki özel karakter mesajı bozuyor, ağ hatası İngilizce
+  görünüyordu.
 
 ### D. Ödeme ve temel
 
@@ -174,6 +189,25 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | B8 | düşük | çeşitli | Mahkeme süzgeci büyük harfe duyarlı (olası); "Sayfa 9 / 3"; Valkey yoksa hız sınırı sessizce belleğe düşüyor; `kayitAgi` sınırsız; dışa aktarma 2000'de sessizce kesiliyor | Toplu bakım |
 | B9 | düşük | çeşitli | Kullanılmayan kod: `browserCallSupport`, `kampus_ozet` rotası, `content` alanı, 42P01 yedeği, `ara.sonuc.durumEtiket` | Silme onayı |
 
+### C. Yazma ve öğrenme
+
+C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çakışmasın diye değiştirilmedi.
+
+| # | Önem | Yer | Konu | Öneri |
+|---|---|---|---|---|
+| C1 | yüksek | `kazu/_bilesen/YazimMasasi.tsx:90` | "Yazmaya başla" kayıtlı taslağın üzerine uyarısız yazıyor | Onay ya da yedek |
+| C2 | yüksek | `YazimMasasi.tsx:27,214` | Kayıt başarısız olsa da "Bu cihazda kaydedildi" yazıyor; kesintisiz yazarken hiç kaydetmiyor | Gerçek sonucu göstermek, azami bekleme, `pagehide` kaydı |
+| C3 | yüksek | `kalemcik/_bilesen/Kalemcik.tsx:56,158` | Hızlı proje geçişinde ekranda A varken silme ve kelime ekleme B'ye gidebiliyor | Ayrıntı yalnız seçili projeyse kullanılsın |
+| C4 | orta | PR #132 `analiz.ts`, `KazuPanel.tsx` | Alt başlık altındaki bölüm boş, silinmiş Özet "tamam" görünüyor; biçimli ya da numaralı başlık tanınmıyor | Birleşmeden önce düzeltmek |
+| C5 | orta | `yazma/_bilesen/KisaltmaAraci.tsx:56` | 200.000 karakterden sonrası sessizce kesiliyor, dipnot okunmuyor | Uyarı göstermek |
+| C6 | orta | `yazma/_sunucu/dergiler.ts:22` | Onay süzgeci 50 sınırından sonra çalışıyor; onaylı dergi listeden düşebilir | Süzgeci sorguya almak |
+| C7 | orta | `SablonAtolyesi.tsx:106`, `docx-uret.ts:268` | Çıkarma sürerken tür değişirse kayıt ayrışıyor; tez şablonu hep "en çok 250 kelime" yazıyor | Türü sonuçtan almak, sayıyı kuraldan okumak |
+| C8 | orta | `pratik/_bilesen/DenemeEkrani.tsx` | Kart havuzu değişince süren deneme sessizce siliniyor; Sonraki ve Önceki düğmeleri odağı taşımıyor | Kimliklerden yeniden kurmak, odak yönetimi |
+| C9 | orta | `content/desteler/dogrula.ts` | CI'da çalışmıyor; değişen kanun maddesi kartı yayından indirmiyor | Haftalık iş |
+| C10 | orta | `Kalemcik.tsx`, `projeler.ts:127`, `content/kalemcik.yaml` | İstek hatasında sonsuz yükleniyor; 14 günden eski kayıtta sessiz gün yanlış; "Bugün 0 kelimeyle" çıkabiliyor | Toplu düzeltme |
+| C11 | orta | `eval/rules` | Doğruluk ölçütü karşılanmadı: 10 kılavuzdan 5'i var, canlı model ölçümü yok | Kılavuz ve ölçüm |
+| C12 | düşük | çeşitli | Gizli `/kalemcik` yoluna bildirim (olası); "11/A" maddesi kaynak desenine uymuyor; `medeni-hukuk.006` yazım hatası ("koşulların biridir"); bağlantı ve yatay çizgi Word'e aktarılmıyor; üç kullanılmayan yardımcı | Toplu bakım |
+
 ### D. Ödeme ve temel (ödeme kapalı; D1 ile D5 satış açılmadan kapanmalı)
 
 | # | Önem | Yer | Konu | Öneri |
@@ -251,4 +285,12 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 
 ## 6. Denetimin sınırları
 
-Denetim sonunda doldurulur.
+Bakılmayan ya da yalnız kod okumasıyla denetlenen yerler:
+
+- Gerçek SMTP, iyzico, YZ modeli ve canlı resmî kaynaklarla hiçbir akış çalıştırılmadı.
+- Docker bu makinede yok: imajlar, CI'daki yeni PostgreSQL adımı ve Playwright takımları yalnız CI'da koşar.
+- Yedek ve bakım betikleri gerçek restic ve Traefik ile denenmedi (G1, G2).
+- Tam okunmayanlar: `/tr` sayfalarının ve rehberlerin düz metni, dört hukuki metin (iade ve kredi, ön bilgilendirme,
+  mesafeli satış, abonelik), protokol yazılarının çoğu, `0001_init.sql` gövdeleri, üretilmiş `api.ts`, modül stil
+  dosyaları, `eval` kayıtları.
+- Durum notu eklenmeyen yaklaşık 57 istek belgesi kodla yeniden karşılaştırılmadı.
