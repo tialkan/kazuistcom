@@ -19,6 +19,8 @@ import {
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
 import type { PmDugum } from '../_cekirdek/analiz.ts';
+import { Beyan } from './Beyan.tsx';
+import { KazuyaSor } from './KazuyaSor.tsx';
 
 const Y = tr.yol;
 const ANAHTAR = 'kazu.yol.v1';
@@ -31,6 +33,10 @@ const gun = (iso: string) =>
 type AlanMetni = { etiket: string; ipucu: string };
 type AsamaMetni = { ad: string; ne: string; is: Record<string, string>; alan?: Record<string, AlanMetni> };
 const metin = (id: AsamaId): AsamaMetni => Y.asama[id];
+
+type Guncelle = (d: Yolculuk | ((onceki: Yolculuk) => Yolculuk)) => void;
+/** Stages whose fields Kazu reads; the stage and the instruction share the name. */
+const SORULAN = ['konu', 'yeterlik', 'oneri', 'izleme', 'savunma'] as const;
 
 function oku(): Yolculuk | null {
   try {
@@ -53,11 +59,17 @@ export function Yol() {
   const [y, setY] = useState<Yolculuk | null>(null);
   const [kuruyor, setKuruyor] = useState(false);
   const [kayitHatasi, setKayitHatasi] = useState(false);
+  // The latest journey: Kazu's answer arrives seconds later and must not undo what was typed meanwhile.
+  const son = useRef<Yolculuk | null>(null);
   useEffect(() => {
-    setY(oku());
+    son.current = oku();
+    setY(son.current);
     setHazir(true);
   }, []);
-  const guncelle = (yeni: Yolculuk) => {
+  const guncelle: Guncelle = (d) => {
+    const yeni = typeof d === 'function' ? (son.current ? d(son.current) : null) : d;
+    if (!yeni) return;
+    son.current = yeni;
     setY(yeni);
     setKayitHatasi(!yaz(yeni));
   };
@@ -156,15 +168,7 @@ function sureMetni(a: Asama, y: Yolculuk): { gecti: boolean; metin: string } | n
   };
 }
 
-function Harita({
-  y,
-  guncelle,
-  onDegistir,
-}: {
-  y: Yolculuk;
-  guncelle: (y: Yolculuk) => void;
-  onDegistir: () => void;
-}) {
+function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; onDegistir: () => void }) {
   const liste = asamalar(y.duzey);
   const simdi = simdiki(y);
   const [secili, setSecili] = useState<AsamaId>(simdi?.id ?? 'sonrasi');
@@ -262,7 +266,7 @@ function AsamaAyrinti({
   a: Asama;
   y: Yolculuk;
   odak: boolean;
-  guncelle: (y: Yolculuk) => void;
+  guncelle: Guncelle;
   onSonraki: (y: Yolculuk) => void;
 }) {
   const m = metin(a.id);
@@ -281,6 +285,7 @@ function AsamaAyrinti({
     if (bitti) onSonraki(yeni);
   };
   const alanlar = Object.entries(m.alan ?? {});
+  const gorev = SORULAN.find((g) => g === a.id);
   return (
     <section className="kazu-yol__asama" aria-labelledby="kazu-asama">
       <h2 id="kazu-asama" ref={baslikRef} tabIndex={-1}>
@@ -343,12 +348,38 @@ function AsamaAyrinti({
               />
             </label>
           ))}
+          {gorev ? (
+            <KazuyaSor
+              gorev={gorev}
+              // The research question goes along, so an answer that drifts away from it can be seen.
+              alanlar={[
+                ...(a.id === 'konu'
+                  ? []
+                  : [
+                      {
+                        ad: 'konu.soru',
+                        etiket: Y.asama.konu.alan.soru.etiket,
+                        metin: y.alanlar['konu.soru'] ?? '',
+                      },
+                    ]),
+                ...alanlar.map(([k, f]) => ({
+                  ad: `${a.id}.${k}`,
+                  etiket: f.etiket,
+                  metin: y.alanlar[`${a.id}.${k}`] ?? '',
+                })),
+              ]}
+              baglam={`${Y.duzey[y.duzey]}, ${y.yariyil}. yarıyıl`}
+              cevap={y.yorumlar[a.id]}
+              onCevap={(c) => guncelle((s) => ({ ...s, yorumlar: { ...s.yorumlar, [a.id]: c } }))}
+            />
+          ) : null}
           <WordIndir
             ad={m.ad}
             alanlar={alanlar.map(([k, f]) => [f.etiket, y.alanlar[`${a.id}.${k}`] ?? ''])}
           />
         </>
       ) : null}
+      {a.id === 'teslim' ? <Beyan /> : null}
       <p className="kazu-soluk">{doldur(Y.dayanak, { madde: a.madde })}</p>
       <button type="button" className={y.tamam[a.id] ? 'kazu-ikincil' : 'kazu-birincil'} onClick={tamamla}>
         {y.tamam[a.id] ? Y.geriAl : Y.tamamla}

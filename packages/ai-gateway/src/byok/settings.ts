@@ -63,9 +63,13 @@ export function isValidModelId(id: string): boolean {
   return id.length <= 120 && MODEL_ID.test(id);
 }
 
-/** OpenRouter free variants end in ":free"; their limits and provider terms differ (FR-84 free tier warning). */
+/**
+ * OpenRouter free variants end in ":free", and "openrouter/free" routes to one of them (model list read on
+ * 2026-12-23); their limits and provider terms differ (FR-84 free tier warning).
+ */
 export function isFreeModel(id: string): boolean {
-  return id.trim().toLowerCase().endsWith(':free');
+  const m = id.trim().toLowerCase();
+  return m.endsWith(':free') || m === 'openrouter/free';
 }
 
 export function reasoningEffortFor(id: string): ReasoningEffort | undefined {

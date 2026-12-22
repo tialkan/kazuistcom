@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOS_CALISMA, bolumler, otomatikKontroller, type PmDugum } from '../analiz.ts';
+import { BOS_CALISMA, bolumler, bolumMetni, otomatikKontroller, type PmDugum } from '../analiz.ts';
 
 const h = (t: string, level = 2): PmDugum => ({
   type: 'heading',
@@ -24,6 +24,20 @@ const govde: PmDugum = {
     h('Kaynakça'),
   ],
 };
+
+describe('bolumMetni', () => {
+  it('gives the text of one section with the deeper ones below it, and nothing of its neighbours', () => {
+    const ad = bolumler(govde).map((b) => b.baslik);
+    expect(bolumMetni(govde, 0)).toBe('Açılış cümlesi burada.');
+    expect(bolumMetni(govde, ad.indexOf('Giriş'))).toBe(
+      'Önceden bilgilendirme yeterli değildir, buraya dayanak eklenecek.\nAlt konu\nKaynak aranacak [[Yargıtay kararı]]',
+    );
+    expect(bolumMetni(govde, ad.indexOf('Alt konu'))).toBe('Kaynak aranacak [[Yargıtay kararı]]');
+    expect(bolumMetni(govde, ad.indexOf('Sonuç'))).toBe('');
+    expect(bolumMetni(govde, 99)).toBe('');
+    expect(bolumMetni(null, 0)).toBe('');
+  });
+});
 
 describe('bolumler', () => {
   it('splits the draft into sections with words and open notes', () => {

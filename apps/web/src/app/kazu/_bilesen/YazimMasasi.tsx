@@ -8,6 +8,7 @@ import Placeholder from '@tiptap/extension-placeholder';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { BOS_CALISMA, type Calisma, type PmDugum } from '../_cekirdek/analiz.ts';
 import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
+import { cevaplariCoz } from '../_cekirdek/yorum.ts';
 import { KazuPanel } from './KazuPanel.tsx';
 
 type Tur = keyof typeof tr.iskelet;
@@ -131,6 +132,7 @@ function Masa({ ilk }: { ilk: Taslak }) {
     ...BOS_CALISMA,
     ...ilk.calisma,
     iddia: ilk.calisma?.iddia ?? ilk.iddia ?? BOS_CALISMA.iddia,
+    yorumlar: cevaplariCoz(ilk.calisma?.yorumlar),
   });
   const [govde, setGovde] = useState<PmDugum | null>((ilk.govde as PmDugum) ?? null);
   const [panel, setPanel] = useState(true);

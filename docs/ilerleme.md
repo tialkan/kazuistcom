@@ -58,6 +58,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | Yayın | sahibi atanmadı (`docs/sahiplik.md`) | `/kazu` yazım masası: ilk dilim, danışmanlık ilkeleri, Word olarak indir | kapı bekliyor | #130, #131 ve #132 (sekiz Kazu paneli adımı). Taslak yalnız tarayıcıda (`kazu.taslak.v1`); sunucuda sürümlü belge, kaynakça ve PDF önizleme yazılmadı |
 | Yayın | orkestra (ADR-0041) | Sanal danışman: `/kazu/yol` tez yol haritası, konu, öneri, izleme ve savunma çalışma alanları | kapı bekliyor | Birim testleri ve 7 `/kazu` tarayıcı testi; veri yalnız tarayıcıda; Kazu geri bildirimi ayrı PR |
 | Yayın | mimar (mimar/kazu-belgeleri) | ADR-0042: `/kazu` taslağı ve tez yol haritası hesapta; sözleşme v1.7, migration 0009, `/v1/kazu-documents` uçları, hesap verisi indirme ve silme | PR açık | #137. İstemci bağlı değil. Üretimde kullanım hukuk-uyum ve altyapi isteklerini bekler (docs/istekler/mimar-kazu-belgeleri-*.md). ADR-0042 Tarık onayı bekliyor |
+| Yayın | orkestra (ADR-0041) | "Kazu'ya sor": konu, yeterlik, öneri, izleme, savunma, iddia, yapı, zor vaka ve bölüm yorumları (yalnız BYOK), kullanım beyanı | kapı bekliyor | Tarayıcıda maskeleme; yorum metne bağlı değilse gösterilmez; gerçek OpenRouter anahtarıyla denenmedi |
 | Denetim | orkestra ve alt ajanlar | Tam depo taraması (`review.md`, dal `denetim/tam-tarama`) | kapı bekliyor | Kapsam ve bulgular `review.md` içindedir |
 | 3 | kalite-guvenlik, bagimsiz-denetci | Sertleştirme | bekliyor | |
 | 4 | sahip ajanlar, icerik | Kapalı beta | bekliyor | |
