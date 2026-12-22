@@ -56,7 +56,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | Yayın | orkestra kaydı | ADR-0040: `/kazu` yazım motoru kararı | kapı bekliyor | #129 main’de; ADR 28 Kasım 2026’da kabul edildi |
 | Yayın | on-yuz, altyapi (orkestra kaydı) | Karşılama sahnesi `/`, `/lansman` geri sayımı ve geçici durağan kazuist.com | kapı bekliyor | #123 ile #128 arası main’de; geçici site `infra/karsilama` ile kulular-uretim-01 üzerinde (`docs/runbook/dagitim.md`). Geri sayım hedefi 12 Aralık 2026 12:12 geçti, tam yığın yayında değil |
 | Yayın | sahibi atanmadı (`docs/sahiplik.md`) | `/kazu` yazım masası: ilk dilim, danışmanlık ilkeleri, Word olarak indir | PR açık | #130 ve #131 main’de; #132 (sekiz Kazu paneli adımı) açık. Taslak yalnız tarayıcıda (`kazu.taslak.v1`); sunucuda sürümlü belge, kaynakça ve PDF önizleme yazılmadı |
-| Denetim | orkestra ve alt ajanlar | Tam depo taraması (`review.md`, dal `denetim/tam-tarama`) | sürüyor | Kapsam ve bulgular `review.md` içindedir |
+| Denetim | orkestra ve alt ajanlar | Tam depo taraması (`review.md`, dal `denetim/tam-tarama`) | kapı bekliyor | Kapsam ve bulgular `review.md` içindedir |
 | 3 | kalite-guvenlik, bagimsiz-denetci | Sertleştirme | bekliyor | |
 | 4 | sahip ajanlar, icerik | Kapalı beta | bekliyor | |
 | 5 | altyapi, seo, kalite-guvenlik | Genel yayın | bekliyor | |
