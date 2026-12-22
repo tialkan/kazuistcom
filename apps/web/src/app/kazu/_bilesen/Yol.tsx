@@ -36,7 +36,7 @@ const metin = (id: AsamaId): AsamaMetni => Y.asama[id];
 
 type Guncelle = (d: Yolculuk | ((onceki: Yolculuk) => Yolculuk)) => void;
 /** Stages whose fields Kazu reads; the stage and the instruction share the name. */
-const SORULAN = ['konu', 'oneri', 'izleme', 'savunma'] as const;
+const SORULAN = ['konu', 'yeterlik', 'oneri', 'izleme', 'savunma'] as const;
 
 function oku(): Yolculuk | null {
   try {

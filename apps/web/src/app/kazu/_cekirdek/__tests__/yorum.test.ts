@@ -92,12 +92,25 @@ describe('which comments are shown', () => {
     ['a decision number', { metin: 'Bu soruyu 2019/4821 sayılı karar çözüyor.' }],
     ['a statute by abbreviation', { metin: 'Önce KVKK hükümlerine bakın, sonra koşulu yazın.' }],
     ['an article number', { metin: 'Bunun cevabı madde 20 içinde var.' }],
+    ['a foreign surname that opens the sentence', { metin: 'Foucault bu ayrımı yapar. Onu okuyun.' }],
+    ['a full name that opens the sentence', { metin: 'Hannah Arendt bu ayrımı yapar. Onu okuyun.' }],
+    ['a percentage', { metin: 'Bu tür kararların %40 kadarı reddediliyor.' }],
+    ['a percentage in words', { metin: 'Kararların yüzde kırkı reddediliyor.' }],
+    ['a count the student did not give', { metin: 'Bunun için en az 30 karar gerekir.' }],
     ['a link', { metin: 'Bakın: https://example.org/makale' }],
     [
       'a ready-made sentence',
       {
         metin: 'Şöyle yazabilirsiniz: "Kamera kullanımı ancak önceden bilgilendirme varsa hukuka uygundur."',
       },
+    ],
+    [
+      'a ready-made sentence without quotation marks',
+      { metin: 'Sorunuzu şöyle kurun: Mahkemeler kamera kaydını hangi ölçütlere göre delil sayıyor?' },
+    ],
+    [
+      'a ready-made sentence in single quotes',
+      { metin: "Bunu deneyin: 'Mahkemeler kamera kaydını hangi ölçütlere göre delil sayıyor?'" },
     ],
   ])('drops %s and counts it', async (_ad, p) => {
     const s = suz(`${yorum(p)}\n${son}`, await hazir());
@@ -114,6 +127,26 @@ describe('which comments are shown', () => {
       '"hangi koşulda ihlal eder" derken neyi ölçeceksiniz?',
     ])
       expect(suz(yorum({ metin }), h)?.elenen, metin).toBe(0);
+  });
+
+  it('keeps what a jury would ask and small counts', async () => {
+    const h = await hazir();
+    for (const metin of [
+      'Jüri ilk olarak şunu soracak: Bu koşulu neden seçtiniz ve hangisini dışarıda bıraktınız?',
+      'En az 2 koşul yazın ve 3 cümlede gerekçelendirin.',
+      'Yüzde kaçını incelediğinizi yazın.',
+      'Hâkim hangi ölçütü kullandı? Cephe değişince ne olur? İthalat neden dışarıda?',
+    ])
+      expect(suz(yorum({ metin }), h)?.elenen, metin).toBe(0);
+  });
+
+  /**
+   * Known gap: a surname that is also spelled like a Turkish word and opens the sentence cannot be told from an
+   * ordinary first word without a dictionary. The instruction forbids it; the filter alone does not catch it. When
+   * this test fails, the gap is closed: update ADR-0041 item 4.
+   */
+  it('known gap: a Turkish-looking surname alone at the start of a sentence passes', async () => {
+    expect(suz(yorum({ metin: 'Kant bu ayrımı yapar. Onu okuyun.' }), await hazir())?.elenen).toBe(0);
   });
 
   it('caps the comments, restores hidden names for the student and stops at the end line', async () => {

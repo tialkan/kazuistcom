@@ -36,6 +36,12 @@ export const GOREVLER = {
 - Yakın çalışmaların cevapladığı soru ile kendi sorusu ayrılıyor mu? "Az çalışılmış" demek fark değildir.
 - Elindeki kaynak ya da veri bu soruyu cevaplamaya yeter mi, izin ya da etik kurul onayı gerekir mi?
 - Kapsam kalan süreye sığar mı?`,
+  yeterlik: `Öğrenci yeterlik sınavına çalışıyor ve bir soruyu kitaba bakmadan cevaplamış. Sınav komitesi üyesi gibi oku. Şunlara bak:
+- Cevap sorulanı mı cevaplıyor, yoksa bildiği başka bir şeyi mi anlatıyor?
+- Ana kavramlar tanımlanmış mı, kavramlar arasındaki ilişki kurulmuş mu?
+- Farklı görüş ya da istisna anılmış mı?
+- Komitenin bu cevaptan sonra soracağı ilk soru ne? Bunu "soru" türünde yaz.
+- Bilginin doğru ya da yanlış olduğuna hüküm verme. Emin olunmayan yer varsa hangi tür kaynaktan denetleyeceğini söyle.`,
   oneri: `Öğrenci tez önerisini savunmaya hazırlıyor. Komite üyesi gibi oku. Şunlara bak:
 - Amaç bir soruya cevap mı arıyor, yoksa "incelemek" ile mi kalıyor?
 - Alandaki yeri, en yakın çalışmaların bıraktığı açık soruyla mı anlatılmış?

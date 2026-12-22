@@ -112,7 +112,15 @@ export async function hazirla(gorev: GorevId, alanlar: readonly Alan[], baglam: 
 export const capaDurur = (alinti: string, metin: string) =>
   normalize(neutralize(metin)).includes(normalize(alinti));
 
-const TIRNAK = /[“"„«]([^“”"„«»]+)[”"»]/gu;
+const TIRNAK = /[“"„«]([^“”"„«»]+)[”"»]|(?<![\p{L}\p{N}])['‘]([^'‘’]+)['’](?!\p{L})/gu;
+/** "Şöyle kurun: ..." hands over a sentence without quotation marks. */
+const ORNEK = /(?:şöyle|şu şekilde|şu biçimde|şu soru|şu cümle|örneğin|mesela|örnek)[^.?!:]*:\s*([^.?!]+)/giu;
+/** Letters and letter pairs that Turkish words do not have: a foreign name even at the start of a sentence. */
+const YABANCI = /[wxqäßñéèáíóú]|ou|au|ck|sch|ch|gh|(?:th|ph|ll|tt|ss)$/iu;
+const YUZDE =
+  /%\s*\d+|\d+\s*%|yüzde\s+(?:\d+|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan)/giu;
+/** Mask labels are the student's own words, hidden. */
+const ETIKET = /\[[^\]\n]{1,24}-\d+\]/gu;
 const kelimeler = (s: string) => s.split(/\s+/).filter(Boolean);
 /** Names a comment may use without the student having written them: where to look, never what to cite. */
 const GENEL = new Set(
@@ -130,7 +138,11 @@ const kok = (w: string) =>
 export function disBilgi(metin: string, ogrenci: string): boolean {
   if (/https?:|www\.|\bdoi\b|\bisbn\b/iu.test(metin)) return true;
   const o = normalize(ogrenci);
-  for (const n of metin.match(/\d+(?:[/.]\d+)+|\d{3,}/gu) ?? []) if (!o.includes(n)) return true;
+  // Counting on one's fingers is advice ("iki koşul yazın"); any larger number is a fact and must be the student's.
+  const sayilar = new Set(ogrenci.match(/\d+(?:[/.]\d+)*/gu) ?? []);
+  for (const n of metin.replace(ETIKET, ' ').match(/\d+(?:[/.]\d+)*/gu) ?? [])
+    if (!sayilar.has(n) && !(Number(n) <= 10)) return true;
+  for (const n of metin.match(YUZDE) ?? []) if (!o.includes(normalize(n))) return true;
   for (const [m] of metin.matchAll(/(?:\bmadde|\bmd?\.)\s*\d+|\d+\.?\s*madde/giu))
     if (!o.includes(normalize(m))) return true;
   if (nameSpans(metin).length) return true;
@@ -141,24 +153,23 @@ export function disBilgi(metin: string, ogrenci: string): boolean {
     GENEL.has(k) ||
     yazdigi.has(k) ||
     (k.length > 4 && [...yazdigi].some((y) => y.startsWith(k.slice(0, 5))));
-  // Mask labels are the student's own words, hidden.
-  const temiz = metin.replace(/\[[^\]\n]{1,24}-\d+\]/gu, ' ');
+  const temiz = metin.replace(ETIKET, ' ');
   for (const m of temiz.matchAll(/(?<![\p{L}\p{N}'’])\p{Lu}[\p{L}\p{N}]*(['’]\p{Ll}+)?/gu)) {
     const once = temiz.slice(0, m.index).trimEnd();
     const cumleBasi = !once || /[.?!:…]["”»)]?$/u.test(once);
     // The first word of a sentence is always capital; a suffix after an apostrophe still marks a proper name.
-    if (cumleBasi && !m[1]) continue;
+    if (cumleBasi && !m[1] && !YABANCI.test(m[0])) continue;
     if (!bilinen(kok(m[0]))) return true;
   }
   return false;
 }
 
-/** True when the text offers a quoted sentence that is not the student's: Kazu does not write the thesis. */
+/** True when the text offers a sentence that is not the student's: Kazu does not write the thesis. */
 export function hazirMetin(metin: string, ogrenci: string): boolean {
   const o = normalize(ogrenci);
-  return [...metin.matchAll(TIRNAK)].some(
-    ([, ic = '']) => kelimeler(ic).length >= 6 && !o.includes(normalize(ic)),
-  );
+  return [...metin.matchAll(TIRNAK), ...metin.matchAll(ORNEK)]
+    .map((m) => m[1] ?? m[2] ?? '')
+    .some((ic) => kelimeler(ic).length >= 6 && !o.includes(normalize(ic)));
 }
 
 const ilkHarf = (s: string) => s.slice(0, 1).toLocaleUpperCase('tr-TR') + s.slice(1);
