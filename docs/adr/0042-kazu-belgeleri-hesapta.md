@@ -66,8 +66,8 @@ bakmamalıdır, çünkü `jsonb` sırayı korumaz.
   20'nin gerekçesi hesap verisi indirmedir: uç eşzamanlıdır ve hepsini belleğe alır. Yerel ölçümde 20 dolu belge 40 MB
   çıktı ve süreçte yaklaşık 370 MB ek bellek tuttu; web kapsayıcısının sınırı 1 GB'dır. Sayı büyütülecekse önce indirme
   akışlı yapılmalıdır.
-- Başlık en çok 200 karakter, boş olabilir, kırpılmaz. İç içelik en çok 200 düzey (daha derini PostgreSQL'de 54001 ile
-  düşerdi). Kullanıcı başına dakikada 180 yazma ve 120 okuma: iki sekmenin 800 ms'lik bugünkü kayıt ritmine yeter.
+- Başlık en çok 200 karakter, boş olabilir, kırpılmaz. İç içelik en çok 200 düzey (yerelde 20.000 düzeyli bir gövde
+  `jsonb`'de 54001 ile düştü, yani 500 olurdu). Kullanıcı başına dakikada 180 yazma ve 120 okuma: iki sekmenin 800 ms'lik bugünkü kayıt ritmine yeter.
 
 ### 5. Gövde doğrulaması: yapısal ve açık
 
