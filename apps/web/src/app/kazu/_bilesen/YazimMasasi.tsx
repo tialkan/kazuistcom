@@ -12,6 +12,7 @@ import { bagi, imza, yerelKopya, type Bag, type Icerik, type YerelKopya } from '
 import { cevaplariCoz } from '../_cekirdek/yorum.ts';
 import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
 import { KazuPanel } from './KazuPanel.tsx';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 type Tur = keyof typeof tr.iskelet;
 // `calisma` holds the panel's work (claim card, sources, cases, rounds, checks); older drafts only had `iddia`.
@@ -151,6 +152,7 @@ function Giris({
         </div>
         {uygula ? <HesaptanAc tur="taslak" onAc={(b) => !ezmeOnayi(yerel) || uygula(b, bagi(b))} /> : null}
       </section>
+      <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 16rem" />
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { requirePageSession } from '@/server/auth/page-session';
 import { findProfession } from '@/server/auth/professions';
 import styles from '../_bilesen/hesap.module.css';
 import { CikisDugmesi, ProfilFormu, RizaKutusu } from '../_bilesen/HesapEylemleri';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const s = tr.sayfa.hesap;
 
@@ -47,6 +48,7 @@ export default async function HesapPage() {
       <header className="sayfa-ust">
         <h1>{s.baslik}</h1>
         <p className="sayfa-ust__giris">{s.aciklama}</p>
+        <Kolaj ad="hesap" />
       </header>
       {eksik.length ? <RizaKutusu eksik={eksik} /> : null}
       <section aria-labelledby="hesap-profil">

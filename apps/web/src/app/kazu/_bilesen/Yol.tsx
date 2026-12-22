@@ -22,7 +22,9 @@ import type { PmDugum } from '../_cekirdek/analiz.ts';
 import { bagi, yerelKopya, type Bag, type Icerik } from '../_cekirdek/hesap.ts';
 import { Beyan } from './Beyan.tsx';
 import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
+import { KazuYuzu } from './KazuYuzu.tsx';
 import { KazuyaSor } from './KazuyaSor.tsx';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const Y = tr.yol;
 const ANAHTAR = 'kazu.yol.v1';
@@ -129,41 +131,44 @@ function Kur({
     onKur(duzey, Math.min(yariyil, secenek.length));
   };
   return (
-    <form className="kazu-giris__kutu kazu-yol__kur" onSubmit={gonder}>
-      <h1>{Y.kur.soru}</h1>
-      <p className="kazu-soluk">{Y.kur.alt}</p>
-      <label className="kazu-alan">
-        <span>{Y.kur.duzey}</span>
-        <select value={duzey} onChange={(e) => setDuzey(e.target.value as Duzey)}>
-          {DUZEYLER.map((d) => (
-            <option key={d} value={d}>
-              {Y.duzey[d]}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="kazu-alan">
-        <span>{Y.kur.yariyil}</span>
-        <select
-          value={Math.min(yariyil, secenek.length)}
-          onChange={(e) => setYariyil(Number(e.target.value))}
-          aria-describedby="kazu-yariyil-ipucu"
-        >
-          {secenek.map((n) => (
-            <option key={n} value={n}>
-              {n}
-            </option>
-          ))}
-        </select>
-        <small id="kazu-yariyil-ipucu" className="kazu-soluk">
-          {Y.kur.yariyilIpucu}
-        </small>
-      </label>
-      <button type="submit" className="kazu-birincil">
-        {Y.kur.basla}
-      </button>
-      {hesaptan}
-    </form>
+    <div className="kazu-giris kazu-yol__kur">
+      <form className="kazu-giris__kutu" onSubmit={gonder}>
+        <h1>{Y.kur.soru}</h1>
+        <p className="kazu-soluk">{Y.kur.alt}</p>
+        <label className="kazu-alan">
+          <span>{Y.kur.duzey}</span>
+          <select value={duzey} onChange={(e) => setDuzey(e.target.value as Duzey)}>
+            {DUZEYLER.map((d) => (
+              <option key={d} value={d}>
+                {Y.duzey[d]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="kazu-alan">
+          <span>{Y.kur.yariyil}</span>
+          <select
+            value={Math.min(yariyil, secenek.length)}
+            onChange={(e) => setYariyil(Number(e.target.value))}
+            aria-describedby="kazu-yariyil-ipucu"
+          >
+            {secenek.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+          <small id="kazu-yariyil-ipucu" className="kazu-soluk">
+            {Y.kur.yariyilIpucu}
+          </small>
+        </label>
+        <button type="submit" className="kazu-birincil">
+          {Y.kur.basla}
+        </button>
+        {hesaptan}
+      </form>
+      <Kolaj ad="yol" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 16rem" />
+    </div>
   );
 }
 
@@ -209,6 +214,7 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
         </button>
       </p>
       <section className="kazu-yol__simdi" aria-labelledby="kazu-simdi">
+        <KazuYuzu className="kazu-yuz kazu-yuz--buyuk" />
         <h2 id="kazu-simdi">{Y.simdi}</h2>
         {simdi ? (
           <>
@@ -306,6 +312,7 @@ function AsamaAyrinti({
   const gorev = SORULAN.find((g) => g === a.id);
   return (
     <section className="kazu-yol__asama" aria-labelledby="kazu-asama">
+      <Kolaj ad={`asama-${a.id}`} className="kolaj kazu-asama__kolaj" boyut="11rem" />
       <h2 id="kazu-asama" ref={baslikRef} tabIndex={-1}>
         {m.ad}
       </h2>

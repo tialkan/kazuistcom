@@ -6,6 +6,7 @@ import { BugunPaneli } from './_bilesen/BugunPaneli.tsx';
 import { doldur, oyunMetni, tr } from './_bilesen/metin.ts';
 import { OnizlemeBandi, SabitNotlar } from './_bilesen/Ortak.tsx';
 import styles from './pratik.module.css';
+import { Kolaj } from '../_kolaj/Kolaj.tsx';
 
 export const metadata: Metadata = {
   title: tr.meta.baslik,
@@ -23,6 +24,7 @@ export default function PratikSayfasi() {
       <header className="sayfa-ust">
         <h1>{tr.baslik}</h1>
         <p className="sayfa-ust__giris">{tr.giris}</p>
+        <Kolaj ad="pratik" />
       </header>
 
       {onizleme ? <OnizlemeBandi /> : null}

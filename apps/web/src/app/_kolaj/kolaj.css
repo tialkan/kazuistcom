@@ -1,0 +1,56 @@
+/* Collage beside a page title: above it on narrow screens, on its right on wide ones. */
+.kolaj {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+.sayfa-ust:has(> .kolaj) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sayfa-ust > .kolaj {
+  order: -1;
+  max-height: 9.5rem;
+  margin-bottom: var(--kz-space-4);
+}
+@media (min-width: 60rem) {
+  .sayfa-ust:has(> .kolaj) {
+    position: relative;
+    justify-content: center;
+    max-width: none;
+    min-height: 21rem;
+    padding-right: 30rem;
+  }
+  .sayfa-ust > .kolaj {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    max-width: 27rem;
+    max-height: 21rem;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}
+
+/* The toy train standing on the footer line of every page. */
+.kabuk-alt {
+  position: relative;
+}
+.kolaj-tren {
+  position: absolute;
+  right: max(var(--kz-space-4), calc((100% - var(--kz-content-max)) / 2 + var(--kz-space-4)));
+  bottom: calc(100% - 5px);
+  width: 13rem;
+  height: auto;
+  pointer-events: none;
+}
+@media (min-width: 60rem) {
+  .kolaj-tren {
+    width: 19rem;
+  }
+}
+.kolaj--durum {
+  width: 22rem;
+}
