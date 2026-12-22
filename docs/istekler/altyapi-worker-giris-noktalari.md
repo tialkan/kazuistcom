@@ -12,10 +12,10 @@ Kimden: altyapi (Dalga 1). Kime: mimar ve orkestra.
 Kabul.
 1. `services/worker-py/core/main.py`: ingest.fetch, mevzuat.rg_daily (core.runtime) ve anon.run (kendi
    işleminde) kaydı; LISTEN jobs_<tür> ve yoklama; bayat kilitleri geri alma; SIGTERM ile elindeki işi bitirip
-   durma; `127.0.0.1:8000/healthz`. Testler `tests/test_main.py`. Yerelde gerçek PostgreSQL'de NOTIFY ile iş
+   durma; `127.0.0.1:8000/healthz`. Testler `services/worker-py/tests/test_main.py`. Yerelde gerçek PostgreSQL'de NOTIFY ile iş
    alındı, SIGTERM ile 0 koduyla çıkıldı. Dosyanın sahibi veri-toplama (sahiplik notu 7).
 2. `uv.lock` depoda (orkestra ekledi).
-3. worker-node: `scripts/build.mjs` (esbuild, MIT) `dist/main.js` üretir; `start: node dist/main.js`,
+3. worker-node: `apps/worker-node/scripts/build.mjs` (esbuild, MIT) `dist/main.js` üretir; `start: node dist/main.js`,
    `dev: tsx src/main.ts`. Dockerfile değişikliği altyapıda.
 4. `@kazuist/db/migrate`: `runMigrations(url, log)` ve `withMigrationLock` (aynı kilit anahtarı), paket
    köküne eklenmedi. Test: `packages/db/test/run-migrations.test.ts`.

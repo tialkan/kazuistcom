@@ -5,7 +5,7 @@ Kulular'da kalan çekirdek yazılımı tarihli olarak belgeler. Doğruluk kayna�
 
 ## Depo
 
-- Depo: Kazuist (yerelde başlatıldı; Kulular GitHub organizasyonundaki özel depoya aktarılacak)
+- Depo: Kazuist (yerelde başlatıldı; bugün `tialkan/kazuistcom`, herkese açık, Apache-2.0; ADR-0029 eki, 15 Kasım 2026)
 - İlk commit tarihi: 2026-10-19 (75ba26b, plan, SRS kaynağı, ajan tanımları ve proje kuralları)
 - Dalga 0 sözleşme commit'leri: 2026-10-19
 

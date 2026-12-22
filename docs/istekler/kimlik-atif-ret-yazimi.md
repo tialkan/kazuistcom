@@ -37,3 +37,8 @@ casuist tarafı (`packages/casuist/src/sql.ts` `COUNTED_EDGE`) zaten `NOT e.reje
 ## Aciliyet
 
 Madde 1 yayından önce: editör reddi kalıcı olmazsa aynı aday her çıkarımda kuyruğa döner.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+`services/worker-py/citations/store.py:57,62,84` ve `apps/web/src/app/atif-agi/_sunucu/sql.ts:35,116` `rejected`
+sütununu kullanıyor (#85, #91).

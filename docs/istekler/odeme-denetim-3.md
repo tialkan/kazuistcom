@@ -42,3 +42,10 @@
 `orders.status` üzerinde yeni CHECK yoktur; `inceleniyor` engellenmez. IFN OpenAPI gövdesi `paymentId`
 (metin veya tam sayı) ve `fraudStatus` olarak güncellendi; uç kimliği yalnız siparişi bulup iyzico'dan
 yeniden sorgulamak için kullanır. 20/dk/IP ve 2 KB sınırı belgede gösterildi.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+- kimlik Y5: `apps/worker-node/src/notify/dispatch.ts:79` `renderBillingNotice` (#32). O-N1:
+  `apps/web/src/app/api/v1/admin/refunds/**` (#32). O9 iş istemiyordu.
+- hukuk-uyum O6: sipariş belgesi PDF'i artık üretiliyor (ADR-0027); geçici yumuşatma gerekmez.
+- Mimar maddesi dosyanın kendi "Mimar sonucu" bölümünde kapandı; sandbox bulguları bilgidir.

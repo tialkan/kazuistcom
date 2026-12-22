@@ -86,3 +86,11 @@ sıradaki işi; servis yokken web vektör kolunu atlar). Servis geldiğinde `KAZ
 
 Değişkenler verilmezse davranış bugünküyle aynıdır. İmaja eklenen paketler yalnız model yapılandırıldığında
 yüklenir. Şema ve sözleşme değişmez (`halfvec(1024)`).
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Madde 1 yapıldı: `infra/docker/worker-py/Dockerfile:27` `--extra ner-runtime`.
+- Madde 2 ve 3 yapıldı: `infra/docker-compose.prod.yml:299` ve `:309-311` değişkenler, `:343-344` salt okunur
+  `/models/embed`. ADR-0037 15 Kasım 2026'da kabul edildi.
+- Açık: `python -m nlp.reconcile` zamanlayıcısı hiçbir compose, runbook ya da CI dosyasında yok; hedef sunucuda ölçüm
+  yapılmadı (sunucu yok).

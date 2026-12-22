@@ -45,3 +45,7 @@ Ayrıca: `RecordSummary.sourceUrl` (casuist isteğiyle aynı; "Kaynağa git"), `
 `ayni_yonde`, `aksi_yonde`) çıkarıcıda henüz üretilmediği not edilmeli: şimdilik yalnız `atif` yazılır.
 `topic` sorgu parametresi kayıt başlığında harf büyüklüğüne bakmadan sözcük arar (konu etiketi verisi yok); anlamı
 şemada yazılmalıdır. `from` ve `to`, tarih yanında dört haneli yılı da kabul eder.
+
+## Durum (denetim, 22 Aralık 2026): açık
+
+`packages/contracts/openapi.yaml` içinde `CitationWork` ve `externalCitations` yok.

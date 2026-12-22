@@ -29,3 +29,8 @@
 
 5. Aciliyet: düşük-orta. Tavan ve durdurma bildirim olmadan da çalışır; log satırı izleme servisine bağlanırsa
    (`docs/runbook/izleme.md`, altyapi) uyarı bu istek beklenmeden alınabilir.
+
+## Durum (denetim, 22 Aralık 2026): açık
+
+Uyarı yalnız `apps/web/src/app/ara/_sunucu/gecit.ts` log satırı. İlk yayında platform YZ kapalı olduğu için aciliyeti
+düşük.

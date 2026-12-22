@@ -18,3 +18,11 @@ Kimden: mimar, dal `dalga-1/mimar/istekler-2`. Kime: kimlik. Dayanak: ADR-0026, 
 3. Kayıt ve silme kancaları (D8, O9) `apps/web/src/server/auth/context.ts` içinde bağlı; iş yok.
 4. Sözleşme e-postasına PDF eki (O6): e-posta taşıyıcısında ek desteği; PDF alanları için
    `legalPdfMissingFields` boş değilse belge gönderilmez.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+- 1: `apps/web/src/app/api/v1/admin/{chargebacks,price-changes,refunds}/**` (#32, #35).
+- 2: ödeme bildirimi `apps/worker-node/src/notify/dispatch.ts:79` `renderBillingNotice(refId)` ile yazılır. `subtype`
+  yalnız sözleşme teslim dalında okunur (`:123`); üretici yazmadığı için `refId` öneki yeterli
+  (`mimar-yonlendirme-2-odeme.md` madde 3).
+- 3 iş istemiyordu. 4: sözleşme belgesi ekle gönderilir (`:123-126`, ADR-0027).

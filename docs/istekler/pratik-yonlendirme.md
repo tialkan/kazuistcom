@@ -33,3 +33,8 @@
   kimliğiyle açılıyor. Bu PR'da bunu aşan bir otomasyon eklenmedi. Kartların kaynak doğrulaması `dogrula.ts`
   betiğiyle, tarayıcıdan kaydedilmiş sayfalar (`--yerel`) üzerinden yapılır. Mevzuat bağlayıcısı için resmî erişim
   (protokol ya da izin) docs/kaynaklar/mevzuat.md'deki Tarık onayına bağlıdır.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- `PRATIK_ONIZLEME` `.env.example:126` ve `docs/runbook/ilk-kurulum.md` içinde; `api/v1/decks/**` sahiplik tablosunda.
+- Açık: plan 13.1'de ek `/pratik` yolları yok; kart editör onayı yok. Modül ilk yayında gizli (ADR-0038).

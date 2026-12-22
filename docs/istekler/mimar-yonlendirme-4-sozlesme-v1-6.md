@@ -7,7 +7,7 @@ ilgili ajana iş olarak verir. Hepsi geriye uyumludur: bugünkü kod v1.6 ile ç
 
 1. `core/sources.py` `RECORD_PROTOCOL_STATUSES` listesine `gerekli_yapilmadi` ekleyin. Değer migration 0008 ile
    `protocol_status` enum'unda; eklenince Yargıtay ve Danıştay kayıtları `gerekmez` yerine doğru durumla yazılır.
-   `SOURCE_PROTOCOL_STATUSES` aynı kalabilir (değer artık iki listede de olur). `tests/test_judicial.py` beklentisini
+   `SOURCE_PROTOCOL_STATUSES` aynı kalabilir (değer artık iki listede de olur). `services/worker-py/tests/test_judicial.py` beklentisini
    buna göre güncelleyin.
 2. `core/discovery.py` `_CASE_NO` (`^\d{4}/[\dA-Za-z()\-]+$`) `connectors/judicial.py` `case_number`'dan dardır:
    bağlayıcı `2024/817/2` gibi sonda `/<rakam>` taşıyan numarayı listeden okuyup belge işine yazar, `court_job` ise
@@ -16,7 +16,7 @@ ilgili ajana iş olarak verir. Hepsi geriye uyumludur: bugünkü kod v1.6 ile ç
 3. `core/discovery.py` belge başındaki ve `core/scheduler.py` başındaki "sözleşme gelene kadar gömülür" ve
    `contract_pending` anlatımı artık yeni biçimler için geçerli değil; metni güncelleyin. `contract_pending` düzeneği
    ileride eklenecek biçimler için kalabilir.
-4. Bilgi: `tests/test_scheduler.py` içindeki `test_unknown_payload_shapes_wait_for_the_contract_but_known_ones_run`
+4. Bilgi: `services/worker-py/tests/test_scheduler.py` içindeki `test_unknown_payload_shapes_wait_for_the_contract_but_known_ones_run`
    bu PR'da `test_every_night_payload_shape_is_in_the_job_contract` oldu (sözleşmenin doğrudan sonucu). Dosya artık
    sahiplik tablosunda sizin satırınızda.
 5. Bilgi: AYM kimliği sözleşmede `z.guid()` ile denetlenir (bankanın kimlikleri RFC 9562 UUID değil); `discovery.py`
@@ -74,3 +74,11 @@ ilgili ajana iş olarak verir. Hepsi geriye uyumludur: bugünkü kod v1.6 ile ç
 ## orkestra
 
 - `apps/web/src/server/security-headers.ts` sahiplik notunda orkestranın.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+veri-toplama: `services/worker-py/core/sources.py:29`, `services/worker-py/core/discovery.py:40`, `services/worker-py/core/scheduler.py:20-24` (#110).
+kimlik: `apps/web/src/server/auth/edu.ts:39-60` (#111). casuist: `hasControlChars` kalktı,
+`apps/web/src/app/ara/_sunucu/ozet.ts:349` süzgeçler (#112). yz-gecidi: `packages/ai-gateway/src/byok/client.ts:62`.
+anonimlestirme: `services/worker-py/anonymizer/policy.yaml:44-48` (#114). altyapi 1:
+`infra/docker-compose.prod.yml:166,240,295` `KAZUIST_ENV` zorunlu.

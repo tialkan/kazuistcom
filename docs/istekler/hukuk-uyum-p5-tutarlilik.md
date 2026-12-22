@@ -89,3 +89,13 @@ Bugün `kaldirma.md` yalnız e-posta yolunu yazıyor; bağlantı eklenince hukuk
   `/hukuki/iade-ve-kredi` bağlantısını gösterir; cayma bildirimi yolu ön bilgilendirme formundakiyle aynıdır.
   Uygulama içi sipariş bazında talep için sipariş listesi gerekir (`docs/istekler/kimlik-iade-siparis-listesi.md`).
   hukuk-uyum metni isterse "hesap sayfasındaki İade talebi bölümünden" yolunu ekleyebilir.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- 1, 2, 4 yapıldı: `apps/web/src/app/(kabuk)/_hukuki/md.ts` listeleri okur, üç sipariş metninde `pdf_fields` var,
+  topluluk belgesi kalktı.
+- 5 kısmen: `docs/runbook/izleme.md` ve `docs/runbook/yedek.md` tek sunucuya göre yeniden yazıldı; log saklama süresi
+  yazılmadı.
+- Açık, 3: `packages/i18n/tr/hesap.json:491` `riza` metni 18 yaşı söylemiyor.
+- Açık, 6: `packages/db/src/schema/billing.ts:488` "restricted Turkish database"; `retention.sweep` iş türü yok.
+- Açık, 7: plan 5.5 aktarım tablosu. Açık, 8: kayıt sayfaları yok.

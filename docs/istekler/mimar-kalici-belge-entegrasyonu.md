@@ -31,3 +31,9 @@ Mimar, 2026-10-25. ADR-0027 önerildi, onay bekliyor. Kaynak: kimlik kalıcı be
 
 Runtime importları `@kazuist/db/legal-documents` alt yolunu kullanır. Kök paket exportu migration
 klasörünü de dışa aktardığından Next.js/Turbopack içinde kullanılmaz.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+`packages/db/src/legal-documents.ts`, `packages/ledger/assets/fonts`,
+`apps/worker-node/src/notify/dispatch.ts:123-126` (belge eki) ve
+`apps/worker-node/src/notify/__tests__/legal-delivery.test.ts`.

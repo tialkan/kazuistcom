@@ -25,3 +25,8 @@ Sağlayıcı değişimi veya kapatma anahtarı kod değişikliği gerektirmez. K
 ## Durum
 
 Kabul edildi (Tarık İsmet Alkan, 19 Ekim 2026).
+
+## Not (denetim, 22 Aralık 2026)
+
+Karar metni değişmedi. Platform modunda istekler ADR-0025 (23 Ekim 2026) ile OpenRouter üzerinden gider; Anthropic
+doğrudan yedektir.

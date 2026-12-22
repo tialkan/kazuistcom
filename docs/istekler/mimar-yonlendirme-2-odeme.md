@@ -27,3 +27,14 @@ Kimden: mimar, dal `dalga-1/mimar/istekler-2`. Kime: odeme. Dayanak: ADR-0024 (g
    sahiplik tablosuna eklendi). Yönetim uçları kimliğin admin iskeletinde (kimlik yönlendirmesi).
 5. `payments.status` değerleri dışında bir durum yazılmamalı; staging verisi denetlendikten sonra mimar
    VALIDATE migration'ını yazar.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- 1 yapıldı: `apps/web/src/app/(odeme)/odeme/submit.ts:31` ve `packages/ledger/src/billing/service.ts:613`
+  `annualCommitmentVersion`.
+- 2 yapıldı: `packages/ledger/src/billing/pg-store.ts:388`; `products_code_unique`
+  `packages/db/migrations/0005_frozen_legal_documents.sql:27` ile kalktı.
+- 4 yapıldı: `apps/web/src/app/api/v1/coupons/redeem/route.ts`.
+- Açık, 3: `apps/worker-node/src/billing` hiçbir yerde `subtype` yazmıyor; okuyan taraf `refId` önekiyle çalıştığı
+  için bugün işlev kaybı yok.
+- 5 (VALIDATE migration'ı) incelenmedi.
