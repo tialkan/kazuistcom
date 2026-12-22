@@ -476,6 +476,7 @@
     "model": "Model: {model}.",
     "bos": "Önce yukarıya birkaç cümle yazın. Kazu boş alana yorum yapmaz.",
     "onizle": "Gönderilecek metni göster",
+    "baglam": "Çalışma türü ya da program",
     "gidenEtiket": "Gönderilecek metin",
     "hazirlaniyor": "Metin hazırlanıyor.",
     "kesildi": "Metin uzun olduğu için yalnız aşağıdaki kısmı gönderilir. Devamı için daha kısa bir alt bölüm seçin.",
@@ -485,8 +486,8 @@
     "kayitsiz": "Bu kullanım tarayıcınıza kaydedilemedi. Yapay zekâ kullanım beyanınıza bu adımı elle ekleyin.",
     "onay": {
       "baslik": "Yazdığınız metin OpenRouter'a gönderilecek",
-      "metin": "Aşağıdaki metin tarayıcınızdan doğrudan OpenRouter'a, oradan {model} modelini çalıştıran şirkete gider. Kazuist sunucusuna uğramaz. Veri toplayan sağlayıcılar dışarıda bırakılır. Ücreti OpenRouter hesabınızdan düşer. Onayınız bu tarayıcıda hatırlanır; sonra yalnız düğmeye bastığınızda metin gider.",
-      "adlar": "Telefon, e-posta ve kimlik numarası ile tanınan adlar etiketle gizlenir, ama her ad yakalanamaz. Görüştüğünüz kişilerin adını ve gizli dosya bilgisini metinden çıkarın.",
+      "metin": "Aşağıdaki metin tarayıcınızdan doğrudan OpenRouter'a (ABD), oradan {model} modelini çalıştıran şirkete gider. Kazuist sunucusuna uğramaz. Veri toplayan sağlayıcılar dışarıda bırakılır. Ücreti OpenRouter hesabınızdan düşer. Onayınız bu tarayıcıda hatırlanır; sonra yalnız düğmeye bastığınızda metin gider.",
+      "adlar": "Telefon, e-posta ve kimlik numarası ile tanınan adlar etiketle gizlenir, ama her ad yakalanamaz. Adres, doğum tarihi ve dosya numarası gizlenmez. Görüştüğünüz kişilerin adını, gizli dosya bilgisini ve sağlık, ceza kaydı gibi hassas bilgileri metinden çıkarın.",
       "ucretsiz": "Seçtiğim model ücretsiz. Sağlayıcının koşullarının farklı olabileceğini biliyorum ve yayımlanmamış metnimin bu modele gitmesini kabul ediyorum.",
       "gonder": "Onaylıyorum, gönder"
     },
@@ -540,7 +541,7 @@
   "hesap": {
     "kapali": "Bu çalışma yalnız bu cihazda duruyor.",
     "sakla": "Hesabımda sakla",
-    "onay": "Çalışmanız Kazuist hesabınızda da saklanır; başka cihazdan açıp sürdürebilirsiniz. Yazdıklarınız, Kazu'nun yorumları ve yapay zekâ kullanım kaydınız sunucumuza gönderilir. Dilediğiniz zaman hesabınızdan kaldırabilirsiniz.",
+    "onay": "Çalışmanız Kazuist hesabınızda da saklanır; başka cihazdan açıp sürdürebilirsiniz. Yazdıklarınız, Kazu'nun yorumları ve yapay zekâ kullanım kaydınız Almanya'daki sunucumuza gönderilir; sonraki değişiklikler kendiliğinden kaydedilir. Başka kişileri tanıtan bilgileri ve sağlık, ceza kaydı gibi hassas verileri önce metinden çıkarın. Dilediğiniz zaman hesabınızdan kaldırabilirsiniz.",
     "aydinlatma": "Aydınlatma metni",
     "onayla": "Hesabıma kaydet",
     "durum": {
@@ -555,7 +556,7 @@
     "yeniKopya": "Bu hesaba yeni kopya olarak kaydet",
     "yeniden": "Yeniden dene",
     "sil": "Hesabımdan kaldır",
-    "silOnay": "Hesabınızdaki kopya kalıcı olarak silinir. Bu cihazdaki kopya kalır. Kaldırılsın mı?",
+    "silOnay": "Hesabınızdaki kopya silinir ve geri getirilemez. Yedeklerimizde en çok altı ay daha kalabilir. Bu cihazdaki kopya kalır. Kaldırılsın mı?",
     "cakisma": "Bu çalışma başka bir sekmede ya da cihazda da değişti.",
     "cakismaAlt": "Hesabınızdaki kopya {an} tarihinde kaydedildi. Hangisiyle sürdüreceğinizi seçin. Seçmediğiniz metin bu tarayıcıda yedek olarak kalır; sonradan ona dönebilirsiniz.",
     "yedeksiz": "Tarayıcınızda yedek için yer kalmamış görünüyor. Yeniden seçerseniz öbür metin geri getirilemez. Önce kaybetmek istemediğiniz metni başka bir yere kaydedin.",

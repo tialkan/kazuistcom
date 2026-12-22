@@ -82,6 +82,8 @@ test('the first question asks for consent, sends masked text and keeps what was 
   await page.getByRole('button', { name: "Kazu'ya sor" }).click();
   const onay = page.getByRole('group', { name: /OpenRouter'a gönderilecek/ });
   await expect(onay).toContainText('[KİŞİ-1] ile görüştüm, [TELEFON-1]');
+  // The programme and semester go along with the text, so they are shown too.
+  await expect(onay).toContainText(/Çalışma türü ya da program.*yarıyıl/);
   expect(istekler).toHaveLength(0);
   await page.getByRole('button', { name: 'Onaylıyorum, gönder' }).click();
   await page.getByLabel(/Neyi kapsam dışında/).fill('Kamu kurumları.');

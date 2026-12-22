@@ -1,7 +1,7 @@
 # Kişisel veri işleme envanteri
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-11-15 (taslak 3, ADR-0038 dar çekirdekli ilk yayın). Uyum garantisi
-vermez.
+TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-23 (taslak 4: satır 31-33, /kazu ve /kazu/yol, ADR-0041 ve ADR-0042;
+öncesi 2026-11-15, taslak 3, ADR-0038 dar çekirdekli ilk yayın). Uyum garantisi vermez.
 
 Bu envanter `packages/db/src/schema` tablolarından, `packages/ai-gateway`, `packages/ledger` ve `apps/web` içindeki
 gerçek veri akışından türetildi (kimlik, odeme ve yz-gecidi yolları 12 Kasım 2026 `main` üzerinde okundu; BYOK,
@@ -11,7 +11,8 @@ değildir. Turkuaz Kampüs satırları ADR-0031 ile çıkarıldı; Kampüs tablo
 (silinmeleri mimar planında: docs/istekler/mimar-p1-sozlesme-temizligi.md).
 
 İlk yayının kapsamı (ADR-0038 madde 8): Ara ve kaynaklı özet, Kaydettiklerim, Yazma (şablon ve kısaltma), Rehberler
-ve /tespit. Pratik, Kalemcik ve atıf ağı üretimde gösterilmez ve rotaları 404 döner; API uçları
+ve /tespit. ADR-0041 bu kapsama /kazu ve /kazu/yol'u ekledi; hesapta saklama üretimde kapalıdır
+(`KAZUIST_KAZU_HESAP`). Pratik, Kalemcik ve atıf ağı üretimde gösterilmez ve rotaları 404 döner; API uçları
 (`/api/v1/decks`, `/api/v1/citation-network`, `/api/v1/records/{id}/network`, `/api/v1/writing-projects`) çalışır
 durumda kalır. Kredi satışı kapalıdır (`odemeAcik` iyzico anahtarları yokken false): satış satırları (9, 10, 11, 13,
 14) tablo olarak durur, ilk yayında satış kaynaklı kayıt oluşmaz. iOS uygulaması depoda yoktur.
@@ -23,7 +24,9 @@ Kızılırmak Mah. 1450 Sk. Hayat Plaza No: 16 Çankaya / Ankara (onay 2026-10-2
 
 - 6698 sayılı Kanun (RG 7/4/2016, 29677), güncel metin mevzuat.gov.tr PDF'inden 12 Kasım 2026'da okundu: m.5/2 (a)
   ilâ (f), m.6 (7499 sayılı Kanunla değişik), m.9 (7499 sayılı Kanunla değişik, 2/3/2024), m.10 (a) ilâ (d), m.11 (a)
-  ilâ (ğ), m.13/2, m.14/1, m.16/2.
+  ilâ (ğ), m.13/2, m.14/1, m.16/2. Aynı PDF'ten 23 Aralık 2026'da okundu: m.3/1-(ğ) ve (ı), m.5/2-(c) ve (f), m.6/1,
+  m.6/3, m.6/4, m.7/1, m.10, m.12, m.28/1-(a) ve (c). kvkk.gov.tr aynı gün açılmadı (sertifika hatası); Kurul'un
+  m.6/4 önlemlerine ilişkin kararı doğrulanmadı ve numarası yazılmadı.
 - Saklama süreleri: 6102 sayılı TTK m.82/5-6 (on yıl, takvim yılı sonundan) ve 213 sayılı VUK m.253 (beş yıl, izleyen
   takvim yılından), ikisi de mevzuat.gov.tr PDF'inden 12 Kasım 2026'da okundu; Mesafeli Sözleşmeler Yönetmeliği
   m.20/1 (üç yıl, 2 Kasım doğrulaması); Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik m.13/2
@@ -76,14 +79,33 @@ kesinleşir, ardından mimar `retention.sweep` iş türünü ekler.
 | 26 | Corpus içindeki üçüncü kişi verileri | records.text, chunks.text, anonymization_spans, sources_raw (ham arşiv) | Yargı kararlarına akademik erişim | 5/2-f (denge-testi.md) ve m.4/2 | Ham arşiv: yeniden anonimleştirme gerektikçe, en kısa süre [DOĞRULANACAK: veri-toplama ajanından süre]; anonim metin süresiz | Hetzner (T4 kararı açık: K-11 ham metnin Türkiye'de işlenmesini istiyor); yayın yalnız anonim metinle |
 | 27 | Analitik | Umami; kodda yok, etkin değil | Ürün ölçümü | 5/1 (etkinleştirilirse) | [DOĞRULANACAK: etkinleştirilirse Umami saklama ayarı] | Kendi sunucumuz |
 | 28 | Hata izleme | GlitchTip; kodda SDK yok, etkin değil | Hata ayıklama | 5/2-f | 90 gün (öneri) | Kendi sunucumuz |
-| 29 | Yedekler | Veri tabanı ve depo yedekleri | Kesinti ve kayıptan kurtarma | 5/2-f, 5/2-ç | altyapi yedek döngüsü (docs/runbook/yedek.md) | [DOĞRULANACAK: yedek deposu sağlayıcısı ve konumu, review.md T9; runbook Hetzner Storage Box öneriyor, seçilirse Hetzner Standart Sözleşme 2 Ek I'e yazılır] |
+| 29 | Yedekler | Veri tabanı ve depo yedekleri (kazu_documents dahil) | Kesinti ve kayıptan kurtarma | 5/2-f, 5/2-ç | altyapi yedek döngüsü (docs/runbook/yedek.md): son 4, 7 günlük, 4 haftalık, 6 aylık. Silinen veri yedeklerde en çok 6 ay kalır; sağlayıcı anlık görüntüsü açılırsa onun süresi ayrıca eklenir | [DOĞRULANACAK: yedek deposu sağlayıcısı ve konumu, review.md T9; runbook Hetzner Storage Box öneriyor, seçilirse Hetzner Standart Sözleşme 2 Ek I'e yazılır] |
 | 30 | BYOK anahtarı ve ayarı | Tarayıcı Web Storage anahtarı `kazuist.byok.v1`: sağlayıcı (yalnız openrouter), model kimliği, API anahtarı, zdr tercihi. Varsayılan sessionStorage; "Bu cihazda hatırla" ile localStorage; aynı anda tek depoda (byok/settings.ts `saveByokSettings`). Anahtar Kazuist'e gönderilmez; tarayıcı yalnız `https://openrouter.ai` adresine yollar (anahtar denetimi `GET /api/v1/key` ve özet çağrısı) | Kullanıcının kendi OpenRouter hesabıyla özet çıkarması | Veri sorumlusu işlemesi yok (cihazda; Kazuist anahtarı almaz) | Oturum deposunda sekme kapanana, yerel depoda kullanıcı silene kadar | Kullanıcının tarayıcısından OpenRouter, Inc. (ABD); istek `data_collection: deny`, seçimle `zdr: true` taşır (adapters/index.ts). Aktarım değerlendirmesi aktarim.md |
+| 31 | Kullanıcı içeriği (hesapta saklanan taslak ve tez yol haritası) | kazu_documents (user_id, kind, title, body, version, created_at, updated_at). `taslak` gövdesi: çalışma türü, tam metin, Kazu panelinin çalışması ve yorumlar. `yolculuk` gövdesi: program, yarıyıl, işaretler, sınav ve düzeltme tarihleri, yanıtlar, yorumlar. İkisinde de `yz`: tarayıcıdaki yapay zekâ kullanım kaydının tamamı (tarih, adım, model, rastgele numara) | Kullanıcının çalışmasını hesabında tutması, cihazlar arası açma, çakışma denetimi | Kullanıcının kendi sıradan verisi için 5/2-c. Metindeki üçüncü kişiler ve özel nitelikli veri için dayanak açık (aşağıda) | Kullanıcı "Hesabımdan kaldır" diyene ya da hesap süresince; hesap silmede 14 gün sonra `account.purge` kendi adımıyla siler. Yedek kalıntısı satır 29. En çok 20 taslak ve bir yol haritası, belge başına 2 MB | Hetzner. Bu uçlardan YZ sağlayıcısına gitmez, loga yazılmaz (ADR-0042 madde 7). Yalnız "Hesabımda sakla" ile başlar; üretimde kapalı |
+| 32 | /kazu cihaz kayıtları | localStorage: kazu.taslak.v1, kazu.yol.v1, kazu.yz.kayit.v1 (en çok 1.000 satır, metin yok), kazu.yz.izin.v1 (gönderim onayının günü, ücretsiz model onayı), kazu.taslak.yedek.v1, kazu.yolculuk.yedek.v1 | Yazım, yol haritası, kullanım beyanı taslağı, çakışmada geri dönüş | Veri sorumlusu işlemesi yok (cihazda); hesapta saklanırsa satır 31 | Kullanıcı tarayıcı verilerini silene ya da yeni kayıt üzerine yazana kadar. Çıkış ve hesap silme kaldırmaz | Yok. İzin kaydı consents tablosuna yazılmaz; açık rıza değil, bilgilendirme teyididir |
+| 33 | "Kazu'ya sor" isteği | O adımın alanları ya da seçilen bölüm (en çok 13.000 karakter), çalışma türü ya da program ve yarıyıl. Tarayıcı maskeler (yorum.ts `hazirla`), göndermeden önce yapısal tanımlayıcıları yeniden denetler. Kişi adları ve adres, doğum tarihi, dosya numarası metinde kalabilir | Öğrencinin metnine soru ve eleştiri | Kazuist sunucusu isteği almaz; rol ve m.9 değerlendirmesi açık (aktarim.md) | Kazuist'te saklanmaz; yorum tarayıcıda (satır 32), hesapta saklanıyorsa satır 31 | Kullanıcının tarayıcısından OpenRouter, Inc. (ABD); `data_collection: deny`, seçimle `zdr: true`. Ücretsiz model ayrı onay ister (ADR-0041 madde 6) |
 
 ## Özel nitelikli veri
 
 Kullanıcıdan özel nitelikli veri istenmez. Corpus metinlerinde geçen m.6 verisi Ek E sıkı moduyla
 genelleştirilir veya maskelenir. Yazma yüklemesi ve sorgu metni kullanıcının kendi içeriğidir; kullanım koşulları
-başkasının özel nitelikli verisini yüklemeyi ve sorguya yazmayı yasaklar.
+başkasının özel nitelikli verisini yüklemeyi, sorguya yazmayı, Kazu'ya göndermeyi ve hesapta saklanan çalışmaya koymayı
+yasaklar.
+
+### Hesapta saklanan çalışma (satır 31): değerlendirme
+
+Kesin görüş değildir; açık sorular avukata gider (docs/istekler/mimar-kazu-belgeleri-hukuk-uyum.md, Durum).
+
+1. Öğrencinin kendi sıradan verisi: saklamayı öğrenci ister ve hizmet budur; 5/2-c dayanak olarak önerilir. Ayrıca
+   açık rıza istenmez.
+2. Metinde geçen başka kişiler (görüşülen kişi, davanın tarafı): m.5/2-(c) sözleşmenin taraflarına ait veriyi anlatır,
+   bu kişileri kapsamaz. m.28/1-(c) bilimsel amaçlı işlemeye koşullu bir istisna tanır; öğrenci için geçerli olsa bile
+   metni barındıran Kazuist'e uzanıp uzanmadığı açıktır.
+3. Özel nitelikli veri: m.6/3'teki haller arasında sözleşmenin ifası ve meşru menfaat yoktur. m.6/4 ayrıca Kurul'un
+   belirlediği yeterli önlemleri ister. Gövde veri tabanında düz `jsonb` durur; alan şifrelemesi yoktur.
+4. Kullanım koşullarındaki yasak bir işleme şartı değildir, yalnız bir tedbirdir ve tek başına yeterli sayılmamalıdır.
+   Kaydetme anında kısa bir uyarı da gerekir. Uyarı aydınlatma metnine yazıldı; `packages/i18n/tr/kazu.json`
+   `hesap.onay` için ifade önerildi (orkestra işler).
 
 ## Açık noktalar
 
@@ -93,3 +115,7 @@ başkasının özel nitelikli verisini yüklemeyi ve sorguya yazmayı yasaklar.
    (veri minimizasyonu, m.4/2-ç); kimlik ajanına önceki istek açık.
 3. `packages/db/src/schema/billing.ts` `order_legal_documents` açıklaması "restricted Turkish database" diyor;
    ADR-0033 ile veri tabanı Hetzner'dadır (mimar, istek dosyası).
+4. Satır 31 ve 33: üçüncü kişi verisinde Kazuist'in rolü ve dayanağı, özel nitelikli veri ve m.6/4 önlemleri avukat
+   görüşü bekliyor.
+5. Yedek sağlayıcısı seçilmedi (satır 29). Seçilince konum, aktarım dayanağı ve anlık görüntü süresi bu envantere,
+   aydınlatma 4'e ve gizlilik 3'e yazılır.
