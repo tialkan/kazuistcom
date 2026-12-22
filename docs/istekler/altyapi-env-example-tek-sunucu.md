@@ -26,3 +26,9 @@ review.md P2 madde 4.
    gerektiği (URL'ye kaçışsız girer).
 4. İsteğe bağlı: `VALKEY_PASSWORD` satırı (yalnız üretim compose dosyası okur) ve dağıtım değişkenlerinin
    `docs/runbook/ilk-kurulum.md` "Ortam değişkenleri" tablosuna atıf.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Madde 1 yapıldı: kod tarafında `apps/web/src/server/env.ts` S3 değişkenlerini istemiyor; `.env.example` "Object storage"
+  bölümü bu taramada başka bir işte düzeltildi (254d42b).
+- Açık, madde 2 ve 3 (mimar, `.env.example`): `KAZUIST_RAW_DIR` ve `POSTGRES_PASSWORD` açıklamaları istekteki gibi değil.

@@ -22,7 +22,7 @@ sayfadaki kural gösterimi ve denetleyici bu dosyadan türer.
 
 Kural metni `content/yasak-ifadeler.txt` ifadelerini ("kusursuz", "sinerji" gibi) örnek olarak içerir. Veri
 `apps/web/src/app/tespit/_veri/` altında durur; bu yol `check-text.mjs` tarafından yalnız uzun çizgi için taranır.
-Denetim devre dışı bırakılmadı. Arayüz metinleri `packages/i18n/{tr,en}/tespit.json` içindedir ve yasak ifade içermez.
+Denetim devre dışı bırakılmadı. Arayüz metinleri `packages/i18n/tr/tespit.json` içindedir ve yasak ifade içermez.
 Uzun ve orta çizgi karakterleri koda `String.fromCharCode` ile üretilir.
 
 ## Gizlilik

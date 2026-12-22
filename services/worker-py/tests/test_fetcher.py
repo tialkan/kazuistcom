@@ -252,3 +252,41 @@ def test_breaker_stays_closed_on_healthy_traffic(tmp_path: Path, clock) -> None:
     with pytest.raises(HttpError):
         fetcher.fetch("kvkk", "https://www.kvkk.gov.tr/bad")
     assert not fetcher.breaker.is_open("kvkk")
+
+
+# --- robots on redirects ------------------------------------------------------------------------------------
+def test_redirect_to_a_disallowed_path_is_refused(tmp_path: Path, clock) -> None:
+    routes = {
+        "https://www.kvkk.gov.tr/robots.txt": ok(b"User-agent: *\nDisallow: /yasak/\n", "text/plain"),
+        "https://www.kvkk.gov.tr/a": Response(302, {"location": "/yasak/1"}, b"", ""),
+        "https://www.kvkk.gov.tr/yasak/1": ok(b"x"),
+    }
+    fetcher, transport = build_fetcher(routes, tmp_path, clock)
+    with pytest.raises(RobotsDisallowed):
+        fetcher.fetch("kvkk", "https://www.kvkk.gov.tr/a")
+    assert "https://www.kvkk.gov.tr/yasak/1" not in [u for u, _ in transport.calls]
+
+
+def test_redirect_to_another_listed_host_reads_its_robots_first(tmp_path: Path, clock) -> None:
+    first, second = "https://normkararlarbilgibankasi.anayasa.gov.tr", "https://kararlarbilgibankasi.anayasa.gov.tr"
+    routes = {
+        f"{first}/robots.txt": NO_ROBOTS,
+        f"{second}/robots.txt": ok(b"User-agent: *\nDisallow: /\n", "text/plain"),
+        f"{first}/a": Response(302, {"location": f"{second}/a"}, b"", ""),
+        f"{second}/a": ok(b"x"),
+    }
+    fetcher, transport = build_fetcher(routes, tmp_path, clock)
+    with pytest.raises(RobotsDisallowed):
+        fetcher.fetch("aym", f"{first}/a")
+    assert [u for u, _ in transport.calls] == [f"{first}/robots.txt", f"{first}/a", f"{second}/robots.txt"]
+
+
+def test_allowed_redirect_is_still_followed(tmp_path: Path, clock) -> None:
+    routes = {
+        "https://www.kvkk.gov.tr/robots.txt": ok(b"User-agent: *\nDisallow: /yasak/\n", "text/plain"),
+        "https://www.kvkk.gov.tr/a": Response(302, {"location": "/b"}, b"", ""),
+        "https://www.kvkk.gov.tr/b": ok(b"data"),
+    }
+    fetcher, _ = build_fetcher(routes, tmp_path, clock)
+    result = fetcher.fetch("kvkk", "https://www.kvkk.gov.tr/a")
+    assert result.body == b"data" and result.final_url == "https://www.kvkk.gov.tr/b"

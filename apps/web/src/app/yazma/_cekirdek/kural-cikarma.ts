@@ -160,6 +160,21 @@ const TIRNAK: Record<string, string> = Object.fromEntries([
 const TIRE = new Set(kod(0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2212));
 const GORUNMEZ = new Set(kod(0x00ad, 0x200b, 0xfeff));
 
+/** NFKC text and, for each of its code units, the index in `metin` where that character starts. */
+function uyumluBicim(metin: string): { kaynak: string; konum: number[] | null } {
+  const kaynak = metin.normalize('NFKC');
+  if (kaynak === metin) return { kaynak, konum: null };
+  // The length changes (a PDF ligature, combining marks), so normalise character by character and keep the index.
+  const parcalar: string[] = [];
+  const konum: number[] = [];
+  for (const m of metin.matchAll(/\P{M}\p{M}*|\p{M}+/gu)) {
+    const n = m[0].normalize('NFKC');
+    parcalar.push(n);
+    for (let i = 0; i < n.length; i++) konum.push(m.index);
+  }
+  return { kaynak: parcalar.join(''), konum };
+}
+
 /**
  * Lower case (Turkish), single spaces, no soft hyphens, line-end hyphenation joined, curly quotes and dashes
  * flattened. Both the guide and the excerpt go through it, so a PDF line break never hides a match.
@@ -168,7 +183,7 @@ export function normallestir(metin: string): Normal {
   const cikti: string[] = [];
   const harita: number[] = [];
   let bosluk = false;
-  const kaynak = metin.normalize('NFKC');
+  const { kaynak, konum } = uyumluBicim(metin);
   for (let i = 0; i < kaynak.length; i++) {
     let ch = kaynak[i] as string;
     if (GORUNMEZ.has(ch)) continue;
@@ -186,7 +201,7 @@ export function normallestir(metin: string): Normal {
     if (/\s/.test(ch)) {
       if (!bosluk && cikti.length) {
         cikti.push(' ');
-        harita.push(i);
+        harita.push(konum?.[i] ?? i);
         bosluk = true;
       }
       continue;
@@ -195,7 +210,7 @@ export function normallestir(metin: string): Normal {
     const k = ch.toLocaleLowerCase('tr-TR');
     for (const c of k) {
       cikti.push(c);
-      harita.push(i);
+      harita.push(konum?.[i] ?? i);
     }
   }
   while (cikti.length && cikti[cikti.length - 1] === ' ') {
@@ -230,7 +245,8 @@ export function alintiyiBul(
     const at = n.norm.indexOf(aranan);
     if (at < 0) continue;
     const bas = n.harita[at] ?? 0;
-    const son = (n.harita[at + aranan.length - 1] ?? s.metin.length - 1) + 1;
+    let son = (n.harita[at + aranan.length - 1] ?? s.metin.length - 1) + 1;
+    while (/^\p{M}/u.test(s.metin.slice(son, son + 2))) son += 1; // the marks of the last letter
     const orijinal = s.metin
       .slice(bas, son)
       .replace(/(\p{L})[-\u00AD]\s*\n\s*(\p{L})/gu, '$1$2') // a word the PDF broke at a line end
@@ -291,10 +307,32 @@ const ILGILI =
   /kenar|boşluk|\bcm\b|\bmm\b|punto|yazı tipi|font|times|arial|satır aralığ|sayfa numar|dipnot|başlık|kaynakça|atıf|anahtar kelime|\böz\b|abstract|kelime|a4/gi;
 const AZAMI_ISTEM_KARAKTER = 80_000 * 3 - 4_000; // route kural_cikarma, about 3 characters per token
 
+/** Cuts a text into pieces of at most `boy` characters, at a line end where there is one. */
+function parcala(metin: string, boy: number): string[] {
+  const parcalar: string[] = [];
+  let bas = 0;
+  while (metin.length - bas > boy) {
+    const satirSonu = metin.lastIndexOf('\n', bas + boy - 1) + 1;
+    const son = satirSonu > bas ? satirSonu : bas + boy;
+    parcalar.push(metin.slice(bas, son));
+    bas = son;
+  }
+  parcalar.push(metin.slice(bas));
+  return parcalar;
+}
+
 /** Keep the pages that talk about layout when the guide is longer than the route allows. */
-export function sayfaSec(sayfalar: MetinSayfasi[], butce = AZAMI_ISTEM_KARAKTER): MetinSayfasi[] {
-  const toplam = sayfalar.reduce((n, s) => n + s.metin.length + 16, 0);
-  if (toplam <= butce) return sayfalar;
+export function sayfaSec(tumu: MetinSayfasi[], butce = AZAMI_ISTEM_KARAKTER): MetinSayfasi[] {
+  const toplam = tumu.reduce((n, s) => n + s.metin.length + 16, 0);
+  if (toplam <= butce) return tumu;
+  // A guide without page marks is one "page" that can never fit: choose among its pieces instead.
+  const sayfalar = tumu.flatMap((s, kaynak) =>
+    (s.metin.length + 16 > butce ? parcala(s.metin, Math.ceil(butce / 20)) : [s.metin]).map((metin) => ({
+      sayfa: s.sayfa,
+      metin,
+      kaynak,
+    })),
+  );
   const puanli = sayfalar.map((s, i) => ({
     i,
     puan: (s.metin.match(ILGILI) ?? []).length / Math.max(1, s.metin.length / 1000),
@@ -308,7 +346,15 @@ export function sayfaSec(sayfalar: MetinSayfasi[], butce = AZAMI_ISTEM_KARAKTER)
     secili.add(i);
     kullanilan += boy;
   }
-  return sayfalar.filter((_, i) => secili.has(i));
+  const sonuc: MetinSayfasi[] = [];
+  sayfalar.forEach(({ sayfa, metin, kaynak }, i) => {
+    if (!secili.has(i)) return;
+    const son = sonuc[sonuc.length - 1];
+    // Neighbouring pieces of one page are joined again, so an excerpt over the cut is still found.
+    if (son && secili.has(i - 1) && sayfalar[i - 1]?.kaynak === kaynak) son.metin += metin;
+    else sonuc.push({ sayfa, metin });
+  });
+  return sonuc;
 }
 
 /**

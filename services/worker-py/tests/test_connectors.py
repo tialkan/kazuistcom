@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -286,3 +287,76 @@ def test_eurlex_only_selected_acts_and_cellar_redirect(tmp_path: Path, clock) ->
         eurlex.EurLexConnector(fetcher).fetch_act("32000R0001", repo)
     with pytest.raises(ValueError):
         eurlex.cellar_url("../../etc/passwd")
+
+
+# --- partial repeal and decision numbers --------------------------------------------------------------------
+@pytest.mark.parametrize("text", [
+    "MADDE 5- (1) Birinci fıkra yürürlüktedir.\n(2) (Mülga: 15/6/2026-9998/4 md.)",
+    "MADDE 5- (Mülga birinci fıkra: 15/6/2026-9998/4 md.)\n(2) Kurum bildirim yapar.",
+    "MADDE 5- (Mülga: 15/6/2026-9998/4 md.) (Yeniden düzenleme: 1/7/2026-9997/2 md.) Kurum bildirim yapar.",
+])
+def test_mevzuat_partly_repealed_article_stays_in_force(text: str) -> None:
+    assert [a.repealed for a in mevzuat.parse_articles(text)] == [False]
+
+
+def test_mevzuat_repealed_additional_article_before_a_heading() -> None:
+    text = "EK MADDE 1- (Mülga: 15/6/2026-9998/4 md.)\nYürürlük\nMADDE 6- Bu Kanun yürürlüğe girer."
+    arts = mevzuat.parse_articles(text)
+    assert [(a.label, a.repealed) for a in arts] == [("Ek Madde 1", True), ("Madde 6", False)]
+    assert arts[1].heading == "Yürürlük"
+
+
+def test_rg_decision_number_is_not_a_law_number() -> None:
+    """Same title form as the Constitutional Court entries of rg/20261016.htm, with a three digit K number."""
+    page = (
+        '<html><head><meta charset="utf-8"></head><body><span>16 Ekim 2026 </span> <b>33402 Sayı</b>'
+        "<b><u>YARGI BÖLÜMÜ</u></b><b><u>ANAYASA MAHKEMESİ KARARLARI</u></b>"
+        '<a href="20261016-1.pdf">– Anayasa Mahkemesinin 26/3/2026 Tarihli ve E: 2025/110, K: 2026/150 Sayılı '
+        'Kararı</a><b><u>KANUNLAR</u></b><a href="20261016-2.htm">– 9998 sayılı Kanunda Değişiklik Yapılmasına '
+        "Dair Kanun</a></body></html>"
+    )
+    issue = resmi_gazete.parse_fihrist(page.encode("utf-8"), "https://www.resmigazete.gov.tr/eskiler/2026/10/20261016.htm")
+    assert [e.law_numbers for e in resmi_gazete.amending_entries(issue)] == [[], ["9998"]]
+
+
+def _refetch_unchanged_law(repo) -> str:
+    """Two snapshots of the same law: m1 keeps its text, m2 is amended. Returns the record id of m1."""
+    from core.pipeline import ingest
+
+    ids = {}
+    for snap, name in ((date(2026, 1, 1), "v1"), (date(2026, 6, 15), "v2")):
+        arts = _articles(f"ornek-kanun-{name}.txt")
+        for d in mevzuat.build_article_records(META, arts, "https://www.mevzuat.gov.tr/x", NOW, snap):
+            ids[d.source_key] = ingest(d, None, repo).record_id
+    return ids["mevzuat:9999:m1"]
+
+
+def test_mevzuat_refetch_keeps_valid_from_of_an_unchanged_article() -> None:
+    repo = InMemoryRepository()
+    rid = _refetch_unchanged_law(repo)
+    assert repo.records[rid]["valid_from"] == repo.versions[rid][0].valid_from == date(2026, 1, 1)
+    amended = next(r for r in repo.records.values() if r["source_key"] == "mevzuat:9999:m2")
+    assert amended["valid_from"] == date(2026, 6, 15)
+
+
+@pytest.mark.skipif(not os.environ.get("KAZUIST_TEST_DATABASE_URL"), reason="KAZUIST_TEST_DATABASE_URL not set")
+def test_mevzuat_refetch_on_postgres_matches_the_version_chain() -> None:
+    import psycopg
+
+    from core.pipeline import PgRepository
+
+    with psycopg.connect(os.environ["KAZUIST_TEST_DATABASE_URL"]) as conn:
+        try:
+            with conn.cursor() as cur:
+                _refetch_unchanged_law(PgRepository(cur))
+                cur.execute(
+                    "SELECT r.source_key, r.valid_from, v.valid_from, (SELECT count(*) FROM record_versions x"
+                    " WHERE x.record_id = r.id) FROM records r JOIN record_versions v ON v.record_id = r.id"
+                    " AND v.valid_to IS NULL WHERE r.source_key LIKE 'mevzuat:9999:m%%'"
+                )
+                rows = {key: (current, version, n) for key, current, version, n in cur.fetchall()}
+        finally:
+            conn.rollback()
+    t1, t2 = date(2026, 1, 1), date(2026, 6, 15)
+    assert rows["mevzuat:9999:m1"] == (t1, t1, 1)
+    assert rows["mevzuat:9999:m2"] == (t2, t2, 2)

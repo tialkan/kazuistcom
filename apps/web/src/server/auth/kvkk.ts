@@ -3,7 +3,7 @@ import { and, desc, eq, gt } from 'drizzle-orm';
 import type { z } from 'zod';
 import { writeAudit } from './audit.ts';
 import type { AuthContext } from './context.ts';
-import { schema } from './db.ts';
+import { schema, type Db } from './db.ts';
 import type { Principal } from './guard.ts';
 import { codeHash, safeEqualHex, sixDigitCode, subjectHash } from './hash.ts';
 import { MailUnavailableError } from './mailer.ts';
@@ -28,8 +28,8 @@ const receipt = (r: typeof schema.kvkkRequests.$inferSelect): KvkkReceipt => ({
   dueAt: r.dueAt.toISOString(),
 });
 
-async function enqueueReview(ctx: AuthContext, id: string) {
-  await ctx.db
+async function enqueueReview(db: Pick<Db, 'insert'>, id: string) {
+  await db
     .insert(schema.reviewQueueItems)
     .values({ queue: 'kvkk-requests', subjectType: 'kvkk_request', subjectId: id });
 }
@@ -43,25 +43,29 @@ export async function createKvkkRequest(
 ): Promise<KvkkReceipt | KvkkCreateError> {
   if (input.replyChannel === 'posta' && !input.address) return 'address_required';
   const now = ctx.now();
-  const [row] = await ctx.db
-    .insert(schema.kvkkRequests)
-    .values({
-      userId: p.userId,
-      requesterHash: subjectHash(ctx.config.secret, p.userId),
-      contactEmail: p.email,
-      address: input.address ?? null,
-      relation: 'kullanici',
-      kind: input.kind,
-      detail: input.detail,
-      replyChannel: input.replyChannel,
-      status: 'alindi',
-      receivedAt: now,
-      dueAt: kvkkDueAt(now),
-      verifiedAt: now,
-    })
-    .returning();
-  if (!row) throw new Error('kvkk insert failed');
-  await enqueueReview(ctx, row.id);
+  // One transaction: a recorded application is always in the staff queue, its legal deadline is running.
+  const row = await ctx.db.transaction(async (tx) => {
+    const [created] = await tx
+      .insert(schema.kvkkRequests)
+      .values({
+        userId: p.userId,
+        requesterHash: subjectHash(ctx.config.secret, p.userId),
+        contactEmail: p.email,
+        address: input.address ?? null,
+        relation: 'kullanici',
+        kind: input.kind,
+        detail: input.detail,
+        replyChannel: input.replyChannel,
+        status: 'alindi',
+        receivedAt: now,
+        dueAt: kvkkDueAt(now),
+        verifiedAt: now,
+      })
+      .returning();
+    if (!created) throw new Error('kvkk insert failed');
+    await enqueueReview(tx, created.id);
+    return created;
+  });
   await writeAudit(ctx.db, ctx.config.secret, {
     actorId: p.userId,
     action: 'kvkk.request',
@@ -135,30 +139,43 @@ export async function verifyGuestKvkkRequest(
   id: string,
   code: string,
 ): Promise<KvkkReceipt | 'not_found' | 'invalid'> {
-  const [req] = await ctx.db.select().from(schema.kvkkRequests).where(eq(schema.kvkkRequests.id, id));
-  if (!req || req.userId) return 'not_found';
-  if (req.status !== 'dogrulama_bekliyor') return receipt(req);
   const now = ctx.now();
-  const [row] = await ctx.db
-    .select()
-    .from(schema.verifications)
-    .where(and(eq(schema.verifications.identifier, guestCodeId(id)), gt(schema.verifications.expiresAt, now)))
-    .orderBy(desc(schema.verifications.createdAt))
-    .limit(1);
-  if (!row || !safeEqualHex(row.value, codeHash(ctx.config.secret, guestCodeId(id), code))) return 'invalid';
-  await ctx.db.delete(schema.verifications).where(eq(schema.verifications.id, row.id));
-  const [upd] = await ctx.db
-    .update(schema.kvkkRequests)
-    .set({ status: 'alindi', verifiedAt: now, updatedAt: now })
-    .where(eq(schema.kvkkRequests.id, id))
-    .returning();
-  if (!upd) return 'not_found';
-  await enqueueReview(ctx, id);
+  // The request row is locked, so a second confirmation at the same time waits and then gets the receipt.
+  const r = await ctx.db.transaction(async (tx) => {
+    const [req] = await tx
+      .select()
+      .from(schema.kvkkRequests)
+      .where(eq(schema.kvkkRequests.id, id))
+      .for('update');
+    if (!req || req.userId) return 'not_found' as const;
+    if (req.status !== 'dogrulama_bekliyor') return { request: req, confirmed: false };
+    const [row] = await tx
+      .select()
+      .from(schema.verifications)
+      .where(
+        and(eq(schema.verifications.identifier, guestCodeId(id)), gt(schema.verifications.expiresAt, now)),
+      )
+      .orderBy(desc(schema.verifications.createdAt))
+      .limit(1);
+    if (!row || !safeEqualHex(row.value, codeHash(ctx.config.secret, guestCodeId(id), code)))
+      return 'invalid' as const;
+    await tx.delete(schema.verifications).where(eq(schema.verifications.id, row.id));
+    const [upd] = await tx
+      .update(schema.kvkkRequests)
+      .set({ status: 'alindi', verifiedAt: now, updatedAt: now })
+      .where(eq(schema.kvkkRequests.id, id))
+      .returning();
+    if (!upd) return 'not_found' as const;
+    await enqueueReview(tx, id);
+    return { request: upd, confirmed: true };
+  });
+  if (r === 'not_found' || r === 'invalid') return r;
+  if (!r.confirmed) return receipt(r.request);
   await writeAudit(ctx.db, ctx.config.secret, {
     actorId: null,
     action: 'kvkk.guest_verified',
     subjectType: 'kvkk_request',
     subjectId: id,
   });
-  return receipt(upd);
+  return receipt(r.request);
 }

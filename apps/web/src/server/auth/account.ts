@@ -1,4 +1,4 @@
-import { asc, desc, eq } from 'drizzle-orm';
+import { asc, desc, eq, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { AccountPurgePayload, ConsentInput, MePatch } from '@kazuist/contracts';
 import { runHook } from './auth.ts';
@@ -95,25 +95,35 @@ export async function setTargetProfession(
 
 /**
  * Account deletion (KVKK m.7, App Store 5.1.1(v)). Marks the user deleted, ends every session at once and
- * queues account.purge with run_after = now + grace period (ADR-0023, at most 30 days). Returns the job id.
+ * queues account.purge with run_after = now + grace period (ADR-0023, at most 30 days), all in one transaction:
+ * an account is never closed without its purge. A purge already queued for the user is reused with the new
+ * run_after. Returns the job id.
  */
 export async function deleteMe(ctx: AuthContext, p: Principal, requestRefund = true): Promise<string> {
   const now = ctx.now();
-  await ctx.db
-    .update(schema.users)
-    .set({ deletedAt: now, deletionRequestRefund: requestRefund, updatedAt: now })
-    .where(eq(schema.users.id, p.userId));
-  await ctx.db.delete(schema.sessions).where(eq(schema.sessions.userId, p.userId));
+  const payload: AccountPurgePayload = { userId: p.userId };
+  const runAfter = new Date(now.getTime() + ctx.config.purgeGraceDays * 86_400_000);
+  const job = await ctx.db.transaction(async (tx) => {
+    await tx
+      .update(schema.users)
+      .set({ deletedAt: now, deletionRequestRefund: requestRefund, updatedAt: now })
+      .where(eq(schema.users.id, p.userId));
+    await tx.delete(schema.sessions).where(eq(schema.sessions.userId, p.userId));
+    const [row] = await tx
+      .insert(schema.jobs)
+      .values({ type: 'account.purge', payload, runAfter, dedupeKey: `account.purge:${p.userId}` })
+      .onConflictDoUpdate({
+        target: [schema.jobs.type, schema.jobs.dedupeKey],
+        targetWhere: sql`${schema.jobs.dedupeKey} is not null and ${schema.jobs.status} in ('queued', 'running')`,
+        set: { runAfter, updatedAt: now },
+      })
+      .returning({ id: schema.jobs.id });
+    if (!row) throw new Error('purge job insert failed');
+    return row;
+  });
   // Cancel subscriptions and queue a refund review for unused purchased credits (odeme O9). A failure is
   // logged and audited; deletion still proceeds and the admin sees billingHook=false.
   const billingHook = await runHook('deletion', () => ctx.hooks.onDeletion(p.userId, { requestRefund }));
-  const payload: AccountPurgePayload = { userId: p.userId };
-  const runAfter = new Date(now.getTime() + ctx.config.purgeGraceDays * 86_400_000);
-  const [job] = await ctx.db
-    .insert(schema.jobs)
-    .values({ type: 'account.purge', payload, runAfter, dedupeKey: `account.purge:${p.userId}` })
-    .returning({ id: schema.jobs.id });
-  if (!job) throw new Error('purge job insert failed');
   await writeAudit(ctx.db, ctx.config.secret, {
     actorId: p.userId,
     action: 'user.deletion_requested',

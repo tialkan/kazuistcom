@@ -24,3 +24,8 @@ Harici itme (Web Push, APNs) `render(type)` ile genel metin alır, ayrıntı ta�
 ## 3. Kuyruk kararı
 
 `/v1/admin/queues/journal-rules` kararı `onay` olduğunda dergi profili yayına giriyor (sorgu karardan türetiyor). `journal_rule_versions.approved_by/approved_at` alanlarını da doldurmak isterseniz `decideQueueItem` içinde `journal-rules` dalı eklenebilir.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+1: `apps/worker-node/src/notify/dispatch.ts:84`. 2: `apps/worker-node/src/account/purge.ts:69-73`. 3 seçenekliydi,
+yapılmadı.

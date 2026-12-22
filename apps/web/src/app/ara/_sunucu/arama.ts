@@ -12,6 +12,7 @@ import {
 import { z } from 'zod';
 import { apiError, json, rateLimited } from '@/server/auth/http';
 import { getSearchDeps, SearchUnavailable } from './baglam.ts';
+import { maskQuery } from './gecit.ts';
 import { casuistRules, checkIpRate, logError } from './hiz.ts';
 
 /**
@@ -39,7 +40,8 @@ const query = (req: Request): Record<string, string> => Object.fromEntries(new U
 /** Runs a search for server components and the API alike. */
 export async function runSearch(input: SearchQuery): Promise<SearchResult> {
   const deps = await getSearchDeps();
-  return search(input, deps);
+  // The query leaves the server only for the embedding service and live sources, masked as in the summary (8.5).
+  return search(input, { ...deps, mask: maskQuery });
 }
 
 /** GET /v1/search (Ek C.1). */

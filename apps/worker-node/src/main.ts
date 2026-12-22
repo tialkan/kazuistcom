@@ -11,7 +11,7 @@ import {
   vapidTransport,
   type NotifyDeps,
 } from './notify/index.ts';
-import { createConsumer } from './queue.ts';
+import { createConsumer, createWorkerId } from './queue.ts';
 import { pgListen, startWorker } from './runner.ts';
 
 /**
@@ -82,7 +82,7 @@ const tick = async () => {
   await kalemcik();
   if (billing !== unavailableBilling) await billingTick();
 };
-const consumer = createConsumer(pool, `worker-node-${process.pid}`, handlers);
+const consumer = createConsumer(pool, createWorkerId('worker-node'), handlers);
 const worker = startWorker({
   db: pool,
   consumer,

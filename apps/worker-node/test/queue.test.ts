@@ -1,5 +1,5 @@
-import { expect, it } from 'vitest';
-import { createConsumer, type SqlClient } from '../src/queue.ts';
+import { expect, it, vi } from 'vitest';
+import { createConsumer, createWorkerId, type SqlClient } from '../src/queue.ts';
 
 const valid = { type: 'odeme', userId: '00000000-0000-4000-8000-000000000001' };
 
@@ -82,22 +82,71 @@ it('fails with the error class only and reports a lost lock instead of finishing
 
 it('renews the lock while the handler runs and stops after it', async () => {
   const { db, calls } = fake(valid);
+  const beats = () =>
+    calls.filter((c) => c.sql.includes('locked_at = now()') && !c.sql.includes('SKIP LOCKED'));
   const consumer = createConsumer(
     db,
     'w',
     {
       'notify.send': async () => {
-        await new Promise((r) => setTimeout(r, 70));
+        // Wait for two renewals instead of a fixed time, so a loaded machine cannot fail the test.
+        await vi.waitFor(() => expect(beats().length).toBeGreaterThanOrEqual(2), { timeout: 5000 });
         return null;
       },
     },
     { heartbeatMs: 20, log: () => {} },
   );
   await consumer.runOnce('notify.send');
-  const beats = calls.filter((c) => c.sql.includes('locked_at = now()') && !c.sql.includes('SKIP LOCKED'));
-  expect(beats.length).toBeGreaterThanOrEqual(2);
-  expect(beats[0]?.params).toEqual(['j1', 'w']);
+  expect(beats().length).toBeGreaterThanOrEqual(2);
+  expect(beats()[0]?.params).toEqual(['j1', 'w']);
   const after = calls.length;
   await new Promise((r) => setTimeout(r, 60));
   expect(calls.length).toBe(after);
+});
+
+it('does not run a waiting job of the batch whose lock another worker took meanwhile', async () => {
+  const owner: Record<string, string> = { j1: 'w', j2: 'w', j3: 'w' };
+  const done: string[] = [];
+  const db: SqlClient = {
+    async query<R>(sql: string, params: unknown[] = []) {
+      if (sql.includes('SKIP LOCKED'))
+        return {
+          rows: Object.keys(owner).map((id) => ({
+            id,
+            type: 'notify.send',
+            payload: valid,
+            attempts: 1,
+            max_attempts: 5,
+          })) as R[],
+        };
+      const id = String(params[0]);
+      if (owner[id] !== params.at(-1)) return { rows: [] };
+      if (sql.includes("status = 'done'")) done.push(id);
+      return { rows: [{ id }] as R[] };
+    },
+  };
+  const ran: string[] = [];
+  const logs: unknown[] = [];
+  const consumer = createConsumer(
+    db,
+    'w',
+    {
+      'notify.send': async (job) => {
+        ran.push(job.id);
+        // The first job outlives the stale limit: the other worker releases and claims the waiting j2.
+        if (job.id === 'j1') owner.j2 = 'other';
+      },
+    },
+    { log: (m, extra) => logs.push([m, extra]) },
+  );
+  expect(await consumer.runOnce('notify.send')).toBe(3);
+  expect(ran).toEqual(['j1', 'j3']);
+  expect(done).toEqual(['j1', 'j3']);
+  expect(logs).toEqual([['lock lost', { jobId: 'j2', type: 'notify.send', step: 'start' }]]);
+});
+
+it('gives every process its own worker id, also where each container runs it as PID 1', () => {
+  const ids = [createWorkerId('worker-node'), createWorkerId('worker-node')];
+  expect(ids[0]).toMatch(/^worker-node-\d+-[0-9a-f]{8}$/);
+  expect(ids[0]).not.toBe(ids[1]);
 });

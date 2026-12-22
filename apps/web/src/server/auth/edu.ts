@@ -1,4 +1,4 @@
-import { and, desc, eq, gt, isNotNull } from 'drizzle-orm';
+import { and, desc, eq, gt, isNotNull, lt, sql } from 'drizzle-orm';
 import { writeAudit } from './audit.ts';
 import type { Db } from './db.ts';
 import { schema } from './db.ts';
@@ -121,14 +121,17 @@ export async function confirmEduVerification(
     .where(and(eq(schema.eduVerifications.userId, userId), gt(schema.eduVerifications.expiresAt, now)))
     .orderBy(desc(schema.eduVerifications.createdAt))
     .limit(1);
-  if (!row || row.verifiedAt || row.attempts >= EDU_MAX_ATTEMPTS) return 'invalid';
-  if (!safeEqualHex(row.codeHash, codeHash(secret, `edu:${userId}`, code))) {
-    await db
-      .update(schema.eduVerifications)
-      .set({ attempts: row.attempts + 1 })
-      .where(eq(schema.eduVerifications.id, row.id));
-    return 'invalid';
-  }
+  if (!row || row.verifiedAt) return 'invalid';
+  // The attempt is taken before the code is compared, in one statement: wrong codes sent at once each use one up.
+  const attempt = await db
+    .update(schema.eduVerifications)
+    .set({ attempts: sql`${schema.eduVerifications.attempts} + 1` })
+    .where(
+      and(eq(schema.eduVerifications.id, row.id), lt(schema.eduVerifications.attempts, EDU_MAX_ATTEMPTS)),
+    )
+    .returning({ id: schema.eduVerifications.id });
+  if (!attempt.length) return 'invalid';
+  if (!safeEqualHex(row.codeHash, codeHash(secret, `edu:${userId}`, code))) return 'invalid';
   const normalized = normalizeEduEmail(row.email);
   // The check gives the common case its answer without a failed statement. The guarantee is the trigger: when
   // another account verifies the mailbox between the check and the update (another confirmation, an admin tool, a

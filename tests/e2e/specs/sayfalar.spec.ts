@@ -57,6 +57,9 @@ test.describe('product shell', () => {
   });
 
   test('/lansman counts down to 12 December', async ({ page }) => {
+    // The countdown ends at LANSMAN (apps/web/src/app/_karsilama/GeriSayim.tsx); a fixed clock before that moment
+    // keeps the test from failing once the date has passed.
+    await page.clock.setFixedTime(new Date('2026-12-01T12:00:00+03:00'));
     const errors = await open(page, '/lansman');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('[role="timer"]')).toHaveCount(1);

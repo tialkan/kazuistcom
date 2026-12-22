@@ -490,10 +490,17 @@ export class Ledger {
     return r;
   }
 
-  /** Give back credits to their lots; credits that return to an expired promo lot expire at once (D7). */
-  private giveBack(walletId: string, lotId: string, credits: number): void {
-    const lot = this.wallet(walletId).lots.find((l) => l.id === lotId);
-    if (lot) lot.remainingCredits += credits;
+  /**
+   * Give back credits to their lots. Outstanding debt is covered first, as in grant, so a balance above zero is
+   * always spendable; credits that return to an expired promo lot expire at once instead (D7).
+   */
+  private giveBack(walletId: string, lotId: string, credits: number, now: Date): void {
+    const w = this.wallet(walletId);
+    const lot = w.lots.find((l) => l.id === lotId);
+    if (!lot) return;
+    const absorbed = this.isExpired(lot, now) ? 0 : Math.min(w.debt, credits);
+    w.debt -= absorbed;
+    lot.remainingCredits += credits - absorbed;
   }
 
   /**
@@ -548,7 +555,7 @@ export class Ledger {
           credits: back,
           lotId: a.lotId,
         });
-        this.giveBack(p.walletId, a.lotId, back);
+        this.giveBack(p.walletId, a.lotId, back, p.now);
       }
     }
     this.commit(
@@ -579,7 +586,7 @@ export class Ledger {
         credits: a.credits,
         lotId: a.lotId,
       });
-      this.giveBack(r.walletId, a.lotId, a.credits);
+      this.giveBack(r.walletId, a.lotId, a.credits, now);
     }
     this.commit('rezervasyon_cozum', `rezervasyon_sonu:${r.operationId}`, r.walletId, now, entries);
     r.status = 'cozuldu';

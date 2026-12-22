@@ -39,7 +39,7 @@ dayanağı olarak kullanılması. Kararlarda taraf, vekil, tanık, hâkim ve ben
 | Çocuklar | Sıkı mod: yaş, okul ve yer genelleştirilir |
 | Güvenceler | Anonimleştirme yeri açık: ADR-0011 ve K-11 Türkiye diyor, ADR-0033 tek sunucuyu Hetzner AB'ye koyuyor (Tarık kararı T4). Kalite seti eval/anon; politika değişince yeniden işleme ve fark raporu; kaldırma süreci (72 saat içinde geçici gizleme, KVKK m.13/2 en geç otuz gün) |
 | Dış aktarım | YZ sağlayıcısına yalnız anonim metin gider. Ham karar metni T4 kararına göre ya Türkiye'de kalır ya da Hetzner'a Standart Sözleşme 2 kapsamında aktarılır (aktarim.md) |
-| NER | Üretim imajı NER modelini kurmuyor; maskeleme yalnız kural katmanıyla yapılırsa kalite eşiği yeniden ölçülür (Tarık kararı T5). Eşik geçilmezse bu değerlendirme olumsuz sonuçlanır |
+| NER | Üretim imajı NER çalışma zamanını taşır, model dosyaları sunucudaki salt okunur klasörden gelir; NER yoksa hiçbir kayıt yayımlanmaz (PR #98, docs/runbook/dagitim.md). NER ile kalite eşiği gerçek kararlarda ölçülmedi (Tarık kararı T5). Eşik geçilmezse bu değerlendirme olumsuz sonuçlanır |
 
 ## 5. Sonuç (taslak)
 

@@ -238,6 +238,15 @@ SUFFIX_SCORE = 0.75
 _APOS_WORD = re.compile(rf"(?<![{LO}{UP}\w]){NAME_WORD}(?={_APOS_CLASS})")
 
 
+_PERSON_WORD = re.compile(rf"(?<![{LO}{UP}\w]){NAME_WORD}|(?<![{LO}{UP}\w])[{UP}]\.")
+
+
+def name_words(text: str, start: int, end: int) -> List[Tuple[int, int]]:
+    """Offsets of the words in [start, end) that can belong to a person name: capitalised words and initials,
+    without the court, office and place words above."""
+    return [m.span() for m in _PERSON_WORD.finditer(text, start, end) if tr_fold(m.group()) not in _NOT_IN_NAME]
+
+
 def _word_before(text: str, pos: int) -> Optional[Tuple[int, int]]:
     """Offsets of the capitalised word that ends right before the spaces or tabs at `pos`; None at a line
     break, after punctuation or for a lower case word."""

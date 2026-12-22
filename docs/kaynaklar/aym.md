@@ -51,9 +51,10 @@ Sayfa 50 (100'lük) örnekleminde bireysel başvuruların yüzde 75'i esas karar
 - Karar metni `records.text` içine `anonymized=false` ile yazılır, `anon.run` işi kuyruğa girer; `masked_text` boş
   kalır ve kayıt anonimleştirme bitene kadar sunulmaz (plan 6.2/6). Ham JSON (başvurucu adı dahil) yalnız ham arşivde
   durur; arşiv dışarıya kapalıdır, sorgu sonuç listeleri arşivlenmez.
-- Yüksek mahkeme üyesi adları (Başkan, Üyeler, Raportör) Ek E uyarınca kaynak açık yayımlıyorsa korunur. Not:
-  `anonymizer/policy.yaml` `open_sources` değeri "AYM" yazar, kayıtta mahkeme adı "Anayasa Mahkemesi" olduğu için
-  eşleşme sağlanmaz ve üye adları fazla maskelenir (güvenli yön); istek `docs/istekler/veri-toplama-ingest-payloadlari.md`.
+- Yüksek mahkeme üyesi adları (Başkan, Başkanvekili, Üyeler) Ek E uyarınca kaynak açık yayımlıyorsa korunur.
+  Eşleşme `services/worker-py/anonymizer/policy.yaml` `open_source_match` ile yapılır: `aym:` ad alanı ya da mahkeme
+  adı. Yalnız kararın kendi kurul satırlarındaki Başkan, Başkanvekili ve Üyeler açık kalır; raportör ve taraflar
+  maskelenir (istek `docs/istekler/anonimlestirme-onay-ve-acik-kaynak.md`, PR #114).
 
 ## robots.txt (2026-11-15)
 
@@ -93,7 +94,7 @@ Plan 6.1 AYM için protokol istemez ("Resmî karar"). Haftalık toplu çekim iç
 ## Geliştirme sırasında canlı sorgu kaydı (2026-11-15)
 
 `KazuistBot/1.0` ile 11 istek: robots.txt (3 ana makine), giriş sayfası ve JS paketi, liste (bireysel size 2 ve size
-100, norm size 2), bireysel ve norm için birer karar belgesi. Fikstürler `tests/fixtures/aym/` altındadır; başvurucu ve
+100, norm size 2), bireysel ve norm için birer karar belgesi. Fikstürler `services/worker-py/tests/fixtures/aym/` altındadır; başvurucu ve
 vekil adları kaldırılmış, listede `basvuruAdi` "[ANONİM]" yapılmıştır. Ayrıca `core.cli probe aym` ile 6 istek (hata oranı 0,0). Referans: yargi-mcp (MIT) uç şekilleri; kod
 alınmadı, `NOTICE` değişmedi.
 

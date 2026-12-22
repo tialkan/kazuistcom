@@ -19,7 +19,7 @@ Tarih: 12 Kasım 2026. Yazan: mimar (dal `codex/p1-mimar-kararlar`). Durum: plan
   Adım B ilk üretim dağıtımından önce birleşirse üretimde veri varken hiçbir yıkıcı migration çalışmaz. Bu, Tarık'ın
   açık onayı gereğini kaldırmaz (CLAUDE.md, geri dönüşü zor işlemler).
 - Her iki adımda: Drizzle snapshot'ı, `packages/db/test` migration testleri, `packages/contracts/test`, Redocly lint,
-  TypeScript ve Swift istemcilerinin yeniden üretimi, `services/worker-py/core/jobs.py` ve `tests/test_jobs.py` eşlemesi.
+  TypeScript ve Swift istemcilerinin yeniden üretimi, `services/worker-py/core/jobs.py` ve `services/worker-py/tests/test_jobs.py` eşlemesi.
 
 ## Madde 4: iş kuyruğu (`packages/db/src/jobs.ts`, `services/worker-py/core/jobs.py`)
 

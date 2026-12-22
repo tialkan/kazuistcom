@@ -1,6 +1,6 @@
 import ara from '@kazuist/i18n/tr/ara.json';
 import { Etiket } from '@kazuist/ui';
-import { formatNorm, snippet, type RankedRecord } from '@kazuist/casuist';
+import { excerpt, formatNorm, type RankedRecord } from '@kazuist/casuist';
 import { doldur, etiketTuru, otoriteEtiketi, tarihTr } from './metin.ts';
 import { KaydetDugmesi } from './KaydetDugmesi.tsx';
 import styles from '../ara.module.css';
@@ -39,6 +39,7 @@ export function SonucKarti({
 }) {
   const x = r.record;
   const yil = x.date?.slice(0, 4);
+  const alinti = excerpt(r);
   const baslikId = `sonuc-baslik-${x.id}`;
   return (
     <article id={`sonuc-${x.id}`} className={styles.kart} aria-labelledby={baslikId}>
@@ -69,7 +70,7 @@ export function SonucKarti({
         <span className={styles.nedenBaslik}>{ara.sonuc.neden.baslik}: </span>
         {neden(r)}
       </p>
-      {r.chunk || x.text ? <p className={styles.alinti}>{snippet(r.chunk?.text ?? x.text)}</p> : null}
+      {alinti ? <p className={styles.alinti}>{alinti}</p> : null}
       {/* An old source in force says so in its status; the check reminder is for the others (SRS 3.3). */}
       {r.labels.includes('eski') && x.status !== 'yururlukte' ? (
         <p className={styles.uyariMetni}>{ara.sonuc.eskiUyari}</p>

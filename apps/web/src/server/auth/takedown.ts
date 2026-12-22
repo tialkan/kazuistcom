@@ -16,28 +16,32 @@ export async function createTakedownRequest(
   const now = ctx.now();
   if (!(await targetExists(ctx, input.targetType, input.targetId))) return 'unknown_target';
   const { hideDueAt, dueAt } = takedownDeadlines(input.kind, now);
-  const [row] = await ctx.db
-    .insert(schema.takedownRequests)
-    .values({
-      kind: input.kind,
-      targetType: input.targetType,
-      targetId: input.targetId,
-      recordId: input.targetType === 'record' ? input.targetId : null,
-      requesterName: input.requesterName ?? null,
-      reason: input.reason,
-      rightsInfo: input.rightsInfo ?? null,
-      contactEmail: input.contactEmail.trim().toLowerCase(),
-      hideDueAt,
-      dueAt,
-      createdAt: now,
-    })
-    .returning({ id: schema.takedownRequests.id });
-  if (!row) throw new Error('takedown insert failed');
-  await ctx.db.insert(schema.reviewQueueItems).values({
-    queue: 'takedowns',
-    subjectType: 'takedown_request',
-    subjectId: row.id,
-    priority: 10,
+  // One transaction: a recorded request is always in the staff queue, the 72 hours are running.
+  const row = await ctx.db.transaction(async (tx) => {
+    const [created] = await tx
+      .insert(schema.takedownRequests)
+      .values({
+        kind: input.kind,
+        targetType: input.targetType,
+        targetId: input.targetId,
+        recordId: input.targetType === 'record' ? input.targetId : null,
+        requesterName: input.requesterName ?? null,
+        reason: input.reason,
+        rightsInfo: input.rightsInfo ?? null,
+        contactEmail: input.contactEmail.trim().toLowerCase(),
+        hideDueAt,
+        dueAt,
+        createdAt: now,
+      })
+      .returning({ id: schema.takedownRequests.id });
+    if (!created) throw new Error('takedown insert failed');
+    await tx.insert(schema.reviewQueueItems).values({
+      queue: 'takedowns',
+      subjectType: 'takedown_request',
+      subjectId: created.id,
+      priority: 10,
+    });
+    return created;
   });
   await writeAudit(ctx.db, ctx.config.secret, {
     actorId: null,
@@ -64,17 +68,17 @@ async function targetExists(ctx: AuthContext, type: string, id: string): Promise
 }
 
 /** Hide the record; an earlier hiding time is kept (coalesce). Other target types are never stored. */
-async function hide(ctx: AuthContext, type: string, id: string, at: Date) {
+async function hide(db: Db, type: string, id: string, at: Date) {
   if (type !== 'record') return;
-  await ctx.db
+  await db
     .update(schema.records)
     .set({ hiddenAt: sql`coalesce(${schema.records.hiddenAt}, ${at})` })
     .where(eq(schema.records.id, id));
 }
 
-async function unhide(ctx: AuthContext, type: string, id: string) {
+async function unhide(db: Db, type: string, id: string) {
   if (type !== 'record') return;
-  await ctx.db.update(schema.records).set({ hiddenAt: null }).where(eq(schema.records.id, id));
+  await db.update(schema.records).set({ hiddenAt: null }).where(eq(schema.records.id, id));
 }
 
 /** review_queue subject of the editor step that shows a record again after ek_maskeleme (queue takedowns). */
@@ -121,10 +125,15 @@ async function otherRequestKeepsHidden(
   return rows.length > 0;
 }
 
+/** Decisions on one target run one after the other, until the transaction ends. */
+async function lockTarget(tx: Db, targetId: string): Promise<void> {
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`takedown:${targetId}`}, 0))`);
+}
+
 /** Queue the anonymiser again for a record (dedupe key anon:<id>, as the ingest pipeline uses). */
-async function enqueueRemask(ctx: AuthContext, recordId: string): Promise<void> {
+async function enqueueRemask(db: Db, recordId: string): Promise<void> {
   const payload = AnonRunPayload.parse({ recordId });
-  await ctx.db
+  await db
     .insert(schema.jobs)
     .values({ type: 'anon.run', payload, dedupeKey: `anon:${recordId}` })
     .onConflictDoNothing();
@@ -141,39 +150,49 @@ export type TakedownAction = 'onay' | 'ret' | 'duzelt';
  *   record again is that separate editorial step (decideRelease).
  * - ret: ret, concluded. The target is shown again only when this request hid it and no other request on
  *   the same target keeps it hidden (gecici_gizlendi, kalici_kaldirma or ek_maskeleme).
+ * The record, the request and the review item change in one transaction under a lock on the target. When another
+ * decision on the request landed after this one read it, this one is not_found: the editor decided on a state that
+ * no longer exists (a doubled onay must not turn a temporary hiding into a permanent removal).
  * Returns whether the review item is closed.
  */
 export async function decideTakedown(
   ctx: AuthContext,
   actorId: string,
-  takedownId: string,
+  item: typeof schema.reviewQueueItems.$inferSelect,
   action: TakedownAction,
   note: string | undefined,
 ): Promise<'closed' | 'open' | 'not_found'> {
+  if (!item.subjectId) return 'not_found';
   const [t] = await ctx.db
     .select()
     .from(schema.takedownRequests)
-    .where(eq(schema.takedownRequests.id, takedownId));
+    .where(eq(schema.takedownRequests.id, item.subjectId));
   if (!t || t.status === 'sonuclandi') return 'not_found';
   const now = ctx.now();
-  let result: 'closed' | 'open';
-  if (action === 'onay' && t.status === 'bekliyor') {
-    await hide(ctx, t.targetType, t.targetId, now);
-    await ctx.db
-      .update(schema.takedownRequests)
-      .set({ status: 'gecici_gizlendi', hiddenAt: now, updatedAt: now })
+  const result = await ctx.db.transaction(async (txRaw) => {
+    const tx = txRaw as unknown as Db;
+    await lockTarget(tx, t.targetId);
+    const [current] = await tx
+      .select({ status: schema.takedownRequests.status })
+      .from(schema.takedownRequests)
       .where(eq(schema.takedownRequests.id, t.id));
-    result = 'open';
-  } else {
+    if (current?.status !== t.status) return 'not_found';
+    if (action === 'onay' && t.status === 'bekliyor') {
+      await hide(tx, t.targetType, t.targetId, now);
+      await tx
+        .update(schema.takedownRequests)
+        .set({ status: 'gecici_gizlendi', hiddenAt: now, updatedAt: now })
+        .where(eq(schema.takedownRequests.id, t.id));
+      return 'open';
+    }
     const decision = action === 'onay' ? 'kalici_kaldirma' : action === 'duzelt' ? 'ek_maskeleme' : 'ret';
     if (decision === 'ret') {
-      if (t.hiddenAt && !(await otherRequestKeepsHidden(ctx.db, t)))
-        await unhide(ctx, t.targetType, t.targetId);
+      if (t.hiddenAt && !(await otherRequestKeepsHidden(tx, t))) await unhide(tx, t.targetType, t.targetId);
     } else {
-      await hide(ctx, t.targetType, t.targetId, now);
+      await hide(tx, t.targetType, t.targetId, now);
       if (decision === 'ek_maskeleme' && t.targetType === 'record') {
-        await enqueueRemask(ctx, t.targetId);
-        await ctx.db.insert(schema.reviewQueueItems).values({
+        await enqueueRemask(tx, t.targetId);
+        await tx.insert(schema.reviewQueueItems).values({
           queue: 'takedowns',
           subjectType: RELEASE_SUBJECT,
           subjectId: t.id,
@@ -182,7 +201,7 @@ export async function decideTakedown(
         });
       }
     }
-    await ctx.db
+    await tx
       .update(schema.takedownRequests)
       .set({
         status: 'sonuclandi',
@@ -193,8 +212,13 @@ export async function decideTakedown(
         updatedAt: now,
       })
       .where(eq(schema.takedownRequests.id, t.id));
-    result = 'closed';
-  }
+    await tx
+      .update(schema.reviewQueueItems)
+      .set({ decision: action, decidedBy: actorId, decidedAt: now })
+      .where(eq(schema.reviewQueueItems.id, item.id));
+    return 'closed';
+  });
+  if (result === 'not_found') return result;
   await writeAudit(ctx.db, ctx.config.secret, {
     actorId,
     action: `takedown.${action}`,
@@ -272,12 +296,12 @@ export async function decideRelease(
   const now = ctx.now();
   let result: ReleaseResult;
   if (action === 'duzelt') {
-    await enqueueRemask(ctx, t.targetId);
+    await enqueueRemask(ctx.db, t.targetId);
     result = 'open';
   } else {
     result = await ctx.db.transaction(async (txRaw) => {
       const tx = txRaw as unknown as Db;
-      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`takedown:${t.targetId}`}, 0))`);
+      await lockTarget(tx, t.targetId);
       if (action === 'onay' && !(await remaskFinished(tx, t.targetId))) return 'not_ready';
       const closed = await tx
         .update(schema.reviewQueueItems)

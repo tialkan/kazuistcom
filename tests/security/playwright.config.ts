@@ -7,7 +7,7 @@ import { defineConfig } from '@playwright/test';
  *   KAZUIST_SEC_DATABASE_URL   optional; when set, the IDOR spec seeds another user's subscription and order
  *                              rows directly so cross-user access can be tried. Never point it at production.
  *   KAZUIST_SEC_EXPECT_HTTPS   set to 1 on staging and production: HSTS and Secure cookies become mandatory.
- * Not wired into CI yet: docs/istekler/kalite-ci-e2e.md.
+ * CI runs them in the docker job (.github/workflows/ci.yml).
  */
 const baseURL = process.env.KAZUIST_SEC_BASE_URL ?? 'http://localhost:3300';
 const basic = process.env.KAZUIST_SEC_BASIC_AUTH;

@@ -29,9 +29,9 @@ finish() {
 trap finish EXIT
 trap 'log "error" "\"line\":${LINENO}"' ERR
 
+MODE="${1:-run}"
 check_config
 
-MODE="${1:-run}"
 case "$MODE" in
   init)
     restic_run init

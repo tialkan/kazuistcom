@@ -35,7 +35,7 @@ def make_router(env: Optional[Mapping[str, str]] = None) -> APIRouter:
         expected = env.get("KAZUIST_INTERNAL_TOKEN")
         if not expected:
             raise HTTPException(status_code=503, detail="internal token not configured")
-        if not x_internal_token or not hmac.compare_digest(x_internal_token, expected):
+        if not x_internal_token or not hmac.compare_digest(x_internal_token.encode(), expected.encode()):
             raise HTTPException(status_code=401, detail="unauthorized")
 
     @router.post("/internal/docxcheck", dependencies=[Depends(auth)])

@@ -22,7 +22,7 @@ import {
   WebPushSubscriptionInput,
 } from '@kazuist/contracts';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
-import type { z } from 'zod';
+import { z } from 'zod';
 import {
   deleteMe,
   exportData,
@@ -260,7 +260,7 @@ export const adminQueueDecide = withAuth(
   { admin: staff, rate: rules.adminUser },
   async (req, p, ctx, params) => {
     const q = ReviewQueueName.safeParse(params.queue);
-    const id = /^[0-9a-f-]{36}$/.test(params.itemId ?? '') ? params.itemId : undefined;
+    const id = z.uuid().safeParse(params.itemId).data;
     const body = AdminQueueDecisionInput.safeParse(await readJson(req));
     if (!q.success || !id || !body.success) return apiError('bad_request');
     const r = await decideQueueItem(ctx, p.userId, q.data, id, body.data);

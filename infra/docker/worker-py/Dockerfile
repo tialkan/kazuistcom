@@ -25,7 +25,7 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_PROJECT
 WORKDIR /src
 COPY services/worker-py/ ./
 RUN uv sync --frozen --no-dev --extra ner-runtime \
- && rm -rf tests
+ && rm -rf tests */tests
 
 FROM ${PYTHON_IMAGE} AS runtime
 ARG GIT_COMMIT=unknown

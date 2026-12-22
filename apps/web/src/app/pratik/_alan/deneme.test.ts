@@ -9,6 +9,7 @@ import {
   paylastir,
   sureDoldu,
   sureHesapla,
+  sureUyarisi,
   tamKotalar,
 } from './deneme.ts';
 import { hmgsAlanlari, hmgsSinavi } from './hmgs-alanlari.ts';
@@ -226,5 +227,14 @@ describe('155 minute clock', () => {
     expect(sureDoldu(t0, 155, t0 + 154 * 60_000)).toBe(false);
     expect(sureDoldu(t0, 155, t0 + 155 * 60_000)).toBe(true);
     expect(kalanDakika(t0, 155, t0 + 999 * 60_000)).toBe(0);
+  });
+
+  it('announces the minutes really left, once per threshold', () => {
+    expect(sureUyarisi(31, new Set())).toBeNull();
+    expect(sureUyarisi(29.99, new Set())).toEqual({ esikler: [30], dakika: 30 });
+    expect(sureUyarisi(29, new Set([30]))).toBeNull();
+    // a partial exam of 20 minutes, and one resumed with 7 minutes left
+    expect(sureUyarisi(20, new Set())).toEqual({ esikler: [30], dakika: 20 });
+    expect(sureUyarisi(6.4, new Set())).toEqual({ esikler: [30, 10], dakika: 7 });
   });
 });

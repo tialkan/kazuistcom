@@ -1,4 +1,4 @@
-import { and, desc, eq, gte } from 'drizzle-orm';
+import { and, desc, eq, gte, sql } from 'drizzle-orm';
 import { WritingProgressInput, WritingProjectInput } from '@kazuist/contracts';
 import type { z } from 'zod';
 import { schema, type Db } from '@/server/auth/db.ts';
@@ -228,23 +228,23 @@ export async function ilerlemeKaydet(
   simdi: Date,
   kaynak: 'manuel' | 'docx' = 'manuel',
 ): Promise<boolean> {
-  const [r] = await db
-    .select({ id: schema.writingProjects.id, current: schema.writingProjects.currentWords })
-    .from(schema.writingProjects)
-    .where(and(eq(schema.writingProjects.id, id), eq(schema.writingProjects.userId, userId)));
-  if (!r) return false;
-  await db.insert(schema.writingLogs).values({
-    projectId: id,
-    words: g.words,
-    source: kaynak,
-    note: g.note ?? null,
-    loggedOn: istanbulGunu(simdi),
+  return db.transaction(async (tx) => {
+    // The database adds the words: a read, add, write here loses a record that arrives at the same moment.
+    const [r] = await tx
+      .update(schema.writingProjects)
+      .set({ currentWords: sql`${schema.writingProjects.currentWords} + ${g.words}` })
+      .where(and(eq(schema.writingProjects.id, id), eq(schema.writingProjects.userId, userId)))
+      .returning({ id: schema.writingProjects.id });
+    if (!r) return false;
+    await tx.insert(schema.writingLogs).values({
+      projectId: id,
+      words: g.words,
+      source: kaynak,
+      note: g.note ?? null,
+      loggedOn: istanbulGunu(simdi),
+    });
+    return true;
   });
-  await db
-    .update(schema.writingProjects)
-    .set({ currentWords: r.current + g.words })
-    .where(eq(schema.writingProjects.id, id));
-  return true;
 }
 
 /** Kalemcik's form of address: sen unless the user chose siz (a user level reminder row, see the request). */

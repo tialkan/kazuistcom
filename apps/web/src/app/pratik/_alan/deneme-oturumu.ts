@@ -59,12 +59,16 @@ export interface BitisSonucu {
   gecenDakika: number;
 }
 
-/** Scores the exam, writes it to the history and puts the wrong and blank cards into the repeat deck. */
+/**
+ * Scores the exam, writes it to the history and puts the wrong and blank cards into the repeat deck. An exam that ran
+ * out while the page was closed is dated at its time limit, but the repeat deck works with the real `simdi`: going
+ * back a day there would reset the daily counters and the streak.
+ */
 export function denemeyiBitir(d: Depo, plan: DenemePlani, s: SaklananDeneme, simdi: number): BitisSonucu {
   const sonuc = denemePuanla(plan.sorular, s.cevaplar);
   const gecenDakika = Math.min(plan.sureDakika, Math.max(0, (simdi - s.baslangic) / 60_000));
   const kayit: DenemeKaydi = {
-    tarih: new Date(simdi).toISOString(),
+    tarih: new Date(Math.min(simdi, s.baslangic + plan.sureDakika * 60_000)).toISOString(),
     soruSayisi: sonuc.soruSayisi,
     dogru: sonuc.dogru,
     puan: sonuc.puan,
