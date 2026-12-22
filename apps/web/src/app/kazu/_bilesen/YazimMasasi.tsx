@@ -8,14 +8,17 @@ import Placeholder from '@tiptap/extension-placeholder';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { BOS_CALISMA, type Calisma, type PmDugum } from '../_cekirdek/analiz.ts';
 import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
+import { bagiKopar, type Belge } from '../_cekirdek/hesap.ts';
 import { cevaplariCoz } from '../_cekirdek/yorum.ts';
+import { kayitlar, kayitlariBirlestir } from '../_cekirdek/yz-kayit.ts';
+import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
 import { KazuPanel } from './KazuPanel.tsx';
 
 type Tur = keyof typeof tr.iskelet;
 // `calisma` holds the panel's work (claim card, sources, cases, rounds, checks); older drafts only had `iddia`.
 type Taslak = { tur: Tur; baslik: string; govde: unknown; calisma?: Calisma; iddia?: Calisma['iddia'] };
 
-// First slice: the draft lives in this browser only; server storage comes with the versioned document model.
+// The browser holds the working copy; the account copy is optional and follows it (hesap.ts, ADR-0042).
 const ANAHTAR = 'kazu.taslak.v1';
 const TURLER = Object.keys(tr.iskelet) as Tur[];
 
@@ -57,20 +60,50 @@ function iskelet(tur: Tur) {
   };
 }
 
-export function YazimMasasi() {
+/** The draft in an account document, or null when it holds none this version can open. */
+function belgedenTaslak(b: Belge): Taslak | null {
+  const { tur, govde, calisma } = b.body as Partial<Taslak>;
+  if ((govde as { type?: unknown } | undefined)?.type !== 'doc') return null;
+  return {
+    tur: TURLER.find((t) => t === tur) ?? 'tez',
+    baslik: b.title,
+    govde,
+    ...(calisma ? { calisma } : {}),
+  };
+}
+
+export function YazimMasasi({ hesapAcik }: { hesapAcik: boolean }) {
   const [taslak, setTaslak] = useState<Taslak | null>(null);
   const [kayitli, setKayitli] = useState<Taslak | null>(null);
   const [hazir, setHazir] = useState(false);
+  const [surum, setSurum] = useState(0);
   useEffect(() => {
     setKayitli(oku());
     setHazir(true);
   }, []);
   if (!hazir) return <div className="kazu" />;
-  if (!taslak) return <Giris kayitli={kayitli} onBasla={setTaslak} />;
-  return <Masa ilk={taslak} />;
+  const hesaptan = (b: Belge) => {
+    const t = belgedenTaslak(b);
+    if (!t) return;
+    kayitlariBirlestir(b.body.yz);
+    yaz(t);
+    setTaslak(t);
+    setSurum((n) => n + 1);
+  };
+  if (!taslak) return <Giris kayitli={kayitli} onBasla={setTaslak} hesaptan={hesapAcik ? hesaptan : null} />;
+  return <Masa key={surum} ilk={taslak} hesapAcik={hesapAcik} hesaptan={hesaptan} />;
 }
 
-function Giris({ kayitli, onBasla }: { kayitli: Taslak | null; onBasla: (t: Taslak) => void }) {
+function Giris({
+  kayitli,
+  onBasla,
+  hesaptan,
+}: {
+  kayitli: Taslak | null;
+  onBasla: (t: Taslak) => void;
+  /** Null while storing in the account is off. */
+  hesaptan: ((b: Belge) => void) | null;
+}) {
   const [tur, setTur] = useState<Tur>('makale');
   const [baslik, setBaslik] = useState('');
   return (
@@ -109,8 +142,9 @@ function Giris({ kayitli, onBasla }: { kayitli: Taslak | null; onBasla: (t: Tasl
             type="button"
             className="kazu-birincil"
             onClick={() => {
-              if (ezmeOnayi())
-                onBasla({ tur, baslik: baslik.trim(), govde: iskelet(tur), calisma: BOS_CALISMA });
+              if (!ezmeOnayi()) return;
+              bagiKopar('taslak'); // the old draft stays in the account
+              onBasla({ tur, baslik: baslik.trim(), govde: iskelet(tur), calisma: BOS_CALISMA });
             }}
           >
             {tr.giris.basla}
@@ -121,12 +155,28 @@ function Giris({ kayitli, onBasla }: { kayitli: Taslak | null; onBasla: (t: Tasl
             </button>
           ) : null}
         </div>
+        {hesaptan ? (
+          <HesaptanAc
+            tur="taslak"
+            onAc={(b) => {
+              if (ezmeOnayi()) hesaptan(b);
+            }}
+          />
+        ) : null}
       </section>
     </div>
   );
 }
 
-function Masa({ ilk }: { ilk: Taslak }) {
+function Masa({
+  ilk,
+  hesapAcik,
+  hesaptan,
+}: {
+  ilk: Taslak;
+  hesapAcik: boolean;
+  hesaptan: (b: Belge) => void;
+}) {
   const [baslik, setBaslik] = useState(ilk.baslik);
   const [calisma, setCalisma] = useState<Calisma>({
     ...BOS_CALISMA,
@@ -171,6 +221,16 @@ function Masa({ ilk }: { ilk: Taslak }) {
         : null,
   });
 
+  const hesap = useHesap({
+    acik: hesapAcik,
+    tur: 'taslak',
+    icerik: () => ({
+      title: son.current.baslik.slice(0, 200),
+      body: { tur: ilk.tur, ...son.current, govde: editor?.getJSON() ?? ilk.govde, yz: kayitlar() },
+    }),
+    uygula: hesaptan,
+  });
+  const hesapIslem = hesap.islem;
   const [kayit, setKayit] = useState<KayitDurumu>('bekliyor');
   // What an autosave writes: always the latest values, so typing in the title or the panel restarts no timer.
   const son = useRef({ baslik, calisma });
@@ -180,6 +240,7 @@ function Masa({ ilk }: { ilk: Taslak }) {
     const k = kayitci(() => {
       const g = editor.getJSON();
       setGovde(g as PmDugum); // the panel reads the same version that is saved
+      hesapIslem.current?.degisti();
       return yaz({ tur: ilk.tur, ...son.current, govde: g });
     }, setKayit);
     kayitciRef.current = k;
@@ -198,7 +259,7 @@ function Masa({ ilk }: { ilk: Taslak }) {
       window.removeEventListener('pagehide', k.simdi);
       document.removeEventListener('visibilitychange', gizlendi);
     };
-  }, [editor, ilk.tur]);
+  }, [editor, ilk.tur, hesapIslem]);
   useEffect(() => {
     if (son.current.baslik === baslik && son.current.calisma === calisma) return;
     son.current = { baslik, calisma };
@@ -277,6 +338,7 @@ function Masa({ ilk }: { ilk: Taslak }) {
       <div role="alert">
         {kayit === 'kaydedilemedi' ? <p className="kazu-uyari">{tr.durum.kaydedilemedi}</p> : null}
       </div>
+      <HesapCubugu tur="taslak" durum={hesap.durum} islem={hesap.islem} />
       <div className="kazu-arac" role="toolbar" aria-label={tr.arac.etiket}>
         {araclar.map(([k, ad, f]) => (
           <button key={k} type="button" aria-pressed={!!durum?.[k]} onClick={f} title={ad}>

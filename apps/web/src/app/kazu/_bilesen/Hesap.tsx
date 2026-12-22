@@ -1,0 +1,213 @@
+'use client';
+
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import Link from 'next/link';
+import tr from '@kazuist/i18n/tr/kazu.json';
+import {
+  hesaptakiler,
+  hesaptanAc,
+  saklayici,
+  type Belge,
+  type BelgeOzeti,
+  type BelgeTuru,
+  type HesapDurumu,
+  type Icerik,
+  type Saklayici,
+} from '../_cekirdek/hesap.ts';
+
+const H = tr.hesap;
+const SAYFA: Record<BelgeTuru, string> = { taslak: '/kazu', yolculuk: '/kazu/yol' };
+const girisYolu = (t: BelgeTuru) => `/giris?sonra=${encodeURIComponent(SAYFA[t])}`;
+const an = (iso: string) =>
+  new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(iso));
+
+/** Runs the account copy of one document for the life of the page. `durum` is null while the feature is off. */
+export function useHesap(o: {
+  acik: boolean;
+  tur: BelgeTuru;
+  icerik: () => Icerik;
+  uygula: (b: Belge) => void;
+}): { durum: HesapDurumu | null; islem: RefObject<Saklayici | null> } {
+  const [durum, setDurum] = useState<HesapDurumu | null>(null);
+  const islem = useRef<Saklayici | null>(null);
+  const son = useRef(o);
+  useEffect(() => {
+    son.current = o;
+  });
+  const { acik, tur } = o;
+  useEffect(() => {
+    if (!acik) return;
+    const s = saklayici({
+      tur,
+      icerik: () => son.current.icerik(),
+      uygula: (b) => son.current.uygula(b),
+      durum: setDurum,
+    });
+    islem.current = s;
+    void s.ac();
+    const gizlendi = () => {
+      if (document.visibilityState === 'hidden') void s.simdi();
+    };
+    document.addEventListener('visibilitychange', gizlendi);
+    return () => {
+      document.removeEventListener('visibilitychange', gizlendi);
+      s.kapat();
+      islem.current = null;
+    };
+  }, [acik, tur]);
+  return { durum, islem };
+}
+
+/** Says where the work is stored and offers the next step: store, sign in, choose between two copies, remove. */
+export function HesapCubugu({
+  tur,
+  durum,
+  islem,
+}: {
+  tur: BelgeTuru;
+  durum: HesapDurumu | null;
+  islem: RefObject<Saklayici | null>;
+}) {
+  const [soruyor, setSoruyor] = useState(false);
+  if (!durum) return null;
+  const s = islem;
+  if (durum.t === 'cakisma')
+    return (
+      <div className="kazu-hesap kazu-hesap--cakisma" role="alert">
+        <p>
+          <strong>{H.cakisma}</strong> {H.cakismaAlt.replace('{an}', an(durum.belge.updatedAt))}
+        </p>
+        {durum.yedeksiz ? <p>{H.yedeksiz}</p> : null}
+        <p className="kazu-sor__eylem">
+          <button type="button" className="kazu-ikincil" onClick={() => s.current?.hesaptakiniAc()}>
+            {H.hesaptaki}
+          </button>
+          <button type="button" className="kazu-ikincil" onClick={() => void s.current?.buradakiniKoru()}>
+            {H.buradaki}
+          </button>
+        </p>
+      </div>
+    );
+  if (durum.t === 'kapali')
+    return (
+      <div className="kazu-hesap">
+        {soruyor ? (
+          <div className="kazu-sor__onay" role="group" aria-label={H.sakla}>
+            <p>
+              {H.onay} <Link href="/hukuki/aydinlatma">{H.aydinlatma}</Link>
+            </p>
+            <p className="kazu-sor__eylem">
+              <button
+                type="button"
+                className="kazu-birincil"
+                onClick={() => {
+                  setSoruyor(false);
+                  void s.current?.basla();
+                }}
+              >
+                {H.onayla}
+              </button>
+              <button type="button" className="kazu-ikincil" onClick={() => setSoruyor(false)}>
+                {tr.sor.vazgec}
+              </button>
+            </p>
+          </div>
+        ) : (
+          <p>
+            <span className="kazu-soluk">{H.kapali}</span>{' '}
+            <button type="button" className="kazu-metin-dugme" onClick={() => setSoruyor(true)}>
+              {H.sakla}
+            </button>
+          </p>
+        )}
+      </div>
+    );
+  return (
+    <div className="kazu-hesap">
+      <p role="status">
+        {durum.t === 'sinir' ? durum.mesaj : H.durum[durum.t]}{' '}
+        {durum.t === 'oturum' ? <Link href={girisYolu(tur)}>{H.giris}</Link> : null}
+        {durum.t === 'yok' ? (
+          <button type="button" className="kazu-metin-dugme" onClick={() => void s.current?.basla()}>
+            {H.yeniKopya}
+          </button>
+        ) : null}
+        {durum.t === 'hata' || durum.t === 'sinir' ? (
+          <button type="button" className="kazu-metin-dugme" onClick={() => void s.current?.yeniden()}>
+            {H.yeniden}
+          </button>
+        ) : null}
+        {durum.t === 'kaydedildi' ? (
+          <button
+            type="button"
+            className="kazu-metin-dugme"
+            onClick={() => {
+              if (window.confirm(H.silOnay)) void s.current?.sil();
+            }}
+          >
+            {H.sil}
+          </button>
+        ) : null}
+      </p>
+    </div>
+  );
+}
+
+/** Opens a document that was stored from another device. Asks the server only on a click. */
+export function HesaptanAc({ tur, onAc }: { tur: BelgeTuru; onAc: (b: Belge) => void }) {
+  const [liste, setListe] = useState<BelgeOzeti[] | null>(null);
+  const [durum, setDurum] = useState<HesapDurumu | null>(null);
+  const ac = async (id: string) => {
+    const r = await hesaptanAc(tur, id);
+    if (r.ok) onAc(r.belge);
+    else setDurum(r.d);
+  };
+  const getir = async () => {
+    setDurum({ t: 'kaydediliyor' });
+    const r = await hesaptakiler(tur);
+    if (!r.ok) return setDurum(r.d);
+    setDurum(null);
+    const tek = r.belgeler[0];
+    if (tur === 'yolculuk' && tek) await ac(tek.id);
+    else setListe(r.belgeler);
+  };
+  return (
+    <div className="kazu-hesap">
+      {liste?.length ? (
+        <>
+          <p>{H.liste}</p>
+          <ul className="kazu-hesap__liste">
+            {liste.map((b) => (
+              <li key={b.id}>
+                <button type="button" className="kazu-ikincil" onClick={() => void ac(b.id)}>
+                  {b.title.trim() || tr.giris.adsiz}
+                  <small className="kazu-soluk">{an(b.updatedAt)}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="kazu-metin-dugme"
+          disabled={durum?.t === 'kaydediliyor'}
+          onClick={() => void getir()}
+        >
+          {H.ac}
+        </button>
+      )}
+      <p role="status">
+        {liste && !liste.length ? H.bos : null}
+        {durum?.t === 'kaydediliyor'
+          ? H.bakiliyor
+          : durum?.t === 'oturum'
+            ? H.durum.oturum
+            : durum
+              ? H.acilamadi
+              : null}{' '}
+        {durum?.t === 'oturum' ? <Link href={girisYolu(tur)}>{H.giris}</Link> : null}
+      </p>
+    </div>
+  );
+}

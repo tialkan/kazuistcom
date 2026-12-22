@@ -584,3 +584,37 @@
   border-left: 4px solid #1f2328;
   background: #f6f7f9;
 }
+
+/* account copy */
+.kazu-hesap {
+  padding: 6px 16px;
+  font-size: 0.9rem;
+}
+.kazu-yol .kazu-hesap,
+.kazu-giris .kazu-hesap {
+  padding: 6px 0;
+}
+.kazu-hesap p {
+  margin: 4px 0;
+}
+.kazu-hesap--cakisma {
+  margin: 8px 0;
+  padding: 10px 16px;
+  border: 1px solid #b42318;
+  border-radius: 8px;
+}
+.kazu-hesap__liste {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.kazu-hesap__liste li {
+  margin: 0 0 8px;
+}
+.kazu-hesap__liste button {
+  width: 100%;
+  text-align: left;
+}
+.kazu-hesap__liste small {
+  display: block;
+}
