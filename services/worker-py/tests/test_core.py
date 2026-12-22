@@ -121,6 +121,8 @@ def test_internal_api_requires_token_and_stops_source(tmp_path, clock) -> None:
     client = TestClient(create_app(rt, env={"KAZUIST_INTERNAL_TOKEN": "t0ken"}))
     assert client.get("/internal/sources").status_code == 401
     assert client.get("/internal/sources", headers={"X-Internal-Token": "bad"}).status_code == 401
+    raw = TestClient(client.app, raise_server_exceptions=False)
+    assert raw.get("/internal/sources", headers=[(b"X-Internal-Token", b"t\xf6ken")]).status_code == 401
     h = {"X-Internal-Token": "t0ken"}
     assert client.get("/internal/sources", headers=h).json()["sources"]
     assert client.post("/internal/sources/kvkk/stop", headers=h).status_code == 200

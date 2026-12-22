@@ -108,7 +108,7 @@ export function resolveNorms(text: string): ResolvedNorm[] {
         const law = aliasToLaw.get(m[1] ?? '');
         if (!law) continue;
         // "ay" alone is a Turkish word; only "ay m.20" style references count.
-        if (m[1] === 'ay' && kind !== 'alias') continue;
+        if (m[1] === 'ay' && (kind !== 'alias' || /^ay\p{L}/u.test(m[0]))) continue;
         // "KVKK 2016" is a year, not an article.
         if (kind === 'bare' && Number(m[2]) >= 1900 && Number(m[2]) <= 2100 && !m[3] && !m[5]) continue;
         norm = build(law, law.no, m[2], m[3] ?? m[5], m[4] ?? m[6]);

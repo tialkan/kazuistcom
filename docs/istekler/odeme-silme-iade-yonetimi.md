@@ -123,3 +123,8 @@ kısmen kullanılmış paket hesabı, önceki iade düşümü, iki admin/iki key
 gövde409, tekrar tek iade/fatura, iki paketli talebin kısmi sonucu, ağ belirsizliğinde no-resend,
 kesin başarısızlık+execute, manuel resolve, süreç düşüşünden devam, oransal iade sonrası
 chargeback. Yalnız fake sağlayıcı/PGlite; canlı veya sandbox para iadesi yapılmayacak.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+Beş uç `apps/web/src/app/api/v1/admin/refund-requests/**` altında, ADR-0028 kabul edildi (#50). Canlı migration ayrı
+onay ister.

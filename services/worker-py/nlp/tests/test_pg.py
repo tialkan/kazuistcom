@@ -1,6 +1,6 @@
 """embed.chunks against a real PostgreSQL with the packages/db migrations applied (records trigger of 0004,
 chunks.tsv, halfvec(1024)). Runs only when KAZUIST_TEST_DATABASE_URL points at such a throw away database;
-skipped in CI, which has no PostgreSQL service for worker-py. All texts are SYNTHETIC."""
+in CI that is the docker job; the python job skips it. All texts are SYNTHETIC."""
 
 from __future__ import annotations
 

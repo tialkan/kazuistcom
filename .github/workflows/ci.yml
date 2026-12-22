@@ -41,6 +41,10 @@ jobs:
         run: pnpm test
       - name: Build
         run: pnpm build
+      - name: Sourced summary evaluation (eval/rag; fixture corpus and line validator, no model call)
+        # Exits 1 when an expected source leaves the first ten results below 85%, an attack line passes the
+        # validator or a verbatim quoted line is refused.
+        run: node eval/rag/olc.ts
       - name: Prompt injection set (tests/security/enjeksiyon)
         run: pnpm exec vitest run --config tests/security/enjeksiyon/vitest.config.ts
 
@@ -53,7 +57,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
-      - run: uv run pytest
+      # -rs prints why a test was skipped.
+      - run: uv run pytest -rs
 
   gitleaks:
     runs-on: ubuntu-latest
@@ -376,6 +381,23 @@ jobs:
         run: |
           set -a; . ./app.env; set +a
           KAZUIST_IT_DATABASE_URL="$DATABASE_URL" pnpm --filter @kazuist/worker-node exec vitest run test/listen.test.ts
+      - uses: astral-sh/setup-uv@v6
+      - name: worker-py tests against the real PostgreSQL (throwaway database, all migrations)
+        # The python job has no PostgreSQL and skips these. They commit rows and re-time queued embed.chunks jobs, so
+        # they get their own database, never the one the web and worker containers use.
+        run: |
+          set -o pipefail
+          set -a; . ./.env; set +a
+          docker compose --env-file .env exec -T postgres createdb -U kazuist kazuist_pytest
+          url="postgres://kazuist:${POSTGRES_PASSWORD}@127.0.0.1:5432/kazuist_pytest"
+          docker run --rm --network host -e DATABASE_URL="$url" kazuist-migrate:ci
+          cd services/worker-py
+          uv sync --frozen
+          KAZUIST_TEST_DATABASE_URL="$url" KAZUIST_IT_DATABASE_URL="$url" \
+            uv run --frozen pytest -rs | tee "$RUNNER_TEMP/pytest-pg.log"
+          if grep -E '^SKIPPED.*DATABASE_URL' "$RUNNER_TEMP/pytest-pg.log"; then
+            echo "a PostgreSQL test was skipped"; exit 1
+          fi
       - name: Install Playwright suites (tests/e2e, tests/security)
         run: |
           pnpm --dir tests/e2e install --ignore-workspace --frozen-lockfile
@@ -389,7 +411,7 @@ jobs:
       - name: E2E smoke against the production image (tests/e2e)
         if: success() || failure()
         run: KAZUIST_E2E_BASE_URL=http://localhost:3000 pnpm --dir tests/e2e exec playwright test
-      - name: Lighthouse CI budgets (mobile; performance 90, accessibility 95, SEO 90; core pages)
+      - name: Lighthouse CI budgets (mobile; performance 90 and 70 on /, accessibility 95, SEO 90)
         if: success() || failure()
         env:
           LHCI_VERSION: 0.15.1

@@ -26,6 +26,10 @@ describe('query parsing', () => {
     expect(filtreOku(new URL('http://x/?x=1')).ok).toBe(false);
     expect(filtreOku(new URL('http://x/?court=a&court=b')).ok).toBe(false);
     expect(filtreOku(new URL('http://x/?from=13')).ok).toBe(false);
+    // Dates that PostgreSQL would refuse are a 400, not a 500.
+    expect(filtreOku(new URL('http://x/?from=2026-02-30')).ok).toBe(false);
+    expect(filtreOku(new URL('http://x/?to=0000')).ok).toBe(false);
+    expect(filtreOku(new URL('http://x/?from=2024-02-29')).ok).toBe(true);
   });
 });
 

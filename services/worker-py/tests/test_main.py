@@ -94,6 +94,25 @@ def test_loop_survives_a_failing_round_and_waits() -> None:
     assert ("round failed", {"error": "ConnectionError"}) in logs
 
 
+def test_a_long_drain_keeps_the_heartbeat_fresh() -> None:
+    """One round drains the whole queue; the probe must not call a working loop stuck."""
+    now = [0.0]
+    stop = threading.Event()
+    hb = Heartbeat(max_age=60, clock=lambda: now[0])
+    alive: List[bool] = []
+
+    def handler(job):
+        alive.append(hb.alive())
+        now[0] += 40.0  # each job is well under max_age, the drain is not
+        return {"ok": True}
+
+    p = {"recordId": "00000000-0000-4000-8000-000000000001"}
+    conn = FakeConn([(f"j{i}", "anon.run", p, 1, 5) for i in range(4)])
+    WorkerLoop(JobConsumer("w", {JobType.ANON_RUN: handler}), conn, lambda s: stop.set(), stop, hb, batch=1,
+               log=lambda *a, **k: None).run()
+    assert alive == [True] * 4
+
+
 def test_health_probe_reflects_the_heartbeat() -> None:
     now = [0.0]
     hb = Heartbeat(max_age=10, clock=lambda: now[0])
@@ -147,3 +166,27 @@ def test_anon_run_commits_or_rolls_back_as_one_transaction() -> None:
 
 def test_main_without_database_url_exits_non_zero() -> None:
     assert main({}) == 1
+
+
+def test_worker_id_is_unique_per_process_even_with_the_same_pid() -> None:
+    """Every container runs the worker as the same PID; two of them share the queue during a deployment."""
+    from core.main import create_worker_id
+
+    first, second = create_worker_id("worker-py"), create_worker_id("worker-py")
+    assert first != second and first.startswith("worker-py-")
+
+
+def test_loop_ends_when_its_connection_is_closed() -> None:
+    """A dead jobs connection never comes back by itself: main() exits non-zero and the platform restarts it."""
+
+    class Closed:
+        closed = True
+
+        def cursor(self):
+            raise ConnectionError("the connection is closed")
+
+    stop = threading.Event()
+    loop = WorkerLoop(JobConsumer("w", {JobType.ANON_RUN: lambda j: {}}), Closed(), lambda s: stop.set(), stop,
+                      Heartbeat(60), log=lambda *a, **k: None)
+    with pytest.raises(ConnectionError):
+        loop.run()

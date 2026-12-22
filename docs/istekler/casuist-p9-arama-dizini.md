@@ -76,3 +76,8 @@ karakteri>` (revizyon `kazuist_manifest.json` içindedir, yoksa `local`). Farkl�
 - `embed.chunks` tüketicisi yeni tüketici kuralına uyar: yük `{recordId}` UUID olmazsa iş `invalid payload` ile
   gömülür. `nlp/tests/test_pg.py` gerçek PostgreSQL 18'de yeni tüketiciyle 4/4 geçti.
 - Madde 1 (`testpaths`) orkestranın, madde 4 altyapının; bu sonuç onları değiştirmez.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Madde 1 yapıldı: `services/worker-py/pyproject.toml:47` `testpaths`. Madde 2 ve 3 v1.5 ile yapıldı (Sonuç bölümü).
+- Açık, madde 4: `nlp.reconcile` zamanlayıcısı yok.

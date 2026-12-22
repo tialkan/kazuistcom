@@ -132,6 +132,45 @@ describe('negative balance only through clawback (D1, 4.5/11)', () => {
     expect(l.balance(W)).toBe(200);
     expect(l.wallet(W).debt).toBe(0);
   });
+
+  it('credits released from a hold cover the debt, so a positive balance is spendable again', () => {
+    const l = new Ledger();
+    l.grant({ key: 'g1', walletId: W, source: 'paket', credits: 100, originRef: 'a', now: t0 });
+    l.reserve({ operationId: 'x', walletId: W, estimatedCredits: 100, now: t0 });
+    l.settle({ walletId: W, operationId: 'x', outcome: 'tamam', actualCredits: 100, now: t0 });
+    l.grant({ key: 'g2', walletId: W, source: 'paket', credits: 200, originRef: 'b', now: t0 });
+    l.reserve({ operationId: 'y', walletId: W, estimatedCredits: 150, now: t0 });
+    l.clawback({ key: 'cb', walletId: W, originRef: 'a', reason: 'ters_ibraz', now: t0 });
+    expect(l.wallet(W).debt).toBe(50);
+    l.settle({ walletId: W, operationId: 'y', outcome: 'cekimser', now: t0 });
+    expect(l.balance(W)).toBe(100);
+    expect(l.wallet(W).debt).toBe(0);
+    expect(
+      l.reserve({ operationId: 'z', walletId: W, estimatedCredits: 100, now: t0 }).estimatedCredits,
+    ).toBe(100);
+  });
+
+  it('credits released to an expired promotional lot expire and do not pay the debt', () => {
+    const l = new Ledger();
+    const later = addDays(t0, 1);
+    l.grant({ key: 'g1', walletId: W, source: 'paket', credits: 100, originRef: 'a', now: t0 });
+    l.reserve({ operationId: 'x', walletId: W, estimatedCredits: 100, now: t0 });
+    l.settle({ walletId: W, operationId: 'x', outcome: 'tamam', actualCredits: 100, now: t0 });
+    l.grant({
+      key: 'p',
+      walletId: W,
+      source: 'promosyon',
+      credits: 50,
+      originRef: 'p',
+      now: t0,
+      expiresAt: new Date(t0.getTime() + 60_000),
+    });
+    l.reserve({ operationId: 'y', walletId: W, estimatedCredits: 50, now: t0 });
+    l.clawback({ key: 'cb', walletId: W, originRef: 'a', reason: 'ters_ibraz', now: t0 });
+    l.sweepExpired(W, later);
+    expect(l.wallet(W).debt).toBe(100);
+    expect(l.balance(W)).toBe(-100);
+  });
 });
 
 describe('4.5 rules', () => {

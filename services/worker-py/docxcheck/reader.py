@@ -231,6 +231,9 @@ class Docx:
     footnote_count: int
 
 
+# Content controls inside content controls; real documents stay in single digits.
+MAX_SDT_DEPTH = 100
+
 _HEADING_NAME = re.compile(r"^(?:heading|başlık)\s*(\d)$")
 
 
@@ -293,7 +296,9 @@ def _body_paragraphs(body: ET.Element) -> Iterator[Tuple[ET.Element, bool]]:
     """Paragraphs in document order. Table content is skipped; content controls (a table of contents) are
     entered and flagged."""
 
-    def walk(parent: ET.Element, toc: bool) -> Iterator[Tuple[ET.Element, bool]]:
+    def walk(parent: ET.Element, toc: bool, depth: int = 0) -> Iterator[Tuple[ET.Element, bool]]:
+        if depth > MAX_SDT_DEPTH:
+            raise DocxError("bad_xml")
         for ch in parent:
             if ch.tag == q("p"):
                 yield ch, toc
@@ -302,7 +307,7 @@ def _body_paragraphs(body: ET.Element) -> Iterator[Tuple[ET.Element, bool]]:
                 is_toc = gallery is not None and (attr(gallery, "val") or "").lower().startswith("table of")
                 content = ch.find(q("sdtContent"))
                 if content is not None:
-                    yield from walk(content, toc or is_toc)
+                    yield from walk(content, toc or is_toc, depth + 1)
 
     return walk(body, False)
 

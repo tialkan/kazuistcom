@@ -19,7 +19,7 @@ interface Props {
 
 /** A deck: progress, the spaced repetition session, one round per game and a round of the wrong answers. */
 export function DesteEkrani({ kartlar, bekleyen }: Props) {
-  const { depo } = useDepo();
+  const { depo, yenile } = useDepo();
   const [mod, setMod] = useState<Mod | null>(null);
   const idler = useMemo(() => kartlar.map((k) => k.id), [kartlar]);
   const ilerleme = depo ? desteIlerlemesi(idler, depo, new Date()) : null;
@@ -38,7 +38,10 @@ export function DesteEkrani({ kartlar, bekleyen }: Props) {
     );
   }
 
-  const kapat = () => setMod(null);
+  const kapat = () => {
+    yenile(); // the session kept its own copy; show the progress it saved
+    setMod(null);
+  };
   if (mod === 'calis')
     return <Calisma key="calis" kartlar={kartlar} baslik={tr.calisma.baslik} kapat={kapat} />;
   if (mod === 'yanlis') {

@@ -1,3 +1,15 @@
+## 22 Aralık 2026, tam proje denetimi (denetim/tam-tarama)
+
+- Sekiz paket alt ajanlarla tarandı; emin olunan hatalar düzeltildi, gerisi karar için listelendi. Tek yönetim dosyası
+  `review.md`: bölüm 4 düzeltmeler, bölüm 5 karar bekleyenler, bölüm 6 bakılmayan yerler. Önceki `review.md`
+  `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` oldu.
+- Bağımlılık açıkları kapandı (next 16.4.5 ve geçişli paketler). Tek istisna `transformers` CVE-2026-145808, gerekçesi
+  `tests/security/tarama/tarama.sh` içinde.
+- CI artık worker-py'nin PostgreSQL testlerini ve `eval/rag/olc.ts` ölçümünü de koşar.
+- Maskeleme motoru anon-0.5.0; ölçüm raporları hâlâ 0.4.0 içindir, yeniden ölçülmeli (review.md E bölümü).
+- Canlı geçici site değişmedi. Güvenlik başlıkları Coolify'da Redeploy ister; geri sayım metni, `noindex` ve `localhost`
+  adresleri için review.md O1.
+
 ## 28 Kasım 2026, /kazu: Word olarak indir (feat/kazu-word-aktarim)
 
 - Yazım masasına "Word olarak indir" düğmesi: taslak tarayıcıda `docx` ile .docx olur (ADR-0040 madde 4). A4, 2,5 cm kenar, Times New Roman 12, 1,5 satır, iki yana yaslı gövde, ilk satır girintisi, kalın bölüm başlıkları (anahat düzeyli), numaralı ve madde listeleri, blok alıntı, alt bilgide sayfa numarası.

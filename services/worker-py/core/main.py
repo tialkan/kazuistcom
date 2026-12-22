@@ -21,6 +21,7 @@ import signal
 import sys
 import threading
 import time
+import uuid
 from contextlib import AbstractContextManager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable, Dict, Mapping, Optional
@@ -35,8 +36,14 @@ def json_log(msg: str, **extra: Any) -> None:
                       **extra}), flush=True)
 
 
+def create_worker_id(service: str) -> str:
+    """Lock owner name of one process. The PID alone is not unique: every container runs the worker as the same
+    PID, and during a deployment two of them share the queue."""
+    return f"{service}-{os.getpid()}-{uuid.uuid4().hex[:8]}"
+
+
 class Heartbeat:
-    """Liveness: the loop beats every round; stale beyond max_age seconds means stuck."""
+    """Liveness: the loop beats every round and before every claim; stale beyond max_age seconds means stuck."""
 
     def __init__(self, max_age: float, clock: Callable[[], float] = time.monotonic):
         self.max_age = max_age
@@ -128,6 +135,7 @@ class WorkerLoop:
             cur.execute(RELEASE_STALE_JOBS_SQL, {"seconds": self.stale_seconds})
         for job_type in list(self.consumer.handlers):
             while not self.stop.is_set():
+                self.heartbeat.beat()  # draining a long queue is progress, not a stuck loop
                 with self.conn.cursor() as cur:
                     n = self.consumer.run_once(cur, job_type, self.batch)
                 ran += n
@@ -143,6 +151,8 @@ class WorkerLoop:
                 self.round()
             except Exception as exc:  # noqa: BLE001 - database down or similar; class name only
                 self.log("round failed", error=type(exc).__name__)
+                if getattr(self.conn, "closed", False):
+                    raise  # it never reopens by itself: main() exits and the platform restarts the worker
             if self.stop.is_set():
                 break
             self.wait(self.poll_seconds)
@@ -177,7 +187,7 @@ def main(env: Optional[Mapping[str, str]] = None) -> int:
     except Exception as exc:  # noqa: BLE001 - misconfiguration (for example a NER model missing on disk)
         json_log("startup failed", error=type(exc).__name__)
         return 1
-    consumer = JobConsumer(f"worker-py-{os.getpid()}", handlers)
+    consumer = JobConsumer(create_worker_id("worker-py"), handlers)
     heartbeat = Heartbeat(max_age=max(60.0, poll * 6))
     health = start_health_server(heartbeat, env.get("KAZUIST_HEALTH_HOST", "127.0.0.1"),
                                  int(env.get("KAZUIST_HEALTH_PORT", "8000")))

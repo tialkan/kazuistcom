@@ -21,3 +21,11 @@ Kimden: yazma (dal codex/dalga2-yazma). Kime: mimar. Aciliyet: modül bu istekle
 ## Geriye uyumluluk
 
 Hepsi ekleme; mevcut istemci yok. Yıkıcı migration yok.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Uç 1 ve 2 yapıldı (`packages/contracts/openapi.yaml:750,773`; v1.5 ve 1.5.1, #79, #90). Uç 3: `/v1/templates/docx`
+  `planlandi` olarak duruyor (`:824`).
+- Şema 2 yapıldı: `apps/worker-node/src/account/purge.ts:69-73`.
+- Açık, şema 1: `profiles.kalemcik_hitap` yok, hitap `reminders` satırında duruyor.
+- Uç 4-6 ve şema 3-4 bu denetimde doğrulanmadı.

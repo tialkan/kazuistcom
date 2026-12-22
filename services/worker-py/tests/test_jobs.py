@@ -277,3 +277,26 @@ def test_heartbeat_reports_a_lost_lock_once() -> None:
                 log=lambda m, **kw: logs.append((m, kw.get("step")))).run_once(cur, JobType.ANON_RUN)
     assert logs.count(("lock lost", "heartbeat")) == 1
     assert ("lock lost", "complete") in logs
+
+
+def test_a_waiting_job_of_the_batch_renews_its_lock_or_is_left_alone() -> None:
+    """The batch is locked at the claim; while the first job runs, a waiting one may be released as stale and taken
+    by another worker (same rule as apps/worker-node/src/queue.ts)."""
+
+    class BatchCursor(FakeCursor):
+        def execute(self, query: str, params: Optional[Dict[str, Any]] = None) -> None:
+            super().execute(query, params)
+            if "SKIP LOCKED" in query:
+                self._rows = [(j, "anon.run", self.payload, 1, 5) for j in ("j1", "j2", "j3")]
+            elif (params or {}).get("id") == "j2":
+                self._rows = []  # another worker holds j2 now
+
+    cur = BatchCursor()
+    ran: List[str] = []
+    logs: List[tuple] = []
+    consumer = JobConsumer("w", {JobType.ANON_RUN: lambda job: ran.append(job.id)},
+                           log=lambda m, **kw: logs.append((m, kw["jobId"], kw["step"])))
+    assert consumer.run_once(cur, JobType.ANON_RUN) == 3
+    assert ran == ["j1", "j3"]
+    assert cur.kinds() == ["claim", "complete", "heartbeat", "heartbeat", "complete"]
+    assert logs == [("lock lost", "j2", "start")]

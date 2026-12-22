@@ -40,3 +40,9 @@ dışa aktarma cevabı `text/plain`; dosya adı `Content-Disposition` ile verili
 
 `tests/e2e/adresler.ts` listesine `/ara` ve `/kaydettiklerim`; IDOR testi (başka kullanıcının öğesini silme 404)
 birim testte var (`kutuphane.test.ts`).
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Madde 1 yapıldı: `docs/sahiplik.md` casuist satırı. Madde 4 yapıldı: `tests/e2e/adresler.ts` `ANA_SAYFALAR`.
+- Açık, madde 2: `LibraryItem` (`packages/contracts/openapi.yaml:2924`) `record` taşımıyor.
+- Açık, madde 3: İSNAD, OSCOLA ve Bluebook 400 döner (`apps/web/src/app/kaydettiklerim/_sunucu/kutuphane.ts`).

@@ -5,6 +5,7 @@ import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { asciiSlug, sablonDosyaAdi } from './_cekirdek/dosya-adi.ts';
 import { sablonUret } from './_cekirdek/docx-uret.ts';
+import { docxKelimeSayimi, kelimeSay } from './_cekirdek/kelime-say.ts';
 import {
   alanDegistir,
   alanSemalari,
@@ -49,6 +50,8 @@ import {
   sirala,
   tanimdanUzun,
 } from './_cekirdek/kisaltmalar.ts';
+import { istisnaMetni } from './_bilesen/yardimci.ts';
+import { zip } from './_test/zip.ts';
 import { kopyalar } from './_veri/uret.ts';
 
 const yol = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -907,5 +910,76 @@ describe('content files and their JSON copies', () => {
     }
     for (const k of ['AYM', 'HGK', 'TBK', 'm.', 'vd.', 'bkz.', 's.', 'age.', 'dn.', 'E.', 'K.', 'T.', 'RG'])
       expect(kisalar).toContain(k);
+  });
+});
+
+describe('unusual and hostile documents', () => {
+  const paragraf = (s: string) => `<w:p><w:r><w:t>${s}</w:t></w:r></w:p>`;
+  const belge = (govde: string) => ({ name: 'word/document.xml', data: Buffer.from(govde) });
+
+  it('refuses a zip that repeats document.xml, so one small file cannot be inflated many times', async () => {
+    const tekrarli = new Uint8Array(zip([belge(paragraf('bir')), belge(paragraf('iki'))]));
+    await expect(metinCikar(tekrarli, 'a.docx')).rejects.toMatchObject({ kod: 'zip_bomba' });
+    expect(() => docxKelimeSayimi(tekrarli)).toThrow(new YuklemeHatasi('zip_bomba'));
+    const dipnot = { name: 'word/footnotes.xml', data: Buffer.from(paragraf('not')) };
+    expect(() => docxKelimeSayimi(new Uint8Array(zip([belge(paragraf('bir')), dipnot, dipnot])))).toThrow(
+      new YuklemeHatasi('zip_bomba'),
+    );
+  });
+  it('replaces a character reference outside Unicode instead of failing', () => {
+    expect(docxXmlMetni(paragraf('a&#x110000;b&#xD800;c&#0;d'))[0]?.metin).toBe('a\uFFFDb\uFFFDc\uFFFDd\n');
+  });
+  it('keeps the text after a text box and reads the box once', () => {
+    const kutu = '<w:txbxContent><w:p><w:r><w:t>kutu</w:t></w:r></w:p></w:txbxContent>';
+    const xml =
+      `<w:p><w:r><w:t>önce</w:t></w:r><w:r><mc:AlternateContent><mc:Choice>${kutu}</mc:Choice>` +
+      `<mc:Fallback>${kutu}</mc:Fallback></mc:AlternateContent></w:r><w:r><w:t>sonra devam</w:t></w:r></w:p>`;
+    expect(docxXmlMetni(xml)[0]?.metin).toBe('önce\nkutu\nsonra devam\n');
+  });
+  it('goes on after an empty fallback', () => {
+    expect(docxXmlMetni(`<mc:Fallback/>${paragraf('bir')}<mc:Fallback />${paragraf('iki')}`)[0]?.metin).toBe(
+      'bir\niki\n',
+    );
+  });
+  it('scans unclosed paragraphs in linear time', () => {
+    const t0 = performance.now();
+    docxXmlMetni('<w:p >'.repeat(60_000));
+    expect(performance.now() - t0).toBeLessThan(1000);
+  });
+  it('counts a word written with combining marks once', () => {
+    expect(kelimeSay('Yargıtay görüşü değişti'.normalize('NFD'))).toBe(3);
+  });
+  it('quotes the guide exactly although ligatures and combining marks change the length', () => {
+    const metin = `Tariﬁ ve sınıﬂandırma. ${'Aşağıdaki şekilde'.normalize('NFD')} yazılır: üst kenar 3 cm bırakılır. Son.`;
+    const b = alintiyiBul([{ sayfa: 1, metin }], [normallestir(metin)], 'üst kenar 3 cm bırakılır', 1);
+    expect(b?.alinti).toBe('üst kenar 3 cm bırakılır');
+    const nfd = 'Kenar üstü'.normalize('NFD');
+    expect(alintiyiBul([{ sayfa: 1, metin: nfd }], [normallestir(nfd)], 'Kenar üstü', 1)?.alinti).toBe(nfd);
+  });
+  it('selects parts of a long guide without pages instead of nothing, and keeps neighbours together', () => {
+    const dolgu = 'Bu bölüm genel açıklama içerir.\n'.repeat(400);
+    const kural = 'Kenar boşlukları üst 3 cm, alt 3 cm, yazı tipi Times New Roman 12 punto olur.\n';
+    const secili = sayfaSec([{ sayfa: null, metin: dolgu + kural + dolgu }], 6000);
+    expect(secili.length).toBeGreaterThan(0);
+    expect(secili.some((s) => s.metin.includes(kural.trim()))).toBe(true);
+    expect(secili.reduce((n, s) => n + s.metin.length + 16, 0)).toBeLessThanOrEqual(6000);
+  });
+  it('takes a rule from the middle of a long guide without pages, with its excerpt', async () => {
+    const dolgu = 'Bu bölüm genel açıklama içerir.\n'.repeat(6000);
+    const kural = 'Sayfa kenar boşlukları üst 3 cm olarak bırakılır.\n';
+    const m = sahteModel({
+      haiku: cevap({ mTop: { deger: 3, sayfa: null, alinti: 'kenar boşlukları üst 3 cm olarak' } }),
+    });
+    const r = await kuralCikar([{ sayfa: null, metin: dolgu + kural + dolgu }], 'tez', m);
+    expect(m.istemler[0]).toContain(kural.trim());
+    expect(m.istemler[0]?.length).toBeLessThan(240_000);
+    expect(r.dusenler).toEqual([]);
+    expect(r.kayit.kaynaklar.mTop).toBe('kilavuz');
+    expect(r.kayit.kanitlar.mTop).toEqual({ sayfa: null, alinti: 'kenar boşlukları üst 3 cm olarak' });
+  });
+  it('never shows the English message of a browser error', () => {
+    expect(istisnaMetni(new TypeError('Failed to fetch'), 'yedek')).toBe('yedek');
+    expect(istisnaMetni(new SyntaxError('Unexpected token'), 'yedek')).toBe('yedek');
+    expect(istisnaMetni(new Error('Dosya çok büyük.'), 'yedek')).toBe('Dosya çok büyük.');
   });
 });

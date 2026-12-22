@@ -24,3 +24,8 @@ Kullanıcıya tek ve anlaşılır kural; iOS ve web arasında bakiye eşitliği.
 ## Durum
 
 Kabul edildi (Tarık İsmet Alkan, 19 Ekim 2026).
+
+## Not (denetim, 22 Aralık 2026)
+
+Karar metni değişmedi. ADR-0029 (27 Ekim 2026) bu gelir modelini değiştirdi: bütün özellikler ve BYOK ücretsizdir, tek
+gelir isteğe bağlı platform YZ kredisidir, yeni abonelik satılmaz.

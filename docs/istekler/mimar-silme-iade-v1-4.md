@@ -43,3 +43,7 @@ Belirsiz veya kesin başarısız kalemin tutması açık kalır; yalnız açık 
 çağırabilir. Manual metadata değişikliği yalnız bekliyor -> basarili/basarisiz; retry'da bu
 metadata temizlenebilir, eski kanıt append-only audit'te kalır. API guard+2FA/idempotency,
 partial ledger ve sağlayıcı CAS entegrasyonu ödeme/kimlik sahipliğinde; testler fake/PGlite'dir.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+ADR-0028 27 Ekim 2026'da kabul edildi; beş uç `apps/web/src/app/api/v1/admin/refund-requests/**` altında (#50).

@@ -34,3 +34,8 @@ Web fontlarının OFL bildirimleri ve DejaVu fontunun lisans/kaynak kaydı bulun
 6. Son adayın yeniden secret/mahremiyet kontrolü ve açık görünürlük değişikliği onayı.
 
 Public standart runner kullanımı mevcut hesap kilidinin çözüleceği anlamına gelmez. CI çalışmadan PR birleştirilmez.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Karar verildi: Tarık 15 Kasım 2026'da açık depo ve Apache-2.0'ı onayladı (ADR-0029 eki); kökte `LICENSE` var.
+- Açık: kökte `README.md`, `NOTICE`, `CONTRIBUTING.md` ve `SECURITY.md` yok.

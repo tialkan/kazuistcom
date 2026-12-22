@@ -59,7 +59,8 @@ const MESAJLAR: Record<OnayHatasiKodu, string> = {
 export function onayla(k: Kart, editor: string, tarih: string, hmgs: boolean): Kart {
   const s = onaylayabilir(k, editor, hmgs);
   if (!s.evet) throw new OnayHatasi(s.neden, MESAJLAR[s.neden]);
-  return { ...k, editorler: [...k.editorler, { ad: editor.trim(), tarih, surum: k.surum }] };
+  // Approvals of older versions no longer count and would break the schema (two editors, each once).
+  return { ...k, editorler: [...gecerliOnaylar(k), { ad: editor.trim(), tarih, surum: k.surum }] };
 }
 
 export interface KartDegisikligi {

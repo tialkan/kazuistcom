@@ -21,7 +21,7 @@ from . import ENGINE_VERSION
 from .ner import NerBackend, NullBackend, has_model, ner_required, normalize_spans
 from .policy import Policy, default_policy
 from .roles import (Labeler, find_cued_persons, find_panel_members, find_suffixed_names, infer_role,
-                    propagate, tr_fold)
+                    name_words, propagate, tr_fold)
 from .sensitive import find_child_details, find_m6, has_child
 from .spans import Span, resolve_overlaps
 from .structural import detect_structural
@@ -171,6 +171,38 @@ def _open_panel(text: str, raw: List[Span], spans: List[Span]) -> List[Span]:
             if not f or (s.detector == "context:surname" and tr_fold(text[s.start:s.end]) in closed)]
 
 
+_OTHER_WORD = re.compile(r"(?<!['’])\b\w+")
+
+
+def _uncovered_parts(text: str, raw: List[Span], spans: List[Span]) -> List[Span]:
+    """`spans` plus the parts of detections that lost an overlap and that no kept span covers: "Nur" when the
+    mention "Selin Akbulut" beats the wider "Nur Selin Akbulut", "Selin" when "Ak Tezcan" beats "Selin Ak".
+    Each part keeps the entity and score of its own detection, so a weak one goes to the editor queue. Of a
+    person only name words count; places stay readable (Ek E) and never add a part."""
+    covered = bytearray(len(text))
+    for s in spans:
+        covered[s.start : s.end] = b"\x01" * s.length
+    parts: List[Span] = []
+    for s in sorted(raw, key=lambda s: (-s.score, -s.length, s.start)):
+        if s.entity == "LOCATION":
+            continue
+        a = covered.find(0, s.start, s.end)
+        while a != -1:
+            b = covered.find(1, a, s.end)
+            b = s.end if b == -1 else b
+            if (a, b) == (s.start, s.end):
+                part: Optional[Span] = s  # lost to a span that lost in turn
+            else:
+                words = (name_words(text, a, b) if s.entity == "PERSON"
+                         else [m.span() for m in _OTHER_WORD.finditer(text, a, b)])
+                part = s.with_(start=words[0][0], end=words[-1][1], key=None, role=None) if words else None
+            if part is not None:
+                parts.append(part)
+                covered[part.start : part.end] = b"\x01" * part.length
+            a = covered.find(0, b, s.end)
+    return sorted([*spans, *parts], key=lambda s: s.start) if parts else spans
+
+
 def _sole_proprietor(text: str, spans: List[Span]) -> List[Span]:
     out = []
     for s in spans:
@@ -220,7 +252,7 @@ def anonymize(
     if child:
         raw += find_child_details(text)
 
-    spans = resolve_overlaps(raw)
+    spans = _uncovered_parts(text, raw, resolve_overlaps(raw))
     spans = _sole_proprietor(text, spans)
 
     # High court members stay open only when the official source publishes them (Ek E).
