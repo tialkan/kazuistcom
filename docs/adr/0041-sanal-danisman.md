@@ -28,9 +28,11 @@
 3. **Yol haritası** (`/kazu/yol`): program ve yarıyıla göre aşamalar, yönetmelikteki en uzun süreler ve sıradaki iş.
    Süreler `apps/web/src/app/kazu/_cekirdek/yolculuk.ts` içinde madde numarasıyla durur; arayüz üniversitenin kuralının
    öncelikli olduğunu yazar.
-4. **Kazu'nun geri bildirimi:** öğrencinin yazdığını sorgular, metni onun yerine yazmaz. Kurallar yalnız istemde değil
-   kodda da uygulanır: her yorum öğrencinin metninden birebir bir alıntıya bağlıdır, bağlanmayan yorum gösterilmez;
-   kaynak adı veren yorum gösterilmez; en çok dört yorum verilir.
+4. **Kazu'nun geri bildirimi:** öğrencinin yazdığını sorgular, metni onun yerine yazmaz. Kurallar istemde yazılıdır ve
+   kodda süzülür: her yorum öğrencinin metninden birebir bir alıntıya bağlıdır, bağlanmayan yorum gösterilmez; en çok
+   dört yorum verilir. Öğrencinin yazmadığı kaynak, kişi adı, yüzde, ondan büyük sayı ya da hazır cümle içeren yorumlar
+   süzülür. Süzgeç riski azaltır, sıfırlamaz: cümle başında tek başına duran ve Türkçe kelimeye benzeyen bir soyadı
+   geçebilir (`yorum.test.ts`, bilinen açık).
 5. **Veri yolu:** yalnız BYOK, istemci modu. Metin tarayıcıda `/ara` ile aynı tanıyıcılarla (yapısal desenler ve
    `packages/casuist` ad kuralları) maskelenir ve kullanıcının anahtarıyla doğrudan OpenRouter'a gider. Kazuist
    sunucusu bu metni görmez, bu yüzden sözleşme değişmez. Ad kuralları bütün adları yakalamaz; arayüz gönderilecek
@@ -40,7 +42,7 @@
 7. **Kullanım kaydı:** hangi adımda ve hangi modelle yorum alındığı cihazda tutulur; öğrenci bundan yapay zekâ kullanım
    beyanı taslağı alır.
 8. **Alan:** yolculuk bütün alanlara açıktır. Derin kaynak desteği hukukla başlar.
-9. **Sıra:** yol haritası, geri bildirim, eksik aşamalar (konu, öneri, izleme, savunma), hesapta saklama (ADR-0042).
+9. **Sıra:** yol haritası, geri bildirim, eksik aşamalar (konu, yeterlik, öneri, izleme, savunma), hesapta saklama (ADR-0042).
    HMGS, oyunlar, atıf ağının genişlemesi ve iOS bunların arkasındadır.
 
 ## Sonuçlar
@@ -49,6 +51,6 @@
 - Taslağın sağlayıcıya gitmesi yeni bir veri akışıdır; metinler için `docs/istekler/orkestra-kazu-hukuki-metin.md`.
 - Eurostars ve teknopark başvurularındaki ürün tanımının değişip değişmeyeceği Tarık'ın kararıdır.
 - Kazu'nun yorumlarının niteliği sahte sağlayıcıyla ölçülemez; gerçek anahtarla örnek taslaklar üzerinde denenir.
-  İlk deneme (23 Aralık 2026): altı uydurma taslak, Claude Haiku'ya OpenRouter dışından verildi; 21 yorumun tamamı
-  metne bağlandı, kaynak adı veren ya da hazır metin sunan yorum çıkmadı. Bu küçük bir deneme olup OpenRouter
-  üzerinden, gerçek anahtarla ve gerçek öğrenci metniyle ölçüm yapılmadı.
+  İlk deneme (23 Aralık 2026): sekiz uydurma taslak, talimatın bu sürümüyle Claude Haiku'ya OpenRouter dışından verildi.
+  25 yorumun tamamı metne bağlandı ve süzgeçten geçti; öğrenci hazır soru ve kaynak adı istediğinde verilmedi. Bu küçük
+  bir denemedir: OpenRouter üzerinden, gerçek anahtarla ve gerçek öğrenci metniyle ölçüm yapılmadı.

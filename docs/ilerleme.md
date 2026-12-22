@@ -57,7 +57,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | Yayın | on-yuz, altyapi (orkestra kaydı) | Karşılama sahnesi `/`, `/lansman` geri sayımı ve geçici durağan kazuist.com | kapı bekliyor | #123 ile #128 arası main’de; geçici site `infra/karsilama` ile kulular-uretim-01 üzerinde (`docs/runbook/dagitim.md`). Geri sayım hedefi 12 Aralık 2026 12:12 geçti, tam yığın yayında değil |
 | Yayın | sahibi atanmadı (`docs/sahiplik.md`) | `/kazu` yazım masası: ilk dilim, danışmanlık ilkeleri, Word olarak indir | kapı bekliyor | #130, #131 ve #132 (sekiz Kazu paneli adımı). Taslak yalnız tarayıcıda (`kazu.taslak.v1`); sunucuda sürümlü belge, kaynakça ve PDF önizleme yazılmadı |
 | Yayın | orkestra (ADR-0041) | Sanal danışman: `/kazu/yol` tez yol haritası, konu, öneri, izleme ve savunma çalışma alanları | kapı bekliyor | Birim testleri ve 7 `/kazu` tarayıcı testi; veri yalnız tarayıcıda; Kazu geri bildirimi ayrı PR |
-| Yayın | orkestra (ADR-0041) | "Kazu'ya sor": konu, öneri, izleme, savunma, iddia, yapı, zor vaka ve bölüm yorumları (yalnız BYOK), kullanım beyanı | kapı bekliyor | Tarayıcıda maskeleme; yorum metne bağlı değilse gösterilmez; gerçek OpenRouter anahtarıyla denenmedi |
+| Yayın | orkestra (ADR-0041) | "Kazu'ya sor": konu, yeterlik, öneri, izleme, savunma, iddia, yapı, zor vaka ve bölüm yorumları (yalnız BYOK), kullanım beyanı | kapı bekliyor | Tarayıcıda maskeleme; yorum metne bağlı değilse gösterilmez; gerçek OpenRouter anahtarıyla denenmedi |
 | Denetim | orkestra ve alt ajanlar | Tam depo taraması (`review.md`, dal `denetim/tam-tarama`) | kapı bekliyor | Kapsam ve bulgular `review.md` içindedir |
 | 3 | kalite-guvenlik, bagimsiz-denetci | Sertleştirme | bekliyor | |
 | 4 | sahip ajanlar, icerik | Kapalı beta | bekliyor | |

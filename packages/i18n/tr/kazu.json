@@ -317,6 +317,20 @@
           "2": "Konuları haftalara bölün, her konu için bir sayfalık özet çıkarın.",
           "3": "Yazılı sınavı süre tutarak en az iki kez deneyin.",
           "4": "Tez sorunuzu birkaç dakikada anlatmayı deneyin."
+        },
+        "alan": {
+          "soru": {
+            "etiket": "Çalıştığınız sınav sorusu",
+            "ipucu": "Önceki yılların sorularından ya da komitenin konu listesinden birini yazın."
+          },
+          "cevap": {
+            "etiket": "Kitaba bakmadan yazdığınız cevap",
+            "ipucu": "Önce tanım, sonra ilişki, sonra farklı görüş. Sınavdaki gibi süre tutun."
+          },
+          "emin": {
+            "etiket": "Emin olamadığınız yerler",
+            "ipucu": "Cevaptan sonra kaynaktan denetleyeceğiniz bilgileri yazın."
+          }
         }
       },
       "oneri": {
@@ -510,6 +524,7 @@
     "kopyalanamadi": "Kopyalanamadı. Metni seçip elle kopyalayın.",
     "adim": {
       "konu": "Tez konusu ve araştırma sorusu",
+      "yeterlik": "Yeterlik sınavına hazırlık",
       "oneri": "Tez önerisi",
       "izleme": "Tez izleme raporu",
       "savunma": "Savunma hazırlığı",

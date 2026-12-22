@@ -26,6 +26,8 @@ test('a doctoral student gets the proposal date and a Word file of the proposal'
   await page.goto('/kazu/yol');
   await page.getByLabel('Programınız').selectOption('dr');
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await page.getByRole('button', { name: /Yeterlik sınavı/ }).click();
+  await page.getByLabel('Kitaba bakmadan yazdığınız cevap').fill('Güvenirlik ölçmenin tutarlılığıdır.');
   await page.getByRole('button', { name: /Tez önerisi savunması/ }).click();
   await page.getByLabel('Yeterlik sınavını geçtiğiniz tarih').fill('2026-12-23');
   await expect(page.getByText('en geç 23 Haziran 2027')).toBeVisible();
