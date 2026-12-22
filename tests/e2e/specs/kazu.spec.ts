@@ -51,3 +51,39 @@ test('a failed save is said, never shown as saved', async ({ page }) => {
   await expect(page.getByRole('alert').filter({ hasText: 'kaydedilemiyor' })).toBeVisible();
   await expect(page.locator('.kazu-durum')).not.toContainText('kaydedildi');
 });
+
+test('the panel keeps its work and the check follows the text', async ({ page }) => {
+  await basla(page, 'Panel taslağı');
+  const panel = page.getByRole('complementary', { name: 'Kazu' });
+  await panel
+    .getByRole('textbox', { name: 'Bir cümlelik cevabın ne?' })
+    .fill('Bilgilendirme tek başına yetmez.');
+  await panel.getByRole('button', { name: /Teslim öncesi kontrol/ }).click();
+  const ozet = panel.getByRole('listitem').filter({ hasText: 'Özet bölümü boş değil' });
+  await expect(ozet).toContainText('Eksik');
+  await page.getByRole('textbox', { name: 'Metin' }).locator('p').first().click();
+  await page.keyboard.type('Bu çalışma bir iddia kurar.');
+  await expect(ozet).toContainText('Tamam');
+  await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
+  await page.reload();
+  await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
+  await expect(panel.getByRole('textbox', { name: 'Bir cümlelik cevabın ne?' })).toHaveValue(
+    'Bilgilendirme tek başına yetmez.',
+  );
+});
+
+test('a draft saved before the panel existed still opens with its claim card', async ({ page }) => {
+  await page.addInitScript((k) => {
+    if (localStorage.getItem(k)) return;
+    const govde = {
+      type: 'doc',
+      content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Eski metin.' }] }],
+    };
+    const iddia = { sorun: 'Eski sorun', cevap: '', yakin: '', katki: '' };
+    localStorage.setItem(k, JSON.stringify({ tur: 'tez', baslik: 'Eski taslak', govde, iddia }));
+  }, ANAHTAR);
+  await page.goto('/kazu');
+  await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
+  await expect(page.getByRole('textbox', { name: 'Metin' })).toContainText('Eski metin.');
+  await expect(page.getByRole('textbox', { name: 'Araştırma sorun ne?' })).toHaveValue('Eski sorun');
+});

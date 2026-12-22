@@ -156,6 +156,8 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - C1: `/kazu` yeni çalışma, kayıtlı taslağı yalnız onayla değiştirir. C2: kesintisiz yazarken ve sayfadan çıkarken de
   kaydeder; kayıt olmazsa uyarır (`kazu/_cekirdek/kayitci.ts`, `tests/e2e/specs/kazu.spec.ts`).
 - C3: Kalemcik'te işlemler ekrandaki projeye gider, geç gelen yanıt yok sayılır.
+- C4 (PR #132): dalın sildiği `infra/karsilama/site` geri alındı, CI artık bu klasörü denetler. Teslim kontrolü alt
+  başlık altındaki metni sayar, silinmiş Özet'i eksik gösterir, numaralı ve kısmen kalın başlığı tanır.
 - CI'ın güvenlik işini kıran iki yeni kayıt kapandı: `better-auth` 1.7.31 (GHSA-q747-mqgr-4gh7), `pypdf` 7.4.2
   (CVE-2026-150312).
 
@@ -167,7 +169,7 @@ Tablolar özettir. Ajan raporlarının tamamı [docs/denetim/2026-12-22](docs/de
 
 | # | Önem | Konu | Öneri |
 |---|---|---|---|
-| O1 | yüksek | Canlı `kazuist.com/lansman` geri sayımı 12 Aralık'ta doldu ve "Kazuist yayında" yazıyor; ürün yayında değil. Canlı ana sayfa ayrıca `noindex` ve `http://localhost:3000` canonical ile çıkıyor (F ajanı buldu, canlıda doğrulandı) | Yeni tarih ya da tarihsiz metin ve dizine açılma kararı; sonra kopyayı `APP_URL=https://kazuist.com`, `KAZUIST_ENV=production` ile üretip yeniden dağıtım. PR #132 aynı kopyayı yeniden üretiyor; önce o birleşmeli |
+| O1 | yüksek | Canlı `kazuist.com/lansman` geri sayımı 12 Aralık'ta doldu ve "Kazuist yayında" yazıyor; ürün yayında değil. Canlı ana sayfa ayrıca `noindex` ve `http://localhost:3000` canonical ile çıkıyor (F ajanı buldu, canlıda doğrulandı) | Yeni tarih ya da tarihsiz metin ve dizine açılma kararı; sonra kopyayı `APP_URL=https://kazuist.com`, `KAZUIST_ENV=production` ile üretip yeniden dağıtım.  |
 | O2 | düşük | `transformers` CVE-2026-145808 tarama istisnası (`tests/security/tarama/tarama.sh`). Yalnız `transformers serve` komutunu etkiler, hiçbir imaja kurulmaz; `gliner` 5.23 altını istediği için yükseltilemiyor | İstisnayı onaylayın; `gliner` izin verince kaldırılır |
 | O3 | orta | Geçici sitede olmayan her adres (`/kvkk`, `/tr/...`, `/robots.txt` sonu) 200 ile karşılama sayfasını döndürüyor; canlıda künye ve aydınlatma sayfası yok | 404 durum kodu, gerçek `robots.txt`, künye sayfası. Eski Casuist adreslerinin dizinini etkilediği için sorulur |
 
@@ -213,7 +215,6 @@ C1 ile C3 düzeltildi (bölüm 4). İki sekmede açık `/kazu` hâlâ birbirinin
 
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
-| C4 | yüksek | PR #132 | Dal, canlı sitenin durağan kopyasını (`infra/karsilama/site`, 128 dosya) siliyor; CI bunu denetlemiyor. Ayrıca alt başlık altındaki bölüm boş, silinmiş Özet "tamam" görünüyor; biçimli ya da numaralı başlık tanınmıyor | Birleşmeden önce kopya geri alınmalı, kayıt kodu main'dekiyle uyumlu hâle getirilmeli |
 | C5 | orta | `yazma/_bilesen/KisaltmaAraci.tsx:56` | 200.000 karakterden sonrası sessizce kesiliyor, dipnot okunmuyor | Uyarı göstermek |
 | C6 | orta | `yazma/_sunucu/dergiler.ts:22` | Onay süzgeci 50 sınırından sonra çalışıyor; onaylı dergi listeden düşebilir | Süzgeci sorguya almak |
 | C7 | orta | `SablonAtolyesi.tsx:106`, `docx-uret.ts:268` | Çıkarma sürerken tür değişirse kayıt ayrışıyor; tez şablonu hep "en çok 250 kelime" yazıyor | Türü sonuçtan almak, sayıyı kuraldan okumak |

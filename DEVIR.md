@@ -1,10 +1,16 @@
+## 23 Aralık 2026, Kazu panelinin sekiz adımı (feat/kazu-panel-adimlar, PR #132)
+
+- Panel adımları main ile birleştirildi; kayıt `kayitci.ts` üzerinden yapılır, eski taslaklar (`iddia`) açılır.
+- 28 Kasım'daki "refresh snapshot" commit'i `infra/karsilama/site` klasörünü silmişti; klasör main'deki hâliyle geri geldi.
+- Kazu henüz yapay zekâ kullanmıyor ve taslak yalnız tarayıcıda durur. Tarık'ın 23 Aralık açıklamasıyla ürünün ana
+  amacı lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlıktır; plan.md buna göre henüz güncellenmedi.
+
 ## 22 Aralık 2026, veri kaybı ve personel 2FA düzeltmeleri (duzeltme/veri-kaybi-ve-2fa)
 
 - `review.md` A1, C1, C2 ve C3 kapandı; ayrıntı bölüm 4'ün sonunda. Sözleşme ve şema değişmedi.
 - Aralık'ta yayımlanan iki güvenlik kaydı için bağımlılık yükseldi: `better-auth` ve `@better-auth/passkey` 1.7.31
   (GHSA-q747-mqgr-4gh7), `pypdf` 7.4.2 (CVE-2026-150312).
 - Yeni personel sırası: önce passkey ve doğrulama uygulaması kurulur, sonra rol verilir. Kurtarma yolu henüz yok.
-- PR #132 bu hâliyle birleştirilmemeli: `infra/karsilama/site` klasörünü siliyor (review.md C4).
 
 ## 22 Aralık 2026, tam proje denetimi (denetim/tam-tarama)
 
@@ -17,6 +23,12 @@
 - Maskeleme motoru anon-0.5.0; ölçüm raporları hâlâ 0.4.0 içindir, yeniden ölçülmeli (review.md E bölümü).
 - Canlı geçici site değişmedi. Güvenlik başlıkları Coolify'da Redeploy ister; geri sayım metni, `noindex` ve `localhost`
   adresleri için review.md O1.
+## 28 Kasım 2026, /kazu: Kazu paneli adımları (feat/kazu-panel-adimlar)
+
+- Panel artık danışmanlık ilkelerindeki sekiz adımın hepsini taşır: iddia kartı, alan haritası ve kaynak notları (eser, yer, desteklediği iddia, asıl/ikincil), yapı (bölüm başına kelime ve açık not), sıfırıncı taslak (açık notlar), zor vaka ve karşı görüş provası, dört düzeltme turu, teslim öncesi kontrol (yedi otomatik denetim ve elle işaretlenen maddeler).
+- Saf çözümleme `apps/web/src/app/kazu/_cekirdek/analiz.ts` (4 test); bileşen `_bilesen/KazuPanel.tsx`; çalışma verisi taslakla birlikte tarayıcıda saklanır (`kazu.taslak.v1`, eski `iddia` alanı taşınır).
+- Doğrulama: typecheck, lint, vitest, check-text temiz; Playwright ile 1440 px'te 3 ile 8 arası adımların her biri axe ile 0 ihlal.
+- Sunucu tarafı sürümlü belge, Zotero ve Citeproc, PDF önizleme ve Kazu YZ bağlantısı db/sözleşme ADR'si gerektirir.
 
 ## 28 Kasım 2026, /kazu: Word olarak indir (feat/kazu-word-aktarim)
 
