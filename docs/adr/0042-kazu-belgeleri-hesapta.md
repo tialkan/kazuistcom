@@ -4,7 +4,8 @@
 - Karar kodu: yok (plan 17.3/4; ADR-0040 madde 2, ADR-0041 madde 9)
 - Kaynak: ADR-0041 (ürünün ana amacı sanal tez danışmanlığı; hesapta saklama o sıranın bir adımıdır). Tablo ve uç
   tasarımı orkestranın görev tanımıdır.
-- Durum: Önerildi (23 Aralık 2026). Şema ve sözleşme yalnız ekler, yıkıcı adım yoktur.
+- Durum: Kabul edildi (Tarık İsmet Alkan, 23 Aralık 2026). Şema ve sözleşme yalnız ekler, yıkıcı adım yoktur. Madde 9'un
+  durum notu ve madde 10 istemcinin kaydıdır, onaylanan metinden sonra eklendi.
 - İlgili kararlar: ADR-0040 (yazım motoru; bu ADR madde 2'den ilk dilim için sapar), ADR-0041, ADR-0028 (hesap silme),
   ADR-0039 (sunucu logları), ADR-0038 (sözleşme v1.6)
 
@@ -157,4 +158,4 @@ kayıt, 409, 413, başka kaynak 403). Komutlar PR açıklamasındadır.
 
 - Tez, tarayıcıdan bağımsız olarak hesapta durabilir; iki sekme birbirini sessizce ezemez.
 - Hesapla bağlanmamış taslakta iki sekme yine aynı tarayıcı kaydına yazar; son yazan kalır.
-- Açık: bölümlü saklama, eski sürümler, ADR'nin Tarık onayı.
+- Açık: bölümlü saklama, eski sürümler.
