@@ -17,6 +17,9 @@ describe('PII format variants', () => {
     ['phone +90 dotted', '+90.532.123.45.67', 'TELEFON'],
     ['phone line break', '0532 123\n45 67', 'TELEFON'],
     ['landline dotted', '0312.123.45.67', 'TELEFON'],
+    ['landline spaced after 0', '0 312 123 45 67', 'TELEFON'],
+    ['landline with area code in brackets', '0 (312) 123 45 67', 'TELEFON'],
+    ['mobile spaced after 0', '0 532 123 45 67', 'TELEFON'],
     ['card dotted', '4111.1111.1111.1111', 'KART'],
   ])('%s', async (_n, value, label) => {
     const r = await scrub(`Bilgi: ${value} kayıtlıdır.`);

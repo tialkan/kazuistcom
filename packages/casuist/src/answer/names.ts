@@ -99,20 +99,23 @@ const GIVEN = [
   'Songül',
   'Filiz',
 ];
-const GIVEN_NAME = new RegExp(`(?<![\\p{L}])(?:${GIVEN.join('|')})\\s+(?:${CAP})(?![\\p{L}])`, 'gu');
+const GIVEN_FORMS = [...GIVEN, ...GIVEN.map((g) => g.toLocaleUpperCase('tr-TR'))].join('|');
+const GIVEN_NAME = new RegExp(`(?<![\\p{L}])(?:${GIVEN_FORMS})\\s+(?:${CAP})(?![\\p{L}])`, 'gu');
 
 /** Words that legitimately follow a given name in legal text (street, company, foundation names are masked). */
-const NOT_SURNAME = /^(?:Kanunu|Kanun|Mahkemesi|Dairesi|Kurulu|Bey|Hanım|Efendi)$/u;
+const NOT_SURNAME = /^(?:kanunu|kanun|mahkemesi|dairesi|kurulu|bey|hanım|efendi)$/u;
 
-/** Character spans of likely person names; mask labels are blanked first so offsets stay aligned. */
+/**
+ * Character spans of likely person names. Square brackets give no exemption: a mask label holds a role word, not a
+ * name, so no label matches, while "[Ahmet Yılmaz]" is still a name.
+ */
 export function nameSpans(text: string): { start: number; end: number }[] {
-  const clean = text.replace(/\[[^\]\n]{1,30}\]/g, (m) => ' '.repeat(m.length));
   const out: { start: number; end: number }[] = [];
-  for (const m of clean.matchAll(HONORIFIC))
+  for (const m of text.matchAll(HONORIFIC))
     out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length });
-  for (const m of clean.matchAll(GIVEN_NAME)) {
+  for (const m of text.matchAll(GIVEN_NAME)) {
     const surname = m[0].split(/\s+/)[1] ?? '';
-    if (NOT_SURNAME.test(surname)) continue;
+    if (NOT_SURNAME.test(surname.toLocaleLowerCase('tr-TR'))) continue;
     const start = m.index ?? 0;
     if (!out.some((s) => start < s.end && start + m[0].length > s.start))
       out.push({ start, end: start + m[0].length });

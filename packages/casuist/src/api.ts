@@ -1,5 +1,6 @@
 import { lawByNo } from './laws.ts';
 import { computeLabels } from './labels.ts';
+import { showsPanelNames } from './panel.ts';
 import type { RankedRecord, SearchResult } from './search.ts';
 import type { ApiRecord, CorpusRecord, NormRef, RecordSummary, SearchResponse } from './types.ts';
 
@@ -10,6 +11,16 @@ export function snippet(text: string | null | undefined, max = 320): string | nu
   if (t.length <= max) return t;
   const cut = t.lastIndexOf(' ', max);
   return `${t.slice(0, cut > max * 0.6 ? cut : max)} …`;
+}
+
+/**
+ * Card excerpt of a search result: the matched passage, else the start of the record text. A text that may show
+ * open panel names is not excerpted (plan Ek E: search does not carry them; panel.ts); such a record has no passage
+ * only until the worker has written its chunks.
+ */
+export function excerpt(r: Pick<RankedRecord, 'chunk' | 'record'>): string | null {
+  if (r.chunk) return snippet(r.chunk.text);
+  return showsPanelNames(r.record.text) ? null : snippet(r.record.text);
 }
 
 const dateTime = (s: string): string | null =>
@@ -30,7 +41,7 @@ export function toSummary(r: RankedRecord): RecordSummary {
     authorityClass: x.authorityClass,
     status: x.status,
     labels: r.labels,
-    snippet: snippet(r.chunk?.text ?? x.text),
+    snippet: excerpt(r),
     liveOnly: x.liveOnly ?? false,
     fetchedAt: dateTime(x.fetchedAt),
   };
