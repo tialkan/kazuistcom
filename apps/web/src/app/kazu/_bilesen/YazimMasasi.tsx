@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
@@ -74,6 +75,13 @@ function Giris({ kayitli, onBasla }: { kayitli: Taslak | null; onBasla: (t: Tasl
   return (
     <div className="kazu kazu-giris">
       <section className="kazu-giris__kutu">
+        <aside className="kazu-giris__yol" aria-labelledby="kazu-giris-yol">
+          <h2 id="kazu-giris-yol">{tr.giris.yolBaslik}</h2>
+          <p className="kazu-soluk">{tr.giris.yolAlt}</p>
+          <Link href="/kazu/yol" className="kazu-ikincil kazu-yol__bag">
+            {tr.giris.yol}
+          </Link>
+        </aside>
         <h1>{tr.giris.soru}</h1>
         <p className="kazu-soluk">{tr.giris.alt}</p>
         <div className="kazu-turler" role="radiogroup" aria-label={tr.giris.soru}>

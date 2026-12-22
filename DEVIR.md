@@ -1,9 +1,16 @@
+## 23 Aralık 2026, ürünün ana amacı ve tez yol haritası (feat/kazu-yol)
+
+- Karar: Kazuist'in ana amacı lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlık (ADR-0041, plan K-21,
+  FR-111..116). `/kazu/yol` bu yolculuğun ilk dilimidir: aşamalar, yönetmelik süreleri, sıradaki iş, çalışma alanları.
+- Süreler Lisansüstü Eğitim ve Öğretim Yönetmeliği'nin 23.12.2026'da okunan metninden alındı; değişirse
+  `apps/web/src/app/kazu/_cekirdek/yolculuk.ts` ve testi güncellenir.
+- Sonraki dilimler: Kazu'nun geri bildirimi (BYOK), beyan taslağı, hesapta saklama (ADR-0042, mimar).
+
 ## 23 Aralık 2026, Kazu panelinin sekiz adımı (feat/kazu-panel-adimlar, PR #132)
 
 - Panel adımları main ile birleştirildi; kayıt `kayitci.ts` üzerinden yapılır, eski taslaklar (`iddia`) açılır.
 - 28 Kasım'daki "refresh snapshot" commit'i `infra/karsilama/site` klasörünü silmişti; klasör main'deki hâliyle geri geldi.
-- Kazu henüz yapay zekâ kullanmıyor ve taslak yalnız tarayıcıda durur. Tarık'ın 23 Aralık açıklamasıyla ürünün ana
-  amacı lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlıktır; plan.md buna göre henüz güncellenmedi.
+- Kazu bu PR'da yapay zekâ kullanmıyor ve taslak yalnız tarayıcıda durur.
 
 ## 22 Aralık 2026, veri kaybı ve personel 2FA düzeltmeleri (duzeltme/veri-kaybi-ve-2fa)
 
