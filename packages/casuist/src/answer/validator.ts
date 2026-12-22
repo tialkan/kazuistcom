@@ -113,7 +113,10 @@ export function numericTokens(text: string): string[] {
 
 function containsToken(haystack: string, token: string): boolean {
   const esc = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?<![\\p{N}])${esc}(?![\\p{N}])`, 'u').test(haystack);
+  // An amount with thousands separators must stand alone: "1.000" and "250.000" are not in "1.250.000".
+  const grouped = /^\d{1,3}(?:\.\d{3})+$/.test(token);
+  const [before, after] = grouped ? ['(?<!\\p{N}\\.)', '(?!\\.\\p{N})'] : ['', ''];
+  return new RegExp(`(?<![\\p{N}])${before}${esc}(?![\\p{N}])${after}`, 'u').test(haystack);
 }
 
 /** Ek D.2/e time bound wording (Turkish and English). */

@@ -34,6 +34,10 @@ describe('norm resolver (plan 7.1/1)', () => {
     expect(resolveNorms('KVKK 2016 yılında yürürlüğe girdi')).toEqual([]);
     expect(resolveNorms('3 ay içinde başvuru')).toEqual([]);
     expect(resolveNorms('anayasa mahkemesi kararı')).toEqual([]);
+    // "ay" is an alias of the constitution only as a word of its own.
+    expect(resolveNorms('ayrıca m. 5 uygulanır')).toEqual([]);
+    expect(resolveNorms('üç aylık madde 7')).toEqual([]);
+    expect(resolveNorms("AY'nin m. 20")).toEqual([n('2709', '20')]);
   });
 
   it('drops a bare duplicate of a finer reference and keeps the rest in order of appearance', () => {

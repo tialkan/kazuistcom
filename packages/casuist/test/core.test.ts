@@ -342,3 +342,21 @@ describe('fixture corpus and browser build', () => {
     expect(readdirSync(src)).toContain('validator-entry.ts');
   });
 });
+
+describe('board names in Turkish title case', () => {
+  it('counts the unification boards as boards and as Öncü whatever the letter case', () => {
+    const base = { ...fixtureRecords().find((r) => r.type === 'karar')!, authorityClass: 'emsal' as const };
+    const plain = { ...base, chamber: '4. Hukuk Dairesi', citedByCount: 0, openalexCitedBy: 0 };
+    for (const chamber of [
+      'İçtihatları Birleştirme Kurulu',
+      'İçtihadı Birleştirme',
+      'BÜYÜK DAİRE',
+      'Hukuk Genel Kurulu',
+    ]) {
+      const r = { ...plain, chamber };
+      expect(importance(r) - importance(plain), chamber).toBeCloseTo(DEFAULT_WEIGHTS.board);
+      expect(computeLabels(r, null, new Date('2026-11-07T12:00:00Z')), chamber).toContain('oncu');
+    }
+    expect(computeLabels(plain, null, new Date('2026-11-07T12:00:00Z'))).not.toContain('oncu');
+  });
+});

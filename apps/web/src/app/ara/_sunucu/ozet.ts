@@ -464,6 +464,8 @@ export const verifyPost = withAuth({ rate: casuistRules.verifyUser }, async (req
     loaded.map((x, i) => ({
       id: x.id,
       text: rebuilt[i]?.text ?? '',
+      // Quotes come from the body after the künye line, as in the browser (passagesFromPrompt).
+      body: (rebuilt[i]?.text ?? '').replace(/^[^\n]*\n/, ''),
       authority: x.authority,
       status: x.status,
       fetchedAt: x.fetchedAt,
