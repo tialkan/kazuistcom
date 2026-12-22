@@ -276,6 +276,8 @@ jobs:
             # No S3_ENDPOINT or S3_BUCKET: /api/health must be 200 without them while no code uses S3.
             # No reverse proxy in front of the container in CI: the client IP is x-real-ip.
             echo "TRUSTED_PROXY_COUNT=0"
+            # Off by default in production (ADR-0042 item 9); tests/e2e/specs/kazu-hesap.spec.ts needs it.
+            echo "KAZUIST_KAZU_HESAP=1"
             # Random placeholders against the iyzico sandbox so billing routes are configured; no real key.
             echo "IYZICO_BASE_URL=https://sandbox-api.iyzipay.com"
             echo "IYZICO_API_KEY=ci-$(openssl rand -hex 12)"
@@ -374,11 +376,12 @@ jobs:
         run: |
           set -a; . ./app.env; set +a
           KAZUIST_IT_DATABASE_URL="$DATABASE_URL" pnpm --filter @kazuist/worker-node exec vitest run src/account
-      - name: web edu_claims (one account per edu.tr mailbox, two connection race) against the real PostgreSQL
+      - name: web edu_claims and kazu_documents (two connection races) against the real PostgreSQL
         run: |
           set -a; . ./app.env; set +a
           KAZUIST_IT_DATABASE_URL="$DATABASE_URL" \
-            pnpm --filter @kazuist/web exec vitest run src/server/auth/__tests__/edu-claims.test.ts
+            pnpm --filter @kazuist/web exec vitest run src/server/auth/__tests__/edu-claims.test.ts \
+              src/server/kazu/__tests__/kazu-store.test.ts
       - name: worker-node LISTEN reconnects after its connection is killed (real PostgreSQL)
         run: |
           set -a; . ./app.env; set +a

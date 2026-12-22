@@ -4,7 +4,8 @@
 - Karar kodu: yok (plan 17.3/4; ADR-0040 madde 2, ADR-0041 madde 9)
 - Kaynak: ADR-0041 (ürünün ana amacı sanal tez danışmanlığı; hesapta saklama o sıranın bir adımıdır). Tablo ve uç
   tasarımı orkestranın görev tanımıdır.
-- Durum: Önerildi (23 Aralık 2026). Şema ve sözleşme yalnız ekler, yıkıcı adım yoktur.
+- Durum: Kabul edildi (Tarık İsmet Alkan, 23 Aralık 2026). Şema ve sözleşme yalnız ekler, yıkıcı adım yoktur. Madde 9'un
+  durum notu ve madde 10 istemcinin kaydıdır, onaylanan metinden sonra eklendi.
 - İlgili kararlar: ADR-0040 (yazım motoru; bu ADR madde 2'den ilk dilim için sapar), ADR-0041, ADR-0028 (hesap silme),
   ADR-0039 (sunucu logları), ADR-0038 (sözleşme v1.6)
 
@@ -118,6 +119,18 @@ ADR-0040'ın öteki maddeleri değişmez.
 (`docs/istekler/mimar-kazu-belgeleri-hukuk-uyum.md`) ve madde 7'deki PostgreSQL ayarı yapılmadan kullanmamalıdır. Uçlar
 kendiliğinden veri toplamaz; istemci bağlanana kadar tablo boştur.
 
+Durum (23 Aralık 2026): PostgreSQL ayarı `infra/docker-compose.prod.yml` içinde yapıldı. İstemci yazıldı, üretimde
+kapalıdır; hukuki metinler güncellenip yayımlanınca `KAZUIST_KAZU_HESAP=1` ile açılır.
+
+### 10. İstemci (`apps/web/src/app/kazu/_cekirdek/hesap.ts`)
+
+- Tarayıcıdaki kopya çalışma kopyasıdır, hesaptaki onu izler. Öğrenci "Hesabımda sakla" demeden hiçbir şey gönderilmez.
+- Metnin dayandığı hesap sürümü, metinle aynı `localStorage` kaydında durur (`hesap: {id, surum, imza}`). Ayrı durursa
+  ikinci sekme ya da dolu depo eski metni yeni sürümle eşler ve sonraki kayıt hesaptakini sormadan ezer.
+- Yalnız bir taraf değiştiyse o taraf alınır. İki taraf da değiştiyse öğrenci seçer; seçilmeyen metin
+  `kazu.<tür>.yedek.v1` anahtarında kalır ve "Öbür metne dön" ile geri gelir. Yedeğe yer yoksa önce uyarılır.
+- Yapay zekâ kullanım kaydı belgeyle birlikte gider (`yz`) ve cihazlar arasında birleştirilir; çakışma sayılmaz.
+
 ## Değerlendirilen seçenekler
 
 - `writing_projects`'e sütun eklemek: o tablo Kalemcik'in kelime hedefi ve hatırlatmalarıdır, türleri ve yaşam döngüsü
@@ -144,6 +157,5 @@ kayıt, 409, 413, başka kaynak 403). Komutlar PR açıklamasındadır.
 ## Sonuçlar
 
 - Tez, tarayıcıdan bağımsız olarak hesapta durabilir; iki sekme birbirini sessizce ezemez.
-- İstemci işi ayrıdır: ilk girişte yerel taslağı hesaba taşımak, 409'da kullanıcıya iki sürümü göstermek, çevrimdışıyken
-  yerel kopyayla sürmek (`apps/web/src/app/kazu/**`, orkestra).
-- Açık: bölümlü saklama, eski sürümler, ADR'nin Tarık onayı.
+- Hesapla bağlanmamış taslakta iki sekme yine aynı tarayıcı kaydına yazar; son yazan kalır.
+- Açık: bölümlü saklama, eski sürümler.

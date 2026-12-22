@@ -1,12 +1,11 @@
-## 23 Aralık 2026, /kazu belgeleri hesapta: sözleşme v1.7 (mimar/kazu-belgeleri)
+## 23 Aralık 2026, tez hesapta (feat/kazu-hesap)
 
-- ADR-0042, migration 0009 (`kazu_documents`, yalnız ekler) ve `/api/v1/kazu-documents` uçları: taslak ve tez yol haritası
-  hesapta saklanır. `PUT` `baseVersion` ister; belge o arada değiştiyse 409 ve `currentVersion` döner, hiçbir şey ezilmez.
-- Sınırlar: gövde 2 MB (413), 20 taslak ve bir yol haritası (409). Gövdedeki bilinmeyen alanlar saklanır.
-- Belgeler hesap verisi indirmeye girer, hesap silmede `account.purge` ile silinir.
-- İstemci (`apps/web/src/app/kazu`) henüz bağlı değil. Üretimde bağlanmadan önce iki istek kapanmalı: aydınlatma ve
-  envanter (`docs/istekler/mimar-kazu-belgeleri-hukuk-uyum.md`), PostgreSQL yavaş sorgu kaydına metin düşmemesi
-  (`docs/istekler/mimar-kazu-belgeleri-altyapi.md`).
+- `/kazu` ve `/kazu/yol` "Hesabımda sakla" ve "Hesabımdaki çalışmayı aç" düğmelerini kazandı. Çekirdek
+  `apps/web/src/app/kazu/_cekirdek/hesap.ts`; kurallar ADR-0042 madde 10.
+- Metnin dayandığı sürüm metinle aynı `localStorage` kaydındadır. Ayırmayın: sessiz veri kaybı olur (`hesap.test.ts`).
+- Üretimde kapalı: hukuki metinler yayımlanınca `KAZUIST_KAZU_HESAP=1`. CI bu değişkenle koşar.
+- PostgreSQL yavaş sorgu kaydına artık parametre yazılmaz (`log_parameter_max_length=0`).
+- Yerelde deneme: geçici PostgreSQL 18, `infra/scripts/migrate.mjs`, sonra `tests/e2e/specs/kazu-hesap.spec.ts`.
 
 ## 23 Aralık 2026, Kazu'nun geri bildirimi (feat/kazu-geri-bildirim)
 
@@ -18,6 +17,14 @@
 - Yapay zekâ kullanım kaydı `kazu.yz.kayit.v1` anahtarındadır; beyan taslağı teslim adımında çıkar.
 - Doğrulanmayan: gerçek OpenRouter anahtarıyla çağrı. Hukuki metin isteği açık:
   `docs/istekler/orkestra-kazu-hukuki-metin.md`.
+
+## 23 Aralık 2026, /kazu belgeleri hesapta: sözleşme v1.7 (mimar/kazu-belgeleri)
+
+- ADR-0042, migration 0009 (`kazu_documents`, yalnız ekler) ve `/api/v1/kazu-documents` uçları: taslak ve tez yol haritası
+  hesapta saklanır. `PUT` `baseVersion` ister; belge o arada değiştiyse 409 ve `currentVersion` döner, hiçbir şey ezilmez.
+- Sınırlar: gövde 2 MB (413), 20 taslak ve bir yol haritası (409). Gövdedeki bilinmeyen alanlar saklanır.
+- Belgeler hesap verisi indirmeye girer, hesap silmede `account.purge` ile silinir.
+- Üretimde açılmadan önce aydınlatma ve envanter güncellenir (`docs/istekler/mimar-kazu-belgeleri-hukuk-uyum.md`).
 
 ## 23 Aralık 2026, ürünün ana amacı ve tez yol haritası (feat/kazu-yol)
 

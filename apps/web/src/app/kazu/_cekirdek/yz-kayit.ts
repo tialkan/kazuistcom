@@ -2,7 +2,7 @@
  * What the student agreed to and where Kazu's AI was used, kept in this browser (ADR-0041 items 6 and 7). The usage
  * list feeds the AI use declaration that universities and journals ask for; it never holds any text of the thesis.
  */
-import type { GorevId } from './istem.ts';
+import { GOREVLER, type GorevId } from './istem.ts';
 
 const IZIN = 'kazu.yz.izin.v1';
 const KAYIT = 'kazu.yz.kayit.v1';
@@ -16,6 +16,8 @@ export interface Izin {
 }
 
 export interface YzKaydi {
+  /** Random number of the entry, so copies from two devices can be joined. */
+  no: string;
   tarih: string;
   adim: GorevId;
   model: string;
@@ -52,16 +54,31 @@ export function izinOku(d = depo()): Izin | null {
 }
 export const izinYaz = (i: Izin, d = depo()) => yaz(IZIN, i, d);
 
-export function kayitlar(d = depo()): YzKaydi[] {
-  const v = oku(KAYIT, d);
-  return Array.isArray(v)
+const kayitSuz = (v: unknown): YzKaydi[] =>
+  Array.isArray(v)
     ? (v as (Partial<YzKaydi> | null)[]).filter(
         (k): k is YzKaydi =>
-          !!k && typeof k.tarih === 'string' && typeof k.adim === 'string' && typeof k.model === 'string',
+          !!k &&
+          typeof k.no === 'string' &&
+          typeof k.tarih === 'string' &&
+          typeof k.adim === 'string' &&
+          k.adim in GOREVLER &&
+          typeof k.model === 'string',
       )
     : [];
+export const kayitlar = (d = depo()): YzKaydi[] => kayitSuz(oku(KAYIT, d));
+export const kayitEkle = (k: Omit<YzKaydi, 'no'>, d = depo()) =>
+  yaz(KAYIT, [...kayitlar(d), { no: crypto.randomUUID(), ...k }].slice(-EN_COK_KAYIT), d);
+
+/** Joins the usage list that came with an account document, so the declaration also covers the other device. */
+export function kayitlariBirlestir(gelen: unknown, d = depo()): boolean {
+  const eldeki = kayitlar(d);
+  const nolar = new Set(eldeki.map((k) => k.no));
+  const yeni = kayitSuz(gelen).filter((k) => !nolar.has(k.no));
+  if (!yeni.length) return true;
+  const hepsi = [...eldeki, ...yeni].sort((a, b) => (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
+  return yaz(KAYIT, hepsi.slice(-EN_COK_KAYIT), d);
 }
-export const kayitEkle = (k: YzKaydi, d = depo()) => yaz(KAYIT, [...kayitlar(d), k].slice(-EN_COK_KAYIT), d);
 
 export interface KullanimSatiri {
   adim: GorevId;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
@@ -19,7 +19,9 @@ import {
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
 import type { PmDugum } from '../_cekirdek/analiz.ts';
+import { bagi, yerelKopya, type Bag, type Icerik } from '../_cekirdek/hesap.ts';
 import { Beyan } from './Beyan.tsx';
+import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
 import { KazuyaSor } from './KazuyaSor.tsx';
 
 const Y = tr.yol;
@@ -38,41 +40,46 @@ type Guncelle = (d: Yolculuk | ((onceki: Yolculuk) => Yolculuk)) => void;
 /** Stages whose fields Kazu reads; the stage and the instruction share the name. */
 const SORULAN = ['konu', 'yeterlik', 'oneri', 'izleme', 'savunma'] as const;
 
-function oku(): Yolculuk | null {
-  try {
-    return coz(localStorage.getItem(ANAHTAR));
-  } catch {
-    return null;
-  }
-}
-function yaz(y: Yolculuk): boolean {
-  try {
-    localStorage.setItem(ANAHTAR, JSON.stringify(y));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export function Yol() {
+export function Yol({ hesapAcik }: { hesapAcik: boolean }) {
   const [hazir, setHazir] = useState(false);
   const [y, setY] = useState<Yolculuk | null>(null);
   const [kuruyor, setKuruyor] = useState(false);
   const [kayitHatasi, setKayitHatasi] = useState(false);
+  const [surum, setSurum] = useState(0);
+  const [yerel] = useState(() => yerelKopya(ANAHTAR));
   // The latest journey: Kazu's answer arrives seconds later and must not undo what was typed meanwhile.
   const son = useRef<Yolculuk | null>(null);
   useEffect(() => {
-    son.current = oku();
+    son.current = coz(JSON.stringify(yerel.oku()));
     setY(son.current);
     setHazir(true);
-  }, []);
+  }, [yerel]);
   const guncelle: Guncelle = (d) => {
     const yeni = typeof d === 'function' ? (son.current ? d(son.current) : null) : d;
     if (!yeni) return;
     son.current = yeni;
     setY(yeni);
-    setKayitHatasi(!yaz(yeni));
+    setKayitHatasi(!yerel.yaz(yeni));
+    hesap.islem.current?.degisti();
   };
+  /** The account's journey replaces the one on the page; the form fields are drawn again from it. */
+  const uygula = (i: Icerik, bag: Bag) => {
+    const yeni = coz(JSON.stringify(i.body));
+    if (!yeni || !yerel.yaz(yeni, bag)) return false;
+    son.current = yeni;
+    setY(yeni);
+    setKuruyor(false);
+    setSurum((n) => n + 1);
+    setKayitHatasi(false);
+    return true;
+  };
+  const hesap = useHesap(hesapAcik && !!y, {
+    tur: 'yolculuk',
+    yerel,
+    govde: () => ({ ...son.current }),
+    icerik: () => ({ title: Y.baslik, body: { ...son.current } }),
+    uygula,
+  });
   if (!hazir) return <div className="kazu" />;
   return (
     <div className="kazu kazu-yol">
@@ -86,23 +93,33 @@ export function Yol() {
       </header>
       <div role="alert">{kayitHatasi ? <p className="kazu-uyari">{Y.kaydedilemedi}</p> : null}</div>
       <div className="kazu-yol__ic">
+        {y ? <HesapCubugu tur="yolculuk" durum={hesap.durum} islem={hesap.islem} /> : null}
         {!y || kuruyor ? (
           <Kur
             y={y}
+            hesaptan={hesapAcik && !y ? <HesaptanAc tur="yolculuk" onAc={(b) => uygula(b, bagi(b))} /> : null}
             onKur={(duzey, yariyil) => {
               guncelle(y ? { ...y, duzey, yariyil } : yeniYolculuk(duzey, yariyil));
               setKuruyor(false);
             }}
           />
         ) : (
-          <Harita y={y} guncelle={guncelle} onDegistir={() => setKuruyor(true)} />
+          <Harita key={surum} y={y} guncelle={guncelle} onDegistir={() => setKuruyor(true)} />
         )}
       </div>
     </div>
   );
 }
 
-function Kur({ y, onKur }: { y: Yolculuk | null; onKur: (d: Duzey, yariyil: number) => void }) {
+function Kur({
+  y,
+  hesaptan,
+  onKur,
+}: {
+  y: Yolculuk | null;
+  hesaptan: ReactNode;
+  onKur: (d: Duzey, yariyil: number) => void;
+}) {
   const [duzey, setDuzey] = useState<Duzey>(y?.duzey ?? 'yl');
   const [yariyil, setYariyil] = useState(y?.yariyil ?? 1);
   // One more than the longest programme, so a student past the limit can say so and see the warning.
@@ -145,6 +162,7 @@ function Kur({ y, onKur }: { y: Yolculuk | null; onKur: (d: Duzey, yariyil: numb
       <button type="submit" className="kazu-birincil">
         {Y.kur.basla}
       </button>
+      {hesaptan}
     </form>
   );
 }

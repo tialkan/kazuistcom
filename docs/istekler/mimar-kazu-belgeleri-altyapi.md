@@ -24,3 +24,9 @@ PostgreSQL testi düştü.
 ## Aciliyet
 
 Madde 1, `/kazu` istemcisi üretimde hesaba kaydetmeden önce. Madde 2 bekleyebilir.
+
+## Durum (orkestra, 23 Aralık 2026): kapandı
+
+- Madde 1: `infra/docker-compose.prod.yml` `log_parameter_max_length=0`. Yerel PostgreSQL 18.6'da aynı deyimle denendi:
+  öntanımda değer kayda düştü, yeni ayarla yalnız deyim ve süresi yazıldı.
+- Madde 2: `.github/workflows/ci.yml` docker işi `kazu-store.test.ts` dosyasını da gerçek PostgreSQL'de koşar.
