@@ -41,7 +41,7 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | C. Yazma ve öğrenme | web `yazma`, `kalemcik`, `kazu`, `tespit`, `pratik`, ilgili `api/v1`, worker-node `kalemcik`, `eval/rules`, `content/desteler` | bekliyor |
 | D. Ödeme ve temel | `packages/{ledger,contracts,db,log}`, `server/billing`, `(odeme)`, ilgili `api/v1`, worker-node kökü ve `billing` | bitti: 9 düzeltme |
 | E. Python | `services/worker-py`, `eval/anon` | bitti: 14 düzeltme |
-| F. Kabuk ve görünürlük | `packages/{ui,i18n}`, web `(kabuk)`, `(casuist)`, `(seo)`, `_karsilama`, `lansman`, `rehberler`, kök uygulama dosyaları, `public` | bekliyor |
+| F. Kabuk ve görünürlük | `packages/{ui,i18n}`, web `(kabuk)`, `(casuist)`, `(seo)`, `_karsilama`, `lansman`, `rehberler`, kök uygulama dosyaları, `public` | bitti: 5 düzeltme |
 | G. Altyapı ve testler | `infra`, `.github`, `scripts`, `tests`, kök yapılandırma, `.env.example`, Dockerfile'lar | bekliyor |
 | H. Belgeler | `plan.md`, `docs`, `content/hukuki`, `CLAUDE.md`, `.claude/agents` ile kodun karşılaştırılması | bekliyor |
 | O. Orkestra | Bağımlılık açıkları, birleştirme, doğrulama | sürüyor |
@@ -107,13 +107,22 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - `citations/store.py`: karar kendine atıf yapabiliyordu. `core/api.py`, `docxcheck/api.py`: ASCII dışı token 500
   yerine 401.
 
+### F. Kabuk ve görünürlük
+
+- `(casuist)/tr/[sayfa]/page.tsx`: bilinmeyen `/tr/...` adresi 404 yerine hata veriyordu.
+- `(kabuk)/_hukuki/md.ts`: girintili ilk maddeyle başlayan liste sunucuyu sonsuz döngüye sokuyordu.
+- `(kabuk)/_hukuki/HukukiGovde.tsx`: ekran okuyucuda tablo numaraları yanlıştı.
+- `rehberler`: yüzde işareti Türkçe yazıma göre öne alındı ("%8").
+- `ortak.json`, `rehberler.json`: kullanılmayan 9 anahtar ya da blok silindi.
+- `scripts/karsilama-snapshot.mjs` (orkestra): sayfada `localhost` adresi varsa durur ve eski kopyayı silmez.
+
 ## 5. Tarık'ın kararını bekleyenler
 
 ### O. Orkestra
 
 | # | Önem | Konu | Öneri |
 |---|---|---|---|
-| O1 | yüksek | Canlı `kazuist.com/lansman` geri sayımı 12 Aralık'ta doldu ve "Kazuist yayında" yazıyor; ürün yayında değil | Yeni tarih ya da tarihsiz bir metin; sonra kopyayı üretip yeniden dağıtım |
+| O1 | yüksek | Canlı `kazuist.com/lansman` geri sayımı 12 Aralık'ta doldu ve "Kazuist yayında" yazıyor; ürün yayında değil. Canlı ana sayfa ayrıca `noindex` ve `http://localhost:3000` canonical ile çıkıyor (F ajanı buldu, canlıda doğrulandı) | Yeni tarih ya da tarihsiz metin ve dizine açılma kararı; sonra kopyayı `APP_URL=https://kazuist.com`, `KAZUIST_ENV=production` ile üretip yeniden dağıtım. PR #132 aynı kopyayı yeniden üretiyor; önce o birleşmeli |
 | O2 | düşük | `transformers` CVE-2026-145808 tarama istisnası (`tests/security/tarama/tarama.sh`). Yalnız `transformers serve` komutunu etkiler, hiçbir imaja kurulmaz; `gliner` 5.23 altını istediği için yükseltilemiyor | İstisnayı onaylayın; `gliner` izin verince kaldırılır |
 | O3 | orta | Geçici sitede olmayan her adres (`/kvkk`, `/tr/...`) 200 ile karşılama sayfasını döndürüyor | 404 durum koduyla aynı sayfa. Eski Casuist adreslerinin dizinini etkilediği için sorulur |
 
@@ -181,6 +190,19 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | E10 | düşük | çeşitli | `KAZUIST_ENV` boşsa geliştirme sayılıyor; haftalık listeler gece penceresi dışında; `rg_daily` günü UTC; Rekabet yalnız tek liste sayfası; `kvkk.py:70` ve `eurlex.py:29` metin sınırı (olası) | Kaynak açılmadan önce |
 | E11 | düşük | çeşitli | Kullanılmayan kod: `S3ObjectStore`, `presidio_bridge.py`, `rules_summary`, `normalize_span`, `title_page`, `is_publishable`, `robots_hosts`, `all_hosts` | Silme onayı |
 | E12 | düşük | `eval/anon` | Ölçüm kümeleri küçük ve kısmen kuralı yazan tarafça üretildi; `anon-0.5.0` raporu yok | Yeni küme ve ölçüm |
+
+### F. Kabuk ve görünürlük
+
+| # | Önem | Yer | Konu | Öneri |
+|---|---|---|---|---|
+| F1 | yüksek | `app/page.tsx`, `_karsilama/karsilama.css:26` | Karşılama sahnesi menüyü ve alt bilgiyi örtüyor: künye ve hukuki bağlantılar görünmüyor, klavye odağı görünmeyen bağlantılara gidiyor; tam uygulama açılınca hiçbir modül ana sayfadan bulunamaz | Sahneye görünür bağlantılar ya da yayında eski ana sayfa |
+| F2 | yüksek | `public/karsilama/*` | Görseller Midjourney çıktısı (DEVIR.md); ADR-0034 seçenek B "ürüne YZ çıktısı girmez" diyor | Yeni ADR ya da görselleri değiştirmek |
+| F3 | orta | `plan.md` 13.1, `ortak.json` `anasayfa`, `kabuk.css:221-364`, `llms.txt:9` | Plan ve bu üç yer hâlâ arama kutulu ana sayfayı anlatıyor | F1 kararına göre geri getirmek ya da temizlemek |
+| F4 | orta | `_karsilama/sahne.ts:438`, `karsilama.css:32` | Sahnede iki parmakla ve Ctrl+tekerlekle yakınlaştırma engelleniyor (WCAG 1.4.4) | `touch-action: pinch-zoom`, `ctrlKey` istisnası |
+| F5 | orta | `sahne.ts:175` | "Hareketi azalt" açıkken bulutlar yavaşlıyor ama durmuyor; durdurma düğmesi yok (WCAG 2.2.2) | Tasarım kararı |
+| F6 | orta | `yazma.json:79` | "Dosyanız sunucuda saklanmaz; yalnız belleğinizde okunur" yanlış; dosya sunucuya gidip orada bellekte okunuyor | "yalnız bellekte okunur" |
+| F7 | düşük | çeşitli | Paylaşım kartında gizli olan "Atıf ağı"; robots'ta var olmayan `/yonetim`; `global-error` stil yüklemiyor; "Dört görünüm" yazıp beş listeleyen rehber; temizle düğmesinde odak kaybı; hukuki metinler her istekte diskten okunuyor; 120 Hz ekranda sahne iki kat hızlı (olası) | Toplu bakım |
+| F8 | düşük | çeşitli | Kullanılmayan: `IletisimKutusu`, `token()`, `lowerTr`, `contrastRatio`, `fiyatTablosuSurumu`, iki belirteç; `ara`, `pratik`, `yazma` sözlüklerinde 5 anahtar | Silme onayı |
 
 ## 6. Denetimin sınırları
 

@@ -32,6 +32,13 @@ describe('legal Markdown subset', () => {
     expect(ol.ogeler[0]).toEqual([{ t: 'metin', v: 'bir devam' }]);
     expect(satirIci('**k** *e* `c`').map((s) => s.t)).toEqual(['kalin', 'metin', 'egik', 'metin', 'kod']);
   });
+  it('ends on a list whose first item is indented (this input used to loop forever)', () => {
+    const b = ayristir('  - bir\n  - iki\n    devam\n\nson');
+    expect(b.map((x) => x.t)).toEqual(['liste', 'paragraf']);
+    const ul = b[0];
+    if (ul?.t !== 'liste') throw new Error('list expected');
+    expect(ul.ogeler).toEqual([[{ t: 'metin', v: 'bir' }], [{ t: 'metin', v: 'iki devam' }]]);
+  });
   it('reads flat front matter with booleans and comments', () => {
     expect(onBilgi('binding: true # c\nslug: uyari\ntitle: "A: b"')).toEqual({
       binding: true,

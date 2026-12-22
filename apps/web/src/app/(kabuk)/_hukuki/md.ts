@@ -2,7 +2,7 @@
  * Minimal, safe Markdown parser for content/hukuki. It understands exactly the subset the legal texts use
  * (headings, paragraphs, bullet and numbered lists with indented continuation lines, block quotes, pipe
  * tables, **bold**, *italic*, `code`, [links](url)). Raw HTML is never interpreted: it stays literal text.
- * The output is a plain tree rendered by MdGoster.tsx; nothing is injected as HTML.
+ * The output is a plain tree rendered by HukukiGovde.tsx; nothing is injected as HTML.
  */
 export type Satir =
   | { t: 'metin'; v: string }
@@ -108,11 +108,13 @@ export function ayristir(md: string): Blok[] {
     if (o) {
       const sirali = Boolean(o[3]);
       const baslangic = sirali ? Number(o[3]) : 1;
+      // Items of one list start at the indent of its first item; a deeper marker continues the item above.
+      const girinti = (o[1] ?? '').length;
       const ogeler: string[] = [];
       while (i < lines.length) {
         const l = lines[i] ?? '';
         const mo = ogeRe.exec(l);
-        if (mo && Boolean(mo[3]) === sirali && (mo[1] ?? '').length < 2) {
+        if (mo && Boolean(mo[3]) === sirali && (mo[1] ?? '').length < girinti + 2) {
           ogeler.push(mo[4] ?? '');
           i++;
         } else if (l.trim() && /^\s{2,}/.test(l) && ogeler.length) {
