@@ -149,6 +149,16 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - `docs/sahiplik.md`, sekiz ADR'ye tarihli not, ADR dizini, `docs/kararlar.md`, runbook'lar, kaynak belgeleri ve KVKK
   envanteri kodla uyumlu hâle getirildi. Karar metinleri değişmedi.
 
+### Denetim sonrası düzeltmeler (22 Aralık 2026, `duzeltme/veri-kaybi-ve-2fa`)
+
+- A1: editör ve yönetici hesabında 2FA açma, kapatma, yedek kod ve passkey ekleme, silme, hesapta kurulu etkenleri
+  gösteren oturum ister (`server/auth/step-up.ts`, `auth.ts`). Posta koduyla açılan oturum artık 403 alır.
+- C1: `/kazu` yeni çalışma, kayıtlı taslağı yalnız onayla değiştirir. C2: kesintisiz yazarken ve sayfadan çıkarken de
+  kaydeder; kayıt olmazsa uyarır (`kazu/_cekirdek/kayitci.ts`, `tests/e2e/specs/kazu.spec.ts`).
+- C3: Kalemcik'te işlemler ekrandaki projeye gider, geç gelen yanıt yok sayılır.
+- CI'ın güvenlik işini kıran iki yeni kayıt kapandı: `better-auth` 1.7.31 (GHSA-q747-mqgr-4gh7), `pypdf` 7.4.2
+  (CVE-2026-150312).
+
 ## 5. Tarık'ın kararını bekleyenler
 
 Tablolar özettir. Ajan raporlarının tamamı [docs/denetim/2026-12-22](docs/denetim/2026-12-22/) altındadır.
@@ -167,7 +177,7 @@ Tam liste ve okunmayan yerler: [a-kimlik.md](docs/denetim/2026-12-22/a-kimlik.md
 
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
-| A1 | yüksek | `server/auth/auth.ts:183` | Parolasız yönetici hesabında yalnız e-posta koduyla açılan oturum 2FA'yı kapatıp yenisini kurabiliyor (denendi); posta kutusunu ele geçiren, plan 5.6/2 koşullarını kendisi kurabilir | Personel için 2FA ve passkey değişikliği taze ikinci adım istesin; kurtarma yolu belirlensin |
+| A1 | orta | `docs/runbook/ilk-kurulum.md` | Personelin iki etkeni artık korunuyor (düzeltildi, bölüm 4). Açık kalan: passkey ya da doğrulama uygulamasını kaybeden personel için kurtarma yolu yok; hiçbir etkeni kurulu olmayan personel hesabını posta kutusunu ele geçiren kurabilir | Kurtarma yolu kararı; rol, iki etken kurulduktan sonra verilsin |
 | A2 | orta | `ara/_sunucu/ozet.ts:227` | E-posta doğrulama ekranı yok; parolayla kaydolan kişi doğrulanamıyor, promosyon almıyor | `/hesap` altında doğrulama adımı |
 | A3 | orta | `server/auth/account.ts:181` | Veri indirme eksik: KVKK başvuruları, kitaplık, yazma projeleri, sipariş, cüzdan ve başkaları yok | Kapsam kararı, modül başına dışa aktarma |
 | A4 | orta | `server/auth/takedown.ts:158` | Art arda iki "onay" geçici gizlemeyi kalıcı kaldırmaya çeviriyor | İstekte beklenen durum alanı (sözleşme) |
@@ -199,14 +209,11 @@ Tam liste ve okunmayan yerler: [b-arama-yz.md](docs/denetim/2026-12-22/b-arama-y
 
 Tam liste ve okunmayan yerler: [c-yazma-ogrenme.md](docs/denetim/2026-12-22/c-yazma-ogrenme.md)
 
-C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çakışmasın diye değiştirilmedi.
+C1 ile C3 düzeltildi (bölüm 4). İki sekmede açık `/kazu` hâlâ birbirinin kaydını ezebilir.
 
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
-| C1 | yüksek | `kazu/_bilesen/YazimMasasi.tsx:90` | "Yazmaya başla" kayıtlı taslağın üzerine uyarısız yazıyor | Onay ya da yedek |
-| C2 | yüksek | `YazimMasasi.tsx:27,214` | Kayıt başarısız olsa da "Bu cihazda kaydedildi" yazıyor; kesintisiz yazarken hiç kaydetmiyor | Gerçek sonucu göstermek, azami bekleme, `pagehide` kaydı |
-| C3 | yüksek | `kalemcik/_bilesen/Kalemcik.tsx:56,158` | Hızlı proje geçişinde ekranda A varken silme ve kelime ekleme B'ye gidebiliyor | Ayrıntı yalnız seçili projeyse kullanılsın |
-| C4 | orta | PR #132 `analiz.ts`, `KazuPanel.tsx` | Alt başlık altındaki bölüm boş, silinmiş Özet "tamam" görünüyor; biçimli ya da numaralı başlık tanınmıyor | Birleşmeden önce düzeltmek |
+| C4 | yüksek | PR #132 | Dal, canlı sitenin durağan kopyasını (`infra/karsilama/site`, 128 dosya) siliyor; CI bunu denetlemiyor. Ayrıca alt başlık altındaki bölüm boş, silinmiş Özet "tamam" görünüyor; biçimli ya da numaralı başlık tanınmıyor | Birleşmeden önce kopya geri alınmalı, kayıt kodu main'dekiyle uyumlu hâle getirilmeli |
 | C5 | orta | `yazma/_bilesen/KisaltmaAraci.tsx:56` | 200.000 karakterden sonrası sessizce kesiliyor, dipnot okunmuyor | Uyarı göstermek |
 | C6 | orta | `yazma/_sunucu/dergiler.ts:22` | Onay süzgeci 50 sınırından sonra çalışıyor; onaylı dergi listeden düşebilir | Süzgeci sorguya almak |
 | C7 | orta | `SablonAtolyesi.tsx:106`, `docx-uret.ts:268` | Çıkarma sürerken tür değişirse kayıt ayrışıyor; tez şablonu hep "en çok 250 kelime" yazıyor | Türü sonuçtan almak, sayıyı kuraldan okumak |
