@@ -8,6 +8,8 @@
     "baslikIpucu": "Sonra değiştirebilirsiniz.",
     "basla": "Yazmaya başla",
     "devam": "Kaldığınız yerden devam edin",
+    "adsiz": "adsız taslak",
+    "ezmeOnay": "Bu cihazda kayıtlı bir taslağınız var: {ad}. Yeni çalışmaya başlarsanız bu taslak silinir ve geri getirilemez. Devam edilsin mi?",
     "tur": {
       "makale": "Makale",
       "tez": "Tez",
@@ -33,7 +35,9 @@
     "hazirlaniyor": "Hazırlanıyor"
   },
   "durum": {
+    "bekliyor": "Kaydediliyor",
     "kaydedildi": "Bu cihazda kaydedildi",
+    "kaydedilemedi": "Taslağınız bu cihaza kaydedilemiyor. Tarayıcınız gizli modda ya da depolama alanı dolu olabilir. Yazdıklarınızı kaybetmemek için Word olarak indirin.",
     "kelime": "kelime"
   },
   "yazi": {

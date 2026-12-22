@@ -16,11 +16,13 @@ type Adim = keyof typeof P.asama;
 
 /** Kazu panel: the eight steps of docs/kazu/danismanlik-ilkeleri.md, each leaving something checkable. */
 export function KazuPanel({
+  tur,
   govde,
   baslik,
   calisma,
   setCalisma,
 }: {
+  tur: keyof typeof tr.iskelet;
   govde: PmDugum | null;
   baslik: string;
   calisma: Calisma;
@@ -52,7 +54,15 @@ export function KazuPanel({
       {acik === '5' ? <SifirinciTaslak govde={govde} /> : null}
       {acik === '6' ? <ZorVaka c={calisma} guncelle={guncelle} /> : null}
       {acik === '7' ? <Turlar c={calisma} guncelle={guncelle} /> : null}
-      {acik === '8' ? <TeslimKontrolu govde={govde} baslik={baslik} c={calisma} guncelle={guncelle} /> : null}
+      {acik === '8' ? (
+        <TeslimKontrolu
+          iskelet={Object.values(tr.iskelet[tur])}
+          govde={govde}
+          baslik={baslik}
+          c={calisma}
+          guncelle={guncelle}
+        />
+      ) : null}
     </aside>
   );
 }
@@ -162,7 +172,7 @@ function Yapi({ govde }: { govde: PmDugum | null }) {
             <li key={i} className={x.seviye > 2 ? 'alt' : ''}>
               <span>{x.baslik || P.yapi.adsiz}</span>
               <small className="kazu-soluk">
-                {x.kelime} {P.yapi.kelime}
+                {x.toplam} {P.yapi.kelime}
                 {x.not ? ` · ${x.not} ${P.yapi.not}` : ''}
               </small>
             </li>
@@ -289,8 +299,14 @@ function Turlar({ c, guncelle }: Bolge) {
   );
 }
 
-function TeslimKontrolu({ govde, baslik, c, guncelle }: Bolge & { govde: PmDugum | null; baslik: string }) {
-  const oto = otomatikKontroller(govde, baslik, c);
+function TeslimKontrolu({
+  iskelet,
+  govde,
+  baslik,
+  c,
+  guncelle,
+}: Bolge & { iskelet: string[]; govde: PmDugum | null; baslik: string }) {
+  const oto = otomatikKontroller(govde, baslik, c, iskelet);
   const el = Object.entries(P.kontrol.el);
   return (
     <section className="kazu-kart">

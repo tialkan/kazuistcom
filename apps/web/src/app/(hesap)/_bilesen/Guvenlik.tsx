@@ -30,9 +30,9 @@ export function PasskeyYonetimi({ passkeys }: { passkeys: PasskeySatiri[] }) {
     if (!passkeyDestekleniyor()) return setError(g.passkey.desteklenmiyor);
     const ad = String(new FormData(e.currentTarget).get('ad') ?? '').trim();
     setBusy(true);
-    const ok = await passkeyEkle(ad || undefined).catch(() => false);
+    const hata = await passkeyEkle(ad || undefined).catch(() => g.passkey.hata);
     setBusy(false);
-    if (!ok) return setError(g.passkey.hata);
+    if (hata) return setError(hata);
     setDurum(g.passkey.eklendi);
     router.refresh();
   }
@@ -43,7 +43,7 @@ export function PasskeyYonetimi({ passkeys }: { passkeys: PasskeySatiri[] }) {
     setBusy(true);
     const r = await istek('/api/auth/passkey/delete-passkey', { govde: { id } });
     setBusy(false);
-    if (!r.ok) return setError(g.passkey.hata);
+    if (!r.ok) return setError(r.mesaj ?? g.passkey.hata);
     setDurum(g.passkey.silindi);
     router.refresh();
   }

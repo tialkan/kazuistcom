@@ -1,3 +1,17 @@
+## 23 Aralık 2026, Kazu panelinin sekiz adımı (feat/kazu-panel-adimlar, PR #132)
+
+- Panel adımları main ile birleştirildi; kayıt `kayitci.ts` üzerinden yapılır, eski taslaklar (`iddia`) açılır.
+- 28 Kasım'daki "refresh snapshot" commit'i `infra/karsilama/site` klasörünü silmişti; klasör main'deki hâliyle geri geldi.
+- Kazu henüz yapay zekâ kullanmıyor ve taslak yalnız tarayıcıda durur. Tarık'ın 23 Aralık açıklamasıyla ürünün ana
+  amacı lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlıktır; plan.md buna göre henüz güncellenmedi.
+
+## 22 Aralık 2026, veri kaybı ve personel 2FA düzeltmeleri (duzeltme/veri-kaybi-ve-2fa)
+
+- `review.md` A1, C1, C2 ve C3 kapandı; ayrıntı bölüm 4'ün sonunda. Sözleşme ve şema değişmedi.
+- Aralık'ta yayımlanan iki güvenlik kaydı için bağımlılık yükseldi: `better-auth` ve `@better-auth/passkey` 1.7.31
+  (GHSA-q747-mqgr-4gh7), `pypdf` 7.4.2 (CVE-2026-150312).
+- Yeni personel sırası: önce passkey ve doğrulama uygulaması kurulur, sonra rol verilir. Kurtarma yolu henüz yok.
+
 ## 22 Aralık 2026, tam proje denetimi (denetim/tam-tarama)
 
 - Sekiz paket alt ajanlarla tarandı; emin olunan hatalar düzeltildi, gerisi karar için listelendi. Tek yönetim dosyası
