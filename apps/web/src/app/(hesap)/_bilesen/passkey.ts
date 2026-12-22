@@ -1,3 +1,4 @@
+import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { passkeyClient } from '@better-auth/passkey/client';
 import { createAuthClient } from 'better-auth/client';
 
@@ -26,8 +27,11 @@ export async function passkeyIleGiris(): Promise<boolean> {
   return !r?.error;
 }
 
-/** Register a passkey for the signed in user; true on success. */
-export async function passkeyEkle(ad?: string): Promise<boolean> {
+/** Register a passkey for the signed in user: null on success, else the text to show. */
+export async function passkeyEkle(ad?: string): Promise<string | null> {
   const r = await al().passkey.addPasskey(ad ? { name: ad } : undefined);
-  return !r?.error;
+  if (!r?.error) return null;
+  // Better Auth's own messages are English; only the staff factor rule carries our text (server/auth/step-up.ts).
+  const e = r.error as { code?: string; message?: string };
+  return e.code === 'personel_onayi' && e.message ? e.message : tr.sayfa.guvenlik.passkey.hata;
 }
