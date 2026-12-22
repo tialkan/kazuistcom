@@ -151,6 +151,8 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 
 ## 5. Tarık'ın kararını bekleyenler
 
+Tablolar özettir. Ajan raporlarının tamamı [docs/denetim/2026-12-22](docs/denetim/2026-12-22/) altındadır.
+
 ### O. Orkestra
 
 | # | Önem | Konu | Öneri |
@@ -160,6 +162,8 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | O3 | orta | Geçici sitede olmayan her adres (`/kvkk`, `/tr/...`, `/robots.txt` sonu) 200 ile karşılama sayfasını döndürüyor; canlıda künye ve aydınlatma sayfası yok | 404 durum kodu, gerçek `robots.txt`, künye sayfası. Eski Casuist adreslerinin dizinini etkilediği için sorulur |
 
 ### A. Kimlik
+
+Tam liste ve okunmayan yerler: [a-kimlik.md](docs/denetim/2026-12-22/a-kimlik.md)
 
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
@@ -177,6 +181,8 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 
 ### B. Arama ve YZ
 
+Tam liste ve okunmayan yerler: [b-arama-yz.md](docs/denetim/2026-12-22/b-arama-yz.md)
+
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
 | B1 | orta | `casuist/src/answer/negation.ts` | Alıntıdan sonra gelen olumsuz fiil başka bir fiille olumlu yazılırsa ("işlenemez" yerine "serbesttir") denetim yakalamaz; aynı fiilin çevrilmesi düzeltildi | Eş anlam denetimi kural katmanında yapılamaz; ikinci model denetimi seçeneği |
@@ -190,6 +196,8 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | B9 | düşük | çeşitli | Kullanılmayan kod: `browserCallSupport`, `kampus_ozet` rotası, `content` alanı, 42P01 yedeği, `ara.sonuc.durumEtiket` | Silme onayı |
 
 ### C. Yazma ve öğrenme
+
+Tam liste ve okunmayan yerler: [c-yazma-ogrenme.md](docs/denetim/2026-12-22/c-yazma-ogrenme.md)
 
 C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çakışmasın diye değiştirilmedi.
 
@@ -210,6 +218,8 @@ C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çak
 
 ### D. Ödeme ve temel (ödeme kapalı; D1 ile D5 satış açılmadan kapanmalı)
 
+Tam liste ve okunmayan yerler: [d-odeme-temel.md](docs/denetim/2026-12-22/d-odeme-temel.md)
+
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
 | D1 | yüksek | `server/billing/handlers.ts:218` | İncelemedeki ya da bekleyen ödemeye "ücret alınmadı" deniyor; kullanıcı ikinci kez ödeyebilir | Sözleşmeye `kontrol` durumu |
@@ -228,6 +238,8 @@ C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çak
 
 ### E. Python
 
+Tam liste ve okunmayan yerler: [e-python.md](docs/denetim/2026-12-22/e-python.md)
+
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
 | E1 | yüksek (veri yüklenmeden önce) | `anonymizer/__init__.py`, `store.py:44` | Motor sürümü değişince eski kayıtlar yeniden maskelenmiyor; plan 6.4/7 vaat ediyor. Üretimde kayıt olmadığı için bugün etkisi yok | Sürüm taraması ve fark raporu |
@@ -245,6 +257,8 @@ C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çak
 
 ### F. Kabuk ve görünürlük
 
+Tam liste ve okunmayan yerler: [f-kabuk.md](docs/denetim/2026-12-22/f-kabuk.md)
+
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
 | F1 | yüksek | `app/page.tsx`, `_karsilama/karsilama.css:26` | Karşılama sahnesi menüyü ve alt bilgiyi örtüyor: künye ve hukuki bağlantılar görünmüyor, klavye odağı görünmeyen bağlantılara gidiyor; tam uygulama açılınca hiçbir modül ana sayfadan bulunamaz | Sahneye görünür bağlantılar ya da yayında eski ana sayfa |
@@ -258,6 +272,8 @@ C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çak
 
 ### G. Altyapı ve testler
 
+Tam liste ve okunmayan yerler: [g-altyapi-testler.md](docs/denetim/2026-12-22/g-altyapi-testler.md)
+
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
 | G1 | orta | `infra/backup/backup.sh:95` | Yarıda ölen yedek restic kilidi bırakır; sonraki yedekler düşebilir (restic kaynağından okundu, denenmedi) | Başta `unlock`; gerçek restic ile denenmeli |
@@ -269,6 +285,8 @@ C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çak
 | G7 | düşük | `tests`, `eval` | TypeScript dosyaları tip denetiminden geçmiyor; ürün satırı yoksa IDOR testinin bir bölümü sessizce atlanıyor | tsconfig, zorunlu satır |
 
 ### H. Belgeler
+
+Tam liste ve okunmayan yerler: [h-belgeler.md](docs/denetim/2026-12-22/h-belgeler.md)
 
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
@@ -288,7 +306,10 @@ C1 ile C3 kullanıcı verisini ilgilendirir. `/kazu` dosyaları PR #132 ile çak
 Bakılmayan ya da yalnız kod okumasıyla denetlenen yerler:
 
 - Gerçek SMTP, iyzico, YZ modeli ve canlı resmî kaynaklarla hiçbir akış çalıştırılmadı.
-- Docker bu makinede yok: imajlar, CI'daki yeni PostgreSQL adımı ve Playwright takımları yalnız CI'da koşar.
+- Docker bu makinede yok: uygulama imajları, yeni PostgreSQL adımı ve Playwright takımları yalnız CI'da koşar.
+  `infra/karsilama` imajı CI'da da derlenmiyor (G3); yeni başlıkları yalnız yerel nginx ile ölçüldü.
+- Tarayıcıda 9 sayfa 375, 768 ve 1440 pikselde açıldı: axe 0 ihlal, yatay taşma yok. Açılmayanlar: `/ara` sonuç kartı
+  (veri tabanı ister), deneme sınavı ve sonucu (onaylı kart yok). Word çıktısı yalnız birim testiyle denetlendi.
 - Yedek ve bakım betikleri gerçek restic ve Traefik ile denenmedi (G1, G2).
 - Tam okunmayanlar: `/tr` sayfalarının ve rehberlerin düz metni, dört hukuki metin (iade ve kredi, ön bilgilendirme,
   mesafeli satış, abonelik), protokol yazılarının çoğu, `0001_init.sql` gövdeleri, üretilmiş `api.ts`, modül stil
