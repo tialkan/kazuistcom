@@ -146,6 +146,14 @@
   font-size: 0.85rem;
   white-space: nowrap;
 }
+.kazu-uyari {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid #b42318;
+  background: #fff4f2;
+  color: #7a1a10;
+  font-weight: 600;
+}
 .kazu-arac {
   display: flex;
   flex-wrap: wrap;

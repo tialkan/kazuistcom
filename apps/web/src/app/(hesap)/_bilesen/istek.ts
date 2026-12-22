@@ -40,7 +40,9 @@ export async function istek<T = unknown>(
       const kendi =
         url.startsWith('/api/v1/') ||
         url.startsWith('/api/auth/step-up/') ||
-        (res.status === 503 && hata?.code === 'unavailable');
+        (res.status === 503 && hata?.code === 'unavailable') ||
+        // The staff factor rule in front of Better Auth (server/auth/step-up.ts).
+        hata?.code === 'personel_onayi';
       const m = hata?.message;
       mesaj = res.status === 429 ? tr.hata.cokFazla : kendi && typeof m === 'string' && m ? m : null;
     }

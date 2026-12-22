@@ -1,8 +1,10 @@
 import { passkey } from '@better-auth/passkey';
 import { authMethods, type AuthMethod } from '@kazuist/contracts';
+import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { logError } from '@kazuist/log';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { nextCookies } from 'better-auth/next-js';
 import { bearer } from 'better-auth/plugins/bearer';
 import { emailOTP } from 'better-auth/plugins/email-otp';
@@ -13,6 +15,7 @@ import type { Db } from './db.ts';
 import { schema } from './db.ts';
 import { betterAuthLog } from './log.ts';
 import { noteMailFailure, type Mailer } from './mailer.ts';
+import { isFactorPath, mayChangeFactors } from './step-up.ts';
 import { stripUnprovenAccess } from './unproven.ts';
 
 export interface AuthConfig {
@@ -94,7 +97,13 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
   if (config.google) socialProviders.google = { ...config.google, prompt: 'select_account' };
   if (config.apple) socialProviders.apple = { ...config.apple };
 
-  return betterAuth({
+  // Hooks get the request as it came in, before the bearer plugin turns a token into the session cookie, so
+  // getSessionFromCtx finds no session for bearer clients there. api.getSession reads both.
+  const currentSession = async (
+    headers: Headers,
+  ): Promise<{ session: { id: string }; user: { id: string } } | null> => auth.api.getSession({ headers });
+
+  const auth = betterAuth({
     appName: 'Kazuist',
     baseURL: config.baseUrl,
     basePath: '/api/auth',
@@ -184,6 +193,16 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
       bearer(),
       nextCookies(),
     ],
+    hooks: {
+      /** Staff factors change only from a session that shows the enrolled ones (step-up.ts). */
+      before: createAuthMiddleware(async (ctx) => {
+        if (!isFactorPath(ctx.path)) return;
+        const s = await currentSession(ctx.request?.headers ?? new Headers(ctx.headers));
+        // Without a session the endpoint itself answers 401.
+        if (!s || (await mayChangeFactors(db, ctx.path, s.session.id, s.user.id, new Date()))) return;
+        throw new APIError('FORBIDDEN', { code: 'personel_onayi', message: tr.hata.personelOnayi });
+      }),
+    },
     databaseHooks: {
       user: {
         create: {
@@ -238,6 +257,7 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
       },
     },
   });
+  return auth;
 }
 
 export type KazuistAuth = ReturnType<typeof createAuth>;
