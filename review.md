@@ -37,9 +37,9 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | Paket | Kapsam | Durum |
 |---|---|---|
 | A. Kimlik | `apps/web/src/server/auth`, `(hesap)`, `api/auth`, `api/v1/{me,kvkk-requests,professions,notifications,push,takedown-requests,admin}`, `apps/web/src/server/*.ts`, worker-node `notify`, `account` | bitti: 10 düzeltme |
-| B. Arama ve YZ | `packages/{casuist,ai-gateway}`, web `ara`, `kaydettiklerim`, `atif-agi`, ilgili `api/v1`, `eval/{rag,embed,citations}` | bekliyor |
+| B. Arama ve YZ | `packages/{casuist,ai-gateway}`, web `ara`, `kaydettiklerim`, `atif-agi`, ilgili `api/v1`, `eval/{rag,embed,citations}` | bitti: 12 düzeltme |
 | C. Yazma ve öğrenme | web `yazma`, `kalemcik`, `kazu`, `tespit`, `pratik`, ilgili `api/v1`, worker-node `kalemcik`, `eval/rules`, `content/desteler` | bekliyor |
-| D. Ödeme ve temel | `packages/{ledger,contracts,db,log}`, `server/billing`, `(odeme)`, ilgili `api/v1`, worker-node kökü ve `billing` | bekliyor |
+| D. Ödeme ve temel | `packages/{ledger,contracts,db,log}`, `server/billing`, `(odeme)`, ilgili `api/v1`, worker-node kökü ve `billing` | bitti: 9 düzeltme |
 | E. Python | `services/worker-py`, `eval/anon` | bitti: 14 düzeltme |
 | F. Kabuk ve görünürlük | `packages/{ui,i18n}`, web `(kabuk)`, `(casuist)`, `(seo)`, `_karsilama`, `lansman`, `rehberler`, kök uygulama dosyaları, `public` | bekliyor |
 | G. Altyapı ve testler | `infra`, `.github`, `scripts`, `tests`, kök yapılandırma, `.env.example`, Dockerfile'lar | bekliyor |
@@ -65,6 +65,30 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - `admin.ts`, `kvkk.ts`: KVKK kuyruğunda aynı yarış; hesapsız başvuru çift doğrulamada iki kez kuyruğa giriyordu;
   talep yazılıp kuyruk kaydı yazılamazsa personel görmüyordu.
 - `review-queues.ts`: sayım için bütün satırlar çekiliyordu. `handlers.ts`: bozuk kimlik 500 yerine 400.
+
+### B. Arama ve YZ
+
+- `packages/casuist/src/answer/{quantities,validator}.ts`: dayanaksız tutar ve süreler geçiyordu (kaynak "20 bin lira",
+  özet "13 bin lira"; kaynak "1.000.000", özet "1.000"). "iki buçuk yıl", "bir ila beş yıl" okunuyor. `eval/rag`
+  ölçümü değişmedi: saldırı 0/283, birebir satır 36/36, cümle 67/67.
+- `packages/casuist/src/answer/names.ts`: köşeli ayraçtaki ve büyük harfli adlar ad sayılmıyordu.
+- `ara/_sunucu/ozet.ts`: `/v1/answers/verify` künye satırından alıntıyı kabul ediyordu (plan 7.4/3).
+- `packages/ai-gateway/src/pii.ts`: "0 312 ..." biçimli telefonlar maskelenmiyordu. `ara/_sunucu/arama.ts`: sorgu gömme
+  servisine maskesiz gidiyordu.
+- `packages/casuist/src/api.ts`: parçası olmayan kararın özeti açık heyet adı gösterebiliyordu (Ek E).
+- `ara/_sunucu/gecit.ts`: uzlaşma yeniden denemesi çekimser özeti ücretlendirebiliyordu.
+- `scoring.ts`, `labels.ts`: "İçtihatları Birleştirme" ve "BÜYÜK DAİRE" tanınmıyordu. `norms.ts`: "ayrıca m. 5"
+  Anayasa m.5 sayılıyordu.
+- `atif-agi`: geçersiz tarih kabulü ve yutulan hata. `eval/citations/olc.py`: kesinlik 0 iken ölçüm geçiyordu.
+
+### D. Ödeme ve temel
+
+- `packages/ledger/src/engine.ts`: ters ibraz borcu varken iade edilen kredi harcanamıyordu.
+- `packages/ledger/src/billing/{service,deletion-review}.ts`: çöken sürecin süresi dolmuş rezervasyonu 14 günlük
+  iadeyi, ters ibrazı, hesap silme iadesini ve silinmiş kullanıcının iade onayını durduruyordu (4 yer). Bir
+  aboneliğin hatası diğerlerinin kapanmasını durduruyordu.
+- `server/billing/context.ts`: ilk istekte veri tabanı kapalıysa ödeme uçları yeniden başlatmaya kadar bozuk kalıyordu.
+- worker-node `queue.ts`, `main.ts`: toplu alınan iş iki işçide çalışabiliyordu; işçi kimliği konteynerlerde aynıydı.
 
 ### E. Python (`services/worker-py/`)
 
@@ -106,6 +130,38 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | A9 | orta | `server/auth/kvkk.ts` | Hesapsız başvuruda kod yeniden gönderilemiyor; doğrulanmayan satırlar şifreli kimlik numarasıyla kalıyor | Yeniden gönderme ve temizlik işi |
 | A10 | düşük | `server/auth/edu.ts:184` | `expireEduVerifications` hiç çalışmıyor; öğrenci rolü düşmüyor | Zamanlanmış iş |
 | A11 | düşük | çeşitli | 72 saat uyarısı yok; bağlanmamış yönetim uçları 503; `feature_flags` okunmuyor; `recordConsent` sürümü denetlemiyor; `searchUsers` N+1; Valkey kesintisinde 500; `edu.tr` yorumu koda aykırı; kullanılmayan `roleDescriptions`, `GUEST_MAX_ATTEMPTS` | Toplu bakım işi |
+
+### B. Arama ve YZ
+
+| # | Önem | Yer | Konu | Öneri |
+|---|---|---|---|---|
+| B1 | yüksek | `casuist/src/answer/negation.ts:121` | Kaynak "açık rızası olmaksızın işlenemez" iken alıntı "açık rızası"nda kesilirse "açık rızasıyla işlenir" cümlesi kabul ediliyor (kanıtlandı, BYOK'u da etkiler) | Olumsuzluğu tümce sonuna dek aramak; yanlış ret oranı önce `eval/rag` ile ölçülür |
+| B2 | orta | `ara/page.tsx:322` | Sayfa, `/v1/search`'teki dakikada 60 sınırına girmeden aynı aramayı yapıyor | Aynı sınır sayfaya |
+| B3 | orta | `casuist/src/answer/validator.ts` | Üç cümle sınırı satır sayıyor; tek satıra beş cümle sığıyor. Birimsiz yazılı sayı ve "binde beş" denetlenmiyor | Cümle saymak |
+| B4 | orta | `casuist/src/{sql,memory,decisions}.ts` | AYM "B. No" ve "E. 2013/19-199" gibi yaygın numara biçimleri kimlik eşleşmesine girmiyor | Biçimleri eklemek |
+| B5 | orta | `casuist/src/sql.ts:48,261,300` | Aramada sorgu süre sınırı yok, bütün metin çekiliyor; dar süzgeçte vektör kolu boş kalabilir (olası) | Derlem yüklenince ölçmek |
+| B6 | orta, platform kipi | `ozet.ts:232`, `ai-gateway/src/budget.ts` | Günlük hak ve harcama tavanı önce okunup sonra artırılıyor; eşzamanlı istek aşabilir | Önce artır, sonra karşılaştır |
+| B7 | orta, platform kipi | `ai-gateway/src/gateway.ts:196,385` | Bağlantı hatasında yedek sağlayıcıya geçilmiyor (plan 8.7/3); Gemini aktarması hep 403 | Kip açılmadan önce |
+| B8 | düşük | çeşitli | Mahkeme süzgeci büyük harfe duyarlı (olası); "Sayfa 9 / 3"; Valkey yoksa hız sınırı sessizce belleğe düşüyor; `kayitAgi` sınırsız; dışa aktarma 2000'de sessizce kesiliyor | Toplu bakım |
+| B9 | düşük | çeşitli | Kullanılmayan kod: `browserCallSupport`, `kampus_ozet` rotası, `content` alanı, 42P01 yedeği, `ara.sonuc.durumEtiket` | Silme onayı |
+
+### D. Ödeme ve temel (ödeme kapalı; D1 ile D5 satış açılmadan kapanmalı)
+
+| # | Önem | Yer | Konu | Öneri |
+|---|---|---|---|---|
+| D1 | yüksek | `server/billing/handlers.ts:218` | İncelemedeki ya da bekleyen ödemeye "ücret alınmadı" deniyor; kullanıcı ikinci kez ödeyebilir | Sözleşmeye `kontrol` durumu |
+| D2 | yüksek | `ledger/src/billing/pg-store.ts:824` | Mutabakat farkı ve ödeme uyuşmazlığı uyarıları yalnız denetim kaydına yazılıyor, kimse haber almıyor | Yönetim ekranı ya da e-posta |
+| D3 | yüksek | `ledger/src/billing/service.ts:420` | Süreç `odendi` ile ödeme satırı arasında ölürse ödeme ve fatura hiç oluşmuyor | Tek işlem ya da tamamlama işi |
+| D4 | yüksek | `service.ts:1251` | iyzico iadesi başarılı olup süreç ölürse 30 gün sonra kredi de geri geliyor | Günlük eşleştirme işi |
+| D5 | orta | `packages/db/src/schema/billing.ts` | Beş eksik dizin (`reservations.wallet_id`, `orders.provider_payment_id`, `payments.order_id`, `refund_requests.user_id`, `invoices.user_id`) | Tek migration |
+| D6 | orta | `ledger/src/pg.ts` | Her işlem cüzdanın bütün geçmişini okuyup yeniden yazıyor | Yalnız değişeni yazmak |
+| D7 | orta | `service.ts:460,1487`, worker `billing/deps.ts:33` | Başka gün sonuçlanan iade sahte fark üretiyor; günlük adım hataları loglanmıyor; işçinin kapalı kaldığı gün tamamlanmıyor | Sonuç tarihi alanı, log, tamamlama |
+| D8 | orta | `(odeme)/odeme/checkout-step.tsx:29` | Başarısız siparişten sonra aynı sayfadan yeniden deneme hep 409 | Yeni anahtar |
+| D9 | orta | `ledger/src/billing/coupons.ts` | Kupon üreten kod yok; `indirim` girdisi `INDIRIM` kuponuyla eşleşmiyor; yüzde 100 kupon 0 kuruş gönderiyor | Satış öncesi karar |
+| D10 | orta | `auth/context.ts` | Ödeme kapalıyken kaydolanlara 50 kredi hediyesi verilmiyor, sonradan verme yolu yok | Verilip verilmeyeceği |
+| D11 | orta | `contracts/openapi.yaml`, `service.ts:1582` | Yazılı olmayan 409, 429, 503 yanıtları; `dailyFreeRemaining` hep 0 | Sözleşme turu |
+| D12 | düşük | çeşitli | `idempotency_keys` ve `webhook_events` temizlenmiyor; `LedgerError` 500 veriyor; `seed.ts` yinelenemiyor; iki migration betiği aynı işi yapıyor; durum alanlarında CHECK yok | Toplu bakım |
+| D13 | düşük | `packages/db`, `contracts` | Kullanılmayan tablolar: `live_cache`, `eval_runs`, `provider_costs`, `institution_profiles`, `norm_refs`; Kampüs şeması ve iş türleri (ADR-0031) | Silme migration'ı onayı |
 
 ### E. Python
 

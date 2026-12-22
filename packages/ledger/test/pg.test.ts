@@ -122,4 +122,37 @@ describe('ledger on PGlite with the migration triggers', () => {
       await n('select sum(remaining_credits)::int n from credit_lots where wallet_id = $1', [walletId]),
     ).toBe(290);
   });
+
+  it('keeps the wallet usable after a reload when released credits covered a chargeback debt', async () => {
+    const user = await pg.query<{ id: string }>(
+      "insert into users (email) values ('l2@example.invalid') returning id",
+    );
+    const w = await ensureWallet(db, (user.rows[0] as { id: string }).id);
+    const grant = (key: string, credits: number) =>
+      withWallet(db, w, (l) =>
+        l.grant({ key, walletId: w, source: 'paket', credits, originRef: key, now: t0 }),
+      );
+    await grant('debt:a', 100);
+    await withWallet(db, w, (l) => {
+      l.reserve({ operationId: 'debt-x', walletId: w, estimatedCredits: 100, now: t0 });
+      l.settle({ walletId: w, operationId: 'debt-x', outcome: 'tamam', actualCredits: 100, now: t0 });
+    });
+    await grant('debt:b', 200);
+    await withWallet(db, w, (l) =>
+      l.reserve({ operationId: 'debt-y', walletId: w, estimatedCredits: 150, now: t0 }),
+    );
+    await withWallet(db, w, (l) =>
+      l.clawback({ key: 'debt:cb', walletId: w, originRef: 'debt:a', reason: 'ters_ibraz', now: t0 }),
+    );
+    await withWallet(db, w, (l) =>
+      l.settle({ walletId: w, operationId: 'debt-y', outcome: 'teknik_hata', now: t0 }),
+    );
+    expect(await walletBalanceFromEntries(db, w)).toBe(100);
+    const state = await withWallet(db, w, (l) => {
+      const debt = l.wallet(w).debt;
+      l.reserve({ operationId: 'debt-z', walletId: w, estimatedCredits: 100, now: t0 });
+      return { debt, balance: l.balance(w) };
+    });
+    expect(state).toEqual({ debt: 0, balance: 0 });
+  });
 });

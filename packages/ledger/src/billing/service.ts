@@ -1111,9 +1111,11 @@ export class BillingService {
         (sub.status === 'aktif' || sub.status === 'odeme_bekliyor') &&
         sub.currentPeriodEnd.getTime() <= now.getTime()
       ) {
-        sub.status = 'sona_erdi';
-        await this.s.saveSubscription(sub);
-        await this.recomputePlan(sub.userId);
+        await this.isolate('donem_kapatma_hatasi', { subscriptionId: sub.id }, async () => {
+          sub.status = 'sona_erdi';
+          await this.s.saveSubscription(sub);
+          await this.recomputePlan(sub.userId);
+        });
       }
     }
   }
@@ -1181,6 +1183,8 @@ export class BillingService {
     const walletId = await this.s.walletOf(order.userId);
     const now = this.d.now();
     const ok = await this.d.ledger.run(walletId, (l) => {
+      // A hold left open by a crashed process is over after its 5 minutes (4.5/2).
+      l.sweepExpired(walletId, now);
       const lot = l.wallet(walletId).lots.find((x) => x.originRef === originRef);
       return (
         !!lot &&
@@ -1363,6 +1367,7 @@ export class BillingService {
     if (!order) throw new BillingError(404, 'order_not_found');
     const walletId = await this.s.walletOf(order.userId);
     const balance = await this.d.ledger.run(walletId, (l) => {
+      l.sweepExpired(walletId, this.d.now());
       const wallet = l.wallet(walletId);
       const lot = wallet.lots.find((item) => item.originRef === `order:${order.id}`);
       if (
@@ -1425,12 +1430,13 @@ export class BillingService {
     }
     await this.recomputePlan(userId);
     const walletId = await this.s.walletOf(userId);
-    const unused = await this.d.ledger.run(walletId, (l) =>
-      l
+    const unused = await this.d.ledger.run(walletId, (l) => {
+      l.sweepExpired(walletId, this.d.now());
+      return l
         .wallet(walletId)
         .lots.filter((x) => x.source === 'paket' && !x.closedBy)
-        .reduce((s, x) => s + x.remainingCredits, 0),
-    );
+        .reduce((s, x) => s + x.remainingCredits, 0);
+    });
     const requestRefund = options?.requestRefund ?? (await this.s.deletionRefundPreference(userId));
     const alreadyRequested = (await this.s.listRefundRequests(userId)).some((r) =>
       r.reason?.startsWith('hesap_silme:'),
