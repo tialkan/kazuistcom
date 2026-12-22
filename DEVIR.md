@@ -1,3 +1,12 @@
+## 23 Aralık 2026, hukuk-uyum: /kazu hukuki metinleri (hukuk-uyum/kazu-metinleri)
+
+- `yapay-zeka`, `aydinlatma`, `gizlilik`, `kosullar` ve `cerezler` 2026-12-23.1 sürümünde: "Kazu'ya sor", "Hesabımda
+  sakla" ve altı `kazu.` anahtarı. Hepsi taslak; Tarık onaylamadan yayımlanmaz.
+- `docs/kvkk/envanter.md` satır 31-33. Avukat soruları `docs/istekler/mimar-kazu-belgeleri-hukuk-uyum.md` sonunda;
+  onlar ve onay kapanmadan `KAZUIST_KAZU_HESAP` üretimde açılmaz.
+- `aydinlatma` ve `kosullar` sürümü değiştiği için yayımlanınca mevcut hesaplara `/hesap`'ta yeniden onay hatırlatılır.
+- Açık: platform yapay zekâsı metinlerde duruyor (review.md H2); yedek sağlayıcısı seçilmedi. Test çalıştırılmadı.
+
 ## 23 Aralık 2026, tez hesapta (feat/kazu-hesap)
 
 - `/kazu` ve `/kazu/yol` "Hesabımda sakla" ve "Hesabımdaki çalışmayı aç" düğmelerini kazandı. Çekirdek

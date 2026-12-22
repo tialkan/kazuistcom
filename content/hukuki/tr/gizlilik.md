@@ -4,12 +4,15 @@ slug: gizlilik
 route: /hukuki/gizlilik
 lang: tr
 binding: true
-version: 2026-11-15.1
-date: 2026-11-15
+version: 2026-12-23.1
+date: 2026-12-23
 status: taslak
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 15 Kasım 2026. Barındırma Almanya'daki Hetzner veri merkezine
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 23 Aralık 2026. Bu sürümde 1., 3. ve 4. bölümlere yazım masası (/kazu)
+> ve tez yol haritası (/kazu/yol) eklendi (ADR-0041, ADR-0042). Yedeklerdeki en çok altı ay docs/runbook/yedek.md
+> dosyasındaki saklama döngüsünden alındı; yedek sağlayıcısı seçilmediği için sağlayıcının tuttuğu ek kopyaların süresi
+> bilinmiyor. Barındırma Almanya'daki Hetzner veri merkezine
 > (ADR-0030 madde 2, ADR-0033) göre yazıldı; kodda olmayan virüs taraması iddiası çıkarıldı; mali kayıt saklama
 > süresi TTK m.82 ve VUK m.253 metinlerinden (mevzuat.gov.tr, 12 Kasım 2026) yazıldı. Dar çekirdekli ilk yayına
 > göre (ADR-0038 madde 8) pratik ilerlemesi çıkarıldı, BYOK anahtarının tarayıcıda tutulması eklendi; kredi satışı
@@ -32,6 +35,11 @@ Bu politika, Kazuist'in kişisel verileri nasıl koruduğunu anlatır. Yasal bil
   deposunda (sekmeyi kapatınca silinir), "Bu cihazda hatırla" seçeneğini seçerseniz tarayıcının yerel deposunda.
   Anahtar Kazuist sunucusuna gönderilmez; maskelenmiş metin tarayıcınızdan doğrudan OpenRouter'a gider ve her
   istekte veri toplayan sağlayıcılar dışarıda bırakılır.
+- "Kazu'ya sor" yalnız siz düğmeye bastığınızda ve kendi anahtarınızla çalışır. Metni tarayıcınız maskeler ve doğrudan
+  OpenRouter'a gönderir; istek Kazuist sunucusundan geçmez. Maskeleme her adı yakalamaz. Ayrıntı:
+  [Yapay zekâ politikası](/hukuki/yapay-zeka), 3. ve 4. bölümler.
+- Yazım masasındaki taslağınız, tez yol haritanız ve yapay zekâ kullanım kaydınız tarayıcınızda durur. Sunucumuza
+  yalnız siz "Hesabımda sakla" derseniz gönderilir.
 - Bazı veriler yalnız tarayıcınızda kalır: rehber işaretleri, kendi YZ anahtarınız ve /tespit sayfasına
   yapıştırdığınız metin sunucumuza gönderilmez. Ayrıntı: [Çerez politikası](/hukuki/cerezler).
 
@@ -59,13 +67,26 @@ Hesap silindiğinde onay, sipariş ve denetim kayıtlarında kimliğiniz yerine 
 
 Kullanılmamış satın alınmış krediniz varsa silme ekranında uyarı ve iade talebi seçeneği gösterilir.
 
+### Yazım masası ve tez yol haritası
+
+- Hesabınızda sakladığınız çalışma, siz "Hesabımdan kaldır" diyene ya da hesabınız silinene kadar durur. "Hesabımdan
+  kaldır" kesindir: hesabınızdaki kopya hemen silinir ve geri getirilemez. Cihazınızdaki kopya kalır.
+- Hesabınızı silerseniz çalışmalarınız da silinir. Yukarıdaki 14 günlük sürede çalışmalar durur, ama erişemezsiniz.
+- Silinen veriler yedeklerde en çok altı ay daha kalabilir. Bu süre kendi yedekleme düzenimize göredir; yedek
+  sağlayıcımız henüz seçilmedi. Seçildiğinde sağlayıcının adı ve varsa ek saklama süresi bu metinlere yazılır.
+- Hesabınızı silmek ya da çıkış yapmak, tarayıcınızdaki taslağı, yol haritasını ve kullanım kaydını kaldırmaz. Bunları
+  tarayıcı verilerini silerek kaldırırsınız. Ortak kullanılan bir bilgisayarda bunu unutmayın.
+
+### Kendi YZ anahtarınız
+
 Tarayıcınızda tutulan kendi YZ anahtarınızı "Kendi YZ anahtarınız" sayfasındaki (/hesap/yz-anahtari) "Anahtarı
 sil" düğmesiyle veya tarayıcı verilerinizi silerek kaldırabilirsiniz. Anahtar bizde olmadığı için hesabınızı
 silmek onu tarayıcınızdan kaldırmaz; OpenRouter hesabınızdaki anahtarı OpenRouter'da ayrıca iptal edebilirsiniz.
 
 ## 4. Verilerinizi indirme
 
-Hesap sayfasından (/hesap/verilerim) verilerinizi JSON ve CSV olarak indirebilirsiniz.
+Hesap sayfasından (/hesap/verilerim) verilerinizi JSON ve CSV olarak indirebilirsiniz. Hesabınızda
+sakladığınız çalışmalar tam metinleriyle bu dosyadadır; yalnız tarayıcınızda duran çalışmalar dosyada yer almaz.
 
 ## 5. Yargı kararlarındaki kişisel veriler
 
