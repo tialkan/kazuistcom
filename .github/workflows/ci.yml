@@ -25,6 +25,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Static launch site is complete (source of the live kazuist.com, see infra/karsilama)
+        run: test -s infra/karsilama/site/index.html && test -s infra/karsilama/site/lansman.html && test -s infra/karsilama/site/kazu.html
       - name: Text rules (U+2014 and banned phrases)
         run: pnpm check:text
       - name: Typecheck
