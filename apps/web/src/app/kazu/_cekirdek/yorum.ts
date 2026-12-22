@@ -1,0 +1,302 @@
+/**
+ * Kazu's feedback on what the student wrote (ADR-0041, FR-112). Everything runs in the browser: mask, call the
+ * provider with the student's own key, then keep only comments that obey the rules. A comment survives when its quote
+ * stands word for word in the student's text, it names no source the student did not name, and it hands over no
+ * ready-made sentence. What is dropped is counted, so the screen can say so.
+ */
+import {
+  neutralize,
+  restore,
+  scrubParts,
+  streamByokText,
+  type ByokSettings,
+  type FetchLike,
+} from '@kazuist/ai-gateway/browser';
+import { nameSpans, normalize } from '@kazuist/casuist/validator';
+import { sistemMetni, type GorevId } from './istem.ts';
+
+export const TURLER = ['soru', 'eksik', 'belirsiz', 'celiski'] as const;
+export type YorumTuru = (typeof TURLER)[number];
+
+export interface Yorum {
+  /** Key of the field the quote was taken from. */
+  alan: string;
+  alinti: string;
+  tur: YorumTuru;
+  metin: string;
+}
+
+export interface Cevap {
+  /** ISO day. */
+  tarih: string;
+  model: string;
+  yorumlar: Yorum[];
+  /** The one next job; empty when the model gave none that passes the rules. */
+  is: string;
+  /** Comments dropped by the rules. */
+  elenen: number;
+}
+
+/** One thing the student wrote: a form field or a section of the draft. */
+export interface Alan {
+  ad: string;
+  etiket: string;
+  metin: string;
+}
+
+export interface Hazir {
+  gorev: GorevId;
+  /** What leaves the device, field by field; shown to the student. */
+  gonderilen: Alan[];
+  istem: string;
+  /** The text was longer than the limit and its end was left out. */
+  kesildi: boolean;
+  /** Mask label to original value; stays in memory. */
+  etiketler: ReadonlyMap<string, string>;
+}
+
+/** plan 8.6: 6.000 tokens in, 1.200 out. About three characters a token; the instructions take a quarter of it. */
+export const KARAKTER_SINIRI = 13_000;
+const CIKTI_TOKEN = 1_200;
+const SURE_MS = 90_000;
+export const EN_COK_YORUM = 4;
+/** Below this there is nothing to comment on. */
+export const EN_AZ_KARAKTER = 20;
+
+/** Cuts at the last line, then sentence, then word that fits, so no mask label is split. */
+function kes(s: string, sinir: number): string {
+  if (s.length <= sinir) return s;
+  const bas = s.slice(0, sinir);
+  for (const ayrac of ['\n', '. ', ' ']) {
+    const i = bas.lastIndexOf(ayrac);
+    if (i > sinir / 2) return bas.slice(0, i + 1).trimEnd();
+  }
+  return bas.replace(/\[[^\]]*$/u, '');
+}
+
+const oznitelik = (s: string) => neutralize(s).replace(/"/g, "'");
+
+/** Masks the filled fields and builds the prompt. `baglam` is fixed interface text, never the student's. */
+export async function hazirla(gorev: GorevId, alanlar: readonly Alan[], baglam: string): Promise<Hazir> {
+  const dolu = alanlar.filter((a) => a.metin.trim());
+  // A heading written by the student may be a label (draft sections), so labels are masked with the texts.
+  const m = await scrubParts(
+    dolu.flatMap((a) => [a.etiket, a.metin.trim()]),
+    { find: nameSpans },
+  );
+  let kalan = KARAKTER_SINIRI;
+  let kesildi = false;
+  const gonderilen: Alan[] = [];
+  dolu.forEach((a, i) => {
+    const etiket = neutralize(m.parts[2 * i] ?? '');
+    const tam = neutralize(m.parts[2 * i + 1] ?? '');
+    const metin = kes(tam, kalan);
+    if (metin.length < tam.length) kesildi = true;
+    if (!metin.trim()) return;
+    kalan = Math.max(0, kalan - metin.length);
+    gonderilen.push({ ad: a.ad, etiket, metin });
+  });
+  const govde = gonderilen.map(
+    (a, i) => `<alan no="A${i + 1}" ad="${oznitelik(a.etiket)}">\n${a.metin}\n</alan>`,
+  );
+  return {
+    gorev,
+    gonderilen,
+    istem: `<baglam>${neutralize(baglam)}</baglam>\n<calisma>\n${govde.join('\n')}\n</calisma>`,
+    kesildi,
+    etiketler: m.mapping,
+  };
+}
+
+/** The student's text still holds the quoted words; once they are changed, the comment has been worked on. */
+export const capaDurur = (alinti: string, metin: string) =>
+  normalize(neutralize(metin)).includes(normalize(alinti));
+
+const TIRNAK = /[“"„«]([^“”"„«»]+)[”"»]|(?<![\p{L}\p{N}])['‘]([^'‘’]+)['’](?!\p{L})/gu;
+/** "Şöyle kurun: ..." hands over a sentence without quotation marks. */
+const ORNEK = /(?:şöyle|şu şekilde|şu biçimde|şu soru|şu cümle|örneğin|mesela|örnek)[^.?!:]*:\s*([^.?!]+)/giu;
+/** Letters and letter pairs that Turkish words do not have: a foreign name even at the start of a sentence. */
+const YABANCI = /[wxqäßñéèáíóú]|ou|au|ck|sch|ch|gh|(?:th|ph|ll|tt|ss)$/iu;
+const YUZDE =
+  /%\s*\d+|\d+\s*%|yüzde\s+(?:\d+|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan)/giu;
+/** Mask labels are the student's own words, hidden. */
+const ETIKET = /\[[^\]\n]{1,24}-\d+\]/gu;
+const kelimeler = (s: string) => s.split(/\s+/).filter(Boolean);
+/** Names a comment may use without the student having written them: where to look, never what to cite. */
+const GENEL = new Set(
+  'türkiye türk türkçe ingilizce yök yükseköğretim kurulu ulusal tez merkezi dergipark tr dizin word kazu kazuist resmî resmi gazete yargıtay danıştay anayasa mahkemesi siz sizin'.split(
+    ' ',
+  ),
+);
+const kok = (w: string) =>
+  w
+    .replace(/['’].*$/u, '')
+    .replace(/[^\p{L}\p{N}]/gu, '')
+    .toLocaleLowerCase('tr-TR');
+
+/** True when the text brings in a source, a number or a proper name that the student did not write. */
+export function disBilgi(metin: string, ogrenci: string): boolean {
+  if (/https?:|www\.|\bdoi\b|\bisbn\b/iu.test(metin)) return true;
+  const o = normalize(ogrenci);
+  // Counting on one's fingers is advice ("iki koşul yazın"); any larger number is a fact and must be the student's.
+  const sayilar = new Set(ogrenci.match(/\d+(?:[/.]\d+)*/gu) ?? []);
+  for (const n of metin.replace(ETIKET, ' ').match(/\d+(?:[/.]\d+)*/gu) ?? [])
+    if (!sayilar.has(n) && !(Number(n) <= 10)) return true;
+  for (const n of metin.match(YUZDE) ?? []) if (!o.includes(normalize(n))) return true;
+  for (const [m] of metin.matchAll(/(?:\bmadde|\bmd?\.)\s*\d+|\d+\.?\s*madde/giu))
+    if (!o.includes(normalize(m))) return true;
+  if (nameSpans(metin).length) return true;
+  const yazdigi = new Set(kelimeler(ogrenci).map(kok));
+  // Suffixes follow without an apostrophe on common words ("Yöntemin"), so a shared beginning is enough.
+  const bilinen = (k: string) =>
+    !k ||
+    GENEL.has(k) ||
+    yazdigi.has(k) ||
+    (k.length > 4 && [...yazdigi].some((y) => y.startsWith(k.slice(0, 5))));
+  const temiz = metin.replace(ETIKET, ' ');
+  for (const m of temiz.matchAll(/(?<![\p{L}\p{N}'’])\p{Lu}[\p{L}\p{N}]*(['’]\p{Ll}+)?/gu)) {
+    const once = temiz.slice(0, m.index).trimEnd();
+    const cumleBasi = !once || /[.?!:…]["”»)]?$/u.test(once);
+    // The first word of a sentence is always capital; a suffix after an apostrophe still marks a proper name.
+    if (cumleBasi && !m[1] && !YABANCI.test(m[0])) continue;
+    if (!bilinen(kok(m[0]))) return true;
+  }
+  return false;
+}
+
+/** True when the text offers a sentence that is not the student's: Kazu does not write the thesis. */
+export function hazirMetin(metin: string, ogrenci: string): boolean {
+  const o = normalize(ogrenci);
+  return [...metin.matchAll(TIRNAK), ...metin.matchAll(ORNEK)]
+    .map((m) => m[1] ?? m[2] ?? '')
+    .some((ic) => kelimeler(ic).length >= 6 && !o.includes(normalize(ic)));
+}
+
+const ilkHarf = (s: string) => s.slice(0, 1).toLocaleUpperCase('tr-TR') + s.slice(1);
+const metinMi = (v: unknown, en: number): v is string =>
+  typeof v === 'string' && v.trim().length > 0 && v.length <= en;
+
+/** Applies the rules to the model's lines. Null when no line could be read at all. */
+export function suz(
+  ham: string,
+  h: Pick<Hazir, 'gonderilen' | 'etiketler'>,
+): Omit<Cevap, 'tarih' | 'model'> | null {
+  const hepsi = h.gonderilen.map((a) => `${a.etiket}\n${a.metin}`).join('\n');
+  const uygun = (s: string) => !disBilgi(s, hepsi) && !hazirMetin(s, hepsi);
+  const goster = (s: string) => restore(s.trim(), h.etiketler);
+  // The student never sees the field numbers of the prompt, so a number that slips into the text becomes the name.
+  const adla = (s: string) =>
+    s.replace(/(?<![\p{L}\p{N}])A(\d+)(?![\p{L}\p{N}])/gu, (t, n: string) => {
+      const a = h.gonderilen[Number(n) - 1];
+      return a ? `"${a.etiket}"` : t;
+    });
+  const yorumlar: Yorum[] = [];
+  let is = '';
+  let elenen = 0;
+  let okunan = 0;
+  for (const satir of ham.split('\n')) {
+    let v: Record<string, unknown>;
+    try {
+      const o: unknown = JSON.parse(satir.trim());
+      if (!o || typeof o !== 'object') continue;
+      v = o as Record<string, unknown>;
+    } catch {
+      continue;
+    }
+    if (v.t === 'son') {
+      okunan++;
+      break;
+    }
+    if (v.t === 'is') {
+      okunan++;
+      const metin = metinMi(v.metin, 500) ? adla(v.metin.replace(/^\s*sıradaki iş\s*:\s*/iu, '')) : '';
+      if (!is && metin.trim() && uygun(metin)) is = goster(ilkHarf(metin.trim()));
+      continue;
+    }
+    if (v.t !== 'yorum') continue;
+    okunan++;
+    const alan = h.gonderilen[Number(/^A(\d+)$/.exec(String(v.alan))?.[1] ?? 0) - 1];
+    const tur = TURLER.find((t) => t === v.tur);
+    const { alinti } = v;
+    const metin = metinMi(v.metin, 700) ? adla(v.metin) : '';
+    const baglandi =
+      alan &&
+      metinMi(alinti, 400) &&
+      capaDurur(alinti, alan.metin) &&
+      (kelimeler(alinti).length >= 3 ||
+        // A heading or a short answer is quoted whole.
+        alan.metin.split('\n').some((l) => normalize(l) === normalize(alinti)));
+    if (!baglandi || !tur || !metin || !uygun(metin)) {
+      elenen++;
+      continue;
+    }
+    if (yorumlar.length < EN_COK_YORUM)
+      yorumlar.push({ alan: alan.ad, alinti: goster(alinti), tur, metin: goster(metin) });
+  }
+  return okunan ? { yorumlar, is, elenen } : null;
+}
+
+/** Today on the student's calendar, as an ISO day; the UTC day is still yesterday until three at night here. */
+export const bugun = (d = new Date()) => {
+  const iki = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate())}`;
+};
+
+/** The provider answered, but not in a form Kazu can read. */
+export class OkunamadiHatasi extends Error {
+  constructor() {
+    super('kazu answer unreadable');
+    this.name = 'OkunamadiHatasi';
+  }
+}
+
+/** Asks once. Throws ByokError for key and provider problems and OkunamadiHatasi for an unreadable answer. */
+export async function sor(
+  h: Hazir,
+  settings: ByokSettings,
+  opt: { signal?: AbortSignal; fetch?: FetchLike; bugun?: string } = {},
+): Promise<Cevap> {
+  let ham = '';
+  const akis = streamByokText(
+    {
+      settings,
+      system: sistemMetni(h.gorev),
+      prompt: h.istem,
+      maxOutputTokens: CIKTI_TOKEN,
+      timeoutMs: SURE_MS,
+      ...(opt.signal ? { signal: opt.signal } : {}),
+    },
+    opt.fetch ? { fetch: opt.fetch } : {},
+  );
+  for await (const parca of akis) ham += parca;
+  const s = suz(ham, h);
+  if (!s) throw new OkunamadiHatasi();
+  return { tarih: opt.bugun ?? bugun(), model: settings.model, ...s };
+}
+
+/** Reads stored answers; anything malformed is left out instead of breaking the page. */
+export function cevaplariCoz(v: unknown): Record<string, Cevap> {
+  if (!v || typeof v !== 'object') return {};
+  const out: Record<string, Cevap> = {};
+  for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
+    const c = x as Partial<Cevap> | null;
+    if (!c || typeof c !== 'object' || !Array.isArray(c.yorumlar)) continue;
+    out[k] = {
+      tarih: typeof c.tarih === 'string' ? c.tarih : '',
+      model: typeof c.model === 'string' ? c.model : '',
+      is: typeof c.is === 'string' ? c.is : '',
+      elenen: typeof c.elenen === 'number' ? c.elenen : 0,
+      yorumlar: (c.yorumlar as unknown[]).filter((y): y is Yorum => {
+        const o = y as Partial<Yorum> | null;
+        return (
+          !!o &&
+          typeof o.alan === 'string' &&
+          typeof o.alinti === 'string' &&
+          typeof o.metin === 'string' &&
+          TURLER.some((t) => t === o.tur)
+        );
+      }),
+    };
+  }
+  return out;
+}

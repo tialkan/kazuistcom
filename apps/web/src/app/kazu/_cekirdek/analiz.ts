@@ -4,6 +4,8 @@
  * Pure functions over the editor's ProseMirror JSON, so they run in tests without a browser.
  */
 
+import type { Cevap } from './yorum.ts';
+
 export interface PmDugum {
   type: string;
   attrs?: Record<string, unknown>;
@@ -43,6 +45,8 @@ export interface Calisma {
   cevap: string;
   tur: number;
   isaret: Record<string, boolean>;
+  /** Kazu's last answer per step or section; absent in drafts saved before ADR-0041. */
+  yorumlar?: Record<string, Cevap>;
 }
 
 export const BOS_CALISMA: Calisma = {
@@ -97,6 +101,25 @@ export function bolumler(govde: PmDugum | null | undefined): Bolum[] {
     b.toplam = out.slice(i, son < 0 ? undefined : son).reduce((t, x) => t + x.kelime, 0);
   });
   return out;
+}
+
+/** Text of section `i` as counted by bolumler(), one block a line, with the deeper sections below it. */
+export function bolumMetni(govde: PmDugum | null | undefined, i: number): string {
+  const b = bolumler(govde);
+  const hedef = b[i];
+  if (!hedef) return '';
+  const son = b.findIndex((x, j) => j > i && x.seviye <= hedef.seviye);
+  const satirlar: string[] = [];
+  // Same walk as bolumler(): an opening text without a heading is section 0.
+  let n = -1;
+  for (const d of govde?.content ?? []) {
+    const m = metin(d).trim();
+    if (d.type === 'heading') n++;
+    else if (n < 0 && m) n = 0;
+    if (!m || n < i || (son >= 0 && n >= son) || (d.type === 'heading' && n === i)) continue;
+    satirlar.push(m);
+  }
+  return satirlar.join('\n');
 }
 
 export type KontrolDurumu = 'tamam' | 'eksik';

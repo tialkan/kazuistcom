@@ -221,8 +221,8 @@ Ana kararlar:
 | FR-109 | YZ izni ekranı: sorunun maskelendiği ve hangi sağlayıcıya gideceği açıkça yazılır, açık onay alınır (Apple 5.1.2(i), KVKK aydınlatma). | 1.0 |
 | FR-110 | iOS satın alma (StoreKit 2) ve iki platformda ortak cüzdan. | iOS 1.0 |
 | FR-111 | Tez yol haritası: program ve yarıyıla göre aşamalar, yönetmelik süreleri (madde numarasıyla) ve sıradaki iş. | 1.0 |
-| FR-112 | Kazu'nun geri bildirimi: öğrencinin metninden birebir alıntıya bağlı en çok dört yorum; metin yazmaz, kaynak adı vermez; yalnız BYOK ve düğmeyle. | 1.0 |
-| FR-113 | Konu, tez önerisi ve izleme raporu çalışma alanları; Word çıktısı. | 1.0 |
+| FR-112 | Kazu'nun geri bildirimi: öğrencinin metninden birebir alıntıya bağlı en çok dört yorum; metin yazmaz, kaynak adı vermez (istem ve süzgeç); yalnız BYOK ve düğmeyle. | 1.0 |
+| FR-113 | Konu, yeterlik, tez önerisi ve izleme raporu çalışma alanları; Word çıktısı. | 1.0 |
 | FR-114 | Savunma provası: jüri soruları, yazılı cevap ve Kazu'nun yorumu. | 1.0 |
 | FR-115 | Yapay zekâ kullanım kaydı ve beyan taslağı. | 1.0 |
 | FR-116 | Taslağın ve yol haritasının hesapta saklanması, sürüm çakışmasında ezmeme (ADR-0042). | 1.0 |

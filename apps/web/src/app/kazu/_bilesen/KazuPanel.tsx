@@ -1,15 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   bolumler,
+  bolumMetni,
   otomatikKontroller,
   type Calisma,
   type KaynakNotu,
   type PmDugum,
   type Vaka,
 } from '../_cekirdek/analiz.ts';
+import type { GorevId } from '../_cekirdek/istem.ts';
+import type { Alan as KazuAlani } from '../_cekirdek/yorum.ts';
+import { Beyan } from './Beyan.tsx';
+import { KazuyaSor } from './KazuyaSor.tsx';
 
 const P = tr.panel;
 type Adim = keyof typeof P.asama;
@@ -26,10 +31,21 @@ export function KazuPanel({
   govde: PmDugum | null;
   baslik: string;
   calisma: Calisma;
-  setCalisma: (c: Calisma) => void;
+  setCalisma: Dispatch<SetStateAction<Calisma>>;
 }) {
   const [acik, setAcik] = useState<Adim>('2');
   const guncelle = (p: Partial<Calisma>) => setCalisma({ ...calisma, ...p });
+  /** The answer is merged into the latest work, so nothing typed while Kazu was reading is lost. */
+  const kazu = (gorev: GorevId, alanlar: KazuAlani[], anahtar: string = gorev) => (
+    <KazuyaSor
+      key={anahtar}
+      gorev={gorev}
+      alanlar={alanlar}
+      baglam={tr.giris.tur[tur]}
+      cevap={calisma.yorumlar?.[anahtar]}
+      onCevap={(c) => setCalisma((s) => ({ ...s, yorumlar: { ...s.yorumlar, [anahtar]: c } }))}
+    />
+  );
   return (
     <aside className="kazu-panel" aria-label={P.baslik}>
       <h2>{P.baslik}</h2>
@@ -49,11 +65,15 @@ export function KazuPanel({
         ))}
       </ol>
       {acik === '2' ? <IddiaKarti c={calisma} guncelle={guncelle} /> : null}
+      {acik === '2' ? kazu('iddia', iddiaAlanlari(calisma)) : null}
       {acik === '3' ? <Kaynaklar c={calisma} guncelle={guncelle} /> : null}
       {acik === '4' ? <Yapi govde={govde} /> : null}
+      {acik === '4' ? kazu('yapi', [...iddiaAlanlari(calisma), ...yapiAlani(govde)]) : null}
       {acik === '5' ? <SifirinciTaslak govde={govde} /> : null}
       {acik === '6' ? <ZorVaka c={calisma} guncelle={guncelle} /> : null}
+      {acik === '6' ? kazu('vaka', [...iddiaAlanlari(calisma), ...vakaAlanlari(calisma)]) : null}
       {acik === '7' ? <Turlar c={calisma} guncelle={guncelle} /> : null}
+      {acik === '7' ? <BolumSor govde={govde} c={calisma} kazu={kazu} /> : null}
       {acik === '8' ? (
         <TeslimKontrolu
           iskelet={Object.values(tr.iskelet[tur])}
@@ -63,7 +83,82 @@ export function KazuPanel({
           guncelle={guncelle}
         />
       ) : null}
+      {acik === '8' ? <Beyan /> : null}
     </aside>
+  );
+}
+
+const iddiaAlanlari = (c: Calisma): KazuAlani[] =>
+  (Object.keys(P.iddia.soru) as (keyof Calisma['iddia'])[]).map((s) => ({
+    ad: `iddia.${s}`,
+    etiket: P.iddia.soru[s],
+    metin: c.iddia[s],
+  }));
+
+const yapiAlani = (govde: PmDugum | null): KazuAlani[] => [
+  {
+    ad: 'basliklar',
+    etiket: tr.sor.alan.basliklar,
+    metin: bolumler(govde)
+      .filter((b) => b.baslik)
+      .map((b) => `${b.seviye > 2 ? '  ' : ''}${b.baslik}`)
+      .join('\n'),
+  },
+];
+
+const VAKA_SORULARI = ['mevcut', 'oneri', 'fark', 'kabul'] as const;
+const vakaAlanlari = (c: Calisma): KazuAlani[] => [
+  ...c.vakalar.flatMap((v, i) =>
+    VAKA_SORULARI.map((s) => ({
+      ad: `vaka.${i}.${s}`,
+      etiket: tr.sor.alan.vaka
+        .replace('{n}', String(i + 1))
+        .replace('{ad}', P.vaka.turler[v.tur as keyof typeof P.vaka.turler] ?? v.tur)
+        .replace('{soru}', P.vaka[s]),
+      metin: v[s],
+    })),
+  ),
+  { ad: 'itiraz', etiket: P.vaka.itiraz, metin: c.itiraz },
+  { ad: 'cevap', etiket: P.vaka.cevap, metin: c.cevap },
+];
+
+/** Section feedback for the current revision round; Kazu gets the claim with it, never the whole draft. */
+function BolumSor({
+  govde,
+  c,
+  kazu,
+}: {
+  govde: PmDugum | null;
+  c: Calisma;
+  kazu: (g: GorevId, a: KazuAlani[], anahtar?: string) => ReactNode;
+}) {
+  const [secili, setSecili] = useState(0);
+  const dolu = bolumler(govde).flatMap((b, i) => (b.toplam ? [{ ...b, i }] : []));
+  const b = dolu.find((x) => x.i === secili) ?? dolu[0];
+  if (!b) return <p className="kazu-soluk">{tr.sor.bolumYok}</p>;
+  const gorev = `bolum${Math.min(4, Math.max(1, c.tur))}` as GorevId;
+  const ad = b.baslik || P.yapi.adsiz;
+  return (
+    <>
+      <label className="kazu-alan">
+        <span>{tr.sor.bolum}</span>
+        <select value={b.i} onChange={(e) => setSecili(Number(e.target.value))}>
+          {dolu.map((x) => (
+            <option key={x.i} value={x.i}>
+              {x.baslik || P.yapi.adsiz} ({x.toplam} {P.yapi.kelime})
+            </option>
+          ))}
+        </select>
+      </label>
+      {kazu(
+        gorev,
+        [
+          ...iddiaAlanlari(c).filter((a) => a.ad === 'iddia.sorun' || a.ad === 'iddia.cevap'),
+          { ad: 'bolum', etiket: tr.sor.alan.bolum.replace('{ad}', ad), metin: bolumMetni(govde, b.i) },
+        ],
+        `${gorev}:${ad}`,
+      )}
+    </>
   );
 }
 
