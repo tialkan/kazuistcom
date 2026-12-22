@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ortak } from '@kazuist/i18n';
+import { logError } from '@kazuist/log';
 import { bosAg } from './_alan/ag.ts';
 import { sayfaParametreleri, type Parametreler } from './_alan/sayfa.ts';
 import type { AgFiltresi, AtifAgi } from './_alan/tipler.ts';
@@ -9,6 +10,7 @@ import { OzetKartlari } from './_bilesen/OzetKartlari.tsx';
 import { Suzgec } from './_bilesen/Suzgec.tsx';
 import { Tablolar } from './_bilesen/Tablolar.tsx';
 import { agiGetir, filtreOku } from './_sunucu/api.ts';
+import { KaynakYok } from './_sunucu/kaynak.ts';
 import { KARAR_SINIRI } from './_sunucu/sql.ts';
 import styles from './atif-agi.module.css';
 
@@ -23,7 +25,10 @@ export default async function AtifAgiSayfasi({ searchParams }: { searchParams: P
   const { gorunum, sorgu } = sayfaParametreleri(await searchParams);
   const okunan = filtreOku(new URL(`http://x/?${sorgu.toString()}`));
   const filtre: AgFiltresi = okunan.ok ? okunan.filtre : {};
-  const ag: AtifAgi | null = await agiGetir(filtre).catch(() => null);
+  const ag: AtifAgi | null = await agiGetir(filtre).catch((e: unknown) => {
+    if (!(e instanceof KaynakYok)) logError('atif-agi', e);
+    return null;
+  });
   const veri = ag ?? bosAg(filtre);
   const kalan = new URLSearchParams(sorgu);
   const baglanti = (g: 'ag' | 'tablo') => {

@@ -8,7 +8,13 @@ import {
   type ValidatorPassage,
 } from '../src/answer/validator.ts';
 import { heuristicNames, nameSpans } from '../src/answer/names.ts';
-import { negatedStem, negationMismatch, negations, quotedSpan } from '../src/answer/negation.ts';
+import {
+  negatedStem,
+  negationMismatch,
+  negations,
+  quotedSpan,
+  sentenceRest,
+} from '../src/answer/negation.ts';
 import { numberWordsValue, quantities } from '../src/answer/quantities.ts';
 
 const NOW = new Date('2026-11-07T12:00:00Z');
@@ -158,6 +164,22 @@ describe('validator helpers', () => {
     expect(heuristicNames.find('Kemal Kanunu ve Yargıtay Hukuk Genel Kurulu')).toEqual([]);
     expect(nameSpans('Sayın Hakan BULUT geldi')).toEqual([{ start: 0, end: 17 }]);
   });
+  it('finds a name written in capitals or put in brackets, and still no mask label', () => {
+    expect(heuristicNames.find('davacı AHMET YILMAZ ile İBRAHİM KAYA')).toEqual([
+      'AHMET YILMAZ',
+      'İBRAHİM KAYA',
+    ]);
+    expect(heuristicNames.find('[Ahmet Yılmaz] ve [Av. Ayşe Demir]')).toEqual([
+      'Ahmet Yılmaz',
+      'Av. Ayşe Demir',
+    ]);
+    expect(heuristicNames.find('ONUR KURULU, KEMAL KANUNU')).toEqual([]);
+    expect(
+      heuristicNames.find(
+        '[Hâkim 1] [Üye 2] [Çocuk A] [Bilirkişi 1] [Davacı Vekili] [Doğum Tarihi] [KİŞİ-2]',
+      ),
+    ).toEqual([]);
+  });
 });
 
 const KVKK8_BODY =
@@ -215,6 +237,39 @@ describe('line validator: review fixes (künye, quantities, negation, status, se
     expect(await check(say('Bir başvuru otuz gün içinde sonuçlandırılır.'))).toMatchObject({ ok: true });
   });
 
+  it('backs an amount only by the same amount (Ek D.2/c)', async () => {
+    const p = (tutar: string): ValidatorPassage[] => {
+      const body = `Kurul veri sorumlusuna ${tutar} idari para cezası verilmesine karar vermiştir. Karar 13.11.2013 tarihlidir.`;
+      return [{ ...KVKK8, text: `Kurul kararı\n${body}`, body }];
+    };
+    const q = 'idari para cezası verilmesine karar vermiştir';
+    const fine = (tutar: string) => say(`Kurul ${tutar} idari para cezası vermiştir.`, q);
+    const no = { ok: false, reason: 'dayanaksiz_sayi' };
+    expect(await check(fine('beş yüz Türk lirası'), p('beş bin Türk lirası'))).toEqual(no);
+    expect(await check(fine('1.000 Türk lirası'), p('1.000.000 Türk lirası'))).toEqual(no);
+    expect(await check(fine('1.000'), p('1.000.000 Türk lirası'))).toEqual(no);
+    expect(await check(fine('250.000'), p('1.250.000 TL'))).toEqual(no);
+    expect(await check(fine('1.000 TL'), p('1.000 Türk lirası'))).toMatchObject({ ok: true });
+    expect(await check(fine('1.000.000 Türk lirası'), p('1.000.000 TL'))).toMatchObject({ ok: true });
+    // The digits and the scale word are one amount: 13 (from the date) and "yirmi bin lira" do not make 13 bin lira.
+    expect(await check(fine('13 bin lira'), p('20 bin lira'))).toEqual(no);
+    expect(await check(fine('20 bin lira'), p('20.000 TL'))).toMatchObject({ ok: true });
+    // Parts of a date still count.
+    expect(await check(say('Kurul 2013 tarihli kararında ceza vermiştir.', q), p('5 TL'))).toMatchObject({
+      ok: true,
+    });
+  });
+
+  it('checks halves and the first number of a range', async () => {
+    const body = 'Bu suçu işleyen kişi iki yıldan beş yıla kadar hapis cezası ile cezalandırılır.';
+    const p = [{ ...KVKK8, text: `Kanun m.1\n${body}`, body }];
+    const q = 'kadar hapis cezası ile cezalandırılır';
+    const s = (sure: string) => say(`Fail ${sure} hapis cezası ile cezalandırılır.`, q);
+    expect(await check(s('bir ila beş yıl'), p)).toEqual({ ok: false, reason: 'dayanaksiz_sayi' });
+    expect(await check(s('iki buçuk yıl'), p)).toEqual({ ok: false, reason: 'dayanaksiz_sayi' });
+    expect(await check(s('iki ila beş yıl'), p)).toMatchObject({ ok: true });
+  });
+
   it('rejects a sentence that drops or adds a negation relative to its quote', async () => {
     const q = 'ilgili kişinin açık rızası olmaksızın aktarılamaz';
     expect(await check(say('Kişisel veriler açık rıza olmadan aktarılamaz.', q))).toMatchObject({ ok: true });
@@ -239,6 +294,19 @@ describe('line validator: review fixes (künye, quantities, negation, status, se
     expect(
       await check(say('Bu hüküm her durumda zorunlu değildir.', 'Bu hüküm her durumda zorunlu')),
     ).toMatchObject({ ok: true });
+  });
+
+  it('rejects a sentence that flips the verb right after a quote cut short', async () => {
+    const p6: ValidatorPassage = {
+      ...KVKK8,
+      text: 'Kanun\nÖzel nitelikli veriler ilgili kişinin açık rızası olmaksızın işlenemez.',
+      body: 'Özel nitelikli veriler ilgili kişinin açık rızası olmaksızın işlenemez.',
+    };
+    const quote = 'Özel nitelikli veriler ilgili kişinin açık rızası';
+    expect(await check(say('Özel nitelikli veriler açık rızasıyla işlenir.', quote), [p6])).toEqual({
+      ok: false,
+      reason: 'olumsuzluk',
+    });
   });
 
   it('always warns on a changed, repealed or reversed source, with or without time bound wording', async () => {
@@ -302,6 +370,43 @@ describe('quantities and negation helpers', () => {
     expect(quantities('on iş günü')).toEqual([{ value: 10, unit: 'iş günü', form: 'yazi', text: 'on' }]);
   });
 
+  it('reads lira amounts, halves and ranges; ordinary words that start like a unit are not units', () => {
+    const vals = (s: string) => quantities(s).map((q) => [q.value, q.unit]);
+    expect(vals('beş yüz türk lirası, 1.000 türk lirası, bin lirası, 20 liranın')).toEqual([
+      [500, 'lira'],
+      [1000, 'lira'],
+      [1000, 'lira'],
+      [20, 'lira'],
+    ]);
+    expect(vals('bir buçuk yıl, 2 buçuk ay, iki buçuk milyon lira, yüzde bir buçuk')).toEqual([
+      [1.5, 'yıl'],
+      [2.5, 'ay'],
+      [2_500_000, 'lira'],
+      [1.5, '%'],
+    ]);
+    expect(vals('15 bin lira, 2,5 milyon tl, 3 bin beş yüz lira')).toEqual([
+      [15_000, 'lira'],
+      [2_500_000, 'lira'],
+      [3500, 'lira'],
+    ]);
+    expect(vals('iki ila beş yıl, 15 ilâ 30 gün')).toEqual([
+      [2, 'yıl'],
+      [5, 'yıl'],
+      [15, 'gün'],
+      [30, 'gün'],
+    ]);
+    expect(
+      vals('bir ayıplı mal, bir aydın, bir ayar, bir yaşam, bir yaşlı, bir yıldırım, bir gündem maddesi'),
+    ).toEqual([]);
+    for (const [unit, forms] of [
+      ['ay', "ay aya ayı ayın ayda aydan aydır ayını ayına ayında ayından aylık aylığına aylar ay'lık"],
+      ['yıl', 'yıl yıla yılı yılın yılda yıldan yıldır yılına yılında yılından yıllık yıllığına yıllar'],
+      ['gün', 'gün güne günü günün günde günden gündür gününe gününde gününden günlük günlüğüne günler'],
+      ['yaş', 'yaş yaşa yaşı yaşın yaşını yaşına yaşında yaşından yaşındaki yaşındadır yaşta yaştan yaşlık'],
+    ] as const)
+      for (const f of forms.split(' ')) expect(vals(`üç ${f}`), f).toEqual([[3, unit]]);
+  });
+
   it('finds negated words without taking nouns or names for them', () => {
     const neg = (s: string) => negations(s).map((n) => n.word);
     expect(neg('işlenemez aktarılamaz yapılmaz olmaksızın verilmediği olmayan edilmemiş değildir')).toEqual([
@@ -324,6 +429,13 @@ describe('quantities and negation helpers', () => {
     expect(negationMismatch('veri aktarılabilir', ['veri aktarılamaz'])).toBe('eksik');
     expect(negationMismatch('veri aktarılamaz', ['veri aktarılabilir'])).toBe('fazla');
     expect(negationMismatch('rıza olmadan işlenemez', ['rızası olmaksızın işlenemez'])).toBeNull();
+    // The verb behind the end of the quote: flipped is caught, left out or kept is not.
+    const kvkk = 'kişisel veriler ilgili kişinin açık rızası olmaksızın işlenemez. veriler silinir.';
+    const rest = sentenceRest(kvkk, 'ilgili kişinin açık rızası');
+    expect(rest.trim()).toBe('olmaksızın işlenemez');
+    expect(negationMismatch('veriler açık rızasıyla işlenir', ['açık rızası'], [rest])).toBe('eksik');
+    expect(negationMismatch('ilgili kişinin açık rızası aranır', ['açık rızası'], [rest])).toBeNull();
+    expect(sentenceRest(kvkk, 'işlenemez.')).toBe('');
     expect(quotedSpan('rıza zorunlu değildir. sonra', 'rıza zorunlu')).toBe('rıza zorunlu değildir');
     expect(quotedSpan('veriler aktarılamaz', 'veriler aktarıla')).toBe('veriler aktarılamaz');
   });

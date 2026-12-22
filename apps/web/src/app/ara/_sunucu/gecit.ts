@@ -84,22 +84,24 @@ export class ValidatedChargeLedger implements LedgerReservations {
   }
   forget(requestId: string): void {
     this.accepted.delete(requestId);
+    for (const [id, req] of this.requestOf) if (req === requestId) this.requestOf.delete(id);
   }
   async reserve(input: { userId: string; credits: number; idempotencyKey: string }) {
     const r = await this.inner.reserve(input);
-    this.requestOf.set(r.reservationId, input.idempotencyKey);
+    if (input.idempotencyKey.startsWith(SUMMARY_REQUEST))
+      this.requestOf.set(r.reservationId, input.idempotencyKey);
     return r;
   }
   async consume(reservationId: string, credits: number): Promise<void> {
     const req = this.requestOf.get(reservationId);
+    if (req !== undefined && (this.accepted.get(req) ?? 0) === 0) await this.inner.release(reservationId);
+    else await this.inner.consume(reservationId, credits);
+    // Only once settled: the gateway retries a failed settlement, which must reach the same decision.
     this.requestOf.delete(reservationId);
-    if (req?.startsWith(SUMMARY_REQUEST) && (this.accepted.get(req) ?? 0) === 0)
-      return this.inner.release(reservationId);
-    return this.inner.consume(reservationId, credits);
   }
   async release(reservationId: string): Promise<void> {
+    await this.inner.release(reservationId);
     this.requestOf.delete(reservationId);
-    return this.inner.release(reservationId);
   }
 }
 

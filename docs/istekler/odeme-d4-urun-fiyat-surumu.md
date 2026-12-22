@@ -20,3 +20,8 @@ adımı olarak var. Daraltma migration'ı mimarın sahipliğindedir.
 
 DB veya contracts bu ödeme dalında değiştirilmedi. Migration ve ilişki sözleşmesi
 hazır olduğunda ödeme bağdaştırıcısı ayrı PR'da uyarlanacak. Eski ürün satırları silinmeyecek.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+`packages/db/migrations/0005_frozen_legal_documents.sql:27` `products_code_unique` kısıtını kaldırır;
+`packages/ledger/src/billing/pg-store.ts:388` `on conflict (code, price_table_id)`.

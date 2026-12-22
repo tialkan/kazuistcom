@@ -43,3 +43,13 @@ Kalemcik yüzü gerekiyor mu? Gerekiyorsa çizer brifingine beşinci ifade eklen
 
 HMGS konu piktogramları (plan 10.6/5) için 20 alanlık motif listesi `docs/tasarim/gorsel-istemleri.md` 4.8'de.
 Çizer teslim edince SVG'leri pratik bileşenine aktarmak pratik ajanınındır.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- seo 1 yapıldı: `apps/web/src/app/(seo)/_seo/metadata.ts:24`. yazma maddesi
+  `docs/istekler/yazma-kalemcik-notr-ton.md` ile kapandı.
+- Açık, orkestra 2: `icon.svg`, `favicon.ico`, `apple-icon.png`, `manifest.ts`, `opengraph-image.tsx` ve
+  `public/icon-*.png` sahiplik tablosunda yok.
+- Açık, hukuk-uyum 1 ve 3: `docs/ip/arka-plan-kaydi.md` görsel kayıtları ve çizer sözleşmesi. Avatar ve piktogram
+  dosyaları yok; pratik maddesi çizeri bekler.
+- hukuk-uyum 2 ve 4 bu denetimde incelenmedi.

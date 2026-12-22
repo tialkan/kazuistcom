@@ -6,3 +6,8 @@ Kimden: casuist (dal `casuist-contract-1-6-filters`). Kime: mimar. Tarih: 15 Kas
 D.1 madde 2 (satır 1644) ve Ek D.2 madde b (satır 1679) en az 20 karakter der (PR #102); doğrulayıcı
 (`packages/casuist/src/answer/validator.ts` `MIN_QUOTE_CHARS = 20`) ve geçit talimatı (PR #106) bunu uygular. ADR
 metni "en az 20 karakter, pasaj gövdesinden (künye satırı değil)" olarak düzeltilsin. Sözleşme, şema ve davranış değişikliği istemez; aciliyeti düşüktür (yalnız belge tutarlılığı).
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+`docs/adr/0001-konumlandirma-kaynakli-ozet.md:13` artık "en az 20 karakter, pasaj gövdesinden" diyor (PR #113);
+`packages/casuist/src/answer/validator.ts` `MIN_QUOTE_CHARS = 20` ile aynı.

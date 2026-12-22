@@ -27,3 +27,9 @@ torch yok).
    `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, isteğe bağlı `KAZUIST_NER_THREADS` ve `KAZUIST_NER_QUANTIZED`
    (`.env.example`). Kurulumda her model klasörünün `kazuist_manifest.json` sha256 değerleri doğrulanır.
 3. Türkiye sunucusunun CPU'sunda `compare_ner.py --threads <n>` ile süre ve bellek yeniden ölçülür.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- altyapi 1 ve 2 yapıldı: `infra/docker/worker-py/Dockerfile:27`, `infra/docker-compose.prod.yml:298-311,339-344`.
+- casuist 1-4 yazıldı: `services/worker-py/nlp/job.py` ve `services/worker-py/nlp/reconcile.py`; uzlaştırma betiğinin zamanlayıcısı yok.
+- Açık, altyapi 3: hedef sunucunun CPU'sunda ölçüm (sunucu yok).

@@ -96,19 +96,30 @@ export type NegationMismatch = 'eksik' | 'fazla' | null;
 /**
  * Compares a sentence with the spans it quotes. "eksik": a quote is negated and the sentence is not, or the
  * sentence turns a negated verb of a quote into its positive form; "fazla": the reverse. null when they agree.
+ * `rests` holds what follows each quote in its passage sentence (sentenceRest): only a verb negated there and
+ * positive in the sentence counts, since the rest may well speak of something the sentence leaves out.
  */
-export function negationMismatch(sentence: string, quotes: readonly string[]): NegationMismatch {
+export function negationMismatch(
+  sentence: string,
+  quotes: readonly string[],
+  rests: readonly string[] = [],
+): NegationMismatch {
   const s = negations(sentence);
   const q = quotes.flatMap((x) => negations(x));
+  const r = rests.flatMap((x) => negations(x));
+  const wordsOf = (xs: readonly string[]): string[] =>
+    xs.flatMap((x) => [...x.matchAll(WORD)].map((m) => m[0]));
+  const sWords = wordsOf([sentence]);
+  const qWords = wordsOf(quotes);
   if (q.length && !s.length) return 'eksik';
   if (s.length && !q.length) return 'fazla';
-  const sWords = [...sentence.matchAll(WORD)].map((m) => m[0]);
-  const qWords = quotes.flatMap((x) => [...x.matchAll(WORD)].map((m) => m[0]));
   // A verb negated on one side and only positive on the other (both forms on a side keep it consistent).
   const base = (n: NegatedWord): string => n.stem.replace(/y?[ae]$/u, '');
   const flipped = (n: NegatedWord, words: readonly string[], other: readonly NegatedWord[]): boolean =>
     n.stem !== '' && positiveOf(n.stem, words) && !other.some((o) => o.stem && base(o) === base(n));
   if (q.some((n) => flipped(n, sWords, s))) return 'eksik';
+  const passageWords = [...qWords, ...wordsOf(rests)];
+  if (r.some((n) => flipped(n, sWords, s) && !positiveOf(n.stem, passageWords))) return 'eksik';
   if (s.some((n) => flipped(n, qWords, q))) return 'fazla';
   return null;
 }
@@ -126,4 +137,15 @@ export function quotedSpan(passage: string, quote: string): string {
   const next = /^[\s,]+([\p{L}]+)/u.exec(passage.slice(end));
   if (next && /^(?:değil|yok(?:tur|tu|sa|ken)?$)/u.test(next[1] ?? '')) end += next[0].length;
   return passage.slice(at, end);
+}
+
+/**
+ * What follows a quote up to the end of its passage sentence: "açık rızası" quoted from "açık rızası olmaksızın
+ * işlenemez." leaves "olmaksızın işlenemez". Both arguments are normalised; empty when the quote is not found or
+ * ends the sentence.
+ */
+export function sentenceRest(passage: string, quote: string): string {
+  const at = passage.indexOf(quote);
+  if (at < 0 || /[.;!?]$/u.test(quote)) return '';
+  return /^.*?(?=[.;!?](?:\s|$)|$)/u.exec(passage.slice(at + quote.length))?.[0] ?? '';
 }

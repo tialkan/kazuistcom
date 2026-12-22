@@ -2,7 +2,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { fixtureRecords } from '@kazuist/casuist/fixture';
 import { normsGet, recordGet, searchGet } from './arama.ts';
-import { corpusSource, setSearchDeps, SearchUnavailable } from './baglam.ts';
+import { corpusSource, getSearchDeps, setSearchDeps, SearchUnavailable } from './baglam.ts';
 import { resetCasuistLimiter } from './hiz.ts';
 
 const BASE = 'http://localhost:3000/api/v1';
@@ -42,6 +42,31 @@ describe('GET /v1/search', () => {
       },
     ]);
     expect(body.items[0]).not.toHaveProperty('text');
+  });
+
+  it('masks the query before the embedding service sees it (plan 8.5)', async () => {
+    const seen: string[] = [];
+    const deps = await getSearchDeps();
+    setSearchDeps({
+      ...deps,
+      embedder: {
+        model: 'test',
+        dimensions: 1,
+        embed: async (texts) => {
+          seen.push(...texts);
+          return [[1]];
+        },
+      },
+    });
+    try {
+      const res = await searchGet(
+        get(`/search?q=${encodeURIComponent('kira 0532 123 45 67 Mehmet Yılmaz')}`),
+      );
+      expect(res.status).toBe(200);
+    } finally {
+      setSearchDeps(deps);
+    }
+    expect(seen).toEqual(['kira [TELEFON-1] [KİŞİ-1]']);
   });
 
   it('applies filters and pagination parameters', async () => {

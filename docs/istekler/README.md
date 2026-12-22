@@ -29,8 +29,8 @@ dosyalarıyla sahibine yönlendirir. Bu dosyalar sözleşmeyi değiştirmez; ork
 
 ## Karar tablosu: Dalga 1 (2026-10-20, sözleşme v1.1, ADR-0023)
 
-Kararlar Tarık onayı bekleyen ADR'lere dayanır (ADR-0021, ADR-0022, ADR-0023: "Önerildi, Tarık onayı
-bekliyor"). Ayrıntı her istek dosyasının sonundaki "Sonuç" bölümündedir.
+Kararlar şu ADR'lere dayanır (ADR-0021, ADR-0022, ADR-0023; üçü 25 Ekim 2026'da
+kabul edildi). Ayrıntı her istek dosyasının sonundaki "Sonuç" bölümündedir.
 
 | İstek | Karar | Gerekçe ve uygulama |
 |---|---|---|
@@ -52,7 +52,7 @@ bekliyor"). Ayrıntı her istek dosyasının sonundaki "Sonuç" bölümündedir.
 
 ## Karar tablosu: ikinci tur (2026-10-25, sözleşme v1.2, ADR-0026)
 
-ADR-0026 ve güncellenen ADR-0024 "Önerildi, Tarık onayı bekliyor". Yönlendirmeler `mimar-yonlendirme-2-*.md`.
+ADR-0026 ve güncellenen ADR-0024 25 Ekim 2026'da kabul edildi. Yönlendirmeler `mimar-yonlendirme-2-*.md`.
 
 | İstek | Karar | Gerekçe ve uygulama |
 |---|---|---|
@@ -67,8 +67,8 @@ ADR-0026 ve güncellenen ADR-0024 "Önerildi, Tarık onayı bekliyor". Yönlendi
 
 ## Karar tablosu: P1 adım A (2026-11-12, sözleşme v1.5, ADR-0035)
 
-ADR-0035 "Önerildi, Tarık onayı bekliyor". Yönlendirme `mimar-yonlendirme-3-sozlesme-v1-5.md`. Kaldırıcı adım B
-(ADR-0036, migration 0008) yazılmadı; Tarık'ın açık onayını bekler.
+ADR-0035 13 Kasım 2026'da kabul edildi. Yönlendirme `mimar-yonlendirme-3-sozlesme-v1-5.md`. Kaldırıcı adım B
+(ADR-0036; 0008 numarası v1.6'ya verildi, sıradaki boş numarayı alır) yazılmadı; Tarık'ın açık onayını bekler.
 
 | İstek | Karar | Gerekçe ve uygulama |
 |---|---|---|
@@ -91,3 +91,57 @@ kaldırıcı adım B (ADR-0036) o gün sıradaki boş migration numarasını al�
 | yz-gecidi-byok | Kabul | Madde 1: `AnswerFilters` ortak şema, `PrepareRequest.filters`. Madde 2: `byok.json` yz-gecidi'ye, diğer yollar mevcut satırlarda teyit edildi, `security-headers.ts` orkestrada. |
 | anonimlestirme-ner-zorunlu | Kabul | `.env.example` `KAZUIST_ENV` ve `KAZUIST_NER_BACKEND` açıklamaları istekteki metinle. |
 | on-yuz-dar-cekirdek-yayin (mimar kısmı) | Kabul | ADR-0038 madde 8: dar çekirdek kayda geçti, ADR-0033 madde 5 daraldı (ADR-0033'e not); `.env.example` `KAZUIST_MODULLER`. |
+
+## Uygulama durumu (denetim, 22 Aralık 2026)
+
+Bu tablo karar değil, kodla karşılaştırma sonucudur; kanıt her dosyanın sonundaki "Durum" bölümündedir. Yalnız sonuç
+bölümü olmayan ya da sonucu bütün maddeleri kapatmayan istekler listelenir. Mimarın "Sonuç" bölümü taşıyan diğer istekler
+bu denetimde maddesi maddesine yeniden doğrulanmadı. "Kısmen" satırında kalan iş yazılıdır.
+
+| İstek | Durum | Kalan ya da kapatan |
+|---|---|---|
+| atif-agi-sozlesme | Açık | sözleşme alanları yok |
+| kimlik-iade-siparis-listesi | Açık | uç yok |
+| kimlik-kaldirma-72-saat-uyarisi | Açık | işçi uyarısı yok |
+| on-yuz-hukuki-meta-aciklama | Açık | `description` yok |
+| pratik-sozlesme | Açık | `Card` şeması eski |
+| yz-gecidi-platform-tavan-uyarisi | Açık | personel bildirimi yok |
+| altyapi-embed-model-birimi | Kısmen | reconcile zamanlayıcısı ve hedef sunucu ölçümü yok |
+| altyapi-env-example-tek-sunucu | Kısmen | `KAZUIST_RAW_DIR` ve `POSTGRES_PASSWORD` açıklamaları |
+| altyapi-worker-py-bos-degisken | Kısmen | `KAZUIST_HEALTH_PORT` boş dizede düşer |
+| anonimlestirme-onay-ve-acik-kaynak | Kısmen | yalnız seçenekli madde 5 açık |
+| casuist-arama-kalitesi | Kısmen | yargı çevresi değeri (`EU`) açık |
+| casuist-dalga2 | Kısmen | sözleşme alanları, ücret kancası ve kayıt sayfaları yok |
+| casuist-kaydettiklerim | Kısmen | `LibraryItem.record` ve CSL biçimleri yok |
+| casuist-p9-arama-dizini | Kısmen | madde 4 (reconcile zamanlayıcısı) açık |
+| hukuk-uyum-p5-tutarlilik | Kısmen | 3, 6, 7 ve 8 açık |
+| icerik-rehberler | Kısmen | sunucuda ilerleme ve Article verisi yok |
+| mimar-yonlendirme-2-casuist-anonimlestirme-altyapi | Kısmen | zamanlayıcı ve sunucu ölçümü açık |
+| mimar-yonlendirme-2-odeme | Kısmen | madde 3 (`subtype` üreticisi) açık |
+| mimar-yonlendirme-2-on-yuz-hukuk-uyum | Kısmen | etiket doğrulanmadı, abonelik alanları duruyor |
+| mimar-yonlendirme-3-sozlesme-v1-5 | Kısmen | `planlandi` uçları ve `core/main.py` baş yorumu |
+| on-yuz-kampus-temizligi | Kısmen | sözleşme ve şema artıkları ADR-0036'yı bekliyor |
+| on-yuz-p4-gorsel-varliklar | Kısmen | çizer işleri, IP kaydı ve sahiplik satırı açık |
+| on-yuz-yalniz-turkce-sozlesme | Kısmen | `legal.ts` hâlâ `en` kabul ediyor |
+| orkestra-acik-kaynak-oneri | Kısmen | README, NOTICE, CONTRIBUTING, SECURITY yok |
+| pratik-yonlendirme | Kısmen | plan 13.1 satırları ve kart onayı açık |
+| yazma-orkestra | Kısmen | e2e `/yazma/sablon` ve dergi site haritası açık |
+| yazma-sozlesme | Kısmen | `kalemcik_hitap` yok; uç 4-6, şema 3-4 doğrulanmadı |
+| casuist-adr-0001-alinti-uzunlugu | Kapandı | ADR metni düzeltildi (#113) |
+| kimlik-atif-ret-yazimi | Kapandı | #85, #91 |
+| kimlik-kalici-sozlesme-ve-silme-tercihi | Kapandı | ADR-0027, #43 |
+| kimlik-p7-kabuk-oturum | Kapandı | #76 |
+| kimlik-v1-5-planlandi-ekleri | Kapandı | ekler kalktı |
+| mimar-kalici-belge-entegrasyonu | Kapandı | ADR-0027, #43 |
+| mimar-silme-iade-v1-4 | Kapandı | ADR-0028, #50 |
+| mimar-yonlendirme-2-kimlik | Kapandı | #32, #35, ADR-0027 |
+| mimar-yonlendirme-4-sozlesme-v1-6 | Kapandı | #110, #111, #112, #114, #118 |
+| odeme-d4-urun-fiyat-surumu | Kapandı | migration 0005 |
+| odeme-denetim-3 | Kapandı | #32, ADR-0027 |
+| odeme-silme-iade-yonetimi | Kapandı | ADR-0028, #50 |
+| orkestra-esbuild-yamasi | Kapandı | #44 |
+| orkestra-iyzico-mutabakat | Kapandı | #40 |
+| pratik-ts-fsrs | Kapandı | karar notu |
+| yazma-bildirim-ve-hesap | Kapandı | madde 3 seçenekliydi |
+| yazma-tespit | Kapandı | #59, #70, #118 |
+| yz-gecidi-ek-d-talimat | Kapandı | #107 |

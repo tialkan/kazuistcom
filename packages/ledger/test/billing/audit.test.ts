@@ -518,3 +518,65 @@ describe('daily refund reconciliation', () => {
     ]);
   });
 });
+
+describe('holds left behind by a crashed process (plan 4.5/2: released after 5 minutes)', () => {
+  const holdThenCrash = async (e: ReturnType<typeof env>) => {
+    const w = await e.store.walletOf('u1');
+    await e.ledger.run(w, (l) =>
+      l.reserve({ operationId: 'crashed', walletId: w, estimatedCredits: 10, now: e.now }),
+    );
+    e.set(new Date(e.now.getTime() + 6 * 60_000));
+  };
+
+  it('an expired hold does not turn the automatic package refund into a manual request', async () => {
+    const e = env();
+    const a = await e.buy();
+    await e.svc.completeCheckout(a.token);
+    await holdThenCrash(e);
+    expect(await e.svc.requestRefund('u1', a.orderId)).toMatchObject({ status: 'tamamlandi' });
+    expect(e.iyz.refunds).toHaveLength(1);
+  });
+
+  it('an expired hold does not block a chargeback', async () => {
+    const e = env();
+    const a = await e.buy();
+    await e.svc.completeCheckout(a.token);
+    await holdThenCrash(e);
+    expect(await e.svc.chargeback(a.orderId, 'case-1')).toBe(0);
+  });
+
+  it('credits in an expired hold still lead to a refund request on account deletion', async () => {
+    const e = env();
+    const a = await e.buy();
+    await e.svc.completeCheckout(a.token);
+    const w = await e.store.walletOf('u1');
+    await e.ledger.run(w, (l) =>
+      l.reserve({ operationId: 'crashed-all', walletId: w, estimatedCredits: 300, now: e.now }),
+    );
+    e.set(new Date(e.now.getTime() + 6 * 60_000));
+    expect(await e.svc.onAccountDeletion('u1', { requestRefund: true })).toMatchObject({
+      refundRequested: true,
+    });
+    expect(e.store.refundRequests).toHaveLength(1);
+  });
+});
+
+it('Y-N6: one subscription that cannot be closed does not keep the others open', async () => {
+  const e = env();
+  await e.svc.setupSubscriptionCatalog();
+  const first = await e.subscribe('ogrenci.aylik');
+  await e.svc.cancel('u1', first.id, 'donem_sonu');
+  const second = { ...structuredClone(first), id: randomUUID(), userId: 'u2', providerRef: 'second' };
+  const closable = e.store.subscriptions.get(first.id);
+  if (!closable) throw new Error('missing subscription');
+  e.store.subscriptions.set(second.id, { ...second, cancelAtPeriodEnd: closable.cancelAtPeriodEnd });
+  const save = e.store.saveSubscription.bind(e.store);
+  e.store.saveSubscription = async (s) => {
+    if (s.id === first.id) throw new Error('row locked');
+    await save(s);
+  };
+  e.set(first.currentPeriodEnd);
+  await e.svc.closeEndedPeriods();
+  expect((await e.store.getSubscription(second.id))?.status).toBe('sona_erdi');
+  expect(e.store.alerts.some((x) => x.kind === 'donem_kapatma_hatasi')).toBe(true);
+});

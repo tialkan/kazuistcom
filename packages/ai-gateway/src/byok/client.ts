@@ -176,7 +176,6 @@ export async function checkOpenRouterKey(
   }
 }
 
-/** VerifyRequest limits (contracts): at most 20 lines of at most 4000 characters. */
 /**
  * The filters that are actually set: an empty form field arrives as "" or undefined and must not become a filter
  * (an empty date would also fail the contract's date check). Undefined when none is set, so the body stays as before.
@@ -187,6 +186,7 @@ export function setFilters(f: AnswerFilters | undefined): AnswerFilters | undefi
   return Object.keys(set).length ? (set as AnswerFilters) : undefined;
 }
 
+/** VerifyRequest limits (contracts): at most 20 lines of at most 4000 characters. */
 const VERIFY_MAX_LINES = 20;
 const VERIFY_MAX_CHARS = 4000;
 

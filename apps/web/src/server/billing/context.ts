@@ -30,6 +30,8 @@ export function consentVersionsFromContent(ortam: Ortam = kazuistOrtami()): Cons
   if (!on_bilgilendirme || !mesafeli_sozlesme || !abonelik_sozlesmesi) return null;
   return { on_bilgilendirme, mesafeli_sozlesme, abonelik_sozlesmesi };
 }
+/** Writes the price catalog once per process; a failed attempt is repeated by the next request. */
+let ensureCatalog: (() => Promise<void>) | undefined;
 let catalogReady: Promise<void> | undefined;
 
 export class BillingUnavailable extends Error {
@@ -63,7 +65,7 @@ export async function getBillingService(
     else {
       const pool = new pg.Pool({ connectionString: DATABASE_URL, max: 5 });
       const store = new PgBillingStore(pool, (id) => subjectHash(BETTER_AUTH_SECRET, id));
-      catalogReady = store.ensureCatalog(PRICE_TABLE_V1);
+      ensureCatalog = () => store.ensureCatalog(PRICE_TABLE_V1);
       current = new BillingService({
         iyzico: new HttpIyzico({
           apiKey: IYZICO_API_KEY,
@@ -86,12 +88,22 @@ export async function getBillingService(
     }
   }
   if (!current) throw new BillingUnavailable();
-  await catalogReady;
-  return current;
+  const service = current;
+  if (ensureCatalog) {
+    const attempt = (catalogReady ??= ensureCatalog());
+    try {
+      await attempt;
+    } catch (e) {
+      if (catalogReady === attempt) catalogReady = undefined;
+      throw e;
+    }
+  }
+  return service;
 }
 
 /** Tests replace the process service. */
 export function setBillingService(s: BillingService | undefined): void {
   current = s;
+  ensureCatalog = undefined;
   catalogReady = undefined;
 }

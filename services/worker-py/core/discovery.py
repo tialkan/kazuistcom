@@ -33,7 +33,7 @@ from .jobs import JobType
 from .pipeline import Repository
 
 MAX_PAGE = 10_000
-_UUID = re.compile(r"^[0-9a-fA-F-]{36}$")
+_UUID = re.compile(r"^[0-9a-fA-F-]{36}\Z")
 # The contract's case number (core/jobs.py _CASE_NO, connectors/judicial.py case_number): four ASCII digits, a slash,
 # the number part and an optional trailing "/<digits>" ("2024/817", "2019/1-123", "2024/2914/2"). Python \d would
 # also match other Unicode digits, so [0-9] is spelled out.

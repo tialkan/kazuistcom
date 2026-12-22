@@ -24,6 +24,7 @@ import {
   platformCapAlert,
   setSummaryDeps,
   type SummaryDeps,
+  ValidatedChargeLedger,
 } from './gecit.ts';
 import { answersPost, preparePost, verifyPost } from './ozet.ts';
 
@@ -333,6 +334,32 @@ describe('BYOK client protocol: prepare and verify', () => {
     expect((await verify()).status).toBe(410);
   });
 
+  it('refuses a quote taken from the künye line, as the browser does (plan 7.4/3, Ek D.2/b)', async () => {
+    const res = await post(preparePost, '/v1/answers/prepare', {
+      q: 'KVKK m.11',
+      provider: 'anthropic',
+      model: 'claude-haiku-5-5',
+    });
+    const b = await res.json();
+    const kunye = (b.passages.K1 as string).split('\n')[0]!;
+    expect(kunye.length).toBeGreaterThan(20);
+    const onlyKunye = JSON.stringify({
+      t: 'cumle',
+      metin: 'Kanun ilgili kişinin haklarını düzenler.',
+      kaynaklar: ['K1'],
+      alinti: { K1: kunye },
+    });
+    const v = await post(verifyPost, '/v1/answers/verify', {
+      nonce: b.nonce,
+      signature: b.signature,
+      lines: [onlyKunye, GOOD],
+    });
+    expect((await v.json()).results).toEqual([
+      { index: 0, ok: false, reason: 'alinti_bulunamadi' },
+      { index: 1, ok: true, reason: null },
+    ]);
+  });
+
   it('binds the bundle to the signed in user: another account gets 403', async () => {
     const other = (await signUp('ozet-baska@example.com')).token;
     const b = await (
@@ -595,6 +622,26 @@ describe('production configuration (review.md P8.5)', () => {
     } finally {
       env.NODE_ENV = before;
     }
+  });
+});
+
+describe('ValidatedChargeLedger (plan 4.5/3)', () => {
+  it('a retried settlement of an abstained summary releases the hold and never consumes it', async () => {
+    const calls: string[] = [];
+    const l = new ValidatedChargeLedger({
+      reserve: async () => ({ reservationId: 'r1' }),
+      consume: async () => void calls.push('consume'),
+      release: async () => {
+        calls.push('release');
+        if (calls.length === 1) throw new Error('connection reset');
+      },
+    });
+    await l.reserve({ userId: 'u', credits: 2, idempotencyKey: 'ozet:1' });
+    l.setAccepted('ozet:1', 0);
+    await expect(l.consume('r1', 2)).rejects.toThrow('connection reset');
+    // The gateway retries an untyped failure once (SETTLE_ATTEMPTS).
+    await l.consume('r1', 2);
+    expect(calls).toEqual(['release', 'release']);
   });
 });
 

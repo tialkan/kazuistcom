@@ -179,6 +179,11 @@ describe('sentence ending ratio and rhythm (6.3, 5.19)', () => {
     const s = denetle('Bkz. M. Kemal, s. 45-52 ve vb. kaynaklar 3.14 oranını verir. İkinci cümle burada.');
     expect(s.cumle).toBe(2);
   });
+  it('does not split sentences at article references and numbered courts', () => {
+    expect(denetle('Hüküm TBK m. 49 uyarınca kurulur. İkinci cümle burada.').cumle).toBe(2);
+    expect(denetle('Yargıtay 3. Hukuk Dairesi kararı bozdu. Sonra 12. Ceza Dairesi onadı.').cumle).toBe(2);
+    expect(denetle('Anket 2020 yılında yapıldı ve örneklem 45. Bulgular tabloda.').cumle).toBe(2);
+  });
   it('keeps heading lines out of the sentence statistics', () => {
     const s = denetle('Giriş\n\nBu bir cümle. Bu başka bir cümle.');
     expect(s.cumle).toBe(2);
@@ -225,6 +230,14 @@ describe('Turkish patterns', () => {
       'üç farklı yöntemler',
     ]);
     expect(kurallar(denetle('Birçok çalışmada üç farklı yöntem denenmiştir.'))).not.toContain('6.26');
+    // a year or a date names the noun, it does not count it
+    for (const s of [
+      '2019-2020 yılları arasında',
+      '2020 yılı verileri kullanıldı',
+      '1982 Anayasası hükümleri uygulanır',
+    ])
+      expect(kurallar(denetle(s)), s).not.toContain('6.26');
+    expect(kurallar(denetle('Ankete 45 öğrenciler katıldı.'))).toContain('6.26');
     // "on yıllarda" means decades and "altı çizilen" is not a number
     expect(kurallar(denetle('Son on yıllarda altı çizilen kavramlar değişti.'))).not.toContain('6.26');
   });

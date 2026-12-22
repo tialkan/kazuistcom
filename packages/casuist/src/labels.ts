@@ -1,10 +1,12 @@
 import { DEFAULT_THRESHOLDS, type LabelThresholds } from './scoring.ts';
+import { normalize } from './normalize.ts';
 import type { CorpusRecord, Label } from './types.ts';
 
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 const DAY_MS = 24 * 3600 * 1000;
 
-const ONCU_CHAMBER = /genel kurul|içtihad[ıi] birleştirme|içtihatları birleştirme|büyük daire/i;
+/** Tested on normalize() form (Turkish lower case). */
+const ONCU_CHAMBER = /genel kurul|içtihad[ıi] birleştirme|içtihatları birleştirme|büyük daire/;
 
 export type AgeLabel = 'yeni' | 'yerlesik' | 'eski';
 
@@ -25,7 +27,7 @@ export function ageLabel(
 
 /** SRS 3.3 Öncü: general assembly, unification, grand chamber, AYM norm review, or a citation count threshold. */
 export function isOncu(r: CorpusRecord, t: LabelThresholds = DEFAULT_THRESHOLDS): boolean {
-  if (r.chamber && ONCU_CHAMBER.test(r.chamber)) return true;
+  if (r.chamber && ONCU_CHAMBER.test(normalize(r.chamber))) return true;
   if (r.authorityClass === 'baglayici_karar') return true;
   if ((r.citedByCount ?? 0) >= t.oncuAtif) return true;
   return r.type !== 'mevzuat' && (r.openalexCitedBy ?? 0) >= t.oncuOpenalex;

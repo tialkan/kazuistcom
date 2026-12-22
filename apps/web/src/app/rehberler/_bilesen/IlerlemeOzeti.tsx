@@ -22,7 +22,7 @@ export function IlerlemeOzeti({
     <span className={styles.ipucu} aria-live="polite">
       {yapilan === 0
         ? tr.ilerleme.ozetYok
-        : `${doldur(durumSablonu === 'adim' ? tr.ilerleme.durumAdim : tr.ilerleme.durumMadde, { yapilan, toplam })}, ${yuzde(yapilan, toplam)}%`}
+        : `${doldur(durumSablonu === 'adim' ? tr.ilerleme.durumAdim : tr.ilerleme.durumMadde, { yapilan, toplam })}, %${yuzde(yapilan, toplam)}`}
     </span>
   );
 }

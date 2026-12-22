@@ -167,7 +167,9 @@ def main(argv: Sequence[str]) -> int:
         out.mkdir(exist_ok=True)
         (out / "dalga-2.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (out / "dalga-2.md").write_text(md + "\n", encoding="utf-8")
-    bad = [ad for ad, r in res["kumeler"].items() if any((r["toplam"][k]["kesinlik"] or 1.0) < THRESHOLD for k in ("karar", "doktrin"))]
+    # None (nothing extracted) is not a measurement; 0.0 is, and must fail.
+    bad = [ad for ad, r in res["kumeler"].items()
+           if any((p := r["toplam"][k]["kesinlik"]) is not None and p < THRESHOLD for k in ("karar", "doktrin"))]
     return 1 if bad else 0
 
 

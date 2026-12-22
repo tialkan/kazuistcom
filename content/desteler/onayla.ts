@@ -60,6 +60,8 @@ try {
   }
   throw e;
 }
+// A file that breaks the schema would stop the web build, so check before writing (also catches a bad --tarih).
+desteSchema.parse(hedef.deste);
 writeFileSync(hedef.yol, `${JSON.stringify(hedef.deste, null, 2)}\n`);
 execFileSync('pnpm', ['exec', 'prettier', '--write', hedef.yol], { stdio: 'ignore' });
 console.log(`${kartId} approved by ${editor}.`);

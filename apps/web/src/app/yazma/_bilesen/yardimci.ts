@@ -40,3 +40,9 @@ export async function hataMesaji(res: Response, yedek: string): Promise<string> 
     return yedek;
   }
 }
+
+/** Message of a caught error, or the fallback: the browser's own errors (no network, broken JSON) are English. */
+export function istisnaMetni(e: unknown, yedek: string): string {
+  const tarayici = e instanceof TypeError || e instanceof SyntaxError || e instanceof DOMException;
+  return e instanceof Error && !tarayici && e.message ? e.message : yedek;
+}

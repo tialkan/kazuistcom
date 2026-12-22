@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kartDurumu } from './kart.ts';
+import { kartDurumu, kartSchema } from './kart.ts';
 import { OnayHatasi, degistir, desteDurumuOzeti, onayKuyrugu, onayla, onaylayabilir } from './onay.ts';
 import { ilkKaynak, kartYap } from './test-verisi.ts';
 
@@ -56,6 +56,15 @@ describe('two editor approval flow', () => {
     const kaynak = degistir(yayinda, { kaynaklar: [{ ...ilkKaynak(yayinda), madde: '2' }] }, '2026-11-09');
     expect(kartDurumu(kaynak)).toBe('taslak');
     expect(kaynak.kaynaklar[0]?.dogrulamaTarihi).toBeNull();
+  });
+
+  it('lets the same editors approve the new version, and the card stays valid', () => {
+    let k = kartYap({ hmgsAlani: 'medeni-hukuk' });
+    for (const ad of ['Ayşe Yılmaz', 'Mehmet Kaya']) k = onayla(k, ad, T, true);
+    k = degistir(k, { dogruIndex: 2 }, '2026-11-09');
+    for (const ad of ['Ayşe Yılmaz', 'Mehmet Kaya']) k = onayla(k, ad, '2026-11-10', true);
+    expect(kartSchema.safeParse(k).error?.issues.map((i) => i.message)).toBeUndefined();
+    expect(kartDurumu(k)).toBe('yayinda');
   });
 
   it('keeps the version when nothing changed', () => {

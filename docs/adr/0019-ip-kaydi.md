@@ -24,3 +24,8 @@ Arka plan IP tarihli ve denetlenebilir biçimde belgelenir.
 ## Durum
 
 Kabul edildi (Tarık İsmet Alkan, 19 Ekim 2026).
+
+## Not (denetim, 22 Aralık 2026)
+
+Karar metni değişmedi. Depo bugün herkese açık ve Apache-2.0 lisanslıdır; Tarık 15 Kasım 2026'da bunu onayladı
+(ADR-0029, "Ek: açık kaynak onayı"). Arka plan IP kaydının bu kararla uyumunu hukuk-uyum ayrıca gözden geçirir.

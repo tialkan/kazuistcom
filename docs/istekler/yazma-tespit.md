@@ -28,3 +28,8 @@ ihlal ve yatay taşma 0 olarak elle çalıştırmada doğrulandı (docs/tespit/e
   eklenmedi; `prettier` kök devDependency'sidir.
 - i18n paketinin kod tarafında kayıt gerekmedi: `@kazuist/i18n/tr/tespit.json` doğrudan içe aktarılır
   (`packages/i18n/package.json` `exports` desenleri yeterli). `packages/i18n/test/parity.test.ts` yeni dosyayı da kapsar.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+1: `apps/web/src/app/(kabuk)/_kabuk/Kabuk.tsx:59` (#59). 2: `apps/web/src/app/(seo)/_seo/adresler.ts:34` (#70). 3:
+`tests/e2e/adresler.ts` `ANA_SAYFALAR` (#118). 4 seçenekliydi, iş istemiyor.

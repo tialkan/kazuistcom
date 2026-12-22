@@ -8,6 +8,7 @@ import {
   depoyuOku,
   desteIlerlemesi,
   gunAnahtari,
+  sonDepo,
   tekrarDestesineEkle,
   yanlisKartlar,
 } from './depo.ts';
@@ -141,5 +142,13 @@ describe('stored value', () => {
     const d = degerlendir(bosDepo(T0), 'deste.001', 3, T0);
     const bozuk = JSON.stringify({ ...d, kartlar: { x: { due: 'yarın' } } });
     expect(depoyuOku(bozuk, T0).kartlar).toEqual({});
+  });
+
+  it('starts a change from what is saved, and from memory only while saving fails', () => {
+    const bellek = degerlendir(bosDepo(T0), 'deste.001', 3, T0);
+    const baskaSekme = JSON.stringify(degerlendir(bellek, 'deste.002', 3, T0));
+    expect(Object.keys(sonDepo(baskaSekme, bellek, true, T0).kartlar)).toEqual(['deste.001', 'deste.002']);
+    expect(sonDepo(null, bellek, false, T0)).toBe(bellek);
+    expect(sonDepo(null, null, true, T0).kartlar).toEqual({});
   });
 });

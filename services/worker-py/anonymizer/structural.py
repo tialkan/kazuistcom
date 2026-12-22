@@ -12,9 +12,12 @@ TR_UPPER = "A-ZÇĞİÖŞÜÂÎÛ"
 TR_LOWER = "a-zçğıöşüâîû"
 WORD = rf"[{TR_UPPER}][{TR_LOWER}{TR_UPPER}]+"
 
-_TCKN = re.compile(r"(?<![\d/.-])[1-9]\d{10}(?![\d/-])")
+# Any 11 digit run: the check digits (or an id cue) decide, so punctuation glued to the number ("No.100...",
+# "100...-Ad Soyad", "100.../ANKARA") does not hide it.
+_TCKN = re.compile(r"(?<!\d)[1-9]\d{10}(?!\d)")
 _TCKN_CONTEXT = re.compile(r"(T\.?\s?C\.?|TC|kimlik|TCKN)", re.IGNORECASE)
-_VKN = re.compile(r"(?<![\d/.-])\d{10}(?![\d/-])")
+# Not a part of a longer reference number ("2024/1234567890"); other punctuation around it is fine.
+_VKN = re.compile(r"(?<!\d)(?<!\d[/.-])\d{10}(?!\d)(?![/-]\d)")
 _VKN_CONTEXT = re.compile(r"(vergi|VKN|V\.K\.N)", re.IGNORECASE)
 _IBAN = re.compile(r"\bTR\s?\d{2}(?:\s?[0-9A-Z]{4}){5}\s?[0-9A-Z]{2}\b")
 _CARD = re.compile(r"(?<![\d])(?:\d[ -]?){12,18}\d(?![\d])")

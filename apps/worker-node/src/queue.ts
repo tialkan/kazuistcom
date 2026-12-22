@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { parseJobPayload, type JobType } from '@kazuist/contracts';
 import {
   INVALID_PAYLOAD_ERROR,
@@ -32,6 +33,13 @@ export interface ConsumerOptions {
   heartbeatMs?: number;
   log?: QueueLog;
 }
+
+/**
+ * Lock owner name of one process. The PID alone is not unique: every container runs the worker as PID 1, and
+ * during a deployment two of them share the queue.
+ */
+export const createWorkerId = (service: string): string =>
+  `${service}-${process.pid}-${randomUUID().slice(0, 8)}`;
 
 /** Jobs consumer contract (plan Ek C.3, ADR-0035). Handlers must be idempotent. */
 export interface JobConsumer {
@@ -99,7 +107,15 @@ export function createConsumer(
       const handler = handlers[type];
       if (!handler) return 0;
       const { rows } = await db.query<ClaimedJob>(claimJobsSql, [type, workerId, limit]);
-      for (const job of rows) await run(job, handler);
+      for (const [i, job] of rows.entries()) {
+        // The whole batch was locked at the claim; a job that waited for the ones before it may have been released
+        // as stale and taken by another worker, so its lock is renewed first.
+        if (i > 0 && !(await db.query(heartbeatJobSql, [job.id, workerId])).rows.length) {
+          lost(job, 'start');
+          continue;
+        }
+        await run(job, handler);
+      }
       return rows.length;
     },
   };

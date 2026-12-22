@@ -1,4 +1,5 @@
 import type { AuthorityClass, RecordStatus } from '@kazuist/contracts';
+import { normalize } from './normalize.ts';
 import type { CorpusRecord } from './types.ts';
 
 /**
@@ -101,15 +102,15 @@ export function relevance(i: RelevanceInput, w: RankingWeights = DEFAULT_WEIGHTS
   );
 }
 
-const BOARD =
-  /genel kurul|içtihad[ıi] birleştirme|içtihatları birleştirme|büyük daire|dava daireleri kurulu/i;
+/** Tested on normalize() form: with the i flag "İçtihatları" would not match, "İ" does not fold to "i". */
+const BOARD = /genel kurul|içtihad[ıi] birleştirme|içtihatları birleştirme|büyük daire|dava daireleri kurulu/;
 
 /** Importance (plan 7.2/5): authority class, board, citation network, OpenAlex count, status penalty. */
 export function importance(
   r: Pick<CorpusRecord, 'authorityClass' | 'chamber' | 'citedByCount' | 'openalexCitedBy' | 'status'>,
   w: RankingWeights = DEFAULT_WEIGHTS,
 ): number {
-  const board = r.chamber && BOARD.test(r.chamber) ? w.board : 0;
+  const board = r.chamber && BOARD.test(normalize(r.chamber)) ? w.board : 0;
   return clamp01(
     w.authority[r.authorityClass] +
       board +

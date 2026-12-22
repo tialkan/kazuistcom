@@ -10,7 +10,7 @@ veri-toplama notları), istek `altyapi-worker-giris-noktalari.md`.
 2. `records.jurisdiction`: ISO 3166-1 alfa-2 (TR, DE, ...), AB hukuku için EU, ülkesi belirsiz veya
    uluslararası metin için ZZ. Yabancı doktrin için kullanılan "INT" ZZ olarak değiştirilsin.
 3. `core/main.py` (yeni giriş modülü, mimar yazdı, sahibi sizsiniz) `core.runtime.make_handlers` işleyicilerini
-   ve anon.run'ı kaydeder. Yeni iş türü eklediğinizde kayıt burada; davranışı `tests/test_main.py` sınar.
+   ve anon.run'ı kaydeder. Yeni iş türü eklediğinizde kayıt burada; davranışı `services/worker-py/tests/test_main.py` sınar.
    Eski `core/worker.py` giriş noktası artık kullanılmıyor; silinmesi veya `core.main`'e yönlendirilmesi sizin
    kararınızdır.
 4. Kaynak belgeleri imajda yok: `core/sources.py` `DEFAULT_DOCS_DIR` depo kökündeki `docs/kaynaklar`'ı arar,

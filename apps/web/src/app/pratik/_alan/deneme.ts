@@ -223,3 +223,18 @@ export function kalanDakika(baslangic: number, sureDakika: number, simdi: number
 
 export const sureDoldu = (baslangic: number, sureDakika: number, simdi: number) =>
   kalanDakika(baslangic, sureDakika, simdi) <= 0;
+
+/** Minutes before the end at which the learner is told the time left. */
+export const uyariDakikalari = [30, 10, 5, 1] as const;
+
+/**
+ * Thresholds reached since the last announcement and the minutes to announce. The minutes are the time really left:
+ * a short partial exam or a resumed one starts well below 30.
+ */
+export function sureUyarisi(
+  kalan: number,
+  duyurulan: ReadonlySet<number>,
+): { esikler: number[]; dakika: number } | null {
+  const esikler = uyariDakikalari.filter((e) => kalan <= e && !duyurulan.has(e));
+  return esikler.length ? { esikler, dakika: Math.max(1, Math.ceil(kalan)) } : null;
+}

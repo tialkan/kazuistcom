@@ -90,13 +90,13 @@ export interface AtifAgi {
   meta: AgMeta;
 }
 
-const Yil = /^\d{4}$/;
-const Tarih = /^\d{4}-\d{2}-\d{2}$/;
+const Yil = /^(?!0000)\d{4}$/;
 const kisaMetin = z.string().trim().min(1).max(80);
 const tarihAlani = z
   .string()
   .trim()
-  .refine((s) => Yil.test(s) || (Tarih.test(s) && !Number.isNaN(Date.parse(s))));
+  // A real calendar day: Date.parse rolls 2026-02-30 over to March and PostgreSQL has no year 0.
+  .refine((s) => Yil.test(s) || (z.iso.date().safeParse(s).success && !s.startsWith('0000')));
 
 /** Query of GET /v1/citation-network (contract) plus year shorthand for from and to. Strict: unknown keys fail. */
 export const FiltreSemasi = z.strictObject({

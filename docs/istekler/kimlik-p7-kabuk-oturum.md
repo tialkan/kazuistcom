@@ -28,3 +28,8 @@ export function Kabuk(props: { children: ReactNode; oturum: KabukOturumu | null 
      sorunu yok.
 4. Geriye uyumluluk: `oturum` zorunlu prop olursa layout ile aynı PR'da değişmeli; isteğe bağlı başlatmak da olur.
 5. Aciliyet: düşük; işlev etkilenmiyor, yalnız kabuk bilgisi eksik.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+`apps/web/src/app/(kabuk)/_kabuk/Kabuk.tsx:35` `Hedefim`'i çizer; `apps/web/src/app/(kabuk)/_kabuk/Hedefim.tsx:9-10` `oturum` verilmediğinde oturumu
+sunucuda kendisi okur, bu yüzden `apps/web/src/app/layout.tsx:30` değişmeden çalışır (#76).

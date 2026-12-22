@@ -274,3 +274,20 @@ it('manual success rolls payment, resolution metadata and ledger reversal back t
   expect(resolved.items[0]?.resolvedBy).toBe(actor);
   expect(resolved.status).toBe('tamamlandi');
 });
+
+it('an expired hold of a crashed process does not block the approval for good', async () => {
+  const e = await env();
+  await e.ledger.run(e.wallet, (l) =>
+    l.reserve({
+      walletId: e.wallet,
+      operationId: 'crashed',
+      estimatedCredits: 20,
+      now: new Date('2026-10-26T23:00:00Z'),
+    }),
+  );
+  const result = await e.svc.decideDeletionRefund(actor, 'expired-hold', e.request.id, {
+    decision: 'onay',
+    reason: 'Paket kullanım payı doğrulandı.',
+  });
+  expect(result).toMatchObject({ status: 'tamamlandi', amountKurus: 2600 });
+});

@@ -16,7 +16,7 @@ import {
 } from '../_cekirdek/kural-semasi.ts';
 import { Denetim } from './Denetim.tsx';
 import { KuralFormu } from './KuralFormu.tsx';
-import { DOCX_TIPI, doldur, dosyaIndir, hataMesaji } from './yardimci.ts';
+import { DOCX_TIPI, doldur, dosyaIndir, hataMesaji, istisnaMetni } from './yardimci.ts';
 import styles from '../yazma.module.css';
 
 const t = tr.sablon;
@@ -181,7 +181,7 @@ export function SablonAtolyesi({
       setMesaj(t.adim1.hazir);
     } catch (e) {
       setMesaj('');
-      setHata(e instanceof Error && e.message ? e.message : tr.hata.genel);
+      setHata(istisnaMetni(e, tr.hata.genel));
     } finally {
       setYukleniyor(false);
     }

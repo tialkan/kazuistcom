@@ -22,7 +22,7 @@ if [ ! -r "$TOKEN_FILE" ]; then
   echo "Token file not found: $TOKEN_FILE (see docs/runbook/dns-yedek.md). Nothing was run." >&2
   exit 3
 fi
-TOKEN="$(grep -E '^CLOUDFLARE_API_TOKEN=' "$TOKEN_FILE" | head -1 | cut -d= -f2- | tr -d '[:space:]')"
+TOKEN="$(grep -E '^CLOUDFLARE_API_TOKEN=' "$TOKEN_FILE" | head -1 | cut -d= -f2- | tr -d '[:space:]' || true)"
 [ -n "$TOKEN" ] || { echo "CLOUDFLARE_API_TOKEN line missing in token file" >&2; exit 3; }
 
 cf() {

@@ -112,13 +112,13 @@ const RULES: Rule[] = [
     kind: 'telefon',
     label: 'TELEFON',
     numbered: true,
-    re: new RegExp(`${B}(?:\\+90${S}|0)?\\(?5\\d{2}\\)?${S}\\d{3}${S}\\d{2}${S}\\d{2}${E}`, 'gu'),
+    re: new RegExp(`${B}(?:\\+90${S}|0${S})?\\(?5\\d{2}\\)?${S}\\d{3}${S}\\d{2}${S}\\d{2}${E}`, 'gu'),
   },
   {
     kind: 'telefon',
     label: 'TELEFON',
     numbered: true,
-    re: new RegExp(`${B}(?:\\+90${S}|0)\\(?[2-4]\\d{2}\\)?${S}\\d{3}${S}\\d{2}${S}\\d{2}${E}`, 'gu'),
+    re: new RegExp(`${B}(?:\\+90${S}|0${S})\\(?[2-4]\\d{2}\\)?${S}\\d{3}${S}\\d{2}${S}\\d{2}${E}`, 'gu'),
   },
   {
     kind: 'plaka',
