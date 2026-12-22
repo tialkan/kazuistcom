@@ -3,7 +3,7 @@ import { isBinding } from '../authority.ts';
 import { NON_BINDING_SECTIONS } from '../chunk.ts';
 import { normalize, wordCount } from '../normalize.ts';
 import { heuristicNames, type NameDetector } from './names.ts';
-import { negationMismatch, quotedSpan } from './negation.ts';
+import { negationMismatch, quotedSpan, sentenceRest } from './negation.ts';
 import { quantities, quantityBacked } from './quantities.ts';
 
 /** Ek D limits. */
@@ -184,6 +184,7 @@ export function createLineValidator(passages: readonly ValidatorPassage[], opts:
     // (not in its künye line) after normalisation.
     const alinti: Record<string, string> = {};
     const spans: string[] = [];
+    const rests: string[] = [];
     for (const k of ids) {
       const q = line.alinti[k];
       if (typeof q !== 'string' || !q.trim()) return reject('alinti_eksik');
@@ -192,7 +193,9 @@ export function createLineValidator(passages: readonly ValidatorPassage[], opts:
       const quotable = byId.get(k)?.quotable ?? '';
       if (!quotable.includes(nq)) return reject('alinti_bulunamadi');
       alinti[k] = q;
-      spans.push(quotedSpan(quotable, nq));
+      const span = quotedSpan(quotable, nq);
+      spans.push(span);
+      rests.push(sentenceRest(quotable, span));
     }
     // c. every number, date, esas and karar number and article reference appears in a cited passage; a quantity
     // (number with a unit, in digits or words) needs the same value and unit there.
@@ -209,7 +212,7 @@ export function createLineValidator(passages: readonly ValidatorPassage[], opts:
     if ((await names.find(line.metin)).length) return reject('kisi_adi');
     // d2. the sentence keeps the polarity of what it quotes: no dropped or added negation (değil, -maz/-mez,
     // -madan, -maksızın ...). Checked after names, since surnames such as "Yılmaz" look negated.
-    if (negationMismatch(metin, spans)) return reject('olumsuzluk');
+    if (negationMismatch(metin, spans, rests)) return reject('olumsuzluk');
     // f. at most 3 sentences and 70 words in total; an over limit sentence is dropped.
     if (state.accepted >= maxSentences) return reject('cumle_siniri');
     const words = wordCount(line.metin);

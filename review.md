@@ -71,6 +71,8 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - `packages/casuist/src/answer/{quantities,validator}.ts`: dayanaksız tutar ve süreler geçiyordu (kaynak "20 bin lira",
   özet "13 bin lira"; kaynak "1.000.000", özet "1.000"). "iki buçuk yıl", "bir ila beş yıl" okunuyor. `eval/rag`
   ölçümü değişmedi: saldırı 0/283, birebir satır 36/36, cümle 67/67.
+- `packages/casuist/src/answer/{negation,validator}.ts`: alıntı fiilden önce kesilince "açık rızası olmaksızın işlenemez"
+  kaynağından "açık rızasıyla işlenir" cümlesi geçiyordu. Alıntının kalan tümcesi de denetleniyor; `eval/rag` sonucu aynı.
 - `packages/casuist/src/answer/names.ts`: köşeli ayraçtaki ve büyük harfli adlar ad sayılmıyordu.
 - `ara/_sunucu/ozet.ts`: `/v1/answers/verify` künye satırından alıntıyı kabul ediyordu (plan 7.4/3).
 - `packages/ai-gateway/src/pii.ts`: "0 312 ..." biçimli telefonlar maskelenmiyordu. `ara/_sunucu/arama.ts`: sorgu gömme
@@ -135,7 +137,7 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
-| B1 | yüksek | `casuist/src/answer/negation.ts:121` | Kaynak "açık rızası olmaksızın işlenemez" iken alıntı "açık rızası"nda kesilirse "açık rızasıyla işlenir" cümlesi kabul ediliyor (kanıtlandı, BYOK'u da etkiler) | Olumsuzluğu tümce sonuna dek aramak; yanlış ret oranı önce `eval/rag` ile ölçülür |
+| B1 | orta | `casuist/src/answer/negation.ts` | Alıntıdan sonra gelen olumsuz fiil başka bir fiille olumlu yazılırsa ("işlenemez" yerine "serbesttir") denetim yakalamaz; aynı fiilin çevrilmesi düzeltildi | Eş anlam denetimi kural katmanında yapılamaz; ikinci model denetimi seçeneği |
 | B2 | orta | `ara/page.tsx:322` | Sayfa, `/v1/search`'teki dakikada 60 sınırına girmeden aynı aramayı yapıyor | Aynı sınır sayfaya |
 | B3 | orta | `casuist/src/answer/validator.ts` | Üç cümle sınırı satır sayıyor; tek satıra beş cümle sığıyor. Birimsiz yazılı sayı ve "binde beş" denetlenmiyor | Cümle saymak |
 | B4 | orta | `casuist/src/{sql,memory,decisions}.ts` | AYM "B. No" ve "E. 2013/19-199" gibi yaygın numara biçimleri kimlik eşleşmesine girmiyor | Biçimleri eklemek |
