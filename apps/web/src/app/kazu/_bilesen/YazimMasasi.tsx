@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
 
 type Tur = keyof typeof tr.iskelet;
 type Iddia = { sorun: string; cevap: string; yakin: string; katki: string };
@@ -24,12 +25,22 @@ function oku(): Taslak | null {
   }
 }
 
-function yaz(t: Taslak) {
+/** False in private mode or with full storage: the page keeps working, but it must not say "saved". */
+function yaz(t: Taslak): boolean {
   try {
     localStorage.setItem(ANAHTAR, JSON.stringify(t));
+    return true;
   } catch {
-    // private mode or full storage: the page keeps working without saving
+    return false;
   }
+}
+
+/** A new draft replaces the only saved one, so ask first. Read again: another tab may have saved since. */
+function ezmeOnayi(): boolean {
+  const eski = oku();
+  if (!eski) return true;
+  const ad = eski.baslik?.trim() || tr.giris.adsiz;
+  return window.confirm(tr.giris.ezmeOnay.replace('{ad}', () => ad));
 }
 
 /** Skeleton document: one heading per section of the chosen type, each followed by an empty paragraph. */
@@ -87,12 +98,14 @@ function Giris({ kayitli, onBasla }: { kayitli: Taslak | null; onBasla: (t: Tasl
           <button
             type="button"
             className="kazu-birincil"
-            onClick={() => onBasla({ tur, baslik: baslik.trim(), govde: iskelet(tur), iddia: BOS_IDDIA })}
+            onClick={() => {
+              if (ezmeOnayi()) onBasla({ tur, baslik: baslik.trim(), govde: iskelet(tur), iddia: BOS_IDDIA });
+            }}
           >
             {tr.giris.basla}
           </button>
           {kayitli ? (
-            <button type="button" className="kazu-ikincil" onClick={() => onBasla(kayitli)}>
+            <button type="button" className="kazu-ikincil" onClick={() => onBasla(oku() ?? kayitli)}>
               {tr.giris.devam}
             </button>
           ) : null}
@@ -141,21 +154,35 @@ function Masa({ ilk }: { ilk: Taslak }) {
         : null,
   });
 
-  // autosave: at most once a second, only what changed
+  const [kayit, setKayit] = useState<KayitDurumu>('bekliyor');
+  // What an autosave writes: always the latest values, so typing in the title or the panel restarts no timer.
+  const son = useRef({ baslik, iddia });
+  const kayitciRef = useRef<ReturnType<typeof kayitci> | null>(null);
   useEffect(() => {
     if (!editor) return;
-    let id = 0;
-    const kaydet = () => {
-      clearTimeout(id);
-      id = window.setTimeout(() => yaz({ tur: ilk.tur, baslik, govde: editor.getJSON(), iddia }), 800);
+    const k = kayitci(() => yaz({ tur: ilk.tur, ...son.current, govde: editor.getJSON() }), setKayit);
+    kayitciRef.current = k;
+    k.degisti();
+    // Mobile browsers may end a hidden page without another event.
+    const gizlendi = () => {
+      if (document.visibilityState === 'hidden') k.simdi();
     };
-    kaydet();
-    editor.on('update', kaydet);
+    editor.on('update', k.degisti);
+    window.addEventListener('pagehide', k.simdi);
+    document.addEventListener('visibilitychange', gizlendi);
     return () => {
-      clearTimeout(id);
-      editor.off('update', kaydet);
+      k.simdi();
+      kayitciRef.current = null;
+      editor.off('update', k.degisti);
+      window.removeEventListener('pagehide', k.simdi);
+      document.removeEventListener('visibilitychange', gizlendi);
     };
-  }, [editor, baslik, iddia, ilk.tur]);
+  }, [editor, ilk.tur]);
+  useEffect(() => {
+    if (son.current.baslik === baslik && son.current.iddia === iddia) return;
+    son.current = { baslik, iddia };
+    kayitciRef.current?.degisti();
+  }, [baslik, iddia]);
 
   const zincir = () => editor?.chain().focus();
   const [indiriliyor, setIndiriliyor] = useState(false);
@@ -211,7 +238,8 @@ function Masa({ ilk }: { ilk: Taslak }) {
           maxLength={200}
         />
         <span className="kazu-durum">
-          {tr.durum.kaydedildi} · {durum?.kelime ?? 0} {tr.durum.kelime}
+          {kayit === 'kaydedilemedi' ? null : `${tr.durum[kayit]} · `}
+          {durum?.kelime ?? 0} {tr.durum.kelime}
         </span>
         <button type="button" className="kazu-ikincil" onClick={indir} disabled={indiriliyor}>
           {indiriliyor ? tr.arac.hazirlaniyor : tr.arac.word}
@@ -225,6 +253,9 @@ function Masa({ ilk }: { ilk: Taslak }) {
           {panel ? tr.arac.kazuKapat : tr.arac.kazuAc}
         </button>
       </header>
+      <div role="alert">
+        {kayit === 'kaydedilemedi' ? <p className="kazu-uyari">{tr.durum.kaydedilemedi}</p> : null}
+      </div>
       <div className="kazu-arac" role="toolbar" aria-label={tr.arac.etiket}>
         {araclar.map(([k, ad, f]) => (
           <button key={k} type="button" aria-pressed={!!durum?.[k]} onClick={f} title={ad}>
