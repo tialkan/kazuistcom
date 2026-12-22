@@ -40,7 +40,7 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | B. Arama ve YZ | `packages/{casuist,ai-gateway}`, web `ara`, `kaydettiklerim`, `atif-agi`, ilgili `api/v1`, `eval/{rag,embed,citations}` | bekliyor |
 | C. Yazma ve öğrenme | web `yazma`, `kalemcik`, `kazu`, `tespit`, `pratik`, ilgili `api/v1`, worker-node `kalemcik`, `eval/rules`, `content/desteler` | bekliyor |
 | D. Ödeme ve temel | `packages/{ledger,contracts,db,log}`, `server/billing`, `(odeme)`, ilgili `api/v1`, worker-node kökü ve `billing` | bekliyor |
-| E. Python | `services/worker-py`, `eval/anon` | bekliyor |
+| E. Python | `services/worker-py`, `eval/anon` | bitti: 14 düzeltme |
 | F. Kabuk ve görünürlük | `packages/{ui,i18n}`, web `(kabuk)`, `(casuist)`, `(seo)`, `_karsilama`, `lansman`, `rehberler`, kök uygulama dosyaları, `public` | bekliyor |
 | G. Altyapı ve testler | `infra`, `.github`, `scripts`, `tests`, kök yapılandırma, `.env.example`, Dockerfile'lar | bekliyor |
 | H. Belgeler | `plan.md`, `docs`, `content/hukuki`, `CLAUDE.md`, `.claude/agents` ile kodun karşılaştırılması | bekliyor |
@@ -65,6 +65,21 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - `admin.ts`, `kvkk.ts`: KVKK kuyruğunda aynı yarış; hesapsız başvuru çift doğrulamada iki kez kuyruğa giriyordu;
   talep yazılıp kuyruk kaydı yazılamazsa personel görmüyordu.
 - `review-queues.ts`: sayım için bütün satırlar çekiliyordu. `handlers.ts`: bozuk kimlik 500 yerine 400.
+
+### E. Python (`services/worker-py/`)
+
+- `anonymizer/pipeline.py`, `roles.py`: çakışmayı kaybeden tespitin dışarıda kalan parçası (ör. ön ad) açık kalıyordu.
+- `anonymizer/structural.py`: noktalama işaretine bitişik TCKN ve VKN maskelenmiyordu. Motor sürümü `anon-0.5.0`.
+- `core/fetcher.py`: yönlendirme hedefleri robots.txt denetlenmeden çekiliyordu.
+- `core/jobs.py`: toplu alınan işte sıra bekleyen iş iki işçide birden çalışabiliyordu (worker-node ile aynı düzeltme).
+- `core/main.py`: uzun kuyrukta sağlık ucu 503 veriyordu; işçi kimliği konteynerlerde çakışıyordu; kopan veri tabanı
+  bağlantısı süreci sonsuz hata döngüsünde bırakıyordu.
+- `core/pipeline.py`: metni değişmeyen maddenin yürürlük tarihi her çekimde ileri kayıyordu.
+- `connectors/mevzuat.py`: kısmen mülga madde bütünüyle mülga sayılıyordu. `resmi_gazete.py`: karar numarası kanun
+  numarası sanılıyordu.
+- `docxcheck`: bozuk, şifreli ya da çok derin iç içe belgeler 500 veriyordu; DTD taraması bütün dosyaya genişledi.
+- `citations/store.py`: karar kendine atıf yapabiliyordu. `core/api.py`, `docxcheck/api.py`: ASCII dışı token 500
+  yerine 401.
 
 ## 5. Tarık'ın kararını bekleyenler
 
@@ -91,6 +106,23 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | A9 | orta | `server/auth/kvkk.ts` | Hesapsız başvuruda kod yeniden gönderilemiyor; doğrulanmayan satırlar şifreli kimlik numarasıyla kalıyor | Yeniden gönderme ve temizlik işi |
 | A10 | düşük | `server/auth/edu.ts:184` | `expireEduVerifications` hiç çalışmıyor; öğrenci rolü düşmüyor | Zamanlanmış iş |
 | A11 | düşük | çeşitli | 72 saat uyarısı yok; bağlanmamış yönetim uçları 503; `feature_flags` okunmuyor; `recordConsent` sürümü denetlemiyor; `searchUsers` N+1; Valkey kesintisinde 500; `edu.tr` yorumu koda aykırı; kullanılmayan `roleDescriptions`, `GUEST_MAX_ATTEMPTS` | Toplu bakım işi |
+
+### E. Python
+
+| # | Önem | Yer | Konu | Öneri |
+|---|---|---|---|---|
+| E1 | yüksek (veri yüklenmeden önce) | `anonymizer/__init__.py`, `store.py:44` | Motor sürümü değişince eski kayıtlar yeniden maskelenmiyor; plan 6.4/7 vaat ediyor. Üretimde kayıt olmadığı için bugün etkisi yok | Sürüm taraması ve fark raporu |
+| E2 | orta | `core/scheduler.py:123` | "Bir kez" denen geriye dönük taramalar, biten işler 14 günde silindiği için yineleniyor; mahkeme sitelerine gereksiz yük | Kalıcı işaret tablosu (mimar, ADR) |
+| E3 | orta | `core/runtime.py:96` | Resmî Gazete'den gelen iş kanun başlığını "NNNN sayılı Kanun" ile eziyor; tür ve tertip varsayılıyor. Temel kanunları ilk kez yükleyen yok | Doğrulanmış kanun kütüğü |
+| E4 | orta | `core/main.py:101` | `citations.extract` işleyicisi ve `nlp/reconcile.py` zamanlaması yok, ama sağlayıcı anahtarı kapsayıcıya veriliyor | Bağlamak ya da anahtarı çıkarmak |
+| E5 | orta | `core/sources.py` | CAPTCHA sonrası "işletmen açana dek dur" kararı yeniden başlatmada siliniyor | Kalıcı kayıt |
+| E6 | orta | `anonymizer` | Kural katmanı şunları yakalamıyor: yalnız ilk ad, tireli soyadı, tümü büyük harf adres, yalnız yıl, boşluklu TCKN | NER ile ölçüp karar vermek |
+| E7 | orta | `core/main.py` | Kapanışta alınmış işlerin kalanı da çalışıyor; 30 sn yetmeyebilir (worker-node'da da) | Kalanı kuyruğa bırakmak |
+| E8 | düşük | `core/robots.py:65` | robots.txt 429 dönünce "kısıt yok" sayılıyor | "Bilinmiyor" saymak |
+| E9 | düşük | `core/pipeline.py` | `PgRepository` esas ve karar numarasıyla tekilleştirmiyor, bellek sürümü yapıyor; testler yanlış güven veriyor | Aynı kural |
+| E10 | düşük | çeşitli | `KAZUIST_ENV` boşsa geliştirme sayılıyor; haftalık listeler gece penceresi dışında; `rg_daily` günü UTC; Rekabet yalnız tek liste sayfası; `kvkk.py:70` ve `eurlex.py:29` metin sınırı (olası) | Kaynak açılmadan önce |
+| E11 | düşük | çeşitli | Kullanılmayan kod: `S3ObjectStore`, `presidio_bridge.py`, `rules_summary`, `normalize_span`, `title_page`, `is_publishable`, `robots_hosts`, `all_hosts` | Silme onayı |
+| E12 | düşük | `eval/anon` | Ölçüm kümeleri küçük ve kısmen kuralı yazan tarafça üretildi; `anon-0.5.0` raporu yok | Yeni küme ve ölçüm |
 
 ## 6. Denetimin sınırları
 

@@ -403,8 +403,15 @@ class JobConsumer:
             return 0
         cur.execute(CLAIM_JOBS_SQL, {"type": job_type.value, "worker": self.worker_id, "limit": limit})
         rows = cur.fetchall()
-        for row in rows:
+        for i, row in enumerate(rows):
             job = ClaimedJob(id=row[0], type=JobType(row[1]), payload=row[2], attempts=row[3], max_attempts=row[4])
+            if i > 0:
+                # The whole batch was locked at the claim; a job that waited for the ones before it may have been
+                # released as stale and taken by another worker, so its lock is renewed first.
+                cur.execute(HEARTBEAT_JOB_SQL, {"id": job.id, "worker": self.worker_id})
+                if not _returned(cur):
+                    self._lost(job, "start")
+                    continue
             self._run(cur, job, handler)
         return len(rows)
 

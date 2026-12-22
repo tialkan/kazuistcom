@@ -34,6 +34,24 @@ _ANNOTATION = re.compile(
     re.I,
 )
 
+# Repeal note directly after the article label: "(Mülga: d/m/yyyy-NNNN/n md.)". A note that names a part of the
+# article ("Mülga birinci fıkra: ...") repeals only that part.
+_REPEAL_NOTE = re.compile(r"\s*\((?:Mülga|İptal)(?P<scope>[^:)]*)(?::[^)]*)?\)", re.I)
+_PART = re.compile(r"fıkra|bent|cümle|ibare|paragraf", re.I)
+
+
+def _whole_article_repealed(text: str) -> bool:
+    """True when the article body is nothing but repeal notes (footnote numbers may follow). A repealed last
+    paragraph, or text enacted again after the repeal, leaves the article in force."""
+    label = _ARTICLE.match(text.split("\n", 1)[0])
+    if label is None:
+        return False
+    pos = label.start("body")
+    found = False
+    while (note := _REPEAL_NOTE.match(text, pos)) and not _PART.search(note.group("scope")):
+        found, pos = True, note.end()
+    return found and not any(ch.isalpha() for ch in text[pos:])
+
 
 def _kind_code(raw: str) -> str:
     head = raw.strip()[:2].lower()  # 'ek' / 'ge' / 'ma'; avoids Turkish dotted I case mapping issues
@@ -106,10 +124,6 @@ def parse_articles(text: str) -> List[Article]:
                 last = max(ann, key=lambda a: parse_dmy(a.group("date")) or date.min)
                 current.amended_date = parse_dmy(last.group("date"))
                 current.amended_by = f"{last.group('law')} sayılı Kanun ({last.group('date')})"
-            if re.match(r"^MADDE\s+\S+\s*[-–]\s*\((?:Mülga|İptal)", current.text, re.I) or re.search(
-                r"\((?:Mülga|İptal)[^)]*\)\s*$", current.text, re.I
-            ):
-                current.repealed = True
             articles.append(current)
         current, body = None, []
 
@@ -136,9 +150,11 @@ def parse_articles(text: str) -> List[Article]:
             body.append(ln)
     close()
     # Heading lines were appended to the previous article body; move them out.
-    for prev, nxt in zip(articles, articles[1:]):
+    for prev, nxt in zip(articles, articles[1:], strict=False):  # neighbours: one pair fewer than articles
         if nxt.heading and prev.text.endswith(nxt.heading):
             prev.text = prev.text[: -len(nxt.heading)].rstrip()
+    for a in articles:
+        a.repealed = _whole_article_repealed(a.text)
     if not articles:
         raise ParseError("no articles found")
     return articles

@@ -274,3 +274,11 @@ def test_sql_store_doctrine_tables_when_enabled():
     prune = [c[0] for c in cur.calls if c[0].strip().startswith("DELETE FROM work_citations")]
     assert len(prune) == 1 and "confirmed = false AND NOT rejected" in prune[0]
     assert not any("DELETE" in c[0] and "rejected = true" in c[0] for c in cur.calls)
+
+
+def test_sql_index_leaves_out_the_record_being_read():
+    cur = Cur({"FROM records WHERE id": [(TEXT, "2014/1", None, "Anayasa Mahkemesi", None)]})
+    st = SqlCitationStore(cur)
+    st.load(RID)
+    st.index().find("aym", None, None, "2014/1")
+    assert cur.calls[-1][1] == {"number": "2014/1", "self": RID}

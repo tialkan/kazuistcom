@@ -22,7 +22,7 @@ def create_app(rt: Runtime, env: Optional[Mapping[str, str]] = None) -> FastAPI:
         expected = env.get("KAZUIST_INTERNAL_TOKEN")
         if not expected:
             raise HTTPException(status_code=503, detail="internal token not configured")
-        if not x_internal_token or not hmac.compare_digest(x_internal_token, expected):
+        if not x_internal_token or not hmac.compare_digest(x_internal_token.encode(), expected.encode()):
             raise HTTPException(status_code=401, detail="unauthorized")
 
     def _known(name: str) -> None:
