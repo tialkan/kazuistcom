@@ -492,3 +492,95 @@
     gap: 20px;
   }
 }
+
+/* Kazu's feedback and the AI use declaration */
+.kazu-sor,
+.kazu-beyan {
+  margin: 20px 0;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+.kazu-sor h3,
+.kazu-beyan h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.kazu-sor p {
+  margin: 6px 0;
+}
+.kazu-sor__eylem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kazu-sor__onay {
+  padding: 12px 14px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background: #f6f7f9;
+}
+.kazu-sor__kutu {
+  display: block;
+  margin: 8px 0;
+}
+.kazu-sor details {
+  margin: 6px 0;
+}
+.kazu-sor summary {
+  min-height: 24px;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+.kazu-sor__giden {
+  max-height: 260px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  overflow: auto;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.9rem;
+}
+.kazu-sor__giden dl {
+  margin: 0;
+}
+.kazu-sor__giden dt {
+  color: #5c6470;
+}
+.kazu-sor__giden dd {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.kazu-sor__hata {
+  color: #b42318;
+}
+.kazu-yorumlar ol {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.kazu-yorumlar li {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+.kazu-yorumlar blockquote {
+  margin: 4px 0;
+  padding-left: 10px;
+  border-left: 3px solid #d0d7de;
+  color: #5c6470;
+  overflow-wrap: anywhere;
+}
+.kazu-yorum__tur {
+  font-weight: 600;
+}
+.kazu-yorum__tur .kazu-soluk {
+  font-weight: 400;
+}
+.kazu-yorum__is {
+  padding: 10px 12px;
+  border-left: 4px solid #1f2328;
+  background: #f6f7f9;
+}
