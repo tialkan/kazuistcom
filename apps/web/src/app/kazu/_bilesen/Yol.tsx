@@ -167,7 +167,7 @@ function Kur({
         </button>
         {hesaptan}
       </form>
-      <Kolaj ad="yol" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 16rem" />
+      <Kolaj ad="yol" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" />
     </div>
   );
 }
@@ -312,7 +312,7 @@ function AsamaAyrinti({
   const gorev = SORULAN.find((g) => g === a.id);
   return (
     <section className="kazu-yol__asama" aria-labelledby="kazu-asama">
-      <Kolaj ad={`asama-${a.id}`} className="kolaj kazu-asama__kolaj" boyut="11rem" />
+      <Kolaj ad={`asama-${a.id}`} className="kolaj kazu-asama__kolaj" boyut="9rem" />
       <h2 id="kazu-asama" ref={baslikRef} tabIndex={-1}>
         {m.ad}
       </h2>

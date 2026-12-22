@@ -152,7 +152,7 @@ function Giris({
         </div>
         {uygula ? <HesaptanAc tur="taslak" onAc={(b) => !ezmeOnayi(yerel) || uygula(b, bagi(b))} /> : null}
       </section>
-      <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 16rem" />
+      <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" />
     </div>
   );
 }

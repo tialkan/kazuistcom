@@ -9,7 +9,7 @@ export type KolajAdi = keyof typeof olcu;
  */
 export function Kolaj({
   ad,
-  boyut = '(min-width: 60rem) 27rem, 14rem',
+  boyut = '(min-width: 60rem) 27rem, 10rem',
   className = 'kolaj',
 }: {
   ad: KolajAdi;
@@ -25,6 +25,7 @@ export function Kolaj({
       sizes={boyut}
       width={w}
       height={h}
+      style={{ aspectRatio: `${w} / ${h}` }}
       alt=""
       decoding="async"
       fetchPriority="low"

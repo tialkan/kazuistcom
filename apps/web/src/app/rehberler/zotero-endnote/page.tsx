@@ -46,7 +46,7 @@ export default function ZoteroEndnoteSayfasi() {
 
       <section className={styles.bolum} aria-labelledby="karsilastirma-baslik">
         <h2 id="karsilastirma-baslik">{z.karsilastirmaBaslik}</h2>
-        <div className="kz-tablo" role="region" aria-label={z.karsilastirmaBaslik} tabIndex={0}>
+        <div className="kz-tablo" role="group" aria-label={z.karsilastirmaBaslik} tabIndex={0}>
           <table>
             <caption>{z.karsilastirmaBaslik}</caption>
             <thead>

@@ -270,7 +270,7 @@ Tam liste ve okunmayan yerler: [f-kabuk.md](docs/denetim/2026-12-22/f-kabuk.md)
 | # | Önem | Yer | Konu | Öneri |
 |---|---|---|---|---|
 | F1 | yüksek | `app/page.tsx`, `_karsilama/karsilama.css:26` | Karşılama sahnesi menüyü ve alt bilgiyi örtüyor: künye ve hukuki bağlantılar görünmüyor, klavye odağı görünmeyen bağlantılara gidiyor; tam uygulama açılınca hiçbir modül ana sayfadan bulunamaz | Sahneye görünür bağlantılar ya da yayında eski ana sayfa |
-| F2 | yüksek | `public/karsilama/*` | Görseller Midjourney çıktısı (DEVIR.md); ADR-0034 seçenek B "ürüne YZ çıktısı girmez" diyor | Yeni ADR ya da görselleri değiştirmek |
+| F2 | yüksek | `public/karsilama/*` | Görseller Midjourney çıktısı (DEVIR.md); ADR-0034 seçenek B "ürüne YZ çıktısı girmez" diyor | Yeni ADR ya da görselleri değiştirmek (ADR-0043, onay bekliyor) |
 | F3 | orta | `plan.md` 13.1, `ortak.json` `anasayfa`, `kabuk.css:221-364`, `llms.txt:9` | Plan ve bu üç yer hâlâ arama kutulu ana sayfayı anlatıyor | F1 kararına göre geri getirmek ya da temizlemek |
 | F4 | orta | `_karsilama/sahne.ts:438`, `karsilama.css:32` | Sahnede iki parmakla ve Ctrl+tekerlekle yakınlaştırma engelleniyor (WCAG 1.4.4) | `touch-action: pinch-zoom`, `ctrlKey` istisnası |
 | F5 | orta | `sahne.ts:175` | "Hareketi azalt" açıkken bulutlar yavaşlıyor ama durmuyor; durdurma düğmesi yok (WCAG 2.2.2) | Tasarım kararı |

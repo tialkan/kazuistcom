@@ -44,8 +44,9 @@
 .kazu-giris h1 {
   margin: 0 0 6px;
   font-size: var(--kz-text-3xl);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--kz-leading-tight);
+  letter-spacing: -0.02em;
 }
 .kazu-turler {
   display: grid;
@@ -380,8 +381,9 @@
 .kazu-yol__ic h1 {
   margin: 0 0 4px;
   font-size: var(--kz-text-3xl);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--kz-leading-tight);
+  letter-spacing: -0.02em;
 }
 .kazu-yol__kur {
   padding: 0;
@@ -616,7 +618,7 @@
   gap: 24px 64px;
 }
 .kazu-kolaj {
-  width: 34rem;
+  height: 28rem;
   min-width: 0;
 }
 .kazu-yuz {
@@ -642,9 +644,8 @@
 }
 .kazu-asama__kolaj {
   float: right;
-  width: auto;
   max-width: 38%;
-  max-height: 11rem;
+  height: 11rem;
   margin: 0 0 12px 20px;
 }
 @media (max-width: 60rem) {
@@ -653,10 +654,9 @@
     justify-content: flex-end;
   }
   .kazu-kolaj {
-    width: auto;
-    max-height: 11rem;
+    height: 11rem;
   }
   .kazu-asama__kolaj {
-    max-height: 7.5rem;
+    height: 7.5rem;
   }
 }
