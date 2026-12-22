@@ -5,7 +5,7 @@ import tr from '@kazuist/i18n/tr/yazma.json';
 import { Dugme } from '@kazuist/ui';
 import { kopyalanabilirMetin, sirala, type KisaltmaKaynagi } from '../_cekirdek/kisaltmalar.ts';
 import { metinCikar, YuklemeHatasi } from '../_cekirdek/metin-cikarma.ts';
-import { DOCX_TIPI, doldur, dosyaIndir, hataMesaji } from './yardimci.ts';
+import { DOCX_TIPI, doldur, dosyaIndir, hataMesaji, istisnaMetni } from './yardimci.ts';
 import styles from '../yazma.module.css';
 
 const t = tr.sablon.kisaltma;
@@ -96,9 +96,7 @@ export function KisaltmaAraci() {
       setHata(
         e instanceof YuklemeHatasi
           ? (yuklemeHatasiMetni[e.kod] ?? tr.hata.genel)
-          : e instanceof Error && e.message
-            ? e.message
-            : tr.hata.genel,
+          : istisnaMetni(e, tr.hata.genel),
       );
     } finally {
       setCalisiyor(false);

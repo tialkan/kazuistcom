@@ -253,3 +253,11 @@ export function tekrarDestesineEkle(d: Depo, kartIdleri: readonly string[], simd
   for (const id of kartIdleri) sonuc = degerlendir(sonuc, id, Derece.Tekrar, simdi);
   return { ...sonuc, gunluk };
 }
+
+/**
+ * The value a change must start from. What is saved wins over the copy in memory, because another tab or another
+ * part of the page may have written since; the copy counts only while this page cannot save (`kayitli` false).
+ */
+export function sonDepo(ham: string | null, bellek: Depo | null, kayitli: boolean, simdi: Date): Depo {
+  return bellek && !kayitli ? bellek : depoyuOku(ham, simdi);
+}

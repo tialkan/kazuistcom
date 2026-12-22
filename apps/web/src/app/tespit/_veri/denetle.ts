@@ -134,6 +134,7 @@ const KISALTMALAR = new Set([
   'dk',
   'mad',
   'md',
+  'm',
   'fıkra',
   'bent',
   'mah',
@@ -148,6 +149,9 @@ const KISALTMALAR = new Set([
   'pp',
   'ibid',
 ]);
+
+/** After an ordinal: "3. Hukuk Dairesi", "2. Asliye Ceza Mahkemesi", "8. Daire". */
+const SIRALI_MERCI = /^(?:\p{Lu}\p{Ll}+ ){0,3}(?:Daire|Mahkeme)/u;
 
 interface Cumle {
   baslangic: number;
@@ -224,6 +228,7 @@ function cumleleriAyir(metin: string): Cumle[] {
             const kok = kucukTr(once).replace(/\.$/, '');
             if (KISALTMALAR.has(kok)) bitir = false;
             if (/^\p{Lu}$/u.test(once)) bitir = false;
+            if (/^\d{1,2}$/.test(once) && SIRALI_MERCI.test(govde.slice(n, n + 60))) bitir = false;
           }
         }
         if (bitir) {

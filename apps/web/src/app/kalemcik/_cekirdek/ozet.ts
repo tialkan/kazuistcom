@@ -132,12 +132,15 @@ export function mesajSec(ton: Ton, hitap: Hitap, o: Ozet, calisma: string, tohum
   const liste = tonlar[ton].mesajlar;
   const m = liste[Math.abs(tohum) % liste.length];
   const metin = (m ?? { sen: '', siz: '' })[hitap];
-  return metin
-    .replace(/\{calisma\}/g, calisma)
-    .replace(/\{kalan\}/g, sayi(o.kalan))
-    .replace(/\{gunluk\}/g, sayi(o.gunluk))
-    .replace(/\{gun\}/g, sayi(Math.max(0, o.kalanGun ?? 0)))
-    .replace(/\{sessiz\}/g, sayi(o.sessizGun));
+  const degerler: Record<string, string> = {
+    calisma,
+    kalan: sayi(o.kalan),
+    gunluk: sayi(o.gunluk),
+    gun: sayi(Math.max(0, o.kalanGun ?? 0)),
+    sessiz: sayi(o.sessizGun),
+  };
+  // One pass with a function: a title may itself contain "{kalan}" or "$&".
+  return metin.replace(/\{(\w+)\}/g, (parca, ad: string) => degerler[ad] ?? parca);
 }
 
 /** Short weekday label for the calendar in Turkish ("Pzt", "Sal", ...). */
