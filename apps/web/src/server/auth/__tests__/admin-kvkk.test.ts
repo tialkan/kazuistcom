@@ -217,6 +217,11 @@ describe('takedown requests (72 hours, 30 days, audited)', () => {
         ),
         params({ queue: 'takedowns', itemId: item.id }),
       );
+    const malformed = await adminQueueDecide(
+      api('/v1/admin/queues/takedowns/x/decision', adm.token, post({ decision: 'onay' })),
+      params({ queue: 'takedowns', itemId: '-'.repeat(36) }),
+    );
+    expect(malformed.status).toBe(400);
     expect((await decide('onay')).status).toBe(200);
     const hidden = await h.pg.query<{ hidden_at: Date | null }>(
       'select hidden_at from records where id = $1',

@@ -237,9 +237,5 @@ export async function listAnonymizationQueue(
 /** Requests still bekliyor past the 72 hour hiding deadline (the screen's banner). */
 export async function overdueHideCount(ctx: AuthContext): Promise<number> {
   const T = schema.takedownRequests;
-  const rows = await ctx.db
-    .select({ id: T.id })
-    .from(T)
-    .where(and(eq(T.status, 'bekliyor'), lte(T.hideDueAt, ctx.now())));
-  return rows.length;
+  return ctx.db.$count(T, and(eq(T.status, 'bekliyor'), lte(T.hideDueAt, ctx.now())));
 }

@@ -36,7 +36,7 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 
 | Paket | Kapsam | Durum |
 |---|---|---|
-| A. Kimlik | `apps/web/src/server/auth`, `(hesap)`, `api/auth`, `api/v1/{me,kvkk-requests,professions,notifications,push,takedown-requests,admin}`, `apps/web/src/server/*.ts`, worker-node `notify`, `account` | bekliyor |
+| A. Kimlik | `apps/web/src/server/auth`, `(hesap)`, `api/auth`, `api/v1/{me,kvkk-requests,professions,notifications,push,takedown-requests,admin}`, `apps/web/src/server/*.ts`, worker-node `notify`, `account` | bitti: 10 düzeltme |
 | B. Arama ve YZ | `packages/{casuist,ai-gateway}`, web `ara`, `kaydettiklerim`, `atif-agi`, ilgili `api/v1`, `eval/{rag,embed,citations}` | bekliyor |
 | C. Yazma ve öğrenme | web `yazma`, `kalemcik`, `kazu`, `tespit`, `pratik`, ilgili `api/v1`, worker-node `kalemcik`, `eval/rules`, `content/desteler` | bekliyor |
 | D. Ödeme ve temel | `packages/{ledger,contracts,db,log}`, `server/billing`, `(odeme)`, ilgili `api/v1`, worker-node kökü ve `billing` | bekliyor |
@@ -48,11 +48,49 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 
 ## 4. Düzeltilenler
 
-Denetim sonunda doldurulur.
+### O. Orkestra
+
+- Bağımlılıklar: `next` 16.4.5, `cross-spawn`, `semver`, `vite`, `parse5`, `minimatch` geçersiz kılmaları ve
+  `filelock`. `pnpm audit` 16 açıktan 0'a indi. `transformers` için bölüm 5, O2'ye bakın.
+- `infra/karsilama/nginx.conf`: statik dosyalarda CSP, HSTS ve diğer üç güvenlik başlığı düşüyordu. nginx ile
+  önce (0 başlık) ve sonra (5 başlık) ölçüldü. Canlıya geçmesi için Coolify'da yeniden dağıtım gerekir.
+
+### A. Kimlik (`apps/web/src/server/auth/`)
+
+- `context.ts`: web `MAIL_FROM` değerini yok sayıyordu.
+- `edu.ts`: edu.tr kodunda 5 deneme sınırı eşzamanlı isteklerle aşılabiliyordu.
+- `account.ts`: hesap silme tek işlemde değildi; `account.purge` işi eklenemezse hesap kapanıyor, veri silinmiyordu.
+- `auth.ts`: `/two-factor/get-totp-uri` parolasız hesabın TOTP sırrını her oturuma veriyordu; uç kapatıldı.
+- `takedown.ts`: aynı talebe eşzamanlı iki zıt karar birlikte uygulanıyordu; karar artık kilit altında tek işlem.
+- `admin.ts`, `kvkk.ts`: KVKK kuyruğunda aynı yarış; hesapsız başvuru çift doğrulamada iki kez kuyruğa giriyordu;
+  talep yazılıp kuyruk kaydı yazılamazsa personel görmüyordu.
+- `review-queues.ts`: sayım için bütün satırlar çekiliyordu. `handlers.ts`: bozuk kimlik 500 yerine 400.
 
 ## 5. Tarık'ın kararını bekleyenler
 
-Denetim sonunda doldurulur.
+### O. Orkestra
+
+| # | Önem | Konu | Öneri |
+|---|---|---|---|
+| O1 | yüksek | Canlı `kazuist.com/lansman` geri sayımı 12 Aralık'ta doldu ve "Kazuist yayında" yazıyor; ürün yayında değil | Yeni tarih ya da tarihsiz bir metin; sonra kopyayı üretip yeniden dağıtım |
+| O2 | düşük | `transformers` CVE-2026-145808 tarama istisnası (`tests/security/tarama/tarama.sh`). Yalnız `transformers serve` komutunu etkiler, hiçbir imaja kurulmaz; `gliner` 5.23 altını istediği için yükseltilemiyor | İstisnayı onaylayın; `gliner` izin verince kaldırılır |
+| O3 | orta | Geçici sitede olmayan her adres (`/kvkk`, `/tr/...`) 200 ile karşılama sayfasını döndürüyor | 404 durum koduyla aynı sayfa. Eski Casuist adreslerinin dizinini etkilediği için sorulur |
+
+### A. Kimlik
+
+| # | Önem | Yer | Konu | Öneri |
+|---|---|---|---|---|
+| A1 | yüksek | `server/auth/auth.ts:183` | Parolasız yönetici hesabında yalnız e-posta koduyla açılan oturum 2FA'yı kapatıp yenisini kurabiliyor (denendi); posta kutusunu ele geçiren, plan 5.6/2 koşullarını kendisi kurabilir | Personel için 2FA ve passkey değişikliği taze ikinci adım istesin; kurtarma yolu belirlensin |
+| A2 | orta | `ara/_sunucu/ozet.ts:227` | E-posta doğrulama ekranı yok; parolayla kaydolan kişi doğrulanamıyor, promosyon almıyor | `/hesap` altında doğrulama adımı |
+| A3 | orta | `server/auth/account.ts:181` | Veri indirme eksik: KVKK başvuruları, kitaplık, yazma projeleri, sipariş, cüzdan ve başkaları yok | Kapsam kararı, modül başına dışa aktarma |
+| A4 | orta | `server/auth/takedown.ts:158` | Art arda iki "onay" geçici gizlemeyi kalıcı kaldırmaya çeviriyor | İstekte beklenen durum alanı (sözleşme) |
+| A5 | orta | `server/auth/mailer.ts:50`, worker `notify/transports.ts:23` | SMTP zaman aşımı yok; istek 2 ila 10 dakika asılı kalabilir | Bağlantı 10 sn, soket 60 sn |
+| A6 | orta | `ledger/src/billing/service.ts` `onAccountDeletion` | Hesap silmede fesih teyidi üretilmiyor | Hukuki gerek olup olmadığı |
+| A7 | orta | worker `notify/dispatch.ts:274` | Worker'da `MAIL_SMTP_URL` boşsa zorunlu bildirimler sessizce atlanıyor | Açılış uyarısı, bu türlerde iş hatası |
+| A8 | orta, olası | `server/auth/takedown.ts:241` | Yeniden maskeleme metni değiştirmese de kayıt açılabilir | Metnin değiştiği denetlensin |
+| A9 | orta | `server/auth/kvkk.ts` | Hesapsız başvuruda kod yeniden gönderilemiyor; doğrulanmayan satırlar şifreli kimlik numarasıyla kalıyor | Yeniden gönderme ve temizlik işi |
+| A10 | düşük | `server/auth/edu.ts:184` | `expireEduVerifications` hiç çalışmıyor; öğrenci rolü düşmüyor | Zamanlanmış iş |
+| A11 | düşük | çeşitli | 72 saat uyarısı yok; bağlanmamış yönetim uçları 503; `feature_flags` okunmuyor; `recordConsent` sürümü denetlemiyor; `searchUsers` N+1; Valkey kesintisinde 500; `edu.tr` yorumu koda aykırı; kullanılmayan `roleDescriptions`, `GUEST_MAX_ATTEMPTS` | Toplu bakım işi |
 
 ## 6. Denetimin sınırları
 

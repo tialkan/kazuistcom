@@ -94,7 +94,7 @@ export async function getAuthContext(): Promise<AuthContext> {
     current = createAuthContext({
       db,
       config: configFromEnv(env),
-      mailer: url ? smtpMailer(url) : unconfiguredMailer,
+      mailer: url ? smtpMailer(url, env.MAIL_FROM || undefined) : unconfiguredMailer,
       store: env.VALKEY_URL ? new ValkeyRateLimitStore(sharedValkey(env.VALKEY_URL)) : undefined,
       hooks: billingHooks,
     });
