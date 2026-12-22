@@ -14,6 +14,7 @@ type Schema = {
   items?: Schema;
   readOnly?: boolean;
   anyOf?: Schema[];
+  oneOf?: Schema[];
 };
 type Op = { operationId: string; requestBody?: { content: Record<string, { schema: Schema }> } };
 
@@ -35,13 +36,14 @@ const bodyOf = (op: Op): Schema => {
 const exempt = new Set<string>(requestBodyExempt);
 const checked = ops.filter((op) => !exempt.has(op.operationId));
 
-/** Structural shape: property names (readOnly excluded), required, closed objects, array items. */
+/** Structural shape: property names (readOnly excluded), required, closed objects, array items, union members. */
 function shape(input: Schema): unknown {
   const s = resolve(input);
   const nonNull = s.anyOf?.find((x) => x.type !== 'null');
   if (nonNull) return shape(nonNull);
+  if (s.oneOf) return { oneOf: s.oneOf.map(shape) };
   if (s.items) return { items: shape(s.items) };
-  if (s.properties) {
+  if (s.properties && Object.keys(s.properties).length) {
     const props = Object.entries(s.properties).filter(([, v]) => !resolve(v).readOnly);
     return {
       closed: s.additionalProperties === false,
@@ -49,7 +51,7 @@ function shape(input: Schema): unknown {
       props: Object.fromEntries(props.map(([k, v]) => [k, shape(v)]).sort()),
     };
   }
-  if (typeof s.additionalProperties === 'object') return { map: true };
+  if (s.additionalProperties === true || typeof s.additionalProperties === 'object') return { map: true };
   return 'leaf';
 }
 
@@ -60,7 +62,15 @@ function closedEverywhere(input: Schema, path: string, out: string[]): void {
     for (const [k, v] of Object.entries(s.properties)) closedEverywhere(v, `${path}.${k}`, out);
   }
   if (s.items) closedEverywhere(s.items, `${path}[]`, out);
+  s.oneOf?.forEach((x) => closedEverywhere(x, path, out));
 }
+
+/** Open on purpose (ADR-0042): a draft body keeps fields the server does not know. The envelope is closed. */
+const openByDesign = ['createKazuDocument', 'updateKazuDocument'].flatMap((op) => [
+  `${op}.body`,
+  `${op}.body.govde`,
+  `${op}.body.govde.content[]`,
+]);
 
 describe('request bodies', () => {
   it('every exempt operation exists and takes a body', () => {
@@ -70,10 +80,10 @@ describe('request bodies', () => {
   it('every non exempt operation has a zod schema and nothing extra', () => {
     expect(Object.keys(requestBodies).sort()).toEqual(checked.map((o) => o.operationId).sort());
   });
-  it('every request body object rejects unknown fields (additionalProperties: false)', () => {
+  it('every request body object rejects unknown fields (additionalProperties: false), except the listed ones', () => {
     const open: string[] = [];
     for (const op of checked) closedEverywhere(bodyOf(op), op.operationId, open);
-    expect(open).toEqual([]);
+    expect(open.sort()).toEqual(openByDesign.sort());
   });
   it.each(checked.map((o) => [o.operationId, o] as const))('%s zod matches OpenAPI', (id, op) => {
     const zodSchema = requestBodies[id as keyof typeof requestBodies];

@@ -65,6 +65,8 @@ export const purgeSteps: readonly PurgeStep[] = [
   // approved (shared) rules lose the user link.
   { table: 'reminders', sql: 'delete from reminders where user_id = $1' },
   { table: 'writing_projects', sql: 'delete from writing_projects where user_id = $1' },
+  // Drafts and the thesis road map of /kazu (ADR-0042); the cascade does not reach them when the users row stays.
+  { table: 'kazu_documents', sql: 'delete from kazu_documents where user_id = $1' },
   {
     table: 'template_rules',
     sql: `delete from template_rules t where t.user_id = $1 and not t.approved

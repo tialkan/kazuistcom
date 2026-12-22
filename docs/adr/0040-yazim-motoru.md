@@ -54,3 +54,6 @@ GPL-2.0-or-later (ayrı süreç; uygulamaya bağlanmaz). AGPL ya da SSPL bileşe
 
 İlk dilimde (#130, #131) taslak PostgreSQL'de değil, tarayıcıda `localStorage` anahtarı `kazu.taslak.v1` altında durur
 (`apps/web/src/app/kazu/_bilesen/YazimMasasi.tsx`). Sunucuda sürümlü belge, kaynakça ve PDF önizleme henüz yazılmadı.
+
+Güncelleme, 23 Aralık 2026: ADR-0042 taslağı ve tez yol haritasını hesapta saklayan tabloyu ve uçları ekledi. Belge tek
+gövdedir; madde 2'deki bölümlü saklama ve eski sürümler sonraki dilimdedir. İstemci bu uçlara henüz bağlı değildir.
