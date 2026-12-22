@@ -1,3 +1,13 @@
+## 23 Aralık 2026, Kazu'nun geri bildirimi (feat/kazu-geri-bildirim)
+
+- `/kazu/yol` (konu, öneri, izleme, savunma) ve `/kazu` paneli (iddia kartı, yapı, zor vaka, düzeltme turları) "Kazu'ya
+  sor" düğmesi kazandı. Metin tarayıcıda maskelenir, öğrencinin anahtarıyla doğrudan OpenRouter'a gider.
+- Talimat `_cekirdek/istem.ts`, kurallar `_cekirdek/yorum.ts`: alıntısı metinde olmayan, kaynak adı ya da hazır cümle veren
+  yorum gösterilmez ve sayısı söylenir. Talimat değişirse örnek taslaklarla yeniden deneyin.
+- Yapay zekâ kullanım kaydı `kazu.yz.kayit.v1` anahtarındadır; beyan taslağı teslim adımında çıkar.
+- Doğrulanmayan: gerçek OpenRouter anahtarıyla çağrı. Hukuki metin isteği açık:
+  `docs/istekler/orkestra-kazu-hukuki-metin.md`.
+
 ## 23 Aralık 2026, ürünün ana amacı ve tez yol haritası (feat/kazu-yol)
 
 - Karar: Kazuist'in ana amacı lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlık (ADR-0041, plan K-21,

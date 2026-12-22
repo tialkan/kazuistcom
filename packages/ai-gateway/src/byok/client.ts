@@ -186,6 +186,54 @@ export function setFilters(f: AnswerFilters | undefined): AnswerFilters | undefi
   return Object.keys(set).length ? (set as AnswerFilters) : undefined;
 }
 
+export interface ByokTextInput {
+  settings: ByokSettings;
+  /** Fixed instruction; user text never goes in here. */
+  system: string;
+  /** Already masked; the structural recognisers run once more and stop the call when something is left. */
+  prompt: string;
+  maxOutputTokens: number;
+  timeoutMs: number;
+  signal?: AbortSignal;
+}
+
+/**
+ * One direct provider call with the user's key: text deltas in, ByokError out. Shared by the sourced summary and by
+ * features that need no server bundle because the browser masks the text itself (ADR-0041, /kazu feedback).
+ */
+export async function* streamByokText(
+  input: ByokTextInput,
+  deps: Pick<ByokClientDeps, 'adapter' | 'fetch'> = {},
+): AsyncGenerator<string> {
+  await assertMasked(input.prompt);
+  const s = input.settings;
+  const adapter =
+    deps.adapter ?? openRouterAdapter({ browser: true, ...(deps.fetch ? { fetch: deps.fetch } : {}) });
+  const effort = reasoningEffortFor(s.model);
+  try {
+    const stream = adapter.stream(
+      {
+        provider: s.provider,
+        model: s.model,
+        system: input.system,
+        prompt: input.prompt,
+        maxOutputTokens: input.maxOutputTokens,
+        ...(effort ? { reasoningEffort: effort } : {}),
+      },
+      {
+        apiKey: s.apiKey,
+        timeoutMs: input.timeoutMs,
+        openRouter: { zdr: s.zdr },
+        ...(input.signal ? { signal: input.signal } : {}),
+      },
+    );
+    for await (const c of stream) if (c.type === 'text') yield c.text;
+  } catch (e) {
+    if (isAbort(e, input.signal)) throw e;
+    throw new ByokError(providerKind(e), e instanceof ProviderError ? e.status : undefined);
+  }
+}
+
 /** VerifyRequest limits (contracts): at most 20 lines of at most 4000 characters. */
 const VERIFY_MAX_LINES = 20;
 const VERIFY_MAX_CHARS = 4000;
@@ -216,42 +264,24 @@ export async function* runByokClient(
   // No sources: the caller abstains; the provider is never called (plan 7.4/4).
   if (!bundle.sources.length) return;
 
-  await assertMasked(bundle.prompt);
-
   const route = ROUTES[depth === 'derin' ? 'derin_ozet' : 'ozet'];
-  const adapter =
-    deps.adapter ?? openRouterAdapter({ browser: true, ...(deps.fetch ? { fetch: deps.fetch } : {}) });
-  const effort = reasoningEffortFor(s.model);
   const lines: string[] = [];
-  try {
-    const stream = adapter.stream(
-      {
-        provider: s.provider,
-        model: s.model,
-        system: bundle.system,
-        prompt: bundle.prompt,
-        maxOutputTokens: bundle.limits.maxOutputTokens,
-        ...(effort ? { reasoningEffort: effort } : {}),
-      },
-      {
-        apiKey: s.apiKey,
-        timeoutMs: route.timeoutMs,
-        openRouter: { zdr: s.zdr },
-        ...(input.signal ? { signal: input.signal } : {}),
-      },
-    );
-    const texts = async function* (): AsyncGenerator<string> {
-      for await (const c of stream) if (c.type === 'text') yield c.text;
-    };
-    for await (const item of parseJsonLines(texts())) {
-      if (item.ok) {
-        lines.push(JSON.stringify(item.line));
-        yield { t: 'satir', line: item.line };
-      } else yield { t: 'satir', line: null };
-    }
-  } catch (e) {
-    if (isAbort(e, input.signal)) throw e;
-    throw new ByokError(providerKind(e), e instanceof ProviderError ? e.status : undefined);
+  const texts = streamByokText(
+    {
+      settings: s,
+      system: bundle.system,
+      prompt: bundle.prompt,
+      maxOutputTokens: bundle.limits.maxOutputTokens,
+      timeoutMs: route.timeoutMs,
+      ...(input.signal ? { signal: input.signal } : {}),
+    },
+    deps,
+  );
+  for await (const item of parseJsonLines(texts)) {
+    if (item.ok) {
+      lines.push(JSON.stringify(item.line));
+      yield { t: 'satir', line: item.line };
+    } else yield { t: 'satir', line: null };
   }
 
   if (!deps.verify) return;
