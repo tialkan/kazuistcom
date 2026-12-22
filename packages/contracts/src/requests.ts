@@ -14,6 +14,7 @@ import {
 } from './account.ts';
 import { PlanCode } from './billing.ts';
 import { NotificationPrefsColumn } from './jobs.ts';
+import { KazuDocumentCreateInput, KazuDocumentUpdateInput } from './kazu.ts';
 import { AnswerRequest, PrepareRequest, VerifyRequest } from './schemas.ts';
 
 /** Request body schemas for every operation that takes a body (plan Ek C.1). Kept equal to openapi.yaml by test. */
@@ -273,6 +274,8 @@ export const requestBodies = {
   logWritingProgress: WritingProgressInput,
   countDocxWords: DocxCountUpload,
   buildAbbreviations: AbbreviationsInput,
+  createKazuDocument: KazuDocumentCreateInput,
+  updateKazuDocument: KazuDocumentUpdateInput,
   submitReview: ReviewInput,
   submitHmgsAttempt: HmgsAttemptInput,
   upsertKampusProfile: KampusProfileInput,

@@ -1,14 +1,15 @@
 openapi: 3.1.0
 info:
   title: Kazuist API
-  version: 1.6.0
+  version: 1.7.0
   summary: Kazuist web and iOS API contract (single source of truth).
   description: |
-    Contract v1.6.0 for Kazuist (plan.md Ek C.1; changes in docs/adr/0023-sozlesme-v1-1.md,
+    Contract v1.7.0 for Kazuist (plan.md Ek C.1; changes in docs/adr/0023-sozlesme-v1-1.md,
     docs/adr/0026-sozlesme-v1-2.md, docs/adr/0027-kalici-siparis-belgeleri-ve-urun-surumleri.md,
-    docs/adr/0028-hesap-silme-iade-yonetimi.md, docs/adr/0035-sozlesme-v1-5.md and
-    docs/adr/0038-sozlesme-v1-6-dar-cekirdek.md). All endpoints
-    validate input with zod and reject unknown fields. Every error body is `{code, message, requestId}` and
+    docs/adr/0028-hesap-silme-iade-yonetimi.md, docs/adr/0035-sozlesme-v1-5.md,
+    docs/adr/0038-sozlesme-v1-6-dar-cekirdek.md and docs/adr/0042-kazu-belgeleri-hesapta.md). All endpoints
+    validate input with zod and reject unknown fields; the one exception is the `body` of a Kazu document, which
+    keeps fields the server does not know (ADR-0042). Every error body is `{code, message, requestId}` and
     never exposes internal structure. Paths are relative to the `/api` prefix of the web application.
 
     Implementation state (v1.5): every path either has a Route Handler under apps/web/src/app/api or carries
@@ -47,6 +48,8 @@ tags:
     description: Guide progress.
   - name: writing
     description: Templates, journals, writing projects and abbreviations.
+  - name: kazu
+    description: Documents of the writing desk (/kazu) kept in the account, drafts and the thesis road map (ADR-0042).
   - name: practice
     description: Decks, FSRS reviews and HMGS exams.
   - name: kampus
@@ -1064,6 +1067,104 @@ paths:
                     long: { type: string }
         '400': { $ref: '#/components/responses/BadRequest' }
         '402': { $ref: '#/components/responses/PaymentRequired' }
+  /v1/kazu-documents:
+    get:
+      tags: [kazu]
+      operationId: listKazuDocuments
+      summary: List the caller's Kazu documents without their bodies
+      description: Last changed first. At most 20 drafts and one road map, so there is no paging.
+      responses:
+        '200':
+          description: Documents.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/KazuDocumentMeta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    post:
+      tags: [kazu]
+      operationId: createKazuDocument
+      summary: Create a Kazu document
+      description: The new document has version 1.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KazuDocumentCreateInput' }
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KazuDocumentMeta' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: >-
+            Nothing was created. For kind taslak the account already holds 20 drafts; for kind yolculuk it already
+            has its road map (find it in the list).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '413': { $ref: '#/components/responses/KazuBodyTooLarge' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/kazu-documents/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [kazu]
+      operationId: getKazuDocument
+      summary: Kazu document with its body
+      responses:
+        '200':
+          description: Document.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KazuDocument' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    put:
+      tags: [kazu]
+      operationId: updateKazuDocument
+      summary: Replace title and body of a Kazu document
+      description: >-
+        Written only when baseVersion is the version the server holds; the version then goes up by one. Otherwise the
+        answer is 409 with the current version and nothing is changed. A client whose answer was lost and that sends
+        the same update again also gets 409; it can read the document and compare.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KazuDocumentUpdateInput' }
+      responses:
+        '200':
+          description: Saved; the new version is the baseVersion of the next update.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KazuDocumentMeta' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: The document changed since baseVersion (another tab or device). Nothing was written.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KazuVersionConflict' }
+        '413': { $ref: '#/components/responses/KazuBodyTooLarge' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    delete:
+      tags: [kazu]
+      operationId: deleteKazuDocument
+      summary: Delete a Kazu document
+      description: Final, whatever the version; there is no trash and no earlier version.
+      responses:
+        '204': { description: 'Deleted.' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
 
   /v1/decks:
     get:
@@ -2480,6 +2581,11 @@ components:
       content:
         application/json:
           schema: { $ref: '#/components/schemas/Error' }
+    KazuBodyTooLarge:
+      description: The body is larger than 2 MB (2097152 bytes of UTF-8 JSON). Nothing was written.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
     TooManyRequests:
       description: Rate limited.
       headers:
@@ -3060,6 +3166,165 @@ components:
         kind: { type: string, enum: [tez, makale, odev] }
         targetWords: { type: integer, minimum: 0, maximum: 2000000 }
         deadline: { type: string, format: date }
+    KazuDocumentKind:
+      type: string
+      description: taslak is a draft of the writing desk, yolculuk the thesis road map (one per user).
+      enum: [taslak, yolculuk]
+    KazuTitle:
+      type: string
+      maxLength: 200
+      description: May be empty; kept as sent.
+    KazuBaseVersion:
+      type: integer
+      minimum: 1
+      maximum: 2147483647
+      description: The version this update is based on.
+    KazuTaslakBody:
+      type: object
+      description: >-
+        Open object: fields the server does not know are kept, at every level (ADR-0042). At most 2 MB of JSON and 200
+        levels of nesting. Stored as PostgreSQL jsonb: key order is not kept, U+0000 is dropped and a lone surrogate
+        becomes U+FFFD.
+      additionalProperties: true
+      required: [tur, govde]
+      properties:
+        tur:
+          type: string
+          minLength: 1
+          maxLength: 40
+          description: Type of work, an open list.
+          examples: [makale, tez, seminer, bildiri]
+        govde:
+          type: object
+          description: ProseMirror document.
+          additionalProperties: true
+          required: [type]
+          properties:
+            type: { type: string, const: doc }
+            content:
+              type: array
+              items:
+                type: object
+                description: ProseMirror block node; everything but type belongs to the editor.
+                additionalProperties: true
+                required: [type]
+                properties:
+                  type: { type: string, minLength: 1 }
+        calisma:
+          type: object
+          description: State of the Kazu panel; absent in older drafts.
+          additionalProperties: true
+    KazuYolculukBody:
+      type: object
+      description: Open object that belongs to the client; the same limits and storage rules as KazuTaslakBody.
+      additionalProperties: true
+    KazuTaslakCreateInput:
+      type: object
+      additionalProperties: false
+      required: [kind, title, body]
+      properties:
+        kind: { type: string, const: taslak }
+        title: { $ref: '#/components/schemas/KazuTitle' }
+        body: { $ref: '#/components/schemas/KazuTaslakBody' }
+    KazuYolculukCreateInput:
+      type: object
+      additionalProperties: false
+      required: [kind, title, body]
+      properties:
+        kind: { type: string, const: yolculuk }
+        title: { $ref: '#/components/schemas/KazuTitle' }
+        body: { $ref: '#/components/schemas/KazuYolculukBody' }
+    KazuDocumentCreateInput:
+      description: Body of createKazuDocument.
+      oneOf:
+        - $ref: '#/components/schemas/KazuTaslakCreateInput'
+        - $ref: '#/components/schemas/KazuYolculukCreateInput'
+      discriminator:
+        propertyName: kind
+        mapping:
+          taslak: '#/components/schemas/KazuTaslakCreateInput'
+          yolculuk: '#/components/schemas/KazuYolculukCreateInput'
+    KazuTaslakUpdateInput:
+      type: object
+      additionalProperties: false
+      required: [kind, baseVersion, title, body]
+      properties:
+        kind: { type: string, const: taslak }
+        baseVersion: { $ref: '#/components/schemas/KazuBaseVersion' }
+        title: { $ref: '#/components/schemas/KazuTitle' }
+        body: { $ref: '#/components/schemas/KazuTaslakBody' }
+    KazuYolculukUpdateInput:
+      type: object
+      additionalProperties: false
+      required: [kind, baseVersion, title, body]
+      properties:
+        kind: { type: string, const: yolculuk }
+        baseVersion: { $ref: '#/components/schemas/KazuBaseVersion' }
+        title: { $ref: '#/components/schemas/KazuTitle' }
+        body: { $ref: '#/components/schemas/KazuYolculukBody' }
+    KazuDocumentUpdateInput:
+      description: Body of updateKazuDocument; kind must be the kind of the stored document.
+      oneOf:
+        - $ref: '#/components/schemas/KazuTaslakUpdateInput'
+        - $ref: '#/components/schemas/KazuYolculukUpdateInput'
+      discriminator:
+        propertyName: kind
+        mapping:
+          taslak: '#/components/schemas/KazuTaslakUpdateInput'
+          yolculuk: '#/components/schemas/KazuYolculukUpdateInput'
+    KazuDocumentMeta:
+      type: object
+      description: A Kazu document without its body.
+      required: [id, kind, title, version, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/KazuDocumentKind' }
+        title: { type: string }
+        version: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    KazuTaslakDocument:
+      type: object
+      required: [id, kind, title, version, createdAt, updatedAt, body]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, const: taslak }
+        title: { type: string }
+        version: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        body: { $ref: '#/components/schemas/KazuTaslakBody' }
+    KazuYolculukDocument:
+      type: object
+      required: [id, kind, title, version, createdAt, updatedAt, body]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, const: yolculuk }
+        title: { type: string }
+        version: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        body: { $ref: '#/components/schemas/KazuYolculukBody' }
+    KazuDocument:
+      description: A Kazu document with its body.
+      oneOf:
+        - $ref: '#/components/schemas/KazuTaslakDocument'
+        - $ref: '#/components/schemas/KazuYolculukDocument'
+      discriminator:
+        propertyName: kind
+        mapping:
+          taslak: '#/components/schemas/KazuTaslakDocument'
+          yolculuk: '#/components/schemas/KazuYolculukDocument'
+    KazuVersionConflict:
+      type: object
+      description: The fields of Error and the version the server holds now.
+      additionalProperties: false
+      required: [code, message, requestId, currentVersion]
+      properties:
+        code: { type: string, const: conflict }
+        message: { type: string, description: 'User facing message; never includes internals.' }
+        requestId: { type: string }
+        currentVersion: { type: integer, minimum: 1 }
     Deck:
       type: object
       required: [id, title, cardCount]
@@ -3349,6 +3614,10 @@ components:
           type: array
           items: { $ref: '#/components/schemas/Consent' }
         notificationPrefs: { type: [object, 'null'] }
+        kazuDocuments:
+          type: array
+          description: Kazu documents with their bodies (v1.7, ADR-0042). In CSV the body is one JSON cell.
+          items: { $ref: '#/components/schemas/KazuDocument' }
         activity:
           type: array
           items: { type: object }
