@@ -157,7 +157,7 @@ export function KazuyaSor({
               {S.onay.ucretsiz}
             </label>
           ) : null}
-          <Giden h={giden} />
+          <Giden h={giden} baglam={baglam} />
           <p className="kazu-sor__eylem">
             <button
               type="button"
@@ -195,7 +195,7 @@ export function KazuyaSor({
           {bos ? null : (
             <details open={onizle} onToggle={(e) => setOnizle(e.currentTarget.open)}>
               <summary>{S.onizle}</summary>
-              <Giden h={giden} />
+              <Giden h={giden} baglam={baglam} />
             </details>
           )}
         </>
@@ -212,12 +212,16 @@ export function KazuyaSor({
   );
 }
 
-function Giden({ h }: { h: Hazir | null }) {
+function Giden({ h, baglam }: { h: Hazir | null; baglam: string }) {
   if (!h) return <p className="kazu-soluk">{S.hazirlaniyor}</p>;
   return (
     <div className="kazu-sor__giden" tabIndex={0} role="group" aria-label={S.gidenEtiket}>
       {h.kesildi ? <p>{S.kesildi}</p> : null}
       <dl>
+        <div>
+          <dt>{S.baglam}</dt>
+          <dd>{baglam}</dd>
+        </div>
         {h.gonderilen.map((a, i) => (
           <div key={i}>
             <dt>{a.etiket}</dt>
