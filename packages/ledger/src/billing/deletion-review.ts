@@ -106,7 +106,11 @@ export class DeletionRefundReview {
   private async candidates(row: RefundRequest, store: BillingStore, ledger: LedgerPort) {
     const wallet = await store.walletOf(row.userId);
     // In an approval transaction this lock remains held until the decision, items and holds all commit.
-    const state = await ledger.run(wallet, (l) => structuredClone(l.wallet(wallet)));
+    const state = await ledger.run(wallet, (l) => {
+      // Nobody else releases the expired holds of a deleted user (4.5/2).
+      l.sweepExpired(wallet, this.d.now());
+      return structuredClone(l.wallet(wallet));
+    });
     const orders = await store.listUserOrders(row.userId);
     const candidates = [];
     for (const lot of state.lots) {
