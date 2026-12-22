@@ -1,7 +1,8 @@
 """Shared fetcher: every connector goes through it (plan 6.2).
 
 Order of checks for each request: source switch and approval, breaker, SSRF allow list, robots.txt, rate limit.
-Redirects are followed by hand and every hop is validated again. Only the transport touches the network.
+Redirects are followed by hand; every hop is validated again and checked against the robots.txt of its host.
+Only the transport touches the network.
 """
 
 from __future__ import annotations
@@ -118,17 +119,28 @@ class Fetcher:
 
     # -- internals -----------------------------------------------------------------------------------------
     def _request(
-        self, source: str, url: str, headers: Mapping[str, str], body: Optional[bytes] = None
+        self,
+        source: str,
+        url: str,
+        headers: Mapping[str, str],
+        body: Optional[bytes] = None,
+        *,
+        check_robots: bool = True,
     ) -> Response:
         """One validated, rate limited hop sequence with manual redirects. A POST is never replayed across a
-        redirect: a 301, 302 or 303 answer to a POST ends the call with an HttpError."""
+        redirect: a 301, 302 or 303 answer to a POST ends the call with an HttpError. fetch() checks robots.txt
+        for the first address; redirect targets are checked here. Only the robots.txt request itself passes
+        check_robots=False."""
         cfg = self.registry.get(source)
         current = url
-        for _ in range(MAX_REDIRECTS + 1):
+        for hop in range(MAX_REDIRECTS + 1):
             parts = urlsplit(current)
             if parts.scheme == "http" and (parts.hostname or "").lower() in cfg.hosts:
                 current = current.replace("http://", "https://", 1)  # upgrade only for allow-listed hosts
             current = validate_url(current, cfg.hosts, self.resolver)
+            if hop and check_robots:
+                self._ensure_robots(source, current)
+                self.robots.check((urlsplit(current).hostname or "").lower(), current)
             self.limiter.acquire(source)
             self.requests_made[source] = self.requests_made.get(source, 0) + 1
             if body is None:
@@ -155,7 +167,7 @@ class Fetcher:
         robots_url = f"https://{host}/robots.txt"
         try:
             validate_url(robots_url, cfg.hosts, self.resolver)
-            resp = self._request(source, robots_url, {"User-Agent": USER_AGENT})
+            resp = self._request(source, robots_url, {"User-Agent": USER_AGENT}, check_robots=False)
             self.robots.load(host, resp.status, resp.body, self.clock.monotonic())
         except HttpError:
             self.robots.load(host, 599, b"", self.clock.monotonic())

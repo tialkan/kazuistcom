@@ -20,3 +20,8 @@ PR #118 Lighthouse CI'a çekirdek sayfaları ve SEO 0,9 hata eşiğini ekledi. �
 
 Yayın öncesi (plan 13 SEO). Eşik gevşetilmedi; sayfa geçici olarak Lighthouse listesinde değil, axe ve taşma
 denetimi (`tests/e2e/adresler.ts` `ANA_SAYFALAR`) sürüyor.
+
+## Durum (denetim, 22 Aralık 2026): açık
+
+`apps/web/src/app/(kabuk)/hukuki/[belge]/page.tsx` içinde `description` yok; `/hukuki/aydinlatma` Lighthouse
+listesinde değil.

@@ -79,6 +79,9 @@ export const ORTA_CIZGI = String.fromCharCode(0x2013);
 const PLURAL =
   '(?<![\\p{L}\\p{N}])(?:KELIMELER)\\s+(?:(?!\\p{L}*[ıiuü]n(?!\\p{L}))\\p{L}+\\s+)?\\p{L}{2,}(?:lar|ler)(?:da|de|dan|den|ın|in|ı|i|a|e|la|le)?(?![\\p{L}\\p{N}])';
 
+/** A figure that counts the noun. A year or a date only names it ("2020 yılı verileri", "1982 Anayasası hükümleri"). */
+const SAYI = '(?!(?:1\\d|20)\\d{2}(?!\\d))\\d+(?!\\s+(?:yıl|tarih))';
+
 /**
  * Order matters: when two entries match the same span, the earlier one wins, so the specific rule comes
  * before the general one.
@@ -492,7 +495,7 @@ export const izler: Iz[] = [
   ]),
   ...desenler('6.26', 'turkce', 'olasi', [
     {
-      desen: PLURAL.replace('KELIMELER', 'birçok|pek çok|çeşitli|iki|üç|dört|beş|yedi|sekiz|dokuz|\\d+'),
+      desen: PLURAL.replace('KELIMELER', 'birçok|pek çok|çeşitli|iki|üç|dört|beş|yedi|sekiz|dokuz|' + SAYI),
       ornek: 'Birçok çalışmalarda üç farklı yöntemler denenmiştir',
     },
   ]),

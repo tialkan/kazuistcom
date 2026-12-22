@@ -159,3 +159,7 @@ belirsiz ya da uluslararası metin için ZZ (ISO kullanıcı atamalı kod). Veri
 ## Durum
 
 Kabul edildi (2026-10-25, kullanıcı onayı).
+
+## Not (denetim, 22 Aralık 2026)
+
+`apps/web/src/server/auth/orm.ts` kaldırıldı; kimlik modülü `drizzle-orm`'u doğrudan içe aktarır.

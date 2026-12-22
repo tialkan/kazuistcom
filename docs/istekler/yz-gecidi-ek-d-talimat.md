@@ -55,3 +55,7 @@ eder. Bölüm adları casuist `SECTION_LABELS`'tan gelir (`packages/casuist/src/
   savunma, yargılama süreci ve karşı oy bölümleri tek başına bağlayıcı sayılmaz."
 - Ek D.2/c sonuna: "rakamla ya da yazıyla süre ve tutar aynı değer ve birimle geçiyor ("15 gün" ile "on beş gün"
   aynı; "on beş iş günü" farklı)."
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+`plan.md:1639-1648` ile `packages/ai-gateway/src/prompt.ts:20-28` aynı (#107).

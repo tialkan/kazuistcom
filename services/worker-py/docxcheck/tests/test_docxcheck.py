@@ -170,6 +170,32 @@ class TestDeviationsAreCaught:
         assert r["status"] == "uyumsuz"
 
 
+def damaged(kind: str) -> bytes:
+    """tez.docx with word/document.xml made unreadable at the zip level."""
+    with zipfile.ZipFile(io.BytesIO(tez())) as z:
+        body = z.read("word/document.xml")
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED if kind == "crc" else zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", "<Types/>")
+        z.writestr("word/document.xml", body)
+    b = bytearray(out.getvalue())
+    local = b.index(b"PK\x03\x04", 4)
+    central = b.index(b"PK\x01\x02", b.index(b"PK\x01\x02") + 1)
+    data = local + 30 + len("word/document.xml")
+    if kind == "encrypted":
+        b[local + 6] |= 1
+        b[central + 8] |= 1
+    elif kind == "method":
+        b[local + 8] = b[central + 10] = 99
+    elif kind == "deflate":
+        b[data : data + 20] = b"\xff" * 20
+    elif kind == "header":
+        b[local : local + 4] = b"XXXX"
+    else:
+        b[data + 10] ^= 1
+    return bytes(b)
+
+
 class TestHostileFiles:
     def test_not_a_zip(self) -> None:
         with pytest.raises(DocxError) as e:
@@ -213,6 +239,35 @@ class TestHostileFiles:
         broken = patch(tez(), {"word/styles.xml": lambda s: s[: len(s) // 2]})
         with pytest.raises(DocxError) as e:
             check_docx(broken, Rules.from_dict("tez", {}))
+        assert e.value.code == "bad_xml"
+
+    @pytest.mark.parametrize("damage", ["encrypted", "method", "deflate", "header", "crc"])
+    def test_damaged_zip_member_is_refused(self, damage: str) -> None:
+        with pytest.raises(DocxError) as e:
+            check_docx(damaged(damage), Rules.from_dict("tez", {}))
+        assert e.value.code == "not_docx"
+
+    @pytest.mark.parametrize("encoding", ["yok-boyle", "shift_jis"])
+    def test_unreadable_encoding(self, encoding: str) -> None:
+        bad = patch(tez(), {"word/document.xml": lambda s: f'<?xml version="1.0" encoding="{encoding}"?>'
+                            + s[s.index("<w:document"):]})
+        with pytest.raises(DocxError) as e:
+            check_docx(bad, Rules.from_dict("tez", {}))
+        assert e.value.code == "bad_xml"
+
+    def test_late_or_utf16_doctype_is_refused(self) -> None:
+        doctype = '<!DOCTYPE d [<!ENTITY a "aaaa">]>'
+        root = "<w:document xmlns:w='x'>&a;</w:document>"
+        for raw in (f"<!--{'x' * 70_000}-->{doctype}{root}".encode(), (doctype + root).encode("utf-16")):
+            with pytest.raises(DocxError) as e:
+                safe_zip.parse_xml(raw)
+            assert e.value.code == "xml_entities"
+
+    def test_very_deep_content_controls_are_refused(self) -> None:
+        deep = patch(tez(), {"word/document.xml": lambda s: s.replace(
+            "</w:body>", "<w:sdt><w:sdtContent>" * 3000 + "<w:p/>" + "</w:sdtContent></w:sdt>" * 3000 + "</w:body>")})
+        with pytest.raises(DocxError) as e:
+            check_docx(deep, Rules.from_dict("tez", {}))
         assert e.value.code == "bad_xml"
 
     def test_report_contains_no_document_text(self) -> None:
@@ -274,6 +329,12 @@ class TestEndpoint:
     def test_wrong_or_missing_token(self) -> None:
         assert self.post(client(), tez(), token="yanlis").status_code == 401
         assert self.post(client(), tez(), token=None).status_code == 401
+
+    def test_token_with_non_ascii_bytes_is_unauthorized(self) -> None:
+        c = TestClient(client().app, raise_server_exceptions=False)
+        r = c.post("/internal/docxcheck", content=tez(),
+                   headers=[(b"X-Kazuist-Rules", rules_header().encode()), (b"X-Internal-Token", b"g\xfczli")])
+        assert r.status_code == 401
 
     def test_happy_path(self) -> None:
         r = self.post(client(), tez())

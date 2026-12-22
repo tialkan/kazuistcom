@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bosDepo, depoyuOku } from './depo.ts';
+import { bosDepo, degerlendir, depoyuOku } from './depo.ts';
 import { denemeKur } from './deneme.ts';
 import { denemeyiBitir, denemeyiOku, sureBittiMi, yeniDeneme } from './deneme-oturumu.ts';
 import { sentetikHavuz } from './test-verisi.ts';
@@ -54,6 +54,18 @@ describe('running exam in the browser', () => {
     expect(Object.keys(r.depo.kartlar)).toHaveLength(30);
     expect(r.depo.gunluk.yeni).toBe(0);
     expect(depoyuOku(JSON.stringify(r.depo), new Date(son)).denemeler).toHaveLength(1);
+  });
+
+  it('keeps today and the streak when an exam that ran out yesterday is closed today', () => {
+    const gun = 86_400_000;
+    let d = bosDepo(new Date(T0 - gun));
+    for (const n of [-1, 0, 1]) d = degerlendir(d, 'deneme.001', 3, new Date(T0 + n * gun));
+    const r = denemeyiBitir(d, plan, s, T0 + gun + 60_000);
+    expect(r.depo.seri).toEqual({ son: '2026-11-08', gun: 3, enUzun: 3 });
+    expect(r.depo.gunluk).toEqual(d.gunluk);
+    expect(r.gecenDakika).toBe(155);
+    // The attempt itself is dated at the moment the time ran out.
+    expect(r.depo.denemeler[0]?.tarih).toBe(new Date(T0 + 155 * 60_000).toISOString());
   });
 
   it('counts time up to the limit only', () => {

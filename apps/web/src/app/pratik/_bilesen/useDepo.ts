@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { depoAnahtari, depoyuOku, type Depo } from '../_alan/depo.ts';
+import { depoAnahtari, depoyuOku, sonDepo, type Depo } from '../_alan/depo.ts';
 
 function oku(): string | null {
   try {
@@ -22,12 +22,14 @@ function yaz(d: Depo): boolean {
 
 /**
  * Study progress kept in this browser (localStorage). `depo` is null until the first client render has read it,
- * so server and client markup agree. `guncelle` applies a pure function from depo.ts and saves the result.
+ * so server and client markup agree. `guncelle` applies a pure function from depo.ts to what is saved now and saves
+ * the result; `yenile` reads again after another component wrote.
  */
 export function useDepo() {
   const [depo, setDepo] = useState<Depo | null>(null);
   const [kaydedilemedi, setKaydedilemedi] = useState(false);
   const guncel = useRef<Depo | null>(null);
+  const kayitli = useRef(true);
 
   useEffect(() => {
     const d = depoyuOku(oku(), new Date());
@@ -37,12 +39,18 @@ export function useDepo() {
 
   /** Applies `fn` to the current value, saves the result and returns it. */
   const guncelle = useCallback((fn: (d: Depo) => Depo): Depo => {
-    const sonraki = fn(guncel.current ?? depoyuOku(oku(), new Date()));
+    const sonraki = fn(sonDepo(oku(), guncel.current, kayitli.current, new Date()));
     guncel.current = sonraki;
     setDepo(sonraki);
-    setKaydedilemedi(!yaz(sonraki));
+    kayitli.current = yaz(sonraki);
+    setKaydedilemedi(!kayitli.current);
     return sonraki;
   }, []);
 
-  return { depo, guncelle, kaydedilemedi };
+  const yenile = useCallback(() => {
+    guncel.current = sonDepo(oku(), guncel.current, kayitli.current, new Date());
+    setDepo(guncel.current);
+  }, []);
+
+  return { depo, guncelle, yenile, kaydedilemedi };
 }

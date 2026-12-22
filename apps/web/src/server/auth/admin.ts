@@ -75,36 +75,52 @@ export async function decideQueueItem(
   }
   let close = true;
   if (queue === 'takedowns') {
-    if (!item.subjectId) return 'not_found';
-    const r = await decideTakedown(ctx, actorId, item.subjectId, input.decision, input.note);
+    const r = await decideTakedown(ctx, actorId, item, input.decision, input.note);
     if (r === 'not_found') return 'not_found';
     close = r === 'closed';
-  } else if (queue === 'kvkk-requests') {
-    if (!item.subjectId) return 'not_found';
-    const status =
-      input.decision === 'onay' ? 'kabul_edildi' : input.decision === 'ret' ? 'reddedildi' : 'inceleniyor';
-    close = status !== 'inceleniyor';
-    await ctx.db
-      .update(schema.kvkkRequests)
-      .set({
-        status,
-        updatedAt: now,
-        ...(close
-          ? {
-              decidedAt: now,
-              decidedBy: actorId,
-              responseSummary: input.note ?? null,
-              decisionReason: input.note ?? null,
-            }
-          : {}),
-      })
-      .where(eq(schema.kvkkRequests.id, item.subjectId));
-  }
-  if (close) {
-    await ctx.db
-      .update(schema.reviewQueueItems)
-      .set({ decision: input.decision, decidedBy: actorId, decidedAt: now })
-      .where(eq(schema.reviewQueueItems.id, item.id));
+  } else {
+    const kvkkId = queue === 'kvkk-requests' ? item.subjectId : null;
+    if (queue === 'kvkk-requests' && !kvkkId) return 'not_found';
+    close = !(kvkkId && input.decision === 'duzelt');
+    const applied = await ctx.db.transaction(async (tx) => {
+      // The open item is locked: of two decisions at once the second finds it closed and changes nothing.
+      const [open] = await tx
+        .select({ id: schema.reviewQueueItems.id })
+        .from(schema.reviewQueueItems)
+        .where(and(eq(schema.reviewQueueItems.id, item.id), isNull(schema.reviewQueueItems.decision)))
+        .for('update');
+      if (!open) return false;
+      if (kvkkId) {
+        const status =
+          input.decision === 'onay'
+            ? 'kabul_edildi'
+            : input.decision === 'ret'
+              ? 'reddedildi'
+              : 'inceleniyor';
+        await tx
+          .update(schema.kvkkRequests)
+          .set({
+            status,
+            updatedAt: now,
+            ...(close
+              ? {
+                  decidedAt: now,
+                  decidedBy: actorId,
+                  responseSummary: input.note ?? null,
+                  decisionReason: input.note ?? null,
+                }
+              : {}),
+          })
+          .where(eq(schema.kvkkRequests.id, kvkkId));
+      }
+      if (close)
+        await tx
+          .update(schema.reviewQueueItems)
+          .set({ decision: input.decision, decidedBy: actorId, decidedAt: now })
+          .where(eq(schema.reviewQueueItems.id, item.id));
+      return true;
+    });
+    if (!applied) return 'not_found';
   }
   await writeAudit(ctx.db, ctx.config.secret, {
     actorId,

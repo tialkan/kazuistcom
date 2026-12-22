@@ -314,3 +314,42 @@ def test_synthetic_set_is_valid_and_reproducible() -> None:
                 assert tckn_valid(frag)
             if a["entity"] == "IBAN":
                 assert iban_valid(frag)
+
+
+@pytest.mark.parametrize("around", ["Kimlik No.{}", "{}-Selin", "{}/ANKARA", "TC-{}", "kimlik no:-{}", "No/{}"])
+def test_valid_identity_number_next_to_punctuation_is_masked(around: str) -> None:
+    masked = anonymize(f"Kayıt {around.format(TCKN)} incelendi.").masked_text
+    assert TCKN not in masked and "[Kimlik No]" in masked
+
+
+def test_tax_number_next_to_punctuation_is_masked() -> None:
+    assert VKN not in anonymize(f"Vergi No.{VKN}-merkez şube").masked_text
+    # part of a longer reference number: not a tax number
+    assert anonymize(f"vergi ihbarnamesi 2024/{VKN} sayılı").spans == []
+
+
+class _FixedNer:
+    """NER double: the given names with the given scores."""
+
+    name = "deneme"
+
+    def __init__(self, *names: tuple) -> None:
+        self.names = names
+
+    def detect(self, text: str) -> list:
+        return [Span(text.index(n), text.index(n) + len(n), "PERSON", "ner:deneme", score) for n, score in self.names]
+
+
+def test_name_part_outside_the_winning_span_is_masked() -> None:
+    """The mention "Selin Akbulut" (0.9) beats the wider "Nur Selin Akbulut" (0.7); "Nur" must not stay open."""
+    text = "Davacı Selin Akbulut dava açtı. Kardeşi Nur Selin Akbulut dinlendi."
+    r = anonymize(text, ner=_FixedNer(("Nur Selin Akbulut", 0.7)))
+    assert "Nur" not in r.masked_text and "Selin" not in r.masked_text
+    assert "Kardeşi" in r.masked_text and "dinlendi" in r.masked_text
+    assert not r.publishable  # the uncovered part keeps the low score of its own detection
+
+
+def test_partly_overlapping_names_are_masked_whole() -> None:
+    text = "Olayda Selin Ak Tezcan vardı. Davacı Selin Ak idi."
+    r = anonymize(text, ner=_FixedNer(("Ak Tezcan", 0.95)))
+    assert "Selin" not in r.masked_text and "Tezcan" not in r.masked_text

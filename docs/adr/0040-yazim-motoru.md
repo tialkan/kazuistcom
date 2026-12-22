@@ -49,3 +49,8 @@ GPL-2.0-or-later (ayrı süreç; uygulamaya bağlanmaz). AGPL ya da SSPL bileşe
   geçilir; önizlemedeki PDF indirilenle aynıdır.
 - İşçi imajına LibreOffice ve sabit fontlar, Pandoc eklenir (altyapı).
 - Uzun tezlerde PDF önizlemesi birkaç saniye gecikebilir; son başarılı PDF ekranda kalır.
+
+## Not (denetim, 22 Aralık 2026)
+
+İlk dilimde (#130, #131) taslak PostgreSQL'de değil, tarayıcıda `localStorage` anahtarı `kazu.taslak.v1` altında durur
+(`apps/web/src/app/kazu/_bilesen/YazimMasasi.tsx`). Sunucuda sürümlü belge, kaynakça ve PDF önizleme henüz yazılmadı.

@@ -80,3 +80,15 @@ Arama sorguları saklanmaz, hesapla ilişkilendirilmez ve loglanmaz; hata logu y
 kimliği yazar. Kaynaklı özette soru maskelenip sağlayıcıya gider ve kayda yazılmaz (gözlem olayı yalnız meta veri).
 iOS App Privacy "Search History" cevabı buna göre "toplanmıyor" olabilir; kaydedilen kaynaklar (library_items)
 ayrı bir veri türüdür.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Madde 1 (kilit dosyası) yapıldı; madde 2'den `degraded` v1.6 ile geldi; madde 4'ün RAG ölçümü artık CI'da
+  (`.github/workflows/ci.yml`, `node eval/rag/olc.ts`, gece değil her çalıştırmada).
+- Açık, madde 2: `RecordSummary` (`packages/contracts/openapi.yaml:2664`) `sourceUrl`, `jurisdiction`, `relevance` ve
+  `why` taşımıyor; `counts` ve `saved_answers` yok.
+- Açık, madde 3: doğrulanmış cümle ücreti hâlâ sarmalayıcıyla (`apps/web/src/app/ara/_sunucu/gecit.ts`
+  `ValidatedChargeLedger`).
+- Açık, madde 7: kayıt sayfası rotaları yok.
+- Madde 5 ve 6 ileride yazılacak bağdaştırıcılar için bilgidir; `/ara` için sayfa düzeyi `noindex` bu denetimde
+  doğrulanmadı.

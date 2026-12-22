@@ -10,7 +10,7 @@ import {
   yeniDeneme,
   type SaklananDeneme,
 } from '../_alan/deneme-oturumu.ts';
-import { denemeKur, kalanDakika, type DenemePlani } from '../_alan/deneme.ts';
+import { denemeKur, kalanDakika, sureUyarisi, type DenemePlani } from '../_alan/deneme.ts';
 import type { KartGorunumu } from '../_alan/kart.ts';
 import { DogruIsareti, YanlisIsareti } from './Isaretler.tsx';
 import { KartSorusu } from './KartSorusu.tsx';
@@ -19,8 +19,6 @@ import { useDepo } from './useDepo.ts';
 import styles from '../pratik.module.css';
 
 type Asama = 'yukleniyor' | 'hazir' | 'sinav' | 'sonuc';
-
-const UYARI_DAKIKALARI = [30, 10, 5, 1];
 
 function depodanOku(): string | null {
   try {
@@ -59,6 +57,7 @@ export function DenemeEkrani({ havuz }: { havuz: readonly KartGorunumu[] }) {
   const [plan, setPlan] = useState<DenemePlani | null>(null);
   const [durum, setDurum] = useState<SaklananDeneme | null>(null);
   const [sonuc, setSonuc] = useState<BitisSonucu | null>(null);
+  const [sureDoldu, setSureDoldu] = useState(false);
   const [onayAcik, setOnayAcik] = useState(false);
   const [simdi, setSimdi] = useState(() => 0);
   const [duyuru, setDuyuru] = useState('');
@@ -71,21 +70,18 @@ export function DenemeEkrani({ havuz }: { havuz: readonly KartGorunumu[] }) {
     (sureBitti: boolean) => {
       if (!plan || !durum || bitirildi.current) return;
       bitirildi.current = true;
-      const bitis = Date.now();
-      // The exam counts time up to the limit only.
-      const son = Math.min(bitis, durum.baslangic + plan.sureDakika * 60_000);
       const hesap = denemeyiBitir(
         guncelle((d) => d),
         plan,
         durum,
-        son,
+        Date.now(),
       );
       guncelle(() => hesap.depo);
       depoyaYaz(null);
       setSonuc(hesap);
       setAsama('sonuc');
       setOnayAcik(false);
-      if (sureBitti) setDuyuru(tr.deneme.sureBitti);
+      setSureDoldu(sureBitti);
     },
     [plan, durum, guncelle],
   );
@@ -120,10 +116,10 @@ export function DenemeEkrani({ havuz }: { havuz: readonly KartGorunumu[] }) {
     }
     // Announce the thresholds (30, 10, 5, 1 minutes) once each, politely; the visible clock does not announce.
     const kalan = kalanDakika(durum.baslangic, plan.sureDakika, simdi);
-    const gecilen = UYARI_DAKIKALARI.filter((e) => kalan <= e && !duyurulan.current.has(e));
-    if (gecilen.length) {
-      for (const e of gecilen) duyurulan.current.add(e);
-      setDuyuru(doldur(tr.deneme.dakikaUyari, { dakika: Math.min(...gecilen) }));
+    const uyari = sureUyarisi(kalan, duyurulan.current);
+    if (uyari) {
+      for (const e of uyari.esikler) duyurulan.current.add(e);
+      setDuyuru(doldur(tr.deneme.dakikaUyari, { dakika: uyari.dakika }));
     }
   }, [asama, plan, durum, simdi, bitir]);
 
@@ -206,6 +202,7 @@ export function DenemeEkrani({ havuz }: { havuz: readonly KartGorunumu[] }) {
     return (
       <DenemeSonucu
         bitis={sonuc}
+        sureBitti={sureDoldu}
         havuz={havuz}
         yeniden={() => setAsama('hazir')}
         kimlik={kimlik}
@@ -353,14 +350,17 @@ export function DenemeEkrani({ havuz }: { havuz: readonly KartGorunumu[] }) {
   );
 }
 
-function DenemeSonucu({
+export function DenemeSonucu({
   bitis,
+  sureBitti,
   havuz,
   yeniden,
   kimlik,
   kayitYok,
 }: {
   bitis: BitisSonucu;
+  /** The clock ended the exam, not the learner. */
+  sureBitti: boolean;
   havuz: readonly KartGorunumu[];
   yeniden: () => void;
   kimlik: string;
@@ -377,6 +377,7 @@ function DenemeSonucu({
       <h2 id={`${kimlik}-sonuc`} ref={baslikRef} tabIndex={-1}>
         {tr.deneme.sonuc.baslik}
       </h2>
+      {sureBitti ? <p role="status">{tr.deneme.sureBitti}</p> : null}
       <p className={styles.buyukSayi}>
         {tr.deneme.sonuc.puan}: {doldur(tr.deneme.sonuc.puanDeger, { puan: sayiTr(sonuc.puan, 1) })}
       </p>

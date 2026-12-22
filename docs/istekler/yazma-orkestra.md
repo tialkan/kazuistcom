@@ -20,3 +20,14 @@ Kimden: yazma (dal codex/dalga2-yazma). Kime: orkestra (ve notlanan sahiplere).
 7. seo: `/yazma/dergiler/[slug]` onaylı profil sayfaları site haritasına (parçalı) girer; `/yazma` ve `/yazma/sablon` indekslenebilir sayfalardır.
 8. on-yuz: `acikModuller` kümesine `/yazma` eklendi (bu işte izinli tek satır). `/kalemcik` modül sekmesi değil; Yazma sekmesinden kartla ulaşılır, kabuk gezinmesinde ayrı bağlantı isterseniz sizin kararınız.
 9. altyapi: üretimde worker-py iç portu yalnız özel ağda; web ile aynı ağda olmalı.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- 1, 2, 3 ve 5 yapıldı: `apps/worker-node/src/handlers.ts:26`, `apps/worker-node/src/main.ts:75`,
+  `services/worker-py/core/api.py:58`, `services/worker-py/pyproject.toml:47`, `infra/docker-compose.prod.yml`
+  (`WORKER_PY_URL`, `KAZUIST_INTERNAL_TOKEN`, `YAZMA_YZ`), `docs/sahiplik.md`. 9 da aynı dosyada: worker-py `ports:`
+  yayımlamaz.
+- 6 kısmen: `tests/e2e/adresler.ts` `/yazma`'yı içerir, `/yazma/sablon`'u içermez (`/kalemcik` gizli modül).
+- 7 kısmen: `/yazma/sablon` site haritasında (`apps/web/src/app/(seo)/_seo/adresler.ts:28`); dergi profil sayfaları
+  yok.
+- 4 ve 8 devir ve bilgi maddeleridir, incelenmedi.

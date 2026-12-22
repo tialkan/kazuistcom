@@ -23,6 +23,7 @@ import type { KuralModeli } from './_cekirdek/kural-cikarma.ts';
 import { dergiTaslagiOlustur } from './_sunucu/dergiler.ts';
 import type { YzKimlik } from './_sunucu/yz.ts';
 import { denetimKurallari } from './_sunucu/denetim.ts';
+import { ilerlemeKaydet } from './_sunucu/projeler.ts';
 import {
   ayarlarGet,
   ayarlarPut,
@@ -251,6 +252,13 @@ describe('daily progress (FR-48..50)', () => {
     const tek = await gov(await projeGet(gece)(istek(`/v1/writing-projects/${p.id}`, a), rc(p.id)));
     expect(tek.currentWords).toBe(500);
     expect(tek.recentLogs).toEqual([{ loggedOn: '2026-11-08', words: 500 }]);
+  });
+  it('loses no words when several records arrive at the same moment', async () => {
+    const p = await projeAc();
+    await Promise.all([100, 250, 50].map((words) => ilerlemeKaydet(h.db, aId, p.id, { words }, SIMDI)));
+    const tek = await gov(await projeGet(bag())(istek(`/v1/writing-projects/${p.id}`, a), rc(p.id)));
+    expect(tek.currentWords).toBe(400);
+    expect(tek.recentLogs).toEqual([{ loggedOn: '2026-11-07', words: 400 }]);
   });
   it('rejects negative, huge and unknown fields', async () => {
     const p = await projeAc();

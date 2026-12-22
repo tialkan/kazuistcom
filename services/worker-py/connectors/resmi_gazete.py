@@ -31,7 +31,8 @@ MEVZUAT_CATEGORIES = (
     "ANAYASA MAHKEMESİ KARARLARI",
 )
 _AMENDING = re.compile(r"değişiklik yapılmasına dair|yürürlükten kaldırılmasına dair|iptal", re.I)
-_LAW_NO = re.compile(r"\b(\d{3,4})\s+sayılı", re.I)
+# "9998 sayılı Kanun", but not the decision number of "E: 2025/110, K: 2026/150 Sayılı Kararı".
+_LAW_NO = re.compile(r"(?<![\w/])(\d{3,4})\s+sayılı", re.I)
 
 
 @dataclass

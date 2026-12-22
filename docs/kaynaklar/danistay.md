@@ -62,7 +62,7 @@ Yargıtay ile aynı: 0,5 istek/sn, liste sayfası işleri (birim ve karar yılı
 ## Geliştirme sırasında canlı sorgu kaydı (2026-11-15)
 
 `KazuistBot/1.0` ile 7 istek: robots.txt, giriş sayfası, İDDK 2024 listesi, bir belge, İBK iki seçenek (boş), VDDK 2024
-listesi. Fikstürler `tests/fixtures/danistay/` altındadır (gerçek cevaplar). Ayrıca `core.cli probe danistay` ile 3 istek (İDDK 2025: 2.621 karar; hata oranı 0,0).
+listesi. Fikstürler `services/worker-py/tests/fixtures/danistay/` altındadır (gerçek cevaplar). Ayrıca `core.cli probe danistay` ile 3 istek (İDDK 2025: 2.621 karar; hata oranı 0,0).
 
 ## Tarık'tan
 

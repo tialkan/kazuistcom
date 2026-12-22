@@ -72,44 +72,46 @@ export function icerikTuru(bayt: Uint8Array): DosyaTuru | null {
 }
 
 const VARLIKLAR: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+/** A reference that is not a Unicode character (NUL, a lone surrogate, over U+10FFFF) becomes U+FFFD. */
+const kodNoktasi = (n: number) =>
+  n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : '\uFFFD';
 const varlikCoz = (s: string) =>
   s.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (_m, v: string) => {
-    if (v.startsWith('#x')) return String.fromCodePoint(parseInt(v.slice(2), 16));
-    if (v.startsWith('#')) return String.fromCodePoint(parseInt(v.slice(1), 10));
+    if (v.startsWith('#x')) return kodNoktasi(parseInt(v.slice(2), 16));
+    if (v.startsWith('#')) return kodNoktasi(parseInt(v.slice(1), 10));
     return VARLIKLAR[v] ?? '';
   });
 
-/** document.xml to text, split at page marks. No XML parser: entities are never expanded beyond the five. */
+const PARCA =
+  /<(\/?)mc:Fallback(?:\s[^<>]*)?>|<w:p(?:\s[^<>]*)?>|<\/w:p>|<w:pageBreakBefore\s*\/>|<w:t(?:\s[^<>]*)?>([^<]*)<\/w:t>|<w:tab\s*\/>|<w:br(?:\s[^<>]*)?\/>|<w:lastRenderedPageBreak\s*\/>/g;
+
+/**
+ * document.xml to text, split at page marks. No XML parser: entities are never expanded beyond the five. The marks
+ * are read one after the other, so a paragraph goes on after a text box inside it and the time is linear.
+ */
 export function docxXmlMetni(xml: string): MetinSayfasi[] {
   const sayfalar: string[] = [''];
   let isaret = false;
-  const paragraflar = xml.match(/<w:p[ >][\s\S]*?<\/w:p>/g) ?? [];
-  for (const p of paragraflar) {
-    if (/<w:pageBreakBefore\s*\/>/.test(p)) {
-      sayfalar.push('');
-      isaret = true;
-    }
-    let satir = '';
-    const parcalar =
-      p.match(/<w:t(?: [^>]*)?>[^<]*<\/w:t>|<w:tab\s*\/>|<w:br[^>]*\/>|<w:lastRenderedPageBreak\s*\/>/g) ??
-      [];
-    for (const par of parcalar) {
-      if (/^<w:t[ >]/.test(par))
-        satir += varlikCoz(par.replace(/^<w:t(?: [^>]*)?>/, '').replace(/<\/w:t>$/, ''));
-      else if (par.startsWith('<w:tab')) satir += ' ';
-      else if (par.startsWith('<w:lastRenderedPageBreak')) {
-        sayfalar[sayfalar.length - 1] += `${satir}`;
-        satir = '';
-        sayfalar.push('');
-        isaret = true;
-      } else if (/w:type="page"/.test(par)) {
-        sayfalar[sayfalar.length - 1] += satir;
-        satir = '';
-        sayfalar.push('');
-        isaret = true;
-      } else satir += '\n';
-    }
-    sayfalar[sayfalar.length - 1] += `${satir}\n`;
+  let yedek = false; // inside mc:Fallback, the second copy of a text box for old versions of Word
+  const ekle = (s: string) => {
+    sayfalar[sayfalar.length - 1] += s;
+  };
+  const yeniSayfa = () => {
+    sayfalar.push('');
+    isaret = true;
+  };
+  for (const m of xml.matchAll(PARCA)) {
+    const par = m[0];
+    if (m[1] !== undefined) yedek = m[1] === '' && !par.endsWith('/>');
+    else if (yedek) continue;
+    else if (m[2] !== undefined) ekle(varlikCoz(m[2]));
+    else if (par === '</w:p>') ekle('\n');
+    else if (par.startsWith('<w:p>') || /^<w:p\s/.test(par)) {
+      const son = sayfalar[sayfalar.length - 1];
+      if (son && !son.endsWith('\n')) ekle('\n');
+    } else if (par.startsWith('<w:tab')) ekle(' ');
+    else if (par.startsWith('<w:br') && !/w:type="page"/.test(par)) ekle('\n');
+    else yeniSayfa();
   }
   const dolu = sayfalar.map((metin, i) => ({ sayfa: isaret ? i + 1 : null, metin }));
   return isaret ? dolu.filter((s) => s.metin.trim()) : [{ sayfa: null, metin: sayfalar.join('') }];
@@ -117,6 +119,7 @@ export function docxXmlMetni(xml: string): MetinSayfasi[] {
 
 function docxMetni(bayt: Uint8Array): MetinSayfasi[] {
   let girdi = 0;
+  let bulundu = false;
   let dosyalar: Record<string, Uint8Array>;
   try {
     dosyalar = unzipSync(bayt, {
@@ -124,7 +127,9 @@ function docxMetni(bayt: Uint8Array): MetinSayfasi[] {
         girdi += 1;
         if (girdi > ZIP_GIRDI_SINIRI) throw new YuklemeHatasi('zip_bomba');
         if (f.name !== 'word/document.xml') return false;
-        if (f.originalSize > DOCUMENT_XML_SINIRI) throw new YuklemeHatasi('zip_bomba');
+        // The same name twice would inflate the same data again and again.
+        if (bulundu || f.originalSize > DOCUMENT_XML_SINIRI) throw new YuklemeHatasi('zip_bomba');
+        bulundu = true;
         return true;
       },
     });
@@ -206,8 +211,8 @@ export function docxYapisiniDogrula(bayt: Uint8Array): void {
         toplam += f.originalSize;
         if (toplam > TOPLAM_ACILMIS_SINIRI) throw new YuklemeHatasi('zip_bomba');
         if (f.name === 'word/document.xml') {
+          if (belge || f.originalSize > DOCUMENT_XML_SINIRI) throw new YuklemeHatasi('zip_bomba');
           belge = true;
-          if (f.originalSize > DOCUMENT_XML_SINIRI) throw new YuklemeHatasi('zip_bomba');
         }
         if (f.name.includes('..') || f.name.startsWith('/') || f.name.includes('\\'))
           throw new YuklemeHatasi('bozuk');

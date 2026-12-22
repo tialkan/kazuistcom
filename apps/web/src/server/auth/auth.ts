@@ -131,6 +131,9 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
       updateAge: 60 * 60 * 24,
       additionalFields: { authMethod: { type: 'string', required: false, input: false } },
     },
+    // Returns the stored TOTP secret; an account without a password is asked for nothing, so any of its sessions
+    // could read it. The secret is shown once, in the answer of /two-factor/enable.
+    disabledPaths: ['/two-factor/get-totp-uri'],
     /** Rate limiting is done in front of the handler with the shared Valkey limiter (rate-limit.ts). */
     rateLimit: { enabled: false },
     emailAndPassword: {

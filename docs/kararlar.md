@@ -1,7 +1,3 @@
-## 27 Ekim 2026: ADR-0028 ve ADR-0029 kullanıcı onayı
-
-Kullanıcı iki kararı açıkça onayladı. Hesap silme iadesi yönetimi ve tüm özellikler/BYOK ücretsiz, tek gelir isteğe bağlı platform YZ kredisi modeli kabul edildi. Yeni abonelik satış sunumu kapatılır; mevcut haklar korunur. Public yayın temizliğinin hazırlanması yetkilidir. K-19, mahremiyet incelemesi ve ayrı somut görünürlük/lisans onayına kadar özel depo olarak korunur; geçmiş silme veya canlı migration yetkisi çıkarılmaz.
-
 # Tarık kararları
 
 Plan dışı ya da plan içinde Tarık onayı bekleyen kararların tarihli kaydı. ADR gerektirenler ayrıca ADR'ye işlenir.
@@ -46,3 +42,29 @@ Kullanıcı ADR-0027'yi açıkça onayladı. Kalıcı satın alma anı sözleşm
 ## 2026-10-27: Ücretsiz özellikler, BYOK ve kredi geliri
 
 Kullanıcı bütün özelliklerin ve BYOK kullanımının ücretsiz olmasını, tek gelir kaynağının kendi anahtarını kullanmak istemeyenlere isteğe bağlı platform YZ kredileri satışı olmasını açıkça belirtti. Bu ürün talimatı ADR-0029 önerisinde somutlaştırıldı. Mevcut ücretli özellik katmanlarıyla fark bulunduğundan ADR kabul edilmeden plan/UI değiştirilmedi. Depoyu public yapma ifadesi soru biçimindedir; lisans veya görünürlük değişikliği onayı kaydedilmedi.
+
+## 27 Ekim 2026: ADR-0028 ve ADR-0029 kullanıcı onayı
+
+Kullanıcı iki kararı açıkça onayladı. Hesap silme iadesi yönetimi ve tüm özellikler/BYOK ücretsiz, tek gelir isteğe bağlı platform YZ kredisi modeli kabul edildi. Yeni abonelik satış sunumu kapatılır; mevcut haklar korunur. Public yayın temizliğinin hazırlanması yetkilidir. K-19, mahremiyet incelemesi ve ayrı somut görünürlük/lisans onayına kadar özel depo olarak korunur; geçmiş silme veya canlı migration yetkisi çıkarılmaz.
+
+15 Kasım 2026: görünürlük ve Apache-2.0 onayı verildi (ADR-0029, "Ek: açık kaynak onayı").
+
+## Sonraki kararlar (ADR kayıtlarından derlendi, denetim, 22 Aralık 2026)
+
+Bu dosyaya 27 Ekim 2026'dan sonra kayıt düşülmemişti. Aşağıdakiler ADR durum satırlarından ve `docs/ilerleme.md`'den alındı;
+yeni karar içermez.
+
+| Tarih | Konu | Karar | Kaynak |
+|---|---|---|---|
+| 2026-11-06 | Barındırma | Hetzner Cloud, AB konumu | ADR-0030 |
+| 2026-11-06 | Turkuaz Kampüs | Kapsam dışı; `/tespit` eklendi | ADR-0031 |
+| 2026-11-07 | Dil | Yalnız Türkçe | ADR-0032 |
+| 2026-11-12 | Görsel varlıklar | Seçenek B: Midjourney yalnız taslak | ADR-0034 |
+| 2026-11-13 | Sözleşme v1.5 | Kabul | ADR-0035 |
+| 2026-11-15 | Embedding modeli | BGE-M3 int8, öntanım kapalı | ADR-0037 |
+| 2026-11-15 | Açık kaynak | Depo açık kalır, Apache-2.0 | ADR-0029 eki |
+| 2026-11-15 | İlk yayın kapsamı | Dar çekirdek; Pratik, Kalemcik ve Atıf ağı gizli (ADR'nin kendisi "Önerildi") | ADR-0038 madde 8 |
+| 2026-11-17 | İlk yayında YZ | Yalnız BYOK; platform YZ anahtarları boş | `docs/ilerleme.md`, PR #122 |
+| 2026-11-28 | Yazım motoru | `/kazu` için Tiptap ve sürümlü belge | ADR-0040 |
+
+Onay bekleyen ADR'ler: 0033, 0038, 0039.

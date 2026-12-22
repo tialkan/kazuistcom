@@ -75,7 +75,7 @@ penceresi; zamanlayıcı bölerek yürütür. Tekilleştirme anahtarı birim, es
 ## Geliştirme sırasında canlı sorgu kaydı (2026-11-15)
 
 `KazuistBot/1.0` ile 5 istek: robots.txt, giriş sayfası, HGK 2024 listesi (5 satır), bir belge, BGK listesi (3 satır).
-Fikstürler `tests/fixtures/yargitay/` altındadır (gerçek cevaplar; bu belgede kişi adı yoktu). Ayrıca `core.cli probe yargitay` ile 3 istek (HGK 2025: 940 karar; hata oranı 0,0).
+Fikstürler `services/worker-py/tests/fixtures/yargitay/` altındadır (gerçek cevaplar; bu belgede kişi adı yoktu). Ayrıca `core.cli probe yargitay` ile 3 istek (HGK 2025: 940 karar; hata oranı 0,0).
 
 ## Tarık'tan
 

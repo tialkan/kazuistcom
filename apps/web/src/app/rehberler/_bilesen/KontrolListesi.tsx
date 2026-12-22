@@ -28,7 +28,7 @@ export function KontrolListesi({ maddeler }: { maddeler: MaddeGorunumu[] }) {
       <div className={styles.ilerlemeKutusu}>
         <p className={styles.ilerlemeSatiri} aria-live="polite">
           <strong>{durum}</strong>
-          <span className={styles.ipucu}>{yuzde(yapilan, toplam)}%</span>
+          <span className={styles.ipucu}>%{yuzde(yapilan, toplam)}</span>
         </p>
         <progress className={styles.cubuk} max={toplam} value={yapilan} aria-label={tr.ilerleme.cubuk}>
           {durum}

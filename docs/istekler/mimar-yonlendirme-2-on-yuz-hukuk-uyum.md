@@ -23,3 +23,11 @@ ADR-0026, istekler `hukuk-uyum-pdf-on-bilgi.md`, `on-yuz-tekil-main.md`, `odeme-
    olarak geçtiğini denetler.
 2. ADR-0024 güncellemesi: yıllık iade eşit bölüşüm; `abonelik.md`'deki `{{AYLIK_LISTE_FIYATI_TL}}` ve
    `{{AYLIK_INDIRIM_TL}}` gerekmez. Metin ve alan listesi güncellenince odeme `DOC_FIELDS` listesini eşitler.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- on-yuz 1 ve hukuk-uyum 1 yapıldı: `apps/web/src/app/(kabuk)/_hukuki/md.ts`,
+  `content/hukuki/tr/on-bilgilendirme.md:12`. on-yuz 4 yapıldı: `packages/ledger/assets/fonts`.
+- on-yuz 2 (alanların nötr etiketle gösterimi) bu denetimde doğrulanmadı.
+- hukuk-uyum 2: `content/hukuki/tr/abonelik.md:77-78` iki alanı hâlâ taşıyor; yönlendirme "gerekmez" diyordu, metin
+  hukuk-uyum'undur.

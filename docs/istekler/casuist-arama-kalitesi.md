@@ -33,7 +33,7 @@ Geriye uyumluluk: ekleme, isteğe bağlı, yıkıcı değil. `/ara` sayfası ala
 
 - `services/worker-py/connectors/eurlex.py` `parse_act` `authority_class="baglayici_norm"` yazıyordu; plan Ek F
   AB hukukunu "Karşılaştırmalı" sayar. Bu PR'da orkestranın açık talimatıyla tek satır `karsilastirmali` yapıldı
-  ve `tests/test_connectors.py`'ye doğrulama eklendi. Dosya veri-toplama ajanınındır; başka değişiklik yapılmadı
+  ve `services/worker-py/tests/test_connectors.py`'ye doğrulama eklendi. Dosya veri-toplama ajanınındır; başka değişiklik yapılmadı
   (dosyadaki eski `ruff format` farkı da olduğu gibi bırakıldı).
 - Var olan satırlar düzelmez: `core/pipeline.py` `UPSERT_RECORD_SQL` çakışmada `authority_class` ve
   `jurisdiction` yazmıyor. Öneri, üretimde AB kaydı varsa bir kez:
@@ -83,3 +83,9 @@ olarak eklenmesi önerilir (yaklaşık 2 saniye, ağ ve veri tabanı gerekmez). 
 ## Uygulama (casuist, 15 Kasım 2026, dal `casuist-contract-1-6-filters`)
 
 Madde 1: `toSearchResponse` dönüş tipi yalnız `SearchResponse`; ek kaldırıldı, davranış aynı.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Madde 1 ve 3 yapıldı (sözleşme v1.6; `packages/ai-gateway/src/prompt.ts:20-28`, plan Ek D).
+- Madde 2 kısmen: `services/worker-py/connectors/eurlex.py:67` `karsilastirmali`; `:68` yargı çevresi hâlâ `EU`.
+- Madde 4 yapıldı: `.github/workflows/ci.yml` artık `node eval/rag/olc.ts` çalıştırıyor.

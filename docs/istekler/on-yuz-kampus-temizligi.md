@@ -44,3 +44,11 @@ Kabuk alt bilgisindeki hukuki belge listesinde `topluluk` (Topluluk kuralları) 
 `content/hukuki/tr/{topluluk,aydinlatma,kaldirma,kosullar}.md` metinlerinin ADR-0031'e göre düzeltilmesi
 hukuk-uyum işidir. Belge kaldırıldığında on-yuz `rotalar.ts` `hukukiBelgeler` listesinden ve `ortak.json`
 `hukuki.belge.topluluk` anahtarından çıkarır.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- `apps/web/src/server/auth/takedown.ts:57-58` Kampüs tablolarını okumuyor (#121); fiyat testindeki istisna kümesi
+  kalktı.
+- Açık: `packages/db/src/schema/kampus.ts`, `packages/contracts` (11 uç `kaldirilacak`),
+  `packages/ledger/src/prices.ts:97-98`, `packages/ai-gateway/src/routing.ts:93`,
+  `packages/i18n/tr/hesap.json:448-452`, `apps/web/src/server/auth/__tests__/admin-kvkk.test.ts:88`. Hepsi ADR-0036'yı (adım B, yıkıcı) bekler.

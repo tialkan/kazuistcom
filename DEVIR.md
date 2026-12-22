@@ -1,3 +1,14 @@
+## 22 Aralık 2026, tam proje denetimi (denetim/tam-tarama)
+
+- Sekiz paket alt ajanlarla tarandı; emin olunan hatalar düzeltildi, gerisi karar için listelendi. Tek yönetim dosyası
+  `review.md`: bölüm 4 düzeltmeler, bölüm 5 karar bekleyenler, bölüm 6 bakılmayan yerler. Önceki `review.md`
+  `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` oldu.
+- Bağımlılık açıkları kapandı (next 16.4.5 ve geçişli paketler). Tek istisna `transformers` CVE-2026-145808, gerekçesi
+  `tests/security/tarama/tarama.sh` içinde.
+- CI artık worker-py'nin PostgreSQL testlerini ve `eval/rag/olc.ts` ölçümünü de koşar.
+- Maskeleme motoru anon-0.5.0; ölçüm raporları hâlâ 0.4.0 içindir, yeniden ölçülmeli (review.md E bölümü).
+- Canlı geçici site değişmedi. Güvenlik başlıkları Coolify'da Redeploy ister; geri sayım metni, `noindex` ve `localhost`
+  adresleri için review.md O1.
 ## 28 Kasım 2026, /kazu: Kazu paneli adımları (feat/kazu-panel-adimlar)
 
 - Panel artık danışmanlık ilkelerindeki sekiz adımın hepsini taşır: iddia kartı, alan haritası ve kaynak notları (eser, yer, desteklediği iddia, asıl/ikincil), yapı (bölüm başına kelime ve açık not), sıfırıncı taslak (açık notlar), zor vaka ve karşı görüş provası, dört düzeltme turu, teslim öncesi kontrol (yedi otomatik denetim ve elle işaretlenen maddeler).

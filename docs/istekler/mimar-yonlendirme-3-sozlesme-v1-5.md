@@ -80,3 +80,17 @@ tamamlar.
   icerik `/v1/guides/{id}/progress`. İşleyici yazıldığında `x-kazuist-uygulama` eki kaldırılmalıdır, yoksa
   `packages/contracts/test/rotalar.test.ts` kırılır (mimara istek; ek kaldırma sözleşme değişikliği değildir,
   aynı PR'da mimar onayıyla yapılabilir).
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- yazma 1-3 yapıldı: `apps/worker-node/src/kalemcik/gunluk.ts:218-222`,
+  `apps/web/src/app/yazma/_sunucu/kurallar.ts:66`, sözleşme şemaları `apps/web/src/app/yazma/_sunucu/uclar.ts` ve
+  `projeler.ts` içinde.
+- odeme: `enqueueDailyBillingSql` kalktı (#86). kimlik 1-4: `apps/worker-node/src/notify/dispatch.ts`,
+  `apps/web/src/server/auth/handlers.ts:232` (#82, #91). atif-agi 1 ve 3, casuist: `rejected` okunuyor
+  (`services/worker-py/citations/store.py`, `apps/web/src/app/atif-agi/_sunucu/sql.ts`,
+  `packages/casuist/src/sql.ts:38`; #85, #87).
+- veri-toplama: `mevzuat.rg_daily` üreticisi `services/worker-py/core/scheduler.py` (#105). Açık:
+  `services/worker-py/core/main.py` baş yorumu `embed.chunks` işini hâlâ anmıyor.
+- Açık: `planlandi` işaretli sekiz ucun uygulaması (`packages/contracts/openapi.yaml`). atif-agi 2 (`doctrine=True`)
+  ve sıradaki orkestra bilgi maddeleri bu denetimde doğrulanmadı.

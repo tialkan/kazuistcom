@@ -41,3 +41,7 @@ alanlarını taşır (`stability`, `difficulty`, `elapsed_days`, `scheduled_days
 `last_review`); `learning_steps` gerekmez, çünkü zamanlayıcı dakika düzeyinde adım kullanmaz
 (docs/istekler/pratik-ts-fsrs.md). Deneme sunucuda puanlanacaksa cevaplar sunucuda tutulmalı; şu an istemci puanlar
 (kendi kendine çalışma, kaygı yok).
+
+## Durum (denetim, 22 Aralık 2026): açık
+
+`packages/contracts/openapi.yaml:3072` `Card.kind` eski türleri taşıyor; kart onay tablosu yok.

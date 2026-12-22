@@ -3,11 +3,13 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { promptPassage } from '../src/answer/passages.ts';
+import { toSummary } from '../src/api.ts';
 import { chunkText } from '../src/chunk.ts';
 import { fixtureRecords } from '../src/fixture.ts';
 import { MemoryBackend } from '../src/memory.ts';
 import { LINE_BREAK, PANEL_LINE, showsPanelNames } from '../src/panel.ts';
 import { parseQuery } from '../src/query.ts';
+import type { RankedRecord } from '../src/search.ts';
 import type { CorpusRecord } from '../src/types.ts';
 
 /**
@@ -103,5 +105,25 @@ describe('open panel names stay out of TypeScript passages (plan Ek E)', () => {
     expect(p.body).toBe(chunk.text);
     expect([p.charStart, p.charEnd]).toEqual([first!.charStart, first!.charEnd]);
     expect(MEMBERS.some((n) => p.text.includes(n))).toBe(false);
+  });
+});
+
+describe('search excerpt of a record without a passage (plan Ek E)', () => {
+  it('shows no excerpt instead of the open panel text', () => {
+    const rec = openRecord();
+    const ranked: RankedRecord = {
+      record: rec,
+      relevance: 0.5,
+      importance: 0.5,
+      labels: [],
+      chunk: null,
+      legs: ['kimlik'],
+      identity: true,
+      matchedNorms: [],
+      matchedTerms: [],
+    };
+    expect(toSummary(ranked).snippet).toBeNull();
+    const masked = { ...rec, text: 'Başkan : [Hâkim 1]\nKarar metni.' };
+    expect(toSummary({ ...ranked, record: masked }).snippet).toBe('Başkan : [Hâkim 1] Karar metni.');
   });
 });
