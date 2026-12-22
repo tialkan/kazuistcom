@@ -25,6 +25,7 @@ import {
   isNonceFresh,
   jobStates,
   jobTypes,
+  kazuDocumentKinds,
   parseModelLine,
   recordStatuses,
   recordTypes,
@@ -66,6 +67,7 @@ describe('openapi and zod stay in sync', () => {
     ['NotificationType', notificationTypes],
     ['PlanCode', planCodes],
     ['RefundRequestStatus', refundRequestStatuses],
+    ['KazuDocumentKind', kazuDocumentKinds],
   ])('%s enum matches', (name, values) => expect(enumOf(name)).toEqual([...values]));
   it('SSE event names match discriminator', () => {
     expect(Object.keys(spec.components.schemas.AnswerEvent?.discriminator?.mapping ?? {})).toEqual([

@@ -25,13 +25,12 @@ import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { z } from 'zod';
 import {
   deleteMe,
-  exportData,
+  exportFile,
   getMe,
   listConsents,
   patchMe,
   recordConsent,
   setTargetProfession,
-  toCsv,
 } from './account.ts';
 import { decideQueueItem, listFlags, listQueue, searchUsers, setFlag } from './admin.ts';
 import { getAuthContext } from './context.ts';
@@ -92,19 +91,24 @@ export const meDelete = withAuth({ rate: rules.meUser }, async (req, p, ctx) => 
 export const meExport = withAuth({ rate: rules.exportUser }, async (req, p, ctx) => {
   const format = new URL(req.url).searchParams.get('format') ?? 'json';
   if (format !== 'json' && format !== 'csv') return apiError('bad_request');
-  const data = await exportData(ctx, p.userId);
+  const parts = await exportFile(ctx, p.userId, format);
+  // Everything is read by now, so a database error is still a 500 and never a cut file. Sent pieces are released.
+  const body = new ReadableStream<Uint8Array>({
+    pull(c) {
+      const part = parts.shift();
+      if (part) c.enqueue(part);
+      else c.close();
+    },
+  });
   const day = ctx.now().toISOString().slice(0, 10);
-  if (format === 'csv') {
-    return new Response(toCsv(data), {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': `attachment; filename="kazuist-verilerim-${day}.csv"`,
-        'Cache-Control': 'no-store',
-      },
-    });
-  }
-  return json(data, 200, { 'Content-Disposition': `attachment; filename="kazuist-verilerim-${day}.json"` });
+  return new Response(body, {
+    status: 200,
+    headers: {
+      'Content-Type': format === 'csv' ? 'text/csv; charset=utf-8' : 'application/json',
+      'Content-Disposition': `attachment; filename="kazuist-verilerim-${day}.${format}"`,
+      'Cache-Control': 'no-store',
+    },
+  });
 });
 
 export const consentsGet = withAuth({ rate: rules.meUser }, async (_req, p, ctx) =>
