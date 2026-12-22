@@ -44,7 +44,7 @@ TRANSLATOR = re.compile(r"^(?:çev|çeviren|yay\. haz|haz|ed)\.?\b", re.IGNORECA
 VENUE = re.compile(r"dergi|fakülte|mecmua|hukuk\s+(?:fak|der)|hfd|hfm|üniversitesi|journal|review|law", re.IGNORECASE)
 ABBREVIATIONS = {
     "prof", "doc", "dr", "yrd", "av", "ars", "ogr", "gor", "cev", "ed", "bkz", "bk", "no", "md", "bs",
-    "krs", "ork", "hz", "sn", "bsk", "yay", "haz", "dn", "bkn", "krs", "kars",
+    "krs", "ork", "hz", "sn", "bsk", "yay", "haz", "dn", "bkn", "kars",
 }
 MAX_SEGMENT = 360
 

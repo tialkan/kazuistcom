@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import io
 import zipfile
+import zlib
 from typing import Optional
 from xml.etree import ElementTree as ET
 
@@ -62,18 +63,22 @@ def read_part(z: zipfile.ZipFile, name: str) -> Optional[bytes]:
     limit = PART_LIMITS.get(name, SMALL_PART_LIMIT)
     if info.file_size > limit:
         raise DocxError("zip_bomb")
-    with z.open(info) as fh:
-        chunk = fh.read(limit + 1)  # the declared size may lie; the stream decides
+    try:
+        with z.open(info) as fh:
+            chunk = fh.read(limit + 1)  # the declared size may lie; the stream decides
+    except (zipfile.BadZipFile, zlib.error, EOFError, RuntimeError) as exc:
+        # Damaged member, password protected (RuntimeError) or unknown compression (NotImplementedError).
+        raise DocxError("not_docx") from exc
     if len(chunk) > limit:
         raise DocxError("zip_bomb")
     return chunk
 
 
 def parse_xml(data: bytes) -> ET.Element:
-    head = data[:4096].upper()
-    if b"<!DOCTYPE" in head or b"<!ENTITY" in data[:65536].upper():
+    # "<" cannot appear unescaped in text, so a hit anywhere is a declaration (or sits in a comment).
+    if any(mark.encode(enc) in data for mark in ("<!DOCTYPE", "<!ENTITY") for enc in ("ascii", "utf-16-le", "utf-16-be")):
         raise DocxError("xml_entities")
     try:
         return ET.fromstring(data)
-    except ET.ParseError as exc:
+    except (ET.ParseError, LookupError, ValueError) as exc:  # the last two: unknown or unsupported encoding
         raise DocxError("bad_xml") from exc

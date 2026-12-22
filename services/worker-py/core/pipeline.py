@@ -75,6 +75,7 @@ class InMemoryRepository:
         if not created and self.records[record_id]["text"] == row["text"]:
             row["anonymized"] = self.records[record_id]["anonymized"]
             row["anonymization_version"] = self.records[record_id]["anonymization_version"]
+            row["valid_from"] = self.records[record_id]["valid_from"] or row["valid_from"]
         self.records[record_id] = row
         self.dedupe_index[draft.source_key] = record_id
         if draft.requires_anonymization:
@@ -109,7 +110,10 @@ VALUES (%(type)s::record_type, %(title)s, %(court)s, %(chamber)s, %(esas_no)s, %
   %(live_only)s, %(anonymized)s, %(anonymization_version)s, %(source_url)s, %(source_key)s, %(fetched_at)s,
   %(text)s, %(masked_text)s, %(openalex_cited_by)s)
 ON CONFLICT (source_key) DO UPDATE SET
-  title = EXCLUDED.title, status = EXCLUDED.status, valid_from = EXCLUDED.valid_from,
+  title = EXCLUDED.title, status = EXCLUDED.status,
+  -- unchanged text: the open version, and so its start date, stays (INSERT_VERSION_SQL adds no row either)
+  valid_from = CASE WHEN records.text = EXCLUDED.text THEN COALESCE(records.valid_from, EXCLUDED.valid_from)
+                    ELSE EXCLUDED.valid_from END,
   valid_to = EXCLUDED.valid_to, amended_by = EXCLUDED.amended_by, fetched_at = EXCLUDED.fetched_at,
   protocol_status = EXCLUDED.protocol_status, openalex_cited_by = EXCLUDED.openalex_cited_by, updated_at = now(),
   anonymized = CASE WHEN records.text = EXCLUDED.text THEN records.anonymized ELSE EXCLUDED.anonymized END,

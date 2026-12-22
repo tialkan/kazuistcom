@@ -110,8 +110,10 @@ class SqlCitationStore:
         self.cur = cur
         self.doctrine = doctrine
         self._registry: Optional[WorkRegistry] = None
+        self._record_id = ""
 
     def load(self, record_id: str) -> Optional[LoadedRecord]:
+        self._record_id = record_id  # index() leaves this record out: a decision does not cite itself
         self.cur.execute(LOAD_SQL, {"id": record_id})
         rows = self.cur.fetchall()
         if not rows:
@@ -122,7 +124,7 @@ class SqlCitationStore:
         return LoadedRecord(RecordMeta(record_id, esas, karar, court, chamber), masked)
 
     def index(self) -> DecisionIndex:
-        return _SqlIndex(self.cur)
+        return _SqlIndex(self.cur, self._record_id)
 
     def registry(self) -> WorkRegistry:
         if self._registry is None:
