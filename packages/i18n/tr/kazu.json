@@ -557,14 +557,15 @@
     "sil": "Hesabımdan kaldır",
     "silOnay": "Hesabınızdaki kopya kalıcı olarak silinir. Bu cihazdaki kopya kalır. Kaldırılsın mı?",
     "cakisma": "Bu çalışma başka bir sekmede ya da cihazda da değişti.",
-    "cakismaAlt": "Hesabınızdaki kopya {an} tarihinde kaydedildi. Hangisiyle sürdüreceğinizi seçin. Hesaptakini seçerseniz bu cihazdaki metnin bir yedeği tarayıcınızda tutulur; buradakini seçerseniz hesaptaki metnin yerine geçer.",
-    "yedeksiz": "Tarayıcıda yedek için yer yok. Önce bu metni Word olarak indirin.",
+    "cakismaAlt": "Hesabınızdaki kopya {an} tarihinde kaydedildi. Hangisiyle sürdüreceğinizi seçin. Seçmediğiniz metin bu tarayıcıda yedek olarak kalır; sonradan ona dönebilirsiniz.",
+    "yedeksiz": "Tarayıcınızda yedek için yer kalmamış görünüyor. Yeniden seçerseniz öbür metin geri getirilemez. Önce kaybetmek istemediğiniz metni başka bir yere kaydedin.",
     "hesaptaki": "Hesaptakini aç",
     "buradaki": "Bu cihazdakini koru",
     "ac": "Hesabımdaki çalışmayı aç",
     "bakiliyor": "Hesabınıza bakılıyor.",
     "liste": "Hesabınızdaki taslaklar",
     "bos": "Hesabınızda kayıtlı çalışma yok.",
-    "acilamadi": "Hesabınızdaki çalışma açılamadı. Yeniden deneyin."
+    "acilamadi": "Hesabınızdaki çalışma açılamadı. Yeniden deneyin.",
+    "yedek": "Öbür metne dön"
   }
 }

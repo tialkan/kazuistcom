@@ -594,11 +594,15 @@
 .kazu-giris .kazu-hesap {
   padding: 6px 0;
 }
+.kazu-yol .kazu-hesap--cakisma {
+  margin: 8px 0;
+  padding: 10px 16px;
+}
 .kazu-hesap p {
   margin: 4px 0;
 }
 .kazu-hesap--cakisma {
-  margin: 8px 0;
+  margin: 8px 16px;
   padding: 10px 16px;
   border: 1px solid #b42318;
   border-radius: 8px;

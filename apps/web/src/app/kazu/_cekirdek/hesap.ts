@@ -1,29 +1,34 @@
+import type { KazuDocument, KazuDocumentMeta } from '@kazuist/contracts';
+import { kayitlar, kayitlariBirlestir } from './yz-kayit.ts';
+
 /**
  * Keeps one /kazu document (the draft or the thesis journey) in the student's account (contract v1.7, ADR-0042).
  * The browser copy stays the working copy; the account copy follows it. Nothing is stored in the account until the
- * student asks for it, and nothing is overwritten on either side without a question: when both sides changed, the
- * student chooses, and the copy that loses is kept as a backup in this browser.
+ * student asks for it. When both sides changed nothing is overwritten: the student chooses, and the text that was
+ * not chosen is kept in this browser and can be brought back.
  */
-export type BelgeTuru = 'taslak' | 'yolculuk';
-export type Govde = Record<string, unknown>;
+export type BelgeTuru = KazuDocumentMeta['kind'];
+export type Belge = KazuDocument;
+export type BelgeOzeti = KazuDocumentMeta;
 export interface Icerik {
   title: string;
-  body: Govde;
+  body: Record<string, unknown>;
 }
-export interface Belge extends Icerik {
+/** The account version a text is based on. */
+export interface Bag {
   id: string;
-  kind: BelgeTuru;
-  version: number;
-  updatedAt: string;
+  surum: number;
+  /** Fingerprint of that version. */
+  imza: string;
 }
-export type BelgeOzeti = Omit<Belge, 'body'>;
 
 export type HesapDurumu =
   /** Not stored in the account. */
   | { t: 'kapali' }
   | { t: 'kaydediliyor' }
-  | { t: 'kaydedildi' }
-  /** Both sides changed; `belge` is the account's copy. `yedeksiz`: no room here to keep the losing copy. */
+  /** `yedek`: the text that was not chosen in an earlier conflict can be brought back. */
+  | { t: 'kaydedildi'; yedek: boolean }
+  /** Both sides changed; `belge` is the account's copy. `yedeksiz`: this browser has no room to keep the other text. */
   | { t: 'cakisma'; belge: Belge; yedeksiz?: true }
   | { t: 'oturum' }
   /** Deleted elsewhere, or this browser is signed in to another account. */
@@ -32,30 +37,26 @@ export type HesapDurumu =
   | { t: 'sinir'; mesaj: string }
   | { t: 'hata' };
 
-interface Bag {
-  id: string;
-  surum: number;
-  /** Fingerprint of the content both sides last agreed on. */
-  imza: string;
-}
-
 type Depo = Pick<Storage, 'getItem' | 'setItem'>;
 type Getir = (yol: string, init?: RequestInit) => Promise<Response>;
 
 const UC = '/api/v1/kazu-documents';
-const BAGLAR = 'kazu.hesap.v1';
 export const yedekAnahtari = (t: BelgeTuru) => `kazu.${t}.yedek.v1`;
 const GECIKME = 5_000;
 const YENIDEN = 30_000;
 
 export const tarayiciDeposu = (): Depo | null => {
+  // The server renders the page too, and Node has a localStorage of its own.
+  if (typeof window === 'undefined') return null;
   try {
-    return globalThis.localStorage ?? null;
+    return window.localStorage;
   } catch {
     return null;
   }
 };
 const agdan: Getir = (yol, init) => fetch(yol, { credentials: 'same-origin', ...init });
+
+const ESSIZ_VEKIL = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
 
 /** Sorted keys, and the two changes PostgreSQL makes to text (ADR-0042 item 5), so both sides compare equal. */
 function kanonik(v: unknown): unknown {
@@ -70,11 +71,13 @@ function kanonik(v: unknown): unknown {
     );
   return v;
 }
-const ESSIZ_VEKIL = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
 
-/** 53 bit fingerprint (cyrb53); it only answers "is this the text we agreed on", it protects nothing. */
+/**
+ * 53 bit fingerprint (cyrb53); it only answers "is this the text we agreed on", it protects nothing. The AI usage
+ * list (`yz`) is left out: it is joined, never chosen, so a difference there is no conflict.
+ */
 export function imza(i: Icerik): string {
-  const s = JSON.stringify(kanonik({ title: i.title, body: i.body }));
+  const s = JSON.stringify(kanonik({ title: i.title, body: { ...i.body, yz: undefined } }));
   let a = 0xdeadbeef;
   let b = 0x41c6ce57;
   for (let n = 0; n < s.length; n++) {
@@ -86,38 +89,86 @@ export function imza(i: Icerik): string {
   b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
   return `${s.length.toString(36)}.${(4294967296 * (2097151 & b) + (a >>> 0)).toString(36)}`;
 }
+export const bagi = (b: Belge): Bag => ({ id: b.id, surum: b.version, imza: imza(b) });
 
-function baglar(d: Depo | null): Partial<Record<BelgeTuru, Bag>> {
-  try {
-    const v = JSON.parse(d?.getItem(BAGLAR) ?? '{}') as Partial<Record<BelgeTuru, Bag>> | null;
-    return v && typeof v === 'object' ? v : {};
-  } catch {
-    return {};
-  }
-}
-const bagOku = (t: BelgeTuru, d: Depo | null): Bag | null => {
-  const b = baglar(d)[t];
+const nesne = (v: unknown): Record<string, unknown> | null =>
+  v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+function bagCoz(v: unknown): Bag | null {
+  const b = nesne(v);
   return b && typeof b.id === 'string' && typeof b.surum === 'number' && typeof b.imza === 'string'
-    ? b
+    ? { id: b.id, surum: b.surum, imza: b.imza }
     : null;
-};
-function bagYaz(t: BelgeTuru, b: Bag | null, d: Depo | null): void {
-  try {
-    d?.setItem(BAGLAR, JSON.stringify({ ...baglar(d), [t]: b ?? undefined }));
-  } catch {
-    // Storage full or blocked: this page still knows the link; the next visit asks the account again.
-  }
 }
 
-/** Forgets the account copy: a new draft in this browser must never be written over the old one there. */
-export const bagiKopar = (t: BelgeTuru, d = tarayiciDeposu()) => bagYaz(t, null, d);
+/**
+ * The browser copy of one document. The account version it is based on lives in the same storage entry (`hesap`), so
+ * a text can never be paired with the version of another text: not when a second tab wrote the entry, and not when
+ * the storage is full. A wrong pair would send an old text over a newer one without a question.
+ */
+export interface YerelKopya {
+  readonly bag: Bag | null;
+  /** Reads the entry again, with its version. */
+  oku(): Record<string, unknown> | null;
+  /** False in private mode or with full storage: the page keeps working, but it must not say "saved". */
+  yaz(govde: object, bag?: Bag | null): boolean;
+  /** `govde`, the text on the page, is now based on `b`. The entry of another tab is left alone. */
+  bagla(b: Bag | null, govde: object): void;
+  /** The next text is a new document. */
+  yeni(): void;
+}
 
-/** The answer turned into a state, or the parsed body. */
-async function yanit<T>(
-  r: Response,
-): Promise<{ ok: true; v: T } | { ok: false; d: HesapDurumu; durum: number }> {
+export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): YerelKopya {
+  let bag: Bag | null = null;
+  /** The entry as this page last read or wrote it. */
+  let ham: string | null = null;
+  const yaz = (govde: object, b: Bag | null = bag) => {
+    if (!depo) return false;
+    const yeni = JSON.stringify({ ...govde, hesap: b ?? undefined });
+    try {
+      depo.setItem(anahtar, yeni);
+    } catch {
+      return false;
+    }
+    ham = yeni;
+    bag = b;
+    return true;
+  };
+  return {
+    get bag() {
+      return bag;
+    },
+    oku() {
+      bag = null;
+      try {
+        ham = depo?.getItem(anahtar) ?? null;
+        const v = nesne(JSON.parse(ham ?? 'null'));
+        if (!v) return null;
+        const { hesap, ...govde } = v;
+        bag = bagCoz(hesap);
+        return govde;
+      } catch {
+        return null;
+      }
+    },
+    yaz,
+    bagla(b, govde) {
+      bag = b;
+      try {
+        if (depo && depo.getItem(anahtar) === ham) yaz(govde, b);
+      } catch {
+        // Storage blocked: the page still knows the version.
+      }
+    },
+    yeni() {
+      bag = null;
+    },
+  };
+}
+
+type Yanit<T> = { ok: true; v: T } | { ok: false; d: HesapDurumu; durum: number };
+async function yanit<T>(r: Response): Promise<Yanit<T>> {
   if (r.ok) return { ok: true, v: (r.status === 204 ? null : await r.json()) as T };
-  const govde = (await r.json().catch(() => null)) as { message?: unknown } | null;
+  const govde = nesne(await r.json().catch(() => null));
   const d: HesapDurumu =
     r.status === 401
       ? { t: 'oturum' }
@@ -130,7 +181,6 @@ async function yanit<T>(
             : { t: 'hata' };
   return { ok: false, d, durum: r.status };
 }
-
 const json = (method: string, v: unknown): RequestInit => ({
   method,
   headers: { 'content-type': 'application/json' },
@@ -150,9 +200,8 @@ export async function hesaptakiler(
   }
 }
 
-/** Opens an account document in this browser: links it and returns its content; the caller stores that. */
-export async function hesaptanAc(
-  t: BelgeTuru,
+/** One account document. Its AI usage list joins the one here, so the declaration covers every device. */
+export async function hesaptanOku(
   id: string,
   getir: Getir = agdan,
   depo = tarayiciDeposu(),
@@ -160,7 +209,7 @@ export async function hesaptanAc(
   try {
     const r = await yanit<Belge>(await getir(`${UC}/${id}`));
     if (!r.ok) return r;
-    bagYaz(t, { id, surum: r.v.version, imza: imza(r.v) }, depo);
+    if (depo) kayitlariBirlestir(nesne(r.v.body)?.yz, depo);
     return { ok: true, belge: r.v };
   } catch {
     return { ok: false, d: { t: 'hata' } };
@@ -180,6 +229,8 @@ export interface Saklayici {
   yeniden(): Promise<void>;
   hesaptakiniAc(): void;
   buradakiniKoru(): Promise<void>;
+  /** Swaps the text on the page with the one kept from the last conflict. */
+  yedegeDon(): void;
   /** Deletes the account copy; the browser copy stays. */
   sil(): Promise<void>;
   kapat(): void;
@@ -187,32 +238,40 @@ export interface Saklayici {
 
 export function saklayici(o: {
   tur: BelgeTuru;
+  yerel: YerelKopya;
+  /** What the page shows now, as the browser entry holds it and as the account holds it. */
+  govde: () => object;
   icerik: () => Icerik;
-  /** Puts the account's content into the page and into the browser copy. */
-  uygula: (b: Belge) => void;
+  /** Shows another text and stores it here with its version. False when it cannot be opened or stored. */
+  uygula: (i: Icerik, bag: Bag) => boolean;
   durum: (d: HesapDurumu) => void;
   getir?: Getir;
   depo?: Depo | null;
 }): Saklayici {
+  const { yerel } = o;
   const getir = o.getir ?? agdan;
   const depo = o.depo === undefined ? tarayiciDeposu() : o.depo;
-  // Kept in memory: another tab that saves first makes this tab's version old, and that must show as a conflict.
-  let bag = bagOku(o.tur, depo);
-  let cakisan: Belge | null = null;
+  let cakisan: { belge: Belge; yedeksiz?: true } | null = null;
   let zaman: ReturnType<typeof setTimeout> | null = null;
   let gidiyor: Promise<void> | null = null;
   let kapali = false;
-  /** The document is gone: stop sending until the student asks again. */
+  /** The document is gone: send nothing until the student asks again. */
   let yok = false;
 
   const bildir = (d: HesapDurumu) => {
     yok = d.t === 'yok';
     if (!kapali) o.durum(d);
   };
-  const bagla = (b: Bag | null) => {
-    bag = b;
-    bagYaz(o.tur, b, depo);
+  const cakisti = (belge: Belge, yedeksiz?: true) => {
+    cakisan = { belge, ...(yedeksiz ? { yedeksiz } : {}) };
+    bildir({ t: 'cakisma', ...cakisan });
   };
+  const bagla = (b: Bag | null) => yerel.bagla(b, o.govde());
+  const gonderilen = (i: Icerik) => ({
+    kind: o.tur,
+    title: i.title,
+    body: { ...i.body, yz: depo ? kayitlar(depo) : [] },
+  });
   const kur = (ms: number) => {
     if (kapali || zaman !== null) return;
     zaman = setTimeout(() => {
@@ -225,49 +284,75 @@ export function saklayici(o: {
     zaman = null;
   };
 
-  /** The account holds another version than the one this page knew. */
-  const karsilastir = (b: Belge) => {
-    if (!bag) return;
-    const burada = imza(o.icerik());
-    const hesapta = imza(b);
-    if (burada === hesapta) {
-      bagla({ id: b.id, surum: b.version, imza: hesapta });
-      bildir({ t: 'kaydedildi' });
-    } else if (burada === bag.imza) {
-      bagla({ id: b.id, surum: b.version, imza: hesapta });
-      o.uygula(b);
-      bildir({ t: 'kaydedildi' });
-    } else {
-      cakisan = b;
-      bildir({ t: 'cakisma', belge: b });
+  const yedekHam = () => {
+    try {
+      return depo?.getItem(yedekAnahtari(o.tur)) ?? null;
+    } catch {
+      return null;
     }
   };
+  /** The kept text, when it belongs to the document on the page. */
+  const yedek = (): Icerik | null => {
+    try {
+      const v = nesne(JSON.parse(yedekHam() ?? 'null'));
+      const body = nesne(v?.body);
+      return v && body && typeof v.title === 'string' && v.id === yerel.bag?.id
+        ? { title: v.title, body }
+        : null;
+    } catch {
+      return null;
+    }
+  };
+  const yedekYaz = (ham: string) => {
+    try {
+      if (!depo) return false;
+      depo.setItem(yedekAnahtari(o.tur), ham);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const yedekle = (id: string, i: Icerik) => yedekYaz(JSON.stringify({ id, title: i.title, body: i.body }));
+  const kaydedildi = () => bildir({ t: 'kaydedildi', yedek: !!yedek() });
+
+  /** The account holds another version than the one this page knew. */
+  const karsilastir = (b: Belge, bilinen: string | null) => {
+    const burada = imza(o.icerik());
+    const bag = bagi(b);
+    if (burada === bag.imza) bagla(bag);
+    else if (burada !== bilinen) return cakisti(b);
+    else if (!o.uygula(b, bag)) return cakisti(b, true);
+    kaydedildi();
+  };
   const oku = async (id: string) => {
-    const r = await yanit<Belge>(await getir(`${UC}/${id}`));
+    const r = await hesaptanOku(id, getir, depo);
     if (!r.ok) bildir(r.d);
-    return r.ok ? r.v : null;
+    return r.ok ? r.belge : null;
   };
 
   const yaz = async (): Promise<void> => {
-    if (!bag || cakisan) return;
+    const bag = yerel.bag;
+    if (!bag || cakisan || kapali) return;
     const i = o.icerik();
     const yeni = imza(i);
-    if (yeni === bag.imza) return bildir({ t: 'kaydedildi' });
+    if (yeni === bag.imza) return kaydedildi();
     bildir({ t: 'kaydediliyor' });
     try {
       const r = await yanit<BelgeOzeti>(
-        await getir(`${UC}/${bag.id}`, json('PUT', { kind: o.tur, baseVersion: bag.surum, ...i })),
+        await getir(`${UC}/${bag.id}`, json('PUT', { ...gonderilen(i), baseVersion: bag.surum })),
       );
+      // The page moved on to another text while this one was on its way.
+      if (yerel.bag !== bag) return;
       if (r.ok) {
         bagla({ id: bag.id, surum: r.v.version, imza: yeni });
-        bildir({ t: 'kaydedildi' });
+        kaydedildi();
         if (imza(o.icerik()) !== yeni) kur(GECIKME);
       } else if (r.durum === 409) {
         const b = await oku(bag.id);
-        if (b) karsilastir(b);
+        if (b && yerel.bag === bag) karsilastir(b, bag.imza);
       } else {
         bildir(r.d);
-        if (r.d.t === 'hata') kur(YENIDEN);
+        if (r.durum === 429 || r.durum >= 500) kur(YENIDEN);
       }
     } catch {
       bildir({ t: 'hata' });
@@ -281,78 +366,82 @@ export function saklayici(o: {
     });
     return gidiyor;
   };
+  const simdi = (): Promise<void> => {
+    dur();
+    return gonder();
+  };
 
   const basla = async (): Promise<void> => {
     bildir({ t: 'kaydediliyor' });
     const i = o.icerik();
     try {
-      const r = await yanit<BelgeOzeti>(await getir(UC, json('POST', { kind: o.tur, ...i })));
+      const r = await yanit<BelgeOzeti>(await getir(UC, json('POST', gonderilen(i))));
       if (r.ok) {
-        bagla({ id: r.v.id, surum: r.v.version, imza: imza(i) });
-        return bildir({ t: 'kaydedildi' });
+        const yeni = imza(i);
+        bagla({ id: r.v.id, surum: r.v.version, imza: yeni });
+        kaydedildi();
+        if (imza(o.icerik()) !== yeni) kur(GECIKME);
+        return;
       }
       if (r.durum !== 409 || o.tur !== 'yolculuk') return bildir(r.d);
-      // One journey per account: it was stored from another device, so the student chooses between the two.
+      // One journey per account: it was stored from another device, so the student chooses between the two. The link
+      // is written only with that choice; until then the journey here is based on nothing in the account.
       const l = await hesaptakiler('yolculuk', getir);
-      const var_ = l.ok ? l.belgeler[0] : undefined;
-      const b = var_ ? await oku(var_.id) : null;
-      if (!b) return bildir(l.ok ? { t: 'hata' } : l.d);
-      bagla({ id: b.id, surum: b.version, imza: '' });
-      karsilastir(b);
+      const [var_] = l.ok ? l.belgeler : [];
+      if (!var_) return bildir(l.ok ? { t: 'hata' } : l.d);
+      const b = await oku(var_.id);
+      if (b) karsilastir(b, null);
     } catch {
       bildir({ t: 'hata' });
     }
-  };
-  const simdi = async (): Promise<void> => {
-    dur();
-    await gonder();
   };
 
   return {
     basla,
     simdi,
-    yeniden: () => (bag ? simdi() : basla()),
+    yeniden: () => (yerel.bag ? simdi() : basla()),
     async ac() {
+      const bag = yerel.bag;
       if (!bag) return bildir({ t: 'kapali' });
-      try {
-        const b = await oku(bag.id);
-        if (!b) return;
-        if (b.version === bag.surum) await gonder();
-        else karsilastir(b);
-      } catch {
-        bildir({ t: 'hata' });
-        kur(YENIDEN);
-      }
+      const b = await oku(bag.id);
+      if (!b || yerel.bag !== bag) return;
+      if (b.version === bag.surum) await gonder();
+      else karsilastir(b, bag.imza);
     },
     degisti() {
-      if (bag && !cakisan && !yok) kur(GECIKME);
+      if (yerel.bag && !cakisan && !yok) kur(GECIKME);
     },
     hesaptakiniAc() {
       if (!cakisan) return;
-      const b = cakisan;
-      try {
-        depo?.setItem(yedekAnahtari(o.tur), JSON.stringify(o.icerik()));
-      } catch {
-        // No room for a backup: keep the choice open instead of losing the browser copy.
-        return bildir({ t: 'cakisma', belge: b, yedeksiz: true });
-      }
+      const { belge, yedeksiz } = cakisan;
+      if (!yedekle(belge.id, o.icerik()) && !yedeksiz) return cakisti(belge, true);
+      if (!o.uygula(belge, bagi(belge))) return cakisti(belge, true);
       cakisan = null;
       dur();
-      bagla({ id: b.id, surum: b.version, imza: imza(b) });
-      o.uygula(b);
-      bildir({ t: 'kaydedildi' });
+      kaydedildi();
     },
     async buradakiniKoru() {
       if (!cakisan) return;
-      bagla({ id: cakisan.id, surum: cakisan.version, imza: imza(cakisan) });
+      const { belge, yedeksiz } = cakisan;
+      if (!yedekle(belge.id, belge) && !yedeksiz) return cakisti(belge, true);
       cakisan = null;
-      await gonder();
+      bagla(bagi(belge));
+      await simdi();
+    },
+    yedegeDon() {
+      const eski = yedekHam();
+      const y = yedek();
+      const bag = yerel.bag;
+      if (!y || !bag || eski === null || !yedekle(bag.id, o.icerik())) return;
+      if (o.uygula(y, bag)) kur(0);
+      else yedekYaz(eski);
     },
     async sil() {
-      if (!bag) return;
       dur();
       await gidiyor;
       dur();
+      const bag = yerel.bag;
+      if (!bag) return;
       try {
         const r = await yanit<null>(await getir(`${UC}/${bag.id}`, { method: 'DELETE' }));
         if (!r.ok && r.d.t !== 'yok') return bildir(r.d);

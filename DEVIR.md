@@ -1,3 +1,12 @@
+## 23 Aralık 2026, tez hesapta (feat/kazu-hesap)
+
+- `/kazu` ve `/kazu/yol` "Hesabımda sakla" ve "Hesabımdaki çalışmayı aç" düğmelerini kazandı. Çekirdek
+  `apps/web/src/app/kazu/_cekirdek/hesap.ts`; kurallar ADR-0042 madde 10.
+- Metnin dayandığı sürüm metinle aynı `localStorage` kaydındadır. Ayırmayın: sessiz veri kaybı olur (`hesap.test.ts`).
+- Üretimde kapalı: hukuki metinler yayımlanınca `KAZUIST_KAZU_HESAP=1`. CI bu değişkenle koşar.
+- PostgreSQL yavaş sorgu kaydına artık parametre yazılmaz (`log_parameter_max_length=0`).
+- Yerelde deneme: geçici PostgreSQL 18, `infra/scripts/migrate.mjs`, sonra `tests/e2e/specs/kazu-hesap.spec.ts`.
+
 ## 23 Aralık 2026, Kazu'nun geri bildirimi (feat/kazu-geri-bildirim)
 
 - `/kazu/yol` (konu, yeterlik, öneri, izleme, savunma) ve `/kazu` paneli (iddia kartı, yapı, zor vaka, düzeltme turları) "Kazu'ya

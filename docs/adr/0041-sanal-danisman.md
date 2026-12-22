@@ -39,7 +39,8 @@
    metni gösterir ve görüşülen kişilerin adını yazmamayı söyler.
 6. **Tetikleme:** yalnız kullanıcı düğmeye basınca; otomatik kayıt çağrı yapmaz. Ücretsiz katmanda yayımlanmamış taslak
    göndermek kapalıdır, kullanıcı açıkça onaylarsa açılır (plan 8.4/2).
-7. **Kullanım kaydı:** hangi adımda ve hangi modelle yorum alındığı cihazda tutulur; öğrenci bundan yapay zekâ kullanım
+7. **Kullanım kaydı:** hangi adımda ve hangi modelle yorum alındığı cihazda, çalışma hesapta
+   saklanıyorsa onunla birlikte hesapta da tutulur; öğrenci bundan yapay zekâ kullanım
    beyanı taslağı alır.
 8. **Alan:** yolculuk bütün alanlara açıktır. Derin kaynak desteği hukukla başlar.
 9. **Sıra:** yol haritası, geri bildirim, eksik aşamalar (konu, yeterlik, öneri, izleme, savunma), hesapta saklama (ADR-0042).
