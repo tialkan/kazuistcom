@@ -196,6 +196,10 @@ describe.each(backends)('account.purge on $name', (backend) => {
       project.id,
     ]);
     await run(`insert into reminders (user_id, kind) values ($1, 'kalemcik')`, [id]);
+    await run(
+      `insert into kazu_documents (user_id, kind, title, body) values ($1, 'taslak', $2, $3), ($1, 'yolculuk', $2, $3)`,
+      [id, mark, JSON.stringify({ tur: 'tez', govde: { type: 'doc', content: [{ type: mark }] } })],
+    );
     // Kampus (passive module, tables exist).
     const kp = await one<{ id: string }>(
       `insert into kampus.profiles (user_id, display_name, bio) values ($1, $2, $2) returning id`,
@@ -408,6 +412,8 @@ describe.each(backends)('account.purge on $name', (backend) => {
       email_verified: false,
       two_factor_enabled: false,
     });
+    // The users row stays, so nothing cascades: the thesis text is gone because the purge deletes it (ADR-0042).
+    expect(await q('select 1 from kazu_documents where user_id = $1', [u.id])).toEqual([]);
     // The marker survives only in the frozen contract snapshot the law requires to keep.
     expect((await tablesContaining(u.mark)).filter((x) => !legallyRetainedText.has(x))).toEqual([]);
     const remaining: string[] = [];
