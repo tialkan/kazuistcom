@@ -1,0 +1,15 @@
+import type { Metadata } from 'next';
+import tr from '@kazuist/i18n/tr/kazu.json';
+import { Yol } from '../_bilesen/Yol.tsx';
+import '../kazu.css';
+
+export const metadata: Metadata = {
+  title: tr.yol.baslik,
+  description: tr.yol.aciklama,
+  robots: { index: false, follow: false },
+};
+
+/** /kazu/yol: the thesis journey, from choosing an advisor to the defence (ADR-0041). */
+export default function KazuYol() {
+  return <Yol />;
+}

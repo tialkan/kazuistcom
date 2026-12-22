@@ -15,7 +15,10 @@
       "tez": "Tez",
       "seminer": "Seminer ödevi",
       "bildiri": "Bildiri"
-    }
+    },
+    "yolBaslik": "Tez mi yazıyorsunuz?",
+    "yolAlt": "Tez yol haritası hangi aşamada olduğunuzu ve sıradaki işi gösterir.",
+    "yol": "Tez yol haritamı aç"
   },
   "arac": {
     "etiket": "Biçim araçları",
@@ -95,14 +98,14 @@
       "baslik": "İddia kartı",
       "aciklama": "Konuyu bir cümlelik, araştırılabilir bir iddiaya indirelim. İlk iddia geçicidir; araştırma ilerledikçe daralabilir.",
       "soru": {
-        "sorun": "Araştırma sorun ne?",
-        "cevap": "Bir cümlelik cevabın ne?",
-        "yakin": "Sana en yakın çalışma hangisi?",
-        "katki": "Sen ne ekliyorsun?"
+        "sorun": "Araştırma sorunuz ne?",
+        "cevap": "Bir cümlelik cevabınız ne?",
+        "yakin": "Size en yakın çalışma hangisi?",
+        "katki": "Siz ne ekliyorsunuz?"
       },
       "ipucu": {
         "sorun": "Benzer iki olay farklı mı sonuçlanıyor, kanun bir soruyu açık mı bırakıyor?",
-        "cevap": "Konu değil iddia yaz: kim, neyi, hangi koşulda.",
+        "cevap": "Konu değil iddia yazın: kim, neyi, hangi koşulda.",
         "yakin": "Yazar, eser ve cevapladığı soru.",
         "katki": "\"Az çalışma var\" yerine: A ve B şunu cevaplıyor, ben şunu gösteriyorum."
       }
@@ -195,6 +198,256 @@
         "kaynakca": "Her atıfın kaynakçada karşılığı var",
         "alinti": "Doğrudan alıntılar işaretli ve kaynaklı",
         "kurallar": "Kurumun ve derginin yapay zekâ ve intihal kuralları kontrol edildi"
+      }
+    }
+  },
+  "yol": {
+    "baslik": "Tez yol haritam",
+    "aciklama": "Tez konusundan savunmaya kadar hangi aşamada olduğunuzu ve sıradaki işi gösterir.",
+    "masa": "Yazım masası",
+    "kur": {
+      "soru": "Tezinizde neredesiniz?",
+      "alt": "İki bilgi yeterli. Kazu aşamaları, yönetmelikteki son süreleri ve sıradaki işi buna göre dizer.",
+      "duzey": "Programınız",
+      "yariyil": "Kaçıncı yarıyıldasınız?",
+      "yariyilIpucu": "Derslerin başladığı dönemden itibaren sayın. Kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "basla": "Yol haritamı çıkar"
+    },
+    "duzey": {
+      "yl": "Tezli yüksek lisans",
+      "dr": "Doktora (yüksek lisans derecesiyle)",
+      "drl": "Doktora (lisans derecesiyle)"
+    },
+    "degistir": "Program ve yarıyılı değiştir",
+    "simdi": "Şimdi",
+    "bitti": "Bütün aşamaları tamamladınız. Tebrikler.",
+    "siradaki": "Sıradaki iş",
+    "isler": "Yapılacaklar",
+    "calisma": "Çalışma alanı",
+    "calismaAlt": "Yazdıklarınız bu cihazda kalır.",
+    "asamalar": "Aşamalar",
+    "tamamla": "Bu aşamayı tamamladım",
+    "geriAl": "Tamamlanmadı olarak işaretle",
+    "tamam": "tamamlandı",
+    "sonraki": "Sonraki aşamaya geç",
+    "word": "Word olarak indir",
+    "hazirlaniyor": "Hazırlanıyor",
+    "wordHata": "Dosya hazırlanamadı. Yeniden deneyin.",
+    "masayaGit": "Yazım masasını aç",
+    "kaydedilemedi": "Yol haritanız bu cihaza kaydedilemiyor. Tarayıcınız gizli modda ya da depolama alanı dolu olabilir. Sayfadan çıkarsanız yazdıklarınız kaybolur.",
+    "sure": {
+      "kalan": "En geç {n}. yarıyılın sonu, {kalan} yarıyıl var",
+      "bu": "Son süre bu yarıyılın sonu",
+      "gecti": "Yönetmelikteki son süre ({n}. yarıyılın sonu) geçmiş görünüyor. Enstitünüze hemen danışın."
+    },
+    "dayanak": "Dayanak: Lisansüstü Eğitim ve Öğretim Yönetmeliği, m. {madde}",
+    "not": "Süreler Yükseköğretim Kurulunun yönetmeliğindeki en uzun sürelerdir. Üniversitenizin yönetmeliği daha kısa süre ya da ek koşul koyabilir, o durumda onun kuralı geçerlidir.",
+    "kaynak": "Yönetmeliğin güncel metni (son değişiklik 6 Mart 2026)",
+    "sinir": "Kazu yolunuzu gösterir ve çalışmanızı sorgular. Tez danışmanınızın atanması, savunulabilirlik görüşü ve jüri üyeliği yönetmelik gereği sürer.",
+    "tarih": {
+      "yeterlik": "Yeterlik sınavını geçtiğiniz tarih",
+      "oneriSon": "Tez önerinizi en geç {tarih} tarihine kadar savunmanız gerekir.",
+      "duzeltme": "Düzeltme kararı aldıysanız kararın tarihi",
+      "duzeltmeSon": "Düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir."
+    },
+    "asama": {
+      "danisman": {
+        "ad": "Danışman ve çalışma alanı",
+        "ne": "Tezinizi yönetecek öğretim üyesi resmen atanır. Görüşmeye ilgi alanınızı yazılı hazırlayıp gidin; hazır değilseniz konu size önerilir, siz seçmemiş olursunuz.",
+        "is": {
+          "1": "Merak ettiğiniz üç alanı birer cümleyle yazın.",
+          "2": "Bölümdeki öğretim üyelerinin son yıllardaki yayınlarına ve yönettikleri tezlere bakın.",
+          "3": "Konunuza en yakın iki öğretim üyesiyle görüşün; çalışma düzenini ve geri dönüş süresini sorun.",
+          "4": "Tercihinizi anabilim dalı başkanlığına yazılı bildirin ve atama kararını isteyin."
+        }
+      },
+      "konu": {
+        "ad": "Tez konusu ve araştırma sorusu",
+        "ne": "Geniş bir alandan, süresi içinde cevaplayabileceğiniz tek bir soruya inersiniz. İyi bir soru, cevabı bugün belli olmayan ve elinizdeki kaynakla araştırılabilen sorudur.",
+        "is": {
+          "1": "Alanınızda birbiriyle çelişen iki görüş, iki karar ya da açıklanamayan bir durum bulun.",
+          "2": "Bunu soru işaretiyle biten tek bir cümleye çevirin.",
+          "3": "YÖK Ulusal Tez Merkezi'nde ve makale dizinlerinde aynı soruyu soran çalışma var mı bakın.",
+          "4": "En yakın üç çalışmayı okuyun, sizin farkınızı bir cümleyle yazın.",
+          "5": "Kapsam dışında bırakacaklarınızı yazın.",
+          "6": "Konuyu danışmanınızla kesinleştirip enstitüye bildirin."
+        },
+        "alan": {
+          "gozlem": {
+            "etiket": "Hangi sorun dikkatinizi çekti?",
+            "ipucu": "Çelişen iki karar, açıklanamayan bir bulgu, kuralın cevap vermediği bir olay."
+          },
+          "soru": {
+            "etiket": "Araştırma sorunuz",
+            "ipucu": "Tek cümle, soru işaretiyle bitsin. Konu adı yazmayın."
+          },
+          "yakin": {
+            "etiket": "Size en yakın üç çalışma ve cevapladıkları soru",
+            "ipucu": "Yazar, eser, yıl ve cevapladığı soru."
+          },
+          "fark": {
+            "etiket": "Bu çalışmaların cevapsız bıraktığı ne?",
+            "ipucu": "\"Az çalışılmış\" yetmez. Hangi soru açık kalıyor?"
+          },
+          "kaynak": {
+            "etiket": "Hangi kaynağa ya da veriye ulaşabiliyorsunuz?",
+            "ipucu": "Arşiv, karar, veri seti, görüşme izni. Ulaşamayacağınız kaynağa dayanan konu yürümez."
+          },
+          "sinir": {
+            "etiket": "Neyi kapsam dışında bırakıyorsunuz?",
+            "ipucu": "Dönem, ülke, kurum, yöntem sınırı ve nedeni."
+          }
+        }
+      },
+      "dersler": {
+        "ad": "Dersler ve seminer",
+        "ne": "Kredili dersleri ve seminer dersini bitirirsiniz. Ödevleri tez konunuza yakın seçerseniz tezin ilk okumalarını da yapmış olursunuz.",
+        "is": {
+          "1": "Her dersin ödev konusunu araştırma sorunuza yaklaştırın.",
+          "2": "Okuduğunuz her kaynak için künye, sayfa ve tek cümlelik not tutun.",
+          "3": "Araştırma yöntemi ve yayın etiği dersini erkenden alın.",
+          "4": "Kalan kredi ve seminer durumunuzu enstitüden teyit edin."
+        }
+      },
+      "yeterlik": {
+        "ad": "Yeterlik sınavı",
+        "ne": "Alanınızın temel konularına hâkimiyetiniz yazılı ve sözlü ölçülür. Başarısız olunan bölüme bir sonraki yarıyılda yeniden girilir; ikinci başarısızlıkta ilişik kesilir.",
+        "is": {
+          "1": "Yeterlik komitesinin konu listesini ve önceki yılların sorularını isteyin.",
+          "2": "Konuları haftalara bölün, her konu için bir sayfalık özet çıkarın.",
+          "3": "Yazılı sınavı süre tutarak en az iki kez deneyin.",
+          "4": "Tez sorunuzu birkaç dakikada anlatmayı deneyin."
+        }
+      },
+      "oneri": {
+        "ad": "Tez önerisi savunması",
+        "ne": "Araştırmanın amacını, yöntemini ve çalışma planını tez izleme komitesi önünde savunursunuz. Yazılı raporu savunmadan en az on beş gün önce üyelere vermeniz gerekir.",
+        "is": {
+          "1": "Aşağıdaki alanları doldurup rapor taslağını çıkarın.",
+          "2": "Raporu enstitünüzün öneri formuna aktarın.",
+          "3": "Raporu savunmadan en az on beş gün önce komite üyelerine verin.",
+          "4": "Komitenin vereceği süreye uyan bir sunum hazırlayın ve prova edin."
+        },
+        "alan": {
+          "amac": {
+            "etiket": "Araştırmanın amacı",
+            "ipucu": "Hangi soruyu cevaplayacaksınız ve cevap neyi değiştirecek?"
+          },
+          "onem": {
+            "etiket": "Alandaki yeri",
+            "ipucu": "En yakın çalışmalar ne diyor, sizin eklediğiniz ne?"
+          },
+          "yontem": {
+            "etiket": "Yöntem",
+            "ipucu": "Hangi kaynağı ya da veriyi, hangi ölçütle seçip nasıl inceleyeceksiniz?"
+          },
+          "plan": {
+            "etiket": "Çalışma planı",
+            "ipucu": "Bölümler ve her birinin bitiş tarihi. Sona düzeltme payı bırakın."
+          },
+          "risk": {
+            "etiket": "Aksayabilecek ne var, o zaman ne yapacaksınız?",
+            "ipucu": "Kaynağa ulaşamama, izin gecikmesi, mevzuat değişikliği."
+          }
+        }
+      },
+      "izleme": {
+        "ad": "Tez izleme raporları",
+        "ne": "Komite yılda en az iki kez toplanır: biri Ocak ile Haziran, biri Temmuz ile Aralık arasında. Tezin sonuçlanması için en az üç rapor gerekir. Bu aşama yazımla birlikte yürür.",
+        "is": {
+          "1": "Toplantı tarihlerini takviminize yazın.",
+          "2": "Raporu toplantıdan en az bir ay önce üyelere verin.",
+          "3": "Komitenin her uyarısını ve ona verdiğiniz cevabı yazılı tutun."
+        },
+        "alan": {
+          "yapilan": {
+            "etiket": "Bu dönemde yaptıklarınız",
+            "ipucu": "Biten bölüm, okunan kaynak, toplanan veri. Sayı ve tarih verin."
+          },
+          "sapma": {
+            "etiket": "Plandan sapan ne oldu?",
+            "ipucu": "Neyi, neden değiştirdiniz?"
+          },
+          "gelecek": {
+            "etiket": "Gelecek dönemin planı",
+            "ipucu": "Bitecek bölümler ve tarihleri."
+          }
+        }
+      },
+      "yazim": {
+        "ad": "Araştırma ve yazım",
+        "ne": "Asıl iş burada. Yazım masasında iddia kartından teslim kontrolüne kadar Kazu ile ilerlersiniz. Giriş bölümünü en son yeniden yazın.",
+        "is": {
+          "1": "Yazım masasında iddia kartını doldurun.",
+          "2": "Alt başlıkları sırayla okuyun; iddia adım adım ilerliyor mu bakın.",
+          "3": "Her bölümü önce kaba taslak olarak bitirin, sonra düzeltin.",
+          "4": "Biten her bölümü danışmanınıza iki somut soruyla gönderin.",
+          "5": "Bütün bölümler bitince girişi ve sonucu birlikte yeniden yazın."
+        }
+      },
+      "teslim": {
+        "ad": "Teslim ve benzerlik raporu",
+        "ne": "Bitmiş tezi danışmanınıza sunarsınız. Danışman, savunulabilir olduğuna ilişkin görüşüyle tezi enstitüye verir; enstitü intihal programı raporunu alır.",
+        "is": {
+          "1": "Yazım masasındaki teslim öncesi kontrolü bitirin.",
+          "2": "Tezi üniversitenizin yazım kılavuzuna göre biçimlendirin.",
+          "3": "Her atıfın kaynakçada, her kaynakça kaydının metinde karşılığı olduğunu denetleyin.",
+          "4": "Yapay zekâ kullandıysanız kurumunuzun beyan formunu doldurun.",
+          "5": "Tezi danışmanınıza sunun ve savunulabilirlik görüşünü isteyin."
+        }
+      },
+      "savunma": {
+        "ad": "Tez savunması",
+        "ne": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanır. Tezinizi sunar, ardından soruları cevaplarsınız. Aşağıdaki soruların cevabını yazabilen öğrenci savunmaya hazırdır.",
+        "is": {
+          "1": "Sekiz soruyu yazılı cevaplayın.",
+          "2": "Sunumu jürinin vereceği süreye indirin: soru, yöntem, bulgu, katkı, sınır.",
+          "3": "Bir arkadaşınıza jüri üyesi rolü verip prova yapın.",
+          "4": "Tezin çıktısında sık sorulacak sayfaları işaretleyin."
+        },
+        "alan": {
+          "katki": {
+            "etiket": "Teziniz olmasaydı alan neyi bilmeyecekti?",
+            "ipucu": "Bir cümlede katkınız."
+          },
+          "neden": {
+            "etiket": "Neden bu soruyu seçtiniz?",
+            "ipucu": "Kişisel ilgi değil, alandaki boşluk."
+          },
+          "yontem": {
+            "etiket": "Neden bu yöntem, neden başkası değil?",
+            "ipucu": "Elediğiniz seçeneği ve nedenini söyleyin."
+          },
+          "orneklem": {
+            "etiket": "Örnekleminiz neyi temsil ediyor, neyi etmiyor?",
+            "ipucu": "İncelediğiniz kaynak ya da verinin sınırı."
+          },
+          "itiraz": {
+            "etiket": "Size yöneltilebilecek en güçlü itiraz ne, cevabınız ne?",
+            "ipucu": "İtirazı sahibinin kabul edeceği biçimde kurun."
+          },
+          "karsi": {
+            "etiket": "Sonucunuzla çelişen kaynak hangisi, onu nasıl açıklıyorsunuz?",
+            "ipucu": "Çelişen kaynağı saklamayın."
+          },
+          "yeniden": {
+            "etiket": "Bugün yeniden başlasanız neyi farklı yapardınız?",
+            "ipucu": "Eksiği bildiğinizi gösterin."
+          },
+          "sonra": {
+            "etiket": "Bu tezden sonra cevaplanması gereken soru ne?",
+            "ipucu": "Araştırmanın açtığı yeni soru."
+          }
+        }
+      },
+      "sonrasi": {
+        "ad": "Düzeltme, teslim ve diploma",
+        "ne": "Jüri kabul, ret ya da düzeltme kararı verir. Düzeltmede tez aynı jüri önünde yeniden savunulur. Kabul edilen tezin ciltli kopyaları tez sınavından itibaren bir ay içinde enstitüye verilir.",
+        "is": {
+          "1": "Jürinin her düzeltme isteğini madde madde yazın, karşısına yaptığınız değişikliği ekleyin.",
+          "2": "Ciltli kopyaları bir ay içinde enstitüye teslim edin.",
+          "3": "Tezinizden çıkaracağınız makalenin sorusunu yazın."
+        }
       }
     }
   }

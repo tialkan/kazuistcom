@@ -379,3 +379,116 @@
   color: #b42318;
   font-weight: 700;
 }
+
+/* thesis journey (/kazu/yol) */
+.kazu-ust__bag {
+  margin-left: auto;
+  color: inherit;
+}
+.kazu-yol__ic {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+.kazu-yol__ic h1 {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+.kazu-yol__kur {
+  margin: 24px auto;
+}
+.kazu-metin-dugme {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+.kazu-yol__simdi {
+  margin: 20px 0 28px;
+  padding: 16px 20px;
+  border: 1px solid #d0d7de;
+  border-left: 4px solid #1f2328;
+  border-radius: 8px;
+  background: #f6f7f9;
+}
+.kazu-yol__simdi h2 {
+  margin: 0;
+  color: #5c6470;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.kazu-yol__simdi p {
+  margin: 4px 0 0;
+}
+.kazu-yol__simdi .kazu-yol__buyuk {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.kazu-yol__iki {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.kazu-yol .kazu-asamalar button {
+  align-items: flex-start;
+  padding: 9px 8px;
+  font-size: 0.95rem;
+}
+.kazu-yol .kazu-no {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.kazu-sure {
+  display: block;
+  color: #5c6470;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.kazu-sure--gecti {
+  color: #b42318;
+  font-weight: 600;
+}
+.kazu-yol__asama h2 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+}
+.kazu-yol__asama h3 {
+  margin: 20px 0 4px;
+  font-size: 1rem;
+}
+.kazu-yol__bag {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+.kazu-yol__tarih {
+  max-width: 420px;
+}
+.kazu-yol__not {
+  margin-top: 40px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+.kazu-giris__yol {
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  background: #f6f7f9;
+}
+.kazu-giris__yol h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.kazu-giris__yol p {
+  margin: 2px 0 10px;
+}
+@media (max-width: 760px) {
+  .kazu-yol__iki {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
