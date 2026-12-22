@@ -7,7 +7,8 @@ const KELIME = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
 const SINIR = 60 * 1024 * 1024;
 const GIRDI_SINIRI = 2000;
 
-export const kelimeSay = (metin: string) => (metin.match(KELIME) ?? []).length;
+/** NFC first: a combining mark is not a letter, so "ü" typed as two code points would split its word. */
+export const kelimeSay = (metin: string) => (metin.normalize('NFC').match(KELIME) ?? []).length;
 
 export interface KelimeSayimi {
   words: number;
@@ -20,6 +21,7 @@ export function docxKelimeSayimi(bayt: Uint8Array): KelimeSayimi {
   if (!(bayt[0] === 0x50 && bayt[1] === 0x4b && bayt[2] === 0x03 && bayt[3] === 0x04))
     throw new YuklemeHatasi('tur_uyusmuyor');
   let girdi = 0;
+  const gorulen = new Set<string>();
   let dosyalar: Record<string, Uint8Array>;
   try {
     dosyalar = unzipSync(bayt, {
@@ -27,7 +29,9 @@ export function docxKelimeSayimi(bayt: Uint8Array): KelimeSayimi {
         girdi += 1;
         if (girdi > GIRDI_SINIRI) throw new YuklemeHatasi('zip_bomba');
         if (f.name !== 'word/document.xml' && f.name !== 'word/footnotes.xml') return false;
-        if (f.originalSize > SINIR) throw new YuklemeHatasi('zip_bomba');
+        // The same name twice would inflate the same data again and again.
+        if (gorulen.has(f.name) || f.originalSize > SINIR) throw new YuklemeHatasi('zip_bomba');
+        gorulen.add(f.name);
         return true;
       },
     });
