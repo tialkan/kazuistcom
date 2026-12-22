@@ -8,9 +8,8 @@ import Placeholder from '@tiptap/extension-placeholder';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { BOS_CALISMA, type Calisma, type PmDugum } from '../_cekirdek/analiz.ts';
 import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
-import { bagiKopar, type Belge } from '../_cekirdek/hesap.ts';
+import { bagi, imza, yerelKopya, type Bag, type Icerik, type YerelKopya } from '../_cekirdek/hesap.ts';
 import { cevaplariCoz } from '../_cekirdek/yorum.ts';
-import { kayitlar, kayitlariBirlestir } from '../_cekirdek/yz-kayit.ts';
 import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
 import { KazuPanel } from './KazuPanel.tsx';
 
@@ -22,29 +21,32 @@ type Taslak = { tur: Tur; baslik: string; govde: unknown; calisma?: Calisma; idd
 const ANAHTAR = 'kazu.taslak.v1';
 const TURLER = Object.keys(tr.iskelet) as Tur[];
 
-function oku(): Taslak | null {
-  try {
-    const ham = localStorage.getItem(ANAHTAR);
-    return ham ? (JSON.parse(ham) as Taslak) : null;
-  } catch {
-    return null;
-  }
+type Uygula = (i: Icerik, bag: Bag) => boolean;
+const oku = (yerel: YerelKopya) => yerel.oku() as Taslak | null;
+
+/** The draft as the account keeps it. */
+const taslakIcerigi = ({ baslik, ...body }: Taslak): Icerik => ({ title: baslik.slice(0, 200), body });
+
+/** The draft in an account document, or null when it holds none this version can open. */
+function icerikten({ title, body }: Icerik): Taslak | null {
+  const { tur, govde, calisma } = body as Partial<Taslak>;
+  if ((govde as { type?: unknown } | undefined)?.type !== 'doc') return null;
+  return {
+    tur: TURLER.find((t) => t === tur) ?? 'tez',
+    baslik: title,
+    govde,
+    ...(calisma ? { calisma } : {}),
+  };
 }
 
-/** False in private mode or with full storage: the page keeps working, but it must not say "saved". */
-function yaz(t: Taslak): boolean {
-  try {
-    localStorage.setItem(ANAHTAR, JSON.stringify(t));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** A new draft replaces the only saved one, so ask first. Read again: another tab may have saved since. */
-function ezmeOnayi(): boolean {
-  const eski = oku();
+/**
+ * Another draft replaces the only one saved here, so ask first, unless the account holds the same text. Read again:
+ * another tab may have saved since.
+ */
+function ezmeOnayi(yerel: YerelKopya): boolean {
+  const eski = oku(yerel);
   if (!eski) return true;
+  if (yerel.bag && yerel.bag.imza === imza(taslakIcerigi(eski))) return true;
   const ad = eski.baslik?.trim() || tr.giris.adsiz;
   return window.confirm(tr.giris.ezmeOnay.replace('{ad}', () => ad));
 }
@@ -60,49 +62,41 @@ function iskelet(tur: Tur) {
   };
 }
 
-/** The draft in an account document, or null when it holds none this version can open. */
-function belgedenTaslak(b: Belge): Taslak | null {
-  const { tur, govde, calisma } = b.body as Partial<Taslak>;
-  if ((govde as { type?: unknown } | undefined)?.type !== 'doc') return null;
-  return {
-    tur: TURLER.find((t) => t === tur) ?? 'tez',
-    baslik: b.title,
-    govde,
-    ...(calisma ? { calisma } : {}),
-  };
-}
-
 export function YazimMasasi({ hesapAcik }: { hesapAcik: boolean }) {
   const [taslak, setTaslak] = useState<Taslak | null>(null);
   const [kayitli, setKayitli] = useState<Taslak | null>(null);
   const [hazir, setHazir] = useState(false);
   const [surum, setSurum] = useState(0);
+  const [yerel] = useState(() => yerelKopya(ANAHTAR));
   useEffect(() => {
-    setKayitli(oku());
+    setKayitli(oku(yerel));
     setHazir(true);
-  }, []);
+  }, [yerel]);
   if (!hazir) return <div className="kazu" />;
-  const hesaptan = (b: Belge) => {
-    const t = belgedenTaslak(b);
-    if (!t) return;
-    kayitlariBirlestir(b.body.yz);
-    yaz(t);
+  /** Opens a text of the account; the desk is built again around it. */
+  const uygula = (i: Icerik, bag: Bag) => {
+    const t = icerikten(i);
+    if (!t || !yerel.yaz(t, bag)) return false;
     setTaslak(t);
     setSurum((n) => n + 1);
+    return true;
   };
-  if (!taslak) return <Giris kayitli={kayitli} onBasla={setTaslak} hesaptan={hesapAcik ? hesaptan : null} />;
-  return <Masa key={surum} ilk={taslak} hesapAcik={hesapAcik} hesaptan={hesaptan} />;
+  if (!taslak)
+    return <Giris kayitli={kayitli} onBasla={setTaslak} yerel={yerel} uygula={hesapAcik ? uygula : null} />;
+  return <Masa key={surum} ilk={taslak} yerel={yerel} hesapAcik={hesapAcik} uygula={uygula} />;
 }
 
 function Giris({
   kayitli,
   onBasla,
-  hesaptan,
+  yerel,
+  uygula,
 }: {
   kayitli: Taslak | null;
   onBasla: (t: Taslak) => void;
+  yerel: YerelKopya;
   /** Null while storing in the account is off. */
-  hesaptan: ((b: Belge) => void) | null;
+  uygula: Uygula | null;
 }) {
   const [tur, setTur] = useState<Tur>('makale');
   const [baslik, setBaslik] = useState('');
@@ -142,27 +136,20 @@ function Giris({
             type="button"
             className="kazu-birincil"
             onClick={() => {
-              if (!ezmeOnayi()) return;
-              bagiKopar('taslak'); // the old draft stays in the account
+              if (!ezmeOnayi(yerel)) return;
+              yerel.yeni();
               onBasla({ tur, baslik: baslik.trim(), govde: iskelet(tur), calisma: BOS_CALISMA });
             }}
           >
             {tr.giris.basla}
           </button>
           {kayitli ? (
-            <button type="button" className="kazu-ikincil" onClick={() => onBasla(oku() ?? kayitli)}>
+            <button type="button" className="kazu-ikincil" onClick={() => onBasla(oku(yerel) ?? kayitli)}>
               {tr.giris.devam}
             </button>
           ) : null}
         </div>
-        {hesaptan ? (
-          <HesaptanAc
-            tur="taslak"
-            onAc={(b) => {
-              if (ezmeOnayi()) hesaptan(b);
-            }}
-          />
-        ) : null}
+        {uygula ? <HesaptanAc tur="taslak" onAc={(b) => !ezmeOnayi(yerel) || uygula(b, bagi(b))} /> : null}
       </section>
     </div>
   );
@@ -170,12 +157,14 @@ function Giris({
 
 function Masa({
   ilk,
+  yerel,
   hesapAcik,
-  hesaptan,
+  uygula,
 }: {
   ilk: Taslak;
+  yerel: YerelKopya;
   hesapAcik: boolean;
-  hesaptan: (b: Belge) => void;
+  uygula: Uygula;
 }) {
   const [baslik, setBaslik] = useState(ilk.baslik);
   const [calisma, setCalisma] = useState<Calisma>({
@@ -221,14 +210,15 @@ function Masa({
         : null,
   });
 
-  const hesap = useHesap({
-    acik: hesapAcik,
+  const taslak = (): Taslak => ({ tur: ilk.tur, ...son.current, govde: editor?.getJSON() ?? ilk.govde });
+  /** Another text took the place of this one: a late autosave of this desk must not write the old one back. */
+  const degisti = useRef(false);
+  const hesap = useHesap(hesapAcik, {
     tur: 'taslak',
-    icerik: () => ({
-      title: son.current.baslik.slice(0, 200),
-      body: { tur: ilk.tur, ...son.current, govde: editor?.getJSON() ?? ilk.govde, yz: kayitlar() },
-    }),
-    uygula: hesaptan,
+    yerel,
+    govde: taslak,
+    icerik: () => taslakIcerigi(taslak()),
+    uygula: (i, bag) => (degisti.current = uygula(i, bag)),
   });
   const hesapIslem = hesap.islem;
   const [kayit, setKayit] = useState<KayitDurumu>('bekliyor');
@@ -238,10 +228,12 @@ function Masa({
   useEffect(() => {
     if (!editor) return;
     const k = kayitci(() => {
+      if (degisti.current) return true;
       const g = editor.getJSON();
       setGovde(g as PmDugum); // the panel reads the same version that is saved
+      const oldu = yerel.yaz({ tur: ilk.tur, ...son.current, govde: g });
       hesapIslem.current?.degisti();
-      return yaz({ tur: ilk.tur, ...son.current, govde: g });
+      return oldu;
     }, setKayit);
     kayitciRef.current = k;
     k.degisti();
@@ -259,7 +251,7 @@ function Masa({
       window.removeEventListener('pagehide', k.simdi);
       document.removeEventListener('visibilitychange', gizlendi);
     };
-  }, [editor, ilk.tur, hesapIslem]);
+  }, [editor, ilk.tur, yerel, hesapIslem]);
   useEffect(() => {
     if (son.current.baslik === baslik && son.current.calisma === calisma) return;
     son.current = { baslik, calisma };

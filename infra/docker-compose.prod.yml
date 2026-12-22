@@ -58,6 +58,10 @@ services:
       - random_page_cost=1.1
       - -c
       - log_min_duration_statement=1000
+      # A slow statement is logged with its text and duration, never with its values: those are thesis text and e-mail
+      # addresses (ADR-0039, ADR-0042 item 9). The default writes them in full.
+      - -c
+      - log_parameter_max_length=0
     volumes:
       - pgdata:/var/lib/postgresql
     shm_size: 1g
@@ -166,6 +170,8 @@ services:
       KAZUIST_ENV: ${KAZUIST_ENV:?}
       # Optional, empty by default; read by apps/web/src/app/(kabuk)/_kabuk/yayin.ts (on-yuz, PR 103).
       KAZUIST_MODULLER: ${KAZUIST_MODULLER:-}
+      # 1 lets students keep /kazu drafts in their account; stays empty until the legal texts are ready (ADR-0042).
+      KAZUIST_KAZU_HESAP: ${KAZUIST_KAZU_HESAP:-}
       APP_URL: ${APP_URL:?}
       BETTER_AUTH_URL: ${APP_URL:?}
       DATABASE_URL: postgres://kazuist:${POSTGRES_PASSWORD:?}@postgres:5432/kazuist

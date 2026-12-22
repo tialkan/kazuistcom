@@ -33,3 +33,11 @@ sunucuda saklanabilir. İstemci henüz bağlı değildir; bağlanması aşağıd
 ## Aciliyet
 
 Sunucu kodu bu olmadan birleşebilir (tablo boş kalır). İstemcinin üretimde hesaba kaydetmesi bunu bekler.
+
+## Ek (orkestra, 23 Aralık 2026): istemci yazıldı
+
+- Saklama öğrencinin "Hesabımda sakla" ve "Hesabıma kaydet" düğmeleriyle başlar; ekrandaki kısa açıklama
+  `packages/i18n/tr/kazu.json` `hesap.onay` metnidir ve aydınlatma metnine bağlanır. Metni denetleyin.
+- Belgeyle birlikte yapay zekâ kullanım kaydı da gider: tarih, adım, model adı ve rastgele bir numara; metin içermez.
+- Yeni `localStorage` anahtarları: `kazu.taslak.yedek.v1` ve `kazu.yolculuk.yedek.v1` (çakışmada seçilmeyen metin).
+- Üretimde kapalıdır; bu istek kapanınca `KAZUIST_KAZU_HESAP=1` ile açılır.
