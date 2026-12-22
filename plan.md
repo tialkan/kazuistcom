@@ -60,6 +60,10 @@ Atıf kısaltmaları: "wt.N" webtasarim.md'nin N numaralı maddesi, "sy.N" sitey
 
 ## 1. Yönetici özeti ve ana kararlar
 
+Kazuist'in ana amacı, lisansüstü öğrenciye akademik yazımda sanal danışmanlık yapmaktır: tez konusuna karar vermekten
+savunmaya kadar hangi aşamada olduğunu, sıradaki işi ve yazdığındaki zayıf yeri gösterir (K-21, ADR-0041, 23 Aralık 2026).
+Aşağıdaki modüller bu yolculuğun araçlarıdır.
+
 Kazuist 1.0; Türk hukuk kaynaklarında arama, her cümlesini kaynağa bağlayan kaynaklı özet, atıf ağı, tez ve makale şablonu, yazma koçu Kalemcik, HMGS hazırlığı dahil pratik çalışmalar ve /tespit yazım kuralları denetleyicisini tek hesapta sunan web platformudur (Turkuaz Kampüs 6 Kasım 2026'da kapsamdan çıktı, ADR-0031). Bütün ürün özellikleri ücretsizdir. YZ işlemleri günlük ücretsiz hak, ücretsiz BYOK veya isteğe bağlı platform kredisiyle çalışır. Tek gelir platform kredisi satışıdır (27 Ekim 2026, ADR-0029).
 
 Hedef takvim (ayrıntı bölüm 18):
@@ -98,6 +102,7 @@ Ana kararlar:
 | K-18 | Yayın kapıları: webtools robotları ve RAG, anonimleştirme, ödeme, güvenlik ölçütleri. | Eski projelerin dersleri. |
 | K-19 | IP: kod Kulular'ın GitHub organizasyonunda özel depoda. ADR ve commit geçmişi tarihli arka plan IP kaydıdır. | Eurostars brifingi: arka plan IP taraflarda kalır, çekirdek yazılım Kulular'dadır. |
 | K-20 | Ajan düzeni: önce sözleşme (Dalga 0), sonra yol sahipliğiyle paralel dalgalar; worktree izolasyonu; işi üretmemiş bağımsız denetçi. | Hız ve çakışmasız birleşme. |
+| K-21 | Ana amaç: lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlık. Merkez `/kazu`; arama, özet, rehber ve şablonlar ona hizmet eder. Kazu metni yazmaz, sorgular; resmî danışmanın yerine geçtiği söylenmez (ADR-0041). | Tarık'ın 23 Aralık 2026 kararı. K-01 değişmez, bu amaç onun üstüne kurulur. |
 
 ---
 
@@ -172,6 +177,7 @@ Ana kararlar:
 | Kaydettiklerim | FR-23..25 | Tamamı (FR-24 dahil) | | |
 | Atıf ağı | FR-26..31 | HGK, İBK, AYM; FR-31 editör kuyruğuyla | CGK, İDDK, VDDK | Daireler, FR-100 |
 | Rehberler | FR-32..38 | FR-32..37 | FR-38 panelden düzenleme | |
+| Sanal danışman (Kazu) | yok | FR-111..116 | Bölüm bölüm saklama, sürüm geçmişi | |
 | Yazma zamanı | FR-39..56 | Tamamı (FR-43 hariç), FR-91, FR-92 | FR-43 | Word eklentisi |
 | Pratik | FR-57..62 | 4 oyun, FR-94, FR-93; akademisyene özel deste | FR-61 derse atama ve rapor | FR-99 |
 | Turkuaz Kampüs | FR-63..73 | | | Kapsam dışı (ADR-0031) |
@@ -214,6 +220,12 @@ Ana kararlar:
 | FR-108 | Kaldırma ve düzeltme talebi: 72 saat içinde geçici gizleme kararı; KVKK m.13 başvurularında en geç 30 gün içinde cevap. | 1.0 |
 | FR-109 | YZ izni ekranı: sorunun maskelendiği ve hangi sağlayıcıya gideceği açıkça yazılır, açık onay alınır (Apple 5.1.2(i), KVKK aydınlatma). | 1.0 |
 | FR-110 | iOS satın alma (StoreKit 2) ve iki platformda ortak cüzdan. | iOS 1.0 |
+| FR-111 | Tez yol haritası: program ve yarıyıla göre aşamalar, yönetmelik süreleri (madde numarasıyla) ve sıradaki iş. | 1.0 |
+| FR-112 | Kazu'nun geri bildirimi: öğrencinin metninden birebir alıntıya bağlı en çok dört yorum; metin yazmaz, kaynak adı vermez; yalnız BYOK ve düğmeyle. | 1.0 |
+| FR-113 | Konu, tez önerisi ve izleme raporu çalışma alanları; Word çıktısı. | 1.0 |
+| FR-114 | Savunma provası: jüri soruları, yazılı cevap ve Kazu'nun yorumu. | 1.0 |
+| FR-115 | Yapay zekâ kullanım kaydı ve beyan taslağı. | 1.0 |
+| FR-116 | Taslağın ve yol haritasının hesapta saklanması, sürüm çakışmasında ezmeme (ADR-0042). | 1.0 |
 
 ### 3.3 1.0 dışında kalanlar
 
@@ -223,7 +235,7 @@ Kişiye özgü hukuki görüş, Google Scholar sonuçlarını çekme, OCR, SMS, 
 
 Takvim kayarsa şu sırayla 1.1'e kayar: AYM atıf ağı (HGK ve İBK kalır), derin özet, dergi profili hedefinin 60'tan 25'e inmesi, HMGS soru hedefinin 600'den 400'e inmesi, EUR-Lex seti.
 
-Hiçbir zaman kısılmayanlar: alıntı doğrulaması, anonimleştirme kapıları, ödeme defteri testleri, hukuki metinler, güvenlik kapıları, URL koruma.
+Hiçbir zaman kısılmayanlar: danışmanlık yolculuğu (FR-111..114), alıntı doğrulaması, anonimleştirme kapıları, ödeme defteri testleri, hukuki metinler, güvenlik kapıları, URL koruma.
 
 ---
 
@@ -625,6 +637,7 @@ Her modda, sorgu ve kullanıcı metni dışarı çıkmadan önce: yapısal tanı
 | Derin özet | Sonnet 5.5 | Orta sınıf | 20.000 / 1.200 |
 | Kural çıkarma | Haiku 5.5, düşüşte Sonnet 5.5 | Orta sınıf | 80.000 / 3.000 |
 | Atıf çıkarma (toplu, anonim metin) | Haiku 5.5, Batch API (%50 indirim) | Kullanılmaz | 20.000 / 1.500 |
+| Kazu geri bildirimi (FR-112) | Yok, yalnız BYOK | Orta sınıf | 6.000 / 1.200 |
 | Kart taslağı (editör hattı) | Sonnet 5.5 | Kullanılmaz | 6.000 / 800 |
 | Kart taslağı (akademisyen) | Haiku 5.5 | Hızlı sınıf | 3.000 / 400 |
 
@@ -844,6 +857,7 @@ webtasarim.md'nin tamamı bağlayıcıdır. Kazuist'e özgü kararlar (parantez 
 | /atif-agi | Atıf ağı |
 | /rehberler/... | Makale rehberi, tez rehberi, Zotero ve EndNote, kontrol listesi |
 | /yazma, /yazma/sablon, /yazma/dergiler/[slug], /kalemcik | Yazma zamanı |
+| /kazu, /kazu/yol | Yazım masası ve tez yol haritası (ADR-0040, ADR-0041) |
 | /pratik, /pratik/hmgs | Oyunlar ve HMGS |
 | /tespit | Yazım kuralları istemi ve tarayıcı içi iz denetleyicisi (ADR-0031) |
 | /kaydettiklerim | Kaydedilenler |
@@ -1934,6 +1948,8 @@ Mevzuat ve kurumlar:
 - Mesafeli Sözleşmeler Yönetmeliği (RG 29188): https://www.lexpera.com.tr/resmi-gazete/metin/mesafeli-sozlesmeler-yonetmeligi-29188
 - Abonelik Sözleşmeleri Yönetmeliği (RG 29246): https://www.alomaliye.com/2015/01/24/abonelik-sozlesmeleri-yonetmeligi/
 - TKHK m.52 notu: https://www.erdem-erdem.av.tr/bilgi-bankasi/abonelik-sozlesmelerinin-sona-erdirilmesi
+- Lisansüstü Eğitim ve Öğretim Yönetmeliği (okuma 23.12.2026): https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5
+- YÖK üretken yapay zekâ etik rehberi, Mayıs 2024 (okuma 23.12.2026, üniversite kopyası): https://www.okan.edu.tr/uploads/pages/tez-proje-yazim-kilavuzu/yuksekogretimde-uretken-yapay-zeka-kullanimi-24082026.pdf
 - Yurt dışı aktarım Yönetmeliği: https://www.erdem-erdem.av.tr/bilgi-bankasi/kisisel-verilerin-yurt-disina-aktarilmasinda-yasanan-son-gelismeler
 - TCMB 6493 m.12/2 rehberi: https://www.lexpera.com.tr/mevzuat/kilavuzlar/6493-sayili-kanun-un-12-nci-maddesinin-ikinci-fikrasinin-b-ve-h-bentleri-uyarinca-kanun-kapsami-4
 - ÖSYM HMGS 2026 kılavuzu: https://dokuman.osym.gov.tr/pdfdokuman/2026/HMGS-1/bkilavuz09032026.pdf

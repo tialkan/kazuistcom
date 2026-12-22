@@ -56,7 +56,7 @@ test('the panel keeps its work and the check follows the text', async ({ page })
   await basla(page, 'Panel taslağı');
   const panel = page.getByRole('complementary', { name: 'Kazu' });
   await panel
-    .getByRole('textbox', { name: 'Bir cümlelik cevabın ne?' })
+    .getByRole('textbox', { name: 'Bir cümlelik cevabınız ne?' })
     .fill('Bilgilendirme tek başına yetmez.');
   await panel.getByRole('button', { name: /Teslim öncesi kontrol/ }).click();
   const ozet = panel.getByRole('listitem').filter({ hasText: 'Özet bölümü boş değil' });
@@ -67,7 +67,7 @@ test('the panel keeps its work and the check follows the text', async ({ page })
   await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
   await page.reload();
   await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
-  await expect(panel.getByRole('textbox', { name: 'Bir cümlelik cevabın ne?' })).toHaveValue(
+  await expect(panel.getByRole('textbox', { name: 'Bir cümlelik cevabınız ne?' })).toHaveValue(
     'Bilgilendirme tek başına yetmez.',
   );
 });
@@ -85,5 +85,5 @@ test('a draft saved before the panel existed still opens with its claim card', a
   await page.goto('/kazu');
   await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
   await expect(page.getByRole('textbox', { name: 'Metin' })).toContainText('Eski metin.');
-  await expect(page.getByRole('textbox', { name: 'Araştırma sorun ne?' })).toHaveValue('Eski sorun');
+  await expect(page.getByRole('textbox', { name: 'Araştırma sorunuz ne?' })).toHaveValue('Eski sorun');
 });
