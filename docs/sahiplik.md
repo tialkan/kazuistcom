@@ -81,3 +81,8 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
   `docs/kararlar.md`, `docs/ORKESTRA-DEVIR.md`. Kök simge ve meta dosyaları da (`apps/web/src/app/{icon.svg,favicon.ico,
   apple-icon.png,manifest.ts,opengraph-image.tsx}`, `apps/web/public/icon-*.png`) tabloda yoktur. `apps/ios/**`, `docs/appstore/**` ve `tests/load/**` planlanan
   yollardır, depoda henüz yoktur. (denetim, 22 Aralık 2026)
+- 2026-12-23, mimar (ADR-0042, orkestranın görevlendirmesi): yeni yollar `apps/web/src/app/api/v1/kazu-documents/**`,
+  `apps/web/src/server/kazu/**` ve `packages/i18n/tr/kazu-belgeler.json` (`/kazu` belge uçları, deposu ve hata metinleri).
+  Mimar yazdı; `apps/web/src/app/kazu/**` ile birlikte orkestranındır, uç şekli sözleşmeden gelir. Aynı görevle kimlik
+  yollarına dokunuldu: `apps/web/src/server/auth/account.ts` (hesap verisi indirmeye `kazuDocuments`) ve
+  `apps/worker-node/src/account/**` (purge adımı ve testi); sahipleri değişmedi.
