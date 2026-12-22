@@ -1,6 +1,7 @@
 import { asc, desc, eq, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { AccountPurgePayload, ConsentInput, MePatch } from '@kazuist/contracts';
+import { documentsAsText } from '../kazu/documents.ts';
 import { runHook } from './auth.ts';
 import { writeAudit } from './audit.ts';
 import type { AuthContext } from './context.ts';
@@ -177,10 +178,7 @@ export async function recordConsent(
   return { kind: row.kind, version: row.version, granted: row.granted, at: row.createdAt.toISOString() };
 }
 
-/**
- * KVKK m.11 data export: everything kimlik holds about the caller and the /kazu documents with their full text
- * (ADR-0042). Secrets and hashes are left out.
- */
+/** KVKK m.11 data export: everything kimlik holds about the caller. Secrets and hashes are left out. */
 export async function exportData(ctx: AuthContext, userId: string) {
   const db = ctx.db;
   const [user] = await db
@@ -225,19 +223,6 @@ export async function exportData(ctx: AuthContext, userId: string) {
     .select()
     .from(schema.notificationPrefs)
     .where(eq(schema.notificationPrefs.userId, userId));
-  const kazuDocuments = await db
-    .select({
-      id: schema.kazuDocuments.id,
-      kind: schema.kazuDocuments.kind,
-      title: schema.kazuDocuments.title,
-      version: schema.kazuDocuments.version,
-      createdAt: schema.kazuDocuments.createdAt,
-      updatedAt: schema.kazuDocuments.updatedAt,
-      body: schema.kazuDocuments.body,
-    })
-    .from(schema.kazuDocuments)
-    .where(eq(schema.kazuDocuments.userId, userId))
-    .orderBy(asc(schema.kazuDocuments.createdAt));
   const activity = await db
     .select({
       action: schema.auditLog.action,
@@ -258,7 +243,6 @@ export async function exportData(ctx: AuthContext, userId: string) {
     eduVerifications: edu,
     consents: await listConsents(ctx, userId),
     notificationPrefs: notificationPrefs ?? null,
-    kazuDocuments,
     activity,
   };
 }
@@ -277,18 +261,34 @@ const csvCell = (v: unknown): string => {
   return `"${safe.replace(/"/g, '""')}"`;
 };
 
+const csvRow = (section: string, i: number, row: unknown): string => {
+  const cells: [string, unknown][] =
+    row !== null && typeof row === 'object' && !(row instanceof Date) ? Object.entries(row) : [['', row]];
+  return cells.map(([k, v]) => `${[section, i, k, v].map(csvCell).join(',')}\r\n`).join('');
+};
+
 /** Long CSV: section, row index, field, value. One file keeps every section readable. */
 export function toCsv(data: Record<string, unknown>): string {
-  const lines = ['section,row,field,value'];
-  for (const [section, value] of Object.entries(data)) {
-    const rows = Array.isArray(value) ? value : [value];
-    rows.forEach((row, i) => {
-      if (row !== null && typeof row === 'object' && !(row instanceof Date)) {
-        for (const [k, v] of Object.entries(row)) lines.push([section, i, k, v].map(csvCell).join(','));
-      } else {
-        lines.push([section, i, '', row].map(csvCell).join(','));
-      }
-    });
+  const rows = Object.entries(data).flatMap(([section, value]) =>
+    (Array.isArray(value) ? value : [value]).map((row, i) => csvRow(section, i, row)),
+  );
+  return `section,row,field,value\r\n${rows.join('')}`;
+}
+
+/**
+ * The export file in pieces: exportData and then the /kazu documents with their full text (ADR-0042). A document can
+ * be 2 MB, so they are read one at a time and never parsed here; the pieces hold only the bytes of the file.
+ */
+export async function exportFile(ctx: AuthContext, userId: string, format: 'json' | 'csv') {
+  const data = await exportData(ctx, userId);
+  const csv = format === 'csv';
+  const parts = [Buffer.from(csv ? toCsv(data) : `${JSON.stringify(data).slice(0, -1)},"kazuDocuments":[`)];
+  let i = 0;
+  for await (const { meta, body } of documentsAsText(ctx.db, userId)) {
+    const json = () => `${i ? ',' : ''}${JSON.stringify(meta).slice(0, -1)},"body":${body}}`;
+    parts.push(Buffer.from(csv ? csvRow('kazuDocuments', i, { ...meta, body }) : json()));
+    i += 1;
   }
-  return lines.join('\r\n') + '\r\n';
+  if (!csv) parts.push(Buffer.from(']}'));
+  return parts;
 }

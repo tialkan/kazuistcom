@@ -61,18 +61,19 @@ async function readLimited(req: Request): Promise<{ value: unknown } | 'too_larg
   }
 }
 
-/** The validated input with its body as the text to store, or the error response. */
+/** The validated input with its body only as the text to store, so the parsed one is free, or the error response. */
 async function readInput<T extends { title: string; body: unknown }>(
   req: Request,
   input: z.ZodType<T>,
-): Promise<{ data: T; stored: StoredBody } | Response> {
+): Promise<{ data: Omit<T, 'body'>; stored: StoredBody } | Response> {
   const raw = await readLimited(req);
   if (raw === 'too_large') return tooLarge();
   const parsed = input.safeParse(raw.value);
   if (!parsed.success) return apiError('bad_request');
-  const text = storableJson(parsed.data.body);
+  const { body, ...data } = parsed.data;
+  const text = storableJson(body);
   if (Buffer.byteLength(text) > KAZU_BODY_MAX_BYTES) return tooLarge();
-  return { data: parsed.data, stored: { title: parsed.data.title, json: text } };
+  return { data, stored: { title: parsed.data.title, json: text } };
 }
 
 const documentId = (params: Record<string, string>) => z.uuid().safeParse(params.id).data;

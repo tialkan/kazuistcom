@@ -320,17 +320,29 @@ describe('nothing the user wrote is lost', () => {
 describe('KVKK m.11 export', () => {
   it('holds the documents of the caller with their text, in JSON and CSV, and of nobody else', async () => {
     const t = await created(a, draft('Dışa aktarılan', 'Yayımlanmamış tez metni'));
+    h.clock.now = new Date(h.clock.now.getTime() + 60_000);
     const y = await created(a, roadMap);
     await created(b, draft('Başkasının tezi', 'başkasının metni'));
-    const text = await (await meExport(api('/v1/me/export?format=json', a))).text();
-    expect((JSON.parse(text) as { kazuDocuments: unknown[] }).kazuDocuments).toEqual([
-      { ...t, body: draft('', 'Yayımlanmamış tez metni').body },
+    const res = await meExport(api('/v1/me/export?format=json', a));
+    expect(res.headers.get('content-type')).toBe('application/json');
+    expect(res.headers.get('content-disposition')).toMatch(/kazuist-verilerim-.*\.json/);
+    const text = await res.text();
+    const data = JSON.parse(text) as { user: { email: string }; kazuDocuments: unknown[] };
+    expect(data.user.email).toMatch(/^kazu-a-/);
+    expect(data.kazuDocuments.map((d) => KazuDocument.parse(d))).toEqual([
       { ...y, body: roadMap.body },
+      { ...t, body: draft('', 'Yayımlanmamış tez metni').body },
     ]);
     const csv = await (await meExport(api('/v1/me/export?format=csv', a))).text();
-    expect(csv).toContain('"kazuDocuments","0","title","Dışa aktarılan"');
+    expect(csv).toContain('"kazuDocuments","1","title","Dışa aktarılan"');
     expect(csv).toContain('Yayımlanmamış tez metni');
+    expect(csv.endsWith('\r\n')).toBe(true);
     expect(text + csv).not.toMatch(/başkasının/i);
+  });
+
+  it('is valid without any document', async () => {
+    const r = await meExport(api('/v1/me/export', a));
+    expect(await r.json()).toMatchObject({ kazuDocuments: [] });
   });
 });
 

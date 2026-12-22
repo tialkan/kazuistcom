@@ -84,5 +84,5 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
 - 2026-12-23, mimar (ADR-0042, orkestranın görevlendirmesi): yeni yollar `apps/web/src/app/api/v1/kazu-documents/**`,
   `apps/web/src/server/kazu/**` ve `packages/i18n/tr/kazu-belgeler.json` (`/kazu` belge uçları, deposu ve hata metinleri).
   Mimar yazdı; `apps/web/src/app/kazu/**` ile birlikte orkestranındır, uç şekli sözleşmeden gelir. Aynı görevle kimlik
-  yollarına dokunuldu: `apps/web/src/server/auth/account.ts` (hesap verisi indirmeye `kazuDocuments`) ve
+  yollarına dokunuldu: `apps/web/src/server/auth/{account,handlers}.ts` (hesap verisi indirmeye `kazuDocuments`) ve
   `apps/worker-node/src/account/**` (purge adımı ve testi); sahipleri değişmedi.

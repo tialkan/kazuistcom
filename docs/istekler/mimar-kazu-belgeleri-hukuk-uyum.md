@@ -4,7 +4,9 @@ Kimden: mimar (dal mimar/kazu-belgeleri, ADR-0042). Kime: hukuk-uyum. Hukuki met
 
 ## Ne değişiyor
 
-`/kazu` taslağı bugün yalnız tarayıcıdadır. Sözleşme v1.7 ile oturum açmış kullanıcının yazım taslakları ve tez yol haritası
+`/kazu` taslağı ve `/kazu/yol` yol haritası bugün yalnız tarayıcıdadır. Bu istek hesapta saklama içindir; YZ geri bildiriminin
+metinleri ayrı istektedir (`orkestra-kazu-hukuki-metin.md`; onun 3. maddesi bugünkü "yalnız cihazda" hâlini ister, iki
+istek aynı satırlarda birleşir). Sözleşme v1.7 ile oturum açmış kullanıcının yazım taslakları ve tez yol haritası
 sunucuda saklanabilir. İstemci henüz bağlı değildir; bağlanması aşağıdaki güncellemelere bağlıdır (ADR-0042 madde 9).
 
 - Veri: `kazu_documents` tablosu; belge başlığı, tam metin (yayımlanmamış tez, makale, ödev, bildiri), Kazu panelindeki

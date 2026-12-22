@@ -1,20 +1,19 @@
 # ADR-0042: `/kazu` belgeleri kullanıcının hesabında (sözleşme v1.7, `kazu_documents`)
 
 - Tarih: 2026-12-23
-- Karar kodu: yok (plan 17.3/4; ADR-0040 madde 2)
-- Kaynak: Tarık 23 Aralık 2026'da ürünün ana amacını "lisansüstü öğrenciye konu seçiminden savunmaya sanal danışman"
-  olarak belirledi ve ilk sürümün bunun etrafında kurulmasını onayladı (orkestra aktardı). Tezin hesapta saklanması
-  bu kapsamdadır; tablo ve uç tasarımı orkestranın görev tanımıdır.
+- Karar kodu: yok (plan 17.3/4; ADR-0040 madde 2, ADR-0041 madde 9)
+- Kaynak: ADR-0041 (ürünün ana amacı sanal tez danışmanlığı; hesapta saklama o sıranın bir adımıdır). Tablo ve uç
+  tasarımı orkestranın görev tanımıdır.
 - Durum: Önerildi (23 Aralık 2026). Şema ve sözleşme yalnız ekler, yıkıcı adım yoktur.
-- İlgili kararlar: ADR-0040 (yazım motoru; bu ADR madde 2'den ilk dilim için sapar), ADR-0028 (hesap silme),
+- İlgili kararlar: ADR-0040 (yazım motoru; bu ADR madde 2'den ilk dilim için sapar), ADR-0041, ADR-0028 (hesap silme),
   ADR-0039 (sunucu logları), ADR-0038 (sözleşme v1.6)
 
 ## Bağlam
 
-1. `/kazu` taslağı bugün yalnız tarayıcıdadır (`localStorage`, `kazu.taslak.v1`) ve tektir. Tarayıcı verisi silinince,
+1. `/kazu` taslağı ve `/kazu/yol` yol haritası bugün yalnız tarayıcıdadır (`localStorage`). Tarayıcı verisi silinince,
    cihaz değişince ya da depolama dolunca tez kaybolur. Aylar süren bir danışmanlık bunun üzerine kurulamaz.
 2. İki tür belge var: yazım taslağı (`taslak`: tür, ProseMirror gövdesi, Kazu panelinin çalışması) ve tez yol haritası
-   (`yolculuk`: konu seçiminden savunmaya adımlar). Yol haritasının biçimi istemcide hâlâ değişiyor.
+   (`yolculuk`: `/kazu/yol` aşamaları ve öğrencinin yanıtları). İkisinin biçimi istemcide hâlâ değişiyor.
 3. Taslak otomatik kaydedilir. Aynı belge iki sekmede ya da iki cihazda açıksa son yazan öncekini sessizce ezer; bu,
    verinin sunucuya taşınmasıyla daha olası olur.
 4. Yayımlanmamış tez metninin sunucuda saklanması yeni bir veri işlemedir.
@@ -63,11 +62,10 @@ bakmamalıdır, çünkü `jsonb` sırayı korumaz.
 - Kullanıcı başına en çok 20 taslak (`KAZU_MAX_DRAFTS`), fazlası 409. Yol haritası sayılmaz; ikincisi de 409'dur. Bu
   yüzden `POST` 409'unun nedeni gönderilen `kind`'dan bellidir ve yeni bir hata kodu gerekmez. Sayım ve ekleme,
   kullanıcı bazlı işlem kilidi (`pg_advisory_xact_lock`) altındadır.
-  20'nin gerekçesi hesap verisi indirmedir: uç eşzamanlıdır ve hepsini belleğe alır. Yerel ölçümde 20 dolu belge 40 MB
-  çıktı ve süreçte yaklaşık 370 MB ek bellek tuttu; web kapsayıcısının sınırı 1 GB'dır. Sayı büyütülecekse önce indirme
-  akışlı yapılmalıdır.
+  Sayının sınırı hesap verisi indirmedir (madde 6): dosya bellekte hazırlanır. Sayı büyütülürse aynı ölçüm yinelenir.
 - Başlık en çok 200 karakter, boş olabilir, kırpılmaz. İç içelik en çok 200 düzey (yerelde 20.000 düzeyli bir gövde
-  `jsonb`'de 54001 ile düştü, yani 500 olurdu). Kullanıcı başına dakikada 180 yazma ve 120 okuma: iki sekmenin 800 ms'lik bugünkü kayıt ritmine yeter.
+  `jsonb`'de 54001 ile düştü, yani 500 olurdu). Kullanıcı başına dakikada 180 yazma ve 120 okuma: iki sekmenin 800
+  ms'lik bugünkü kayıt ritmine yeter.
 
 ### 5. Gövde doğrulaması: yapısal ve açık
 
@@ -79,11 +77,17 @@ kaybetmez. ProseMirror ağacının tamamı denetlenmez; editör şeması istemci
 Tek dönüşüm, `jsonb`'nin tutamadığı karakterlerdir: U+0000 düşer, eşsiz vekil (surrogate) U+FFFD olur. İkisi de PDF'ten
 yapıştırılan metinde bulunabilir. 400 ile reddetmek, kullanıcının göremediği bir karakter yüzünden taslağın sonraki
 bütün kayıtlarını durdururdu; reddetmeden geçirmek ise 500 olurdu ve PostgreSQL kendi hata kaydına metinden bir parça
-yazardı.
+yazardı. ADR-0041'in "Kazuist sunucusu bu metni görmez" cümlesi Kazu'nun geri bildirimi içindir; saklama ayrı bir akıştır
+ve kullanıcı oturum açmadan çalışmaz.
 
 ### 6. Hesap verisi ve silme (KVKK m.7, m.11)
 
 - `GET /v1/me/export` çıktısına `kazuDocuments` eklendi: bütün belgeler, gövdeleriyle. CSV'de gövde tek JSON hücresidir.
+  Belgeler tek tek ve JSON metni olarak okunur, nesneye çevrilmez. İlk yazım hepsini birden nesneye çeviriyordu:
+  üretim derlemesinde 20 dolu belgeyle aynı anda üç indirme (saatlik sınır üçtür) süreci 316 MB'tan 1.136 MB'a
+  çıkardı (768 MB'lık Node belleğiyle); web kapsayıcısının sınırı 1 GB'dır. Bugünkü yazım aynı yükte 512 MB'lık Node
+  belleğiyle en çok 595 MB tuttu.
+  Farklı hesapların aynı andaki indirmeleri için genel bir sınır yoktur.
 - `account.purge` tabloyu kendi adımıyla siler (`purgeSteps`). Yalnız `ON DELETE CASCADE` yetmez: yasal saklama gereken
   satış kaydı varsa `users` satırı anonim olarak kalır ve cascade hiç çalışmaz.
 - Silme talebinden sonraki bekleme süresinde (öntanım 14 gün) belgeler durur, erişim yoktur; öteki hesap verileriyle aynıdır.
