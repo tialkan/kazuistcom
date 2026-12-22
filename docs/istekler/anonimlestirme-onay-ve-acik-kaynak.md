@@ -66,3 +66,12 @@
 
 8. Aciliyet: madde 3, incelemeye düşen her kayıt ve PR #111 akışı için gerekli; o gelene kadar
    `python -m anonymizer.approvals` elle çalıştırılabilir. Madde 4, AYM kaynağı açılmadan önce.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Madde 3 yapıldı: `apps/web/src/server/auth/admin.ts:171-196`, onay aynı işlemde `anon.run` kuyruğa alır.
+- Madde 4 yapıldı: `services/worker-py/nlp/job.py:6,83` `index_text`.
+- Madde 6 yapıldı: `docs/kaynaklar/aym.md` "Kişisel veri" son maddesi.
+- Açık (seçenekli madde 5): `queue_approved` yalnız `python -m anonymizer.approvals` komutundan çağrılıyor, işçi
+  döngüsünde değil.
+- Sürüm bugün anon-0.5.0 (`services/worker-py/anonymizer/__init__.py:7`); yukarıdaki 0.4.0 yazıldığı günün değeridir.

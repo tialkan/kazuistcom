@@ -49,3 +49,8 @@ Kırıcı değil: yalnız belgeleme eki kalkar. İstemci üretimi (`apps/ios` yo
 ## Aciliyet
 
 Bu dal birleşmeden önce: ek kalkmadan CI'daki `pnpm test` (contracts) kırmızı kalır.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+İstenen üç uçta `x-kazuist-uygulama: planlandi` eki artık yok (`packages/contracts/openapi.yaml`). Kalan sekiz
+`planlandi` başka uçlarındır.

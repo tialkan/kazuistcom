@@ -2,6 +2,8 @@
 
 Belge tarihi: 25 Ekim 2026. Bu dosya Kazuist orkestrasını devralan oturum içindir. En altta başlangıç metni var.
 Bu dosya devir anının fotoğrafıdır; güncel durum için her zaman `git log`, `gh pr list`, `docs/ilerleme.md`, `DEVIR.md`'nin en üst bölümü ve `docs/kararlar.md` okunur.
+Not (denetim, 22 Aralık 2026): aşağıdaki özel depo, staging, Türkiye VPS ve Dalga 1 anlatımı tarihseldir; güncel kararlar
+ADR-0029, 0030, 0032, 0033 ve 0038'dedir.
 
 ## Güncel devralma sonucu, 25 Ekim 2026
 

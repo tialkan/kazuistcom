@@ -24,3 +24,8 @@ Dış YZ sağlayıcısı yalnız anonim corpus görür.
 ## Durum
 
 Kabul edildi (Tarık İsmet Alkan, 19 Ekim 2026).
+
+## Not (denetim, 22 Aralık 2026)
+
+Karar metni değişmedi. ADR-0030 ve ADR-0033 tek sunucuyu Hetzner AB konumuna koyar; ham karar metninin Türkiye'de kalıp
+kalmayacağı açık sorudur (Tarık kararı T4, `docs/kvkk/aktarim.md`).

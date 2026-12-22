@@ -45,3 +45,8 @@ başarılı sayılmayacak; genel ödeme metnine düşerek iş tamamlanmayacak. D
 `notices.sent_at` bugün kuyruğa alınmayı gösterir; gerçek sağlayıcı kabulü ayrıca `delivered_at` veya
 belge teslim kaydında (provider message id ile) saklanmalı. Sağlayıcı hatası yeniden denenir. Anahtar
 olmadan gerçek teslim kanıtı yazılmaz. Hesaptan belge erişimi yalnız kendi kullanıcısına yetkilendirilir.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+`packages/db/src/legal-documents.ts`, `apps/web/src/app/api/v1/me/orders/[orderId]/legal-documents/route.ts` ve
+`MeDeleteInput` (`apps/web/src/server/auth/handlers.ts:86`, `apps/web/src/server/auth/account.ts:109` `deletionRequestRefund`).

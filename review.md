@@ -43,7 +43,7 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | E. Python | `services/worker-py`, `eval/anon` | bitti: 14 düzeltme |
 | F. Kabuk ve görünürlük | `packages/{ui,i18n}`, web `(kabuk)`, `(casuist)`, `(seo)`, `_karsilama`, `lansman`, `rehberler`, kök uygulama dosyaları, `public` | bitti: 5 düzeltme |
 | G. Altyapı ve testler | `infra`, `.github`, `scripts`, `tests`, kök yapılandırma, `.env.example`, Dockerfile'lar | bitti: 9 düzeltme |
-| H. Belgeler | `plan.md`, `docs`, `content/hukuki`, `CLAUDE.md`, `.claude/agents` ile kodun karşılaştırılması | bekliyor |
+| H. Belgeler | `plan.md`, `docs`, `content/hukuki`, `CLAUDE.md`, `.claude/agents` ile kodun karşılaştırılması | bitti: 75 belge |
 | O. Orkestra | Bağımlılık açıkları, birleştirme, doğrulama | sürüyor |
 
 ## 4. Düzeltilenler
@@ -127,6 +127,13 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
   `infra/scripts/dns-export`: token yoksa artık mesajla çıkıyor.
 - `infra/docker/worker-py/Dockerfile`: modül testleri üretim imajına giriyordu. `.env.example`: yanlış S3 açıklaması.
 
+### H. Belgeler
+
+- `docs/ilerleme.md`: yinelenen 14 satır 6'ya indi, birleşmiş işlerin durumu düzeltildi.
+- `docs/istekler`: 45 isteğe kanıtlı durum notu (18 kapandı, 21 kısmen, 6 açık); özet `docs/istekler/README.md`.
+- `docs/sahiplik.md`, sekiz ADR'ye tarihli not, ADR dizini, `docs/kararlar.md`, runbook'lar, kaynak belgeleri ve KVKK
+  envanteri kodla uyumlu hâle getirildi. Karar metinleri değişmedi.
+
 ## 5. Tarık'ın kararını bekleyenler
 
 ### O. Orkestra
@@ -135,7 +142,7 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 |---|---|---|---|
 | O1 | yüksek | Canlı `kazuist.com/lansman` geri sayımı 12 Aralık'ta doldu ve "Kazuist yayında" yazıyor; ürün yayında değil. Canlı ana sayfa ayrıca `noindex` ve `http://localhost:3000` canonical ile çıkıyor (F ajanı buldu, canlıda doğrulandı) | Yeni tarih ya da tarihsiz metin ve dizine açılma kararı; sonra kopyayı `APP_URL=https://kazuist.com`, `KAZUIST_ENV=production` ile üretip yeniden dağıtım. PR #132 aynı kopyayı yeniden üretiyor; önce o birleşmeli |
 | O2 | düşük | `transformers` CVE-2026-145808 tarama istisnası (`tests/security/tarama/tarama.sh`). Yalnız `transformers serve` komutunu etkiler, hiçbir imaja kurulmaz; `gliner` 5.23 altını istediği için yükseltilemiyor | İstisnayı onaylayın; `gliner` izin verince kaldırılır |
-| O3 | orta | Geçici sitede olmayan her adres (`/kvkk`, `/tr/...`) 200 ile karşılama sayfasını döndürüyor | 404 durum koduyla aynı sayfa. Eski Casuist adreslerinin dizinini etkilediği için sorulur |
+| O3 | orta | Geçici sitede olmayan her adres (`/kvkk`, `/tr/...`, `/robots.txt` sonu) 200 ile karşılama sayfasını döndürüyor; canlıda künye ve aydınlatma sayfası yok | 404 durum kodu, gerçek `robots.txt`, künye sayfası. Eski Casuist adreslerinin dizinini etkilediği için sorulur |
 
 ### A. Kimlik
 
@@ -226,6 +233,21 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 | G5 | orta | `docxcheck` testleri, `eval/anon/test_export_ner.py` | LibreOffice ve torch isteyen testler CI'da hiç koşmuyor (plan 10.5/8) | Haftalık iş ya da elle kapı |
 | G6 | düşük | `ci.yml` | Taban imajlar ve eylemler özetle sabit değil; main'de sıradaki koşu iptal olabilir (olası); kullanılmayan SeaweedFS başlatılıyor | Toplu bakım |
 | G7 | düşük | `tests`, `eval` | TypeScript dosyaları tip denetiminden geçmiyor; ürün satırı yoksa IDOR testinin bir bölümü sessizce atlanıyor | tsconfig, zorunlu satır |
+
+### H. Belgeler
+
+| # | Önem | Yer | Konu | Öneri |
+|---|---|---|---|---|
+| H1 | yüksek | Cloudflare DNS | `kazuist.com` yanıtı Cloudflare vekilinden geliyor; ADR-0004 ve `docs/kvkk/aktarim.md:44` "DNS only" diyor | dash.cloudflare.com, kazuist.com, DNS, Records: Proxy status kapatılsın ya da ADR ve aktarım tablosu güncellensin |
+| H2 | yüksek | `content/hukuki/tr/{kosullar.md:54,aydinlatma.md:38,yapay-zeka.md:43}` | Metinler platform YZ hakkını anlatıyor; karar yalnız BYOK | "Yapay zekâ işlemleri ilk yayında yalnız kendi OpenRouter anahtarınızla (BYOK) çalışır. Günlük ücretsiz hak ve platform kredisi henüz açılmamıştır." |
+| H3 | yüksek | `content/hukuki/tr/{kosullar.md:33,cerezler.md:43}` | Canlıdaki `/kazu` ve tarayıcıda tuttuğu taslak (`kazu.taslak.v1`) metinlerde yok | Çerez tablosuna satır, koşullara "yazım masası (/kazu)" |
+| H4 | orta | ADR-0033, 0038, 0039 | "Önerildi" durumundalar ama uygulandılar | Onay |
+| H5 | orta | `plan.md` | Eski ifadeler: Türkiye'de sunucu (85, 368, 398), ikinci VPS (321, 397, 884, 905), staging (389, 899, 1053 ve başkaları), özel depo (99, 878), Kampüs (212, 613, 767, 793, 860, 1373), ana sayfa (13.1), olmayan dosyalar (707, 1043, 1092) | Tek seferde güncelleme izni |
+| H6 | orta | kök dizin | Herkese açık depoda `README.md`, `NOTICE`, `CONTRIBUTING.md`, `SECURITY.md` yok | Yazılsın |
+| H7 | orta | `hesap.json:491` | Kayıt rızası 18 yaş koşulunu söylemiyor | Hukuki metin kararı |
+| H8 | orta | `docs/protokol/*.md:17` | Yazılar kredi "satılmaktadır" diyor; satış kapalı | "isteğe bağlı kredi satışı henüz açılmamıştır" |
+| H9 | düşük | `docs/tasarim/ekran` (36 MB), `rehberler/_kanit` (17 MB), `pratik/_kanit` (8 MB), `eval/rules/ekran` (6 MB), `atif-agi/_kanit` (3,8 MB) | Kanıt görselleri depoda duruyor (12 Kasım T11 kararı) | Silme ya da taşıma onayı |
+| H10 | düşük | `.claude/agents/{mimar,altyapi,kalite-guvenlik,seo}.md` | MinIO ve staging ifadeleri eski | Düzeltme izni |
 
 ## 6. Denetimin sınırları
 

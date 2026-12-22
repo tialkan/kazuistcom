@@ -13,6 +13,9 @@ Kaynak: plan.md 14.3, siteyarat.md 11 ve 22, webtasarim.md 145 ve 149a. Alan ad�
 
 Gereken: `curl`, `jq`. Token dosyası `~/Desktop/kazuist-cloudflare-api.txt`, içeriği `CLOUDFLARE_API_TOKEN=...`. Token komut satırına ve çıktıya basılmaz (curl'e stdin yapılandırmasıyla verilir).
 
+Not: kazuist.com bugün geçici durağan siteyi sunar (`dagitim.md`, "Geçici durağan site"); geçişte değişecek A ya da CNAME
+kaydı bu yayının kaydıdır.
+
 Durum: token dosyası henüz yok; betik çalıştırılmadı. Token gelince ilk çalıştırma DNS geçişinden önce yapılır ve çıktı commit'lenir (kayıtlar gizli değildir; token yoktur).
 
 ## Token (Tarık)

@@ -22,3 +22,9 @@ kaldırıldı. Sözleşme ve sahiplik dosyaları mimarın olduğundan aşağıda
 
 `apps/web/src/app/(kabuk)/_hukuki/yukle.ts` `lang: tr` dışındaki metni ADR-0032 hatasıyla reddeder; şema
 daralana kadar koruma bu yükleyicidedir.
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- `docs/sahiplik.md` maddesi yapıldı.
+- Açık (sözleşme): `packages/contracts/src/legal.ts` `lang` hâlâ `['tr', 'en']`, `routePath` `/legal/` yolunu kabul
+  ediyor.

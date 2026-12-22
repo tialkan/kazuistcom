@@ -16,7 +16,7 @@ Kimden: mimar, dal `dalga-1/mimar/istekler`. Kime: anonimlestirme. Dayanak: ADR-
    NULL kalsın (editör onayından sonra yazılır). Maskeleme, kaydedilen span'lar ve `policy_version` ile aynı olmalı.
 2. `embed.chunks` işini yalnız `masked_text` yazıldıktan sonra kuyruğa atın (veri toplama bu işi atmaz).
 3. worker-py girişi `python -m core.main` anon.run'ı kendi işleminde çalıştırır (başarıda commit, hatada
-   rollback); `make_anon_run_handler` imzası değişirse `core/main.py` ve `tests/test_main.py` birlikte güncellenmeli.
+   rollback); `make_anon_run_handler` imzası değişirse `core/main.py` ve `services/worker-py/tests/test_main.py` birlikte güncellenmeli.
 4. Label Studio için görev yükleme ve dışa aktarım dönüştürücüsü (`eval/anon`), Tarık onayından sonra.
 
 ## Aciliyet

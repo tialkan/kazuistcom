@@ -68,3 +68,12 @@ kalan ifadeler kaynak ve sürüm bilgisidir; sayfa içeriği değiştiğinde yen
   resmî belgeden doğrulanamadı ve sayfada "doğrulanamadı" diye yazıldı.
 - "Hukuk Atlası: Makale ve Tez Yazım Rehberi" Word belgesi depoda yok; içerik ondan aktarılmadı (Tarık'tan istek,
   raporda).
+
+## Durum (denetim, 22 Aralık 2026): kısmen
+
+- Madde 3 yapıldı, parametresiz: `apps/web/src/app/rehberler/_bilesen/AdimListesi.tsx` `/ara` bağlantısı. Eşlik testi
+  notu `en` kalkınca düştü (#66).
+- Madde 4: site haritası yapıldı (`apps/web/src/app/(seo)/_seo/adresler.ts:23-27`). Açık: Article yapılandırılmış
+  verisi yok (`apps/web/src/app` içinde `ld+json` geçmiyor).
+- Açık, madde 2: ilerlemenin sunucuda saklanması. Sözleşmedeki rehber ilerleme ucu `planlandi` işaretli, rota yok.
+- Madde 1, 5 ve 6 karar ve bilgi notudur.

@@ -129,3 +129,9 @@ Madde 5 ADR-0038 ile daraldı. Tarık'ın kararıyla (orkestra 15 Kasım 2026'da
 ve kaynaklı özet, Kaydettiklerim, Yazma (şablon ve kısaltma), Rehberler ve `/tespit`. Onaylı içeriği olmayan Pratik,
 Kalemcik ve Atıf ağı üretimde gösterilmez ve içerik onayıyla sonradan açılır. Yayın yine tek seferdir ve fazlara
 bölünmez. Bu ADR'nin diğer maddeleri ve "Yayının ön koşulları" bölümü değişmez.
+
+## Not (denetim, 22 Aralık 2026)
+
+Durum satırı değişmedi (Tarık onayı bekliyor), fakat düzen koda işlendi: `infra/docker-compose.prod.yml` tek sunucu,
+migration ayrı hizmet, elle terfi (PR #104). Madde 4'teki çok mimarili imaj uygulanmadı; CI yalnız `linux/amd64` derler
+(`.github/workflows/ci.yml`, `docs/runbook/dagitim.md`).

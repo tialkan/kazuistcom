@@ -30,3 +30,7 @@ Referansı yenilemek için betiğin başındaki komutlar kullanılır; test tutm
 
 ts-fsrs'e geçilmek istenirse tek yer `fsrs.ts`'tir (`onizle` ve `incele`); `fsrs-referans.json` testi geçişin
 eşdeğerliğini kanıtlar. Lisans: ts-fsrs MIT, AGPL veya SSPL yoktur.
+
+## Durum (denetim, 22 Aralık 2026): kapandı
+
+Karar notudur; iş istemiyor.

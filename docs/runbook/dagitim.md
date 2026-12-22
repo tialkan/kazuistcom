@@ -45,7 +45,7 @@ sunucu seçilirse eklenir.
 
 ## worker-py model birimleri
 
-Kaynak: plan 6.4/2 ve 15.3/2, ADR-0026, ADR-0037 (embedding modeli, Tarık onayı bekliyor), istekler
+Kaynak: plan 6.4/2 ve 15.3/2, ADR-0026, ADR-0037 (embedding modeli, 15 Kasım 2026'da kabul edildi), istekler
 `docs/istekler/mimar-yonlendirme-2-casuist-anonimlestirme-altyapi.md` ve `docs/istekler/altyapi-embed-model-birimi.md`.
 
 - İmaj `ner-runtime` ekstrasını taşır (onnxruntime, tokenizers, numpy; torch, transformers ve gliner yok). Model
@@ -56,7 +56,7 @@ Kaynak: plan 6.4/2 ve 15.3/2, ADR-0026, ADR-0037 (embedding modeli, Tarık onay�
   | Sunucu (öneri) | Konteyner | Değişken (imaj öntanımı) | İçerik |
   |---|---|---|---|
   | `/srv/kazuist/models/ner` | `/models/ner` | `KAZUIST_NER_DIR=/models/ner` | anahtar başına klasör, `eval/anon/export_ner.py` çıktısı (ör. `akdeniz27/`: `model.onnx`, `tokenizer.json`, `config.json`, `kazuist_manifest.json`, lisans dosyaları) |
-  | `/srv/kazuist/models/embed` | `/models/embed` | `KAZUIST_EMBED_DIR=/models/embed` | ADR-0037 onaylanınca `bge-m3/` (`altyapi-embed-model-birimi.md` madde 2) |
+  | `/srv/kazuist/models/embed` | `/models/embed` | `KAZUIST_EMBED_DIR=/models/embed` | `bge-m3/`, vektör kolu açılacağı zaman (`altyapi-embed-model-birimi.md` madde 2) |
 
 - Bağlama `infra/docker-compose.prod.yml` içindedir (`read_only: true` bind). Klasörler root sahipli, dizinler
   0755, dosyalar 0644; konteyner uid 10001 ile yalnız okur. CI aynı dosyayla `/models/ner`'e yazmanın reddedildiğini
@@ -102,6 +102,29 @@ Kaynak: plan 6.4/2 ve 15.3/2, ADR-0026, ADR-0037 (embedding modeli, Tarık onay�
 
    Sunucuda: `docker ps --format '{{.Names}}\t{{.Status}}'` hepsi `healthy`; dış izleme panelinde kırmızı yok.
 6. Sorun varsa `geri-alma.md`.
+
+## Geçici durağan site (tam yığın kurulana kadar)
+
+28 Kasım 2026'dan beri kazuist.com bu runbook'taki yığından değil, Kulular sunucusundaki (`kulular-uretim-01`) mevcut
+Coolify uygulamasından sunulur (PR #124, `DEVIR.md`). İmaj `infra/karsilama/Dockerfile`'dır: nginx, port 3000, içerik
+`infra/karsilama/site/` (karşılama `/`, `/lansman`, `/kazu`, simgeler, `_next/static`, `public/karsilama`,
+`public/fonts`). Veri tabanı, API ve `/api/health` yoktur; aşağıdaki kabul testleri ve `izleme.md` monitörleri bu
+siteye uygulanmaz.
+
+Sayfa değişince (kök dizinden):
+
+1. `APP_URL=https://kazuist.com` ve `KAZUIST_ENV=production` ile `pnpm --filter @kazuist/web build`, aynı değişkenlerle
+   `apps/web` içinde `npx next start -p 3900` (sayfada `localhost` adresi kalırsa betik durur).
+2. `node scripts/karsilama-snapshot.mjs` (`infra/karsilama/site`'ı silip yeniden yazar; başka adres için
+   `KARSILAMA_URL`).
+3. Değişiklik commit edilip main'e birleşir; Coolify uygulamasında Redeploy (Tarık).
+
+Geri dönüş (eski site): aynı Coolify uygulamasında dal `master`, Dockerfile `/Dockerfile`, Redeploy.
+
+Bilinen sınır: `nginx.conf` bilinmeyen her yola 200 ile ana sayfayı döner (`try_files ... /index.html`); `/api/health` ve
+`/hukuki/*` de buna dahildir. `/robots.txt` cevabı Cloudflare'in yönettiği bir metinle başlar, ardından aynı ana sayfa HTML'i
+gelir. Yanıtlarda `server: cloudflare` ve `cf-ray` vardır: alan adı şu anda "DNS only" değil, Cloudflare vekilinden geçiyor
+görünür (K-04 ve ADR-0004 ile çelişir; panel ayarı doğrulanmadı). Gözlem: 22 Aralık 2026, dışarıdan istek.
 
 ## Dış kabul testleri (plan 14.9, siteyarat.md 20)
 

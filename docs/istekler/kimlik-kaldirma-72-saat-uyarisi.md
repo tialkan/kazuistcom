@@ -29,3 +29,7 @@ Yeni iş ya da bildirim türü eklenir; mevcut türler değişmez.
 ## Aciliyet
 
 Yayın öncesi: 72 saatlik süre (FR-108) ekranın açılmasına bağlı kalmamalı.
+
+## Durum (denetim, 22 Aralık 2026): açık
+
+Süre yalnız yönetim ekranında gösteriliyor (#121); işçi uyarısı için iş türü yok.

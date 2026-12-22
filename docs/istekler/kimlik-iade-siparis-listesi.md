@@ -28,3 +28,8 @@ Ek uç ya da yalnız sunucu işlevi; kırıcı değil.
 ## Aciliyet
 
 Yayını engellemez: cayma bildirimi e-postayla mümkündür ve sayfa bunu gösteriyor. Uygulama içi talep P8 kapsamında.
+
+## Durum (denetim, 22 Aralık 2026): açık
+
+`apps/web/src/app/api/v1` altında kullanıcının sipariş listesini veren uç yok; `/hesap/iade` yalnız e-posta yolunu
+anlatır.

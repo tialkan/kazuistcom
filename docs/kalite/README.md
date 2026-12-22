@@ -1,7 +1,8 @@
 # docs/kalite
 
 Dalga kapı raporları (`dalga-<n>.md`, plan 15.2) ve kalite-guvenlik testlerinin çalıştırma notları.
-Sahibi kalite-guvenlik ajanı. Testler `tests/e2e`, `tests/security`, `tests/load` altındadır.
+Sahibi kalite-guvenlik ajanı. Testler `tests/e2e` ve `tests/security` altındadır; yük
+testleri (`tests/load`, plan 15) henüz yazılmadı.
 
 ## Yerel üretim derlemesine karşı çalıştırma (Docker yok)
 
