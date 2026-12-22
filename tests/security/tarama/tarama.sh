@@ -47,7 +47,10 @@ done
 echo "== Python dependency audit (pip-audit through uvx, services/worker-py lock)"
 ( cd services/worker-py && uv export --frozen --no-hashes --all-extras > "$OUT/requirements.txt" 2> "$OUT/uv-export.err" ) || status=1
 [ -s "$OUT/requirements.txt" ] || status=1
-uvx --from pip-audit pip-audit -r "$OUT/requirements.txt" --progress-spinner off > "$OUT/pip-audit.txt" 2>&1
+# CVE-2026-145808 (transformers < 5.25, only the "transformers serve" HTTP handlers): transformers is in the
+# local-only "ner" extra, no image installs it and nothing here runs that server; gliner still caps it below
+# 5.23. Remove the exception when gliner accepts 5.25 (review.md section 5).
+uvx --from pip-audit pip-audit -r "$OUT/requirements.txt" --ignore-vuln CVE-2026-145808 --progress-spinner off > "$OUT/pip-audit.txt" 2>&1
 p=$?
 [ "$p" -eq 0 ] || status=1
 tail -5 "$OUT/pip-audit.txt"
