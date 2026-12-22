@@ -156,6 +156,8 @@ P11 numaraları) `docs/denetim/2026-11-12-yayin-oncesi-denetim.md` dosyasındad�
 - C1: `/kazu` yeni çalışma, kayıtlı taslağı yalnız onayla değiştirir. C2: kesintisiz yazarken ve sayfadan çıkarken de
   kaydeder; kayıt olmazsa uyarır (`kazu/_cekirdek/kayitci.ts`, `tests/e2e/specs/kazu.spec.ts`).
 - C3: Kalemcik'te işlemler ekrandaki projeye gider, geç gelen yanıt yok sayılır.
+- CI'ın güvenlik işini kıran iki yeni kayıt kapandı: `better-auth` 1.7.31 (GHSA-q747-mqgr-4gh7), `pypdf` 7.4.2
+  (CVE-2026-150312).
 
 ## 5. Tarık'ın kararını bekleyenler
 

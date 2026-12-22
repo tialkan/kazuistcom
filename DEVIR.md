@@ -1,6 +1,8 @@
 ## 22 Aralık 2026, veri kaybı ve personel 2FA düzeltmeleri (duzeltme/veri-kaybi-ve-2fa)
 
-- `review.md` A1, C1, C2 ve C3 kapandı; ayrıntı bölüm 4'ün sonunda. Sözleşme, şema ve bağımlılık değişmedi.
+- `review.md` A1, C1, C2 ve C3 kapandı; ayrıntı bölüm 4'ün sonunda. Sözleşme ve şema değişmedi.
+- Aralık'ta yayımlanan iki güvenlik kaydı için bağımlılık yükseldi: `better-auth` ve `@better-auth/passkey` 1.7.31
+  (GHSA-q747-mqgr-4gh7), `pypdf` 7.4.2 (CVE-2026-150312).
 - Yeni personel sırası: önce passkey ve doğrulama uygulaması kurulur, sonra rol verilir. Kurtarma yolu henüz yok.
 - PR #132 bu hâliyle birleştirilmemeli: `infra/karsilama/site` klasörünü siliyor (review.md C4).
 
