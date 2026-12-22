@@ -5,6 +5,7 @@ import { currentRequiredConsents } from '@/server/auth/account-view';
 import { pageSession } from '@/server/auth/page-session';
 import styles from '../_bilesen/hesap.module.css';
 import { HesapFormu, type KayitRizalari } from '../_bilesen/HesapFormu';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const s = tr.sayfa.kayit;
 
@@ -22,6 +23,7 @@ export default async function KayitPage() {
       <header className="sayfa-ust">
         <h1>{s.baslik}</h1>
         <p className="sayfa-ust__giris">{s.aciklama}</p>
+        <Kolaj ad="kayit" />
       </header>
       <HesapFormu kind="kayit" sonra="/hesap" rizalar={rizalar} />
     </section>

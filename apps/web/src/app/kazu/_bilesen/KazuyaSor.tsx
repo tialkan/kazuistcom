@@ -22,6 +22,7 @@ import {
   type Cevap,
   type Hazir,
 } from '../_cekirdek/yorum.ts';
+import { KazuYuzu } from './KazuYuzu.tsx';
 import { izinOku, izinYaz, kayitEkle, type Izin } from '../_cekirdek/yz-kayit.ts';
 
 const S = tr.sor;
@@ -132,7 +133,9 @@ export function KazuyaSor({
 
   return (
     <section className="kazu-sor" aria-labelledby={`${kimlik}-b`}>
-      <h3 id={`${kimlik}-b`}>{S.baslik}</h3>
+      <h3 id={`${kimlik}-b`}>
+        <KazuYuzu className="kazu-yuz" /> {S.baslik}
+      </h3>
       {!ayar ? (
         <p>
           {S.anahtarYok} <a href={AYARLAR}>{S.anahtarEkle}</a>

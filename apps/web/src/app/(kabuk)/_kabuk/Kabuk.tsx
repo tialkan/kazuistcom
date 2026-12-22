@@ -7,6 +7,7 @@ import { ModulGezinmesi } from './ModulGezinmesi.tsx';
 import type { KabukOturumu } from './oturum.ts';
 import { hukukiBelgeler } from './rotalar.ts';
 import { gorunenModuller } from './yayin.ts';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 import './kabuk.css';
 
 /**
@@ -40,6 +41,7 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
         {children}
       </main>
       <footer className="kabuk-alt" aria-label={t.altBilgi.etiket}>
+        <Kolaj ad="alt-tren" className="kolaj-tren" boyut="19rem" />
         <div className="kabuk-alt__ic">
           <div className="kabuk-alt__marka">
             <p className="kabuk-alt__ad">{t.marka}</p>

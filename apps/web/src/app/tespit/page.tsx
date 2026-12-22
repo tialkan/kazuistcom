@@ -6,6 +6,7 @@ import { doldur } from './_bilesen/kopyala.ts';
 import { grupla, kuralKimligi, kuralOzetleri, kuralSeti } from './_veri/kurallar.ts';
 import { maddeler } from './_veri/ayristir.ts';
 import styles from './tespit.module.css';
+import { Kolaj } from '../_kolaj/Kolaj.tsx';
 
 export const metadata: Metadata = {
   title: tr.meta.baslik,
@@ -31,6 +32,7 @@ export default function TespitSayfasi() {
           {tr.yazma.metin} <a href="/yazma">{tr.yazma.baglanti}</a>
         </p>
         <p className={styles.surum}>{surum}</p>
+        <Kolaj ad="tespit" />
       </header>
 
       <section className={styles.bolum} aria-labelledby="tespit-istem-baslik">
