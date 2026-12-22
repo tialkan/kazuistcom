@@ -7,6 +7,8 @@
  * RG 6.3.2026/33188). A university may set shorter limits, so the page always names the article and says so.
  */
 
+import { cevaplariCoz, type Cevap } from './yorum.ts';
+
 /** Thesis master's; doctorate after a master's; doctorate straight after a bachelor's degree. */
 export const DUZEYLER = ['yl', 'dr', 'drl'] as const;
 export type Duzey = (typeof DUZEYLER)[number];
@@ -72,6 +74,8 @@ export interface Yolculuk {
   /** ISO dates that start a limit; empty until known. */
   yeterlikTarihi: string;
   duzeltmeTarihi: string;
+  /** Kazu's last answer per stage (FR-112). */
+  yorumlar: Record<string, Cevap>;
 }
 
 export const yeniYolculuk = (duzey: Duzey, yariyil: number): Yolculuk => ({
@@ -82,6 +86,7 @@ export const yeniYolculuk = (duzey: Duzey, yariyil: number): Yolculuk => ({
   alanlar: {},
   yeterlikTarihi: '',
   duzeltmeTarihi: '',
+  yorumlar: {},
 });
 
 export const asamalar = (d: Duzey): readonly Asama[] => ASAMALAR[d];
@@ -147,5 +152,6 @@ export function coz(ham: string | null): Yolculuk | null {
     alanlar: metinler(o.alanlar),
     yeterlikTarihi: typeof o.yeterlikTarihi === 'string' ? o.yeterlikTarihi : '',
     duzeltmeTarihi: typeof o.duzeltmeTarihi === 'string' ? o.duzeltmeTarihi : '',
+    yorumlar: cevaplariCoz(o.yorumlar),
   };
 }

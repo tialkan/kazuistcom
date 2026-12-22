@@ -450,5 +450,76 @@
         }
       }
     }
+  },
+  "sor": {
+    "baslik": "Kazu'nun yorumu",
+    "sor": "Kazu'ya sor",
+    "yeniden": "Kazu'ya yeniden sor",
+    "vazgec": "Vazgeç",
+    "anahtarYok": "Kazu, yazdığınızı yapay zekâ ile okumak için sizin OpenRouter anahtarınızı kullanır. Anahtar yalnız bu tarayıcıda durur.",
+    "anahtarEkle": "Anahtarınızı ekleyin",
+    "ayarlar": "Anahtar ayarları",
+    "model": "Model: {model}.",
+    "bos": "Önce yukarıya birkaç cümle yazın. Kazu boş alana yorum yapmaz.",
+    "onizle": "Gönderilecek metni göster",
+    "gidenEtiket": "Gönderilecek metin",
+    "hazirlaniyor": "Metin hazırlanıyor.",
+    "kesildi": "Metin uzun olduğu için yalnız aşağıdaki kısmı gönderilir. Devamı için daha kısa bir alt bölüm seçin.",
+    "okuyor": "Kazu okuyor. Bu bir dakikayı bulabilir.",
+    "geldi": "Kazu'nun yorumu hazır.",
+    "okunamadi": "Kazu'nun cevabı okunamadı. Yeniden deneyin ya da anahtar ayarlarından başka bir model seçin.",
+    "kayitsiz": "Bu kullanım tarayıcınıza kaydedilemedi. Yapay zekâ kullanım beyanınıza bu adımı elle ekleyin.",
+    "onay": {
+      "baslik": "Yazdığınız metin OpenRouter'a gönderilecek",
+      "metin": "Aşağıdaki metin tarayıcınızdan doğrudan OpenRouter'a, oradan {model} modelini çalıştıran şirkete gider. Kazuist sunucusuna uğramaz. Veri toplayan sağlayıcılar dışarıda bırakılır. Ücreti OpenRouter hesabınızdan düşer. Onayınız bu tarayıcıda hatırlanır; sonra yalnız düğmeye bastığınızda metin gider.",
+      "adlar": "Telefon, e-posta ve kimlik numarası ile tanınan adlar etiketle gizlenir, ama her ad yakalanamaz. Görüştüğünüz kişilerin adını ve gizli dosya bilgisini metinden çıkarın.",
+      "ucretsiz": "Seçtiğim model ücretsiz. Sağlayıcının koşullarının farklı olabileceğini biliyorum ve yayımlanmamış metnimin bu modele gitmesini kabul ediyorum.",
+      "gonder": "Onaylıyorum, gönder"
+    },
+    "tur": {
+      "soru": "Cevaplayın",
+      "eksik": "Eksik",
+      "belirsiz": "Belirsiz",
+      "celiski": "Çelişki"
+    },
+    "degisti": "Bu yeri değiştirdiniz. Yorum eski metne ait.",
+    "yorumYok": "Kazu bu metinde işi durduran bir sorun görmedi. Bu, metnin yeterli olduğu anlamına gelmez; danışmanınıza da okutun.",
+    "hepsiElendi": "Kazu'nun yorumları metninize bağlanamadığı ya da kaynak uydurma riski taşıdığı için gösterilmedi. Yeniden deneyin.",
+    "is": "Sıradaki iş:",
+    "elenen": "Metninize bağlanamayan ya da kaynak uydurma riski taşıyan {n} yorum gösterilmedi.",
+    "sinir": "Kazu yanılabilir. Yorumu kabul etmek zorunda değilsiniz; kararı siz ve danışmanınız verirsiniz.",
+    "bolum": "Okunacak bölüm",
+    "bolumYok": "Metinde henüz yazılmış bölüm yok.",
+    "alan": {
+      "basliklar": "Bölüm başlıkları",
+      "bolum": "Bölüm: {ad}",
+      "vaka": "Vaka {n}, {ad}: {soru}"
+    }
+  },
+  "beyan": {
+    "baslik": "Yapay zekâ kullanım beyanı",
+    "aciklama": "Üniversiteler ve dergiler yapay zekâ kullanımının açıklanmasını isteyebilir. Kazu, bu tarayıcıda yorum aldığınız adımlardan bir taslak çıkarır. Başka araç kullandıysanız ekleyin ve kurumunuzun formunu esas alın.",
+    "etiket": "Beyan taslağı",
+    "giris": "Bu çalışmayı hazırlarken Kazuist uygulamasındaki Kazu'dan yorum aldım. Kazu, yazdığım metni OpenRouter üzerinden aşağıdaki yapay zekâ modellerine gönderdi ve bana soru ve eleştiri iletti.",
+    "satir": "{adim}: {sayi} kez, {ilk} ile {son} arasında, {model}.",
+    "satirTek": "{adim}: {sayi} kez, {ilk}, {model}.",
+    "son": "Metni ben yazdım; kaynakları ben seçtim ve denetledim. Çalışmanın sorumluluğu bana aittir.",
+    "yok": "Bu tarayıcıda Kazu'dan yapay zekâ yorumu almadınız.",
+    "kopyala": "Beyanı kopyala",
+    "kopyalandi": "Kopyalandı.",
+    "kopyalanamadi": "Kopyalanamadı. Metni seçip elle kopyalayın.",
+    "adim": {
+      "konu": "Tez konusu ve araştırma sorusu",
+      "oneri": "Tez önerisi",
+      "izleme": "Tez izleme raporu",
+      "savunma": "Savunma hazırlığı",
+      "iddia": "İddia kartı",
+      "yapi": "Bölüm başlıkları",
+      "vaka": "Zor vaka ve karşı görüş",
+      "bolum1": "Düzeltme, iddia ve yapı",
+      "bolum2": "Düzeltme, çıkarım ve kaynaklar",
+      "bolum3": "Düzeltme, paragraf ve cümle",
+      "bolum4": "Düzeltme, yazım ve biçim"
+    }
   }
 }

@@ -49,3 +49,6 @@
 - Taslağın sağlayıcıya gitmesi yeni bir veri akışıdır; metinler için `docs/istekler/orkestra-kazu-hukuki-metin.md`.
 - Eurostars ve teknopark başvurularındaki ürün tanımının değişip değişmeyeceği Tarık'ın kararıdır.
 - Kazu'nun yorumlarının niteliği sahte sağlayıcıyla ölçülemez; gerçek anahtarla örnek taslaklar üzerinde denenir.
+  İlk deneme (23 Aralık 2026): altı uydurma taslak, Claude Haiku'ya OpenRouter dışından verildi; 21 yorumun tamamı
+  metne bağlandı, kaynak adı veren ya da hazır metin sunan yorum çıkmadı. Bu küçük bir deneme olup OpenRouter
+  üzerinden, gerçek anahtarla ve gerçek öğrenci metniyle ölçüm yapılmadı.

@@ -20,7 +20,7 @@ export default function YzAnahtariPage() {
       <section aria-labelledby="byok-nasil">
         <h2 id="byok-nasil">{b.nasil.baslik}</h2>
         <ol>
-          {[b.nasil['1'], b.nasil['2'], b.nasil['3'], b.nasil['4']].map((m) => (
+          {[b.nasil['1'], b.nasil['2'], b.nasil['3'], b.nasil['4'], b.nasil['5']].map((m) => (
             <li key={m}>{m}</li>
           ))}
         </ol>
