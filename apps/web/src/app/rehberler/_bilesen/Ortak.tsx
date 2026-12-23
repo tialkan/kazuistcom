@@ -1,6 +1,7 @@
 import { ortak } from '@kazuist/i18n';
 import styles from '../rehberler.module.css';
 import { doldur, tarihTr, tr } from './metin.ts';
+import { Kolaj, type KolajAdi } from '../../_kolaj/Kolaj.tsx';
 
 export const gorunumler = [
   { anahtar: 'makale', href: '/rehberler/makale' },
@@ -33,6 +34,15 @@ export function RehberGezinmesi({ aktif }: { aktif?: GorunumAnahtari }) {
   );
 }
 
+/** One collage per guide. */
+const KOLAJ: Record<GorunumAnahtari, KolajAdi> = {
+  makale: 'rehber-makale',
+  tez: 'rehber-tez',
+  zotero: 'rehber-kaynakca',
+  kontrol: 'rehber-kontrol',
+  etik: 'rehber-etik',
+};
+
 export function RehberUst({
   baslik,
   giris,
@@ -53,6 +63,7 @@ export function RehberUst({
         {guncelleme ? (
           <p className={styles.ipucu}>{doldur(tr.ortak.guncelleme, { tarih: tarihTr(guncelleme) })}</p>
         ) : null}
+        <Kolaj ad={aktif ? KOLAJ[aktif] : 'rehberler'} />
       </header>
     </>
   );

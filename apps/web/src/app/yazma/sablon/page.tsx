@@ -5,6 +5,7 @@ import { doldur } from '../_bilesen/yardimci.ts';
 import { yazmaDb } from '../_sunucu/db.ts';
 import { dergiyiBul, onayliKurallar } from '../_sunucu/dergiler.ts';
 import styles from '../yazma.module.css';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 export const metadata: Metadata = {
   title: tr.sablon.meta.baslik,
@@ -39,6 +40,7 @@ export default async function SablonSayfasi({
       <header className="sayfa-ust">
         <h1>{tr.sablon.baslik}</h1>
         <p className="sayfa-ust__giris">{tr.sablon.giris}</p>
+        <Kolaj ad="rehber-kontrol" />
       </header>
       {p ? (
         <p className={styles.kutu}>{doldur(tr.sablon.adim1.profilYuklendi, { ad: p.ad, surum: p.surum })}</p>

@@ -4,6 +4,7 @@ import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { pageSession, safeNext } from '@/server/auth/page-session';
 import styles from '../_bilesen/hesap.module.css';
 import { HesapFormu } from '../_bilesen/HesapFormu';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const s = tr.sayfa.giris;
 
@@ -22,6 +23,7 @@ export default async function GirisPage({
       <header className="sayfa-ust">
         <h1>{s.baslik}</h1>
         <p className="sayfa-ust__giris">{s.aciklama}</p>
+        <Kolaj ad="giris" />
       </header>
       <HesapFormu kind="giris" sonra={sonra} />
     </section>

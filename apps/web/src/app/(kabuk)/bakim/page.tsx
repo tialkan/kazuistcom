@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ortak } from '@kazuist/i18n';
 import { Yukleniyor } from '@kazuist/ui';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const t = ortak();
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function BakimSayfasi() {
       <header className="sayfa-ust">
         <h1>{t.durum.bakimBaslik}</h1>
         <p className="sayfa-ust__giris">{t.durum.bakimAciklama}</p>
+        <Kolaj ad="bakim" />
       </header>
       <Yukleniyor metin={t.durum.bakimDurum} satir={2} />
     </div>

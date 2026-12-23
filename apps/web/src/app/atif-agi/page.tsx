@@ -13,6 +13,7 @@ import { agiGetir, filtreOku } from './_sunucu/api.ts';
 import { KaynakYok } from './_sunucu/kaynak.ts';
 import { KARAR_SINIRI } from './_sunucu/sql.ts';
 import styles from './atif-agi.module.css';
+import { Kolaj } from '../_kolaj/Kolaj.tsx';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,6 +44,7 @@ export default async function AtifAgiSayfasi({ searchParams }: { searchParams: P
         <h1>{tr.baslik}</h1>
         <p className="sayfa-ust__giris">{tr.giris}</p>
         <p className={styles.ipucu}>{tr.kapsamNotu}</p>
+        <Kolaj ad="atif-agi" />
       </header>
 
       {veri.meta.kaynak === 'fikstur' ? (

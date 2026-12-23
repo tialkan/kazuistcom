@@ -13,6 +13,7 @@ import { runSearch } from './_sunucu/arama.ts';
 import { getSearchDeps, SearchUnavailable, type CorpusSource } from './_sunucu/baglam.ts';
 import { oturum } from './_sunucu/oturum.ts';
 import styles from './ara.module.css';
+import { Kolaj } from '../_kolaj/Kolaj.tsx';
 
 export const metadata: Metadata = {
   title: ara.meta.baslik,
@@ -276,6 +277,7 @@ export default async function AraSayfasi({ searchParams }: { searchParams: Promi
           {ara.fikstur.metin}
         </p>
       ) : null}
+      <Kolaj ad="ara" />
     </header>
   );
 

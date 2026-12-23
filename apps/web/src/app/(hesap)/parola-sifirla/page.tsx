@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import styles from '../_bilesen/hesap.module.css';
 import { ParolaSifirlama } from '../_bilesen/ParolaSifirlama';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const s = tr.sayfa.parola;
 
@@ -14,6 +15,7 @@ export default function ParolaSifirlaPage() {
       <header className="sayfa-ust">
         <h1>{s.baslik}</h1>
         <p className="sayfa-ust__giris">{s.aciklama}</p>
+        <Kolaj ad="parola" />
       </header>
       <ParolaSifirlama />
     </section>

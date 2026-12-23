@@ -11,6 +11,7 @@ import { KaldirDugmesi } from './_bilesen/KaldirDugmesi.tsx';
 import { KopyalaKaynakca } from './_bilesen/KopyalaKaynakca.tsx';
 import { listSaved, type SavedRow } from './_sunucu/kutuphane.ts';
 import styles from './kaydettiklerim.module.css';
+import { Kolaj } from '../_kolaj/Kolaj.tsx';
 
 export const metadata: Metadata = {
   title: tr.meta.baslik,
@@ -78,6 +79,7 @@ export default async function KaydettiklerimSayfasi() {
     <header className="sayfa-ust">
       <h1>{tr.baslik}</h1>
       <p className="sayfa-ust__giris">{tr.giris}</p>
+      <Kolaj ad="kaydettiklerim" />
     </header>
   );
   const { principal, ctx } = await oturum();

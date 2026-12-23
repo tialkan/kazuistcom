@@ -6,6 +6,7 @@ import { Dugme, Tablo } from '@kazuist/ui';
 import { odemeAcik } from '@/server/billing/acik';
 import { gorunenPlanlar, islemler, paketler, promosyonVar, type Teklif } from './fiyatlar.ts';
 import styles from './fiyatlar.module.css';
+import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const t = ortak();
 const f = t.fiyatlar;
@@ -34,6 +35,7 @@ export default function FiyatlarSayfasi() {
       <header className="sayfa-ust">
         <h1>{f.baslik}</h1>
         <p className="sayfa-ust__giris">{giris}</p>
+        <Kolaj ad="fiyatlar" />
       </header>
       <section className={styles.mobilePlans} aria-labelledby="kullanim-secenekleri">
         <h2 id="kullanim-secenekleri">{f.planlar}</h2>
