@@ -8,6 +8,7 @@ import { KisaltmaAraci } from './_bilesen/KisaltmaAraci.tsx';
 import { yazmaDb } from './_sunucu/db.ts';
 import { dergiAra, type DergiOzeti } from './_sunucu/dergiler.ts';
 import styles from './yazma.module.css';
+import { Kolaj } from '../_kolaj/Kolaj.tsx';
 
 export const metadata: Metadata = {
   title: tr.meta.baslik,
@@ -48,6 +49,7 @@ export default async function YazmaSayfasi({
       <header className="sayfa-ust">
         <h1>{h.baslik}</h1>
         <p className="sayfa-ust__giris">{h.giris}</p>
+        <Kolaj ad="yazma" />
       </header>
 
       <ul className={styles.kartlar} role="list">
