@@ -4,7 +4,7 @@
 - Karar kodu: K-15'in görsel maddesini değiştirir
 - Kaynak: Tarık'ın 23 Aralık 2026 tarihli isteği: "site genelinde midjourney hesabım sayeseinde sanatsal dokunuşlar da
   yapmalısın dekupe kolaj assetler ile bol bol"
-- Durum: Önerildi. Tarık bu ADR'yi adıyla onaylamadan dal birleştirilmez.
+- Durum: Kabul edildi (Tarık İsmet Alkan, 23 Aralık 2026, sohbette: "ADR-0043'ü onaylıyorum")
 - Yerine geçtiği: ADR-0034 seçenek B (yalnız dekoratif kolaj ve karşılama sahnesi için); review.md F2'yi kapatır
 - İlgili kararlar: ADR-0015, ADR-0019, ADR-0040; plan 12 madde 7
 

@@ -3,7 +3,7 @@
 - 23 sahne, 10 aşama nesnesi ve alt bilgideki tren: `apps/web/public/kolaj/`, bileşen `apps/web/src/app/_kolaj/`.
 - `/kazu` ve `/kazu/yol` sitenin kâğıt, mürekkep ve yazı tipi belirteçlerine geçti; yazı alanı sade kaldı.
 - Yeni sahne: `docs/tasarim/kolaj/README.md`. Kaynak PNG'ler depoda değil, Tarık'ın bilgisayarındadır.
-- ADR-0043 "Önerildi": Tarık onaylamadan bu dal birleştirilmez. Midjourney'e ajan girmez, koşullar yasaklıyor.
+- ADR-0043 kabul edildi (23 Aralık 2026, Tarık). Midjourney'e ajan girmez, koşullar yasaklıyor.
 
 ## 23 Aralık 2026, hukuk-uyum: /kazu hukuki metinleri (hukuk-uyum/kazu-metinleri)
 
