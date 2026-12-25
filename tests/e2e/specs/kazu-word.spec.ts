@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { parcalar } from './_docx.ts';
+import { adresiDogrula } from './_eposta.ts';
 import { kayitliMetin as kayitli, kayitliyaYaz } from './_kazu-depo.ts';
 
 /**
@@ -192,6 +193,7 @@ test('two devices open an account draft from before paragraph ids and neither is
     expect(r.status(), await r.text()).toBe(200);
   };
   await oturum(page, 'sign-up');
+  await adresiDogrula(page, hesap.email, baseURL);
   const govde = {
     type: 'doc',
     content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Eski metin.' }] }],

@@ -35,7 +35,8 @@ içindir. Bunlar sınırdır, ölçüm değildir; ölçüm adım 6'dadır.
 | Hesapta taslak saklama | Hukuki metin onayı bekliyor (ADR-0042) | `/kazu` taslağı tarayıcıda kalır | `KAZUIST_KAZU_HESAP=1` |
 | Kampanya iletisi izni (PR #156) | İYS bağlantısı yok | İzin sorulmaz, verilemez; geri çekme çalışır | Panelden açılmaz: iki compose dosyasında sabit `KAZUIST_KAMPANYA_IZNI: '0'`; önce İYS bağlantısı |
 | Web Push, iOS bildirimi, Google ve Apple girişi | İlk yayında yok | Seçenek görünmez | `VAPID_*`, `APNS_*`, `GOOGLE_*`, `APPLE_*` |
-| Pratik, Kalemcik, Atıf ağı | ADR-0038 | 404 | `KAZUIST_MODULLER` |
+| Ara, Yazma, `/tespit`, Kaydettiklerim | ADR-0047 | Sayfalar ve uçları 404; hesabın kendi kaydını okuma, indirme ve silme uçları açık | `KAZUIST_MODULLER`: dosyadaki değer `-ara,-yazma,-tespit,-kaydettiklerim`. Biri açılacaksa listeden çıkarılmış hâli girilir; dördü açılacaksa `ara` yazılır (boş bırakmak kapalı tutar) |
+| Pratik, Kalemcik, Atıf ağı | ADR-0038 | Sayfalar ve uçları 404 | `KAZUIST_MODULLER`'e adı eklenir |
 | GlitchTip, Uptime Kuma, Umami | Bellek; ayrıca izlenen sunucu kendini izleyemez | İzleme dışarıdadır | Bu sunucuda açılmaz (`izleme.md`) |
 
 Kurallar: her adımdan önce mevcut değer okunur ve not edilir. DNS, silme, disk ve erişim değişikliği Tarık'ın açık
@@ -229,8 +230,9 @@ Değerler Coolify > kaynak > Environment Variables'a "Is Secret" işaretli giril
 işaretli değişken boşken Coolify dağıtmaz. Rastgele değerler sunucuda üretilip doğrudan panele yapıştırılır; hiçbir
 yere kaydedilmez, Kulular parola yöneticisine yazılır.
 
-Küçük yığında on değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_URL`, `POSTGRES_PASSWORD`, `VALKEY_PASSWORD`,
-`BETTER_AUTH_SECRET`, `BYOK_SIGNING_SECRET`, `PII_ENCRYPTION_KEY`, `MAIL_SMTP_URL`, `MAIL_FROM`. Öbürleri boş kalır.
+Küçük yığında on bir değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_URL`, `POSTGRES_PASSWORD`, `VALKEY_PASSWORD`,
+`BETTER_AUTH_SECRET`, `BYOK_SIGNING_SECRET`, `PII_ENCRYPTION_KEY`, `MAIL_SMTP_URL`, `MAIL_FROM`,
+`STAFF_NOTICE_EMAIL`. Öbürleri boş kalır.
 "Kullanan" sütununda yalnız worker-py yazan satırlar küçük yığında yoktur.
 
 | Değişken | Zorunlu | Kaynak ya da üretim | Kullanan |
@@ -238,7 +240,7 @@ Küçük yığında on değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_
 | `KAZUIST_IMAGE_TAG` | hayır (öntanım `main`) | main'de yeşil commit'in tam sha'sı; üretimde her zaman sha | hepsi |
 | `KAZUIST_IMAGE_PREFIX` | hayır (öntanım `ghcr.io/tialkan/kazuist`) | değiştirilmez | hepsi |
 | `KAZUIST_ENV` | evet | kapalı provada `staging`, yayın günü `production`. Tek değişken üç hizmete de gider; worker-py imajının öntanımı `production` olduğu için provada `staging` açıkça girilmelidir (dosyada `:?`, boşken dağıtım olmaz) | web, worker-node, worker-py |
-| `KAZUIST_MODULLER` | hayır (öntanım boş) | on-yuz, PR 103 (`apps/web/src/app/(kabuk)/_kabuk/yayin.ts`); boş bırakılır, değer ve anlamı o dosyadan okunur | web |
+| `KAZUIST_MODULLER` | hayır | ADR-0047. Küçük yığında öntanım `-ara,-yazma,-tespit,-kaydettiklerim` (dosyada yazılı; panelde boş bırakmak da bunu verir), tam yığında boş. Yazım yanlışı sessizce yok sayılır; dağıtımdan sonra `for p in ara yazma tespit kaydettiklerim; do curl -s -o /dev/null -w "$p %{http_code}\n" "$APP_URL/$p"; done` dört kez 404 vermelidir | web |
 | `KAZUIST_KAZU_HESAP` | hayır (öntanım boş) | orkestra, ADR-0042 madde 9; aydınlatma metni ve envanter güncellenmeden `1` yapılmaz (`/kazu` taslağının hesapta saklanması) | web |
 | `APP_URL` | evet | `https://prova.kazuist.com` ya da `https://kazuist.com` (BETTER_AUTH_URL da bundan) | web, worker-node |
 | `POSTGRES_PASSWORD` | evet | `openssl rand -hex 32` (yalnız onaltılık; URL'ye kaçışsız girer) | postgres ve hepsinin DATABASE_URL'si |
@@ -249,6 +251,9 @@ Küçük yığında on değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_
 | `KAZUIST_INTERNAL_TOKEN` | yalnız tam yığında evet | `openssl rand -hex 32`; küçük yığında girilmez | web, worker-py |
 | `MAIL_SMTP_URL` | evet | e-posta sağlayıcısının SMTP adresi (plan 14.6). 465 ya da `smtps://` doğrudan TLS'tir; öbür portlarda STARTTLS ve geçerli sertifika zorunludur, yoksa hiçbir ileti gitmez. Sorgu parametreleri (`?requireTLS=...`) yok sayılır. Dosyada `:?`: boşken dağıtım olmaz; web'de eksikse `/api/health` 503 döner, sağlayıcıya ulaşılamıyorsa 200 `degraded` (`izleme.md`) | web, worker-node |
 | `MAIL_FROM` | hayır | gönderen `"Kazuist" <bildirim@kazuist.com>` (boşken bu öntanım) | web, worker-node |
+| `STAFF_NOTICE_EMAIL` | yayında evet | KVKK başvurusu ve kaldırma talebi açılınca, süreleri dolmadan ve kod iletisi tavanı yaklaşınca haber verilen kurumsal kutu (`basvurular.md`). Boş ya da hatalıysa dağıtım olur ama `/api/health` `degraded` kalır ve kimseye haber gitmez | web, worker-node |
+| `MAIL_CODE_DAILY_LIMIT` | hayır | boş = 100: bütün sitede 24 saatte gönderilebilecek kod iletisi. Sağlayıcının aylık kotasına göre ayarlanır (yeni hesap başına 1 ya da 2 ileti); yayın günü yükseltilir. Dolunca kodla giriş, adres doğrulama ve parola sıfırlama durur, parola ve passkey çalışır; %80'de ve dolunca `STAFF_NOTICE_EMAIL` haber alır | web |
+| `MAIL_CODE_RECIPIENT_HOURLY`, `MAIL_CODE_RECIPIENT_DAILY` | hayır | boş = 5 ve 10: tek adrese saatte ve günde | web |
 | `AUTH_TRUSTED_ORIGINS` | hayır | ek kökenler, virgülle | web |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | hayır | Google Cloud Console | web |
 | `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET`, `APPLE_APP_BUNDLE_IDENTIFIER` | hayır | Apple Developer | web |
@@ -354,13 +359,16 @@ yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler
 4. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
    `PRATIK_ONIZLEME` boş; Deploy.
 5. Sağlayıcı güvenlik duvarı: 443 herkese açılır.
-6. Dış kabul testleri ve izleme yeniden; teslim raporu (siteyarat.md 23).
+6. İlk yönetici yayın alan adında kurulur (`basvurular.md`, "İlk yönetici"); deneme KVKK başvurusu açılıp iletinin
+   `STAFF_NOTICE_EMAIL` kutusuna düştüğü görülür.
+7. Dış kabul testleri ve izleme yeniden; teslim raporu (siteyarat.md 23).
 
 ## Tarık'tan gerekenler
 
 Sırayla: önce barındırıcıyla KVKK standart sözleşmesi (`docs/yol-haritasi.md` bölüm 6, iş 2; imza yoksa sunucu alınmaz),
 sonra e-posta sağlayıcısı (yol haritası 2.2; `MAIL_SMTP_URL` boşken dağıtım olmaz), sonra aşağıdakiler.
 
+- `STAFF_NOTICE_EMAIL` için her gün okunan bir kurumsal adres.
 - Sunucu siparişi (adım 0) ve IP'nin `~/Desktop/kazuist-uretim.txt` dosyasına yazılması.
 - GHCR okuma token'ı (imajlar özel kalırsa): https://github.com/settings/tokens > Generate new token > Generate new
   token (classic); Note `kazuist sunucu ghcr okuma`; Expiration 90 days; yalnız `read:packages`; Generate token.

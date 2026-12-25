@@ -3,8 +3,8 @@ import { moduller } from './rotalar.ts';
 /**
  * LAUNCH MODULE SET: the one place that decides which modules production shows.
  *
- * Decision (Tarık, relayed by the orchestrator on 2026-11-15): the first launch is a narrowed core:
- * Ara with the sourced summary, Kaydettiklerim, Yazma (template and abbreviations), Rehberler and /tespit.
+ * The first launch shows /kazu, /kazu/yol and Rehberler (ADR-0047, which narrows the core of ADR-0038 further: Ara,
+ * Yazma, /tespit and Kaydettiklerim are closed by the value in infra/docker-compose.launch.yml).
  * A module without approved content is not shown in production. Deferred today:
  *   - pratik:   no card has the editor approvals yet (content/desteler, plan 10.6); production serves 0 cards.
  *   - kalemcik: the writing coach has no approved message set and is not part of the core.
@@ -18,20 +18,20 @@ import { moduller } from './rotalar.ts';
  *
  * To open a deferred module in production once its content is approved, set KAZUIST_MODULLER to a comma
  * separated list of the keys below (e.g. `KAZUIST_MODULLER=pratik,atif-agi`), or `hepsi` for all of them,
- * and add its line back to apps/web/public/llms.txt. A permanent opening belongs here: remove the key from
+ * and add its line to apps/web/public/llms.txt (it lists only what every setting shows). A permanent opening belongs here: remove the key from
  * `ertelenenModuller`. Read at request time (the root layout renders per request), so no rebuild is needed.
  */
 export const ertelenenModuller = ['pratik', 'kalemcik', 'atif-agi'] as const;
 export type ErtelenenModul = (typeof ertelenenModuller)[number];
 
 /**
- * Modules shown by default that a launch without a filled corpus may want to leave out, one by one: the same
- * variable with a leading minus, e.g. `KAZUIST_MODULLER=-ara,-tespit`. Which of them starts hidden is not decided
- * here; without the variable all three are shown. A hidden one behaves like a deferred module: 404, and no link in
- * the tabs, the footer, the home page, the not found page and the sitemap. The pages of other modules that link to it
- * and apps/web/public/llms.txt are listed in docs/istekler/on-yuz-dar-yayin-gizleme.md.
+ * Modules shown by default that a launch may leave out, one by one: the same variable with a leading minus, e.g.
+ * `KAZUIST_MODULLER=-ara,-tespit`. Without the variable all four are shown. The first launch closes all four
+ * (ADR-0047); that value is written in infra/docker-compose.launch.yml, not here. A hidden one behaves like a deferred
+ * module: its pages and endpoints answer 404 (modul-ucu.ts) and nothing in the site links to it
+ * (tests/e2e/specs/dar-yayin.spec.ts). What an account already holds can still be read, downloaded and deleted.
  */
-export const kapatilabilirModuller = ['ara', 'yazma', 'tespit'] as const;
+export const kapatilabilirModuller = ['ara', 'yazma', 'tespit', 'kaydettiklerim'] as const;
 export type Modul = ErtelenenModul | (typeof kapatilabilirModuller)[number];
 
 type Env = Record<string, string | undefined>;
@@ -76,7 +76,13 @@ export const ertelenenKokler: Record<ErtelenenModul, string> = {
   kalemcik: '/kalemcik',
   'atif-agi': '/atif-agi',
 };
-const kokler: Record<Modul, string> = { ...ertelenenKokler, ara: '/ara', yazma: '/yazma', tespit: '/tespit' };
+const kokler: Record<Modul, string> = {
+  ...ertelenenKokler,
+  ara: '/ara',
+  yazma: '/yazma',
+  tespit: '/tespit',
+  kaydettiklerim: '/kaydettiklerim',
+};
 
 /** True when `yol` is a page of a module hidden in this environment (the root or anything below it). */
 export function yolGizli(yol: string, env: Env = process.env): boolean {

@@ -20,7 +20,10 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 }
 .kazu h1,
 .kazu h2,
-.kazu h3 {
+.kazu h3,
+.kazu h4,
+.kazu h5,
+.kazu h6 {
   font-family: var(--kz-font-heading);
   color: inherit;
 }
@@ -292,6 +295,13 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   background: var(--kz-color-surface-muted);
   border-color: var(--kz-color-text);
 }
+.kazu-arac__grup {
+  align-self: center;
+  flex-shrink: 0;
+  padding: 0 6px;
+  color: var(--kz-color-text-muted);
+  font-size: 0.88rem;
+}
 .kazu-ayrac {
   width: 1px;
   margin: 2px 6px;
@@ -336,6 +346,27 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   margin: 1.2em 0 0.3em;
   font-family: var(--kz-font-heading);
   font-size: 1.05rem;
+}
+.kazu-metin h4,
+.kazu-metin h5,
+.kazu-metin h6 {
+  margin: 1.1em 0 0.3em;
+  font-family: var(--kz-font-heading);
+  font-size: 1rem;
+}
+.kazu-metin h5 {
+  font-style: italic;
+}
+.kazu-metin h6 {
+  font-style: italic;
+  font-weight: 400;
+}
+/* a raised or lowered figure must not push the lines apart */
+.kazu-metin sup,
+.kazu-metin sub,
+.kazu-dipnot__metin sup,
+.kazu-dipnot__metin sub {
+  line-height: 0;
 }
 .kazu-metin blockquote {
   margin: 1em 0;
@@ -541,8 +572,9 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
     border-top: 2px solid var(--kz-color-text);
     background: var(--kz-color-surface);
   }
-  /* what is being written in the panel needs the room more than the text above it */
-  .kazu-panel:focus-within {
+  /* what is being written in the panel needs the room more than the text above it; not :focus-within, which would move
+     the panel under a pressed finger (_bilesen/panel-boyu.ts) */
+  .panel-genis .kazu-panel {
     flex-basis: 75%;
   }
   .kazu-arac {
@@ -642,11 +674,18 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   font-size: 0.92rem;
 }
 .kazu-alan select {
-  padding: 8px;
+  /* Safari ignores the padding and the line height of its own select, so the control is drawn here */
+  appearance: none;
+  min-height: 44px;
+  padding: 8px 32px 8px 8px;
   border: 1px solid var(--kz-color-text-muted);
   border-radius: var(--kz-radius-sm);
   font: inherit;
-  background: var(--kz-color-surface);
+  color: inherit;
+  background:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%) right 16px center / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentcolor 50%) right 10px center / 6px 6px no-repeat,
+    var(--kz-color-surface);
 }
 .kazu-kayit {
   margin: 0 0 12px;
@@ -681,8 +720,17 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   gap: 8px;
   padding: 3px 0;
 }
-.kazu-anahat li.alt {
+.kazu-anahat li[data-seviye='3'] {
   padding-left: 14px;
+}
+.kazu-anahat li[data-seviye='4'] {
+  padding-left: 28px;
+}
+.kazu-anahat li[data-seviye='5'] {
+  padding-left: 42px;
+}
+.kazu-anahat li[data-seviye='6'] {
+  padding-left: 56px;
 }
 .kazu-turler--dikey {
   grid-template-columns: 1fr;

@@ -229,7 +229,8 @@ listed_active() {
 
 # export_deletions <container>: refreshes the local list from the live database. An account that is on the list and
 # active stays on the list and raises an alert (disk-check.sh): either the database is older than the list, then
-# restore.sh, or support reopened the account, then backup.sh reopened <id>.
+# restore.sh, or support reopened the account by hand, then backup.sh reopened <id>. An account its owner opened again
+# on /giris leaves the list by itself.
 export_deletions() {
   local list="$WORK_DIR/deletions.tsv" active
   # Between a restore and its reapply step the database shows deleted accounts as active.

@@ -13,10 +13,13 @@ export interface PmDugum {
   attrs?: Record<string, unknown>;
   content?: PmDugum[];
   text?: string;
+  marks?: { type: string }[];
 }
 
 export interface Bolum {
   baslik: string;
+  /** The heading as it is sent to Kazu, only when raised or lowered figures make it differ. */
+  giden?: string;
   seviye: number;
   kelime: number;
   /** Words including the deeper sections below it: a heading followed only by sub-headings is not empty. */
@@ -75,13 +78,45 @@ const NOT = /dayanak eklenecek|kaynak aranacak|\[\[[^\]]*\]\]/giu;
 
 /** Marks split a word into several text nodes, so the parts of one line are joined without a space. */
 const satir = new Set(['paragraph', 'heading', 'codeBlock']);
-const metin = (d: PmDugum): string => {
+const metin = (d: PmDugum, simgeli = false): string => {
   if (d.type === 'text') return d.text ?? '';
   if (d.type === 'hardBreak') return ' ';
   // Footnotes are read apart: their words are not the section's, and a heading is named without them.
   if (d.type === DIPNOT) return '';
-  return (d.content ?? []).map(metin).join(satir.has(d.type) ? '' : ' ');
+  const cocuklar = d.content ?? [];
+  return (simgeli && satir.has(d.type) ? simgeyle(cocuklar) : cocuklar.map((c) => metin(c, simgeli))).join(
+    satir.has(d.type) ? '' : ' ',
+  );
 };
+
+const simge = (d: PmDugum | undefined): '^' | '_' | '' =>
+  d?.marks?.some((m) => m.type === 'superscript')
+    ? '^'
+    : d?.marks?.some((m) => m.type === 'subscript')
+      ? '_'
+      : '';
+
+/**
+ * The parts of a line with each raised run behind "^" and each lowered one behind "_", in brackets when it is more than
+ * one word or number. Plain text has no other way to keep "10⁶" from being read as "106". Only for the text Kazu gets:
+ * words are counted, and headings are named on the screen, without the signs.
+ */
+function simgeyle(cocuklar: PmDugum[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < cocuklar.length;) {
+    const isaret = simge(cocuklar[i]);
+    if (!isaret) {
+      out.push(metin(cocuklar[i++] as PmDugum, true));
+      continue;
+    }
+    // One run may be several nodes, when another mark starts or ends inside it.
+    let parca = '';
+    while (simge(cocuklar[i]) === isaret) parca += cocuklar[i++]?.text ?? '';
+    const [, on = '', ic = '', son = ''] = /^(\s*)([\s\S]*?)(\s*)$/u.exec(parca) ?? [];
+    out.push(!ic ? parca : `${on}${isaret}${/^[+−-]?[\p{L}\p{N}]+$/u.test(ic) ? ic : `(${ic})`}${son}`);
+  }
+  return out;
+}
 
 const DIPNOT = 'dipnot';
 /**
@@ -99,8 +134,10 @@ interface Blok {
   d: PmDugum;
   /** The running text, as it would be without any footnote. */
   duz: string;
-  /** The same text with a mark at each footnote. */
+  /** The same text with a mark at each footnote, and signs before raised and lowered runs: what Kazu reads. */
   isaretli: string;
+  /** `duz` with those signs. */
+  giden: string;
   dipnot: number;
   /** Open notes inside the footnotes; counted here, on the device. */
   dipnotNotu: number;
@@ -114,14 +151,14 @@ function bloklar(govde: PmDugum | null | undefined): Blok[] {
     let dipnotNotu = 0;
     const isaretle = (x: PmDugum): PmDugum => {
       if (x.type !== DIPNOT) return x.content ? { ...x, content: x.content.map(isaretle) } : x;
-      const ic = (x.content ?? []).map(metin).join('');
+      const ic = (x.content ?? []).map((c) => metin(c)).join('');
       const not = notSay(ic);
       dipnotNotu += not;
       const durum = not ? 'aranacak' : ic.trim() ? 'dolu' : 'bos';
       return { type: 'text', text: `[dipnot ${++sira}${DIPNOT_DURUMU[durum]}]` };
     };
-    const isaretli = metin(isaretle(d));
-    return { d, duz: metin(d), isaretli, dipnot: sira - ilk, dipnotNotu };
+    const isaretli = metin(isaretle(d), true);
+    return { d, duz: metin(d), isaretli, giden: metin(d, true), dipnot: sira - ilk, dipnotNotu };
   });
 }
 
@@ -133,10 +170,11 @@ const notSay = (s: string) => (s.match(NOT) ?? []).length;
 export function bolumler(govde: PmDugum | null | undefined): Bolum[] {
   const out: Bolum[] = [];
   let simdiki: Bolum | null = null;
-  for (const { d, duz: m, dipnot, dipnotNotu } of bloklar(govde)) {
+  for (const { d, duz: m, giden, dipnot, dipnotNotu } of bloklar(govde)) {
     if (d.type === 'heading') {
       simdiki = {
         baslik: m.trim(),
+        ...(giden.trim() === m.trim() ? {} : { giden: giden.trim() }),
         seviye: Number(d.attrs?.level ?? 2),
         kelime: 0,
         toplam: 0,
@@ -197,6 +235,19 @@ const ad = (s: string) =>
     .toLocaleLowerCase('tr-TR')
     .trim();
 
+/*
+ * The names a section goes by in Turkish theses, matched against `ad()`: "Sonuçlar", "Sonuç ve Öneriler", "Tartışma ve
+ * Sonuç" and a "Beşinci bölüm:" in front are all the conclusion; "Sonuçların tartışılması" is not.
+ */
+const OZET = /^(?:özet|öz)$/u;
+const KAYNAKCA = /^(?:kaynakça|kaynaklar)$/u;
+const SONUC =
+  /^(?:(?:[\p{L}\d]+\.? )?bölüm\s*[:.\p{Pd}]?\s*)?(?:genel )?(?:(?:tartışma|değerlendirme)(?:,| ve) )?sonuç(?:lar)?(?:(?:,| ve) (?:genel )?(?:öneri(?:ler)?|değerlendirme(?:ler)?|tartışma))*$/u;
+
+/** Headings with nothing under them; the reference list is not waited for. */
+export const bosBolumler = (b: readonly Bolum[]): Bolum[] =>
+  b.filter((x) => x.baslik && x.toplam === 0 && !KAYNAKCA.test(ad(x.baslik)));
+
 /**
  * The automatic checks; the reader-only checks are ticked by hand in the panel. `iskelet` holds the headings that this
  * kind of work starts with, so a deleted abstract counts as missing, and a seminar paper is not asked for one.
@@ -209,16 +260,16 @@ export function otomatikKontroller(
 ): Kontrol[] {
   const b = bolumler(govde);
   const notlar = b.reduce((t, x) => t + x.not, 0);
-  const bosBolum = b.filter((x) => x.baslik && x.toplam === 0 && ad(x.baslik) !== 'kaynakça');
-  const dolu = (x: string) => b.some((y) => ad(y.baslik) === ad(x) && y.toplam > 0);
+  const bosBolum = bosBolumler(b);
+  const dolu = (uyan: RegExp) => b.some((y) => uyan.test(ad(y.baslik)) && y.toplam > 0);
   const gerekli = (x: string) => iskelet.some((y) => ad(y) === ad(x));
   const iddiaDolu = Object.values(c.iddia).every((v) => v.trim().length > 0);
   const yersiz = c.kaynaklar.filter((k) => k.eser.trim() && !k.yer.trim()).length;
   return [
     { id: 'baslik', durum: baslik.trim() ? 'tamam' : 'eksik' },
     { id: 'iddia', durum: iddiaDolu ? 'tamam' : 'eksik' },
-    ...(gerekli('Özet') ? [{ id: 'ozet', durum: dolu('Özet') ? 'tamam' : 'eksik' } as const] : []),
-    ...(gerekli('Sonuç') ? [{ id: 'sonuc', durum: dolu('Sonuç') ? 'tamam' : 'eksik' } as const] : []),
+    ...(gerekli('Özet') ? [{ id: 'ozet', durum: dolu(OZET) ? 'tamam' : 'eksik' } as const] : []),
+    ...(gerekli('Sonuç') ? [{ id: 'sonuc', durum: dolu(SONUC) ? 'tamam' : 'eksik' } as const] : []),
     { id: 'bosBolum', durum: bosBolum.length ? 'eksik' : 'tamam', sayi: bosBolum.length },
     { id: 'not', durum: notlar ? 'eksik' : 'tamam', sayi: notlar },
     { id: 'kaynakYer', durum: yersiz ? 'eksik' : 'tamam', sayi: yersiz },

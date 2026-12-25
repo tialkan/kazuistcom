@@ -13,6 +13,10 @@ import {
   donemIsleri,
   DUZEYLER,
   duzeltmeSonGun,
+  geriDon,
+  geriDonus,
+  savunmaKarari,
+  savunmaKarariYaz,
   enstituAdresi,
   isAlani,
   isSirasi,
@@ -403,12 +407,39 @@ describe('the next job', () => {
         if (!alan) continue;
         alanli.push(`${id}.${n}`);
         if (alan === 'masa') expect(['yazim', 'teslim']).toContain(id);
+        else if (alan === 'duzeltme') expect(['izleme', 'yazim', 'sonrasi']).toContain(id);
         else expect(Object.keys(a.alan ?? {}), `${id}.${n}`).toContain(alan);
       }
     // Every stage with fields leads its first own job there, or this list is wrong.
     expect(new Set(alanli.map((x) => x.split('.')[0]))).toEqual(
-      new Set(['konu', 'yeterlik', 'oneri', 'izinler', 'izleme', 'yazim', 'teslim', 'savunma']),
+      new Set([
+        'danisman',
+        'konu',
+        'yeterlik',
+        'oneri',
+        'izinler',
+        'izleme',
+        'yazim',
+        'teslim',
+        'savunma',
+        'sonrasi',
+      ]),
     );
+  });
+
+  it('has a place to write for every job that says to write', () => {
+    const yaz = /(?<!\p{L})(?:yazın|yazılı tutun|yazıp)(?!\p{L})/u;
+    const isler = [
+      ...Object.entries(tr.yol.asama).flatMap(([id, a]) =>
+        Object.entries(a.is).map(([n, s]) => [id, n, s] as const),
+      ),
+      ...Object.entries(tr.yol.asamaYl.oneri.is).map(([n, s]) => ['oneri', n, s] as const),
+    ].filter(([, , s]) => yaz.test(s));
+    expect(isler.length).toBeGreaterThan(10);
+    expect(isler.filter(([id, n]) => !isAlani(id as AsamaId, n)).map(([id, n]) => `${id}.${n}`)).toEqual([
+      // the calendar of the student, not a text
+      'izleme.1',
+    ]);
   });
 });
 
@@ -630,5 +661,69 @@ describe('stored journey', () => {
 
   it('knows the longest programme', () => {
     expect(DUZEYLER.map(azamiYariyil)).toEqual([6, 12, 14]);
+  });
+});
+
+describe('a decision that sends the student back', () => {
+  const bitti = (d: 'yl' | 'dr') => {
+    const y = yeniYolculuk(d, 4);
+    return {
+      ...y,
+      tamam: Object.fromEntries(asamalar(d).map((a) => [a.id, true as const])),
+      isler: { 'teslim.1': true as const, 'yazim.1': true as const, 'savunma.1': true as const },
+      alanlar: { 'savunma.katki': 'yazdığım', 'konu.soru': 'Soru?' },
+    };
+  };
+
+  it('offers the submission and the defence again after a correction, and nothing after acceptance or rejection', () => {
+    const y = bitti('yl');
+    expect(geriDonus(y, 'sonrasi')).toBeNull();
+    expect(geriDonus(savunmaKarariYaz(y, 'kabul'), 'sonrasi')).toBeNull();
+    expect(geriDonus(savunmaKarariYaz(y, 'ret'), 'sonrasi')).toBeNull();
+    const d = savunmaKarariYaz(y, 'duzeltme');
+    expect(geriDonus(d, 'sonrasi')?.asamalar).toEqual(['teslim', 'savunma', 'sonrasi']);
+    // offered, not done
+    expect(simdiki(d)).toBeNull();
+    const acik = geriDon(d, 'sonrasi', true);
+    expect(simdiki(acik)?.id).toBe('teslim');
+    expect(acik.isler).toEqual({ 'yazim.1': true });
+    expect(acik.alanlar['savunma.katki']).toBe('yazdığım');
+  });
+
+  it('is offered once, and the journey still ends after an accepted second defence', () => {
+    const d = savunmaKarariYaz(bitti('dr'), 'duzeltme');
+    const hayir = geriDon(d, 'sonrasi', false);
+    expect(hayir.tamam).toEqual(d.tamam);
+    expect(geriDonus(hayir, 'sonrasi')).toBeNull();
+    const acik = geriDon(d, 'sonrasi', true);
+    const yine = { ...acik, tamam: bitti('dr').tamam };
+    expect(geriDonus(yine, 'sonrasi')).toBeNull();
+    // The date of the decision is typed later: that is no new decision.
+    expect(geriDonus({ ...yine, duzeltmeTarihi: '2026-11-02' }, 'sonrasi')).toBeNull();
+    const kabul = savunmaKarariYaz(yine, 'kabul');
+    expect(simdiki(kabul)).toBeNull();
+    expect(savunmaKarari(kabul)).toBe('kabul');
+  });
+
+  it('reads the date of an older journey as a correction decision', () => {
+    const y = { ...bitti('yl'), duzeltmeTarihi: '2026-11-02' };
+    expect(savunmaKarari(y)).toBe('duzeltme');
+    expect(savunmaKarari(savunmaKarariYaz(y, null))).toBeNull();
+    expect(savunmaKarari(savunmaKarariYaz(y, 'kabul'))).toBe('kabul');
+  });
+
+  it('goes back to the advisor and the topic only when both change', () => {
+    const y = bitti('dr');
+    const karar = (k: string) => ({ ...y, alanlar: { ...y.alanlar, 'oneri.karar': k } });
+    expect(geriDonus(karar('duzeltme'), 'oneri')?.asamalar).toEqual(['oneri']);
+    expect(geriDonus(karar('ret_ayni'), 'oneri')?.asamalar).toEqual(['oneri']);
+    expect(geriDonus(karar('ret_yeni'), 'oneri')?.asamalar).toEqual(['danisman', 'konu', 'oneri']);
+    expect(simdiki(geriDon(karar('ret_yeni'), 'oneri', true))?.id).toBe('danisman');
+    // The decisions of a proposal defence are a doctorate's.
+    expect(geriDonus({ ...karar('ret_yeni'), duzey: 'yl' }, 'oneri')).toBeNull();
+    // Another decision is asked about again.
+    const once = geriDon(karar('duzeltme'), 'oneri', false);
+    const sonra = { ...once, alanlar: { ...once.alanlar, 'oneri.karar': 'ret_ayni' } };
+    expect(geriDonus(sonra, 'oneri')?.asamalar).toEqual(['oneri']);
   });
 });

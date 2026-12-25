@@ -76,6 +76,20 @@ describe('what leaves the browser', () => {
   });
 });
 
+it('names the long numbers that go out as they are, and none that is masked', async () => {
+  const h = await hazirla(
+    'oneri',
+    [
+      { ad: 'a', etiket: 'Yöntem', metin: 'Öğrenci no 20214567123, T.C. 10000000146, +49 151 23456789.' },
+      { ad: 'b', etiket: 'Kaynak', metin: 'E. 2019/12345678, ISBN 9786053124445, nüfus 85.372.377.' },
+    ],
+    'Tez',
+  );
+  expect(h.uzunSayilar).toEqual(['20214567123']);
+  expect(h.istem).toContain('20214567123, T.C. [KİMLİK NO-1], [TELEFON-1].');
+  expect(h.istem).toContain('E. 2019/12345678, ISBN 9786053124445, nüfus 85.372.377.');
+});
+
 describe('which comments are shown', () => {
   it('keeps an anchored comment and the next job', async () => {
     const s = suz(`${yorum()}\n${son}`, await hazir());
@@ -203,6 +217,67 @@ describe('which comments are shown', () => {
   });
 });
 
+/** The text goes out with "10^6" and "H_2O" (#167); a model may write the figures raised and lowered instead. */
+describe('raised and lowered figures in a quote', () => {
+  it.each([
+    ['10⁶ çevrim boyunca', 'Numuneler 10^6 çevrim boyunca yüklendi.'],
+    ['10^6 çevrim boyunca', 'Numuneler 10⁶ çevrim boyunca yüklendi.'],
+    ['H₂O ölçümü yapıldı', 'Burada H_2O ölçümü yapıldı.'],
+    ['hız 3 m·s⁻¹ bulundu', 'Ortalama hız 3 m·s^−1 bulundu.'],
+    ['dizi xⁿ⁺¹ ile artar', 'Bu dizi x^(n+1) ile artar.'],
+    ['ortamda SO₄²⁻ iyonu var', 'Bu ortamda SO_4^(2-) iyonu var.'],
+  ])('"%s" stands in "%s"', (alinti, metin) => {
+    expect(capaDurur(alinti, metin)).toBe(true);
+  });
+
+  it.each([
+    ['10⁶ çevrim boyunca', 'Numuneler 106 çevrim boyunca yüklendi.'],
+    ['106 çevrim boyunca', 'Numuneler 10^6 çevrim boyunca yüklendi.'],
+    ['106 çevrim boyunca', 'Numuneler 10⁶ çevrim boyunca yüklendi.'],
+    ['10₆ çevrim boyunca', 'Numuneler 10^6 çevrim boyunca yüklendi.'],
+    ['10⁵ çevrim boyunca', 'Numuneler 10^6 çevrim boyunca yüklendi.'],
+    ['H²O ölçümü yapıldı', 'Burada H_2O ölçümü yapıldı.'],
+  ])('"%s" does not stand in "%s"', (alinti, metin) => {
+    expect(capaDurur(alinti, metin)).toBe(false);
+  });
+
+  const METIN = 'CO_2 salımı\nNumuneler 10^12 çevrim boyunca yüklendi ve her adımda H_2O kaybı ölçüldü.';
+  const sor1 = async (alinti: string, metin: string, ogrenci = METIN) => {
+    const h = await hazirla('bolum1', [{ ad: 'b', etiket: 'Bölüm', metin: ogrenci }], '');
+    return suz(`${JSON.stringify({ t: 'yorum', alan: 'A1', alinti, tur: 'soru', metin })}\n${son}`, h);
+  };
+
+  it.each([
+    ['10¹² çevrim boyunca', '10¹² sınırını neye göre seçtiniz?'],
+    ['10^12 çevrim boyunca', '10^12 sınırını neye göre seçtiniz?'],
+    ['her adımda H₂O kaybı', 'Burada H₂O kaybının nasıl ölçüldüğü yazılı değil.'],
+    ['her adımda H_2O kaybı', 'Burada H_2O kaybının nasıl ölçüldüğü yazılı değil.'],
+    // A heading of two words is quoted whole.
+    ['CO₂ salımı', 'Bu başlık neyin salımını anlatıyor?'],
+    [
+      'her adımda H₂O kaybı',
+      'Burada "yüklendi ve her adımda H₂O kaybı ölçüldü" iki iş anlatıyor. Hangisi önce, yazın.',
+    ],
+  ])('a comment on "%s" is shown as the model wrote it', async (alinti, metin) => {
+    expect(await sor1(alinti, metin)).toMatchObject({ elenen: 0, yorumlar: [{ alinti, metin }] });
+  });
+
+  it('the same comments stand when the student typed the raised figure', async () => {
+    const typed = METIN.replace('10^12', '10¹²').replace('H_2O', 'H₂O');
+    expect(await sor1('10^12 çevrim boyunca', '10^12 sınırını neye göre seçtiniz?', typed)).toMatchObject({
+      elenen: 0,
+    });
+    expect(await sor1('her adımda H_2O kaybı', 'Burada H_2O kaybı neden önemli?', typed)).toMatchObject({
+      elenen: 0,
+    });
+  });
+
+  it('a power or a formula that the student did not write is still an outside fact', async () => {
+    expect(await sor1('10¹² çevrim boyunca', 'Alanda 10¹⁵ çevrim beklenir.')).toMatchObject({ elenen: 1 });
+    expect(await sor1('10¹² çevrim boyunca', 'Burada N₂O kaybını da yazın.')).toMatchObject({ elenen: 1 });
+  });
+});
+
 describe('the call', () => {
   const akis =
     (olay: string[], istekler: RequestInit[] = []): FetchLike =>
@@ -320,6 +395,44 @@ describe('the call', () => {
     expect(hepsi.filter((c) => h.gonderilen.some((a) => a.metin.includes(c)))).toEqual([]);
   });
 
+  /** What the usage record needs (ADR-0041 item 7): the text left the device, whatever came back. */
+  it('says that the text was sent, once, before anything comes back', async () => {
+    const sira: string[] = [];
+    const fetch: FetchLike = (u, init) => {
+      sira.push('istek');
+      return sahte(`${yorum()}\n${son}`)(u, init);
+    };
+    await sor(await hazir(), AYAR, { fetch, gonderildi: () => sira.push('gonderildi') });
+    expect(sira).toEqual(['gonderildi', 'istek']);
+  });
+
+  it.each([
+    ['cut', akis([parca(`${yorum()}\n`, 'length'), '[DONE]'])],
+    ['unreadable', sahte('Merhaba!')],
+    ['refused', (() => Promise.resolve(new Response('{}', { status: 402 }))) as FetchLike],
+    ['broken connection', (() => Promise.reject(new TypeError('network'))) as FetchLike],
+  ])('an answer that is %s still counts as sent', async (_ad, fetch) => {
+    let kez = 0;
+    await expect(sor(await hazir(), AYAR, { fetch, gonderildi: () => kez++ })).rejects.toBeInstanceOf(Error);
+    expect(kez).toBe(1);
+  });
+
+  it('a request that is stopped on the device does not count as sent', async () => {
+    let kez = 0;
+    // Like the real one, it refuses an aborted signal.
+    const fetch: FetchLike = (u, init) =>
+      init.signal?.aborted
+        ? Promise.reject(new DOMException('aborted', 'AbortError'))
+        : sahte(`${yorum()}\n${son}`)(u, init);
+    const say = { gonderildi: () => kez++, fetch };
+    const h = await hazir();
+    await expect(sor({ ...h, istem: `${h.istem} 0532 123 45 67` }, AYAR, say)).rejects.toMatchObject({
+      kind: 'maskesiz_metin',
+    });
+    await expect(sor(h, AYAR, { ...say, signal: AbortSignal.abort() })).rejects.toBeInstanceOf(Error);
+    expect(kez).toBe(0);
+  });
+
   it('an unreadable answer throws', async () => {
     await expect(sor(await hazir(), AYAR, { fetch: sahte('Merhaba!') })).rejects.toBeInstanceOf(
       OkunamadiHatasi,
@@ -346,6 +459,10 @@ it('stored answers survive a damaged entry', () => {
     d: { tarih: '', model: '', yorumlar: [], is: '', elenen: 0 },
   });
   expect(cevaplariCoz(null)).toEqual({});
+  // The answer that had its next job dropped says so after a reload too.
+  expect(cevaplariCoz({ a: { ...iyi, is: '', isElendi: true } })).toEqual({
+    a: { ...iyi, is: '', isElendi: true },
+  });
 });
 
 describe('footnotes', () => {
@@ -486,5 +603,37 @@ describe('a verdict that the work is ready', () => {
       'Jüri bunu sorar. Hazır cevabınız olsun.',
     ])
       expect(onayHukmu(m), m).toBe(false);
+  });
+});
+
+describe('a raised figure in the section Kazu reads', () => {
+  const govde: PmDugum = {
+    type: 'doc',
+    content: [
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: 'Numuneler 10' },
+          { type: 'text', text: '6', marks: [{ type: 'superscript' }] },
+          { type: 'text', text: ' çevrim boyunca yüklendi.' },
+        ],
+      },
+    ],
+  };
+
+  it('is sent as written, and a comment quoting it keeps its place and may name the figure', async () => {
+    const metin = bolumMetni(govde, 0);
+    const h = await hazirla('bolum1', [{ ad: 'bolum', etiket: 'Bölüm', metin }], '');
+    expect(h.gonderilen[0]?.metin).toBe('Numuneler 10^6 çevrim boyunca yüklendi.');
+    expect(h.istem).toContain('10^6 çevrim');
+    const alinti = 'Numuneler 10^6 çevrim';
+    const c = suz(
+      `${JSON.stringify({ t: 'yorum', alan: 'A1', alinti, tur: 'soru', metin: '10^6 sınırını neye göre seçtiniz?' })}\n{"t":"son"}`,
+      h,
+    );
+    expect(c?.yorumlar).toEqual([
+      { alan: 'bolum', alinti, tur: 'soru', metin: '10^6 sınırını neye göre seçtiniz?' },
+    ]);
+    expect(capaDurur(alinti, bolumMetni(govde, 0))).toBe(true);
   });
 });

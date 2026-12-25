@@ -127,6 +127,14 @@ const ORNEKLER: Record<string, { govde: PmDugum; bekle: (x: Awaited<ReturnType<t
       govde: doc(p(t('üstü', 'strike'))),
       bekle: (x) => expect(x.belge).toMatch(/<w:strike\/>[\s\S]*üstü/),
     },
+    superscript: {
+      govde: doc(p('10', t('6', 'superscript'), ' çevrim')),
+      bekle: (x) => expect(x.belge).toMatch(/<w:vertAlign w:val="superscript"\/><\/w:rPr><w:t[^>]*>6</),
+    },
+    subscript: {
+      govde: doc(p('H', t('2', 'subscript'), 'O')),
+      bekle: (x) => expect(x.belge).toMatch(/<w:vertAlign w:val="subscript"\/><\/w:rPr><w:t[^>]*>2</),
+    },
     code: {
       govde: doc(p(t('kod', 'code'))),
       bekle: (x) => expect(x.belge).toMatch(/Courier New[\s\S]*kod/),
@@ -325,6 +333,49 @@ describe('taslakDocx thesis', () => {
     expect(bolumler(x.belge)).toHaveLength(2);
     expect(on).toContain('<w:pgNumType w:start="1" w:fmt="lowerRoman"/>');
     expect(ana).toContain('w:fmt="decimal"');
+  });
+});
+
+describe('taslakDocx five heading levels', () => {
+  const stilVeYazi = (belge: string) =>
+    paragraflar(belge).map(
+      (s) => `${/<w:pStyle w:val="([^"]+)"\/>/.exec(s)?.[1] ?? ''}|${yazisi(s).join('')}`,
+    );
+  const seviyeler = [2, 3, 4, 5, 6];
+  const derin = doc(h(2, 'Giriş'), ...seviyeler.flatMap((n) => [h(n, `Başlık ${n - 1}`), p('metin')]));
+
+  it('gives each level its own Word heading, outline level and contents row', async () => {
+    const x = await parcalar(derin, 'Tez', 'tez');
+    const satir = stilVeYazi(x.belge);
+    for (const n of [1, 2, 3, 4, 5]) {
+      expect(satir).toContain(`Heading${n}|Başlık ${n}`);
+      expect(satir.find((s) => s.startsWith(`TOC${n}|Başlık ${n}`))).toBeDefined();
+      const stil = x.stil.match(new RegExp(`<w:style [^>]*w:styleId="Heading${n}"[\\s\\S]*?</w:style>`))?.[0];
+      expect(stil).toContain(`<w:outlineLvl w:val="${n - 1}"/>`);
+    }
+    expect(x.belge).toContain('TOC \\h \\o &quot;1-5&quot;');
+  });
+
+  // Written from the output of the two level editor: an old draft must keep the Word file it had.
+  it('writes a draft with two heading levels as before', async () => {
+    const x = await parcalar(
+      doc(h(2, 'Giriş'), p('a'), h(3, 'Kavram'), p('b'), h(2, 'Sonuç'), p('c')),
+      '',
+      'tez',
+    );
+    expect(stilVeYazi(x.belge).filter((s) => !s.endsWith('|'))).toEqual([
+      'IcindekilerBasligi|İÇİNDEKİLER',
+      expect.stringMatching(/^TOC1\|Giriş/),
+      expect.stringMatching(/^TOC2\|Kavram/),
+      expect.stringMatching(/^TOC1\|Sonuç/),
+      'Heading1|Giriş',
+      'Govde|a',
+      'Heading2|Kavram',
+      'Govde|b',
+      'Heading1|Sonuç',
+      'Govde|c',
+    ]);
+    expect(x.belge).toContain('TOC \\h \\o &quot;1-2&quot;');
   });
 });
 

@@ -1,6 +1,7 @@
 import type { Health } from '@kazuist/contracts';
 import { logEvent } from '@kazuist/log';
-import { missingEnv } from './env.ts';
+import { uretimMi } from '../app/(kabuk)/_kabuk/yayin.ts';
+import { missingEnv, staffNoticeEmail } from './env.ts';
 
 /** A dependency probe resolves when reachable and rejects otherwise. */
 export type Ping = () => Promise<void>;
@@ -11,6 +12,8 @@ export type Ping = () => Promise<void>;
  * web from the route (unhealthy container) and take the whole site to the maintenance page because sign in codes
  * cannot be mailed; the code flows already fail loudly on their own (plan 14.6). Uptime Kuma alerts on the body
  * (docs/runbook/izleme.md). A missing MAIL_SMTP_URL is a configuration error and stays 503 (server/env.ts).
+ * In production "ok" also needs STAFF_NOTICE_EMAIL: without it nobody hears that a KVKK application or a takedown
+ * request with a legal deadline has arrived, while every page works.
  */
 export interface HealthDeps {
   database: Ping;
@@ -62,6 +65,8 @@ function warnMissing(names: string[]): void {
   logEvent('warn', 'health', { warning: 'critical environment variables missing', names });
 }
 
+let staffWarned = false;
+
 export async function checkHealth(
   env: Record<string, string | undefined> = process.env,
   d: HealthDeps = currentHealthDeps(),
@@ -78,5 +83,12 @@ export async function checkHealth(
     withTimeout(d.mail ?? notWired),
   ]);
   if (!database || !valkey) return { status: 503, body: { status: 'degraded' } };
-  return { status: 200, body: { status: mail ? 'ok' : 'degraded' } };
+  const staff = !uretimMi(env) || staffNoticeEmail(env) !== undefined;
+  if (!staff && !staffWarned)
+    logEvent('warn', 'health', {
+      warning:
+        'STAFF_NOTICE_EMAIL is missing or not an address: nobody is told about KVKK and takedown requests',
+    });
+  staffWarned = !staff;
+  return { status: 200, body: { status: mail && staff ? 'ok' : 'degraded' } };
 }

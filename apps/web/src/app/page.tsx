@@ -9,7 +9,7 @@ const t = ortak().karsilama;
 export const metadata: Metadata = { title: { absolute: t.baslik }, description: t.aciklama };
 
 /**
- * Welcome screen: one scene and the way into the product. The countdown stays a quiet link until the owner decides
+ * Welcome screen: one scene, what Kazuist is and for whom on a slip of paper, and the way into the product. The countdown stays a quiet link until the owner decides
  * about the /lansman page (docs/yol-haritasi.md, section 6).
  */
 export default function Home() {
@@ -28,7 +28,10 @@ export default function Home() {
         </nav>
       }
     >
-      <h1 className="kzw-gizli">{t.baslik}</h1>
+      <div className="kzw-soz">
+        <h1>{t.soz.baslik}</h1>
+        <p>{t.soz.metin}</p>
+      </div>
     </Sahne>
   );
 }

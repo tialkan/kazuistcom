@@ -10,6 +10,7 @@ import { imza, type Icerik } from '../_cekirdek/hesap.ts';
 import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
 import { cevaplariCoz } from '../_cekirdek/yorum.ts';
 import { AracCubugu, type Arac, type AracOdagi } from '../_editor/AracCubugu.tsx';
+import { BASLIKLAR, seviye } from '../_editor/baslik.ts';
 import {
   dipnotaDon,
   dipnotEkle,
@@ -27,9 +28,11 @@ import { DoluUyarisi, SekmeUyarisi, YedekSatiri, type Devir } from '../_editor/K
 import type { SekmeKilidi } from '../_editor/sekme.ts';
 import type { TaslakKaydi } from '../_editor/taslak-kaydi.ts';
 import { useDipnot } from '../_editor/useDipnot.ts';
+import { bosRapor, panoyuCevir, type PanoRaporu } from '../_editor/pano.ts';
 import { dusenler } from '../_editor/yapistirma.ts';
 import { icerikten, taslakIcerigi, turAdi, type Uygula } from './acilis.ts';
 import { HesapCubugu, useHesap } from './Hesap.tsx';
+import { usePanelBoyu } from './panel-boyu.ts';
 import { KazuPanel } from './KazuPanel.tsx';
 import { oku, type MasaOlaylari, type Taslak } from './taslak.ts';
 
@@ -90,19 +93,40 @@ export function Masa({
   const [govde, setGovde] = useState<PmDugum | null>(() => icerik);
   // Beside the text on a wide screen, below it on a narrow one (kazu.css).
   const [panel, setPanel] = useState(true);
+  const panelGenis = usePanelBoyu();
   /** What the last download or paste left to say: why there is no file, what to check, what was left out. */
   const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(null);
-  /** Tables and images do not go into the editor: say so. Always false, the paste itself goes on. */
+  /** What the last rewrite of a clipboard found; read right after by the paste or the drop it belongs to. */
+  const pano = useRef<PanoRaporu | null>(null);
+  /** Say what a paste could not bring or changed. Always false: the paste itself goes on. */
   const bildirDusen = (veri: DataTransfer | null) => {
-    const d = veri ? dusenler(veri.getData('text/html'), veri.files) : null;
-    if (d && (d.tablo || d.gorsel)) {
-      const P = yazim.yapistirma;
-      const liste = [
-        ...(d.tablo ? [P.tablo.replace('{n}', String(d.tablo))] : []),
-        ...(d.gorsel ? [P.gorsel.replace('{n}', String(d.gorsel))] : []),
-      ].join(', ');
-      setWord({ hata: false, metin: [P.metin.replace('{liste}', () => liste)] });
-    }
+    // Without HTML, or pasted as plain text, only what was on the clipboard can be counted.
+    const r = pano.current ?? {
+      ...bosRapor(),
+      ...(veri ? dusenler(veri.getData('text/html'), veri.files) : {}),
+    };
+    pano.current = null;
+    // Pictures copied as files come with no HTML to count them in.
+    if (veri && !veri.getData('text/html')) r.gorsel = dusenler('', veri.files).gorsel;
+    const P = yazim.yapistirma;
+    const say = (metin: string, n: number) => (n ? [metin.replace('{n}', String(n))] : []);
+    const liste = [
+      ...say(P.tablo, r.tablo),
+      ...say(P.gorsel, r.gorsel),
+      ...say(P.formul, r.formul),
+      ...say(P.kutu, r.kutu),
+    ].join(', ');
+    const metin = [
+      ...(liste ? [P.metin.replace('{liste}', () => liste)] : []),
+      ...say(P.yorum, r.yorum),
+      ...say(P.silinen, r.silinen),
+      ...say(P.bosDipnot, r.bosDipnot),
+      ...say(P.sonNot, r.sonNot),
+      ...say(P.derinBaslik, r.derinBaslik),
+      ...say(P.liste, r.liste),
+      ...(r.libre ? [P.libre] : []),
+    ];
+    if (metin.length) setWord({ hata: false, metin });
     return false;
   };
   const arac = useRef<AracOdagi>(null);
@@ -127,6 +151,11 @@ export function Masa({
     content: icerik,
     editable: kilit.sahip(),
     editorProps: {
+      transformPastedHTML: (html) => {
+        const { html: temiz, rapor } = panoyuCevir(html);
+        pano.current = rapor;
+        return temiz;
+      },
       handlePaste: (_, e) => bildirDusen(e.clipboardData),
       handleDrop: (_, e) => bildirDusen((e as DragEvent).dataTransfer),
       handleDOMEvents: { keydown: (_, e) => klavye(e) },
@@ -147,8 +176,7 @@ export function Masa({
     selector: ({ editor: e }) =>
       e
         ? {
-            h2: e.isActive('heading', { level: 2 }),
-            h3: e.isActive('heading', { level: 3 }),
+            baslik: BASLIKLAR.find((n) => e.isActive('heading', { level: seviye(n) })) ?? 0,
             b: e.isActive('bold'),
             i: e.isActive('italic'),
             ul: e.isActive('bulletList'),
@@ -389,8 +417,6 @@ export function Masa({
   const bicimler = useMemo(
     () =>
       [
-        ['h2', tr.arac.baslik, () => zincir()?.toggleHeading({ level: 2 }).run()],
-        ['h3', tr.arac.altBaslik, () => zincir()?.toggleHeading({ level: 3 }).run()],
         ['b', tr.arac.kalin, () => zincir()?.toggleBold().run()],
         ['i', tr.arac.italik, () => zincir()?.toggleItalic().run()],
         ['ul', tr.arac.liste, () => zincir()?.toggleBulletList().run()],
@@ -400,8 +426,25 @@ export function Masa({
     [editor],
   );
   const kapali = !yazabilir;
+  const basliklar: Arac[] = BASLIKLAR.map((n) => {
+    const ad = yazim.baslik.duzey.replace('{n}', String(n));
+    return {
+      ad,
+      yazi: String(n),
+      ...(n === 1 ? { grup: yazim.baslik.etiket } : {}),
+      ipucu: yazim.baslik.kisayol.replaceAll('{n}', String(n)),
+      kisayol: `Control+Alt+${n} Meta+Alt+${n}`,
+      basili: durum?.baslik === n,
+      kapali,
+      yap: () =>
+        zincir()
+          ?.toggleHeading({ level: seviye(n) })
+          .run(),
+    };
+  });
   const araclar: Arac[] = [
-    ...bicimler.map(([k, ad, yap]) => ({ ad, yap, basili: !!durum?.[k], kapali })),
+    ...basliklar,
+    ...bicimler.map(([k, ad, yap], i) => ({ ad, yap, basili: !!durum?.[k], kapali, ayrac: i === 0 })),
     {
       ad: yazim.dipnot.ekle,
       ipucu: yazim.dipnot.kisayol,
@@ -417,7 +460,9 @@ export function Masa({
   ];
 
   return (
-    <div className={`kazu kazu-masa${panel ? ' panel-acik' : ''}${acikNot ? ' dipnot-acik' : ''}`}>
+    <div
+      className={`kazu kazu-masa${panel ? ' panel-acik' : ''}${panelGenis ? ' panel-genis' : ''}${acikNot ? ' dipnot-acik' : ''}`}
+    >
       <h1 className="kazu-gizli">{tr.baslik}</h1>
       <header className="kazu-ust">
         <a href="/kazu" className="kazu-marka" aria-label={yazim.ust.cikis}>

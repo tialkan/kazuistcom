@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { kod, mailpit } from './_eposta.ts';
 
 /**
  * Sign up and sign in (gate "giris calisir", plan 10.1). The API flow runs through the real Better Auth
@@ -77,24 +78,6 @@ test.describe('account API flow', () => {
   });
 });
 
-/** Mailpit of infra/docker-compose.dev.yml (HTTP API); the server under test sends its mail there. */
-const mailpit = process.env.KAZUIST_E2E_MAILPIT_URL ?? 'http://127.0.0.1:8025';
-
-/** The newest 6 digit code mailed to `to`. */
-async function kod(page: Page, to: string): Promise<string> {
-  let code = '';
-  await expect
-    .poll(async () => {
-      // Newest first (Mailpit GET /api/v1/messages).
-      const r = await page.request.get(`${mailpit}/api/v1/messages?limit=200`);
-      const { messages } = (await r.json()) as { messages: { To: { Address: string }[]; Snippet: string }[] };
-      const m = messages.find((x) => x.To.some((t) => t.Address === to));
-      code = /\b\d{6}\b/.exec(m?.Snippet ?? '')?.[0] ?? '';
-      return code;
-    })
-    .toMatch(/^\d{6}$/);
-  return code;
-}
 const kosulKutusu = (page: Page) =>
   page.getByRole('checkbox', { name: 'Kullanım koşullarını kabul ediyorum, 18 yaşını doldurdum.' });
 
@@ -171,6 +154,54 @@ test.describe('address check after sign up', () => {
     await ihlalYok(page);
     await page.goto('/kazu');
     await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeVisible();
+  });
+});
+
+test.describe('closing the account', () => {
+  test('the page says until when it can be undone; a sign in code offers the account back', async ({
+    page,
+    baseURL,
+    context,
+  }) => {
+    const headers = origin(baseURL);
+    await context.setExtraHTTPHeaders({ 'x-real-ip': headers['x-real-ip'] });
+    const address = email();
+    const up = await page.request.post('/api/auth/sign-up/email', {
+      headers,
+      data: { email: address, password, name: 'Kalite Deneme' },
+    });
+    expect(up.status(), await up.text()).toBe(200);
+    await page.goto('/hesap/verilerim');
+    await expect(page.getByText('verileriniz 14 gün sonra silinir')).toBeVisible();
+    await ihlalYok(page);
+    await page.getByRole('checkbox', { name: 'Hesabımın kapatılacağını' }).check();
+    await page.getByRole('button', { name: 'Hesabımı sil' }).click();
+    await expect(page.getByText('o güne kadar giriş sayfasında')).toBeVisible();
+    await ihlalYok(page);
+
+    const kodla = async () => {
+      await page.goto('/giris');
+      await page.getByRole('textbox', { name: 'E-posta' }).fill(address);
+      await page.getByLabel('Parola').fill(password);
+      await page.getByRole('button', { name: 'Giriş yap', exact: true }).click();
+      await expect(page.getByText('Bu hesap kapatılmış.')).toBeVisible();
+      await page.getByRole('button', { name: 'Parola yerine tek kullanımlık kod isteyin' }).click();
+      await expect(page.getByText('Kodu gönderdik.')).toBeVisible();
+      await page.getByLabel('Tek kullanımlık kod').fill(await kod(page, address));
+      await page.getByRole('button', { name: 'Kodu doğrulayın' }).click();
+      await expect(page.getByRole('heading', { name: 'Hesabınız kapatılmış' })).toBeVisible();
+    };
+    await kodla();
+    await ihlalYok(page);
+    // Saying no changes nothing.
+    await page.getByRole('button', { name: 'Kapalı kalsın' }).click();
+    await expect(page.getByText('Hesabınız kapalı kaldı.')).toBeVisible();
+    expect((await page.request.get('/api/v1/me')).status()).toBe(401);
+
+    await kodla();
+    await page.getByRole('button', { name: 'Hesabı geri açın' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Hesabım' })).toBeVisible();
+    expect((await (await page.request.get('/api/v1/me')).json()).email).toBe(address);
   });
 });
 

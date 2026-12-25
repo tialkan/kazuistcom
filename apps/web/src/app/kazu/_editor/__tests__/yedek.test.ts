@@ -1,4 +1,6 @@
+import { KazuTaslakBody } from '@kazuist/contracts';
 import { describe, expect, it } from 'vitest';
+import { bosSatir, EN_COK_METIN, EN_COK_SATIR } from '../../_cekirdek/duzeltme.ts';
 import { dusenler } from '../yapistirma.ts';
 import { yedekAdi, yedekCoz, yedekOlustur, YEDEK_EN_COK } from '../yedek.ts';
 
@@ -28,6 +30,62 @@ describe('backup file', () => {
     const elle = JSON.parse(dosya) as { taslak: object };
     elle.taslak = { ...elle.taslak, hesap: taslak.hesap };
     expect(JSON.stringify(yedekCoz(JSON.stringify(elle)))).not.toContain('b1');
+  });
+
+  it('carries raised and lowered figures and a fifth level heading, and the account contract takes them', () => {
+    const isaretli = (text: string, type: string) => ({ type: 'text', text, marks: [{ type }] });
+    const derin = {
+      type: 'doc',
+      content: [
+        { type: 'heading', attrs: { level: 6 }, content: [{ type: 'text', text: 'Beşinci düzey' }] },
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: '10' },
+            isaretli('6', 'superscript'),
+            isaretli('2', 'subscript'),
+            { type: 'dipnot', content: [isaretli('a', 'superscript')] },
+          ],
+        },
+      ],
+    };
+    const gelen = yedekCoz(yedekOlustur({ taslak: { ...taslak, govde: derin }, yolculuk: null }));
+    expect(gelen).toEqual({
+      ok: true,
+      yedek: { taslak: { tur: 'tez', baslik: 'Ad', govde: derin }, yolculuk: null },
+    });
+    expect(KazuTaslakBody.safeParse({ tur: 'tez', govde: derin }).success).toBe(true);
+  });
+
+  it('carries the correction list alone or with the rest, and older files open without one', () => {
+    const satir = {
+      ...bosSatir('juri'),
+      istek: 'Yöntemi açıkla',
+      durum: 'yaptim' as const,
+      kaynakId: 'word:3',
+    };
+    const r = yedekCoz(yedekOlustur({ taslak: null, yolculuk: null, duzeltme: [satir] }));
+    expect(r).toEqual({ ok: true, yedek: { taslak: null, yolculuk: null, duzeltme: [satir] } });
+    expect(JSON.parse(yedekOlustur({ taslak, yolculuk: null, duzeltme: [] }))).not.toHaveProperty('duzeltme');
+    // A list of a later version is not left out in silence.
+    const dosya = JSON.parse(yedekOlustur({ taslak, yolculuk: null })) as object;
+    expect(yedekCoz(JSON.stringify({ ...dosya, duzeltme: { surum: 2, satirlar: [] } }))).toEqual({
+      ok: false,
+      neden: 'surum',
+    });
+  });
+
+  it('opens again with the longest list it can hold', () => {
+    const uzun = 'ğ'.repeat(EN_COK_METIN);
+    const dolu = Array.from({ length: EN_COK_SATIR }, (_, i) => ({
+      ...bosSatir('juri'),
+      id: String(i),
+      istek: uzun,
+      yanit: uzun,
+    }));
+    const dosya = yedekOlustur({ taslak, yolculuk: yol, duzeltme: dolu });
+    expect(Buffer.byteLength(dosya)).toBeLessThan(YEDEK_EN_COK / 4);
+    expect(yedekCoz(dosya)).toMatchObject({ ok: true, yedek: { duzeltme: { length: EN_COK_SATIR } } });
   });
 
   it('refuses what is not ours, another version, content it cannot open and oversize files', () => {

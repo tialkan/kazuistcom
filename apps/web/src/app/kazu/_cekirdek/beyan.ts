@@ -33,9 +33,12 @@ const bolumlu = (k: Pick<KullanimSatiri, 'adim'>) => !(k.adim in B.bolum);
 /** Only the revision rounds read a section of the draft. */
 export const bolumSorulur = (k: readonly KullanimSatiri[]) => k.some(bolumlu);
 
+/** False when every text went out and nothing came back: there is no comment to have verified. */
+export const cevapAlindi = (k: readonly KullanimSatiri[]) => k.some((x) => (x.cevapsiz ?? 0) < x.sayi);
+
 export type BeyanEksigi = keyof typeof B.eksik;
 export const beyanEksikleri = (k: readonly KullanimSatiri[], b: BeyanBilgisi): BeyanEksigi[] => [
-  ...(b.dogrulama.trim() ? [] : (['dogrulama'] as const)),
+  ...(b.dogrulama.trim() || !cevapAlindi(k) ? [] : (['dogrulama'] as const)),
   ...(bolumSorulur(k) && !b.bolumler.trim() ? (['bolumler'] as const) : []),
 ];
 
@@ -45,24 +48,30 @@ export function beyanMetni(k: readonly KullanimSatiri[], b: BeyanBilgisi): strin
   const ilk = k.reduce((t, x) => (x.ilk < t ? x.ilk : t), birinci.ilk);
   const son = k.reduce((t, x) => (x.son > t ? x.son : t), birinci.son);
   const S = B.satir;
+  const cevapli = cevapAlindi(k);
+  const cevapsiz = (x: KullanimSatiri) =>
+    !x.cevapsiz ? '' : ` ${x.cevapsiz < x.sayi ? doldur(S.cevapsiz, { n: x.cevapsiz }) : S.hepsiCevapsiz}`;
   return [
-    B.giris,
+    cevapli ? B.giris : B.girisCevapsiz,
     S.arac,
     doldur(ilk === son ? S.tarihTek : S.tarih, { ilk: gun(ilk), son: gun(son) }),
     S.adimlar,
-    ...k.map((x) =>
-      doldur(x.ilk === x.son ? S.adimTek : S.adim, {
-        adim: B.adim[x.adim],
-        sayi: x.sayi,
-        ilk: gun(x.ilk),
-        son: gun(x.son),
-        model: x.modeller.join(', '),
-        amac: B.amac[x.adim],
-        bolum: bolumlu(x) ? b.bolumler.trim() || B.bos.bolumler : B.bolum[x.adim as keyof typeof B.bolum],
-      }),
+    ...k.map(
+      (x) =>
+        doldur(x.ilk === x.son ? S.adimTek : S.adim, {
+          adim: B.adim[x.adim],
+          sayi: x.sayi,
+          ilk: gun(x.ilk),
+          son: gun(x.son),
+          model: x.modeller.join(', '),
+          amac: B.amac[x.adim],
+          bolum: bolumlu(x) ? b.bolumler.trim() || B.bos.bolumler : B.bolum[x.adim as keyof typeof B.bolum],
+        }) + cevapsiz(x),
     ),
     ...(b.diger.trim() ? [doldur(S.diger, { diger: b.diger.trim() })] : []),
-    doldur(S.dogrulama, { dogrulama: b.dogrulama.trim() || B.bos.dogrulama }),
+    ...(cevapli || b.dogrulama.trim()
+      ? [doldur(S.dogrulama, { dogrulama: b.dogrulama.trim() || B.bos.dogrulama })]
+      : []),
     [...(b.metin ? [B.onay.metin] : []), ...(b.kaynak ? [B.onay.kaynak] : []), S.sorumluluk].join(' '),
   ].join('\n');
 }

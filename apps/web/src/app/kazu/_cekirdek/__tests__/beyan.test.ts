@@ -63,6 +63,35 @@ describe('declaration draft', () => {
     expect(beyanEksikleri(konu, { ...BOS_BEYAN, dogrulama: 'x' })).toEqual([]);
   });
 
+  it('says how often a text went out and nothing came back', () => {
+    const giden = (n: number): YzKaydi => ({
+      ...kayit('bolum2', `2026-12-2${n}`),
+      no: `g${n}`,
+      durum: 'gonderildi',
+    });
+    const m = beyanMetni(
+      kullanimOzeti([kayit('konu', '2026-12-01'), kayit('bolum2', '2026-12-20'), giden(1), giden(2)]),
+      DOLU,
+    );
+    expect(m).toContain('yapay zekâdan yorum aldım');
+    expect(m).toContain('Düzeltme, çıkarım ve kaynaklar: 3 kez, 20 Aralık 2026 ile 22 Aralık 2026 arasında.');
+    expect(m).toMatch(
+      /Bölüm: Yöntem, Bulgular\. Bu gönderimlerin 2 tanesinden kullanılabilir bir cevap alınmadı\./,
+    );
+    expect(m).toMatch(/araştırma sorusu: 1 kez.*Bölüm: araştırma sorusu\.\n/);
+    expect(m).not.toMatch(/\{\w+\}/);
+  });
+
+  it('claims no comment and asks for no verification when every request went unanswered', () => {
+    const k = kullanimOzeti([{ ...kayit('konu', '2026-12-01'), durum: 'gonderildi' }]);
+    const m = beyanMetni(k, BOS_BEYAN);
+    expect(m).toContain('OpenRouter');
+    expect(m).not.toMatch(/yorum aldım|soru ve eleştiri iletildi|Doğrulama:/);
+    expect(m).toMatch(/1 kez, 1 Aralık 2026\..*Kullanılabilir bir cevap alınmadı\./);
+    expect(beyanEksikleri(k, BOS_BEYAN)).toEqual([]);
+    expect(beyanMetni(k, { ...BOS_BEYAN, dogrulama: 'Yorum yok.' })).toContain('Doğrulama: Yorum yok.');
+  });
+
   it('knows the step and purpose of every task, and the section of all but the revision rounds', () => {
     for (const g of Object.keys(GOREVLER) as YzKaydi['adim'][]) {
       expect(tr.beyan.adim[g]).toBeTruthy();

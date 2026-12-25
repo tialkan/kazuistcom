@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AdimListesi } from '../_bilesen/AdimListesi.tsx';
 import { EtikKutusu } from '../_bilesen/EtikKutusu.tsx';
 import { RehberUst, SabitNotlar } from '../_bilesen/Ortak.tsx';
+import { acikAdim } from '../_bilesen/gorunur.ts';
 import { adimGorunumu, tr } from '../_bilesen/metin.ts';
 import { kaynakBul, tez } from '../_veri/rehberler.ts';
 import styles from '../rehberler.module.css';
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function TezRehberiSayfasi() {
-  const adimlar = tez.adimlar.map((a, i) => adimGorunumu(a, i + 1, kaynakBul(a.dayanak)));
+  const adimlar = tez.adimlar.map((a, i) => acikAdim(adimGorunumu(a, i + 1, kaynakBul(a.dayanak))));
   return (
     <div className="sayfa">
       <RehberUst baslik={tez.baslik} giris={tez.ozet} guncelleme={tez.guncelleme} aktif="tez" />

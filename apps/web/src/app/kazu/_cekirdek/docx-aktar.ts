@@ -59,7 +59,7 @@ export const AKTARILAN = {
     'hardBreak',
     'dipnot',
   ],
-  isaretler: ['bold', 'italic', 'underline', 'strike', 'code', 'link'],
+  isaretler: ['bold', 'italic', 'underline', 'strike', 'code', 'link', 'superscript', 'subscript'],
 };
 
 export class AktarilamayanIcerik extends Error {
@@ -111,6 +111,19 @@ interface Baglam {
 
 const girinti = (seviye: number) => cm(1.25 * (seviye + 1));
 
+const WORD_BASLIKLARI = [
+  HeadingLevel.HEADING_1,
+  HeadingLevel.HEADING_2,
+  HeadingLevel.HEADING_3,
+  HeadingLevel.HEADING_4,
+  HeadingLevel.HEADING_5,
+];
+/** The editor's level 2 is Word's "Başlık 1"; levels 2 to 6 are the five the desk offers. */
+const wordSeviyesi = (d: PmDugum) => Math.min(Math.max(Number(d.attrs?.level ?? 2) - 1, 1), 5);
+/** The deepest heading the table of contents has to reach: never less than two, as drafts always had. */
+const enDerin = (d: PmDugum): number =>
+  Math.max(d.type === 'heading' ? wordSeviyesi(d) : 2, ...(d.content ?? []).map(enDerin));
+
 const yabanciTurler = (d: PmDugum, out = new Set<string>()): Set<string> => {
   if (!AKTARILAN.dugumler.includes(d.type)) out.add(d.type);
   for (const m of d.marks ?? []) if (!AKTARILAN.isaretler.includes(m.type)) out.add(m.type);
@@ -143,6 +156,8 @@ function satirlar(d: PmDugum, sayim: Sayim): ParagraphChild[] {
         ...(m.has('underline') ? { underline: {} } : {}),
         ...(m.has('strike') ? { strike: true } : {}),
         ...(m.has('code') ? { font: 'Courier New' } : {}),
+        ...(m.has('superscript') ? { superScript: true } : {}),
+        ...(m.has('subscript') ? { subScript: true } : {}),
         ...(adres ? { style: 'Hyperlink' } : {}),
       };
       let metin = c.text ?? '';
@@ -188,8 +203,12 @@ function bloklar(dugumler: PmDugum[], b: Baglam): Paragraph[] {
         const children = satirlar(d, b.sayim);
         // Word leaves a heading without text out of the table of contents, and so does the library.
         if (d.content?.some((c) => c.type === 'text' && c.text?.trim())) b.sayim.basliklar++;
-        const heading = Number(d.attrs?.level ?? 2) <= 2 ? HeadingLevel.HEADING_1 : HeadingLevel.HEADING_2;
-        out.push(new Paragraph({ heading, children }));
+        out.push(
+          new Paragraph({
+            heading: WORD_BASLIKLARI[wordSeviyesi(d) - 1] ?? HeadingLevel.HEADING_5,
+            children,
+          }),
+        );
         break;
       }
       case 'paragraph':
@@ -287,7 +306,10 @@ function tezBolumleri(dugumler: PmDugum[], baslik: string, sayim: Sayim) {
       pageBreakBefore: true,
       children: [new TextRun(yazim.word.icindekiler.toLocaleUpperCase('tr-TR'))],
     }),
-    new TableOfContents(yazim.word.icindekiler, { hyperlink: true, headingStyleRange: '1-2' }),
+    new TableOfContents(yazim.word.icindekiler, {
+      hyperlink: true,
+      headingStyleRange: `1-${enDerin({ type: 'doc', content: dugumler })}`,
+    }),
   ];
   const bolumler: ISectionOptions[] = [];
   if (baslik)
@@ -344,6 +366,14 @@ export async function taslakAktar(govde: PmDugum, baslik: string, tur = 'makale'
   });
   const h1 = baslikStili({}, 360, tez);
   const h2 = baslikStili({ italics: true }, 240, false);
+  // The third level and below are indented, so that they are not mistaken for a chapter or a section heading.
+  const altBaslik = (ek: { italics?: boolean; bold?: boolean }, outlineLevel: number) => {
+    const s = baslikStili(ek, 240, false);
+    return {
+      run: { ...s.run, ...ek },
+      paragraph: { ...s.paragraph, indent: { left: cm(1.25) }, outlineLevel },
+    };
+  };
   const icindekilerSatiri = (id: string, ad: string, sol: number) => ({
     id,
     name: ad,
@@ -365,6 +395,9 @@ export async function taslakAktar(govde: PmDugum, baslik: string, tur = 'makale'
         },
         heading1: { ...h1, paragraph: { ...h1.paragraph, outlineLevel: 0 } },
         heading2: { ...h2, paragraph: { ...h2.paragraph, outlineLevel: 1 } },
+        heading3: altBaslik({}, 2),
+        heading4: altBaslik({ italics: true }, 3),
+        heading5: altBaslik({ italics: true, bold: false }, 4),
         footnoteText: {
           run: { font: yazi, size: 20 },
           paragraph: {
@@ -415,6 +448,9 @@ export async function taslakAktar(govde: PmDugum, baslik: string, tur = 'makale'
         },
         icindekilerSatiri('TOC1', 'toc 1', 0),
         icindekilerSatiri('TOC2', 'toc 2', cm(0.5)),
+        icindekilerSatiri('TOC3', 'toc 3', cm(1)),
+        icindekilerSatiri('TOC4', 'toc 4', cm(1.5)),
+        icindekilerSatiri('TOC5', 'toc 5', cm(2)),
       ],
     },
     numbering: {

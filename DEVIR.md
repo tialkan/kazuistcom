@@ -1,3 +1,74 @@
+## 26 Aralık 2026, tez-danismani: tek düzeltme listesi, masa ile yol bir arada (tez-danismani/duzeltme-listesi)
+
+- Liste `kazu.duzeltme.v1`'de ayrı durur (`_cekirdek/duzeltme.ts`), yolculuğa ve taslağa girmez: o ikisi hesaba, aşama alanları
+  modele gidebilir. `duzeltme.test.ts` listeyi okuyabilen dosyaları sayar; asıl kanıt `kazu-duzeltme.spec.ts`'dedir: önizlemeye,
+  modele ve hesaba giden metinde listeden tek sözcük olmadığını sınar. Hesapta
+  saklama açılırsa listenin gidip gitmeyeceği hukuki karardır: `docs/istekler/tez-danismani-duzeltme-listesi.md`.
+- `kaynakId` Word yorumlarının akması için ayrılmış yerdir; saklanır, gösterilmez. Yedekte aynı satırın yeni hâli kalır.
+- Yedek dosyasında `duzeltme` isteğe bağlı alandır, `surum` 1 kaldı. Eski sürüm dosyayı açar ama listeyi almaz.
+- "Sıradaki iş" `_cekirdek/masa-isi.ts`'dedir. Son açılan adım `kazu.masa.adim.v1`'de durur; taslağa konmaz, yoksa her tıklama
+  hesap çakışması sayılır.
+- Yol haritasındaki yedek masadaki taslağı da taşır. Taslak okunamıyorsa dosya verilmez, çünkü eksik dosya "bugün yedeklendi" yazar.
+- Jüri kararı `sonrasi.karar`; eski kayıtta yalnız `duzeltmeTarihi` varsa düzeltme sayılır. Yeniden açma teklif edilir, kendiliğinden
+  yapılmaz ve her karar için bir kez sorulur (`geriDonus`, `geriDon`).
+- "Yazın" diyen yeni bir iş eklenirse `IS_ALANI`'na yazı alanı girmelidir; test bütün işleri dolaşır.
+- **Denenmedi:** gerçek Safari, telefon, gerçek Word'de çizelgenin görünüşü, gerçek öğrenci.
+
+## 26 Aralık 2026, on-yuz: ilk yayının dar hâli (on-yuz/dar-yayin, H5, ADR-0047)
+
+- İlk yayında `/ara`, `/yazma`, `/tespit`, `/kaydettiklerim` ve uçları 404. Değer `infra/docker-compose.launch.yml`'de yazılı;
+  panelde boş bırakmak da kapalı tutar. Kodun öntanımı ve `prod.yml` açık.
+- Yeni `/v1` ucu ya `modulUcu(...)` ile bir modüle bağlanır ya da `uclar.test.ts`'teki açık listeye yazılır; yoksa test düşer.
+  Hesabın kendi kaydını okuma, indirme ve silme uçları sarılmaz.
+- Yeni iç bağlantı kapalı olabilecek bir sayfaya gidiyorsa `modulGorunur` ile koşullanır; istemci bileşeni bayrağı göremez, prop
+  alır (`rehberler/_bilesen/gorunur.ts`). CI `dar-yayin.spec.ts`'i dar değerle ikinci sunucuda koşar.
+- Hatırlatma e-postaları `/kazu/yol`'a gider; Yazma ya da Kalemcik açılırken `notify/dispatch.ts` ve `kalemcik/bildirim.ts` geri alınır.
+- Anahtar sayfası Kazu'dan geleni `Referer` ile tanır, yalnız `/kazu#devam` ya da `/kazu/yol` bağlantısı verir (`kazu-donus.ts`).
+- Anahtar formu sayfa hazır olmadan gönderilemez (düğmeler kapalı, yazılan korunur); `<form>` tarayıcı yoluyla giderse anahtar kaybolur.
+- Masadaki panel basış sırasında büyümez, tıklama bitince büyür (`kazu/_bilesen/panel-boyu.ts`); `:focus-within` geri konmaz.
+- Açık: `/v1/me/export` Kaydettiklerim ve yazım projelerini içermiyor (`docs/istekler/on-yuz-hesap-verisi-indirme.md`);
+  `infra/karsilama/site` yenilenmedi, canlı ana sayfa eski cümleyi taşıyor; hukuki metinlerde kapalı modülleri anlatan cümleler
+  duruyor; plan.md 12/1 eski amaç cümlesini taşıyor. Gerçek telefonda ve Safari'de denenmedi, Playwright WebKit'te denendi.
+
+## 26 Aralık 2026, yz-gecidi: süzgeç ve kullanım kaydı (yz-gecidi/suzgec)
+
+- Süzgecin yeni kuralları `kazu/_cekirdek/suzgec.ts`'te, örnekleri `__tests__/suzgec-ornekleri.json`'da. Ölçüm, sınır ve kural
+  çıkarma ölçütü `docs/kazu/danismanlik-ilkeleri.md`, "Tırnaksız hazır metin". Ayrı küme artık görüldü: yeni kural için yeni bir
+  ayrı küme yazılmalı.
+- Kurallar kelime kelime okur, `.*` kullanmaz. 100.000 karakterlik girdi testi vardır; yeni kural onu yavaşlatmasın.
+- `nedenler()` her satırın elenme nedenini verir; `eval/danisman/olc.ts` bunu kural kural raporlar. Yorum metni loglanmaz.
+- `kazu.yz.kayit.v1` satırında `durum` alanı: metin çıkarken `gonderildi`, tam cevapla `cevap`. Alan yoksa cevaplanmıştır (eski
+  kayıt). Tarayıcıdan çıkan her istek sayılır; anahtarın reddedildiği istek de. Sayfa cevap gelmeden kapanırsa satır
+  `gonderildi` kalır.
+- Bilinen sınır: iptal edilen gönderim çalışmayı değiştirmez, bu yüzden hesaptaki kopyaya ancak bir sonraki kayıtla gider. Cevap
+  gelmeyen bölümün adı beyana kendiliğinden yazılmaz.
+- Telefon: `+` ya da `00` ile başlayan ve sıfırsız yazılan numaralar maskelenir. Uzun sayı (`longNumbers`) maskelenmez,
+  gönderilmeden önce gösterilir. Uyarılmış sayılar yalnız sayfa açıkken bellekte durur, saklanmaz.
+- Süzgeç karşılaştırırken "10⁶" ile "10^6", "H₂O" ile "H_2O" aynıdır, "106" ayrıdır (`yorum.ts`, `simgeli`; #167 metni böyle
+  gönderir). Öğrenci yorumu modelin yazdığı biçimde görür.
+- Bulundu, düzeltilmedi: öğrencinin kendi cümlesini "Şu cümleniz ...: "..."" kalıbıyla tırnak içinde anan yorum, eski `ORNEK`
+  kuralına takılıp haksız yere elenir (kapanış tırnağı cümleye sayılıyor).
+- Hukuki metin ve ADR-0041 bu dalla güncellenmedi; cümleler `docs/istekler/yz-gecidi-suzgec-kayit.md`'de. Yayımdan önce gerekir.
+- Açık: gerçek modelle ölçülmedi (anahtar yok).
+
+## 26 Aralık 2026, kimlik: sunucu bulguları (kimlik/sunucu-kapilari)
+
+- `KAZUIST_KAZU_HESAP` kapalıyken `/api/v1/kazu-documents` uçları oturuma bakmadan 404 verir. Açıkken yeni belge doğrulanmış adres
+  ister; hesapta toplam 10 MB (`KAZU_ACCOUNT_MAX_BYTES`). Küçülten kayıt, okuma ve silme sınıra takılmaz.
+- Kod gönderen yeni bir uç `ctx.mailBudget.take` çağırır; Better Auth yolu ise `auth.ts` `codeMailFields` listesine girer. Bütçe hesap
+  aranmadan düşülür, yoksa yanıt adresin kayıtlı olduğunu söyler. Bütçeden düşmeyen Better Auth yolu ileti gönderemez
+  (`mailTaken`); kullanılmayan `/send-verification-email` kapalıdır.
+- Parola denemesi `passwordBackoff`: hak denemeden önce alınır, doğru parola sayacı siler. Anahtarı tam adrestir (`loginHash`);
+  `+etiket` katlanmaz, yoksa ikinci bir hesapla sayaç silinir. Sayaç ömrü bir günü geçmemeli,
+  aydınlatma metni öyle der.
+- Silinen hesap 14 gün içinde yalnız giriş koduyla ve açık seçimle geri açılır (`restore.ts`). Denetim satırı
+  `user.deletion_cancelled` yedeğin silme listesini de besler (`deletions-export.sql`); adı değişirse orası da değişir.
+- Başvuru iletileri `apps/worker-node/src/notify/staff-notices.ts`; gönderildi işareti `review_queue.payload.notice` içindedir, payload'ı
+  baştan yazan kod iletiyi tekrarlatır.
+- `STAFF_NOTICE_EMAIL` boşken üretimde `/api/health` `degraded`. Yeni ortam değişkenleri iki compose dosyasında ve CI'da.
+- Hesap silme formu ödeme kapalıyken cüzdanı beklemez; önceden `/api/v1/wallet` 503 verdiği için form hiç açılmıyordu.
+- Açık: `docs/istekler/kimlik-{byok-aktarma-kaldirma,kazu-belge-sinirlari,geri-acilan-hesap-iade}.md`; hukuki metin cümleleri PR açıklamasında.
+
 ## 26 Aralık 2026, tez-danismani: yanlış yönlendiren metinler ve kapılar (tez-danismani/dogru-yonlendirme)
 
 - Savunma adımı da yapay zekâya kapalı (`kural.ts`, `TASLAK_DISI`): "taslak yasak", "bilmiyorum" ve ücretsiz modelde yalnız sabit
@@ -11,6 +82,24 @@
   etiketler ölçümle birlikte değişecek.
 - Dar ekranda panelde ilk dokunuş kayboluyor (eski hata, `kazu.css`): `docs/istekler/tez-danismani-panel-ilk-dokunus.md`.
 - Açık: "Veri toplama ve çözümleme" aşaması ve yöntem ailesi ayrı pakettir. Gerçek öğrenciyle denenmedi.
+
+## 26 Aralık 2026, yazma: Word'den yapıştırma ve beş başlık düzeyi (yazma/word-yapistirma)
+
+- Pano HTML'i editörden önce `_editor/pano.ts`'de yeniden yazılır: Word, LibreOffice ve Google Dokümanlar dipnotu `dipnot`
+  düğümü olur, "Başlık 1" en üst düzey kalır, silinen izli metin ve yorum gelmez; gelemeyen ve değişen her şey adı ve sayısıyla
+  söylenir. Editörden kopyalanan (`data-pm-slice`) dokunulmaz.
+- Saklanan başlık düzeyi 2 ile 6 arasıdır; "Başlık 1" düzey 2'dir. Yeni işaretler `superscript` ve `subscript` (düğmesi yok,
+  yalnız korunur). Editöre işaret ekleyen, dipnot editörüne de (`DipnotCubugu.tsx`) eklemelidir; yoksa not boş açılır.
+- İki düzeyli eski taslakların Word `document.xml`'i değişmeden aynıdır; içindekiler aralığı en derin başlığa göre `1-2`..`1-5`.
+- Teslim kontrolü "Sonuçlar", "Sonuç ve Öneriler", "Tartışma ve Sonuç", "Öz", "Kaynaklar" adlarını tanır.
+- **Denenmedi:** gerçek Word, LibreOffice ya da Google Dokümanlar panosu. Testlerdeki panolar elle yazıldı ya da dışa aktarımdan
+  kırpıldı. Windows'ta Word'ün dipnot gövdelerini panoya koyup koymadığı da bununla anlaşılacak; koymuyorsa ekranda "dipnotun
+  metni panoda yoktu" yazar.
+- Sınırlar: LibreOffice silinen metni işaretsiz verir (yalnız uyarılır); Word listeleri düz paragraf olur; Türkçe Windows
+  klavyesinde Ctrl+Alt+rakam AltGr karakteri yazabilir (araç çubuğu çalışır).
+- Kazu'ya giden metinde üst simge "10^6", alt simge "H_2O" diye yazılır (`analiz.ts`, `yazma/simge-duz-metin`); kelime sayısı ve
+  ekrandaki başlık adları değişmez.
+- Safari motoru denemesi: `KAZUIST_E2E_WEBKIT=1` (`docs/istekler/altyapi-e2e-webkit.md`).
 
 ## 25 Aralık 2026, yedek süresi ve silme listesi metinlerde (hukuk-uyum/yedek-suresi)
 

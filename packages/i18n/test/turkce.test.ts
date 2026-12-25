@@ -41,6 +41,8 @@ describe('shared dictionary content', () => {
     expect(ortak().uyari.danismanlik).toBe(
       'Kazuist hukuki danışmanlık vermez ve kişisel durumunuz için görüş bildirmez.',
     );
-    expect(ortak().amac).toBe('Hukuk kaynağını bulun, dayanağını görün, metninizi kurallarına uygun yazın.');
+    expect(ortak().amac).toBe(
+      'Tezinizde sıradaki işi görün, metninizi kendiniz yazın, Kazu yazdıklarınızı sorgulasın.',
+    );
   });
 });
