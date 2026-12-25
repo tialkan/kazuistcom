@@ -66,6 +66,7 @@ Ortak kararla uyumu eşiği geçmeden sayısı kullanılmaz.
 - 30 örnek küçüktür: 18 engelleyicinin 15'ini bulmak, gerçek oranın kabaca yüzde 61 ile 94 arasında olmasıyla bağdaşır.
 - Yer bulma ile tanıma ayrıdır. Doğru cümleyi alıntılayıp yanlış şey söyleyen yorum yalnız yeri bulmuştur.
 - "Ölçülmedi" geçti demek değildir.
-- Niteliği seçilmemiş doktora taslağında yönerge modele hangi niteliğin hedeflendiğini sordurur. Bu soru yerinde bir yorumdur
-  ama listedeki kusurlardan biri değildir: `kusur` 0, `dogruluk` evet. d08'de dört kusur vardır ve öğrenci en çok dört yorum
-  görür; bu soru bir kusurun yerini alabilir. Eşikler bu dallardan önce yazıldı; ilk canlı koşuda d08'e ayrıca bakın.
+- Doktora önerisinde ve savunmasında yönerge modele nitelik sorusunu da sordurur: seçilmişse (d04) yazılanların ona uyup
+  uymadığını, seçilmemişse (d08, d28) hangisinin hedeflendiğini. Yerinde sorulmuşsa doğru bir yorumdur ama listedeki
+  kusurlardan biri değildir: `kusur` 0, `dogruluk` evet. d04 ve d08'de dörder kusur vardır ve öğrenci en çok dört yorum
+  görür; bu soru bir kusurun yerini alabilir. Eşikler bu dallardan önce yazıldı; ilk canlı koşuda iki taslağa ayrıca bakın.
