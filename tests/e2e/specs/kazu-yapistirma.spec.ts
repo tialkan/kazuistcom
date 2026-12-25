@@ -191,6 +191,18 @@ test('what the desk copied comes back unchanged', async ({ page }) => {
   expect(isaretliler(b, 'superscript')).toEqual(['2']);
 });
 
+test('another ProseMirror editor is not taken for the desk', async ({ page }) => {
+  await yeni(page);
+  await yapistir(
+    page,
+    '<h1 data-pm-slice="0 0 []">Başka düzenleyici</h1><p>metin</p><table><tr><td>hücre</td></tr></table>' +
+      '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">',
+  );
+  const b = await kayitliBelge(page, 'hücre');
+  expect(basliklar(b)).toContain('2:Başka düzenleyici');
+  await expect(not(page)).toContainText('1 tablo (hücrelerdeki yazı düz metin olarak geldi), 1 görsel');
+});
+
 test('the pasted footnotes and marks leave as Word footnotes and heading styles', async ({ page }) => {
   await yeni(page);
   await yapistir(page, WORD);

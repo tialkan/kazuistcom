@@ -316,8 +316,10 @@ function cevir(html: string): { html: string; rapor: PanoRaporu } {
 
 /** The HTML the editor should read, and what to tell the student. Never throws: a paste is never lost to this. */
 export function panoyuCevir(html: string): { html: string; rapor: PanoRaporu } {
-  // Copied from the desk itself: the editor knows its own markup.
-  if (/\sdata-pm-slice=/.test(html)) return { html, rapor: bosRapor() };
+  // Copied from the desk itself, the editor knows its own markup. Other editors built on ProseMirror mark their copies
+  // the same way, so what the desk never writes (a first level heading) is rewritten, and tables are still counted.
+  if (/\sdata-pm-slice=/.test(html) && !/<h1[\s/>]/i.test(html))
+    return { html, rapor: { ...bosRapor(), ...dusenler(html) } };
   try {
     return cevir(html);
   } catch {
