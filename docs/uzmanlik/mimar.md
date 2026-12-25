@@ -13,10 +13,9 @@ Yazım: 25.12.2026, orkestra. Bu dosya depodan çıkarıldı; yeni dış araşt�
 
 ## Bekleyen kararlar (uzmanlık araştırmasından)
 
-1. **ADR-0040 düzeltilmeli.** `plan.md:384` kaynakça motoru için citeproc-js der. citeproc-js CPAL ya da AGPL lisanslıdır; AGPL
-   ADR'siz eklenmez. ADR-0040 ise Pandoc der. Öneri: BSD-2 lisanslı `citeproc` (jgm) ayrı süreçte
-   ([yazma.md](yazma.md), lisans tablosu).
-2. **Belgeye yeni düğüm türleri:** `karar` ve `mevzuat` ayrı atıf düğümleri, dipnot, `UniqueID`. Kayıtlı taslaklar eski şemayla
+1. **Kaynakça motoru:** ADR-0045 (Önerildi, onay Tarık'ın) jgm/citeproc'u önerir; citeproc-js ve Pandoc alınmaz. Onaylanınca
+   `plan.md:384` ADR'deki cümleyle değişir. Onaydan önce bağımlılık eklenmez.
+2. **Belgeye yeni düğüm türleri:** `karar` ve `mevzuat` ayrı atıf düğümleri (alanları ADR-0045'te). Dipnot ve `UniqueID` #147 ile geldi. Kayıtlı taslaklar eski şemayla
    açılmaya devam etmeli; bunun için sürüm alanı ve dönüştürücü gerekir.
 3. **Sürüm geçmişi:** YZ yorumundan önceki metnin tarihli kopyası savunmada kanıttır (`tez-danismani.md`). Önce tarayıcıda ve
    dışa aktarılabilir; sunucuya geçmesi yeni tablo ve ADR ister.
