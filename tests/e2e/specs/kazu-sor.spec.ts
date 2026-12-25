@@ -226,3 +226,42 @@ test('a refused key is explained and the text stays', async ({ page }) => {
   await expect(page.getByText('OpenRouter anahtarınızı kabul etmedi.')).toBeVisible();
   await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue(/hangi koşulda/);
 });
+
+test('no word of a footnote is previewed or sent, and the preview says so', async ({ page }) => {
+  const { istekler } = await kur(page, [{ t: 'son' }]);
+  await page.addInitScript(() => {
+    localStorage.setItem('kazu.yz.izin.v1', JSON.stringify({ gonderim: '2026-12-01', ucretsiz: false }));
+    const t = (text: string) => ({ type: 'text', text });
+    // The desk still hands the panel a draft without footnotes, so a typed mark stands in for the one it will give.
+    localStorage.setItem(
+      'kazu.taslak.v1',
+      JSON.stringify({
+        tur: 'tez',
+        baslik: 'Deneme',
+        govde: {
+          type: 'doc',
+          content: [
+            { type: 'heading', attrs: { level: 2 }, content: [t('Yöntem')] },
+            {
+              type: 'paragraph',
+              content: [
+                t('Kararlar iki yıldan[dipnot 1] seçildi.'),
+                { type: 'dipnot', content: [t('Zürafagiller, s. 12')] },
+              ],
+            },
+          ],
+        },
+      }),
+    );
+  });
+  await page.goto('/kazu');
+  await page.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
+  await page.getByRole('button', { name: /Düzeltme turları/ }).click();
+  await page.getByText('Gönderilecek metni göster').click();
+  await expect(page.getByText('Dipnotlarınızın metni gönderilmez;')).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Gönderilecek metin' })).not.toContainText('Zürafagiller');
+  await page.getByRole('button', { name: "Kazu'ya sor" }).click();
+  await expect.poll(() => istekler.length).toBe(1);
+  expect(JSON.stringify(istekler)).toContain('[dipnot 1');
+  expect(JSON.stringify(istekler)).not.toContain('Zürafagiller');
+});
