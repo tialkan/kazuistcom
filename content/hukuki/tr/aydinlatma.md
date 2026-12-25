@@ -4,7 +4,7 @@ slug: aydinlatma
 route: /hukuki/aydinlatma
 lang: tr
 binding: true
-version: 2026-12-25.1
+version: 2026-12-25.2
 date: 2026-12-25
 status: taslak
 consent_kind: aydinlatma
@@ -14,7 +14,7 @@ consent_kind: aydinlatma
 > anlatır. Platform yapay zekâsı ve günlük ücretsiz hak, kredi satışı, iOS uygulaması, Google ve Apple ile giriş,
 > tarayıcı bildirimi, analitik, kampanya e-postası ve hesapta saklama ilk yayında kapalı olduğu için çıkarıldı; biri açılmadan önce satırı
 > geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). Haklar bölümü ve onay sözleri Kurul'un 18 Şubat 2026
-> tarihli ve 2026/347 sayılı ilke kararına göre düzeltildi (RG 24/3/2026, 33203). Yurt dışı aktarım dayanağı
+> tarihli ve 2026/347 sayılı ilke kararına göre düzeltildi (RG 24/3/2026, 33203). 2. bölüme silme listesi eklendi (.2). Yurt dışı aktarım dayanağı
 > (docs/kvkk/hetzner-standart-sozlesme-bildirimi.md) tamamlanmadan bu metin yayımlanamaz; aşağıdaki işaretler bu yüzden
 > açıktır.
 
@@ -42,6 +42,7 @@ Plaza No: 16 Çankaya / Ankara. Telefon: +90 505 781 48 46. E-posta: teknoloji@k
 | Kaynaklı özet için yazdığınız soru ve kendi anahtarınızla çıkarılan özetin cümleleri | Sorunun maskelenmesi, kaynakların seçilmesi ve cümlelerin kaynakla yeniden doğrulanması; ikisi de kaydedilmez | m.5/2-c |
 | Yazma araçlarına (/yazma) verdiğiniz belge ve metin | Biçim denetimi ve kısaltmalar cetveli; işlem süresince bellekte okunur, kaydedilmez | m.5/2-c |
 | Kabul ettiğiniz kullanım koşullarının ve size sunulan aydınlatma metninin sürümü ve tarihi; 18 yaş beyanınız; verdiğiniz veya geri aldığınız izinler | Sözleşmenin, bilgilendirmenin ve izinlerin ispatı | m.5/2-ç ve m.5/2-e |
+| Silme listesi: silinmesi istenen hesabın numarası, isteğin ve silmenin tarihi (ad ve e-posta yok) | Yedekten geri dönülürse hesabı yeniden silmek; süresi [gizlilik politikasının](/hukuki/gizlilik) 3. bölümünde | m.5/2-ç |
 | KVKK başvurusu (kimlik numarası şifreli saklanır), kaldırma talebi | Taleplerin sonuçlandırılması | m.5/2-ç ve m.5/2-e |
 
 ### Yalnız cihazınızda kalanlar
