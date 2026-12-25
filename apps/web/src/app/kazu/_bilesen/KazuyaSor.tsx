@@ -148,8 +148,11 @@ export function KazuyaSor({
     iptal.current = ctl;
     // Written when the text leaves and closed with the answer, so a cancelled or broken answer is declared too.
     const kayit = { no: crypto.randomUUID(), tarih: bugun(), adim: gorev, model: a.model };
-    let gitti = false;
-    const kaydet = (durum: YzKaydi['durum'] & string) => setKayitsiz(!kayitEkle({ ...kayit, durum }));
+    let yazildi = false;
+    const kaydet = (durum: YzKaydi['durum'] & string) => {
+      yazildi = kayitEkle({ ...kayit, durum });
+      setKayitsiz(!yazildi);
+    };
     try {
       const h = await hazirla(gorev, alanlar, baglam, dal);
       if (h.uzunSayilar.some((n) => !gorulenSayilar.has(n))) {
@@ -160,7 +163,6 @@ export function KazuyaSor({
       const c = await kapidanSor(h, a, {
         signal: ctl.signal,
         gonderildi: () => {
-          gitti = true;
           setDurum('soruyor');
           kaydet('gonderildi');
         },
@@ -169,7 +171,7 @@ export function KazuyaSor({
       onCevap(c);
       setDurum(c.elenen && !c.yorumlar.length ? 'geldiBos' : 'geldi');
     } catch (e) {
-      setDurum(ctl.signal.aborted && gitti ? 'vazgecildi' : 'bos');
+      setDurum(ctl.signal.aborted && yazildi ? 'vazgecildi' : 'bos');
       if (!ctl.signal.aborted) setHata(hataMetni(e));
     }
   };
