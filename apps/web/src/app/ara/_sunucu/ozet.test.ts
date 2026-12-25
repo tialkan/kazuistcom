@@ -253,12 +253,11 @@ describe('POST /v1/answers', () => {
   });
 
   it('the BYOK relay is closed: 400 with or without a key and a consent, and nothing is searched or sent', async () => {
+    const withoutKey = { q: 'KVKK m.11', mode: 'byok_aktarma' };
     const body = {
-      q: 'KVKK m.11',
-      mode: 'byok_aktarma',
+      ...withoutKey,
       byok: { provider: 'anthropic', model: 'claude-haiku-5-5', apiKey: 'sk-test' },
     };
-    const { byok: _key, ...withoutKey } = body;
     expect((await post(answersPost, '/v1/answers', withoutKey)).status).toBe(400);
     expect((await post(answersPost, '/v1/answers', body)).status).toBe(400);
     await h.db

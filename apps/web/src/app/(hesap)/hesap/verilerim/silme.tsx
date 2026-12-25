@@ -13,8 +13,8 @@ interface Wallet {
 }
 
 /**
- * `odeme`: payments are on. While they are off nobody has a balance and the wallet answers 503, so the form does not wait
- * for it: an account must always be deletable.
+ * An account is always deletable: without a balance the form stands all the same, and the refund box with it.
+ * `odeme`: payments are on. While they are off nobody has a balance and the wallet answers 503, so it is not asked.
  * `gun`: days between the request and the purge, in which the account can be opened again (server/auth/restore.ts).
  */
 export function AccountDeletion({ gun, odeme }: { gun: number; odeme: boolean }) {
@@ -46,9 +46,10 @@ export function AccountDeletion({ gun, odeme }: { gun: number; odeme: boolean })
   useEffect(() => {
     if (odeme) void load();
   }, [odeme]);
+  const ready = !odeme || wallet !== null || loadError;
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if ((odeme && !wallet) || !confirmed || state === 'pending') return;
+    if (!ready || !confirmed || state === 'pending') return;
     setState('pending');
     try {
       const response = await fetch('/api/v1/me', {
@@ -82,14 +83,14 @@ export function AccountDeletion({ gun, odeme }: { gun: number; odeme: boolean })
           </button>
         </>
       )}
-      {(wallet || !odeme) && (
+      {ready && (
         <form onSubmit={(event) => void submit(event)}>
           <p>{s.sure.replace('{gun}', String(gun))}</p>
           {odeme && <p>{s.abonelik}</p>}
           {wallet && <p>{s.bakiye.replace('{kredi}', wallet.balance.toLocaleString('tr-TR'))}</p>}
-          {unused > 0 && (
+          {(unused > 0 || loadError) && (
             <>
-              <p>{s.uyari.replace('{kredi}', unused.toLocaleString('tr-TR'))}</p>
+              {unused > 0 && <p>{s.uyari.replace('{kredi}', unused.toLocaleString('tr-TR'))}</p>}
               <label>
                 <input
                   type="checkbox"
