@@ -2,6 +2,13 @@ import { expect, test } from '@playwright/test';
 import pg from 'pg';
 import { base, bearer, kayit, oturumCerezi, type Kullanici } from './yardim.ts';
 
+/** A valid /kazu draft (ADR-0042), so a refusal is about the caller and never about the body. */
+const TASLAK = {
+  kind: 'taslak',
+  title: 'Guvenlik denemesi',
+  body: { tur: 'tez', govde: { type: 'doc', content: [{ type: 'paragraph' }] } },
+};
+
 /**
  * Authorization and IDOR sampling over HTTP against the real server (plan 5.6/3, 15.3/7).
  * Complements apps/web/src/server/auth/__tests__/idor-rate.test.ts, which calls the handlers directly:
@@ -24,6 +31,11 @@ const SIGNED_IN: [method: string, path: string, body?: unknown][] = [
   ['POST', '/api/v1/checkout/subscription', { productId: 'x' }],
   ['POST', '/api/v1/subscriptions/00000000-0000-4000-8000-000000000000/cancel', { mode: 'donem_sonu' }],
   ['POST', '/api/v1/refund-requests', { orderId: '00000000-0000-4000-8000-000000000000' }],
+  ['GET', '/api/v1/kazu-documents'],
+  ['POST', '/api/v1/kazu-documents', TASLAK],
+  ['GET', '/api/v1/kazu-documents/00000000-0000-4000-8000-000000000000'],
+  ['PUT', '/api/v1/kazu-documents/00000000-0000-4000-8000-000000000000', { ...TASLAK, baseVersion: 1 }],
+  ['DELETE', '/api/v1/kazu-documents/00000000-0000-4000-8000-000000000000'],
 ];
 
 const ADMIN = [
@@ -85,6 +97,27 @@ test.describe('kullanici (signed in)', () => {
     const text = await exp.text();
     expect(text).not.toContain(a.id);
     expect(text).not.toContain(a.email);
+  });
+
+  test("A cannot read, overwrite or delete B's /kazu document", async ({ request }) => {
+    const list = '/api/v1/kazu-documents';
+    const created = await request.post(list, { headers: bearer(b), data: TASLAK });
+    expect(created.status(), (await created.text()).slice(0, 200)).toBe(201);
+    const { id, version } = (await created.json()) as { id: string; version: number };
+    const doc = `${list}/${id}`;
+    const overwrite = { ...TASLAK, title: 'Ele gecirildi', baseVersion: version };
+
+    expect((await request.get(doc, { headers: bearer(a) })).status(), 'read').toBe(404);
+    expect((await request.put(doc, { headers: bearer(a), data: overwrite })).status(), 'write').toBe(404);
+    expect((await request.delete(doc, { headers: bearer(a) })).status(), 'delete').toBe(404);
+    expect(await (await request.get(list, { headers: bearer(a) })).text()).not.toContain(id);
+
+    // Nothing changed for the owner, and the very same requests work for the owner: the 404s were about the caller.
+    const own = await request.get(doc, { headers: bearer(b) });
+    expect(own.status()).toBe(200);
+    expect(await own.json()).toMatchObject({ id, version, title: TASLAK.title });
+    expect((await request.put(doc, { headers: bearer(b), data: overwrite })).status()).toBe(200);
+    expect((await request.delete(doc, { headers: bearer(b) })).status()).toBe(204);
   });
 
   test('every admin route is 403 for kullanici', async ({ request }) => {
