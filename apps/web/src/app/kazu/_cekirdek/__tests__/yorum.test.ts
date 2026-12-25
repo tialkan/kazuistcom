@@ -11,6 +11,7 @@ import {
   hazirla,
   hazirMetin,
   KARAKTER_SINIRI,
+  sistemi,
   OkunamadiHatasi,
   sor,
   suz,
@@ -343,4 +344,63 @@ it('stored answers survive a damaged entry', () => {
     d: { tarih: '', model: '', yorumlar: [], is: '', elenen: 0 },
   });
   expect(cevaplariCoz(null)).toEqual({});
+});
+
+describe('footnotes', () => {
+  // Invented source and people; the shape is that of a law thesis.
+  const METIN = [
+    'Mahkeme bu görüşü 2019[dipnot 1] yılında terk etmiş,[dipnot 2] sonra geri dönmüştür.',
+    '[dipnot 1] Yargıtay 99. HD, E. 2019/99991, K. 2019/99992, T. 31.02.2019; aktaran Ahmet Yılmaz, s. 12.',
+    '[dipnot 2] (boş)',
+    'İkinci paragraf başka bir iş yapar.',
+  ].join('\n');
+  const dipnotlu = (metin = METIN) => hazirla('bolum2', [{ ad: 'b', etiket: 'Bölüm', metin }], 'Tez');
+  const kabul = async (alinti: string, metin = 'Dönüşün nedeni yazılı değil. Gerekçeyi ekleyin.') =>
+    suz(yorum({ alinti, metin }), await dipnotlu());
+
+  it('masks the footnote like the text and keeps every mark', async () => {
+    const m = (await dipnotlu()).gonderilen[0]?.metin ?? '';
+    expect(m).not.toMatch(/Ahmet|Yılmaz/);
+    expect(m).toContain('[KİŞİ-1], s. 12');
+    expect(m).toContain('E. 2019/99991, K. 2019/99992');
+    expect(m.match(/\[dipnot \d+\]/g)).toEqual(METIN.match(/\[dipnot \d+\]/g));
+  });
+
+  it('a footnote never breaks the anchor', async () => {
+    for (const a of [
+      'yılında terk etmiş, sonra geri dönmüştür',
+      'yılında terk etmiş,[dipnot 2] sonra geri dönmüştür',
+      'sonra geri dönmüştür. İkinci paragraf başka',
+      'Yargıtay 99. HD, E. 2019/99991',
+    ]) {
+      const s = await kabul(a);
+      expect(s?.yorumlar, a).toHaveLength(1);
+      expect(s?.yorumlar[0]?.alinti).not.toContain('[dipnot');
+      expect(capaDurur(s?.yorumlar[0]?.alinti ?? '', METIN), a).toBe(true);
+    }
+    expect((await kabul('mahkeme bunu hiç söylememiştir'))?.elenen).toBe(1);
+    expect(capaDurur('yılında terk etmiş, sonra geri', METIN.replace('sonra geri', 'hiç'))).toBe(false);
+  });
+
+  it('a comment may point to a footnote but not use its number as a fact', async () => {
+    const uzun = METIN.replaceAll('[dipnot 2]', '[dipnot 23]');
+    const h = await dipnotlu(uzun);
+    const dene = (metin: string) =>
+      suz(yorum({ alinti: 'İkinci paragraf başka bir iş', metin }), h)?.yorumlar.length;
+    expect(dene('Burada dipnot 23 boş duruyor. Kaynağı ekleyin.')).toBe(1);
+    expect(dene('Burada dipnot 24 boş duruyor. Kaynağı ekleyin.')).toBe(0);
+    expect(dene('Bu görüşü 23 karar destekler.')).toBe(0);
+  });
+
+  it('is never cut inside a mark', async () => {
+    const h = await dipnotlu(`${'a'.repeat(KARAKTER_SINIRI - 12)} son[dipnot 7] kelime`);
+    expect(h.kesildi).toBe(true);
+    expect(h.gonderilen[0]?.metin).toMatch(/a son$/);
+  });
+
+  it('tells the model about footnotes only when there is one', async () => {
+    expect(sistemi(await dipnotlu())).toContain('[dipnot 1]');
+    expect(sistemi(await hazir())).toBe(sistemMetni('konu'));
+    expect(sistemMetni('konu')).not.toContain('dipnot');
+  });
 });
