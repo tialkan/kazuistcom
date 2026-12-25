@@ -637,7 +637,7 @@ Her modda, sorgu ve kullanıcı metni dışarı çıkmadan önce: yapısal tanı
 | Derin özet | Sonnet 5.5 | Orta sınıf | 20.000 / 1.200 |
 | Kural çıkarma | Haiku 5.5, düşüşte Sonnet 5.5 | Orta sınıf | 80.000 / 3.000 |
 | Atıf çıkarma (toplu, anonim metin) | Haiku 5.5, Batch API (%50 indirim) | Kullanılmaz | 20.000 / 1.500 |
-| Kazu geri bildirimi (FR-112) | Yok, yalnız BYOK | Orta sınıf | 6.000 / 1.200 |
+| Kazu geri bildirimi (FR-112) | Yok, yalnız BYOK | Orta sınıf | 6.000 / 2.400 (düşünen modelde 2.000 daha) |
 | Kart taslağı (editör hattı) | Sonnet 5.5 | Kullanılmaz | 6.000 / 800 |
 | Kart taslağı (akademisyen) | Haiku 5.5 | Hızlı sınıf | 3.000 / 400 |
 
