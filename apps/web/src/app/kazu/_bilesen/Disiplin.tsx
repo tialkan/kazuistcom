@@ -9,10 +9,12 @@ const secenek = DISIPLINLER.map((d) => [d, D.ad[d]] as const);
 
 /** The field of study, asked in the setup of the journey and on the writing desk. */
 export function DisiplinSec({
+  kimlik,
   deger,
   not,
   onDegis,
 }: {
+  kimlik?: string;
   deger: Disiplin | null;
   not?: string;
   onDegis: (d: Disiplin | null) => void;
@@ -22,6 +24,7 @@ export function DisiplinSec({
       metin={{ etiket: D.etiket, yok: D.yok, ipucu: not ?? D.ipucu, secenek }}
       deger={deger}
       onDegis={onDegis}
+      {...(kimlik ? { kimlik } : {})}
     />
   );
 }

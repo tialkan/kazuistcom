@@ -3,6 +3,7 @@
 /** What the student sees of the protections of a draft: who is writing, where the copies are, how to keep one. */
 import { useEffect, useState } from 'react';
 import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
+import { duzeltmeler } from '../_cekirdek/duzeltme.ts';
 import { yerelKopya } from '../_cekirdek/hesap.ts';
 import { kayitlar } from '../_cekirdek/yz-kayit.ts';
 import type { Ayrilan } from './depo.ts';
@@ -32,13 +33,14 @@ const tarihOku = (): number | null => {
   }
 };
 
-/** The draft given, with the thesis journey and the AI use list of this browser, as one file. */
+/** The draft given, with the thesis journey, the correction list and the AI use list of this browser, as one file. */
 export function yedekIndir(taslak: object | null) {
   indir(
     yedekOlustur({
       taslak: taslak as Record<string, unknown> | null,
       yolculuk: yerelKopya(YOL_ANAHTARI).oku(),
       yz: kayitlar(),
+      duzeltme: duzeltmeler().al().satirlar,
     }),
   );
   try {
@@ -48,13 +50,15 @@ export function yedekIndir(taslak: object | null) {
   }
 }
 
+type TaslakYaniti = object | null | Promise<object | null>;
+
 function IndirDugmesi({
   className,
   taslak,
   sonra,
 }: {
   className: string;
-  taslak: () => object;
+  taslak: () => TaslakYaniti;
   sonra?: () => void;
 }) {
   return (
@@ -62,8 +66,14 @@ function IndirDugmesi({
       type="button"
       className={className}
       onClick={() => {
-        yedekIndir(taslak());
-        sonra?.();
+        const t = taslak();
+        const bitir = (v: object | null) => {
+          yedekIndir(v);
+          sonra?.();
+        };
+        // The road map has to look the draft up first; a refusal is told there.
+        if (t instanceof Promise) t.then(bitir, () => {});
+        else bitir(t);
       }}
     >
       {Y.indir}
@@ -89,9 +99,10 @@ export function DoluUyarisi({ dolu, taslak }: { dolu: boolean; taslak: () => obj
  * The quiet line about losing text: the age of the last backup, and nothing to worry about when the account holds a
  * copy. It scrolls with the page, so it costs the text no room on a phone.
  */
-export function YedekSatiri({ hesapta, taslak }: { hesapta: boolean; taslak: () => object }) {
+export function YedekSatiri({ hesapta, taslak }: { hesapta: boolean; taslak: () => TaslakYaniti }) {
   const [bilgi, setBilgi] = useState<string | null>(null);
   const [indirildi, setIndirildi] = useState(0);
+  const listeVar = duzeltmeler().al().satirlar.length > 0;
   useEffect(() => {
     const t = tarihOku();
     const gun = t === null ? null : Math.floor((Date.now() - t) / 86_400_000);
@@ -101,7 +112,8 @@ export function YedekSatiri({ hesapta, taslak }: { hesapta: boolean; taslak: () 
   }, [indirildi]);
   return (
     <p className="kazu-yedek">
-      {hesapta ? null : <span className="kazu-soluk">{bilgi} </span>}
+      {/* The correction list never goes to the account, so with one the age of the backup still counts. */}
+      {hesapta && !listeVar ? null : <span className="kazu-soluk">{bilgi} </span>}
       <IndirDugmesi className="kazu-metin-dugme" taslak={taslak} sonra={() => setIndirildi((n) => n + 1)} />
     </p>
   );
