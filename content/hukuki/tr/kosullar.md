@@ -4,28 +4,26 @@ slug: kosullar
 route: /hukuki/kosullar
 lang: tr
 binding: true
-version: 2026-12-23.1
-date: 2026-12-23
+version: 2026-12-25.1
+date: 2026-12-25
 status: taslak
 consent_kind: kullanim_kosullari
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 23 Aralık 2026. Bu sürümde 2., 3., 5., 6. ve 7. maddelere yazım masası
-> (/kazu) ve tez yol haritası (/kazu/yol) eklendi (ADR-0041, ADR-0042). Dar çekirdekli ilk yayına göre yazıldı (ADR-0038
-> madde 8, apps/web/src/app/(kabuk)/_kabuk/yayin.ts): Pratik, Kalemcik ve atıf ağı hizmet tanımından çıkarıldı;
-> kredi satışı ilk yayında kapalıdır (apps/web/src/server/billing/acik.ts); kendi anahtarınızla kullanım yalnız
-> OpenRouter ile ve tarayıcıdan yapılır (packages/ai-gateway/src/byok). Ertelenen bir modül açıldığında 2. madde
-> yeni sürümle güncellenir.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürümde ilk yayında kapalı olan platform yapay zekâsı,
+> günlük ücretsiz hak, kredi satışı, iOS uygulaması ve hesapta saklama çıkarıldı (content/hukuki/README.md, "Kapalı
+> özellikler"); 6502 sayılı Kanun'a dayanak atfı satış açılınca geri eklenir. 3. maddeye üniversite kuralı, 6. maddeye
+> yayımlanmış kaynaktaki adlar istisnası eklendi. Pratik, Kalemcik ve atıf ağı hizmet tanımında yoktur (ADR-0038
+> madde 8); ertelenen bir modül açıldığında 2. madde yeni sürümle güncellenir.
 
-Dayanak: 6098 sayılı Türk Borçlar Kanunu (genel işlem koşulları), 6502 sayılı Tüketicinin Korunması
-Hakkında Kanun (m.48 mesafeli sözleşmeler, m.52 abonelik) ve 6563 sayılı Elektronik Ticaretin Düzenlenmesi
+Dayanak: 6098 sayılı Türk Borçlar Kanunu (genel işlem koşulları) ve 6563 sayılı Elektronik Ticaretin Düzenlenmesi
 Hakkında Kanun (m.3 bilgi verme yükümlülüğü).
 
 ## 1. Taraflar ve kapsam
 
 Bu koşullar Kulular Bilişim Teknolojileri Ltd. Şti. ("Kazuist") ile kazuist.com'u kullanan kişi ("Kullanıcı")
-arasındadır. Kazuist iOS uygulaması yayımlandığında bu koşullar onun için de geçerli olur. Kredi satışı henüz
-açılmamıştır; açıldığında satın alımlarda ayrıca ön bilgilendirme formu ve mesafeli satış sözleşmesi uygulanır.
+arasındadır. Kazuist şu anda hiçbir şey satmaz. Satış açılırsa satın alımlarda ayrıca ön bilgilendirme formu ve
+mesafeli satış sözleşmesi uygulanır.
 
 ## 2. Hizmet
 
@@ -43,38 +41,33 @@ danışmanız gerekir. Kazuist belirli bir avukata veya büroya yönlendirme yap
 Yazım masası ve tez yol haritası tez danışmanınızın, jürinizin ya da enstitünüzün yerine geçmez. Kazu'nun yorumları
 yanılabilir; kararı siz ve danışmanınız verirsiniz. Yol haritasındaki süreler Yükseköğretim Kurulunun
 yönetmeliğindeki en uzun sürelerdir. Üniversiteniz daha kısa süre ya da ek koşul koymuşsa onun kuralı geçerlidir.
-Yapay zekâ kullanımınızı kurumunuzun kurallarına göre bildirmek size aittir.
+Üniversitenizin tez çalışmasında yapay zekâya izin verip vermediğini öğrenmek, Kazu'nun bu konudaki sorusunu doğru
+cevaplamak ve yapay zekâ kullanımınızı kurumunuzun kurallarına göre bildirmek size aittir.
 
 ## 4. Hesap
 
 Kazuist 18 yaşını doldurmuş kişiler içindir. Hesap açarken bu koşulları kabul ederek 18 yaşını doldurduğunuzu
-beyan edersiniz. Hesap bilgilerinizin güvenliğinden siz sorumlusunuz. edu.tr doğrulamasıyla verilen öğrenci hakkı
-yılda bir yenilenir. Hesap açmadan arama yapabilir ve kaynakları okuyabilirsiniz; kaynaklı özet ve kaydetme hesap
+beyan edersiniz. Hesap bilgilerinizin güvenliğinden siz sorumlusunuz. edu.tr doğrulaması yılda bir
+yenilenir. Hesap açmadan arama yapabilir ve kaynakları okuyabilirsiniz; kaynaklı özet ve kaydetme hesap
 gerektirir.
 
 ## 5. Ücretsiz kullanım ve kendi anahtarınız
 
-Kazuist'in sunulan bütün özellikleri ücretsizdir; ücretli özellik katmanı yoktur. Yapay zekâ işlemleri iki yoldan
-çalışır:
+Kazuist'in sunulan bütün özellikleri ücretsizdir; ücretli özellik katmanı yoktur. Kaynaklı özet ve "Kazu'ya sor"
+yalnız kendi OpenRouter anahtarınızla çalışır. Anahtar yalnız açık sekmede durur ve Kazuist sunucusuna gönderilmez;
+istek tarayıcınızdan doğrudan OpenRouter'a gider. OpenRouter'ın koşulları sizinle OpenRouter arasındadır; kullanım
+bedelini OpenRouter'a siz ödersiniz. Ayrıntı: [Yapay zekâ politikası](/hukuki/yapay-zeka).
 
-1. Günlük ücretsiz hak.
-2. Kendi OpenRouter anahtarınız (BYOK). Anahtar yalnız tarayıcınızda tutulur ve Kazuist sunucusuna gönderilmez;
-   istek tarayıcınızdan doğrudan OpenRouter'a gider. OpenRouter'ın kullanım bedeli ve koşulları sizinle OpenRouter
-   arasındadır; bu işlemler için günlük ücretsiz hak düşmez. Ayrıntı: [Yapay zekâ politikası](/hukuki/yapay-zeka).
-
-"Kazu'ya sor" yalnız ikinci yoldan, kendi anahtarınızla çalışır.
-
-Platform kredisi satışı henüz açılmamıştır. Açıldığında kredi yalnız platformun yapay zekâ işlemleri için
-kullanılır, özellik açmaz; kurallar [İade, iptal ve kredi kuralları](/hukuki/iade-ve-kredi) sayfasındadır. Kazuist
-kötüye kullanımı önlemek için günlük işlem tavanı, eşzamanlı işlem sınırı ve hız sınırı uygular; bu sınırlar
-ücretli bir özellik kilidi değildir.
+Kazuist kötüye kullanımı önlemek için kısa sürede yapılabilecek istek sayısını sınırlar; bu sınır ücretli bir özellik
+kilidi değildir.
 
 ## 6. Kabul edilemez kullanım
 
 - Hizmeti otomatik araçlarla toplu içerik çekmek, tersine mühendislik veya güvenlik denetimini atlatmak için kullanmak.
 - Anonimleştirilmiş metinden kişiyi yeniden tanımlamaya çalışmak.
-- Başkasının kişisel verisini, özel nitelikli verisini veya gizli belgesini izinsiz yüklemek, sorguya yazmak, Kazu'ya
-  göndermek ya da hesabınızda sakladığınız çalışmaya koymak.
+- Başkasının kişisel verisini, özel nitelikli verisini veya gizli belgesini izinsiz yüklemek, sorguya yazmak ya da
+  Kazu'ya göndermek. Yayımlanmış kaynaktaki adlar bunun dışındadır: atıf yaptığınız yazarın, hâkimin ya da eserin adını
+  yazabilirsiniz.
 - Hizmetin YZ bileşenini kural dışı içerik üretmeye zorlamak.
 
 ## 7. Fikri haklar
@@ -88,10 +81,8 @@ CSL projesinin lisansıyla (CC BY-SA) kullanılır.
 Yüklediğiniz ve yazdığınız içerik sizindir. Kazuist'e yalnız hizmeti sunmak için gereken, sınırlı, devredilemez
 bir kullanım izni verirsiniz.
 
-Yazım masasındaki ve tez yol haritasındaki çalışmanız yalnız siz "Hesabımda sakla" derseniz hesabınızda saklanır. Onu
-"Hesabımdan kaldır" ile silebilir, hesap verilerinizle birlikte /hesap/verilerim sayfasından indirebilirsiniz. Eski
-sürümler tutulmaz: sildiğiniz bir bölüm kaydedildikten sonra hesabınızdan geri getirilemez. Çalışmanızın kendi
-yedeğinizi de alın. Süreler: [Gizlilik politikası](/hukuki/gizlilik), 3. bölüm.
+Yazım masasındaki ve tez yol haritasındaki çalışmanız yalnız tarayıcınızda durur; bizde kopyası yoktur. Tarayıcı
+verileri silinirse ya da cihazınız kaybolursa çalışmanızı geri getiremeyiz. Kendi yedeğinizi düzenli olarak alın.
 
 ## 8. Sorumluluk
 
