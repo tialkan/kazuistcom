@@ -266,8 +266,13 @@ describe('limits', () => {
       else refused = r;
     }
     expect(refused?.status).toBe(409);
-    expect(await refused?.json()).toMatchObject({ code: 'conflict', message: expect.stringMatching(/10 MB/) });
-    expect(ids.length * KAZU_BODY_MAX_BYTES).toBeLessThanOrEqual(KAZU_ACCOUNT_MAX_BYTES + KAZU_BODY_MAX_BYTES);
+    expect(await refused?.json()).toMatchObject({
+      code: 'conflict',
+      message: expect.stringMatching(/10 MB/),
+    });
+    expect(ids.length * KAZU_BODY_MAX_BYTES).toBeLessThanOrEqual(
+      KAZU_ACCOUNT_MAX_BYTES + KAZU_BODY_MAX_BYTES,
+    );
     // Small documents that grow later meet the same limit.
     const small = await created(a, draft('küçük'));
     const grown = await put(a, small.id, { ...draft('büyük', big), baseVersion: 1 });

@@ -25,7 +25,9 @@ beforeEach(async () => {
   const { token } = await signUp(email);
   id = ((await (await meGet(api('/v1/me', token))).json()) as { id: string }).id;
   await h.db.update(schema.users).set({ emailVerified: true }).where(eq(schema.users.id, id));
-  await h.db.insert(schema.kazuDocuments).values({ userId: id, kind: 'taslak', title: 'Tez', body: { v: 1 } });
+  await h.db
+    .insert(schema.kazuDocuments)
+    .values({ userId: id, kind: 'taslak', title: 'Tez', body: { v: 1 } });
   const r = await meDelete(api('/v1/me', token, { method: 'DELETE', body: '{"requestRefund":false}' }));
   expect(r.status).toBe(202);
 });

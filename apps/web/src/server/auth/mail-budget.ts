@@ -106,7 +106,11 @@ export class MailBudget {
     const limit = this.limits.siteDaily;
     const full = count === limit;
     if (!full && count !== Math.ceil(limit * 0.8)) return;
-    logEvent('warn', 'mail-budget', { warning: full ? 'daily ceiling reached' : 'near the ceiling', count, limit });
+    logEvent('warn', 'mail-budget', {
+      warning: full ? 'daily ceiling reached' : 'near the ceiling',
+      count,
+      limit,
+    });
     const t = full ? tr.eposta.kodTavaniDolu : tr.eposta.kodTavaniYakin;
     const fill = (s: string) => s.replace('{sayi}', String(count)).replace('{tavan}', String(limit));
     this.notify?.({ subject: t.konu, text: fill(t.metin) });

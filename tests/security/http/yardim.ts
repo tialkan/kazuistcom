@@ -49,12 +49,13 @@ export async function adresiDogrula(
   for (let i = 0; i < 20 && !otp; i++) {
     const r = await request.get(`${mailpit}/api/v1/messages?limit=200`);
     const { messages } = (await r.json()) as { messages: { To: { Address: string }[]; Snippet: string }[] };
-    otp = /\b\d{6}\b/.exec(
-      messages.find((m) => m.To.some((t) => t.Address === u.email))?.Snippet ?? '',
-    )?.[0];
+    otp = /\b\d{6}\b/.exec(messages.find((m) => m.To.some((t) => t.Address === u.email))?.Snippet ?? '')?.[0];
     if (!otp) await new Promise((r) => setTimeout(r, 250));
   }
-  const res = await request.post('/api/auth/email-otp/verify-email', { headers, data: { email: u.email, otp } });
+  const res = await request.post('/api/auth/email-otp/verify-email', {
+    headers,
+    data: { email: u.email, otp },
+  });
   if (res.status() !== 200) throw new Error(`verification failed: ${res.status()}`);
 }
 
