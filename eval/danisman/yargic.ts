@@ -13,6 +13,7 @@ import { basename } from 'node:path';
 import type { FetchLike } from '../../packages/ai-gateway/src/browser.ts';
 import { anahtarOku, cagri } from './canli.ts';
 import {
+  baglami,
   gecit,
   hamYorumlar,
   hazir,
@@ -97,7 +98,8 @@ export async function yargila(
     const liste = hamYorumlar(c.ham);
     if (!o || !liste.length) continue;
     const h = await hazir(o);
-    const metin = h.gonderilen.map((a) => `[${a.etiket}]\n${a.metin}`).join('\n\n');
+    // Whether a question about the level or the aimed contribution is justified depends on the context line.
+    const metin = [baglami(o), ...h.gonderilen.map((a) => `[${a.etiket}]\n${a.metin}`)].join('\n\n');
     const kusurlar = o.kusurlar.map((k) => `${k.tur}: "${k.parca}". ${k.aciklama}`);
     const satir = liste.map((_, yorum): YorumEtiketi => ({
       ornek: c.ornek,
