@@ -14,9 +14,10 @@ import type { SqlClient } from '../queue.ts';
  * 2. Delete every personal row that references the user (purgeSteps below, enumerated from packages/db schema:
  *    auth, profile, library, practice, writing, Kampus, notification and queue tables). Shared content the user
  *    approved as staff keeps the row with the user column cleared.
- * 3. Consents and audit_log keep only the keyed hash (the append only triggers allow exactly the user column to
- *    become NULL). KVKK applications of the account keep kind, status, dates and the hash; every personal field
- *    is cleared.
+ * 3. Consents and audit_log keep only the keyed hash. In consents the user column becomes NULL; in audit_log the id and
+ *    the e-mail leave every column (audit_log_forget_user, migration 0011, ADR-0046). The append only triggers allow
+ *    exactly that. KVKK applications of the account keep kind, status, dates and the hash; every personal field is
+ *    cleared.
  * 4. Billing and ledger rows the law requires to keep (VUK, 6502 and Mesafeli Sozlesmeler Yonetmeligi: wallets,
  *    credit lots, ledger, orders, payments, subscriptions, invoices, refunds, IAP, frozen contract documents) are
  *    not touched. An empty wallet is deleted. The users row is then deleted; when a kept row still references it
@@ -98,9 +99,10 @@ export const purgeSteps: readonly PurgeStep[] = [
           or position(lower($2::text) in lower(identifier)) > 0`,
     args: ['id', 'email'],
   },
-  // Proof of consent and the audit trail stay by hash only (triggers allow only this change).
+  // Proof of consent and the audit trail stay by hash only (triggers allow only this change). The audit step needs the
+  // users row with deleted_at and its e-mail, so it runs before that row is deleted or anonymised.
   { table: 'consents', sql: 'update consents set user_id = null where user_id = $1' },
-  { table: 'audit_log', sql: 'update audit_log set actor_id = null where actor_id = $1' },
+  { table: 'audit_log', sql: 'select audit_log_forget_user($1)' },
   // KVKK m.11 applications: keep kind, status, dates, requester hash and the answer summary.
   {
     table: 'kvkk_requests',

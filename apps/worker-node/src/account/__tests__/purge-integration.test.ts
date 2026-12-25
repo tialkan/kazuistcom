@@ -2,7 +2,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import { vector } from '@electric-sql/pglite-pgvector';
 import { migrationsFolder } from '@kazuist/db';
-import { randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
 import { migrate as migrateNode } from 'drizzle-orm/node-postgres/migrator';
 import { drizzle } from 'drizzle-orm/pglite';
@@ -61,6 +61,8 @@ describe.each(backends)('account.purge on $name', (backend) => {
   const one = async <T = Record<string, unknown>>(sql: string, p: unknown[] = []) =>
     (await q<T>(sql, p))[0] as T;
   const deps = () => ({ db, secret: 'test-secret' });
+  /** The application's hash (apps/web/src/server/auth/hash.ts). */
+  const keyed = (id: string) => createHmac('sha256', 'test-secret').update(`subject:${id}`).digest('hex');
 
   beforeAll(async () => {
     ({ db, close } = await backend.open());
@@ -138,10 +140,44 @@ describe.each(backends)('account.purge on $name', (backend) => {
       `insert into consents (user_id, user_hash, kind, version, granted) values ($1, 'h', 'aydinlatma', 'v1', true)`,
       [id],
     );
-    await run(
-      `insert into audit_log (actor_id, actor_hash, action, subject_type) values ($1, 'h', 'x', 'user')`,
-      [id],
-    );
+    // The ways an account reaches audit_log (ADR-0046): actor and subject (web), subject without an actor
+    // (edu.expired), diff of billing alerts, diff and unkeyed hash of the refund trigger (0006), a staff note.
+    const self = { actor_id: id, actor_hash: keyed(id), subject_type: 'user', subject_id: id };
+    const staff = { actor_id: other.id, actor_hash: keyed(other.id) };
+    for (const entry of [
+      { ...self, action: 'user.created' },
+      {
+        ...self,
+        action: 'notifications.preferences.set',
+        subject_type: 'notification_prefs',
+        diff: { email: {} },
+      },
+      { action: 'edu.expired', subject_type: 'user', subject_id: id },
+      { action: 'billing.fatura_bekliyor', subject_type: 'billing', diff: { userId: id, orderId: tag } },
+      { action: 'billing.iade_cozuldu', subject_type: 'billing', diff: { refundRef: tag, actorId: id } },
+      {
+        actor_id: id,
+        actor_hash: createHash('sha256').update(id).digest('hex'),
+        action: 'billing.deletion_refund.item',
+        subject_type: 'refund_request_item',
+        subject_id: tag,
+        diff: { resolvedBy: id, resolutionReason: `Banka:\n${email}` },
+      },
+      {
+        ...staff,
+        action: 'takedown.kaldir',
+        subject_type: 'takedown_request',
+        subject_id: tag,
+        reason: `Yazan: ${email}, no ${id}`,
+      },
+      { ...staff, action: 'user.created', subject_type: 'user', subject_id: other.id },
+    ])
+      await run(
+        `insert into audit_log (actor_id, actor_hash, action, subject_type, subject_id, reason, diff)
+         select actor_id, actor_hash, action, subject_type, subject_id, reason, diff
+         from jsonb_populate_record(null::audit_log, $1::jsonb)`,
+        [JSON.stringify(entry)],
+      );
     await run(
       `insert into kvkk_requests (user_id, requester_hash, requester_name, nationality, identity_enc, address,
          contact_email, phone, kind, detail)
@@ -356,6 +392,36 @@ describe.each(backends)('account.purge on $name', (backend) => {
     return hits;
   }
 
+  /** No column of audit_log names the account any more; the trail itself and the other user's rows stay. */
+  async function expectAuditForgets(u: { id: string; email: string; other: string }, rowsBefore: number) {
+    const all = await q<{ t: string }>('select to_jsonb(a)::text as t from audit_log a');
+    const plain = createHash('sha256').update(u.id).digest('hex');
+    for (const trace of [u.id, u.email, plain]) expect(all.filter((r) => r.t.includes(trace))).toEqual([]);
+    // One more row: user.purged.
+    expect(all).toHaveLength(rowsBefore + 1);
+    expect(
+      await q(
+        `select action, actor_id, subject_id from audit_log where actor_hash = $1
+         order by action`,
+        [keyed(u.id)],
+      ),
+    ).toEqual([
+      { action: 'notifications.preferences.set', actor_id: null, subject_id: '[silindi]' },
+      { action: 'user.created', actor_id: null, subject_id: '[silindi]' },
+      { action: 'user.purged', actor_id: null, subject_id: null },
+    ]);
+    expect(
+      await q(
+        `select action, subject_id = actor_id::text as self, reason from audit_log where actor_id = $1 order by action`,
+        [u.other],
+      ),
+    ).toEqual([
+      { action: 'takedown.kaldir', self: false, reason: 'Yazan: [silindi], no [silindi]' },
+      { action: 'user.created', self: true, reason: null },
+    ]);
+  }
+  const auditCount = async () => (await one<{ n: number }>('select count(*)::int as n from audit_log')).n;
+
   it('every users foreign key is either purged or a documented legal retention', async () => {
     const handled = new Set(purgeSteps.map((s) => s.table));
     const unhandled = (await userForeignKeys()).filter((ref) => {
@@ -369,10 +435,12 @@ describe.each(backends)('account.purge on $name', (backend) => {
     const u = await seedUser({ billing: false });
     expect(await tablesContaining(u.mark)).not.toEqual([]);
     const consentsBefore = await one<{ n: number }>('select count(*)::int as n from consents');
+    const auditBefore = await auditCount();
     expect(await purgeAccount(deps(), { userId: u.id })).toEqual({ status: 'purged' });
 
     expect(await q('select 1 from users where id = $1', [u.id])).toHaveLength(0);
     expect(await tablesContaining(u.mark)).toEqual([]);
+    await expectAuditForgets(u, auditBefore);
     for (const ref of await userForeignKeys()) {
       const dot = ref.lastIndexOf('.');
       const r = await one<{ n: number }>(
@@ -399,6 +467,7 @@ describe.each(backends)('account.purge on $name', (backend) => {
 
   it('with billing records: only legal retention references remain, on an anonymous tombstone', async () => {
     const u = await seedUser({ billing: true, staff: true });
+    const auditBefore = await auditCount();
     expect(await purgeAccount(deps(), { userId: u.id })).toEqual({ status: 'anonymised' });
 
     const t = await one<Record<string, unknown>>(
@@ -412,6 +481,7 @@ describe.each(backends)('account.purge on $name', (backend) => {
       email_verified: false,
       two_factor_enabled: false,
     });
+    await expectAuditForgets(u, auditBefore);
     // The users row stays, so nothing cascades: the thesis text is gone because the purge deletes it (ADR-0042).
     expect(await q('select 1 from kazu_documents where user_id = $1', [u.id])).toEqual([]);
     // The marker survives only in the frozen contract snapshot the law requires to keep.
@@ -465,6 +535,7 @@ describe.each(backends)('account.purge on $name', (backend) => {
     expect(await q('select 1 from users where id = $1 and email = $2', [u.id, u.email])).toHaveLength(1);
     expect(await q('select 1 from sessions where user_id = $1', [u.id])).toHaveLength(1);
     expect(await q('select 1 from library_items where user_id = $1', [u.id])).toHaveLength(1);
+    expect(await q('select 1 from audit_log where subject_id = $1::text', [u.id])).toHaveLength(3);
     expect(await q('select 1 from writing_projects where user_id = $1', [u.id])).toHaveLength(1);
     // The retry completes.
     expect((await purgeAccount(deps(), { userId: u.id })).status).toBe('purged');
