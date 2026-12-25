@@ -252,11 +252,15 @@ test('no word of a pasted footnote goes to the model', async ({ page }) => {
   const bolum = page.getByLabel('Okunacak bölüm');
   const deger = await bolum.locator('option', { hasText: /^BİRİNCİ BÖLÜM/ }).getAttribute('value');
   await bolum.selectOption(deger);
+  // The preview shows what is sent, raised and lowered figures behind their signs.
+  await page.getByText('Gönderilecek metni göster').click();
+  const onizleme = page.getByRole('group', { name: 'Gönderilecek metin' });
+  await expect(onizleme).toContainText('Deney 10^6 çevrim sürdü ve H_2O ölçüldü.');
   await page.getByRole('button', { name: "Kazu'ya sor" }).click();
   await expect.poll(() => istekler.length).toBe(1);
   const giden = istekler.join('');
   expect(giden).toContain('[dipnot 1]');
-  expect(giden).toContain('çevrim');
+  expect(giden).toContain('Deney 10^6 çevrim sürdü ve H_2O ölçüldü.');
   expect(giden).not.toMatch(/Zürafagiller|Kaplumbağaoğlu|Uydurma Eser|Sondaki not|SİLİNEN|Kaynağı neden/);
 });
 
