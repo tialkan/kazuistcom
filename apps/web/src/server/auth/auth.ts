@@ -95,7 +95,11 @@ export const codeMailFields: Readonly<Record<string, 'email' | 'newEmail'>> = {
 };
 
 const tooMany = (message: string, retryAfterSec: number) =>
-  new APIError('TOO_MANY_REQUESTS', { code: 'rate_limited', message }, { 'Retry-After': String(retryAfterSec) });
+  new APIError(
+    'TOO_MANY_REQUESTS',
+    { code: 'rate_limited', message },
+    { 'Retry-After': String(retryAfterSec) },
+  );
 
 /** Cross module account events (odeme: promo credits on sign up, cancellation and refunds on deletion). */
 export interface AccountHooks {
@@ -283,7 +287,8 @@ export function createAuth(
           if (wait) throw tooMany(tr.hata.parolaBekleme, wait);
           return;
         }
-        if (ctx.path === '/sign-in/email-otp') return openClosedAccount(headers, bodyText('email'), bodyText('otp'));
+        if (ctx.path === '/sign-in/email-otp')
+          return openClosedAccount(headers, bodyText('email'), bodyText('otp'));
         const field = newPasswordFields[ctx.path];
         if (field) {
           const password = bodyText(field);

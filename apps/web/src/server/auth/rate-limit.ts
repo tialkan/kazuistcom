@@ -161,14 +161,14 @@ export const rules = {
  * Wrong passwords for one address, from any IP. Five in a row are free; then 5, 10, 20 seconds and so on up to five
  * minutes: at most 300 guesses a day against one account however many IPs take part, none of the common passwords
  * among them. Never a lock: the right password works as soon as a wait ends and clears it, and an e-mail code or a
- * passkey works during one.
+ * passkey works during one. With the longest wait the counter lives one day, as the privacy notice says of all of them.
  */
 export const passwordBackoff: BackoffRule = {
   name: 'password',
   free: 5,
   baseSec: 5,
   maxSec: 300,
-  forgetSec: 86400,
+  forgetSec: 86100,
 };
 
 export class RateLimiter {

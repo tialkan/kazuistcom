@@ -86,7 +86,8 @@ export async function checkHealth(
   const staff = !uretimMi(env) || staffNoticeEmail(env) !== undefined;
   if (!staff && !staffWarned)
     logEvent('warn', 'health', {
-      warning: 'STAFF_NOTICE_EMAIL is missing or not an address: nobody is told about KVKK and takedown requests',
+      warning:
+        'STAFF_NOTICE_EMAIL is missing or not an address: nobody is told about KVKK and takedown requests',
     });
   staffWarned = !staff;
   return { status: 200, body: { status: mail && staff ? 'ok' : 'degraded' } };
