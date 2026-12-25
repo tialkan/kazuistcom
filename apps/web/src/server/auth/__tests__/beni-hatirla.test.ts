@@ -327,6 +327,67 @@ describe.each(backends)('remember me on $name', (backend) => {
     await expectBrowserSession(b);
   });
 
+  /** A client without cookies and Origin (a native app): the choice cookie is ours, the origin check must not see it. */
+  const bare = (path: string, body?: unknown, token?: string) =>
+    authHandler(
+      new Request(`${BASE}/api/auth${path}`, {
+        method: body === undefined ? 'GET' : 'POST',
+        headers: {
+          'x-forwarded-for': freshIp(),
+          ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      }),
+    );
+
+  it('clients without cookies and Origin can still sign in on every path', async () => {
+    const { email } = await account();
+    const otp = await code(email, new Browser());
+    for (const [path, body] of [
+      ['/sign-up/email', { email: address(), password, name: 'Deneme' }],
+      ['/sign-in/email', { email, password }],
+      ['/sign-in/social', { provider: 'google', idToken: { token: address() } }],
+      ['/sign-in/email-otp', { email, otp }],
+    ] as const)
+      expect([path, (await bare(path, body)).status]).toEqual([path, 200]);
+  });
+
+  it('a token client has no choice cookie: its first session read extends the row to 30 days', async () => {
+    const { email } = await account();
+    const res = await bare('/sign-in/email', { email, password });
+    const token = res.headers.get('set-auth-token') ?? '';
+    const session = async () =>
+      (
+        await h.db
+          .select()
+          .from(schema.sessions)
+          .where(eq(schema.sessions.token, decodeURIComponent(token).split('.')[0] ?? ''))
+      )[0];
+    expect((await session())?.expiresAt.getTime()).toBeLessThanOrEqual(Date.now() + DAY);
+    expect(await (await bare('/get-session', undefined, token)).json()).not.toBeNull();
+    expect((await session())?.expiresAt.getTime()).toBeGreaterThan(Date.now() + 29 * DAY);
+  });
+
+  it('TOTP enrolment, which replaces the session, keeps the choice', async () => {
+    await expectBrowserSession((await withTotp()).b);
+  });
+
+  it('the address check after sign up leaves the session as it is', async () => {
+    const { email, b } = await account();
+    const before = await row(b);
+    await b.send('/email-otp/send-verification-otp', { body: { email, type: 'email-verification' } });
+    const otp = h.mailer.last(email, 'email-verification')?.code;
+    expect((await b.send('/email-otp/verify-email', { body: { email, otp } })).status).toBe(200);
+    expect(b.live('session_token').filter((c) => c.attrs.has('max-age') || c.attrs.has('expires'))).toEqual(
+      [],
+    );
+    expect([...b.jar.keys()].sort()).toEqual(['kazuist.dont_remember', 'kazuist.session_token']);
+    await b.send('/get-session');
+    expect(b.last.filter((c) => c.attrs.has('max-age') || c.attrs.has('expires'))).toEqual([]);
+    expect((await row(b))?.expiresAt).toEqual(before?.expiresAt);
+  });
+
   it('sign out clears both cookies', async () => {
     const { b } = await account();
     expect([...b.jar.keys()].sort()).toEqual(['kazuist.dont_remember', 'kazuist.session_token']);
