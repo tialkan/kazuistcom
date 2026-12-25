@@ -13,7 +13,6 @@ import {
   OPENROUTER_BYOK_MODELS,
   readByokSettings,
   saveByokSettings,
-  type ByokPersistence,
   type ByokSettings,
   type KeyCheck,
 } from '@kazuist/ai-gateway/browser';
@@ -38,8 +37,8 @@ function kontrolMetni(r: KeyCheck): Bildirim {
 }
 
 /**
- * BYOK settings (FR-84, plan 8.3, K-08). The key is read from and written to this browser's Web Storage only;
- * nothing here sends it to Kazuist. The stored key is never put back into the input, only its masked form is
+ * BYOK settings (FR-84, plan 8.3, K-08). The key is read from and written to this tab's sessionStorage only; nothing
+ * here sends it to Kazuist. The stored key is never put back into the input, only its masked form is
  * shown. "Anahtarı dene" asks OpenRouter directly, which also tells whether the key is on the free tier.
  * `platformYz` (server side platformAiAvailable) decides whether "no key" may mention the daily free allowance.
  */
@@ -49,7 +48,6 @@ export function ByokAyarlari({ platformYz }: { platformYz: boolean }) {
   const [secim, setSecim] = useState<string>(DEFAULT_BYOK_MODEL);
   const [ozelModel, setOzelModel] = useState('');
   const [anahtar, setAnahtar] = useState('');
-  const [saklama, setSaklama] = useState<ByokPersistence>('oturum');
   const [zdr, setZdr] = useState(false);
   const [anahtarHata, setAnahtarHata] = useState('');
   const [modelHata, setModelHata] = useState('');
@@ -64,7 +62,6 @@ export function ByokAyarlari({ platformYz }: { platformYz: boolean }) {
       const bilinen = OPENROUTER_BYOK_MODELS.some((m) => m.id === s.model);
       setSecim(bilinen ? s.model : DIGER);
       if (!bilinen) setOzelModel(s.model);
-      setSaklama(s.persistence);
       setZdr(s.zdr);
     }
     setYuklendi(true);
@@ -81,7 +78,13 @@ export function ByokAyarlari({ platformYz }: { platformYz: boolean }) {
     setAnahtarHata(kp === 'bos' ? b.hata.anahtarBos : kp === 'bicim' ? b.hata.anahtarBicim : '');
     setModelHata(mHata);
     if (kp || mHata) return;
-    const s: ByokSettings = { provider: 'openrouter', model, apiKey: yeniAnahtar, zdr, persistence: saklama };
+    const s: ByokSettings = {
+      provider: 'openrouter',
+      model,
+      apiKey: yeniAnahtar,
+      zdr,
+      persistence: 'oturum',
+    };
     if (!saveByokSettings(browserStorages(), s)) {
       setBildirim({ tur: 'hata', metin: [b.durum.kaydedilemedi] });
       return;
@@ -122,9 +125,7 @@ export function ByokAyarlari({ platformYz }: { platformYz: boolean }) {
           {!yuklendi
             ? b.durum.yukleniyor
             : kayitli
-              ? `${doldur(b.durum.kayitli, { anahtar: maskKey(kayitli.apiKey), model: modelAdi(kayitli.model) })} ${
-                  kayitli.persistence === 'cihaz' ? b.durum.cihazda : b.durum.oturumda
-                }`
+              ? `${doldur(b.durum.kayitli, { anahtar: maskKey(kayitli.apiKey), model: modelAdi(kayitli.model) })} ${b.durum.oturumda}`
               : platformYz
                 ? b.durum.yok
                 : b.durum.yokByok}
@@ -215,36 +216,7 @@ export function ByokAyarlari({ platformYz }: { platformYz: boolean }) {
           {...(anahtarHata ? { hata: anahtarHata } : {})}
         />
 
-        <fieldset className={styles.grup}>
-          <legend>{b.form.saklama}</legend>
-          <div className={styles.secenekler}>
-            <label className={styles.secim}>
-              <input
-                type="radio"
-                name="saklama"
-                value="oturum"
-                checked={saklama === 'oturum'}
-                onChange={() => setSaklama('oturum')}
-              />
-              <span>{b.form.oturum}</span>
-            </label>
-            <label className={styles.secim}>
-              <input
-                type="radio"
-                name="saklama"
-                value="cihaz"
-                checked={saklama === 'cihaz'}
-                onChange={() => setSaklama('cihaz')}
-              />
-              <span>{b.form.cihaz}</span>
-            </label>
-          </div>
-        </fieldset>
-        {saklama === 'cihaz' ? (
-          <p className={`${styles.kutu} ${styles['kutu--uyari']}`} role="note">
-            {b.form.cihazUyari}
-          </p>
-        ) : null}
+        <p className={styles.soluk}>{b.form.saklama}</p>
 
         <label className={styles.secim}>
           <input type="checkbox" checked={zdr} onChange={(e) => setZdr(e.target.checked)} />

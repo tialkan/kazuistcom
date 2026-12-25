@@ -9,12 +9,13 @@ export {
   ProviderError,
   ProviderTimeoutError,
   type FetchLike,
+  type FinishReason,
   type ProviderAdapter,
   type ReasoningEffort,
   type StreamChunk,
 } from './types.ts';
 export { parseJsonLines, type JsonlItem } from './jsonl.ts';
-export { restore, scrub, scrubParts, type NameRecognizer } from './pii.ts';
+export { restore, scrub, scrubParts, stripInvisible, type NameRecognizer } from './pii.ts';
 export { neutralize } from './prompt.ts';
 export { ROUTES } from './routing.ts';
 export * from './byok/settings.ts';
