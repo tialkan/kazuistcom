@@ -5,11 +5,12 @@
 #
 # 1. Restores the PostgreSQL snapshot from the restic repository into a temporary folder (restic --verify) and checks
 #    the dump against the SHA256SUMS written at backup time.
-# 2. Starts a throwaway PostgreSQL container (same image as the running one, no network, 2 GB limit), restores the
-#    dump with pg_restore --exit-on-error --single-transaction and runs the checks: migration count, table count,
-#    row counts of the main tables, ledger balance, optional smoke SQL (KAZUIST_RESTORE_SMOKE_SQL, for example
+# 2. Starts a throwaway PostgreSQL container (same image as the running one, no network, KAZUIST_RESTORE_MEM limit,
+#    default 2g), restores the dump with pg_restore --exit-on-error --single-transaction, runs ANALYZE (a dump carries
+#    no statistics), applies the deletion list like restore.sh does and runs the checks: migration count, table
+#    count, row counts of the main tables, ledger balance, no active account that is on the deletion list, optional smoke SQL (KAZUIST_RESTORE_SMOKE_SQL, for example
 #    infra/scripts/db-smoke.sql, rolled back) and an optional boolean query (KAZUIST_RESTORE_CHECK_SQL).
-# 3. Restores the latest raw store snapshot (restic --verify) and compares up to 50 random files with the live folder.
+# 3. With KAZUIST_BACKUP_RAW_STORE=1: restores the latest raw store snapshot (restic --verify) and compares up to 50 random files with the live folder.
 # 4. Prints the timings (restore duration, snapshot age) and removes the container and every restored file.
 #
 # Runs as root (systemd, or sudo -E in CI). Restored data can hold personal data: it stays in a mode 700 folder
@@ -73,7 +74,7 @@ else
   pg_image="pgvector/pgvector:0.8.7-pg18-trixie"
 fi
 throwaway_pw="$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
-docker run -d --name "$name" --network none --memory 2g --memory-swap 2g \
+docker run -d --name "$name" --network none --memory "${KAZUIST_RESTORE_MEM:-2g}" --memory-swap "${KAZUIST_RESTORE_MEM:-2g}" \
   -e POSTGRES_USER="$PG_USER" -e POSTGRES_DB="$PG_DB" -e POSTGRES_PASSWORD="$throwaway_pw" \
   --label kazuist.service=restore-test "$pg_image" >/dev/null
 # The image's init phase runs a socket only server first; TCP on loopback answers only after the real start.
@@ -86,6 +87,7 @@ done
 
 docker exec -i "$name" pg_restore -U "$PG_USER" -d "$PG_DB" --no-owner --exit-on-error --single-transaction \
   <"$dump_dir/kazuist.dump"
+docker exec "$name" psql -X -q -U "$PG_USER" -d "$PG_DB" -v ON_ERROR_STOP=1 -c ANALYZE
 t_restore=$(date +%s)
 log "pg_restore ok" "\"seconds\":$((t_restore - t_fetch))"
 
@@ -126,39 +128,47 @@ if [ -n "${KAZUIST_RESTORE_CHECK_SQL:-}" ]; then
   [ "$(q "$KAZUIST_RESTORE_CHECK_SQL")" = "t" ] || die "KAZUIST_RESTORE_CHECK_SQL did not return true"
   log "check sql ok"
 fi
+# The deletion list works on this backup too (docs/runbook/yedek.md, "Silinen hesaplar").
+if [ -f "$WORK_DIR/deletions.tsv" ]; then
+  log "deletion list applied" "$(deletion_sql "$name" "$PG_DB" "$WORK_DIR/deletions.tsv" reapply)"
+  back="$(listed_active "$name" "$PG_DB")"
+  [ "$back" = "0" ] || die "${back} deleted accounts are active in the restored database"
+fi
 docker rm -f "$name" >/dev/null
 rm -rf "$tmp/pg"
 
 # --- 3. Raw store -------------------------------------------------------------------------------------------------
-RESTIC_MOUNTS=()
-restic_run snapshots --host "$RESTIC_HOST" --tag raw-store --json >"$tmp/raw.json"
-raw_id=$(python3 -c '
+if [ "$RAW_STORE" = "1" ]; then
+  RESTIC_MOUNTS=()
+  restic_run snapshots --host "$RESTIC_HOST" --tag raw-store --json >"$tmp/raw.json"
+  raw_id=$(python3 -c '
 import json, sys
 s = json.load(open(sys.argv[1]))
 print(sorted(s, key=lambda x: x["time"])[-1]["id"] if s else "")
 ' "$tmp/raw.json")
-[ -n "$raw_id" ] || die "no raw-store snapshot"
-mkdir -p "$tmp/raw"
-RESTIC_MOUNTS=(-v "$tmp/raw:/restore")
-restic_run restore "$raw_id" --target /restore --verify >/dev/null
-raw_root="$tmp/raw/backup/raw-store"
-mkdir -p "$raw_root"
-restored_files=$(find "$raw_root" -type f | wc -l)
-compared=0
-mismatch=0
-if [ -d "$RAW_DIR" ]; then
-  while IFS= read -r -d '' f; do
-    rel="${f#"$raw_root"/}"
-    [ -f "$RAW_DIR/$rel" ] || continue
-    compared=$((compared + 1))
-    a=$(sha256sum <"$f" | cut -d' ' -f1)
-    b=$(sha256sum <"$RAW_DIR/$rel" | cut -d' ' -f1)
-    [ "$a" = "$b" ] || mismatch=$((mismatch + 1))
-  done < <(find "$raw_root" -type f -print0 | shuf -z -n 50)
+  [ -n "$raw_id" ] || die "no raw-store snapshot"
+  mkdir -p "$tmp/raw"
+  RESTIC_MOUNTS=(-v "$tmp/raw:/restore")
+  restic_run restore "$raw_id" --target /restore --verify >/dev/null
+  raw_root="$tmp/raw/backup/raw-store"
+  mkdir -p "$raw_root"
+  restored_files=$(find "$raw_root" -type f | wc -l)
+  compared=0
+  mismatch=0
+  if [ -d "$RAW_DIR" ]; then
+    while IFS= read -r -d '' f; do
+      rel="${f#"$raw_root"/}"
+      [ -f "$RAW_DIR/$rel" ] || continue
+      compared=$((compared + 1))
+      a=$(sha256sum <"$f" | cut -d' ' -f1)
+      b=$(sha256sum <"$RAW_DIR/$rel" | cut -d' ' -f1)
+      [ "$a" = "$b" ] || mismatch=$((mismatch + 1))
+    done < <(find "$raw_root" -type f -print0 | shuf -z -n 50)
+  fi
+  [ "$mismatch" = "0" ] || die "raw store: ${mismatch} of ${compared} sampled files differ from live"
+  log "raw store checks ok" "\"files\":${restored_files},\"compared\":${compared}"
 fi
-[ "$mismatch" = "0" ] || die "raw store: ${mismatch} of ${compared} sampled files differ from live"
 t_end=$(date +%s)
-log "raw store checks ok" "\"files\":${restored_files},\"compared\":${compared}"
 
 snap_epoch=$(python3 -c '
 import datetime, re, sys
