@@ -4,21 +4,24 @@ slug: uyari
 route: /hukuki/uyari
 lang: tr
 binding: true
-version: 2026-11-15.1
-date: 2026-11-15
+version: 2026-12-25.1
+date: 2026-12-25
 status: taslak
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 15 Kasım 2026. Hukuki uyarıdaki "oyunlar" ifadesi, Pratik üretimde
-> gösterilmediği için (ADR-0038 madde 8) "yazma araçları" olarak değiştirildi; barındırma satırı Almanya olarak
-> yazıldı (ADR-0030 madde 2).
-> Unvan, MERSİS, sicil ve adres 20 Ekim 2026'da onaylandı (docs/kararlar.md). İletişim bilgileri 23 Ekim 2026'da güncellendi (kaynak kulular.com.tr). Vergi dairesi, VKN ve KEP Tarık'tan bekleniyor. Barındırma satırı ADR-0030 ve ADR-0033'e göre yazıldı. Marka durumu satırı künye zorunluluğu olmadığı için çıkarıldı; marka başvurusu docs/kvkk/yukumlulukler.md listesinde izlenir.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Künyeye sorumlu kişi satırı ve yer sağlayıcının tanıtıcı
+> bilgileri eklendi (İnternet Ortamında Yapılan Yayınların Düzenlenmesine Dair Usul ve Esaslar Hakkında Yönetmelik m.5,
+> RG 30/11/2007, 26716; Resmî Gazete'deki ilk metin 25 Aralık 2026'da okundu, sonraki değişiklikler doğrulanamadı).
+> Hetzner bilgileri hetzner.com/legal/legal-notice sayfasından aynı gün alındı. Unvan, MERSİS, sicil ve adres 20 Ekim
+> 2026'da onaylandı (docs/kararlar.md); e-posta ve telefon 23 Ekim 2026'da güncellendi (kaynak kulular.com.tr). Sorumlu
+> kişi, vergi dairesi, VKN ve KEP Tarık'tan bekleniyor.
 
-## Künye
+## Künye ve iletişim
 
 | Bilgi | Değer |
 |---|---|
 | Unvan | Kulular Bilişim Teknolojileri Limited Şirketi |
+| Sorumlu kişi | {{SORUMLU_KISI}} |
 | MERSİS numarası | 0591095454600001 |
 | Ticaret sicil müdürlüğü ve numarası | Ankara Ticaret Sicili, 550123 |
 | Vergi dairesi ve numarası | {{VERGI_DAIRESI}} / {{VKN}} |
@@ -27,7 +30,17 @@ status: taslak
 | E-posta | teknoloji@kulular.com |
 | Telefon | +90 505 781 48 46 |
 | Alan adı | kazuist.com |
-| Barındırma | Hetzner Online GmbH (Almanya); sunucular Almanya'daki bir Hetzner veri merkezindedir |
+
+### Yer sağlayıcı
+
+| Bilgi | Değer |
+|---|---|
+| Unvan | Hetzner Online GmbH |
+| Adres | Industriestr. 25, 91710 Gunzenhausen, Almanya |
+| Sicil | Ansbach Mahkemesi, HRB 6089 |
+| Telefon | +49 (0)9831 505-0 |
+| E-posta | info@hetzner.com |
+| Sunucuların yeri | Almanya'daki bir Hetzner veri merkezi |
 
 ## Hukuki uyarı
 

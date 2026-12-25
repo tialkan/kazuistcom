@@ -10,7 +10,7 @@ Kaynak: plan.md 5.6/10. Hukuki dayanak: 6698 sayılı KVKK md. 12/5 ve Kişisel 
 
 | Süre | Adım | Sorumlu |
 |---|---|---|
-| T0 + 1 saat | Olay kaydını aç (`docs/kvkk/ihlal-<tarih>.md`, depoya kişisel veri yazmadan); Tarık'a haber | Nöbetçi |
+| T0 + 1 saat | Olay kaydını şirket arşivinde aç (şablon: `docs/kvkk/ihlal-kayit-sablonu.md`; depo herkese açıktır, doldurulmuş kayıt buraya konmaz); Tarık'a haber | Nöbetçi |
 | T0 + 4 saat | Sınırlama: sızan anahtarı iptal et ve yenile; ilgili oturumları düşür; saldırı yolunu kapat (uygulamayı bakım sayfasına almak dahil) | Altyapı |
 | T0 + 24 saat | Kapsam: hangi veri kategorileri, kaç kişi, hangi zaman aralığı; loglar ve denetim kaydı (audit_log) | Altyapı ve hukuk-uyum |
 | T0 + 48 saat | Bildirim taslağı: Kurul'un ihlal bildirim formu alanlarına göre | Hukuk-uyum |

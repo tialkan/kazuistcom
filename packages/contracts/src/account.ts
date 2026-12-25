@@ -6,7 +6,11 @@ import { ByokProvider } from './schemas.ts';
  * the worker. Contract v1.1, ADR-0023. Tests keep every list equal to its OpenAPI enum and pg enum.
  */
 
-/** Consent kinds (plan 9.2/8, 8.4/2, 11). Append only: a pg enum value cannot be removed safely. */
+/**
+ * Kinds of the consents table (plan 9.2/8, 8.4/2, 11). Append only: a pg enum value cannot be removed safely.
+ * Three different things live here and must not be mixed (ADR-0044): accepting terms or a contract, a privacy
+ * notice that was shown or read, and an optional permission such as acik_riza_pazarlama.
+ */
 export const consentKinds = [
   'aydinlatma',
   'acik_riza_analitik',
@@ -19,9 +23,34 @@ export const consentKinds = [
   'abonelik_sozlesmesi',
   'yillik_taahhutname',
   'yz_ucretsiz_katman',
+  // v1.8 (ADR-0044), see acknowledgementKinds.
+  'aydinlatma_sunuldu',
+  'aydinlatma_okundu',
+  'yas_beyani',
 ] as const;
 export const ConsentKind = z.enum(consentKinds);
 export type ConsentKind = z.infer<typeof ConsentKind>;
+
+/**
+ * Statements of fact, not decisions: the notice was shown (`aydinlatma_sunuldu`, no act of the user), the user said
+ * they read and understood it (`aydinlatma_okundu`), the user declared to be 18 or older while accepting the terms
+ * (`yas_beyani`, version of the terms). They cannot be refused or withdrawn, so `granted` is always true.
+ */
+export const acknowledgementKinds = [
+  'aydinlatma_sunuldu',
+  'aydinlatma_okundu',
+  'yas_beyani',
+] as const satisfies readonly ConsentKind[];
+
+/**
+ * Any of these rows proves that the privacy notice of that version was given; none of them is consent. `aydinlatma`
+ * is what clients before v1.8 send: those rows stay as they are and are read this way whatever `granted` says.
+ */
+export const privacyNoticeKinds = [
+  'aydinlatma',
+  'aydinlatma_sunuldu',
+  'aydinlatma_okundu',
+] as const satisfies readonly ConsentKind[];
 
 /**
  * consents.context jsonb, written by the server (never taken from the client). The text version is the

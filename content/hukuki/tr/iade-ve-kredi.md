@@ -4,20 +4,21 @@ slug: iade-ve-kredi
 route: /hukuki/iade-ve-kredi
 lang: tr
 binding: true
-version: 2026-11-15.1
-date: 2026-11-15
+version: 2026-12-25.1
+date: 2026-12-25
 status: taslak
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 15 Kasım 2026. Bu metin plan 4.5'i birebir izler; dayanak
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürümde yalnız giriş değişti:
+> günlük ücretsiz hak ilk yayında yok. Bu metin plan 4.5'i birebir izler; dayanak
 > atıfları ayrıca doğrulanmıştır (aşağıdaki notlar). ADR-0029 uyarınca yeni abonelik satışı yapılmadığı 6. bölüme
 > yazıldı. Kredi satışı ilk yayında kapalıdır (ADR-0038, apps/web/src/server/billing/acik.ts `odemeAcik`: iyzico
 > anahtarları yokken satın alma akışı sunulmaz); girişe bu durum yazıldı. Satış açılmadan önce metin yeniden onaya
 > sunulur.
 
-Kredi satışı henüz açılmamıştır; şu anda kredi satın alınamaz. Kazuist'in sunulan özelliklerini günlük ücretsiz
-hakla ve kendi OpenRouter anahtarınızla kullanabilirsiniz. Aşağıdaki satın alma, iade ve abonelik kuralları kredi
-satışı açıldığında uygulanır.
+Kredi satışı henüz açılmamıştır; şu anda kredi satın alınamaz ve Kazuist'e ödeme yapmazsınız. Yapay zekâ özelliklerini
+kendi OpenRouter anahtarınızla kullanırsınız; bedelini OpenRouter'a ödersiniz. Aşağıdaki satın alma, iade ve abonelik
+kuralları kredi satışı açıldığında uygulanır.
 
 ## 1. Krediler
 

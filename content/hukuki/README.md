@@ -1,8 +1,7 @@
 # content/hukuki
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-23 (yazım masası ve tez yol haritası, ADR-0041 ve ADR-0042; öncesi
-2026-11-15 dar çekirdekli ilk yayın, ADR-0038). Sahibi: hukuk-uyum ajanı
-(docs/sahiplik.md).
+TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-25 (yalnız kendi anahtarla çalışan ilk yayın, docs/kararlar.md 17 Kasım
+2026; öncesi 2026-12-23, yazım masası ve tez yol haritası). Sahibi: hukuk-uyum ajanı (docs/sahiplik.md).
 
 Hiçbir metin Tarık onaylamadan yayımlanmaz (plan 11). Metinler uyum garantisi vermez.
 
@@ -26,6 +25,10 @@ Gövdede `{{...}}` biçimindeki yer tutucular (unvan dışı künye bilgileri, i
 önce doldurulur; dolmamış yer tutucu içeren sayfa yayımlanmamalıdır (istek: docs/istekler/hukuk-uyum-yayin-kapisi.md).
 `[DOĞRULANACAK: ...]` işaretleri onaydan önce kapatılır. Yurt dışı aktarım dayanağına bağlı işaretler
 (aydinlatma 5. bölüm) bilerek açık bırakıldı: dayanak tamamlanmadan metin yayımlanamasın diye (ADR-0033 ön koşul 1).
+Yedek süresindeki işaret (gizlilik 3. bölüm) aynı nedenle açıktır: yol haritası 2.1 bitmeden süre doğru değildir.
+
+`version` kuralı: metin değişince sürüm o günün tarihi ve `.1` olur, aynı gün ikinci değişiklikte `.2`. `date` aynı
+gündür. Değişmeyen dosyanın sürümü değişmez, çünkü consents kayıtları bu değeri taşır.
 
 ## PDF'e dönüşen metinler (odeme, O6)
 
@@ -58,7 +61,24 @@ Sözleşmeleri Yön. m.5). Yapı kuralları:
 Kazuist yalnız Türkçedir (ADR-0032). İngilizce bilgilendirme sürümleri ve /legal/* adresleri kaldırıldı; yükleyici
 `lang: tr` dışındaki metni reddeder, `alternate` (hreflang eşi) alanı kullanılmaz.
 
-## Ürün davranışıyla tutarlılık (bağımsız denetçi için, 2026-11-15; /kazu satırları 2026-12-23)
+## Kapalı özellikler
+
+Metinler yalnız yayındaki ürünün yaptığını anlatır. Kapalı bir özellik açılmadan önce ilgili bölümler yeni sürümle geri
+eklenir ve yeniden onaylanır. Eski ifadeler 2026-12-23.1 sürümündedir: `git show 1379751:content/hukuki/tr/<dosya>`; tablodaki bölüm
+numaraları o sürümündür.
+
+| Özellik | Onu açan | Geri eklenecek yer |
+|---|---|---|
+| Platform yapay zekâsı ve günlük ücretsiz hak | `platformAiAvailable`, `YAZMA_YZ`; platform anahtarları | aydinlatma 2 (ücretsiz hak sayacı, kılavuzdan çıkarılan kurallar) ve 4; gizlilik 1; yapay-zeka 3, 4, 5, 7; kosullar 5; iade-ve-kredi giriş |
+| Kredi satışı | `odemeAcik` (iyzico anahtarları) | aydinlatma 2 ve 4 (sipariş, ödeme, fatura, iyzico, e-Arşiv); gizlilik 3 (TTK, VUK ve mesafeli satış süreleri); kosullar dayanak (6502 sayılı Kanun) ve 5; yapay-zeka 7 |
+| Hesapta saklama ("Hesabımda sakla") | `KAZUIST_KAZU_HESAP` | aydinlatma 2, gizlilik 3 ve 4, kosullar 6 ve 7, cerezler 2 (gönderilen kayıtlar ve iki `yedek` anahtarı) |
+| Google ve Apple ile giriş | Giriş ekranında düğme yok; sunucu ayarı isteğe bağlı | aydinlatma 2, 3 ve 4; cerezler 1 (kazuist.state) |
+| Tarayıcı bildirimi | Arayüzde cihaz kaydı yapan kod yok | aydinlatma 2 ve 4 |
+| iOS uygulaması | Depoda yok | aydinlatma 2, 3 ve 4; kosullar 1; gizlilik 3 |
+| Analitik | Kodda yok | aydinlatma 2; cerezler 1 (cerezler 3 ve 4 metinleri hazır) |
+| Pratik | `KAZUIST_MODULLER` | aydinlatma 2, cerezler 2 (iki `kazuist.pratik` anahtarı) |
+
+## Ürün davranışıyla tutarlılık (bağımsız denetçi için, 2026-12-25)
 
 Metinlerdeki her olgusal iddia koddaki karşılığıyla eşleştirildi. "Ön koşul" satırları bugün kodda yoktur ve
 yayından önce ilgili paketle gelir; o paket gelmezse metin değişir.
@@ -66,39 +86,43 @@ yayından önce ilgili paketle gelir; o paket gelmezse metin değişir.
 | İddia | Metin | Kanıt | Durum |
 |---|---|---|---|
 | Sunucular Hetzner, Almanya | uyari, aydinlatma 4-5, gizlilik 1 | ADR-0030 madde 2, ADR-0033 | Karar; sunucu siparişi ve m.9 dayanağı yok (ön koşul; docs/kvkk/hetzner-standart-sozlesme-bildirimi.md) |
+| Cloudflare yalnız DNS verir, alıcı değildir | aydinlatma 4 (yazılmadı) | ADR-0004; docs/kvkk/aktarim.md | Ön koşul. 25 Aralık 2026'da kazuist.com yanıtında `server: cloudflare` vardı. Vekil açık kalırsa aydinlatma 4 ve 5'e satır eklenir |
 | "Kazu'ya sor" yalnız düğmeyle ve BYOK ile çalışır; maskelemeyi tarayıcı yapar; istek Kazuist sunucusundan geçmez | yapay-zeka 1, 3, 4; aydinlatma 4; gizlilik 1; kosullar 5 | kazu/_cekirdek/yorum.ts `hazirla`, `sor`; _bilesen/KazuyaSor.tsx | Kod okumasıyla doğrulandı (23 Aralık 2026). Gerçek OpenRouter anahtarıyla denenmedi |
+| Üniversite kuralı sorulmadan metin gitmez; beş cevap ve her birinin sonucu | yapay-zeka 1 ve 4, kosullar 3, cerezler 2 | kazu/_cekirdek/kural.ts `gonderimAcik`, `kapidanSor`; yz-kayit.ts `KURAL_CEVAPLARI` | PR #145 dalında okundu (25 Aralık 2026). Ön koşul: dal main'e girmeden metin yayımlanmaz |
 | Program, yarıyıl ya da çalışma türü de gider, önizlemede görünür | yapay-zeka 4, aydinlatma 4 | KazuyaSor.tsx `baglam`; `Giden` ilk satırda gösterir | Doğrulandı. Önizleme bunu gösterirse metin değişir |
 | En çok dört yorum; alıntısı metinde olmayan yorum gösterilmez; bir istekte en çok 13.000 karakter | yapay-zeka 1 ve 4 | yorum.ts `EN_COK_YORUM`, `KARAKTER_SINIRI` | Doğrulandı. Süzgecin bilinen açığı var (ADR-0041 madde 4); metin "hata yapabilir" der |
-| Ücretsiz modele yayımlanmamış metin baştan kapalı, ayrı onayla açılır | yapay-zeka 4 | ADR-0041 madde 6; KazuyaSor.tsx `izinli`, `ucretsizOnay` | Doğrulandı. byok.json `ucretsiz.metin` hâlâ "yayımlanmamış metin göndermeyin" diyor; arayüz metni orkestranın |
+| Ücretsiz modele yayımlanmamış metin baştan kapalı, ayrı onayla açılır | yapay-zeka 4 | ADR-0041 madde 6; KazuyaSor.tsx `ucretsizOnay` | Doğrulandı |
 | Ad maskelemenin sınırları; adres, doğum tarihi ve dosya numarası maskelenmez | yapay-zeka 3 | packages/casuist/src/answer/names.ts, ai-gateway pii.ts | Doğrulandı |
-| Altı `kazu.` anahtarı tarayıcıda; çıkış ve hesap silme bunları kaldırmaz | cerezler 2, gizlilik 3 | hesap.ts `yedekAnahtari`; yz-kayit.ts; anahtarları temizleyen kod yok | Doğrulandı |
-| Hesapta saklama yalnız "Hesabımda sakla" ile başlar, sonraki değişiklikler kendiliğinden gider | aydinlatma 2, gizlilik 1 ve 3, kosullar 7 | hesap.ts; server/kazu/handlers.ts; purge.ts `kazu_documents` adımı; account.ts `exportFile` | Doğrulandı. Üretimde kapalı (`KAZUIST_KAZU_HESAP`) |
-| Silinen veriler yedeklerde en çok altı ay kalabilir | gizlilik 3 | docs/runbook/yedek.md; infra/backup/backup.sh `--keep-monthly 6` | Runbook'a dayanır. Yedek sağlayıcısı seçilmedi; sağlayıcı anlık görüntülerinin süresi bilinmiyor |
-| /kazu ve /kazu/yol sunulur | kosullar 2 ve 3; uyari ve erisilebilirlik bu sayfaları anmaz (15 Kasım sürümü, bu işte değişmedi) | kazu/page.tsx, kazu/yol/page.tsx: üretimde gizleyen koşul yok; yayin.ts yalnız hesapta saklamayı kapatır (`kazuHesabiAcik`) | Kod okumasıyla doğrulandı; canlı ortamda denenmedi |
+| Tarayıcıdaki anahtarlar tabloyla aynıdır; çıkış ve hesap silme `kazu.` kayıtlarını kaldırmaz | cerezler 2, gizlilik 3 | apps/web/test/cerez-anahtarlari.test.ts; anahtarları temizleyen kod yok | Test her derlemede karşılaştırır |
+| Çalışma yalnız tarayıcıda durur, bizde kopyası yoktur | aydinlatma 2, gizlilik 1 ve 3, kosullar 7, cerezler 2 | yayin.ts `kazuHesabiAcik`: üretimde `KAZUIST_KAZU_HESAP=1` olmadıkça kapalı | Doğrulandı. Değişken açılırsa metinler önce güncellenir ("Kapalı özellikler") |
+| Silinen veriler yedeklerde en çok 30 gün kalabilir | gizlilik 3 | Yol haritası 2.1 (altyapi) | Ön koşul: bugün infra/backup/backup.sh `--keep-monthly 6` ve docs/runbook/yedek.md altı ay der. Metindeki işaret iş bitince kapanır |
+| /kazu ve /kazu/yol sunulur | kosullar 2 ve 3; uyari ve erisilebilirlik bu sayfaları anmaz | kazu/page.tsx, kazu/yol/page.tsx: üretimde gizleyen koşul yok; yayin.ts yalnız hesapta saklamayı kapatır (`kazuHesabiAcik`) | Kod okumasıyla doğrulandı; canlı ortamda denenmedi |
 | Hizmetin geri kalanı dar çekirdek: Ara ve kaynaklı özet, Kaydettiklerim, Yazma (şablon, kısaltma), Rehberler, /tespit | kosullar 2, uyari, erisilebilirlik, cerezler 2, aydinlatma 2 | (kabuk)/_kabuk/yayin.ts `ertelenenModuller` (pratik, kalemcik, atif-agi; üretimde 404); yazma/page.tsx Kalemcik kartı `modulGorunur` | Doğrulandı. Modül açılırsa (KAZUIST_MODULLER) metinler yeni sürümle güncellenir |
-| Yazma projeleri yalnız Kalemcik arayüzünde | aydinlatma 2 (satır çıkarıldı) | kalemcik/_bilesen/Kalemcik.tsx tek istemci; /api/v1/writing-projects ucu çalışır kalır (ADR-0038 madde 8) | Doğrulandı; uç açık olduğu için docs/kvkk/envanter.md satır 16'da tutuldu |
-| Kredi satışı kapalı | kosullar 1 ve 5, aydinlatma 2-4, gizlilik 3, yapay-zeka 7, iade-ve-kredi giriş, ödeme metinlerinin TASLAK notu | server/billing/acik.ts `odemeAcik` (iyzico anahtarları yoksa false); byok.json `satisKapali` | Doğrulandı |
+| Yazma projeleri yalnız Kalemcik arayüzünde | aydinlatma 2 (satır yok) | kalemcik/_bilesen/Kalemcik.tsx tek istemci; /api/v1/writing-projects ucu çalışır kalır (ADR-0038 madde 8) | Doğrulandı; uç açık olduğu için docs/kvkk/envanter.md satır 16'da tutuldu |
+| Kredi satışı kapalı | kosullar 1, gizlilik 3, iade-ve-kredi giriş, ödeme metinlerinin TASLAK notu | server/billing/acik.ts `odemeAcik` (iyzico anahtarları yoksa false); byok.json `satisKapali` | Doğrulandı |
 | Rehber ilerlemesi localStorage'da; pratik anahtarları üretimde yazılmaz | cerezler 2, aydinlatma 2, gizlilik 1 | rehberler/_alan/ilerleme.ts; pratik rotaları üretimde 404 (yayin.ts) | Doğrulandı |
-| BYOK anahtarı varsayılan sessionStorage, seçimle localStorage, tek depoda, anahtar `kazuist.byok.v1` | cerezler 2, gizlilik 1 ve 3, yapay-zeka 4 | ai-gateway/src/byok/settings.ts `BYOK_STORAGE_ITEM`, `saveByokSettings`, `readByokSettings`; (hesap)/_bilesen/ByokAyarlari.tsx `clearByokSettings` | Doğrulandı |
-| BYOK yalnız OpenRouter; tarayıcıdan doğrudan çağrı; anahtar sunucuya gitmez | kosullar 5, aydinlatma 4-5, yapay-zeka 4 | byok/settings.ts `BYOK_CLIENT_PROVIDERS`; byok/client.ts `PrepareBody` (anahtar alanı yok); security-headers.ts connect-src openrouter.ai | Doğrulandı |
-| BYOK isteklerinde data_collection deny, seçimle zdr | yapay-zeka 4, gizlilik 1 | adapters/index.ts satır 145; byok/client.ts `openRouter: { zdr: s.zdr }` | Doğrulandı |
-| Tarayıcı göndermeden önce maskelemeyi yeniden denetler | aydinlatma 5, yapay-zeka 4 | byok/client.ts `assertMasked` (`maskesiz_metin`) | Doğrulandı |
+| BYOK anahtarı yalnız sessionStorage'da, sekme kapanınca silinir (`kazuist.byok.v1`) | cerezler 2, gizlilik 1 ve 3, yapay-zeka 4, kosullar 5 | ai-gateway/src/byok/settings.ts; byok.json `form.saklama` | PR #144 dalında okundu (25 Aralık 2026). Ön koşul: dal main'e girmeden metin yayımlanmaz |
+| BYOK yalnız OpenRouter; tarayıcıdan doğrudan çağrı; anahtar sunucuya gitmez | kosullar 5, aydinlatma 4, yapay-zeka 4 | byok/settings.ts `BYOK_CLIENT_PROVIDERS`; byok/client.ts `PrepareBody` (anahtar alanı yok); security-headers.ts connect-src openrouter.ai | Doğrulandı |
+| BYOK isteklerinde data_collection deny, seçimle zdr | yapay-zeka 4, gizlilik 1 | adapters/index.ts; byok/client.ts `openRouter: { zdr: s.zdr }` | Doğrulandı |
+| Tarayıcı göndermeden önce maskelemeyi yeniden denetler | aydinlatma 4, yapay-zeka 4 | byok/client.ts `assertMasked` (`maskesiz_metin`) | Doğrulandı |
 | BYOK özet cümleleri sunucuda doğrulanır, saklanmaz | aydinlatma 2, yapay-zeka 4-5 | ara/_sunucu/ozet.ts verify `savedId: null`; client.ts `save: false` | Doğrulandı |
-| BYOK aktarma modu sunulmuyor | yapay-zeka 4, acik-riza 3 | ara/_bilesen/OzetAlani.tsx yalnız `mode: 'platform'` gönderir | Arayüzde doğrulandı. Sunucu ucu (ara/_sunucu/ozet.ts) `byok_aktarma`yı yz_aktarim onayıyla hâlâ kabul ediyor; kapatma kararı casuist ve yz-gecidi'nin |
-| Platform modunda zdr her istekte | yapay-zeka 4, aydinlatma 4 | ai-gateway/src/gateway.ts `{ zdr: true }` | Doğrulandı |
+| BYOK aktarma modu sunulmuyor | acik-riza 3 | ara/_bilesen/OzetAlani.tsx bu modu göndermez | Arayüzde doğrulandı. Sunucu ucu (ara/_sunucu/ozet.ts) `byok_aktarma`yı yz_aktarim onayıyla hâlâ kabul ediyor; kapatma kararı casuist ve yz-gecidi'nin |
 | /tespit metni cihazdan çıkmaz | cerezler 2, aydinlatma 2 | tespit/tespit.test.ts depolama ve ağ yasağı; tespit.json | Doğrulandı |
-| Ücretsiz hak için IP ve hesap özeti, bir günlük sayaç | aydinlatma 2 | ai-gateway/src/budget.ts, ara/_sunucu/gecit.ts `keyedHash` | Doğrulandı |
-| YZ kaydında içerik yok, yalnız meta veri | yapay-zeka 5, gizlilik 1 | ai-gateway/src/observe.ts `ALLOWED` | Doğrulandı |
-| Soru ve kılavuz metni maskelenerek gönderilir | aydinlatma 2, yapay-zeka 3 | ara/_sunucu/gecit.ts `maskQuery`, yazma/_sunucu/yz.ts `scrub` | Doğrulandı |
-| Kılavuz bellekte okunur, 20 MB sınırı, tür denetimi | gizlilik 2 | yazma/_cekirdek/metin-cikarma.ts | Doğrulandı |
+| İşlem sınırı sayacı IP ya da hesap numarasıyla, en çok bir gün | aydinlatma 2 | server/auth/rate-limit.ts `rules` (en uzun pencere 86.400 saniye); ara/_sunucu/hiz.ts; yazma/_sunucu/uclar.ts `hizlar` | Doğrulandı |
+| Sunucu kayıtlarında soru, metin ve cevap yok | yapay-zeka 5, gizlilik 1, aydinlatma 2 | ai-gateway/src/observe.ts `ALLOWED`; ara/_sunucu/arama.ts; ADR-0039 | Doğrulandı |
+| Özet sorusu sunucuda maskelenir, kaydedilmez | aydinlatma 2 ve 4, yapay-zeka 3 | ara/_sunucu/gecit.ts `maskQuery` | Doğrulandı |
+| Yazma araçlarına verilen dosya bellekte okunur, 20 MB sınırı, tür denetimi | gizlilik 2, aydinlatma 2 | yazma/_cekirdek/metin-cikarma.ts; worker-py/docxcheck/api.py | Doğrulandı. Platform YZ kapalıyken kılavuzdan kural çıkmaz, dosya bırakılır |
 | Virüs taraması | (çıkarıldı) | kodda ClamAV yok | Metinden çıkarıldı |
 | JSON ve CSV veri indirme | gizlilik 4 | (hesap)/hesap/verilerim/page.tsx | Doğrulandı |
 | Hesap silmede 14 gün bekleme | gizlilik 3, kosullar 9 | ACCOUNT_PURGE_GRACE_DAYS varsayılanı 14 (.env.example) | Doğrulandı |
-| 18 yaş beyanı koşul onayıyla | kosullar 4, gizlilik 6 | kayıt kutusu "Kullanım koşullarını okudum ve kabul ediyorum" (hesap.json) | Kutu metninde yaş yok; istek kimliğe |
+| 18 yaş beyanı koşul kabulüyle | kosullar 4, gizlilik 6 | kayıt kutusu (hesap.json `form.riza`) | Kutu metninde yaş yok; istek docs/istekler/hukuk-uyum-riza-ekrani-metni.md |
+| Kayıttan sonra e-posta adresi doğrulanır | aydinlatma 2 | server/auth/auth.ts `emailOTP`; kayıt sonrası adım PR #143 dalında | Kod main'de var; kayıt sonrası adım için ön koşul: PR #143 |
+| Koşul kabulü, 18 yaş beyanı ve sunulan aydınlatma sürümü ayrı kaydedilir | aydinlatma 2 | ADR-0044 (önerildi, `mimar/riza-ve-kaynakca-kararlari` dalı) | Ön koşul: bugün kayıt formu aydınlatmayı kabul satırıyla yazar; kimlik ayırınca doğru olur |
 | Kaldırma talebi e-postayla | kaldirma 2 | sitede form ve kayıt sayfası bağlantısı yok | Metin buna göre yazıldı |
 | Hesapsız KVKK başvurusu e-posta veya yazılı | basvuru | /hesap/kvkk var, hesapsız form yok | Metin buna göre yazıldı |
 | Yeni abonelik satılmaz | iade-ve-kredi 6, on-bilgilendirme 7, abonelik | (odeme)/odeme/page.tsx `abonelikSatisiKapali` | Doğrulandı |
 | Analitik etkin değil | cerezler 1, gizlilik 1 | kodda Umami SDK'sı yok | Doğrulandı |
+| Giriş çerezleri ve süreleri | cerezler 1 | server/auth/auth.ts (`cookiePrefix`, oturum 30 gün, `updateAge` 1 gün); Better Auth passkey ve two-factor eklentileri | Kod okumasıyla doğrulandı; canlı ortamda denenmedi |
 | Veri tabanı internete kapalı | gizlilik 2 | ADR-0033 karar 2 | Ön koşul (review.md P2) |
 | Koyu tema | (çıkarıldı) | plan 12 madde 2 | Metinden çıkarıldı |
 | Ödeme adımında hukuki metin gösterimi | on-bilgilendirme, mesafeli-satis | legal-presentation.ts `pdf` şartı; _hukuki/test/odeme-gosterimi.test.tsx | Ayrıştırıcı düzeldi, alanlar eklendi; yayın onayı ve {{KEP}} bekleniyor |
