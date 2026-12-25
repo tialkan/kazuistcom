@@ -30,10 +30,8 @@
 - Aynı anda tek sekme yazar (Web Locks, `sekme.ts`); Web Locks yoksa kayıt sürümü karşılaştırması geride kalanı durdurur.
 - "Yedeği indir" ve "Yedekten aç" (`yedek.ts`, sürümlü dosya). Yedekten açılan taslağın hesap bağı yoktur: hesapta
   yeniden saklanırsa ikinci bir belge olur.
-- Panel artık dipnotlu belgeyi alıyor: `tez-danismani/danismanlik-olcumu` içindeki `analiz.ts` değişikliğinden SONRA
-  birleşmelidir, yoksa dipnot yazısı gövdeye yapışık okunur.
-- BİRLEŞMEYİ ENGELLEYEN: `cerez-anahtarlari.test.ts` üç yeni anahtar için düşüyor. Satırlar hukuk-uyum'un; hazır metin,
-  envanter ve ADR-0042 isteği `docs/istekler/yazma-kaybolmayan-metin-cihaz-kayitlari.md`.
+- Panel artık dipnotlu belgeyi alıyor. Çerez satırları, envanter ve ADR-0042 notu #154 ile işlendi.
+- Açık: "Yedekten aç"ta üstüne yazmaya "hayır" denince de yedekteki yapay zekâ kullanım kaydı cihazdakiyle birleşiyor.
 - Açık: gerçek Safari'de (7 gün kuralı, `beforeunload`, iOS) denenmedi.
 
 ## 25 Aralık 2026, kimlik: rıza ekranı ve "Beni hatırla" (kimlik/riza-ekrani, yol haritası 1.6b)
