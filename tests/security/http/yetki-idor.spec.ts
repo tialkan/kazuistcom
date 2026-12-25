@@ -12,7 +12,8 @@ const TASLAK = {
 /**
  * Authorization and IDOR sampling over HTTP against the real server (plan 5.6/3, 15.3/7).
  * Complements apps/web/src/server/auth/__tests__/idor-rate.test.ts, which calls the handlers directly:
- * this spec goes through Next.js routing, the real session store and Postgres.
+ * this spec goes through Next.js routing, the real session store and Postgres. The /kazu documents need
+ * KAZUIST_KAZU_HESAP=1 on the server (else every one of them is 404) and Mailpit (KAZUIST_E2E_MAILPIT_URL).
  */
 const SIGNED_IN: [method: string, path: string, body?: unknown][] = [
   ['GET', '/api/v1/me'],

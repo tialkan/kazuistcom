@@ -130,8 +130,6 @@ export const rules = {
   codeIp: { name: 'code-ip', limit: 5, windowSec: 600 },
   /** Code mails one IP may cause in a day: a fifth of the default daily ceiling of the site (mail-budget.ts). */
   codeIpDay: { name: 'code-ip-day', limit: 20, windowSec: 86400 },
-  /** Code mails from one IP to one address; below the limit of the address itself, so one IP cannot use that up. */
-  codeIpRecipient: { name: 'code-ip-to', limit: 4, windowSec: 3600 },
   /** edu.tr code requests per user. */
   eduUser: { name: 'edu-user', limit: 3, windowSec: 3600 },
   /** Account endpoints per user. */

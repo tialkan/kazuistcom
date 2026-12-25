@@ -5,6 +5,7 @@ import { purgeAccount, tombstoneEmail } from '../../../../../worker-node/src/acc
 import { schema } from '../db.ts';
 import { authHandler, meDelete, meGet } from '../handlers.ts';
 import { restoreHeader } from '../restore-header.ts';
+import { restoreAccount } from '../restore.ts';
 import { api, authReq, createHarness, freshIp, signUp, type Harness } from './harness.ts';
 
 /** A closed account can be opened again by the owner of its address until the purge (review of 25 December 2026, B5). */
@@ -133,6 +134,15 @@ describe('a closed account', () => {
       status: 'skipped',
       reason: 'not_deleted',
     });
+  });
+
+  it('does not reopen what the purge has left of an account', async () => {
+    await h.db
+      .update(schema.users)
+      .set({ email: tombstoneEmail(id) })
+      .where(eq(schema.users.id, id));
+    await restoreAccount(h.db, 's', { id, email }, 14, h.clock.now);
+    expect((await user())?.deletedAt).not.toBeNull();
   });
 
   it('can be closed again, with a new last day', async () => {

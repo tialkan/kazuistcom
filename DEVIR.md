@@ -3,8 +3,10 @@
 - `KAZUIST_KAZU_HESAP` kapalıyken `/api/v1/kazu-documents` uçları oturuma bakmadan 404 verir. Açıkken yeni belge doğrulanmış adres
   ister; hesapta toplam 10 MB (`KAZU_ACCOUNT_MAX_BYTES`). Küçülten kayıt, okuma ve silme sınıra takılmaz.
 - Kod gönderen yeni bir uç `ctx.mailBudget.take` çağırır; Better Auth yolu ise `auth.ts` `codeMailFields` listesine girer. Bütçe hesap
-  aranmadan düşülür, yoksa yanıt adresin kayıtlı olduğunu söyler.
-- Parola denemesi `passwordBackoff`: hak denemeden önce alınır, doğru parola sayacı siler. Sayaç ömrü bir günü geçmemeli,
+  aranmadan düşülür, yoksa yanıt adresin kayıtlı olduğunu söyler. Bütçeden düşmeyen Better Auth yolu ileti gönderemez
+  (`mailTaken`); kullanılmayan `/send-verification-email` kapalıdır.
+- Parola denemesi `passwordBackoff`: hak denemeden önce alınır, doğru parola sayacı siler. Anahtarı tam adrestir (`loginHash`);
+  `+etiket` katlanmaz, yoksa ikinci bir hesapla sayaç silinir. Sayaç ömrü bir günü geçmemeli,
   aydınlatma metni öyle der.
 - Silinen hesap 14 gün içinde yalnız giriş koduyla ve açık seçimle geri açılır (`restore.ts`). Denetim satırı
   `user.deletion_cancelled` yedeğin silme listesini de besler (`deletions-export.sql`); adı değişirse orası da değişir.
@@ -12,7 +14,7 @@
   baştan yazan kod iletiyi tekrarlatır.
 - `STAFF_NOTICE_EMAIL` boşken üretimde `/api/health` `degraded`. Yeni ortam değişkenleri iki compose dosyasında ve CI'da.
 - Hesap silme formu ödeme kapalıyken cüzdanı beklemez; önceden `/api/v1/wallet` 503 verdiği için form hiç açılmıyordu.
-- Açık: `docs/istekler/kimlik-{byok-aktarma-kaldirma,kazu-belge-sinirlari}.md`; hukuki metin cümleleri PR açıklamasında.
+- Açık: `docs/istekler/kimlik-{byok-aktarma-kaldirma,kazu-belge-sinirlari,geri-acilan-hesap-iade}.md`; hukuki metin cümleleri PR açıklamasında.
 
 ## 25 Aralık 2026, yedek süresi ve silme listesi metinlerde (hukuk-uyum/yedek-suresi)
 

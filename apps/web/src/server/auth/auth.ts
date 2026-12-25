@@ -14,9 +14,9 @@ import { writeAudit } from './audit.ts';
 import { isCommonPassword } from './common-passwords.ts';
 import type { Db } from './db.ts';
 import { schema } from './db.ts';
-import { mailboxHash } from './hash.ts';
+import { loginHash } from './hash.ts';
 import { betterAuthLog } from './log.ts';
-import { noteMail, type Mailer } from './mailer.ts';
+import { mailTaken, noteMail, type Mailer } from './mailer.ts';
 import type { MailBudget, MailLimits } from './mail-budget.ts';
 import { passwordBackoff, type RateLimiter } from './rate-limit.ts';
 import { restoreHeader } from './restore-header.ts';
@@ -167,7 +167,7 @@ export function createAuth(
         code: 'hesap_geri_acilabilir',
         message: tr.hata.hesapGeriAcilabilir.replace('{tarih}', dayTr(closed.purgeAt)),
       });
-    await restoreAccount(db, config.secret, closed.id, config.purgeGraceDays, now());
+    await restoreAccount(db, config.secret, { id: closed.id, email }, config.purgeGraceDays, now());
   };
 
   const auth = betterAuth({
@@ -210,8 +210,9 @@ export function createAuth(
       additionalFields: { authMethod: { type: 'string', required: false, input: false } },
     },
     // Returns the stored TOTP secret; an account without a password is asked for nothing, so any of its sessions
-    // could read it. The secret is shown once, in the answer of /two-factor/enable.
-    disabledPaths: ['/two-factor/get-totp-uri'],
+    // could read it. The secret is shown once, in the answer of /two-factor/enable. The core verification mail is a
+    // second way to the code mail that the pages do not use; it knows no limit of ours.
+    disabledPaths: ['/two-factor/get-totp-uri', '/send-verification-email'],
     /** Rate limiting is done in front of the handler with the shared Valkey limiter (rate-limit.ts). */
     rateLimit: { enabled: false },
     emailAndPassword: {
@@ -246,6 +247,8 @@ export function createAuth(
         async sendVerificationOTP({ email, otp, type }) {
           noteMail('tried');
           try {
+            // A path that took nothing from the budget (codeMailFields misses it) mails nothing.
+            if (!mailTaken()) throw new Error('code mail outside the budget');
             await mailer.sendCode(email, type, otp);
           } catch (err) {
             noteMail('failed');
@@ -283,7 +286,7 @@ export function createAuth(
         };
         if (ctx.path === '/sign-in/email') {
           const email = bodyText('email');
-          const wait = email ? await limiter.attempt(passwordBackoff, mailboxHash(config.secret, email)) : 0;
+          const wait = email ? await limiter.attempt(passwordBackoff, loginHash(config.secret, email)) : 0;
           if (wait) throw tooMany(tr.hata.parolaBekleme, wait);
           return;
         }
@@ -302,6 +305,7 @@ export function createAuth(
           if (r === 'site_full')
             throw new APIError('SERVICE_UNAVAILABLE', { code: 'unavailable', message: tr.hata.epostaYok });
           if (r !== 'ok') throw tooMany(tr.hata.kodCokFazla, r.retryAfterSec);
+          if (to) noteMail('taken');
         };
         const correction = addressCorrectionPaths.includes(ctx.path);
         if (!correction && !isFactorPath(ctx.path)) return takeMail();
@@ -321,7 +325,7 @@ export function createAuth(
         if (ctx.path !== '/sign-in/email' || ctx.context.returned instanceof APIError) return;
         const email = (ctx.body as { email?: unknown } | undefined)?.email;
         if (typeof email === 'string')
-          await limiter.succeeded(passwordBackoff, mailboxHash(config.secret, email));
+          await limiter.succeeded(passwordBackoff, loginHash(config.secret, email));
       }),
     },
     databaseHooks: {
