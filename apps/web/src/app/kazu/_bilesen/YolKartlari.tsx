@@ -10,12 +10,20 @@ import {
   enstituAdresi,
   enstituKurali,
   ayEkle,
+  duzeltmeSonGun,
+  geriDon,
+  geriDonus,
   metinMaddeleri,
   NITELIKLER,
   niteligi,
   ONERI_KARARLARI,
   oneriKarari,
   oneriKararSonGun,
+  SAVUNMA_KARARLARI,
+  savunmaKarari,
+  savunmaKarariYaz,
+  type AsamaId,
+  type GeriDonus,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
 
@@ -27,7 +35,10 @@ const gun = (iso: string) =>
   new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 export const enstituNo = (k: string) => `kazu-enstitu-${k}`;
 
-function Kart({
+/** The jury's decision, where the last card leads. */
+export const SAVUNMA_KARARI = 'kazu-savunma-karari';
+
+export function Kart({
   baslik,
   sayac,
   acik,
@@ -55,17 +66,21 @@ export function DonemKarti({
   y,
   guncelle,
   onIzleme,
+  onDuzeltme,
   ...kart
 }: {
   y: Yolculuk;
   guncelle: Guncelle;
   /** Opens the stage where the monitoring report is written. */
   onIzleme: () => void;
+  /** Opens the correction list, where the decisions of a meeting are written. */
+  onDuzeltme: () => void;
   acik: boolean;
   onAcik: (a: boolean) => void;
 }) {
   const D = Y.donem;
   const isler = donemIsleri(y);
+  const ozet = `donem.${y.yariyil}.ozetMetni`;
   const metin = {
     izleme: D.izleme,
     kayit: D.kayit[y.duzey === 'yl' ? 'yl' : 'dr'],
@@ -100,13 +115,28 @@ export function DonemKarti({
           </li>
         ))}
       </ul>
-      {isler.includes('izleme') ? (
-        <p>
+      <label className="kazu-alan">
+        <span>{D.ozetMetni}</span>
+        <textarea
+          rows={3}
+          value={y.alanlar[ozet] ?? ''}
+          placeholder={D.ozetIpucu}
+          onChange={(e) => {
+            const v = e.target.value;
+            guncelle((s) => alanYaz(s, ozet, v));
+          }}
+        />
+      </label>
+      <p className="yol-kart__git">
+        {isler.includes('izleme') ? (
           <button type="button" className="kazu-metin-dugme" onClick={onIzleme}>
             {Y.izlemeUyari.git}
           </button>
-        </p>
-      ) : null}
+        ) : null}
+        <button type="button" className="kazu-metin-dugme" onClick={onDuzeltme}>
+          {tr.duzeltme.ac}
+        </button>
+      </p>
     </Kart>
   );
 }
@@ -251,6 +281,100 @@ export function OneriKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }
         </label>
       ) : null}
       <p role="status">{karar && son ? doldur(K.son[karar], { tarih: gun(son) }) : null}</p>
+    </div>
+  );
+}
+
+/** The jury's decision; the limit for a corrected thesis follows from its date. */
+export function SavunmaKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }) {
+  const K = Y.savunmaKarar;
+  const karar = savunmaKarari(y);
+  const son = duzeltmeSonGun(y);
+  return (
+    <div className="kazu-yol__tarih">
+      <label className="kazu-alan">
+        <span>{K.soru}</span>
+        <select
+          id={SAVUNMA_KARARI}
+          value={karar ?? ''}
+          onChange={(e) => {
+            const v = SAVUNMA_KARARLARI.find((k) => k === e.target.value) ?? null;
+            guncelle((s) => savunmaKarariYaz(s, v));
+          }}
+        >
+          <option value="">{K.yok}</option>
+          {SAVUNMA_KARARLARI.map((k) => (
+            <option key={k} value={k}>
+              {K.secenek[k]}
+            </option>
+          ))}
+        </select>
+      </label>
+      {karar === 'duzeltme' ? (
+        <>
+          <label className="kazu-alan">
+            <span>{K.tarih}</span>
+            <input
+              type="date"
+              value={y.duzeltmeTarihi}
+              onChange={(e) => {
+                const v = e.target.value;
+                // The decision is written down with it: an emptied date alone would take the decision away.
+                guncelle((s) => ({ ...savunmaKarariYaz(s, 'duzeltme'), duzeltmeTarihi: v }));
+              }}
+            />
+          </label>
+          <p role="status">
+            {son ? doldur(Y.tarih.duzeltmeSon, { ...metinMaddeleri(y.duzey), tarih: gun(son) }) : null}
+          </p>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+/** Offers to open stages again after a decision that sends the student back. The student decides. */
+export function GeriDonusTeklifi({
+  y,
+  yer,
+  guncelle,
+  adi,
+  onAcildi,
+}: {
+  y: Yolculuk;
+  yer: GeriDonus['yer'];
+  guncelle: Guncelle;
+  adi: (id: AsamaId) => string;
+  onAcildi: (y: Yolculuk) => void;
+}) {
+  const teklif = geriDonus(y, yer);
+  if (!teklif) return null;
+  const N = Y.donus;
+  return (
+    <div className="yol-uyari" role="note">
+      <p>
+        <strong>{N.baslik}.</strong> {N[yer]}
+      </p>
+      <p>{doldur(N.asamalar, { liste: teklif.asamalar.map(adi).join(', ') })}</p>
+      <p className="kazu-sor__eylem">
+        <button
+          type="button"
+          className="kazu-birincil"
+          onClick={() => {
+            guncelle((s) => geriDon(s, yer, true));
+            onAcildi(geriDon(y, yer, true));
+          }}
+        >
+          {N.ac}
+        </button>
+        <button
+          type="button"
+          className="kazu-ikincil"
+          onClick={() => guncelle((s) => geriDon(s, yer, false))}
+        >
+          {N.hayir}
+        </button>
+      </p>
     </div>
   );
 }

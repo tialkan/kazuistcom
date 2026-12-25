@@ -1,3 +1,19 @@
+## 26 Aralık 2026, tez-danismani: tek düzeltme listesi, masa ile yol bir arada (tez-danismani/duzeltme-listesi)
+
+- Liste `kazu.duzeltme.v1`'de ayrı durur (`_cekirdek/duzeltme.ts`), yolculuğa ve taslağa girmez: o ikisi hesaba, aşama alanları
+  modele gidebilir. `duzeltme.test.ts` listeyi okuyabilen dosyaları sayar; asıl kanıt `kazu-duzeltme.spec.ts`'dedir: önizlemeye,
+  modele ve hesaba giden metinde listeden tek sözcük olmadığını sınar. Hesapta
+  saklama açılırsa listenin gidip gitmeyeceği hukuki karardır: `docs/istekler/tez-danismani-duzeltme-listesi.md`.
+- `kaynakId` Word yorumlarının akması için ayrılmış yerdir; saklanır, gösterilmez. Yedekte aynı satırın yeni hâli kalır.
+- Yedek dosyasında `duzeltme` isteğe bağlı alandır, `surum` 1 kaldı. Eski sürüm dosyayı açar ama listeyi almaz.
+- "Sıradaki iş" `_cekirdek/masa-isi.ts`'dedir. Son açılan adım `kazu.masa.adim.v1`'de durur; taslağa konmaz, yoksa her tıklama
+  hesap çakışması sayılır.
+- Yol haritasındaki yedek masadaki taslağı da taşır. Taslak okunamıyorsa dosya verilmez, çünkü eksik dosya "bugün yedeklendi" yazar.
+- Jüri kararı `sonrasi.karar`; eski kayıtta yalnız `duzeltmeTarihi` varsa düzeltme sayılır. Yeniden açma teklif edilir, kendiliğinden
+  yapılmaz ve her karar için bir kez sorulur (`geriDonus`, `geriDon`).
+- "Yazın" diyen yeni bir iş eklenirse `IS_ALANI`'na yazı alanı girmelidir; test bütün işleri dolaşır.
+- **Denenmedi:** gerçek Safari, telefon, gerçek Word'de çizelgenin görünüşü, gerçek öğrenci.
+
 ## 26 Aralık 2026, on-yuz: ilk yayının dar hâli (on-yuz/dar-yayin, H5, ADR-0047)
 
 - İlk yayında `/ara`, `/yazma`, `/tespit`, `/kaydettiklerim` ve uçları 404. Değer `infra/docker-compose.launch.yml`'de yazılı;

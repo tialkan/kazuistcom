@@ -127,7 +127,9 @@
         "cevap": "Konu değil iddia yazın: kim, neyi, hangi koşulda.",
         "yakin": "Yazar, eser ve cevapladığı soru.",
         "katki": "\"Az çalışma var\" yerine: A ve B şunu cevaplıyor, ben şunu gösteriyorum."
-      }
+      },
+      "yoldan": "Yol haritanızdaki sorunuz:",
+      "yoldanAl": "Bu soruyu al"
     },
     "kaynak": {
       "baslik": "Alan haritası ve kaynaklar",
@@ -247,6 +249,39 @@
         "alinti": "Doğrudan alıntılar işaretli ve kaynaklı",
         "kurallar": "Kurumun ve derginin yapay zekâ ve intihal kuralları kontrol edildi"
       }
+    },
+    "is": {
+      "baslik": "Sıradaki iş",
+      "adim": "Açık adım",
+      "yol": "Yol haritam",
+      "bitti": "Masadaki işler bitti.",
+      "metin": {
+        "duzeltme": "Düzeltme listenizde {ad} istek bekliyor",
+        "sorun": "Araştırma sorunuzu yazın",
+        "cevap": "Sorunuza bir cümlelik cevap yazın",
+        "yakin": "Size en yakın çalışmayı yazın",
+        "katki": "Sizin ne eklediğinizi yazın",
+        "kaynak": "En yakın kaynağınızın notunu yazın",
+        "kaynakYer": "Kaynak notlarınızdaki eksik sayfa ya da madde numaralarını yazın",
+        "baslik": "\"{ad}\" başlığının yerine bölümün ne söylediğini yazın",
+        "bolum": "\"{ad}\" bölümünün kaba taslağını yazın",
+        "alan": "Alanınızı seçin",
+        "itiraz": "İddianıza en güçlü itirazı yazın",
+        "itirazCevap": "En güçlü itiraza cevabınızı yazın",
+        "tur": "{ad}. düzeltme turunu yapın",
+        "kontrol": "Teslim öncesi kontrolü bitirin"
+      }
+    },
+    "isTuru": {
+      "baslik": "Ne yazıyoruz?",
+      "metin": {
+        "tez": "Tez yazıyorsunuz. Tek bir araştırma sorusunu kendi iddianızla cevaplar, cevabı bölüm bölüm kurarsınız.",
+        "makale": "Makale yazıyorsunuz. Tek bir iddiayı kurar, savunur ve en güçlü itiraza cevap verirsiniz.",
+        "seminer": "Seminer ödevi yazıyorsunuz. Sınırlı bir sorunu tanıtır, görüşleri karşılaştırır ve kendi sonucunuzu yazarsınız.",
+        "bildiri": "Bildiri yazıyorsunuz. Tek bir argümanı, dinleyicinin kısa sürede izleyebileceği sırayla kurarsınız."
+      },
+      "adsiz": "Geçici başlığınız yok. Yukarıdaki başlık alanına bir cümle yazın; sonra değiştirirsiniz.",
+      "ad": "Geçici başlığınız: {ad}"
     }
   },
   "disiplin": {
@@ -420,7 +455,6 @@
     "tarih": {
       "yeterlik": "Yeterlik sınavını geçtiğiniz tarih",
       "oneriSon": "Tez önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (Yönetmelik m. 21/1).",
-      "duzeltme": "Düzeltme kararı aldıysanız kararın tarihi",
       "duzeltmeSon": "Düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (Yönetmelik m. {duzeltme}).",
       "kurumSon": "Enstitünüzün öneri için verdiği son tarih",
       "kurumSonuc": "Önerinizi en geç {tarih} tarihine kadar verin (enstitünüzün kuralı)."
@@ -475,8 +509,10 @@
         "yl": "Tez dönemi kaydınızı yaptırın. Danışman atanmasını izleyen dönemden başlayarak her yarıyıl zorunludur (Yönetmelik m. 6/2).",
         "dr": "Dönem kaydınızı yaptırın. Tarihini ve koşulunu enstitünüzün kuralı belirler."
       },
-      "gorusme": "Danışmanınızla ayda en az bir görüşme ayarlayın (Kazu'nun önerisi). Her görüşmeden sonra kararları ve sonraki tarihi yazın.",
-      "ozet": "Dönem sonunda biteni, geciken işi ve gelecek dönemin planını yarım sayfada yazıp danışmanınıza gönderin."
+      "gorusme": "Danışmanınızla ayda en az bir görüşme ayarlayın (Kazu'nun önerisi). Her görüşmeden sonra istenenleri düzeltme listesine yazın, sonraki tarihi takviminize alın.",
+      "ozet": "Dönem sonunda biteni, geciken işi ve gelecek dönemin planını yarım sayfada yazıp danışmanınıza gönderin.",
+      "ozetMetni": "Dönem özetiniz",
+      "ozetIpucu": "Ne bitti, ne gecikti, gelecek dönem ne yapacaksınız?"
     },
     "izlemeUyari": {
       "metin": "Tez izleme aşamasını henüz tamamlandı olarak işaretlemediniz. Tezin sonuçlanması için en az üç tez izleme raporu gerekir (Yönetmelik m. 22/3). Teslimden önce rapor sayınızı enstitünüzden doğrulayın.",
@@ -561,6 +597,12 @@
           "2": "Bölümdeki öğretim üyelerinin son yıllardaki yayınlarına ve yönettikleri tezlere bakın.",
           "3": "Konunuza en yakın iki öğretim üyesiyle görüşün; çalışma düzenini ve geri dönüş süresini sorun.",
           "4": "Tercihinizi anabilim dalı başkanlığına yazılı bildirin ve atama kararını isteyin."
+        },
+        "alan": {
+          "ilgi": {
+            "etiket": "Merak ettiğiniz üç alan",
+            "ipucu": "Her biri için bir cümle: neyi, neden merak ediyorsunuz?"
+          }
         }
       },
       "konu": {
@@ -803,6 +845,12 @@
           "1": "Jürinin her düzeltme isteğini madde madde yazın, karşısına yaptığınız değişikliği ekleyin.",
           "2": "Ciltli kopyaları bir ay içinde enstitüye teslim edin (m. {cilt}).",
           "3": "Tezinizden çıkaracağınız makalenin sorusunu yazın."
+        },
+        "alan": {
+          "makale": {
+            "etiket": "Tezinizden çıkaracağınız makalenin sorusu",
+            "ipucu": "Tezin tek bir bölümünden, tek bir soru."
+          }
         }
       }
     },
@@ -823,6 +871,35 @@
           "katki": "Yeni bir buluş beklenmez. Neyi, hangi yöntemle, hangi sınır içinde gösterdiğinizi bir cümlede söyleyin."
         }
       }
+    },
+    "yedek": {
+      "ac": "Yedekten aç",
+      "taslakYok": "Yazım masasındaki taslağınız okunamadı, bu yüzden yedek indirilmedi. Sayfayı yenileyip yeniden deneyin.",
+      "taslakAcildi": "Yedekteki taslak da bu cihaza alındı. Yazım masasını açınca oradan sürdürürsünüz.",
+      "hata": "Yedek açılamadı. Hiçbir şeyi silmedik; yeniden deneyin."
+    },
+    "savunmaKarar": {
+      "soru": "Jürinin kararı",
+      "yok": "Henüz karar yok",
+      "secenek": {
+        "kabul": "Kabul",
+        "duzeltme": "Düzeltme",
+        "ret": "Ret"
+      },
+      "tarih": "Düzeltme kararının tarihi"
+    },
+    "donus": {
+      "baslik": "Bazı aşamalara dönmeniz gerekiyor",
+      "sonrasi": "Düzeltme kararından sonra tezi yeniden teslim edip yeniden savunursunuz.",
+      "oneri": "Bu karardan sonra önerinizi yeniden savunursunuz.",
+      "asamalar": "Yeniden açılacak aşamalar: {liste}. Yazdıklarınız durur, yalnız tamamlandı ve iş işaretleri kalkar.",
+      "ac": "Bu aşamaları yeniden aç",
+      "hayir": "Gerek yok"
+    },
+    "son": {
+      "duzeltme": "Jürinin düzeltme kararı yazılı. Yeniden savunduysanız yeni kararı yazın.",
+      "ret": "Jürinin ret kararı yazılı. Sonuçları bu aşamanın içinde yazar; size nasıl uygulanacağını enstitünüze sorun.",
+      "git": "Kararı aç"
     }
   },
   "sor": {
@@ -1102,7 +1179,7 @@
   "hesap": {
     "kapali": "Bu çalışma yalnız bu cihazda duruyor.",
     "sakla": "Hesabımda sakla",
-    "onay": "Çalışmanız Kazuist hesabınızda da saklanır; başka cihazdan açıp sürdürebilirsiniz. Yazdıklarınız, Kazu'nun yorumları ve yapay zekâ kullanım kaydınız Almanya'daki sunucumuza gönderilir; sonraki değişiklikler kendiliğinden kaydedilir. Başka kişileri tanıtan bilgileri ve sağlık, ceza kaydı gibi hassas verileri önce metinden çıkarın. Dilediğiniz zaman hesabınızdan kaldırabilirsiniz.",
+    "onay": "Çalışmanız Kazuist hesabınızda da saklanır; başka cihazdan açıp sürdürebilirsiniz. Yazdıklarınız, Kazu'nun yorumları ve yapay zekâ kullanım kaydınız Almanya'daki sunucumuza gönderilir; sonraki değişiklikler kendiliğinden kaydedilir. Başka kişileri tanıtan bilgileri ve sağlık, ceza kaydı gibi hassas verileri önce metinden çıkarın. Düzeltme listeniz gönderilmez, bu cihazda kalır. Dilediğiniz zaman hesabınızdan kaldırabilirsiniz.",
     "aydinlatma": "Aydınlatma metni",
     "onayla": "Hesabıma kaydet",
     "durum": {
@@ -1129,5 +1206,92 @@
     "bos": "Hesabınızda kayıtlı çalışma yok.",
     "acilamadi": "Hesabınızdaki çalışma açılamadı. Yeniden deneyin.",
     "yedek": "Öbür metne dön"
+  },
+  "duzeltme": {
+    "baslik": "Düzeltme listesi",
+    "ac": "Düzeltme listesini aç",
+    "sayac": {
+      "bos": "boş",
+      "bekleyen": "{n} istek bekliyor",
+      "bitti": "bekleyen istek yok"
+    },
+    "ne": "Danışmanınızın, komitenin, jürinin ya da enstitünün istediği her değişikliği ayrı satıra yazın. Kendi sözünüzle, ad yazmadan.",
+    "nerede": "Liste yalnız bu tarayıcıda durur: hesabınıza kaydedilmez, yapay zekâya gönderilmez. Yedek dosyanıza girer.",
+    "ekle": "Satır ekle",
+    "dolu": "Liste {n} satırla sınırlı. Yeni satır için bitmiş olanlardan birini silin.",
+    "liste": "İstekler",
+    "bosListe": "Henüz satır yok.",
+    "suz": "Kimin istekleri?",
+    "hepsi": "Hepsi",
+    "yazilmadi": "İstek henüz yazılmadı",
+    "gerekceEksik": "Gerekçe eksik",
+    "alan": {
+      "istek": {
+        "etiket": "Ne istendi?",
+        "ipucu": "Kendi sözünüzle, ad yazmadan."
+      },
+      "kimden": "Kimden?",
+      "tarih": "Tarih",
+      "yer": {
+        "etiket": "Metnin neresi?",
+        "ipucu": "Bölüm, başlık ya da sayfa"
+      },
+      "tur": "Türü",
+      "turYok": "Seçilmedi",
+      "durum": "Durum",
+      "yanit": {
+        "bekliyor": "Notunuz",
+        "yaptim": "Neyi, nerede değiştirdiniz?",
+        "yapmadim": "Neden yapmadınız? (gerekli)",
+        "soracagim": "Ne soracaksınız?"
+      }
+    },
+    "yanitGerekli": "İsteği yapmadıysanız gerekçesini yazın; karşınızdaki bunu soracaktır.",
+    "kimden": {
+      "danisman": "Danışman",
+      "komite": "Tez izleme komitesi",
+      "juri": "Jüri",
+      "enstitu": "Enstitü"
+    },
+    "tur": {
+      "iddia": "İddia",
+      "dayanak": "Dayanak",
+      "duzen": "Düzen",
+      "yazim": "Yazım"
+    },
+    "durum": {
+      "bekliyor": "Bekliyor",
+      "yaptim": "Yaptım",
+      "yapmadim": "Yapmadım",
+      "soracagim": "Soracağım"
+    },
+    "sil": "Satırı sil",
+    "silOnay": "Bu satır silinsin mi? Geri getirilemez.",
+    "word": {
+      "indir": "Word tablosu olarak indir",
+      "hazirlaniyor": "Hazırlanıyor",
+      "ne": "Tabloya yukarıda seçtiğiniz kişinin istekleri girer. Jüriye verecekseniz önce \"Jüri\"yi seçin.",
+      "hata": "Word dosyası hazırlanamadı. Listeniz duruyor; yeniden deneyin.",
+      "baslik": "Düzeltme çizelgesi",
+      "gerekceYok": "(gerekçe yazılmadı)",
+      "sutun": {
+        "no": "No",
+        "kimden": "İsteyen, tarih",
+        "yer": "Yer",
+        "istek": "İstek",
+        "tur": "Türü",
+        "durum": "Durum",
+        "yanit": "Yapılan değişiklik ya da gerekçe"
+      }
+    },
+    "sorun": {
+      "okunamadi": "Kayıtlı düzeltme listesi okunamadı; sayfanın başka bir sürümüyle yazılmış olabilir. Üstüne yazılmasın diye liste kapalı. Sayfayı yenileyin.",
+      "yazilamadi": "Düzeltme listesi bu tarayıcıya kaydedilemiyor. Sayfayı kapatmadan yedeği indirin."
+    },
+    "yedek": {
+      "eklendi": "Yedekteki düzeltme listesi eklendi: {n} satır.",
+      "sigmadi": "Yedekteki düzeltme listesinden {n} satır eklenemedi, çünkü liste doldu.",
+      "yazilamadi": "Yedekteki düzeltme listesi bu tarayıcıya eklenemedi."
+    }
   }
 }

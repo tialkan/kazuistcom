@@ -71,6 +71,9 @@ test('the panel keeps its work and the check follows the text', async ({ page })
   await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
   await page.reload();
   await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
+  // The panel opens at the step that was open last.
+  await expect(ozet).toContainText('Tamam');
+  await panel.getByRole('button', { name: /İddia kartı/ }).click();
   await expect(panel.getByRole('textbox', { name: 'Bir cümlelik cevabınız ne?' })).toHaveValue(
     'Bilgilendirme tek başına yetmez.',
   );

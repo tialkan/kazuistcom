@@ -12,6 +12,8 @@ export interface YolMetni {
   aciliyor: string;
   acilamadi: string;
   yeniden: string;
+  yedekAc: string;
+  yedekHata: string;
 }
 
 type Modul = typeof import('./YolHaritasi.tsx');
@@ -79,6 +81,15 @@ export function Yol({
       mesgul.current = false;
     }
   };
+  const yedektenAc = async (f: File) => {
+    setMesaj(null);
+    try {
+      const { yoldanYedekAc } = await import('./yol-yedegi.ts');
+      if (await yoldanYedekAc(f, setMesaj)) await kayitliyiAc();
+    } catch {
+      setMesaj(metin.yedekHata);
+    }
+  };
 
   if (durum === 'acik' && modul)
     return <modul.YolHaritasi hesapAcik={hesapAcik} veri={veri} kurulum={kurulum} />;
@@ -114,6 +125,21 @@ export function Yol({
               }}
             />
           ) : null}
+          <label className="kazu-ikincil kazu-yedekten">
+            {metin.yedekAc}
+            {/* A file chosen before the page can open it would be lost without a word. */}
+            {durum === 'yeni' ? (
+              <input
+                type="file"
+                accept=".json,application/json"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  e.target.value = '';
+                  if (f) void yedektenAc(f);
+                }}
+              />
+            ) : null}
+          </label>
           <p className="kazu-giris__mesaj" role="status">
             {mesaj}
           </p>
