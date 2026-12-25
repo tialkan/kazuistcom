@@ -73,5 +73,9 @@ yeni karar içermez.
 | 2026-12-25 | İş sırası | Güven, kapalı prova, yayın, derinlik, genişleme; güncel plan yol haritasıdır (orkestra varsayılanı) | `docs/yol-haritasi.md` |
 | 2026-12-25 | Kurumun YZ kuralı | "İzin vermiyor" cevabında Kazu'ya gönderim kapanır; "bilmiyorum" cevabında bölüm ve öneri metni kapalı kalır (orkestra varsayılanı) | `docs/yol-haritasi.md` bölüm 7 |
 | 2026-12-25 | Ürünün tanıtımdaki adı | "Sanal danışman" sözü avukat cevabına kadar arayüzde ve tanıtımda kullanılmaz (orkestra varsayılanı) | `docs/yol-haritasi.md` bölüm 7 |
+| 2026-12-26 | Karar yetkisi | Tarık: "bana sorma artık"; geri alınabilir kararları orkestra verir ve bildirir. DNS, canlı ödeme, veri silme, yıkıcı migration, satın alma ve hukuki metnin yayımı Tarık'ta kalır | sohbet |
+| 2026-12-26 | Silinen hesabın denetim kaydı | Kabul | ADR-0046 |
+| 2026-12-26 | Yayına kalan iş sırası | H1-H10; 4.6 ve 4.7 çıktı, 4.1 ve 4.2 daraldı (orkestra kararı, dört uzmanın incelemesi) | `docs/yol-haritasi.md` bölüm 5 |
+| 2026-12-26 | Word merkezli çalışma | Yön kabul; tam Word editörü hedeflenmez. Salt okunur Word açma provadaki cevaba kadar bekler (orkestra kararı) | `docs/yol-haritasi.md` bölüm 5 |
 
 Onay bekleyen ADR'ler: 0033, 0038, 0039.
