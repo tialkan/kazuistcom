@@ -349,7 +349,10 @@ export function SablonAtolyesi({
 
       <section className={styles.adim} aria-labelledby="adim3-baslik">
         <h2 id="adim3-baslik">{t.adim3.baslik}</h2>
-        <p className={styles.okuma}>{t.adim3.ipucu}</p>
+        <p className={styles.okuma}>
+          {kayit.tur === 'tez' ? `${t.adim3.ipucuTez} ` : null}
+          {t.adim3.ipucu}
+        </p>
         <p className={styles.not}>{t.adim3.tarayici}</p>
         <div className={styles.eylemler}>
           <Dugme onClick={indir}>{t.adim3.indir}</Dugme>

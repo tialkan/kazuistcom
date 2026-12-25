@@ -45,6 +45,22 @@ def tr_key(s: str) -> str:
     return " ".join("".join(out).split())
 
 
+_UNNUMBERED = re.compile(
+    r"(?:(?:dis|ic) kapak(?: sayfasi)?|(?:tez )?(?:juri )?(?:kabul(?: ve)? )?onay(?: sayfasi| tutanagi| formu)?)"
+)
+
+
+def unnumbered_pages(sections: Iterable[str]) -> int:
+    """Pages at the start of a thesis that may print no number: the leading covers and approval page of the rule
+    sections, one page each, and always the first page."""
+    n = 0
+    for name in sections:
+        if not _UNNUMBERED.fullmatch(tr_key(name)):
+            break
+        n += 1
+    return max(n, 1)
+
+
 def count_words(text: str) -> int:
     return len(_WORD.findall(text))
 

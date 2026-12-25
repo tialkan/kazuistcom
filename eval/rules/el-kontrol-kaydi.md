@@ -2,7 +2,7 @@
 
 Durum: **bekliyor**. Bu kayıt doldurulmadan Word ve Google Docs kabulü geçmiş sayılmaz.
 
-Denenen ve yapılamayan: 7 Kasım 2026'da Microsoft Word'ün (Mac) AppleScript ile açılıp PDF'e aktarılması denendi; otomasyon izni penceresi beklendiği için tamamlanmadı, doğrulanmış hiçbir şey yazılmadı. LibreOffice 26.x ile kontrol ise yapıldı (services/worker-py/docxcheck/tests): PDF'te ön kısım "i, ii, ..." ve ana metin "1, 2, ..." basıyor.
+Denenen ve yapılamayan: 7 Kasım 2026'da Microsoft Word'ün (Mac) AppleScript ile açılıp PDF'e aktarılması denendi; otomasyon izni penceresi beklendiği için tamamlanmadı, doğrulanmış hiçbir şey yazılmadı. LibreOffice 26.x ile kontrol ise yapıldı (services/worker-py/docxcheck/tests): PDF'te ön kısım Roma rakamlarıyla (kapaklar ve onay sayfası numarasız), ana metin "1, 2, ..." olarak basılıyor.
 
 ## Hazırlık
 
