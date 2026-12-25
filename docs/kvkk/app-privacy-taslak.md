@@ -1,6 +1,6 @@
 # App Store Connect App Privacy cevap taslağı
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-23 (taslak 4: /kazu, ADR-0041 ve ADR-0042). ios ajanıyla birlikte kesinleşir (plan 16.4).
+TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-25 (taslak 5: anahtar yalnız oturum deposunda, platform YZ kapalı; öncesi taslak 4: /kazu). ios ajanıyla birlikte kesinleşir (plan 16.4).
 `apps/ios` depoda henüz yoktur; cevaplar iOS 1.0'ın web ile aynı API'yi kullanacağı varsayımıyla `envanter.md`'den
 türetildi ve uygulama yazıldığında ios ajanınca satır satır doğrulanır. Turkuaz Kampüs satırları (ADR-0031) çıkarıldı.
 Web'in ilk yayını dar çekirdektir (ADR-0038): Pratik, Kalemcik ve atıf ağı gizli, kredi satışı kapalı. iOS ilk
@@ -20,7 +20,7 @@ Do you or your third-party partners collect data from this app? Yes.
 | Contact Info > Email Address | Evet | users.email | App Functionality | Evet | Hayır |
 | Contact Info > Name | Evet (users.name hesapta tutulur; kredi satışı açıldığında satın almada zorunlu) | users.name | App Functionality | Evet | Hayır |
 | User Content > Other User Content | Evet | library_items.note; iOS sürümü `/kazu`'yu ve hesapta saklamayı kapsarsa kazu_documents (taslak, tez yol haritası, Kazu'nun yorumları, yapay zekâ kullanım kaydı); Kalemcik açıksa writing_projects, writing_logs.note | App Functionality | Evet | Hayır |
-| User Content > Other User Content (yüklenen belge) | Evet, yazma aracında kılavuz | Dosya bellekte okunur; çıkarılan kurallar ve alıntılar template_rules, template_rule_evidence | App Functionality | Evet | Hayır |
+| User Content > Other User Content (yüklenen belge) | Platform YZ kapalıyken Hayır (belge istek süresince bellekte okunur); kural çıkarma açılırsa Evet | Dosya bellekte okunur; çıkarılan kurallar ve alıntılar template_rules, template_rule_evidence | App Functionality | Evet | Hayır |
 | Identifiers > User ID | Evet | users.id, appAccountToken | App Functionality | Evet | Hayır |
 | Purchases > Purchase History | Kapsama göre: iOS derlemesinde uygulama içi satın alma varsa Evet, yoksa Hayır (web'de kredi satışı ilk yayında kapalı) | iap_transactions, orders | App Functionality | Evet | Hayır |
 | Identifiers > Device ID | [DOĞRULANACAK: APNs belirteci Apple tanımında Device ID sayılıyor mu] | push_subscriptions | App Functionality | Evet | Hayır |
@@ -30,8 +30,8 @@ Do you or your third-party partners collect data from this app? Yes.
 
 Tracking: Hayır. Üçüncü taraf reklam ve veri aracısı yoktur.
 
-BYOK: web'de anahtar yalnız tarayıcıda (sessionStorage, seçimle localStorage) tutulur ve Kazuist'e gitmez; maskeli
-paket tarayıcıdan doğrudan OpenRouter'a gider. Soru `prepare` ucuna, özet cümleleri doğrulama için `verify` ucuna
+BYOK: web'de anahtar yalnız sekmenin oturum deposunda (sessionStorage) durur, sekme kapanınca silinir ve Kazuist'e
+gitmez; maskeli paket tarayıcıdan doğrudan OpenRouter'a gider. Soru `prepare` ucuna, özet cümleleri doğrulama için `verify` ucuna
 gelir ve saklanmaz (ara/_sunucu/ozet.ts `savedId: null`); Apple'ın "toplama" tanımı veriyi isteğe cevap verecek
 süreden uzun tutmayı ölçtüğü için [DOĞRULANACAK: App Store Connect yardım sayfasındaki "collect" tanımı, gönderim
 anında] bu akış User Content satırına eklenmeyebilir. iOS'ta anahtarın Anahtar Zinciri'nde tutulması toplama
