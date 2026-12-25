@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { geriGelecek } from './_kazu-depo.ts';
 
 /** /kazu/yol: a beginner must always see the stage they are in, the next job and the regulation's limit. */
 
@@ -237,6 +238,5 @@ test('outside law the desk asks for a rival explanation instead of a case', asyn
   await expect(panel.getByRole('button', { name: 'Vaka ekle' })).toHaveCount(0);
   await expect(page.getByText('Bu cihazda kaydedildi')).toBeVisible();
   await page.reload();
-  const kayitli = await page.evaluate(() => localStorage.getItem('kazu.taslak.v1'));
-  expect(kayitli).toContain('Ölçüm sapması.');
+  expect(await geriGelecek(page)).toContain('Ölçüm sapması.');
 });

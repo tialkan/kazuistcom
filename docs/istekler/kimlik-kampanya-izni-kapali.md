@@ -21,6 +21,6 @@ Bitti sayılır: yayındaki metin, istenmeyen bir iznin alındığını söylemi
 
 ## 2. orkestra
 
-`KAZUIST_KAMPANYA_IZNI` bilerek `.env.example`, `infra/docker-compose.prod.yml` ve ilk kurulum tablosuna yazılmadı: kapsayıcıya
-geçmediği için üretimde yanlışlıkla açılamaz. Satırlar İYS paketiyle birlikte eklenir. O pakette sunucu, izni yalnız
+`KAZUIST_KAMPANYA_IZNI`, `infra/docker-compose.prod.yml` içinde sabit `"0"` değeridir (CI okunan her `KAZUIST_*`
+değişkeninin geçirilmesini ister); panelden açılamaz. Satırlar İYS paketiyle birlikte eklenir. O pakette sunucu, izni yalnız
 doğrulanmış adresten kabul etmelidir; bugün bunu denetleyen kod yok, koşul `kampanya.ts` içinde yazılı.
