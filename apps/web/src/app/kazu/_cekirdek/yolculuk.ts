@@ -113,9 +113,14 @@ export const asamalar = (d: Duzey): readonly Asama[] => ASAMALAR[d];
 /** Thesis monitoring runs beside the writing, so it never holds the student back from the next stage. */
 const YANINDA: ReadonlySet<AsamaId> = new Set(['izleme']);
 
-/** The stage to work on now: the first one not finished. Null when only parallel stages or nothing is left. */
+/**
+ * The stage to work on now: the first one not finished. Null when only parallel stages or nothing is left. Once the
+ * writing is finished the permissions are no longer the next job; the list still shows a missing approval.
+ */
 export const simdiki = (y: Yolculuk): Asama | null =>
-  ASAMALAR[y.duzey].find((a) => !y.tamam[a.id] && !YANINDA.has(a.id)) ?? null;
+  ASAMALAR[y.duzey].find(
+    (a) => !y.tamam[a.id] && !YANINDA.has(a.id) && !(a.id === 'izinler' && y.tamam.yazim),
+  ) ?? null;
 
 /** Stages asked about in the setup. Permissions have their own question, and the last stage follows the defence. */
 export const sorulanAsamalar = (d: Duzey): AsamaId[] =>
