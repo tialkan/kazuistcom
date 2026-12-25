@@ -454,3 +454,100 @@ it('the fingerprint ignores key order and the characters PostgreSQL cannot keep'
     imza({ title: '', body: { a: '\uFFFD\uFFFD' } }),
   );
 });
+
+describe('block ids (a draft saved before they existed)', () => {
+  const p = (text: string, id?: string) => ({
+    type: 'paragraph',
+    ...(id ? { attrs: { id } } : {}),
+    content: [{ type: 'text', text }],
+  });
+  const belge = (...content: object[]) => ({ type: 'doc', content });
+  const icerik = (govde: object) => ({ title: 'Ad', body: { tur: 'tez', govde } });
+  const ESKI = belge({ type: 'heading', attrs: { level: 2 } }, p('metin'));
+
+  /** A device that keeps the whole draft, as the writing desk does. */
+  function cihaz(s: ReturnType<typeof sunucu>, depo = bellek()) {
+    const yerel = yerelKopya(ANAHTAR, depo);
+    const c = {
+      depo,
+      govde: (yerel.oku()?.govde ?? ESKI) as object,
+      duyulan: [] as HesapDurumu['t'][],
+      k: null as unknown as ReturnType<typeof saklayici>,
+      yaz(govde: object) {
+        c.govde = govde;
+        yerel.yaz({ govde });
+        c.k.degisti();
+      },
+    };
+    c.k = saklayici({
+      tur: 'taslak',
+      yerel,
+      govde: () => ({ govde: c.govde }),
+      icerik: () => icerik(c.govde),
+      uygula: (i, bag) => {
+        if (!yerel.yaz({ govde: i.body.govde as object }, bag)) return false;
+        c.govde = i.body.govde as object;
+        return true;
+      },
+      durum: (d) => c.duyulan.push(d.t),
+      getir: s.getir,
+      depo,
+    });
+    return c;
+  }
+  /** Opening on the new desk: every block gets an id (here a different one on each device, the worst case). */
+  const kimlikli = (ek: string, metin = 'metin') =>
+    belge({ type: 'heading', attrs: { level: 2, id: `h${ek}` } }, p(metin, `p${ek}`));
+
+  it('does not count ids: the same text is the same text', () => {
+    expect(imza(icerik(kimlikli('a')))).toBe(imza(icerik(ESKI)));
+    expect(imza(icerik(belge(p('metin', 'x'))))).toBe(imza(icerik(belge(p('metin')))));
+    expect(imza(icerik(belge(p('başka', 'x'))))).not.toBe(imza(icerik(belge(p('metin', 'x')))));
+    // the level of a heading and the text of a footnote still count
+    expect(imza(icerik(belge({ type: 'heading', attrs: { level: 3, id: 'x' } })))).not.toBe(
+      imza(icerik(belge({ type: 'heading', attrs: { level: 2, id: 'x' } }))),
+    );
+  });
+
+  it('two devices open the old draft, one then writes: no question on either', async () => {
+    const s = sunucu();
+    const bir = cihaz(s);
+    bir.yaz(ESKI);
+    await bir.k.basla();
+    // the second device holds the same account version
+    const depoIki = bellek();
+    depoIki.m.set(ANAHTAR, bir.depo.getItem(ANAHTAR) ?? '');
+    const b = cihaz(s, depoIki);
+
+    bir.yaz(kimlikli('a'));
+    b.yaz(kimlikli('b'));
+    await bir.k.ac();
+    await b.k.ac();
+    await sure();
+    expect(s.istekler.filter((m) => m === 'PUT')).toEqual([]);
+
+    bir.yaz(kimlikli('a', 'yeni metin'));
+    await sure();
+    await b.k.ac();
+    expect([...bir.duyulan, ...b.duyulan]).not.toContain('cakisma');
+    // the second device took the newer text, with the first device's ids
+    expect(b.govde).toEqual(kimlikli('a', 'yeni metin'));
+  });
+
+  it('a device left on an older version with only new ids takes the newer account copy', async () => {
+    const s = sunucu();
+    const bir = cihaz(s);
+    bir.yaz(ESKI);
+    await bir.k.basla();
+    const depoIki = bellek();
+    depoIki.m.set(ANAHTAR, bir.depo.getItem(ANAHTAR) ?? '');
+    bir.yaz(belge({ type: 'heading', attrs: { level: 2 } }, p('sonradan yazılan')));
+    await sure();
+
+    const b = cihaz(s, depoIki);
+    b.yaz(kimlikli('b'));
+    await b.k.ac();
+    expect(b.duyulan).not.toContain('cakisma');
+    expect(JSON.stringify(b.govde)).toContain('sonradan yazılan');
+  });
+});

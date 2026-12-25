@@ -6,6 +6,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import re
 import zipfile
 from pathlib import Path
 from typing import Callable, Dict
@@ -70,7 +71,7 @@ class TestGeneratedTemplatesFollowTheirRules:
     def test_thesis_template_has_no_deviation(self) -> None:
         report = check_docx(tez(), Rules.from_dict("tez", TEZ_RULES))
         assert report["summary"]["uyumsuz"] == 0, [f for f in report["findings"] if f["status"] == "uyumsuz"]
-        assert report["sections"] == 2
+        assert report["sections"] == 3  # covers, front matter, main text
         keys = by_key(report)
         for core in ("mTop", "mBottom", "mLeft", "mRight", "font", "size", "line", "pageNum"):
             assert keys[core]["status"] == "uygun", core
@@ -131,6 +132,15 @@ class TestDeviationsAreCaught:
                                                                        '<w:pgNumType w:fmt="decimal"/>')})
         r = run(bad)["frontRoman"]
         assert r["status"] == "uyumsuz" and r["detail"] == "start_not_one"
+
+    def test_front_matter_without_any_number(self) -> None:
+        with zipfile.ZipFile(io.BytesIO(tez())) as z:
+            doc = z.read("word/document.xml").decode()
+        # drop the footer of the front matter: only the main text keeps one
+        refs = re.findall(r"<w:footerReference [^>]*/>", doc)
+        assert len(refs) == 2
+        bad = patch(tez(), {"word/document.xml": lambda s: s.replace(refs[0], "")})
+        assert run(bad)["pageNum"]["status"] == "uyumsuz"
 
     def test_single_section_thesis(self) -> None:
         r = run(makale(), kind="tez")
@@ -365,9 +375,10 @@ class TestLibreOfficeHeadless:
 
     def test_thesis_template_prints_roman_then_arabic(self) -> None:
         labels = page_labels(convert_to_pdf(tez()), "alt-orta")
-        result = verify_numbering(labels)
+        result = verify_numbering(labels, unnumbered_pages=3)
         assert result.ok, result.problems
-        assert result.front[0] == "" and result.front[1] == "ii"
+        # outer cover, inner cover and approval page are counted but print nothing
+        assert result.front[:4] == ["", "", "", "iv"]
         assert result.main[:2] == ["1", "2"]
 
     def test_article_template_prints_arabic_from_one(self) -> None:
@@ -377,7 +388,7 @@ class TestLibreOfficeHeadless:
     def test_top_right_numbers_and_decimal_front_matter(self) -> None:
         data = (FIX / "tez-ust-sag.docx").read_bytes()
         labels = page_labels(convert_to_pdf(data), "ust-sag")
-        result = verify_numbering(labels, front_roman=False)
+        result = verify_numbering(labels, front_roman=False, unnumbered_pages=3)
         assert result.ok, result.problems
         report = check_docx(data, Rules.from_dict("tez", UST_SAG_RULES))
         assert report["summary"]["uyumsuz"] == 0, [f for f in report["findings"] if f["status"] == "uyumsuz"]

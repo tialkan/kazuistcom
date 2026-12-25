@@ -159,6 +159,8 @@
   background: var(--kz-color-bg);
 }
 .kazu-arac button {
+  min-width: 44px;
+  min-height: 44px;
   padding: 5px 9px;
   border: 1px solid transparent;
   border-radius: var(--kz-radius-sm);
@@ -167,6 +169,10 @@
 }
 .kazu-arac button:hover {
   background: var(--kz-color-surface-muted);
+}
+.kazu-arac button:disabled {
+  color: var(--kz-color-text-muted);
+  cursor: default;
 }
 .kazu-arac button[aria-pressed='true'] {
   background: var(--kz-color-surface-muted);
@@ -276,6 +282,133 @@
   margin: 0 0 4px;
   font-size: 1rem;
 }
+/* footnotes: the mark in the text, the note being written above the page, the list under it */
+.kazu-metin {
+  counter-reset: kazu-dipnot;
+}
+.kazu-dipnot-isareti {
+  padding: 0 1px;
+  font-size: 0.7em;
+  line-height: 0;
+  cursor: pointer;
+}
+.kazu-dipnot-isareti::after {
+  counter-increment: kazu-dipnot;
+  content: counter(kazu-dipnot);
+  text-decoration: underline;
+}
+.kazu-metin .kazu-dipnot-isareti.is-empty::before {
+  content: none;
+}
+.kazu-dipnot-isareti.ProseMirror-selectednode {
+  outline: 2px solid var(--kz-color-focus);
+}
+.kazu-dipnot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--kz-color-border);
+  background: var(--kz-color-surface);
+}
+.kazu-dipnot__no {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.kazu-dipnot__alan {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.kazu-dipnot__metin {
+  max-height: 30vh;
+  min-height: 44px;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 1px solid var(--kz-color-text-muted);
+  border-radius: var(--kz-radius-sm);
+  font-family: var(--kz-font-heading);
+}
+.kazu-dipnot__metin p {
+  margin: 0;
+}
+.kazu-dipnot__metin p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--kz-color-text-muted);
+  pointer-events: none;
+}
+.kazu-dipnot__eylem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kazu-dipnot__eylem button,
+.kazu-word button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.kazu-dipnot__eylem button[aria-pressed='true'] {
+  background: var(--kz-color-surface-muted);
+  border-color: var(--kz-color-text);
+}
+.kazu-notlar {
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--kz-color-border);
+  background: var(--kz-color-surface);
+}
+.kazu-notlar h2 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+.kazu-notlar ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kazu-notlar button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  padding: 6px 4px;
+  border: 0;
+  border-top: 1px solid var(--kz-color-border);
+  background: none;
+  text-align: left;
+  font-size: 0.92rem;
+}
+.kazu-notlar button > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kazu-notlar__no {
+  min-width: 2ch;
+  color: var(--kz-color-text-muted);
+}
+.kazu-word {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--kz-color-border);
+  background: var(--kz-color-surface);
+  font-size: 0.92rem;
+}
+.kazu-word p {
+  flex: 1;
+  margin: 0;
+}
+.kazu-word--hata {
+  border-bottom-color: var(--kz-color-danger);
+  color: var(--kz-color-danger);
+}
 @media (max-width: 900px) {
   .kazu-panel {
     position: fixed;
@@ -291,6 +424,19 @@
   }
   .kazu-metin {
     padding: 28px 20px;
+  }
+  /* over the top bar, so that the notice does not push the toolbar under the panel */
+  .kazu-word {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    right: 0;
+    left: 0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+  /* the panel would cover the note being written; it returns when the note is closed */
+  .kazu-masa.dipnot-acik .kazu-panel {
+    display: none;
   }
   .kazu-durum {
     display: none;
@@ -649,11 +795,14 @@
   margin: 0 0 12px 20px;
 }
 @media (max-width: 60rem) {
+  /* not column-reverse: what overflows its bottom cannot be scrolled to */
   .kazu-giris {
-    flex-direction: column-reverse;
-    justify-content: flex-end;
+    flex-direction: column;
+    justify-content: flex-start;
   }
   .kazu-kolaj {
+    flex-shrink: 0;
+    order: -1;
     height: 11rem;
   }
   .kazu-asama__kolaj {

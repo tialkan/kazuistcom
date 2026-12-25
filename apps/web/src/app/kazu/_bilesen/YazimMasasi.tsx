@@ -3,13 +3,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import Placeholder from '@tiptap/extension-placeholder';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 import { BOS_CALISMA, type Calisma, type PmDugum } from '../_cekirdek/analiz.ts';
 import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
 import { bagi, imza, yerelKopya, type Bag, type Icerik, type YerelKopya } from '../_cekirdek/hesap.ts';
 import { cevaplariCoz } from '../_cekirdek/yorum.ts';
+import { DipnotCubugu } from '../_editor/DipnotCubugu.tsx';
+import {
+  dipnotaDon,
+  dipnotEkle,
+  dipnotEklenebilir,
+  dipnotlar,
+  dipnotSil,
+  dipnotYaz,
+} from '../_editor/dipnot.ts';
+import { eklentiler } from '../_editor/eklentiler.ts';
+import { dipnotsuz, kelimeler, taninmayanIcerik } from '../_editor/icerik.ts';
+import { kimliklendir } from '../_editor/kimlik.ts';
+import { useDipnot } from '../_editor/useDipnot.ts';
 import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
 import { KazuPanel } from './KazuPanel.tsx';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
@@ -25,6 +37,14 @@ const TURLER = Object.keys(tr.iskelet) as Tur[];
 type Uygula = (i: Icerik, bag: Bag) => boolean;
 const oku = (yerel: YerelKopya) => yerel.oku() as Taslak | null;
 
+/** What keeps a stored text from being opened in this editor; see icerik.ts. */
+const acilamayan = (govde: unknown): string[] =>
+  govde === undefined || govde === null ? [] : taninmayanIcerik(govde as PmDugum);
+
+/** The student's name for an unknown node or mark. */
+const turAdi = (t: string) =>
+  t === 'yapi' ? yazim.acilamadi.yapi : ((yazim.word.tur as Record<string, string>)[t] ?? t);
+
 /** The draft as the account keeps it. */
 const taslakIcerigi = ({ baslik, ...body }: Taslak): Icerik => ({ title: baslik.slice(0, 200), body });
 
@@ -32,6 +52,7 @@ const taslakIcerigi = ({ baslik, ...body }: Taslak): Icerik => ({ title: baslik.
 function icerikten({ title, body }: Icerik): Taslak | null {
   const { tur, govde, calisma } = body as Partial<Taslak>;
   if ((govde as { type?: unknown } | undefined)?.type !== 'doc') return null;
+  if (acilamayan(govde).length) return null;
   return {
     tur: TURLER.find((t) => t === tur) ?? 'tez',
     baslik: title,
@@ -84,7 +105,24 @@ export function YazimMasasi({ hesapAcik }: { hesapAcik: boolean }) {
   };
   if (!taslak)
     return <Giris kayitli={kayitli} onBasla={setTaslak} yerel={yerel} uygula={hesapAcik ? uygula : null} />;
+  // The editor would open unknown content as an empty page and save that over it, so it is not built at all.
+  const yabanci = acilamayan(taslak.govde);
+  if (yabanci.length) return <Acilamadi turler={yabanci} onDon={() => setTaslak(null)} />;
   return <Masa key={surum} ilk={taslak} yerel={yerel} hesapAcik={hesapAcik} uygula={uygula} />;
+}
+
+function Acilamadi({ turler, onDon }: { turler: string[]; onDon: () => void }) {
+  return (
+    <div className="kazu kazu-giris">
+      <section className="kazu-giris__kutu" role="alert">
+        <h1>{yazim.acilamadi.baslik}</h1>
+        <p>{yazim.acilamadi.metin.replace('{turler}', () => turler.map(turAdi).join(', '))}</p>
+        <button type="button" className="kazu-ikincil" onClick={onDon}>
+          {yazim.acilamadi.don}
+        </button>
+      </section>
+    </div>
+  );
 }
 
 function Giris({
@@ -175,15 +213,14 @@ function Masa({
     iddia: ilk.calisma?.iddia ?? ilk.iddia ?? BOS_CALISMA.iddia,
     yorumlar: cevaplariCoz(ilk.calisma?.yorumlar),
   });
-  const [govde, setGovde] = useState<PmDugum | null>((ilk.govde as PmDugum) ?? null);
+  // Blocks written before they had ids get them now; the Kazu panel reads the running text, without footnotes.
+  const [icerik] = useState(() => (ilk.govde ? kimliklendir(ilk.govde as PmDugum) : null));
+  const [govde, setGovde] = useState<PmDugum | null>(() => (icerik ? dipnotsuz(icerik) : null));
   const [panel, setPanel] = useState(true);
   const editor = useEditor({
     immediatelyRender: false,
-    extensions: [
-      StarterKit.configure({ heading: { levels: [2, 3] } }),
-      Placeholder.configure({ placeholder: tr.yazi.yerTutucu }),
-    ],
-    content: ilk.govde as object,
+    extensions: eklentiler(tr.yazi.yerTutucu),
+    content: icerik,
     editorProps: {
       attributes: {
         class: 'kazu-metin',
@@ -207,10 +244,19 @@ function Masa({
             ul: e.isActive('bulletList'),
             ol: e.isActive('orderedList'),
             q: e.isActive('blockquote'),
-            kelime: e.getText().split(/\s+/).filter(Boolean).length,
+            kelime: kelimeler(e.state.doc),
+            dipnotEklenir: dipnotEklenebilir(e.state),
+            notlar: dipnotlar(e.state.doc).map(({ id, sira, node }) => ({
+              id,
+              sira,
+              metin: node.textContent,
+              icerik: (node.toJSON() as PmDugum).content ?? [],
+            })),
           }
         : null,
   });
+  const dipnot = useDipnot(editor);
+  const acikNot = durum?.notlar.find((n) => n.id === dipnot.acik?.id);
 
   const taslak = (): Taslak => ({ tur: ilk.tur, ...son.current, govde: editor?.getJSON() ?? ilk.govde });
   /** Another text took the place of this one: a late autosave of this desk must not write the old one back. */
@@ -232,7 +278,7 @@ function Masa({
     const k = kayitci(() => {
       if (degisti.current) return true;
       const g = editor.getJSON();
-      setGovde(g as PmDugum); // the panel reads the same version that is saved
+      setGovde(dipnotsuz(g as PmDugum)); // the panel reads the same version that is saved
       const oldu = yerel.yaz({ tur: ilk.tur, ...son.current, govde: g });
       hesapIslem.current?.degisti();
       return oldu;
@@ -262,25 +308,46 @@ function Masa({
 
   const zincir = () => editor?.chain().focus();
   const [indiriliyor, setIndiriliyor] = useState(false);
+  /** What the last download left to say: why there is no file, or what to check in it. */
+  const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(null);
   // Word export: the docx module is loaded only when asked for, the file is built in the browser
   const indir = async () => {
     if (!editor) return;
     setIndiriliyor(true);
+    setWord(null);
     try {
-      const { taslakDocx, dosyaAdi } = await import('../_cekirdek/docx-aktar.ts');
-      const bayt = await taslakDocx(editor.getJSON(), baslik.trim());
-      const url = URL.createObjectURL(
-        new Blob([bayt.slice().buffer as ArrayBuffer], {
-          type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        }),
-      );
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = dosyaAdi(baslik);
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const modul = await import('../_cekirdek/docx-aktar.ts');
+      // let the button show its new label before the pages are laid out
+      await new Promise((r) => setTimeout(r, 30));
+      try {
+        const { bayt, uyari } = await modul.taslakAktar(editor.getJSON(), baslik.trim(), ilk.tur);
+        const url = URL.createObjectURL(
+          new Blob([bayt.slice().buffer as ArrayBuffer], {
+            type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          }),
+        );
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = modul.dosyaAdi(baslik);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const W = yazim.word;
+        const metin = [
+          ...(uyari.icindekiler ? [W.tahmin] : []),
+          ...(uyari.eksikNumara ? [W.eksikNumara] : []),
+          ...(uyari.girisYok ? [W.girisYok] : []),
+          ...(uyari.bosDipnot ? [W.bosDipnot.replace('{n}', String(uyari.bosDipnot))] : []),
+        ];
+        if (metin.length) setWord({ hata: false, metin: [W.hazir, ...metin] });
+      } catch (e) {
+        if (!(e instanceof modul.AktarilamayanIcerik)) throw e;
+        const turler = e.turler.map(turAdi).join(', ');
+        setWord({ hata: true, metin: [yazim.word.aktarilamayan.replace('{turler}', () => turler)] });
+      }
+    } catch {
+      setWord({ hata: true, metin: [yazim.word.hata] });
     } finally {
       setIndiriliyor(false);
     }
@@ -300,7 +367,7 @@ function Masa({
   );
 
   return (
-    <div className={`kazu kazu-masa${panel ? ' panel-acik' : ''}`}>
+    <div className={`kazu kazu-masa${panel ? ' panel-acik' : ''}${acikNot ? ' dipnot-acik' : ''}`}>
       <header className="kazu-ust">
         <a href="/kazu" className="kazu-marka">
           Kazuist
@@ -315,7 +382,10 @@ function Masa({
         />
         <span className="kazu-durum">
           {kayit === 'kaydedilemedi' ? null : `${tr.durum[kayit]} · `}
-          {durum?.kelime ?? 0} {tr.durum.kelime}
+          {durum?.kelime.metin ?? 0} {tr.durum.kelime}
+          {durum?.kelime.dipnot
+            ? ` · ${yazim.dipnot.kelime.replace('{n}', String(durum.kelime.dipnot))}`
+            : null}
         </span>
         <button type="button" className="kazu-ikincil" onClick={indir} disabled={indiriliyor}>
           {indiriliyor ? tr.arac.hazirlaniyor : tr.arac.word}
@@ -333,12 +403,35 @@ function Masa({
         {kayit === 'kaydedilemedi' ? <p className="kazu-uyari">{tr.durum.kaydedilemedi}</p> : null}
       </div>
       <HesapCubugu tur="taslak" durum={hesap.durum} islem={hesap.islem} />
+      {word ? (
+        <div
+          className={`kazu-word${word.hata ? ' kazu-word--hata' : ''}`}
+          role={word.hata ? 'alert' : 'status'}
+        >
+          <p>{word.metin.join(' ')}</p>
+          <button type="button" className="kazu-ikincil" onClick={() => setWord(null)}>
+            {yazim.word.kapat}
+          </button>
+        </div>
+      ) : null}
       <div className="kazu-arac" role="toolbar" aria-label={tr.arac.etiket}>
         {araclar.map(([k, ad, f]) => (
           <button key={k} type="button" aria-pressed={!!durum?.[k]} onClick={f} title={ad}>
             {ad}
           </button>
         ))}
+        <button
+          type="button"
+          title={yazim.dipnot.kisayol}
+          aria-keyshortcuts="Control+Alt+F Meta+Alt+F"
+          disabled={!durum?.dipnotEklenir}
+          onClick={() => {
+            const id = editor ? dipnotEkle(editor) : null;
+            if (id !== null) dipnot.yazmayaAc(id);
+          }}
+        >
+          {yazim.dipnot.ekle}
+        </button>
         <span className="kazu-ayrac" />
         <button type="button" onClick={() => zincir()?.undo().run()}>
           {tr.arac.geri}
@@ -347,9 +440,42 @@ function Masa({
           {tr.arac.ileri}
         </button>
       </div>
+      {editor && dipnot.acik && acikNot ? (
+        <DipnotCubugu
+          key={acikNot.id}
+          sira={acikNot.sira}
+          icerik={acikNot.icerik}
+          odak={dipnot.acik.odak}
+          onDegisti={(c) => dipnotYaz(editor, acikNot.id, c)}
+          onDon={() => {
+            dipnot.kapat();
+            dipnotaDon(editor, acikNot.id);
+          }}
+          onSil={() => {
+            dipnot.kapat();
+            dipnotSil(editor, acikNot.id);
+            editor.view.focus();
+          }}
+        />
+      ) : null}
       <div className="kazu-govde">
         <div className="kazu-sayfa">
           <EditorContent editor={editor} />
+          {durum?.notlar.length ? (
+            <section className="kazu-notlar" aria-labelledby="kazu-notlar-baslik">
+              <h2 id="kazu-notlar-baslik">{yazim.dipnot.liste}</h2>
+              <ol>
+                {durum.notlar.map((n) => (
+                  <li key={n.id}>
+                    <button type="button" onClick={() => dipnot.yazmayaAc(n.id)}>
+                      <span className="kazu-notlar__no">{n.sira}</span>
+                      <span>{n.metin.trim() || yazim.dipnot.bos}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
         </div>
         {panel ? (
           <KazuPanel tur={ilk.tur} govde={govde} baslik={baslik} calisma={calisma} setCalisma={setCalisma} />

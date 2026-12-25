@@ -1,3 +1,11 @@
+## 25 Aralık 2026, yazma: gerçek Word dosyası (yazma/word-dosyasi, yol haritası 1.3)
+
+- `/kazu`: dipnot (`kazu/_editor/`), tezde dolu içindekiler ve Roma/Arap sayfa bölümleri, blok kimlikleri, tanınmayan
+  içerikte açık hata. Sayfa numaraları tahminidir; `updateFields` yazılmaz (`yazma/_cekirdek/sayfa-tahmini.ts`).
+- `/yazma` tez şablonu: dış kapak, iç kapak ve onay sayfası numarasız, artık üç bölüm; docxcheck buna göre.
+- `analiz.ts` dipnotu görmez: panele dipnotsuz belge verilir; Kazu'nun dipnotları okuyup okumayacağı açık karardır.
+- Açık: dosya Word ve Google Dokümanlar'da açılıp `eval/rules/el-kontrol-kaydi.md` doldurulmadı.
+
 ## 25 Aralık 2026, güvenlik sürümleri (guvenlik/surum-aralik)
 
 - Node 26.15.1 (CVE-2026-143945, kritik), Next.js 16.5.3, Valkey 9.0.9.

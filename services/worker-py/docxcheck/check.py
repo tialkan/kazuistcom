@@ -160,17 +160,23 @@ def _alignment_name(kind: Optional[str], align: Optional[str]) -> str:
 def _check_numbering(docx: Docx, rules: Rules) -> List[Finding]:
     out: List[Finding] = []
     secs = docx.sections
-    positions = [_alignment_name(*pf) for pf in docx.page_fields]
     if not secs:
         return [Finding("pageNum", "yok", rules.page_num, detail="no_section")]
+    # A thesis may open with sections that print no number (covers, approval page). Only leading ones, and only
+    # while some front matter is still numbered.
+    first = next((i for i, (kind, _) in enumerate(docx.page_fields) if kind is not None), 0)
+    if rules.kind != "tez" or first >= len(secs) - 1:
+        first = 0
+    positions = [_alignment_name(*pf) for pf in docx.page_fields[first:]]
     ok = all(p == rules.page_num for p in positions)
     out.append(
         Finding("pageNum", "uygun" if ok else "uyumsuz", rules.page_num, positions[0] if len(set(positions)) == 1 else sorted(set(positions)))
     )
     if rules.kind == "tez":
         two = len(secs) >= 2
-        fmt_ok = two and ((secs[0].num_fmt in ROMAN) == rules.front_roman) and secs[-1].num_fmt == "decimal"
-        starts_ok = all(s.num_start == 1 for s in secs)
+        fmt_ok = two and ((secs[first].num_fmt in ROMAN) == rules.front_roman) and secs[-1].num_fmt == "decimal"
+        # The document and the main text start at 1; the front matter in between continues or restarts.
+        starts_ok = secs[0].num_start == 1 and secs[-1].num_start == 1 and all(s.num_start in (None, 1) for s in secs)
         if not two:
             out.append(Finding("frontRoman", "uyumsuz", rules.front_roman, "single_section", detail="needs_two_sections"))
         else:
