@@ -68,6 +68,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | 4 | sahip ajanlar, icerik | Kapalı beta | bekliyor | |
 | 5 | altyapi, seo, kalite-guvenlik | Genel yayın | bekliyor | |
 | 6 | ios, odeme, kalite-guvenlik, bagimsiz-denetci | iOS 1.0 | bekliyor | |
+| T | yazma (yazma/word-dosyasi) | Yol haritası 1.3 "Gerçek Word dosyası": /kazu dipnot, dolu içindekiler, sayfa bölümleri, blok kimlikleri; /yazma tez şablonunda numarasız kapaklar | PR açık | Vitest, docxcheck ve Chrome e2e yerelde geçti; Word ve Google Dokümanlar elle kontrolü yapılmadı |
 
 ## 27 Ekim 2026: Ürün modeli önerisi
 

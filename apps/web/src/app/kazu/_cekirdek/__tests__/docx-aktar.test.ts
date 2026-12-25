@@ -1,80 +1,219 @@
+import { getSchema } from '@tiptap/react';
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
-import { dosyaAdi, taslakDocx, type PmDugum } from '../docx-aktar.ts';
+import { eklentiler } from '../../_editor/eklentiler.ts';
+import {
+  AKTARILAN,
+  AktarilamayanIcerik,
+  dosyaAdi,
+  taslakAktar,
+  taslakDocx,
+  type PmDugum,
+} from '../docx-aktar.ts';
 
-const govde: PmDugum = {
-  type: 'doc',
-  content: [
-    { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'Giriş' }] },
-    {
-      type: 'paragraph',
-      content: [
-        { type: 'text', text: 'İşveren ' },
-        { type: 'text', text: 'denetimi', marks: [{ type: 'bold' }] },
-        { type: 'text', text: ' sınırlıdır.', marks: [{ type: 'italic' }] },
-      ],
-    },
-    {
-      type: 'orderedList',
-      content: [
-        { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Bir' }] }] },
-      ],
-    },
-    { type: 'blockquote', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Alıntı' }] }] },
-    { type: 'paragraph' },
-  ],
-};
-
-describe('taslakDocx', () => {
-  it('writes the title, headings, marks, lists, quotes and page numbers', async () => {
-    const zip = unzipSync(await taslakDocx(govde, 'Çalışma başlığı'));
-    const xml = strFromU8(zip['word/document.xml'] ?? new Uint8Array());
-    expect(xml).toContain('Çalışma başlığı');
-    expect(xml).toContain('w:val="Bolum1"');
-    expect(xml).toContain('Giriş');
-    expect(xml).toMatch(/<w:b\/>[\s\S]*?denetimi/);
-    expect(xml).toMatch(/<w:i\/>[\s\S]*?sınırlıdır/);
-    expect(xml).toContain('<w:numPr>');
-    expect(xml).not.toContain('<w:b w:val="false"/>');
-    expect(xml).toContain('w:val="Alinti"');
-    const footer = Object.keys(zip).find((k) => k.startsWith('word/footer'));
-    expect(strFromU8(zip[footer ?? ''] ?? new Uint8Array())).toContain('PAGE');
-    expect(strFromU8(zip['docProps/core.xml'] ?? new Uint8Array())).toContain('Çalışma başlığı');
-  });
-
-  it('works without a title', async () => {
-    const xml = strFromU8(
-      unzipSync(await taslakDocx({ type: 'doc' }, ''))['word/document.xml'] ?? new Uint8Array(),
-    );
-    expect(xml).not.toContain('w:val="Baslik"');
-  });
+const t = (text: string, ...marks: string[]): PmDugum => ({
+  type: 'text',
+  text,
+  ...(marks.length ? { marks: marks.map((type) => ({ type })) } : {}),
 });
+const p = (...content: (string | PmDugum)[]): PmDugum => ({
+  type: 'paragraph',
+  content: content.map((c) => (typeof c === 'string' ? t(c) : c)),
+});
+const h = (level: number, ...content: (string | PmDugum)[]): PmDugum => ({
+  ...p(...content),
+  type: 'heading',
+  attrs: { level },
+});
+const fn = (...content: (string | PmDugum)[]): PmDugum => ({ ...p(...content), type: 'dipnot' });
+const li = (...content: PmDugum[]): PmDugum => ({ type: 'listItem', content });
+const doc = (...content: PmDugum[]): PmDugum => ({ type: 'doc', content });
 
-describe('taslakDocx keeps everything the editor can hold', () => {
-  const t = (text: string, ...marks: string[]): PmDugum => ({
-    type: 'text',
-    text,
-    ...(marks.length ? { marks: marks.map((type) => ({ type })) } : {}),
-  });
-  const p = (text: string): PmDugum => ({ type: 'paragraph', content: [t(text)] });
-  const li = (...content: PmDugum[]): PmDugum => ({ type: 'listItem', content });
-  const xmlOf = async (...content: PmDugum[]) => {
-    const zip = unzipSync(await taslakDocx({ type: 'doc', content }, ''));
-    return {
-      belge: strFromU8(zip['word/document.xml'] ?? new Uint8Array()),
-      numara: strFromU8(zip['word/numbering.xml'] ?? new Uint8Array()),
-    };
+async function parcalar(govde: PmDugum, baslik = '', tur = 'makale') {
+  const { bayt, uyari } = await taslakAktar(govde, baslik, tur);
+  const zip = unzipSync(bayt);
+  const oku = (ad: string) => strFromU8(zip[ad] ?? new Uint8Array());
+  return {
+    belge: oku('word/document.xml'),
+    dipnot: oku('word/footnotes.xml'),
+    stil: oku('word/styles.xml'),
+    numara: oku('word/numbering.xml'),
+    ayar: oku('word/settings.xml'),
+    bag: oku('word/_rels/document.xml.rels') + oku('word/_rels/footnotes.xml.rels'),
+    cekirdek: oku('docProps/core.xml'),
+    altbilgiler: Object.keys(zip)
+      .filter((k) => /^word\/footer\d+\.xml$/.test(k))
+      .map(oku),
+    uyari,
   };
-  const paragraflar = (xml: string) => xml.match(/<w:p>[\s\S]*?<\/w:p>/g) ?? [];
-  const numId = (xml: string) => /<w:numId w:val="(\d+)"\/>/.exec(xml)?.[1];
+}
+const xml = async (...content: PmDugum[]) => (await parcalar(doc(...content))).belge;
+const paragraflar = (x: string) => x.match(/<w:p>[\s\S]*?<\/w:p>/g) ?? [];
+const yazisi = (x: string) => (x.match(/<w:t(?: [^>]*)?>[^<]*/g) ?? []).map((s) => s.replace(/^.*>/, ''));
 
-  it('writes code blocks line by line', async () => {
-    const { belge } = await xmlOf({ type: 'codeBlock', content: [t('ilk satır\nikinci satır')] });
-    expect(belge).toMatch(/ilk satır[\s\S]*<w:br\/>[\s\S]*ikinci satır/);
+/** One sample for every node and mark of the editor, with what it must leave in the file. */
+const ORNEKLER: Record<string, { govde: PmDugum; bekle: (x: Awaited<ReturnType<typeof parcalar>>) => void }> =
+  {
+    doc: { govde: doc(p('a')), bekle: (x) => expect(x.belge).toContain('<w:body>') },
+    paragraph: { govde: doc(p('a')), bekle: (x) => expect(x.belge).toContain('<w:pStyle w:val="Govde"/>') },
+    heading: {
+      govde: doc(h(2, 'Bir'), h(3, 'İki')),
+      bekle: (x) => {
+        expect(x.belge).toContain('<w:pStyle w:val="Heading1"/>');
+        expect(x.belge).toContain('<w:pStyle w:val="Heading2"/>');
+      },
+    },
+    codeBlock: {
+      govde: doc({ type: 'codeBlock', content: [t('ilk satır\nikinci satır')] }),
+      bekle: (x) => expect(x.belge).toMatch(/ilk satır[\s\S]*<w:br\/>[\s\S]*ikinci satır/),
+    },
+    blockquote: {
+      govde: doc({ type: 'blockquote', content: [p('alıntı')] }),
+      bekle: (x) => expect(x.belge).toContain('w:val="Alinti"'),
+    },
+    bulletList: {
+      govde: doc({ type: 'bulletList', content: [li(p('madde'))] }),
+      bekle: (x) => expect(x.belge).toMatch(/<w:numPr>[\s\S]*madde/),
+    },
+    orderedList: {
+      govde: doc({ type: 'orderedList', attrs: { start: 4, type: 'a' }, content: [li(p('dördüncü'))] }),
+      bekle: (x) => {
+        expect(x.numara).toContain('<w:start w:val="4"/>');
+        expect(x.numara).toContain('<w:numFmt w:val="lowerLetter"/>');
+      },
+    },
+    listItem: {
+      govde: doc({ type: 'bulletList', content: [li(p('ilk'), p('devam'))] }),
+      bekle: (x) => {
+        const [ilk, devam] = paragraflar(x.belge);
+        expect(ilk).toContain('<w:numPr>');
+        expect(devam).toContain('devam');
+        expect(devam).not.toContain('<w:numPr>');
+      },
+    },
+    horizontalRule: {
+      govde: doc(p('üst'), { type: 'horizontalRule' }, p('alt')),
+      bekle: (x) => expect(x.belge).toMatch(/<w:pBdr><w:bottom /),
+    },
+    text: { govde: doc(p('düz yazı')), bekle: (x) => expect(yazisi(x.belge)).toContain('düz yazı') },
+    hardBreak: {
+      govde: doc(p('bir', { type: 'hardBreak' }, 'iki')),
+      bekle: (x) => expect(x.belge).toMatch(/bir[\s\S]*<w:br\/>[\s\S]*iki/),
+    },
+    dipnot: {
+      govde: doc(p('metin', fn('Yargıtay kararı, ', t('Eser Adı', 'italic')))),
+      bekle: (x) => {
+        expect(x.belge).toMatch(/<w:footnoteReference w:id="\d+"\/>/);
+        expect(x.dipnot).toContain('<w:footnoteRef/>');
+        expect(x.dipnot).toContain('<w:pStyle w:val="FootnoteText"/>');
+        expect(x.dipnot).toMatch(/Yargıtay kararı[\s\S]*<w:i\/>[\s\S]*Eser Adı/);
+        // the note's text is in the footnote, not in the running text
+        expect(x.belge).not.toContain('Yargıtay kararı');
+      },
+    },
+    bold: {
+      govde: doc(p(t('kalın', 'bold'))),
+      bekle: (x) => expect(x.belge).toMatch(/<w:b\/>[\s\S]*kalın/),
+    },
+    italic: {
+      govde: doc(p(t('eğik', 'italic'))),
+      bekle: (x) => expect(x.belge).toMatch(/<w:i\/>[\s\S]*eğik/),
+    },
+    underline: {
+      govde: doc(p(t('alt', 'underline'))),
+      bekle: (x) => expect(x.belge).toMatch(/<w:u [^>]*\/>[\s\S]*alt/),
+    },
+    strike: {
+      govde: doc(p(t('üstü', 'strike'))),
+      bekle: (x) => expect(x.belge).toMatch(/<w:strike\/>[\s\S]*üstü/),
+    },
+    code: {
+      govde: doc(p(t('kod', 'code'))),
+      bekle: (x) => expect(x.belge).toMatch(/Courier New[\s\S]*kod/),
+    },
+    link: {
+      govde: doc(
+        p({
+          type: 'text',
+          text: 'kaynak',
+          marks: [{ type: 'link', attrs: { href: 'https://example.org/a' } }],
+        }),
+      ),
+      bekle: (x) => {
+        expect(x.belge).toMatch(/<w:hyperlink [^>]*r:id=[\s\S]*kaynak/);
+        expect(x.bag).toContain('https://example.org/a');
+      },
+    },
+  };
+
+describe('taslakDocx writes everything the editor can hold', () => {
+  const sema = getSchema(eklentiler());
+  const adlar = [...Object.keys(sema.nodes), ...Object.keys(sema.marks)];
+
+  it('knows every node and mark of the editor schema', () => {
+    expect(Object.keys(sema.nodes).filter((n) => !AKTARILAN.dugumler.includes(n))).toEqual([]);
+    expect(Object.keys(sema.marks).filter((m) => !AKTARILAN.isaretler.includes(m))).toEqual([]);
+    expect(adlar.filter((a) => !(a in ORNEKLER))).toEqual([]);
+  });
+
+  it.each(adlar)('%s', async (ad) => {
+    const ornek = ORNEKLER[ad];
+    if (!ornek) throw new Error(`no sample for ${ad}`);
+    const { govde, bekle } = ornek;
+    // the sample is a document the editor really accepts
+    sema.nodeFromJSON(govde).check();
+    bekle(await parcalar(govde));
+  });
+
+  it('stops on unknown content and names it, instead of dropping it', async () => {
+    const govde = doc(
+      p('a'),
+      { type: 'table', content: [p('hücre')] },
+      p({ type: 'atif', attrs: { id: 'x' } }),
+      p({ type: 'text', text: 'renk', marks: [{ type: 'highlight' }] }),
+    );
+    const hata = await taslakDocx(govde, '').catch((e: unknown) => e);
+    expect(hata).toBeInstanceOf(AktarilamayanIcerik);
+    expect((hata as AktarilamayanIcerik).turler.sort()).toEqual(['atif', 'highlight', 'table']);
+  });
+
+  it('stops on unknown content inside a footnote and on a known node in the wrong place', async () => {
+    for (const govde of [doc(p(fn({ type: 'image' }))), doc(t('serbest')), doc(p(li(p('x'))))])
+      await expect(taslakDocx(govde, '')).rejects.toBeInstanceOf(AktarilamayanIcerik);
+  });
+
+  it('writes footnotes in headings, lists, quotes and after marked text', async () => {
+    const x = await parcalar(
+      doc(
+        h(2, 'Başlık', fn('bir')),
+        { type: 'bulletList', content: [li(p('madde', fn('iki')))] },
+        { type: 'blockquote', content: [p('alıntı', fn('üç'))] },
+        p(t('kalın', 'bold'), fn('dört', { type: 'hardBreak' }, 'beş'), ' sonra'),
+      ),
+    );
+    expect(x.belge.match(/<w:footnoteReference /g)).toHaveLength(4);
+    for (const s of ['bir', 'iki', 'üç', 'dört', 'beş']) expect(yazisi(x.dipnot)).toContain(s);
+    expect(yazisi(x.belge)).toContain(' sonra');
+    expect(x.uyari.bosDipnot).toBe(0);
+  });
+
+  it('keeps an empty footnote and says how many there are', async () => {
+    const x = await parcalar(doc(p('a', { type: 'dipnot' })));
+    expect(x.belge).toMatch(/<w:footnoteReference /);
+    expect(x.uyari.bosDipnot).toBe(1);
+  });
+
+  it('writes an address that is not safe to open as text, not as a link', async () => {
+    const href = 'ftp://example.org/x';
+    const x = await parcalar(
+      doc(p({ type: 'text', text: 'arşiv', marks: [{ type: 'link', attrs: { href } }] })),
+    );
+    expect(x.belge).not.toContain('<w:hyperlink');
+    expect(x.belge).toContain(`arşiv (${href})`);
   });
 
   it('writes lists and quotes inside a quote', async () => {
-    const { belge } = await xmlOf({
+    const belge = await xml({
       type: 'blockquote',
       content: [
         p('dış'),
@@ -87,36 +226,114 @@ describe('taslakDocx keeps everything the editor can hold', () => {
   });
 
   it('starts every numbered list on its own number', async () => {
-    const { belge, numara } = await xmlOf(
-      { type: 'orderedList', attrs: { start: 1 }, content: [li(p('a')), li(p('b'))] },
-      p('ara'),
-      { type: 'orderedList', attrs: { start: 4 }, content: [li(p('c'))] },
+    const x = await parcalar(
+      doc({ type: 'orderedList', attrs: { start: 1 }, content: [li(p('a')), li(p('b'))] }, p('ara'), {
+        type: 'orderedList',
+        attrs: { start: 4 },
+        content: [li(p('c'))],
+      }),
     );
-    const [a, b, , c] = paragraflar(belge).map(numId);
+    const numId = (s: string) => /<w:numId w:val="(\d+)"\/>/.exec(s)?.[1];
+    const [a, b, , c] = paragraflar(x.belge).map(numId);
     expect(a).toBeDefined();
     expect(b).toBe(a);
     expect(c).not.toBe(a);
-    const soyut = new RegExp(`<w:num w:numId="${c}"[^>]*><w:abstractNumId w:val="(\\d+)"`).exec(numara)?.[1];
-    expect(numara).toMatch(
-      new RegExp(`<w:abstractNum w:abstractNumId="${soyut}"[^>]*>[\\s\\S]*?<w:start w:val="4"/>`),
-    );
   });
 
-  it('numbers only the first paragraph of a list item', async () => {
-    const { belge } = await xmlOf({ type: 'bulletList', content: [li(p('ilk'), p('devam'))] });
-    const [ilk, devam] = paragraflar(belge);
-    expect(ilk).toContain('<w:numPr>');
-    expect(devam).toContain('devam');
-    expect(devam).not.toContain('<w:numPr>');
+  it('gives an article one section, the title on top and page numbers, without a table of contents', async () => {
+    const x = await parcalar(doc(h(2, 'Giriş'), p('a')), 'Çalışma başlığı');
+    expect(x.belge.match(/<w:sectPr>/g)).toHaveLength(1);
+    expect(x.belge).toContain('w:val="Baslik"');
+    expect(x.belge).not.toContain('TOC \\');
+    expect(x.altbilgiler.join()).toContain('PAGE');
+    expect(x.cekirdek).toContain('Çalışma başlığı');
+    expect(x.uyari.icindekiler).toBe(false);
+    expect((await parcalar({ type: 'doc' })).belge).not.toContain('w:val="Baslik"');
+  });
+});
+
+describe('taslakDocx thesis', () => {
+  const govde = doc(
+    h(2, 'Özet'),
+    p('özet metni'),
+    h(2, '1. GİRİŞ'),
+    p('giriş metni', fn('dipnot metni')),
+    h(2, 'Birinci bölüm', fn('başlık dipnotu')),
+    h(3, 'Alt başlık'),
+    h(3),
+    p('bölüm metni '.repeat(900)),
+    h(2, 'Sonuç'),
+    p('son'),
+  );
+  const BASLIKLAR = ['Özet', '1. GİRİŞ', 'Birinci bölüm', 'Alt başlık', 'Sonuç'];
+  const satirlar = (belge: string) =>
+    paragraflar(belge)
+      .filter((s) => /<w:pStyle w:val="TOC\d"\/>/.test(s))
+      .map((s) => yazisi(s).filter(Boolean));
+  const bolumler = (belge: string) => belge.match(/<w:sectPr>[\s\S]*?<\/w:sectPr>/g) ?? [];
+
+  it('has an unnumbered cover, roman front matter and the main text from 1', async () => {
+    const x = await parcalar(govde, 'Tez başlığı', 'tez');
+    const [kapak, on, ana] = bolumler(x.belge);
+    expect(bolumler(x.belge)).toHaveLength(3);
+    expect(kapak).toContain('<w:pgNumType w:start="1" w:fmt="lowerRoman"/>');
+    expect(kapak).not.toContain('footerReference');
+    expect(on).toContain('<w:pgNumType w:fmt="lowerRoman"/>');
+    expect(on).toContain('footerReference');
+    expect(ana).toContain('<w:pgNumType w:start="1" w:fmt="decimal"/>');
+    expect(ana).toContain('footerReference');
+    expect(x.altbilgiler.every((f) => f.includes('PAGE'))).toBe(true);
+    // the abstract is front matter, "Giriş" opens the main text
+    const basliklar = x.belge.split('<w:sectPr>');
+    expect(basliklar[1]).toContain('özet metni');
+    expect(basliklar[1]).not.toContain('giriş metni');
+    expect(x.uyari).toEqual({ icindekiler: true, eksikNumara: 0, girisYok: false, bosDipnot: 0 });
   });
 
-  it('keeps underline and strike', async () => {
-    const { belge } = await xmlOf({
-      type: 'paragraph',
-      content: [t('alt', 'underline'), t('üst', 'strike')],
-    });
-    expect(belge).toMatch(/<w:u [^>]*\/>[\s\S]*alt/);
-    expect(belge).toMatch(/<w:strike\/>[\s\S]*üst/);
+  it('writes one table of contents row per heading, with its page number, and asks Word nothing', async () => {
+    const x = await parcalar(govde, 'Tez başlığı', 'tez');
+    const s = satirlar(x.belge);
+    expect(s.map((r) => r[0])).toEqual(BASLIKLAR);
+    for (const r of s) expect(r[1], r[0]).toMatch(/^([ivx]+|\d+)$/);
+    const numara = s.map((r) => r[1]);
+    expect(numara.slice(0, 2)).toEqual(['ii', '1']);
+    expect(Number(numara[4])).toBeGreaterThan(Number(numara[2]));
+    expect(x.ayar).not.toContain('updateFields');
+    expect(x.belge).not.toContain('w:dirty');
+    expect(x.belge).toContain('TOC \\h \\o &quot;1-2&quot;');
+  });
+
+  it('starts chapters on a new page and defines every style once', async () => {
+    const x = await parcalar(govde, 'Tez başlığı', 'tez');
+    const h1 = x.stil.match(/<w:style [^>]*w:styleId="Heading1"[\s\S]*?<\/w:style>/)?.[0] ?? '';
+    expect(h1).toContain('<w:pageBreakBefore/>');
+    expect(h1).toContain('<w:outlineLvl w:val="0"/>');
+    const ids = [...x.stil.matchAll(/<w:style [^>]*w:styleId="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('says so when there is no "Giriş" heading and numbers the whole text from 1', async () => {
+    const x = await parcalar(doc(h(2, 'Birinci bölüm'), p('a')), 'Tez', 'tez');
+    expect(x.uyari.girisYok).toBe(true);
+    expect(bolumler(x.belge)).toHaveLength(3);
+    expect(satirlar(x.belge)).toEqual([['Birinci bölüm', '1']]);
+  });
+
+  it('works without a title: no cover, front matter from i', async () => {
+    const x = await parcalar(doc(h(2, 'Giriş'), p('a')), '', 'tez');
+    const [on, ana] = bolumler(x.belge);
+    expect(bolumler(x.belge)).toHaveLength(2);
+    expect(on).toContain('<w:pgNumType w:start="1" w:fmt="lowerRoman"/>');
+    expect(ana).toContain('w:fmt="decimal"');
+  });
+});
+
+describe('taslakDocx', () => {
+  it('gives the stage forms of the thesis journey the bytes of a plain document', async () => {
+    const zip = unzipSync(await taslakDocx(doc(h(2, 'Soru'), p('cevap')), 'Aşama'));
+    const belge = strFromU8(zip['word/document.xml'] ?? new Uint8Array());
+    expect(belge).toContain('cevap');
+    expect(belge).not.toContain('TOC \\');
   });
 });
 

@@ -16,16 +16,19 @@ import {
   type FileChild,
   type ISectionOptions,
 } from 'docx';
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { KuralDegerleri, SablonTuru } from './kural-semasi.ts';
+import { sayfaTahmini } from './sayfa-tahmini.ts';
 
 /**
  * DOCX templates of SRS 6.3 (thesis, two sections) and SRS 6.5 (article, one section). Runs in Node and in
  * the browser; the rules never leave the device when the browser builds the file.
  *
  * Styles carry the rules, so Zotero and EndNote footnotes follow them: Normal, Heading 1-3 (outline level 0-2,
- * bold), Footnote Text (footnote size). The front matter section counts from 1 in lower roman (or decimal),
- * the main text section counts from 1 in decimal, in the position the rule names.
+ * bold), Footnote Text (footnote size). The front matter counts from 1 in lower roman (or decimal), the main
+ * text counts from 1 in decimal, in the position the rule names. The covers and the approval page that open the
+ * front matter are a section of their own without header or footer: counted, not printed.
+ *
+ * The table of contents is written filled in, with estimated page numbers, so Word asks nothing on opening.
  */
 
 /** 1 cm is 566.93 twips; rounded. */
@@ -173,9 +176,25 @@ function stiller(d: KuralDegerleri, tur: SablonTuru) {
           indent: { left: cmTwip(1.25), hanging: cmTwip(1.25) },
         },
       },
+      icindekilerStili(1),
+      icindekilerStili(2),
+      icindekilerStili(3),
     ],
   };
 }
+
+/** Single spaced, left aligned, no first line indent: what TOC 1-3 must not inherit from Normal. */
+const icindekilerStili = (duzey: 1 | 2 | 3) => ({
+  id: `TOC${duzey}`,
+  name: `toc ${duzey}`,
+  basedOn: 'Normal',
+  next: 'Normal',
+  paragraph: {
+    alignment: AlignmentType.LEFT,
+    indent: { left: cmTwip(0.5 * (duzey - 1)), firstLine: 0 },
+    spacing: { before: 0, after: ptTwip(5), line: 240, lineRule: LineRuleType.AUTO },
+  },
+});
 
 const p = (metin: string, stil?: string) =>
   new Paragraph({ ...(stil ? { style: stil } : {}), children: [new TextRun(metin)] });
@@ -189,40 +208,26 @@ function baslikP(metin: string, duzey: 1 | 2 | 3, d: KuralDegerleri) {
   });
 }
 
-function numaraAlani(d: KuralDegerleri, ilkSayfaBos: boolean) {
+function numaraAlani(d: KuralDegerleri) {
   const alan = new Paragraph({
     style: 'Kapak',
     alignment: d.pageNum === 'alt-orta' ? AlignmentType.CENTER : AlignmentType.RIGHT,
     spacing: { after: 0 },
     children: [new TextRun({ children: [PageNumber.CURRENT] })],
   });
-  const bos = () => new Paragraph({ style: 'Kapak', spacing: { after: 0 }, children: [] });
-  if (d.pageNum === 'ust-sag') {
-    return {
-      headers: {
-        default: new Header({ children: [alan] }),
-        ...(ilkSayfaBos ? { first: new Header({ children: [bos()] }) } : {}),
-      },
-      footers: ilkSayfaBos ? { first: new Footer({ children: [bos()] }) } : {},
-    };
-  }
-  return {
-    footers: {
-      default: new Footer({ children: [alan] }),
-      ...(ilkSayfaBos ? { first: new Footer({ children: [bos()] }) } : {}),
-    },
-    headers: ilkSayfaBos ? { first: new Header({ children: [bos()] }) } : {},
-  };
+  return d.pageNum === 'ust-sag'
+    ? { headers: { default: new Header({ children: [alan] }) } }
+    : { footers: { default: new Footer({ children: [alan] }) } };
 }
 
+/** `ilk` restarts the count at 1; without it the section continues the one before it. */
 function sayfaOzellikleri(
   d: KuralDegerleri,
   bicim: (typeof NumberFormat)[keyof typeof NumberFormat],
-  ilkSayfaBos: boolean,
-  tip: (typeof SectionType)[keyof typeof SectionType],
+  ilk: boolean,
 ): ISectionOptions['properties'] {
   return {
-    type: tip,
+    type: SectionType.NEXT_PAGE,
     page: {
       size: KAGIT[d.paper],
       margin: {
@@ -234,9 +239,8 @@ function sayfaOzellikleri(
         footer: cmTwip(1.25),
         gutter: 0,
       },
-      pageNumbers: { start: 1, formatType: bicim },
+      pageNumbers: { ...(ilk ? { start: 1 } : {}), formatType: bicim },
     },
-    titlePage: ilkSayfaBos,
   };
 }
 
@@ -332,31 +336,36 @@ function girisIndeksi(bolumler: readonly string[]): number {
   return bolumler.findIndex((b) => kayitAnahtari(b) === 'giris');
 }
 
+/** Pages that print no page number: the covers and the approval page (not an ethics board approval). */
+const NUMARASIZ =
+  /^(?:(?:dis|ic) kapak(?: sayfasi)?|(?:tez )?(?:juri )?(?:kabul(?: ve)? )?onay(?: sayfasi| tutanagi| formu)?)$/;
+
 function tezBelgesi(d: KuralDegerleri, secenek: UretimSecenekleri): Document {
   const giris = girisIndeksi(d.sections);
-  const onKisim = giris > 0 ? d.sections.slice(0, giris) : [];
-  const anaMetin = giris >= 0 ? d.sections.slice(giris) : [...d.sections];
-  const ilkKapak = onKisim.length > 0 && kayitAnahtari(onKisim[0] ?? '') === 'dis kapak';
+  const onSonu = giris >= 0 ? giris : d.sections.length;
+  let kapakSonu = 0;
+  while (kapakSonu < onSonu && NUMARASIZ.test(kayitAnahtari(d.sections[kapakSonu] ?? ''))) kapakSonu++;
+  const kapaklar = d.sections.slice(0, kapakSonu);
+  const onKisim = giris >= 0 ? d.sections.slice(kapakSonu, giris) : [];
+  const anaMetin = d.sections.slice(giris >= 0 ? giris : kapakSonu);
+  const onBicim = d.frontRoman ? NumberFormat.LOWER_ROMAN : NumberFormat.DECIMAL;
+  // Cover-like pages other than the first need a page break; titled pages break through their style.
+  const onSayfalar = (adlar: readonly string[]) =>
+    adlar.flatMap((ad, i) => bolumIcerigi(ad, d, i > 0, false));
   const sections: ISectionOptions[] = [];
-  if (onKisim.length) {
-    // Cover-like pages other than the first need a page break; titled pages break through their style.
-    const cocuklar = onKisim.flatMap((ad, i) => bolumIcerigi(ad, d, i > 0, false));
+  // No header or footer: a first section inherits none, so these pages print no number.
+  if (kapaklar.length)
+    sections.push({ properties: sayfaOzellikleri(d, onBicim, true), children: onSayfalar(kapaklar) });
+  if (onKisim.length)
     sections.push({
-      properties: sayfaOzellikleri(
-        d,
-        d.frontRoman ? NumberFormat.LOWER_ROMAN : NumberFormat.DECIMAL,
-        ilkKapak,
-        SectionType.NEXT_PAGE,
-      ),
-      ...numaraAlani(d, ilkKapak),
-      children: cocuklar,
+      properties: sayfaOzellikleri(d, onBicim, !kapaklar.length),
+      ...numaraAlani(d),
+      children: onSayfalar(onKisim),
     });
-  }
-  const anaCocuklar = [...anaMetin.flatMap((ad) => bolumIcerigi(ad, d, true, true)), ...notBolumu(d)];
   sections.push({
-    properties: sayfaOzellikleri(d, NumberFormat.DECIMAL, false, SectionType.NEXT_PAGE),
-    ...numaraAlani(d, false),
-    children: anaCocuklar,
+    properties: sayfaOzellikleri(d, NumberFormat.DECIMAL, true),
+    ...numaraAlani(d),
+    children: [...anaMetin.flatMap((ad) => bolumIcerigi(ad, d, true, true)), ...notBolumu(d)],
   });
   return belge(d, 'tez', sections, secenek);
 }
@@ -397,8 +406,8 @@ function makaleBelgesi(d: KuralDegerleri, secenek: UretimSecenekleri): Document 
     'makale',
     [
       {
-        properties: sayfaOzellikleri(d, NumberFormat.DECIMAL, false, SectionType.NEXT_PAGE),
-        ...numaraAlani(d, false),
+        properties: sayfaOzellikleri(d, NumberFormat.DECIMAL, true),
+        ...numaraAlani(d),
         children: cocuklar,
       },
     ],
@@ -416,8 +425,8 @@ function belge(
     creator: 'Kazuist',
     title: s.baslik ?? (tur === 'tez' ? 'Tez şablonu' : 'Makale şablonu'),
     description: tur === 'tez' ? 'Kazuist tez şablonu' : 'Kazuist makale şablonu',
-    // Word asks to update the table of contents when the file opens; the entries fill from the headings.
-    features: { updateFields: true },
+    // With page numbers given, the table of contents is written complete and Word does not ask to update it.
+    ...(tur === 'tez' ? { pageNumbers: sayfaTahmini().tahminci } : {}),
     styles: stiller(d, tur),
     footnotes: {
       [DIPNOT_KAYNAK]: {
@@ -441,35 +450,12 @@ function belge(
   });
 }
 
-/**
- * Build the template as a ZIP byte array. The result is post-processed once: the table of contents styles
- * TOC 1-3 inherit Normal, so they get single spacing and no first line indent.
- */
+/** Build the template as a ZIP byte array. */
 export async function sablonUret(
   degerler: KuralDegerleri,
   tur: SablonTuru,
   secenek: UretimSecenekleri = {},
 ): Promise<Uint8Array> {
   const doc = tur === 'tez' ? tezBelgesi(degerler, secenek) : makaleBelgesi(degerler, secenek);
-  const ham = new Uint8Array(await Packer.toArrayBuffer(doc));
-  return icindekilerStilleriniDuzelt(ham);
-}
-
-const TOC_STIL = /(<w:style [^>]*w:styleId="TOC[123]"[^>]*>[\s\S]*?<w:pPr>)([\s\S]*?)(<\/w:pPr>)/g;
-
-/** TOC 1-3 styles: remove the first line indent and justification they inherit from Normal. */
-export function icindekilerStilleriniDuzelt(zip: Uint8Array): Uint8Array {
-  const dosyalar = unzipSync(zip);
-  const stil = dosyalar['word/styles.xml'];
-  if (!stil) return zip;
-  const yeni = strFromU8(stil).replace(TOC_STIL, (_m, bas: string, orta: string, son: string) => {
-    const temiz = orta
-      .replace(/<w:ind [^>]*firstLine="[^"]*"[^>]*\/>/g, '')
-      .replace(/<w:spacing [^>]*\/>/g, '')
-      .replace(/<w:jc [^>]*\/>/g, '');
-    const girinti = /<w:ind /.test(temiz) ? '' : '<w:ind w:firstLine="0"/>';
-    return `${bas}<w:spacing w:before="0" w:after="100" w:line="240" w:lineRule="auto"/>${girinti}${temiz}<w:jc w:val="left"/>${son}`;
-  });
-  dosyalar['word/styles.xml'] = strToU8(yeni);
-  return zipSync(dosyalar, { level: 6 });
+  return new Uint8Array(await Packer.toArrayBuffer(doc));
 }

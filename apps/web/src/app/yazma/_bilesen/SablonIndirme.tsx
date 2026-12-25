@@ -38,7 +38,10 @@ export function SablonIndirme({ kayit, ad }: { kayit: KuralKaydi; ad: string }) 
 
   return (
     <div>
-      <p className={styles.okuma}>{t.ipucu}</p>
+      <p className={styles.okuma}>
+        {kayit.tur === 'tez' ? `${t.ipucuTez} ` : null}
+        {t.ipucu}
+      </p>
       <div className={styles.eylemler}>
         <Dugme onClick={indir}>{tr.dergi.sablonIndir}</Dugme>
       </div>

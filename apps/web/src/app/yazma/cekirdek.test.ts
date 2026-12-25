@@ -188,13 +188,20 @@ describe('DOCX thesis template (SRS 6.3)', async () => {
     ])
       expect(p[n], n).toBeDefined();
   });
-  it('has exactly two sections: front matter in lower roman from 1, main text in decimal from 1', () => {
-    const sect = belge.match(/<w:sectPr>[\s\S]*?<\/w:sectPr>/g) ?? [];
-    expect(sect).toHaveLength(2);
-    expect(sect[0]).toContain('<w:pgNumType w:start="1" w:fmt="lowerRoman"/>');
-    expect(sect[1]).toContain('<w:pgNumType w:start="1" w:fmt="decimal"/>');
-    expect(sect[0]).toContain('<w:titlePg/>'); // the outer cover prints no number
-    expect(sect[1]).not.toContain('<w:titlePg/>');
+  const bolumler = (xml: string) => xml.match(/<w:sectPr>[\s\S]*?<\/w:sectPr>/g) ?? [];
+  it('has unnumbered covers and approval page, front matter in lower roman, main text in decimal from 1', () => {
+    const [kapak, on, ana, ...fazla] = bolumler(belge);
+    expect(fazla).toEqual([]);
+    expect(kapak).toContain('<w:pgNumType w:start="1" w:fmt="lowerRoman"/>');
+    expect(kapak).not.toMatch(/(header|footer)Reference/); // nothing prints a number there
+    expect(on).toContain('<w:pgNumType w:fmt="lowerRoman"/>'); // counts on from the covers
+    expect(on).toContain('<w:footerReference');
+    expect(ana).toContain('<w:pgNumType w:start="1" w:fmt="decimal"/>');
+    expect(ana).toContain('<w:footerReference');
+    // the first section ends with the approval page
+    const ilk = belge.slice(0, belge.indexOf('<w:sectPr>'));
+    expect(ilk).toContain('KABUL VE ONAY');
+    expect(ilk).not.toContain('ETİK BEYAN');
   });
   it('is A4 with the margins of the rules, in twips', () => {
     const sect = belge.match(/<w:sectPr>[\s\S]*?<\/w:sectPr>/g) ?? [];
@@ -247,9 +254,15 @@ describe('DOCX thesis template (SRS 6.3)', async () => {
       expect(toc).toContain('<w:jc w:val="left"/>');
     }
   });
-  it('has a table of contents field over headings 1 to 3 and asks Word to update fields', () => {
+  it('writes the table of contents filled in, so Word asks nothing on opening', () => {
     expect(belge).toContain('TOC \\h \\o &quot;1-3&quot;');
-    expect(p['word/settings.xml']).toContain('<w:updateFields/>');
+    expect(p['word/settings.xml']).not.toContain('updateFields');
+    expect(belge).not.toContain('w:dirty');
+    const satirlar = [...belge.matchAll(/<w:pStyle w:val="TOC[123]"\/>[\s\S]*?<\/w:p>/g)].map((m) => m[0]);
+    const basliklar = belge.match(/<w:pStyle w:val="Heading[123]"\/>/g) ?? [];
+    expect(satirlar).toHaveLength(basliklar.length);
+    // every row carries a page number
+    for (const s of satirlar) expect(s).toMatch(/PAGEREF[\s\S]*<w:t[^>]*>(\d+|[ivxl]+)<\/w:t>/);
   });
   it('writes the front matter in order and the main text after Giriş, each chapter on its own page', () => {
     const basliklar = [
@@ -295,9 +308,21 @@ describe('DOCX thesis template (SRS 6.3)', async () => {
   });
   it('has no title page flag in a thesis whose first section is not a cover', async () => {
     const z = await sablonUret({ ...d, sections: ['Özet', 'Giriş', 'Sonuç'] }, 'tez');
-    const sect = (parcalar(z)['word/document.xml'] as string).match(/<w:sectPr>[\s\S]*?<\/w:sectPr>/g) ?? [];
+    const sect = bolumler(parcalar(z)['word/document.xml'] as string);
     expect(sect).toHaveLength(2);
-    expect(sect[0]).not.toContain('<w:titlePg/>');
+    expect(sect[0]).toContain('<w:footerReference');
+    expect(sect[0]).toContain('<w:pgNumType w:start="1" w:fmt="lowerRoman"/>');
+  });
+  it('keeps the number on an ethics board approval, which is no thesis approval page', async () => {
+    const z = await sablonUret({ ...d, sections: ['Etik Kurul Onayı', 'Giriş'] }, 'tez');
+    expect(bolumler(parcalar(z)['word/document.xml'] as string)).toHaveLength(2);
+  });
+  it('leaves covers unnumbered even when the rules name no Giriş', async () => {
+    const z = await sablonUret({ ...d, sections: ['Dış Kapak', 'İç Kapak', 'Özet', 'Sonuç'] }, 'tez');
+    const sect = bolumler(parcalar(z)['word/document.xml'] as string);
+    expect(sect).toHaveLength(2);
+    expect(sect[0]).not.toContain('<w:footerReference');
+    expect(sect[1]).toContain('<w:footerReference');
   });
   it('falls back to one decimal section when the rules name no Giriş', async () => {
     const z = await sablonUret({ ...d, sections: ['Özet', 'Sonuç'] }, 'tez');
