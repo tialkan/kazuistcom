@@ -43,7 +43,7 @@ export function useKural(): {
   return { kural, cevapla };
 }
 
-/** The question itself: four answers and one button, so choosing with the arrow keys commits nothing. */
+/** The question itself: five answers and one button, so choosing with the arrow keys commits nothing. */
 export function KuralSorusu({
   secili = null,
   onCevap,
@@ -101,7 +101,7 @@ export function KuralDurumu({ kural, onDegistir }: { kural: Kural; onDegistir: (
       <button type="button" className="kazu-metin-dugme" onClick={onDegistir}>
         {K.degistir}
       </button>
-      {kural.cevap === 'beyan' ? ` ${K.beyanNot}` : null}
+      {kural.cevap === 'beyan' || kural.cevap === 'taslak_yasak' ? ` ${K.beyanNot}` : null}
     </p>
   );
 }

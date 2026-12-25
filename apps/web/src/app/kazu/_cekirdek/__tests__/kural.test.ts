@@ -55,19 +55,22 @@ describe('the gate in front of every request', () => {
     expect(fetch).toHaveBeenCalledTimes(0);
   });
 
-  it('keeps thesis text closed and preparation open while the rule is unknown', async () => {
-    vi.stubGlobal('localStorage', bellek());
-    const fetch = ag();
-    cevapla('bilinmiyor');
-    const acik: GorevId[] = [];
-    for (const g of GOREV)
-      await kapidanSor(await sorulan(g), AYAR).then(
-        () => acik.push(g),
-        (e: unknown) => expect(e).toBeInstanceOf(KuralKapaliHatasi),
-      );
-    expect(acik.sort()).toEqual(['iddia', 'konu', 'savunma', 'yeterlik']);
-    expect(fetch).toHaveBeenCalledTimes(acik.length);
-  });
+  it.each(['bilinmiyor', 'taslak_yasak'] as const)(
+    '%s keeps thesis text closed and preparation open',
+    async (c) => {
+      vi.stubGlobal('localStorage', bellek());
+      const fetch = ag();
+      cevapla(c);
+      const acik: GorevId[] = [];
+      for (const g of GOREV)
+        await kapidanSor(await sorulan(g), AYAR).then(
+          () => acik.push(g),
+          (e: unknown) => expect(e).toBeInstanceOf(KuralKapaliHatasi),
+        );
+      expect(acik.sort()).toEqual(['konu', 'savunma', 'yeterlik']);
+      expect(fetch).toHaveBeenCalledTimes(acik.length);
+    },
+  );
 
   it('asks when the rule allows it, and reads the answer again at the moment of sending', async () => {
     vi.stubGlobal('localStorage', bellek());

@@ -3,6 +3,9 @@ import { staticSecurityHeaders } from './src/server/security-headers.ts';
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Both would make `next dev` write an AGENTS.md into the repository on every start.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   output: 'standalone',
   reactStrictMode: true,
   transpilePackages: ['@kazuist/contracts', '@kazuist/i18n', '@kazuist/ui'],

@@ -164,7 +164,10 @@ export function KazuyaSor({
         />
       )}
       {!kural || kuralDegisiyor ? null : !acik ? (
-        <SabitSorular gorev={gorev} neden={kural.cevap === 'yok' ? 'yok' : 'bilinmiyor'} />
+        <SabitSorular
+          gorev={gorev}
+          neden={kural.cevap === 'yok' || kural.cevap === 'taslak_yasak' ? kural.cevap : 'bilinmiyor'}
+        />
       ) : !ayar ? (
         <p>
           {S.anahtarYok} <a href={AYARLAR}>{S.anahtarEkle}</a>

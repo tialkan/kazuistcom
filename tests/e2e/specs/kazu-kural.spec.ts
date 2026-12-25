@@ -102,6 +102,21 @@ async function ac2(page: Page, ad: string) {
   else await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
 }
 
+test('a university that allows AI but forbids uploading drafts keeps the desk closed', async ({
+  page,
+  baseURL,
+}) => {
+  const disari = await hazirla(page, baseURL);
+  await masada(page);
+  await cevapla(page, 'İzin veriyor, ama tez taslağını');
+  await expect(page.getByText('Üniversiteniz taslak yüklemeyi yasakladığı için')).toBeVisible();
+  await expect(sorDugmesi(page)).toHaveCount(0);
+  await expect(page.getByText('Bekleyen iş:')).toHaveCount(0);
+  await yolda(page);
+  await expect(sorDugmesi(page)).toBeEnabled();
+  expect(disari).toEqual([]);
+});
+
 test('"I do not know" keeps thesis text closed and gives the student the job of asking', async ({
   page,
   baseURL,

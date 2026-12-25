@@ -111,8 +111,12 @@ Kazu'ya ilk gönderimden önce öğrenciye üniversitesinin kuralı sorulur. Cev
 |---|---|
 | İzin veriyor | Bütün adımlar açık |
 | Beyan etmem şartıyla izin veriyor | Bütün adımlar açık; beyan taslağının yeri hatırlatılır |
+| İzin veriyor, ama tez taslağını yüklemeyi yasaklıyor | Yalnız konu, yeterlik ve savunma hazırlığı açık; yazım masasındaki bütün adımlar, öneri ve izleme raporu kapalı, yerlerine sabit soru listesi çalışır |
 | İzin vermiyor | Hiçbir metin gönderilmez; her adımın sabit soru listesi çalışır |
-| Bilmiyorum | Yalnız konu, iddia kartı, yeterlik ve savunma hazırlığı açık; öneri, izleme raporu, yapı, zor vaka ve bölüm metni kapalı. Enstitüye sorma işi çıkar |
+| Bilmiyorum | Bir üstteki gibi; ayrıca enstitüye sorma işi çıkar |
+
+Üçüncü cevap ayrı durur, çünkü Hacettepe rehberi yapay zekâyı bütünüyle yasaklamaz, taslağın yüklenmesini yasaklar. O
+öğrenci yalnız "izin veriyor" ile "izin vermiyor" arasında seçerse bölüm metni kurala aykırı olarak gönderilir.
 
 - Kapı `_cekirdek/kural.ts` dosyasındadır ve gönderimden hemen önce saklı cevabı yeniden okur. `sor` işlevini başka dosya
   çağıramaz (`kural.test.ts`). Yeni bir Kazu adımı bu dosyada karara bağlanmadan derlenmez.
