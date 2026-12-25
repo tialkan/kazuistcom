@@ -33,7 +33,8 @@ import {
   setTargetProfession,
 } from './account.ts';
 import { decideQueueItem, listFlags, listQueue, searchUsers, setFlag } from './admin.ts';
-import { getAuthContext } from './context.ts';
+import { codeMailFields } from './auth.ts';
+import { getAuthContext, type AuthContext } from './context.ts';
 import { confirmEduVerification, startEduVerification } from './edu.ts';
 import { checkIp, internalError, originAllowed, resolvePrincipal, withAuth, withPublic } from './guard.ts';
 import { apiError, json, rateLimited, readJson } from './http.ts';
@@ -62,6 +63,14 @@ const noContent = () => new Response(null, { status: 204, headers: { 'Cache-Cont
 
 /** Plan 14.6 (wt.149d): a form that sends a code answers 503 when no mail can go out, never a silent success. */
 const mailUnavailable = () => apiError('unavailable', tr.hata.epostaYok);
+
+/** The answer when no code may be mailed to this address now, else null. Better Auth's own paths: auth.ts. */
+async function overMailBudget(ctx: AuthContext, req: Request, to: string): Promise<Response | null> {
+  const r = await ctx.mailBudget.take(req.headers, to);
+  if (r === 'ok') return null;
+  if (r === 'site_full') return mailUnavailable();
+  return apiError('rate_limited', tr.hata.kodCokFazla, { 'Retry-After': String(r.retryAfterSec) });
+}
 
 export const meGet = withAuth({ rate: rules.meUser }, async (_req, p, ctx) => {
   const me = await getMe(ctx, p.userId);
@@ -137,6 +146,8 @@ export const eduStart = withAuth({ rate: rules.eduUser }, async (req, p, ctx) =>
   const body = EduVerificationStart.safeParse(await readJson(req));
   if (!body.success) return apiError('bad_request');
   if (!ctx.mailer.configured) return mailUnavailable();
+  const over = await overMailBudget(ctx, req, body.data.email);
+  if (over) return over;
   let r: Awaited<ReturnType<typeof startEduVerification>>;
   try {
     r = await startEduVerification(
@@ -203,6 +214,8 @@ export const kvkkGuestPost = withPublic(rules.kvkkGuestIp, async (req, ctx) => {
   const body = KvkkGuestRequestInput.safeParse(await readJson(req));
   if (!body.success) return apiError('bad_request');
   if (!ctx.mailer.configured) return mailUnavailable();
+  const over = await overMailBudget(ctx, req, body.data.contactEmail);
+  if (over) return over;
   const r = await createGuestKvkkRequest(ctx, body.data);
   if (r === 'invalid_identity') return apiError('bad_request');
   if (r === 'unavailable') return apiError('unavailable');
@@ -321,17 +334,6 @@ export const adminLedgerPost = notWired(AdminLedgerAdjustmentInput);
 export const adminReportsGet = notWired(null);
 
 /**
- * Paths under /api/auth whose only job is to e-mail a code (sign in, address check, reset, correction of a mistyped
- * address). They get the stricter per IP rule.
- */
-const mailPaths = [
-  '/email-otp/send-verification-otp',
-  '/email-otp/request-password-reset',
-  '/forget-password/email-otp',
-  '/email-otp/request-email-change',
-];
-
-/**
  * Better Auth handler behind the shared limiter. A code path answers 503 when no mail provider is configured
  * or when the provider failed during this request (Better Auth itself would answer 200). Neither answer says whether
  * the address has an account: the first check comes before the lookup, and when Better Auth sent nothing the provider
@@ -343,7 +345,7 @@ export async function authHandler(req: Request): Promise<Response> {
     const path = new URL(req.url).pathname.replace(/^\/api\/auth/, '');
     const d = await checkIp(ctx, req, rules.authIp);
     if (!d.ok) return rateLimited(d.retryAfterSec);
-    const sendsMail = req.method === 'POST' && mailPaths.includes(path);
+    const sendsMail = req.method === 'POST' && path in codeMailFields;
     if (sendsMail || (req.method === 'POST' && path === '/sign-up/email')) {
       const c = await checkIp(ctx, req, sendsMail ? rules.codeIp : rules.signUpIp);
       if (!c.ok) return rateLimited(c.retryAfterSec);
