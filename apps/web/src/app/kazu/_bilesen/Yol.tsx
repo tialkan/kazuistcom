@@ -47,7 +47,7 @@ const doldur = (s: string, v: Record<string, string | number>) =>
 const gun = (iso: string) =>
   new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
-type AlanMetni = { etiket: string; ipucu: string };
+type AlanMetni = { etiket: string; ipucu?: string };
 type AsamaMetni = { ad: string; ne: string; is: Record<string, string>; alan?: Record<string, AlanMetni> };
 const metin = (id: AsamaId): AsamaMetni => Y.asama[id];
 /** Fills in the article a text rests on; a master's and a doctorate rest on different ones. */

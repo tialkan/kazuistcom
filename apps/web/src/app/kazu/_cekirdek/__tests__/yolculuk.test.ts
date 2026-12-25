@@ -5,6 +5,7 @@ import {
   asamalar,
   ayEkle,
   azamiYariyil,
+  beyanYaz,
   coz,
   DUZEYLER,
   duzeltmeSonGun,
@@ -155,6 +156,12 @@ describe('permissions', () => {
     expect(simdiki(veriKaynagiSec(y, 'insan'))?.id).toBe('izinler');
   });
 
+  it('does not call back a student who has finished the writing, but keeps a missing approval visible', () => {
+    const y = kur(null, 'yl', 6, ['danisman', 'konu', 'dersler', 'yazim', 'teslim', 'savunma']);
+    expect(simdiki(y)?.id).toBe('sonrasi');
+    expect(izinEksik(veriKaynagiSec(y, 'insan'))).toBe(true);
+  });
+
   it('keeps warning until both the date and the number of the approval are written', () => {
     for (const kaynak of ['insan', 'kapali'] as const) {
       const y = veriKaynagiSec(hazir, kaynak);
@@ -196,7 +203,7 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
       ? [[yol, v]]
       : Object.entries(v as object).flatMap(([k, x]) => metinler(x, yol ? `${yol}.${k}` : k));
   const SURE =
-    /(?:\d+|\{\w+\}\.?|bir|iki|üç|dört|beş|altı|sonraki|bu)\s+(?:gün|ay|hafta|yarıyıl|yıl)(?!lar)\p{L}*|yılda en az|en az üç rapor|\{tarih\} tarihine kadar|dönemler de sayılır/iu;
+    /(?:\d+|\{\w+\}\.?|bir|iki|üç|dört|beş|altı|sonraki|bu)\s+(?:gün|ay|hafta|yarıyıl|yıl)(?!lar)\p{L}*|(?:birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı|yedinci)\s+(?:yarıyıl|ay|yıl)|en geç|yılda en az|en az üç rapor|\{tarih\} tarihine kadar|dönemler de sayılır/iu;
   const KAYNAK = /m\. (?:\d+\/\d+|\{\w+\})|(?:enstitü|üniversite)nüzün (?:kuralı|yönetmeliği)/iu;
 
   it('puts the article next to every limit of the journey', () => {
@@ -284,6 +291,21 @@ describe('stored journey', () => {
     expect(coz(JSON.stringify({ ...eski, durumSoruldu: 'evet' }))).not.toHaveProperty('durumSoruldu');
     const yeni = kur(y, 'dr', 6, ['danisman']);
     expect(coz(JSON.stringify(yeni))).toEqual(yeni);
+  });
+
+  it('keeps the answers about permissions and the declaration', () => {
+    const y = beyanYaz(veriKaynagiSec(kur(null, 'yl', 4, ['danisman']), 'yayin'), {
+      dogrulama: 'Asıl kaynaktan denetledim.',
+      bolumler: 'Yöntem',
+      metin: true,
+    });
+    const dolu = {
+      ...y,
+      alanlar: { ...y.alanlar, 'izinler.onayTarihi': '2026-12-01', 'izinler.onaySayisi': 'E-1' },
+      isler: { ...y.isler, 'izinler.1': true as const },
+    };
+    expect(coz(JSON.stringify(dolu))).toEqual(dolu);
+    expect(dolu.tamam).toEqual({ danisman: true, izinler: true });
   });
 
   it('drops what it cannot use instead of breaking the page', () => {

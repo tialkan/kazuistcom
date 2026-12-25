@@ -165,6 +165,41 @@ test('in the writing desk only the chosen section and the claim are sent', async
   expect(giden).not.toMatch(/Giriş metni|Gizli not/);
 });
 
+test('the declaration on the desk names the sections it knows and keeps the answers', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'kazu.yz.kayit.v1',
+      JSON.stringify([
+        { no: '1', tarih: '2026-12-20', adim: 'bolum2', model: 'anthropic/claude-haiku-5.5' },
+        { no: '2', tarih: '2026-12-21', adim: 'bolum2', model: 'anthropic/claude-haiku-5.5' },
+      ]),
+    );
+    if (localStorage.getItem('kazu.taslak.v1')) return;
+    const p = { type: 'paragraph', content: [{ type: 'text', text: 'Kararlar elle seçildi.' }] };
+    localStorage.setItem(
+      'kazu.taslak.v1',
+      JSON.stringify({ tur: 'tez', baslik: 'Deneme', govde: { type: 'doc', content: [p] } }),
+    );
+  });
+  const ac = async () => {
+    await page.goto('/kazu');
+    await page.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
+    await page.getByRole('button', { name: /Teslim öncesi kontrol/ }).click();
+  };
+  await ac();
+  await page.getByLabel(/yorumlarını nasıl doğruladınız/).fill('Her yorumu asıl kaynaktan denetledim.');
+  await page.getByLabel(/Hangi bölümler için/).fill('Yöntem');
+  await page.getByRole('checkbox', { name: 'Metni ben yazdım.' }).check();
+  await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('kazu.taslak.v1')))
+    .toMatch(/asıl kaynaktan.*"metin":true/);
+  await ac();
+  await expect(page.getByRole('textbox', { name: 'Beyan taslağı' })).toHaveValue(
+    /2 kez, 20 Aralık 2026 ile 21 Aralık 2026 arasında.*Bölüm: Yöntem\.\nDoğrulama: Her yorumu asıl kaynaktan denetledim\.\nMetni ben yazdım\. Çalışmanın sorumluluğu bana aittir\.$/,
+  );
+});
+
 test('a free model needs its own consent', async ({ page }) => {
   const { istekler } = await kur(page, [{ t: 'son' }], { model: 'deneme/model:free' });
   await page.addInitScript(() =>
