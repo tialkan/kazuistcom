@@ -121,6 +121,86 @@ small.yol-uyari {
   margin-bottom: 8px;
 }
 
+/* jobs of the semester and the institute's rules: closed until needed, so the stages stay in reach */
+.yol-kartlar {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+@media (min-width: 60rem) {
+  .yol-kartlar {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.yol-kart {
+  min-width: 0;
+  padding: 0 16px;
+  border: 1px solid var(--kz-color-border);
+  border-radius: var(--kz-radius-sm);
+  background: var(--kz-color-surface);
+}
+.yol-kart[open] {
+  padding-bottom: 12px;
+}
+.yol-kart summary {
+  min-height: 44px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  font-weight: 600;
+  cursor: pointer;
+}
+.yol-kart summary small {
+  margin-left: 6px;
+  font-weight: 400;
+}
+.yol-kart a {
+  display: inline-block;
+  padding: 4px 0;
+  color: inherit;
+}
+/* a long option must not widen a phone's page */
+.kazu-yol .kazu-alan {
+  grid-template-columns: minmax(0, 1fr);
+}
+.yol-ozet div {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--kz-color-border);
+}
+.yol-ozet dt {
+  font-size: 0.9rem;
+  color: var(--kz-color-text-muted);
+}
+.yol-ozet dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.yol-sonuc {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+.yol-sonuc li {
+  padding: 3px 0;
+}
+
+/* links to the sites where the literature is searched */
+.yol-baglar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.yol-baglar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+}
+
 /* what the copy button answers */
 .kazu-beyan [role='status'] p {
   margin: 8px 0 0;
