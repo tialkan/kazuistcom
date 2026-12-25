@@ -506,6 +506,12 @@ describe.each(backends)('account.purge on $name', (backend) => {
         [u.id],
       ),
     ).toEqual({ n: 1 });
+    // An alert written later about the kept billing rows can be cleaned with the same call.
+    await q(`insert into audit_log (action, subject_type, diff) values ('billing.x', 'billing', $1::jsonb)`, [
+      JSON.stringify({ userId: u.id }),
+    ]);
+    expect(await one('select audit_log_forget_user($1) as n', [u.id])).toEqual({ n: 1 });
+    expect(await q('select 1 from audit_log a where a::text like $1', [`%${u.id}%`])).toEqual([]);
     // A second run is a no-op (no second audit row).
     expect(await purgeAccount(deps(), { userId: u.id })).toEqual({
       status: 'skipped',

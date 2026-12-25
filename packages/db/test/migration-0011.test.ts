@@ -230,6 +230,24 @@ describe('migration 0011: the audit log forgets a purged account', () => {
     expect(await audit()).toEqual(before);
   });
 
+  it('does not let a users.email that is no address open other words of the trail', async () => {
+    for (const mail of ['basarili', 'kampus', '@', 'x@', '@example.invalid', '', 'a b@c', '.*', '.*@.*']) {
+      await pg.query('begin');
+      try {
+        await pg.query('update users set email = $1 where id = $2', [mail, other]);
+        // Only the row of the account itself, by its id.
+        expect((await rows<{ n: number }>('select audit_log_forget_user($1) n', [other]))[0]?.n, mail).toBe(
+          1,
+        );
+        const rest = (await audit()).filter((r) => r.action !== '08.other');
+        expect(rest, mail).toEqual(before.filter((r) => r.action !== '08.other'));
+      } finally {
+        await pg.query('rollback');
+      }
+    }
+    expect(await audit()).toEqual(before);
+  });
+
   it('takes the account out of every column and leaves the rest of the row and the other rows', async () => {
     const r = await rows<{ n: number }>('select audit_log_forget_user($1) n', [gone]);
     expect(r[0]?.n).toBe(6);
