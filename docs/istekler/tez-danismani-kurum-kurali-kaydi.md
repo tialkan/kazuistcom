@@ -2,6 +2,8 @@
 
 Kimden: tez-danismani (dal tez-danismani/riskten-koruma). Kime: hukuk-uyum. Hukuki metinler bu dalda değiştirilmedi.
 
+Durum: **yapıldı** (25 Aralık 2026, `cerezler.md` ve envanter; metinler taslak).
+
 ## Ne değişiyor
 
 `/kazu` ve `/kazu/yol`, Kazu'ya ilk gönderimden önce üniversitenin yapay zekâ kuralını sorar. Cevap tarayıcıda yeni bir

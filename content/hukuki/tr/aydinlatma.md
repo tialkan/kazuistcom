@@ -4,135 +4,116 @@ slug: aydinlatma
 route: /hukuki/aydinlatma
 lang: tr
 binding: true
-version: 2026-12-23.1
-date: 2026-12-23
+version: 2026-12-25.1
+date: 2026-12-25
 status: taslak
 consent_kind: aydinlatma
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 23 Aralık 2026. Bu sürümde yalnız yazım masası (/kazu) ve tez yol
-> haritası (/kazu/yol) eklendi: 2. bölümde hesapta saklama ve cihazda kalan veriler, 4. ve 5. bölümlerde "Kazu'ya sor"
-> (ADR-0041, ADR-0042). Üçüncü kişilerin verisi ve özel nitelikli veri için dayanak kesinleşmedi; değerlendirme
-> docs/kvkk/envanter.md, avukat soruları docs/istekler/mimar-kazu-belgeleri-hukuk-uyum.md dosyasındadır. Öteki bölümler
-> 15 Kasım 2026 sürümündeki gibidir: metin dar çekirdekli ilk yayını (ADR-0038 madde 8),
-> Almanya'daki Hetzner barındırmasını (ADR-0030, ADR-0033), kredi satışının kapalı olmasını
-> (apps/web/src/server/billing/acik.ts) ve tarayıcıdan OpenRouter'a giden BYOK akışını (packages/ai-gateway/src/byok)
-> yansıtır. Pratik ve Kalemcik üretimde gösterilmediği için pratik ilerlemesi ve yazma projeleri satırları çıkarıldı;
-> iOS uygulaması henüz olmadığı için iOS'a özgü satırlar "yayımlandığında" diye yazıldı. Satış kayıtları satırları
-> kredi satışı açıldığında geçerli olacak biçimde tutuldu. Yurt dışı aktarım dayanağı (KVKK m.9, Hetzner ile Standart
-> Sözleşme 2 ve beş iş günü içinde bildirim, docs/kvkk/hetzner-standart-sozlesme-bildirimi.md) tamamlanmadan bu metin
-> yayımlanamaz; aşağıdaki işaretler bu yüzden açıktır.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürüm yalnız ilk yayında gerçekten yapılan işlemeleri
+> anlatır. Platform yapay zekâsı ve günlük ücretsiz hak, kredi satışı, iOS uygulaması, Google ve Apple ile giriş,
+> tarayıcı bildirimi, analitik ve hesapta saklama ilk yayında kapalı olduğu için çıkarıldı; biri açılmadan önce satırı
+> geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). Haklar bölümü ve onay sözleri Kurul'un 18 Şubat 2026
+> tarihli ve 2026/347 sayılı ilke kararına göre düzeltildi (RG 24/3/2026, 33203). Yurt dışı aktarım dayanağı
+> (docs/kvkk/hetzner-standart-sozlesme-bildirimi.md) tamamlanmadan bu metin yayımlanamaz; aşağıdaki işaretler bu yüzden
+> açıktır.
 
 Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi ve Aydınlatma
 Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ (RG 10/3/2018, 30356)
-uyarınca hazırlanmıştır.
+uyarınca hazırlanmıştır. Amacı sizi bilgilendirmektir; bu metni kabul etmeniz istenmez.
 
 ## 1. Veri sorumlusu
 
-Kulular Bilişim Teknolojileri Ltd. Şti. ("Kazuist"). MERSİS: 0591095454600001. Adres: Kızılırmak Mah. 1450 Sk. Hayat Plaza No: 16 Çankaya / Ankara.
-KEP: {{KEP}}. İletişim: teknoloji@kulular.com.
+Kulular Bilişim Teknolojileri Ltd. Şti. ("Kazuist"). MERSİS: 0591095454600001. Adres: Kızılırmak Mah. 1450 Sk. Hayat
+Plaza No: 16 Çankaya / Ankara. Telefon: +90 505 781 48 46. E-posta: teknoloji@kulular.com. KEP: {{KEP}}.
 
 ## 2. Hangi verileri, hangi amaçla ve hangi hukuki sebeple işliyoruz
 
 | Veri | Amaç | Hukuki sebep (KVKK m.5) |
 |---|---|---|
-| E-posta, ad soyad, profil görseli | Hesap açma, giriş, hizmet bildirimleri | Sözleşmenin kurulması ve ifası (m.5/2-c) |
-| Giriş bilgileri: parola özeti, geçiş anahtarı (passkey) açık anahtarı, iki adımlı doğrulama anahtarı (şifreli), Google veya Apple ile girişte sağlayıcı hesap kimliği | Hesap güvenliği | m.5/2-c |
+| E-posta adresi, ad soyad | Hesap açma, adresin size ait olduğunu doğrulama, giriş, hizmet bildirimleri | Sözleşmenin kurulması ve ifası (m.5/2-c) |
+| Giriş bilgileri: parola özeti, geçiş anahtarı (passkey) açık anahtarı, iki adımlı doğrulama anahtarı (şifreli), e-postanıza gönderilen doğrulama kodu | Hesap güvenliği | m.5/2-c |
 | Oturum bilgisi: IP adresi, tarayıcı bilgisi, giriş yöntemi | Oturum yönetimi, kötüye kullanımın önlenmesi | Meşru menfaat (m.5/2-f) ve hukuki yükümlülük (m.5/2-ç) |
-| Günlük ücretsiz özet hakkı için IP adresinin ve hesap kimliğinin anahtarlı tek yönlü özeti | Ücretsiz hakkın ve işlem sınırlarının uygulanması; bir gün sonra silinir | m.5/2-f |
-| edu.tr e-posta adresi ve doğrulama kaydı | Öğrenci haklarının tanınması | m.5/2-c |
+| İşlem sınırı sayacı: IP adresi veya hesap numarası | Kısa sürede çok sayıda istek gönderilmesini önlemek; sayaç en çok bir gün tutulur | m.5/2-f |
+| edu.tr e-posta adresi ve doğrulama kaydı | Öğrenci olduğunuzun doğrulanması | m.5/2-c |
 | Hedef meslek, görünüm, hitap ve bildirim tercihleri | Kişiselleştirme | m.5/2-c |
-| Kaydettikleriniz, notlarınız, kılavuzdan çıkarılan kurallar ve alıntılar | İstediğiniz hizmetin sunulması | m.5/2-c |
-| Kaynaklı özete ve yazma araçlarına (/yazma) yazdığınız soru ve metin; yazım masası (/kazu) alttaki satırdadır | Özetin ve kural çıkarmanın yapılması; kişisel veriler maskelendikten sonra yapay zekâ sağlayıcısına gider, metin kayda yazılmaz | m.5/2-c |
-| Yazım masasında (/kazu) veya tez yol haritasında (/kazu/yol) "Hesabımda sakla" derseniz: çalışmanızın türü, başlığı ve tam metni, Kazu panelindeki notlarınız, yol haritanızdaki program, yarıyıl, tarih, işaret ve yanıtlarınız, Kazu'nun yorumları, tarayıcınızdaki yapay zekâ kullanım kaydının tamamı (tarih, adım, model adı, rastgele numara), belgenin oluşma ve değişme zamanı ile sürüm sayısı | Çalışmanızı hesabınızda tutmak, başka cihazdan açabilmeniz ve iki kopyanın birbirini ezmemesi. Saklama sırasında metin yapay zekâ sağlayıcısına gitmez ve kayda (log) yazılmaz | Size ait veriler için m.5/2-c |
-| Kendi anahtarınızla çıkarılan özetin cümleleri | Cümlelerin kaynakla yeniden doğrulanması; kaydedilmez | m.5/2-c |
-| Kredi satışı açıldığında: sipariş, ödeme durumu, fatura, iade talebi, kredi hareketleri, sipariş anındaki ön bilgilendirme formu ve sözleşme metni | Satış, faturalama, iade, kredi defteri, sözleşmenin ispatı | m.5/2-c ve m.5/2-ç |
-| Rıza ve onay kayıtları (hangi metnin hangi sürümünü ne zaman onayladığınız) | Onayların ispatı | m.5/2-ç ve m.5/2-e |
+| Kaydettikleriniz ve notlarınız | İstediğiniz hizmetin sunulması | m.5/2-c |
+| Arama kutusuna yazdıklarınız | Aramanın yapılması; kaydedilmez | m.5/2-c |
+| Kaynaklı özet için yazdığınız soru ve kendi anahtarınızla çıkarılan özetin cümleleri | Sorunun maskelenmesi, kaynakların seçilmesi ve cümlelerin kaynakla yeniden doğrulanması; ikisi de kaydedilmez | m.5/2-c |
+| Yazma araçlarına (/yazma) verdiğiniz belge ve metin | Biçim denetimi ve kısaltmalar cetveli; işlem süresince bellekte okunur, kaydedilmez | m.5/2-c |
+| Kabul ettiğiniz kullanım koşullarının ve size sunulan aydınlatma metninin sürümü ve tarihi; 18 yaş beyanınız; verdiğiniz veya geri aldığınız izinler | Sözleşmenin, bilgilendirmenin ve izinlerin ispatı | m.5/2-ç ve m.5/2-e |
 | KVKK başvurusu (kimlik numarası şifreli saklanır), kaldırma talebi | Taleplerin sonuçlandırılması | m.5/2-ç ve m.5/2-e |
-| Bildirim cihazı bilgisi | Web bildirimleri; iOS uygulaması yayımlandığında iOS bildirimleri | m.5/2-c |
-| Analitik ölçüm (etkinleştirilirse; kişisel veri tutmayacak biçimde) | Ürünün iyileştirilmesi | Açık rıza (m.5/1), yalnız çerez tercihinizle |
-| Pazarlama iletisi izni | Kampanya ve indirim duyuruları | Açık rıza (m.5/1) |
+| Kampanya e-postası izniniz ve e-posta adresiniz | Kampanya ve indirim duyuruları | Açık rıza (m.5/1); izin vermezseniz hiçbir hizmet etkilenmez |
 
-Kredi satışı henüz açılmamıştır; açıldığında kart bilgileriniz Kazuist'e gelmez, ödeme kuruluşu iyzico tarafından
-doğrudan alınır.
+### Yalnız cihazınızda kalanlar
 
-Bazı veriler yalnız tarayıcınızda kalır ve bize gönderilmez: rehberlerdeki işaretleriniz ve kendi YZ anahtarınız
-(BYOK). Yazım kuralları ve iz denetleyicisine (/tespit) yapıştırdığınız metin tarayıcınızda işlenir, cihazınızdan
-çıkmaz. Ayrıntı: [Çerez politikası](/hukuki/cerezler).
+Aşağıdakiler tarayıcınızda durur ve bize gönderilmez:
 
-Yazım masasındaki taslağınız, tez yol haritanız ve yapay zekâ kullanım kaydınız da siz istemedikçe bize gönderilmez,
-tarayıcınızda durur. "Hesabımda sakla" derseniz sonraki değişiklikler hesabınıza kendiliğinden kaydedilir. Hesabınızdaki
-çalışmayı başka bir cihazda açtığınızda orada yaptığınız değişiklikler de kaydedilir. "Hesabımdan kaldır" dediğinizde
-hesabınızdaki kopya silinir. Süreler ve yedekler: [Gizlilik politikası](/hukuki/gizlilik), 3. bölüm.
+- yazım masasındaki (/kazu) taslağınız ve tez yol haritanız (/kazu/yol),
+- yapay zekâ kullanım kaydınız ve üniversitenizin yapay zekâ kuralı için verdiğiniz cevap,
+- rehberlerdeki işaretleriniz,
+- kendi yapay zekâ anahtarınız,
+- yazım kuralları ve iz denetleyicisine (/tespit) yapıştırdığınız metin.
 
-Çalışmanızda başka kişilerin verisi olabilir: görüşme notu, dava ayrıntısı, sağlık bilgisi gibi. Çalışmanızı hesabınızda
-saklamadan ve Kazu'ya sormadan önce bu kişileri tanıtan bilgileri çıkarın ya da kod adıyla değiştirin.
+Ayrıntı: [Çerez politikası](/hukuki/cerezler).
 
-Yargı kararlarında geçen üçüncü kişilere ait veriler anonimleştirme politikamızla maskelenir;
-bu işleme ilişkin ayrıntı [Gizlilik politikası](/hukuki/gizlilik) ve
-[Telif ve kaldırma talebi politikası](/hukuki/kaldirma) sayfalarındadır.
+Çalışmanızda başka kişilerin verisi olabilir: görüşme notu, dava ayrıntısı, sağlık bilgisi gibi. Kazu'ya sormadan önce
+bu kişileri tanıtan bilgileri çıkarın ya da kod adıyla değiştirin.
+
+### Yargı kararlarındaki kişiler
+
+Yargı kararlarında geçen kişilere ait veriler anonimleştirme politikamızla maskelenir. Ayrıntı:
+[Gizlilik politikası](/hukuki/gizlilik) ve [Telif ve kaldırma talebi politikası](/hukuki/kaldirma).
 
 ## 3. Toplama yöntemi
 
-Veriler; kayıt, giriş ve hesap formları, ürün içindeki işlemleriniz, Google veya Apple ile giriş seçtiğinizde bu
-sağlayıcılar ve çerezler yoluyla elektronik ortamda toplanır. Kredi satışı açıldığında ödeme adımı, iOS uygulaması
-yayımlandığında iOS uygulaması da toplama yoluna eklenir.
+Veriler; kayıt, giriş ve hesap formlarından, ürün içindeki işlemlerinizden, çerezlerden ve bize gönderdiğiniz
+e-postalardan elektronik ortamda toplanır.
 
 ## 4. Kimlere aktarılır
 
 - Barındırma: Hetzner Online GmbH (Almanya). Kazuist'in uygulaması, veri tabanı ve dosya deposu Almanya'daki bir
-  Hetzner veri merkezinde çalışır; bu bir yurt dışı aktarımdır (aşağıda).
+  Hetzner veri merkezinde çalışır; bu bir yurt dışı aktarımdır (5. bölüm).
 - Yedekleme: {{YEDEK_SAGLAYICI_VE_KONUMU}}.
 - E-posta gönderim sağlayıcısı {{EPOSTA_SAGLAYICI_VE_KONUMU}}.
 - Kanunen yetkili kamu kurumları.
-- Kredi satışı açıldığında: ödeme kuruluşu iyzico, e-Arşiv fatura entegratörü ve mali müşavir.
-- Google veya Apple ile giriş seçerseniz ilgili sağlayıcı; bildirim açtıysanız tarayıcınızın bildirim hizmeti
-  (bildirim metninde kişisel veri ve içerik özeti yer almaz). iOS uygulaması yayımlandığında Apple'ın bildirim ve
-  satın alma hizmetleri de bu listeye eklenir.
-- Yapay zekâ sağlayıcıları: aşağıdaki üç yoldan, maskelemeden geçirilmiş metin. Ayrıntı:
-  [Yapay zekâ politikası](/hukuki/yapay-zeka).
 
-Yapay zekâ sağlayıcısına giden metin:
+### Kendi yapay zekâ anahtarınızı kullanırsanız
 
-1. Platform modunda (günlük ücretsiz hakla çıkarılan özet ve yazma araçlarında kural çıkarma) yalnız kişisel
-   verilerden arındırılmış (maskelenmiş) metin, Kazuist sunucusundan OpenRouter, Inc. (ABD) üzerinden, veri
-   toplamayan ve sıfır veri saklama koşulunu sağlayan uç noktalardaki modele gönderilir; yedek olarak doğrudan
-   Anthropic kullanılabilir.
-2. Kaynaklı özette kendi anahtarınızı kullandığınızda (BYOK) sorunuz önce Kazuist sunucusunda maskelenir;
-   maskelenmiş soru ve kaynak pasajları tarayıcınıza döner ve tarayıcınız bunları sizin OpenRouter
-   anahtarınızla doğrudan OpenRouter, Inc.'e (ABD) gönderir. Bu istekte Kazuist sunucusu OpenRouter'a bağlanmaz ve anahtarınızı görmez.
-3. Yazım masasında ve tez yol haritasında "Kazu'ya sor" dediğinizde o adımda yazdıklarınız ya da seçtiğiniz bölüm ile
-   çalışma türünüz veya programınız ve yarıyılınız gider. Maskelemeyi tarayıcınız yapar ve metni sizin OpenRouter
-   anahtarınızla doğrudan OpenRouter, Inc.'e (ABD) gönderir. Bu istek ve cevabı Kazuist sunucusundan geçmez. Maskeleme
-   bütün adları ve ayrıntıları yakalamaz; metnin gidecek hâlini göndermeden önce ekranda görebilirsiniz.
+Yapay zekâ yalnız siz kendi OpenRouter anahtarınızı eklerseniz ve bir düğmeye basarsanız çalışır. İstek tarayıcınızdan,
+sizin OpenRouter hesabınızla doğrudan OpenRouter, Inc.'e (ABD) gider. Kazuist sunucusu bu isteği göndermez ve
+anahtarınızı görmez.
+
+- Kaynaklı özette: sorunuz önce Kazuist sunucusunda maskelenir. Maskelenmiş soru ve kaynak pasajları tarayıcınıza
+  döner, oradan OpenRouter'a gider.
+- "Kazu'ya sor"da: o adımda yazdıklarınız ya da seçtiğiniz bölüm, çalışma türünüz veya programınız ve yarıyılınızla
+  birlikte gider. Metni tarayıcınız maskeler. İstek de cevap da Kazuist sunucusundan geçmez.
+- Tarayıcınız göndermeden önce metinde kimlik numarası, telefon, e-posta ya da IBAN kalıp kalmadığını yeniden denetler;
+  kalmışsa istek gönderilmez. Maskeleme ve bu denetim bütün adları ve ayrıntıları yakalamaz.
+- OpenRouter, IP adresinizi ve hesap bilgilerinizi kendi gizlilik politikasına göre işler.
+
+Ayrıntı: [Yapay zekâ politikası](/hukuki/yapay-zeka).
 
 ## 5. Yurt dışına aktarım
 
-Barındırma hizmeti nedeniyle yukarıdaki bütün hesap ve içerik verileri Almanya'daki veri merkezinde işlenir. Bu
+Barındırma hizmeti nedeniyle 2. bölümdeki tabloda yazan veriler Almanya'daki veri merkezinde işlenir. Bu
 aktarım KVKK m.9/4-(c) uyarınca Kişisel Verileri Koruma Kurulu'nun ilan ettiği standart sözleşmeyle (veri
 sorumlusundan veri işleyene, Standart Sözleşme 2) yapılır; sözleşme imzaların tamamlanmasından itibaren beş iş günü
 içinde Kurum'a bildirilir (KVKK m.9/5). Kazuist, bu sözleşme imzalanıp Kurum'a bildirilmeden hizmette kişisel veri
 işlemez [DOĞRULANACAK: Hetzner ile Standart Sözleşme 2'nin imzalandığı ve Kurum'a bildirildiği; imza alınamazsa bu
 bölüm başka bir m.9 yoluna göre yeniden yazılır].
 
-Diğer aktarımlar (e-posta sağlayıcısı, yedek deposu, Google, Apple, bildirim hizmetleri) için kullanılan yol,
-sağlayıcı seçildikçe bu bölüme yazılır [DOĞRULANACAK: docs/kvkk/aktarim.md tablosundaki açık satırlar].
-Yapay zekâ sağlayıcısına kişisel veri gönderilmemesi hedeflenir; metin her modda maskelenerek gönderilir. Kendi
-anahtarınızla yapılan isteklerde tarayıcınız, gönderimden önce metinde kimlik numarası, telefon, e-posta, IBAN gibi
-bir tanımlayıcının kalıp kalmadığını yeniden denetler; kalmışsa istek gönderilmez. Bu denetim kişi adlarını
-kapsamaz. Bu istek sizin OpenRouter hesabınızla yapıldığı için OpenRouter, IP adresinizi ve hesap
-bilgilerinizi kendi gizlilik politikasına göre işler.
+E-posta sağlayıcısı ve yedek deposu için kullanılan yol, sağlayıcı seçilince bu bölüme yazılır [DOĞRULANACAK:
+docs/kvkk/aktarim.md tablosundaki açık satırlar].
 
-## 6. Haklarınız (KVKK m.11)
+## 6. Haklarınız ve başvuru
 
-Kişisel verilerinizin işlenip işlenmediğini öğrenme; işlenmişse bilgi talep etme; işlenme amacını ve
-amacına uygun kullanılıp kullanılmadığını öğrenme; yurt içinde veya yurt dışında aktarıldığı üçüncü
-kişileri bilme; eksik veya yanlış işlenmişse düzeltilmesini isteme; KVKK m.7 şartlarıyla silinmesini
-veya yok edilmesini isteme; düzeltme ve silme işlemlerinin aktarılan üçüncü kişilere bildirilmesini
-isteme; münhasıran otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve
-kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz.
+Kanun'un 11. maddesi kapsamındaki haklarınız için bize başvurabilirsiniz. Başvurunuzu [başvuru formu](/hukuki/basvuru)
+ile, hesabınızdan (/hesap/kvkk) veya sistemimizde kayıtlı e-posta adresinizden teknoloji@kulular.com adresine
+iletebilirsiniz. Yazılı başvuru adresimiz 1. bölümdedir.
 
-Başvurunuzu [başvuru formu](/hukuki/basvuru) ile veya hesabınızdan (/hesap/kvkk) iletebilirsiniz.
 Başvurular talebin niteliğine göre en kısa sürede ve en geç otuz gün içinde ücretsiz sonuçlandırılır (KVKK m.13/2).
 Başvurunuz reddedilir, cevap yetersiz bulunur veya süresinde cevap verilmezse Kişisel Verileri Koruma Kurulu'na
 şikâyette bulunabilirsiniz (KVKK m.14).
+
+Güncelleme tarihi: 25 Aralık 2026.

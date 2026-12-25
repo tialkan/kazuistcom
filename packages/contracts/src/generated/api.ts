@@ -1881,6 +1881,7 @@ export interface components {
         Consent: {
             kind: components["schemas"]["ConsentKind"];
             version: string;
+            /** @description Carries no meaning for the privacy notice kinds and `yas_beyani`; read `kind`. */
             granted: boolean;
             /** Format: date-time */
             at: string;
@@ -1888,10 +1889,22 @@ export interface components {
         ConsentInput: {
             kind: components["schemas"]["ConsentKind"];
             version: string;
+            /**
+             * @description The decision. `aydinlatma_sunuldu`, `aydinlatma_okundu` and `yas_beyani` state a fact, so false is
+             *     refused with 400 for them.
+             */
             granted: boolean;
         };
-        /** @enum {string} */
-        ConsentKind: "aydinlatma" | "acik_riza_analitik" | "acik_riza_pazarlama" | "kullanim_kosullari" | "on_bilgilendirme" | "mesafeli_sozlesme" | "cayma_istisnasi" | "yz_aktarim" | "abonelik_sozlesmesi" | "yillik_taahhutname" | "yz_ucretsiz_katman";
+        /**
+         * @description Rows of three different natures (ADR-0044). Accepting terms or a contract: `kullanim_kosullari` and the
+         *     order texts. A privacy notice that was given, never consent: `aydinlatma_sunuldu` (shown),
+         *     `aydinlatma_okundu` (the user said they read and understood it) and `aydinlatma` (clients before v1.8; new
+         *     clients do not send it). Optional permission: `acik_riza_pazarlama` and the other explicit consents.
+         *     `yas_beyani` is the declaration, made while accepting the terms, of being 18 or older; its `version` is the
+         *     version of the terms. New values may be added; clients ignore kinds they do not know.
+         * @enum {string}
+         */
+        ConsentKind: "aydinlatma" | "acik_riza_analitik" | "acik_riza_pazarlama" | "kullanim_kosullari" | "on_bilgilendirme" | "mesafeli_sozlesme" | "cayma_istisnasi" | "yz_aktarim" | "abonelik_sozlesmesi" | "yillik_taahhutname" | "yz_ucretsiz_katman" | "aydinlatma_sunuldu" | "aydinlatma_okundu" | "yas_beyani";
         Profession: {
             id: string;
             label: string;

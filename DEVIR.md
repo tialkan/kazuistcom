@@ -7,6 +7,23 @@
   `yanitlar/ornek-yapay.json` içindeki `beklenen` de değişir. Okurun işi: `docs/kazu/olcum-okur-yonergesi.md`.
 - Açık: canlı koşu, kör okuma ve etiketleme yapılmadı; hiçbir model eşiği ölçülmedi.
 
+## 25 Aralık 2026, hukuki metinler yalnız BYOK yayınına göre (hukuk-uyum/metin-duzeltmeleri)
+
+- Yedi metin 2026-12-25.1 sürümünde ve hâlâ taslak. Kapalı özellikler metinlerden çıktı; açılmadan önce geri eklenecek
+  yerler `content/hukuki/README.md`, "Kapalı özellikler" tablosunda.
+- Yeni tarayıcı kaydı eklenirse `cerezler.md` 2. bölüme satır gerekir: `apps/web/test/cerez-anahtarlari.test.ts` yakalar.
+- Metinler PR #144 ve #145'in davranışını anlatır; ikisi main'e girmeden yayımlanmaz. #145 girince testteki `BEKLEYEN` silinir.
+- İstekler: `docs/istekler/hukuk-uyum-{riza-ekrani-metni,ilk-yayin-arayuz-metinleri,adr-0041-ek-madde-47}.md`.
+
+## 25 Aralık 2026, mimar: rıza kayıtları ve kaynakça motoru (mimar/riza-ve-kaynakca-kararlari)
+
+- Sözleşme 1.8.0, migration 0010: `consent_kind` listesine `aydinlatma_sunuldu`, `aydinlatma_okundu`, `yas_beyani` (ADR-0044,
+  Önerildi). Eski istemci ve eski satırlar değişmeden çalışır. Sıra: önce migration, sonra uygulama.
+- Arayüz henüz eski: kayıt formu ve hatırlatma aydınlatma için hâlâ onay istiyor. İş listesi ADR-0044'ün sonunda, `kimlik`'in.
+- Aydınlatmanın verilip verilmediği `privacyNoticeKinds` ile okunur; `granted` bu türlerde anlam taşımaz.
+- ADR-0045 (kabul edildi, Tarık): kaynakça motoru jgm/citeproc, citeproc-js alınmaz. plan.md 384. satır
+  buna göre değişti. Motorun tarayıcıda çalıştığı henüz denenmedi.
+
 ## 25 Aralık 2026, yazma: gerçek Word dosyası (yazma/word-dosyasi, yol haritası 1.3)
 
 - `/kazu`: dipnot (`kazu/_editor/`), tezde dolu içindekiler ve Roma/Arap sayfa bölümleri, blok kimlikleri, tanınmayan
