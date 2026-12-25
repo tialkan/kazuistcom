@@ -1,3 +1,20 @@
+## 26 Aralık 2026, yz-gecidi: süzgeç ve kullanım kaydı (yz-gecidi/suzgec)
+
+- Süzgecin yeni kuralları `kazu/_cekirdek/suzgec.ts`'te, örnekleri `__tests__/suzgec-ornekleri.json`'da. Ölçüm, sınır ve kural
+  çıkarma ölçütü `docs/kazu/danismanlik-ilkeleri.md`, "Tırnaksız hazır metin". Ayrı küme artık görüldü: yeni kural için yeni bir
+  ayrı küme yazılmalı.
+- Kurallar kelime kelime okur, `.*` kullanmaz. 100.000 karakterlik girdi testi vardır; yeni kural onu yavaşlatmasın.
+- `nedenler()` her satırın elenme nedenini verir; `eval/danisman/olc.ts` bunu kural kural raporlar. Yorum metni loglanmaz.
+- `kazu.yz.kayit.v1` satırında `durum` alanı: metin çıkarken `gonderildi`, tam cevapla `cevap`. Alan yoksa cevaplanmıştır (eski
+  kayıt). Tarayıcıdan çıkan her istek sayılır; anahtarın reddedildiği istek de. Sayfa cevap gelmeden kapanırsa satır
+  `gonderildi` kalır.
+- Bilinen sınır: iptal edilen gönderim çalışmayı değiştirmez, bu yüzden hesaptaki kopyaya ancak bir sonraki kayıtla gider. Cevap
+  gelmeyen bölümün adı beyana kendiliğinden yazılmaz.
+- Telefon: `+` ya da `00` ile başlayan ve sıfırsız yazılan numaralar maskelenir. Uzun sayı (`longNumbers`) maskelenmez,
+  gönderilmeden önce gösterilir. Uyarılmış sayılar yalnız sayfa açıkken bellekte durur, saklanmaz.
+- Hukuki metin ve ADR-0041 bu dalla güncellenmedi; cümleler `docs/istekler/yz-gecidi-suzgec-kayit.md`'de. Yayımdan önce gerekir.
+- Açık: gerçek modelle ölçülmedi (anahtar yok).
+
 ## 25 Aralık 2026, yedek süresi ve silme listesi metinlerde (hukuk-uyum/yedek-suresi)
 
 - `gizlilik` ve `aydinlatma` 2026-12-25.2 sürümünde, hâlâ taslak. 30 gün yalnız yedekleme düzenli çalışırken geçerlidir;

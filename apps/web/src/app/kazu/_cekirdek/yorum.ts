@@ -18,7 +18,7 @@ import {
 import { nameSpans, normalize } from '@kazuist/casuist/validator';
 import { dipnotIsaretli, isaretsiz } from './analiz.ts';
 import { sistemMetni, type Dal, type GorevId } from './istem.ts';
-import { yazmaNedeni, type YazmaKurali } from './suzgec.ts';
+import { YAZMA_KURALLARI, yazmaNedeni } from './suzgec.ts';
 
 export const TURLER = ['soru', 'eksik', 'belirsiz', 'celiski'] as const;
 export type YorumTuru = (typeof TURLER)[number];
@@ -253,7 +253,8 @@ export function bitti(ham: string): boolean {
 }
 
 /** Why a line was dropped: `baglanti` its quote is not in the text, `bicim` a missing or unknown part. */
-export type ElemeNedeni = 'baglanti' | 'bicim' | 'dis_bilgi' | 'hazir_metin' | YazmaKurali;
+export const ELEME_NEDENLERI = ['baglanti', 'bicim', 'dis_bilgi', 'hazir_metin', ...YAZMA_KURALLARI] as const;
+export type ElemeNedeni = (typeof ELEME_NEDENLERI)[number];
 type Denetlenen =
   | { t: 'son' }
   | { t: 'is'; neden: ElemeNedeni | null; metin: string }
