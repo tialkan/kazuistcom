@@ -14,7 +14,13 @@ Yol haritası bölüm 7, karar 2 uygulandı (`apps/web/src/app/kazu/_cekirdek/ku
   hatırlanır.
 
 Dipnot kararı da gönderilen metni etkiler: yazım masası belgenin tamamını panele verdiğinde "Kazu'ya sor" seçilen bölümün
-dipnotlarını da gönderir. Dipnotlar aynı maskelemeden geçer ve önizlemede görünür.
+dipnotlarını da gönderir. Dipnotlar aynı maskelemeden geçer ve önizlemede görünür. Masa bugün hâlâ dipnotsuz belge verir.
+
+Bu maskeleme atıf yapılan yazar adlarını yakalamıyor. `node eval/danisman/olc.ts` ölçümü: setteki gizlenmesi gereken 5
+uydurma bilgiden 4'ü açık gidiyor (soyadı ve "SOYAD, Ad" biçimleri ile ipucusuz görüşmeci soyadı); telefon gizleniyor.
+Dipnotta yazar adı çok olduğu için dipnotlar gönderilince açık giden ad artar. CLAUDE.md "yalnız anonim veya maskeli metin
+gider" der: masa dipnotları göndermeden önce ya casuist `packages/casuist/src/answer/names.ts` dosyasını genişletmeli
+(`docs/uzmanlik/yz-gecidi.md` bölüm 8) ya da yayımlanmış yazar adının açık gitmesi hukuk-uyum kararına bağlanmalı.
 
 ## İstenen
 
