@@ -27,10 +27,12 @@ const al = () => (istemci ??= yeniIstemci());
 export const passkeyDestekleniyor = () =>
   typeof window !== 'undefined' && typeof window.PublicKeyCredential === 'function';
 
-/** Sign in with a passkey; true when a session was opened. `hatirla` is the "Beni hatırla" box. */
-export async function passkeyIleGiris(hatirla: boolean): Promise<boolean> {
+/** Sign in with a passkey: null when a session was opened, else the text to show. `hatirla` is "Beni hatırla". */
+export async function passkeyIleGiris(hatirla: boolean): Promise<string | null> {
   const r = await al().signIn.passkey({ fetchOptions: { headers: hatirlaBasligi(hatirla) } });
-  return !r?.error;
+  if (!r?.error) return null;
+  const e = r.error as { code?: string; message?: string };
+  return e.code === 'hesap_kapali' && e.message ? e.message : tr.form.passkeyHata;
 }
 
 /** Register a passkey for the signed in user: null on success, else the text to show. */

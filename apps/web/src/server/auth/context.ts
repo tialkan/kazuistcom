@@ -36,6 +36,7 @@ export interface ContextDeps {
 
 export function createAuthContext(deps: ContextDeps): AuthContext {
   const { config, mailer } = deps;
+  const now = deps.now ?? (() => new Date());
   const limiter = new RateLimiter(deps.store ?? new MemoryRateLimitStore());
   const staff = config.staffNoticeEmail;
   const mailBudget = new MailBudget({
@@ -50,13 +51,13 @@ export function createAuthContext(deps: ContextDeps): AuthContext {
   });
   return {
     db: deps.db,
-    auth: createAuth(deps.db, config, mailer, deps.hooks ?? noAccountHooks, { limiter, mailBudget }),
+    auth: createAuth(deps.db, config, mailer, deps.hooks ?? noAccountHooks, { limiter, mailBudget, now }),
     hooks: deps.hooks ?? noAccountHooks,
     limiter,
     mailBudget,
     mailer: deps.mailer,
     config: deps.config,
-    now: deps.now ?? (() => new Date()),
+    now,
   };
 }
 

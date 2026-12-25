@@ -17,6 +17,22 @@
       "konu": "Kazuist: günlük kod iletisi sınırı doldu",
       "metin": "Son 24 saatte {tavan} kod iletisi istendi ve sınır doldu. E-postayla giriş, adres doğrulama ve parola sıfırlama şu anda çalışmıyor; parola ve passkey ile giriş çalışıyor. Beklenen bir yoğunluksa sunucuda MAIL_CODE_DAILY_LIMIT değerini yükseltin."
     },
+    "basvuru": {
+      "konu": "Kazuist: bekleyen başvuru ({sayi})",
+      "yeni": "Yeni",
+      "doluyor": "Süre doluyor",
+      "kvkk": "KVKK başvurusu",
+      "kaldirma": "Kaldırma talebi",
+      "kayit": "kayıt {no}",
+      "cevap": "cevap için son gün {gun}",
+      "sonuc": "sonuç için son gün {gun}",
+      "gizleme": "gizleme kararı için son an {an}",
+      "son": "Başvurunun içeriği bu iletide yer almaz. Okuma ve cevaplama adımları: docs/runbook/basvurular.md."
+    },
+    "hesapKapandi": {
+      "konu": "Kazuist hesabınız kapatıldı",
+      "metin": "Hesabınız kapatıldı. Verileriniz {tarih} günü silinir.\n\nVazgeçerseniz o güne kadar giriş sayfasında \"Parola yerine tek kullanımlık kod isteyin\" ile gelen kodu girip hesabınızı geri açabilirsiniz. O günden sonra geri açılamaz.\n\nHesabı siz kapatmadıysanız kodla girip hesabı geri açın ve parolanızı değiştirin."
+    },
     "sozlesme": {
       "konu": "Kazuist sipariş belgeleriniz",
       "metin": "Siparişiniz için onayladığınız ön bilgilendirme formu ve sözleşme PDF olarak ektedir. Belgeleri saklayabilirsiniz."
@@ -31,6 +47,9 @@
     "cokFazla": "Çok fazla deneme yaptınız. Lütfen biraz sonra yeniden deneyin.",
     "kodCokFazla": "Bu adrese kısa sürede çok fazla kod istendi. Gelen kutunuzdaki son kodu kullanın ya da bir süre sonra yeniden deneyin. Hesabınız varsa parolanızla ya da passkey ile giriş yapabilirsiniz.",
     "parolaBekleme": "Bu adres için art arda yanlış parola girildi. Kısa bir süre bekleyip yeniden deneyin. Beklemek istemezseniz e-postanıza gelen kodla ya da passkey ile giriş yapabilirsiniz.",
+    "hesapGeriAcilabilir": "Bu adresteki hesabınız kapatılmış. Verileriniz {tarih} günü silinecek; o güne kadar hesabınızı geri açabilirsiniz.",
+    "hesapKapali": "Bu hesap kapatılmış. Geri açmak için giriş sayfasında tek kullanımlık kod isteyin ve gelen kodu girin.",
+    "hesapSiliniyor": "Bu adresteki hesap kapatılmış ve geri açma süresi dolmuş. Verileriniz siliniyor. Silme bitince aynı adresle yeni hesap açabilirsiniz.",
     "eduDegil": "Lütfen edu.tr uzantılı kurum e-posta adresinizi girin.",
     "kodHatali": "Kod hatalı veya süresi dolmuş.",
     "eduKullanimda": "Bu kurum e-posta adresi başka bir hesapta doğrulanmış. Her adres yalnız bir hesapta kullanılabilir.",
@@ -233,7 +252,9 @@
       "onay": "Hesabımın kapatılacağını ve oturumlarımın sonlandırılacağını anladım.",
       "sil": "Hesabımı sil",
       "siliniyor": "Hesabınız kapatılıyor.",
-      "silindi": "Hesabınız kapatıldı. Veri silme işlemi saklama kuralları çerçevesinde sıraya alındı.",
+      "sure": "Hesabınız hemen kapanır, verileriniz {gun} gün sonra silinir. Bu süre içinde giriş sayfasında e-postanıza gelen kodu girerek hesabınızı geri açabilirsiniz. Süre dolunca geri açılamaz.",
+      "abonelik": "Aboneliğiniz varsa hesap kapanınca sona erer; hesabı geri açmak aboneliği geri getirmez.",
+      "silindi": "Hesabınız kapatıldı. Verileriniz {tarih} günü silinir. Vazgeçerseniz o güne kadar giriş sayfasında tek kullanımlık kod isteyip hesabınızı geri açabilirsiniz.",
       "islemHata": "Hesabınız kapatılamadı. Lütfen yeniden deneyin."
     },
     "riza": {
@@ -560,6 +581,10 @@
     "kodHata": "Kod hatalı veya süresi dolmuş.",
     "passkeyDugme": "Passkey ile devam edin",
     "passkeyHata": "Passkey doğrulaması tamamlanamadı.",
+    "geriAcBaslik": "Hesabınız kapatılmış",
+    "geriAc": "Hesabı geri açın",
+    "geriAcmaktanVazgec": "Kapalı kalsın",
+    "geriAcVazgecildi": "Hesabınız kapalı kaldı.",
     "digerYollar": "Diğer yollar",
     "ikinciAdimBaslik": "İki adımlı doğrulama",
     "ikinciAdimAciklama": "Doğrulama uygulamanızdaki 6 haneli kodu girin.",

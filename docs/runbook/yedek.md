@@ -73,8 +73,12 @@ Listedeki bir hesap veritabanında açık görünürse `disk-check.sh` `deleted-
 
 - Sunucu eski bir sağlayıcı anlık görüntüsüne döndürülmüştür. Uygulamalar durdurulur ve `restore.sh` çalıştırılır; betik son
   veritabanı yedeğini ve depodaki listeyi uygular.
-- Destek hesabı kullanıcının isteğiyle yeniden açmıştır. Listeden çıkarılır, yoksa sonraki geri yüklemede silinir:
+- Hesap veritabanında elle yeniden açılmıştır. Listeden çıkarılır, yoksa sonraki geri yüklemede silinir:
   `/opt/kazuist/infra/backup/backup.sh reopened <hesap numarası>`.
+
+Kullanıcının giriş sayfasında kendi açtığı hesap (silme isteğinden sonraki 14 gün) listeden kendiliğinden düşer: sunucu
+denetim kaydına `user.deletion_cancelled` yazar, sonraki `backup.sh deletions` (15 dakikada bir) hesabı listeden çıkarır.
+Bu iki adım arasında geri yükleme yapılırsa hesap yeniden kapanır; sahibi aynı yolla yine açar.
 
 Bu düzenin kapsamadıkları, geri yüklemeden sonra elle bakılır ve olay kaydına yazılır:
 

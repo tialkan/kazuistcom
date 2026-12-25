@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
+import { getAuthContext } from '@/server/auth/context';
 import { requirePageSession } from '@/server/auth/page-session';
+import { odemeAcik } from '@/server/billing/acik';
 import { AltSayfa } from '../../_bilesen/AltSayfa';
 import { AccountDeletion } from './silme';
 
@@ -21,7 +23,7 @@ export default async function VerilerimPage() {
           <a href="/api/v1/me/export?format=csv">{s.csv}</a>
         </li>
       </ul>
-      <AccountDeletion />
+      <AccountDeletion gun={(await getAuthContext()).config.purgeGraceDays} odeme={odemeAcik()} />
     </AltSayfa>
   );
 }

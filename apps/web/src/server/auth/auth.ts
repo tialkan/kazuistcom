@@ -19,6 +19,8 @@ import { betterAuthLog } from './log.ts';
 import { noteMail, type Mailer } from './mailer.ts';
 import type { MailBudget, MailLimits } from './mail-budget.ts';
 import { passwordBackoff, type RateLimiter } from './rate-limit.ts';
+import { restoreHeader } from './restore-header.ts';
+import { closedAccount, dayTr, restoreAccount } from './restore.ts';
 import { rememberMe, sessionExpiry } from './remember-me.ts';
 import { isFactorPath, mayChangeFactors } from './step-up.ts';
 import { stripUnprovenAccess } from './unproven.ts';
@@ -44,10 +46,11 @@ export interface AuthConfig {
   staffNoticeEmail?: string;
 }
 
-/** Limits that need the request as Better Auth reads it: its body may be JSON or form encoded. */
-export interface AuthLimits {
+/** The limits run in the hooks: they need the body as Better Auth reads it, JSON or form encoded. */
+export interface AuthDeps {
   limiter: RateLimiter;
   mailBudget: MailBudget;
+  now: () => Date;
 }
 
 interface HookCtx {
@@ -131,7 +134,7 @@ export function createAuth(
   config: AuthConfig,
   mailer: Mailer,
   hooks: AccountHooks,
-  { limiter, mailBudget }: AuthLimits,
+  { limiter, mailBudget, now }: AuthDeps,
 ) {
   const rpID = new URL(config.baseUrl).hostname;
   const socialProviders: Record<string, unknown> = {};
@@ -144,6 +147,24 @@ export function createAuth(
     headers: Headers,
   ): Promise<{ session: { id: string }; user: { id: string; emailVerified: boolean } } | null> =>
     auth.api.getSession({ headers });
+
+  /**
+   * A code for a closed account. The code is checked like the endpoint itself does, so without the right one the answer
+   * is that of any address; checkVerificationOTP keeps a right one valid for the choice and the sign in that follows.
+   */
+  const openClosedAccount = async (headers: Headers, email?: string, otp?: string) => {
+    const closed = email && otp ? await closedAccount(db, email, config.purgeGraceDays) : null;
+    if (!closed || !email || !otp) return;
+    await auth.api.checkVerificationOTP({ body: { email, type: 'sign-in', otp } });
+    if (closed.purgeAt <= now())
+      throw new APIError('FORBIDDEN', { code: 'hesap_siliniyor', message: tr.hata.hesapSiliniyor });
+    if (headers.get(restoreHeader) !== '1')
+      throw new APIError('FORBIDDEN', {
+        code: 'hesap_geri_acilabilir',
+        message: tr.hata.hesapGeriAcilabilir.replace('{tarih}', dayTr(closed.purgeAt)),
+      });
+    await restoreAccount(db, config.secret, closed.id, config.purgeGraceDays, now());
+  };
 
   const auth = betterAuth({
     appName: 'Kazuist',
@@ -262,6 +283,7 @@ export function createAuth(
           if (wait) throw tooMany(tr.hata.parolaBekleme, wait);
           return;
         }
+        if (ctx.path === '/sign-in/email-otp') return openClosedAccount(headers, bodyText('email'), bodyText('otp'));
         const field = newPasswordFields[ctx.path];
         if (field) {
           const password = bodyText(field);
@@ -337,12 +359,19 @@ export function createAuth(
       },
       session: {
         create: {
-          /** A deleted account cannot open sessions; every session records how it was opened. */
+          /**
+           * A deleted account cannot open sessions; every session records how it was opened. Whoever gets here holds the
+           * password or a passkey of the account, so the answer may say that it is closed and how to open it again; the
+           * way back from Google and Apple is a redirect, which only knows false.
+           */
           before: async (session, ctx) => {
             const [u] = await db
               .select({ deletedAt: schema.users.deletedAt })
               .from(schema.users)
               .where(eq(schema.users.id, session.userId));
+            const path = (ctx as HookCtx | null)?.path ?? '';
+            if (u?.deletedAt && !/^\/(callback|oauth2|sign-in\/social)/.test(path))
+              throw new APIError('FORBIDDEN', { code: 'hesap_kapali', message: tr.hata.hesapKapali });
             if (!u || u.deletedAt) return false;
             const prior = (session as { authMethod?: string | null }).authMethod ?? null;
             return {

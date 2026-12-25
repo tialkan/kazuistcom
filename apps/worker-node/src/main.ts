@@ -8,6 +8,7 @@ import {
   apnsTransport,
   iysUnavailable,
   smtpTransport,
+  staffNoticeTick,
   vapidTransport,
   type NotifyDeps,
 } from './notify/index.ts';
@@ -30,6 +31,8 @@ if (!url) {
 const pool = new pg.Pool({ connectionString: url, max: 5 });
 pool.on('error', (err) => log('pool error', safeErrorFields(err)));
 
+const email = env.MAIL_SMTP_URL ? smtpTransport(env.MAIL_SMTP_URL, env.MAIL_FROM || undefined) : undefined;
+
 function notifyDeps(): NotifyDeps | undefined {
   if (!env.APP_URL) {
     log('notify.send disabled: APP_URL is not set');
@@ -39,7 +42,7 @@ function notifyDeps(): NotifyDeps | undefined {
     db: pool,
     appUrl: env.APP_URL,
     iys: iysUnavailable,
-    email: env.MAIL_SMTP_URL ? smtpTransport(env.MAIL_SMTP_URL, env.MAIL_FROM || undefined) : undefined,
+    email,
     webPush:
       env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY && env.VAPID_SUBJECT
         ? vapidTransport({
@@ -77,8 +80,11 @@ const billingTick = async () => {
   await daily();
   await notices();
 };
+// kimlik: KVKK applications and takedown requests to STAFF_NOTICE_EMAIL; catches its own errors, so it goes first.
+const staffNotices = staffNoticeTick({ db: pool, to: env.STAFF_NOTICE_EMAIL, email, log });
 // yazma (plan 10.5): one kalemcik.daily job per Istanbul day; independent of billing.
 const tick = async () => {
+  await staffNotices();
   await kalemcik();
   if (billing !== unavailableBilling) await billingTick();
 };

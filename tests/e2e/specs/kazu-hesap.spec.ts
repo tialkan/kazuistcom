@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
+import { adresiDogrula } from './_eposta.ts';
 
 /**
  * The account copy of the /kazu draft and the thesis journey (ADR-0042) against the real API and PostgreSQL. A second
@@ -18,6 +19,7 @@ async function oturum(page: Page, uc: 'sign-up' | 'sign-in', email: string, base
     data: { email, password, ...(uc === 'sign-up' ? { name: 'Kalite Deneme' } : {}) },
   });
   expect(r.status(), await r.text()).toBe(200);
+  if (uc === 'sign-up') await adresiDogrula(page, email, baseURL);
 }
 async function ikinciCihaz(browser: Browser, email: string, baseURL: string | undefined): Promise<Page> {
   const page = await (await browser.newContext({ baseURL, locale: 'tr-TR' })).newPage();

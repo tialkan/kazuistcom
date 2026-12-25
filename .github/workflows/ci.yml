@@ -286,6 +286,10 @@ jobs:
             echo "IYZICO_MERCHANT_ID=ci"
             # Mailpit from infra/docker-compose.dev.yml; MAIL_SMTP_URL is critical for /api/health (plan 14.6).
             echo "MAIL_SMTP_URL=smtp://127.0.0.1:1025"
+            # Without it the body of /api/health is degraded in production.
+            echo "STAFF_NOTICE_EMAIL=ci@example.invalid"
+            # The e2e run signs up more accounts than the daily default expects.
+            echo "MAIL_CODE_DAILY_LIMIT=1000"
           } > app.env
       - name: web /api/version commit and /api/health 200 with dependencies up
         run: |

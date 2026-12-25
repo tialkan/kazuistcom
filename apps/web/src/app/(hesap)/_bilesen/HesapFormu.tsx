@@ -6,6 +6,7 @@ import { Dugme, FormAlani } from '@kazuist/ui';
 import { EpostaDogrulama } from './EpostaDogrulama';
 import styles from './hesap.module.css';
 import { istek } from './istek';
+import { restoreHeader } from '@/server/auth/restore-header';
 import { hatirlaBasligi, passkeyDestekleniyor, passkeyIleGiris } from './passkey';
 import { aydinlatmaSunuldu, kampanyaYaz, kosullariKabulEt } from './riza-kaydi';
 import { BagliMetin, KosulKutusu } from './RizaEtiketi';
@@ -47,6 +48,8 @@ export function HesapFormu(
   const [kampanyaHata, setKampanyaHata] = useState(false);
   const [dogrulanacak, setDogrulanacak] = useState<string | null>(null);
   const [hatirla, setHatirla] = useState(false);
+  /** The code of a closed account that can still be opened again (server/auth/restore.ts). */
+  const [kapali, setKapali] = useState<{ otp: string; mesaj: string } | null>(null);
 
   const git = () => window.location.assign(sonra);
 
@@ -116,13 +119,23 @@ export function HesapFormu(
     setBilgi(f.kodGonderildi);
   }
 
-  async function kodIleGiris(data: FormData) {
+  async function kodIleGiris(otp: string, geriAc = false) {
     const r = await istek('/api/auth/sign-in/email-otp', {
-      govde: { email: eposta, otp: String(data.get('otp') ?? '') },
-      basliklar: hatirlaBasligi(hatirla),
+      govde: { email: eposta, otp },
+      basliklar: { ...hatirlaBasligi(hatirla), ...(geriAc ? { [restoreHeader]: '1' } : {}) },
     });
     if (r.ok) git();
-    else setError(r.mesaj ?? f.kodHata);
+    else if (r.kod === 'hesap_geri_acilabilir' && r.mesaj) setKapali({ otp, mesaj: r.mesaj });
+    else {
+      setKapali(null);
+      setError(r.mesaj ?? f.kodHata);
+    }
+  }
+
+  async function geriAc(otp: string) {
+    setBusy(true);
+    await kodIleGiris(otp, true);
+    setBusy(false);
   }
 
   async function ikinciAdim(data: FormData) {
@@ -140,10 +153,10 @@ export function HesapFormu(
       return;
     }
     setBusy(true);
-    const ok = await passkeyIleGiris(hatirla).catch(() => false);
+    const hata = await passkeyIleGiris(hatirla).catch(() => f.passkeyHata);
     setBusy(false);
-    if (ok) git();
-    else setError(f.passkeyHata);
+    if (hata) setError(hata);
+    else git();
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -153,7 +166,7 @@ export function HesapFormu(
     const data = new FormData(e.currentTarget);
     try {
       if (kind === 'kayit') await kayit(data);
-      else if (kip === 'kod') await kodIleGiris(data);
+      else if (kip === 'kod') await kodIleGiris(String(data.get('otp') ?? ''));
       else if (kip === 'totp') await ikinciAdim(data);
       else await parolaIleGiris(data);
     } finally {
@@ -199,6 +212,30 @@ export function HesapFormu(
       ) : null}
     </div>
   );
+
+  if (kapali)
+    return (
+      <section className={styles.dar} aria-labelledby="hesap-kapali">
+        <h2 id="hesap-kapali">{f.geriAcBaslik}</h2>
+        <p role="status">{kapali.mesaj}</p>
+        <div className={styles.eylemler}>
+          <Dugme disabled={busy} aria-busy={busy} onClick={() => void geriAc(kapali.otp)}>
+            {busy ? f.bekleyin : f.geriAc}
+          </Dugme>
+          <Dugme
+            tur="ikincil"
+            disabled={busy}
+            onClick={() => {
+              setKapali(null);
+              setKip('parola');
+              setBilgi(f.geriAcVazgecildi);
+            }}
+          >
+            {f.geriAcmaktanVazgec}
+          </Dugme>
+        </div>
+      </section>
+    );
 
   if (kip === 'totp')
     return (
