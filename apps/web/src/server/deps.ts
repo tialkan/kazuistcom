@@ -2,6 +2,7 @@ import { logError } from '@kazuist/log';
 import { Valkey } from 'iovalkey';
 import nodemailer from 'nodemailer';
 import pg from 'pg';
+import { smtpOptions } from './auth/mailer.ts';
 import type { HealthDeps, Ping } from './health.ts';
 
 /**
@@ -116,14 +117,12 @@ export function cachedPing(ping: Ping, okMs = 300_000, failMs = 60_000, now: () 
   };
 }
 
-/** SMTP transport used only by the probe; short timeouts so a hung provider is a failure, not a stuck socket. */
-function mailTransport(url: string): MailVerify {
-  return nodemailer.createTransport({
-    url,
-    connectionTimeout: 5000,
-    greetingTimeout: 5000,
-    socketTimeout: 5000,
-  });
+/**
+ * SMTP transport used only by the probe: the connection rules of the mails themselves, so a provider that offers no
+ * encryption fails here too, with short timeouts so a hung provider is a failure and not a stuck socket.
+ */
+export function mailTransport(url: string, plainLoopback = true): MailVerify {
+  return nodemailer.createTransport(smtpOptions(url, { connectMs: 5000, idleMs: 5000 }, plainLoopback));
 }
 
 export interface ClientFactories {
@@ -131,7 +130,11 @@ export interface ClientFactories {
   valkey: (url: string) => ValkeyPing;
   mail: (url: string) => MailVerify;
 }
-const realFactories: ClientFactories = { pool: sharedPool, valkey: sharedValkey, mail: mailTransport };
+const realFactories: ClientFactories = {
+  pool: sharedPool,
+  valkey: sharedValkey,
+  mail: (url) => mailTransport(url),
+};
 
 /**
  * Probes for /api/health over the shared clients. A missing URL rejects without creating a client. The mail probe
@@ -143,9 +146,10 @@ export function createHealthDeps(
 ): HealthDeps {
   const probe =
     (name: 'DATABASE_URL' | 'VALKEY_URL' | 'MAIL_SMTP_URL', make: (url: string) => Ping): Ping =>
-    () => {
+    async () => {
       const url = env[name];
-      return url ? make(url)() : Promise.reject(new Error('not configured'));
+      if (!url) throw new Error('not configured');
+      await make(url)();
     };
   let mailPing: Ping | undefined;
   return {
