@@ -227,10 +227,11 @@ const ESKI_VERI = 'izinler.veri';
 const KAYNAKLAR = 'izinler.kaynaklar';
 /**
  * The old answer is still written, so a page of the older version, open in another tab or on another device, reads the
- * strictest source and keeps its warning.
+ * strictest source and keeps its warning. For `uretim` and `acik` it had no answer, and its "published" would tell the
+ * student not to wait for a permission; it gets none and asks again.
  */
 const eskiDeger = (k: readonly VeriKaynagi[]): string =>
-  !k.length ? '' : (k.find((v) => v === 'insan' || v === 'kapali') ?? 'yayin');
+  k.find((v) => v === 'insan' || v === 'kapali') ?? (k.includes('yayin') ? 'yayin' : '');
 /** An older page writes only its own answer; when the two disagree, that one came later. */
 export function veriKaynaklari(y: Yolculuk): readonly VeriKaynagi[] {
   const eski = y.alanlar[ESKI_VERI] ?? '';

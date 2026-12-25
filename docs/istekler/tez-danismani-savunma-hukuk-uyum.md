@@ -2,6 +2,8 @@
 
 İsteyen: tez-danismani, 26 Aralık 2026. Dayanak: `docs/kararlar.md`, "Savunma cevapları ve yapay zekâ".
 
+Bu istek, savunmayı açık sayan `tez-danismani-ucretsiz-model.md` metnini bu noktada geçersiz kılar.
+
 Kurumu taslak yüklemeyi yasaklayan, "bilmiyorum" diyen ya da ücretsiz model seçen öğrencide açık kalan adımlar artık yalnız
 **tez konusu** ve **yeterliktir**. Şu cümleler savunmayı hâlâ açık sayar:
 

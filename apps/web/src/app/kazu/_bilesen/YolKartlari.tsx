@@ -97,14 +97,16 @@ export function DonemKarti({
               />{' '}
               {metin[is]}
             </label>
-            {is === 'izleme' ? (
-              <button type="button" className="kazu-metin-dugme" onClick={onIzleme}>
-                {Y.izlemeUyari.git}
-              </button>
-            ) : null}
           </li>
         ))}
       </ul>
+      {isler.includes('izleme') ? (
+        <p>
+          <button type="button" className="kazu-metin-dugme" onClick={onIzleme}>
+            {Y.izlemeUyari.git}
+          </button>
+        </p>
+      ) : null}
     </Kart>
   );
 }

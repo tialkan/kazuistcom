@@ -309,6 +309,24 @@ test('nobody is taken for a law student: without a field the desk asks for one',
   await expect(panel.getByLabel(/En güçlü itiraz/)).toHaveValue('Bir itiraz.');
 });
 
+test('hard cases written before the field question stay on a desk without a field', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('kazu.taslak.v1')) return;
+    const vakalar = [{ tur: 'sinir', mevcut: 'Eski vakam', oneri: '', fark: '', kabul: '' }];
+    localStorage.setItem(
+      'kazu.taslak.v1',
+      JSON.stringify({ tur: 'tez', baslik: 'Eski taslak', calisma: { vakalar } }),
+    );
+  });
+  await page.goto('/kazu');
+  await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
+  const panel = page.getByRole('complementary', { name: 'Kazu' });
+  await panel.getByRole('button', { name: /Zor vaka ve karşı görüş/ }).click();
+  await expect(panel.locator('textarea').first()).toHaveValue('Eski vakam');
+  await expect(panel.getByRole('button', { name: 'Vaka ekle' })).toBeVisible();
+  await expect(panel.getByRole('heading', { name: "Kazu'nun yorumu" })).toBeVisible();
+});
+
 test('outside law the desk asks for a rival explanation instead of a case', async ({ page }) => {
   await page.goto('/kazu');
   await page.getByLabel('Çalışmanın geçici başlığı').fill('Deneme');
