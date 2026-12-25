@@ -205,3 +205,109 @@ small.yol-uyari {
 .kazu-beyan [role='status'] p {
   margin: 8px 0 0;
 }
+
+/* the correction list, on the road map and in the panel: cards, so that a phone needs no table */
+.kazu-duzeltme__liste {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.kazu-duzeltme__satir {
+  margin: 0 0 8px;
+  border: 1px solid var(--kz-color-border);
+  border-radius: var(--kz-radius-sm);
+}
+.kazu-duzeltme__ac {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kazu-duzeltme__ac > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.kazu-duzeltme__ac small {
+  color: var(--kz-color-text-muted);
+}
+.kazu-duzeltme__alanlar {
+  padding: 4px 10px 10px;
+}
+.kazu-duzeltme .kazu-alan {
+  grid-template-columns: minmax(0, 1fr);
+}
+.kazu-duzeltme__iki {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 0 12px;
+}
+.kazu-duzeltme .kazu-metin-dugme,
+.yol-kart__git button,
+.yol-masa button,
+.yol-masa a {
+  min-height: 44px;
+}
+.yol-kart__git {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.yol-genis {
+  grid-column: 1 / -1;
+}
+
+/* the backup line of the road map; on the desk it is pulled up under the bar */
+.yol-yedek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  margin: 8px 0;
+}
+.yol-yedek .kazu-yedek,
+.yol-yedek .kazu-yedekten {
+  margin: 0;
+}
+.yol-yedek [role='status'] {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* the next job at the top of the panel, with the ways to the road map and the list */
+.yol-masa p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  margin: 0;
+}
+.yol-masa {
+  margin: 0 0 12px;
+}
+.yol-masa .kazu-metin-dugme {
+  text-align: left;
+}
+.yol-masa a {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+.yol-adim {
+  scroll-margin-top: 72px;
+}
+.yol-adim:focus {
+  outline: none;
+}
+/* Safari draws a select as low as its text */
+.kazu .kazu-alan select {
+  min-height: 44px;
+}

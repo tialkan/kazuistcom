@@ -28,12 +28,12 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    // The paste and heading specs in Safari's engine too. Off unless asked for: CI installs only chromium.
+    // The paste, heading and correction list specs in Safari's engine too. Off unless asked for: CI installs only chromium.
     ...(process.env.KAZUIST_E2E_WEBKIT
       ? [
           {
             name: 'webkit',
-            testMatch: /kazu-(yapistirma|basliklar)\.spec\.ts/,
+            testMatch: /kazu-(yapistirma|basliklar|duzeltme)\.spec\.ts/,
             use: { ...devices['Desktop Safari'] },
           },
         ]

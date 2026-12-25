@@ -1,5 +1,6 @@
 import { KazuTaslakBody } from '@kazuist/contracts';
 import { describe, expect, it } from 'vitest';
+import { bosSatir } from '../../_cekirdek/duzeltme.ts';
 import { dusenler } from '../yapistirma.ts';
 import { yedekAdi, yedekCoz, yedekOlustur, YEDEK_EN_COK } from '../yedek.ts';
 
@@ -54,6 +55,24 @@ describe('backup file', () => {
       yedek: { taslak: { tur: 'tez', baslik: 'Ad', govde: derin }, yolculuk: null },
     });
     expect(KazuTaslakBody.safeParse({ tur: 'tez', govde: derin }).success).toBe(true);
+  });
+
+  it('carries the correction list alone or with the rest, and older files open without one', () => {
+    const satir = {
+      ...bosSatir('juri'),
+      istek: 'Yöntemi açıkla',
+      durum: 'yaptim' as const,
+      kaynakId: 'word:3',
+    };
+    const r = yedekCoz(yedekOlustur({ taslak: null, yolculuk: null, duzeltme: [satir] }));
+    expect(r).toEqual({ ok: true, yedek: { taslak: null, yolculuk: null, duzeltme: [satir] } });
+    expect(JSON.parse(yedekOlustur({ taslak, yolculuk: null, duzeltme: [] }))).not.toHaveProperty('duzeltme');
+    // A list of a later version is not left out in silence.
+    const dosya = JSON.parse(yedekOlustur({ taslak, yolculuk: null })) as object;
+    expect(yedekCoz(JSON.stringify({ ...dosya, duzeltme: { surum: 2, satirlar: [] } }))).toEqual({
+      ok: false,
+      neden: 'surum',
+    });
   });
 
   it('refuses what is not ours, another version, content it cannot open and oversize files', () => {

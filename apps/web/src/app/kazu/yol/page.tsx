@@ -36,7 +36,7 @@ export default function KazuYol() {
         <Yol
           hesapAcik={kazuHesabiAcik()}
           veri={kurVerisi()}
-          metin={{ hesap: tr.hesap.ac, ...Y.yukleme }}
+          metin={{ hesap: tr.hesap.ac, ...Y.yukleme, yedekAc: Y.yedek.ac, yedekHata: Y.yedek.hata }}
           tanitim={
             <>
               <Tanitim metin={Y.tanitim} />

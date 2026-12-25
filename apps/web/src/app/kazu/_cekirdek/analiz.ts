@@ -206,6 +206,10 @@ const KAYNAKCA = /^(?:kaynakça|kaynaklar)$/u;
 const SONUC =
   /^(?:(?:[\p{L}\d]+\.? )?bölüm\s*[:.\p{Pd}]?\s*)?(?:genel )?(?:(?:tartışma|değerlendirme)(?:,| ve) )?sonuç(?:lar)?(?:(?:,| ve) (?:genel )?(?:öneri(?:ler)?|değerlendirme(?:ler)?|tartışma))*$/u;
 
+/** Headings with nothing under them; the reference list is not waited for. */
+export const bosBolumler = (b: readonly Bolum[]): Bolum[] =>
+  b.filter((x) => x.baslik && x.toplam === 0 && !KAYNAKCA.test(ad(x.baslik)));
+
 /**
  * The automatic checks; the reader-only checks are ticked by hand in the panel. `iskelet` holds the headings that this
  * kind of work starts with, so a deleted abstract counts as missing, and a seminar paper is not asked for one.
@@ -218,7 +222,7 @@ export function otomatikKontroller(
 ): Kontrol[] {
   const b = bolumler(govde);
   const notlar = b.reduce((t, x) => t + x.not, 0);
-  const bosBolum = b.filter((x) => x.baslik && x.toplam === 0 && !KAYNAKCA.test(ad(x.baslik)));
+  const bosBolum = bosBolumler(b);
   const dolu = (uyan: RegExp) => b.some((y) => uyan.test(ad(y.baslik)) && y.toplam > 0);
   const gerekli = (x: string) => iskelet.some((y) => ad(y) === ad(x));
   const iddiaDolu = Object.values(c.iddia).every((v) => v.trim().length > 0);
