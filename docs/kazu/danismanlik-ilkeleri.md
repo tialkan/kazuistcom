@@ -111,21 +111,25 @@ Kazu'ya ilk gönderimden önce öğrenciye üniversitesinin kuralı sorulur. Cev
 |---|---|
 | İzin veriyor | Bütün adımlar açık |
 | Beyan etmem şartıyla izin veriyor | Bütün adımlar açık; beyan taslağının yeri hatırlatılır |
-| İzin veriyor, ama tez taslağını yüklemeyi yasaklıyor | Yalnız konu, yeterlik ve savunma hazırlığı açık; yazım masasındaki bütün adımlar, öneri ve izleme raporu kapalı, yerlerine sabit soru listesi çalışır |
+| İzin veriyor, ama tez taslağını yüklemeyi yasaklıyor | Yalnız konu ve yeterlik hazırlığı açık; yazım masasındaki bütün adımlar, öneri, izleme raporu ve savunma cevapları kapalı, yerlerine sabit soru listesi çalışır |
 | İzin vermiyor | Hiçbir metin gönderilmez; her adımın sabit soru listesi çalışır |
 | Bilmiyorum | Bir üstteki gibi; ayrıca enstitüye sorma işi çıkar |
 
 Üçüncü cevap ayrı durur, çünkü Hacettepe rehberi yapay zekâyı bütünüyle yasaklamaz, taslağın yüklenmesini yasaklar. O
 öğrenci yalnız "izin veriyor" ile "izin vermiyor" arasında seçerse bölüm metni kurala aykırı olarak gönderilir.
 
+Savunma cevapları 26 Aralık 2026'da kapandı (`docs/kararlar.md`): katkı, yöntem, örneklem ve itiraz cevabı yayımlanmamış
+tezin özetidir ve aynı içerikteki iddia kartı zaten kapalıydı. Savunma hazırlığını taslak yükleme sayan açık bir kurum hükmü
+bulunmadı; gerekçe kapının kendi içinde tutarlı olmasıdır. Sabit soru listesi yerinde durur.
+
 - Kapı `_cekirdek/kural.ts` dosyasındadır ve gönderimden hemen önce saklı cevabı yeniden okur. `sor` işlevini başka dosya
   çağıramaz (`kural.test.ts`). Yeni bir Kazu adımı bu dosyada karara bağlanmadan derlenmez.
 - Örnek verilen iki kural 25 Aralık 2026'da kaynağından okundu: Hacettepe Üniversitesi üretken yapay zekâ rehberi (Şubat
   2026, bölüm 4.2) ve Ankara Üniversitesi yönergesi (Senato 20 Ağustos 2026, m. 7/1-b ve ç). Bağlantılar `Kural.tsx`
   içindedir; metin değişince okuma tarihiyle birlikte güncellenir.
-- **Ücretsiz model** (yol haritası bölüm 7, karar 2): adı `:free` ile biten model ve `openrouter/free` yalnız konu,
-  yeterlik ve savunma adımlarında kullanılır. Tez metni ve onun özeti (yazım masasındaki bütün adımlar, öneri, izleme
-  raporu) böyle bir modele gitmez; daha önce verilmiş "ücretsiz model" onayı da bunu açmaz. Öğrenci nedenini, "Ücretli bir
+- **Ücretsiz model** (yol haritası bölüm 7, karar 2): adı `:free` ile biten model ve `openrouter/free` yalnız konu
+  ve yeterlik adımlarında kullanılır. Tez metni ve onun özeti (yazım masasındaki bütün adımlar, öneri, izleme raporu,
+  savunma cevapları) böyle bir modele gitmez; daha önce verilmiş "ücretsiz model" onayı da bunu açmaz. Öğrenci nedenini, "Ücretli bir
   model seçin" bağlantısını ve adımın sabit soru listesini görür. Kapı aynı yerdedir (`modelAcik`).
 - Beyan taslağı sekiz bilgi taşır: araç, model, tarih aralığı, aşama, amaç, bölüm, doğrulama yolu, sorumluluk. Kazu'nun
   bilmediği yer köşeli ayraçla boş kalır; "Metni ben yazdım" gibi cümleler öğrenci işaretlemeden eklenmez.
@@ -182,7 +186,19 @@ Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya d
 - Veri insandan ya da kapalı bir kaynaktan geliyorsa izin, veri toplamadan önce yazılı alınır (YÖK Bilimsel Araştırma ve
   Yayın Etiği Yönergesi m. 4/2-ı). Yol haritasında "İzinler" aşaması bu yüzden yazımdan önce gelir.
 - Onay tarihi ve sayısı yazılmadan uyarı kalkmaz; aşamayı "tamamladım" diye işaretlemek de kaldırmaz.
-- Yalnız yayımlanmış kaynak kullanan öğrenci aşamayı tek işaretle geçer.
+- Veri kaynağı beş seçenektir, birden çoğu işaretlenir ve her birinin notu görünür: insan, kapalı kaynak, kendi ürettiği veri,
+  herkese açık veri seti, yalnız yayımlanmış metin. Son seçenek öbürleriyle birlikte işaretlenmez ve aşamayı tek işaretle bitirir.
+- Kalıcı izin uyarısı yalnız insan ve kapalı kaynakta çıkar. Kendi verisini üreten ve açık veri kullanan öğrenciye izin
+  gerekip gerekmediğini danışmanına ve enstitüsüne sorması söylenir. Kazu "izin gerekmez" demez.
+- Katılımcı varsa onam metni işi, başvurudan önce çıkar (Yönerge m. 4/2-g).
+- Kayıt: `izinler.kaynaklar` bütün seçimi, `izinler.veri` en sıkı olanı tutar (üretilen ve açık veride boştur); eski sürüm yalnız ikincisini okur. İkisi
+  uyuşmazsa eski sürümün yazdığı geçerlidir. `veriKaynaklari` "Veri toplama ve çözümleme" aşamasının da girdisi olacaktır.
+
+### Tez izleme raporu
+
+Doktorada izleme aşaması yazımla yan yana yürür ve sıradaki iş olmaz. Bu yüzden rapor, öneri kabul edildikten teslime kadar
+dönem kartının ilk işidir (m. 21/4) ve işaretlenmemişse kart açık gelir. Teslim aşaması, izleme tamamlanmadıysa üç rapor
+koşulunu (m. 22/3) hatırlatır.
 
 ### Süre uyarısı
 
@@ -208,7 +224,10 @@ Yönetmeliğin senatoya bıraktığı konuda madde numarası yazılmaz, "enstit�
 - Alan altı seçenekten biridir; serbest metin değildir, çünkü adı sağlayıcıya maskesiz gider. Sorular
   `docs/uzmanlik/tez-danismani.md` 8. bölümden gelir; her alanı bir danışman okuyana kadar sentezdir.
 - Hukuk dışında zor vakanın yerini rakip açıklama ve sağlamlık denemesi alır. Rakip açıklamayı öğrenci yazar; Kazu üretmez.
-- Alan seçilmemişse masa eskisi gibi çalışır. Yol haritasında seçilen alan tez masasında kendiliğinden kullanılır.
+- Alan seçilmemişse ipuçları nötrdür, altıncı adım alanı seçtirir; modele giden yönerge değişmez. Bu soru gelmeden vaka
+  yazmış öğrencinin vakaları ve "Kazu'ya sor" düğmesi yerinde kalır. Yol haritasında seçilen alan tez masasında kendiliğinden kullanılır.
+- Alanın etiketi cevapla birlikte modele gider, ipucu gitmez. Etiket değişikliği bu yüzden istem değişikliği sayılır, ölçüm
+  ister; ipucu düzeltmesi istemez.
 - Yüksek lisansta yenilik istenmez. Doktorada m. 15/6'daki üç nitelikten hangisinin hedeflendiği sorulur, var ya da yok denmez.
 - Bu farklar isteme ek olarak girer (`Dal`, `istem.ts`); alan ve düzey bilinmiyorsa istem değişmez. Ölçüm seti
   (sürüm 30-3) her eki en az bir örnekle sınar; canlı koşu henüz yapılmadı.

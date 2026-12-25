@@ -115,7 +115,7 @@
     },
     "iddia": {
       "baslik": "İddia kartı",
-      "aciklama": "Konuyu bir cümlelik, araştırılabilir bir iddiaya indirelim. İlk iddia geçicidir; araştırma ilerledikçe daralabilir.",
+      "aciklama": "Konuyu bir cümlelik, araştırılabilir bir iddiaya indirelim. İlk iddia geçicidir; araştırma ilerledikçe daralabilir. Veri topluyorsanız beklentinizi veriden önce yazın; sonradan değiştirdiyseniz bunu çalışmanızda açıkça söyleyin.",
       "soru": {
         "sorun": "Araştırma sorunuz ne?",
         "cevap": "Bir cümlelik cevabınız ne?",
@@ -191,11 +191,15 @@
       "ipucu": {
         "aciklama": "Üçüncü bir etken, ters yönde bir ilişki, seçim yanlılığı, başka bir okuma.",
         "ayiran": "İki açıklamayı birbirinden ayıracak gözlem.",
-        "saglamlik": "Ölçüm, örneklem, dönem, karşılaştırma tabanı ya da kaynak seçimi.",
-        "sonuc": "Değiştirmediyseniz nedenini yazın."
+        "saglamlik": "Ölçüm, örneklem, dönem, karşılaştırma tabanı ya da kaynak seçimi. Yalnız uygun çıkanı değil, bütün denediklerinizi yazın.",
+        "sonuc": "Neyi neden değiştirdiğinizi, değiştirmediyseniz nedenini yazın."
       },
       "cevap": "Cevabınız: iddianızı açıklığa kavuşturuyor, daraltıyor ya da bir maliyeti kabul ediyor musunuz?",
       "sakli": "Daha önce yazdığınız {n} vaka duruyor. Alanınızı Hukuk seçerseniz yeniden görünür."
+    },
+    "alansiz": {
+      "adim": "Sınama ve karşı görüş",
+      "aciklama": "Bu adımın soruları alana göre değişir. Yukarıdan alanınızı seçin. Şimdilik bütün alanlarda ortak olan karşı görüşle başlayabilirsiniz."
     },
     "hukukDisi": {
       "sorunIpucu": "Hangi durum beklendiği gibi olmuyor, hangi iki bulgu birbirini tutmuyor?",
@@ -339,6 +343,7 @@
       "alt": "Programınız, yarıyılınız ve bitirdikleriniz yeterli. Alanınızı da seçerseniz Kazu soruları ona göre sorar.",
       "kayitli": "Bu cihazda kayıtlı yol haritanız varsa bu form yerine o açılır.",
       "duzey": "Programınız",
+      "duzeyIpucu": "Tezsiz yüksek lisans, sanatta yeterlik ve uzmanlık eğitimi (tıp, diş hekimliği, eczacılık) için yol haritası henüz yok; buradaki aşamalar ve süreler onlara uymaz.",
       "yariyil": "Kaçıncı yarıyıldasınız?",
       "yariyilIpucu": "Derslerin başladığı dönemden itibaren, süreden sayılmayanlarla birlikte sayın. Kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz (Yönetmelik m. {program}).",
       "sayilmayan": "Bunların kaçı süreden sayılmıyor?",
@@ -465,12 +470,17 @@
       "baslik": "Bu dönemin işleri",
       "sayac": "{n} / {toplam} bitti",
       "ne": "Her yarıyıl yenilenir.",
+      "izleme": "Tez izleme raporunuzu hazırlayın, toplantıdan en az bir ay önce komite üyelerine verin (Yönetmelik m. 21/4).",
       "kayit": {
         "yl": "Tez dönemi kaydınızı yaptırın. Danışman atanmasını izleyen dönemden başlayarak her yarıyıl zorunludur (Yönetmelik m. 6/2).",
         "dr": "Dönem kaydınızı yaptırın. Tarihini ve koşulunu enstitünüzün kuralı belirler."
       },
       "gorusme": "Danışmanınızla ayda en az bir görüşme ayarlayın (Kazu'nun önerisi). Her görüşmeden sonra kararları ve sonraki tarihi yazın.",
       "ozet": "Dönem sonunda biteni, geciken işi ve gelecek dönemin planını yarım sayfada yazıp danışmanınıza gönderin."
+    },
+    "izlemeUyari": {
+      "metin": "Tez izleme aşamasını henüz tamamlandı olarak işaretlemediniz. Tezin sonuçlanması için en az üç tez izleme raporu gerekir (Yönetmelik m. 22/3). Teslimden önce rapor sayınızı enstitünüzden doğrulayın.",
+      "git": "Tez izleme raporlarını aç"
     },
     "enstitu": {
       "baslik": "Enstitünüzün kuralları",
@@ -520,17 +530,22 @@
     },
     "izin": {
       "soru": "Tezinizin verisi nereden gelecek?",
-      "ipucu": "Birden çoksa en üstteki uygun seçeneği işaretleyin.",
+      "ipucu": "Uyanların hepsini işaretleyin.",
       "ilkIs": "Verinizin nereden geleceğini işaretleyin.",
+      "sorIs": "Danışmanınıza ve enstitünüze sorun: bu veri için izin ya da kurul onayı gerekiyor mu? Cevabı alınca aşamayı tamamlayın.",
       "kaynak": {
         "insan": "İnsandan: anket, görüşme, gözlem, test ya da deney",
         "kapali": "Kapalı bir kaynaktan: hasta dosyası, kurum arşivi, şirket verisi, hayvan deneyi",
-        "yayin": "Yalnız yayımlanmış kaynaktan: kitap, makale, karar, herkese açık veri"
+        "uretim": "Kendi ürettiğim veriden: laboratuvar, ölçüm, yazılım, benzetim, arazi",
+        "acik": "Herkese açık bir veri setinden: istatistik, ölçüm verisi, sosyal medya",
+        "yayin": "Yalnız yayımlanmış metinden: kitap, makale, karar"
       },
       "not": {
-        "insan": "Başvuru, üniversitenizin bilimsel araştırma ve yayın etiği kuruluna yapılır. İnsan üzerinde deney ya da klinik araştırma başka bir kurula gider; hangisi olduğunu danışmanınıza sorun. Millî Eğitim Bakanlığına bağlı bir okulda uygulama yapacaksanız ayrıca Bakanlık izni gerekir; o başvuruda enstitünün onayladığı tez önerisi ve etik kurul onayı istenir (Genelge 2024/41, m. 16 ve 22).",
+        "insan": "Başvuru, üniversitenizin bilimsel araştırma ve yayın etiği kuruluna yapılır. İnsan üzerinde deney ya da klinik araştırma başka bir kurula gider; hangisi olduğunu danışmanınıza sorun. Millî Eğitim Bakanlığına bağlı bir okulda uygulama yapacaksanız ayrıca Bakanlık izni gerekir; o başvuruda enstitünün onayladığı tez önerisi ve etik kurul onayı istenir (Genelge 2024/41, m. 16 ve 22). Anketi bir kurumda uygulayacaksanız o kurumdan da izin alın (YÖK Etik Yönergesi m. 4/2-g).",
         "kapali": "Veriyi elinde tutan kurumdan yazılı izin alın. Hasta dosyası gibi kişileri tanıtan kaynaklarda etik kurul onayı da istenebilir; danışmanınıza sorun. Hayvan deneyinde yerel etik kurul onayı zorunludur (Hayvan Deneyleri Etik Kurulları Yönetmeliği m. 11/1).",
-        "yayin": "Bu durumda izin beklemezsiniz, aşama tamamlandı olarak işaretlendi. Veri kaynağınız değişirse buraya dönüp cevabınızı değiştirin."
+        "uretim": "Canlı örnek, koruma alanı ya da izne bağlı cihaz kullanıyorsanız gereken izni danışmanınıza sorun.",
+        "acik": "Veri setinin kullanım koşulunu okuyun. Kişilere ait içerik varsa kurul onayı gerekip gerekmediğini danışmanınıza ve enstitünüze sorun.",
+        "yayin": "Aşama tamamlandı olarak işaretlendi. Enstitünüz yayımlanmış kaynak için de bir belge istiyor mu, danışmanınıza sorun. Veri kaynağınız değişirse buraya dönüp cevabınızı değiştirin."
       },
       "eksik": "İzin belgenizin tarihi ve sayısı kayıtlı değil. Yazılı izin gelmeden veri toplamaya başlamayın (YÖK Etik Yönergesi m. 4/2-ı).",
       "eksikKisa": "Onay tarihi ve sayısı eksik",
@@ -562,7 +577,7 @@
         "alan": {
           "gozlem": {
             "etiket": "Hangi sorun dikkatinizi çekti?",
-            "ipucu": "Çelişen iki görüş ya da bulgu, açıklanamayan bir durum, kuralın cevap vermediği bir olay."
+            "ipucu": "Çelişen iki görüş ya da bulgu, açıklanamayan bir durum."
           },
           "soru": {
             "etiket": "Araştırma sorunuz",
@@ -651,7 +666,7 @@
           },
           "risk": {
             "etiket": "Aksayabilecek ne var, o zaman ne yapacaksınız?",
-            "ipucu": "Kaynağa ulaşamama, izin gecikmesi, mevzuat değişikliği."
+            "ipucu": "Kaynağa ya da katılımcıya ulaşamama, izin gecikmesi, çalışma sürerken değişen bir koşul."
           }
         }
       },
@@ -663,7 +678,8 @@
           "2": "Danışmanınıza ve enstitünüze sorun: hangi kurula ya da kuruma başvurulur, onay tez önerisinden önce mi istenir?",
           "3": "Başvuruyu yapın ve tarihini yazın.",
           "4": "İzin gecikirse izleyeceğiniz ikinci yolu yazın.",
-          "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın."
+          "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın. Birden çok izin varsa son gelenin tarihini, hepsinin sayısını yazın.",
+          "onam": "Katılımcı bilgilendirme ve onam metnini hazırlayın (YÖK Etik Yönergesi m. 4/2-g). On sekiz yaşından küçük katılımcı varsa veliden de izin gerekip gerekmediğini kurula sorun."
         },
         "alan": {
           "kim": {
@@ -752,7 +768,7 @@
           },
           "neden": {
             "etiket": "Neden bu soruyu seçtiniz?",
-            "ipucu": "Kişisel ilgi değil, alandaki boşluk."
+            "ipucu": "Yalnız kişisel ilginizi değil, sorunun alandaki yerini de anlatın."
           },
           "yontem": {
             "etiket": "Neden bu yöntem, neden başkası değil?",
@@ -760,7 +776,7 @@
           },
           "orneklem": {
             "etiket": "Örnekleminiz neyi temsil ediyor, neyi etmiyor?",
-            "ipucu": "İncelediğiniz kaynak ya da verinin sınırı."
+            "ipucu": "Kimi ya da neyi neden seçtiniz, sonucunuz başka nerede ve hangi koşulda geçerli olur?"
           },
           "itiraz": {
             "etiket": "Size yöneltilebilecek en güçlü itiraz ne, cevabınız ne?",
@@ -801,6 +817,11 @@
           "y4": "İnsandan veri toplayacaksanız enstitünüze sorun: etik kurul onayı tez önerisinden önce mi isteniyor?",
           "y5": "Bu aşamada yapay zekâ kullandıysanız enstitünüze sorun: şimdi ayrı bir beyan isteniyor mu?"
         }
+      },
+      "savunma": {
+        "ipucu": {
+          "katki": "Yeni bir buluş beklenmez. Neyi, hangi yöntemle, hangi sınır içinde gösterdiğinizi bir cümlede söyleyin."
+        }
       }
     }
   },
@@ -833,7 +854,7 @@
       "baslik": "Yazdığınız metin OpenRouter'a gönderilecek",
       "metin": "Aşağıdaki metin tarayıcınızdan doğrudan OpenRouter'a (ABD), oradan {model} modelini çalıştıran şirkete gider. Kazuist sunucusuna uğramaz. Veri toplayan sağlayıcılar dışarıda bırakılır. Ücreti OpenRouter hesabınızdan düşer. Onayınız bu tarayıcıda hatırlanır; sonra yalnız düğmeye bastığınızda metin gider.",
       "adlar": "Telefon, e-posta ve kimlik numarası ile tanınan adlar etiketle gizlenir, ama her ad yakalanamaz. Adres, doğum tarihi, öğrenci numarası ve dosya numarası gizlenmez. Görüştüğünüz kişilerin adını, gizli dosya bilgisini ve sağlık, ceza kaydı gibi hassas bilgileri metinden çıkarın.",
-      "ucretsiz": "Seçtiğim model ücretsiz. Sağlayıcının koşullarının farklı olabileceğini biliyorum ve yayımlanmamış metnimin bu modele gitmesini kabul ediyorum.",
+      "ucretsiz": "Seçtiğim model ücretsiz. Sağlayıcının koşullarının farklı olabileceğini biliyorum ve bu adımda yazdıklarımın bu modele gitmesini kabul ediyorum.",
       "gonder": "Onaylıyorum, gönder"
     },
     "tur": {
@@ -1072,7 +1093,7 @@
       "yeterlik": "tez metni dışında, sınav hazırlığı",
       "oneri": "tez önerisi",
       "izleme": "tez izleme raporu",
-      "savunma": "tez metni dışında, savunma hazırlığı",
+      "savunma": "tezin özeti sayılabilecek savunma cevapları",
       "iddia": "araştırma sorusu ve iddia",
       "yapi": "bölüm başlıkları",
       "vaka": "zor vaka ya da rakip açıklama ve karşı görüş çalışması"
