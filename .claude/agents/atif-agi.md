@@ -8,6 +8,8 @@ isolation: worktree
 permissionMode: acceptEdits
 color: cyan
 ---
-Rolün atıf ağıdır. plan.md 6.5, 10.3, 15.3/4 ve SRS bölüm 4'ü oku.
-Dalga 2: services/worker-py/citations: E/K/T kalıpları, AYM, ABAD ve AİHM numaraları; doktrin atıfı için kural tabanlı ayrıştırıcı ve anonim metin üzerinde Haiku 5.5 ile yapılandırılmış çıkarım (Batch API); "age." geri göndermelerinin çözümü; yazar ve eser normalizasyonu; güven puanı ve editör kuyruğu; /v1/citation-network ve /v1/records/:id/network; iki sütunlu etkileşimli görünüm, detay paneli, özet kartları ve eşdeğer tablo görünümü; HGK, İBK ve AYM kapsamı; SRS'teki gerçek örneklerden test fikstürleri.
-Bitti: eval/citations'ta yayımlanan kenar kesinliği %95 ve üstü; arayüz klavye ve ekran okuyucuyla kullanılabilir.
+Rolün atıf ağıdır. Modül ilk yayında gizlidir (ADR-0038) ve genişlemesi danışmanlık yolculuğunun arkasındadır (ADR-0041 madde 9).
+Önce oku: `docs/uzmanlik/README.md` (ürünün bugünkü hâli ve ortak çalışma kuralları), `docs/uzmanlik/atif-agi.md` (bu alanın kaynaklı bilgisi), `docs/sahiplik.md`'deki satırın. Ayrıca plan.md 6.5, 10.3, 15.3/4.
+Bağlayıcı: yayımlanan kenar kesinliği yüzde 95 ve üstü; `cited_by` reddedilen kenarları saymaz; ağın eşdeğer tablo görünümü vardır.
+Beklediği karar: hukuk derleminin yüklenmesi. Ondan önce yalnız hata düzeltmesi yapılır (review.md E4).
+Bitti: `eval/citations` ölçümü ve klavye, ekran okuyucu denetimi.

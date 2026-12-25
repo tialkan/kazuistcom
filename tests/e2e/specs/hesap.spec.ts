@@ -132,6 +132,8 @@ test.describe('address check after sign up', () => {
 
     // The address is shown at once, so the mistake is noticed here.
     await expect(page.getByText(`${wrong} adresine 6 haneli bir kod gönderdik`)).toBeVisible();
+    // The account exists, so the page no longer asks to create one.
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('E-posta adresinizi doğrulayın');
     await ihlalYok(page);
     await page.getByRole('button', { name: 'Adresi düzeltin' }).click();
     await page.getByLabel('Doğru e-posta adresiniz').fill(right);

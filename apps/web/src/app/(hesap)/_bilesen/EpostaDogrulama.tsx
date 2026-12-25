@@ -90,10 +90,17 @@ export function EpostaDogrulama({
 
   return (
     <section className={styles.dar} aria-labelledby="eposta-dogrulama">
-      <h2 id="eposta-dogrulama" ref={baslik} tabIndex={-1}>
-        {s.altBaslik}
-      </h2>
-      {ilkGonder && adim !== 'tamam' ? <p>{s.hesapHazir}</p> : null}
+      {ilkGonder ? (
+        // After sign up this is the whole page; /hesap/eposta has its own h1.
+        <header className="sayfa-ust">
+          <h1 id="eposta-dogrulama" ref={baslik} tabIndex={-1}>
+            {s.altBaslik}
+          </h1>
+          {adim === 'tamam' ? null : <p className="sayfa-ust__giris">{s.hesapHazir}</p>}
+        </header>
+      ) : (
+        <h2 id="eposta-dogrulama">{s.altBaslik}</h2>
+      )}
       {adim === 'tamam' ? (
         <>
           <p className={styles.durum} role="status">

@@ -20,12 +20,18 @@ export default async function KayitPage() {
   ) as unknown as KayitRizalari;
   return (
     <section className={`sayfa ${styles.alt}`}>
-      <header className="sayfa-ust">
-        <h1>{s.baslik}</h1>
-        <p className="sayfa-ust__giris">{s.aciklama}</p>
-        <Kolaj ad="kayit" />
-      </header>
-      <HesapFormu kind="kayit" sonra="/hesap" rizalar={rizalar} />
+      <HesapFormu
+        kind="kayit"
+        sonra="/hesap"
+        rizalar={rizalar}
+        ust={
+          <header className="sayfa-ust">
+            <h1>{s.baslik}</h1>
+            <p className="sayfa-ust__giris">{s.aciklama}</p>
+            <Kolaj ad="kayit" />
+          </header>
+        }
+      />
     </section>
   );
 }
