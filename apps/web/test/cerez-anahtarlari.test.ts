@@ -18,9 +18,6 @@ const KAPALI = new Set([
   'kazu.${t}.yedek.v1',
 ]);
 
-/** Written in the policy before its code reached main. Remove once pull request 145 is merged. */
-const BEKLEYEN = new Set(['kazu.yz.kural.v1']);
-
 const ANAHTAR = /['"`](kazu(?:ist)?\.[\w.${}-]+\.v\d+)['"`]/g;
 
 function kaynaklar(dizin: string): string[] {
@@ -49,6 +46,6 @@ describe('storage table of the cookie policy', () => {
     expect([...kod].filter((k) => !KAPALI.has(k) && !tablo.has(k))).toEqual([]);
   });
   it('has no row for a key the code does not use, or for a hidden feature', () => {
-    expect([...tablo].filter((k) => KAPALI.has(k) || (!kod.has(k) && !BEKLEYEN.has(k)))).toEqual([]);
+    expect([...tablo].filter((k) => KAPALI.has(k) || !kod.has(k))).toEqual([]);
   });
 });
