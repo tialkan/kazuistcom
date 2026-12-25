@@ -31,7 +31,7 @@
 - Kayıttan sonra ve `/hesap/eposta` sayfasında adres kodla doğrulanır, yanlışsa düzeltilir. Doğrulanmış adres değişmez:
   bunun için yeniden kimlik doğrulama gerekir, o akış yok.
 - Yaygın parolalar kayıt, sıfırlama ve değiştirmede reddedilir: `server/auth/common-passwords.ts` (kaynak ve lisans içinde).
-- Açık: sağlık denetimi hâlâ şifresiz bağlantıyı "ok" sayar (`docs/istekler/kimlik-saglik-eposta-tls.md`).
+- `/api/health` posta denetimi gönderimle aynı kuralı kullanır (`deps.ts` `mailTransport`): şifresiz sağlayıcı "ok" sayılmaz.
 
 ## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
 
