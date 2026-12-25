@@ -3,6 +3,8 @@
     "collect": {
       "url": [
         "http://localhost:3000/",
+        "http://localhost:3000/kazu",
+        "http://localhost:3000/kazu/yol",
         "http://localhost:3000/fiyatlar",
         "http://localhost:3000/tr",
         "http://localhost:3000/ara",
@@ -20,7 +22,26 @@
       }
     },
     "assert": {
+      "includePassedAssertions": true,
       "assertMatrix": [
+        {
+          "matchingUrlPattern": "^http://localhost:3000/kazu(/yol)?$",
+          "assertions": {
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2500
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1
+              }
+            ]
+          },
+          "aggregationMethod": "median-run"
+        },
         {
           "matchingUrlPattern": "^http://localhost:3000/$",
           "assertions": {
