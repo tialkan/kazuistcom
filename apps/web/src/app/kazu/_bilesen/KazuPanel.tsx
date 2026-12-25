@@ -11,10 +11,12 @@ import {
   type PmDugum,
   type Vaka,
 } from '../_cekirdek/analiz.ts';
+import { BOS_BEYAN, okunanBolumler } from '../_cekirdek/beyan.ts';
 import type { GorevId } from '../_cekirdek/istem.ts';
 import type { Alan as KazuAlani } from '../_cekirdek/yorum.ts';
 import { Beyan } from './Beyan.tsx';
 import { KazuyaSor } from './KazuyaSor.tsx';
+import { KuralIsi } from './Kural.tsx';
 
 const P = tr.panel;
 type Adim = keyof typeof P.asama;
@@ -49,6 +51,7 @@ export function KazuPanel({
   return (
     <aside className="kazu-panel" aria-label={P.baslik}>
       <h2>{P.baslik}</h2>
+      <KuralIsi />
       <ol className="kazu-asamalar" aria-label={P.asamalar}>
         {(Object.entries(P.asama) as [Adim, string][]).map(([n, ad]) => (
           <li key={n}>
@@ -83,7 +86,12 @@ export function KazuPanel({
           guncelle={guncelle}
         />
       ) : null}
-      {acik === '8' ? <Beyan /> : null}
+      {acik === '8' ? (
+        <Beyan
+          bilgi={{ ...BOS_BEYAN, bolumler: okunanBolumler(calisma.yorumlar), ...calisma.beyan }}
+          onDegis={(p) => guncelle({ beyan: { ...calisma.beyan, ...p } })}
+        />
+      ) : null}
     </aside>
   );
 }

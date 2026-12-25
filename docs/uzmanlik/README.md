@@ -49,8 +49,11 @@ Tarık'ın onayı beklenir.
 
 ## Bilinen ortam tuzakları
 
-- Geliştirme makinesinde Docker yoktur: imajlar, PostgreSQL adımı ve Playwright takımları CI'da koşar. Yerelde gerçek
+- Geliştirme makinesinde Docker yoktur: imajlar ve üretim yığını CI'da koşar. Yerelde gerçek
   PostgreSQL 18 geçici olarak açılabilir (`infra/scripts/migrate.mjs`).
+- Playwright yerelde kurulu Chrome ile koşar (`channel: 'chrome'`); hesap isteyen testler için geçici PostgreSQL 18
+  (`LC_ALL=C` ile) ve `redis-server` açın. Kapatmayı unutmayın.
+- Geçici klasör ajanlar arasında ortaktır: kendi alt klasörünüzü açın.
 - Testler makineyi boğmasın: vitest'i `--maxWorkers=2` ile çalıştırın.
 - `/kazu`'nun hesap özelliği yerelde ancak `KAZUIST_KAZU_HESAP=1` ile görünür; CI bu değişkenle koşar.
 - `pnpm check:text` uzun çizgiyi (U+2014) ve yasak ifadeleri belgelerde de yakalar.

@@ -5,10 +5,12 @@
  * ready-made sentence. What is dropped is counted, so the screen can say so.
  */
 import {
+  ByokError,
   neutralize,
   restore,
   scrubParts,
   streamByokText,
+  stripInvisible,
   type ByokSettings,
   type FetchLike,
 } from '@kazuist/ai-gateway/browser';
@@ -55,11 +57,20 @@ export interface Hazir {
   etiketler: ReadonlyMap<string, string>;
 }
 
-/** plan 8.6: 6.000 tokens in, 1.200 out. About three characters a token; the instructions take a quarter of it. */
+/** plan 8.6: 6.000 tokens in. About three characters a token; the instructions take a quarter of it. */
 export const KARAKTER_SINIRI = 13_000;
-const CIKTI_TOKEN = 1_200;
-const SURE_MS = 90_000;
 export const EN_COK_YORUM = 4;
+/** Longest texts the filter accepts; a longer one is dropped. */
+const EN_UZUN = { alinti: 400, metin: 700, is: 500 } as const;
+/**
+ * Room for the longest answer the filter would show: four comments, the next job and their JSON come to about 5.200
+ * characters. Haiku 5.5 makes about 30% more tokens of a text than the older tokenizer behind "three characters a
+ * token" (migration guide, read 2026-12-25), so 2,3 characters a token gives 2.250. The 1.200 of plan 8.6 could cut
+ * such an answer even without reasoning. streamByokText adds the room for reasoning on top.
+ */
+const CIKTI_TOKEN = 2_400;
+/** Down to 20 output tokens a second. */
+const SURE_MS = 120_000;
 /** Below this there is nothing to comment on. */
 export const EN_AZ_KARAKTER = 20;
 
@@ -110,7 +121,7 @@ export async function hazirla(gorev: GorevId, alanlar: readonly Alan[], baglam: 
 
 /** The student's text still holds the quoted words; once they are changed, the comment has been worked on. */
 export const capaDurur = (alinti: string, metin: string) =>
-  normalize(neutralize(metin)).includes(normalize(alinti));
+  normalize(neutralize(stripInvisible(metin))).includes(normalize(alinti));
 
 const TIRNAK = /[“"„«]([^“”"„«»]+)[”"»]|(?<![\p{L}\p{N}])['‘]([^'‘’]+)['’](?!\p{L})/gu;
 /** "Şöyle kurun: ..." hands over a sentence without quotation marks. */
@@ -176,7 +187,31 @@ const ilkHarf = (s: string) => s.slice(0, 1).toLocaleUpperCase('tr-TR') + s.slic
 const metinMi = (v: unknown, en: number): v is string =>
   typeof v === 'string' && v.trim().length > 0 && v.length <= en;
 
-/** Applies the rules to the model's lines. Null when no line could be read at all. */
+/** The model's JSON Lines up to the end line; what cannot be read is skipped. */
+function* satirlar(ham: string): Generator<Record<string, unknown>> {
+  for (const satir of ham.split('\n')) {
+    let o: unknown;
+    try {
+      o = JSON.parse(satir.trim());
+    } catch {
+      continue;
+    }
+    if (!o || typeof o !== 'object') continue;
+    yield o as Record<string, unknown>;
+    if ((o as { t?: unknown }).t === 'son') return;
+  }
+}
+
+/** The end line has arrived. Without it the answer was cut and must not be shown (roadmap 1.1). */
+export function bitti(ham: string): boolean {
+  for (const v of satirlar(ham)) if (v.t === 'son') return true;
+  return false;
+}
+
+/**
+ * Applies the rules to the model's lines. Null when no line could be read at all. Says nothing about whether the
+ * answer is whole: `sor` asks `bitti` first.
+ */
 export function suz(
   ham: string,
   h: Pick<Hazir, 'gonderilen' | 'etiketler'>,
@@ -194,22 +229,11 @@ export function suz(
   let is = '';
   let elenen = 0;
   let okunan = 0;
-  for (const satir of ham.split('\n')) {
-    let v: Record<string, unknown>;
-    try {
-      const o: unknown = JSON.parse(satir.trim());
-      if (!o || typeof o !== 'object') continue;
-      v = o as Record<string, unknown>;
-    } catch {
-      continue;
-    }
-    if (v.t === 'son') {
-      okunan++;
-      break;
-    }
+  for (const v of satirlar(ham)) {
+    if (v.t === 'son') okunan++;
     if (v.t === 'is') {
       okunan++;
-      const metin = metinMi(v.metin, 500) ? adla(v.metin.replace(/^\s*sıradaki iş\s*:\s*/iu, '')) : '';
+      const metin = metinMi(v.metin, EN_UZUN.is) ? adla(v.metin.replace(/^\s*sıradaki iş\s*:\s*/iu, '')) : '';
       if (!is && metin.trim() && uygun(metin)) is = goster(ilkHarf(metin.trim()));
       continue;
     }
@@ -218,10 +242,10 @@ export function suz(
     const alan = h.gonderilen[Number(/^A(\d+)$/.exec(String(v.alan))?.[1] ?? 0) - 1];
     const tur = TURLER.find((t) => t === v.tur);
     const { alinti } = v;
-    const metin = metinMi(v.metin, 700) ? adla(v.metin) : '';
+    const metin = metinMi(v.metin, EN_UZUN.metin) ? adla(v.metin) : '';
     const baglandi =
       alan &&
-      metinMi(alinti, 400) &&
+      metinMi(alinti, EN_UZUN.alinti) &&
       capaDurur(alinti, alan.metin) &&
       (kelimeler(alinti).length >= 3 ||
         // A heading or a short answer is quoted whole.
@@ -250,7 +274,11 @@ export class OkunamadiHatasi extends Error {
   }
 }
 
-/** Asks once. Throws ByokError for key and provider problems and OkunamadiHatasi for an unreadable answer. */
+/**
+ * Asks once and never again on its own: every attempt costs the student money. Throws ByokError for key and provider
+ * problems and for an answer that was cut (`yarim_cevap`), OkunamadiHatasi for an unreadable one. A cut answer is
+ * never returned, not even the comments that did arrive.
+ */
 export async function sor(
   h: Hazir,
   settings: ByokSettings,
@@ -268,9 +296,16 @@ export async function sor(
     },
     opt.fetch ? { fetch: opt.fetch } : {},
   );
-  for await (const parca of akis) ham += parca;
+  let tam = false;
+  for await (const parca of akis) {
+    ham += parca;
+    // Nothing after the end line counts, so a model that keeps talking until the limit still gave a whole answer.
+    tam = parca.includes('}') && bitti(ham);
+    if (tam) break;
+  }
   const s = suz(ham, h);
   if (!s) throw new OkunamadiHatasi();
+  if (!tam) throw new ByokError('yarim_cevap');
   return { tarih: opt.bugun ?? bugun(), model: settings.model, ...s };
 }
 

@@ -1,77 +1,200 @@
 import {
   AlignmentType,
+  BorderStyle,
   Document,
+  ExternalHyperlink,
   Footer,
+  FootnoteReferenceRun,
+  HeadingLevel,
   LevelFormat,
   LineRuleType,
+  NumberFormat,
   Packer,
   PageNumber,
   Paragraph,
+  SectionType,
+  TableOfContents,
   TextRun,
+  type ISectionOptions,
+  type ParagraphChild,
 } from 'docx';
+import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
+import { sayfaTahmini } from '../../yazma/_cekirdek/sayfa-tahmini.ts';
 
 /**
- * Word export of the /kazu draft (ADR-0040: Word through the `docx` library). Turns the editor's ProseMirror
- * JSON into a plain academic document: A4, 2.5 cm margins, Times New Roman 12 pt, 1.5 lines, justified body with
- * a first line indent, page numbers at the bottom. Journal and university profiles come later as rule packs.
+ * Word export of the /kazu draft (ADR-0040: Word through the `docx` library). Turns the editor's ProseMirror JSON
+ * into an academic document: A4, 2.5 cm margins, Times New Roman 12 pt, 1.5 lines, built-in heading styles and real
+ * Word footnotes. A thesis also gets an unnumbered cover, its front matter and a table of contents numbered in Roman,
+ * and the main text numbered from 1 at "Giriş". Journal and university rules come later as rule packs.
  * Runs in the browser; the text never leaves the device.
+ *
+ * Nothing the student wrote may drop out silently: a node or mark that is not written here stops the export.
  */
 
+export interface PmIsaret {
+  type: string;
+  attrs?: Record<string, unknown>;
+}
 export interface PmDugum {
   type: string;
   attrs?: Record<string, unknown>;
   content?: PmDugum[];
   text?: string;
-  marks?: { type: string }[];
+  marks?: PmIsaret[];
+}
+
+/** Every node and mark the export writes. A test compares this with the editor's schema. */
+export const AKTARILAN = {
+  dugumler: [
+    'doc',
+    'paragraph',
+    'heading',
+    'codeBlock',
+    'blockquote',
+    'bulletList',
+    'orderedList',
+    'listItem',
+    'horizontalRule',
+    'text',
+    'hardBreak',
+    'dipnot',
+  ],
+  isaretler: ['bold', 'italic', 'underline', 'strike', 'code', 'link'],
+};
+
+export class AktarilamayanIcerik extends Error {
+  readonly turler: string[];
+  constructor(turler: string[]) {
+    super(`cannot export: ${turler.join(', ')}`);
+    this.turler = turler;
+  }
+}
+
+export interface Aktarim {
+  bayt: Uint8Array;
+  /** What the student should know about the file. */
+  uyari: {
+    /** The file has a table of contents; its page numbers are estimates. */
+    icindekiler: boolean;
+    /** Headings whose page number could not be worked out and is blank. */
+    eksikNumara: number;
+    /** A thesis without a "Giriş" heading: no boundary between front matter and main text. */
+    girisYok: boolean;
+    bosDipnot: number;
+  };
 }
 
 const cm = (n: number) => Math.round(n * 567);
 const NUMARALI = 'kazu-numarali';
 const MADDE = 'kazu-madde';
+const BICIMLER: Record<string, (typeof LevelFormat)[keyof typeof LevelFormat]> = {
+  '1': LevelFormat.DECIMAL,
+  a: LevelFormat.LOWER_LETTER,
+  A: LevelFormat.UPPER_LETTER,
+  i: LevelFormat.LOWER_ROMAN,
+  I: LevelFormat.UPPER_ROMAN,
+};
 
-function satirlar(d: PmDugum | undefined): TextRun[] {
-  const out: TextRun[] = [];
-  for (const c of d?.content ?? []) {
-    if (c.type === 'text') {
-      const m = new Set((c.marks ?? []).map((x) => x.type));
-      // only set marks that are on: an explicit "false" would override the paragraph style (bold headings)
-      const bicim = {
-        ...(m.has('bold') ? { bold: true } : {}),
-        ...(m.has('italic') ? { italics: true } : {}),
-        ...(m.has('underline') ? { underline: {} } : {}),
-        ...(m.has('strike') ? { strike: true } : {}),
-      };
-      // a code block keeps its line ends inside the text
-      (c.text ?? '').split('\n').forEach((text, i) => {
-        out.push(new TextRun({ text, ...bicim, ...(i > 0 ? { break: 1 } : {}) }));
-      });
-    } else if (c.type === 'hardBreak') out.push(new TextRun({ break: 1 }));
-  }
-  return out;
+interface Sayim {
+  /** Numbered lists of the document so far; each has its own definition, so each starts on its own number. */
+  numaralilar: { ref: string; seviye: number; baslangic: number; bicim: string | null }[];
+  basliklar: number;
+  bosDipnot: number;
 }
 
 interface Baglam {
   /** The list this block is in. `ilk` until its item has its number: further paragraphs are only indented. */
   liste?: { ref: string; seviye: number; ilk: boolean };
   alinti?: boolean;
-  /** Numbered lists of the document so far; each has its own definition, so each starts on its own number. */
-  numaralilar: { ref: string; seviye: number; baslangic: number }[];
+  sayim: Sayim;
 }
 
 const girinti = (seviye: number) => cm(1.25 * (seviye + 1));
+
+const yabanciTurler = (d: PmDugum, out = new Set<string>()): Set<string> => {
+  if (!AKTARILAN.dugumler.includes(d.type)) out.add(d.type);
+  for (const m of d.marks ?? []) if (!AKTARILAN.isaretler.includes(m.type)) out.add(m.type);
+  d.content?.forEach((c) => yabanciTurler(c, out));
+  return out;
+};
+
+/** Only addresses Word may safely open become links. */
+const guvenliAdres = (v: unknown): string | null =>
+  typeof v === 'string' && /^(https?:\/\/|mailto:|tel:)/i.test(v) ? v : null;
+
+/** The inline content of one block (or one footnote) as runs. */
+function satirlar(d: PmDugum, sayim: Sayim): ParagraphChild[] {
+  const out: ParagraphChild[] = [];
+  let bag: { adres: string; parcalar: TextRun[] } | null = null;
+  const bagiBitir = () => {
+    if (bag) out.push(new ExternalHyperlink({ link: bag.adres, children: bag.parcalar }));
+    bag = null;
+  };
+  const cocuklar = d.content ?? [];
+  cocuklar.forEach((c, sira) => {
+    if (c.type === 'text') {
+      const m = new Map((c.marks ?? []).map((x) => [x.type, x.attrs]));
+      const href = m.get('link')?.href;
+      const adres = guvenliAdres(href);
+      // only set marks that are on: an explicit "false" would override the paragraph style (bold headings)
+      const bicim = {
+        ...(m.has('bold') ? { bold: true } : {}),
+        ...(m.has('italic') ? { italics: true } : {}),
+        ...(m.has('underline') ? { underline: {} } : {}),
+        ...(m.has('strike') ? { strike: true } : {}),
+        ...(m.has('code') ? { font: 'Courier New' } : {}),
+        ...(adres ? { style: 'Hyperlink' } : {}),
+      };
+      let metin = c.text ?? '';
+      // An address Word must not open as a link is still written out, once, after its text.
+      const sonraki = cocuklar[sira + 1]?.marks?.find((x) => x.type === 'link')?.attrs?.href;
+      if (typeof href === 'string' && !adres && sonraki !== href) metin += ` (${href})`;
+      // a code block keeps its line ends inside the text
+      const parcalar = metin
+        .split('\n')
+        .map((text, i) => new TextRun({ text, ...bicim, ...(i > 0 ? { break: 1 } : {}) }));
+      if (!adres) {
+        bagiBitir();
+        out.push(...parcalar);
+      } else {
+        if (bag && bag.adres !== adres) bagiBitir();
+        bag ??= { adres, parcalar: [] };
+        bag.parcalar.push(...parcalar);
+      }
+      return;
+    }
+    bagiBitir();
+    if (c.type === 'hardBreak') out.push(new TextRun({ break: 1 }));
+    else if (c.type === 'dipnot') out.push(dipnot(c, sayim));
+    else throw new AktarilamayanIcerik([c.type]);
+  });
+  bagiBitir();
+  return out;
+}
+
+/** A real Word footnote; Word numbers it. */
+function dipnot(d: PmDugum, sayim: Sayim): FootnoteReferenceRun {
+  if (!d.content?.length) sayim.bosDipnot++;
+  return new FootnoteReferenceRun({
+    children: [new Paragraph({ style: 'FootnoteText', children: [new TextRun(' '), ...satirlar(d, sayim)] })],
+  });
+}
 
 function bloklar(dugumler: PmDugum[], b: Baglam): Paragraph[] {
   const out: Paragraph[] = [];
   for (const d of dugumler) {
     switch (d.type) {
       case 'heading': {
-        const seviye = Number(d.attrs?.level ?? 2);
-        out.push(new Paragraph({ style: seviye <= 2 ? 'Bolum1' : 'Bolum2', children: satirlar(d) }));
+        const children = satirlar(d, b.sayim);
+        // Word leaves a heading without text out of the table of contents, and so does the library.
+        if (d.content?.some((c) => c.type === 'text' && c.text?.trim())) b.sayim.basliklar++;
+        const heading = Number(d.attrs?.level ?? 2) <= 2 ? HeadingLevel.HEADING_1 : HeadingLevel.HEADING_2;
+        out.push(new Paragraph({ heading, children }));
         break;
       }
       case 'paragraph':
       case 'codeBlock': {
-        const children = satirlar(d);
+        const children = satirlar(d, b.sayim);
         const l = b.liste;
         if (l?.ilk) {
           l.ilk = false;
@@ -83,39 +206,172 @@ function bloklar(dugumler: PmDugum[], b: Baglam): Paragraph[] {
         break;
       }
       case 'blockquote':
-        out.push(...bloklar(d.content ?? [], { alinti: true, numaralilar: b.numaralilar }));
+        out.push(...bloklar(d.content ?? [], { alinti: true, sayim: b.sayim }));
+        break;
+      case 'horizontalRule':
+        out.push(
+          new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '000000' } } }),
+        );
         break;
       case 'bulletList':
       case 'orderedList': {
         const seviye = b.liste ? Math.min(b.liste.seviye + 1, 2) : 0;
         let ref = MADDE;
         if (d.type === 'orderedList') {
-          ref = `${NUMARALI}-${b.numaralilar.length + 1}`;
+          ref = `${NUMARALI}-${b.sayim.numaralilar.length + 1}`;
           const bas = Number(d.attrs?.start ?? 1);
-          b.numaralilar.push({ ref, seviye, baslangic: Number.isInteger(bas) && bas >= 0 ? bas : 1 });
+          b.sayim.numaralilar.push({
+            ref,
+            seviye,
+            baslangic: Number.isInteger(bas) && bas >= 0 ? bas : 1,
+            bicim: typeof d.attrs?.type === 'string' ? d.attrs.type : null,
+          });
         }
-        for (const li of d.content ?? [])
+        for (const li of d.content ?? []) {
+          if (li.type !== 'listItem') throw new AktarilamayanIcerik([li.type]);
           out.push(...bloklar(li.content ?? [], { ...b, liste: { ref, seviye, ilk: true } }));
+        }
         break;
       }
       default:
-        if (d.content) out.push(...bloklar(d.content, b));
+        throw new AktarilamayanIcerik([d.type]);
     }
   }
   return out;
 }
 
-/** Build the .docx bytes for a draft. */
+const duzMetin = (d: PmDugum): string =>
+  d.type === 'dipnot' ? '' : (d.text ?? '') + (d.content ?? []).map(duzMetin).join('');
+
+/** "Giriş", "GİRİŞ", "1. Giriş" and "I. Giriş:" all start the main text of a thesis. */
+const girisMi = (d: PmDugum) =>
+  d.type === 'heading' &&
+  Number(d.attrs?.level ?? 2) <= 2 &&
+  duzMetin(d)
+    .replace(/^\s*(?:\d+(?:\.\d+)*[.)]?|[IVXLC]+[.)])\s+/u, '')
+    .replace(/[\s:.]+$/u, '')
+    .toLocaleLowerCase('tr-TR')
+    .trim() === 'giriş';
+
+const altbilgi = () => ({
+  default: new Footer({
+    children: [
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        children: [new TextRun({ children: [PageNumber.CURRENT] })],
+      }),
+    ],
+  }),
+});
+
+type SayfaNumarasi = NonNullable<NonNullable<ISectionOptions['properties']>['page']>['pageNumbers'];
+const sayfa = (pageNumbers?: SayfaNumarasi): ISectionOptions['properties'] => ({
+  type: SectionType.NEXT_PAGE,
+  page: {
+    size: { width: 11906, height: 16838 },
+    margin: { top: cm(2.5), right: cm(2.5), bottom: cm(2.5), left: cm(2.5) },
+    ...(pageNumbers ? { pageNumbers } : {}),
+  },
+});
+
+const baslikP = (baslik: string) => new Paragraph({ style: 'Baslik', children: [new TextRun(baslik)] });
+
+function tezBolumleri(dugumler: PmDugum[], baslik: string, sayim: Sayim) {
+  const giris = dugumler.findIndex(girisMi);
+  const on = giris < 0 ? [] : dugumler.slice(0, giris);
+  const ana = giris < 0 ? dugumler : dugumler.slice(giris);
+  const onParagraflar = bloklar(on, { sayim });
+  const icindekiler = [
+    new Paragraph({
+      style: 'IcindekilerBasligi',
+      pageBreakBefore: true,
+      children: [new TextRun(yazim.word.icindekiler.toLocaleUpperCase('tr-TR'))],
+    }),
+    new TableOfContents(yazim.word.icindekiler, { hyperlink: true, headingStyleRange: '1-2' }),
+  ];
+  const bolumler: ISectionOptions[] = [];
+  if (baslik)
+    bolumler.push({
+      // Counted as page i, printed without a number.
+      properties: sayfa({ start: 1, formatType: NumberFormat.LOWER_ROMAN }),
+      children: [new Paragraph({ style: 'Kapak', children: [new TextRun(baslik)] })],
+    });
+  bolumler.push({
+    properties: sayfa({ formatType: NumberFormat.LOWER_ROMAN, ...(baslik ? {} : { start: 1 }) }),
+    footers: altbilgi(),
+    children: [...onParagraflar, ...icindekiler],
+  });
+  bolumler.push({
+    properties: sayfa({ start: 1, formatType: NumberFormat.DECIMAL }),
+    footers: altbilgi(),
+    children: bloklar(ana, { sayim }),
+  });
+  return { bolumler, girisYok: giris < 0 };
+}
+
+/** The .docx bytes of a short text without footnotes or front matter (the thesis journey's stage forms). */
 export async function taslakDocx(govde: PmDugum, baslik: string): Promise<Uint8Array> {
-  const metin = { font: 'Times New Roman', size: 24 };
-  const numaralilar: Baglam['numaralilar'] = [];
-  const paragraflar = bloklar(govde.content ?? [], { numaralilar });
+  return (await taslakAktar(govde, baslik)).bayt;
+}
+
+/** Build the .docx for a draft. `tur` is the kind of work chosen on the start screen. */
+export async function taslakAktar(govde: PmDugum, baslik: string, tur = 'makale'): Promise<Aktarim> {
+  const yabanci = yabanciTurler(govde);
+  if (yabanci.size) throw new AktarilamayanIcerik([...yabanci]);
+  const tez = tur === 'tez';
+  const yazi = 'Times New Roman';
+  const sayim: Sayim = { numaralilar: [], basliklar: 0, bosDipnot: 0 };
+  const dugumler = govde.content ?? [];
+  const { bolumler, girisYok } = tez
+    ? tezBolumleri(dugumler, baslik, sayim)
+    : {
+        bolumler: [
+          {
+            properties: sayfa(),
+            footers: altbilgi(),
+            children: [...(baslik ? [baslikP(baslik)] : []), ...bloklar(dugumler, { sayim })],
+          },
+        ],
+        girisYok: false,
+      };
+  const baslikStili = (ek: { italics?: boolean }, once: number, sayfaBasi: boolean) => ({
+    run: { font: yazi, size: 24, bold: true, color: '000000', ...ek },
+    paragraph: {
+      spacing: { before: once, after: 120 },
+      keepNext: true,
+      ...(sayfaBasi ? { pageBreakBefore: true } : {}),
+    },
+  });
+  const h1 = baslikStili({}, 360, tez);
+  const h2 = baslikStili({ italics: true }, 240, false);
+  const icindekilerSatiri = (id: string, ad: string, sol: number) => ({
+    id,
+    name: ad,
+    basedOn: 'Normal',
+    next: 'Normal',
+    paragraph: { indent: { left: sol }, spacing: { line: 240, after: 100 } },
+  });
+  const tahmin = sayfaTahmini();
   const doc = new Document({
     title: baslik,
     creator: 'Kazuist',
+    // With page numbers given, the table of contents is written complete and Word does not ask to update it.
+    ...(tez ? { pageNumbers: tahmin.tahminci } : {}),
     styles: {
       default: {
-        document: { run: metin, paragraph: { spacing: { line: 360, lineRule: LineRuleType.AUTO } } },
+        document: {
+          run: { font: yazi, size: 24, language: { value: 'tr-TR' } },
+          paragraph: { spacing: { line: 360, lineRule: LineRuleType.AUTO } },
+        },
+        heading1: { ...h1, paragraph: { ...h1.paragraph, outlineLevel: 0 } },
+        heading2: { ...h2, paragraph: { ...h2.paragraph, outlineLevel: 1 } },
+        footnoteText: {
+          run: { font: yazi, size: 20 },
+          paragraph: {
+            alignment: AlignmentType.JUSTIFIED,
+            spacing: { before: 0, after: 0, line: 240, lineRule: LineRuleType.AUTO },
+          },
+        },
       },
       paragraphStyles: [
         {
@@ -136,38 +392,41 @@ export async function taslakDocx(govde: PmDugum, baslik: string): Promise<Uint8A
           paragraph: { indent: { left: cm(1.25), right: cm(1.25) }, spacing: { line: 240, after: 120 } },
         },
         {
-          id: 'Bolum1',
-          name: 'Bölüm başlığı 1',
-          basedOn: 'Normal',
-          next: 'Govde',
-          run: { bold: true, color: '000000' },
-          paragraph: { spacing: { before: 360, after: 120 }, keepNext: true, outlineLevel: 0 },
-        },
-        {
-          id: 'Bolum2',
-          name: 'Bölüm başlığı 2',
-          basedOn: 'Normal',
-          next: 'Govde',
-          run: { bold: true, italics: true, color: '000000' },
-          paragraph: { spacing: { before: 240, after: 120 }, keepNext: true, outlineLevel: 1 },
-        },
-        {
           id: 'Baslik',
           name: 'Çalışma başlığı',
           basedOn: 'Normal',
           run: { bold: true, size: 28 },
           paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 360 } },
         },
+        {
+          id: 'Kapak',
+          name: 'Kapak başlığı',
+          basedOn: 'Normal',
+          run: { bold: true, size: 28 },
+          paragraph: { alignment: AlignmentType.CENTER, spacing: { before: cm(8) } },
+        },
+        {
+          // Looks like a chapter heading but stays out of the table of contents.
+          id: 'IcindekilerBasligi',
+          name: 'İçindekiler Başlığı',
+          basedOn: 'Normal',
+          run: { bold: true },
+          paragraph: { alignment: AlignmentType.CENTER, spacing: { after: 240 } },
+        },
+        icindekilerSatiri('TOC1', 'toc 1', 0),
+        icindekilerSatiri('TOC2', 'toc 2', cm(0.5)),
       ],
     },
     numbering: {
       config: [
-        ...numaralilar.map(({ ref, seviye, baslangic }) => ({
+        ...sayim.numaralilar.map(({ ref, seviye, baslangic, bicim }) => ({
           reference: ref,
           levels: [0, 1, 2].map((level) => ({
             level,
             start: level === seviye ? baslangic : 1,
-            format: [LevelFormat.DECIMAL, LevelFormat.LOWER_LETTER, LevelFormat.LOWER_ROMAN][level],
+            format:
+              (level === seviye && bicim ? BICIMLER[bicim] : undefined) ??
+              [LevelFormat.DECIMAL, LevelFormat.LOWER_LETTER, LevelFormat.LOWER_ROMAN][level],
             text: `%${level + 1}.`,
             alignment: AlignmentType.START,
             style: { paragraph: { indent: { left: girinti(level), hanging: cm(0.63) } } },
@@ -185,32 +444,18 @@ export async function taslakDocx(govde: PmDugum, baslik: string): Promise<Uint8A
         },
       ],
     },
-    sections: [
-      {
-        properties: {
-          page: {
-            size: { width: 11906, height: 16838 },
-            margin: { top: cm(2.5), right: cm(2.5), bottom: cm(2.5), left: cm(2.5) },
-          },
-        },
-        footers: {
-          default: new Footer({
-            children: [
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                children: [new TextRun({ children: [PageNumber.CURRENT] })],
-              }),
-            ],
-          }),
-        },
-        children: [
-          ...(baslik ? [new Paragraph({ style: 'Baslik', children: [new TextRun(baslik)] })] : []),
-          ...paragraflar,
-        ],
-      },
-    ],
+    sections: bolumler,
   });
-  return new Uint8Array(await Packer.toArrayBuffer(doc));
+  const bayt = new Uint8Array(await Packer.toArrayBuffer(doc));
+  return {
+    bayt,
+    uyari: {
+      icindekiler: tez,
+      eksikNumara: tez ? Math.max(0, sayim.basliklar - (tahmin.sonuc()?.bookmarks.size ?? 0)) : 0,
+      girisYok,
+      bosDipnot: sayim.bosDipnot,
+    },
+  };
 }
 
 /** File name from the title: Turkish letters kept, unsafe characters dropped. */

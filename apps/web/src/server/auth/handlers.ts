@@ -44,7 +44,7 @@ import {
   registerWebPush,
   setNotificationPreferences,
 } from './notifications.ts';
-import { MailUnavailableError, trackMailFailures } from './mailer.ts';
+import { MailUnavailableError, trackMail } from './mailer.ts';
 import { listProfessions } from './professions.ts';
 import { rules } from './rate-limit.ts';
 import type { Role } from './roles.ts';
@@ -314,15 +314,10 @@ export const adminWeightsPut = notWired(AdminWeightsInput);
 export const adminLedgerPost = notWired(AdminLedgerAdjustmentInput);
 export const adminReportsGet = notWired(null);
 
-/** Paths under /api/auth that send an e-mail code get the stricter per IP rule. */
-const codePaths = [
-  '/email-otp/send-verification-otp',
-  '/email-otp/request-password-reset',
-  '/forget-password/email-otp',
-  '/sign-up/email',
-];
-
-/** Paths under /api/auth whose only job is to e-mail a code (sign in, address check, reset, e-mail change). */
+/**
+ * Paths under /api/auth whose only job is to e-mail a code (sign in, address check, reset, correction of a mistyped
+ * address). They get the stricter per IP rule.
+ */
 const mailPaths = [
   '/email-otp/send-verification-otp',
   '/email-otp/request-password-reset',
@@ -332,8 +327,9 @@ const mailPaths = [
 
 /**
  * Better Auth handler behind the shared limiter. A code path answers 503 when no mail provider is configured
- * (checked first, so it says nothing about whether the address has an account) or when the provider failed
- * during this request (Better Auth itself would answer 200).
+ * or when the provider failed during this request (Better Auth itself would answer 200). Neither answer says whether
+ * the address has an account: the first check comes before the lookup, and when Better Auth sent nothing the provider
+ * is probed, so both cases fail together and take about the same time.
  */
 export async function authHandler(req: Request): Promise<Response> {
   try {
@@ -341,15 +337,19 @@ export async function authHandler(req: Request): Promise<Response> {
     const path = new URL(req.url).pathname.replace(/^\/api\/auth/, '');
     const d = await checkIp(ctx, req, rules.authIp);
     if (!d.ok) return rateLimited(d.retryAfterSec);
-    if (req.method === 'POST' && codePaths.includes(path)) {
-      const c = await checkIp(ctx, req, rules.codeIp);
+    const sendsMail = req.method === 'POST' && mailPaths.includes(path);
+    if (sendsMail || (req.method === 'POST' && path === '/sign-up/email')) {
+      const c = await checkIp(ctx, req, sendsMail ? rules.codeIp : rules.signUpIp);
       if (!c.ok) return rateLimited(c.retryAfterSec);
     }
-    if (req.method !== 'POST' || !mailPaths.includes(path)) return await ctx.auth.handler(req);
+    if (!sendsMail) return await ctx.auth.handler(req);
     if (!ctx.mailer.configured) return mailUnavailable();
-    const { value, failed } = await trackMailFailures(() => ctx.auth.handler(req));
-    return failed ? mailUnavailable() : value;
+    const { value, tried, failed } = await trackMail(() => ctx.auth.handler(req));
+    if (failed) return mailUnavailable();
+    if (!tried && value.ok) await ctx.mailer.probe();
+    return value;
   } catch (err) {
+    if (err instanceof MailUnavailableError) return mailUnavailable();
     return internalError(req, err);
   }
 }

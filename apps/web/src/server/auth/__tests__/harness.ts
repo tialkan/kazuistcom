@@ -11,7 +11,7 @@ import { createAuthContext, setAuthContext, type AuthContext } from '../context.
 import { schema, type Db } from '../db.ts';
 import { authHandler, meGet, stepUpConfirm } from '../handlers.ts';
 import type { StoredRole } from '../roles.ts';
-import { MemoryMailer } from '../mailer.ts';
+import { MemoryMailer, type Mailer } from '../mailer.ts';
 import { MemoryRateLimitStore } from '../rate-limit.ts';
 
 export const BASE = 'http://localhost:3000';
@@ -26,8 +26,13 @@ export interface Harness {
   hookCalls: string[];
 }
 
-/** `config` overrides AuthConfig fields, e.g. a Google provider with test verifyIdToken and getUserInfo. */
-export async function createHarness(opts: { config?: Partial<AuthConfig> } = {}): Promise<Harness> {
+/**
+ * `config` overrides AuthConfig fields, e.g. a Google provider with test verifyIdToken and getUserInfo. `mailer`
+ * replaces the memory mailer in the context, e.g. with the real SMTP mailer.
+ */
+export async function createHarness(
+  opts: { config?: Partial<AuthConfig>; mailer?: Mailer } = {},
+): Promise<Harness> {
   const pg = await PGlite.create({ extensions: { vector, pg_trgm } });
   const raw = drizzle(pg, { schema });
   await migrate(raw, { migrationsFolder });
@@ -37,7 +42,7 @@ export async function createHarness(opts: { config?: Partial<AuthConfig> } = {})
   const hookCalls: string[] = [];
   const ctx = createAuthContext({
     db,
-    mailer,
+    mailer: opts.mailer ?? mailer,
     hooks: {
       onSignup: async (id) => {
         hookCalls.push(`signup:${id}`);

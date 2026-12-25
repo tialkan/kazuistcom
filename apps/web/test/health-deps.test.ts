@@ -1,8 +1,11 @@
+import { createServer, type AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { register } from '../src/instrumentation.ts';
 import {
   cachedPing,
   createHealthDeps,
+  mailTransport,
+  pingMail,
   sharedPool,
   sharedValkey,
   type ClientFactories,
@@ -180,5 +183,43 @@ describe.skipIf(!itDb || !itKv || !itSmtp)('health probes against real PostgreSQ
     });
     await sharedPool(itDb as string).end();
     sharedValkey(itKv as string).disconnect();
+  });
+});
+
+describe('mail probe follows the sending rules', () => {
+  /** SMTP server without STARTTLS; collects what the client sent. */
+  async function plainServer() {
+    const lines: string[] = [];
+    const srv = createServer((s) => {
+      s.on('error', () => {});
+      s.on('data', (d) => {
+        const line = d.toString('latin1');
+        lines.push(line);
+        s.write(line.startsWith('EHLO') ? '250-sahte\r\n250 AUTH PLAIN LOGIN\r\n' : '235 tamam\r\n');
+      });
+      s.write('220 sahte ESMTP\r\n');
+    });
+    await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
+    return {
+      port: (srv.address() as AddressInfo).port,
+      sent: () => lines.join(''),
+      close: () => srv.close(),
+    };
+  }
+
+  it('fails on a provider without STARTTLS and does not send it the password', async () => {
+    const srv = await plainServer();
+    const url = `smtp://kullanici:gizli@127.0.0.1:${srv.port}?requireTLS=false`;
+    await expect(pingMail(mailTransport(url, false))()).rejects.toThrow();
+    expect(srv.sent()).toContain('STARTTLS');
+    expect(srv.sent()).not.toContain('AUTH');
+    // a mail catcher on this machine keeps working without encryption
+    await expect(pingMail(mailTransport(url))()).resolves.toBeUndefined();
+    srv.close();
+  });
+
+  it('rejects on a malformed address without repeating it', async () => {
+    const deps = createHealthDeps({ MAIL_SMTP_URL: 'smtp://u:gizli@mail.example.invalid:abc' });
+    await expect(deps.mail?.()).rejects.toThrow(/^MAIL_SMTP_URL is not a valid URL$/);
   });
 });

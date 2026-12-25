@@ -72,12 +72,32 @@ function kanonik(v: unknown): unknown {
   return v;
 }
 
+const nesne = (v: unknown): Record<string, unknown> | null =>
+  v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+
+/**
+ * A block's `id` says which block it is, not what it says, so it is left out of the fingerprint: an older draft that
+ * gets its ids on opening is still the same text, here and in a fingerprint stored before ids existed.
+ */
+function kimliksiz(dugum: unknown): unknown {
+  const d = nesne(dugum);
+  if (!d) return dugum;
+  const { attrs, content, ...kalan } = d;
+  const ozellik = Object.fromEntries(Object.entries(nesne(attrs) ?? {}).filter(([k]) => k !== 'id'));
+  return {
+    ...kalan,
+    ...(Object.keys(ozellik).length ? { attrs: ozellik } : {}),
+    ...(Array.isArray(content) ? { content: content.map(kimliksiz) } : {}),
+  };
+}
+
 /**
  * 53 bit fingerprint (cyrb53); it only answers "is this the text we agreed on", it protects nothing. The AI usage
  * list (`yz`) is left out: it is joined, never chosen, so a difference there is no conflict.
  */
 export function imza(i: Icerik): string {
-  const s = JSON.stringify(kanonik({ title: i.title, body: { ...i.body, yz: undefined } }));
+  const body = { ...i.body, yz: undefined, govde: kimliksiz(i.body.govde) };
+  const s = JSON.stringify(kanonik({ title: i.title, body }));
   let a = 0xdeadbeef;
   let b = 0x41c6ce57;
   for (let n = 0; n < s.length; n++) {
@@ -91,8 +111,6 @@ export function imza(i: Icerik): string {
 }
 export const bagi = (b: Belge): Bag => ({ id: b.id, surum: b.version, imza: imza(b) });
 
-const nesne = (v: unknown): Record<string, unknown> | null =>
-  v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
 function bagCoz(v: unknown): Bag | null {
   const b = nesne(v);
   return b && typeof b.id === 'string' && typeof b.surum === 'number' && typeof b.imza === 'string'

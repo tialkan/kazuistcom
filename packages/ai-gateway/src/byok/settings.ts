@@ -1,14 +1,15 @@
 import type { ReasoningEffort } from '../types.ts';
 
 /**
- * BYOK key settings in the browser (plan 8.3, FR-84, K-08). The key lives only in Web Storage on the user's
- * device: sessionStorage by default (gone when the tab closes), localStorage only when the user opts in to
- * "remember on this device". Nothing in this module talks to a server, logs or reports the key.
+ * BYOK key settings in the browser (plan 8.3, FR-84, K-08). The key lives only in sessionStorage and is gone when the
+ * tab closes. "Remember on this device" (localStorage) was removed on 2026-12-25: OpenRouter asks not to keep keys in
+ * browser storage (https://openrouter.ai/docs/guides/overview/auth/oauth), and the session copy stays only until the
+ * PKCE connection replaces pasting (roadmap 4.3). Nothing in this module talks to a server, logs or reports the key.
  */
 export const BYOK_STORAGE_ITEM = 'kazuist.byok.v1';
 
-/** oturum: sessionStorage (default); cihaz: localStorage after an explicit opt in. */
-export type ByokPersistence = 'oturum' | 'cihaz';
+/** The one place left; the field stays because callers outside this package still build settings with it. */
+export type ByokPersistence = 'oturum';
 
 /** Providers the browser client supports today; OpenRouter first (K-08), the CSP allows only its origin. */
 export const BYOK_CLIENT_PROVIDERS = ['openrouter'] as const;
@@ -31,25 +32,28 @@ export interface StorageLike {
 
 export interface ByokStorages {
   session: StorageLike | null;
+  /** Never written; read once to move a key that an older version remembered, then emptied. */
   local: StorageLike | null;
 }
 
 export interface ByokModel {
   id: string;
   name: string;
-  /** Sent as OpenRouter reasoning.effort so reasoning cannot eat the whole output budget. */
-  reasoningEffort?: ReasoningEffort;
+  /** Sent as OpenRouter reasoning.effort; always explicit, because the default of all three is `medium`. */
+  reasoningEffort: ReasoningEffort;
 }
 
 /**
  * Suggested OpenRouter models (plan 8.6 "hızlı sınıf"). IDs, names and reasoning metadata checked against
- * https://openrouter.ai/api/v1/models on 2026-11-15:
- * - Claude Haiku 5.5: reasoning optional and only on request, so nothing is sent (the platform default model).
- * - GPT-5.6 Luna: reasoning on by default, effort "none" supported.
+ * https://openrouter.ai/api/v1/models on 2026-12-25; without a setting each of them reasons at `medium`:
+ * - Claude Haiku 5.5: reasoning can be turned off; the migration guide says to try "low" first
+ *   (https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/claude-5-5).
+ * - GPT-5.6 Luna: effort "none" supported.
  * - Gemini 3.8 Flash: reasoning mandatory, lowest supported effort "low".
+ * Which effort gives the better comment is for eval/danisman to measure (roadmap 1.5).
  */
 export const OPENROUTER_BYOK_MODELS: readonly ByokModel[] = [
-  { id: 'anthropic/claude-haiku-5.5', name: 'Claude Haiku 5.5' },
+  { id: 'anthropic/claude-haiku-5.5', name: 'Claude Haiku 5.5', reasoningEffort: 'low' },
   { id: 'openai/gpt-5.6-luna', name: 'GPT-5.6 Luna', reasoningEffort: 'none' },
   { id: 'google/gemini-3.8-flash', name: 'Gemini 3.8 Flash', reasoningEffort: 'low' },
 ];
@@ -72,8 +76,29 @@ export function isFreeModel(id: string): boolean {
   return m.endsWith(':free') || m === 'openrouter/free';
 }
 
-export function reasoningEffortFor(id: string): ReasoningEffort | undefined {
-  return OPENROUTER_BYOK_MODELS.find((m) => m.id === id)?.reasoningEffort;
+/**
+ * A model the student typed gets "low" as well: OpenRouter maps an unsupported effort to the nearest supported one
+ * (guides/best-practices/reasoning-tokens-providers) and providers ignore parameters they do not know
+ * (guides/routing/provider-selection). "none" is not safe here, a model with mandatory reasoning rejects it.
+ */
+export function reasoningEffortFor(id: string): ReasoningEffort {
+  return OPENROUTER_BYOK_MODELS.find((m) => m.id === id)?.reasoningEffort ?? 'low';
+}
+
+/**
+ * Reasoning tokens count against `max_tokens` (guides/best-practices/reasoning-tokens). "low" is not a cap: Haiku 5.5
+ * reasons adaptively and Google decides the amount for Gemini, "several hundred" tokens at `low`. So the call reserves
+ * room for reasoning on top of the answer, and time to produce it. Starting values, not measured: no live call yet.
+ */
+export const REASONING_RESERVE = { tokens: 2_000, ms: 45_000 } as const;
+
+/** Limits to send when the visible answer needs `tokens` output tokens and `ms` of time. */
+export function outputBudget(
+  effort: ReasoningEffort,
+  answer: { tokens: number; ms: number },
+): { tokens: number; ms: number } {
+  if (effort === 'none') return answer;
+  return { tokens: answer.tokens + REASONING_RESERVE.tokens, ms: answer.ms + REASONING_RESERVE.ms };
 }
 
 export type KeyProblem = 'bos' | 'bicim';
@@ -91,7 +116,7 @@ export function maskKey(key: string): string {
   return key.length <= 12 ? '…' : `${key.slice(0, 6)}…${key.slice(-4)}`;
 }
 
-function parse(raw: string | null, persistence: ByokPersistence): ByokSettings | null {
+function parse(raw: string | null): ByokSettings | null {
   if (!raw) return null;
   let v: unknown;
   try {
@@ -104,7 +129,13 @@ function parse(raw: string | null, persistence: ByokPersistence): ByokSettings |
   if (o.v !== 1 || o.provider !== 'openrouter') return null;
   if (typeof o.model !== 'string' || !isValidModelId(o.model)) return null;
   if (typeof o.apiKey !== 'string' || keyProblem(o.apiKey)) return null;
-  return { provider: 'openrouter', model: o.model, apiKey: o.apiKey, zdr: o.zdr === true, persistence };
+  return {
+    provider: 'openrouter',
+    model: o.model,
+    apiKey: o.apiKey,
+    zdr: o.zdr === true,
+    persistence: 'oturum',
+  };
 }
 
 const tryGet = (s: StorageLike | null): string | null => {
@@ -112,6 +143,19 @@ const tryGet = (s: StorageLike | null): string | null => {
     return s?.getItem(BYOK_STORAGE_ITEM) ?? null;
   } catch {
     return null;
+  }
+};
+
+const trySet = (s: StorageLike | null, v: ByokSettings): boolean => {
+  if (!s) return false;
+  try {
+    s.setItem(
+      BYOK_STORAGE_ITEM,
+      JSON.stringify({ v: 1, provider: v.provider, model: v.model, apiKey: v.apiKey.trim(), zdr: v.zdr }),
+    );
+    return true;
+  } catch {
+    return false;
   }
 };
 
@@ -123,28 +167,26 @@ const tryRemove = (s: StorageLike | null): void => {
   }
 };
 
-/** Session storage wins over local storage, so a tab level choice overrides the remembered one. */
+/**
+ * Reads the key of this tab. A key that an older version left in localStorage moves into the session on the first
+ * read, unless this tab already has one, and the permanent copy goes in every case, also when it is damaged or when
+ * the session refuses to store it: then the key works for this read and has to be entered again later.
+ */
 export function readByokSettings(st: ByokStorages): ByokSettings | null {
-  return parse(tryGet(st.session), 'oturum') ?? parse(tryGet(st.local), 'cihaz');
+  const kept = parse(tryGet(st.session));
+  const remembered = tryGet(st.local);
+  if (remembered === null) return kept;
+  const old = kept ? null : parse(remembered);
+  if (old) trySet(st.session, old);
+  tryRemove(st.local);
+  return kept ?? old;
 }
 
-/**
- * Stores the settings in exactly one place and removes them from the other, so switching from "remember" back
- * to "this session" leaves no copy in localStorage. Returns false when the browser refuses storage.
- */
+/** Stores the settings for this tab. Returns false when the browser refuses storage or the input is malformed. */
 export function saveByokSettings(st: ByokStorages, s: ByokSettings): boolean {
-  const target = s.persistence === 'cihaz' ? st.local : st.session;
-  const other = s.persistence === 'cihaz' ? st.session : st.local;
-  if (!target || keyProblem(s.apiKey) || !isValidModelId(s.model)) return false;
-  try {
-    target.setItem(
-      BYOK_STORAGE_ITEM,
-      JSON.stringify({ v: 1, provider: s.provider, model: s.model, apiKey: s.apiKey.trim(), zdr: s.zdr }),
-    );
-  } catch {
-    return false;
-  }
-  tryRemove(other);
+  if (keyProblem(s.apiKey) || !isValidModelId(s.model)) return false;
+  if (!trySet(st.session, s)) return false;
+  tryRemove(st.local);
   return true;
 }
 

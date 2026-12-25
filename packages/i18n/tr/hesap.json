@@ -28,6 +28,8 @@
     "kaynak": "İstek kaynağı doğrulanamadı.",
     "maskelemeBekliyor": "Yeniden maskeleme henüz tamamlanmadı ya da anonimleştirme incelemesi bekliyor. Kayıt gizli kalıyor.",
     "epostaYok": "Şu anda e-posta gönderemiyoruz, bu yüzden kod gönderilmedi. Lütfen biraz sonra yeniden deneyin.",
+    "yayginParola": "Bu parola çok yaygın olduğu için kolay tahmin edilir. Birbiriyle ilgisi olmayan üç dört kelimeden oluşan ve başka yerde kullanmadığınız bir parola seçin.",
+    "adresDogrulanmis": "E-posta adresiniz doğrulanmış. Doğrulanmış adres bu sayfadan değiştirilemez.",
     "genel": "Bir sorun oluştu. Lütfen biraz sonra yeniden deneyin."
   },
   "meslekler": {
@@ -48,6 +50,32 @@
     "kayit": {
       "baslik": "Hesap oluşturun",
       "aciklama": "Hesap oluşturmak için kullanım koşullarını kabul etmeniz ve aydınlatma metnini okumanız gerekir."
+    },
+    "eposta": {
+      "baslik": "E-posta doğrulaması",
+      "aciklama": "Adresinize 6 haneli bir kod göndeririz. Adresi yanlış yazdıysanız burada düzeltebilirsiniz.",
+      "altBaslik": "E-posta adresinizi doğrulayın",
+      "hesapHazir": "Hesabınız oluşturuldu. Parolanızı unutursanız yeni parola kodunu bu adrese göndeririz.",
+      "neden": "Hesabınızdaki adres: {adres}. Parolanızı unutursanız yeni parola kodunu bu adrese göndeririz.",
+      "kodGonder": "Kod gönderin",
+      "gonderildi": "{adres} adresine 6 haneli bir kod gönderdik. Kod 10 dakika geçerlidir.",
+      "yeniAdreseGonderildi": "{adres} adresi için kod istediniz. Kod 10 dakika geçerlidir. Bu adresle daha önce hesap açıldıysa kod gönderilmez; o hesaba giriş sayfasından girebilirsiniz.",
+      "gelmediyse": "Kod gelmediyse adresin doğru yazıldığını ve istenmeyen posta klasörünü kontrol edin.",
+      "kod": "Doğrulama kodu",
+      "dogrula": "Doğrulayın",
+      "yenidenGonder": "Kodu yeniden gönderin",
+      "duzelt": "Adresi düzeltin",
+      "dogruAdres": "Doğru e-posta adresiniz",
+      "dogruAdresIpucu": "Hesabınızdaki adres, yeni adrese gelen kodu girdiğinizde değişir.",
+      "buAdreseGonder": "Bu adrese kod gönderin",
+      "vazgec": "Vazgeçin",
+      "tamam": "E-posta adresiniz doğrulandı: {adres}",
+      "devam": "Devam edin",
+      "sonra": "Daha sonra doğrulayın.",
+      "sonraNot": "Doğrulamadan da yazmaya devam edebilirsiniz.",
+      "uyariBaslik": "E-posta adresiniz doğrulanmadı",
+      "uyari": "Hesabınızdaki adres: {adres}. Bu adres yanlışsa parolanızı sıfırlayamaz ve hesabınızdaki çalışmaya ulaşamayabilirsiniz.",
+      "uyariDugme": "Adresi doğrulayın veya düzeltin"
     },
     "hesap": {
       "baslik": "Hesabım",
@@ -480,7 +508,7 @@
   "form": {
     "eposta": "E-posta",
     "parola": "Parola",
-    "parolaIpucu": "En az 10 karakter.",
+    "parolaIpucu": "En az 10 karakter. Yaygın parolalar kabul edilmez.",
     "ad": "Adınız",
     "kayitDugme": "Hesap oluştur",
     "girisDugme": "Giriş yap",

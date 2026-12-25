@@ -136,6 +136,20 @@ describe('gateway platform mode', () => {
     expect(metrics[0]!.outcome).toBe('hata');
   });
 
+  it('half an answer is a technical error: no end event and nothing is charged', async () => {
+    const { gw, costs, ledger, metrics } = setup({ anthropic: fakeAdapter('anthropic', [OK[0]!]) });
+    const seen: string[] = [];
+    await expect(
+      (async () => {
+        for await (const e of gw.run(base())) seen.push(e.t);
+      })(),
+    ).rejects.toThrow(/cut short/);
+    expect(seen).toEqual(['satir']);
+    expect(costs[0]!.creditsCharged).toBe(0);
+    expect(ledger.reservations.get(costs[0]!.reservationId!)!.state).toBe('released');
+    expect(metrics[0]).toMatchObject({ outcome: 'hata' });
+  });
+
   it('rejects input beyond the route limit', async () => {
     const { gw } = setup({ anthropic: fakeAdapter('anthropic', OK) });
     await expect(

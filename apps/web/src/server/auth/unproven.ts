@@ -20,12 +20,16 @@ interface EndpointCtx {
   body?: unknown;
 }
 
-export type ProofPath = '/sign-in/email-otp' | '/email-otp/verify-email' | '/email-otp/reset-password';
+export type ProofPath =
+  '/sign-in/email-otp' | '/email-otp/verify-email' | '/email-otp/reset-password' | '/email-otp/change-email';
 const proofPaths = new Set<string>([
   '/sign-in/email-otp',
   '/email-otp/verify-email',
   '/email-otp/reset-password',
+  '/email-otp/change-email',
 ]);
+/** Proofs that can come from a session of the account itself; its session, password and factors stay. */
+const ownSessionPaths = new Set<string>(['/email-otp/verify-email', '/email-otp/change-email']);
 
 /** What a first proof of the address removes, per endpoint. */
 export interface StripPlan {
@@ -44,9 +48,11 @@ export interface StripPlan {
  * - /email-otp/reset-password: everything except the new password (sessions were revoked by the reset).
  * - /email-otp/verify-email from a session of the same account: the caller set the password and holds the code,
  *   so it is the owner; only the other sessions go. Without such a session: everything.
+ * - /email-otp/change-email corrects a mistyped address before the first proof (auth.ts refuses it afterwards). It
+ *   always runs in a session of the account and the code went to the new address: same as above.
  */
 export function stripPlan(path: ProofPath, sameUserSession: boolean): StripPlan {
-  if (path === '/email-otp/verify-email' && sameUserSession)
+  if (ownSessionPaths.has(path) && sameUserSession)
     return { password: false, oauth: false, passkeys: false, totp: false, sessions: 'others' };
   return {
     password: path !== '/email-otp/reset-password',
@@ -68,7 +74,14 @@ export async function stripUnprovenAccess(
   ctx: EndpointCtx | null | undefined,
 ): Promise<Record<string, unknown> | undefined> {
   if (data.emailVerified !== true || !ctx?.path || !proofPaths.has(ctx.path)) return undefined;
-  const raw = (ctx.body as { email?: unknown } | undefined)?.email;
+  const own = ownSessionPaths.has(ctx.path)
+    ? await getSessionFromCtx(ctx as Parameters<typeof getSessionFromCtx>[0]).catch(() => null)
+    : null;
+  // The row still has the mistyped address during a correction, so the session names the account there.
+  const raw =
+    ctx.path === '/email-otp/change-email'
+      ? own?.user.email
+      : (ctx.body as { email?: unknown } | undefined)?.email;
   if (typeof raw !== 'string') return undefined;
   const [user] = await db
     .select({ id: schema.users.id, emailVerified: schema.users.emailVerified })
@@ -76,11 +89,7 @@ export async function stripUnprovenAccess(
     .where(eq(schema.users.email, raw.trim().toLowerCase()));
   if (!user || user.emailVerified) return undefined;
 
-  let currentSessionId: string | null = null;
-  if (ctx.path === '/email-otp/verify-email') {
-    const s = await getSessionFromCtx(ctx as Parameters<typeof getSessionFromCtx>[0]).catch(() => null);
-    if (s && s.user.id === user.id) currentSessionId = s.session.id;
-  }
+  const currentSessionId = own && own.user.id === user.id ? own.session.id : null;
   const plan = stripPlan(ctx.path as ProofPath, currentSessionId !== null);
   const A = schema.accounts;
   if (plan.password) await db.delete(A).where(and(eq(A.userId, user.id), eq(A.providerId, 'credential')));

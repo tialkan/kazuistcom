@@ -4,6 +4,7 @@
  * Pure functions over the editor's ProseMirror JSON, so they run in tests without a browser.
  */
 
+import type { BeyanBilgisi } from './beyan.ts';
 import type { Cevap } from './yorum.ts';
 
 export interface PmDugum {
@@ -47,6 +48,8 @@ export interface Calisma {
   isaret: Record<string, boolean>;
   /** Kazu's last answer per step or section; absent in drafts saved before ADR-0041. */
   yorumlar?: Record<string, Cevap>;
+  /** What the student added to the AI use declaration; absent until something is written. */
+  beyan?: Partial<BeyanBilgisi>;
 }
 
 export const BOS_CALISMA: Calisma = {

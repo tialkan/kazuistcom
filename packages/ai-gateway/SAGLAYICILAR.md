@@ -92,3 +92,34 @@ docs/kararlar.md (22 Ekim 2026): Gemini anahtarı yalnız kullanıcı ücretli f
   dosyası (`~/Desktop/kazuist-openrouter.txt`, `kazuist-anthropic.txt`) yok, `pnpm --filter
   @kazuist/ai-gateway test:smoke` iki testi atladı.
 - 15 Kasım 2026: OpenRouter'a gerçek anahtarla canlı BYOK çağrısı yapılmadı (`~/Desktop/` altında OpenRouter anahtar dosyası yok). `reasoning.effort` değerlerinin GPT-5.6 Luna ve Gemini 3.8 Flash'ta beklenen bütçeyi bıraktığı canlıda denenmeli.
+
+## Güvenilir cevap (25 Aralık 2026, yol haritası 1.1)
+
+Okunan resmî sayfalar: https://openrouter.ai/docs/api_reference/errors-and-debugging,
+https://openrouter.ai/docs/api_reference/limits, https://openrouter.ai/docs/api_reference/streaming,
+https://openrouter.ai/docs/guides/best-practices/reasoning-tokens ve `https://openrouter.ai/api/v1/models`.
+Canlı anahtarla çağrı yapılmadı.
+
+- Düşünme: önerilen üç model de ayar gönderilmezse `medium` düşünür (15 Kasım notundaki "parametre gönderilmez"
+  kararı bununla kalktı). BYOK çağrısı düzeyi her zaman açıkça gönderir: Haiku 5.5 ve Gemini 3.8 Flash `low`,
+  GPT-5.6 Luna `none`, elle yazılan model `low` (desteklenmeyen düzey en yakınına eşlenir; `none` zorunlu düşünen
+  modelde reddedilir).
+- Sınır: düşünme `max_tokens`'tan düşer ve `low` bir tavan değildir. `outputBudget` görünen cevabın sınırına 2.000
+  token ve 45 saniye ekler (`REASONING_RESERVE`). Bu iki sayı başlangıç değeridir, ölçülmedi. Kazu'nun görünen cevap
+  sınırı 2.400 token; türetmesi `yorum.ts` içinde.
+- Yarım cevap: `finish_reason: "length"`, `[DONE]` ve neden gelmeden kapanan akış ya da eksik son satır `yarim_cevap`
+  hatasıdır. Doğrulama çağrılmaz, kendiliğinden yeniden denenmez.
+- Durum kodu tek başına yetmez: 402 ve 403 `metadata.limit_source` ile (bakiye, anahtar sınırı, bekleyen istekler,
+  hesap bütçesi), 403 ayrıca moderasyon ve `error_type` ile, 503 `error_type: provider_overloaded` ile ayrılır; nedeni
+  yazılmayan 503 "gizlilik koşullarına uyan sağlayıcı yok" demektir. Eşleme `src/adapters/errors.ts` ve
+  `src/byok/client.ts` içindedir.
+- Hata gövdesi öğrencinin metninden 100 karaktere kadar taşıyabilir (`flagged_input`). Yalnız iki kod alanı bilinen
+  değerlerle karşılaştırılır; gövdenin hiçbir parçası hata nesnesine ya da loga girmez (test).
+- Görünmez karakterler (U+00AD, U+200B-200F, U+202A-202E, U+2060-2069, U+FEFF, U+E0000-E007F) maskelemeden önce ve
+  gönderimden hemen önce silinir.
+- Plaka kuralı yalnız çevresiyle kanıtlanan künye ve atfı maskesiz bırakır (`pii.ts` `isCitation`): harfler tek
+  başına yetmez, aynı satırda madde işareti, esas numarası, "BGE" ya da mahkeme sözü de gerekir. Yanında "plaka" yazan
+  her eşleşme maskelenir. Bilinen açık: daire kısaltması ve yıl biçimindeki bir plaka ("06 HD 2016") mahkeme sözünün
+  yanındaysa ya da arkasından "/12" gelirse maskelenmez (test). Resmî plaka biçimi doğrulanamadı (mevzuat.gov.tr
+  zaman aşımı), bu yüzden biçim daraltılmadı.
+- Anahtar yalnız `sessionStorage`'dadır; eski `localStorage` kopyası ilk okumada taşınır ve silinir.

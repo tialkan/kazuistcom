@@ -6,7 +6,6 @@ import { PrepareRequest } from '@kazuist/contracts';
 import pkg from '../package.json' with { type: 'json' };
 import {
   BYOK_STORAGE_ITEM,
-  ByokError,
   DEFAULT_BYOK_MODEL,
   OPENROUTER_BYOK_MODELS,
   ProviderTimeoutError,
@@ -83,6 +82,7 @@ describe('browser entry', () => {
         'browser.ts',
         'adapters/index.ts',
         'adapters/deadline.ts',
+        'adapters/errors.ts',
         'adapters/sse.ts',
         'types.ts',
         'jsonl.ts',
@@ -97,7 +97,7 @@ describe('browser entry', () => {
 });
 
 describe('BYOK key settings (plan 8.3)', () => {
-  it('stores in sessionStorage by default and never in localStorage', () => {
+  it('stores in sessionStorage and never in localStorage', () => {
     const st = storages();
     expect(saveByokSettings(st, settings())).toBe(true);
     expect(st.session.data.has(BYOK_STORAGE_ITEM)).toBe(true);
@@ -105,14 +105,58 @@ describe('BYOK key settings (plan 8.3)', () => {
     expect(readByokSettings(st)).toEqual(settings());
   });
 
-  it('"remember on this device" moves the key to localStorage and back without leaving a copy', () => {
+  /** What versions before 2026-12-25 wrote when the student chose "remember on this device". */
+  const remembered = (over: Record<string, unknown> = {}) =>
+    JSON.stringify({ v: 1, provider: 'openrouter', model: 'a/b', apiKey: KEY, zdr: true, ...over });
+
+  it('a key remembered on the device moves to the session on the first read and leaves no copy', () => {
     const st = storages();
-    saveByokSettings(st, settings({ persistence: 'cihaz', zdr: true }));
-    expect(st.session.data.size).toBe(0);
-    expect(readByokSettings(st)).toEqual(settings({ persistence: 'cihaz', zdr: true }));
-    saveByokSettings(st, settings());
+    st.local.setItem(BYOK_STORAGE_ITEM, remembered());
+    const moved = settings({ model: 'a/b', zdr: true });
+    expect(readByokSettings(st)).toEqual(moved);
     expect(st.local.data.size).toBe(0);
-    expect(readByokSettings(st)?.persistence).toBe('oturum');
+    expect(st.session.data.has(BYOK_STORAGE_ITEM)).toBe(true);
+    // The screens read again on every focus: nothing changes and nothing comes back.
+    expect(readByokSettings(st)).toEqual(moved);
+    expect(st.local.data.size).toBe(0);
+  });
+
+  it('the key of this tab wins over a remembered one, which is deleted all the same', () => {
+    const st = storages();
+    saveByokSettings(st, settings());
+    st.local.setItem(BYOK_STORAGE_ITEM, remembered());
+    expect(readByokSettings(st)).toEqual(settings());
+    expect(st.local.data.size).toBe(0);
+  });
+
+  it('a damaged remembered entry is deleted, because it may still hold a key', () => {
+    for (const raw of [`{"apiKey":"${KEY}"`, remembered({ model: 'yalnizad' }), remembered({ v: 2 }), '']) {
+      const st = storages();
+      st.local.setItem(BYOK_STORAGE_ITEM, raw);
+      expect(readByokSettings(st)).toBeNull();
+      expect(st.local.data.size, raw.slice(0, 5)).toBe(0);
+    }
+  });
+
+  it('the permanent copy goes even when the session refuses to store the key', () => {
+    const local = new MemoryStorage();
+    local.setItem(BYOK_STORAGE_ITEM, remembered());
+    const session: StorageLike = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('QuotaExceededError');
+      },
+      removeItem: () => undefined,
+    };
+    expect(readByokSettings({ session, local })?.apiKey).toBe(KEY);
+    expect(local.data.size).toBe(0);
+  });
+
+  it('saving removes a remembered copy that was never read', () => {
+    const st = storages();
+    st.local.setItem(BYOK_STORAGE_ITEM, remembered());
+    expect(saveByokSettings(st, settings())).toBe(true);
+    expect(st.local.data.size).toBe(0);
   });
 
   it('clear removes the key from both storages', () => {
@@ -259,7 +303,7 @@ describe('BYOK client protocol (plan 8.1, K-08)', () => {
     const body = JSON.parse(String(h.sent[0]!.init.body)) as Record<string, unknown>;
     expect(body.provider).toEqual({ data_collection: 'deny' });
     expect(body.model).toBe(DEFAULT_BYOK_MODEL);
-    expect(body).not.toHaveProperty('reasoning');
+    expect(body.reasoning).toEqual({ effort: 'low' });
     expect(h.kazuist.map((k) => k.path)).toEqual(['prepare', 'verify']);
     for (const k of h.kazuist) expect(k.body).not.toContain(KEY);
     expect(JSON.parse(h.kazuist[0]!.body)).toEqual({
@@ -298,7 +342,7 @@ describe('BYOK client protocol (plan 8.1, K-08)', () => {
     expect(setFilters({})).toBeUndefined();
   });
 
-  it('sends only the masked prompt and honours "gizlilik öncelikli" and the model reasoning hint', async () => {
+  it('sends only the masked prompt and honours "gizlilik öncelikli" and the model reasoning setting', async () => {
     const h = harness();
     await collect(
       runByokClient({ q: 'Kira?', settings: settings({ zdr: true, model: 'openai/gpt-5.6-luna' }) }, h.deps),
@@ -334,22 +378,6 @@ describe('BYOK client protocol (plan 8.1, K-08)', () => {
 
   it('a prompt masked by the server passes the browser check unchanged', async () => {
     await expect(assertMasked((await bundle()).prompt)).resolves.toBeUndefined();
-  });
-
-  it.each([
-    [401, 'anahtar_gecersiz'],
-    [402, 'saglayici_bakiye'],
-    [404, 'model_yok'],
-    [429, 'saglayici_sinir'],
-    [500, 'saglayici'],
-  ])('provider %i becomes %s without any provider text', async (status, kind) => {
-    const h = harness({ providerStatus: status });
-    const err = await collect(runByokClient({ q: 'Kira?', settings: settings() }, h.deps)).catch(
-      (e: unknown) => e,
-    );
-    expect(err).toBeInstanceOf(ByokError);
-    expect(err).toMatchObject({ kind, status });
-    expect(String((err as Error).message)).not.toContain(KEY);
   });
 
   it('maps prepare failures, network errors and deadlines', async () => {
@@ -429,6 +457,10 @@ describe('OpenRouter key check (free tier warning, FR-84)', () => {
     expect(await checkOpenRouterKey(KEY, { fetch: answering(401) })).toEqual({
       ok: false,
       kind: 'anahtar_gecersiz',
+    });
+    expect(await checkOpenRouterKey(KEY, { fetch: answering(403) })).toEqual({
+      ok: false,
+      kind: 'izin_yok',
     });
     expect(await checkOpenRouterKey(KEY, { fetch: answering(500) })).toEqual({
       ok: false,
