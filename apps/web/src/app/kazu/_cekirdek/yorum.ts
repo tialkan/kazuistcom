@@ -141,12 +141,28 @@ export async function hazirla(
   };
 }
 
+/** Raised and lowered figures and signs, with the few letters Unicode has among them. */
+const UST = /[\u00b2\u00b3\u00b9\u2070\u2071\u2074-\u207f]+/gu;
+const ALT = /[\u2080-\u209c\u1d62-\u1d65\u2c7c]+/gu;
+/**
+ * "10⁶" as "10^6" and "H₂O" as "H_2O", the way the text is sent, so that both spellings compare equal and neither equals
+ * "106". Only for comparing: the student reads what was written.
+ */
+const simgeli = (s: string) => {
+  const yaz = (isaret: string) => (m: string) => {
+    const ic = m.normalize('NFKC');
+    return isaret + (/^[+−-]?[\p{L}\p{N}]+$/u.test(ic) ? ic : `(${ic})`);
+  };
+  return s.replace(UST, yaz('^')).replace(ALT, yaz('_'));
+};
+const esle = (s: string) => normalize(simgeli(isaretsiz(s)));
+
 /**
  * The student's text still holds the quoted words; once they are changed, the comment has been worked on. A footnote mark
  * inside the quoted span does not break the quote.
  */
 export const capaDurur = (alinti: string, metin: string) =>
-  normalize(isaretsiz(neutralize(stripInvisible(metin)))).includes(normalize(isaretsiz(alinti)));
+  esle(neutralize(stripInvisible(metin))).includes(esle(alinti));
 
 const TIRNAK = /[“"„«]([^“”"„«»]+)[”"»]|(?<![\p{L}\p{N}])['‘]([^'‘’]+)['’](?!\p{L})/gu;
 /** "Şöyle kurun: ..." hands over a sentence without quotation marks. */
@@ -190,7 +206,8 @@ export function disBilgi(metin: string, ogrenci: string): boolean {
     GENEL.has(k) ||
     yazdigi.has(k) ||
     (k.length > 4 && [...yazdigi].some((y) => y.startsWith(k.slice(0, 5))));
-  const temiz = metin.replace(ETIKET, ' ');
+  // "H_2O" is one name, not an H and an O.
+  const temiz = metin.replace(ETIKET, ' ').replace(/[\^_]/gu, '');
   for (const m of temiz.matchAll(/(?<![\p{L}\p{N}'’])\p{Lu}[\p{L}\p{N}]*(['’]\p{Ll}+)?/gu)) {
     const once = temiz.slice(0, m.index).trimEnd();
     const cumleBasi = !once || /[.?!:…]["”»)]?$/u.test(once);
@@ -274,7 +291,7 @@ type Denetlenen =
 function* denetle(ham: string, h: Pick<Hazir, 'gorev' | 'gonderilen' | 'etiketler'>): Generator<Denetlenen> {
   const giden = h.gonderilen.map((a) => `${a.etiket}\n${a.metin}`).join('\n');
   // Footnote numbers are ours, not facts the student wrote: a comment may point to a footnote, not use its number.
-  const hepsi = isaretsiz(giden);
+  const hepsi = simgeli(isaretsiz(giden));
   const dipnotNo = new Set([...giden.matchAll(/\[dipnot (\d+)/gu)].map((m) => m[1]));
   const dipnotAdi = (s: string) =>
     isaretsiz(s.replace(/\[(dipnot \d+)(?:: [^\]\n]*)?\]/giu, '$1')).replace(
@@ -282,7 +299,7 @@ function* denetle(ham: string, h: Pick<Hazir, 'gorev' | 'gonderilen' | 'etiketle
       (t, d: string, n: string) => (dipnotNo.has(n) ? d : t),
     );
   const kural = (s: string, alan?: string): ElemeNedeni | null => {
-    const m = dipnotAdi(s);
+    const m = simgeli(dipnotAdi(s));
     if (disBilgi(m, hepsi)) return 'dis_bilgi';
     if (hazirMetin(m, hepsi)) return 'hazir_metin';
     if (onayHukmu(m)) return 'onay';
@@ -319,7 +336,7 @@ function* denetle(ham: string, h: Pick<Hazir, 'gorev' | 'gonderilen' | 'etiketle
       !capaDurur(alinti, alan.metin) ||
       (kelimeler(alinti).length < 3 &&
         // A heading or a short answer is quoted whole.
-        !alan.metin.split('\n').some((l) => normalize(isaretsiz(l)) === normalize(alinti)))
+        !alan.metin.split('\n').some((l) => esle(l) === esle(alinti)))
     ) {
       yield { t: 'yorum', neden: 'baglanti', yorum: null };
       continue;

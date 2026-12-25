@@ -12,6 +12,10 @@
   gelmeyen bölümün adı beyana kendiliğinden yazılmaz.
 - Telefon: `+` ya da `00` ile başlayan ve sıfırsız yazılan numaralar maskelenir. Uzun sayı (`longNumbers`) maskelenmez,
   gönderilmeden önce gösterilir. Uyarılmış sayılar yalnız sayfa açıkken bellekte durur, saklanmaz.
+- Süzgeç karşılaştırırken "10⁶" ile "10^6", "H₂O" ile "H_2O" aynıdır, "106" ayrıdır (`yorum.ts`, `simgeli`; #167 metni böyle
+  gönderir). Öğrenci yorumu modelin yazdığı biçimde görür.
+- Bulundu, düzeltilmedi: öğrencinin kendi cümlesini "Şu cümleniz ...: "..."" kalıbıyla tırnak içinde anan yorum, eski `ORNEK`
+  kuralına takılıp haksız yere elenir (kapanış tırnağı cümleye sayılıyor).
 - Hukuki metin ve ADR-0041 bu dalla güncellenmedi; cümleler `docs/istekler/yz-gecidi-suzgec-kayit.md`'de. Yayımdan önce gerekir.
 - Açık: gerçek modelle ölçülmedi (anahtar yok).
 
