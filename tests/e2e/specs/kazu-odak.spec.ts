@@ -40,13 +40,13 @@ for (const width of [375, 1440]) {
 
     test('/kazu', async ({ page }) => {
       await page.goto('/kazu');
-      await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeEnabled();
       expect(await hiddenStops(page)).toEqual([]);
     });
 
     test('/kazu/yol', async ({ page }) => {
       await page.goto('/kazu/yol');
-      await expect(page.getByRole('button', { name: 'Yol haritamı çıkar' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Yol haritamı çıkar' })).toBeEnabled();
       expect(await hiddenStops(page)).toEqual([]);
     });
 

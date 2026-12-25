@@ -322,6 +322,11 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   line-height: 1.7;
   outline: none;
 }
+/* the caret shows where the focus is; a thick frame around the whole page would not leave while writing */
+.kazu .kazu-metin:focus-visible {
+  border-color: var(--kz-color-text-muted);
+  outline: none;
+}
 .kazu-metin h2 {
   margin: 1.6em 0 0.4em;
   font-family: var(--kz-font-heading);
@@ -552,6 +557,19 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   .kazu-ayrac {
     flex-shrink: 0;
   }
+  /* the state under the title, so the title keeps the width */
+  .kazu-ust__orta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .kazu-ust__orta .kazu-durum {
+    padding: 0 8px;
+    overflow: hidden;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+  }
   /* read only: a row of tools that are all off only takes room, and nothing in it could be reached by keyboard */
   .kazu-arac:not(:has(button:enabled)) {
     display: none;
@@ -586,18 +604,6 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   }
   .kazu-masa .kazu-marka {
     min-width: 44px;
-  }
-  .kazu-ust__orta {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  .kazu-ust__orta .kazu-durum {
-    padding: 0 8px;
-    overflow: hidden;
-    font-size: 0.75rem;
-    line-height: 1.2;
-    text-overflow: ellipsis;
   }
   /* one row for the account: the state above says already that the text is on this device */
   .kazu-masa .kazu-hesap {
