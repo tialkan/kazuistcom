@@ -13,7 +13,8 @@ Tanınmayan ad sessizce yok sayılır. Değişkeni verdikten sonra her adres `cu
 
 ## Kalan bağlantılar
 
-Gizli bir sayfaya şu yerlerden bağlantı sürer. Yerel üretim sunucusunda üçü gizliyken görüldü.
+Gizli bir sayfaya şu yerlerden bağlantı sürer. `/rehberler` satırları yerel üretim sunucusunda üçü gizliyken görüldü; ötekiler
+kod aramasıyla bulundu, tek tek açılıp denenmedi.
 
 | Sahip | Yer | Gizlenince olan |
 |---|---|---|

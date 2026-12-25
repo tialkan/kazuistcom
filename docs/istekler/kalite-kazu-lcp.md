@@ -36,7 +36,8 @@ altyapi bu üç adımı kapıdan bağımsız koşturmalı.
 ## Sonuç
 
 25 Aralık 2026, on-yuz, dal on-yuz/ilk-bes-dakika. Aynı ayar (`lighthouserc.json` değiştirilmeden), yerel üretim derlemesi, 3000
-portu, 27 koşu; `lhci autorun` ve `check-complete.mjs` hatasız bitti. CI ölçümü PR'dadır.
+portu, 27 koşu; `lhci autorun` ve `check-complete.mjs` hatasız bitti. CI (PR #162, koşu 51789683429) aynı kapıyı geçti: `/kazu`
+2111, 2365, 1959 ms; `/kazu/yol` 2259, 2262, 2349 ms. Tablodaki sayılar yereldir.
 
 | Sayfa | LCP (ms) | Performans | Betik (KB, aktarılan) |
 |---|---|---|---|
