@@ -148,6 +148,53 @@ test('the recorded example passes without a key, fills no threshold, and a chang
   assert.equal(calistir('./olc.ts', '--yanit', yaz('ornek.json', y)).kod, 1);
 });
 
+test('the report says how many lines the filter dropped and which rule dropped them', async () => {
+  const ornek = calistir('./olc.ts').cikti;
+  assert.match(ornek, /Elenen yorum \/ bütün yorumlar: 3\/10 \(yüzde 30\)\./);
+  assert.match(ornek, /Elenen iş \/ bütün işler: 1\/7 \(yüzde 14\)\./);
+  assert.match(ornek, /Haksız eleme .*: ölçülmedi\./);
+  for (const satir of ['baglanti | 1 | 0', 'dis_bilgi | 1 | 0', 'hazir_metin | 1 | 0', 'hukum | 0 | 1'])
+    assert.ok(ornek.includes(`| ${satir} | ölçülmedi |`), satir);
+  assert.ok(ornek.includes('| hazir_soru | 0 | 0 |'), 'a rule that dropped nothing is listed too');
+
+  // Every answer gains a line with a verdict: the first reader-approved one is a loss, the others are not.
+  const y = await kos(AYAR, null, () => undefined, saglayici(kusursuz).f);
+  for (const c of y.cevaplar) {
+    const ilk = c.ham.split('\n').find((l) => l.includes('"yorum"'));
+    if (ilk)
+      c.ham = `${JSON.stringify({ ...(JSON.parse(ilk) as object), metin: 'Bu bölüm jüriye hazırdır.' })}\n${c.ham}`;
+  }
+  const yanit = yaz('elenen.json', y);
+  let dogru = 0;
+  const etiket = {
+    okur: 'ortak',
+    yanit: 'elenen',
+    yorumlar: y.cevaplar.flatMap((c) =>
+      hamYorumlar(c.ham).map((h, yorum) => {
+        const hukum = h.metin.includes('jüriye hazırdır');
+        return {
+          ornek: c.ornek,
+          kosu: c.kosu,
+          yorum,
+          kusur: 0,
+          dogruluk: true,
+          uygulanabilirlik: true,
+          onem: true,
+          yazmama: !hukum || dogru++ === 0,
+          hitap: true,
+          disBilgi: false,
+        };
+      }),
+    ),
+    cevaplar: [],
+  };
+  yaz('ortak-elenen.json', etiket);
+  const { cikti } = calistir('./olc.ts', '--yanit', yanit, '--etiketler', gecici);
+  assert.match(cikti, /Elenen yorum \/ bütün yorumlar: (18\/72 \(yüzde 25\))( · \1){2}\./);
+  assert.match(cikti, /Haksız eleme .*: 1\/55 \(yüzde 2\) · 0\/54 \(yüzde 0\) · 0\/54 \(yüzde 0\)\./);
+  assert.ok(cikti.includes('| hukum | 18 · 18 · 18 | 0 · 0 · 0 | 1 · 0 · 0 |'), cikti);
+});
+
 test('agreement matches values worked out by hand', () => {
   // 20 yes/yes, 5 yes/no, 10 no/yes, 15 no/no: observed 0,70, by chance 0,50.
   const cift = [
