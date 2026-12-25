@@ -1,3 +1,17 @@
+## 26 Aralık 2026, tez-danismani: yanlış yönlendiren metinler ve kapılar (tez-danismani/dogru-yonlendirme)
+
+- Savunma adımı da yapay zekâya kapalı (`kural.ts`, `TASLAK_DISI`): "taslak yasak", "bilmiyorum" ve ücretsiz modelde yalnız sabit
+  sorular. Gerekçe ve kanıtın sınırı `docs/kararlar.md`'de. Hukuki metinler eski hâli anlatır:
+  `docs/istekler/tez-danismani-savunma-hukuk-uyum.md`.
+- Veri kaynağı çoklu: `izinler.kaynaklar` bütün seçim, `izinler.veri` en sıkısı. İkisini yalnız `veriKaynagiIsaretle` yazar; elle
+  biri değiştirilirse eski sürümden gelen cevap sayılır. Yeni aşama ve yöntem ailesi `veriKaynaklari`'ndan okumalıdır.
+- İzinler işlerinin sırası `isSirasi`'ndadır; JSON'da sayı anahtarları hep öne geçer.
+- Masada iki ayrı ölçü var: `baskaAlan` modele giden yönergeyi, `hukuk` ekrandaki metni seçer. Alan yoksa yönerge eskisi gibidir.
+- Etiket modele gider, ipucu gitmez. Bu dal hiçbir etiketi, istemi ve bağlamı değiştirmedi. "Örnekleminiz neyi temsil ediyor" gibi
+  etiketler ölçümle birlikte değişecek.
+- Dar ekranda panelde ilk dokunuş kayboluyor (eski hata, `kazu.css`): `docs/istekler/tez-danismani-panel-ilk-dokunus.md`.
+- Açık: "Veri toplama ve çözümleme" aşaması ve yöntem ailesi ayrı pakettir. Gerçek öğrenciyle denenmedi.
+
 ## 26 Aralık 2026, yazma: Word'den yapıştırma ve beş başlık düzeyi (yazma/word-yapistirma)
 
 - Pano HTML'i editörden önce `_editor/pano.ts`'de yeniden yazılır: Word, LibreOffice ve Google Dokümanlar dipnotu `dipnot`
@@ -22,6 +36,13 @@
 - Yedek arızalıyken de süresi dolan yedekler gider: `kazuist-expire.timer` (günlük). Yalnız son veritabanı yedeği kalır ve silme
   listesi o yedek durdukça kayıtlarını tutar (`list_keep_days`).
 - Yedek sağlayıcısı seçilince: `gizlilik.md` 3. bölümdeki işaret, `aydinlatma.md` 4 ve 5, envanter satır 29 ve 35.
+
+## Heyet kararı ve kalan on iş (orkestra, 26 Aralık 2026)
+
+- Dört uzman ürünü bağımsız inceledi, tez danışmanı ile denetçi on önermeyi tartıştı. Sonuç: `docs/yol-haritasi.md` bölüm 5, "Son sıra".
+- Çalışan: H1 (kimlik), H2 (yazma), H3 (tez-danismani), H4 (yz-gecidi). Sıradaki: H5 (on-yuz), H6, H7, H8, H9.
+- Tarık'ı bekleyen: H10 (OpenRouter anahtarı, sunucu, prova öğrencileri) ve bölüm 6 listesi.
+- Denenmeyen: gerçek öğrenci, gerçek model cevabı, gerçek Safari ve telefon, gerçek Word panosu.
 
 ## 25 Aralık 2026, on-yuz: ilk beş dakika (on-yuz/ilk-bes-dakika, yol haritası 1.8)
 

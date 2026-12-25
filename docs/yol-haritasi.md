@@ -102,6 +102,32 @@ başlar, dalını `origin/main`'den açar. Aynı anda en fazla üç ya da dört 
 | 1.8 Dar yayın ve ilk beş dakika | on-yuz (kabuk, gizleme), yazma (masa, telefon), tez-danismani (yol), seo (dizin) | Derlemsiz açılışta `/ara`, `/yazma`, `/tespit` gizlenebilsin; `/kazu`'nun başlığı ve açıklaması sunucuda basılsın; girişte tek soru; telefonda Kazu panelinin yazıyı örtmemesi; araç çubuğu klavye kalıbı; ana sayfadan ürüne görünür yol | 375x667'de klavye açıkken en az 5 satır taslak; düğmeler en az 44 px; betik kapalıyken `/kazu`'da 1 h1 ve en az 120 kelime; ana sayfadan 1 tıklama. **Birleşti** (#162); gerçek telefon ve Safari denenmedi | 1.2a, 1.3 |
 | 1.9 Yazım motoru kararı | mimar | ADR-0040 ve plan.md:384: AGPL'li citeproc-js yerine BSD lisanslı `citeproc`; `karar` ve `mevzuat` düğümleri | **Karar verildi** (ADR-0045 kabul edildi, 25 Aralık 2026; PR #148) | |
 
+### Son sıra: heyet kararı (26 Aralık 2026)
+
+Dört uzman (bağımsız denetçi, tez danışmanı, akademik yazım uzmanı, acemi öğrenci sınaması) ürünü birbirinden habersiz inceledi,
+sonra tez danışmanı ile denetçi on önermeyi tartıştı. Aşağıdaki sıra orkestra kararıdır ve kalan 1.x işlerinin yerine geçer.
+Uzmanların hiçbiri gerçek öğrenci, gerçek model cevabı, gerçek Safari ya da gerçek Word panosu görmedi.
+
+| # | İş | Sahip | Biter sayılır | Bekler |
+|---|---|---|---|---|
+| H1 | Kapalı saklama ucu 404, e-posta tavanı, başvurunun insana ulaşması, silinen hesabı 14 gün içinde geri açma | kimlik | Her madde testli; runbook ilk yöneticiyi ve başvuru cevabını anlatır | |
+| H2 | Word'den yapıştırma bozmasın; beş başlık düzeyi | yazma | Dipnot dipnot kalır, silinen metin ve yorum gelmez, çevrilemeyen her tür sayıyla söylenir; iki tarayıcı motorunda test | |
+| H3 | Yolculukta yanlış yönlendirme: izleme raporu, veri kaynağı sorusu (beş seçenek, çoklu), savunma kapısı, alan yoksa nötr metin | tez-danismani | Eski kayıt açılır; "izin beklemezsiniz" 0; savunma metni kurum yasağında, "bilmiyorum"da ve ücretsiz modelde gönderilmez | |
+| H4 | Kazu'nun süzgeci ve kullanım kaydı | yz-gecidi | Kuralı yazmayanın örneklerinde ölçülür; iptal edilen gönderim de kayda girer; son kabul gerçek model cevabıyla (1.5) | |
+| H5 | `/ara`, `/yazma`, `/tespit` ve kaydettiklerim ilk yayında sayfası ve ucuyla kapalı; ana sayfada ürünün ne olduğu | on-yuz | Dar yayında 404'e giden iç bağlantı 0; ana sayfada kaydırmadan ne olduğu okunur | H1 |
+| H6 | Tek düzeltme listesi (danışman, komite, jüri) ve masa ile yolun birleşmesi: yedek, soru aktarımı, "sıradaki iş", anahtar sayfasından dönüş | tez-danismani, on-yuz | Liste modele gitmez (test); yalnız yol haritası dolu tarayıcının yedeği başka tarayıcıda açılır | H3 |
+| H7 | "Veri toplama ve çözümleme" aşaması, yöntem ailesi ve sabit alan soruları | tez-danismani | Yalnız yayımlanmış metinle çalışana çıkmaz; modele hiçbir alanı gitmez; bitmiş yolculuk geri çağrılmaz | H3, H6 |
+| H8 | Hukuki metinlerin, envanterin ve runbook'un tek yeni sürümü | hukuk-uyum | Her söz bir teste ya da komuta bağlı; hazır cümle ve maskeleme sözleri gerçeği söyler | H1-H7 |
+| H9 | İkinci bağımsız denetim | bagimsiz-denetci | Kritik ve yüksek 0 | H1-H8 |
+| H10 | Gerçek anahtarla ölçüm ve kapalı prova | orkestra | Bölüm 3'teki ölçütler | anahtar, sunucu, öğrenciler |
+
+Takvim sıkışırsa önce H7 düşer. **Yayından sonra, bu sırayla:** OpenRouter'a tek tıkla bağlanma (4.3); Word dosyasını tarayıcıda salt
+okunur açma ve danışman yorumlarının listeye akması; geriye sayan takvim ve ret sonrası dönüş; dosyadaki DOI'leri doğrulama (4.1'in
+yerine); kılavuz denetçisi (4.2'nin yerine, "uygun" hükmü vermez); ölçümden sonra alana göre istem eki (4.4'ün kalanı).
+**Çıkarıldı:** 4.6 ("kaynak önermez" sözüyle çelişir), 4.7 (Word çıktısı var, ikinci sunucu boyutu ister), tarayıcıda Pandoc denemesi.
+
+Provada ilk sorulacak soru: "Tezinizin güncel kopyası şu an hangi programda?" Word dosyası açma işinin yeri cevaba bağlıdır.
+
 ### Aşama 2 ve 3: prova ve yayın
 
 | Paket | Sahip | İş | Biter sayılır | Bekler |
@@ -117,13 +143,13 @@ başlar, dalını `origin/main`'den açar. Aynı anda en fazla üç ya da dört 
 
 | Paket | Sahip | İş | Bekler |
 |---|---|---|---|
-| 4.1 Kaynakça | yazma, veri-toplama | İlk dilim: DOI ile künye getirme ve geri çekilmiş yayın uyarısı (tarayıcıdan, Crossref); sonra Zotero ve İSNAD dipnotu | WASM denemesi (ilk dilim beklemez) |
-| 4.2 Üniversite kural paketleri | yazma | Atatürk SBE (hukukta İSNAD dipnotu), İTÜ, Yıldız Teknik SBE; anahtar enstitü ve anabilim dalı; her değer kılavuz sayfasıyla kaynaklı; enstitü nüshası ve YÖK nüshası | 1.3; insan onayı |
+| 4.1 Kaynakça (26 Aralık: daraldı: dosyadaki DOI'leri doğrula) | yazma, veri-toplama | İlk dilim: DOI ile künye getirme ve geri çekilmiş yayın uyarısı (tarayıcıdan, Crossref); sonra Zotero ve İSNAD dipnotu | WASM denemesi (ilk dilim beklemez) |
+| 4.2 Üniversite kural paketleri (26 Aralık: daraldı: kılavuz denetçisi) | yazma | Atatürk SBE (hukukta İSNAD dipnotu), İTÜ, Yıldız Teknik SBE; anahtar enstitü ve anabilim dalı; her değer kılavuz sayfasıyla kaynaklı; enstitü nüshası ve YÖK nüshası | 1.3; insan onayı |
 | 4.3 Tek tıkla bağlanma | yz-gecidi, kimlik | Anahtar yapıştırmak yerine OpenRouter'a bağlan (PKCE); anahtar kalıcı depoda durmaz | 1.1 |
 | 4.4 Alan danışmanlığı | tez-danismani | Sosyal bilim, sağlık, mühendislik, eğitim ve beşerî bilimler için ayrı soru setleri; her alanı bir danışman okur | 1.5 |
 | 4.5 Rehber ve yolculuk bağı | icerik, tez-danismani | Her aşamadan ilgili rehber adımına geçiş; eksik beş rehber | 1.2b |
-| 4.6 "Bu iddiaya kaynak ara" | casuist, tez-danismani | İddiadan aramaya, bulunan kaynaktan metne dönüş | 4.1 |
-| 4.7 Baskı görünümü | yazma, altyapi | Word ile aynı kuraldan PDF önizleme | 4.2, 16 GB sunucu |
+| 4.6 "Bu iddiaya kaynak ara" (26 Aralık: çıkarıldı) | casuist, tez-danismani | İddiadan aramaya, bulunan kaynaktan metne dönüş | 4.1 |
+| 4.7 Baskı görünümü (26 Aralık: çıkarıldı) | yazma, altyapi | Word ile aynı kuraldan PDF önizleme | 4.2, 16 GB sunucu |
 
 ### Aşama 5: genişleme (şimdi başlanmaz)
 
@@ -153,10 +179,11 @@ Sırayla. İlk beşi olmadan prova başlayamaz; ikincisi üçüncüden önce gel
 İtiraz gelirse değişir; hiçbiri geri alınamaz değildir.
 
 1. **Kurum kuralı sorusu:** "izin vermiyor" cevabında Kazu'ya gönderim kapanır, sabit soru listesi çalışır. "İzin veriyor, ama
-   taslak yüklemeyi yasaklıyor" ve "bilmiyorum" cevaplarında tez metni (iddia kartı dahil) kapalı, konu ve hazırlık soruları açık
-   kalır; "bilmiyorum" ayrıca enstitüye sorma işini ve bilinen kuralların bağlantısını getirir.
-   Gerekçe: disiplin riski öğrencinindir, ürün onu sessizce riske sokmaz.
-2. **Ücretsiz model** bölüm metni için kapanır, konu ve hazırlık sorusunda açık kalır.
+   taslak yüklemeyi yasaklıyor" ve "bilmiyorum" cevaplarında tez metni (iddia kartı ve savunma cevapları dahil) kapalı, konu ve
+   yeterlik soruları açık kalır; "bilmiyorum" ayrıca enstitüye sorma işini ve bilinen kuralların bağlantısını getirir.
+   Gerekçe: disiplin riski öğrencinindir, ürün onu sessizce riske sokmaz. Savunma cevapları 26 Aralık 2026'da kapandı
+   (`kararlar.md`); önceki hâli açıktı.
+2. **Ücretsiz model** tez metni ve savunma cevapları için kapanır, konu ve yeterlik sorusunda açık kalır (26 Aralık 2026).
 3. **Anahtar** bağlanma akışı (4.3) gelene kadar yalnız açık sekmede tutulur; "cihazda sakla" kalkar.
 4. **Sunucu** için 8 GB'lık küçük kurulum hedeflenir; derlem yüklenince büyütülür.
 5. **Üniversite adı** yolculukta zorunlu sorulmaz; kurum kuralını öğrenci girer, biz yalnız kaynağı okunmuş kuralı öneririz.

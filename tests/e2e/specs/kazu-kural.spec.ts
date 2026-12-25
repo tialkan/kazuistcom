@@ -63,6 +63,10 @@ async function yolda(page: Page) {
   await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
   await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı hangi koşulda ihlal eder?');
 }
+async function savunmada(page: Page) {
+  await page.getByRole('button', { name: /Tez savunması/ }).click();
+  await page.getByLabel(/Neden bu yöntem/).fill('Görüşme yaptım, çünkü süreci soruyorum.');
+}
 async function masada(page: Page) {
   await page.goto('/kazu');
   await page.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
@@ -126,6 +130,10 @@ test('a university that allows AI but forbids uploading drafts keeps the desk cl
   await expect(page.getByText('Bekleyen iş:')).toHaveCount(0);
   await yolda(page);
   await expect(sorDugmesi(page)).toBeEnabled();
+  // The answers for the defence are a summary of the thesis.
+  await savunmada(page);
+  await expect(page.getByText('Katkınızı tek cümleyle söyleyebiliyor musunuz?')).toBeVisible();
+  await expect(sorDugmesi(page)).toHaveCount(0);
   expect(disari).toEqual([]);
 });
 
@@ -144,6 +152,9 @@ test('thesis text stays closed for a free model, even with an earlier consent; t
   await expect(sorDugmesi(page)).toHaveCount(0);
   await yolda(page);
   await expect(sorDugmesi(page)).toBeEnabled();
+  await savunmada(page);
+  await expect(page.getByText('Seçtiğiniz model ücretsiz.')).toBeVisible();
+  await expect(sorDugmesi(page)).toHaveCount(0);
   expect(disari).toEqual([]);
 });
 
@@ -164,6 +175,9 @@ test('"I do not know" keeps thesis text closed and gives the student the job of 
   await yolda(page);
   await expect(sorDugmesi(page)).toBeEnabled();
   await expect(page.getByText('Bekleyen iş: enstitünüze yapay zekâ kuralını sorun')).toBeVisible();
+  await savunmada(page);
+  await expect(sorDugmesi(page)).toHaveCount(0);
+  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
 
   // Once the rule is known, the answer is changed on the spot and the job is gone.
   await page.getByRole('button', { name: 'Cevabı değiştir' }).click();
