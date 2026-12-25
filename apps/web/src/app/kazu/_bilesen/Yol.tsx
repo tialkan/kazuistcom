@@ -260,7 +260,7 @@ const isaret = (kayit: Record<string, true>, anahtar: string, acik: boolean): Re
 
 /** The next job of a stage and the element it is done in. */
 function ilkIs(id: AsamaId, y: Yolculuk): { metin: string; yer: string } {
-  if (id === 'izinler' && !veriKaynagi(y)) return { metin: Y.izin.ilkIs, yer: alanNo(id, 'veri') };
+  if (id === 'izinler' && !izinGerekir(y)) return { metin: Y.izin.ilkIs, yer: alanNo(id, 'veri') };
   const [n, is] = Object.entries(metin(id).is).find(([k]) => !y.isler[`${id}.${k}`]) ?? [];
   if (!n || !is) return { metin: Y.sonIs, yer: TAMAMLA };
   const alan = isAlani(id, n);
@@ -569,14 +569,17 @@ function AsamaAyrinti({
           </>
         ) : null}
       </p>
-      <button
-        id={TAMAMLA}
-        type="button"
-        className={y.tamam[a.id] ? 'kazu-ikincil' : 'kazu-birincil'}
-        onClick={tamamla}
-      >
-        {y.tamam[a.id] ? Y.geriAl : Y.tamamla}
-      </button>
+      {/* Without a permission to get, the answer about the data finishes the permissions stage, not this button. */}
+      {isVar ? (
+        <button
+          id={TAMAMLA}
+          type="button"
+          className={y.tamam[a.id] ? 'kazu-ikincil' : 'kazu-birincil'}
+          onClick={tamamla}
+        >
+          {y.tamam[a.id] ? Y.geriAl : Y.tamamla}
+        </button>
+      ) : null}
     </section>
   );
 }
