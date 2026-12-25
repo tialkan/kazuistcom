@@ -79,6 +79,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | 6 | ios, odeme, kalite-guvenlik, bagimsiz-denetci | iOS 1.0 | bekliyor | |
 | T | yazma (yazma/word-dosyasi) | Yol haritası 1.3 "Gerçek Word dosyası": /kazu dipnot, dolu içindekiler, sayfa bölümleri, blok kimlikleri; /yazma tez şablonunda numarasız kapaklar | #147 | Vitest, docxcheck ve Chrome e2e yerelde geçti; Word ve Google Dokümanlar elle kontrolü yapılmadı |
 | T | yazma (yazma/word-yapistirma) | /kazu: Word, LibreOffice ve Google Dokümanlar yapıştırmasında dipnot, başlık, silinen metin ve yorum; beş başlık düzeyi; "Sonuç" adları | #165 | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e geçti; gerçek pano denenmedi |
+| T | tez-danismani (tez-danismani/duzeltme-listesi) | Yol haritası H6: tek düzeltme listesi, masada sıradaki iş, yol haritasında yedek, jüri kararından sonra geri dönüş | PR açık | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Word, Safari ve öğrenci denenmedi |
 
 ## 27 Ekim 2026: Ürün modeli önerisi
 

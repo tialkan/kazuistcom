@@ -307,7 +307,7 @@ small.yol-uyari {
 .yol-adim:focus {
   outline: none;
 }
-/* Safari draws a select as low as its text */
+/* Safari draws a select as low as its text and sets a minimum height of its own over ours */
 .kazu .kazu-alan select {
-  min-height: 44px;
+  height: 44px;
 }

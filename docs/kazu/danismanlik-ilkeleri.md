@@ -176,6 +176,18 @@ Doktorada izleme aşaması yazımla yan yana yürür ve sıradaki iş olmaz. Bu 
 dönem kartının ilk işidir (m. 21/4) ve işaretlenmemişse kart açık gelir. Teslim aşaması, izleme tamamlanmadıysa üç rapor
 koşulunu (m. 22/3) hatırlatır.
 
+### Düzeltme listesi
+
+Danışmanın, komitenin, jürinin ve enstitünün isteği tek listede toplanır. Öğrenci isteği kendi sözüyle, ad yazmadan yazar.
+Durum dörttür: bekliyor, yaptım, yapmadım, soracağım. "Yapmadım" gerekçe ister; jüri de onu sorar. Liste jüriye verilecek
+çizelge olarak Word'e iner. Başkalarının sözü olduğu için modele ve hesaba gitmez; Kazu listeyi okumaz ve yorumlamaz.
+
+### Jürinin kararından sonra
+
+Düzeltme kararı yazılıyken yolculuk "bitti" demez. Kazu teslim, savunma ve son aşamayı yeniden açmayı önerir; yazılanlar durur,
+işaretler kalkar. Öneri savunmasında danışman ve konu birlikte değişecekse danışman ve konu aşamaları da açılır (m. 21/3).
+Karar öğrencinindir, hiçbir aşama kendiliğinden açılmaz.
+
 ### Süre uyarısı
 
 Öğrenciye hangi aşamaları bitirdiği sorulmadan "süre geçti" denmez. Her süre, dayandığı maddeyle birlikte yazılır.

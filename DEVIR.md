@@ -1,3 +1,18 @@
+## 26 Aralık 2026, tez-danismani: tek düzeltme listesi, masa ile yol bir arada (tez-danismani/duzeltme-listesi)
+
+- Liste `kazu.duzeltme.v1`'de ayrı durur (`_cekirdek/duzeltme.ts`), yolculuğa ve taslağa girmez: o ikisi hesaba, aşama alanları
+  modele gidebilir. `duzeltme.test.ts` dosyayı kimin okuyabildiğini sayar; istem ya da hesap kodu içe aktarırsa düşer. Hesapta
+  saklama açılırsa listenin gidip gitmeyeceği hukuki karardır: `docs/istekler/tez-danismani-duzeltme-listesi.md`.
+- `kaynakId` Word yorumlarının akması için ayrılmış yerdir; saklanır, gösterilmez. Yedekte aynı satırın yeni hâli kalır.
+- Yedek dosyasında `duzeltme` isteğe bağlı alandır, `surum` 1 kaldı. Eski sürüm dosyayı açar ama listeyi almaz.
+- "Sıradaki iş" `_cekirdek/masa-isi.ts`'dedir. Son açılan adım `kazu.masa.adim.v1`'de durur; taslağa konmaz, yoksa her tıklama
+  hesap çakışması sayılır.
+- Yol haritasındaki yedek masadaki taslağı da taşır. Taslak okunamıyorsa dosya verilmez, çünkü eksik dosya "bugün yedeklendi" yazar.
+- Jüri kararı `sonrasi.karar`; eski kayıtta yalnız `duzeltmeTarihi` varsa düzeltme sayılır. Yeniden açma teklif edilir, kendiliğinden
+  yapılmaz ve her karar için bir kez sorulur (`geriDonus`, `geriDon`).
+- "Yazın" diyen yeni bir iş eklenirse `IS_ALANI`'na yazı alanı girmelidir; test bütün işleri dolaşır.
+- **Denenmedi:** gerçek Safari, telefon, gerçek Word'de çizelgenin görünüşü, gerçek öğrenci.
+
 ## 26 Aralık 2026, tez-danismani: yanlış yönlendiren metinler ve kapılar (tez-danismani/dogru-yonlendirme)
 
 - Savunma adımı da yapay zekâya kapalı (`kural.ts`, `TASLAK_DISI`): "taslak yasak", "bilmiyorum" ve ücretsiz modelde yalnız sabit
