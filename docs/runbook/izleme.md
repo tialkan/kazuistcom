@@ -10,7 +10,7 @@ Kaynak: plan.md 14.7, siteyarat.md 19, webtasarim.md 150-154a, ADR-0033 ("dış 
 | Dış uç izleme (HTTP, anahtar kelime, TLS süresi) | Sunucunun dışında: barındırılan bir izleme servisi ya da başka bir makinedeki Uptime Kuma | İzlenen sunucu kendi kesintisini bildiremez |
 | Kalp atışı (heartbeat) monitörleri: yedek, disk | Aynı dış servis | Ping gelmezse de uyarır; sunucu tamamen giderse fark edilir |
 | Coolify dağıtım bildirimleri | Coolify (sunucuda), e-posta | Başarısız dağıtım |
-| Konteyner sağlığı | Docker healthcheck (`infra/docker-compose.prod.yml`) | Sağlıksız web Traefik'ten düşer, bakım sayfası döner |
+| Konteyner sağlığı | Docker healthcheck (`infra/docker-compose.launch.yml`) | Sağlıksız web Traefik'ten düşer, bakım sayfası döner |
 | GlitchTip, Uptime Kuma, Umami | Bu sunucuda çalışmaz | Bellek bütçesi uygulamaya ayrıldı (`coolify.md`); hata izleme SDK'sı ve Umami betiği kodda henüz yok |
 
 Dış servisi Tarık seçer. Gerekenler: 60 saniyelik HTTP denetimi ve anahtar kelime, TLS bitiş uyarısı, başarı ve hata
@@ -28,7 +28,7 @@ sözleşmesi aktarım envanterine yazılır (hukuk-uyum; teknik veri olsa da kay
 | TLS süresi | Dış servisin sertifika uyarısı | 14 gün |
 | Alan adı süresi | Takvim | 24.02.2027'den 60 gün önce |
 | Yedek | Kalp atışı: `KAZUIST_BACKUP_PING_OK_URL` her başarılı çalışmada, `..._FAIL_URL` hatada (`infra/backup/backup.sh`) | süre 6 saat, tolerans 2 saat |
-| Disk, inode, yedek yaşı | Kalp atışı: `infra/backup/disk-check.sh` 5 dakikada bir; disk ya da inode %80, son başarılı yedek 8 saatten eski ise hata adresi | süre 5 dk, tolerans 10 dk |
+| Disk, inode, yedek ve silme listesi yaşı, saklama süresi | Kalp atışı: `infra/backup/disk-check.sh` 5 dakikada bir; disk ya da inode %80, son başarılı yedek 8 saatten, silme listesi 2 saatten, en eski yedek 22 günden eski ise hata adresi. Günlükteki `problems` alanı hangisi olduğunu söyler | süre 5 dk, tolerans 10 dk |
 | Dağıtım hataları | Coolify > Settings > Notifications > Email | her başarısızlık |
 | Kaynak bağlayıcı sağlığı | worker-py logları (veri-toplama) | bağlayıcı başına |
 | YZ harcaması | ai-gateway sayaçları | günlük tavanın %80'i |
@@ -62,6 +62,7 @@ kullanım %80'i geçerse `--maxmemory` ve `mem_limit` birlikte artırılır (`in
 ## Bakım takvimi
 
 - Haftalık: başarısız dağıtım, yeniden başlama ve OOM kontrolü.
+- Her Coolify güncellemesinden sonra: erişim günlüğü hâlâ kapalı mı (`ilk-kurulum.md`, "Erişim günlüğü").
 - Aylık: güvenlik güncellemeleri (`unattended-upgrades` logu), disk ve yedek kontrolü, `git -C /opt/kazuist pull`,
   bağımlılık taraması.
 - Üç aylık: geri yükleme testi (`yedek.md`), API token ve erişim denetimi (GHCR okuma token'ının süresi).
@@ -70,5 +71,5 @@ kullanım %80'i geçerse `--maxmemory` ve `mem_limit` birlikte artırılır (`in
 ## Disk dolunca
 
 İlk bakılacak: `df -h /`, `docker system df`, `du -sh /srv/kazuist/* /var/lib/docker/volumes/*`. Güvenli temizlik:
-`docker image prune -f`. Volume'lara dokunulmaz. Kalıcı çözüm disk büyütme ya da Hetzner Volume'dur; veri kaybı
+`docker image prune -f`. Volume'lara dokunulmaz. Kalıcı çözüm disk büyütmedir; veri kaybı
 riski olduğu için Tarık onayıyla ve öncesinde yedekle.
