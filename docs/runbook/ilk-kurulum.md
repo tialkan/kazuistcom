@@ -6,8 +6,37 @@ https://coolify.io/docs/get-started/installation, https://coolify.io/docs/knowle
 https://coolify.io/docs/knowledge-base/docker/compose, https://coolify.io/docs/knowledge-base/docker/registry.
 Kurulum günü bu sayfalar yeniden okunur; eski blog komutları kullanılmaz.
 
-Hedef: tek Hetzner Cloud x86 sunucusu, 8 vCPU ve 16 GB RAM (CX43 ya da CPX42, `vps-secimi.md`), Coolify, Cloudflare
-DNS only. Yayın ödemesiz (IYZICO_* boş) ve BYOK ile açılır.
+Hedef: tek x86 sunucu, 4 vCPU, 8 GB RAM, 160 GB disk; üzerinde Coolify ve küçük yığın
+(`infra/docker-compose.launch.yml`). Yayın ödemesiz ve yalnız kullanıcının kendi OpenRouter anahtarıyla (BYOK) açılır.
+Sunucu 25 Aralık 2026'da alınmadı. ADR-0030 Hetzner Cloud'u (AB) seçer; adımlar başka bir sağlayıcıda da aynıdır, yalnız
+panel adları değişir. Güncel plan ve fiyat: `docs/uzmanlik/altyapi.md`, "Sunucu".
+
+## Ne çalışır, ne kapalı
+
+| Hizmet | Bellek sınırı | İlk yayında |
+|---|---|---|
+| postgres | 2 GB | Açık |
+| web | 1 GB (Node yığını 512 MB) | Açık |
+| worker-node | 512 MB | Açık: e-posta bildirimi, hesap silme |
+| valkey | 384 MB | Açık: istek sınırları |
+| maintenance | 64 MB | Açık: bakım sayfası |
+| migrate | 512 MB | Yalnız dağıtımda, saniyeler sürer |
+
+Sürekli çalışanların toplamı 3.968 MB, migrate ile 4.544 MB'dir. Kalanı işletim sistemi, Docker, Coolify ve Traefik
+içindir. Bunlar sınırdır, ölçüm değildir; ölçüm adım 6'dadır.
+
+### Kapalı olanlar
+
+| Kapalı | Neden | Kapalıyken ne olur | Açmak için |
+|---|---|---|---|
+| worker-py (3 GB) | Sunucuda hukuk derlemi ve model yok | `/yazma` belge denetimi "Denetim hizmeti şu an kullanılamıyor" der; `/ara` sonuç bulmaz; derlem kaydını yeniden maskeleme işi (`anon.run`) kuyrukta bekler | 16 GB sunucu; `/srv/kazuist` klasörleri (adım 3); `KAZUIST_INTERNAL_TOKEN`; Coolify'da Docker Compose Location `/infra/docker-compose.prod.yml`; `backup.env`'de `KAZUIST_BACKUP_RAW_STORE=1`. Birim adları aynı olduğundan veritabanının kalması beklenir, Coolify üzerinde denenmedi; geçişten önce elle yedek alınır |
+| Platform yapay zekâsı | İlk yayın yalnız BYOK | Özet ve Kazu, kullanıcının anahtarını ister | `OPENROUTER_API_KEY` ve `AI_DAILY_BUDGET_TRY`; önce hukuki metinler |
+| Ödeme | ADR-0029 | Satış ekranı kapalı | `IYZICO_*`; Tarık onayı ve hukuki metinler |
+| Hesapta taslak saklama | Hukuki metin onayı bekliyor (ADR-0042) | `/kazu` taslağı tarayıcıda kalır | `KAZUIST_KAZU_HESAP=1` |
+| Kampanya iletisi izni (PR #156) | İYS bağlantısı yok | İzin sorulmaz, verilemez; geri çekme çalışır | Panelden açılmaz: iki compose dosyasında sabit `KAZUIST_KAMPANYA_IZNI: '0'`; önce İYS bağlantısı |
+| Web Push, iOS bildirimi, Google ve Apple girişi | İlk yayında yok | Seçenek görünmez | `VAPID_*`, `APNS_*`, `GOOGLE_*`, `APPLE_*` |
+| Pratik, Kalemcik, Atıf ağı | ADR-0038 | 404 | `KAZUIST_MODULLER` |
+| GlitchTip, Uptime Kuma, Umami | Bellek; ayrıca izlenen sunucu kendini izleyemez | İzleme dışarıdadır | Bu sunucuda açılmaz (`izleme.md`) |
 
 Kurallar: her adımdan önce mevcut değer okunur ve not edilir. DNS, silme, disk ve erişim değişikliği Tarık'ın açık
 onayıyla yapılır. Parola, token ve anahtar sohbete, depoya ve loga yazılmaz; sunucu erişim bilgisi yalnız
@@ -16,9 +45,10 @@ komutu çalıştırılır.
 
 ## 0. Ön koşullar (Tarık)
 
-1. Hetzner Console > Projects > yeni proje `kazuist` (mevcut `kulular-uretim-01` sunucusuna dokunulmaz, ADR-0030).
-2. Security > SSH Keys > Add SSH key: yönetici makinesinin ed25519 açık anahtarı.
-3. Firewalls > Create Firewall, ad `kazuist-uretim`. Kurallar (Inbound):
+1. Sağlayıcı panelinde yeni proje `kazuist` (mevcut `kulular-uretim-01` sunucusuna dokunulmaz, ADR-0030). Hetzner:
+   https://console.hetzner.com > Projects > New project.
+2. SSH anahtarı. Hetzner: Security > SSH Keys > Add SSH key: yönetici makinesinin ed25519 açık anahtarı.
+3. Sağlayıcı güvenlik duvarı, ad `kazuist-uretim`. Hetzner: Firewalls > Create Firewall. Gelen kuralları (Inbound):
 
    | Port | Kaynak | Not |
    |---|---|---|
@@ -27,12 +57,12 @@ komutu çalıştırılır.
    | 443/tcp | kapalı prova boyunca yalnız yönetici IP'leri; yayın günü herkes | ADR-0033 madde 1, "yalnız izinli IP" |
    | ICMP | herkes | ping |
 
-   8000, 6001, 6002 (Coolify paneli) açılmaz; panele SSH tüneliyle girilir (adım 4). Docker'ın yayımladığı portlar
-   ufw'yi atlayabilir (Coolify güvenlik duvarı belgesi); bu yüzden asıl koruma sunucunun dışındaki Hetzner
-   Firewall'dur.
-4. Servers > Add Server: Location Nuremberg (NBG1) ya da Falkenstein (FSN1); Image Ubuntu 24.04; Type CX43 ya da
-   CPX42; SSH key adım 2; Firewall `kazuist-uretim`; Backups isteğe bağlı (sunucu dışı yedeğin yerini tutmaz);
-   Name `kazuist-uretim-01`. Satın alma ve ödeme Tarık'ındır.
+   8000, 6001, 6002 (Coolify paneli) açılmaz; panele SSH tüneliyle girilir (adım 2). Docker'ın yayımladığı portlar
+   ufw'yi atlayabilir (Coolify güvenlik duvarı belgesi); bu yüzden asıl koruma sunucunun dışındaki
+   sağlayıcı duvarıdır. Böyle bir duvarı olmayan sağlayıcı seçilmez.
+4. Sunucu siparişi: Ubuntu 24.04, x86, 4 vCPU, 8 GB RAM, 160 GB disk; SSH anahtarı ve güvenlik duvarı yukarıdakiler; ad
+   `kazuist-uretim-01`; otomatik sunucu yedeği (Backups) kapalı, çünkü kendi saklama süresi vardır (`yedek.md`,
+   "Saklama"). Hetzner: Servers > Add Server, Location Nuremberg, Type CPX32. Satın alma ve ödeme Tarık'ındır.
 5. IPv4 adresini ve SSH kullanıcısını (`root`) `~/Desktop/kazuist-uretim.txt` dosyasına yazın (`SUNUCU_IP=...`,
    `SSH_USER=root`), `chmod 600`. Dosyaya parola yazılmaz; giriş yalnız anahtarla.
 
@@ -67,13 +97,13 @@ sshd -t && systemctl reload ssh
 
 İkinci terminalden `ssh root@<IP> true` ile girişin çalıştığını doğrulayın; sonra devam edin.
 
-ufw (sunucu içi ikinci katman; Docker'ın yayımladığı portları kapatmaz, asıl filtre Hetzner Firewall'dur):
+ufw (sunucu içi ikinci katman; Docker'ın yayımladığı portları kapatmaz, asıl filtre sağlayıcının duvarıdır):
 
 ```bash
 ufw status verbose                               # önce mevcut durum
 ufw default deny incoming
 ufw default allow outgoing
-ufw allow 22/tcp                                 # kaynağı Hetzner Firewall daraltır; Coolify kendi SSH'ını da kullanır
+ufw allow 22/tcp                                 # kaynağı sağlayıcının duvarı daraltır; Coolify kendi SSH'ını da kullanır
 ufw allow 80/tcp
 ufw allow 443/tcp
 ufw --force enable
@@ -95,6 +125,7 @@ free -h
 curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 docker version --format '{{.Server.Version}}'    # 24 ya da üstü
 docker ps --format '{{.Names}}\t{{.Status}}'      # coolify, coolify-db, coolify-redis, coolify-realtime, coolify-proxy
+docker inspect -f '{{.Config.Image}}' coolify     # etiket 4.7.13 ya da üstü; altındaysa önce panelden güncelleyin
 ```
 
 Panel SSH tüneliyle açılır (8000, 6001, 6002 internete açılmaz):
@@ -108,19 +139,64 @@ doğrulamayı açar. Sonra:
 
 1. Servers > localhost: "Reachable" ve "Validated"; Proxy: Traefik çalışıyor.
 2. Settings > Notifications > Email: dağıtım başarısızlığı bildirimleri Tarık'ın adresine.
-3. Coolify alan adı (`coolify.kazuist.com`) DNS kaydı ister; Tarık onayına kadar panel yalnız tünelle kullanılır.
+3. Yeni kullanıcı kaydı (Settings > Registration) kapalı; kullanıcı sayısı 1 kalır, davet gönderilmez (nedeni
+   `docs/uzmanlik/altyapi.md`, "Coolify").
+4. Coolify alan adı (`coolify.kazuist.com`) DNS kaydı ister; Tarık onayına kadar panel yalnız tünelle kullanılır.
+
+### Erişim günlüğü: kapalı
+
+Karar (25 Aralık 2026, altyapi): Traefik erişim günlüğü tutulmaz; saklama süresi 0 gündür. Gerekçe:
+
+- Günlükteki her satır IP adresi ve açılan sayfadır. `/kazu/yol` ya da bir rehber adresi, kişinin tez aşamasını ele verir.
+- Bugünkü hiçbir iş ona dayanmaz: istek sınırları Valkey'de kısa süreli sayaçla, giriş kayıtları `sessions` ve `audit_log`
+  tablolarında, hatalar uygulama günlüğünde durur.
+- Öntanım zaten kapalıdır: Traefik'te `accesslog` öntanımı `false`, Coolify 4.7.13 onu yalnız "Traffic analytics" açılınca
+  ekler (`bootstrap/helpers/proxy.php`, `traefikAccessLogCommands`; 25 Aralık 2026'da okundu). O seçenek IP başlıklarını
+  da tuttuğu için açılmaz.
+
+Denetim (kurulumda ve her Coolify güncellemesinden sonra); çıktı `kapalı` olmalı:
+
+```bash
+docker inspect -f '{{json .Config.Cmd}}' coolify-proxy | grep -qi accesslog && echo AÇIK || echo kapalı
+```
+
+Panelde: Servers > localhost > Analytics > "Traffic analytics is disabled".
+
+Saldırı incelenirken geçici olarak açılabilir: en çok 7 gün, IP ve sorgu alanları düşürülerek. Servers > localhost >
+Proxy > Configuration, `command` listesine:
+
+```yaml
+- '--accesslog=true'
+- '--accesslog.format=json'
+- '--accesslog.fields.names.ClientAddr=drop'
+- '--accesslog.fields.names.ClientHost=drop'
+- '--accesslog.fields.names.ClientPort=drop'
+- '--accesslog.fields.names.ClientUsername=drop'
+- '--accesslog.fields.headers.defaultmode=drop'
+- '--accesslog.fields.queryparameters.defaultmode=drop'
+```
+
+Satırlar konteyner günlüğüne düşer. İş bitince eklenenler silinir ve proxy yeniden başlatılır; konteyner yeniden
+oluşunca günlüğü de gider. Bu geçici ayar bir sunucuda denenmedi; açılınca ilk satırda IP olmadığına bakın. IP adresi
+gerekirse bu ayrı bir karardır: önce envantere ve aydınlatma metnine satır eklenir (hukuk-uyum). 5651 sayılı Kanun'un
+Kazuist'e günlük tutma yükümlülüğü getirip getirmediği hukuk-uyum'a soruldu
+(`docs/istekler/altyapi-yedek-ve-gunluk-hukuk-uyum.md`); cevap yükümlülük yönündeyse karar değişir.
 
 ## 3. Sunucu klasörleri, kayıt girişi ve depo kopyası
+
+```bash
+# Yedek ve sağlık betikleri için deponun salt okunur kopyası (depo herkese açık, Apache-2.0)
+git clone --depth 1 https://github.com/tialkan/kazuistcom.git /opt/kazuist
+git -C /opt/kazuist log -1 --format='%H %cI'
+```
+
+Yalnız tam yığında (worker-py) ayrıca; küçük yığın klasör istemez:
 
 ```bash
 # worker-py ham arşivi (uid 10001 imajdaki "app" kullanıcısı) ve yalnız okunur model klasörleri
 install -d -o 10001 -g 10001 -m 750 /srv/kazuist/raw-store
 install -d -o root -g root -m 755 /srv/kazuist/models/ner /srv/kazuist/models/embed
 ls -ld /srv/kazuist/raw-store /srv/kazuist/models/*
-
-# Yedek ve sağlık betikleri için deponun salt okunur kopyası (depo herkese açık, Apache-2.0)
-git clone --depth 1 https://github.com/tialkan/kazuistcom.git /opt/kazuist
-git -C /opt/kazuist log -1 --format='%H %cI'
 ```
 
 GHCR girişi (imajlar özel paket olarak kalırsa): Tarık GitHub'da token üretir (aşağıda "Tarık'tan gerekenler"),
@@ -139,7 +215,7 @@ Projects > New: `kazuist`, ortam `production`. Add Resource > Public Repository:
 | Branch | `main` |
 | Build Pack | Docker Compose |
 | Base Directory | `/` |
-| Docker Compose Location | `/infra/docker-compose.prod.yml` |
+| Docker Compose Location | `/infra/docker-compose.launch.yml` (küçük yığın; tam yığın `/infra/docker-compose.prod.yml`) |
 
 Bu dosyadaki her hizmet `image:` kullanır; sunucuda derleme yapılmaz. Domains bölümünde yalnız `web` hizmetine alan
 verilir: kapalı provada Tarık'ın onayladığı geçici alt alan (örnek `https://prova.kazuist.com:3000`), yayında
@@ -152,6 +228,10 @@ açılmaz (hizmet adları önek alabilir ve `postgres`, `valkey`, `worker-py` ad
 Değerler Coolify > kaynak > Environment Variables'a "Is Secret" işaretli girilir; yer tutucu yapıştırılmaz. `:?`
 işaretli değişken boşken Coolify dağıtmaz. Rastgele değerler sunucuda üretilip doğrudan panele yapıştırılır; hiçbir
 yere kaydedilmez, Kulular parola yöneticisine yazılır.
+
+Küçük yığında on değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_URL`, `POSTGRES_PASSWORD`, `VALKEY_PASSWORD`,
+`BETTER_AUTH_SECRET`, `BYOK_SIGNING_SECRET`, `PII_ENCRYPTION_KEY`, `MAIL_SMTP_URL`, `MAIL_FROM`. Öbürleri boş kalır.
+"Kullanan" sütununda yalnız worker-py yazan satırlar küçük yığında yoktur.
 
 | Değişken | Zorunlu | Kaynak ya da üretim | Kullanan |
 |---|---|---|---|
@@ -166,7 +246,7 @@ yere kaydedilmez, Kulular parola yöneticisine yazılır.
 | `BETTER_AUTH_SECRET` | evet | `openssl rand -base64 32` | web, worker-node |
 | `BYOK_SIGNING_SECRET` | evet | `openssl rand -hex 32` | web |
 | `PII_ENCRYPTION_KEY` | evet | `openssl rand -base64 32`; kaybı şifreli alanları okunamaz yapar | web |
-| `KAZUIST_INTERNAL_TOKEN` | evet | `openssl rand -hex 32` | web, worker-py |
+| `KAZUIST_INTERNAL_TOKEN` | yalnız tam yığında evet | `openssl rand -hex 32`; küçük yığında girilmez | web, worker-py |
 | `MAIL_SMTP_URL` | evet | e-posta sağlayıcısının SMTP adresi (plan 14.6). 465 ya da `smtps://` doğrudan TLS'tir; öbür portlarda STARTTLS ve geçerli sertifika zorunludur, yoksa hiçbir ileti gitmez. Sorgu parametreleri (`?requireTLS=...`) yok sayılır. Dosyada `:?`: boşken dağıtım olmaz; web'de eksikse `/api/health` 503 döner, sağlayıcıya ulaşılamıyorsa 200 `degraded` (`izleme.md`) | web, worker-node |
 | `MAIL_FROM` | hayır | gönderen `"Kazuist" <bildirim@kazuist.com>` (boşken bu öntanım) | web, worker-node |
 | `AUTH_TRUSTED_ORIGINS` | hayır | ek kökenler, virgülle | web |
@@ -212,13 +292,21 @@ Coolify konteyner adını değiştirdiyse (`docker ps --format '{{.Names}}' | gr
 1. `gh run list --branch main --workflow ci --limit 3`: son commit'te `publish` işi yeşil. Sha not edilir;
    `KAZUIST_IMAGE_TAG` olarak girilir.
 2. Coolify > kaynak > Deploy. Sıra dosyadan gelir: postgres ve valkey sağlıklı, `migrate` çıkış 0, sonra web,
-   worker-node, worker-py, maintenance. `migrate` başarısızsa dağıtım durur, çalışan sürüm değişmez.
+   worker-node, maintenance (tam yığında worker-py de). `migrate` başarısızsa dağıtım durur, çalışan sürüm değişmez.
 3. Sunucuda doğrulama:
 
    ```bash
    docker ps --format '{{.Names}}\t{{.Status}}' | grep -E 'web|worker|postgres|valkey|maintenance'   # hepsi healthy
    docker logs $(docker ps -aq --filter label=kazuist.service=migrate | head -1) 2>&1 | tail -3    # "msg":"done"
    docker stats --no-stream --format '{{.Name}}\t{{.MemUsage}}'                                  # sınırlar görünür
+   docker exec $(docker ps -q --filter label=kazuist.service=web) node -e \
+     "fetch('http://127.0.0.1:3000/api/health').then(async r=>console.log(r.status, await r.text()))"   # 200 {"status":"ok"}
+   ```
+
+   `degraded` görünürse e-posta sağlayıcısına ulaşılamıyordur (`izleme.md`); worker-py'nin olmaması sağlığı etkilemez.
+   Tam yığında ayrıca ham arşive yazma denenir:
+
+   ```bash
    docker exec $(docker ps -q --filter label=kazuist.service=worker-py) \
      python -c "open('/data/raw-store/.yazma-denetimi','w').write('ok')" && ls -l /srv/kazuist/raw-store
    ```
@@ -227,19 +315,35 @@ Coolify konteyner adını değiştirdiyse (`docker ps --format '{{.Names}}' | gr
    prova kişisel veri olmadan bile tamamlanmış sayılmaz (ADR-0033 ön koşul 4).
 5. Dış izleme: `izleme.md`.
 
-## 6. Kapalı prova (KAZUIST_ENV=staging)
+## 6. Bellek provası (24 saat)
+
+8 GB'ın yettiği ancak burada anlaşılır. 25 Aralık 2026'da yalnız CI koşucusunda dakikalar süren bir ölçüm vardır; onun
+yerine geçmez. Prova, ilk Deploy ve zamanlayıcılar kurulduktan sonra başlar. Bu 24 saatte site kullanılır; en az bir
+dağıtım, bir yedek ve bir geri yükleme testi yapılır.
+
+```bash
+systemd-run --unit kazuist-memory /opt/kazuist/infra/scripts/memory-log.sh
+# 24 saat sonra:
+/opt/kazuist/infra/scripts/memory-log.sh report && echo GEÇTİ || echo KALDI
+```
+
+Geçer: Coolify ve Traefik dahil bütün konteynerlerin toplamı en çok 5 GB, takas en çok 200 MB, bellek yetersizliğinden
+kapanan konteyner 0, en az 1.300 dakikalık kayıt. Kalırsa sunucu 16 GB plana büyütülür (Hetzner'de CPX42; diski
+büyütmeden, yoksa sonra küçülmez) ve prova yinelenir. Sonuç satırı teslim raporuna yazılır.
+
+## 7. Kapalı prova (KAZUIST_ENV=staging)
 
 ADR-0033 madde 1: site herkese açık değildir, gerçek kişi verisi yoktur (anonim corpus, sentetik hesaplar, iyzico
 sandbox ya da ödemesiz kip), prova bitince sentetik hesaplar silinir.
 
-- Erişim: Hetzner Firewall 443 yalnız yönetici IP'leri. Adres Tarık'ın onayladığı geçici alt alandır (`dns-yedek.md`,
+- Erişim: sağlayıcı güvenlik duvarında 443 yalnız yönetici IP'leri. Adres Tarık'ın onayladığı geçici alt alandır (`dns-yedek.md`,
   "Kapalı prova kaydı"); DNS değişikliği onayla ve önceki kayıtlar yedeklendikten sonra.
 - `noindex`: `KAZUIST_ENV=staging` iken uygulama her sayfada `noindex` verir ve robots kapalıdır
   (`apps/web/src/app/(seo)/_seo/ortam.ts`). Doğrulama: `curl -s https://<prova>/robots.txt` ve sayfa başlığında
   `noindex`.
 - Kabul testleri: plan 14.9 ve siteyarat.md 20 (`dagitim.md`, "Dış kabul testleri"), yönetici IP'sinden.
 
-## 7. Yayın günü (production)
+## 8. Yayın günü (production)
 
 Ön koşullar ADR-0033 "Yayının ön koşulları" bölümündedir (KVKK m.9, hukuki metin onayı, yayın kapıları, sunucu dışı
 yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler yapılmaz.
@@ -249,10 +353,13 @@ yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler
 3. DNS: `dns-yedek.md`, yedek alınır, Tarık onayıyla `kazuist.com` A kaydı sunucu IP'sine (DNS only).
 4. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
    `PRATIK_ONIZLEME` boş; Deploy.
-5. Hetzner Firewall: 443 herkese açılır.
+5. Sağlayıcı güvenlik duvarı: 443 herkese açılır.
 6. Dış kabul testleri ve izleme yeniden; teslim raporu (siteyarat.md 23).
 
 ## Tarık'tan gerekenler
+
+Sırayla: önce barındırıcıyla KVKK standart sözleşmesi (`docs/yol-haritasi.md` bölüm 6, iş 2; imza yoksa sunucu alınmaz),
+sonra e-posta sağlayıcısı (yol haritası 2.2; `MAIL_SMTP_URL` boşken dağıtım olmaz), sonra aşağıdakiler.
 
 - Sunucu siparişi (adım 0) ve IP'nin `~/Desktop/kazuist-uretim.txt` dosyasına yazılması.
 - GHCR okuma token'ı (imajlar özel kalırsa): https://github.com/settings/tokens > Generate new token > Generate new
@@ -260,5 +367,5 @@ yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler
   Token'ı yalnız Coolify > Servers > localhost > Registries > Log in ekranına yazın. Alternatif: paketleri herkese açık
   yapmak (https://github.com/tialkan?tab=packages > paket > Package settings > Change visibility > Public); depo zaten
   Apache-2.0 ile açık olduğundan imajlar gizli bilgi taşımaz, ama ADR-0033 madde 4 "özel kayıt" der; karar Tarık'ın.
-- Storage Box ve yedek parolası: `yedek.md`, "Tarık'tan gerekenler".
+- Yedek hedefi ve yedek parolası: `yedek.md`, "Tarık'tan gerekenler".
 - Geçici prova alt alanı ve yayın günü DNS onayı: `dns-yedek.md`.

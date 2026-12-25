@@ -108,7 +108,8 @@ jobs:
     # Real PostgreSQL 18 + pgvector, Valkey, S3 and Mailpit from infra/docker-compose.dev.yml on the runner;
     # migrations through the one-shot migrate image, DB smoke test, the app images (linux/amd64, built here and
     # never pushed; the "publish" job pushes the same builds from the layer cache after every job is green), the
-    # production compose file with these images, and the off-server backup with a restore test.
+    # production compose file with these images, the off-server backup with a restore test, the retention limit and the
+    # launch compose file with a disaster recovery rehearsal.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -457,8 +458,11 @@ jobs:
           $P config --quiet
           # Every KAZUIST_* variable the services read is passed, and the source switches match docs/kaynaklar.
           $P config --format json > prod-compose.json
-          python3 infra/scripts/compose-env-check.py prod-compose.json
-          rm prod-compose.json
+          # The launch file (infra/docker-compose.launch.yml) must not drift from this one; same project, same values.
+          sed '/exclude_from_hc/d' infra/docker-compose.launch.yml > launch-compose.yml
+          docker compose -p kazuist-prod -f launch-compose.yml --env-file prod.env config --format json > launch-compose.json
+          python3 infra/scripts/compose-env-check.py prod-compose.json launch-compose.json
+          rm prod-compose.json launch-compose.json launch-compose.yml
           # Required variables are enforced: without POSTGRES_PASSWORD the file must not render.
           grep -v '^POSTGRES_PASSWORD=' prod.env > prod-missing.env
           if docker compose -p x -f prod-compose.yml --env-file prod-missing.env config --quiet 2>/dev/null; then
@@ -542,13 +546,17 @@ jobs:
             -c "CREATE TABLE ci_restore_marker (v text); INSERT INTO ci_restore_marker VALUES ('$marker')"
           openssl rand -hex 32 > "$RUNNER_TEMP/restic-password"
           B=(sudo env RESTIC_REPOSITORY="$RUNNER_TEMP/restic-repo" RESTIC_PASSWORD_FILE="$RUNNER_TEMP/restic-password"
-             KAZUIST_BACKUP_ENV=/nonexistent)
+             KAZUIST_BACKUP_ENV=/nonexistent KAZUIST_BACKUP_RAW_STORE=1 KAZUIST_BACKUP_PROVIDER_DAYS=0)
           "${B[@]}" infra/backup/backup.sh init
           "${B[@]}" infra/backup/backup.sh 2>&1 | tee backup.log
           grep -q '"msg":"done"' backup.log
           # No silent empty backup: a label without a running container must fail.
           if "${B[@]}" KAZUIST_PG_LABEL=kazuist.service=yok infra/backup/backup.sh 2>/dev/null; then
             echo "backup without a postgres container succeeded"; exit 1
+          fi
+          # Raw files that the backup would leave out stop it as well.
+          if "${B[@]}" KAZUIST_BACKUP_RAW_STORE=0 infra/backup/backup.sh 2>/dev/null; then
+            echo "raw files were left out silently"; exit 1
           fi
           "${B[@]}" infra/backup/backup.sh snapshots
           "${B[@]}" KAZUIST_RESTORE_SMOKE_SQL="$PWD/infra/scripts/db-smoke.sql" \
@@ -565,6 +573,16 @@ jobs:
           # Nothing restored is left behind.
           test -z "$(sudo find /var/tmp -maxdepth 1 -name 'kazuist-restore.*')"
           test -z "$(docker ps -aq --filter label=kazuist.service=restore-test)"
+      - name: No backup is kept longer than promised (infra/backup/retention-test.sh, simulated weeks)
+        run: sudo env KAZUIST_BACKUP_ENV=/nonexistent infra/backup/retention-test.sh
+      - name: Launch stack for the 8 GB server, memory, disaster recovery and repeated deletions
+        env:
+          KAZUIST_IMAGE_PREFIX: kazuist
+          KAZUIST_IMAGE_TAG: ci
+          KAZUIST_PULL_POLICY: never
+        run: |
+          docker compose -p kazuist-prod -f prod-compose.yml --env-file prod.env down -v
+          infra/scripts/launch-rehearsal.sh
       - name: Playwright and Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4

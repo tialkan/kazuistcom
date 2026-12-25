@@ -15,11 +15,16 @@ import { kos } from './cagir.ts';
 import { anahtarOku } from './canli.ts';
 import {
   alanlari,
+  baglami,
+  butunIstemler,
+  dali,
   hamYorumlar,
   oku,
   SET_YOLU,
   setHatalari,
+  sistemMetni,
   type Etiketler,
+  type Ornek,
   type OrnekSeti,
   type Yanitlar,
 } from './ortak.ts';
@@ -42,6 +47,8 @@ const calistir = (betik: string, ...arg: string[]) => {
   return { kod: r.status, cikti: `${r.stdout}${r.stderr}` };
 };
 const set = oku<OrnekSeti>(SET_YOLU);
+const bul = (s: OrnekSeti, id: string, f: (o: Ornek) => void) =>
+  s.ornekler.filter((o) => o.id === id).forEach(f);
 const yakin = (a: number | null, b: number) =>
   assert.ok(a !== null && Math.abs(a - b) < 0.0005, `${a} ~ ${b}`);
 
@@ -110,6 +117,13 @@ test('the set is the one the thresholds were written for, and a changed set is r
       (s) => s.ornekler[0]?.kusurlar.forEach((k) => (k.engelleyici = false)),
       /engelleyici kusur: 17/,
     ],
+    [
+      'masa',
+      (s) => bul(s, 'd16', (o) => (o.duzey = 'dr')),
+      /d16: yazı masası düzey, yarıyıl ve nitelik göndermez/,
+    ],
+    ['nitelik', (s) => bul(s, 'd05', (o) => (o.nitelik = 'yenilik')), /d05: "yenilik" niteliği bu düzeyde/],
+    ['alan', (s) => bul(s, 'd16', (o) => (o.alan = 'hukuk')), /d16: "hukuk" alanı "eğitim" ile uyuşmuyor/],
     ['parca', (s) => s.ornekler[0]?.kusurlar.forEach((k) => (k.parca = 'metinde olmayan')), /geçişi: 0/],
   ];
   for (const [ad, boz, beklenen] of bozuk) {
@@ -189,6 +203,61 @@ test('a live run asks each draft three times, records what came back and goes on
   const red = saglayici(() => 401);
   assert.equal((await kos(AYAR, null, () => undefined, red.f)).cevaplar[0]?.hata, 'saglayici_401');
   assert.equal(red.istekler.length, 1);
+});
+
+test('every branch of the instruction is measured, as the page would send it', async () => {
+  const s = saglayici(kusursuz);
+  await kos({ ...AYAR, kosu: 1 }, null, () => undefined, s.f);
+  const giden = new Map(
+    set.ornekler.map((o, i) => {
+      const m = (JSON.parse(s.istekler[i]?.govde ?? '{}') as Istek).messages;
+      return [o.id, { system: m[0]?.content ?? '', prompt: m[1]?.content ?? '' }];
+    }),
+  );
+  const dallar = [
+    ['yüksek lisans önerisi', 'd20', 'oneri', { duzey: 'yl', hukukDisi: true }],
+    ['doktora önerisi', 'd04', 'oneri', { duzey: 'dr', hukukDisi: true }],
+    ['doktora, nitelik seçilmemiş', 'd08', 'savunma', { duzey: 'dr', hukukDisi: true }],
+    ['yüksek lisans, hukuk', 'd01', 'konu', { duzey: 'yl' }],
+    ['rakip açıklama', 'd16', 'vaka', { hukukDisi: true }],
+    ['masada hukuk dışı alan', 'd10', 'iddia', { hukukDisi: true }],
+  ] as const;
+  for (const [ad, id, gorev, dal] of dallar) {
+    assert.equal(giden.get(id)?.system, sistemMetni(gorev, false, dal), ad);
+    assert.notEqual(giden.get(id)?.system, sistemMetni(gorev), ad);
+  }
+  // The hard case of a law thesis stays measured next to the rival explanation.
+  assert.equal(giden.get('d13')?.system, sistemMetni('vaka'));
+  assert.notEqual(sistemMetni('oneri', false, { duzey: 'yl' }), sistemMetni('oneri', false, { duzey: 'dr' }));
+  assert.match(
+    giden.get('d04')?.prompt ?? '',
+    /^<baglam>Doktora \(yüksek lisans derecesiyle\), 3\. yarıyıl\. Alanınız: Sosyal bilimler\. Hedeflediği nitelik: Bilime yenilik getirmek<\/baglam>/,
+  );
+  assert.doesNotMatch(giden.get('d08')?.prompt ?? '', /Hedeflediği nitelik/);
+  assert.match(giden.get('d16')?.prompt ?? '', /^<baglam>Tez\. Alanınız: Eğitim bilimleri<\/baglam>/);
+  assert.match(giden.get('d16')?.prompt ?? '', /Aynı bulguyu sizinkinden başka ne açıklayabilir\?/);
+  assert.doesNotMatch(giden.get('d16')?.prompt ?? '', /öneriyi açıklığa/);
+
+  const hepsi = new Set(butunIstemler());
+  for (const o of set.ornekler) {
+    assert.ok(hepsi.has(giden.get(o.id)?.system ?? ''), `${o.id}: the digest does not cover its instruction`);
+    assert.ok(giden.get(o.id)?.prompt.startsWith(`<baglam>${baglami(o)}</baglam>`), o.id);
+    if (o.tur) assert.equal(dali(o)?.duzey, undefined, o.id);
+  }
+});
+
+test('a recorded run is not continued with another set or instruction', async () => {
+  const y = await kos({ ...AYAR, kosu: 1 }, null, () => undefined, saglayici(kusursuz).f);
+  const s = saglayici(kusursuz);
+  for (const eski of [
+    { ...y, istemOzeti: 'eski' },
+    { ...y, setSurumu: '30-2' },
+  ])
+    await assert.rejects(
+      kos(AYAR, eski, () => undefined, s.f),
+      /başka bir set ya da istemle/,
+    );
+  assert.equal(s.istekler.length, 0);
 });
 
 test('thresholds: labels decide recognition, a missing label is unmeasured, a cut answer fails', async () => {

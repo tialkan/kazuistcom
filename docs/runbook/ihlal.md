@@ -13,19 +13,33 @@ Kaynak: plan.md 5.6/10. Hukuki dayanak: 6698 sayılı KVKK md. 12/5 ve Kişisel 
 | T0 + 1 saat | Olay kaydını şirket arşivinde aç (şablon: `docs/kvkk/ihlal-kayit-sablonu.md`; depo herkese açıktır, doldurulmuş kayıt buraya konmaz); Tarık'a haber | Nöbetçi |
 | T0 + 4 saat | Sınırlama: sızan anahtarı iptal et ve yenile; ilgili oturumları düşür; saldırı yolunu kapat (uygulamayı bakım sayfasına almak dahil) | Altyapı |
 | T0 + 24 saat | Kapsam: hangi veri kategorileri, kaç kişi, hangi zaman aralığı; loglar ve denetim kaydı (audit_log) | Altyapı ve hukuk-uyum |
-| T0 + 48 saat | Bildirim taslağı: Kurul'un ihlal bildirim formu alanlarına göre | Hukuk-uyum |
-| T0 + 72 saat içinde | Kurul'a bildirim (Tarık); bilgi tamamlanmamışsa eksikler sonradan tamamlanmak üzere bildirim yapılır | Tarık |
+| T0 + 48 saat | Bildirim taslağı: aşağıdaki formun alanlarına göre, `docs/kvkk/ihlal-kayit-sablonu.md` kaydından | Hukuk-uyum |
+| T0 + 72 saat içinde | Kurul'a bildirim (Tarık), form: https://ihlalbildirim.kvkk.gov.tr/; bilgi tamamlanmamışsa eksikler sonradan tamamlanmak üzere bildirim yapılır | Tarık |
 | Makul en kısa sürede | İlgili kişilere bildirim (kişiye ulaşılabiliyorsa doğrudan, değilse uygun yöntemle) | Tarık |
 | Sonra | Kök neden, düzeltici önlemler, runbook güncellemesi | Hepsi |
 
 ## Teknik kontrol listesi
 
-1. Kanıtı koru: ilgili konteyner loglarını ve Traefik erişim loglarını dışa aktar; sunucuyu silme, önce anlık görüntü al.
+1. Kanıtı koru: önce sunucunun anlık görüntüsünü al, sunucuyu silme. Uygulama ve veritabanı günlüklerini dışa aktar
+   (`docker logs --timestamps <konteyner>`; en çok 50 MB tutulur, yeniden dağıtımda silinir), `audit_log` ve `sessions`
+   tablolarından ilgili aralığı ayır. Erişim günlüğü yoktur (`ilk-kurulum.md`, "Erişim günlüğü"); saldırı sürüyorsa orada
+   yazan geçici ayar açılabilir. Anlık görüntü kişisel veri içerir: inceleme bitince silinir, süresi kayda yazılır.
 2. Sırlar: `gitleaks git` ile depo; Coolify secret'ları; YZ sağlayıcı anahtarları; Cloudflare ve Coolify token'ları. Sızan her anahtar iptal edilir; geçmişten silmek yetmez.
 3. Erişim: Coolify kullanıcıları, SSH anahtarları, veri tabanı rolleri gözden geçirilir.
 4. Veri tabanı ve Valkey'in internete kapalı olduğu dışarıdan doğrulanır (`nmap -Pn -p 5432,6379 <ip>`).
-5. Yedeklerin bütünlüğü ve ihlalden etkilenip etkilenmediği kontrol edilir.
+5. Yedekler: `backup.sh snapshots` listesi beklenen saatlerle karşılaştırılır, `restore-test.sh` çalıştırılır. 21 günden
+   eski yedek kendiliğinden silinir; kanıt olarak gerekiyorsa zamanlayıcı durdurulur ve bu, Tarık onayıyla kayda yazılır.
 6. Kayıtlara kişisel veri yazılmaz; olay kaydında yalnız kategori ve sayı.
+
+## Bildirim formu
+
+| Ne | Adres |
+|---|---|
+| Kişisel Veri İhlal Bildirim Formu (internet) | https://ihlalbildirim.kvkk.gov.tr/ |
+| Form kılavuzu | https://kvkk.gov.tr/SharedFolderServer/CMSFiles/369d954a-aaee-44ca-9ca6-105e8b4102f9.pdf |
+| Kayıt şablonu | `docs/kvkk/ihlal-kayit-sablonu.md`; doldurulmuş kayıt şirket arşivindedir, depoya konmaz |
+
+Adresler hukuk-uyum'un şablonundan alındı (25 Aralık 2026 okuması).
 
 ## İletişim
 

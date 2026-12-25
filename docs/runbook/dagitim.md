@@ -14,6 +14,9 @@ PR -> CI: node, python, gitleaks, docker (imajlar yalnız derlenir ve test edili
    -> /api/version commit'i <sha>, /api/health 200, dış kabul testleri
 ```
 
+İlk yayında dosya `infra/docker-compose.launch.yml`'dir ve worker-py yoktur (`coolify.md`); aşağıda worker-py geçen adımlar
+yalnız tam yığın içindir.
+
 Kurallar:
 
 - Sunucuda derleme yapılmaz; Coolify yalnız GHCR'den imaj çeker. Testten geçmemiş commit'in imajı yoktur (`publish`
