@@ -16,8 +16,9 @@
 ## 25 Aralık 2026, kalite-guvenlik: yayın kapısı `/kazu`'yu ölçüyor (kalite/kazu-kapisi, yol haritası 1.7)
 
 - `/kazu` ve `/kazu/yol` dört listede: axe (boş hâli ve kullanımdayken, 3 genişlik), CSP ve başlıklar, yetki, Lighthouse.
-- KAPI BUGÜN KIRMIZI, bilerek: LCP yerelde 4,7 ve 3,6 sn (eşik 2,5; `docs/istekler/kalite-kazu-lcp.md`) ve odak kabuğun
+- KAPI BUGÜN KIRMIZI, bilerek: LCP CI'da 4,7 ve 3,5 sn (eşik 2,5; `docs/istekler/kalite-kazu-lcp.md`) ve odak kabuğun
   görünmeyen 28 bağlantısında dolaşıyor (`kazu-odak.spec.ts`; `docs/istekler/kalite-kazu-klavye.md`). Eşik gevşetilmez.
+- Kapı kırmızıyken CI üretim yığını ve yedekten dönme adımlarını atlar, `publish` imaj göndermez.
 - `infra/lighthouse/check-complete.mjs`: LHCI raporu olmayan ya da yönlenen sayfayı sessizce geçiriyordu; artık hata.
 - `/kazu` kendi içinde kayar: taşma denetimi belgeye değil `.kazu` katmanına da bakar (`tests/e2e/specs/_axe.ts`).
 - Klavye testlerinde yalnız `page.keyboard` kullanılır; `click` ve `fill` tuzağı gizler.

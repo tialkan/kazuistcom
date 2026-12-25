@@ -5,13 +5,13 @@ Kimden: kalite-guvenlik (dal kalite/kazu-kapisi, yol haritası 1.7). Kime: yazma
 
 ## Ölçüm
 
-25 Aralık 2026, yerel üretim derlemesi, CI ile aynı ayar (`infra/lighthouse/lighthouserc.json`, Lighthouse 12.6.1, mobil,
-simüle ağ), sayfa başına 3 koşu. CI sunucusunda henüz ölçülmedi.
+25 Aralık 2026, CI (koşu 51777728151, PR #157), `infra/lighthouse/lighthouserc.json`, Lighthouse 12.6.1, mobil, simüle ağ,
+sayfa başına 3 koşu. Yerelde aynı ayarla: `/kazu` 4686 ile 4769 ms (performans 0,83), `/kazu/yol` 3458 ile 3680 ms.
 
 | Sayfa | LCP (ms) | Eşik | Performans | Eşik | CLS |
 |---|---|---|---|---|---|
-| `/kazu` | 4748, 4769, 4686 | 2500 | 0,83 | 0,90 | 0 |
-| `/kazu/yol` | 3617, 3680, 3458 | 2500 | 0,90 ve üstü | 0,90 | 0 |
+| `/kazu` | 4688, 4692, 4693 | 2500 | 0,77 ve 0,78 | 0,90 | 0 |
+| `/kazu/yol` | 3531, 3536, 3531 | 2500 | 0,90 (tam sınırda) | 0,90 | 0 |
 
 ## Neden (Lighthouse raporundan)
 
@@ -20,6 +20,9 @@ simüle ağ), sayfa başına 3 koşu. CI sunucusunda henüz ölçülmedi.
   sunucuda boş `<div class="kazu">` basar (`YazimMasasi.tsx`, `hazir`); başlık, metin ve görsel ancak betikler inip çalışınca
   gelir.
 - `/kazu` girişte editörü de indirir: en büyük parça 140 KB, kullanılmayan betik tahmini 178 KB. Öğrenci henüz türünü seçiyor.
+
+Kapı kırmızıyken CI'da üretim yığını ve yedekten dönme adımları atlanır (önceki adım düşünce koşmazlar). Düzeltme gecikirse
+altyapi bu üç adımı kapıdan bağımsız koşturmalı.
 
 ## Öneri (denenmedi)
 
