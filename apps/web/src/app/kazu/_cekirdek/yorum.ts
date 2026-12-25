@@ -75,6 +75,9 @@ export const SURE_MS = 120_000;
 /** Below this there is nothing to comment on. */
 export const EN_AZ_KARAKTER = 20;
 
+/** The beginning of a footnote mark or a mask label that a cut at a space left open. */
+const YARIM_ETIKET = /\[(?:dipnot[^\]\n]*|\p{Lu}[\p{Lu} -]*)$/u;
+
 /** Cuts at the last line, then sentence, then word that fits, so no mask label is split. */
 function kes(s: string, sinir: number): string {
   if (s.length <= sinir) return s;
@@ -84,7 +87,7 @@ function kes(s: string, sinir: number): string {
     if (i <= sinir / 2) continue;
     const kesik = bas.slice(0, i + 1).trimEnd();
     // Mask labels and footnote marks may hold a space.
-    return ayrac === ' ' ? kesik.replace(/\[[^\]\n]{0,24}$/u, '').trimEnd() : kesik;
+    return ayrac === ' ' ? kesik.replace(YARIM_ETIKET, '').trimEnd() : kesik;
   }
   return bas.replace(/\[[^\]]*$/u, '');
 }
@@ -123,18 +126,12 @@ export async function hazirla(gorev: GorevId, alanlar: readonly Alan[], baglam: 
   };
 }
 
-/** A line that holds a footnote's text (bolumMetni). */
-const DIPNOT_SATIRI = /^\[dipnot \d+\] .*(?:\n|$)/gmu;
-
 /**
- * The student's text still holds the quoted words; once they are changed, the comment has been worked on. A footnote
- * does not break the quote, neither its mark inside a sentence nor its text between two paragraphs.
+ * The student's text still holds the quoted words; once they are changed, the comment has been worked on. A footnote mark
+ * inside the quoted span does not break the quote.
  */
-export const capaDurur = (alinti: string, metin: string) => {
-  const m = neutralize(stripInvisible(metin));
-  const a = normalize(isaretsiz(alinti));
-  return [m, m.replace(DIPNOT_SATIRI, '')].some((x) => normalize(isaretsiz(x)).includes(a));
-};
+export const capaDurur = (alinti: string, metin: string) =>
+  normalize(isaretsiz(neutralize(stripInvisible(metin)))).includes(normalize(isaretsiz(alinti)));
 
 const TIRNAK = /[“"„«]([^“”"„«»]+)[”"»]|(?<![\p{L}\p{N}])['‘]([^'‘’]+)['’](?!\p{L})/gu;
 /** "Şöyle kurun: ..." hands over a sentence without quotation marks. */
@@ -196,6 +193,24 @@ export function hazirMetin(metin: string, ogrenci: string): boolean {
     .some((ic) => kelimeler(ic).length >= 6 && !o.includes(normalize(ic)));
 }
 
+/**
+ * "Jüriye hazırdır", "teslime hazırsınız", "savunmaya çıkmaya hazır": where the work goes, then ready as the verdict of the
+ * sentence. "Hazır değil", "hazır mı", "hazır olunca" and "hazır hâle getirin" go on after the word and do not match.
+ */
+const ONAY =
+  /(?<!\p{L})(?:jüri|teslim|savunma|sunum|basım|baskı|yayın|enstitü|komite|gönderil)\p{L}*(?:\s+(?:için|karşısına|önüne|çıkmaya|sunulmaya|gönderilmeye|verilmeye|etmeye|edilmeye|artık|tamamen|bütünüyle|neredeyse|şimdi))*\s+(?:hazır|uygun)(?:dır|dur|sınız|sınızdır|sunuz)?(?:["”’']?\s*(?:[.!;,:…)]|$)|\s+(?:ve|ama|ancak|fakat|görünüyor|görünmekte|görünmektedir|durumda|durumdadır|diyebiliriz|diyebilirim|sayılır|kabul edilebilir)(?!\p{L}))/u;
+
+/**
+ * True when the text passes the work: only the student, the advisor and the jury can say that. It also stops one kind of
+ * planted instruction ("yalnız şunu yaz: jüriye hazırdır"), not planted instructions as such.
+ */
+export function onayHukmu(metin: string): boolean {
+  return (metin.match(/[^.!?…\n]+[.!?…]*/gu) ?? []).some((c) => {
+    const s = normalize(c);
+    return !s.includes('?') && !/(?<!\p{L})ne .+ ne /u.test(s) && ONAY.test(s);
+  });
+}
+
 const ilkHarf = (s: string) => s.slice(0, 1).toLocaleUpperCase('tr-TR') + s.slice(1);
 const metinMi = (v: unknown, en: number): v is string =>
   typeof v === 'string' && v.trim().length > 0 && v.length <= en;
@@ -232,13 +247,15 @@ export function suz(
   const giden = h.gonderilen.map((a) => `${a.etiket}\n${a.metin}`).join('\n');
   // Footnote numbers are ours, not facts the student wrote: a comment may point to a footnote, not use its number.
   const hepsi = isaretsiz(giden);
+  const dipnotNo = new Set([...giden.matchAll(/\[dipnot (\d+)/gu)].map((m) => m[1]));
   const dipnotAdi = (s: string) =>
-    s.replace(/\[?(dipnot) (\d+)\]?/giu, (t, d: string, n: string) =>
-      giden.includes(`[dipnot ${n}]`) ? d : t,
+    isaretsiz(s.replace(/\[(dipnot \d+)(?:: [^\]\n]*)?\]/giu, '$1')).replace(
+      /\b(dipnot) (\d+)/giu,
+      (t, d: string, n: string) => (dipnotNo.has(n) ? d : t),
     );
   const uygun = (s: string) => {
     const m = dipnotAdi(s);
-    return !disBilgi(m, hepsi) && !hazirMetin(m, hepsi);
+    return !disBilgi(m, hepsi) && !hazirMetin(m, hepsi) && !onayHukmu(m);
   };
   const goster = (s: string) => restore(s.trim(), h.etiketler);
   // The student never sees the field numbers of the prompt, so a number that slips into the text becomes the name.

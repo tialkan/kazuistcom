@@ -11,6 +11,7 @@ import {
 } from '@kazuist/ai-gateway/browser';
 import byok from '@kazuist/i18n/tr/byok.json';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import { dipnotIsaretli } from '../_cekirdek/analiz.ts';
 import type { GorevId } from '../_cekirdek/istem.ts';
 import {
   bugun,
@@ -264,6 +265,7 @@ function Giden({ h, baglam }: { h: Hazir | null; baglam: string }) {
   return (
     <div className="kazu-sor__giden" tabIndex={0} role="group" aria-label={S.gidenEtiket}>
       {h.kesildi ? <p>{S.kesildi}</p> : null}
+      {h.gonderilen.some((a) => dipnotIsaretli(a.metin)) ? <p>{S.dipnot}</p> : null}
       <dl>
         <div>
           <dt>{S.baglam}</dt>

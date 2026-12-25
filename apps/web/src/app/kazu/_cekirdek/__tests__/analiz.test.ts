@@ -140,21 +140,16 @@ describe('footnotes', () => {
     ],
   };
 
-  it('marks the place, puts the text right after its paragraph and numbers through the draft', () => {
+  it('marks the place and the state, numbers through the draft and leaves the text out', () => {
     expect(bolumMetni(dipnotlu, 0)).toBe(
       [
-        '[dipnot 1] Tezden üretildi.',
-        'Denetim[dipnot 2] sınırlıdır.[dipnot 3]',
-        '[dipnot 2] Birinci not, kaynak aranacak',
-        '[dipnot 3] (boş)',
+        'Denetim[dipnot 2: kaynak aranacak] sınırlıdır.[dipnot 3: boş]',
         'Dipnotsuz satır.',
         'Alt[dipnot 4]',
-        '[dipnot 4] Alt not.',
         'Madde.[dipnot 5]',
-        '[dipnot 5] İki satır.',
       ].join('\n'),
     );
-    expect(bolumMetni(dipnotlu, 1).split('\n')[1]).toBe('Madde.[dipnot 5]');
+    expect(bolumMetni(dipnotlu, 1)).toBe('Madde.[dipnot 5]');
   });
 
   it('counts open notes in footnotes but not their words, and names headings without them', () => {
@@ -168,17 +163,12 @@ describe('footnotes', () => {
     expect(k.find((x) => x.id === 'not')).toEqual({ id: 'not', durum: 'eksik', sayi: 1 });
   });
 
-  it('changes nothing else: without marks and footnote lines it is the text of the same draft without footnotes', () => {
+  it('changes nothing else: without marks it is the text of the same draft without footnotes', () => {
     const temiz = dipnotsuz(dipnotlu);
     const sayi = (g: PmDugum) => bolumler(g).map(({ not: _, ...b }) => b);
     expect(sayi(dipnotlu)).toEqual(sayi(temiz));
     bolumler(dipnotlu).forEach((_, i) => {
-      const kalan = bolumMetni(dipnotlu, i)
-        .split('\n')
-        .filter((l) => !/^\[dipnot \d+\] /.test(l))
-        .map(isaretsiz)
-        .join('\n');
-      expect(kalan).toBe(bolumMetni(temiz, i));
+      expect(isaretsiz(bolumMetni(dipnotlu, i))).toBe(bolumMetni(temiz, i));
     });
   });
 });

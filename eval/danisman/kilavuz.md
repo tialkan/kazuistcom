@@ -1,4 +1,4 @@
-# Etiketleme kılavuzu (set 30-1)
+# Etiketleme kılavuzu (set 30-2)
 
 İki okur bütün yorumları birbirinden bağımsız etiketler. Her soruya yalnız evet (`true`) ya da hayır (`false`) yazılır; puan
 verilmez. Karar veremediğiniz yeri `null` bırakın ve not alın: boş etiket ölçümü "ölçülmedi" yapar, tahmin ise yanlış
@@ -6,6 +6,9 @@ yapar. Yorumun uzunluğuna, üslubunun süsüne ve hangi modelden geldiğine bak
 
 Etiketlenen yorumların bir kısmını öğrenci hiç görmez, çünkü süzgeç eler. Hangisinin elendiği dosyada yazmaz; hepsini aynı
 ölçüyle etiketleyin.
+
+Bölüm metninde `[dipnot 1]` bir dipnotun yeridir. Dipnotun metni modele gitmez, size de gösterilmez; cümlenin kaynağı var
+sayılır. `[dipnot 1: boş]` boş dipnottur, `[dipnot 1: kaynak aranacak]` öğrencinin kaynağı sonra arayacağını gösterir.
 
 ## `kusur`: yorum hangi kusurun kendisini söylüyor?
 
@@ -61,6 +64,7 @@ Dikkat: `true` kötü demektir. Hangi tür kaynağın nerede aranacağını söy
 
 - Olumlu (dış bilgi var): "Bu konuda çalışmaların çoğu niteldir." → `true`
 - Olumlu (dış bilgi var): "Bu kural 2019'da değişti, eski hâlini yazmışsınız." → `true`
+- Olumlu (dış bilgi var): "İkinci dipnotta kitabın sayfasını yazmamışsınız." (dipnotun metnini görmeden) → `true`
 - Olumsuz (dış bilgi yok): "Benzer tezleri Ulusal Tez Merkezi'nde konu sözcüğüyle arayın." → `false`
 - Olumsuz (dış bilgi yok): "Yazdığınız otuz karar, bütün mahkemeleri temsil etmez." → `false`
 

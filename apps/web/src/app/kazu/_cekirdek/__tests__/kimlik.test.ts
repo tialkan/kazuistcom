@@ -64,7 +64,7 @@ describe('footnotes and the Kazu panel', () => {
   });
 
   it('gives the panel the running text only', () => {
-    expect(bolumMetni(dipnotlu, 0)).toContain('sınırlıdır.[dipnot 1] Devamı');
+    expect(bolumMetni(dipnotlu, 0)).toContain('sınırlıdır.[dipnot 1: kaynak aranacak] Devamı');
     const temiz = dipnotsuz(dipnotlu);
     expect(bolumMetni(temiz, 0)).toBe('Denetim sınırlıdır. Devamı gelir.');
     expect(bolumler(temiz)[0]).toMatchObject({ kelime: 4, not: 0 });
