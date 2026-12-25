@@ -12,7 +12,8 @@ describe('notification content', () => {
       const m = render(t);
       expect(m.title).toBe(tr.bildirim[t].baslik);
       expect(m.body).toBe(tr.bildirim[t].metin);
-      expect(m.path).toMatch(/^\/[a-z/]*$/);
+      // Pages every launch setting shows (ADR-0047): a reminder never opens a 404.
+      expect(['/', '/hesap', '/kazu/yol'], t).toContain(m.path);
     }
   });
 

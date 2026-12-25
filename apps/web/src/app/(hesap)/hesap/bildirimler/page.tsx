@@ -4,6 +4,7 @@ import { marketingConsent } from '@/server/auth/account-view';
 import { kampanyaIzniAcik } from '@/server/auth/kampanya';
 import { getNotificationPreferences } from '@/server/auth/notifications';
 import { requirePageSession } from '@/server/auth/page-session';
+import { modulGorunur } from '../../../(kabuk)/_kabuk/yayin.ts';
 import { AltSayfa } from '../../_bilesen/AltSayfa';
 import { BildirimTercihleri } from '../../_bilesen/BildirimTercihleri';
 
@@ -20,7 +21,12 @@ export default async function BildirimlerPage() {
   ]);
   return (
     <AltSayfa baslik={s.baslik} aciklama={s.aciklama}>
-      <BildirimTercihleri tercihler={tercihler} ticari={ticari} izinAcik={kampanyaIzniAcik()} />
+      <BildirimTercihleri
+        tercihler={tercihler}
+        ticari={ticari}
+        izinAcik={kampanyaIzniAcik()}
+        yazmaVar={modulGorunur('yazma') || modulGorunur('kalemcik')}
+      />
     </AltSayfa>
   );
 }

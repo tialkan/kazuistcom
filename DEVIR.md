@@ -1,3 +1,19 @@
+## 26 Aralık 2026, on-yuz: ilk yayının dar hâli (on-yuz/dar-yayin, H5, ADR-0047)
+
+- İlk yayında `/ara`, `/yazma`, `/tespit`, `/kaydettiklerim` ve uçları 404. Değer `infra/docker-compose.launch.yml`'de yazılı;
+  panelde boş bırakmak da kapalı tutar. Kodun öntanımı ve `prod.yml` açık.
+- Yeni `/v1` ucu ya `modulUcu(...)` ile bir modüle bağlanır ya da `uclar.test.ts`'teki açık listeye yazılır; yoksa test düşer.
+  Hesabın kendi kaydını okuma, indirme ve silme uçları sarılmaz.
+- Yeni iç bağlantı kapalı olabilecek bir sayfaya gidiyorsa `modulGorunur` ile koşullanır; istemci bileşeni bayrağı göremez, prop
+  alır (`rehberler/_bilesen/gorunur.ts`). CI `dar-yayin.spec.ts`'i dar değerle ikinci sunucuda koşar.
+- Hatırlatma e-postaları `/kazu/yol`'a gider; Yazma ya da Kalemcik açılırken `notify/dispatch.ts` ve `kalemcik/bildirim.ts` geri alınır.
+- Anahtar sayfası Kazu'dan geleni `Referer` ile tanır, yalnız `/kazu#devam` ya da `/kazu/yol` bağlantısı verir (`kazu-donus.ts`).
+- Anahtar formu sayfa hazır olmadan gönderilemez (düğmeler kapalı, yazılan korunur); `<form>` tarayıcı yoluyla giderse anahtar kaybolur.
+- Masadaki panel basış sırasında büyümez, tıklama bitince büyür (`kazu/_bilesen/panel-boyu.ts`); `:focus-within` geri konmaz.
+- Açık: `/v1/me/export` Kaydettiklerim ve yazım projelerini içermiyor (`docs/istekler/on-yuz-hesap-verisi-indirme.md`);
+  `infra/karsilama/site` yenilenmedi, canlı ana sayfa eski cümleyi taşıyor; hukuki metinlerde kapalı modülleri anlatan cümleler
+  duruyor; plan.md 12/1 eski amaç cümlesini taşıyor. Gerçek telefonda ve Safari'de denenmedi, Playwright WebKit'te denendi.
+
 ## 26 Aralık 2026, yz-gecidi: süzgeç ve kullanım kaydı (yz-gecidi/suzgec)
 
 - Süzgecin yeni kuralları `kazu/_cekirdek/suzgec.ts`'te, örnekleri `__tests__/suzgec-ornekleri.json`'da. Ölçüm, sınır ve kural

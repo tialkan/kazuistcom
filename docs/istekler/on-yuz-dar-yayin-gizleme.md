@@ -38,4 +38,8 @@ Sayfa içinde `modulGorunur('ara')` ile koşullanabilir; `Kabuk.tsx` örnektir.
 
 ## Sonuç
 
-(sahipleri dolduracak)
+26 Aralık 2026, on-yuz (dal on-yuz/dar-yayin, ADR-0047): tablodaki bütün bağlantılar kapatıldı, `llms.txt` yeniden yazıldı,
+hatırlatma e-postaları `/kazu/yol`'a gider, `.env.example`, ADR-0038 notu ve runbook satırları yazıldı. `kaydettiklerim` de
+kapatılabilir oldu ve kapalı modülün API uçları artık 404 verir. İstisna: `kalemcik` ve `atif-agi` sayfalarının içindeki
+bağlantılar duruyor; ikisi de kapalı olduğundan görünmez, o modül açılırken bakılmalıdır. Denetim:
+`tests/e2e/specs/dar-yayin.spec.ts`, CI'da dar değerle koşar.

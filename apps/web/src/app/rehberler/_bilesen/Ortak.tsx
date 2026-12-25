@@ -1,5 +1,6 @@
 import { ortak } from '@kazuist/i18n';
 import styles from '../rehberler.module.css';
+import { modulGorunur } from '../../(kabuk)/_kabuk/yayin.ts';
 import { doldur, tarihTr, tr } from './metin.ts';
 import { Kolaj, type KolajAdi } from '../../_kolaj/Kolaj.tsx';
 
@@ -74,12 +75,14 @@ export function SabitNotlar() {
   return (
     <footer className={styles.sabitNotlar}>
       <p>{tr.ortak.yonetmelikNotu}</p>
-      <p>
-        {tr.ortak.tespitNotu}{' '}
-        <a href="/tespit" className={styles.baglanti}>
-          {tr.ortak.tespitBaglanti}
-        </a>
-      </p>
+      {modulGorunur('tespit') ? (
+        <p>
+          {tr.ortak.tespitNotu}{' '}
+          <a href="/tespit" className={styles.baglanti}>
+            {tr.ortak.tespitBaglanti}
+          </a>
+        </p>
+      ) : null}
       <p>{ortak().uyari.danismanlik}</p>
     </footer>
   );

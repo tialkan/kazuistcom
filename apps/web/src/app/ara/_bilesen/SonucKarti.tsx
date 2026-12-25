@@ -1,6 +1,7 @@
 import ara from '@kazuist/i18n/tr/ara.json';
 import { Etiket } from '@kazuist/ui';
 import { excerpt, formatNorm, type RankedRecord } from '@kazuist/casuist';
+import { modulGorunur } from '../../(kabuk)/_kabuk/yayin.ts';
 import { doldur, etiketTuru, otoriteEtiketi, tarihTr } from './metin.ts';
 import { KaydetDugmesi } from './KaydetDugmesi.tsx';
 import styles from '../ara.module.css';
@@ -81,7 +82,7 @@ export function SonucKarti({
           {ara.sonuc.kaynagaGit}
           <span className="kz-gorunmez">: {doldur(ara.sonuc.kaynagaGitEtiket, { baslik: x.title })}</span>
         </a>
-        {x.liveOnly ? null : (
+        {x.liveOnly || !modulGorunur('kaydettiklerim') ? null : (
           <KaydetDugmesi
             recordId={x.id}
             girisVar={girisVar}

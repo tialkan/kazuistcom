@@ -139,6 +139,15 @@ export function YazimMasasi({
     }
   };
 
+  // Back from the key page (`#devam`, (hesap)/_bilesen/kazu-donus.ts): the saved draft opens at once.
+  const devamDendi = useRef(false);
+  useEffect(() => {
+    if (!yer?.kayitli || devamDendi.current || location.hash !== '#devam') return;
+    devamDendi.current = true;
+    history.replaceState(history.state, '', location.pathname);
+    void yap((a) => a.devam(yer.kayitli));
+  });
+
   if (taslak && modul && yer) {
     // The editor would open unknown content as an empty page and save that over it, so it is not built at all.
     const yabanci = modul.acilamayan(taslak.govde);

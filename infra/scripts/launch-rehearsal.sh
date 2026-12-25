@@ -5,7 +5,7 @@
 #   KAZUIST_IMAGE_PREFIX=kazuist KAZUIST_IMAGE_TAG=ci KAZUIST_PULL_POLICY=never infra/scripts/launch-rehearsal.sh
 #
 # 1. Starts the stack without worker-py from empty volumes; every service turns healthy, /api/health answers 200.
-# 2. Memory limits are set, nothing is published on the host, the pages and /yazma answer without worker-py.
+# 2. Memory limits are set, nothing is published on the host, the open pages answer, the closed ones are 404.
 # 3. Prints docker stats idle and after page requests; no container was killed for memory.
 # 4. Backup, restore test and disaster recovery with the real scripts: three accounts are deleted around the backup,
 #    the "server" is lost (volumes and local state gone), restore.sh brings the database back, and worker-node removes
@@ -93,9 +93,12 @@ for svc in "${services[@]}"; do
   if [ "$mem" = 0 ] || [ "$mem" != "$swap" ]; then fail "$svc has no memory limit that includes swap"; fi
   case "$ports" in *HostPort*) fail "$svc publishes a port" ;; esac
 done
-in_network 'for p in /api/health / /kazu /kazu/yol /yazma /ara /rehberler /tespit; do
+in_network 'for p in /api/health / /kazu /kazu/yol /rehberler /fiyatlar /hesap/yz-anahtari; do
   wget -q -T 15 -O /tmp/o "http://web:3000$p" && echo "  200 $p" || exit 1; done; wget -q -O - http://web:3000/api/health; echo'
-# worker-py is missing on purpose: the document check must see "not configured", not a host that never answers.
+# Closed in the first launch by the value in the compose file itself (ADR-0047); nothing sets it here.
+in_network 'for p in /ara /yazma /tespit /kaydettiklerim "/api/v1/search?q=kira" /api/v1/journals; do
+  wget -T 15 -O /dev/null "http://web:3000$p" 2>&1 | grep -q " 404" && echo "  404 $p" || { echo "  open: $p"; exit 1; }; done'
+# worker-py is missing on purpose: when /yazma opens, its document check must see "not configured", not a host that never answers.
 "${P[@]}" exec -T web node -e 'process.exit(process.env.WORKER_PY_URL === "" && process.env.KAZUIST_INTERNAL_TOKEN === "" ? 0 : 1)'
 
 say "3. Memory (docker stats; this machine, not the server)"
