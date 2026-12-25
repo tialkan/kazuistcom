@@ -179,6 +179,9 @@ services:
       KAZUIST_MODULLER: ${KAZUIST_MODULLER:-}
       # 1 lets students keep /kazu drafts in their account; stays empty until the legal texts are ready (ADR-0042).
       KAZUIST_KAZU_HESAP: ${KAZUIST_KAZU_HESAP:-}
+      # Closed at launch: the consent sentence promises an İYS record and nothing writes there (server/auth/kampanya.ts).
+      # A fixed value on purpose, so a panel variable cannot open it.
+      KAZUIST_KAMPANYA_IZNI: "0"
       APP_URL: ${APP_URL:?}
       BETTER_AUTH_URL: ${APP_URL:?}
       DATABASE_URL: postgres://kazuist:${POSTGRES_PASSWORD:?}@postgres:5432/kazuist

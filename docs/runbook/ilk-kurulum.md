@@ -33,6 +33,7 @@ içindir. Bunlar sınırdır, ölçüm değildir; ölçüm adım 6'dadır.
 | Platform yapay zekâsı | İlk yayın yalnız BYOK | Özet ve Kazu, kullanıcının anahtarını ister | `OPENROUTER_API_KEY` ve `AI_DAILY_BUDGET_TRY`; önce hukuki metinler |
 | Ödeme | ADR-0029 | Satış ekranı kapalı | `IYZICO_*`; Tarık onayı ve hukuki metinler |
 | Hesapta taslak saklama | Hukuki metin onayı bekliyor (ADR-0042) | `/kazu` taslağı tarayıcıda kalır | `KAZUIST_KAZU_HESAP=1` |
+| Kampanya iletisi izni (PR #156) | İYS bağlantısı yok | İzin sorulmaz, verilemez; geri çekme çalışır | Panelden açılmaz: iki compose dosyasında sabit `KAZUIST_KAMPANYA_IZNI: "0"`; önce İYS bağlantısı |
 | Web Push, iOS bildirimi, Google ve Apple girişi | İlk yayında yok | Seçenek görünmez | `VAPID_*`, `APNS_*`, `GOOGLE_*`, `APPLE_*` |
 | Pratik, Kalemcik, Atıf ağı | ADR-0038 | 404 | `KAZUIST_MODULLER` |
 | GlitchTip, Uptime Kuma, Umami | Bellek; ayrıca izlenen sunucu kendini izleyemez | İzleme dışarıdadır | Bu sunucuda açılmaz (`izleme.md`) |
