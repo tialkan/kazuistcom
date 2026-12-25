@@ -64,7 +64,8 @@ Kazuist yalnız Türkçedir (ADR-0032). İngilizce bilgilendirme sürümleri ve 
 ## Kapalı özellikler
 
 Metinler yalnız yayındaki ürünün yaptığını anlatır. Kapalı bir özellik açılmadan önce ilgili bölümler yeni sürümle geri
-eklenir ve yeniden onaylanır. Eski ifadeler 2026-12-23.1 sürümündedir: `git show 1379751:content/hukuki/tr/<dosya>`.
+eklenir ve yeniden onaylanır. Eski ifadeler 2026-12-23.1 sürümündedir: `git show 1379751:content/hukuki/tr/<dosya>`; tablodaki bölüm
+numaraları o sürümündür.
 
 | Özellik | Onu açan | Geri eklenecek yer |
 |---|---|---|
@@ -115,6 +116,7 @@ yayından önce ilgili paketle gelir; o paket gelmezse metin değişir.
 | JSON ve CSV veri indirme | gizlilik 4 | (hesap)/hesap/verilerim/page.tsx | Doğrulandı |
 | Hesap silmede 14 gün bekleme | gizlilik 3, kosullar 9 | ACCOUNT_PURGE_GRACE_DAYS varsayılanı 14 (.env.example) | Doğrulandı |
 | 18 yaş beyanı koşul kabulüyle | kosullar 4, gizlilik 6 | kayıt kutusu (hesap.json `form.riza`) | Kutu metninde yaş yok; istek docs/istekler/hukuk-uyum-riza-ekrani-metni.md |
+| Kayıttan sonra e-posta adresi doğrulanır | aydinlatma 2 | server/auth/auth.ts `emailOTP`; kayıt sonrası adım PR #143 dalında | Kod main'de var; kayıt sonrası adım için ön koşul: PR #143 |
 | Koşul kabulü, 18 yaş beyanı ve sunulan aydınlatma sürümü ayrı kaydedilir | aydinlatma 2 | ADR-0044 (önerildi, `mimar/riza-ve-kaynakca-kararlari` dalı) | Ön koşul: bugün kayıt formu aydınlatmayı kabul satırıyla yazar; kimlik ayırınca doğru olur |
 | Kaldırma talebi e-postayla | kaldirma 2 | sitede form ve kayıt sayfası bağlantısı yok | Metin buna göre yazıldı |
 | Hesapsız KVKK başvurusu e-posta veya yazılı | basvuru | /hesap/kvkk var, hesapsız form yok | Metin buna göre yazıldı |

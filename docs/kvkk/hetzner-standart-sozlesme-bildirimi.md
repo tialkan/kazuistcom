@@ -94,7 +94,7 @@ doldurulur ve köşeli parantezli seçenekler seçilir; başka hiçbir ekleme, �
 
 | Yer | Seçenekler | Öneri ve gerekçe |
 |---|---|---|
-| Madde 8 alt veri işleyen | 1. Özel yetkilendirme veya 2. Genel yetkilendirme; ikisinde de "[Süreyi belirtin]" | Genel yetkilendirme: Hetzner bir alt işleyen listesiyle çalışıyor. Süre: {{ALT_ISLEYEN_BILDIRIM_SURESI}} (Hetzner'ın AV sözleşmesindeki bildirim süresiyle çelişmeyecek değer; Hetzner yanıtından sonra yazılır). Seçilmeyen seçenek metinden çıkarılır: Kurum duyurusu yalnız seçimlik veya alternatif maddelerde değişikliğe izin verir (kvkk.gov.tr/Icerik/8170); çıkarma biçimini ayrıca anlatmaz |
+| Madde 8 alt veri işleyen | 1. Özel yetkilendirme veya 2. Genel yetkilendirme; ikisinde de "[Süreyi belirtin]" | Genel yetkilendirme: Hetzner bir alt işleyen listesiyle çalışıyor. Süre: {{ALT_ISLEYEN_BILDIRIM_SURESI}} (Hetzner'ın AV sözleşmesindeki bildirim süresiyle çelişmeyecek değer; Hetzner yanıtından sonra yazılır). Seçilmeyen seçenek metinden çıkarılır: Kurum duyurusu yalnız seçimlik veya alternatif maddelerde değişikliğe izin verir (kvkk.gov.tr/Icerik/8170) [DOĞRULANACAK: seçilmeyen seçeneğin silinmesinin mi, işaretlenmesinin mi beklendiği; duyuru bunu söylemiyor; ALO 198 veya standartsozlesme@kvkk.gov.tr] |
 | Madde 10(a) ikinci paragraf (bağımsız uyuşmazlık çözüm kuruluşu) | Konur veya konmaz | Konmaması: tercihe bağlı bir ek yükümlülüktür; karar Tarık'ın |
 | Madde 16 (bildirimi kim yapar) | "Veri aktaran" veya "Veri alıcısı"; madde tamamen konmayabilir | "Veri aktaran" yazılarak konması: Kulular Türkiye'dedir ve modüle e-Devlet ile girebilir. Madde konmazsa da bildirim yine veri aktaranındır (Yönetmelik m.14/5) |
 
@@ -156,7 +156,7 @@ Ek III (alt veri işleyenler): Hetzner'ın listesi; her biri için ad, adres, ir
 | 1 | İmzalı Standart Sözleşme 2 (ekleriyle tek dosya) | Yalnız PDF, tek dosya (kılavuz s.32) | Taranmış imzalı nüsha |
 | 2 | Kulular imza yetkisi: imza sirküleri ve yetkiyi gösteren Ticaret Sicili Gazetesi | Ek dosya: jpeg, jpg, png, Word, Excel veya PDF (kılavuz s.31-32) | Yönetmelik m.14/6 |
 | 3 | Hetzner imza yetkisi: güncel ticaret sicili kaydı (Amtsgericht Ansbach HRB 6089) ve gerekiyorsa vekâletname | Ek dosya | Almanca veya İngilizce ise noter onaylı Türkçe çevirisi de eklenir (m.14/6) Resmî sicil belgesi apostil şerhiyle sunulur (kvkk.gov.tr/Icerik/8170); Almanya Apostil Sözleşmesi'ne taraftır (hcch.net durum tablosu, 25 Aralık 2026) |
-| 4 | Sözleşmenin İngilizce çalışma çevirisi imzalı belgeye dahilse | Ek dosya | Duyuruya göre yabancı dildeki her belge noter onaylı Türkçe çevirisiyle sunulur; bu yüzden İngilizce çeviri imzalı belgeye katılmaz, yalnız çalışma metni olarak kalır |
+| 4 | Sözleşmenin İngilizce çalışma çevirisi imzalı belgeye dahilse | Ek dosya | Duyuruya göre yabancı dildeki her belge noter onaylı Türkçe çevirisiyle sunulur (kvkk.gov.tr/Icerik/8170) [DOĞRULANACAK: Türkçe metin imzalanmışken yanındaki İngilizce nüshanın da buna girip girmediği]. Öneri: İngilizce çeviri imzalı belgeye katılmasın |
 | 5 | Modüldeki yetkili kişinin yetki belgesi | Yalnız PDF (kılavuz s.14-15) | Yetkili kişinin Kulular adına modüle sözleşme yüklemeye yetkili olduğunu gösteren belge; Tarık şirket müdürüyse imza sirküleri yeterli olabilir [DOĞRULANACAK: Kurum'un kabul ettiği belge türü] |
 
 ### 5.3 Standart Sözleşme Bildirim Modülü adımları (kılavuza göre)
