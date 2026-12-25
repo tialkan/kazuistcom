@@ -17,6 +17,7 @@
   "hata": {
     "girisGerekli": "Bu işlem için giriş yapmanız gerekir.",
     "yetkiYok": "Bu işlem için yetkiniz yok.",
+    "kampanyaKapali": "Kampanya e-postası göndermiyoruz, bu yüzden şu anda izin almıyoruz.",
     "bulunamadi": "Aradığınız kayıt bulunamadı.",
     "gecersiz": "Gönderilen bilgiler geçersiz.",
     "cokFazla": "Çok fazla deneme yaptınız. Lütfen biraz sonra yeniden deneyin.",
@@ -343,6 +344,9 @@
         "kapali": "Ticari ileti onayınız yok.",
         "kaydet": "Onay tercihini kaydedin",
         "kaydedildi": "Ticari ileti tercihiniz kaydedildi.",
+        "kapaliAciklama": "Kampanya e-postası göndermiyoruz. Daha önce verdiğiniz izin kayıtlı; dilediğiniz an geri alabilirsiniz.",
+        "geriAl": "İzninizi geri alın",
+        "geriAlindi": "İzniniz geri alındı.",
         "hata": "Tercihiniz kaydedilemedi. Lütfen yeniden deneyin."
       }
     },

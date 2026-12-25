@@ -32,9 +32,12 @@ const acikMi = (h: Tercihler, k: Kanal, t: string) => zorunlu(k, t) || (h[k][t] 
 export function BildirimTercihleri({
   tercihler,
   ticari,
+  izinAcik,
 }: {
   tercihler: Tercihler;
   ticari: { version: string; granted: boolean };
+  /** Campaign consent can be given (server/auth/kampanya.ts). When it cannot, an earlier one can still be withdrawn. */
+  izinAcik: boolean;
 }) {
   const [harita, setHarita] = useState<Tercihler>(tercihler);
   /** Last saved state; the consent form writes on top of it, not on unsaved checkbox edits. */
@@ -70,8 +73,7 @@ export function BildirimTercihleri({
     } else setError(r.mesaj ?? s.hata);
   }
 
-  async function ticariKaydet(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function ticariKaydet(onay: boolean) {
     setTBusy(true);
     setTDurum(null);
     setTError(null);
@@ -81,7 +83,7 @@ export function BildirimTercihleri({
       setKayitli(r.veri);
       setHarita((h) => ({ ...h, email: { ...h.email, kampanya: onay } }));
       setKayitliOnay(onay);
-      setTDurum(s.ticari.kaydedildi);
+      setTDurum(izinAcik ? s.ticari.kaydedildi : s.ticari.geriAlindi);
     } else setTError(r.mesaj ?? s.ticari.hata);
   }
 
@@ -124,34 +126,54 @@ export function BildirimTercihleri({
         </div>
       </form>
 
-      <section className={styles.kutu} aria-labelledby="bildirim-ticari">
-        <h2 id="bildirim-ticari">{s.ticari.baslik}</h2>
-        <p>{s.ticari.aciklama}</p>
-        <p className={styles.soluk}>{kayitliOnay ? s.ticari.acik : s.ticari.kapali}</p>
-        <form onSubmit={ticariKaydet}>
-          <label className={styles.secim}>
-            <input
-              type="checkbox"
-              name="acik_riza_pazarlama"
-              checked={onay}
-              onChange={(ev) => setOnay(ev.currentTarget.checked)}
-            />
-            <span>{s.ticari.onay}</span>
-          </label>
-          <p>
-            <a href="/hukuki/acik-riza" target="_blank" rel="noopener">
-              {s.ticari.metin}
-            </a>
-          </p>
+      {izinAcik ? (
+        <section className={styles.kutu} aria-labelledby="bildirim-ticari">
+          <h2 id="bildirim-ticari">{s.ticari.baslik}</h2>
+          <p>{s.ticari.aciklama}</p>
+          <p className={styles.soluk}>{kayitliOnay ? s.ticari.acik : s.ticari.kapali}</p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void ticariKaydet(onay);
+            }}
+          >
+            <label className={styles.secim}>
+              <input
+                type="checkbox"
+                name="acik_riza_pazarlama"
+                checked={onay}
+                onChange={(ev) => setOnay(ev.currentTarget.checked)}
+              />
+              <span>{s.ticari.onay}</span>
+            </label>
+            <p>
+              <a href="/hukuki/acik-riza" target="_blank" rel="noopener">
+                {s.ticari.metin}
+              </a>
+            </p>
+            <div role="status">{tDurum ? <p className={styles.durum}>{tDurum}</p> : null}</div>
+            <div role="alert">{tError ? <p className={styles.hata}>{tError}</p> : null}</div>
+            <div className={styles.eylemler}>
+              <Dugme type="submit" tur="ikincil" disabled={tBusy || onay === kayitliOnay} aria-busy={tBusy}>
+                {tBusy ? tr.form.bekleyin : s.ticari.kaydet}
+              </Dugme>
+            </div>
+          </form>
+        </section>
+      ) : null}
+      {!izinAcik && ticari.granted ? (
+        <section className={styles.kutu} aria-labelledby="bildirim-ticari">
+          <h2 id="bildirim-ticari">{s.ticari.baslik}</h2>
+          {kayitliOnay ? <p>{s.ticari.kapaliAciklama}</p> : null}
           <div role="status">{tDurum ? <p className={styles.durum}>{tDurum}</p> : null}</div>
           <div role="alert">{tError ? <p className={styles.hata}>{tError}</p> : null}</div>
-          <div className={styles.eylemler}>
-            <Dugme type="submit" tur="ikincil" disabled={tBusy || onay === kayitliOnay} aria-busy={tBusy}>
-              {tBusy ? tr.form.bekleyin : s.ticari.kaydet}
+          {kayitliOnay ? (
+            <Dugme tur="ikincil" disabled={tBusy} aria-busy={tBusy} onClick={() => void ticariKaydet(false)}>
+              {tBusy ? tr.form.bekleyin : s.ticari.geriAl}
             </Dugme>
-          </div>
-        </form>
-      </section>
+          ) : null}
+        </section>
+      ) : null}
     </>
   );
 }

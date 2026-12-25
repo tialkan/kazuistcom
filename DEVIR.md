@@ -1,3 +1,18 @@
+## 25 Aralık 2026, eksik aşamalar (tez-danismani/eksik-asamalar, yol haritası 1.2b)
+
+- `/kazu/yol`: yüksek lisans önerisi (maddesiz, `kurum: true`), süreden sayılmayan yarıyıl, öneri kararından son gün, "Süreler ve
+  sonuçlar", dönem işleri, enstitü kuralları kartı, "Orada aç". Masada alan seçimi; hukuk dışında rakip açıklama adımı.
+- Yolculuk belgesine yeni üst anahtar eklenmez, her şey `alanlar` ve `isler` içindedir: açık kalmış eski sekme tanımadığı
+  anahtarı siler, hesap kopyasından da gider. Alan `alanYaz` ile yazılır; boşalan alan anahtar bırakmaz.
+- İstem ekleri `Dal` (`istem.ts`); alan ve düzey bilinmiyorsa istem eskisiyle birebir aynıdır. Ölçüm seti ekleri sınamaz.
+- Açık: `docs/istekler/tez-danismani-{alan-iskeleti,yol-alanlari-hukuki-metin}.md`; ölçüt 7 iki insan okur bekliyor.
+
+## 25 Aralık 2026, kimlik: kampanya izni ilk yayında kapalı (kimlik/kampanya-kapali)
+
+- İYS bağlantısı olmadığı için kampanya izni istenmez: `server/auth/kampanya.ts` `kampanyaIzniAcik`, öntanım kapalı. Sayfalar ve
+  sunucu aynı anahtara bakar. Önceden verilmiş izin her zaman geri alınır.
+- Açmadan önce: İYS bağlantısı ve doğrulanmış adres denetimi. İstek: `docs/istekler/kimlik-kampanya-izni-kapali.md`.
+
 ## 25 Aralık 2026, yazma: kaybolmayan metin (yazma/kaybolmayan-metin, yol haritası 1.4)
 
 - `/kazu` taslağı IndexedDB'de (`kazu/_editor/depo.ts`, `taslak-kaydi.ts`); eski kayıt geri okunmadan silinmez. Üstüne
@@ -5,10 +20,8 @@
 - Aynı anda tek sekme yazar (Web Locks, `sekme.ts`); Web Locks yoksa kayıt sürümü karşılaştırması geride kalanı durdurur.
 - "Yedeği indir" ve "Yedekten aç" (`yedek.ts`, sürümlü dosya). Yedekten açılan taslağın hesap bağı yoktur: hesapta
   yeniden saklanırsa ikinci bir belge olur.
-- Panel artık dipnotlu belgeyi alıyor: `tez-danismani/danismanlik-olcumu` içindeki `analiz.ts` değişikliğinden SONRA
-  birleşmelidir, yoksa dipnot yazısı gövdeye yapışık okunur.
-- BİRLEŞMEYİ ENGELLEYEN: `cerez-anahtarlari.test.ts` üç yeni anahtar için düşüyor. Satırlar hukuk-uyum'un; hazır metin,
-  envanter ve ADR-0042 isteği `docs/istekler/yazma-kaybolmayan-metin-cihaz-kayitlari.md`.
+- Panel artık dipnotlu belgeyi alıyor. Çerez satırları, envanter ve ADR-0042 notu #154 ile işlendi.
+- Açık: "Yedekten aç"ta üstüne yazmaya "hayır" denince de yedekteki yapay zekâ kullanım kaydı cihazdakiyle birleşiyor.
 - Açık: gerçek Safari'de (7 gün kuralı, `beforeunload`, iOS) denenmedi.
 
 ## 25 Aralık 2026, kimlik: rıza ekranı ve "Beni hatırla" (kimlik/riza-ekrani, yol haritası 1.6b)

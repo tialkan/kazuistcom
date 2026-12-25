@@ -231,8 +231,10 @@ test.describe('terms, privacy notice and campaign consent are separate (ADR-0044
   test('/kayit: no box is ticked for the reader and the notice asks for nothing', async ({ page }) => {
     await page.goto('/kayit');
     const boxes = page.getByRole('checkbox');
-    await expect(boxes).toHaveCount(2);
-    for (const box of await boxes.all()) await expect(box).not.toBeChecked();
+    // Campaign consent is closed at launch (server/auth/kampanya.ts), so the terms box is the only one.
+    await expect(boxes).toHaveCount(1);
+    await expect(kosulKutusu(page)).not.toBeChecked();
+    await expect(page.getByText(/İYS|İleti Yönetim Sistemi/)).toHaveCount(0);
     const notice = page.locator('#kayit-aydinlatma');
     await expect(notice).toHaveText(
       'Kişisel verilerinizi nasıl işlediğimizi aydınlatma metninden okuyabilirsiniz.',
@@ -249,30 +251,40 @@ test.describe('terms, privacy notice and campaign consent are separate (ADR-0044
     expect((await page.request.get('/api/v1/me')).status()).toBe(401);
   });
 
-  for (const kampanya of [false, true])
-    test(`/kayit writes one row per statement (campaign box ${kampanya ? 'ticked' : 'empty'})`, async ({
-      page,
-    }) => {
-      await page.goto('/kayit');
-      await page.getByRole('textbox', { name: 'E-posta' }).fill(email());
-      await page.getByLabel('Parola').fill(password);
-      await kosulKutusu(page).check();
-      if (kampanya) await page.getByRole('checkbox', { name: /kampanya, indirim ve yeni özellik/ }).check();
-      await page.getByRole('button', { name: 'Hesap oluştur' }).click();
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('E-posta adresinizi doğrulayın');
-      expect(await rizalar(page)).toEqual([
-        ...(kampanya ? ['acik_riza_pazarlama:true'] : []),
-        'aydinlatma_sunuldu:true',
-        'kullanim_kosullari:true',
-        'yas_beyani:true',
-      ]);
-      const prefs = await (await page.request.get('/api/v1/notifications/preferences')).json();
-      expect(prefs.email.kampanya ?? false).toBe(kampanya);
-      await page.goto('/hesap');
-      await expect(page.getByRole('heading', { name: 'Hesabım' })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Kullanım koşullarını kabul edin' })).toHaveCount(0);
-      await expect(page.getByRole('heading', { name: 'Aydınlatma metnimiz' })).toHaveCount(0);
+  test('/kayit writes one row per statement and never asks for campaign e-mail', async ({
+    page,
+    baseURL,
+  }) => {
+    await page.goto('/kayit');
+    await page.getByRole('textbox', { name: 'E-posta' }).fill(email());
+    await page.getByLabel('Parola').fill(password);
+    await kosulKutusu(page).check();
+    await page.getByRole('button', { name: 'Hesap oluştur' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('E-posta adresinizi doğrulayın');
+    const satirlar = ['aydinlatma_sunuldu:true', 'kullanim_kosullari:true', 'yas_beyani:true'];
+    expect(await rizalar(page)).toEqual(satirlar);
+    await page.goto('/hesap');
+    await expect(page.getByRole('heading', { name: 'Hesabım' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Kullanım koşullarını kabul edin' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Aydınlatma metnimiz' })).toHaveCount(0);
+
+    await page.goto('/hesap/bildirimler');
+    await expect(page.getByRole('button', { name: 'Tercihleri kaydedin' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Kampanya ve duyurular' })).toHaveCount(0);
+    await ihlalYok(page);
+    // The server refuses it too.
+    const riza = await page.request.post('/api/v1/me/consents', {
+      headers: { origin: origin(baseURL).origin },
+      data: { kind: 'acik_riza_pazarlama', version: '2026-12-25.1', granted: true },
     });
+    expect(riza.status()).toBe(400);
+    const tercih = await page.request.put('/api/v1/notifications/preferences', {
+      headers: { origin: origin(baseURL).origin },
+      data: { email: { kampanya: true } },
+    });
+    expect(tercih.status()).toBe(400);
+    expect(await rizalar(page)).toEqual(satirlar);
+  });
 
   test('/hesap: an account opened without the box accepts the terms once; the notice is apart', async ({
     page,
