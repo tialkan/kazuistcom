@@ -2,18 +2,25 @@ import { describe, expect, it } from 'vitest';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { imza } from '../hesap.ts';
 import {
+  alanYaz,
   asamalar,
   ayEkle,
   azamiYariyil,
   beyanYaz,
   coz,
+  disiplini,
+  donemAnahtari,
   DUZEYLER,
   duzeltmeSonGun,
+  enstituAdresi,
   isAlani,
   izinEksik,
   kur,
   metinMaddeleri,
+  niteligi,
+  oneriKararSonGun,
   oneriSonGun,
+  sayilmayan,
   simdiki,
   sorulanAsamalar,
   sure,
@@ -37,9 +44,17 @@ describe('stages and limits (Lisansüstü Eğitim ve Öğretim Yönetmeliği, te
     expect(y('drl')).toEqual({ danisman: 2, dersler: 6, yeterlik: 7, savunma: 14 });
   });
 
-  it('asks a master’s student for no qualifying exam, proposal defence or monitoring', () => {
+  it('asks a master’s student for no qualifying exam or monitoring', () => {
     const ids = asamalar('yl').map((a) => a.id);
-    for (const x of ['yeterlik', 'oneri', 'izleme'] as const) expect(ids).not.toContain(x);
+    for (const x of ['yeterlik', 'izleme'] as const) expect(ids).not.toContain(x);
+  });
+
+  it('leaves the master’s proposal to the institute: no article, no limit, no committee', () => {
+    expect(bul('yl', 'oneri')).toEqual({ id: 'oneri', madde: '', kurum: true });
+    expect(bul('dr', 'oneri')).toEqual({ id: 'oneri', madde: '21/1' });
+    const metin = JSON.stringify(tr.yol.asamaYl);
+    expect(metin).not.toMatch(/m\. \d|jüri|komite|altı ay/i);
+    expect(metin).toContain('enstitünüzün kuralı');
   });
 
   it('has text for every stage', () => {
@@ -109,6 +124,84 @@ describe('where the student is', () => {
   });
 });
 
+describe('semesters that do not count', () => {
+  const y = (yariyil: number, s: number) =>
+    kur(null, 'yl', yariyil, ['danisman', 'konu', 'oneri', 'dersler', 'yazim', 'teslim'], { sayilmayan: s });
+
+  it('takes them off before a limit is called passed (criterion 3)', () => {
+    const uyari = (j: ReturnType<typeof y>) => asamalar('yl').map((a) => sure(a, j)?.tur);
+    expect(uyari(y(7, 2))).not.toContain('gecti');
+    expect(sure(bul('yl', 'savunma'), y(7, 2))).toEqual({ tur: 'kalan', yariyil: 1 });
+    expect(uyari(y(7, 0))).toContain('gecti');
+    expect(sure(bul('yl', 'savunma'), y(9, 2))).toEqual({ tur: 'gecti' });
+  });
+
+  it('reads anything unusable as none, and never more than the semesters behind', () => {
+    for (const x of ['', '-1', '2.5', 'iki', '99', ' 2'])
+      expect(sayilmayan(alanYaz(yeniYolculuk('yl', 7), 'kur.sayilmayan', x)), x).toBe(0);
+    expect(sayilmayan(alanYaz(yeniYolculuk('dr', 14), 'kur.sayilmayan', '9'))).toBe(8);
+    expect(sayilmayan(alanYaz(yeniYolculuk('yl', 2), 'kur.sayilmayan', '4'))).toBe(1);
+  });
+
+  it('leaves no trace when there is none', () => {
+    expect(y(7, 0).alanlar).toEqual({});
+    expect(kur(y(7, 2), 'yl', 7, [], { sayilmayan: 0 }).alanlar).toEqual({});
+    // A setup that does not ask keeps the answer.
+    expect(sayilmayan(kur(y(7, 2), 'yl', 7, []))).toBe(2);
+  });
+});
+
+describe('the master’s proposal in a journey saved before it existed', () => {
+  const eski = (tamam: Partial<Record<AsamaId, true>>) =>
+    coz(JSON.stringify({ duzey: 'yl', yariyil: 4, tamam, durumSoruldu: true, isler: {}, alanlar: {} }));
+  const su = (y: ReturnType<typeof eski>) => y && simdiki(y)?.id;
+
+  it('does not call back a student who had passed that point', () => {
+    expect(su(eski({ danisman: true, konu: true, dersler: true }))).toBe('izinler');
+    expect(su(eski({ danisman: true, konu: true, dersler: true, izinler: true }))).toBe('yazim');
+    expect(su(eski({ danisman: true, konu: true, izinler: true }))).toBe('dersler');
+  });
+
+  it('is the next stage for one who had not, and for one who says it is open', () => {
+    expect(su(eski({ danisman: true, konu: true }))).toBe('oneri');
+    const y = eski({ danisman: true, konu: true, dersler: true });
+    expect(simdiki(kur(y, 'yl', 4, ['danisman', 'konu', 'dersler']))?.id).toBe('oneri');
+    expect(simdiki(kur(y, 'yl', 4, ['danisman', 'konu', 'dersler', 'yazim']))?.id).toBe('teslim');
+  });
+});
+
+describe('field, quality and institute', () => {
+  it('keeps the field of study from a fixed list', () => {
+    const y = kur(null, 'yl', 1, [], { disiplin: 'saglik' });
+    expect(disiplini(y)).toBe('saglik');
+    expect(disiplini(kur(y, 'yl', 2, [], { disiplin: null }))).toBeNull();
+    expect(disiplini(alanYaz(y, 'kur.disiplin', 'Yılmaz'))).toBeNull();
+  });
+
+  it('asks for the quality of article 15/6 only in a doctorate', () => {
+    const sec = (d: (typeof DUZEYLER)[number]) =>
+      niteligi(alanYaz(yeniYolculuk(d, 3), 'konu.nitelik', 'yontem'));
+    expect(DUZEYLER.map(sec)).toEqual([null, 'yontem', 'yontem']);
+  });
+
+  it('makes a link only of a web address', () => {
+    const adres = (s: string) => enstituAdresi(alanYaz(yeniYolculuk('yl', 1), 'enstitu.adres', s));
+    expect(adres(' https://ornek.edu.tr/kural ')).toBe('https://ornek.edu.tr/kural');
+    for (const x of ['', 'ornek.edu.tr', 'javascript:alert(1)', 'data:text/html,x', 'file:///etc/hosts'])
+      expect(adres(x), x).toBeNull();
+  });
+
+  it('shows no ready value for a rule of the institute', () => {
+    expect(JSON.stringify(tr.yol.enstitu)).not.toMatch(/\d|%|yüzde\s|Yönetmelik/);
+  });
+
+  it('starts every semester with empty boxes', () => {
+    expect(donemAnahtari(yeniYolculuk('yl', 2), 'kayit')).not.toBe(
+      donemAnahtari(yeniYolculuk('yl', 3), 'kayit'),
+    );
+  });
+});
+
 describe('setup', () => {
   it('asks about the finished stages, but not about permissions or the last stage', () => {
     for (const d of DUZEYLER) {
@@ -131,13 +224,14 @@ describe('setup', () => {
       ...y,
       yariyil: 4,
       durumSoruldu: true,
+      isler: { ...y.isler, 'kur.oneri': true },
       tamam: { danisman: true, izinler: true },
     });
   });
 });
 
 describe('permissions', () => {
-  const hazir = kur(null, 'yl', 3, ['danisman', 'konu', 'dersler']);
+  const hazir = kur(null, 'yl', 3, ['danisman', 'konu', 'oneri', 'dersler']);
 
   it('comes before the writing in every programme', () => {
     for (const d of DUZEYLER) {
@@ -182,7 +276,11 @@ describe('permissions', () => {
 describe('the next job', () => {
   it('leads to a field that exists', () => {
     const alanli: string[] = [];
-    for (const [id, a] of Object.entries(tr.yol.asama) as [AsamaId, { is: object; alan?: object }][])
+    const yl = { is: tr.yol.asamaYl.oneri.is, alan: { ...tr.yol.asama.oneri.alan, sonTarih: {} } };
+    for (const [id, a] of [...Object.entries(tr.yol.asama), ['oneri', yl]] as [
+      AsamaId,
+      { is: object; alan?: object },
+    ][])
       for (const n of Object.keys(a.is)) {
         const alan = isAlani(id, n);
         if (!alan) continue;
@@ -203,19 +301,31 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
       ? [[yol, v]]
       : Object.entries(v as object).flatMap(([k, x]) => metinler(x, yol ? `${yol}.${k}` : k));
   const SURE =
-    /(?:\d+|\{\w+\}\.?|bir|iki|üç|dört|beş|altı|sonraki|bu)\s+(?:gün|ay|hafta|yarıyıl|yıl)(?!lar)\p{L}*|(?:birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı|yedinci)\s+(?:yarıyıl|ay|yıl)|en geç|yılda en az|en az üç rapor|\{tarih\} tarihine kadar|dönemler de sayılır/iu;
+    /(?:\d+|\{\w+\}\.?|bir|iki|üç|dört|beş|altı|sonraki|bu)\s+(?:gün|ay|hafta|yarıyıl|yıl)(?!lar)\p{L}*|(?:birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı|yedinci)\s+(?:yarıyıl|ay|yıl)|en geç|ek süre|kayıt dondurma|yılda en az|en az üç rapor|\{tarih\} tarihine kadar|dönemler de sayılır/iu;
   const KAYNAK = /m\. (?:\d+\/\d+|\{\w+\})|(?:enstitü|üniversite)nüzün (?:kuralı|yönetmeliği)/iu;
 
   it('puts the article next to every limit of the journey', () => {
     const sureli = metinler(tr.yol).filter(([, s]) => SURE.test(s));
     expect(sureli.map(([yol]) => yol)).toEqual([
       'kur.yariyilIpucu',
+      'kur.sayilmayanIpucu',
       'sure.kalan',
       'sure.bu',
       'sure.gecti',
       'sure.sorulmadi',
       'tarih.oneriSon',
       'tarih.duzeltmeSon',
+      'tarih.kurumSonuc',
+      'karar.son.duzeltme',
+      'karar.son.ret_ayni',
+      'karar.son.ret_yeni',
+      'sonuc.oneri.1',
+      'sonuc.oneri.2',
+      'sonuc.oneri.4',
+      'sonuc.izleme.1',
+      'sonuc.teslim.2',
+      'sonuc.teslim.4',
+      'sonuc.sonrasi.2',
       'asama.yeterlik.ne',
       'asama.oneri.ne',
       'asama.oneri.is.3',
@@ -229,9 +339,25 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
   });
 
   it('names the articles of the programme the student is in', () => {
-    expect(metinMaddeleri('yl')).toEqual({ program: '7/1', juri: '9/5', duzeltme: '9/8', cilt: '10/1' });
+    expect(metinMaddeleri('yl')).toEqual({
+      program: '7/1',
+      azami: '7/2',
+      juri: '9/5',
+      ret: '9/7',
+      duzeltme: '9/8',
+      duzeltmeAy: 'üç',
+      cilt: '10/1',
+    });
     for (const d of ['dr', 'drl'] as const)
-      expect(metinMaddeleri(d)).toEqual({ program: '17/1', juri: '22/5', duzeltme: '22/6', cilt: '23/2' });
+      expect(metinMaddeleri(d)).toEqual({
+        program: '17/1',
+        azami: '17/3',
+        juri: '22/5',
+        ret: '22/6',
+        duzeltme: '22/6',
+        duzeltmeAy: 'altı',
+        cilt: '23/2',
+      });
     const ilk = (d: (typeof DUZEYLER)[number]) =>
       Object.fromEntries(asamalar(d).flatMap((a) => (a.yariyil ? [[a.id, a.madde.split(',')[0]]] : [])));
     expect(ilk('yl')).toEqual({ danisman: '8/1', konu: '8/1', dersler: '7/2', savunma: '7/1' });
@@ -259,6 +385,21 @@ describe('dates', () => {
     const d = { duzeltmeTarihi: '2026-12-23' };
     expect(duzeltmeSonGun({ ...yeniYolculuk('yl', 5), ...d })).toBe('2027-03-23');
     expect(duzeltmeSonGun({ ...yeniYolculuk('drl', 12), ...d })).toBe('2027-06-23');
+  });
+});
+
+describe('decision on the proposal', () => {
+  const karar = (k: string, t = '2026-08-31') =>
+    oneriKararSonGun(alanYaz(alanYaz(yeniYolculuk('dr', 6), 'oneri.karar', k), 'oneri.kararTarihi', t));
+  it('gives one, three and six months (21/2, 21/3)', () => {
+    expect(karar('duzeltme')).toBe('2026-09-30');
+    expect(karar('ret_ayni')).toBe('2026-11-30');
+    expect(karar('ret_yeni')).toBe('2027-02-28');
+  });
+  it('gives no date without a decision or a day', () => {
+    expect(karar('')).toBeNull();
+    expect(karar('kabul')).toBeNull();
+    expect(karar('duzeltme', '')).toBeNull();
   });
 });
 
@@ -291,6 +432,60 @@ describe('stored journey', () => {
     expect(coz(JSON.stringify({ ...eski, durumSoruldu: 'evet' }))).not.toHaveProperty('durumSoruldu');
     const yeni = kur(y, 'dr', 6, ['danisman']);
     expect(coz(JSON.stringify(yeni))).toEqual(yeni);
+  });
+
+  // Written by the page at 7f4083b, before the master's proposal, the field and the institute's rules.
+  it.each([
+    [
+      'yl',
+      {
+        tamam: { danisman: true, konu: true, izinler: true },
+        isler: { 'konu.1': true, 'beyan.metin': true },
+        alanlar: { 'konu.soru': 'Soru?', 'konu.fark': '', 'izinler.veri': 'yayin' },
+      },
+    ],
+    [
+      'dr',
+      {
+        tamam: { danisman: true, oneri: true },
+        isler: { 'oneri.1': true, 'izleme.2': true },
+        alanlar: { 'oneri.amac': 'Amaç.', 'izinler.veri': 'insan', 'izinler.onaySayisi': 'E-1' },
+      },
+    ],
+  ])('opens a %s journey of 25 December without a change in the account copy', (duzey, ic) => {
+    const eski = {
+      duzey,
+      yariyil: 5,
+      durumSoruldu: true,
+      yeterlikTarihi: '',
+      duzeltmeTarihi: '',
+      yorumlar: {},
+      ...ic,
+    };
+    const y = coz(JSON.stringify(eski));
+    expect(y).toEqual(eski);
+    expect(imza({ title: 'x', body: { ...y } })).toBe(imza({ title: 'x', body: eski }));
+    if (!y) throw new Error('unreadable');
+    expect([sayilmayan(y), disiplini(y), niteligi(y), enstituAdresi(y), oneriKararSonGun(y)]).toEqual([
+      0,
+      null,
+      null,
+      null,
+      null,
+    ]);
+    expect(simdiki(y)).not.toBeNull();
+  });
+
+  it('adds no key to the document itself, so an older open tab drops nothing', () => {
+    let y = kur(null, 'dr', 9, ['danisman'], { sayilmayan: 2, disiplin: 'fen' });
+    for (const [k, v] of [
+      ['konu.nitelik', 'yenilik'],
+      ['oneri.karar', 'duzeltme'],
+      ['enstitu.oran', 'x'],
+    ] as const)
+      y = alanYaz(y, k, v);
+    expect(Object.keys(y).sort()).toEqual([...Object.keys(yeniYolculuk('dr', 9)), 'durumSoruldu'].sort());
+    expect(coz(JSON.stringify(y))).toEqual(y);
   });
 
   it('keeps the answers about permissions and the declaration', () => {

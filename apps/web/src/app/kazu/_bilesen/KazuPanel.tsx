@@ -1,25 +1,40 @@
 'use client';
 
-import { useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   bolumler,
   bolumMetni,
   otomatikKontroller,
+  RAKIP_SORULARI,
   type Calisma,
   type KaynakNotu,
   type PmDugum,
   type Vaka,
 } from '../_cekirdek/analiz.ts';
 import { BOS_BEYAN, okunanBolumler } from '../_cekirdek/beyan.ts';
+import { hukukDisi, type Disiplin } from '../_cekirdek/disiplin.ts';
 import type { GorevId } from '../_cekirdek/istem.ts';
+import { coz, disiplini } from '../_cekirdek/yolculuk.ts';
 import type { Alan as KazuAlani } from '../_cekirdek/yorum.ts';
 import { Beyan } from './Beyan.tsx';
+import { DisiplinSec } from './Disiplin.tsx';
 import { KazuyaSor } from './KazuyaSor.tsx';
 import { KuralIsi } from './Kural.tsx';
+import { OradaAc } from './OradaAc.tsx';
 
 const P = tr.panel;
 type Adim = keyof typeof P.asama;
+
+/** The field chosen in the journey of the same browser, so a thesis student is not asked twice. Read, never written. */
+function yoldakiDisiplin(): Disiplin | null {
+  try {
+    const y = coz(localStorage.getItem('kazu.yol.v1'));
+    return y && disiplini(y);
+  } catch {
+    return null;
+  }
+}
 
 /** Kazu panel: the eight steps of docs/kazu/danismanlik-ilkeleri.md, each leaving something checkable. */
 export function KazuPanel({
@@ -37,13 +52,31 @@ export function KazuPanel({
 }) {
   const [acik, setAcik] = useState<Adim>('2');
   const guncelle = (p: Partial<Calisma>) => setCalisma({ ...calisma, ...p });
+  const [yoldan, setYoldan] = useState<Disiplin | null>(null);
+  useEffect(() => {
+    if (tur === 'tez') setYoldan(yoldakiDisiplin());
+  }, [tur]);
+  const disiplin = calisma.disiplin ?? yoldan;
+  // Until a field is chosen the panel stays as it was before the question existed.
+  const baskaAlan = hukukDisi(disiplin);
+  const disiplinSec = (d: Disiplin | null) =>
+    setCalisma((s) => {
+      const yeni = { ...s };
+      if (d) yeni.disiplin = d;
+      else delete yeni.disiplin;
+      return yeni;
+    });
   /** The answer is merged into the latest work, so nothing typed while Kazu was reading is lost. */
   const kazu = (gorev: GorevId, alanlar: KazuAlani[], anahtar: string = gorev) => (
     <KazuyaSor
       key={anahtar}
       gorev={gorev}
       alanlar={alanlar}
-      baglam={tr.giris.tur[tur]}
+      baglam={[
+        tr.giris.tur[tur],
+        ...(disiplin ? [`${tr.disiplin.etiket}: ${tr.disiplin.ad[disiplin]}`] : []),
+      ].join('. ')}
+      {...(baskaAlan ? { dal: { hukukDisi: true as const } } : {})}
       cevap={calisma.yorumlar?.[anahtar]}
       onCevap={(c) => setCalisma((s) => ({ ...s, yorumlar: { ...s.yorumlar, [anahtar]: c } }))}
     />
@@ -52,6 +85,11 @@ export function KazuPanel({
     <aside className="kazu-panel" aria-label={P.baslik}>
       <h2>{P.baslik}</h2>
       <KuralIsi />
+      <DisiplinSec
+        deger={disiplin}
+        onDegis={disiplinSec}
+        {...(!calisma.disiplin && yoldan ? { not: tr.disiplin.yoldan } : {})}
+      />
       <ol className="kazu-asamalar" aria-label={P.asamalar}>
         {(Object.entries(P.asama) as [Adim, string][]).map(([n, ad]) => (
           <li key={n}>
@@ -62,20 +100,31 @@ export function KazuPanel({
               onClick={() => setAcik(n)}
             >
               <span className="kazu-no">{n}</span>
-              {ad}
+              {n === '6' && baskaAlan ? P.rakip.adim : ad}
             </button>
           </li>
         ))}
       </ol>
-      {acik === '2' ? <IddiaKarti c={calisma} guncelle={guncelle} /> : null}
+      {acik === '2' ? <IddiaKarti c={calisma} guncelle={guncelle} baskaAlan={baskaAlan} /> : null}
       {acik === '2' ? kazu('iddia', iddiaAlanlari(calisma)) : null}
-      {acik === '3' ? <Kaynaklar c={calisma} guncelle={guncelle} /> : null}
+      {acik === '3' ? <OradaAc /> : null}
+      {acik === '3' ? <Kaynaklar c={calisma} guncelle={guncelle} baskaAlan={baskaAlan} /> : null}
       {acik === '4' ? <Yapi govde={govde} /> : null}
       {acik === '4' ? kazu('yapi', [...iddiaAlanlari(calisma), ...yapiAlani(govde)]) : null}
       {acik === '5' ? <SifirinciTaslak govde={govde} /> : null}
-      {acik === '6' ? <ZorVaka c={calisma} guncelle={guncelle} /> : null}
-      {acik === '6' ? kazu('vaka', [...iddiaAlanlari(calisma), ...vakaAlanlari(calisma)]) : null}
-      {acik === '7' ? <Turlar c={calisma} guncelle={guncelle} /> : null}
+      {acik === '6' ? (
+        baskaAlan ? (
+          <RakipAciklama c={calisma} guncelle={guncelle} />
+        ) : (
+          <ZorVaka c={calisma} guncelle={guncelle} />
+        )
+      ) : null}
+      {acik === '6'
+        ? baskaAlan
+          ? kazu('vaka', [...iddiaAlanlari(calisma), ...rakipAlanlari(calisma)], 'rakip')
+          : kazu('vaka', [...iddiaAlanlari(calisma), ...vakaAlanlari(calisma)])
+        : null}
+      {acik === '7' ? <Turlar c={calisma} guncelle={guncelle} baskaAlan={baskaAlan} /> : null}
       {acik === '7' ? <BolumSor govde={govde} c={calisma} kazu={kazu} /> : null}
       {acik === '8' ? (
         <TeslimKontrolu
@@ -126,8 +175,19 @@ const vakaAlanlari = (c: Calisma): KazuAlani[] => [
       metin: v[s],
     })),
   ),
+  ...itirazAlanlari(c),
+];
+const itirazAlanlari = (c: Calisma, cevap = P.vaka.cevap): KazuAlani[] => [
   { ad: 'itiraz', etiket: P.vaka.itiraz, metin: c.itiraz },
-  { ad: 'cevap', etiket: P.vaka.cevap, metin: c.cevap },
+  { ad: 'cevap', etiket: cevap, metin: c.cevap },
+];
+const rakipAlanlari = (c: Calisma): KazuAlani[] => [
+  ...RAKIP_SORULARI.map((s) => ({
+    ad: `rakip.${s}`,
+    etiket: P.rakip.soru[s],
+    metin: c.rakip?.[s] ?? '',
+  })),
+  ...itirazAlanlari(c, P.rakip.cevap),
 ];
 
 /** Section feedback for the current revision round; Kazu gets the claim with it, never the whole draft. */
@@ -171,6 +231,8 @@ function BolumSor({
 }
 
 type Bolge = { c: Calisma; guncelle: (p: Partial<Calisma>) => void };
+/** Outside law the hints name no statute, case or court. */
+type AlanliBolge = Bolge & { baskaAlan: boolean };
 
 function Alan({
   etiket,
@@ -193,7 +255,7 @@ function Alan({
   );
 }
 
-function IddiaKarti({ c, guncelle }: Bolge) {
+function IddiaKarti({ c, guncelle, baskaAlan }: AlanliBolge) {
   const sorular = Object.keys(P.iddia.soru) as (keyof Calisma['iddia'])[];
   return (
     <section className="kazu-kart">
@@ -204,7 +266,7 @@ function IddiaKarti({ c, guncelle }: Bolge) {
           key={s}
           etiket={P.iddia.soru[s]}
           deger={c.iddia[s]}
-          ipucu={P.iddia.ipucu[s]}
+          ipucu={baskaAlan && s === 'sorun' ? P.hukukDisi.sorunIpucu : P.iddia.ipucu[s]}
           onDegis={(v) => guncelle({ iddia: { ...c.iddia, [s]: v } })}
         />
       ))}
@@ -212,20 +274,21 @@ function IddiaKarti({ c, guncelle }: Bolge) {
   );
 }
 
-function Kaynaklar({ c, guncelle }: Bolge) {
+function Kaynaklar({ c, guncelle, baskaAlan }: AlanliBolge) {
+  const eser = baskaAlan ? P.hukukDisi.eser : P.kaynak.eser;
   const degis = (i: number, p: Partial<KaynakNotu>) =>
     guncelle({ kaynaklar: c.kaynaklar.map((k, j) => (j === i ? { ...k, ...p } : k)) });
   return (
     <section className="kazu-kart">
       <h3>{P.kaynak.baslik}</h3>
-      <p className="kazu-soluk">{P.kaynak.aciklama}</p>
+      <p className="kazu-soluk">{baskaAlan ? P.hukukDisi.kaynakAciklama : P.kaynak.aciklama}</p>
       {c.kaynaklar.map((k, i) => (
         <fieldset key={i} className="kazu-kayit">
           <legend className="kazu-gizli">
-            {P.kaynak.eser} {i + 1}
+            {eser} {i + 1}
           </legend>
           <label className="kazu-alan">
-            <span>{P.kaynak.eser}</span>
+            <span>{eser}</span>
             <input value={k.eser} onChange={(e) => degis(i, { eser: e.target.value })} />
           </label>
           <label className="kazu-alan">
@@ -370,14 +433,45 @@ function ZorVaka({ c, guncelle }: Bolge) {
       >
         {P.vaka.ekle}
       </button>
-      <h4>{P.vaka.itirazBaslik}</h4>
-      <Alan etiket={P.vaka.itiraz} deger={c.itiraz} onDegis={(x) => guncelle({ itiraz: x })} satir={3} />
-      <Alan etiket={P.vaka.cevap} deger={c.cevap} onDegis={(x) => guncelle({ cevap: x })} satir={3} />
+      <Itiraz c={c} guncelle={guncelle} />
     </section>
   );
 }
 
-function Turlar({ c, guncelle }: Bolge) {
+/** The step outside law: another explanation of the same finding, and what happens when a choice is changed. */
+function RakipAciklama({ c, guncelle }: Bolge) {
+  return (
+    <section className="kazu-kart">
+      <h3>{P.rakip.baslik}</h3>
+      <p className="kazu-soluk">{P.rakip.aciklama}</p>
+      {RAKIP_SORULARI.map((s) => (
+        <Alan
+          key={s}
+          etiket={P.rakip.soru[s]}
+          deger={c.rakip?.[s] ?? ''}
+          ipucu={P.rakip.ipucu[s]}
+          onDegis={(v) => guncelle({ rakip: { ...c.rakip, [s]: v } })}
+        />
+      ))}
+      {c.vakalar.length ? (
+        <p className="kazu-soluk">{P.rakip.sakli.replace('{n}', String(c.vakalar.length))}</p>
+      ) : null}
+      <Itiraz c={c} guncelle={guncelle} cevap={P.rakip.cevap} />
+    </section>
+  );
+}
+
+function Itiraz({ c, guncelle, cevap = P.vaka.cevap }: Bolge & { cevap?: string }) {
+  return (
+    <>
+      <h4>{P.vaka.itirazBaslik}</h4>
+      <Alan etiket={P.vaka.itiraz} deger={c.itiraz} onDegis={(x) => guncelle({ itiraz: x })} satir={3} />
+      <Alan etiket={cevap} deger={c.cevap} onDegis={(x) => guncelle({ cevap: x })} satir={3} />
+    </>
+  );
+}
+
+function Turlar({ c, guncelle, baskaAlan }: AlanliBolge) {
   const adlar = Object.entries(P.tur.adlar) as [keyof typeof P.tur.adlar, string][];
   return (
     <section className="kazu-kart">
@@ -397,7 +491,11 @@ function Turlar({ c, guncelle }: Bolge) {
           </button>
         ))}
       </div>
-      <p>{P.tur.ipucu[String(c.tur) as keyof typeof P.tur.ipucu]}</p>
+      <p>
+        {baskaAlan && c.tur === 2
+          ? P.hukukDisi.turIpucu
+          : P.tur.ipucu[String(c.tur) as keyof typeof P.tur.ipucu]}
+      </p>
     </section>
   );
 }
