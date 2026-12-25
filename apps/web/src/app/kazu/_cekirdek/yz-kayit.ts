@@ -6,6 +6,7 @@ import { GOREVLER, type GorevId } from './istem.ts';
 
 const IZIN = 'kazu.yz.izin.v1';
 const KAYIT = 'kazu.yz.kayit.v1';
+const KURAL = 'kazu.yz.kural.v1';
 const EN_COK_KAYIT = 1_000;
 
 export interface Izin {
@@ -13,6 +14,18 @@ export interface Izin {
   gonderim: string;
   /** Separate consent for free models; unpublished drafts stay off them without it (plan 8.4/2). */
   ucretsiz: boolean;
+}
+
+/**
+ * What the student says their university allows (ADR-0041 item 5; docs/kazu/danismanlik-ilkeleri.md, "Etik").
+ * `taslak_yasak`: AI may be used, but a thesis draft may not be uploaded (the rule of Hacettepe, section 4.2).
+ */
+export const KURAL_CEVAPLARI = ['izin', 'beyan', 'taslak_yasak', 'yok', 'bilinmiyor'] as const;
+export type KuralCevabi = (typeof KURAL_CEVAPLARI)[number];
+export interface Kural {
+  cevap: KuralCevabi;
+  /** ISO day of the answer; universities change their rules. */
+  tarih: string;
 }
 
 export interface YzKaydi {
@@ -23,7 +36,7 @@ export interface YzKaydi {
   model: string;
 }
 
-type Depo = Pick<Storage, 'getItem' | 'setItem'>;
+type Depo = Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>;
 const depo = (): Depo | null => {
   try {
     return globalThis.localStorage ?? null;
@@ -53,6 +66,28 @@ export function izinOku(d = depo()): Izin | null {
   return v && typeof v.gonderim === 'string' ? { gonderim: v.gonderim, ucretsiz: v.ucretsiz === true } : null;
 }
 export const izinYaz = (i: Izin, d = depo()) => yaz(IZIN, i, d);
+
+/** The answer of this page when the browser refuses to store it. It wins over an older stored one. */
+let kaydedilemeyen: Kural | null = null;
+/** Null means the question was not answered yet; nothing may be sent then. */
+export function kuralOku(d = depo()): Kural | null {
+  if (kaydedilemeyen) return kaydedilemeyen;
+  const v = oku(KURAL, d) as Partial<Kural> | null;
+  const cevap = KURAL_CEVAPLARI.find((c) => c === v?.cevap);
+  return cevap ? { cevap, tarih: typeof v?.tarih === 'string' ? v.tarih : '' } : null;
+}
+export function kuralYaz(k: Kural, d = depo()): boolean {
+  const oldu = yaz(KURAL, k, d);
+  kaydedilemeyen = oldu ? null : k;
+  if (!oldu)
+    try {
+      // An older, looser answer must not come back after a reload; without a record the question is asked again.
+      d?.removeItem?.(KURAL);
+    } catch {
+      // Storage blocked: there is no older answer to remove.
+    }
+  return oldu;
+}
 
 const kayitSuz = (v: unknown): YzKaydi[] =>
   Array.isArray(v)
