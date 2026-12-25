@@ -11,10 +11,11 @@ import { emailOTP } from 'better-auth/plugins/email-otp';
 import { twoFactor } from 'better-auth/plugins/two-factor';
 import { eq } from 'drizzle-orm';
 import { writeAudit } from './audit.ts';
+import { isCommonPassword } from './common-passwords.ts';
 import type { Db } from './db.ts';
 import { schema } from './db.ts';
 import { betterAuthLog } from './log.ts';
-import { noteMailFailure, type Mailer } from './mailer.ts';
+import { noteMail, type Mailer } from './mailer.ts';
 import { isFactorPath, mayChangeFactors } from './step-up.ts';
 import { stripUnprovenAccess } from './unproven.ts';
 
@@ -58,7 +59,16 @@ export function authMethodFor(ctx: HookCtx | null | undefined): AuthMethod | nul
   return null;
 }
 
-/** Better Auth instance on the existing Drizzle schema. */
+/** Better Auth endpoints that set a password, and the body field that carries the new one. */
+export const newPasswordFields: Readonly<Record<string, 'password' | 'newPassword'>> = {
+  '/sign-up/email': 'password',
+  '/email-otp/reset-password': 'password',
+  '/change-password': 'newPassword',
+  '/reset-password': 'newPassword',
+};
+
+const addressCorrectionPaths = ['/email-otp/request-email-change', '/email-otp/change-email'];
+
 /** Cross module account events (odeme: promo credits on sign up, cancellation and refunds on deletion). */
 export interface AccountHooks {
   onSignup(userId: string): Promise<void>;
@@ -101,7 +111,8 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
   // getSessionFromCtx finds no session for bearer clients there. api.getSession reads both.
   const currentSession = async (
     headers: Headers,
-  ): Promise<{ session: { id: string }; user: { id: string } } | null> => auth.api.getSession({ headers });
+  ): Promise<{ session: { id: string }; user: { id: string; emailVerified: boolean } } | null> =>
+    auth.api.getSession({ headers });
 
   const auth = betterAuth({
     appName: 'Kazuist',
@@ -129,6 +140,8 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
       },
     }),
     advanced: {
+      // The library default; written out because Better Auth turns the check off by itself under NODE_ENV=test.
+      disableOriginCheck: false,
       database: { generateId: 'uuid' },
       cookiePrefix: 'kazuist',
       useSecureCookies: config.production,
@@ -171,12 +184,15 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
         allowedAttempts: 5,
         storeOTP: 'hashed',
         overrideDefaultEmailVerification: true,
-        // Better Auth swallows a failed send and answers 200; noteMailFailure lets authHandler answer 503.
+        // Corrects a mistyped sign up address; the code goes to the new one. Only before the first proof (hooks.before).
+        changeEmail: { enabled: true },
+        // Better Auth swallows a failed send and answers 200; noteMail lets authHandler answer 503.
         async sendVerificationOTP({ email, otp, type }) {
+          noteMail('tried');
           try {
             await mailer.sendCode(email, type, otp);
           } catch (err) {
-            noteMailFailure();
+            noteMail('failed');
             throw err;
           }
         },
@@ -194,11 +210,29 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
       nextCookies(),
     ],
     hooks: {
-      /** Staff factors change only from a session that shows the enrolled ones (step-up.ts). */
+      /**
+       * Common passwords are refused before the address is looked up or a reset code is spent, so the answer says
+       * nothing about the account and the same code works with a better password. The address changes only while it is
+       * unproven: changing a proven one needs re-authentication, which does not exist yet. Staff factors change only
+       * from a session that shows the enrolled ones (step-up.ts).
+       */
       before: createAuthMiddleware(async (ctx) => {
-        if (!isFactorPath(ctx.path)) return;
+        const field = newPasswordFields[ctx.path];
+        if (field) {
+          const password = (ctx.body as Record<string, unknown> | undefined)?.[field];
+          if (typeof password === 'string' && isCommonPassword(password))
+            throw new APIError('BAD_REQUEST', { code: 'yaygin_parola', message: tr.hata.yayginParola });
+          return;
+        }
+        const correction = addressCorrectionPaths.includes(ctx.path);
+        if (!correction && !isFactorPath(ctx.path)) return;
         const s = await currentSession(ctx.request?.headers ?? new Headers(ctx.headers));
         // Without a session the endpoint itself answers 401.
+        if (correction) {
+          if (s?.user.emailVerified)
+            throw new APIError('FORBIDDEN', { code: 'adres_dogrulanmis', message: tr.hata.adresDogrulanmis });
+          return;
+        }
         if (!s || (await mayChangeFactors(db, ctx.path, s.session.id, s.user.id, new Date()))) return;
         throw new APIError('FORBIDDEN', { code: 'personel_onayi', message: tr.hata.personelOnayi });
       }),

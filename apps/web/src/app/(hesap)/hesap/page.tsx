@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Dugme } from '@kazuist/ui';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import byok from '@kazuist/i18n/tr/byok.json' with { type: 'json' };
 import { getMe } from '@/server/auth/account';
@@ -9,9 +10,11 @@ import { requirePageSession } from '@/server/auth/page-session';
 import { findProfession } from '@/server/auth/professions';
 import styles from '../_bilesen/hesap.module.css';
 import { CikisDugmesi, ProfilFormu, RizaKutusu } from '../_bilesen/HesapEylemleri';
+import { doldur } from '../_bilesen/istek';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const s = tr.sayfa.hesap;
+const e = tr.sayfa.eposta;
 
 export const metadata: Metadata = { title: s.baslik, robots: { index: false } };
 
@@ -33,7 +36,7 @@ const yonetim = [
   { href: '/hesap/yonetim/atif-kuyrugu', ...s.yonetim.atifKuyrugu },
 ];
 
-/** /hesap: profile summary, consent reminder, links to every account page and sign out. */
+/** /hesap: profile summary, consent and address check reminders, links to every account page and sign out. */
 export default async function HesapPage() {
   const { principal, ctx } = await requirePageSession('/hesap');
   const me = await getMe(ctx, principal.userId);
@@ -51,6 +54,13 @@ export default async function HesapPage() {
         <Kolaj ad="hesap" />
       </header>
       {eksik.length ? <RizaKutusu eksik={eksik} /> : null}
+      {principal.emailVerified ? null : (
+        <section className={`${styles.kutu} ${styles['kutu--uyari']}`} aria-labelledby="hesap-eposta-uyari">
+          <h2 id="hesap-eposta-uyari">{e.uyariBaslik}</h2>
+          <p>{doldur(e.uyari, { adres: principal.email })}</p>
+          <Dugme href="/hesap/eposta">{e.uyariDugme}</Dugme>
+        </section>
+      )}
       <section aria-labelledby="hesap-profil">
         <h2 id="hesap-profil">{s.profilBaslik}</h2>
         <dl className={styles.ozet}>

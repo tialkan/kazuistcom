@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { Dugme, FormAlani } from '@kazuist/ui';
+import { EpostaDogrulama } from './EpostaDogrulama';
 import styles from './hesap.module.css';
 import { istek } from './istek';
 import { passkeyDestekleniyor, passkeyIleGiris } from './passkey';
@@ -22,7 +23,7 @@ type Kip = 'parola' | 'kod' | 'totp';
  * Sign up and sign in for /kayit and /giris. Calls Better Auth on our own origin; the session cookie is
  * HttpOnly and set by the server. Sign in offers password, a one time e-mail code and a passkey; a
  * password sign in of an account with TOTP continues with the second step. Sign up requires the terms box
- * and then records both consents through POST /api/v1/me/consents.
+ * and then records both consents through POST /api/v1/me/consents; the address check follows and can be skipped.
  */
 export function HesapFormu(
   props: { kind: 'giris'; sonra: string } | { kind: 'kayit'; sonra: string; rizalar: KayitRizalari },
@@ -34,6 +35,7 @@ export function HesapFormu(
   const [error, setError] = useState<string | null>(null);
   const [bilgi, setBilgi] = useState<string | null>(null);
   const [rizaHata, setRizaHata] = useState(false);
+  const [dogrulanacak, setDogrulanacak] = useState<string | null>(null);
 
   const git = () => window.location.assign(sonra);
 
@@ -60,7 +62,7 @@ export function HesapFormu(
         istek('/api/v1/me/consents', { govde: { kind: kindKey, version, granted: true } }),
       ),
     );
-    if (kayitlar.every((k) => k.ok)) git();
+    if (kayitlar.every((k) => k.ok)) setDogrulanacak(email);
     else setRizaHata(true);
   }
 
@@ -140,6 +142,8 @@ export function HesapFormu(
       setBusy(false);
     }
   }
+
+  if (dogrulanacak) return <EpostaDogrulama eposta={dogrulanacak} sonra={sonra} ilkGonder />;
 
   if (rizaHata)
     return (

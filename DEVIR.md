@@ -1,3 +1,12 @@
+## 25 Aralık 2026, hesap sağlamlığı (kimlik/hesap-saglamligi)
+
+- Kod isteyen form, e-posta sunucusu takılırsa en geç 12 saniyede 503 verir. `localhost` dışında şifresiz gönderim yok;
+  `MAIL_SMTP_URL` sorgu parametreleri yok sayılır (nodemailer'da güvenlik ayarını eziyorlardı).
+- Kayıttan sonra ve `/hesap/eposta` sayfasında adres kodla doğrulanır, yanlışsa düzeltilir. Doğrulanmış adres değişmez:
+  bunun için yeniden kimlik doğrulama gerekir, o akış yok.
+- Yaygın parolalar kayıt, sıfırlama ve değiştirmede reddedilir: `server/auth/common-passwords.ts` (kaynak ve lisans içinde).
+- Açık: sağlık denetimi hâlâ şifresiz bağlantıyı "ok" sayar (`docs/istekler/kimlik-saglik-eposta-tls.md`).
+
 ## 25 Aralık 2026, güvenlik sürümleri (guvenlik/surum-aralik)
 
 - Node 26.15.1 (CVE-2026-143945, kritik), Next.js 16.5.3, Valkey 9.0.9.
