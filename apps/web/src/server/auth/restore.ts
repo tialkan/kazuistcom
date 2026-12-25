@@ -37,17 +37,20 @@ export async function closedAccount(db: Db, email: string, graceDays: number): P
 export async function restoreAccount(
   db: Db,
   secret: string,
-  userId: string,
+  account: { id: string; email: string },
   graceDays: number,
   now: Date,
 ): Promise<void> {
+  const userId = account.id;
   await db.transaction(async (tx) => {
     const [u] = await tx
-      .select({ deletedAt: schema.users.deletedAt })
+      .select({ deletedAt: schema.users.deletedAt, email: schema.users.email })
       .from(schema.users)
       .where(eq(schema.users.id, userId))
       .for('update');
-    if (!u?.deletedAt || purgeDate(u.deletedAt, graceDays) <= now) return;
+    // Another address is the tombstone of an account that was purged in the meantime.
+    if (!u?.deletedAt || u.email !== account.email.toLowerCase() || purgeDate(u.deletedAt, graceDays) <= now)
+      return;
     await tx
       .update(schema.users)
       .set({ deletedAt: null, deletionRequestRefund: sql`default`, updatedAt: now })

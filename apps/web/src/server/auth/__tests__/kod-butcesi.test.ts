@@ -85,6 +85,32 @@ describe('one recipient', () => {
     for (let i = 0; i < 5; i++) r.push((await code(to, ip)).status);
     expect(r).toEqual([200, 200, 200, 200, 429]);
     expect((await code(to)).status).toBe(200);
+    // Nor over the day, hour after hour.
+    let ok = 4;
+    for (let hour = 0; hour < 6; hour++) {
+      hours(1.01);
+      for (let i = 0; i < 4; i++) if ((await code(to, ip)).status === 200) ok++;
+    }
+    expect(ok).toBe(6);
+    expect((await code(to)).status).toBe(200);
+  });
+
+  it('keeps that when the limits are set lower', async () => {
+    h.ctx.mailBudget.limits = { siteDaily: 100, recipientHourly: 3, recipientDaily: 3 };
+    const to = fresh();
+    const ip = freshIp();
+    const r = [];
+    for (let i = 0; i < 3; i++) r.push((await code(to, ip)).status);
+    expect(r).toEqual([200, 200, 429]);
+    expect((await code(to)).status).toBe(200);
+  });
+
+  it('gets no code on a path the budget does not know', async () => {
+    const to = fresh();
+    await signUp(to);
+    for (let i = 0; i < 3; i++)
+      await authHandler(authReq('/send-verification-email', { email: to, callbackURL: '/' }));
+    expect(h.mailer.sent.filter((m) => m.to === to)).toEqual([]);
   });
 
   it('says the same for an address with an account and one without, below and above the limit', async () => {
@@ -192,10 +218,10 @@ describe('MailBudget', () => {
     expect(await b.take(from('2001:db8:1:2::1'), 'kisi@example.invalid')).toBe('ok');
     expect(await b.take(from('2001:0db8:0001:0002:ffff::9'), 'kisi@example.invalid')).toBe('ok');
     expect(keys.join()).not.toContain('kisi');
-    expect(new Set(keys).size).toBe(5);
+    expect(new Set(keys).size).toBe(6);
     await b.take(from('2001:db8:1:3::1'), 'kisi@example.invalid');
     // Another /64: its own counters per IP, the same ones for the recipient and the site.
-    expect(new Set(keys).size).toBe(7);
+    expect(new Set(keys).size).toBe(9);
   });
 
   it('reads the limits from the environment; a malformed value falls back to the default', () => {

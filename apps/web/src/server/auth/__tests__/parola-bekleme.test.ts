@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, onTestFinished as after } from 'vitest';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { authHandler } from '../handlers.ts';
 import { MemoryRateLimitStore, ValkeyRateLimitStore, type RateLimitStore } from '../rate-limit.ts';
@@ -57,6 +57,18 @@ describe('password sign in', () => {
     expect((await authHandler(authReq('/sign-in/email-otp', { email, otp }))).status).toBe(200);
   });
 
+  it('is not cleared by a sign in to another account whose address only differs by a +tag', async () => {
+    const email = 'bekleme-d@example.invalid';
+    await signUp(email);
+    await signUp('bekleme-d+x@example.invalid');
+    const tries: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      tries.push((await login(email, `yanlis-${i}`)).status);
+      expect((await login('bekleme-d+x@example.invalid', good)).status).toBe(200);
+    }
+    expect(tries).toEqual([401, 401, 401, 401, 401, 429]);
+  });
+
   it('attempts sent at once take the slots one by one', async () => {
     const email = 'bekleme-c@example.invalid';
     await signUp(email);
@@ -84,7 +96,8 @@ if (valkey)
     async () => {
       const { Valkey } = await import('iovalkey');
       const c = new Valkey(valkey);
-      await c.flushdb();
+      await c.del('rl:k');
+      after(() => c.disconnect());
       return {
         store: new ValkeyRateLimitStore(c),
         sleep: (s) => new Promise((r) => setTimeout(r, s * 1000 + 30)),

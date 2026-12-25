@@ -31,9 +31,17 @@ export class MailUnavailableError extends Error {
  * callback reported a failure. `tried` stays false when Better Auth silently skipped the mail because the address
  * has no account (or already has one): authHandler then probes the provider, so an outage answers 503 for both.
  */
-const mailState = new AsyncLocalStorage<{ tried: boolean; failed: boolean }>();
+interface MailState {
+  tried: boolean;
+  failed: boolean;
+  /** The budget let this request send its code (mail-budget.ts). */
+  taken: boolean;
+}
+const mailState = new AsyncLocalStorage<MailState>();
 
-export function noteMail(what: 'tried' | 'failed'): void {
+export const mailTaken = (): boolean => mailState.getStore()?.taken === true;
+
+export function noteMail(what: keyof MailState): void {
   const s = mailState.getStore();
   if (s) s[what] = true;
 }
@@ -41,9 +49,9 @@ export function noteMail(what: 'tried' | 'failed'): void {
 export async function trackMail<T>(
   fn: () => Promise<T>,
 ): Promise<{ value: T; tried: boolean; failed: boolean }> {
-  const state = { tried: false, failed: false };
+  const state: MailState = { tried: false, failed: false, taken: false };
   const value = await mailState.run(state, fn);
-  return { value, ...state };
+  return { value, tried: state.tried, failed: state.failed };
 }
 
 const subjects: Record<CodePurpose, string> = tr.eposta.konu;

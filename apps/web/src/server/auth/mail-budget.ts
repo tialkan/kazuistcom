@@ -1,7 +1,7 @@
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { logEvent } from '@kazuist/log';
 import { mailboxHash } from './hash.ts';
-import { checkClient, rules, type RateLimiter } from './rate-limit.ts';
+import { checkClient, rules, type RateLimiter, type RateRule } from './rate-limit.ts';
 
 /**
  * Ceiling on the mails that carry a code (sign in, address check, reset, address correction, edu.tr, KVKK application
@@ -12,8 +12,9 @@ import { checkClient, rules, type RateLimiter } from './rate-limit.ts';
  * without get the same answers.
  *
  * The other side of a limit per recipient is that somebody can use it up for another person. The balance: one IP alone
- * cannot (codeIpRecipient is lower than the limit of the address), the main window is an hour, and a password, a
- * passkey and every open session keep working. The daily limit stays because without it the same person would get 120
+ * cannot, in the hour or in the day (its share of an address is lower than the limit of the address), the main window is
+ * an hour, and a password, a passkey and every open session keep working. Several IPs can. Together with
+ * passwordBackoff they can keep somebody out of both the code and the password; the passkey and open sessions remain. The daily limit stays because without it the same person would get 120
  * mails a day.
  */
 export interface MailLimits {
@@ -83,19 +84,27 @@ export class MailBudget {
   /** Takes one mail to `to`. The site is counted last: a request refused before that costs the others nothing. */
   async take(headers: Headers, to: string): Promise<BudgetResult> {
     const box = mailboxHash(this.secret, to);
-    const client = (rule: typeof rules.codeIpDay, about?: string) =>
+    const { recipientHourly, recipientDaily } = this.limits;
+    const client = (rule: RateRule, about?: string) =>
       checkClient(this.limiter, this.trustedProxies, headers, rule, about);
-    const here = await client(rules.codeIpRecipient, `:${box}`);
-    if (!here.ok) return here;
-    for (const [name, limit, windowSec] of [
-      ['code-to-hour', this.limits.recipientHourly, HOUR],
-      ['code-to-day', this.limits.recipientDaily, DAY],
-    ] as const) {
-      const d = await this.limiter.check({ name, limit, windowSec }, box);
+    // One IP to one address: always less than the address may get, so that another IP still gets a code through.
+    const share = (most: number, limit: number) => Math.max(1, Math.min(most, limit - 1));
+    for (const rule of [
+      { name: 'code-ip-to-hour', limit: share(4, recipientHourly), windowSec: HOUR },
+      { name: 'code-ip-to-day', limit: share(6, recipientDaily), windowSec: DAY },
+    ]) {
+      const d = await client(rule, `:${box}`);
       if (!d.ok) return d;
     }
-    const share = await client(rules.codeIpDay);
-    if (!share.ok) return share;
+    for (const rule of [
+      { name: 'code-to-hour', limit: recipientHourly, windowSec: HOUR },
+      { name: 'code-to-day', limit: recipientDaily, windowSec: DAY },
+    ]) {
+      const d = await this.limiter.check(rule, box);
+      if (!d.ok) return d;
+    }
+    const ofIp = await client(rules.codeIpDay);
+    if (!ofIp.ok) return ofIp;
     const { count } = await this.limiter.hit('code-site-day', DAY, 'all');
     this.warn(count);
     return count > this.limits.siteDaily ? 'site_full' : 'ok';
