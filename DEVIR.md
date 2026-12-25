@@ -7,8 +7,9 @@
   yeniden saklanırsa ikinci bir belge olur.
 - Panel artık dipnotlu belgeyi alıyor: `tez-danismani/danismanlik-olcumu` içindeki `analiz.ts` değişikliğinden SONRA
   birleşmelidir, yoksa dipnot yazısı gövdeye yapışık okunur.
-- Açık: gerçek Safari'de (7 gün kuralı, `beforeunload`, iOS) denenmedi; çerez metni, envanter ve ADR-0042 isteği
-  `docs/istekler/yazma-kaybolmayan-metin-cihaz-kayitlari.md`.
+- BİRLEŞMEYİ ENGELLEYEN: `cerez-anahtarlari.test.ts` üç yeni anahtar için düşüyor. Satırlar hukuk-uyum'un; hazır metin,
+  envanter ve ADR-0042 isteği `docs/istekler/yazma-kaybolmayan-metin-cihaz-kayitlari.md`.
+- Açık: gerçek Safari'de (7 gün kuralı, `beforeunload`, iOS) denenmedi.
 
 ## 25 Aralık 2026, hukuki metinler yalnız BYOK yayınına göre (hukuk-uyum/metin-duzeltmeleri)
 
