@@ -4,7 +4,7 @@
 #   docker build -f infra/docker/worker-node/Dockerfile --target migrate -t kazuist-migrate .
 # The worker runs the esbuild bundle dist/main.js (no tsx); npm dependencies come from `pnpm deploy --prod`.
 
-ARG NODE_IMAGE=node:26.12.0-trixie-slim
+ARG NODE_IMAGE=node:26.15.1-trixie-slim
 ARG PNPM_VERSION=11.0.8
 
 FROM ${NODE_IMAGE} AS deps
