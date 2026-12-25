@@ -3,7 +3,7 @@
 #   docker build -f infra/docker/web/Dockerfile -t kazuist-web .
 # Multi-stage; the runtime stage runs as the unprivileged "node" user (plan 5.6/8, wt.80).
 
-ARG NODE_IMAGE=node:26.12.0-trixie-slim
+ARG NODE_IMAGE=node:26.15.1-trixie-slim
 ARG PNPM_VERSION=11.0.8
 
 FROM ${NODE_IMAGE} AS deps
