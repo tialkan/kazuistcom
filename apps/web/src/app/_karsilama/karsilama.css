@@ -238,19 +238,40 @@
   height: 34px;
   width: auto;
 }
+.kzw-yollar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kzw-basla,
 .kzw-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.kzw-basla {
+  padding: 10px 20px;
   background: #fcd322;
   color: #1d1d1d;
-  padding: 10px 16px;
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 1.3;
+  font-size: 16px;
   text-decoration: none;
   text-align: center;
 }
-.kzw-cta:hover {
+.kzw-basla:hover {
   background: #ffe066;
 }
+.kzw-cta {
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 13px;
+  text-underline-offset: 4px;
+}
+.kzw-basla:focus-visible,
 .kzw-cta:focus-visible,
 .kzw-geri:focus-visible {
   outline: 3px solid #fff;
@@ -271,10 +292,12 @@
   .kzw-logo {
     height: 24px;
   }
-  .kzw-cta {
-    font-size: 12px;
-    max-width: 52vw;
-    padding: 9px 12px;
+  .kzw-yollar {
+    gap: 0;
+  }
+  .kzw-basla {
+    padding: 10px 12px;
+    font-size: 14px;
   }
 }
 

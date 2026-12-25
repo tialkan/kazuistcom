@@ -31,6 +31,13 @@ pnpm exec vitest run --config tests/security/enjeksiyon/vitest.config.ts   # dep
 sh tests/security/tarama/tarama.sh <çıktı dizini>                           # gitleaks, audit, lisans
 ```
 
+Lighthouse: sunucuyu 3000 portunda açın, boş bir klasörde çalıştırın. İkinci komut, alınamayan ölçümü hata sayar.
+
+```sh
+npx @lhci/cli@0.15.1 autorun --config=<depo>/infra/lighthouse/lighthouserc.json
+node <depo>/infra/lighthouse/check-complete.mjs
+```
+
 Staging için: `KAZUIST_E2E_BASE_URL=https://staging.kazuist.com`, `KAZUIST_SEC_EXPECT_HTTPS=1` ve Basic Auth
 değeri yalnız ortam değişkeni olarak (`KAZUIST_E2E_BASIC_AUTH`, `KAZUIST_SEC_BASIC_AUTH`). Değer dosyaya,
 loga ve rapora yazılmaz. `KAZUIST_SEC_DATABASE_URL` staging veya üretim veri tabanına verilmez.

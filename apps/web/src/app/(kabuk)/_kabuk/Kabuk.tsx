@@ -6,7 +6,7 @@ import { kunye } from './kunye.ts';
 import { ModulGezinmesi } from './ModulGezinmesi.tsx';
 import type { KabukOturumu } from './oturum.ts';
 import { hukukiBelgeler } from './rotalar.ts';
-import { gorunenModuller } from './yayin.ts';
+import { gorunenModuller, modulGorunur } from './yayin.ts';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 import './kabuk.css';
 
@@ -35,13 +35,16 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
           </nav>
           <Hedefim oturum={oturum} />
         </div>
-        <ModulGezinmesi sekmeler={sekmeler} />
+        <ModulGezinmesi
+          etiket={t.gezinme.moduller}
+          sekmeler={sekmeler.map((m) => ({ href: m.href, ad: t.gezinme.sekme[m.anahtar] }))}
+        />
       </header>
       <main id="icerik" tabIndex={-1} className="kabuk-icerik">
         {children}
       </main>
       <footer className="kabuk-alt" aria-label={t.altBilgi.etiket}>
-        <Kolaj ad="alt-tren" className="kolaj-tren" boyut="19rem" />
+        <Kolaj ad="alt-tren" className="kolaj-tren" boyut="19rem" sonra />
         <div className="kabuk-alt__ic">
           <div className="kabuk-alt__marka">
             <p className="kabuk-alt__ad">{t.marka}</p>
@@ -57,9 +60,11 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
                   <Link href={m.href}>{t.gezinme.sekme[m.anahtar]}</Link>
                 </li>
               ))}
-              <li>
-                <Link href="/tespit">{t.gezinme.tespit}</Link>
-              </li>
+              {modulGorunur('tespit') ? (
+                <li>
+                  <Link href="/tespit">{t.gezinme.tespit}</Link>
+                </li>
+              ) : null}
               <li>
                 <Link href="/fiyatlar">{t.gezinme.fiyatlar}</Link>
               </li>

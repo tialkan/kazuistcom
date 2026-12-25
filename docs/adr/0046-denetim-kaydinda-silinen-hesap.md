@@ -3,7 +3,7 @@
 - Tarih: 2026-12-25
 - Karar kodu: yok
 - Kaynak: `docs/istekler/altyapi-denetim-kaydinda-kimlik.md`
-- Durum: Önerildi. Migration 0011 ve `purge.ts` adımı bu ADR ile aynı daldadır.
+- Durum: Kabul edildi (Tarık İsmet Alkan, 26 Aralık 2026, sohbette). Migration 0011 ve `purge.ts` adımı bu ADR ile aynı daldadır.
 - İlgili kararlar: ADR-0023 (silmeden sonra rıza ve denetim kaydında yalnız özet kalır), ADR-0028 (silme iadesi)
 
 ## Bağlam
