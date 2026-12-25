@@ -25,7 +25,9 @@
   kırpıldı. Windows'ta Word'ün dipnot gövdelerini panoya koyup koymadığı da bununla anlaşılacak; koymuyorsa ekranda "dipnotun
   metni panoda yoktu" yazar.
 - Sınırlar: LibreOffice silinen metni işaretsiz verir (yalnız uyarılır); Word listeleri düz paragraf olur; Türkçe Windows
-  klavyesinde Ctrl+Alt+rakam AltGr karakteri yazabilir (araç çubuğu çalışır); Kazu'ya giden düz metinde "10⁶" "106" görünür.
+  klavyesinde Ctrl+Alt+rakam AltGr karakteri yazabilir (araç çubuğu çalışır).
+- Kazu'ya giden metinde üst simge "10^6", alt simge "H_2O" diye yazılır (`analiz.ts`, `yazma/simge-duz-metin`); kelime sayısı ve
+  ekrandaki başlık adları değişmez.
 - Safari motoru denemesi: `KAZUIST_E2E_WEBKIT=1` (`docs/istekler/altyapi-e2e-webkit.md`).
 
 ## 25 Aralık 2026, yedek süresi ve silme listesi metinlerde (hukuk-uyum/yedek-suresi)
