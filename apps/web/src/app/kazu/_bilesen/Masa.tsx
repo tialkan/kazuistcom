@@ -28,6 +28,7 @@ import { DoluUyarisi, SekmeUyarisi, YedekSatiri, type Devir } from '../_editor/K
 import type { SekmeKilidi } from '../_editor/sekme.ts';
 import type { TaslakKaydi } from '../_editor/taslak-kaydi.ts';
 import { useDipnot } from '../_editor/useDipnot.ts';
+import { bosRapor, panoyuCevir, type PanoRaporu } from '../_editor/pano.ts';
 import { dusenler } from '../_editor/yapistirma.ts';
 import { icerikten, taslakIcerigi, turAdi, type Uygula } from './acilis.ts';
 import { HesapCubugu, useHesap } from './Hesap.tsx';
@@ -93,17 +94,37 @@ export function Masa({
   const [panel, setPanel] = useState(true);
   /** What the last download or paste left to say: why there is no file, what to check, what was left out. */
   const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(null);
-  /** Tables and images do not go into the editor: say so. Always false, the paste itself goes on. */
+  /** What the last rewrite of a clipboard found; read right after by the paste or the drop it belongs to. */
+  const pano = useRef<PanoRaporu | null>(null);
+  /** Say what a paste could not bring or changed. Always false: the paste itself goes on. */
   const bildirDusen = (veri: DataTransfer | null) => {
-    const d = veri ? dusenler(veri.getData('text/html'), veri.files) : null;
-    if (d && (d.tablo || d.gorsel)) {
-      const P = yazim.yapistirma;
-      const liste = [
-        ...(d.tablo ? [P.tablo.replace('{n}', String(d.tablo))] : []),
-        ...(d.gorsel ? [P.gorsel.replace('{n}', String(d.gorsel))] : []),
-      ].join(', ');
-      setWord({ hata: false, metin: [P.metin.replace('{liste}', () => liste)] });
-    }
+    // Without HTML, or pasted as plain text, only what was on the clipboard can be counted.
+    const r = pano.current ?? {
+      ...bosRapor(),
+      ...(veri ? dusenler(veri.getData('text/html'), veri.files) : {}),
+    };
+    pano.current = null;
+    // Pictures copied as files come with no HTML to count them in.
+    if (veri && !veri.getData('text/html')) r.gorsel = dusenler('', veri.files).gorsel;
+    const P = yazim.yapistirma;
+    const say = (metin: string, n: number) => (n ? [metin.replace('{n}', String(n))] : []);
+    const liste = [
+      ...say(P.tablo, r.tablo),
+      ...say(P.gorsel, r.gorsel),
+      ...say(P.formul, r.formul),
+      ...say(P.kutu, r.kutu),
+    ].join(', ');
+    const metin = [
+      ...(liste ? [P.metin.replace('{liste}', () => liste)] : []),
+      ...say(P.yorum, r.yorum),
+      ...say(P.silinen, r.silinen),
+      ...say(P.bosDipnot, r.bosDipnot),
+      ...say(P.sonNot, r.sonNot),
+      ...say(P.derinBaslik, r.derinBaslik),
+      ...say(P.liste, r.liste),
+      ...(r.libre ? [P.libre] : []),
+    ];
+    if (metin.length) setWord({ hata: false, metin });
     return false;
   };
   const arac = useRef<AracOdagi>(null);
@@ -128,6 +149,11 @@ export function Masa({
     content: icerik,
     editable: kilit.sahip(),
     editorProps: {
+      transformPastedHTML: (html) => {
+        const { html: temiz, rapor } = panoyuCevir(html);
+        pano.current = rapor;
+        return temiz;
+      },
       handlePaste: (_, e) => bildirDusen(e.clipboardData),
       handleDrop: (_, e) => bildirDusen((e as DragEvent).dataTransfer),
       handleDOMEvents: { keydown: (_, e) => klavye(e) },
