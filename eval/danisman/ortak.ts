@@ -293,7 +293,14 @@ export const butunIstemler = (): string[] =>
 export const istemOzeti = () =>
   ozet(
     ...butunIstemler(),
-    JSON.stringify([tr.yol.duzey, tr.disiplin.etiket, tr.disiplin.ad, tr.yol.nitelik, tr.giris.tur]),
+    JSON.stringify([
+      tr.yol.duzey,
+      tr.disiplin.etiket,
+      tr.disiplin.ad,
+      tr.yol.nitelik.baglam,
+      tr.yol.nitelik.secenek,
+      tr.giris.tur,
+    ]),
     String(kazu.CIKTI_TOKEN),
   );
 
