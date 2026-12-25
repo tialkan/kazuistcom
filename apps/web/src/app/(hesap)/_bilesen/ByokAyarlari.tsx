@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   browserStorages,
   checkOpenRouterKey,
@@ -55,6 +55,12 @@ export function ByokAyarlari({ platformYz, donus }: { platformYz: boolean; donus
   const [bildirim, setBildirim] = useState<Bildirim>(null);
   const [deneniyor, setDeneniyor] = useState(false);
 
+  // The answer appears under the buttons, which may be the last thing on a small screen.
+  const sonuc = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (bildirim) sonuc.current?.scrollIntoView({ block: 'nearest' });
+  }, [bildirim]);
+
   useEffect(() => {
     const s = readByokSettings(browserStorages());
     // Web Storage exists only in the browser, so the saved state is read after hydration.
@@ -65,6 +71,8 @@ export function ByokAyarlari({ platformYz, donus }: { platformYz: boolean; donus
       if (!bilinen) setOzelModel(s.model);
       setZdr(s.zdr);
     }
+    // What was typed before the scripts arrived is in the field but not yet in the state.
+    setAnahtar((v) => v || document.querySelector<HTMLInputElement>('#byok-anahtar')?.value || '');
     setYuklendi(true);
   }, []);
 
@@ -226,25 +234,30 @@ export function ByokAyarlari({ platformYz, donus }: { platformYz: boolean; donus
         <p className={styles.soluk}>{b.form.gizlilikNot}</p>
 
         <div className={styles.eylemler}>
-          <Dugme type="submit">{b.form.kaydet}</Dugme>
-          <Dugme tur="ikincil" onClick={dene} disabled={deneniyor}>
+          {/* Before hydration the browser itself would submit the form: the page reloads and the key is gone. */}
+          <Dugme type="submit" disabled={!yuklendi}>
+            {b.form.kaydet}
+          </Dugme>
+          <Dugme tur="ikincil" onClick={dene} disabled={!yuklendi || deneniyor}>
             {b.form.dene}
           </Dugme>
         </div>
-        <div role="status" aria-live="polite">
-          {bildirim
-            ? bildirim.metin.map((m) => (
-                <p key={m} className={bildirim.tur === 'hata' ? styles.hata : styles.durum}>
-                  {m}
-                </p>
-              ))
-            : null}
+        <div ref={sonuc}>
+          <div role="status" aria-live="polite">
+            {bildirim
+              ? bildirim.metin.map((m) => (
+                  <p key={m} className={bildirim.tur === 'hata' ? styles.hata : styles.durum}>
+                    {m}
+                  </p>
+                ))
+              : null}
+          </div>
+          {donus && kayitli ? (
+            <p>
+              <Dugme href={donus}>{b.kazu.don}</Dugme>
+            </p>
+          ) : null}
         </div>
-        {donus && kayitli ? (
-          <p>
-            <Dugme href={donus}>{b.kazu.don}</Dugme>
-          </p>
-        ) : null}
       </form>
     </>
   );

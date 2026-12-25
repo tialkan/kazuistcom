@@ -8,6 +8,7 @@
   alır (`rehberler/_bilesen/gorunur.ts`). CI `dar-yayin.spec.ts`'i dar değerle ikinci sunucuda koşar.
 - Hatırlatma e-postaları `/kazu/yol`'a gider; Yazma ya da Kalemcik açılırken `notify/dispatch.ts` ve `kalemcik/bildirim.ts` geri alınır.
 - Anahtar sayfası Kazu'dan geleni `Referer` ile tanır, yalnız `/kazu#devam` ya da `/kazu/yol` bağlantısı verir (`kazu-donus.ts`).
+- Anahtar formu sayfa hazır olmadan gönderilemez (düğmeler kapalı, yazılan korunur); `<form>` tarayıcı yoluyla giderse anahtar kaybolur.
 - Masadaki panel basış sırasında büyümez, tıklama bitince büyür (`kazu/_bilesen/panel-boyu.ts`); `:focus-within` geri konmaz.
 - Açık: `/v1/me/export` Kaydettiklerim ve yazım projelerini içermiyor (`docs/istekler/on-yuz-hesap-verisi-indirme.md`);
   `infra/karsilama/site` yenilenmedi, canlı ana sayfa eski cümleyi taşıyor; hukuki metinlerde kapalı modülleri anlatan cümleler
