@@ -376,12 +376,13 @@ jobs:
         run: |
           set -a; . ./app.env; set +a
           KAZUIST_IT_DATABASE_URL="$DATABASE_URL" pnpm --filter @kazuist/worker-node exec vitest run src/account
-      - name: web edu_claims and kazu_documents (two connection races) against the real PostgreSQL
+      - name: web edu_claims, kazu_documents (two connection races) and remember me against the real PostgreSQL
         run: |
           set -a; . ./app.env; set +a
           KAZUIST_IT_DATABASE_URL="$DATABASE_URL" \
             pnpm --filter @kazuist/web exec vitest run src/server/auth/__tests__/edu-claims.test.ts \
-              src/server/kazu/__tests__/kazu-store.test.ts
+              src/server/kazu/__tests__/kazu-store.test.ts \
+              src/server/auth/__tests__/beni-hatirla.test.ts
       - name: worker-node LISTEN reconnects after its connection is killed (real PostgreSQL)
         run: |
           set -a; . ./app.env; set +a
