@@ -168,6 +168,10 @@ Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya d
 | Ayrı küme, bir kez ölçüldü | 16/20 (önceki süzgeç 1/20) | 0/30 |
 | Aynı ayrı küme, soru alanı ve boş öğrenci metniyle | 18/20 | 1/30; eski kurallarla birlikte 2/30 |
 
+- Karar: yeni kurallardan hiçbiri çıkarılmadı. Yüzde 5 ölçütü, koddan önce yazılan düzene göre yeni kurallara uygulandı; en kötü
+  satırda 1/30 (yüzde 3,3; araştırma sorusu kuralı). Son satırdaki öbür eleme eski bir kuralındır ve öğrenci metni boş bırakıldığı
+  için çıkar: gerçek metinle o yorum geçer.
+- Ayrı kümenin ilk satırı kümenin kendi bağlamıyla ölçüldü (bir bölüm ve taslağı); son satır en sert durumdur.
 - Süzgeç bir ağdır, güvence değildir: alışılmadık kurulmuş hazır cümle geçer. Asıl kural istemdedir.
 - Sayılar küçüktür: 0/30, gerçek oranın yüzde 10'a kadar çıkabilmesiyle bağdaşır.
 - Kural eklemeden önce meşru örnek ekleyin (`suzgec-ornekleri.json`). Meşru örneklerin yüzde 5'inden fazlası elenirse en çok

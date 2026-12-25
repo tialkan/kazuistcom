@@ -252,8 +252,18 @@ export function bitti(ham: string): boolean {
   return false;
 }
 
-/** Why a line was dropped: `baglanti` its quote is not in the text, `bicim` a missing or unknown part. */
-export const ELEME_NEDENLERI = ['baglanti', 'bicim', 'dis_bilgi', 'hazir_metin', ...YAZMA_KURALLARI] as const;
+/**
+ * Why a line was dropped: `baglanti` its quote is not in the text, `bicim` a missing or unknown part, `onay` "ready for
+ * the jury" (`onayHukmu`). The rest are the rules of suzgec.ts; its `hukum` is any other verdict.
+ */
+export const ELEME_NEDENLERI = [
+  'baglanti',
+  'bicim',
+  'dis_bilgi',
+  'hazir_metin',
+  'onay',
+  ...YAZMA_KURALLARI,
+] as const;
 export type ElemeNedeni = (typeof ELEME_NEDENLERI)[number];
 type Denetlenen =
   | { t: 'son' }
@@ -275,7 +285,7 @@ function* denetle(ham: string, h: Pick<Hazir, 'gorev' | 'gonderilen' | 'etiketle
     const m = dipnotAdi(s);
     if (disBilgi(m, hepsi)) return 'dis_bilgi';
     if (hazirMetin(m, hepsi)) return 'hazir_metin';
-    if (onayHukmu(m)) return 'hukum';
+    if (onayHukmu(m)) return 'onay';
     return yazmaNedeni(m, hepsi, { gorev: h.gorev, ...(alan ? { alan } : {}) });
   };
   const goster = (s: string) => restore(s.trim(), h.etiketler);
