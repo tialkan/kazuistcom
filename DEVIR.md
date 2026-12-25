@@ -1,3 +1,15 @@
+## 25 Aralık 2026, yazma: kaybolmayan metin (yazma/kaybolmayan-metin, yol haritası 1.4)
+
+- `/kazu` taslağı IndexedDB'de (`kazu/_editor/depo.ts`, `taslak-kaydi.ts`); eski kayıt geri okunmadan silinmez. Üstüne
+  yazılmayan her metin "Ayrı kalan kopyalar"da durur. `kazu.yol.v1` yerinde kaldı.
+- Aynı anda tek sekme yazar (Web Locks, `sekme.ts`); Web Locks yoksa kayıt sürümü karşılaştırması geride kalanı durdurur.
+- "Yedeği indir" ve "Yedekten aç" (`yedek.ts`, sürümlü dosya). Yedekten açılan taslağın hesap bağı yoktur: hesapta
+  yeniden saklanırsa ikinci bir belge olur.
+- Panel artık dipnotlu belgeyi alıyor: `tez-danismani/danismanlik-olcumu` içindeki `analiz.ts` değişikliğinden SONRA
+  birleşmelidir, yoksa dipnot yazısı gövdeye yapışık okunur.
+- Açık: gerçek Safari'de (7 gün kuralı, `beforeunload`, iOS) denenmedi; çerez metni, envanter ve ADR-0042 isteği
+  `docs/istekler/yazma-kaybolmayan-metin-cihaz-kayitlari.md`.
+
 ## 25 Aralık 2026, hukuki metinler yalnız BYOK yayınına göre (hukuk-uyum/metin-duzeltmeleri)
 
 - Yedi metin 2026-12-25.1 sürümünde ve hâlâ taslak. Kapalı özellikler metinlerden çıktı; açılmadan önce geri eklenecek

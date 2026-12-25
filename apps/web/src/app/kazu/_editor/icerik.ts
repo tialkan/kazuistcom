@@ -30,13 +30,6 @@ export function taninmayanIcerik(belge: PmDugum): string[] {
   return [];
 }
 
-/** The draft without its footnotes: the Kazu panel counts and reads the running text only. */
-export function dipnotsuz(belge: PmDugum): PmDugum {
-  return belge.content
-    ? { ...belge, content: belge.content.filter((c) => c.type !== DIPNOT).map(dipnotsuz) }
-    : belge;
-}
-
 const say = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 /** Words of the running text and of the footnotes, counted apart: journal limits leave footnotes out. */

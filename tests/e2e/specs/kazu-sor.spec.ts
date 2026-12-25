@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { kayitliMetin } from './_kazu-depo.ts';
 
 /**
  * "Kazu'ya sor" (FR-112) against a stubbed OpenRouter: what leaves the browser, what is shown and what is kept.
@@ -191,9 +192,7 @@ test('the declaration on the desk names the sections it knows and keeps the answ
   await page.getByLabel(/Hangi bölümler için/).fill('Yöntem');
   await page.getByRole('checkbox', { name: 'Metni ben yazdım.' }).check();
   await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
-  await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('kazu.taslak.v1')))
-    .toMatch(/asıl kaynaktan.*"metin":true/);
+  await expect.poll(() => kayitliMetin(page)).toMatch(/asıl kaynaktan.*"metin":true/);
   await ac();
   await expect(page.getByRole('textbox', { name: 'Beyan taslağı' })).toHaveValue(
     /2 kez, 20 Aralık 2026 ile 21 Aralık 2026 arasında.*Bölüm: Yöntem\.\nDoğrulama: Her yorumu asıl kaynaktan denetledim\.\nMetni ben yazdım\. Çalışmanın sorumluluğu bana aittir\.$/,
