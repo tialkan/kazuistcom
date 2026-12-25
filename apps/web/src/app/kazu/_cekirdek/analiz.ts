@@ -5,6 +5,7 @@
  */
 
 import type { BeyanBilgisi } from './beyan.ts';
+import type { Disiplin } from './disiplin.ts';
 import type { Cevap } from './yorum.ts';
 
 export interface PmDugum {
@@ -50,7 +51,14 @@ export interface Calisma {
   yorumlar?: Record<string, Cevap>;
   /** What the student added to the AI use declaration; absent until something is written. */
   beyan?: Partial<BeyanBilgisi>;
+  /** Field of study; absent until chosen, also in every older draft. */
+  disiplin?: Disiplin;
+  /** The rival explanation, which stands in for the cases outside law; absent until something is written. */
+  rakip?: Partial<Record<RakipSorusu, string>>;
 }
+
+export const RAKIP_SORULARI = ['aciklama', 'ayiran', 'saglamlik', 'sonuc'] as const;
+export type RakipSorusu = (typeof RAKIP_SORULARI)[number];
 
 export const BOS_CALISMA: Calisma = {
   iddia: { sorun: '', cevap: '', yakin: '', katki: '' },

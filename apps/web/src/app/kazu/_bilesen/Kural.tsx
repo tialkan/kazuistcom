@@ -107,13 +107,22 @@ export function KuralDurumu({ kural, onDegistir }: { kural: Kural; onDegistir: (
 }
 
 /** What stands in for Kazu's comments when nothing may be sent: a fixed list, the same for every student. */
-export function SabitSorular({ gorev, neden }: { gorev: GorevId; neden: keyof typeof K.kapali }) {
+export function SabitSorular({
+  gorev,
+  hukukDisi = false,
+  neden,
+}: {
+  gorev: GorevId;
+  hukukDisi?: boolean;
+  neden: keyof typeof K.kapali;
+}) {
+  const sorular = gorev === 'vaka' && hukukDisi ? K.sorularRakip : K.sorular[gorev];
   return (
     <div className="kural-kapali">
       <p>{K.kapali[neden]}</p>
       <h4>{K.sorularBaslik}</h4>
       <ol>
-        {Object.entries(K.sorular[gorev]).map(([n, s]) => (
+        {Object.entries(sorular).map(([n, s]) => (
           <li key={n}>{s}</li>
         ))}
       </ol>

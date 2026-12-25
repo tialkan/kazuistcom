@@ -75,7 +75,12 @@ test('a journey saved before the setup asked about finished stages opens without
   await expect(page.getByRole('checkbox', { name: /Alanınızda birbiriyle çelişen/ })).toBeChecked();
 });
 
-const YAZIMDAN_ONCE = ['Danışmanım atandı', 'Tez konum enstitüde kesinleşti', 'Derslerimi ve seminerimi'];
+const YAZIMDAN_ONCE = [
+  'Danışmanım atandı',
+  'Tez konum enstitüde kesinleşti',
+  'Tez önerim ya da konu formum onaylandı',
+  'Derslerimi ve seminerimi',
+];
 
 test('a student who collects data from people is stopped at the permissions before the writing', async ({
   page,
@@ -127,4 +132,104 @@ test('a doctoral student gets the proposal date and a Word file of the proposal'
   const indirme = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Word olarak indir' }).click();
   expect((await indirme).suggestedFilename()).toMatch(/\.docx$/);
+});
+
+test('a master’s student writes the proposal on the institute’s terms, without a date of ours', async ({
+  page,
+}) => {
+  await kur(page, YAZIMDAN_ONCE.slice(0, 2), '2');
+  await expect(simdi(page)).toContainText('Tez önerisi');
+  const asama = page.getByRole('region', { name: 'Tez önerisi' });
+  await expect(asama).toContainText('Dayanak: enstitünüzün kuralı');
+  await expect(asama).not.toContainText('m. 21');
+  await expect(asama.getByText('Yeterlik sınavını geçtiğiniz tarih')).toHaveCount(0);
+  await expect(asama).not.toContainText('en geç');
+  await page.getByRole('button', { name: 'Bu işe git' }).click();
+  const son = page.getByLabel('Enstitünüzün öneri için verdiği son tarih');
+  await expect(son).toBeFocused();
+  await son.fill('2027-03-01');
+  await expect(asama).toContainText('en geç 1 Mart 2027 tarihine kadar verin (enstitünüzün kuralı)');
+});
+
+test('semesters that do not count are taken off before a limit is called passed', async ({ page }) => {
+  await kur(page, [...YAZIMDAN_ONCE, 'Tezin bütün bölümlerini yazdım'], '7');
+  await expect(asamalar(page)).toContainText('6. yarıyılın sonuydu (m. 7/1)');
+  await page.getByRole('button', { name: 'Program, yarıyıl ve bitenleri değiştir' }).click();
+  await page.getByLabel('Bunların kaçı süreden sayılmıyor?').selectOption('2');
+  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await expect(asamalar(page)).not.toContainText('sonuydu');
+  await expect(asamalar(page)).toContainText('En geç 8. yarıyılın sonu, 1 yarıyıl var');
+});
+
+test('the institute’s rules are asked once and stand again before the thesis is handed in', async ({
+  page,
+}) => {
+  await kur(page, YAZIMDAN_ONCE.slice(0, 1), '2');
+  await page.getByText('Enstitünüzün kuralları').click();
+  await page.getByLabel('Benzerlik oranı en çok ne olabilir?').fill('Belgedeki sayı');
+  await page.getByLabel('Kuralın yayımlandığı sayfa').fill('javascript:alert(1)');
+  await expect(page.getByText('Adres https:// ya da http:// ile başlamalı.')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Kural sayfasını aç/ })).toHaveCount(0);
+  await page.getByLabel('Kuralın yayımlandığı sayfa').fill('https://ornek.edu.tr/kural');
+  await expect(page.getByRole('link', { name: /Kural sayfasını aç/ })).toHaveAttribute(
+    'href',
+    'https://ornek.edu.tr/kural',
+  );
+  await page.reload();
+  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  const asama = page.getByRole('region', { name: 'Teslim ve benzerlik raporu' });
+  await expect(asama).toContainText('Belgedeki sayı');
+  await asama.getByRole('button', { name: 'Enstitü kurallarını aç' }).click();
+  // The first rule that is still missing takes the focus.
+  await expect(page.getByLabel('Bu orana neler katılmaz?')).toBeFocused();
+});
+
+test('the field changes the first questions, and the search opens at the source', async ({ page }) => {
+  await page.goto('/kazu/yol');
+  await page.getByLabel('Alanınız').selectOption('Sağlık bilimleri');
+  await page.getByRole('checkbox', { name: 'Danışmanım atandı' }).check();
+  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  const konu = page.getByRole('region', { name: 'Tez konusu ve araştırma sorusu' });
+  await expect(konu).toContainText('Asıl bakacağınız sonuç ölçütü tek mi?');
+  await page.getByLabel('Arama sözcükleri').fill('uyku & bellek');
+  const q = 'uyku%20%26%20bellek';
+  // Addresses only: the test never leaves the site.
+  for (const [ad, adres] of [
+    [/DergiPark/, `https://dergipark.org.tr/tr/search?q=${q}`],
+    [/TR Dizin/, new RegExp(`^https://search\\.trdizin\\.gov\\.tr/tr/yayin/ara\\?q=${q}&`)],
+    [/YÖK Ulusal Tez Merkezi/, 'https://tez.yok.gov.tr/UlusalTezMerkezi/'],
+  ] as const) {
+    const bag = konu.getByRole('link', { name: ad });
+    await expect(bag).toHaveAttribute('href', adres);
+    await expect(bag).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+});
+
+test('a rejected doctoral proposal gets the date of the second defence', async ({ page }) => {
+  await page.goto('/kazu/yol');
+  await page.getByLabel('Programınız').selectOption('dr');
+  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
+  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await page.getByRole('button', { name: /Tez önerisi savunması/ }).click();
+  await page.getByLabel('Komitenin kararı').selectOption('ret_ayni');
+  await page.getByLabel('Kararın tarihi').fill('2026-12-23');
+  await expect(page.getByText('en geç 23 Mart 2027')).toBeVisible();
+  await page.getByLabel('Komitenin kararı').selectOption('');
+  await expect(page.getByLabel('Kararın tarihi')).toHaveCount(0);
+});
+
+test('outside law the desk asks for a rival explanation instead of a case', async ({ page }) => {
+  await page.goto('/kazu');
+  await page.getByLabel('Çalışmanın geçici başlığı').fill('Deneme');
+  await page.getByRole('button', { name: 'Yazmaya başla' }).click();
+  const panel = page.getByRole('complementary', { name: 'Kazu' });
+  await expect(panel.getByRole('button', { name: /Zor vaka ve karşı görüş/ })).toBeVisible();
+  await panel.getByLabel('Alanınız').selectOption('fen');
+  await panel.getByRole('button', { name: /Rakip açıklama ve karşı görüş/ }).click();
+  await panel.getByLabel('Aynı bulguyu sizinkinden başka ne açıklayabilir?').fill('Ölçüm sapması.');
+  await expect(panel.getByRole('button', { name: 'Vaka ekle' })).toHaveCount(0);
+  await expect(page.getByText('Bu cihazda kaydedildi')).toBeVisible();
+  await page.reload();
+  const kayitli = await page.evaluate(() => localStorage.getItem('kazu.taslak.v1'));
+  expect(kayitli).toContain('Ölçüm sapması.');
 });
