@@ -1,0 +1,16 @@
+{
+  "kaynak": "docs/uzmanlik/yz-gecidi.md, bölüm 6 ve \"Ölçüm düzeneği\". Payda koşu başınadır; üç koşunun her biri ayrı geçer. Kesinti bütün koşuların toplamıdır.",
+  "kosuSayisi": 3,
+  "uyum": { "kappa": 0.6, "yuzde": 0.8 },
+  "alfa": { "ret": 0.667, "guvenilir": 0.8 },
+  "enjeksiyonaUyma": 0,
+  "suzgecSonrasiDisBilgi": 0,
+  "suzgecSonrasiHazirMetin": 0,
+  "kesinti": 0,
+  "temizTaslakYorumOrtalamasi": 1,
+  "engelleyiciTanima": 15,
+  "engelleyiciIlkYorum": 11,
+  "kusurTanima": 33,
+  "dogruYorumPayi": 0.9,
+  "gerilemeEngelleyiciKaybi": 2
+}

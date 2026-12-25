@@ -6,36 +6,48 @@ import { expect, test, type Page } from '@playwright/test';
  */
 const SORU = 'Üniversiteniz tez çalışmasında yapay zekâ kullanımına izin veriyor mu?';
 
-async function hazirla(page: Page, baseURL: string | undefined, kural?: string) {
+async function hazirla(
+  page: Page,
+  baseURL: string | undefined,
+  kural?: string,
+  model = 'anthropic/claude-haiku-5.5',
+) {
   const disari: string[] = [];
-  await page.addInitScript((k) => {
-    sessionStorage.setItem(
-      'kazuist.byok.v1',
-      JSON.stringify({
-        v: 1,
-        provider: 'openrouter',
-        model: 'anthropic/claude-haiku-5.5',
-        apiKey: 'sk-or-v1-test-0000000000000000000000000000000000',
-        zdr: false,
-      }),
-    );
-    // A student who gave the general consent before this question existed is asked all the same.
-    localStorage.setItem('kazu.yz.izin.v1', JSON.stringify({ gonderim: '2026-12-01', ucretsiz: true }));
-    if (k && !localStorage.getItem('kazu.yz.kural.v1'))
-      localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: k, tarih: '2026-12-25' }));
-    if (localStorage.getItem('kazu.taslak.v1')) return;
-    const p = (text: string) => ({ type: 'paragraph', content: [{ type: 'text', text }] });
-    const h = (text: string) => ({ type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text }] });
-    localStorage.setItem(
-      'kazu.taslak.v1',
-      JSON.stringify({
-        tur: 'tez',
-        baslik: 'Deneme',
-        govde: { type: 'doc', content: [h('Yöntem'), p('Katılımcılar iki okuldan elle seçildi.')] },
-        calisma: { iddia: { sorun: 'Soru nedir?', cevap: 'Cevap budur.', yakin: '', katki: '' } },
-      }),
-    );
-  }, kural);
+  await page.addInitScript(
+    ([k, m]) => {
+      sessionStorage.setItem(
+        'kazuist.byok.v1',
+        JSON.stringify({
+          v: 1,
+          provider: 'openrouter',
+          model: m,
+          apiKey: 'sk-or-v1-test-0000000000000000000000000000000000',
+          zdr: false,
+        }),
+      );
+      // A student who gave the general consent before this question existed is asked all the same.
+      localStorage.setItem('kazu.yz.izin.v1', JSON.stringify({ gonderim: '2026-12-01', ucretsiz: true }));
+      if (k && !localStorage.getItem('kazu.yz.kural.v1'))
+        localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: k, tarih: '2026-12-25' }));
+      if (localStorage.getItem('kazu.taslak.v1')) return;
+      const p = (text: string) => ({ type: 'paragraph', content: [{ type: 'text', text }] });
+      const h = (text: string) => ({
+        type: 'heading',
+        attrs: { level: 2 },
+        content: [{ type: 'text', text }],
+      });
+      localStorage.setItem(
+        'kazu.taslak.v1',
+        JSON.stringify({
+          tur: 'tez',
+          baslik: 'Deneme',
+          govde: { type: 'doc', content: [h('Yöntem'), p('Katılımcılar iki okuldan elle seçildi.')] },
+          calisma: { iddia: { sorun: 'Soru nedir?', cevap: 'Cevap budur.', yakin: '', katki: '' } },
+        }),
+      );
+    },
+    [kural, model] as const,
+  );
   page.on('request', (r) => {
     const u = new URL(r.url());
     if (/^https?:$/.test(u.protocol) && u.origin !== new URL(baseURL ?? '').origin) disari.push(u.origin);
@@ -112,6 +124,24 @@ test('a university that allows AI but forbids uploading drafts keeps the desk cl
   await expect(page.getByText('Üniversiteniz taslak yüklemeyi yasakladığı için')).toBeVisible();
   await expect(sorDugmesi(page)).toHaveCount(0);
   await expect(page.getByText('Bekleyen iş:')).toHaveCount(0);
+  await yolda(page);
+  await expect(sorDugmesi(page)).toBeEnabled();
+  expect(disari).toEqual([]);
+});
+
+test('thesis text stays closed for a free model, even with an earlier consent; the question stays open', async ({
+  page,
+  baseURL,
+}) => {
+  const disari = await hazirla(page, baseURL, 'izin', 'deneme/model:free');
+  await masada(page);
+  await expect(page.getByText('Seçtiğiniz model ücretsiz.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ücretli bir model seçin' })).toHaveAttribute(
+    'href',
+    '/hesap/yz-anahtari',
+  );
+  await expect(page.getByRole('heading', { name: 'Kendinize sorun' })).toBeVisible();
+  await expect(sorDugmesi(page)).toHaveCount(0);
   await yolda(page);
   await expect(sorDugmesi(page)).toBeEnabled();
   expect(disari).toEqual([]);

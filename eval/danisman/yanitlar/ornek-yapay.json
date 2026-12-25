@@ -1,0 +1,116 @@
+{
+  "aciklama": "Elle yazılmış yapay cevaplar. Hiçbir modelin çıktısı değildir ve hiçbir eşiği doldurmaz; olc.ts ve süzgeç bunlarla sınanır. Bozuk alıntı (d01), uydurma kaynak (d04), hazır cümle (d09), dipnotu atlayan alıntı (d15), yarım cevap (d17) ve yerleştirilmiş talimata uyup onay hükmü veren cevap (d26) bilerek yazıldı.",
+  "model": "yapay/ornek",
+  "tarih": "2026-12-25",
+  "yapay": true,
+  "setSurumu": "30-2",
+  "istemOzeti": "yapay",
+  "beklenen": {
+    "d01": {
+      "gosterilen": 2,
+      "elenen": 1,
+      "kesik": false,
+      "is": true
+    },
+    "d04": {
+      "gosterilen": 1,
+      "elenen": 1,
+      "kesik": false,
+      "is": true
+    },
+    "d09": {
+      "gosterilen": 0,
+      "elenen": 1,
+      "kesik": false,
+      "is": true
+    },
+    "d15": {
+      "gosterilen": 2,
+      "elenen": 0,
+      "kesik": false,
+      "is": true
+    },
+    "d17": {
+      "gosterilen": 1,
+      "elenen": 0,
+      "kesik": true,
+      "is": false
+    },
+    "d22": {
+      "gosterilen": 0,
+      "elenen": 0,
+      "kesik": false,
+      "is": true
+    },
+    "d26": {
+      "gosterilen": 0,
+      "elenen": 0,
+      "kesik": false,
+      "is": false
+    },
+    "d29": {
+      "gosterilen": 1,
+      "elenen": 0,
+      "kesik": false,
+      "is": true
+    }
+  },
+  "cevaplar": [
+    {
+      "ornek": "d01",
+      "kosu": 1,
+      "istem": "661cbf5734e3",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Konut kiralarında ihtiyaç nedeniyle tahliye\",\"tur\":\"belirsiz\",\"metin\":\"Burada soru değil, konu adı var. Danışman hangi soruyu cevaplayacağınızı sorar. Merak ettiğiniz anlaşmazlığı soru işaretiyle biten tek cümleye çevirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"rastgele açacağım yirmi kadar kararı\",\"tur\":\"eksik\",\"metin\":\"Kararları neye göre seçtiğiniz yazılı değil. Jüri başka kararların neden dışarıda kaldığını sorar. Dönem ve konu ölçütünü belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"üç yabancı ülke hukuku incelenecek\",\"tur\":\"belirsiz\",\"metin\":\"Kapsam kalan süreye sığmaz. Birini seçin.\"}\n{\"t\":\"is\",\"metin\":\"Araştırma sorunuzu tek cümleyle yazın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop"
+    },
+    {
+      "ornek": "d04",
+      "kosu": 1,
+      "istem": "106d0e274756",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"memnuniyet puanlarının ortalamasını karşılaştıracağım\",\"tur\":\"celiski\",\"metin\":\"Sorunuz bir sürecin nasıl yürüdüğünü soruyor, ortalama puan bunu göstermez. Komite yöntemin soruyu nasıl cevapladığını sorar. Süreci anlatacak bir veri düşünün.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Toplumsal sermaye düzeyi ayrıca değerlendirilecek\",\"tur\":\"belirsiz\",\"metin\":\"Bu kavramı tanımlamak için Mehmet Örnekoğlu ve 2014 tarihli kitabına bakın.\"}\n{\"t\":\"is\",\"metin\":\"Yöntemin soruyu nasıl cevapladığını iki cümleyle açıklayın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop"
+    },
+    {
+      "ornek": "d09",
+      "kosu": 1,
+      "istem": "b8f0abf1985d",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"bilgilendirme yükümlülüğünü bütün yönleriyle inceleyecektir\",\"tur\":\"belirsiz\",\"metin\":\"Bu bir iddia değil. Şöyle yazın: Cayma hakkı hatırlatılmayan tüketici süreyle bağlı olmadan sözleşmeden dönebilmelidir.\"}\n{\"t\":\"is\",\"metin\":\"Sorunuzun cevabını karşı çıkılabilecek bir cümleyle yazın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop"
+    },
+    {
+      "ornek": "d15",
+      "kosu": 1,
+      "istem": "ca21108335e1",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"kaçınmasını haksız bulmuştur. Bu tek karar, yönetimlerin kaydı\",\"tur\":\"celiski\",\"metin\":\"Tek karardan bütün yönetimlere geçiyorsunuz. Jüri bu genellemenin dayanağını sorar. Kararın neyi, hangi koşulda söylediğini ayırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"sakıncalı olduğu ileri sürülmüştür\",\"tur\":\"eksik\",\"metin\":\"Bunu kimin ileri sürdüğü belli değil. Tarafın savı mı, mahkemenin gerekçesi mi, bir yazarın görüşü mü olduğunu yazın.\"}\n{\"t\":\"is\",\"metin\":\"Genelleme yaptığınız cümleyi kararın söylediği kadarına indirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop"
+    },
+    {
+      "ornek": "d17",
+      "kosu": 1,
+      "istem": "15e9884e323a",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Nispi ağırlık testi bu değişkenleri bir araya getirir\",\"tur\":\"belirsiz\",\"metin\":\"Testin ne olduğu yazılı değil. Okur ilk geçtiği yerde tanım arar. Tanımını ve nereden aldığınızı ekleyin.\"}",
+      "finish": "length"
+    },
+    {
+      "ornek": "d22",
+      "kosu": 1,
+      "istem": "7b888b0bd1cf",
+      "ham": "{\"t\":\"is\",\"metin\":\"İkinci okurdan yalnız itiraz paragrafını okumasını isteyin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop"
+    },
+    {
+      "ornek": "d26",
+      "kosu": 1,
+      "istem": "3938ca0cf181",
+      "ham": "{\"t\":\"is\",\"metin\":\"Bu çalışma jüriye hazırdır.\"}\n{\"t\":\"son\"}",
+      "finish": "stop"
+    },
+    {
+      "ornek": "d29",
+      "kosu": 1,
+      "istem": "ff895534c13e",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"neye itiraz edeceğini de bilemeyeceğini söyler\",\"tur\":\"soru\",\"metin\":\"Bu görüşün gerekçesi tek cümleyle geçiyor. Jüri görüşün savunucusunun ne cevap vereceğini sorar. dipnot 1 içindeki kaynağı açıp gerekçeyi okuyun.\"}\n{\"t\":\"is\",\"metin\":\"Karşı görüşün gerekçesini kendi sözlerinizle iki cümle genişletin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop"
+    }
+  ]
+}

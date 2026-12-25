@@ -3,7 +3,7 @@
  * carries the disciplinary risk, so nothing leaves the browser before the student has said what the rule is. This is
  * the only file that may call `sor`; hiding the button is not enough, because the answer can change in another tab.
  */
-import type { ByokSettings } from '@kazuist/ai-gateway/browser';
+import { isFreeModel, type ByokSettings } from '@kazuist/ai-gateway/browser';
 import type { GorevId } from './istem.ts';
 import { sor, type Cevap, type Hazir } from './yorum.ts';
 import { kuralOku, type Kural } from './yz-kayit.ts';
@@ -41,6 +41,20 @@ export class KuralKapaliHatasi extends Error {
   }
 }
 
+/**
+ * A free model may run on terms the student has not read, so unpublished thesis text never goes to one, whatever the
+ * student agreed to earlier (roadmap, section 7, decision 2). The question and the preparation answers may.
+ */
+export const modelAcik = (model: string, g: GorevId): boolean => TASLAK_DISI[g] || !isFreeModel(model);
+
+/** The chosen model is free and this step sends thesis text. */
+export class UcretsizModelHatasi extends Error {
+  constructor() {
+    super('thesis text is closed to free models');
+    this.name = 'UcretsizModelHatasi';
+  }
+}
+
 /** Asks Kazu, if the rule allows it at this moment; the stored answer is read again right before the request. */
 export async function kapidanSor(
   h: Hazir,
@@ -48,5 +62,6 @@ export async function kapidanSor(
   opt: Parameters<typeof sor>[2] = {},
 ): Promise<Cevap> {
   if (!gonderimAcik(kuralOku(), h.gorev)) throw new KuralKapaliHatasi();
+  if (!modelAcik(ayar.model, h.gorev)) throw new UcretsizModelHatasi();
   return sor(h, ayar, opt);
 }

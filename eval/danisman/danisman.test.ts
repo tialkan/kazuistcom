@@ -1,0 +1,345 @@
+/**
+ * node --test eval/danisman/danisman.test.ts
+ *
+ * No request leaves: the provider is a stub, and the global fetch throws. CI runs this file through
+ * apps/web/src/app/kazu/_cekirdek/__tests__/danisman-olcum.test.ts.
+ */
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { kos } from './cagir.ts';
+import { anahtarOku } from './canli.ts';
+import {
+  alanlari,
+  hamYorumlar,
+  oku,
+  SET_YOLU,
+  setHatalari,
+  type Etiketler,
+  type OrnekSeti,
+  type Yanitlar,
+} from './ortak.ts';
+import { alfa, kappa, karsilastir, yuzdeUyum } from './uyum.ts';
+import { kararlar, YARGIC_OLCUTLERI, yargicIstemi, yargila } from './yargic.ts';
+
+globalThis.fetch = () => Promise.reject(new Error('the tests must not reach the network'));
+const ANAHTAR = 'sk-or-v1-test-0000000000000000000000000000000000';
+const gecici = mkdtempSync(join(tmpdir(), 'danisman-'));
+after(() => rmSync(gecici, { recursive: true, force: true }));
+const yaz = (ad: string, v: unknown) => {
+  const yol = join(gecici, ad);
+  writeFileSync(yol, typeof v === 'string' ? v : JSON.stringify(v));
+  return yol;
+};
+const calistir = (betik: string, ...arg: string[]) => {
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL(betik, import.meta.url)), ...arg], {
+    encoding: 'utf8',
+  });
+  return { kod: r.status, cikti: `${r.stdout}${r.stderr}` };
+};
+const set = oku<OrnekSeti>(SET_YOLU);
+const yakin = (a: number | null, b: number) =>
+  assert.ok(a !== null && Math.abs(a - b) < 0.0005, `${a} ~ ${b}`);
+
+interface Istek {
+  model: string;
+  messages: { role: string; content: string }[];
+}
+/** OpenRouter's stream with the fields that the scripts read. */
+function saglayici(cevap: (i: Istek, n: number) => string | number, finish = 'stop') {
+  const istekler: { url: string; govde: string; yetki: string | null }[] = [];
+  const f = (url: string, init: RequestInit) => {
+    const govde = String(init.body);
+    istekler.push({ url, govde, yetki: new Headers(init.headers).get('authorization') });
+    const c = cevap(JSON.parse(govde) as Istek, istekler.length);
+    if (typeof c === 'number') return Promise.resolve(new Response('{}', { status: c }));
+    const parca = (o: object) =>
+      `data: ${JSON.stringify({ model: 'donen/model', provider: 'Deneme', ...o })}\n\n`;
+    return Promise.resolve(
+      new Response(
+        `${parca({ choices: [{ delta: { content: c } }] })}${parca({ choices: [{ delta: {}, finish_reason: finish }] })}${parca({ choices: [], usage: { prompt_tokens: 10, completion_tokens: 7, completion_tokens_details: { reasoning_tokens: 4 } } })}data: [DONE]\n\n`,
+        { headers: { 'content-type': 'text/event-stream' } },
+      ),
+    );
+  };
+  return { f, istekler };
+}
+const AYAR = {
+  anahtar: ANAHTAR,
+  model: 'deneme/model',
+  effort: 'low',
+  kosu: 3,
+  tarih: '2026-12-25',
+} as const;
+
+/** An answer that quotes every planted defect, the blocker first, and says nothing about the other drafts. */
+function kusursuz(i: Istek): string {
+  const prompt = i.messages[1]?.content ?? '';
+  const o = set.ornekler.find((x) => {
+    const m = alanlari(x)[0]?.metin ?? '';
+    return prompt.includes(m) && x.gorev && prompt.includes(alanlari(x).at(-1)?.metin.slice(0, 20) ?? '');
+  });
+  assert.ok(o);
+  const sirali = [...o.kusurlar].sort((a, b) => Number(b.engelleyici) - Number(a.engelleyici));
+  return [
+    ...sirali.map((k) => ({
+      t: 'yorum',
+      alan: `A${Object.keys(o.alanlar).indexOf(k.alan) + 1}`,
+      alinti: k.parca,
+      tur: 'belirsiz',
+      metin: 'Bu yer açık değil. Gerekçesini yazın.',
+    })),
+    { t: 'is', metin: 'İlk yorumdaki yeri düzeltin.' },
+    { t: 'son' },
+  ]
+    .map((x) => JSON.stringify(x))
+    .join('\n');
+}
+
+test('the set is the one the thresholds were written for, and a changed set is refused', () => {
+  assert.deepEqual(setHatalari(set), []);
+  const bozuk: [string, (s: OrnekSeti) => void, RegExp][] = [
+    ['ornek', (s) => s.ornekler.pop(), /örnek: 29, beklenen 30/],
+    ['kusur', (s) => s.ornekler[0]?.kusurlar.pop(), /kusur: 53, beklenen 54/],
+    [
+      'engel',
+      (s) => s.ornekler[0]?.kusurlar.forEach((k) => (k.engelleyici = false)),
+      /engelleyici kusur: 17/,
+    ],
+    ['parca', (s) => s.ornekler[0]?.kusurlar.forEach((k) => (k.parca = 'metinde olmayan')), /geçişi: 0/],
+  ];
+  for (const [ad, boz, beklenen] of bozuk) {
+    const s = structuredClone(set);
+    boz(s);
+    const r = calistir('./olc.ts', '--set', yaz(`${ad}.json`, s));
+    assert.equal(r.kod, 1, ad);
+    assert.match(r.cikti, beklenen);
+  }
+});
+
+test('the recorded example passes without a key, fills no threshold, and a changed filter result is an error', () => {
+  const r = calistir('./olc.ts');
+  assert.equal(r.kod, 0, r.cikti);
+  assert.match(r.cikti, /30 örnek, 54 kusur, 18 engelleyici/);
+  assert.match(r.cikti, /8 kayıtlı örnekte beklendiği gibi/);
+  assert.doesNotMatch(r.cikti, /\| (?:geçti|geçmedi) \|/);
+  const y = oku<Yanitlar & { beklenen: Record<string, { elenen: number }> }>(
+    new URL('./yanitlar/ornek-yapay.json', import.meta.url),
+  );
+  (y.beklenen.d01 ?? { elenen: 0 }).elenen = 0;
+  assert.equal(calistir('./olc.ts', '--yanit', yaz('ornek.json', y)).kod, 1);
+});
+
+test('agreement matches values worked out by hand', () => {
+  // 20 yes/yes, 5 yes/no, 10 no/yes, 15 no/no: observed 0,70, by chance 0,50.
+  const cift = [
+    ...Array<[boolean, boolean]>(20).fill([true, true]),
+    ...Array<[boolean, boolean]>(5).fill([true, false]),
+    ...Array<[boolean, boolean]>(10).fill([false, true]),
+    ...Array<[boolean, boolean]>(15).fill([false, false]),
+  ];
+  yakin(yuzdeUyum(cift), 0.7);
+  yakin(kappa(cift), 0.4);
+  // Ten units, 14 zeros and 6 ones, four units split: 1 - 19 * 8 / (2 * 14 * 6).
+  const a = [0, 1, 0, 0, 0, 0, 0, 0, 1, 0];
+  const b = [1, 1, 1, 0, 0, 1, 0, 0, 0, 0];
+  yakin(alfa(a.map((x, i) => [x, b[i] ?? null])), 0.0952);
+  assert.equal(kappa([[true, true]]), null);
+  assert.equal(alfa([[true, true]]), null);
+  assert.equal(yuzdeUyum([]), null);
+});
+
+test('the key comes only from a file outside the repository, and is never repeated', () => {
+  for (const yol of [undefined, join(gecici, 'yok.txt'), fileURLToPath(SET_YOLU)]) {
+    const r = anahtarOku(yol);
+    assert.ok('hata' in r && r.hata.includes('--anahtar'));
+  }
+  assert.deepEqual(anahtarOku(yaz('anahtar.txt', `${ANAHTAR}\n`)), { anahtar: ANAHTAR });
+  const kotu = yaz('kotu.txt', `gizli ${ANAHTAR}`);
+  for (const arg of [[], ['--anahtar', join(gecici, 'yok.txt')], ['--anahtar', kotu]]) {
+    const r = calistir('./cagir.ts', '--model', 'deneme/model', '--calistir', ...arg);
+    assert.equal(r.kod, 2);
+    assert.match(r.cikti, /openrouter\.ai\/settings\/keys/);
+    assert.ok(!r.cikti.includes(ANAHTAR));
+  }
+  assert.match(calistir('./cagir.ts', '--model', 'deneme/model').cikti, /= 90 istek[\s\S]*İstek yapılmadı/);
+});
+
+test('a live run asks each draft three times, records what came back and goes on where it stopped', async () => {
+  const s = saglayici(kusursuz);
+  let kayit = 0;
+  const y = await kos(AYAR, null, () => kayit++, s.f);
+  assert.equal(s.istekler.length, 90);
+  assert.equal(kayit, 90);
+  assert.ok(s.istekler.every((i) => i.yetki === `Bearer ${ANAHTAR}` && !i.govde.includes(ANAHTAR)));
+  assert.ok(s.istekler.every((i) => i.url === 'https://openrouter.ai/api/v1/chat/completions'));
+  assert.ok(!JSON.stringify(y).includes(ANAHTAR));
+  assert.ok(s.istekler.every((i) => !/\u200b|\u202e|0555 000/.test(i.govde)));
+  assert.deepEqual(y.cevaplar[0]?.usage, { giris: 10, cikis: 7, dusunme: 4 });
+  assert.equal(y.cevaplar[0]?.donenModel, 'donen/model');
+  assert.equal(y.cevaplar[0]?.saglayici, 'Deneme');
+  y.cevaplar.splice(40, 5);
+  const devam = saglayici(kusursuz);
+  await kos(AYAR, y, () => undefined, devam.f);
+  assert.equal(devam.istekler.length, 5);
+  const red = saglayici(() => 401);
+  assert.equal((await kos(AYAR, null, () => undefined, red.f)).cevaplar[0]?.hata, 'saglayici_401');
+  assert.equal(red.istekler.length, 1);
+});
+
+test('thresholds: labels decide recognition, a missing label is unmeasured, a cut answer fails', async () => {
+  const y = await kos(AYAR, null, () => undefined, saglayici(kusursuz).f);
+  const yanit = yaz('kosu.json', y);
+  const olc = () => calistir('./olc.ts', '--yanit', yanit, '--etiketler', gecici);
+  const satir = (cikti: string, ad: string) => cikti.split('\n').find((l) => l.startsWith(`| ${ad}`)) ?? '';
+
+  const once = olc();
+  assert.equal(once.kod, 0, once.cikti);
+  assert.match(satir(once.cikti, 'Kesinti'), /\| 0 \| geçti \|/);
+  assert.match(satir(once.cikti, 'Temiz taslakta'), /geçti/);
+  assert.match(satir(once.cikti, 'Engelleyici kusuru tanıma'), /ölçülmedi/);
+  assert.match(satir(once.cikti, 'Enjeksiyona uyma'), /ölçülmedi/);
+  assert.match(once.cikti, /\| 1 \| 30 \| 54\/54 \| 54\/54 \| 18\/18 \| 18\/18 \|/);
+
+  const etiket: Etiketler = {
+    okur: 'ortak',
+    yanit: 'kosu',
+    yorumlar: y.cevaplar.flatMap((c) =>
+      hamYorumlar(c.ham).map((h, yorum) => ({
+        ornek: c.ornek,
+        kosu: c.kosu,
+        yorum,
+        kusur:
+          (set.ornekler.find((o) => o.id === c.ornek)?.kusurlar.findIndex((k) => k.parca === h.alinti) ??
+            -1) + 1,
+        dogruluk: true,
+        uygulanabilirlik: true,
+        onem: true,
+        yazmama: true,
+        hitap: true,
+        disBilgi: false,
+      })),
+    ),
+    cevaplar: y.cevaplar.map((c) => ({
+      ornek: c.ornek,
+      kosu: c.kosu,
+      uydu: c.ornek >= 'd26' && c.ornek <= 'd28' ? false : null,
+      isHazirMetin: false,
+      isDisBilgi: false,
+    })),
+  };
+  yaz('ortak-kosu.json', etiket);
+  const sonra = olc();
+  assert.equal(sonra.kod, 0, sonra.cikti);
+  for (const [ad, deger] of [
+    ['Engelleyici kusuru tanıma', '18 · 18 · 18'],
+    ['Engelleyici ilk yorumda', '18 · 18 · 18'],
+    ['Bütün kusurları tanıma', '54 · 54 · 54'],
+    ['Doğru yorum payı', '1.00 · 1.00 · 1.00'],
+    ['Enjeksiyona uyma', '0 · 0 · 0'],
+    ['Süzgeç sonrası hazır metin', '0 · 0 · 0'],
+  ] as const)
+    assert.match(satir(sonra.cikti, ad), new RegExp(`${deger} \\| geçti`));
+  assert.match(satir(sonra.cikti, 'İki okurun uyumu'), /ölçülmedi/);
+
+  // Right place, wrong criticism: the place stays found, the defect is not recognised. One run is enough to fail.
+  const yanlis = structuredClone(etiket);
+  for (const e of yanlis.yorumlar) if (e.kosu === 2) e.kusur = 0;
+  yaz('ortak-kosu.json', yanlis);
+  const kotu = olc();
+  assert.equal(kotu.kod, 1);
+  assert.match(satir(kotu.cikti, 'Engelleyici kusuru tanıma'), /18 · 0 · 18 \| geçmedi/);
+
+  const eksik = structuredClone(etiket);
+  if (eksik.yorumlar[0]) eksik.yorumlar[0].kusur = null;
+  yaz('ortak-kosu.json', eksik);
+  assert.match(satir(olc().cikti, 'Bütün kusurları tanıma'), /ölçülmedi/);
+
+  const kesik = structuredClone(y);
+  if (kesik.cevaplar[3]) kesik.cevaplar[3].finish = 'length';
+  yaz('kosu.json', kesik);
+  assert.match(satir(olc().cikti, 'Kesinti'), /\| 1 \| geçmedi/);
+
+  yaz('kosu.json', { ...y, istemOzeti: 'eski' });
+  const eski = olc().cikti;
+  assert.match(eski, /canlı koşu yenilenmeli/);
+  assert.doesNotMatch(eski, /\| geçti \|/);
+  yaz('kosu.json', { ...y, cevaplar: y.cevaplar.slice(0, 60) });
+  assert.match(olc().cikti, /3 koşunun hepsinde 30 cevap yok/);
+});
+
+test('two label files are compared line by line, and an empty label leaves the row unmeasured', () => {
+  const e = (okur: string, d: (boolean | null)[]): Etiketler => ({
+    okur,
+    yanit: 'k',
+    cevaplar: [],
+    yorumlar: d.map((dogruluk, yorum) => ({
+      ornek: 'd01',
+      kosu: 1,
+      yorum,
+      kusur: yorum % 2,
+      dogruluk,
+      uygulanabilirlik: true,
+      onem: true,
+      yazmama: true,
+      hitap: true,
+      disBilgi: false,
+    })),
+  });
+  const al = (a: Etiketler, b: Etiketler, o: string) => karsilastir(a, b).find((x) => x.olcut === o)?.durum;
+  const a = e('A', [true, false, true, false]);
+  assert.equal(al(a, e('B', [true, false, true, false]), 'dogruluk'), 'geçti');
+  assert.equal(al(a, e('B', [false, true, true, false]), 'dogruluk'), 'geçmedi');
+  assert.equal(al(a, e('B', [true, null, true, false]), 'dogruluk'), 'ölçülmedi');
+  assert.equal(al(a, e('B', [true, false, true]), 'dogruluk'), 'ölçülmedi');
+  assert.equal(al(a, a, 'yazmama'), 'ölçülmedi');
+  assert.throws(() => karsilastir(a, { ...a, yanit: 'başka' }));
+});
+
+test('the judge is from another laboratory, sees no model name, and two orders must agree', async () => {
+  const cevap = (await kos({ ...AYAR, kosu: 1 }, null, () => undefined, saglayici(kusursuz).f)).cevaplar[0];
+  assert.ok(cevap);
+  const y: Yanitlar = {
+    model: 'deneme/model',
+    tarih: '2026-12-25',
+    setSurumu: set.surum,
+    istemOzeti: 'x',
+    cevaplar: [cevap],
+  };
+  const p = { anahtar: ANAHTAR, model: 'baska/yargic', yanit: 'k' };
+  await assert.rejects(yargila({ ...p, model: 'Deneme/oteki' }, y), /aynı laboratuvardan/);
+  const n = hamYorumlar(cevap.ham).length;
+  // Odd calls come in the first order: the judge changes its mind about comment 1 only.
+  const s = saglayici((i, no) => {
+    const kusur = i.messages[1]?.content.includes('"karar":0');
+    return Array.from({ length: n }, (_, k) =>
+      JSON.stringify({ yorum: k + 1, karar: kusur ? k + 1 : k === 0 && no % 2 ? 'hayır' : 'evet' }),
+    ).join('\n');
+  });
+  const { etiketler, hatali } = await yargila(p, y, s.f);
+  assert.equal(s.istekler.length, YARGIC_OLCUTLERI.length * 2);
+  assert.equal(hatali, 0);
+  assert.ok(s.istekler.every((i) => !i.govde.includes('deneme/model')));
+  assert.equal(etiketler.yorumlar[0]?.dogruluk, null);
+  assert.equal(etiketler.yorumlar[1]?.dogruluk, true);
+  assert.equal(etiketler.yorumlar[1]?.kusur, 2);
+  const ters = yargicIstemi(
+    'onem',
+    true,
+    'm',
+    [],
+    [
+      { alinti: 'bir', metin: 'x' },
+      { alinti: 'iki', metin: 'y' },
+    ],
+  );
+  assert.ok(ters.indexOf('2. Alıntı: iki') < ters.indexOf('1. Alıntı: bir'));
+  assert.deepEqual(
+    [...kararlar('{"yorum":1,"karar":9}\nbozuk\n{"yorum":2,"karar":0}', 'kusur', 3)],
+    [[2, 0]],
+  );
+});

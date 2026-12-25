@@ -11,6 +11,7 @@ import {
 } from '@kazuist/ai-gateway/browser';
 import byok from '@kazuist/i18n/tr/byok.json';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import { dipnotIsaretli } from '../_cekirdek/analiz.ts';
 import type { GorevId } from '../_cekirdek/istem.ts';
 import {
   bugun,
@@ -21,7 +22,13 @@ import {
   type Cevap,
   type Hazir,
 } from '../_cekirdek/yorum.ts';
-import { gonderimAcik, kapidanSor, KuralKapaliHatasi } from '../_cekirdek/kural.ts';
+import {
+  gonderimAcik,
+  kapidanSor,
+  KuralKapaliHatasi,
+  modelAcik,
+  UcretsizModelHatasi,
+} from '../_cekirdek/kural.ts';
 import { KazuYuzu } from './KazuYuzu.tsx';
 import { KuralDurumu, KuralSorusu, SabitSorular, useKural } from './Kural.tsx';
 import { izinOku, izinYaz, kayitEkle, type Izin } from '../_cekirdek/yz-kayit.ts';
@@ -36,6 +43,7 @@ const gun = (iso: string) =>
 
 function hataMetni(e: unknown): string {
   if (e instanceof KuralKapaliHatasi) return S.kuralKapali;
+  if (e instanceof UcretsizModelHatasi) return tr.kural.kapali.ucretsiz;
   if (e instanceof ByokError && e.kind in byok.ozetHata) return byok.ozetHata[e.kind];
   return S.okunamadi;
 }
@@ -172,6 +180,13 @@ export function KazuyaSor({
         <p>
           {S.anahtarYok} <a href={AYARLAR}>{S.anahtarEkle}</a>
         </p>
+      ) : !modelAcik(ayar.model, gorev) ? (
+        <>
+          <p>
+            {doldur(S.model, { model: modelAdi(ayar.model) })} <a href={AYARLAR}>{S.modelDegistir}</a>
+          </p>
+          <SabitSorular gorev={gorev} neden="ucretsiz" />
+        </>
       ) : onayda ? (
         <div className="kazu-sor__onay" role="group" aria-label={S.onay.baslik}>
           <p>
@@ -250,6 +265,7 @@ function Giden({ h, baglam }: { h: Hazir | null; baglam: string }) {
   return (
     <div className="kazu-sor__giden" tabIndex={0} role="group" aria-label={S.gidenEtiket}>
       {h.kesildi ? <p>{S.kesildi}</p> : null}
+      {h.gonderilen.some((a) => dipnotIsaretli(a.metin)) ? <p>{S.dipnot}</p> : null}
       <dl>
         <div>
           <dt>{S.baglam}</dt>

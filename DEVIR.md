@@ -5,11 +5,19 @@
 - Aynı anda tek sekme yazar (Web Locks, `sekme.ts`); Web Locks yoksa kayıt sürümü karşılaştırması geride kalanı durdurur.
 - "Yedeği indir" ve "Yedekten aç" (`yedek.ts`, sürümlü dosya). Yedekten açılan taslağın hesap bağı yoktur: hesapta
   yeniden saklanırsa ikinci bir belge olur.
-- Panel artık dipnotlu belgeyi alıyor: `tez-danismani/danismanlik-olcumu` içindeki `analiz.ts` değişikliğinden SONRA
-  birleşmelidir, yoksa dipnot yazısı gövdeye yapışık okunur.
+- Panel artık dipnotlu belgeyi alıyor; dipnotu ayıran `analiz.ts` değişikliği main'de (#151).
 - BİRLEŞMEYİ ENGELLEYEN: `cerez-anahtarlari.test.ts` üç yeni anahtar için düşüyor. Satırlar hukuk-uyum'un; hazır metin,
   envanter ve ADR-0042 isteği `docs/istekler/yazma-kaybolmayan-metin-cihaz-kayitlari.md`.
 - Açık: gerçek Safari'de (7 gün kuralı, `beforeunload`, iOS) denenmedi.
+
+## 25 Aralık 2026, danışmanlık ölçümü, anahtarsız yarısı (tez-danismani/danismanlik-olcumu, yol haritası 1.5)
+
+- Dipnotun metni sağlayıcıya gitmez; `bolumMetni` yalnız yerini ve durumunu verir (`[dipnot 3: boş]`). Masanın iki `dipnotsuz()`
+  çağrısını 1.4'ten sonra yazma kaldırır; kalkana kadar işaret de gitmez. Dipnotsuz metinde istem aynıdır.
+- Ücretsiz model tez metnine kapalı (`kural.ts`, `modelAcik`); hukuki metinler eskidi: `docs/istekler/tez-danismani-ucretsiz-model.md`.
+- `eval/danisman/`: `node eval/danisman/olc.ts` anahtarsız, CI'da web testiyle koşar. Süzgeç davranışı bilerek değişirse
+  `yanitlar/ornek-yapay.json` içindeki `beklenen` de değişir. Okurun işi: `docs/kazu/olcum-okur-yonergesi.md`.
+- Açık: canlı koşu, kör okuma ve etiketleme yapılmadı; hiçbir model eşiği ölçülmedi.
 
 ## 25 Aralık 2026, hukuki metinler yalnız BYOK yayınına göre (hukuk-uyum/metin-duzeltmeleri)
 
