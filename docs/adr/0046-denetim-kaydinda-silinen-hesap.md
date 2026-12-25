@@ -50,7 +50,7 @@ sırrı bilmediği için düz SHA-256 yazar. İade kararı veren görevlinin `us
 3. **Silme işi tek çağrı yapar:** `select audit_log_forget_user($1)`. `users` satırı silinmeden ya da adsızlaştırılmadan
    önce, aynı işlem içinde çalışır; hata olursa silmenin tamamı geri alınır ve iş yeniden denenir.
 4. **Arama bütün tabloda yapılır**, eylem ya da tür listesine bakılmaz: uyarı satırlarında hesap yalnız `diff` içindedir
-   ve yeni bir yazım yeri listeyi eskitmesin. 200.000 satırda 3,7 saniye sürdü (yerel, PostgreSQL 18.6).
+   ve yeni bir yazım yeri listeyi eskitmesin. Süresi ve kilitleri aşağıdadır.
 5. **Güvendiği iki alan `users.deleted_at` ve `users.email`'dir.** `users`'a yazabilen biri hesabı silinmiş işaretleyip
    o hesabın izini çıkarabilir; başka hesabın izine ve satırların kalanına dokunamaz. E-posta yalnız adres biçimindeyse
    aranır, yoksa `basarili` gibi bir kelime yazılan alan başka satırları da silerdi. Çıkarılan bilgi geri gelmez; bu
@@ -70,11 +70,28 @@ sırrı bilmediği için düz SHA-256 yazar. İade kararı veren görevlinin `us
 - **Silme sırasında tetikleyiciyi kapatmak:** o an her değişiklik serbest kalırdı.
 - **Satırları silmek:** denetim kaydı kaybolurdu.
 
+## Kilitler ve süre
+
+Yerel PostgreSQL 18.6'da, 200.000 satırda ölçüldü: 3,7 ile 4,0 saniye; süre satır sayısıyla artar.
+
+- **Denetim satırı yazan istekler beklemez.** Tabloda yalnız `ROW EXCLUSIVE` kilidi vardır, eklemeyle çakışmaz. Temizlik
+  sürerken başka hesaplar adına yapılan 164 eklemenin en uzunu 2,4 ms sürdü; okuma ve `users` güncellemesi de beklemedi.
+- **Yalnız silinen hesabın kendisi adına yazan bekler:** silme işi `users` satırını baştan kilitler, `actor_id` yabancı
+  anahtarı onu bekler. Bu kilit önceden de vardı, şimdi temizlik kadar uzun sürer. Hesabın oturumları silme isteğinde
+  kapandığı için böyle bir istek beklenmez; gelirse satır silindikten sonra 23503 ile düşer.
+- **İşin süre sınırı aşılmaz.** İş kilidi 5 dakikada bir ayrı bağlantıdan yenilenir (`JOB_HEARTBEAT_SECONDS`) ve
+  temizlik onu bekletmez; sorgu süresi sınırı da yoktur.
+- **worker-node işleri sırayla yürütür:** temizlik sürerken e-posta ve öteki işler bekler. Geri yüklemeden sonra süre,
+  yeniden silinen hesap sayısıyla çarpılır. Bugünkü boyutta dizin gerekmez. Tek silme bir dakikayı bulursa (yerel hızla
+  yaklaşık 3 milyon satır) önce ucuz bir metin aramasıyla satır elenir, yetmezse `pg_trgm` dizini eklenir.
+
 ## Geri uyumluluk
 
 - 0011 satır okumaz ve değiştirmez. Önceki sürümün `actor_id` güncellemesi yeni tetikleyiciden de geçer.
-- Sıra: önce migration, sonra worker-node. Ters sırada silme işi hata verir, hesap olduğu gibi kalır ve iş yeniden
-  denenir.
+- Sıra: önce migration, sonra worker-node; iki compose dosyasında da worker-node `migrate` bitmeden başlamaz. Ters
+  sırada silme işi hata verir, hesap olduğu gibi kalır ve iş en çok beş kez denenir. 0011'den eski bir yedek geri
+  yüklenirse bu yüzden `docs/runbook/yedek.md` adım 5'teki gibi Redeploy gerekir; yalnız worker-node'u yeniden
+  başlatmak migration'ı çalıştırmaz.
 - 0011'den önce tamamen silinmiş bir hesabın satırları temizlenmez: `users` satırı yoktur, tetikleyici izin vermez.
   Yayın öncesinde böyle bir hesap yok.
 - Mezar taşı e-postası ve `account.purge` işleri aynı kaldı; `infra/backup/sql/` değişmedi. Geri yüklenen hesap aynı
@@ -88,7 +105,8 @@ sırrı bilmediği için düz SHA-256 yazar. İade kararı veren görevlinin `us
 - `purge-integration.test.ts`: silinen ve adsızlaştırılan hesapta numara, e-posta ve düz özet hiçbir `audit_log`
   satırında yok; başka hesabın satırları duruyor. PGlite ve geçici PostgreSQL 18.6'da geçti.
 - Geçici PostgreSQL 18.6: dolu veri tabanında 0011 satırları değiştirmedi. Yedek al, sil, geri yükle, silme listesini
-  uygula, yeniden sil sırası depodaki SQL dosyalarıyla denendi; sonunda iz kalmadı. Docker'lı `restore.sh` denenmedi.
+  uygula, yeniden sil sırası depodaki SQL dosyalarıyla, mali kaydı olan ve olmayan hesapta denendi; sonunda iz kalmadı.
+  #160 `infra/backup/sql/` dosyalarına dokunmuyor. Docker'lı `restore.sh` denenmedi.
 
 ## Açık kalanlar
 

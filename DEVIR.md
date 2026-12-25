@@ -4,7 +4,8 @@
   `audit_log`'un her alanından çıkar. Sıra: önce migration, sonra worker-node.
 - `audit_log`'a sütun eklenirse tetikleyici onu kendiliğinden korur. Kişi numarası taşıyacaksa `audit_log_without_user` da değişir.
 - Yeni denetim satırına numara yazmak serbesttir, silmede çıkar. Silmeden sonra yazılan satır çıkmaz: ödeme uyarıları için
-  `docs/istekler/mimar-denetim-kaydi-odeme.md`. `kvkk_requests.contact_email` numarayı hâlâ taşır (ADR-0046, "Açık kalanlar").
+  `docs/istekler/mimar-denetim-kaydi-odeme.md`. `kvkk_requests.contact_email` numarayı hâlâ taşır:
+  `docs/istekler/mimar-kvkk-mezar-tasi-kimlik.md`.
 
 ## 25 Aralık 2026, altyapi: küçük kurulum ve 30 günün altında yedek (altyapi/kucuk-kurulum, yol haritası 2.1)
 
