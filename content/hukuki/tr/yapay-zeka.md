@@ -114,7 +114,8 @@ bazı modeller o zaman kullanılamayabilir.
    bunu da gösterir. Bir seferde en çok 13.000 karakter metin gönderilir.
 4. Tarayıcınız metni maskeler, bir tanımlayıcı kalıp kalmadığını yeniden denetler ve metni sizin anahtarınızla doğrudan
    OpenRouter'a (ABD) gönderir. Kimlik numarası, telefon, e-posta ya da IBAN gibi bir tanımlayıcı kalmışsa istek
-   gönderilmez. Bu denetim kişi adlarını kapsamaz.
+   gönderilmez. Bu denetim kişi adlarını kapsamaz. Dipnotlarınızın metni gönderilmez; yalnız yerleri ve boş ya da kaynağı
+   aranacak olanlar bildirilir.
 5. Yorumlar tarayıcınıza gelir ve çalışmanızla birlikte tarayıcınızda durur.
 
 ### Anahtarınızın saklanması
@@ -133,8 +134,9 @@ Adı `:free` ile biten ücretsiz OpenRouter modellerinde kullanım sınırları 
 olabilir. Kazuist veri toplayan sağlayıcıları dışarıda bıraktığı için ücretsiz modeller bazen yanıt vermeyebilir.
 Ücretsiz modellerle hassas metin göndermeyin.
 
-"Kazu'ya sor"da yayımlanmamış metninizin ücretsiz bir modele gitmesi baştan kapalıdır. Ücretsiz bir model seçtiyseniz
-Kazu sizden bunun için ayrı bir onay ister; onay kutusunu işaretlemeden metin gitmez. Onayınız bu tarayıcıda hatırlanır.
+Tez metniniz ücretsiz bir modele hiç gitmez: yazım masasında, tez önerisinde ve izleme raporunda ücretsiz model seçtiyseniz
+Kazu metni göndermez, ücretli bir model seçmenizi ister. Tez konusu, yeterlik ve savunma adımlarında ücretsiz model
+kullanabilirsiniz; Kazu bunun için ayrı bir onay ister. Onayınız bu tarayıcıda hatırlanır.
 
 ## 5. Kayıt (log)
 

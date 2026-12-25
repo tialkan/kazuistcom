@@ -1,5 +1,7 @@
 # yazma: /kazu taslağının yeni cihaz kayıtları (yol haritası 1.4)
 
+Durum: **yapıldı** (25 Aralık 2026, orkestra; hukuki metinler taslak).
+
 Kime: hukuk-uyum (çerez metni ve envanter), mimar (ADR-0042). Bu dosyalar yazma'nın değil, değiştirilmedi.
 Tarih: 25 Aralık 2026.
 

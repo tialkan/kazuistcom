@@ -1,5 +1,7 @@
 # İstek: "Beni hatırla" sonrası çerez tablosu ve CI satırı
 
+Durum: **yapıldı** (25 Aralık 2026, orkestra; hukuki metinler taslak).
+
 İsteyen: kimlik, 25 Aralık 2026 (yol haritası 1.6b, ADR-0044 madde 5).
 
 ## 1. hukuk-uyum: `content/hukuki/tr/cerezler.md` 1. bölüm
