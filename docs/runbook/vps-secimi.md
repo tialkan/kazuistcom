@@ -1,6 +1,12 @@
 # Sunucu seçimi
 
-## Güncel karar (15 Kasım 2026): tek Hetzner x86 sunucusu
+## Güncel karar (25 Aralık 2026): ilk yayın 8 GB sunucuyla
+
+İlk yayın küçük yığınla açılır (`infra/docker-compose.launch.yml`), hedef 4 vCPU, 8 GB RAM, 160 GB disk. Güncel plan, fiyat ve
+stok `docs/uzmanlik/altyapi.md`, "Sunucu" bölümündedir (CPX32). 24 saatlik bellek provası geçmezse ya da derlem açılınca
+16 GB'a çıkılır. Sunucu henüz alınmadı. Aşağıdaki bölüm tam yığının (16 GB) hesabıdır.
+
+## 16 GB seçeneği (15 Kasım 2026): tek Hetzner x86 sunucusu
 
 ADR-0030 sağlayıcıyı Hetzner Cloud (AB konumu), ADR-0033 düzeni tek sunucu yaptı. Hedef 8 vCPU ve 16 GB RAM, x86;
 sunucu henüz alınmadı, seçim ve ödeme Tarık'ındır. Hetzner'ın resmî sayfalarından 15 Kasım 2026'da okunan değerler

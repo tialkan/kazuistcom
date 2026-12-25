@@ -1,3 +1,18 @@
+## 25 Aralık 2026, altyapi: küçük kurulum ve 30 günün altında yedek (altyapi/kucuk-kurulum, yol haritası 2.1)
+
+- İlk yayının dosyası `infra/docker-compose.launch.yml` (8 GB, worker-py yok, sınırların toplamı 4.544 MB). `prod.yml` tam
+  yığındır (16 GB). İkisinde ortak hizmeti değiştiren ikisini de değiştirir; bilerek farklı olan `compose-env-check.py`
+  içindeki `LAUNCH_DIFF` listesine girer, yoksa CI düşer.
+- Yedek en çok 21 gün; `backup.env`'de `KAZUIST_BACKUP_PROVIDER_DAYS` (sağlayıcı silinen dosyayı kaç gün tutuyor) boşsa ya da
+  toplam 30'u aşıyorsa yedek çalışmaz. `prune` günlük ve `--max-unused 0`: gevşetilirse silinen veri depoda kalır.
+- Silme listesi veritabanının dışında (`backup.sh deletions`, 15 dakikada bir). Canlıya geri yükleme yalnız
+  `infra/backup/restore.sh` ile: elle `pg_restore` silinmiş hesapları geri getirir. `purge.ts` içindeki mezar taşı e-postası
+  (`silindi-<id>@kazuist.invalid`) `infra/backup/sql/` içinde de yazılıdır; biri değişirse öbürü de değişir.
+- Traefik erişim günlüğü kapalı, süre 0 gün. Coolify'ın "Traffic analytics" seçeneği onu açar; açılmaz.
+- Geliştirme makinesinde Docker yok: yığın, `docker stats` ve felaket kurtarma CI'da koşar
+  (`infra/scripts/launch-rehearsal.sh`). 24 saatlik sunucu provası ölçülmedi; sunucuda `infra/scripts/memory-log.sh`.
+- Açık: `docs/istekler/altyapi-yedek-ve-gunluk-hukuk-uyum.md`, `docs/istekler/altyapi-denetim-kaydinda-kimlik.md`.
+
 ## 25 Aralık 2026, yazma: kaybolmayan metin (yazma/kaybolmayan-metin, yol haritası 1.4)
 
 - `/kazu` taslağı IndexedDB'de (`kazu/_editor/depo.ts`, `taslak-kaydi.ts`); eski kayıt geri okunmadan silinmez. Üstüne
