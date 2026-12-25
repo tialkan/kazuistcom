@@ -6,7 +6,7 @@ import { kunye } from './kunye.ts';
 import { ModulGezinmesi } from './ModulGezinmesi.tsx';
 import type { KabukOturumu } from './oturum.ts';
 import { hukukiBelgeler } from './rotalar.ts';
-import { gorunenModuller } from './yayin.ts';
+import { gorunenModuller, modulGorunur } from './yayin.ts';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 import './kabuk.css';
 
@@ -57,9 +57,11 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
                   <Link href={m.href}>{t.gezinme.sekme[m.anahtar]}</Link>
                 </li>
               ))}
-              <li>
-                <Link href="/tespit">{t.gezinme.tespit}</Link>
-              </li>
+              {modulGorunur('tespit') ? (
+                <li>
+                  <Link href="/tespit">{t.gezinme.tespit}</Link>
+                </li>
+              ) : null}
               <li>
                 <Link href="/fiyatlar">{t.gezinme.fiyatlar}</Link>
               </li>

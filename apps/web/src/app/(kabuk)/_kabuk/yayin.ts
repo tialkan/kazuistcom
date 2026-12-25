@@ -24,6 +24,16 @@ import { moduller } from './rotalar.ts';
 export const ertelenenModuller = ['pratik', 'kalemcik', 'atif-agi'] as const;
 export type ErtelenenModul = (typeof ertelenenModuller)[number];
 
+/**
+ * Modules shown by default that a launch without a filled corpus may want to leave out, one by one: the same
+ * variable with a leading minus, e.g. `KAZUIST_MODULLER=-ara,-tespit`. Which of them starts hidden is not decided
+ * here; without the variable all three are shown. A hidden one behaves like a deferred module: 404, and no link in
+ * the tabs, the footer, the home page, the not found page and the sitemap. The pages of other modules that link to it
+ * and apps/web/public/llms.txt are listed in docs/istekler/on-yuz-dar-yayin-gizleme.md.
+ */
+export const kapatilabilirModuller = ['ara', 'yazma', 'tespit'] as const;
+export type Modul = ErtelenenModul | (typeof kapatilabilirModuller)[number];
+
 type Env = Record<string, string | undefined>;
 
 /**
@@ -33,26 +43,26 @@ type Env = Record<string, string | undefined>;
 export const uretimMi = (env: Env = process.env) =>
   env.NODE_ENV === 'production' && env.KAZUIST_ENV !== 'development' && env.KAZUIST_ENV !== 'test';
 
-/** Deferred modules opened in production by KAZUIST_MODULLER; unknown keys are ignored. */
-function acilanlar(env: Env): ReadonlySet<ErtelenenModul> {
-  const liste = (env.KAZUIST_MODULLER ?? '')
+/** The entries of KAZUIST_MODULLER. */
+const modulListesi = (env: Env): readonly string[] =>
+  (env.KAZUIST_MODULLER ?? '')
     .split(',')
     // Keys are ASCII and compared as written; no case mapping (a Turkish lower case would turn I into ı).
     .map((s) => s.trim())
     .filter(Boolean);
-  if (liste.includes('hepsi')) return new Set(ertelenenModuller);
-  return new Set(ertelenenModuller.filter((m) => liste.includes(m)));
-}
 
-/** Modules hidden in this environment. Empty outside production. */
-export function gizliModuller(env: Env = process.env): ReadonlySet<ErtelenenModul> {
+/** Modules hidden in this environment. Empty outside production; unknown keys are ignored. */
+export function gizliModuller(env: Env = process.env): ReadonlySet<Modul> {
   if (!uretimMi(env)) return new Set();
-  const acik = acilanlar(env);
-  return new Set(ertelenenModuller.filter((m) => !acik.has(m)));
+  const liste = modulListesi(env);
+  return new Set<Modul>([
+    ...ertelenenModuller.filter((m) => !liste.includes('hepsi') && !liste.includes(m)),
+    ...kapatilabilirModuller.filter((m) => liste.includes(`-${m}`)),
+  ]);
 }
 
 /** True when the module is shown in this environment. */
-export const modulGorunur = (modul: ErtelenenModul, env: Env = process.env) => !gizliModuller(env).has(modul);
+export const modulGorunur = (modul: Modul, env: Env = process.env) => !gizliModuller(env).has(modul);
 
 /**
  * Storing /kazu documents in the account (ADR-0042 item 9) stays hidden in production until the privacy notice, the
@@ -66,11 +76,12 @@ export const ertelenenKokler: Record<ErtelenenModul, string> = {
   kalemcik: '/kalemcik',
   'atif-agi': '/atif-agi',
 };
+const kokler: Record<Modul, string> = { ...ertelenenKokler, ara: '/ara', yazma: '/yazma', tespit: '/tespit' };
 
 /** True when `yol` is a page of a module hidden in this environment (the root or anything below it). */
 export function yolGizli(yol: string, env: Env = process.env): boolean {
   for (const m of gizliModuller(env)) {
-    const kok = ertelenenKokler[m];
+    const kok = kokler[m];
     if (yol === kok || yol.startsWith(`${kok}/`)) return true;
   }
   return false;
