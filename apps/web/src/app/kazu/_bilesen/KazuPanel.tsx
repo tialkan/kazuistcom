@@ -165,7 +165,7 @@ const yapiAlani = (govde: PmDugum | null): KazuAlani[] => [
     etiket: tr.sor.alan.basliklar,
     metin: bolumler(govde)
       .filter((b) => b.baslik)
-      .map((b) => `${'  '.repeat(Math.max(0, b.seviye - 2))}${b.baslik}`)
+      .map((b) => `${'  '.repeat(Math.max(0, b.seviye - 2))}${b.giden ?? b.baslik}`)
       .join('\n'),
   },
 ];
@@ -229,7 +229,11 @@ function BolumSor({
         gorev,
         [
           ...iddiaAlanlari(c).filter((a) => a.ad === 'iddia.sorun' || a.ad === 'iddia.cevap'),
-          { ad: 'bolum', etiket: tr.sor.alan.bolum.replace('{ad}', ad), metin: bolumMetni(govde, b.i) },
+          {
+            ad: 'bolum',
+            etiket: tr.sor.alan.bolum.replace('{ad}', () => b.giden ?? ad),
+            metin: bolumMetni(govde, b.i),
+          },
         ],
         `${gorev}:${ad}`,
       )}

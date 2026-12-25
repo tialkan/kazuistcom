@@ -40,6 +40,46 @@ describe('bolumMetni', () => {
   });
 });
 
+describe('raised and lowered figures in the text Kazu reads', () => {
+  const s = (text: string, ...marks: string[]): PmDugum => ({
+    type: 'text',
+    text,
+    ...(marks.length ? { marks: marks.map((type) => ({ type })) } : {}),
+  });
+  const belge: PmDugum = {
+    type: 'doc',
+    content: [
+      { type: 'heading', attrs: { level: 2 }, content: [s('CO'), s('2', 'subscript'), s(' salımı')] },
+      {
+        type: 'paragraph',
+        content: [
+          s('Deney 10'),
+          s('6', 'superscript'),
+          s(' çevrim; x'),
+          // one raised run split by another mark
+          s('n+', 'superscript'),
+          s('1', 'superscript', 'italic'),
+          s(', s'),
+          s('-1', 'superscript'),
+          s(' ve a'),
+          s(' ', 'superscript'),
+          s('b', 'subscript'),
+        ],
+      },
+    ],
+  };
+
+  it('writes them behind a sign, so that 10⁶ is not read as 106', () => {
+    expect(bolumMetni(belge, 0)).toBe('Deney 10^6 çevrim; x^(n+1), s^-1 ve a _b');
+  });
+
+  it('leaves the word count and the heading on the screen as they were, and marks the heading that is sent', () => {
+    expect(bolumler(belge)).toEqual([
+      { baslik: 'CO2 salımı', giden: 'CO_2 salımı', seviye: 2, kelime: 8, toplam: 8, not: 0 },
+    ]);
+  });
+});
+
 describe('bolumler', () => {
   it('splits the draft into sections with words and open notes', () => {
     expect(bolumler(govde)).toEqual([
