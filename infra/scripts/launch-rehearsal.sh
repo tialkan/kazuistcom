@@ -147,6 +147,7 @@ request_deletion "$late" '14 days'
 request_deletion "$gone" '0 seconds'
 wait_users 2
 B old backup.sh deletions
+B old backup.sh expire
 B old restore-test.sh
 echo "during the restore the server also carries that container (limit 1g)"
 

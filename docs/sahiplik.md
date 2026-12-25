@@ -33,7 +33,7 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
 | pratik | `apps/web/src/app/pratik/**`, `apps/web/src/app/api/v1/decks/**`, `content/desteler/**`, `packages/i18n/tr/pratik.json` |
 | kampus | Pasif (ADR-0031): ajan çağrılmaz, yol verilmez. Eski yollar (`apps/web/src/app/kampus/**`, `apps/web/src/server/kampus/**`, `packages/i18n/tr/kampus.json`) oluşturulmaz. |
 | odeme | `packages/ledger/**`, `apps/web/src/server/billing/**`, `apps/web/src/app/(odeme)/**`, `apps/web/src/app/api/v1/{wallet,prices,checkout,subscriptions,refund-requests,invoices,webhooks,coupons}/**`, `apps/worker-node/src/billing/**`, `packages/i18n/tr/odeme.json` |
-| on-yuz | `packages/ui/**`, `packages/i18n/src/**`, `packages/i18n/test/**`, `packages/i18n/tr/ortak.json`, `apps/web/src/app/(kabuk)/**`, `apps/web/src/app/(casuist)/**`, `apps/web/src/app/page.tsx`, `apps/web/public/fonts/**`, `apps/web/public/casuist/**` |
+| on-yuz | `packages/ui/**`, `packages/i18n/src/**`, `packages/i18n/test/**`, `packages/i18n/tr/ortak.json`, `packages/i18n/tr/hata.json`, `apps/web/src/app/(kabuk)/**`, `apps/web/src/app/(casuist)/**`, `apps/web/src/app/page.tsx`, `apps/web/public/fonts/**`, `apps/web/public/casuist/**` |
 | icerik | `content/**` (`content/desteler/**` ve `content/hukuki/**` hariç), `apps/web/src/app/rehberler/**`, `packages/i18n/tr/rehberler.json` |
 | seo | `apps/web/src/app/(seo)/**`, `apps/web/src/app/robots.ts`, `apps/web/src/app/sitemap.ts`, `apps/web/public/llms.txt` |
 | hukuk-uyum | `content/hukuki/**`, `docs/kvkk/**`, `docs/protokol/**`, `docs/ip/**` |

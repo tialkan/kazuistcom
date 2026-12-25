@@ -303,6 +303,10 @@ test('another device: the backup brings the draft, its footnotes and the journey
   const a = await ilk.newPage();
   await a.goto('/kazu');
   await a.evaluate((y) => localStorage.setItem('kazu.yol.v1', JSON.stringify(y)), YOL);
+  await a.evaluate(
+    (k) => localStorage.setItem('kazu.yz.kayit.v1', JSON.stringify(k)),
+    [{ no: 'k1', tarih: '2026-12-25T10:00:00.000Z', adim: 'konu', model: 'ornek/model' }],
+  );
   await a.getByRole('radio', { name: 'Tez' }).click();
   await basligi(a).fill('Cihaz değişimi');
   await a.getByRole('button', { name: 'Yazmaya başla' }).click();
@@ -333,6 +337,11 @@ test('another device: the backup brings the draft, its footnotes and the journey
     YOL,
   );
 
+  // The record of AI use comes with the accepted draft; taken off here to see that a refused one brings none.
+  const yzKaydi = () => b.evaluate(() => localStorage.getItem('kazu.yz.kayit.v1') ?? '');
+  expect(await yzKaydi()).toContain('k1');
+  await b.evaluate(() => localStorage.removeItem('kazu.yz.kayit.v1'));
+
   // With a different draft here the file asks before it takes its place, and the replaced one is kept.
   b.once('dialog', (d) => void d.accept());
   await yeni(b, 'Buradaki taslak');
@@ -348,10 +357,12 @@ test('another device: the backup brings the draft, its footnotes and the journey
   await expect.poll(() => sorular.length).toBe(1);
   expect(sorular[0]).toContain('Buradaki taslak');
   expect(await kayitliMetin(b)).toContain('buradaki metin');
+  expect(await yzKaydi()).not.toContain('k1');
   b.once('dialog', (d) => void d.accept());
   await b.locator('.kazu-yedekten input').setInputFiles(dosya);
   await expect(metin(b)).toContainText('Birinci cihazda yazıldı.');
   expect(await ayrilanMetinleri(b)).toContain('buradaki metin');
+  expect(await yzKaydi()).toContain('k1');
   await ikinci.close();
 });
 
