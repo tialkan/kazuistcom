@@ -180,8 +180,11 @@ export function HesapCubugu({
 export function HesaptanAc({
   tur,
   onAc,
+  hemen = false,
 }: {
   tur: BelgeTuru;
+  /** The click already happened, on the button this one replaces (HesaptanAcici.tsx): ask at once, keep the focus. */
+  hemen?: boolean;
   onAc: (b: Belge) => boolean | Promise<boolean>;
 }) {
   const [liste, setListe] = useState<BelgeOzeti[] | null>(null);
@@ -192,6 +195,7 @@ export function HesaptanAc({
     else if (!(await onAc(r.belge))) setDurum({ t: 'hata' });
   };
   const getir = async () => {
+    if (durum?.t === 'kaydediliyor') return;
     setDurum({ t: 'kaydediliyor' });
     const r = await hesaptakiler(tur);
     if (!r.ok) return setDurum(r.d);
@@ -200,6 +204,14 @@ export function HesaptanAc({
     if (tur === 'yolculuk' && tek) await ac(tek.id);
     else setListe(r.belgeler);
   };
+  const dugme = useRef<HTMLButtonElement>(null);
+  const soruldu = useRef(false);
+  useEffect(() => {
+    if (!hemen || soruldu.current) return;
+    soruldu.current = true;
+    dugme.current?.focus();
+    void getir();
+  });
   return (
     <div className="kazu-hesap">
       {liste?.length ? (
@@ -218,9 +230,10 @@ export function HesaptanAc({
         </>
       ) : (
         <button
+          ref={dugme}
           type="button"
           className="kazu-metin-dugme"
-          disabled={durum?.t === 'kaydediliyor'}
+          aria-disabled={durum?.t === 'kaydediliyor'}
           onClick={() => void getir()}
         >
           {H.ac}

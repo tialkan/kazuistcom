@@ -1,17 +1,62 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import tr from '@kazuist/i18n/tr/kazu.json';
-import { YazimMasasi } from './_bilesen/YazimMasasi.tsx';
+import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
+import { Betiksiz } from './_bilesen/Betiksiz.tsx';
+import type { Tur } from './_bilesen/taslak.ts';
+import { Tanitim } from './_bilesen/Tanitim.tsx';
+import { YazimMasasi, type GirisMetni } from './_bilesen/YazimMasasi.tsx';
 import { kazuHesabiAcik } from '../(kabuk)/_kabuk/yayin.ts';
+import { Kolaj } from '../_kolaj/Kolaj.tsx';
 import './kazu.css';
 
-// Reachable by link, not linked from the welcome page yet; no index until launch.
+// Linked from the home page and the shell; no index until launch.
 export const metadata: Metadata = {
   title: tr.baslik,
   description: tr.aciklama,
   robots: { index: false, follow: false },
 };
 
+/** The on-screen keyboard shrinks the page instead of covering it; older iOS is handled in _editor/gorunen-alan.ts. */
+export const viewport: Viewport = { interactiveWidget: 'resizes-content' };
+
+/** The start screen offers the thesis first: the product is built around it (ADR-0041). */
+const TURLER = (Object.keys(tr.iskelet) as Tur[]).sort((a, b) => Number(b === 'tez') - Number(a === 'tez'));
+
+const G = tr.giris;
+// Field by field: what is listed here is sent to every visitor.
+const metin: GirisMetni = {
+  soru: G.soru,
+  alt: G.alt,
+  turler: TURLER.map((t) => [t, G.tur[t]] as const),
+  kayitli: G.kayitli,
+  adsiz: G.adsiz,
+  devam: G.devam,
+  yolAlt: G.yolAlt,
+  yol: G.yol,
+  dogrudan: G.dogrudan,
+  baslikEtiket: G.baslikEtiket,
+  baslikIpucu: G.baslikIpucu,
+  basla: G.basla,
+  aciliyor: G.aciliyor,
+  acilamadi: G.acilamadi,
+  hesap: tr.hesap.ac,
+  yedek: yazim.yedek.ac,
+  silOnay: yazim.ayrilan.silOnay,
+};
+
 /** /kazu: every writing job starts here (ADR-0040). A plain text tool, no scene. */
 export default function Kazu() {
-  return <YazimMasasi hesapAcik={kazuHesabiAcik()} />;
+  return (
+    <YazimMasasi
+      hesapAcik={kazuHesabiAcik()}
+      metin={metin}
+      betiksiz={<Betiksiz />}
+      tanitim={
+        <>
+          <Tanitim metin={tr.tanitim} />
+          <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" sonra />
+        </>
+      }
+    />
+  );
 }

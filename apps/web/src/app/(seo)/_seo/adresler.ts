@@ -9,10 +9,11 @@ import { casuistSayfalari, trSayfalari } from '../../(casuist)/_bilesen/veri.ts'
 export type Adres = { yol: string; lastModified?: Date };
 
 /**
- * Modules whose root page stays out of the sitemap: /kaydettiklerim is a signed-in, per user
- * page (noindex). Every other module root is listed, so the sitemap follows rotalar.ts.
+ * Modules whose root page stays out of the sitemap: /kaydettiklerim is a signed-in, per user page (noindex), and
+ * /kazu is noindex until launch (roadmap package 2.6 adds it). Every other module root is listed, so the sitemap
+ * follows rotalar.ts.
  */
-export const siteHaritasiDisiModuller: ReadonlySet<string> = new Set(['/kaydettiklerim']);
+export const siteHaritasiDisiModuller: ReadonlySet<string> = new Set(['/kaydettiklerim', '/kazu']);
 
 /**
  * Public sub pages of the modules in rotalar.ts (hidden ones are filtered out in siteHaritasiAdresleri). Personal or interactive pages (pratik/bugun, pratik/editor,
@@ -65,7 +66,8 @@ export function siteHaritasiAdresleri(env: Record<string, string | undefined> = 
     .sort();
   const modulAlt = modulAltSayfalari.map((s) => s.yol).filter((yol) => !yolGizli(yol, env));
   const casuist = ['/tr', ...trSayfalari.map((s) => `/tr/${s}`)];
-  const yollar = [...genelSayfalar, ...modulKokleri, ...modulAlt, ...casuist].map((yol): Adres => ({ yol }));
+  const genel = genelSayfalar.filter((yol) => !yolGizli(yol, env));
+  const yollar = [...genel, ...modulKokleri, ...modulAlt, ...casuist].map((yol): Adres => ({ yol }));
   // The legal documents follow their index page.
   const hukukiIndeks = yollar.findIndex((a) => a.yol === '/hukuki');
   yollar.splice(hukukiIndeks + 1, 0, ...hukukiAdresler());

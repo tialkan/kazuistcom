@@ -26,6 +26,7 @@ describe('launch module set (yayin.ts)', () => {
   it('hides Pratik, Kalemcik and Atıf ağı in production and keeps the narrowed core', () => {
     expect([...gizliModuller(uretim)].sort()).toEqual(['atif-agi', 'kalemcik', 'pratik']);
     expect(gorunenModuller(uretim).map((m) => m.href)).toEqual([
+      '/kazu',
       '/ara',
       '/rehberler',
       '/yazma',

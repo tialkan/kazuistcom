@@ -23,3 +23,5 @@ subset with pyftsubset to Basic Latin, Latin-1, the Turkish letters
 then converted to WOFF2. Because the IBM Plex fonts carry the Reserved Font Name "Plex",
 the modified files are renamed (KzSans, KzMono) as OFL section 3 requires.
 Source Serif 4 has no Reserved Font Name and keeps its name.
+SourceSerif4 and KzSans were then split into two files each, by character range: the plain name holds the
+characters of Turkish text, "-ek" the rest (docs/tasarim/yazi-ayir.py).

@@ -8,16 +8,24 @@ const t = ortak().karsilama;
 // The home title already carries the brand, so it skips the "%s | Kazuist" template of the root layout.
 export const metadata: Metadata = { title: { absolute: t.baslik }, description: t.aciklama };
 
-/** Pre-launch welcome screen: one scene, one call to action that leads to the launch countdown. */
+/**
+ * Welcome screen: one scene and the way into the product. The countdown stays a quiet link until the owner decides
+ * about the /lansman page (docs/yol-haritasi.md, section 6).
+ */
 export default function Home() {
   return (
     <Sahne
       secenek={{ kelime: true, gunes: 'kaydir', yazilar: Object.values(t.yazilar) }}
       logoAlt={t.logo}
       ust={
-        <Link className="kzw-cta" href="/lansman">
-          {t.cta}
-        </Link>
+        <nav className="kzw-yollar" aria-label={t.yollar}>
+          <Link className="kzw-cta" href="/lansman">
+            {t.cta}
+          </Link>
+          <Link className="kzw-basla" href="/kazu">
+            {t.basla}
+          </Link>
+        </nav>
       }
     >
       <h1 className="kzw-gizli">{t.baslik}</h1>
