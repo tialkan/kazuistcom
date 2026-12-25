@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { geriGelecek as kayitli } from './_kazu-depo.ts';
 
 /** /kazu keeps the only copy of a draft in this browser, so it may neither lose it silently nor claim a false save. */
 
+/** The key of the earlier versions; a draft found there is moved to IndexedDB. */
 const ANAHTAR = 'kazu.taslak.v1';
-const kayitli = (page: Page) => page.evaluate((k) => localStorage.getItem(k) ?? '', ANAHTAR);
 
 async function basla(page: Page, baslik: string) {
   await page.goto('/kazu');
@@ -32,6 +33,7 @@ test('a new draft replaces the saved one only after a yes', async ({ page }) => 
     void d.dismiss();
   });
   await basla(page, 'İkinci taslak');
+  await expect.poll(() => sorular.length).toBe(1);
   expect(sorular[0]).toContain('Birinci taslak');
   await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeVisible();
   expect(await kayitli(page)).toContain('Birinci taslak');
@@ -43,9 +45,11 @@ test('a new draft replaces the saved one only after a yes', async ({ page }) => 
 
 test('a failed save is said, never shown as saved', async ({ page }) => {
   await page.addInitScript(() => {
-    Storage.prototype.setItem = () => {
+    const dolu = () => {
       throw new DOMException('full', 'QuotaExceededError');
     };
+    Storage.prototype.setItem = dolu;
+    IDBObjectStore.prototype.put = dolu;
   });
   await basla(page, 'Dolu depolama');
   await expect(page.getByRole('alert').filter({ hasText: 'kaydedilemiyor' })).toBeVisible();

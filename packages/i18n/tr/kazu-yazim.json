@@ -36,5 +36,58 @@
     "metin": "Taslakta bu sayfanın tanımadığı içerik var: {turler}. Metniniz silinmedi ve değiştirilmedi. Sayfayı yenileyip yeniden deneyin.",
     "yapi": "beklenmeyen belge yapısı",
     "don": "Başlangıca dön"
+  },
+  "hesap": {
+    "yabanci": "Hesabınızdaki kopyada bu sayfanın açamadığı içerik var; başka bir sürümle yazılmış olabilir. O kopyanın üstüne yazılmıyor, buradaki metin hesaba gönderilmiyor. Sayfayı yenileyin.",
+    "yenile": "Sayfayı yenile"
+  },
+  "sekme": {
+    "okuyan": "Bu taslak başka bir sekmede açık. Burada yalnız okuyabilirsiniz.",
+    "burada": "Burada yaz",
+    "kaydedemedi": "Öteki sekme son yazdığını kaydedemedi. Önce o sekmede yedeği indirin.",
+    "yanitYok": "Öteki sekme yanıt vermiyor. Yine de burada yazarsanız orada kaydedilmemiş son cümleler burada görünmez.",
+    "yineDe": "Yine de burada yaz",
+    "eski": "Bu taslak başka bir sekmede değişti. Buradaki son hali ayrı kopya olarak saklandı.",
+    "guncel": "Güncel metni aç",
+    "onay": "Taslak başka bir sekmede açık. Devam ederseniz o sekme yazdığını kaydedip salt okunur olur. Devam edilsin mi?",
+    "alinamadi": "Taslak başka bir sekmede açık ve o sekme bırakmadı. O sekmeyi kapatıp yeniden deneyin."
+  },
+  "yedek": {
+    "indir": "Yedeği indir",
+    "ac": "Yedekten aç",
+    "hic": "Henüz yedek indirmediniz.",
+    "bugun": "Son yedek: bugün.",
+    "gun": "Son yedek: {n} gün önce.",
+    "safari": "Safari, 7 gün açmadığınız sitelerin verisini siler.",
+    "dolu": "Tarayıcıda yer kalmadı; son yazdıklarınız bu cihaza kaydedilemiyor. Sayfayı kapatmadan yedeği indirin.",
+    "onay": "Bu cihazdaki \"{eski}\" taslağının yerine yedekteki \"{yeni}\" açılsın mı? Şimdiki taslak ayrı kopya olarak saklanır.",
+    "yolOnay": "Bu cihazda bir tez yol haritası var. Yedekteki onun yerini alsın mı?",
+    "yolAcildi": "Yedekteki tez yol haritası açıldı.",
+    "hata": {
+      "bicim": "Bu dosya bir Kazuist yedeği değil ya da bozuk.",
+      "surum": "Bu yedek başka bir sürümle yazılmış; bu sayfa onu açamıyor.",
+      "buyuk": "Dosya çok büyük.",
+      "tanimaz": "Yedekte bu sayfanın tanımadığı içerik var: {turler}. Hiçbir şey değiştirilmedi.",
+      "yazilamadi": "Yedek bu tarayıcıya yazılamadı. Tarayıcıda yer açıp yeniden deneyin."
+    }
+  },
+  "ayrilan": {
+    "baslik": "Ayrı kalan kopyalar",
+    "aciklama": "Aşağıdaki metinler şimdiki taslağın üstüne yazılmadı, kaybolmasın diye saklandı.",
+    "neden": {
+      "baska-sekme": "Başka sekme",
+      "eski-surum": "Sayfanın eski sürümü",
+      "yarim-kayit": "Kapanan sayfa",
+      "degistirildi": "Değiştirmeden önceki taslak"
+    },
+    "ac": "Bunu aç",
+    "indir": "İndir",
+    "sil": "Sil",
+    "silOnay": "Bu kopya silinsin mi?"
+  },
+  "yapistirma": {
+    "tablo": "{n} tablo (hücrelerdeki yazı düz metin olarak geldi)",
+    "gorsel": "{n} görsel",
+    "metin": "Yapıştırdığınızdan aktarılamayan: {liste}. Bunları indirdiğiniz Word dosyasına ekleyin."
   }
 }

@@ -2,14 +2,15 @@ import { readFile } from 'node:fs/promises';
 import { inflateRawSync } from 'node:zlib';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { kayitliMetin as kayitli, kayitliyaYaz } from './_kazu-depo.ts';
 
 /**
  * The thesis written on the /kazu desk leaves it as a Word file with real footnotes and a numbered table of contents
  * that asks nothing on opening; nothing written is lost on the way, not even text this editor does not know.
  */
 
+/** The key of the earlier versions; a draft found there is moved to IndexedDB. */
 const ANAHTAR = 'kazu.taslak.v1';
-const kayitli = (page: Page) => page.evaluate((k) => localStorage.getItem(k) ?? '', ANAHTAR);
 const metin = (page: Page) => page.getByRole('textbox', { name: 'Metin', exact: true });
 
 async function tezBasla(page: Page) {
@@ -180,7 +181,7 @@ test('an older draft opens with ids and keeps its text; unknown content is never
     ...eski,
     govde: { type: 'doc', content: [{ type: 'table', content: [] }, ...eski.govde.content] },
   });
-  await page.evaluate(({ k, v }) => localStorage.setItem(k, v), { k: ANAHTAR, v: yeni });
+  await kayitliyaYaz(page, yeni);
   await page.goto('/kazu');
   await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
   await expect(page.getByRole('alert').filter({ hasText: 'tablo' })).toBeVisible();

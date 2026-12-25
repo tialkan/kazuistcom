@@ -86,7 +86,13 @@ const ANAHTAR = 'kazu.test';
 const metni = (b: { body: unknown } | undefined) => (b?.body as { metin?: unknown } | undefined)?.metin;
 
 /** One browser tab. It opens what the browser holds, like the page does. */
-function sekme(s: ReturnType<typeof sunucu>, depo = bellek(), ilk = 'bir', tur: BelgeTuru = 'taslak') {
+function sekme(
+  s: ReturnType<typeof sunucu>,
+  depo = bellek(),
+  ilk = 'bir',
+  tur: BelgeTuru = 'taslak',
+  acilabilir?: (i: { body: unknown }) => boolean,
+) {
   const yerel = yerelKopya(ANAHTAR, depo);
   const t = {
     depo,
@@ -115,6 +121,7 @@ function sekme(s: ReturnType<typeof sunucu>, depo = bellek(), ilk = 'bir', tur: 
     yerel,
     govde: () => ({ metin: t.metin }),
     icerik: () => ({ title: 'Ad', body: { tur: 'tez', govde: { type: 'doc' }, metin: t.metin } }),
+    ...(acilabilir ? { acilabilir } : {}),
     uygula: (i, bag) => {
       const metin = String(i.body.metin);
       if (!yerel.yaz({ metin }, bag)) return false;
@@ -453,6 +460,24 @@ it('the fingerprint ignores key order and the characters PostgreSQL cannot keep'
   expect(imza({ title: '', body: { a: '\u{1F600}' } })).not.toBe(
     imza({ title: '', body: { a: '\uFFFD\uFFFD' } }),
   );
+});
+
+describe('an account copy this page cannot open', () => {
+  it('is not taken and not written over', async () => {
+    const s = sunucu();
+    const a = sekme(s, bellek(), 'bir', 'taslak', (i) => metni(i) !== 'yabancı');
+    await a.k.basla();
+    baskaCihaz(s, 'yabancı');
+    a.yaz('buradaki');
+    await sure();
+    expect(a.duyulan.at(-1)).toMatchObject({ t: 'cakisma', yabanci: true });
+    await a.k.buradakiniKoru();
+    await a.k.hesaptakiniAc();
+    await sure(60_000);
+    expect(hesapta(s)).toBe('yabancı');
+    expect(a.metin).toBe('buradaki');
+    expect(s.istekler.filter((m) => m === 'PUT')).toHaveLength(1); // the refused one
+  });
 });
 
 describe('block ids (a draft saved before they existed)', () => {
