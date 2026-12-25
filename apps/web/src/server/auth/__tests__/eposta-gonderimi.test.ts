@@ -70,6 +70,20 @@ describe('smtpOptions', () => {
   });
 });
 
+describe('a malformed MAIL_SMTP_URL', () => {
+  it('fails when a mail is sent, not when the mailer is built, and never repeats the URL', async () => {
+    const bad = 'smtp://u:gizli@mail.example.invalid:abc';
+    await expect(smtpMailer(bad).sendCode('a@example.invalid', 'sign-in', '123456')).rejects.toThrow(
+      MailUnavailableError,
+    );
+    expect(() => smtpOptions(bad, limits)).toThrow(/^MAIL_SMTP_URL is not a valid URL$/);
+  });
+
+  it('takes a bare percent sign in the password as written', () => {
+    expect(smtpOptions('smtp://u:50%zz@mail.example.invalid', limits).auth?.pass).toBe('50%zz');
+  });
+});
+
 describe('encryption is mandatory', () => {
   const plain = () =>
     server(

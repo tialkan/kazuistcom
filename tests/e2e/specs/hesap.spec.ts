@@ -85,8 +85,10 @@ async function kod(page: Page, to: string): Promise<string> {
   let code = '';
   await expect
     .poll(async () => {
-      const r = await page.request.get(`${mailpit}/api/v1/search`, { params: { query: `to:"${to}"` } });
-      const [m] = ((await r.json()) as { messages: { Snippet: string }[] }).messages;
+      // Newest first (Mailpit GET /api/v1/messages).
+      const r = await page.request.get(`${mailpit}/api/v1/messages?limit=200`);
+      const { messages } = (await r.json()) as { messages: { To: { Address: string }[]; Snippet: string }[] };
+      const m = messages.find((x) => x.To.some((t) => t.Address === to));
       code = /\b\d{6}\b/.exec(m?.Snippet ?? '')?.[0] ?? '';
       return code;
     })
@@ -109,7 +111,7 @@ test.describe('address check after sign up', () => {
     baseURL,
     context,
   }) => {
-    const reachable = await page.request.get(`${mailpit}/api/v1/search?query=to:x`).then(
+    const reachable = await page.request.get(`${mailpit}/api/v1/messages?limit=1`).then(
       (r) => r.ok(),
       () => false,
     );

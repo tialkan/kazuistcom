@@ -60,6 +60,15 @@ export interface SmtpLimits {
 const isLoopback = (host: string) =>
   host === 'localhost' || host === '[::1]' || /^127(\.\d{1,3}){3}$/.test(host);
 
+/** A password with a bare percent sign is taken as written. */
+const decoded = (v: string) => {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+};
+
 /**
  * nodemailer options for MAIL_SMTP_URL. Port 465 or smtps: speaks TLS from the first byte; every other port must
  * upgrade with STARTTLS before the login and the message, otherwise nothing is sent (requireTLS). Plain text is left
@@ -68,6 +77,8 @@ const isLoopback = (host: string) =>
  * apps/worker-node/src/notify/transports.ts keeps the same function; change both.
  */
 export function smtpOptions(url: string, limits: SmtpLimits, plainLoopback = true) {
+  // The error of URL carries its input, that is the provider password; it must not reach a log.
+  if (!URL.canParse(url)) throw new Error('MAIL_SMTP_URL is not a valid URL');
   const u = new URL(url);
   const port = Number(u.port) || (u.protocol === 'smtps:' ? 465 : 587);
   const secure = u.protocol === 'smtps:' || port === 465;
@@ -76,9 +87,7 @@ export function smtpOptions(url: string, limits: SmtpLimits, plainLoopback = tru
     port,
     secure,
     requireTLS: !secure && !(plainLoopback && isLoopback(u.hostname)),
-    auth: u.username
-      ? { user: decodeURIComponent(u.username), pass: decodeURIComponent(u.password) }
-      : undefined,
+    auth: u.username ? { user: decoded(u.username), pass: decoded(u.password) } : undefined,
     connectionTimeout: limits.connectMs,
     greetingTimeout: limits.connectMs,
     socketTimeout: limits.idleMs,
@@ -98,14 +107,16 @@ export function smtpMailer(
   from = '"Kazuist" <bildirim@kazuist.com>',
   plainLoopback = true,
 ): Mailer {
-  const transport = nodemailer.createTransport(smtpOptions(url, webLimits, plainLoopback));
-  const bounded = async (work: Promise<unknown>) => {
+  // Created on first use: a malformed URL makes the mail forms answer 503 and leaves password sign in working.
+  let transport: ReturnType<typeof open> | undefined;
+  const open = () => nodemailer.createTransport(smtpOptions(url, webLimits, plainLoopback));
+  const bounded = async (work: (t: ReturnType<typeof open>) => Promise<unknown>) => {
     let timer: NodeJS.Timeout | undefined;
     const deadline = new Promise<never>((_, reject) => {
       timer = setTimeout(() => reject(new Error('deadline')), SEND_DEADLINE_MS);
     });
     try {
-      await Promise.race([work, deadline]);
+      await Promise.race([work((transport ??= open())), deadline]);
     } catch {
       // The provider's error may carry the address; only the class leaves this function.
       throw new MailUnavailableError('mail provider failed');
@@ -117,9 +128,9 @@ export function smtpMailer(
     configured: true,
     sendCode(to, purpose, code) {
       const m = codeMail(purpose, code);
-      return bounded(transport.sendMail({ from, to, subject: m.subject, text: m.text }));
+      return bounded((t) => t.sendMail({ from, to, subject: m.subject, text: m.text }));
     },
-    probe: () => bounded(transport.verify()),
+    probe: () => bounded((t) => t.verify()),
   };
 }
 
