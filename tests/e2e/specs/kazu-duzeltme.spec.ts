@@ -77,6 +77,21 @@ async function masa(page: Page, baslik = 'Düzeltme denemesi') {
   await expect(panel(page)).toBeVisible();
 }
 
+async function uyeOl(page: Page, baseURL: string | undefined) {
+  const uye = await page.request.post('/api/auth/sign-up/email', {
+    headers: {
+      origin: new URL(baseURL ?? 'http://localhost:3300').origin,
+      'x-real-ip': `203.0.113.${Math.floor(Math.random() * 250) + 1}`,
+    },
+    data: {
+      email: `kalite-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`,
+      password: `kalite-${Math.random().toString(36).slice(2)}-Parola1`,
+      name: 'Kalite Deneme',
+    },
+  });
+  expect(uye.status()).toBe(200);
+}
+
 test('every job that says to write leads to a field', async ({ context }) => {
   test.setTimeout(90_000);
   const isler: [string, string, 'yl' | 'dr'][] = [
@@ -250,6 +265,59 @@ test('the list opens on the desk with one tap and is the same list', async ({ pa
   expect(await page.evaluate((k) => localStorage.getItem(k), LISTE)).not.toContain('İstek a');
 });
 
+test('a backup opened over a journey of the account is not sent over it, and the page says where it is', async ({
+  page,
+  baseURL,
+}) => {
+  await uyeOl(page, baseURL);
+  await koy(page, { [YOL]: yolculuk('yl', 'konu', { alanlar: { 'konu.soru': 'Hesaptaki soru?' } }) });
+  await page.goto('/kazu/yol', HAZIR);
+  await page.getByRole('button', { name: 'Hesabımda sakla' }).click();
+  await page.getByRole('button', { name: 'Hesabıma kaydet' }).click();
+  await expect(page.getByText('Hesabınıza kaydedildi.')).toBeVisible();
+
+  const yazan: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() !== 'GET' && r.url().includes('kazu-documents')) yazan.push(r.postData() ?? '');
+  });
+  page.on('dialog', (d) => void d.accept());
+  const eski = yolculuk('yl', 'konu', { alanlar: { 'konu.soru': 'Eski dosyadaki soru?' } });
+  await page.locator('.kazu-yedekten input').setInputFiles({
+    name: 'yedek.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        bicim: 'kazuist-yedek',
+        surum: 1,
+        tarih: '2026-12-01T00:00:00.000Z',
+        baslik: '',
+        taslak: null,
+        yolculuk: eski,
+      }),
+    ),
+  });
+  await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('Eski dosyadaki soru?');
+  await expect(page.getByText('Hesabınıza kaydedildi.')).toHaveCount(0);
+  await expect(page.getByText('Bu çalışma yalnız bu cihazda duruyor.')).toBeVisible();
+  await page.getByLabel(/Neyi kapsam dışında/).fill('Sonradan yazılan');
+  // Longer than the pause before the account copy is written.
+  await page.waitForTimeout(6000);
+  expect(yazan).toEqual([]);
+});
+
+test('one limit stands after a decision on the proposal, not two', async ({ page }) => {
+  await koy(page, {
+    [YOL]: yolculuk('dr', 'oneri', {
+      yeterlikTarihi: '2026-06-01',
+      alanlar: { 'oneri.karar': 'ret_ayni', 'oneri.kararTarihi': '2026-11-01' },
+    }),
+  });
+  await page.goto('/kazu/yol', HAZIR);
+  const asama = page.locator('.kazu-yol__asama');
+  await expect(asama).toContainText('1 Şubat 2027');
+  await expect(asama).not.toContainText('1 Aralık 2026');
+});
+
 test('nothing of the list is previewed, sent to the model or kept in the account', async ({
   page,
   baseURL,
@@ -288,18 +356,7 @@ test('nothing of the list is previewed, sent to the model or kept in the account
       body: `data: ${JSON.stringify({ choices: [{ delta: { content: '{"t":"son"}' } }] })}\n\ndata: [DONE]\n\n`,
     });
   });
-  const uye = await page.request.post('/api/auth/sign-up/email', {
-    headers: {
-      origin: new URL(baseURL ?? 'http://localhost:3300').origin,
-      'x-real-ip': `203.0.113.${Math.floor(Math.random() * 250) + 1}`,
-    },
-    data: {
-      email: `kalite-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`,
-      password: `kalite-${Math.random().toString(36).slice(2)}-Parola1`,
-      name: 'Kalite Deneme',
-    },
-  });
-  expect(uye.status()).toBe(200);
+  await uyeOl(page, baseURL);
   const onay = page.getByRole('group', { name: /OpenRouter'a gönderilecek/ });
 
   await page.goto('/kazu/yol', HAZIR);

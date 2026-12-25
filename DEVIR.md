@@ -1,7 +1,8 @@
 ## 26 Aralık 2026, tez-danismani: tek düzeltme listesi, masa ile yol bir arada (tez-danismani/duzeltme-listesi)
 
 - Liste `kazu.duzeltme.v1`'de ayrı durur (`_cekirdek/duzeltme.ts`), yolculuğa ve taslağa girmez: o ikisi hesaba, aşama alanları
-  modele gidebilir. `duzeltme.test.ts` dosyayı kimin okuyabildiğini sayar; istem ya da hesap kodu içe aktarırsa düşer. Hesapta
+  modele gidebilir. `duzeltme.test.ts` listeyi okuyabilen dosyaları sayar; asıl kanıt `kazu-duzeltme.spec.ts`'dedir: önizlemeye,
+  modele ve hesaba giden metinde listeden tek sözcük olmadığını sınar. Hesapta
   saklama açılırsa listenin gidip gitmeyeceği hukuki karardır: `docs/istekler/tez-danismani-duzeltme-listesi.md`.
 - `kaynakId` Word yorumlarının akması için ayrılmış yerdir; saklanır, gösterilmez. Yedekte aynı satırın yeni hâli kalır.
 - Yedek dosyasında `duzeltme` isteğe bağlı alandır, `surum` 1 kaldı. Eski sürüm dosyayı açar ama listeyi almaz.

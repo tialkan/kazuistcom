@@ -164,8 +164,8 @@ describe('the table for the jury', () => {
 });
 
 /**
- * The list holds the words of other people. The files that make a prompt, a preview or an account document must not be
- * able to reach it, so the import itself is the guard; the e2e spec looks at what leaves the browser.
+ * The list holds the words of other people. A new reader of it has to be put on this list on purpose; that nothing of it is
+ * previewed, sent or kept in the account is shown in the browser (tests/e2e/specs/kazu-duzeltme.spec.ts).
  */
 describe('the list stays on the device', () => {
   const KOK = fileURLToPath(new URL('../..', import.meta.url));
@@ -175,7 +175,7 @@ describe('the list stays on the device', () => {
       if (e.isDirectory()) return dosyalar(join(d, e.name));
       return /\.tsx?$/.test(e.name) ? [join(d, e.name)] : [];
     });
-  const okur = /\/duzeltme(?:-docx)?\.ts'|kazu\.duzeltme\./;
+  const okur = /\/(?:duzeltme(?:-docx)?\.ts|DuzeltmeListesi\.tsx)'|kazu\.duzeltme\./;
 
   it('is read only by the list, the panel, the road map and the backup', () => {
     const okuyan = dosyalar(KOK)
