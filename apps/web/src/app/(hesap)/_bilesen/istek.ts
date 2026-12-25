@@ -9,6 +9,9 @@ export interface Yanit<T> {
   mesaj: string | null;
 }
 
+/** Codes of our own rules in front of Better Auth (server/auth/auth.ts hooks.before); their messages are i18n text. */
+const kendiKodlar: readonly unknown[] = ['personel_onayi', 'yaygin_parola', 'adres_dogrulanmis'];
+
 /**
  * JSON request to our own origin. The browser sends the HttpOnly session cookie and Origin (CSRF check in
  * withAuth and Better Auth). Error text from /api/v1 comes from hesap.json on the server; Better Auth
@@ -41,8 +44,7 @@ export async function istek<T = unknown>(
         url.startsWith('/api/v1/') ||
         url.startsWith('/api/auth/step-up/') ||
         (res.status === 503 && hata?.code === 'unavailable') ||
-        // The staff factor rule in front of Better Auth (server/auth/step-up.ts).
-        hata?.code === 'personel_onayi';
+        kendiKodlar.includes(hata?.code);
       const m = hata?.message;
       mesaj = res.status === 429 ? tr.hata.cokFazla : kendi && typeof m === 'string' && m ? m : null;
     }

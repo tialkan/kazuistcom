@@ -17,12 +17,16 @@ Kapsam dışı: platform anahtarıyla sunucu çağrıları, fiyatlandırma, KVKK
 | Kod | Belgedeki anlam | Kullanıcıya söylenecek |
 |---|---|---|
 | 401 | Anahtar geçersiz ya da süresi dolmuş [K2] | Yeniden bağlanın |
-| 402 | `metadata.limit_source`: `openrouter_credits`, `openrouter_key_limit` ya da geçici `openrouter_in_flight_budget` [K4] | Bakiye / anahtar sınırı / biraz bekleyin |
+| 402 | `metadata.limit_source`: `openrouter_credits`, `openrouter_key_limit` ya da geçici `openrouter_in_flight_budget` [K4]; hesap bütçesinde `openrouter_guardrail_budget` ve `openrouter_workspace_budget` (403 ile de gelir) | Bakiye / anahtar sınırı / biraz bekleyin |
 | 403 | Yetki, guardrail ya da moderasyon [K5]; tükenmiş anahtar sınırı ve bütçe de 403 dönebilir [K4] | Nedene göre; "anahtar geçersiz" demeyin |
 | 404 | Kaynak (model) yok [K5] | Başka model seçin |
-| 429 | Hız sınırı; yeni hesapta geçici model sınırı `openrouter_new_account` [K4] | `Retry-After` ya da `X-RateLimit-Reset` süresi |
-| 503 | Yönlendirme koşulunu sağlayan sağlayıcı yok [K5] | Gizlilik ayarına uyan uç yok; başka model |
+| 429 | Hız sınırı; yeni hesapta geçici model sınırı `openrouter_new_account` [K4] | `Retry-After` (tarayıcıdan okunabilir) ya da `X-RateLimit-Reset` süresi |
+| 503 | Yönlendirme koşulunu sağlayan sağlayıcı yok [K5]; `error_type: provider_overloaded` ise yalnız geçici yoğunluk | Gizlilik ayarına uyan uç yok, başka model; yoğunlukta biraz bekleyin |
 - **Akış ortası hata HTTP 200 içinde gelir:** SSE parçasında üst düzey `error {code, message, metadata.error_type}` ve `finish_reason: "error"` [K5]. **Boş ya da yarım cevap hata değildir:** akıl yürütme bütçeyi bitirirse 200, boş içerik ve `finish_reason: "length"` gelir; aynı isteği yinelemek çözmez [K5]. Moderasyon üst verisi `flagged_input` içinde kullanıcı metninden 100 karaktere kadar taşır [K5]. Loglanmaz, ekrana basılmaz.
+
+Kaynak numarası taşımayan eklerin (hesap bütçesi, `provider_overloaded`) okunduğu resmî sayfalar
+`packages/ai-gateway/SAGLAYICILAR.md` sonundaki "Güvenilir cevap" bölümündedir; canlı anahtarla denenmedi. `Retry-After`
+başlığının tarayıcıya açık olduğu 25 Aralık 2026'da canlı uçtan okundu (anahtarsız istek, `access-control-expose-headers`).
 
 ### 3. Veri politikası
 - `provider.data_collection`: `allow` (varsayılan) ya da `deny` [K11][K23]. `provider.zdr: true` hesap ve guardrail ayarıyla VEYA işler: istek yalnız sıkılaştırır, gevşetemez [K7].
@@ -32,7 +36,7 @@ Kapsam dışı: platform anahtarıyla sunucu çağrıları, fiyatlandırma, KVKK
 - `HTTP-Referer` göndermek uygulamayı herkese açık sıralama ve uygulama sayfasına koyar [K21].
 
 ### 4. İstek ve yanıt alanları
-- **Akıl yürütme:** `reasoning.{effort | max_tokens, enabled, exclude}`; tokenleri `max_tokens` içinden düşer ve faturalanır. Yaklaşık pay: high %80, medium %50, low %20 [K16]. Kullanım: `usage.completion_tokens_details.reasoning_tokens` [K16].
+- **Akıl yürütme:** `reasoning.{effort | max_tokens, enabled, exclude}`; tokenleri `max_tokens` içinden düşer ve faturalanır. Yaklaşık pay: high %80, medium %50, low %20 [K16]; bu oran yalnız OpenAI ve Grok için belgelidir, Haiku'ya bütçe iletilmez, Gemini'de miktarı Google belirler. Ret, hata yerine `finish_reason: content_filter` olarak da gelebilir. Kullanım: `usage.completion_tokens_details.reasoning_tokens` [K16].
 - **Haiku 5.5 parametre gönderilmezse `medium` düzeyde düşünür** [K17][K18]; `effort: "none"` kapatır, önerilen ilk adım `low` [K17]. `temperature` (1 dışında), `top_k` ve asistan ön doldurma reddedilir; aynı metin Haiku 4.5'e göre yaklaşık %30 fazla token tutar [K17].
 - **Yapılandırılmış çıktı:** `response_format.type: "json_schema"` tek JSON nesnesi üretir; akışta yarım JSON gelir, JSON Lines belgede geçmiyor. `provider.require_parameters: true` olmadan desteklemeyen uca gidebilir [K15]. Satır satır gösterim istenirse istemle JSON Lines ve satır ayrıştırma doğru seçimdir. Önbellek (`cache_control`, 5.5 ailesinde en az 512 token [K19]) yalnız sabit sistem metninde kazandırır; öncelik değildir.
 - **Sabitleme ve yedek:** `provider.order`, `only`, `ignore`, `allow_fallbacks`, `max_price` [K11]. `models` dizisi moderasyon dahil her hatada sıradaki modele geçer; gerçek model yanıtın `model` alanındadır [K20]. YZ beyanı istenen değil bu alandan doldurulmalıdır.
@@ -171,6 +175,9 @@ Sahipler: `packages/ai-gateway/**` ve `byok.json` yz-gecidi; `kazu/_cekirdek/{is
 
 ## Depodaki kararlara aykırı kaynaklar
 Bu satırlarda depo bir şey varsayıyor, okunan resmî belge başka söylüyor.
+
+Durum: aşağıdaki maddelerden yol haritası 1.1'e girenler yapıldı (PR #144, `SAGLAYICILAR.md` sonu). Kazu'nun görünen cevap
+sınırı 2.400 token, düşünme payı 2.000 token ve 45 saniyedir; ikisi de canlı ölçülmedi.
 
 | Öncelik | Yer | Bulgu | Öneri |
 |---|---|---|---|

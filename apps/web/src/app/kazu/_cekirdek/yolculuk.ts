@@ -4,9 +4,12 @@
  *
  * Source of every limit: Lisansüstü Eğitim ve Öğretim Yönetmeliği, consolidated text read on 23 December 2026 at
  * https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5 (last amendment in that text:
- * RG 6.3.2026/33188). A university may set shorter limits, so the page always names the article and says so.
+ * RG 6.3.2026/33188), read again on 25 December 2026. A university may set shorter limits, so the page always names the
+ * article and says so. The permissions stage rests on another text: Yükseköğretim Kurumları Bilimsel Araştırma ve Yayın
+ * Etiği Yönergesi, as amended on 28.8.2025, art. 4/2-ı (https://www.yok.gov.tr/documents/documents/68fb63b8b2511.pdf).
  */
 
+import type { BeyanBilgisi } from './beyan.ts';
 import { cevaplariCoz, type Cevap } from './yorum.ts';
 
 /** Thesis master's; doctorate after a master's; doctorate straight after a bachelor's degree. */
@@ -19,6 +22,7 @@ export type AsamaId =
   | 'dersler'
   | 'yeterlik'
   | 'oneri'
+  | 'izinler'
   | 'izleme'
   | 'yazim'
   | 'teslim'
@@ -29,16 +33,22 @@ export interface Asama {
   id: AsamaId;
   /** Latest semester, counted as in the regulation (from the first taught semester, preparation year excluded). */
   yariyil?: number;
-  /** Article and paragraph the stage and its limit rest on. */
+  /** Articles the stage rests on; the first one sets the semester limit. */
   madde: string;
+  /** The articles are those of the research ethics directive, not of the graduate education regulation. */
+  etik?: true;
 }
+
+/** Permissions come before any data is collected, so before the writing; a study of published sources skips them. */
+const IZINLER: Asama = { id: 'izinler', madde: '4/2-ı', etik: true };
 
 const doktora = (ders: number, yeterlik: number, azami: number): readonly Asama[] => [
   { id: 'danisman', yariyil: 2, madde: '18/1' },
   { id: 'konu', madde: '18/1' },
   { id: 'dersler', yariyil: ders, madde: '17/2' },
-  { id: 'yeterlik', yariyil: yeterlik, madde: '19/2' },
+  { id: 'yeterlik', yariyil: yeterlik, madde: '19/2, 19/5' },
   { id: 'oneri', madde: '21/1' },
+  IZINLER,
   { id: 'izleme', madde: '21/4, 22/3' },
   { id: 'yazim', madde: '22/1' },
   { id: 'teslim', madde: '22/2' },
@@ -51,6 +61,7 @@ const ASAMALAR: Record<Duzey, readonly Asama[]> = {
     { id: 'danisman', yariyil: 1, madde: '8/1' },
     { id: 'konu', yariyil: 2, madde: '8/1' },
     { id: 'dersler', yariyil: 4, madde: '7/2' },
+    IZINLER,
     { id: 'yazim', madde: '9/1' },
     { id: 'teslim', madde: '9/2' },
     { id: 'savunma', yariyil: 6, madde: '7/1, 9/5' },
@@ -60,6 +71,12 @@ const ASAMALAR: Record<Duzey, readonly Asama[]> = {
   drl: doktora(6, 7, 14),
 };
 
+/** Articles named inside the texts, where a master's and a doctorate rest on different ones. */
+export const metinMaddeleri = (d: Duzey) =>
+  d === 'yl'
+    ? { program: '7/1', juri: '9/5', duzeltme: '9/8', cilt: '10/1' }
+    : { program: '17/1', juri: '22/5', duzeltme: '22/6', cilt: '23/2' };
+
 /** Longest possible programme, the upper bound of the semester field. */
 export const azamiYariyil = (d: Duzey): number => (d === 'yl' ? 6 : d === 'dr' ? 12 : 14);
 
@@ -67,6 +84,8 @@ export interface Yolculuk {
   duzey: Duzey;
   yariyil: number;
   tamam: Partial<Record<AsamaId, true>>;
+  /** The student was asked which stages are finished. Absent in journeys saved before the question existed. */
+  durumSoruldu?: true;
   /** Ticked jobs, keyed `<stage>.<job>`. */
   isler: Record<string, true>;
   /** What the student wrote, keyed `<stage>.<field>`. */
@@ -94,17 +113,121 @@ export const asamalar = (d: Duzey): readonly Asama[] => ASAMALAR[d];
 /** Thesis monitoring runs beside the writing, so it never holds the student back from the next stage. */
 const YANINDA: ReadonlySet<AsamaId> = new Set(['izleme']);
 
-/** The stage to work on now: the first one not finished. Null when only parallel stages or nothing is left. */
+/**
+ * The stage to work on now: the first one not finished. Null when only parallel stages or nothing is left. Once the
+ * writing is finished the permissions are no longer the next job; the list still shows a missing approval.
+ */
 export const simdiki = (y: Yolculuk): Asama | null =>
-  ASAMALAR[y.duzey].find((a) => !y.tamam[a.id] && !YANINDA.has(a.id)) ?? null;
+  ASAMALAR[y.duzey].find(
+    (a) => !y.tamam[a.id] && !YANINDA.has(a.id) && !(a.id === 'izinler' && y.tamam.yazim),
+  ) ?? null;
 
-export type SureDurumu = { tur: 'gecti' | 'bu' } | { tur: 'kalan'; yariyil: number };
+/** Stages asked about in the setup. Permissions have their own question, and the last stage follows the defence. */
+export const sorulanAsamalar = (d: Duzey): AsamaId[] =>
+  ASAMALAR[d].map((a) => a.id).filter((id) => id !== 'izinler' && id !== 'sonrasi');
 
-/** How the student stands against the semester limit; null without a limit or when the stage is finished. */
+/** Setup or change of programme, semester and finished stages; everything else the student wrote stays. */
+export function kur(
+  y: Yolculuk | null,
+  duzey: Duzey,
+  yariyil: number,
+  bitenler: readonly AsamaId[],
+): Yolculuk {
+  const eski = y ?? yeniYolculuk(duzey, yariyil);
+  const sorulan = new Set(sorulanAsamalar(duzey));
+  return {
+    ...eski,
+    duzey,
+    yariyil,
+    durumSoruldu: true,
+    tamam: {
+      ...Object.fromEntries(Object.entries(eski.tamam).filter(([id]) => !sorulan.has(id as AsamaId))),
+      ...Object.fromEntries(bitenler.map((id) => [id, true as const])),
+    },
+  };
+}
+
+/** Where the data of the thesis comes from, kept with the other answers of the permissions stage. */
+export const VERI_KAYNAKLARI = ['insan', 'kapali', 'yayin'] as const;
+export type VeriKaynagi = (typeof VERI_KAYNAKLARI)[number];
+export const veriKaynagi = (y: Yolculuk): VeriKaynagi | null =>
+  VERI_KAYNAKLARI.find((v) => v === y.alanlar['izinler.veri']) ?? null;
+export const izinGerekir = (y: Yolculuk): boolean => {
+  const v = veriKaynagi(y);
+  return v === 'insan' || v === 'kapali';
+};
+/** A permission is needed and its date or number is missing; ticking the stage as finished does not change that. */
+export const izinEksik = (y: Yolculuk): boolean =>
+  izinGerekir(y) &&
+  !(ayEkle(y.alanlar['izinler.onayTarihi'] ?? '', 0) && (y.alanlar['izinler.onaySayisi'] ?? '').trim());
+/** One mark is enough to pass the stage when only published sources are used; another source opens it again. */
+export function veriKaynagiSec(y: Yolculuk, v: VeriKaynagi): Yolculuk {
+  const tamam = Object.fromEntries(Object.entries(y.tamam).filter(([id]) => id !== 'izinler'));
+  return {
+    ...y,
+    alanlar: { ...y.alanlar, 'izinler.veri': v },
+    tamam: v === 'yayin' ? { ...tamam, izinler: true } : tamam,
+  };
+}
+
+/** The declaration answers live with the other fields and marks, so an older version of the page keeps them. */
+export const beyanBilgisi = (y: Yolculuk): BeyanBilgisi => ({
+  dogrulama: y.alanlar['beyan.dogrulama'] ?? '',
+  bolumler: y.alanlar['beyan.bolumler'] ?? '',
+  diger: y.alanlar['beyan.diger'] ?? '',
+  metin: !!y.isler['beyan.metin'],
+  kaynak: !!y.isler['beyan.kaynak'],
+});
+export function beyanYaz(y: Yolculuk, p: Partial<BeyanBilgisi>): Yolculuk {
+  const alanlar = { ...y.alanlar };
+  let isler = Object.entries(y.isler);
+  for (const [k, v] of Object.entries(p)) {
+    if (typeof v === 'string') alanlar[`beyan.${k}`] = v;
+    else
+      isler = [
+        ...isler.filter(([i]) => i !== `beyan.${k}`),
+        ...(v ? [[`beyan.${k}`, true] as [string, true]] : []),
+      ];
+  }
+  return { ...y, alanlar, isler: Object.fromEntries(isler) };
+}
+
+/**
+ * The field a job is done in, so "the next job" can lead there. `masa` is the link to the writing desk. A job without
+ * a field here (a visit, a petition) leads to its own checkbox.
+ */
+const IS_ALANI: Record<string, string> = {
+  'konu.1': 'gozlem',
+  'konu.2': 'soru',
+  'konu.3': 'yakin',
+  'konu.4': 'fark',
+  'konu.5': 'sinir',
+  'yeterlik.3': 'cevap',
+  'oneri.1': 'amac',
+  'izinler.1': 'kim',
+  'izinler.2': 'kurul',
+  'izinler.3': 'basvuru',
+  'izinler.4': 'b',
+  'izinler.5': 'onayTarihi',
+  'izleme.2': 'yapilan',
+  'yazim.1': 'masa',
+  'teslim.1': 'masa',
+  'savunma.1': 'katki',
+};
+export const isAlani = (id: AsamaId, is: string): string | null => IS_ALANI[`${id}.${is}`] ?? null;
+
+/** `sorulmadi`: the semester limit is behind, but nobody asked yet whether the stage is finished. */
+export type SureDurumu = { tur: 'gecti' | 'bu' | 'sorulmadi' } | { tur: 'kalan'; yariyil: number };
+
+/**
+ * How the student stands against the semester limit; null without a limit or when the stage is finished. A limit
+ * counts as passed only when the student has said which stages are finished; before that it would be a false alarm.
+ */
 export function sure(a: Asama, y: Yolculuk): SureDurumu | null {
   if (a.yariyil === undefined || y.tamam[a.id]) return null;
   const kalan = a.yariyil - y.yariyil;
-  return kalan < 0 ? { tur: 'gecti' } : kalan === 0 ? { tur: 'bu' } : { tur: 'kalan', yariyil: kalan };
+  if (kalan < 0) return { tur: y.durumSoruldu ? 'gecti' : 'sorulmadi' };
+  return kalan === 0 ? { tur: 'bu' } : { tur: 'kalan', yariyil: kalan };
 }
 
 /** Adds calendar months; the last day of a shorter month stands in for a missing day (31 August + 6 = 28 February). */
@@ -148,6 +271,8 @@ export function coz(ham: string | null): Yolculuk | null {
     duzey,
     yariyil,
     tamam: isaretler(o.tamam),
+    // Left out when absent: an added default would look like a change to the account copy (hesap.ts, imza).
+    ...(o.durumSoruldu === true ? { durumSoruldu: true as const } : {}),
     isler: isaretler(o.isler),
     alanlar: metinler(o.alanlar),
     yeterlikTarihi: typeof o.yeterlikTarihi === 'string' ? o.yeterlikTarihi : '',

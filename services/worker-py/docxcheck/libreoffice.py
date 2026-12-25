@@ -98,8 +98,9 @@ class Numbering:
     problems: List[str]
 
 
-def verify_numbering(labels: List[str], front_roman: bool = True, cover_unnumbered: bool = True) -> Numbering:
-    """Front matter is i, ii, ... (the unnumbered cover counts as page i); main text is 1, 2, ..."""
+def verify_numbering(labels: List[str], front_roman: bool = True, unnumbered_pages: int = 1) -> Numbering:
+    """Front matter is i, ii, ...; main text is 1, 2, ... The first `unnumbered_pages` pages (covers, approval
+    page) may print nothing and are still counted."""
     # Main text starts at the first decimal label (roman front matter), or at the restart to "1" when the
     # front matter is decimal too.
     start = len(labels)
@@ -112,7 +113,7 @@ def verify_numbering(labels: List[str], front_roman: bool = True, cover_unnumber
     problems: List[str] = []
     expected = 1
     for i, label in enumerate(front):
-        if i == 0 and cover_unnumbered and label == "":
+        if i < unnumbered_pages and label == "":
             expected += 1
             continue
         value = roman_value(label) if front_roman else (int(label) if label.isdigit() else None)

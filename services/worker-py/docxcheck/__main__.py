@@ -14,7 +14,7 @@ import json
 import sys
 from typing import Any, Dict, List, Optional
 
-from .check import check_docx
+from .check import check_docx, unnumbered_pages
 from .rules import RuleError, Rules
 from .safe_zip import DocxError
 
@@ -45,8 +45,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(json.dumps(out, ensure_ascii=False))
             return 3
         labels = page_labels(convert_to_pdf(data), rules.page_num)
-        # A decimal front matter restarts at 1, so the cover rule only holds when the first page is unnumbered.
-        num = verify_numbering(labels, front_roman=rules.front_roman, cover_unnumbered=True) if args.kind == "tez" else None
+        num = None
+        if args.kind == "tez":
+            blank = unnumbered_pages(rules.sections or ())
+            num = verify_numbering(labels, front_roman=rules.front_roman, unnumbered_pages=blank)
         article_ok = args.kind == "makale" and labels[:1] == ["1"] and labels == [str(i + 1) for i in range(len(labels))]
         ok = num.ok if num else article_ok
         out["libreoffice"] = {

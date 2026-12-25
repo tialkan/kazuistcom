@@ -36,7 +36,7 @@ En küçük madde listesi [K15] [K16] [K17] [K18] [K19]:
 | Konu | Madde | Ölçüt | Depo |
 |---|---|---|---|
 | Parola | 6.2.1 L1 | En az 8, önerilen 15 karakter | 10 (`apps/web/src/server/auth/auth.ts:150`), uygun |
-| Parola | 6.2.4 L1 | En yaygın 3.000 parola reddedilir | Denetim bulunamadı |
+| Parola | 6.2.4 L1 | Uygulamanın parola kuralına uyan (bizde en az 10 karakter) en yaygın 3.000 parola reddedilir | Var: `common-passwords.ts` (PR #143) |
 | Parola | 6.2.7 L1 | Yapıştırma ve parola yöneticisi serbest | e2e ile sınanmalı |
 | Deneme sınırı | 6.3.1 L1 | Kaba kuvvete karşı belgeli önlem | Valkey sınırlayıcı var |
 | Kod | 6.5.5 L2 | Bant dışı kod en çok 10 dakika | 600 sn, 5 deneme (`auth.ts:170`), uygun |

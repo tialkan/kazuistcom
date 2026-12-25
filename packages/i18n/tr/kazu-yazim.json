@@ -1,0 +1,40 @@
+{
+  "dipnot": {
+    "isaret": "Dipnot",
+    "ekle": "Dipnot ekle",
+    "kisayol": "Dipnot ekle (Ctrl ya da Cmd, Alt ve F)",
+    "baslik": "Dipnot {n}",
+    "alan": "Dipnot {n} metni",
+    "yerTutucu": "Kaynağın künyesini ya da açıklamanızı yazın",
+    "italik": "İtalik",
+    "don": "Metne dön",
+    "sil": "Dipnotu sil",
+    "liste": "Dipnotlar",
+    "bos": "Boş dipnot",
+    "kelime": "dipnotlarda {n}"
+  },
+  "word": {
+    "icindekiler": "İçindekiler",
+    "hazir": "Word dosyanız indirildi.",
+    "tahmin": "İçindekilerdeki sayfa numaraları tahminidir. Teslimden önce Word'de içindekiler listesine sağ tıklayıp \"Alanı Güncelleştir\" komutuyla yenileyin.",
+    "eksikNumara": "Bazı başlıkların sayfa numarası hesaplanamadı ve boş bırakıldı.",
+    "girisYok": "\"Giriş\" başlığı bulunamadığı için metnin tamamı 1'den başlayan rakamlarla numaralandı.",
+    "bosDipnot": "Boş dipnot sayısı: {n}.",
+    "kapat": "Kapat",
+    "aktarilamayan": "Word dosyası hazırlanmadı: taslakta Word'e aktarılamayan içerik var ({turler}). Hiçbir şey eksik kalmasın diye dosya indirilmedi; metniniz olduğu gibi duruyor.",
+    "hata": "Word dosyası hazırlanamadı. Metniniz olduğu gibi duruyor; sayfayı yenileyip yeniden deneyin.",
+    "tur": {
+      "table": "tablo",
+      "image": "görsel",
+      "atif": "atıf",
+      "gonderme": "gönderme",
+      "math": "formül"
+    }
+  },
+  "acilamadi": {
+    "baslik": "Bu taslak bu sürümde açılamıyor",
+    "metin": "Taslakta bu sayfanın tanımadığı içerik var: {turler}. Metniniz silinmedi ve değiştirilmedi. Sayfayı yenileyip yeniden deneyin.",
+    "yapi": "beklenmeyen belge yapısı",
+    "don": "Başlangıca dön"
+  }
+}

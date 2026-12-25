@@ -58,6 +58,8 @@ export class ValkeyRateLimitStore implements RateLimitStore {
 export const rules = {
   /** Sign in, sign up, OTP and passkey ceremonies under /api/auth, per IP. */
   authIp: { name: 'auth-ip', limit: 30, windowSec: 60 },
+  /** Sign ups per IP. Apart from codeIp: a sign up sends no mail, the address check after it does. */
+  signUpIp: { name: 'sign-up-ip', limit: 5, windowSec: 600 },
   /** Requests that send an e-mail code, per IP. */
   codeIp: { name: 'code-ip', limit: 5, windowSec: 600 },
   /** edu.tr code requests per user. */

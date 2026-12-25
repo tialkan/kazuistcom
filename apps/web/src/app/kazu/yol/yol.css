@@ -1,0 +1,127 @@
+/* /kazu: the student's own answers (setup, permissions, the university's rule). kazu.css holds the shared parts; the
+   doubled class wins over it whichever file loads first. */
+.yol-secim,
+.kural-secenekler {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.yol-secim legend,
+.kural-secenekler legend {
+  padding: 0;
+  font-weight: 600;
+}
+.yol-secim > .kazu-soluk,
+.kural-secenekler > .kazu-soluk {
+  margin: 2px 0 8px;
+}
+.yol-secim label,
+.kural-secenek {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 0;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.yol-secim label + label,
+.kural-secenek + .kural-secenek {
+  border-top: 1px solid var(--kz-color-border);
+}
+.yol-secim input,
+.kural-secenek input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--kz-color-text);
+}
+.kural-secenek small {
+  display: block;
+}
+.yol-secim__ya {
+  margin: 4px 0;
+  color: var(--kz-color-text-muted);
+}
+.yol-secim__hata {
+  margin: 4px 0 0;
+  color: var(--kz-color-danger);
+  font-weight: 600;
+}
+.yol-kisa.yol-kisa {
+  max-width: 260px;
+}
+
+/* a permission or a declaration that is not complete: noticeable, not an alarm */
+.yol-uyari {
+  color: var(--kz-color-warning);
+}
+div.yol-uyari {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--kz-color-warning);
+  background: var(--kz-color-surface-muted);
+  color: var(--kz-color-text);
+}
+div.yol-uyari p {
+  margin: 0 0 4px;
+}
+small.yol-uyari {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* the question an older journey has not answered yet */
+.yol-durum {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--kz-color-border);
+  border-radius: var(--kz-radius-sm);
+}
+.yol-durum p {
+  margin: 0 0 8px;
+}
+.kazu .yol-ise-git {
+  min-height: 44px;
+  margin-top: 10px;
+}
+
+/* the university's rule */
+.kural-kapali h4 {
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+}
+.kural-kapali ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.kural-kapali li {
+  padding: 4px 0;
+}
+.kural-is {
+  margin: 12px 0;
+  font-size: 0.95rem;
+}
+.kural-is summary {
+  min-height: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kural-is ul {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+.kural-is a {
+  color: inherit;
+}
+.kural-is .kazu-soluk {
+  margin-bottom: 8px;
+}
+
+/* what the copy button answers */
+.kazu-beyan [role='status'] p {
+  margin: 8px 0 0;
+}

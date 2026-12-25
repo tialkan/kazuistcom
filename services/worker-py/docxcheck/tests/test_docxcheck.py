@@ -6,6 +6,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import re
 import zipfile
 from pathlib import Path
 from typing import Callable, Dict
@@ -17,6 +18,7 @@ from fastapi.testclient import TestClient
 from docxcheck import safe_zip
 from docxcheck.api import make_router
 from docxcheck.check import check_docx, count_words, tr_key, tr_upper
+from docxcheck.__main__ import main
 from docxcheck.libreoffice import convert_to_pdf, page_labels, roman_value, soffice_path, verify_numbering
 from docxcheck.rules import RuleError, Rules
 from docxcheck.safe_zip import DocxError
@@ -70,7 +72,7 @@ class TestGeneratedTemplatesFollowTheirRules:
     def test_thesis_template_has_no_deviation(self) -> None:
         report = check_docx(tez(), Rules.from_dict("tez", TEZ_RULES))
         assert report["summary"]["uyumsuz"] == 0, [f for f in report["findings"] if f["status"] == "uyumsuz"]
-        assert report["sections"] == 2
+        assert report["sections"] == 3  # covers, front matter, main text
         keys = by_key(report)
         for core in ("mTop", "mBottom", "mLeft", "mRight", "font", "size", "line", "pageNum"):
             assert keys[core]["status"] == "uygun", core
@@ -131,6 +133,15 @@ class TestDeviationsAreCaught:
                                                                        '<w:pgNumType w:fmt="decimal"/>')})
         r = run(bad)["frontRoman"]
         assert r["status"] == "uyumsuz" and r["detail"] == "start_not_one"
+
+    def test_front_matter_without_any_number(self) -> None:
+        with zipfile.ZipFile(io.BytesIO(tez())) as z:
+            doc = z.read("word/document.xml").decode()
+        # drop the footer of the front matter: only the main text keeps one
+        refs = re.findall(r"<w:footerReference [^>]*/>", doc)
+        assert len(refs) == 2
+        bad = patch(tez(), {"word/document.xml": lambda s: s.replace(refs[0], "")})
+        assert run(bad)["pageNum"]["status"] == "uyumsuz"
 
     def test_single_section_thesis(self) -> None:
         r = run(makale(), kind="tez")
@@ -365,10 +376,19 @@ class TestLibreOfficeHeadless:
 
     def test_thesis_template_prints_roman_then_arabic(self) -> None:
         labels = page_labels(convert_to_pdf(tez()), "alt-orta")
-        result = verify_numbering(labels)
+        result = verify_numbering(labels, unnumbered_pages=3)
         assert result.ok, result.problems
-        assert result.front[0] == "" and result.front[1] == "ii"
+        # outer cover, inner cover and approval page are counted but print nothing
+        assert result.front[:4] == ["", "", "", "iv"]
         assert result.main[:2] == ["1", "2"]
+
+    def test_command_line_accepts_the_thesis_template(self, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+        rules = tmp_path / "kurallar.json"
+        rules.write_text(json.dumps(TEZ_RULES), encoding="utf-8")
+        code = main([str(FIX / "tez.docx"), "--kind", "tez", "--rules", str(rules), "--libreoffice"])
+        out = json.loads(capsys.readouterr().out)
+        assert code == 0, out["libreoffice"]["problems"]
+        assert out["libreoffice"]["ok"] is True
 
     def test_article_template_prints_arabic_from_one(self) -> None:
         labels = page_labels(convert_to_pdf(makale()), "alt-orta")
@@ -377,7 +397,7 @@ class TestLibreOfficeHeadless:
     def test_top_right_numbers_and_decimal_front_matter(self) -> None:
         data = (FIX / "tez-ust-sag.docx").read_bytes()
         labels = page_labels(convert_to_pdf(data), "ust-sag")
-        result = verify_numbering(labels, front_roman=False)
+        result = verify_numbering(labels, front_roman=False, unnumbered_pages=3)
         assert result.ok, result.problems
         report = check_docx(data, Rules.from_dict("tez", UST_SAG_RULES))
         assert report["summary"]["uyumsuz"] == 0, [f for f in report["findings"] if f["status"] == "uyumsuz"]

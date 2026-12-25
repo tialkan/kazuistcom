@@ -22,7 +22,8 @@ kaybı riskini artırır: kod gelmezse, yanlış adresle kayıt olunursa ya da p
 
 ## Sıradaki işler (önem sırasıyla)
 
-1. Göndericide bağlantı 10 sn, soket 60 sn zaman aşımı ve `requireTLS` (review A5; `altyapi.md` 126 ve sonrası).
+1. Yapıldı (PR #143): `smtpOptions` web ve işçide ortaktır, gönderimin toplam üst sınırı 12 sn, TLS zorunludur. Yalnız bağlantı ve
+   soket süresi yetmez: yavaş yavaş cevap veren sunucu ikisini de aşmadan dakikalarca oyalar.
 2. E-posta doğrulama adımı (review A2): yanlış adresle açılan hesap parolasını sıfırlayamaz.
 3. En yaygın parolaların reddi (ASVS 6.2.4, L1).
 4. Personel kurtarma yolu (review A1): karar Tarık'ındır; ikinci passkey'in zorunlu olması en basit seçenektir.

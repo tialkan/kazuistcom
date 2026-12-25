@@ -1,3 +1,38 @@
+## 25 Aralık 2026, yazma: gerçek Word dosyası (yazma/word-dosyasi, yol haritası 1.3)
+
+- `/kazu`: dipnot (`kazu/_editor/`), tezde dolu içindekiler ve Roma/Arap sayfa bölümleri, blok kimlikleri, tanınmayan
+  içerikte açık hata. Sayfa numaraları tahminidir; `updateFields` yazılmaz (`yazma/_cekirdek/sayfa-tahmini.ts`).
+- `/yazma` tez şablonu: dış kapak, iç kapak ve onay sayfası numarasız, artık üç bölüm; docxcheck buna göre.
+- `analiz.ts` dipnotu görmez: panele dipnotsuz belge verilir; Kazu'nun dipnotları okuyup okumayacağı açık karardır.
+- Açık: dosya Word ve Google Dokümanlar'da açılıp `eval/rules/el-kontrol-kaydi.md` doldurulmadı.
+
+## 25 Aralık 2026, öğrenciyi riske sokmayan yolculuk (tez-danismani/riskten-koruma)
+
+- Kazu'ya giden tek yol `apps/web/src/app/kazu/_cekirdek/kural.ts` içindeki `kapidanSor`: üniversitenin yapay zekâ kuralını
+  gönderimden hemen önce okur. Beş cevaptan biri "izin veriyor, ama taslak yüklemeyi yasaklıyor". `sor` başka yerden çağrılmaz, test yakalar. Davranış: `docs/kazu/danismanlik-ilkeleri.md`.
+- `/kazu/yol`: "İzinler" aşaması, kurulumda "Hangilerini bitirdiniz?", "Bu işe git" düğmesi, sekiz bilgili beyan taslağı.
+- Yolculuk belgesindeki yeni alanlar isteğe bağlıdır; boşken yazılmaz, yoksa hesap kopyası değişmiş görünür (`hesap.ts`).
+- Açık: `kazu.yz.kural.v1` çerez metninde ve envanterde yok (`docs/istekler/tez-danismani-kurum-kurali-kaydi.md`).
+
+## 25 Aralık 2026, yz-gecidi: güvenilir cevap (yz-gecidi/guvenilir-cevap)
+
+- Yarım cevap artık hatadır (`yarim_cevap`): sınır, kopan akış ya da eksik son satır. Kendiliğinden yeniden deneme yok.
+- `/ara` özeti yarıda kalırsa cümleler ekrandan kalkar, yalnız hata görünür (`OzetAlani.tsx`, `byok.spec.ts`).
+- Her sağlayıcı hatasının kendi türü ve mesajı var: `BYOK_ERROR_KINDS` ile `byok.json` `ozetHata` birlikte değişir (test).
+- Düşünme düzeyi her çağrıda açık; sınıra 2.000 token ve 45 saniye eklenir (`REASONING_RESERVE`), canlı ölçülmedi.
+- "Bu cihazda hatırla" kalktı; eski kalıcı anahtar ilk okumada oturuma taşınır ve silinir. Hukuki metinler hâlâ anıyor.
+- Görünmez karakterler maskelemeden önce silinir; plaka kuralı kanıtlı künyeyi atlar, bilinen açığı ve
+  kaynaklar `packages/ai-gateway/SAGLAYICILAR.md` sonunda.
+
+## 25 Aralık 2026, hesap sağlamlığı (kimlik/hesap-saglamligi)
+
+- Kod isteyen form, e-posta sunucusu takılırsa en geç 12 saniyede 503 verir. `localhost` dışında şifresiz gönderim yok;
+  `MAIL_SMTP_URL` sorgu parametreleri yok sayılır (nodemailer'da güvenlik ayarını eziyorlardı).
+- Kayıttan sonra ve `/hesap/eposta` sayfasında adres kodla doğrulanır, yanlışsa düzeltilir. Doğrulanmış adres değişmez:
+  bunun için yeniden kimlik doğrulama gerekir, o akış yok.
+- Yaygın parolalar kayıt, sıfırlama ve değiştirmede reddedilir: `server/auth/common-passwords.ts` (kaynak ve lisans içinde).
+- `/api/health` posta denetimi gönderimle aynı kuralı kullanır (`deps.ts` `mailTransport`): şifresiz sağlayıcı "ok" sayılmaz.
+
 ## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
 
 - İşlerin sırası, sahibi ve ölçütü `docs/yol-haritasi.md`'dedir; plan.md 17.2 ve 18.2'nin yerini alır.

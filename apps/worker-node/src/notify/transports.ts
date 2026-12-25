@@ -11,6 +11,53 @@ import type {
   WebPushTransport,
 } from './types.ts';
 
+export interface SmtpLimits {
+  /** DNS, TCP, greeting and the TLS upgrade together (nodemailer connectionTimeout). */
+  connectMs: number;
+  /** Longest silence on an open connection (nodemailer socketTimeout). */
+  idleMs: number;
+}
+
+const isLoopback = (host: string) =>
+  host === 'localhost' || host === '[::1]' || /^127(\.\d{1,3}){3}$/.test(host);
+
+/** A password with a bare percent sign is taken as written. */
+const decoded = (v: string) => {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+};
+
+/**
+ * nodemailer options for MAIL_SMTP_URL. Port 465 or smtps: speaks TLS from the first byte; every other port must
+ * upgrade with STARTTLS before the login and the message, otherwise nothing is sent (requireTLS). Plain text is left
+ * to a mail catcher on this machine (Mailpit); tests pass `plainLoopback` false to meet the production rule there.
+ * The URL is read here because nodemailer lets its query string override these options, so a query string is ignored.
+ * apps/web/src/server/auth/mailer.ts keeps the same function; change both.
+ */
+export function smtpOptions(url: string, limits: SmtpLimits, plainLoopback = true) {
+  // The error of URL carries its input, that is the provider password; it must not reach a log.
+  if (!URL.canParse(url)) throw new Error('MAIL_SMTP_URL is not a valid URL');
+  const u = new URL(url);
+  const port = Number(u.port) || (u.protocol === 'smtps:' ? 465 : 587);
+  const secure = u.protocol === 'smtps:' || port === 465;
+  return {
+    host: u.hostname.replace(/^\[|\]$/g, ''),
+    port,
+    secure,
+    requireTLS: !secure && !(plainLoopback && isLoopback(u.hostname)),
+    auth: u.username ? { user: decoded(u.username), pass: decoded(u.password) } : undefined,
+    connectionTimeout: limits.connectMs,
+    greetingTimeout: limits.connectMs,
+    socketTimeout: limits.idleMs,
+  };
+}
+
+/** No reader waits for the worker, so a slow provider gets more time to take an attachment than on the web. */
+const workerLimits: SmtpLimits = { connectMs: 10_000, idleMs: 60_000 };
+
 /**
  * E-mail provider is abstract (plan 14.6: provider operated in Turkey, chosen by Tarik). SMTP
  * covers development (Mailpit, smtp://localhost:1025) and most providers.
@@ -19,10 +66,15 @@ export function smtpTransport(
   url: string,
   from = '"Kazuist" <bildirim@kazuist.com>',
   replyTo?: string,
+  smtp: { limits?: SmtpLimits; plainLoopback?: boolean } = {},
 ): EmailTransport {
-  const t = nodemailer.createTransport(url);
+  // Opened on first use: a malformed URL fails the mail job and does not stop the other jobs of the worker.
+  const open = () =>
+    nodemailer.createTransport(smtpOptions(url, smtp.limits ?? workerLimits, smtp.plainLoopback));
+  let t: ReturnType<typeof open> | undefined;
   return {
     async send(m: EmailMessage) {
+      t ??= open();
       const result = await t.sendMail({
         from,
         to: m.to,

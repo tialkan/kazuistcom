@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { AxeBuilder } from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
 
 /**
  * Sign up and sign in (gate "giris calisir", plan 10.1). The API flow runs through the real Better Auth
@@ -73,6 +74,100 @@ test.describe('account API flow', () => {
       data: { email: email(), password: 'kisa1', name: 'Kalite' },
     });
     expect(r.status()).toBe(400);
+  });
+});
+
+/** Mailpit of infra/docker-compose.dev.yml (HTTP API); the server under test sends its mail there. */
+const mailpit = process.env.KAZUIST_E2E_MAILPIT_URL ?? 'http://127.0.0.1:8025';
+
+/** The newest 6 digit code mailed to `to`. */
+async function kod(page: Page, to: string): Promise<string> {
+  let code = '';
+  await expect
+    .poll(async () => {
+      // Newest first (Mailpit GET /api/v1/messages).
+      const r = await page.request.get(`${mailpit}/api/v1/messages?limit=200`);
+      const { messages } = (await r.json()) as { messages: { To: { Address: string }[]; Snippet: string }[] };
+      const m = messages.find((x) => x.To.some((t) => t.Address === to));
+      code = /\b\d{6}\b/.exec(m?.Snippet ?? '')?.[0] ?? '';
+      return code;
+    })
+    .toMatch(/^\d{6}$/);
+  return code;
+}
+async function ihlalYok(page: Page) {
+  const r = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual(
+    [],
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+}
+
+test.describe('address check after sign up', () => {
+  test('a common password is refused with advice; a mistyped address is corrected and verified', async ({
+    page,
+    baseURL,
+    context,
+  }) => {
+    const reachable = await page.request.get(`${mailpit}/api/v1/messages?limit=1`).then(
+      (r) => r.ok(),
+      () => false,
+    );
+    // In CI Mailpit always runs, so an unreachable one is a failure there, not a skip.
+    test.skip(!process.env.CI && !reachable, 'Mailpit is not running');
+    await context.setExtraHTTPHeaders({ 'x-real-ip': origin(baseURL)['x-real-ip'] });
+    const wrong = email();
+    const right = email();
+
+    await page.goto('/kayit');
+    await page.getByLabel('E-posta').fill(wrong);
+    await page.getByLabel('Parola').fill('qwertyuiop');
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Hesap oluştur' }).click();
+    await expect(page.getByText('Bu parola çok yaygın')).toBeVisible();
+    await page.getByLabel('Parola').fill(password);
+    await page.getByRole('button', { name: 'Hesap oluştur' }).click();
+
+    // The address is shown at once, so the mistake is noticed here.
+    await expect(page.getByText(`${wrong} adresine 6 haneli bir kod gönderdik`)).toBeVisible();
+    // The account exists, so the page no longer asks to create one.
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('E-posta adresinizi doğrulayın');
+    await ihlalYok(page);
+    await page.getByRole('button', { name: 'Adresi düzeltin' }).click();
+    await page.getByLabel('Doğru e-posta adresiniz').fill(right);
+    await ihlalYok(page);
+    await page.getByRole('button', { name: 'Bu adrese kod gönderin' }).click();
+    await page.getByLabel('Doğrulama kodu').fill(await kod(page, right));
+    await page.getByRole('button', { name: 'Doğrulayın' }).click();
+    await expect(page.getByText(`E-posta adresiniz doğrulandı: ${right}`)).toBeVisible();
+    expect((await (await page.request.get('/api/v1/me')).json()).email).toBe(right);
+    await page.getByRole('link', { name: 'Devam edin' }).click();
+    await expect(page.getByRole('heading', { name: 'Hesabım' })).toBeVisible();
+    await expect(page.getByText('E-posta adresiniz doğrulanmadı')).toHaveCount(0);
+  });
+
+  test('the check can be skipped; /hesap reminds and /kazu stays open', async ({
+    page,
+    baseURL,
+    context,
+  }) => {
+    await context.setExtraHTTPHeaders({ 'x-real-ip': origin(baseURL)['x-real-ip'] });
+    const address = email();
+    await page.goto('/kayit');
+    await page.getByLabel('E-posta').fill(address);
+    await page.getByLabel('Parola').fill(password);
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Hesap oluştur' }).click();
+    await page.getByRole('link', { name: 'Daha sonra doğrulayın' }).click();
+    await expect(page.getByRole('heading', { name: 'E-posta adresiniz doğrulanmadı' })).toBeVisible();
+    await ihlalYok(page);
+    await page.getByRole('link', { name: 'Adresi doğrulayın veya düzeltin' }).click();
+    await expect(page.getByText(`Hesabınızdaki adres: ${address}`)).toBeVisible();
+    await ihlalYok(page);
+    await page.goto('/kazu');
+    await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeVisible();
   });
 });
 

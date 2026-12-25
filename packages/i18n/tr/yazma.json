@@ -155,7 +155,8 @@
       "indirildi": "Şablon indirildi: {ad}",
       "hata": "Şablon hazırlanamadı. Değerleri kontrol edip yeniden deneyin.",
       "hataliAlanlar": "Şu alanlar geçersiz: {liste}.",
-      "ipucu": "Dosyayı Word'de açınca \"alanlar güncellensin mi\" diye sorarsa Evet deyin; içindekiler tablosu başlıklardan dolar. Dipnotlar için Zotero veya EndNote kullanıyorsanız dipnot stili hazırdır.",
+      "ipucuTez": "Tez şablonundaki içindekiler tablosunun sayfa numaraları tahminidir. Metninizi yazdıktan sonra Word'de tabloya sağ tıklayıp \"Alanı Güncelleştir\" komutuyla yenileyin.",
+      "ipucu": "Dipnotlar için Zotero veya EndNote kullanıyorsanız dipnot stili hazırdır.",
       "tarayici": "Şablon tarayıcınızda üretilir; kurallarınız bu adımda sunucuya gönderilmez."
     },
     "denetim": {
