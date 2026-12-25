@@ -159,6 +159,13 @@ test('semesters that do not count are taken off before a limit is called passed'
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
   await expect(asamalar(page)).not.toContainText('sonuydu');
   await expect(asamalar(page)).toContainText('En geç 8. yarıyılın sonu, 1 yarıyıl var');
+  // The regulation leaves these semesters out of the longest duration only, so an earlier limit says so.
+  await expect(asamalar(page)).not.toContainText('yalnız azami süre için');
+  await page.getByRole('button', { name: 'Program, yarıyıl ve bitenleri değiştir' }).click();
+  await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('6');
+  await page.getByRole('checkbox', { name: 'Derslerimi ve seminerimi' }).uncheck();
+  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await expect(asamalar(page)).toContainText('yalnız azami süre için');
 });
 
 test('the institute’s rules are asked once and stand again before the thesis is handed in', async ({

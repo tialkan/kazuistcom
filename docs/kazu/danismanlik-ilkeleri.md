@@ -166,6 +166,7 @@ gizlenmiş talimata karşı tam koruma değildir.
 
 Enstitünün süreden saymadığı yarıyıllar (doğum sonrası ek süre m. 35/9, afet ve salgın m. 35/8, enstitü kuralı saymıyorsa
 kayıt dondurma) önce düşülür. Öğrenciye yalnız sayısı sorulur, nedeni sorulmaz. Süre öğrencinin kendi saydığı yarıyılla yazılır.
+Yönetmelik bunu yalnız azami süre için söyler; öbür aşamalarda Kazu bunu yazar ve enstitüye sordurur.
 
 ### Kurumun belirlediği konular
 
