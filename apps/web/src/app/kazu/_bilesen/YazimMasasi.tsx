@@ -363,16 +363,6 @@ function Giris({
         <h1 id="kazu-soru">{G.soru}</h1>
         <p className="kazu-soluk">{G.alt}</p>
         <Betiksiz />
-        {kayitli ? (
-          <div className="kazu-giris__kayitli">
-            <p>
-              {G.kayitli}: <strong>{kayitli.baslik?.trim() || G.adsiz}</strong>
-            </p>
-            <button type="button" className={sinif('devam')} onClick={() => void onDevam?.()}>
-              {G.devam}
-            </button>
-          </div>
-        ) : null}
         <fieldset className="kazu-giris__form" disabled={!hazir} aria-labelledby="kazu-soru">
           <div className="kazu-turler" role="radiogroup" aria-labelledby="kazu-soru">
             {SECIM.map((t) => (
@@ -382,13 +372,27 @@ function Giris({
               </label>
             ))}
           </div>
-          {tur === 'tez' ? (
+          {/* The saved draft takes the place of the advice for a new student, so nothing moves when it is found. */}
+          {kayitli || tur === 'tez' ? (
             <div className="kazu-giris__yol">
-              <p>{G.yolAlt}</p>
-              <Link href="/kazu/yol" className={sinif('yol')}>
-                {G.yol}
-              </Link>
-              <p className="kazu-soluk">{G.dogrudan}</p>
+              {kayitli ? (
+                <>
+                  <p>
+                    {G.kayitli}: <strong>{kayitli.baslik?.trim() || G.adsiz}</strong>
+                  </p>
+                  <button type="button" className={sinif('devam')} onClick={() => void onDevam?.()}>
+                    {G.devam}
+                  </button>
+                </>
+              ) : (
+                <p>{G.yolAlt}</p>
+              )}
+              {tur === 'tez' ? (
+                <Link href="/kazu/yol" className={sinif('yol')}>
+                  {G.yol}
+                </Link>
+              ) : null}
+              {kayitli ? null : <p className="kazu-soluk">{G.dogrudan}</p>}
             </div>
           ) : null}
           <label className="kazu-alan">
