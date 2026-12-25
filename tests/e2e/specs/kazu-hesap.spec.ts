@@ -110,6 +110,7 @@ test('the thesis journey follows the student to another device', async ({ page, 
   await oturum(page, 'sign-up', email, baseURL);
   await page.goto('/kazu/yol');
   await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('2');
+  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
   await sakla(page);
   await page.getByRole('checkbox').first().check();

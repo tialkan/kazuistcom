@@ -1,0 +1,51 @@
+/**
+ * The gate in front of every AI request of /kazu. A university may forbid uploading a thesis draft, and the student
+ * carries the disciplinary risk, so nothing leaves the browser before the student has said what the rule is. This is
+ * the only file that may call `sor`; hiding the button is not enough, because the answer can change in another tab.
+ */
+import type { ByokSettings } from '@kazuist/ai-gateway/browser';
+import type { GorevId } from './istem.ts';
+import { sor, type Cevap, type Hazir } from './yorum.ts';
+import { kuralOku, type Kural } from './yz-kayit.ts';
+
+/**
+ * Steps that stay open while the rule is unknown: the research question and the preparation for an exam or a defence.
+ * Everything that is thesis text, or a summary of it, stays closed. A new step has to be decided here to compile.
+ */
+const BILINMEZKEN: Record<GorevId, boolean> = {
+  konu: true,
+  iddia: true,
+  yeterlik: true,
+  savunma: true,
+  oneri: false,
+  izleme: false,
+  yapi: false,
+  vaka: false,
+  bolum1: false,
+  bolum2: false,
+  bolum3: false,
+  bolum4: false,
+};
+
+export function gonderimAcik(k: Kural | null, g: GorevId): boolean {
+  if (!k || k.cevap === 'yok') return false;
+  return k.cevap === 'bilinmiyor' ? BILINMEZKEN[g] : true;
+}
+
+/** The university's rule, as the student gave it, does not allow this request. */
+export class KuralKapaliHatasi extends Error {
+  constructor() {
+    super('closed by the university rule');
+    this.name = 'KuralKapaliHatasi';
+  }
+}
+
+/** Asks Kazu, if the rule allows it at this moment; the stored answer is read again right before the request. */
+export async function kapidanSor(
+  h: Hazir,
+  ayar: ByokSettings,
+  opt: Parameters<typeof sor>[2] = {},
+): Promise<Cevap> {
+  if (!gonderimAcik(kuralOku(), h.gorev)) throw new KuralKapaliHatasi();
+  return sor(h, ayar, opt);
+}

@@ -1,3 +1,11 @@
+## 25 Aralık 2026, öğrenciyi riske sokmayan yolculuk (tez-danismani/riskten-koruma)
+
+- Kazu'ya giden tek yol `apps/web/src/app/kazu/_cekirdek/kural.ts` içindeki `kapidanSor`: üniversitenin yapay zekâ kuralını
+  gönderimden hemen önce okur. `sor` başka yerden çağrılmaz, test yakalar. Davranış: `docs/kazu/danismanlik-ilkeleri.md`.
+- `/kazu/yol`: "İzinler" aşaması, kurulumda "Hangilerini bitirdiniz?", "Bu işe git" düğmesi, sekiz bilgili beyan taslağı.
+- Yolculuk belgesindeki yeni alanlar isteğe bağlıdır; boşken yazılmaz, yoksa hesap kopyası değişmiş görünür (`hesap.ts`).
+- Açık: `kazu.yz.kural.v1` çerez metninde ve envanterde yok (`docs/istekler/tez-danismani-kurum-kurali-kaydi.md`).
+
 ## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
 
 - İşlerin sırası, sahibi ve ölçütü `docs/yol-haritasi.md`'dedir; plan.md 17.2 ve 18.2'nin yerini alır.
