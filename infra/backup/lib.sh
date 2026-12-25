@@ -184,29 +184,44 @@ deletion_sql() {
       -v keep_days="$((KEEP_DAYS + SLACK_DAYS))" -f -
 }
 
-# A new server has no local list: continue the one in the repository, never start an empty one over it. Returns 1 when
-# the repository has none (first run); an unreachable repository stops the script.
+# Adds the newest list of the repository to the local one (per account the later request wins). A new server has no
+# local list, and a server that was rolled back to a machine snapshot has an old one; neither may replace the newer list.
+# Returns 1 when there is no list anywhere (first run); an unreachable repository stops the script.
 fetch_deletions() {
   local list="$WORK_DIR/deletions.tsv" found
-  [ ! -f "$list" ] || return 0
   mkdir -p "$WORK_DIR"
   RESTIC_MOUNTS=()
   found="$(restic_run snapshots --host "$RESTIC_HOST" --tag deletions --json)" || die "deletion list not readable"
-  case "$found" in *'"id"'*) ;; *) return 1 ;; esac
-  restic_run dump --host "$RESTIC_HOST" --tag deletions latest /backup/deletions/deletions.tsv >"$list.new" ||
+  case "$found" in *'"id"'*) ;; *) [ -f "$list" ] && return 0 || return 1 ;; esac
+  restic_run dump --host "$RESTIC_HOST" --tag deletions latest /backup/deletions/deletions.tsv >"$list.repo" ||
     die "deletion list not readable"
+  [ ! -f "$list" ] || cat "$list" >>"$list.repo"
+  LC_ALL=C sort -t "$(printf '\t')" -k1,1 -k2,2r -k3,3r "$list.repo" | awk -F '\t' '!seen[$1]++' >"$list.new"
   mv "$list.new" "$list"
-  log "deletion list taken from the repository"
+  rm -f "$list.repo"
 }
 
-# export_deletions <container>: refreshes the local list from the live database.
+# listed_active <container> <database>: how many accounts on the list are active in that database.
+listed_active() {
+  cut -f1 "$WORK_DIR/deletions.tsv" |
+    docker exec -i "$1" psql -X -U "$PG_USER" -d "$2" -v ON_ERROR_STOP=1 -tAq \
+      -c "CREATE TEMP TABLE l (id uuid)" -c "COPY l FROM stdin" \
+      -c "SELECT count(*) FROM users u JOIN l ON l.id = u.id WHERE u.deleted_at IS NULL"
+}
+
+# export_deletions <container>: refreshes the local list from the live database. An account that is on the list and
+# active stays on the list and raises an alert (disk-check.sh): either the database is older than the list, then
+# restore.sh, or support reopened the account, then backup.sh reopened <id>.
 export_deletions() {
-  local list="$WORK_DIR/deletions.tsv"
-  # Between a restore and its reapply step the database shows deleted accounts as active; exporting then would drop them.
+  local list="$WORK_DIR/deletions.tsv" active
+  # Between a restore and its reapply step the database shows deleted accounts as active.
   [ ! -e "$WORK_DIR/restore-pending" ] || die "a restore is not finished (restore.sh)"
-  fetch_deletions || : >"$list"
+  [ -f "$list" ] || : >"$list"
   deletion_sql "$1" "$PG_DB" "$list" export >"$list.new"
   mv "$list.new" "$list"
+  active="$(listed_active "$1" "$PG_DB")"
+  printf '%s\n' "$active" >"$WORK_DIR/deletions-active"
+  [ "$active" = "0" ] || log "accounts on the deletion list are active" "\"accounts\":${active}"
 }
 
 upload_deletions() {

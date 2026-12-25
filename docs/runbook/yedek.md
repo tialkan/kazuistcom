@@ -20,7 +20,7 @@ bir kova yeterlidir. Seçim ölçütleri en altta, "Tarık'tan gerekenler" böl�
 
 | Betik (`infra/backup/`) | İş |
 |---|---|
-| `backup.sh` | Yedek, saklama, günlük temizlik. Alt komutlar: `init`, `deletions`, `expire`, `snapshots` |
+| `backup.sh` | Yedek, saklama, günlük temizlik. Alt komutlar: `init`, `deletions`, `reopened`, `expire`, `snapshots` |
 | `restore-test.sh` | Geri yükleme testi; canlıya dokunmaz |
 | `restore.sh` | Canlı veritabanının yerine geri yükler ve silinen hesapları yeniden siler. Yıkıcıdır, Tarık onayı ister |
 | `retention-test.sh` | Saklama süresinin testi; geçici depoda haftaları benzetir. CI her PR'da koşar |
@@ -64,8 +64,15 @@ Hesap silme isteği hesabı hemen kapatır, oturumları bitirir ve 14 gün sonra
 | Yedekten sonra (silinmiş ya da bekliyor) | Hesap yedekte açık görünür. `restore.sh` silme listesindeki hesapları uygulama açılmadan yeniden kapatır, oturumlarını siler ve silme işini ilk tarihiyle yeniden kuyruğa koyar |
 
 Liste veritabanının dışında, `/var/lib/kazuist-backup/deletions.tsv` dosyasında ve restic deposunda durur. Bir kayıt silme
-tamamlandıktan 23 gün sonra listeden düşer; o günden sonra hesabı geri getirebilecek yedek kalmamıştır. Destek ile yeniden
-açılan hesap listeden kendiliğinden çıkar.
+tamamlandıktan 23 gün sonra listeden düşer; o günden sonra hesabı geri getirebilecek yedek kalmamıştır. Her yüklemeden önce
+depodaki son listeyle birleştirilir; eski bir sunucu listesi yenisinin yerine geçemez.
+
+Listedeki bir hesap veritabanında açık görünürse `disk-check.sh` `deleted-account-active` uyarısı verir. İki nedeni olur:
+
+- Sunucu eski bir sağlayıcı anlık görüntüsüne döndürülmüştür. Uygulamalar durdurulur ve `restore.sh` çalıştırılır; betik son
+  veritabanı yedeğini ve depodaki listeyi uygular.
+- Destek hesabı kullanıcının isteğiyle yeniden açmıştır. Listeden çıkarılır, yoksa sonraki geri yüklemede silinir:
+  `/opt/kazuist/infra/backup/backup.sh reopened <hesap numarası>`.
 
 Bu düzenin kapsamadıkları, geri yüklemeden sonra elle bakılır ve olay kaydına yazılır:
 
@@ -223,7 +230,7 @@ gelmeyince de uyarır (`izleme.md`).
 ## Tarık'tan gerekenler
 
 1. Yedek hedefini seçin. Aranan: SFTP (SSH anahtarıyla) ya da S3 uyumlu kova; AB ya da Türkiye konumu; veri işleme
-   sözleşmesi; silinen dosyayı kaç gün tuttuğu yazılı ve en çok 7 gün; başlangıçta 50 GB yeter. Aday ve fiyatlar
+   sözleşmesi; silinen dosyayı kaç gün tuttuğu yazılı ve en çok 7 gün; başlangıçta 50 GB (tahmin). Aday ve fiyatlar
    `docs/uzmanlik/altyapi.md`, "Storage Box ve restic" bölümünde. Ödeme sizindir.
 2. Seçince bana sağlayıcının adını, konumunu, kullanıcı adını ve silinen dosyayı tutma süresini yazın (gizli değildir).
    Parola ve anahtarı yazmayın; onları sunucu terminaline kendiniz girin.

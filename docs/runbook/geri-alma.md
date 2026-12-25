@@ -12,7 +12,7 @@ sağlık ve veri bütünlüğü yeniden test edilir.
 | Cloudflare ayarı | Değişiklik öncesi API cevabı | Aynı değeri geri yaz |
 | Coolify yapılandırması | restic `coolify` anlık görüntüsü (`source/.env`, `backups/`) | Coolify belgesindeki geri yükleme adımları, APP_KEY bu dosyadan |
 | Sağlayıcı güvenlik duvarı | Değişiklik öncesi kural listesi (ekran görüntüsü) | Aynı kuralları geri yaz |
-| Sunucu | Büyük yükseltme öncesi sağlayıcının sunucu anlık görüntüsü; iş bitince, en geç 7 günde silinir (`yedek.md`, "Saklama") | Sağlayıcı paneli; Hetzner'de Server > Snapshots > Rebuild (Tarık onayıyla; disk üzerine yazar). Sonra silme listesi yeniden uygulanır: `restore.sh` |
+| Sunucu | Büyük yükseltme öncesi sağlayıcının sunucu anlık görüntüsü; iş bitince, en geç 7 günde silinir (`yedek.md`, "Saklama") | Sağlayıcı paneli; Hetzner'de Server > Snapshots > Rebuild (Tarık onayıyla; disk üzerine yazar). Sunucudaki veritabanı ve silme listesi eskidir: uygulamalar açılmadan `restore.sh` çalıştırılır (`yedek.md`, "Silinen hesaplar") |
 
 ## Uygulama geri alma (en sık)
 

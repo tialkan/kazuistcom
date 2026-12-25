@@ -1,6 +1,6 @@
 -- Prints the next deletion list: what the live database knows, plus earlier rows it no longer knows (the purge deletes
--- the users row and the finished job is pruned after 14 days). Left out: accounts that are active again in the live
--- database, and purges older than :keep_days, which no backup can bring back any more.
+-- the users row and the finished job is pruned after 14 days) or shows as active (lib.sh, export_deletions). Left out:
+-- purges older than :keep_days, which no backup can bring back any more.
 WITH live AS (
   -- Requested and not purged yet; or purged with a row kept for legal retention (tombstone e-mail, account/purge.ts).
   SELECT u.id AS user_id, u.deleted_at AS requested_at, coalesce(j.run_after, u.updated_at) AS purge_at,
@@ -22,7 +22,6 @@ WITH live AS (
   SELECT d.user_id, d.requested_at, d.purge_at, false
   FROM deletion_list d
   WHERE NOT EXISTS (SELECT 1 FROM live l WHERE l.user_id = d.user_id)
-    AND NOT EXISTS (SELECT 1 FROM users u WHERE u.id = d.user_id)
 )
 SELECT user_id, requested_at, purge_at
 FROM merged

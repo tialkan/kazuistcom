@@ -166,4 +166,16 @@ wait_users 2
   fail "the waiting period was not kept"
 up
 in_network 'wget -q -O - http://web:3000/api/health; echo'
+
+echo "-- server rolled back to an old machine snapshot: database and local list are older than the repository"
+"${sudo[@]}" rm -rf "$tmp/rolled" && "${sudo[@]}" cp -a "$tmp/new" "$tmp/rolled"
+request_deletion "$stay" '14 days'
+B new backup.sh deletions
+q "UPDATE users SET deleted_at = NULL WHERE id = '$stay'; DELETE FROM jobs WHERE dedupe_key = 'account.purge:$stay'"
+B rolled backup.sh >"$tmp/rolled.log" 2>&1 || { cat "$tmp/rolled.log"; fail "backup after the rollback"; }
+"${sudo[@]}" grep -q "^$stay" "$tmp/rolled/deletions.tsv" || fail "the old list replaced the newer one"
+B rolled disk-check.sh 2>"$tmp/disk.log" || true
+grep -q deleted-account-active "$tmp/disk.log" || fail "no alert for an active account on the deletion list"
+CONFIRM=kazuist B rolled restore.sh
+[ "$(q "SELECT deleted_at IS NOT NULL FROM users WHERE id = '$stay'")" = t ] || fail "the account came back after the rollback"
 say "done"

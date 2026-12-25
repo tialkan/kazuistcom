@@ -5,8 +5,8 @@
 #   KAZUIST_RESTORE_CONFIRM=kazuist restore.sh [postgres-snapshot-id]     default: the latest postgres snapshot
 #
 # 1. Stops web, worker-node and worker-py; nobody can sign in and no job runs until step 5 is done.
-# 2. Refreshes the deletion list from the current database when it still has one (rollback), otherwise takes the list
-#    from the repository (new server).
+# 2. Takes the newest deletion list from the repository and adds what the current database knows, when it still has data
+#    (rollback).
 # 3. Downloads the snapshot (restic --verify) and checks its SHA256SUMS. Nothing has been changed up to here.
 # 4. Drops and recreates the database, pg_restore in a single transaction, ANALYZE (a dump carries no statistics).
 # 5. Marks the accounts deleted since that backup as deleted again and queues their purge.
@@ -45,12 +45,9 @@ has_users="$(docker exec "$pg" psql -X -U "$PG_USER" -d postgres -tAq -c "SELECT
 if [ "$has_users" = "1" ]; then
   has_users="$(docker exec "$pg" psql -X -U "$PG_USER" -d "$PG_DB" -tAq -c "SELECT to_regclass('public.users') IS NOT NULL")"
 fi
-if [ "$has_users" = "t" ] && [ ! -e "$pending" ]; then
-  export_deletions "$pg"
-else
-  fetch_deletions || [ "${KAZUIST_RESTORE_WITHOUT_LIST:-0}" = "1" ] || die "no deletion list; deleted accounts would come back"
-fi
+fetch_deletions || [ "${KAZUIST_RESTORE_WITHOUT_LIST:-0}" = "1" ] || die "no deletion list; deleted accounts would come back"
 [ -f "$list" ] || : >"$list"
+if [ "$has_users" = "t" ] && [ ! -e "$pending" ]; then export_deletions "$pg"; fi
 log "deletion list ready" "\"accounts\":$(wc -l <"$list" | tr -d ' ')"
 
 RESTIC_MOUNTS=(-v "$tmp:/restore")
@@ -69,6 +66,8 @@ docker exec "$pg" psql -X -q -U "$PG_USER" -d "$PG_DB" -v ON_ERROR_STOP=1 -c ANA
 log "database restored" "\"fetch_seconds\":$((t_fetch - t0)),\"restore_seconds\":$(($(date +%s) - t_fetch))"
 
 counts="$(deletion_sql "$pg" "$PG_DB" "$list" reapply)"
+[ "$(listed_active "$pg" "$PG_DB")" = "0" ] || die "a deleted account is still active"
+echo 0 >"$WORK_DIR/deletions-active"
 rm -f "$pending"
 log "deletions applied again" "$counts"
 log "done" "\"total_seconds\":$(($(date +%s) - t0))"
