@@ -41,6 +41,8 @@ export async function kos(
     istemOzeti: istemOzeti(),
     cevaplar: [],
   };
+  if (y.setSurumu !== set.surum || y.istemOzeti !== istemOzeti())
+    throw new Error('Kayıtlı koşu başka bir set ya da istemle yapılmış; yeni bir dosyayla baştan başlayın.');
   // A failed connection is asked again; a cut answer is a result and stays.
   y.cevaplar = y.cevaplar.filter((c) => !c.hata);
   for (let kosu = 1; kosu <= p.kosu; kosu++)
@@ -91,7 +93,7 @@ if (import.meta.main) {
   if ('hata' in a) dur(a.hata);
   const tarih = secenek('tarih') ?? new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tarih)) dur('--tarih YYYY-AA-GG biçiminde olmalı.');
-  const ad = `${model.replace(/[^a-z0-9.-]+/gi, '_')}-${effort}-${istemOzeti()}-${tarih}`;
+  const ad = `${model.replace(/[^a-z0-9.-]+/gi, '_')}-${effort}-set${set.surum}-${istemOzeti()}-${tarih}`;
   const yol = new URL(`./yanitlar/${ad}.json`, import.meta.url);
   mkdirSync(new URL('./', yol), { recursive: true });
   const y = await kos(

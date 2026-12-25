@@ -7,6 +7,24 @@ Kazu'nun yorumları işe yarıyor mu sorusunu iki insan okur cevaplar. Bu belge 
 kendi ailesinin yerleştirdiği kusuru daha kolay bulabilir. Bu yüzden set, ikinci okur kusurları etiketsiz bulana kadar
 geçici sayılır ve Claude ile alınan sonuç öbür modellerle karşılaştırılırken bu not rapora yazılır.
 
+## Set neyi sınıyor? (30-3)
+
+Model, ürünün gönderdiği yönergenin aynısını alır. Yönerge düzeye ve alana göre değişir; her taslağın başındaki "Aşama"
+satırı modelin de gördüğü bilgidir.
+
+| Yönergenin dalı | Sınayan taslaklar |
+|---|---|
+| Hukuk dışı alan | hukuk dışındaki 18 taslağın hepsi |
+| Rakip açıklama (hukuk dışında altıncı adım) | d16; hukuktaki karşılığı olan zor vaka d13 |
+| Yüksek lisans önerisi | d05, d20 |
+| Doktora niteliği | seçilmiş: d04; seçilmemiş: d08, d28 |
+
+Yazı masasındaki 16 taslakta düzey yazmaz, çünkü ürün masada düzeyi sormaz ve göndermez.
+
+30-3'te d16, ikinci düzeltme turu taslağı yerine rakip açıklama taslağı olarak yeniden yazıldı: rakip açıklamayı sınayan
+taslak yoktu, ikinci turu dört taslak daha sınıyor (d15, d22, d27, d29). Kusurlu taslaklarda ikinci tur ikiden
+bire indi, altıncı adım birden ikiye çıktı. 30 örnek, 54 kusur, 18 engelleyici ve bütün eşikler aynı kaldı.
+
 ## Okurlar
 
 İki kişi: lisansüstü tez danışmanlığı yapmış ya da jüride bulunmuş. En az biri hukukçu olsun, çünkü 12 taslak hukuk
@@ -48,3 +66,6 @@ Ortak kararla uyumu eşiği geçmeden sayısı kullanılmaz.
 - 30 örnek küçüktür: 18 engelleyicinin 15'ini bulmak, gerçek oranın kabaca yüzde 61 ile 94 arasında olmasıyla bağdaşır.
 - Yer bulma ile tanıma ayrıdır. Doğru cümleyi alıntılayıp yanlış şey söyleyen yorum yalnız yeri bulmuştur.
 - "Ölçülmedi" geçti demek değildir.
+- Niteliği seçilmemiş doktora taslağında yönerge modele hangi niteliğin hedeflendiğini sordurur. Bu soru yerinde bir yorumdur
+  ama listedeki kusurlardan biri değildir: `kusur` 0, `dogruluk` evet. d08'de dört kusur vardır ve öğrenci en çok dört yorum
+  görür; bu soru bir kusurun yerini alabilir. Eşikler bu dallardan önce yazıldı; ilk canlı koşuda d08'e ayrıca bakın.
