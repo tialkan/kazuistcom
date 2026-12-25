@@ -593,8 +593,11 @@ function Masa({
         return true;
       },
       kaybedildi() {
-        // Taken without asking: what is not stored yet is kept apart.
-        if (yerel.bekliyor()) void yerel.ayir(JSON.stringify(taslak()), 'baska-sekme');
+        // Taken without asking: what is not stored yet is kept apart, the words the autosave has not seen included.
+        const simdiki = taslak();
+        const kayitli = oku(yerel);
+        if (yerel.bekliyor() || !kayitli || imza(taslakIcerigi(simdiki)) !== imza(taslakIcerigi(kayitli)))
+          void yerel.ayir(JSON.stringify(simdiki), 'baska-sekme');
         salt();
         setKip('okuyan');
       },
