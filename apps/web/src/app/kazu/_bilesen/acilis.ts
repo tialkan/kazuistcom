@@ -1,5 +1,6 @@
 import tr from '@kazuist/i18n/tr/kazu.json';
 import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
+import { birlestir, doluSatirlar, duzeltmeler } from '../_cekirdek/duzeltme.ts';
 import { BOS_CALISMA, type PmDugum } from '../_cekirdek/analiz.ts';
 import {
   bagi,
@@ -15,6 +16,7 @@ import { taninmayanIcerik } from '../_editor/icerik.ts';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
 import type { TaslakKaydi } from '../_editor/taslak-kaydi.ts';
 import { YEDEK_EN_COK, yedekCoz } from '../_editor/yedek.ts';
+import { MASA_ADIMI } from './masa-adimi.ts';
 import { oku, type Taslak, type Tur } from './taslak.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
 
@@ -123,6 +125,11 @@ export function acilis({
       if (!(await sahipOl())) return;
       if (!ezmeOnayi(yerel)) return kilit.birak();
       yerel.yeni();
+      try {
+        window.localStorage.removeItem(MASA_ADIMI);
+      } catch {
+        // blocked storage remembers no step
+      }
       ac({ tur, baslik, govde: iskelet(tur), calisma: BOS_CALISMA });
     },
     async hesaptanAc(b: Belge) {
@@ -142,6 +149,8 @@ export function acilis({
     /** Restores a backup file. Nothing that is here is replaced without a yes. */
     async yedektenAc(dosya: File) {
       const H = yazim.yedek.hata;
+      // A student's first guess is the thesis itself: say where its text goes, not that the file is broken.
+      if (/\.(?:docx?|odt|rtf)$/i.test(dosya.name)) return mesaj(H.word);
       if (dosya.size > YEDEK_EN_COK) return mesaj(H.buyuk);
       const sonuc = yedekCoz(await dosya.text());
       if (!sonuc.ok) {
@@ -149,13 +158,25 @@ export function acilis({
         const turler = sonuc.turler.map(turAdi).join(', ');
         return mesaj(H.tanimaz.replace('{turler}', () => turler));
       }
-      const { yolculuk, yz } = sonuc.yedek;
+      const { yolculuk, yz, duzeltme } = sonuc.yedek;
       const gelen = sonuc.yedek.taslak as Taslak | null;
       // The record of AI use goes with the draft, or with the journey when the file holds no draft: a refused one leaves
       // nothing of itself here.
       const kayitAl = () => {
         const depo = tarayiciDeposu();
         if (yz && depo) kayitlariBirlestir(yz, depo);
+        if (!duzeltme) return;
+        // Joined, never replaced: rows written here since the backup stay.
+        let sigmayan = 0;
+        const oldu = duzeltmeler().degistir((l) => {
+          const b = birlestir(l, duzeltme);
+          sigmayan = b.sigmayan;
+          return b.satirlar;
+        });
+        if (!oldu) mesaj(tr.duzeltme.yedek.yazilamadi);
+        else if (sigmayan) mesaj(tr.duzeltme.yedek.sigmadi.replace('{n}', String(sigmayan)));
+        else if (!gelen && !yolculuk)
+          mesaj(tr.duzeltme.yedek.eklendi.replace('{n}', String(doluSatirlar(duzeltme).length)));
       };
       if (!gelen && !yolculuk) kayitAl();
       let acilacak: Taslak | null = null;
@@ -188,8 +209,9 @@ export function acilis({
         if (!eski || (!ayni && window.confirm(yazim.yedek.yolOnay))) {
           if (!(await yol.yaz(yolculuk, null))) return mesaj(H.yazilamadi);
           if (!gelen) {
-            kayitAl();
             mesaj(yazim.yedek.yolAcildi);
+            // After it: what could not be taken matters more.
+            kayitAl();
           }
         } else if (ayni && !gelen) kayitAl();
       }

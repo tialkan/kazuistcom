@@ -1,11 +1,12 @@
 /**
- * The backup file of /kazu: the draft, the thesis journey and the AI use list, as the student's own copy and the way
+ * The backup file of /kazu: the draft, the thesis journey, the correction list and the AI use list, as the student's own copy and the way
  * to another device without an account. Read with the schemas of the account contract, so a file is never more
  * trusted than a stored document. No account link travels in it: a restored text is nobody's newer version.
  */
 import { z } from 'zod';
 import { KazuTaslakBody, KazuYolculukBody } from '@kazuist/contracts';
 import type { PmDugum } from '../_cekirdek/analiz.ts';
+import { listeCoz, listeYaz, type Satir } from '../_cekirdek/duzeltme.ts';
 import { coz as yolculukCoz } from '../_cekirdek/yolculuk.ts';
 import { taninmayanIcerik } from './icerik.ts';
 
@@ -22,6 +23,8 @@ const Yedek = z.object({
   taslak: KazuTaslakBody.nullable(),
   yolculuk: KazuYolculukBody.nullable(),
   yz: z.array(z.unknown()).optional(),
+  // Since 26 December 2026; an earlier version opens the rest of the file and leaves this out.
+  duzeltme: z.unknown().optional(),
 });
 
 export interface YedekIcerigi {
@@ -29,6 +32,7 @@ export interface YedekIcerigi {
   taslak: Record<string, unknown> | null;
   yolculuk: Record<string, unknown> | null;
   yz?: unknown[];
+  duzeltme?: readonly Satir[];
 }
 
 const baglantisiz = (v: Record<string, unknown>) => {
@@ -47,6 +51,7 @@ export function yedekOlustur(i: YedekIcerigi, an = new Date()): string {
     taslak: i.taslak ? taslak : null,
     yolculuk: i.yolculuk ? baglantisiz(i.yolculuk) : null,
     ...(i.yz?.length ? { yz: i.yz } : {}),
+    ...(i.duzeltme?.length ? { duzeltme: listeYaz(i.duzeltme) } : {}),
   });
 }
 
@@ -68,6 +73,9 @@ export function yedekCoz(metin: string): YedekSonucu {
     const v = Yedek.safeParse(ham);
     if (!v.success) return { ok: false, neden: 'bicim' };
     const { taslak, yolculuk, baslik, yz } = v.data;
+    const duzeltme = v.data.duzeltme === undefined ? undefined : listeCoz(v.data.duzeltme);
+    // A list this version cannot read must not go missing without a word.
+    if (duzeltme === null) return { ok: false, neden: 'surum' };
     if (taslak) {
       const turler = taninmayanIcerik(taslak.govde as unknown as PmDugum);
       if (turler.length) return { ok: false, neden: 'tanimaz', turler };
@@ -79,6 +87,7 @@ export function yedekCoz(metin: string): YedekSonucu {
         taslak: taslak ? baglantisiz({ ...taslak, baslik }) : null,
         yolculuk: yolculuk ? baglantisiz(yolculuk) : null,
         ...(yz ? { yz } : {}),
+        ...(duzeltme?.length ? { duzeltme } : {}),
       },
     };
   } catch {

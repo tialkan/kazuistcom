@@ -118,7 +118,7 @@ describe('reminder text in notify.send references', () => {
     expect(sen).toEqual({
       title: 'Teslime 1 hafta var',
       body: 'Çalışmanız için 7 gün kaldı. Kalan 3.200 kelime, günlük hedef 458.',
-      path: '/kalemcik',
+      path: '/kazu/yol',
     });
     expect(renderKalemcikNotice('kalemcik:teslim0:siz:0:10:10:0:0')?.body).toContain('zaman ayırın');
   });
@@ -433,6 +433,6 @@ describe('the notify worker text for Kalemcik references', () => {
     const metin = render('kalemcik', ref);
     expect(metin).toEqual(renderKalemcikNotice(ref));
     expect(metin).not.toEqual(render('kalemcik'));
-    expect(metin.path).toBe('/kalemcik');
+    expect(metin.path).toBe('/kazu/yol');
   });
 });

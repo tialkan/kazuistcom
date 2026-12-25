@@ -66,6 +66,9 @@ Ortak kararla uyumu eşiği geçmeden sayısı kullanılmaz.
 - 30 örnek küçüktür: 18 engelleyicinin 15'ini bulmak, gerçek oranın kabaca yüzde 61 ile 94 arasında olmasıyla bağdaşır.
 - Yer bulma ile tanıma ayrıdır. Doğru cümleyi alıntılayıp yanlış şey söyleyen yorum yalnız yeri bulmuştur.
 - "Ölçülmedi" geçti demek değildir.
+- "Süzgeç: elenen ve nedeni" bölümü hangi kuralın kaç yorumu elediğini yazar. "Haksız eleme", ikinizin doğru deyip hazır metin
+  ve dış bilgi bulmadığı yorumlardan elenenlerdir. Bir koşuda yüzde 5'i aşarsa en çok haksız eleyen kural çıkarılır. Bunun için
+  elenen yorumları da etiketleyin; form onları gösterir ama elendiğini söylemez.
 - Doktora önerisinde ve savunmasında yönerge modele nitelik sorusunu da sordurur: seçilmişse (d04) yazılanların ona uyup
   uymadığını, seçilmemişse (d08, d28) hangisinin hedeflendiğini. Yerinde sorulmuşsa doğru bir yorumdur ama listedeki
   kusurlardan biri değildir: `kusur` 0, `dogruluk` evet. d04 ve d08'de dörder kusur vardır ve öğrenci en çok dört yorum

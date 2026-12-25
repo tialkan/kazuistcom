@@ -296,6 +296,7 @@ export function beyanYaz(y: Yolculuk, p: Partial<BeyanBilgisi>): Yolculuk {
  * a field here (a visit, a petition) leads to its own checkbox.
  */
 const IS_ALANI: Record<string, string> = {
+  'danisman.1': 'ilgi',
   'konu.1': 'gozlem',
   'konu.2': 'soru',
   'konu.3': 'yakin',
@@ -311,9 +312,14 @@ const IS_ALANI: Record<string, string> = {
   'izinler.4': 'b',
   'izinler.5': 'onayTarihi',
   'izleme.2': 'yapilan',
+  'izleme.3': 'duzeltme',
   'yazim.1': 'masa',
+  'yazim.4': 'duzeltme',
+  'yazim.5': 'masa',
   'teslim.1': 'masa',
   'savunma.1': 'katki',
+  'sonrasi.1': 'duzeltme',
+  'sonrasi.3': 'makale',
 };
 export const isAlani = (id: AsamaId, is: string): string | null => IS_ALANI[`${id}.${is}`] ?? null;
 
@@ -356,6 +362,76 @@ export const oneriKarari = (y: Yolculuk): OneriKarari | null =>
 export function oneriKararSonGun(y: Yolculuk): string | null {
   const k = oneriKarari(y);
   return k && ayEkle(y.alanlar['oneri.kararTarihi'] ?? '', KARAR_AYI[k]);
+}
+
+/** The jury's decision (9/7, 9/8, 22/6). A date of correction written before the question existed is an answer to it. */
+export const SAVUNMA_KARARLARI = ['kabul', 'duzeltme', 'ret'] as const;
+export type SavunmaKarari = (typeof SAVUNMA_KARARLARI)[number];
+export const savunmaKarari = (y: Yolculuk): SavunmaKarari | null =>
+  SAVUNMA_KARARLARI.find((k) => k === y.alanlar['sonrasi.karar']) ?? (y.duzeltmeTarihi ? 'duzeltme' : null);
+/** Without a decision the date goes too, or it would stand for one. */
+export const savunmaKarariYaz = (y: Yolculuk, k: SavunmaKarari | null): Yolculuk => ({
+  ...alanYaz(y, 'sonrasi.karar', k ?? ''),
+  duzeltmeTarihi: k ? y.duzeltmeTarihi : '',
+});
+
+/** A decision that sends the student back, and the stages that are done again because of it. */
+export interface GeriDonus {
+  yer: 'oneri' | 'sonrasi';
+  asamalar: readonly AsamaId[];
+}
+/**
+ * Thesis: the corrected text is handed in and defended again. The writing stays finished, or the permissions and a
+ * master's proposal that nobody asked about would come back as the next job. Proposal: only the change of advisor and
+ * topic reaches further back (21/3). Rejection of the thesis ends the programme, so nothing is opened again.
+ */
+const DONUSLER = (y: Yolculuk): (GeriDonus & { karar: string })[] => {
+  const o = y.duzey === 'yl' ? null : oneriKarari(y);
+  return [
+    ...(savunmaKarari(y) === 'duzeltme'
+      ? [
+          {
+            yer: 'sonrasi' as const,
+            asamalar: ['teslim', 'savunma', 'sonrasi'] as const,
+            karar: 'duzeltme',
+          },
+        ]
+      : []),
+    ...(o
+      ? [
+          {
+            yer: 'oneri' as const,
+            asamalar: o === 'ret_yeni' ? (['danisman', 'konu', 'oneri'] as const) : (['oneri'] as const),
+            karar: o,
+          },
+        ]
+      : []),
+  ];
+};
+const donusAnahtari = (yer: GeriDonus['yer']) => `${yer}.yenidenAcildi`;
+/**
+ * The stages to offer for reopening after a decision. Offered, never done by itself; and once for each decision, so a
+ * student who has finished them again, or said no, is not asked again.
+ */
+export function geriDonus(y: Yolculuk, yer: GeriDonus['yer']): GeriDonus | null {
+  const d = DONUSLER(y).find((x) => x.yer === yer);
+  if (!d || y.alanlar[donusAnahtari(yer)] === d.karar) return null;
+  const bitmis = d.asamalar.filter((id) => y.tamam[id]);
+  return bitmis.some((id) => id !== 'sonrasi') ? { yer, asamalar: bitmis } : null;
+}
+/** Opens the stages again with empty boxes; what was written in them stays. `ac` false: the student said no. */
+export function geriDon(y: Yolculuk, yer: GeriDonus['yer'], ac: boolean): Yolculuk {
+  const teklif = geriDonus(y, yer);
+  const d = DONUSLER(y).find((x) => x.yer === yer);
+  if (!teklif || !d) return y;
+  const yeni = alanYaz(y, donusAnahtari(yer), d.karar);
+  if (!ac) return yeni;
+  const acilan = new Set<string>(teklif.asamalar);
+  return {
+    ...yeni,
+    tamam: Object.fromEntries(Object.entries(yeni.tamam).filter(([id]) => !acilan.has(id))),
+    isler: Object.fromEntries(Object.entries(yeni.isler).filter(([k]) => !acilan.has(k.split('.')[0] ?? ''))),
+  };
 }
 
 /** The rules every institute sets for itself; the product asks for them and never shows a value of its own. */

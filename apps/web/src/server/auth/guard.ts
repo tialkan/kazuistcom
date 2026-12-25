@@ -1,10 +1,10 @@
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
-import { logEvent, logRequestError } from '@kazuist/log';
+import { logRequestError } from '@kazuist/log';
 import { eq } from 'drizzle-orm';
 import { getAuthContext, type AuthContext } from './context.ts';
 import { schema } from './db.ts';
 import { apiError, rateLimited } from './http.ts';
-import { clientIp, type RateRule } from './rate-limit.ts';
+import { checkClient, type RateRule } from './rate-limit.ts';
 import { hasAnyRole, isRole, type Role } from './roles.ts';
 import { hasPasskeySession, hasSecondStep } from './step-up.ts';
 
@@ -132,23 +132,9 @@ export function internalError(req: Request, err: unknown): Response {
   return apiError('internal', undefined, {}, logRequestError('api', req, err));
 }
 
-/**
- * Per IP limit. When the IP cannot be read (no proxy header) every such client shares one bucket, so it
- * gets a tenth of the limit and the event is logged (D-05).
- */
-export async function checkIp(ctx: AuthContext, req: Request, rule: RateRule) {
-  const ip = clientIp(req.headers, ctx.config.trustedProxies);
-  if (ip !== 'unknown') return ctx.limiter.check(rule, ip);
-  logEvent('warn', 'rate-limit', { rule: rule.name, ip: 'unknown' });
-  return ctx.limiter.check(
-    {
-      name: `${rule.name}-unknown`,
-      limit: Math.max(1, Math.floor(rule.limit / 10)),
-      windowSec: rule.windowSec,
-    },
-    'unknown',
-  );
-}
+/** Per IP limit (checkClient). */
+export const checkIp = (ctx: AuthContext, req: Request, rule: RateRule) =>
+  checkClient(ctx.limiter, ctx.config.trustedProxies, req.headers, rule);
 
 /** Public routes: rate limited by client IP. */
 export function withPublic(rate: RateRule, handler: (req: Request, ctx: AuthContext) => Promise<Response>) {

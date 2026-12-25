@@ -7,10 +7,20 @@ export interface Yanit<T> {
   veri: T | null;
   /** Text safe to show: our API's own (i18n) message, or a generic one. Never a provider message. */
   mesaj: string | null;
+  /** Error code, when the answer had one. */
+  kod: string | null;
 }
 
 /** Codes of our own rules in front of Better Auth (server/auth/auth.ts hooks.before); their messages are i18n text. */
-const kendiKodlar: readonly unknown[] = ['personel_onayi', 'yaygin_parola', 'adres_dogrulanmis'];
+const kendiKodlar: readonly unknown[] = [
+  'personel_onayi',
+  'yaygin_parola',
+  'adres_dogrulanmis',
+  'rate_limited',
+  'hesap_geri_acilabilir',
+  'hesap_kapali',
+  'hesap_siliniyor',
+];
 
 /**
  * JSON request to our own origin. The browser sends the HttpOnly session cookie and Origin (CSRF check in
@@ -40,6 +50,7 @@ export async function istek<T = unknown>(
       veri = null;
     }
     let mesaj: string | null = null;
+    let kod: string | null = null;
     if (!res.ok) {
       const hata = veri as { code?: unknown; message?: unknown } | null;
       // Our own 503 in front of Better Auth (no mail provider, plan 14.6) carries an i18n message too.
@@ -49,11 +60,12 @@ export async function istek<T = unknown>(
         (res.status === 503 && hata?.code === 'unavailable') ||
         kendiKodlar.includes(hata?.code);
       const m = hata?.message;
-      mesaj = res.status === 429 ? tr.hata.cokFazla : kendi && typeof m === 'string' && m ? m : null;
+      mesaj = kendi && typeof m === 'string' && m ? m : res.status === 429 ? tr.hata.cokFazla : null;
+      kod = typeof hata?.code === 'string' ? hata.code : null;
     }
-    return { ok: res.ok, status: res.status, veri: res.ok ? (veri as T) : null, mesaj };
+    return { ok: res.ok, status: res.status, veri: res.ok ? (veri as T) : null, mesaj, kod };
   } catch {
-    return { ok: false, status: 0, veri: null, mesaj: tr.hata.genel };
+    return { ok: false, status: 0, veri: null, mesaj: tr.hata.genel, kod: null };
   }
 }
 

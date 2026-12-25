@@ -17,6 +17,8 @@ export type Tercihler = Record<Kanal, Harita>;
 const kanallar: Kanal[] = ['email', 'webPush', 'apns'];
 /** Types produced today (Kalemcik and billing); Kampus types are passive (ADR-0031). */
 const turler = Object.keys(s.turler) as Tur[];
+/** Sent only for a writing project, which cannot exist while Yazma and Kalemcik are closed (ADR-0047). */
+const yazmaTurleri: readonly Tur[] = ['teslim_hatirlatmasi', 'kalemcik'];
 /** Same list as server/auth/notifications.ts mandatoryEmailTypes; the server drops them from the e-mail map. */
 const zorunluEposta: readonly string[] = ['odeme', 'fesih_teyidi'];
 
@@ -33,11 +35,14 @@ export function BildirimTercihleri({
   tercihler,
   ticari,
   izinAcik,
+  yazmaVar = true,
 }: {
   tercihler: Tercihler;
   ticari: { version: string; granted: boolean };
   /** Campaign consent can be given (server/auth/kampanya.ts). When it cannot, an earlier one can still be withdrawn. */
   izinAcik: boolean;
+  /** Without it the choices of the writing modules are left out; what was saved for them is kept. */
+  yazmaVar?: boolean;
 }) {
   const [harita, setHarita] = useState<Tercihler>(tercihler);
   /** Last saved state; the consent form writes on top of it, not on unsaved checkbox edits. */
@@ -93,27 +98,29 @@ export function BildirimTercihleri({
         <p id="bildirim-sessiz" className={styles.soluk}>
           {s.sessizSaat}
         </p>
-        {turler.map((t) => (
-          <fieldset key={t} className={styles.grup}>
-            <legend>{s.turler[t].baslik}</legend>
-            <p className={styles.soluk}>{s.turler[t].aciklama}</p>
-            <div className={styles.kanallar}>
-              {kanallar.map((k) => (
-                <label key={k} className={styles.secim}>
-                  <input
-                    type="checkbox"
-                    name={`${t}.${k}`}
-                    checked={acikMi(harita, k, t)}
-                    disabled={zorunlu(k, t)}
-                    aria-describedby={zorunlu(k, t) ? 'bildirim-zorunlu' : undefined}
-                    onChange={(ev) => degistir(k, t, ev.currentTarget.checked)}
-                  />
-                  <span>{s.kanallar[k]}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        ))}
+        {turler
+          .filter((t) => yazmaVar || !yazmaTurleri.includes(t))
+          .map((t) => (
+            <fieldset key={t} className={styles.grup}>
+              <legend>{s.turler[t].baslik}</legend>
+              <p className={styles.soluk}>{s.turler[t].aciklama}</p>
+              <div className={styles.kanallar}>
+                {kanallar.map((k) => (
+                  <label key={k} className={styles.secim}>
+                    <input
+                      type="checkbox"
+                      name={`${t}.${k}`}
+                      checked={acikMi(harita, k, t)}
+                      disabled={zorunlu(k, t)}
+                      aria-describedby={zorunlu(k, t) ? 'bildirim-zorunlu' : undefined}
+                      onChange={(ev) => degistir(k, t, ev.currentTarget.checked)}
+                    />
+                    <span>{s.kanallar[k]}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
         <p id="bildirim-zorunlu" className={styles.soluk}>
           {s.zorunlu}
         </p>

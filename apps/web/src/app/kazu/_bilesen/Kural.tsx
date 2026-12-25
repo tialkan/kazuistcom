@@ -113,12 +113,13 @@ export function SabitSorular({
 }: {
   gorev: GorevId;
   hukukDisi?: boolean;
-  neden: keyof typeof K.kapali;
+  /** Why nothing is sent; absent when an answer came and none of it could be shown. */
+  neden?: keyof typeof K.kapali;
 }) {
   const sorular = gorev === 'vaka' && hukukDisi ? K.sorularRakip : K.sorular[gorev];
   return (
     <div className="kural-kapali">
-      <p>{K.kapali[neden]}</p>
+      {neden ? <p>{K.kapali[neden]}</p> : null}
       <h4>{K.sorularBaslik}</h4>
       <ol>
         {Object.entries(sorular).map(([n, s]) => (

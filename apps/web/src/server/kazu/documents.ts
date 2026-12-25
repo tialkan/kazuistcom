@@ -9,6 +9,13 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 import { schema, type Db } from '@/server/auth/db.ts';
 
 /**
+ * Stored bytes of all documents of one account. PostgreSQL compresses a body, so this is the disk they take, not the
+ * length of the text: a whole thesis with its Kazu panel is well under 1 MB, twenty of them fit. Without it an account
+ * could hold 21 bodies of 2 MB.
+ */
+export const KAZU_ACCOUNT_MAX_BYTES = 10 * 1024 * 1024;
+
+/**
  * Store of the /kazu documents (ADR-0042). Every statement is scoped to the owner, so another user's id answers like
  * a missing one. Nothing here logs or throws a title or a body.
  */
@@ -83,33 +90,64 @@ export async function* documentsAsText(db: Db, userId: string) {
   }
 }
 
-/** Null when the account is full: KAZU_MAX_DRAFTS drafts, or one road map (partial unique index). */
+type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
+
+/** Writes of one user run one after the other, so two at once cannot both take the last place or the last bytes. */
+const lockUser = (tx: Tx, userId: string) =>
+  tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`kazu:${userId}`}, 0))`);
+
+const storedBytes = sql<number>`pg_column_size(${T.body})`.mapWith(Number);
+
+/** The account is over its size after a write that made it larger; thrown so that the write is rolled back. */
+class AccountFull extends Error {}
+async function refuseWhenFull(tx: Tx, userId: string): Promise<void> {
+  const [r] = await tx
+    .select({ total: sql<number>`coalesce(sum(pg_column_size(${T.body})), 0)`.mapWith(Number) })
+    .from(T)
+    .where(eq(T.userId, userId));
+  if ((r?.total ?? 0) > KAZU_ACCOUNT_MAX_BYTES) throw new AccountFull();
+}
+const orFull = (err: unknown): 'account_full' => {
+  if (err instanceof AccountFull) return 'account_full';
+  throw err;
+};
+
+/**
+ * Null when the account has no place left: KAZU_MAX_DRAFTS drafts, or one road map (partial unique index).
+ * 'account_full' when the new document would take it over KAZU_ACCOUNT_MAX_BYTES.
+ */
 export async function createDocument(
   db: Db,
   userId: string,
   kind: KazuDocumentCreateInput['kind'],
   body: StoredBody,
   now: Date,
-): Promise<KazuDocumentMeta | null> {
-  return db.transaction(async (tx) => {
-    if (kind === 'taslak') {
-      // Creates of one user run one after the other, so two at once cannot both take the last place.
-      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`kazu:${userId}`}, 0))`);
-      if ((await tx.$count(T, and(eq(T.userId, userId), eq(T.kind, kind)))) >= KAZU_MAX_DRAFTS) return null;
-    }
-    const [r] = await tx
-      .insert(T)
-      .values({ userId, kind, ...content(body), createdAt: now, updatedAt: now })
-      .onConflictDoNothing()
-      .returning(metaColumns);
-    return r ? toMeta(r) : null;
-  });
+): Promise<KazuDocumentMeta | 'account_full' | null> {
+  return db
+    .transaction(async (tx) => {
+      await lockUser(tx, userId);
+      if (
+        kind === 'taslak' &&
+        (await tx.$count(T, and(eq(T.userId, userId), eq(T.kind, kind)))) >= KAZU_MAX_DRAFTS
+      )
+        return null;
+      const [r] = await tx
+        .insert(T)
+        .values({ userId, kind, ...content(body), createdAt: now, updatedAt: now })
+        .onConflictDoNothing()
+        .returning(metaColumns);
+      if (!r) return null;
+      await refuseWhenFull(tx, userId);
+      return toMeta(r);
+    })
+    .catch(orFull);
 }
 
 /**
  * One conditional UPDATE: of two updates based on the same version the second waits for the row, finds the version
  * changed and writes nothing; it gets the version it lost to. Null when the user has no such document, 'wrong_kind'
- * when the document is of the other kind.
+ * when the document is of the other kind, 'account_full' when the text grew past KAZU_ACCOUNT_MAX_BYTES. A text that
+ * did not grow is always saved, whatever the account holds.
  */
 export async function updateDocument(
   db: Db,
@@ -118,13 +156,23 @@ export async function updateDocument(
   input: Pick<KazuDocumentUpdateInput, 'kind' | 'baseVersion'>,
   body: StoredBody,
   now: Date,
-): Promise<KazuDocumentMeta | { currentVersion: number } | 'wrong_kind' | null> {
-  const [r] = await db
-    .update(T)
-    .set({ ...content(body), version: sql`${T.version} + 1`, updatedAt: now })
-    .where(and(owned(userId, id), eq(T.kind, input.kind), eq(T.version, input.baseVersion)))
-    .returning(metaColumns);
-  if (r) return toMeta(r);
+): Promise<KazuDocumentMeta | { currentVersion: number } | 'wrong_kind' | 'account_full' | null> {
+  const saved = await db
+    .transaction(async (tx) => {
+      await lockUser(tx, userId);
+      const [before] = await tx.select({ bytes: storedBytes }).from(T).where(owned(userId, id));
+      const [r] = await tx
+        .update(T)
+        .set({ ...content(body), version: sql`${T.version} + 1`, updatedAt: now })
+        .where(and(owned(userId, id), eq(T.kind, input.kind), eq(T.version, input.baseVersion)))
+        .returning({ ...metaColumns, bytes: storedBytes });
+      if (!r) return null;
+      const { bytes, ...meta } = r;
+      if (bytes > (before?.bytes ?? 0)) await refuseWhenFull(tx, userId);
+      return toMeta(meta);
+    })
+    .catch(orFull);
+  if (saved) return saved;
   const [current] = await db.select({ kind: T.kind, version: T.version }).from(T).where(owned(userId, id));
   if (!current) return null;
   return current.kind === input.kind ? { currentVersion: current.version } : 'wrong_kind';

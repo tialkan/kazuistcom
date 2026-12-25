@@ -13,6 +13,11 @@
     "bos": "Boş dipnot",
     "kelime": "dipnotlarda {n}"
   },
+  "baslik": {
+    "etiket": "Başlık",
+    "duzey": "Başlık {n}",
+    "kisayol": "Başlık {n} (Ctrl ya da Cmd, Alt ve {n})"
+  },
   "word": {
     "icindekiler": "İçindekiler",
     "hazir": "Word dosyanız indirildi.",
@@ -65,6 +70,7 @@
     "yolAcildi": "Yedekteki tez yol haritası açıldı.",
     "hata": {
       "bicim": "Bu dosya bir Kazuist yedeği değil ya da bozuk.",
+      "word": "Burada yalnız Kazuist yedeği açılır. Tez metniniz için yazmaya başlayın, sonra Word'den kopyalayıp masaya yapıştırın.",
       "surum": "Bu yedek başka bir sürümle yazılmış; bu sayfa onu açamıyor.",
       "buyuk": "Dosya çok büyük.",
       "tanimaz": "Yedekte bu sayfanın tanımadığı içerik var: {turler}. Hiçbir şey değiştirilmedi.",
@@ -88,6 +94,15 @@
   "yapistirma": {
     "tablo": "{n} tablo (hücrelerdeki yazı düz metin olarak geldi)",
     "gorsel": "{n} görsel",
+    "formul": "{n} formül",
+    "kutu": "{n} metin kutusu",
+    "yorum": "{n} yorum alınmadı; yorumlar kendi dosyanızda duruyor.",
+    "silinen": "İzlenen değişikliklerde silinmiş {n} ifade alınmadı.",
+    "liste": "{n} liste maddesi düz paragraf olarak geldi.",
+    "sonNot": "{n} son not dipnota çevrildi.",
+    "derinBaslik": "{n} başlık beşinci düzeye alındı.",
+    "bosDipnot": "{n} dipnotun metni panoda yoktu; boş dipnot olarak geldi.",
+    "libre": "LibreOffice silinen metni işaretlemeden kopyalar; değişiklik izleme açıktıysa metni gözden geçirin.",
     "metin": "Yapıştırdığınızdan aktarılamayan: {liste}. Bunları indirdiğiniz Word dosyasına ekleyin."
   },
   "klavye": {

@@ -27,6 +27,23 @@ describe('/api/health', () => {
     expect((await checkHealth(allEnv, { database: down, valkey: up, mail: up })).status).toBe(503);
     expect((await checkHealth(allEnv, { database: up, valkey: down, mail: up })).status).toBe(503);
   });
+  it('says degraded in production until STAFF_NOTICE_EMAIL is an address, and names it in the log only', async () => {
+    const lines: string[] = [];
+    const warn = vi.spyOn(console, 'warn').mockImplementation((l: unknown) => void lines.push(String(l)));
+    const deps = { database: up, valkey: up, mail: up };
+    const production = { ...allEnv, NODE_ENV: 'production' };
+    for (const STAFF_NOTICE_EMAIL of [undefined, '', 'yok']) {
+      const r = await checkHealth({ ...production, STAFF_NOTICE_EMAIL }, deps);
+      expect(r).toEqual({ status: 200, body: { status: 'degraded' } });
+    }
+    expect(lines.filter((l) => l.includes('STAFF_NOTICE_EMAIL'))).toHaveLength(1);
+    warn.mockRestore();
+    const set = { STAFF_NOTICE_EMAIL: 'kvkk@example.invalid' };
+    expect((await checkHealth({ ...production, ...set }, deps)).body.status).toBe('ok');
+    // Development and test stacks have nobody to tell.
+    expect((await checkHealth({ ...production, KAZUIST_ENV: 'development' }, deps)).body.status).toBe('ok');
+  });
+
   it('requires MAIL_SMTP_URL: without it the service is 503 and the name stays out of the body', async () => {
     expect(criticalEnv).toContain('MAIL_SMTP_URL');
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});

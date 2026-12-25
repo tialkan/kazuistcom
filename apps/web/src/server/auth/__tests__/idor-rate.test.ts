@@ -24,7 +24,7 @@ import {
   webPushPost,
 } from '../handlers.ts';
 import { json } from '../http.ts';
-import { clientIp, MemoryRateLimitStore, RateLimiter, rules } from '../rate-limit.ts';
+import { clientIp, MemoryRateLimitStore, RateLimiter, ipSubject, rules } from '../rate-limit.ts';
 import { api, authReq, BASE, createHarness, params, signUp, type Harness } from './harness.ts';
 
 let h: Harness;
@@ -202,6 +202,16 @@ describe('rate limits', () => {
     expect(clientIp(hd, 1)).toBe('1.2.3.4');
     expect(clientIp(hd, 2)).toBe('6.6.6.6');
     expect(clientIp(new Headers({ 'x-real-ip': '9.9.9.9' }), 0)).toBe('9.9.9.9');
+  });
+
+  it('counts an IPv6 line by its /64', () => {
+    expect(ipSubject('203.0.113.7')).toBe('203.0.113.7');
+    expect(ipSubject('::ffff:203.0.113.7')).toBe('203.0.113.7');
+    expect(ipSubject('2001:DB8::1')).toBe('2001:db8:0:0::/64');
+    expect(ipSubject('2001:db8:0:0:1:2:3:4')).toBe('2001:db8:0:0::/64');
+    expect(ipSubject('1:2:3:4:5:6:7:8')).toBe('1:2:3:4::/64');
+    expect(ipSubject('::1')).toBe('0:0:0:0::/64');
+    expect(ipSubject('degil')).toBe('degil');
   });
 
   it('auth handler returns 429 with Retry-After once the per IP window is full', async () => {

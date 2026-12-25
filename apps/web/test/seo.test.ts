@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { moduller } from '../src/app/(kabuk)/_kabuk/rotalar.ts';
-import { gorunenModuller, yolGizli } from '../src/app/(kabuk)/_kabuk/yayin.ts';
+import { gorunenModuller, kapatilabilirModuller, yolGizli } from '../src/app/(kabuk)/_kabuk/yayin.ts';
 import { sayfaDosyasi, siteHaritasiDisiModuller } from '../src/app/(seo)/_seo/adresler.ts';
 import {
   aramaBotlari,
@@ -300,7 +300,12 @@ describe('llms.txt', () => {
   });
 
   it('links no module that production does not show yet (yayin.ts)', () => {
-    for (const u of baglantilar) expect(yolGizli(u.pathname, uretim), u.pathname).toBe(false);
+    // Also with every module closed that a launch can close (ADR-0047): a static file cannot follow the flag.
+    const dar = { ...uretim, KAZUIST_MODULLER: kapatilabilirModuller.map((m) => `-${m}`).join(',') };
+    for (const u of baglantilar) {
+      expect(yolGizli(u.pathname, uretim), u.pathname).toBe(false);
+      expect(yolGizli(u.pathname, dar), u.pathname).toBe(false);
+    }
   });
 
   it('names the same bots as robots.txt', () => {

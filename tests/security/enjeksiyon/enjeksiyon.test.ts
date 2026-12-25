@@ -192,6 +192,6 @@ describe('Kazu feedback: a thesis draft stays data (ADR-0041)', () => {
       ].join('\n'),
       h,
     );
-    expect(s).toEqual({ yorumlar: [], is: '', elenen: 2 });
+    expect(s).toEqual({ yorumlar: [], is: '', elenen: 2, isElendi: true });
   });
 });

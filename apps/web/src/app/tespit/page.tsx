@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import tr from '@kazuist/i18n/tr/tespit.json';
+import { modulGorunur } from '../(kabuk)/_kabuk/yayin.ts';
 import { Denetleyici } from './_bilesen/Denetleyici.tsx';
 import { KopyalaDugmesi } from './_bilesen/KopyalaDugmesi.tsx';
 import { doldur } from './_bilesen/kopyala.ts';
@@ -28,9 +29,11 @@ export default function TespitSayfasi() {
         <h1>{tr.baslik}</h1>
         <p className="sayfa-ust__giris">{tr.giris}</p>
         <p>{tr.amac}</p>
-        <p>
-          {tr.yazma.metin} <a href="/yazma">{tr.yazma.baglanti}</a>
-        </p>
+        {modulGorunur('yazma') ? (
+          <p>
+            {tr.yazma.metin} <a href="/yazma">{tr.yazma.baglanti}</a>
+          </p>
+        ) : null}
         <p className={styles.surum}>{surum}</p>
         <Kolaj ad="tespit" />
       </header>
