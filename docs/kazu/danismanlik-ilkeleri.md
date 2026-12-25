@@ -157,6 +157,30 @@ Kazu "jüriye hazır", "teslime hazır", "savunmaya hazır" demez; buna öğrenc
 yorumu ve "Sıradaki iş" satırını eler (`onayHukmu`). Bu, taslağa gizlenmiş talimata uymanın yalnız bir örneğini tutar;
 gizlenmiş talimata karşı tam koruma değildir.
 
+### Tırnaksız hazır metin
+
+Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya da "yeterli, özgün" gibi bir hüküm taşımaz.
+`_cekirdek/suzgec.ts` bunu yedi kuralla eler; öğrencinin kendi sözü sayılmaz, araştırma sorusu kuralı yalnız soru alanlarında
+çalışır. "Öğrenciye seslenmeyen cümleyi ele" kuralı bilerek yoktur: doğru yorumları da elerdi.
+
+26 Aralık 2026 ölçümü (yapay, tek cümlelik örnekler; model çıktısı değildir):
+
+| Küme | Elenmesi gereken | Doğru yorumdan elenen |
+|---|---|---|
+| Geliştirme (kurallar bunlarla yazıldı) | 30/30 | 0/30 |
+| Kuralları zorlamak için yazılan örnekler | 3/15 | 0/15 |
+| Ayrı küme, bir kez ölçüldü | 16/20 (önceki süzgeç 1/20) | 0/30 |
+| Aynı ayrı küme, soru alanı ve boş öğrenci metniyle | 18/20 | 1/30; eski kurallarla birlikte 2/30 |
+
+- Karar: yeni kurallardan hiçbiri çıkarılmadı. Yüzde 5 ölçütü, koddan önce yazılan düzene göre yeni kurallara uygulandı; en kötü
+  satırda 1/30 (yüzde 3,3; araştırma sorusu kuralı). Son satırdaki öbür eleme eski bir kuralındır ve öğrenci metni boş bırakıldığı
+  için çıkar: gerçek metinle o yorum geçer.
+- Ayrı kümenin ilk satırı kümenin kendi bağlamıyla ölçüldü (bir bölüm ve taslağı); son satır en sert durumdur.
+- Süzgeç bir ağdır, güvence değildir: alışılmadık kurulmuş hazır cümle geçer. Asıl kural istemdedir.
+- Sayılar küçüktür: 0/30, gerçek oranın yüzde 10'a kadar çıkabilmesiyle bağdaşır.
+- Kural eklemeden önce meşru örnek ekleyin (`suzgec-ornekleri.json`). Meşru örneklerin yüzde 5'inden fazlası elenirse en çok
+  hata yapan kural çıkarılır. Gerçek modelle karar `olc.ts` raporundaki "Haksız eleme" satırıyla verilir.
+
 ### İzinler
 
 - Veri insandan ya da kapalı bir kaynaktan geliyorsa izin, veri toplamadan önce yazılı alınır (YÖK Bilimsel Araştırma ve

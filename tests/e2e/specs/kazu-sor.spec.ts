@@ -99,7 +99,7 @@ test('the first question asks for consent, sends masked text and keeps what was 
   await page.getByLabel(/Neyi kapsam dışında/).fill('Kamu kurumları.');
 
   await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
-  await expect(page.getByText('uydurma riski taşıyan 1 yorum gösterilmedi')).toBeVisible();
+  await expect(page.getByText(/^1 yorum gösterilmedi\./)).toBeVisible();
   await expect(page.getByText('Aradığınız koşulu yazın.')).toBeVisible();
   await expect(page.getByLabel(/Neyi kapsam dışında/)).toHaveValue('Kamu kurumları.');
   expect(istekler).toHaveLength(1);
@@ -212,6 +212,81 @@ test('a free model needs its own consent', async ({ page }) => {
   await page.getByRole('checkbox', { name: /Seçtiğim model ücretsiz/ }).check();
   await page.getByRole('button', { name: 'Onaylıyorum, gönder' }).click();
   await expect.poll(() => istekler.length).toBe(1);
+});
+
+const izinVar = (page: Page) =>
+  page.addInitScript(() =>
+    localStorage.setItem('kazu.yz.izin.v1', JSON.stringify({ gonderim: '2026-12-01', ucretsiz: false })),
+  );
+
+test('a text that went out without an answer is in the declaration, and is closed by a later answer', async ({
+  page,
+}) => {
+  const { istekler } = await kur(page, [YORUM, { t: 'son' }], { bekle: 1_500 });
+  await izinVar(page);
+  await konuAsamasi(page);
+  await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı hangi koşulda ihlal eder?');
+  await page.getByRole('button', { name: "Kazu'ya sor" }).click();
+  await expect(page.getByText('Kazu okuyor.')).toBeVisible();
+  await page.getByRole('button', { name: 'Vazgeç' }).click();
+  await expect(page.getByText('Cevap beklenmedi. Metniniz gönderilmiş olduğu için')).toBeVisible();
+  expect(istekler).toHaveLength(1);
+
+  const teslim = page.getByRole('button', { name: /Teslim ve benzerlik raporu/ });
+  const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
+  await teslim.click();
+  await expect(beyan).toHaveValue(
+    /yapay zekâdan yorum istedim[\s\S]*1 kez, [^\n]*Kullanılabilir bir cevap alınmadı\./,
+  );
+  await expect(beyan).not.toHaveValue(/yorum aldım|Doğrulama:/);
+
+  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await page.getByRole('button', { name: "Kazu'ya sor" }).click();
+  await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
+  await teslim.click();
+  await expect(beyan).toHaveValue(
+    /yorum aldım[\s\S]*: 2 kez, [^\n]*Bu gönderimlerin 1 tanesinden kullanılabilir bir cevap alınmadı\./,
+  );
+});
+
+test('an answer of which nothing can be shown says so and leaves questions to work with', async ({
+  page,
+}) => {
+  await kur(page, [
+    { ...YORUM, metin: 'Bu çalışma jüriye hazırdır.' },
+    { ...YORUM, alinti: 'metinde olmayan bir yer' },
+    { t: 'is', metin: 'Bu bölüm jüriye hazırdır.' },
+    { t: 'son' },
+  ]);
+  await izinVar(page);
+  await konuAsamasi(page);
+  await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı hangi koşulda ihlal eder?');
+  await page.getByRole('button', { name: "Kazu'ya sor" }).click();
+  await expect(page.getByText('Kazu 2 yorum yazdı, ama gösterilebilecek olan çıkmadı.')).toBeVisible();
+  await expect(page.getByText("Kazu'nun sıradaki iş önerisi gösterilmedi.")).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Kendinize sorun' })).toBeVisible();
+  await expect(page.getByText("Kazu'nun yorumu hazır.")).toHaveCount(0);
+  await expect(page.getByText(/jüriye hazırdır|sorun görmedi/)).toHaveCount(0);
+});
+
+test('a long number is shown before it goes out, and asked about once', async ({ page }) => {
+  const { istekler } = await kur(page, [YORUM, { t: 'son' }]);
+  await izinVar(page);
+  await konuAsamasi(page);
+  await page
+    .getByLabel('Araştırma sorunuz')
+    .fill('20214567123: Kamera özel hayatı hangi koşulda ihlal eder? Tel: +49 151 23456789');
+  await page.getByRole('button', { name: "Kazu'ya sor" }).click();
+  const onay = page.getByRole('group', { name: /OpenRouter'a gönderilecek/ });
+  await expect(onay).toBeFocused();
+  await expect(onay).toContainText('gizlenmeden gönderilir: 20214567123.');
+  await expect(onay).toContainText('Tel: [TELEFON-1]');
+  expect(istekler).toHaveLength(0);
+  await page.getByRole('button', { name: 'Onaylıyorum, gönder' }).click();
+  await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
+  await page.getByRole('button', { name: "Kazu'ya yeniden sor" }).click();
+  await expect.poll(() => istekler.length).toBe(2);
+  expect(JSON.stringify(istekler)).not.toContain('23456789');
 });
 
 test('a refused key is explained and the text stays', async ({ page }) => {
