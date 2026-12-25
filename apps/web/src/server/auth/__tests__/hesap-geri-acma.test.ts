@@ -1,12 +1,21 @@
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { and, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { purgeAccount, tombstoneEmail } from '../../../../../worker-node/src/account/purge.ts';
 import { schema } from '../db.ts';
 import { authHandler, meDelete, meGet } from '../handlers.ts';
 import { restoreHeader } from '../restore-header.ts';
 import { restoreAccount } from '../restore.ts';
 import { api, authReq, createHarness, freshIp, signUp, type Harness } from './harness.ts';
+
+/** The path is a variable on purpose: a typed import pulls the worker's dependencies into the type check of the web image. */
+const purgePath = new URL('../../../../../worker-node/src/account/purge.ts', import.meta.url).href;
+const { purgeAccount, tombstoneEmail } = (await import(/* @vite-ignore */ purgePath)) as {
+  purgeAccount: (
+    deps: { db: unknown; secret: string },
+    payload: { userId: string },
+  ) => Promise<{ status: string; reason?: string }>;
+  tombstoneEmail: (userId: string) => string;
+};
 
 /** A closed account can be opened again by the owner of its address until the purge (review of 25 December 2026, B5). */
 let h: Harness;
@@ -119,7 +128,7 @@ describe('a closed account', () => {
     }
     expect((await user())?.deletedAt).not.toBeNull();
     const q = { query: async (s: string, p?: unknown[]) => h.pg.query(s, p) };
-    const purged = await purgeAccount({ db: q as never, secret: 's' }, { userId: id });
+    const purged = await purgeAccount({ db: q, secret: 's' }, { userId: id });
     expect(purged.status).not.toBe('skipped');
     expect((await enter(await askCode(), true)).status).toBe(200);
     const [fresh] = await h.db.select().from(schema.users).where(eq(schema.users.email, email));
@@ -130,7 +139,7 @@ describe('a closed account', () => {
   it('is not purged by a job that had already started when it came back', async () => {
     await enter(await askCode(), true);
     const q = { query: async (s: string, p?: unknown[]) => h.pg.query(s, p) };
-    expect(await purgeAccount({ db: q as never, secret: 's' }, { userId: id })).toEqual({
+    expect(await purgeAccount({ db: q, secret: 's' }, { userId: id })).toEqual({
       status: 'skipped',
       reason: 'not_deleted',
     });
