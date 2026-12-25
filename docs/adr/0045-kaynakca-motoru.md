@@ -47,13 +47,13 @@ Yerel Pandoc 3.14 (jgm/citeproc'u taşır) ve Hayagriva 0.10.1; değiştirilmemi
 | İSNAD kanun dipnotu ve tekrarı | birebir (md. düz metin verildi) | "Kanun No." düştü (girdi farklıydı) |
 | İSNAD AYM kararı, ilk dipnot | kısaltma parantezsiz | aynı |
 | APA kitap bölümü | "İçinde" | "Içinde" |
-| APA aynı yazar, aynı yıl | 2023a, 2023b kaynakça sırasında | kaynakçada 2023b, 2023a'dan önce; metinde ";" |
+| APA aynı yazar, aynı yıl | ek kaynakça sırasına göre doğru; metinde girilen sıra kaldı | ek ters: kaynakçada 2023b, 2023a'dan önce; metinde ";" |
 | APA aynı soyadlı iki yazar | adın baş harfi eklendi | eklenmedi |
 
 ## Karar
 
-1. **Motor jgm/citeproc'tur.** citeproc-js ve `plugin-csl` alınmaz. Gerekçe: izinli lisans ve denemede Türkçe ile APA'yı doğru
-   yapan tek izinli motor olması.
+1. **Motor jgm/citeproc'tur.** citeproc-js ve `plugin-csl` alınmaz. Gerekçe: lisansı izinlidir ve
+   denenen iki izinli motordan Türkçeyi ve APA'yı doğru yapan odur.
 2. **Çalışacağı yer önce tarayıcıdır.** Paket tek başına WASM'a derlenir ve yalnız ilk atıfta yüklenir. Kabul: altın sınama
    geçer ve indirme sıkıştırılmış 5 MB'ı aşmaz (öneri sınırıdır, ölçüm değildir). Deneme tek iş paketidir; uzatılmaz.
 3. **Olmazsa sunucuda ayrı süreçtir** (paketin `executable` bayrağıyla derlenen, standart girişten JSON alan program). Sunucuya
@@ -131,8 +131,8 @@ motoru ve aynı karar kalıplarını kullanır.
 
 ## Doğrulanmayanlar
 
-- jgm/citeproc tek başına çalıştırılmadı ve WASM'a derlenmedi; deneme aynı motoru taşıyan Pandoc 3.14 iledir. WASM
-  boyutu bilinmiyor.
+- jgm/citeproc tek başına çalıştırılmadı ve WASM'a derlenmedi; deneme aynı motoru taşıyan Pandoc 3.14 iledir (içindeki
+  motor 0.14.3'ten eski olabilir). WASM boyutu bilinmiyor.
 - citeproc-js ve Citum çalıştırılmadı.
 - `isnad-metinici.csl` aynı yazarın aynı yıldaki iki çalışmasına yıl eki koymuyor; kılavuzla karşılaştırılmadı.
 - OSCOLA ve Bluebook stilleri bu denemede yoktu. jgm/citeproc'un Haskell bağımlılıklarının lisansları tek tek okunmadı;
