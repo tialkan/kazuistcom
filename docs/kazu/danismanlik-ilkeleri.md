@@ -102,6 +102,37 @@ başlıkları ve çapraz referanslar tutarlı mı?
 - Kazu, intihal ve yapay zekâ kullanımı konusunda öğrenciye kurumunun ve hedef derginin kuralını sordurur ve
   hatırlatır (CLAUDE.md ve ürün uyarıları).
 
+### Kurumun yapay zekâ kuralı
+
+Kazu'ya ilk gönderimden önce öğrenciye üniversitesinin kuralı sorulur. Cevap günüyle saklanır, sonradan değiştirilir;
+üniversite adı sorulmaz. Cevap yoksa gönderim kapalıdır.
+
+| Cevap | Davranış |
+|---|---|
+| İzin veriyor | Bütün adımlar açık |
+| Beyan etmem şartıyla izin veriyor | Bütün adımlar açık; beyan taslağının yeri hatırlatılır |
+| İzin vermiyor | Hiçbir metin gönderilmez; her adımın sabit soru listesi çalışır |
+| Bilmiyorum | Yalnız konu, iddia kartı, yeterlik ve savunma hazırlığı açık; öneri, izleme raporu, yapı, zor vaka ve bölüm metni kapalı. Enstitüye sorma işi çıkar |
+
+- Kapı `_cekirdek/kural.ts` dosyasındadır ve gönderimden hemen önce saklı cevabı yeniden okur. `sor` işlevini başka dosya
+  çağıramaz (`kural.test.ts`). Yeni bir Kazu adımı bu dosyada karara bağlanmadan derlenmez.
+- Örnek verilen iki kural 25 Aralık 2026'da kaynağından okundu: Hacettepe Üniversitesi üretken yapay zekâ rehberi (Şubat
+  2026, bölüm 4.2) ve Ankara Üniversitesi yönergesi (Senato 20 Ağustos 2026, m. 7/1-b ve ç). Bağlantılar `Kural.tsx`
+  içindedir; metin değişince okuma tarihiyle birlikte güncellenir.
+- Beyan taslağı sekiz bilgi taşır: araç, model, tarih aralığı, aşama, amaç, bölüm, doğrulama yolu, sorumluluk. Kazu'nun
+  bilmediği yer köşeli ayraçla boş kalır; "Metni ben yazdım" gibi cümleler öğrenci işaretlemeden eklenmez.
+
+### İzinler
+
+- Veri insandan ya da kapalı bir kaynaktan geliyorsa izin, veri toplamadan önce yazılı alınır (YÖK Bilimsel Araştırma ve
+  Yayın Etiği Yönergesi m. 4/2-ı). Yol haritasında "İzinler" aşaması bu yüzden yazımdan önce gelir.
+- Onay tarihi ve sayısı yazılmadan uyarı kalkmaz; aşamayı "tamamladım" diye işaretlemek de kaldırmaz.
+- Yalnız yayımlanmış kaynak kullanan öğrenci aşamayı tek işaretle geçer.
+
+### Süre uyarısı
+
+Öğrenciye hangi aşamaları bitirdiği sorulmadan "süre geçti" denmez. Her süre, dayandığı maddeyle birlikte yazılır.
+
 ## Kazu'nun aşamaları (ürün akışı)
 
 1. Ne yazıyoruz? (makale, tez, seminer ödevi, bildiri; hedef dergi ya da kurum)

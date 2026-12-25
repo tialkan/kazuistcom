@@ -17,12 +17,13 @@ import {
   capaDurur,
   EN_AZ_KARAKTER,
   hazirla,
-  sor,
   type Alan,
   type Cevap,
   type Hazir,
 } from '../_cekirdek/yorum.ts';
+import { gonderimAcik, kapidanSor, KuralKapaliHatasi } from '../_cekirdek/kural.ts';
 import { KazuYuzu } from './KazuYuzu.tsx';
+import { KuralDurumu, KuralSorusu, SabitSorular, useKural } from './Kural.tsx';
 import { izinOku, izinYaz, kayitEkle, type Izin } from '../_cekirdek/yz-kayit.ts';
 
 const S = tr.sor;
@@ -34,13 +35,15 @@ const gun = (iso: string) =>
   new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
 function hataMetni(e: unknown): string {
+  if (e instanceof KuralKapaliHatasi) return S.kuralKapali;
   if (e instanceof ByokError && e.kind in byok.ozetHata) return byok.ozetHata[e.kind];
   return S.okunamadi;
 }
 
 /**
  * "Kazu'ya sor" (ADR-0041, FR-112): masks the given fields in the browser, shows what will be sent, and calls
- * OpenRouter with the student's key only on a click. Nothing here talks to Kazuist's server.
+ * OpenRouter with the student's key only on a click. Nothing here talks to Kazuist's server. The university's rule is
+ * asked first, before the key: a student who may not use it should not be sent to buy one.
  */
 export function KazuyaSor({
   gorev,
@@ -68,6 +71,15 @@ export function KazuyaSor({
   const [hata, setHata] = useState('');
   const [kayitsiz, setKayitsiz] = useState(false);
   const iptal = useRef<AbortController | null>(null);
+  const { kural, cevapla } = useKural();
+  const [kuralDegisiyor, setKuralDegisiyor] = useState(false);
+  const [kuralKayitsiz, setKuralKayitsiz] = useState(false);
+  const baslikRef = useRef<HTMLHeadingElement>(null);
+  const acik = gonderimAcik(kural, gorev);
+  // The rule was closed here or in another tab while Kazu was reading.
+  useEffect(() => {
+    if (!acik) iptal.current?.abort();
+  }, [acik]);
 
   // Web Storage exists only in the browser; the key may also change in another tab.
   useEffect(() => {
@@ -106,7 +118,7 @@ export function KazuyaSor({
     const ctl = new AbortController();
     iptal.current = ctl;
     try {
-      const c = await sor(await hazirla(gorev, alanlar, baglam), a, { signal: ctl.signal });
+      const c = await kapidanSor(await hazirla(gorev, alanlar, baglam), a, { signal: ctl.signal });
       setKayitsiz(!kayitEkle({ tarih: c.tarih, adim: gorev, model: c.model }));
       onCevap(c);
       setDurum('geldi');
@@ -133,10 +145,27 @@ export function KazuyaSor({
 
   return (
     <section className="kazu-sor" aria-labelledby={`${kimlik}-b`}>
-      <h3 id={`${kimlik}-b`}>
+      <h3 id={`${kimlik}-b`} ref={baslikRef} tabIndex={-1}>
         <KazuYuzu className="kazu-yuz" /> {S.baslik}
       </h3>
-      {!ayar ? (
+      {kural && !kuralDegisiyor ? (
+        <KuralDurumu kural={kural} onDegistir={() => setKuralDegisiyor(true)} />
+      ) : (
+        <KuralSorusu
+          secili={kural?.cevap ?? null}
+          onCevap={(c) => {
+            setKuralKayitsiz(!cevapla(c));
+            setKuralDegisiyor(false);
+            setOnayda(false);
+            // The question goes away with its button; the heading above the result takes the focus.
+            baslikRef.current?.focus();
+          }}
+          {...(kural ? { onVazgec: () => setKuralDegisiyor(false) } : {})}
+        />
+      )}
+      {!kural || kuralDegisiyor ? null : !acik ? (
+        <SabitSorular gorev={gorev} neden={kural.cevap === 'yok' ? 'yok' : 'bilinmiyor'} />
+      ) : !ayar ? (
         <p>
           {S.anahtarYok} <a href={AYARLAR}>{S.anahtarEkle}</a>
         </p>
@@ -206,6 +235,7 @@ export function KazuyaSor({
       <div role="alert">
         {hata ? <p className="kazu-sor__hata">{hata}</p> : null}
         {kayitsiz ? <p className="kazu-sor__hata">{S.kayitsiz}</p> : null}
+        {kuralKayitsiz ? <p className="kazu-sor__hata">{tr.kural.kayitsiz}</p> : null}
       </div>
       {cevap ? <Yorumlar c={cevap} alanlar={alanlar} /> : null}
     </section>
