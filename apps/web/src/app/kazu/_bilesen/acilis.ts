@@ -142,6 +142,8 @@ export function acilis({
     /** Restores a backup file. Nothing that is here is replaced without a yes. */
     async yedektenAc(dosya: File) {
       const H = yazim.yedek.hata;
+      // A student's first guess is the thesis itself: say where its text goes, not that the file is broken.
+      if (/\.(?:docx?|odt|rtf)$/i.test(dosya.name)) return mesaj(H.word);
       if (dosya.size > YEDEK_EN_COK) return mesaj(H.buyuk);
       const sonuc = yedekCoz(await dosya.text());
       if (!sonuc.ok) {
