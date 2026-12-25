@@ -22,13 +22,25 @@ RESTIC_IMAGE="${KAZUIST_RESTIC_IMAGE:-restic/restic:0.19.1@sha256:136600b6ff6843
 # Snapshots are grouped under one host name, so a rebuilt server continues the same retention chain.
 RESTIC_HOST="${KAZUIST_RESTIC_HOST:-kazuist}"
 RESTIC_CACHE_DIR="${KAZUIST_RESTIC_CACHE_DIR:-/var/cache/kazuist-restic}"
-# Optional SSH config, key and known_hosts for an SFTP repository (Hetzner Storage Box, port 23).
+# Optional SSH config, key and known_hosts for an SFTP repository.
 RESTIC_SSH_DIR="${KAZUIST_RESTIC_SSH_DIR:-/etc/kazuist/ssh}"
 PG_LABEL="${KAZUIST_PG_LABEL:-kazuist.service=postgres}"
 PG_USER="${KAZUIST_PG_USER:-kazuist}"
 PG_DB="${KAZUIST_PG_DB:-kazuist}"
 RAW_DIR="${KAZUIST_RAW_STORE_DIR:-/srv/kazuist/raw-store}"
+# 1 when worker-py runs (infra/docker-compose.prod.yml); 0 for the launch stack.
+RAW_STORE="${KAZUIST_BACKUP_RAW_STORE:-1}"
 WORK_DIR="${KAZUIST_BACKUP_WORK_DIR:-/var/lib/kazuist-backup}"
+SQL_DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/sql"
+
+# Retention promise (content/hukuki/tr/gizlilik.md): deleted data leaves every backup within 30 days. A snapshot lives
+# KEEP_DAYS; SLACK_DAYS covers the wait for the next run (6 hours) and the daily prune (at most a day later); the
+# provider's own copies (storage snapshots, bucket versioning, trash) add PROVIDER_DAYS. check_retention refuses a
+# configuration whose sum is over 30.
+PROMISE_DAYS=30
+SLACK_DAYS=2
+KEEP_DAYS="${KAZUIST_BACKUP_KEEP_DAYS:-21}"
+PROVIDER_DAYS="${KAZUIST_BACKUP_PROVIDER_DAYS:-}"
 
 log() {
   # One JSON line per event; messages are fixed strings and counts, never data or secrets.
@@ -53,10 +65,19 @@ check_config() {
   command -v docker >/dev/null || die "docker missing"
 }
 
+check_retention() {
+  case "$KEEP_DAYS" in '' | *[!0-9]*) die "KAZUIST_BACKUP_KEEP_DAYS is not a number" ;; esac
+  # No default: someone has to look up how long the provider keeps deleted files.
+  case "$PROVIDER_DAYS" in '' | *[!0-9]*) die "KAZUIST_BACKUP_PROVIDER_DAYS missing or not a number" ;; esac
+  [ $((KEEP_DAYS + SLACK_DAYS + PROVIDER_DAYS)) -le "$PROMISE_DAYS" ] ||
+    die "retention over ${PROMISE_DAYS} days: keep ${KEEP_DAYS} + slack ${SLACK_DAYS} + provider ${PROVIDER_DAYS}"
+}
+
 # restic <args...>: runs restic in a throwaway container. Extra docker flags (mounts) go in RESTIC_MOUNTS (array).
 # Secrets are passed by name (-e NAME) so their values never appear in the process list.
 restic_run() {
   local -a args=(run --rm -i --network "${KAZUIST_RESTIC_NETWORK:-bridge}")
+  args+=(--memory "${KAZUIST_RESTIC_MEM:-1g}" --memory-swap "${KAZUIST_RESTIC_MEM:-1g}")
   args+=(-e RESTIC_REPOSITORY -e RESTIC_PASSWORD_FILE=/run/kazuist/restic-password -e RESTIC_COMPRESSION=auto)
   args+=(-e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION)
   args+=(-v "$RESTIC_PASSWORD_FILE:/run/kazuist/restic-password:ro")
@@ -89,4 +110,112 @@ ping_url() {
   local url="${1:-}"
   [ -n "$url" ] || return 0
   curl -fsS -m 10 --retry 3 -o /dev/null "$url" || log "ping failed"
+}
+
+# take_lock [seconds]: one job at a time over backup, deletion list and restore; waits up to the given seconds.
+take_lock() {
+  mkdir -p "$WORK_DIR"
+  exec 9>"$WORK_DIR/.lock"
+  flock -w "${1:-0}" 9 || die "another backup or restore is running"
+}
+
+# old_snapshots <now-epoch> <days>: reads `restic snapshots --json` and prints one line per snapshot to remove ("rm
+# <id>") and the oldest time that stays ("oldest <epoch>"). The newest database snapshot always stays: when backups
+# have been failing for weeks, the last copy is not thrown away by a timer.
+old_snapshots() {
+  python3 -c '
+import datetime, json, re, sys
+now, days = int(sys.argv[1]), int(sys.argv[2])
+def epoch(s):
+    t = re.sub(r"\.\d+", "", s["time"]).replace("Z", "+00:00")
+    return int(datetime.datetime.fromisoformat(t).timestamp())
+snaps = sorted(json.load(sys.stdin) or [], key=epoch)
+last_db = [s["id"] for s in snaps if "postgres" in (s.get("tags") or [])][-1:]
+stay = []
+for s in snaps:
+    if epoch(s) <= now - days * 86400 and s["id"] not in last_db:
+        print("rm", s["id"])
+    else:
+        stay.append(epoch(s))
+if stay:
+    print("oldest", stay[0])
+' "$1" "$2"
+}
+
+# Applies the retention rules and writes the age of the oldest snapshot for disk-check.sh. restic counts --keep-*
+# within a tag and relative to its newest snapshot, so on its own it would keep the last copy of a tag that is no
+# longer backed up for ever; the second step removes everything past KEEP_DAYS by the clock.
+# KAZUIST_BACKUP_NOW (epoch seconds) is for infra/backup/retention-test.sh.
+expire_snapshots() {
+  local now plan oldest
+  local -a ids=()
+  now="${KAZUIST_BACKUP_NOW:-$(date +%s)}"
+  RESTIC_MOUNTS=()
+  restic_run forget --host "$RESTIC_HOST" --group-by host,tags --tag postgres --tag raw-store --tag coolify \
+    --keep-last 4 --keep-daily 7 --keep-weekly 3 >/dev/null
+  restic_run forget --host "$RESTIC_HOST" --group-by host,tags --tag deletions --keep-last 2 >/dev/null
+  plan="$(restic_run snapshots --host "$RESTIC_HOST" --json | old_snapshots "$now" "$KEEP_DAYS")"
+  while read -r what value; do
+    case "$what" in rm) ids+=("$value") ;; oldest) oldest="$value" ;; esac
+  done <<<"$plan"
+  if [ "${#ids[@]}" -gt 0 ]; then restic_run forget "${ids[@]}" >/dev/null; fi
+  [ -n "${oldest:-}" ] || die "no snapshot left"
+  mkdir -p "$WORK_DIR"
+  printf '%s\n' "$oldest" >"$WORK_DIR/oldest-snapshot"
+  log "retention ok" "\"expired\":${#ids[@]},\"oldest_days\":$(((now - oldest) / 86400))"
+  if [ $((now - oldest)) -gt $(((KEEP_DAYS + 1) * 86400)) ]; then
+    die "the only database backup is older than ${KEEP_DAYS} days: fix the backup, then expire again"
+  fi
+}
+
+# forget only drops the reference; the data goes with prune. --max-unused 0 because the default leaves up to 5% unused
+# data, which is exactly the deleted data.
+prune_repository() {
+  RESTIC_MOUNTS=()
+  restic_run prune --max-unused 0 >/dev/null
+  date +%s >"$WORK_DIR/last-prune"
+  log "prune ok"
+}
+
+# deletion_sql <container> <database> <list> <export|reapply>: one psql session, rows through COPY.
+deletion_sql() {
+  { cat "$SQL_DIR/deletions-load.sql" "$3" && printf '\\.\n' && cat "$SQL_DIR/deletions-$4.sql"; } |
+    docker exec -i "$1" psql -X -q -At -F "$(printf '\t')" -U "$PG_USER" -d "$2" -v ON_ERROR_STOP=1 \
+      -v keep_days="$((KEEP_DAYS + SLACK_DAYS))" -f -
+}
+
+# A new server has no local list: continue the one in the repository, never start an empty one over it. Returns 1 when
+# the repository has none (first run); an unreachable repository stops the script.
+fetch_deletions() {
+  local list="$WORK_DIR/deletions.tsv" found
+  [ ! -f "$list" ] || return 0
+  mkdir -p "$WORK_DIR"
+  RESTIC_MOUNTS=()
+  found="$(restic_run snapshots --host "$RESTIC_HOST" --tag deletions --json)" || die "deletion list not readable"
+  case "$found" in *'"id"'*) ;; *) return 1 ;; esac
+  restic_run dump --host "$RESTIC_HOST" --tag deletions latest /backup/deletions/deletions.tsv >"$list.new" ||
+    die "deletion list not readable"
+  mv "$list.new" "$list"
+  log "deletion list taken from the repository"
+}
+
+# export_deletions <container>: refreshes the local list from the live database.
+export_deletions() {
+  local list="$WORK_DIR/deletions.tsv"
+  # Between a restore and its reapply step the database shows deleted accounts as active; exporting then would drop them.
+  [ ! -e "$WORK_DIR/restore-pending" ] || die "a restore is not finished (restore.sh)"
+  fetch_deletions || : >"$list"
+  deletion_sql "$1" "$PG_DB" "$list" export >"$list.new"
+  mv "$list.new" "$list"
+}
+
+upload_deletions() {
+  local dir="$WORK_DIR/deletions-upload"
+  rm -rf "$dir" && mkdir -p "$dir"
+  cp "$WORK_DIR/deletions.tsv" "$dir/deletions.tsv"
+  RESTIC_MOUNTS=(-v "$dir:/backup/deletions:ro")
+  restic_run backup --host "$RESTIC_HOST" --tag deletions --no-scan /backup/deletions >/dev/null
+  rm -rf "$dir"
+  sha256sum <"$WORK_DIR/deletions.tsv" | cut -d' ' -f1 >"$WORK_DIR/deletions-uploaded"
+  log "deletion list uploaded" "\"accounts\":$(wc -l <"$WORK_DIR/deletions.tsv" | tr -d ' ')"
 }

@@ -2,7 +2,12 @@
 """Checks that infra/docker-compose.prod.yml passes every KAZUIST_* variable the services read at run time.
 
 Usage (CI, after `docker compose ... config --format json > compose.json`):
-    python3 infra/scripts/compose-env-check.py compose.json
+    python3 infra/scripts/compose-env-check.py compose.json [launch.json]
+
+With the rendered infra/docker-compose.launch.yml as the second file it also checks that the launch stack has not
+drifted from the full one: every shared service is equal except for LAUNCH_DIFF, every service has a memory limit that
+includes swap, no service refers to one that is missing, and the running services stay within LAUNCH_MEMORY_LIMIT.
+Render both files with the same project name and env file.
 
 The rendered JSON is used so that the check sees what Docker sees. Locally a YAML file works as well when PyYAML is
 installed. Sources of truth:
@@ -33,6 +38,15 @@ NOT_PASSED = {
     "KAZUIST_HEALTH_PORT": "image default 8000, the healthcheck relies on it",
     "KAZUIST_ANTHROPIC_KEY_FILE": "ANTHROPIC_API_KEY is passed instead",
 }
+
+# infra/docker-compose.launch.yml against the full file: what may differ, by service and key.
+LAUNCH_ABSENT = {"worker-py"}
+LAUNCH_DIFF = {
+    "postgres": {"command", "shm_size", "mem_limit", "memswap_limit"},
+    "web": {"environment.WORKER_PY_URL", "environment.KAZUIST_INTERNAL_TOKEN"},
+}
+# docs/uzmanlik/altyapi.md: everything on the server together stays below 5 GB in the rehearsal.
+LAUNCH_MEMORY_LIMIT = 5 * 1024**3
 
 PY_READ = re.compile(r"\b(?:env|_env|env_map|environ)(?:\.get\(|\[)\s*[\"'](KAZUIST_[A-Z0-9_]+)[\"']")
 TS_READ = re.compile(r"\benv(?:\.|\[\s*['\"])(KAZUIST_[A-Z0-9_]+)")
@@ -85,8 +99,44 @@ def passed(compose: dict, service: str) -> set[str]:
     return set(env)
 
 
+def size(value: object) -> int:
+    """Bytes of a rendered limit ("2147483648") or of a raw YAML one ("2g")."""
+    m = re.fullmatch(r"(\d+)([kmg]?)b?", str(value or 0).lower())
+    return int(m[1]) * 1024 ** " kmg".index(m[2] or " ") if m else 0
+
+
+def launch_problems(full: dict, launch: dict) -> list[str]:
+    a, b = full["services"], launch["services"]
+    out = [f"{n}: in the full file only" for n in sorted(set(a) - set(b) - LAUNCH_ABSENT)]
+    out += [f"{n}: in the launch file only" for n in sorted(set(b) - set(a))]
+    out += [f"{n}: must not be in the launch file" for n in sorted(set(b) & LAUNCH_ABSENT)]
+    for name in sorted(set(a) & set(b)):
+        x, y = ({k: v for k, v in s.items() if k != "environment"} for s in (a[name], b[name]))
+        for side, s in ((x, a[name]), (y, b[name])):
+            side.update({f"environment.{k}": v for k, v in (s.get("environment") or {}).items()})
+        for key in sorted(set(x) | set(y)):
+            if x.get(key) != y.get(key) and key not in LAUNCH_DIFF.get(name, set()):
+                out.append(f"{name}: {key} differs from the full file")  # the name only, values can be secrets
+    for name, s in b.items():
+        limit = size(s.get("mem_limit"))
+        if not limit or limit != size(s.get("memswap_limit")):
+            out.append(f"{name}: no memory limit that includes swap")
+        out += [f"{name}: depends on missing {d}" for d in s.get("depends_on") or {} if d not in b]
+        out += [
+            f"{name}: environment.{k} points to missing {gone}"
+            for k, v in (s.get("environment") or {}).items()
+            for gone in LAUNCH_ABSENT
+            if gone in str(v)
+        ]
+    total = sum(size(s.get("mem_limit")) for s in b.values())
+    print(f"launch: {len(b)} services, memory limits together {total // 1024**2} MB (migrate included)")
+    if total > LAUNCH_MEMORY_LIMIT:
+        out.append(f"memory limits exceed {LAUNCH_MEMORY_LIMIT // 1024**2} MB")
+    return out
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
+    if len(argv) not in (2, 3):
         print(__doc__)
         return 2
     compose = load(argv[1])
@@ -108,6 +158,11 @@ def main(argv: list[str]) -> int:
         print(f"worker-py: {name} has no docs/kaynaklar file")
         problems += 1
     print(f"worker-py: {len(want)} source switches")
+    if len(argv) == 3:
+        drift = launch_problems(compose, load(argv[2]))
+        for line in drift:
+            print(f"launch: {line}")
+        problems += len(drift)
     return 1 if problems else 0
 
 
