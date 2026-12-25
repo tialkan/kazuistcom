@@ -1,3 +1,17 @@
+## 25 Aralık 2026, on-yuz: ilk beş dakika (on-yuz/ilk-bes-dakika, yol haritası 1.8)
+
+- `/kazu` ve `/kazu/yol` giriş ekranı sunucuda basılır. `YazimMasasi.tsx` ve `Yol.tsx` artık yalnız giriştir; masa `Masa.tsx`,
+  açma işleri `acilis.ts`, harita `YolHaritasi.tsx`. Giriş dosyalarına sözlük, `_editor` ya da `_cekirdek` değeri (tip değil) alan
+  her satır LCP'yi yükseltir: pay bir ya da iki küçük dosyadır (`docs/istekler/kalite-kazu-lcp.md`, Sonuç).
+- Önce masa iner, sonra sekme kilidi alınır. İnemezse hiçbir şey değişmez ve bu söylenir. Kayıt, kilit ve yedek mantığı aynıdır.
+- Kapı testleri yeşil: kabuk bu iki sayfada `display: none`, araç çubuğu tek durak, Alt+F10 ve Esc, odak kaybolmuyor.
+- `KAZUIST_MODULLER=-ara,-yazma,-tespit`: istenen modül üretimde gizlenir, öntanım açık. Öteki sahiplerin bağlantıları:
+  `docs/istekler/on-yuz-dar-yayin-gizleme.md`.
+- Hata sayfasının metinleri `packages/i18n/tr/hata.json`'da; `ModulGezinmesi` adları kabuktan alır. İkisi her sayfaya iner.
+- Yazı tipleri ikiye bölündü; sınayan `yazi-tipleri.spec.ts`. Tam dosyalar git geçmişindedir.
+- Açık: gerçek telefonda ve Safari'de denenmedi; klavye yüksekliği (300 px) varsayımdır. `infra/karsilama/site` yenilenmedi, canlı
+  ana sayfada `/kazu` bağlantısı bu yüzden yoktur.
+
 ## 25 Aralık 2026, altyapi: küçük kurulum ve 30 günün altında yedek (altyapi/kucuk-kurulum, yol haritası 2.1)
 
 - İlk yayının dosyası `infra/docker-compose.launch.yml` (8 GB, worker-py yok, sınırların toplamı 4.544 MB). `prod.yml` tam
@@ -38,7 +52,7 @@
 ## 25 Aralık 2026, kalite-guvenlik: yayın kapısı `/kazu`'yu ölçüyor (kalite/kazu-kapisi, yol haritası 1.7)
 
 - `/kazu` ve `/kazu/yol` dört listede: axe (boş hâli ve kullanımdayken, 3 genişlik), CSP ve başlıklar, yetki, Lighthouse.
-- KAPI BUGÜN KIRMIZI, bilerek: LCP CI'da 4,7 ve 3,5 sn (eşik 2,5; `docs/istekler/kalite-kazu-lcp.md`) ve odak kabuğun
+- Kapı yazıldığı gün kırmızıydı (düzeltme: yukarıda, 1.8): LCP CI'da 4,7 ve 3,5 sn (eşik 2,5; `docs/istekler/kalite-kazu-lcp.md`) ve odak kabuğun
   görünmeyen 28 bağlantısında dolaşıyor (`kazu-odak.spec.ts`; `docs/istekler/kalite-kazu-klavye.md`). Eşik gevşetilmez.
 - Kapı kırmızıyken CI üretim yığını ve yedekten dönme adımlarını atlar, `publish` imaj göndermez.
 - `infra/lighthouse/check-complete.mjs`: LHCI raporu olmayan ya da yönlenen sayfayı sessizce geçiriyordu; artık hata.
