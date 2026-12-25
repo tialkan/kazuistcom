@@ -537,7 +537,7 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
     background: var(--kz-color-surface);
   }
   /* what is being written in the panel needs the room more than the text above it */
-  .kazu-govde:has(.kazu-panel :is(textarea, input):focus) .kazu-panel {
+  .kazu-panel:focus-within {
     flex-basis: 75%;
   }
   .kazu-arac {
