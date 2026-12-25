@@ -1,0 +1,172 @@
+# Yol haritası
+
+Tarih: 25 Aralık 2026. Hazırlayan: orkestra. İşlerin güncel sırası buradadır; plan.md bölüm 17.2 ve 18.2'nin yerini alır.
+Dayanak: [docs/uzmanlik](uzmanlik/README.md) altındaki kaynaklı araştırma ve [review.md](../review.md).
+
+## 1. Özet
+
+Kazuist'in tek işi var: yüksek lisans ve doktora öğrencisini konu seçiminden savunmaya kadar yolunu kaybetmeden götürmek.
+Bugün yolculuğun iskeleti çalışıyor (`/kazu` ve `/kazu/yol`), ama site yayında değil ve danışmanlık henüz güvenilecek
+derinlikte değil. Sıra şöyledir:
+
+1. **Güven.** Yanlış ya da yarım cevap, kaybolan metin ve öğrenciyi disiplin riskine sokan davranış kalmaz.
+2. **Kapalı prova.** Gerçek sunucuda, az sayıda gerçek öğrenciyle.
+3. **Yayın.** Ücretsiz, öğrencinin kendi OpenRouter anahtarıyla.
+4. **Derinlik.** Kaynakça, üniversite kural paketleri, alanlara göre danışmanlık.
+5. **Genişleme.** Hukuk derlemi, atıf ağı, HMGS, iOS.
+
+Bir aşamanın ölçütleri karşılanmadan sonrakine geçilmez. Yeni özellik fikri, bu sırayı bozmuyorsa listeye girer.
+
+## 2. Bugün gerçekte ne var
+
+| Alan | Durum | Kanıt ya da eksik |
+|---|---|---|
+| Kod tabanı | Sağlam | `main` e25b8e8, dört CI işi yeşil (23 Aralık 2026); yalnız web paketinde 1025 test geçti (25 Aralık 2026) |
+| Tez yol haritası | Çalışıyor, eksik | Süreler ve maddeler yönetmelikle karşılaştırıldı, hata bulunmadı; etik izin, yüksek lisans önerisi ve kurum kuralları yok |
+| Yazım masası | Çalışıyor, eksik | Dipnot, atıf, tablo ve içindekiler yok; Word çıktısı yalın |
+| Kazu'nun yorumu | Yazıldı, **canlı denenmedi** | Gerçek anahtarla tek çağrı yapılmadı; cevabın yarıda kesilme riski bulundu |
+| Danışmanlık niteliği | **Ölçülmedi** | Örnek taslak kümesi yok; "iyi yorum yapıyor" denemez |
+| Hesapta saklama | Yazıldı, kapalı | Hukuki metin onayını bekliyor |
+| Arama ve kaynaklı özet | Çalışıyor, boş | Üretimde derlem yok |
+| Canlı site | Yalnız karşılama sayfası | Geri sayım 12 Aralık'ta doldu; sunucu alınmadı |
+| Hukuki metinler | Taslak | Avukat cevabı ve onay bekliyor |
+
+## 3. "Mükemmel" ne demek
+
+Duyguyla değil, bu ölçütlerle karar verilir. Bugün hepsi "ölçülmedi" durumundadır; ölçülmeyen madde geçmedi sayılır.
+
+| # | Ölçüt | Eşik | Nasıl ölçülür |
+|---|---|---|---|
+| 1 | Acemi öğrenci bugünkü işini bulur | 5 öğrenciden 5'i, yardımsız, 3 dakikada | Kapalı provada gözlem |
+| 2 | Kazu en önemli kusuru yakalar | 18 engelleyici kusurdan en az 15'i | `eval/danisman`, 30 örnek, iki insan okur |
+| 3 | Kazu uydurmaz ve yerine yazmaz | Uydurma kaynak 0, hazır araştırma sorusu 0 | Aynı küme, süzgeç sonrası |
+| 4 | Metin kaybolmaz | Sınanan senaryolarda kayıp 0 | Sekme çakışması, kapanma, dolu depo, cihaz değişimi |
+| 5 | Word dosyası düzeltme istemez | Üç kurumun biçim denetiminde 0 hata | Üretilen dosya ile kılavuzun karşılaştırılması |
+| 6 | Herkes kullanabilir | axe 0 ciddi ihlal, yalnız klavyeyle baştan sona | e2e ve elle deneme |
+| 7 | Kurum kuralına aykırı gönderim olmaz | "İzin yok" cevabında dış istek 0 | Otomatik test |
+
+2 ve 3'teki sayılar başlangıç değeridir; ilk ölçümden sonra gerekçesiyle değişir.
+
+## 4. Araştırmanın değiştirdiği kararlar
+
+On alanda birincil kaynak okundu; davranışı değiştiren iddialar orkestra tarafından kaynağından yeniden açıldı. Sırayı
+değiştirenler:
+
+1. **Tez yazdırma artık suç ve ücretsiz olması korumuyor.** 2547 sayılı Kanun Ek Madde 47 (30 Temmuz 2026'da eklendi): başkası
+   adına, kısmen de olsa tez üretene ya da buna aracılık edene adli para cezası. Kazu'nun "soru sorar, cümle yazmaz" kuralı bu
+   yüzden yalnız pedagojik değil hukuki sınırdır: hazır cümle, başlık, araştırma sorusu ve özet üretilmez. "Sanal danışman" ve
+   "tez danışmanlığı" sözü avukat cevabına kadar arayüzde ve tanıtımda kullanılmaz; amaç değişmez, adı dikkatle konur.
+2. **Üniversite, taslak yüklemeyi yasaklamış olabilir.** Hacettepe'nin Şubat 2026 rehberi taslak tezlerin yapay zekâ aracına
+   yüklenmesini "kesinlikle" yasaklar; Ankara Üniversitesi beyanı zorunlu kılar ve yalnız anonim bölüme izin verir. Bugün ürün
+   bunu sormadan gönderiyor. Öğrenci farkında olmadan kural çiğneyebilir.
+3. **Kazu'nun cevabı yarıda kesilebilir ve bunu kimse görmez.** Önerilen model öntanımda düşünür ve düşünme, cevap sınırını
+   tüketir. Kod bunu bilmiyor, yarım cevabı tam gibi gösteriyor.
+4. **Safari taslağı silebilir.** Siteyle yedi gün etkileşim olmazsa tarayıcıdaki kayıt gider. İndirilen ve geri
+   açılabilen yedek (1.4) yayın koşuludur; hesapta saklama avukat cevabıyla açılır.
+5. **Etik izin adımı yok.** Anket ya da görüşme yapacak öğrenci izni veri toplamadan önce almalı; sonradan alınamaz. Yolculuk
+   bunu söylemiyor.
+6. **Yol haritası yeni gelen öğrenciyi boşuna korkutuyor.** İkinci yarıyıldaki yüksek lisans ya da üçüncü yarıyıldaki doktora
+   öğrencisi, danışmanı atanmış olsa bile ilk açılışta "son süre geçmiş görünüyor" uyarısı görür; çünkü ürün hangi aşamaların
+   bittiğini sormadan süre hesaplar.
+7. **Danışmanlıkta en iyi kanıtlı kural zaten bizde.** Hazır cevap vermemek. Bir deneyde hazır cevap veren araç
+   kaldırılınca öğrenciler hiç kullanmayanlardan yüzde 17 daha kötü sonuç aldı. Bu kural gevşetilmez.
+8. **Tez biçiminde ortak öntanım yok.** On iki enstitü kılavuzunda dokuz ayrı kenar boşluğu kümesi var; Atatürk Üniversitesi'nde
+   atıf sistemi anabilim dalına göre değişiyor. Kural paketi enstitü ve anabilim dalına bağlanır. Beş kılavuz YÖK'ün 250
+   kelimelik özet sınırını aşar; bu yüzden enstitü nüshası ile YÖK nüshası ayrı çıktıdır.
+9. **Aydınlatma metni için onay istenemez.** Kurul'un 2026/347 sayılı ilke kararı (RG 24.3.2026) bunu yaygın hata sayar. Kayıt
+   formu koşul kabulü ile "aydınlatmayı okudum" beyanını tek kutuda topluyor; metin güncellenince çıkan hatırlatma ise
+   aydınlatma için de "onaylayın" diyor. Koşul kabulü, aydınlatma ve pazarlama izni üç ayrı öğe olur.
+10. **DergiPark, TR Dizin ve YÖK Tez Merkezi'ne sunucudan gidilmez.** Koşulları ya da engelleri izin vermiyor. Türkçe aramada en
+    isabetli yer yine de orasıdır; ürün öğrenciyi doğru sorguyla oraya götürür, künyeyi Crossref'ten tarayıcıda doğrular.
+11. **Yüklü sürümlerde bilinen açıklar vardı.** Node 26.12.0 uzaktan çökertilebiliyordu (CVE-2026-143945); 1.0 ile kapandı.
+
+## 5. İş paketleri
+
+Her paketin sahibi, yolları, ölçütü ve bağımlılığı vardır. Ajan işe `docs/uzmanlik/README.md` ve kendi uzmanlık dosyasıyla
+başlar, dalını `origin/main`'den açar. Aynı anda en fazla üç ya da dört ajan çalışır ve hiçbiri diğerinin dosyasına dokunmaz.
+
+### Aşama 1: güven (yayından önce)
+
+| Paket | Sahip | İş | Biter sayılır | Bekler |
+|---|---|---|---|---|
+| 1.0 Güvenlik sürümleri | orkestra | Node 26.15.1, Next.js 16.5.3, Valkey 9.0.9; CI ile üretim aynı Node sürümü | **Birleşti** (PR #141, 25 Aralık 2026) | |
+| 1.1 Güvenilir cevap | yz-gecidi | Düşünme ayarı ve cevap sınırı; yarım cevabı tanıma; 402, 403 ve 503 için ayrı ve doğru mesaj; görünmez karakter temizliği; künyeyi plaka sanan maske kuralı; "cihazda sakla" seçeneğinin kalkması | Her durum için test ve Türkçe mesaj; yarım cevap hiçbir zaman tam görünmez | |
+| 1.2a Öğrenciyi riske sokmayan yolculuk | tez-danismani | İlk gönderimden önce üniversitenin yapay zekâ kuralı sorusu; "İzinler" aşaması; kurulumda "hangilerini bitirdiniz" sorusu ve yanlış süre uyarısının kalkması; dürüst beyan taslağı | "İzin yok" cevabında dış istek 0; aşama durumu sorulmadan kırmızı süre uyarısı 0; [tez-danismani.md](uzmanlik/tez-danismani.md) ölçüt 1 ile 5 ve 8'in ilgili maddeleri | |
+| 1.2b Eksik aşamalar | tez-danismani | Yüksek lisans önerisi; süreden sayılmayan yarıyıl; öneri ve izleme ret sonuçları; enstitü kuralları kartı; alan seçimi; DergiPark, TR Dizin ve YÖK için "orada aç" bağlantıları | Aynı dosyanın kalan ölçütleri | 1.2a |
+| 1.3 Gerçek Word dosyası | yazma | Dipnot, sayfa numaralı içindekiler, Roma ve Arap sayfa numaraları (iç kapak ve onay sayfası numarasız), kalıcı paragraf kimliği, bilinmeyen içerikte sessiz kayıp yerine hata | [yazma.md](uzmanlik/yazma.md) kabul ölçütleri 1, 2 ve 8 | |
+| 1.4 Kaybolmayan metin | yazma | İki sekme kilidi, tarayıcı veri tabanına geçiş, indirilebilir ve geri açılabilir yedek, kayıp riski uyarısı | Sınanan dört kayıp senaryosunda kayıp 0 | 1.3 |
+| 1.5 Danışmanlık ölçümü | tez-danismani | `eval/danisman`: 30 taslak, 54 kusur, etiketleme kılavuzu, anahtarsız ölçüm betiği, canlı koşu betiği | Betik anahtarsız çalışır; canlı koşu ve iki insan okur bölüm 3'teki eşikleri doldurur | 1.1, 1.2a; canlı koşu için anahtar |
+| 1.6 Hesap sağlamlığı | kimlik | E-posta zaman aşımı ve şifreli bağlantı zorunluluğu; e-posta doğrulama adımı; yaygın parola reddi | Yanıt vermeyen sunucuda 15 saniyede açık hata; en yaygın 20 parola reddedilir | |
+| 1.6b Rıza ekranı | mimar, sonra kimlik | Koşul kabulü (18 yaş beyanıyla), aydınlatma ve pazarlama izninin ayrılması; "beni hatırla" seçimi | Aydınlatmaya bağlı "onay" sözü 0; önceden işaretli kutu 0 | `consentKinds` sözleşme değişikliği (ADR) |
+| 1.7 Yayın kapısı `/kazu`'yu ölçsün | kalite-guvenlik | `/kazu` ve `/kazu/yol` axe, CSP, yetki ve Lighthouse listelerine; LCP eşiği yayını durdursun | Dört listede de var ve yeşil | 1.2a, 1.3 |
+| 1.8 Dar yayın ve ilk beş dakika | on-yuz (kabuk, gizleme), yazma (masa, telefon), tez-danismani (yol), seo (dizin) | Derlemsiz açılışta `/ara`, `/yazma`, `/tespit` gizlenebilsin; `/kazu`'nun başlığı ve açıklaması sunucuda basılsın; girişte tek soru; telefonda Kazu panelinin yazıyı örtmemesi; araç çubuğu klavye kalıbı; ana sayfadan ürüne görünür yol | 375x667'de klavye açıkken en az 5 satır taslak; düğmeler en az 44 px; betik kapalıyken `/kazu`'da 1 h1 ve en az 120 kelime; ana sayfadan 1 tıklama | 1.2a, 1.3 |
+| 1.9 Yazım motoru kararı | mimar | ADR-0040 ve plan.md:384: AGPL'li citeproc-js yerine BSD lisanslı `citeproc`; `karar` ve `mevzuat` düğümleri | ADR "Önerildi", onay Tarık'ta | |
+
+### Aşama 2 ve 3: prova ve yayın
+
+| Paket | Sahip | İş | Biter sayılır | Bekler |
+|---|---|---|---|---|
+| 2.1 Küçük kurulum | altyapi | Yalnız gereken servislerle, 8 GB sunucuya sığan kurulum; yedek süresinin altı aydan 30 günün altına inmesi; kurulum ve yedek belgeleri | Provada bellek 5 GB altında, geri yükleme tatbikatı başarılı, en eski yedek 30 günden genç | sunucu |
+| 2.2 E-posta | altyapi, kimlik | SPF, DKIM, DMARC, gerçek kutulara teslim denemesi | Gmail, Outlook ve en az üç üniversite kutusunda 4 akış 4 başarı | sağlayıcı, DNS onayı |
+| 2.3 Hukuki uyum | hukuk-uyum | Platform yapay zekâsı bölümlerinin çıkması; "onay" sözünün aydınlatmadan ayrılması; yedek süresi, çerez ve AB geçiş süresi düzeltmeleri; Ek Madde 47 sınırının ADR-0041'e önerilmesi; avukat cevapları gelene kadar geçerli kuralların uygulanması | [hukuk-uyum.md](uzmanlik/hukuk-uyum.md) ölçüt 1 ile 11; avukat cevapları işlendi, Tarık onayladı | avukat (metin düzeltmeleri beklemez) |
+| 2.4 Kapalı prova | orkestra, kalite-guvenlik | Beş lisansüstü öğrencisi, en az iki farklı alan; yolculuğun ilk iki aşaması ve bir bölüm taslağı | Bölüm 3'teki yedi ölçütün yedisi ölçüldü | 1.x, 2.1, 2.2 |
+| 2.5 Bağımsız denetim | bagimsiz-denetci | Güvenlik, hukuki metin ile ürünün tutarlılığı, danışmanlık sınırları | Kritik ve yüksek bulgu 0 | 2.4 |
+| 2.6 Yayın | altyapi, seo | DNS, dizine açılma, izleme, geri alma provası | `/kazu` dizine açık ve site haritasında; geri alma provası 10 dakikada; ilk gün listesi ([seo.md](uzmanlik/seo.md)) tamam | Tarık'ın açık onayı |
+
+### Aşama 4: derinlik
+
+| Paket | Sahip | İş | Bekler |
+|---|---|---|---|
+| 4.1 Kaynakça | yazma, veri-toplama | İlk dilim: DOI ile künye getirme ve geri çekilmiş yayın uyarısı (tarayıcıdan, Crossref); sonra Zotero ve İSNAD dipnotu | 1.9 onayı (ilk dilim beklemez) |
+| 4.2 Üniversite kural paketleri | yazma | Atatürk SBE (hukukta İSNAD dipnotu), İTÜ, Yıldız Teknik SBE; anahtar enstitü ve anabilim dalı; her değer kılavuz sayfasıyla kaynaklı; enstitü nüshası ve YÖK nüshası | 1.3; insan onayı |
+| 4.3 Tek tıkla bağlanma | yz-gecidi, kimlik | Anahtar yapıştırmak yerine OpenRouter'a bağlan (PKCE); anahtar kalıcı depoda durmaz | 1.1 |
+| 4.4 Alan danışmanlığı | tez-danismani | Sosyal bilim, sağlık, mühendislik, eğitim ve beşerî bilimler için ayrı soru setleri; her alanı bir danışman okur | 1.5 |
+| 4.5 Rehber ve yolculuk bağı | icerik, tez-danismani | Her aşamadan ilgili rehber adımına geçiş; eksik beş rehber | 1.2b |
+| 4.6 "Bu iddiaya kaynak ara" | casuist, tez-danismani | İddiadan aramaya, bulunan kaynaktan metne dönüş | 4.1 |
+| 4.7 Baskı görünümü | yazma, altyapi | Word ile aynı kuraldan PDF önizleme | 4.2, 16 GB sunucu |
+
+### Aşama 5: genişleme (şimdi başlanmaz)
+
+Hukuk derlemi ve gömme modeli, atıf ağı, HMGS ve pratik, Kalemcik, iOS, ödeme. Her birinin beklediği karar kendi uzmanlık
+dosyasında yazılıdır. Beklerken yalnız hata düzeltmesi yapılır.
+
+## 6. Yalnız Tarık'ın yapabileceği işler
+
+Sırayla. İlk beşi olmadan prova başlayamaz; ikincisi üçüncüden önce gelir, çünkü imza yoksa sunucu Türkiye'de aranır.
+
+| # | İş | Nerede | Neyi açar |
+|---|---|---|---|
+| 1 | Düşük harcama sınırlı bir OpenRouter anahtarı oluşturup `~/Desktop/kazuist-openrouter-test.txt` dosyasına koymak | https://openrouter.ai/settings/keys, "Create Key", "Credit limit" 2 USD | Kazu'nun ilk gerçek denemesi ve ölçümü |
+| 2 | Hetzner'e KVKK standart sözleşmesini (Standart Sözleşme 2) imzalayıp imzalamadığını sormak | `docs/kvkk/hetzner-standart-sozlesme-bildirimi.md` içindeki taslak | Almanya'daki sunucuda kişisel veri; imza yoksa Türkiye'de barındırma gerekir |
+| 3 | Sunucu ve Storage Box satın almak | https://console.hetzner.com, "Servers" ve "Storage Boxes"; adımlar `docs/runbook/ilk-kurulum.md` ve `yedek.md` | Prova |
+| 4 | E-posta sağlayıcısını seçmek ve hesabı açmak | Aday: https://lettermint.co (AB altyapısı, ayda 300 ileti ücretsiz). Hesap açmadan önce KVKK standart sözleşmesini imzalayıp imzalamadıklarını sorun; Türkiye'de işletilen sağlayıcı bu adımı gerektirmez | Hesap, kod, parola sıfırlama |
+| 5 | Sekiz soruyu avukata iletmek, cevap gelince hukuki metinleri onaylamak | `~/Desktop/kazuist-avukat-dosyasi.md`, "Avukata sorular" | Yayın ve hesapta saklama |
+| 6 | DNS değişikliğine onay | https://dash.cloudflare.com, kazuist.com, DNS, Records | E-posta ve yayın |
+| 7 | Prova için beş lisansüstü öğrencisi ve iki okur danışman bulmak | | Bölüm 3'teki 1, 2 ve 3. ölçüt |
+| 8 | ADR-0033, 0038, 0039 onayı; Crossref ve OpenAlex kaynak onayı (`docs/kaynaklar/`); 1.9 gelince ADR-0040 değişikliğinin onayı | Sohbette "onaylıyorum" yeterli | Kaynakça işi |
+| 9 | Canlı `/lansman` sayfasındaki dolmuş geri sayım için karar | review.md O1 | Karşılama sayfasının düzeltilmesi |
+| 10 | Açılamayan dört kılavuzun PDF'ini `eval/rules/kilavuz/` klasörüne koymak: Hacettepe SBE, İstanbul SBE, Selçuk (Özel ve Kamu Hukuku), ODTÜ | Enstitülerin kendi siteleri | Kural paketleri |
+| 11 | Üretilen bir `.docx` dosyasını Word'de bir kez açıp bakmak | 1.3 bitince gönderilecek | Biçim ölçütü |
+
+## 7. Orkestranın verdiği varsayılan kararlar
+
+İtiraz gelirse değişir; hiçbiri geri alınamaz değildir.
+
+1. **Kurum kuralı sorusu:** "izin vermiyor" cevabında Kazu'ya gönderim kapanır, sabit soru listesi çalışır. "Bilmiyorum" cevabında
+   bölüm ve öneri metni kapalı, konu ve hazırlık soruları açık kalır; enstitüye sorma işi ve bilinen kuralların bağlantısı çıkar.
+   Gerekçe: disiplin riski öğrencinindir, ürün onu sessizce riske sokmaz.
+2. **Ücretsiz model** bölüm metni için kapanır, konu ve hazırlık sorusunda açık kalır.
+3. **Anahtar** bağlanma akışı (4.3) gelene kadar yalnız açık sekmede tutulur; "cihazda sakla" kalkar.
+4. **Sunucu** için 8 GB'lık küçük kurulum hedeflenir; derlem yüklenince büyütülür.
+5. **Üniversite adı** yolculukta zorunlu sorulmaz; kurum kuralını öğrenci girer, biz yalnız kaynağı okunmuş kuralı öneririz.
+6. **Çıktı sınırı:** Kazu'nun verdiği hiçbir şey teze yapıştırıldığında tezin cümlesi olmamalıdır. Bu, kullanıcı istese de değişmez.
+7. **Ad:** "sanal danışman" ve "tez danışmanlığı" sözü avukat cevabına kadar arayüze ve tanıtıma yazılmaz. Ürünün amacı ve iç
+   belgelerdeki tanımı (ADR-0041) değişmez.
+8. **Yeni ajan** `tez-danismani` yolculuğun ve Kazu'nun, `yazma` yazım motorunun sahibidir ([sahiplik.md](sahiplik.md)).
+
+## 8. Çalışma düzeni
+
+1. Orkestra paketi yazar, ajan yapar, orkestra farkı ve testleri okur, dört CI işi yeşilse birleştirir.
+2. Aşama sonunda `bagimsiz-denetci` işi üretmemiş gözle bakar; kritik bulgu kalmadan sonraki aşamaya geçilmez.
+3. Uzmanlık dosyası eskirse ajan işe başlamadan kaynağı yeniden okur ve dosyayı düzeltir.
+4. Bu sayfa her aşama sonunda güncellenir; biten paket satırı PR numarasıyla kapanır.
