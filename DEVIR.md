@@ -1,3 +1,10 @@
+## 25 Aralık 2026, güvenlik sürümleri (guvenlik/surum-aralik)
+
+- Node 26.15.1 (CVE-2026-143945, kritik), Next.js 16.5.3, Valkey 9.0.9.
+- `.nvmrc` artık tam sürümdür: CI ile üretim imajı aynı Node'u çalıştırır. Yükseltirken üç yer birlikte değişir: `.nvmrc`,
+  `infra/docker/web/Dockerfile`, `infra/docker/worker-node/Dockerfile`.
+- `pnpm audit` bu üç açığı göstermedi. Ayda bir Next.js, Node.js, Valkey ve Better Auth duyuruları elle okunur.
+
 ## 23 Aralık 2026, kolaj ve /kazu görünümü (feat/kolaj)
 
 - 23 sahne, 10 aşama nesnesi ve alt bilgideki tren: `apps/web/public/kolaj/`, bileşen `apps/web/src/app/_kolaj/`.
