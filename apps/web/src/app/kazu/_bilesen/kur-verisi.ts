@@ -26,6 +26,7 @@ export interface KurVerisi {
     | 'alt'
     | 'kayitli'
     | 'duzey'
+    | 'duzeyIpucu'
     | 'yariyil'
     | 'sayilmayan'
     | 'sayilmayanYok'

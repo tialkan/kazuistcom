@@ -10,12 +10,16 @@ import {
   beyanYaz,
   coz,
   disiplini,
+  donemAnahtari,
+  donemIsleri,
   duzeltmeSonGun,
   ENSTITU_KURALLARI,
   enstituKurali,
   isAlani,
+  isSirasi,
   izinEksik,
   izinGerekir,
+  izlemeEksik,
   kur,
   metinMaddeleri,
   niteligi,
@@ -25,8 +29,8 @@ import {
   simdiki,
   sure,
   VERI_KAYNAKLARI,
-  veriKaynagi,
-  veriKaynagiSec,
+  veriKaynagiIsaretle,
+  veriKaynaklari,
   type Asama,
   type AsamaId,
   type Duzey,
@@ -66,9 +70,23 @@ const gun = (iso: string) =>
 
 type AlanMetni = { etiket: string; ipucu?: string };
 type AsamaMetni = { ad: string; ne: string; is: Record<string, string>; alan?: Record<string, AlanMetni> };
-/** A master's proposal shares the fields of the doctoral one; its text and jobs are its own. */
-const metin = (id: AsamaId, d: Duzey): AsamaMetni =>
-  d === 'yl' && id === 'oneri' ? { ...Y.asamaYl.oneri, alan: Y.asama.oneri.alan } : Y.asama[id];
+/**
+ * A master's proposal shares the fields of the doctoral one; its text and jobs are its own. At the defence only one hint
+ * differs: the label goes to the model with the answer, the hint does not.
+ */
+function metin(id: AsamaId, d: Duzey): AsamaMetni {
+  if (d === 'yl' && id === 'oneri') return { ...Y.asamaYl.oneri, alan: Y.asama.oneri.alan };
+  if (d === 'yl' && id === 'savunma') {
+    const m = Y.asama.savunma;
+    return { ...m, alan: { ...m.alan, katki: { ...m.alan.katki, ipucu: Y.asamaYl.savunma.ipucu.katki } } };
+  }
+  return Y.asama[id];
+}
+/** The jobs of a stage as the student sees them, in order. */
+function isleri(id: AsamaId, y: Yolculuk): [string, string][] {
+  const { is } = metin(id, y.duzey);
+  return isSirasi(id, Object.keys(is), y).map((n) => [n, is[n] ?? '']);
+}
 /** Fills in the article a text rests on; a master's and a doctorate rest on different ones. */
 const maddeli = (s: string, d: Duzey) => doldur(s, metinMaddeleri(d));
 
@@ -190,8 +208,11 @@ const isaret = (kayit: Record<string, true>, anahtar: string, acik: boolean): Re
 
 /** The next job of a stage and the element it is done in. */
 function ilkIs(id: AsamaId, y: Yolculuk): { metin: string; yer: string } {
-  if (id === 'izinler' && !izinGerekir(y)) return { metin: Y.izin.ilkIs, yer: alanNo(id, 'veri') };
-  const [n, is] = Object.entries(metin(id, y.duzey).is).find(([k]) => !y.isler[`${id}.${k}`]) ?? [];
+  if (id === 'izinler' && !izinGerekir(y))
+    return veriKaynaklari(y).length
+      ? { metin: Y.izin.sorIs, yer: TAMAMLA }
+      : { metin: Y.izin.ilkIs, yer: alanNo(id, 'veri') };
+  const [n, is] = isleri(id, y).find(([k]) => !y.isler[`${id}.${k}`]) ?? [];
   if (!n || !is) return { metin: Y.sonIs, yer: TAMAMLA };
   const alan = isAlani(id, n);
   return { metin: maddeli(is, y.duzey), yer: alan ? alanNo(id, alan) : isNo(id, n) };
@@ -229,7 +250,10 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
     setSecili(id);
     setOdak(true);
   };
-  const [donemAcik, setDonemAcik] = useState(false);
+  // Two failed reports in a row end the doctorate (21/4), so a report that is still open is not left behind a closed card.
+  const [donemAcik, setDonemAcik] = useState(
+    () => donemIsleri(y).includes('izleme') && !y.isler[donemAnahtari(y, 'izleme')],
+  );
   const [enstituAcik, setEnstituAcik] = useState(false);
   // A new object on every tap, so a second tap leads there again.
   const [hedef, setHedef] = useState<{ yer: string } | null>(null);
@@ -295,7 +319,13 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
         <KuralIsi />
       </section>
       <div className="yol-kartlar">
-        <DonemKarti y={y} guncelle={guncelle} acik={donemAcik} onAcik={setDonemAcik} />
+        <DonemKarti
+          y={y}
+          guncelle={guncelle}
+          onIzleme={() => sec('izleme')}
+          acik={donemAcik}
+          onAcik={setDonemAcik}
+        />
         <EnstituKarti y={y} guncelle={guncelle} acik={enstituAcik} onAcik={setEnstituAcik} />
       </div>
       <div className="kazu-yol__iki">
@@ -337,7 +367,7 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
           guncelle={guncelle}
           odak={odak}
           onSonraki={(yeni) => sec(simdiki(yeni)?.id ?? 'sonrasi')}
-          onIzinler={() => sec('izinler')}
+          onAsama={sec}
           onEnstitu={() => {
             setEnstituAcik(true);
             const ilk = ENSTITU_KURALLARI.find((k) => !enstituKurali(y, k)) ?? ENSTITU_KURALLARI[0];
@@ -364,7 +394,7 @@ function AsamaAyrinti({
   odak,
   guncelle,
   onSonraki,
-  onIzinler,
+  onAsama,
   onEnstitu,
 }: {
   a: Asama;
@@ -372,7 +402,7 @@ function AsamaAyrinti({
   odak: boolean;
   guncelle: Guncelle;
   onSonraki: (y: Yolculuk) => void;
-  onIzinler: () => void;
+  onAsama: (id: AsamaId) => void;
   onEnstitu: () => void;
 }) {
   const m = metin(a.id, y.duzey);
@@ -393,8 +423,11 @@ function AsamaAyrinti({
     guncelle(yeni);
     if (bitti) onSonraki(yeni);
   };
-  // The permissions stage has nothing to do until the student has said that a permission is needed.
+  // The permissions stage has jobs and fields only when a permission is certain. Without one, a student who makes the data
+  // or takes an open set still has to ask, so the button stays; "only published" finishes the stage by itself.
   const isVar = a.id !== 'izinler' || izinGerekir(y);
+  const kaynaklar = veriKaynaklari(y);
+  const tamamlanir = isVar || (kaynaklar.length > 0 && !kaynaklar.includes('yayin'));
   const alanlar = isVar ? Object.entries(m.alan ?? {}) : [];
   const gorev = SORULAN.find((g) => g === a.id);
   return (
@@ -441,10 +474,18 @@ function AsamaAyrinti({
           {a.id === 'izinler' ? (
             <p>{Y.izin.beklerken}</p>
           ) : (
-            <button type="button" className="kazu-metin-dugme" onClick={onIzinler}>
+            <button type="button" className="kazu-metin-dugme" onClick={() => onAsama('izinler')}>
               {Y.izin.git}
             </button>
           )}
+        </div>
+      ) : null}
+      {a.id === 'teslim' && izlemeEksik(y) ? (
+        <div className="yol-uyari" role="note">
+          <p>{Y.izlemeUyari.metin}</p>
+          <button type="button" className="kazu-metin-dugme" onClick={() => onAsama('izleme')}>
+            {Y.izlemeUyari.git}
+          </button>
         </div>
       ) : null}
       {a.id === 'konu' ? (
@@ -459,7 +500,7 @@ function AsamaAyrinti({
         <>
           <h3>{Y.isler}</h3>
           <ul className="kazu-kontrol">
-            {Object.entries(m.is).map(([n, ad]) => (
+            {isleri(a.id, y).map(([n, ad]) => (
               <li key={n}>
                 <label>
                   <input
@@ -553,8 +594,7 @@ function AsamaAyrinti({
           </>
         ) : null}
       </p>
-      {/* Without a permission to get, the answer about the data finishes the permissions stage, not this button. */}
-      {isVar ? (
+      {tamamlanir ? (
         <button
           id={TAMAMLA}
           type="button"
@@ -571,10 +611,10 @@ function AsamaAyrinti({
 /** The permissions stage shares the sealed letter with the proposal. */
 const kolajAdi = (id: AsamaId): KolajAdi => (id === 'izinler' ? 'asama-oneri' : `asama-${id}`);
 
-/** Where the data comes from. "Only published sources" finishes the stage with that one mark. */
+/** Where the data comes from, every source that applies. "Only published sources" finishes the stage with that one mark. */
 function VeriKaynagi({ y, guncelle, onSonraki }: { y: Yolculuk; guncelle: Guncelle; onSonraki: () => void }) {
   const ad = useId();
-  const secili = veriKaynagi(y);
+  const secili = veriKaynaklari(y);
   return (
     <fieldset className="yol-secim" aria-describedby={`${ad}-ipucu`}>
       <legend>{Y.izin.soru}</legend>
@@ -585,16 +625,19 @@ function VeriKaynagi({ y, guncelle, onSonraki }: { y: Yolculuk; guncelle: Guncel
         <label key={v}>
           <input
             id={i ? undefined : alanNo('izinler', 'veri')}
-            type="radio"
-            name={ad}
-            checked={secili === v}
-            onChange={() => guncelle(veriKaynagiSec(y, v))}
+            type="checkbox"
+            checked={secili.includes(v)}
+            onChange={(e) => guncelle(veriKaynagiIsaretle(y, v, e.target.checked))}
           />
           <span>{Y.izin.kaynak[v]}</span>
         </label>
       ))}
-      <div role="status">{secili ? <p>{Y.izin.not[secili]}</p> : null}</div>
-      {secili === 'yayin' && y.tamam.izinler ? (
+      <div role="status">
+        {secili.map((v) => (
+          <p key={v}>{Y.izin.not[v]}</p>
+        ))}
+      </div>
+      {secili.includes('yayin') && y.tamam.izinler ? (
         <button type="button" className="kazu-birincil" onClick={onSonraki}>
           {Y.sonraki}
         </button>
