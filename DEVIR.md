@@ -16,6 +16,20 @@
 - Hesap silme formu ödeme kapalıyken cüzdanı beklemez; önceden `/api/v1/wallet` 503 verdiği için form hiç açılmıyordu.
 - Açık: `docs/istekler/kimlik-{byok-aktarma-kaldirma,kazu-belge-sinirlari,geri-acilan-hesap-iade}.md`; hukuki metin cümleleri PR açıklamasında.
 
+## 26 Aralık 2026, tez-danismani: yanlış yönlendiren metinler ve kapılar (tez-danismani/dogru-yonlendirme)
+
+- Savunma adımı da yapay zekâya kapalı (`kural.ts`, `TASLAK_DISI`): "taslak yasak", "bilmiyorum" ve ücretsiz modelde yalnız sabit
+  sorular. Gerekçe ve kanıtın sınırı `docs/kararlar.md`'de. Hukuki metinler eski hâli anlatır:
+  `docs/istekler/tez-danismani-savunma-hukuk-uyum.md`.
+- Veri kaynağı çoklu: `izinler.kaynaklar` bütün seçim, `izinler.veri` en sıkısı. İkisini yalnız `veriKaynagiIsaretle` yazar; elle
+  biri değiştirilirse eski sürümden gelen cevap sayılır. Yeni aşama ve yöntem ailesi `veriKaynaklari`'ndan okumalıdır.
+- İzinler işlerinin sırası `isSirasi`'ndadır; JSON'da sayı anahtarları hep öne geçer.
+- Masada iki ayrı ölçü var: `baskaAlan` modele giden yönergeyi, `hukuk` ekrandaki metni seçer. Alan yoksa yönerge eskisi gibidir.
+- Etiket modele gider, ipucu gitmez. Bu dal hiçbir etiketi, istemi ve bağlamı değiştirmedi. "Örnekleminiz neyi temsil ediyor" gibi
+  etiketler ölçümle birlikte değişecek.
+- Dar ekranda panelde ilk dokunuş kayboluyor (eski hata, `kazu.css`): `docs/istekler/tez-danismani-panel-ilk-dokunus.md`.
+- Açık: "Veri toplama ve çözümleme" aşaması ve yöntem ailesi ayrı pakettir. Gerçek öğrenciyle denenmedi.
+
 ## 25 Aralık 2026, yedek süresi ve silme listesi metinlerde (hukuk-uyum/yedek-suresi)
 
 - `gizlilik` ve `aydinlatma` 2026-12-25.2 sürümünde, hâlâ taslak. 30 gün yalnız yedekleme düzenli çalışırken geçerlidir;
