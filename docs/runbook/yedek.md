@@ -1,91 +1,150 @@
 # Yedekleme ve geri yükleme
 
 Kaynak: plan.md 14.7, siteyarat.md 18, ADR-0033 ön koşul 4 ("yedek sunucu dışındadır ve geri yükleme yayından önce
-bir kez denenmiştir; aynı sunucudaki yedek yedek sayılmaz"). Yedek alınmamış sistem tamamlanmış sayılmaz; başarılı
-yedek kaydı geri yüklenebilirlik kanıtı değildir.
+bir kez denenmiştir; aynı sunucudaki yedek yedek sayılmaz"), yol haritası 2.1. Yedek alınmamış sistem tamamlanmış
+sayılmaz; başarılı yedek kaydı geri yüklenebilirlik kanıtı değildir.
+
+Yedek sağlayıcısı 25 Aralık 2026'da seçilmiş değil. Bu belge sağlayıcıdan bağımsızdır: SFTP veren bir depo ya da S3 uyumlu
+bir kova yeterlidir. Seçim ölçütleri en altta, "Tarık'tan gerekenler" bölümündedir.
 
 ## Düzen
 
-| Ne | Nasıl | Sıklık | Hedef |
+| Ne | Nasıl | Sıklık | Etiket |
 |---|---|---|---|
-| PostgreSQL | `pg_dump --format=custom --compress=0` konteyner içinde, `pg_restore --list` ile denetlenir, sonra restic | 6 saatte bir (03, 09, 15, 21, Europe/Istanbul) | restic deposu, etiket `postgres` |
-| Roller | `pg_dumpall --globals-only --no-role-passwords` | aynı | aynı anlık görüntü |
-| Ham arşiv | `/srv/kazuist/raw-store` (worker-py `/data/raw-store`) | aynı | etiket `raw-store` |
-| Coolify yapılandırması | `/data/coolify/source/.env` (APP_KEY) ve `/data/coolify/backups` | aynı | etiket `coolify` |
-| Valkey | yedeklenmez: BYOK nonce'ları, ücretsiz hak ve TL sayaçları, hız sınırları; her anahtarın süresi en çok bir gün. Yeniden başlatmada AOF (`valkeydata` birimi) korur; sunucu kaybında sayaçlar sıfırdan başlar | yok | yok |
-| Model klasörleri | yedeklenmez: `eval/anon/export_ner.py` ve `eval/embed/hazirla.py` ile yeniden üretilir | yok | yok |
+| PostgreSQL ve roller | `pg_dump --format=custom --compress=0`, `pg_restore --list` ile denetim, `pg_dumpall --globals-only --no-role-passwords`; sonra restic | 6 saatte bir (03, 09, 15, 21, Europe/Istanbul) | `postgres` |
+| Silme listesi | Silinmesi istenen hesapların kimlik numarası ve iki tarih; ad ve e-posta yok | 15 dakikada bir, değiştiyse; ayrıca her yedekte | `deletions` |
+| Coolify yapılandırması | `/data/coolify/source/.env` (APP_KEY) ve `/data/coolify/backups` | her yedekte | `coolify` |
+| Ham arşiv | `/srv/kazuist/raw-store`; ilk yayında kapalı (`KAZUIST_BACKUP_RAW_STORE=0`), worker-py açılınca `1`. Kapalıyken klasörde dosya varsa yedek hata verir | her yedekte | `raw-store` |
+| Valkey | Yedeklenmez: her anahtarın süresi en çok bir gün. Yeniden başlatmada AOF (`valkeydata`) korur; sunucu kaybında sayaçlar sıfırdan başlar | yok | yok |
+| Model klasörleri | Yedeklenmez; `eval/anon/export_ner.py` ve `eval/embed/hazirla.py` ile yeniden üretilir | yok | yok |
 
-Betikler: `infra/backup/backup.sh` (yedek, saklama, haftalık prune ve kısmi veri denetimi),
-`infra/backup/restore-test.sh` (geri yükleme testi), `infra/backup/disk-check.sh` (disk, inode ve yedek yaşı),
-`infra/backup/systemd/` (zamanlayıcılar). restic resmî imajından çalışır (`restic/restic:0.19.1`, BSD-2-Clause, özet
-`infra/backup/lib.sh` içinde sabit); sunucuda Docker dışında bir şey kurulmaz.
+| Betik (`infra/backup/`) | İş |
+|---|---|
+| `backup.sh` | Yedek, saklama, günlük temizlik. Alt komutlar: `init`, `deletions`, `expire`, `snapshots` |
+| `restore-test.sh` | Geri yükleme testi; canlıya dokunmaz |
+| `restore.sh` | Canlı veritabanının yerine geri yükler ve silinen hesapları yeniden siler. Yıkıcıdır, Tarık onayı ister |
+| `retention-test.sh` | Saklama süresinin testi; geçici depoda haftaları benzetir. CI her PR'da koşar |
+| `disk-check.sh` | Disk, inode, yedek yaşı, silme listesinin yaşı ve en eski yedeğin yaşı |
 
-Hedefler: kurtarma noktası (RPO) en çok 6 saat; kurtarma süresi (RTO) yeni bir sunucuda 4 saat. Daha kısa RPO
-gerekirse sürekli WAL arşivi (pgBackRest ya da WAL-G) ayrı bir işle eklenir; bugün yalnız mantıksal döküm vardır.
+restic resmî imajından çalışır (`restic/restic:0.19.1`, BSD-2-Clause, özet `lib.sh` içinde sabit); sunucuya Docker dışında
+bir şey kurulmaz. Kurtarma noktası (RPO) veritabanı için en çok 6 saat, silme istekleri için 15 dakikadır. Kurtarma süresi
+(RTO) hedefi yeni bir sunucuda 4 saattir; ölçülmedi. Daha kısa RPO için WAL arşivi ayrı bir iştir; eşik
+`docs/uzmanlik/altyapi.md`, "Yedek" bölümündedir.
+
+## Saklama: hiçbir yedek 30 günü geçmez
+
+`gizlilik.md` silinen verinin yedekte en çok 30 gün kalacağını söyler. Süre dört parçadan oluşur ve toplamı betikte
+denetlenir:
+
+| Parça | Gün | Nereden gelir |
+|---|---|---|
+| Bir yedeğin en uzun ömrü | 21 | `KAZUIST_BACKUP_KEEP_DAYS`; son 4 yedek, 7 günlük, 3 haftalık. 21 günü dolan her yedek etiketi ne olursa olsun silinir |
+| Bekleme payı | 2 | Sonraki yedeğe kadar 6 saat ve günde bir çalışan `prune` |
+| Sağlayıcının kendi kopyaları | en çok 7 | `KAZUIST_BACKUP_PROVIDER_DAYS`: depo anlık görüntüsü, kova sürümleme, çöp kutusu. Öntanımı yoktur, sağlayıcının belgesinden okunup yazılır |
+| Toplam | en çok 30 | Aşarsa `backup.sh` yedek almadan hata verir |
+
+- `forget` yalnız kaydı siler, veri `prune` ile gider. Bu yüzden `prune` haftada bir değil günde birdir ve `--max-unused 0`
+  ile çalışır; restic'in öntanımı kullanılmayan verinin %5'ini depoda bırakır.
+- restic'in `--keep-*` kuralları etiketin en yeni yedeğine göre sayar. Artık alınmayan bir etiketin son kopyası bu kurallarla
+  sonsuza kadar kalırdı; 21 gün sınırı bu yüzden saatle ölçülür.
+- Son veritabanı yedeği hiçbir zaman kendiliğinden silinmez. Yedek haftalarca alınamazsa betik onu tutar ve hata verir;
+  `disk-check.sh` en eski yedek 22 günü geçince uyarır. Yedek bozukken eskileri yine de temizlemek için:
+  `/opt/kazuist/infra/backup/backup.sh expire`.
+- Başka yere alınan her kopya aynı süreye bağlıdır: sunucu sağlayıcısının otomatik sunucu yedeği, elle alınan sunucu
+  anlık görüntüsü, aylık dış kopya. Otomatik sunucu yedeği açılmaz; anlık görüntü iş bitince, en geç 7 günde silinir.
+
+## Silinen hesaplar
+
+Hesap silme isteği hesabı hemen kapatır, oturumları bitirir ve 14 gün sonrasına `account.purge` işi koyar
+(`ACCOUNT_PURGE_GRACE_DAYS`). Yedek geri yüklenince:
+
+| İstek ne zaman geldi | Geri yüklemeden sonra |
+|---|---|
+| Yedekten önce | Bir şey gerekmez: kapalı hesap ve silme işi veritabanıyla geri gelir, worker-node zamanı gelince siler |
+| Yedekten sonra (silinmiş ya da bekliyor) | Hesap yedekte açık görünür. `restore.sh` silme listesindeki hesapları uygulama açılmadan yeniden kapatır, oturumlarını siler ve silme işini ilk tarihiyle yeniden kuyruğa koyar |
+
+Liste veritabanının dışında, `/var/lib/kazuist-backup/deletions.tsv` dosyasında ve restic deposunda durur. Bir kayıt silme
+tamamlandıktan 23 gün sonra listeden düşer; o günden sonra hesabı geri getirebilecek yedek kalmamıştır. Destek ile yeniden
+açılan hesap listeden kendiliğinden çıkar.
+
+Bu düzenin kapsamadıkları, geri yüklemeden sonra elle bakılır ve olay kaydına yazılır:
+
+- Sunucu birdenbire kaybolursa son 15 dakikadaki silme istekleri listede olmayabilir.
+- Yedekten sonra tek tek silinen `/kazu` belgeleri, geri çekilen kampanya izni ve elle karşılanan KVKK başvuruları geri
+  gelir ya da kaybolur. KVKK başvuruları için kutudaki yazışma, öbürleri için kullanıcıya duyuru gerekir.
+- Yedek anında kuyrukta bekleyen bir bildirim ikinci kez gidebilir.
 
 ## Şifreleme ve konum
 
-- restic istemci tarafında şifreler (depo anahtarı parola dosyasından türetilir; içerik AES-256 ve Poly1305 ile
-  doğrulanır, restic tasarım belgesi). Depo sağlayıcısı düz veri görmez. Aktarım SFTP (SSH) ya da HTTPS üzerindedir.
-- Parola dosyası `/etc/kazuist/restic-password` (root, 600) ve Kulular parola yöneticisi. Parola kaybolursa bütün
-  yedekler okunamaz; sunucu kaybında geri yükleme yalnız parola yöneticisindeki kopyayla yapılır.
-- Hedef AB'de olmalıdır (ADR-0030 madde 2): Hetzner Storage Box (Falkenstein ya da Helsinki) önerilir; alternatif
-  S3 uyumlu bir kova (ör. Hetzner Object Storage, AB konumu).
-- Yedekte kişisel veri vardır. Silinen hesapların verisi yedeklerde saklama süresi (en çok 6 ay) boyunca kalır; bu,
-  aydınlatma metninde ve silme taleplerine verilen cevapta belirtilir (hukuk-uyum).
-- Fidye ve sunucu ele geçirilmesine karşı: sunucudaki anahtar depoyu silebilir. Storage Box'ta otomatik anlık görüntü
-  (snapshot) planı açılır; böylece sunucudan silinen yedek sağlayıcı tarafında bir süre geri alınabilir. Plan adı,
-  adet ve süre sipariş günü Hetzner belgesinden okunur.
-
-## Saklama
-
-restic `forget --group-by host,tags --keep-last 4 --keep-daily 7 --keep-weekly 4 --keep-monthly 6` her çalışmada;
-`prune` ve `check --read-data-subset=5%` pazar günleri. Yani son 24 saatin 4 yedeği, 7 günlük, 4 haftalık ve 6 aylık
-yedek tutulur (siteyarat.md 18).
+- restic istemci tarafında şifreler (AES-256 ve Poly1305, restic tasarım belgesi). Sağlayıcı düz veri görmez; aktarım SFTP
+  (SSH) ya da HTTPS üzerindedir.
+- Parola `/etc/kazuist/restic-password` (root, 600) ve Kulular parola yöneticisinde durur. Parola kaybolursa bütün yedekler
+  okunamaz.
+- Hedef AB'de ya da Türkiye'de olur (ADR-0030 madde 2; aktarım dayanağı `docs/kvkk/aktarim.md`). Sunucuyla aynı hesapta
+  olması hesabın kapanmasına karşı korumaz; ayrı sağlayıcı tercih edilir.
+- Ele geçirilen sunucu depoyu silebilir. Sağlayıcının anlık görüntüsü ya da sürümlemesi buna karşı korur ve süresi yukarıdaki
+  bütçeye yazılır: 3 ile 7 gün arası önerilir.
 
 ## Kurulum (sunucuda, root)
 
-Ön koşul: `ilk-kurulum.md` adım 3 (`/opt/kazuist` kopyası) ve Storage Box (aşağıda Tarık adımları).
+Ön koşul: `ilk-kurulum.md` adım 3 (`/opt/kazuist` kopyası), çalışan yığın ve yedek hedefi.
 
-```bash
-install -d -m 700 /etc/kazuist /etc/kazuist/ssh
-# 1. Depo parolası: sunucuda üretilir, ekrana basılmaz; kopyası parola yöneticisine Tarık tarafından alınır.
-openssl rand -base64 48 > /etc/kazuist/restic-password && chmod 600 /etc/kazuist/restic-password
+1. Klasörler ve depo parolası. Parola sunucuda üretilir, ekrana basılmaz.
 
-# 2. Storage Box için SSH anahtarı ve yapılandırma (konteyner içinde /root/.ssh olarak bağlanır)
-ssh-keygen -t ed25519 -N '' -C kazuist-backup -f /etc/kazuist/ssh/id_ed25519
-cat >/etc/kazuist/ssh/config <<'EOF'
-Host storagebox
-  HostName <uXXXXX>.your-storagebox.de
-  User <uXXXXX>
-  Port 23
-  IdentityFile ~/.ssh/id_ed25519
-  UserKnownHostsFile ~/.ssh/known_hosts
-  StrictHostKeyChecking yes
-EOF
-chmod 600 /etc/kazuist/ssh/config
-# Anahtarı Storage Box'a ekleme: Storage Box parolasını Tarık terminale kendisi girer (Hetzner belgesi, install-ssh-key).
-cat /etc/kazuist/ssh/id_ed25519.pub | ssh -p23 -o UserKnownHostsFile=/etc/kazuist/ssh/known_hosts <uXXXXX>@<uXXXXX>.your-storagebox.de install-ssh-key
-# Parolasız giriş denetimi:
-ssh -F /dev/null -p23 -i /etc/kazuist/ssh/id_ed25519 -o UserKnownHostsFile=/etc/kazuist/ssh/known_hosts <uXXXXX>@<uXXXXX>.your-storagebox.de ls
+   ```bash
+   install -d -m 700 /etc/kazuist /etc/kazuist/ssh
+   openssl rand -base64 48 > /etc/kazuist/restic-password && chmod 600 /etc/kazuist/restic-password
+   ```
 
-# 3. Ortam dosyası (adlar infra/backup/backup.env.example'da)
-cp /opt/kazuist/infra/backup/backup.env.example /etc/kazuist/backup.env && chmod 600 /etc/kazuist/backup.env
-#    RESTIC_REPOSITORY=sftp:storagebox:kazuist-restic ve izleme ping adresleri düzenlenir.
+2. Yalnız SFTP hedefinde: SSH anahtarı ve yapılandırma. `<...>` değerleri sağlayıcının panelinden okunur.
 
-# 4. Depo oluşturma (bir kez) ve ilk yedek
-/opt/kazuist/infra/backup/backup.sh init
-/opt/kazuist/infra/backup/backup.sh
-/opt/kazuist/infra/backup/backup.sh snapshots
+   ```bash
+   ssh-keygen -t ed25519 -N '' -C kazuist-backup -f /etc/kazuist/ssh/id_ed25519
+   cat >/etc/kazuist/ssh/config <<'SSH'
+   Host yedek
+     HostName <sunucu adı>
+     User <kullanıcı>
+     Port <port>
+     IdentityFile ~/.ssh/id_ed25519
+     UserKnownHostsFile ~/.ssh/known_hosts
+     StrictHostKeyChecking yes
+     ServerAliveInterval 60
+     ServerAliveCountMax 240
+   SSH
+   chmod 600 /etc/kazuist/ssh/config
+   ssh-keyscan -p <port> <sunucu adı> > /etc/kazuist/ssh/known_hosts
+   ssh-keygen -lf /etc/kazuist/ssh/known_hosts      # parmak izi sağlayıcının belgesindekiyle aynı olmalı
+   cat /etc/kazuist/ssh/id_ed25519.pub              # açık anahtar; sağlayıcının paneline eklenir
+   ```
 
-# 5. Zamanlayıcılar
-ln -sf /opt/kazuist/infra/backup/systemd/kazuist-backup.service /opt/kazuist/infra/backup/systemd/kazuist-backup.timer \
-  /opt/kazuist/infra/backup/systemd/kazuist-disk-check.service /opt/kazuist/infra/backup/systemd/kazuist-disk-check.timer \
-  /etc/systemd/system/
-systemctl daemon-reload
-systemctl enable --now kazuist-backup.timer kazuist-disk-check.timer
-systemctl list-timers 'kazuist-*'
-```
+3. Ortam dosyası:
+
+   ```bash
+   cp /opt/kazuist/infra/backup/backup.env.example /etc/kazuist/backup.env && chmod 600 /etc/kazuist/backup.env
+   nano /etc/kazuist/backup.env
+   ```
+
+   `RESTIC_REPOSITORY` (SFTP: `sftp:yedek:kazuist-restic`; S3: `s3:https://<uç>/<kova>/kazuist-restic` ve AWS adlı üç
+   değer), `KAZUIST_BACKUP_PROVIDER_DAYS` ve izleme adresleri doldurulur. `KAZUIST_BACKUP_RAW_STORE=0` kalır.
+
+4. Depo ve ilk yedek; son satır `"msg":"done"` olmalı:
+
+   ```bash
+   /opt/kazuist/infra/backup/backup.sh init
+   /opt/kazuist/infra/backup/backup.sh
+   /opt/kazuist/infra/backup/backup.sh snapshots
+   ```
+
+5. Zamanlayıcılar:
+
+   ```bash
+   ln -sf /opt/kazuist/infra/backup/systemd/kazuist-* /etc/systemd/system/
+   systemctl daemon-reload
+   systemctl enable --now kazuist-backup.timer kazuist-deletions.timer kazuist-disk-check.timer
+   systemctl list-timers 'kazuist-*'                 # üç satır
+   ```
+
+6. Geri yükleme testi (aşağıda). Geçmeden kurulum bitmiş sayılmaz.
 
 `/opt/kazuist` betikleri depodan günceller: `git -C /opt/kazuist pull --ff-only` (betik değiştiğinde ve ayda bir).
 
@@ -99,78 +158,74 @@ journalctl -u kazuist-backup.service -n 20 --no-pager     # son satır "msg":"do
 
 ## Geri yükleme testi
 
-Yayından önce bir kez (ADR-0033 ön koşul 4), sonra üç ayda bir ve her büyük şema değişikliğinden sonra. Sonuç
+Yayından önce bir kez, sonra üç ayda bir ve her büyük şema değişikliğinden sonra. Sonuç
 `docs/runbook/geri-yukleme-<YYYY-AA-GG>.md` dosyasına yazılır (yalnız sayılar ve süreler; kişisel veri yok).
 
 ```bash
 KAZUIST_RESTORE_SMOKE_SQL=/opt/kazuist/infra/scripts/db-smoke.sql /opt/kazuist/infra/backup/restore-test.sh 2>&1 | tee /root/geri-yukleme.log
 ```
 
-Betik şunları yapar ve her biri geçmezse sıfırdan farklı kodla çıkar:
+Betik şunları yapar ve biri geçmezse sıfırdan farklı kodla çıkar:
 
-1. Son `postgres` anlık görüntüsünü restic `--verify` ile geçici klasöre indirir, yedek anında yazılan `SHA256SUMS`
-   ile karşılaştırır.
-2. Çalışan PostgreSQL ile aynı imajdan, ağsız ve 2 GB sınırlı geçici bir konteyner açar; `pg_restore
-   --exit-on-error --single-transaction` ile yükler.
-3. Denetimler: migration sayısı (canlıyla karşılaştırılır), tablo sayısı, `vector` ve `pg_trgm` uzantıları, defter
-   dengesi (dengesiz işlem sayısı 0), ana tabloların satır sayıları (canlıyla yan yana), `db-smoke.sql` (HNSW dizini,
-   Türkçe arama yapılandırması, defter tetikleyicileri; işlem geri alınır).
-4. Son `raw-store` anlık görüntüsünü `--verify` ile indirir, en çok 50 rastgele dosyanın sha256 özetini canlı klasörle
-   karşılaştırır.
-5. Süreleri yazar (`fetch_seconds`, `restore_seconds`, `total_seconds`) ve anlık görüntünün yaşını
-   (`snapshot_age_seconds`, test anındaki RPO). Konteyneri ve indirilen her dosyayı, hata olsa da siler.
-
-CI aynı betikleri her PR'da gerçek PostgreSQL ve yerel restic deposuyla koşar (`.github/workflows/ci.yml`, docker
-işi, "Off-server backup and restore test"): işaret satırı yazılır, yedek alınır, geri yüklenen veritabanında işaretin
-varlığı ve olmayan bir değerin testi düşürdüğü doğrulanır. Bu, betiğin kanıtıdır; sunucudaki ilk test yine ayrıca
-yapılır ve sonucu yazılır.
+1. Son `postgres` yedeğini `--verify` ile geçici klasöre indirir, yedek anında yazılan `SHA256SUMS` ile karşılaştırır.
+2. Aynı imajdan ağsız ve bellek sınırlı (`KAZUIST_RESTORE_MEM`, 8 GB sunucuda 1 GB) geçici bir konteyner açar;
+   `pg_restore --exit-on-error --single-transaction` ile yükler ve `ANALYZE` çalıştırır.
+3. Migration ve tablo sayısını, uzantıları, defter dengesini, ana tabloların satır sayılarını (canlıyla yan yana) ve
+   `db-smoke.sql`'i denetler; silme listesini uygular ve listedeki hiçbir hesabın açık kalmadığını doğrular.
+4. Ham arşiv açıksa son `raw-store` yedeğini indirir, en çok 50 dosyayı canlı klasörle karşılaştırır.
+5. Süreleri ve yedeğin yaşını (`snapshot_age_seconds`) yazar; konteyneri ve indirilen her dosyayı siler.
 
 Başarısız geri yükleme testi yayın kapısını kapatır.
 
+CI her PR'da aynı betikleri gerçek PostgreSQL ve yerel restic deposuyla koşar: yedek ve test, saklama benzetimi
+(`retention-test.sh`) ve boş birimlere felaket kurtarma (`infra/scripts/launch-rehearsal.sh`). Bu, betiklerin kanıtıdır;
+sunucudaki ilk test ayrıca yapılır.
+
 ## Felaket kurtarma (sunucu kaybı)
 
-1. `ilk-kurulum.md` adım 0-5 ile yeni sunucu, Coolify ve ilk Deploy (KAZUIST_IMAGE_TAG son sağlıklı sha). migrate boş
-   şemayı kurar. Sonra uygulamalar durdurulur:
-   `for s in web worker-node worker-py; do docker stop $(docker ps -q --filter label=kazuist.service=$s); done`.
-2. `/etc/kazuist` parola dosyası, SSH anahtarı ve `backup.env` parola yöneticisinden yeniden yazılır (anahtar yoksa
-   yeni anahtar üretilir ve Storage Box'a eklenir).
-3. Son anlık görüntüyü indir ve boş veritabanının yerine yükle (yeni sunucudaki boş veritabanı silinir; Tarık onayıyla).
-   Komutlar ayrı bir `bash` alt kabuğunda çalıştırılır, çünkü `lib.sh` `set -e` açar:
+Tarık onayıyla. Sıra değiştirilmez: `restore.sh` bitmeden uygulama açılırsa silinmiş bir hesap giriş yapabilir.
+
+1. `ilk-kurulum.md` adım 0 ile 5 arası: yeni sunucu, Coolify ve ilk Deploy (`KAZUIST_IMAGE_TAG` son sağlıklı sha). Alan
+   adı bu aşamada yeni sunucuya çevrilmez.
+2. Parola yöneticisinden `/etc/kazuist/restic-password` ve `backup.env` yazılır. SFTP'de yeni SSH anahtarı üretilip
+   sağlayıcıya eklenir. Zamanlayıcılar henüz açılmaz.
+3. Geri yükleme:
+
+   ```bash
+   /opt/kazuist/infra/backup/backup.sh snapshots
+   KAZUIST_RESTORE_CONFIRM=kazuist /opt/kazuist/infra/backup/restore.sh        # ya da sonuna bir postgres yedeğinin kimliği
+   ```
+
+   Betik uygulamaları durdurur, silme listesini depodan alır, yedeği indirip doğrular, veritabanını değiştirir ve listeyi
+   uygular. Son iki satır `"msg":"deletions applied again"` ve `"msg":"done"` olmalı. Yarıda kalırsa uygulamalar kapalı
+   kalır ve yedek işleri `restore-pending` işaretiyle durur; betik yeniden çalıştırılır.
+4. Ham arşiv açıksa (yalnız tam yığın):
 
    ```bash
    bash -c '
    . /opt/kazuist/infra/backup/lib.sh
-   mkdir -p /var/tmp/kurtarma
-   RESTIC_MOUNTS=(-v /var/tmp/kurtarma:/restore)
-   restic_run restore latest --tag postgres --host kazuist --target /restore --verify
-   (cd /var/tmp/kurtarma/backup/postgres && sha256sum -c SHA256SUMS)
-   pg=$(docker ps -q --filter label=kazuist.service=postgres)
-   docker exec "$pg" psql -U kazuist -d postgres -v ON_ERROR_STOP=1 \
-     -c "DROP DATABASE kazuist WITH (FORCE)" -c "CREATE DATABASE kazuist OWNER kazuist"
-   docker exec -i "$pg" pg_restore -U kazuist -d kazuist --no-owner --exit-on-error --single-transaction \
-     < /var/tmp/kurtarma/backup/postgres/kazuist.dump
    RESTIC_MOUNTS=(-v /srv/kazuist:/restore)
    restic_run restore latest --tag raw-store --host kazuist --target /restore --verify
    cp -a /srv/kazuist/backup/raw-store/. /srv/kazuist/raw-store/ && chown -R 10001:10001 /srv/kazuist/raw-store
-   rm -rf /var/tmp/kurtarma /srv/kazuist/backup
+   rm -rf /srv/kazuist/backup
    '
    ```
 
-4. Coolify > Redeploy (migrate yeni migration yoksa iş yapmaz; uygulamalar yeniden başlar), sonra `dagitim.md` doğrulamaları ve dış kabul testleri.
-5. Süre ve kayıp aralığı olay kaydına yazılır.
+5. Coolify > Redeploy. Sonra `dagitim.md` doğrulamaları, elle yedek, zamanlayıcılar (Kurulum adım 5) ve DNS (onayla).
+6. Süre, kayıp aralığı, yeniden kapatılan hesap sayısı ve yukarıdaki "kapsamadıkları" maddeleri olay kaydına yazılır.
 
 ## İzleme
 
-`disk-check.sh` 5 dakikada bir son başarılı yedeğin yaşını (öntanım sınırı 8 saat) ve diski denetler;
-`backup.sh` her başarıda ve hatada ayrı ping gönderir. Dış izleme servisi ping gelmeyince de uyarır (`izleme.md`).
+`disk-check.sh` 5 dakikada bir son başarılı yedeğin yaşını (8 saat), silme listesinin yaşını (2 saat), en eski yedeğin
+yaşını (22 gün) ve diski denetler; `backup.sh` her başarıda ve hatada ayrı ping gönderir. Dış izleme servisi ping
+gelmeyince de uyarır (`izleme.md`).
 
 ## Tarık'tan gerekenler
 
-1. Storage Box siparişi: https://console.hetzner.com > Storage Boxes > Create Storage Box; Location Falkenstein
-   (FSN1) ya da Helsinki (HEL1); en küçük boyut (corpus ve döküm büyüdükçe büyütülür); "SSH support" açık; otomatik
-   anlık görüntü planı açık. Ödeme Tarık'ındır.
-2. Kullanıcı adını (`uXXXXX`) bana iletin (gizli değildir); Storage Box parolasını yalnız `install-ssh-key` adımında
-   sunucu terminaline kendiniz girin.
-3. `/etc/kazuist/restic-password` içeriğini sunucuda `cat` ile görüp Kulular parola yöneticisine kaydedin; sohbete
-   yazmayın.
+1. Yedek hedefini seçin. Aranan: SFTP (SSH anahtarıyla) ya da S3 uyumlu kova; AB ya da Türkiye konumu; veri işleme
+   sözleşmesi; silinen dosyayı kaç gün tuttuğu yazılı ve en çok 7 gün; başlangıçta 50 GB yeter. Aday ve fiyatlar
+   `docs/uzmanlik/altyapi.md`, "Storage Box ve restic" bölümünde. Ödeme sizindir.
+2. Seçince bana sağlayıcının adını, konumunu, kullanıcı adını ve silinen dosyayı tutma süresini yazın (gizli değildir).
+   Parola ve anahtarı yazmayın; onları sunucu terminaline kendiniz girin.
+3. `/etc/kazuist/restic-password` içeriğini sunucuda `cat` ile görüp Kulular parola yöneticisine kaydedin.
 4. İlk geri yükleme testinin raporunu onaylayın.

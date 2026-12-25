@@ -103,6 +103,9 @@ echo "idle"; stats
 in_network 'for w in 1 2 3 4 5 6 7 8; do (for i in $(seq 1 25); do for p in / /kazu /kazu/yol /rehberler /api/health; do
   wget -q -T 30 -O /dev/null "http://web:3000$p" || echo "failed $p"; done; done) & done; wait'
 echo "after 1000 page requests from 8 clients"; stats
+# The 24 hour script of the server, for a few seconds: it samples, and it does not call a short run a pass.
+KAZUIST_MEMORY_LOG="$tmp/memory.log" KAZUIST_MEMORY_SECONDS=9 KAZUIST_MEMORY_EVERY=3 "$root/infra/scripts/memory-log.sh"
+if KAZUIST_MEMORY_LOG="$tmp/memory.log" "$root/infra/scripts/memory-log.sh" report; then fail "a short run counted as 24 hours"; fi
 for svc in "${services[@]}"; do
   [ "$(docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}}' "$(cid "$svc")")" = "false 0" ] || fail "$svc was killed or restarted"
 done
