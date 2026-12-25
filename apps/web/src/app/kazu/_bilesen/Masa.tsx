@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
@@ -34,6 +35,8 @@ import { oku, type MasaOlaylari, type Taslak } from './taslak.ts';
 
 /** Id of the line that tells how to leave the text by keyboard. */
 const IPUCU = 'kazu-klavye-ipucu';
+/** Room left under the line being written when the on-screen keyboard opens, about one line. */
+const SATIR = 24;
 /** How long a handover waits for the account copy before letting go of the draft. */
 const HESAP_BEKLE = 2_000;
 
@@ -181,8 +184,15 @@ export function Masa({
     useCallback(
       (klavye: boolean) => {
         if (!editor?.isFocused) return;
-        if (klavye && darEkran()) setPanel(false);
-        editor.commands.scrollIntoView();
+        if (!klavye || !darEkran()) return void editor.commands.scrollIntoView();
+        flushSync(() => setPanel(false));
+        // The line being written goes to the bottom, so the room that is left shows what was written before it.
+        const s = sayfa.current;
+        if (!s) return;
+        s.scrollTop -=
+          s.getBoundingClientRect().bottom -
+          editor.view.coordsAtPos(editor.state.selection.head).bottom -
+          SATIR;
       },
       [editor],
     ),

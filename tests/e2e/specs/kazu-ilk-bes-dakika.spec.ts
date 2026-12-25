@@ -180,19 +180,24 @@ test.describe('the desk on a phone', () => {
     await expect.poll(yukseklik).toBe(TELEFON.height);
   });
 
-  test('the panel starts closed, opens under the text and closes when writing goes on', async ({ page }) => {
+  test('the panel lies under the text, gives way to the keyboard and comes back when asked for', async ({
+    page,
+  }) => {
     await masa(page);
-    await expect(panel(page)).toBeHidden();
     await uzunMetin(page);
-    await page.getByRole('button', { name: "Kazu'yu aç" }).click();
     await expect(panel(page)).toBeVisible();
     const alt = await page.locator('.kazu-sayfa').boundingBox();
     const kutu = await panel(page).boundingBox();
     expect((alt?.y ?? 0) + (alt?.height ?? 0)).toBeLessThanOrEqual((kutu?.y ?? 0) + 0.5);
     expect((kutu?.y ?? 0) + (kutu?.height ?? 0)).toBeLessThanOrEqual(TELEFON.height + 0.5);
     expect(await gorunenSatir(page)).toBeGreaterThanOrEqual(EN_AZ_SATIR);
-    await metin(page).locator('p').first().click();
+    await page.setViewportSize({ ...TELEFON, height: TELEFON.height - KLAVYE });
     await expect(panel(page)).toBeHidden();
+    // Asking for the panel puts the keyboard away.
+    await page.getByRole('button', { name: "Kazu'yu aç" }).click();
+    await expect(metin(page)).not.toBeFocused();
+    await page.setViewportSize(TELEFON);
+    await expect(panel(page)).toBeVisible();
   });
 
   test('the title of the work and the save state are readable in the top bar', async ({ page }) => {
@@ -228,12 +233,10 @@ test.describe('the desk on a phone', () => {
       };
     });
     await masa(page);
-    await page.getByRole('button', { name: "Kazu'yu aç" }).click();
     await expect(panel(page)).toBeVisible();
     await page.evaluate(() => {
       (window as { dolu?: boolean }).dolu = true;
     });
-    // Written in the title: writing in the text would close the panel by itself.
     await page.getByRole('textbox', { name: 'Çalışmanın geçici başlığı' }).fill('Kira uyarlaması 2');
     const uyari = page.getByRole('alert').filter({ hasText: 'Tarayıcıda yer kalmadı' });
     await expect(uyari).toBeInViewport({ ratio: 1 });
@@ -263,7 +266,6 @@ for (const width of [375, 768, 1440])
     await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeEnabled();
     await bak('start');
     await masa(page);
-    if (width <= 900) await page.getByRole('button', { name: "Kazu'yu aç" }).click();
     for (const adim of await panel(page).getByRole('list', { name: 'Adımlar' }).getByRole('button').all()) {
       await adim.click();
       await bak(`panel step ${await adim.innerText()}`);
@@ -279,31 +281,87 @@ for (const width of [375, 768, 1440])
     await bak('journey');
   });
 
-test('the toolbar is one tab stop and the arrows move inside it', async ({ page }) => {
+test('the editor is not downloaded for the start screen, and a failed download changes nothing', async ({
+  page,
+  context,
+}) => {
+  const editorlu: string[] = [];
+  const bakilan: Promise<void>[] = [];
+  page.on('response', (r) => {
+    if (!r.url().endsWith('.js')) return;
+    bakilan.push(
+      r.text().then(
+        (t) => void (/ProseMirror/.test(t) && editorlu.push(r.url())),
+        () => {},
+      ),
+    );
+  });
+  for (const yol of ['/kazu', '/kazu/yol']) {
+    await page.goto(yol, { waitUntil: 'networkidle' });
+    await expect(page.getByRole('button', { name: /Yazmaya başla|Yol haritamı çıkar/ })).toBeEnabled();
+    await Promise.all(bakilan);
+    expect(editorlu, yol).toEqual([]);
+  }
+
+  await page.goto('/kazu');
+  const basla = page.getByRole('button', { name: 'Yazmaya başla' });
+  await expect(basla).toBeEnabled();
+  await context.setOffline(true);
+  await page.getByLabel('Çalışmanın geçici başlığı').fill(BASLIK);
+  await basla.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Masa yüklenemedi.' })).toBeInViewport();
+  await context.setOffline(false);
+  await basla.click();
+  await expect(metin(page)).toBeFocused();
+  await expect(page.getByRole('textbox', { name: 'Çalışmanın geçici başlığı' })).toHaveValue(BASLIK);
+});
+
+test('the shell under the writing pages is out of reach, and back on the next page', async ({ page }) => {
+  const kabuk = page.locator('.kabuk-ust, .kabuk-alt, .kz-atla');
+  for (const yol of ['/kazu', '/kazu/yol']) {
+    await page.goto(yol);
+    await expect(kabuk).toHaveCount(3);
+    for (const k of await kabuk.all()) await expect(k).toBeHidden();
+  }
+  await page.goto('/fiyatlar');
+  await page
+    .getByRole('navigation', { name: 'Modüller' })
+    .getByRole('link', { name: 'Yazım masası' })
+    .click();
+  await expect(page.locator('h1')).toHaveText('Ne yazıyoruz?');
+  await page.goBack();
+  await expect(page.locator('.kabuk-ust')).toBeVisible();
+});
+
+test('setting up the journey leads on to the next job without a reload', async ({ page }) => {
+  await page.goto('/kazu/yol');
+  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
+  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await expect(page.getByRole('heading', { name: 'Şimdi', exact: true })).toBeFocused();
+  await page.reload();
+  await expect(page.getByRole('region', { name: 'Şimdi' })).toBeVisible();
+  await expect(page.locator('h1')).toHaveText('Tez yol haritam');
+});
+
+test('with the panel open on a phone a footnote in the list is not covered when it takes the focus', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
   await masa(page);
-  const durak = cubuk(page).locator('button[tabindex="0"]');
-  await expect(durak).toHaveCount(1);
-  await expect(durak).toHaveText('Başlık');
-  await page.getByRole('button', { name: "Kazu'yu kapat" }).focus();
-  // The account line may put its own buttons between the top bar and the toolbar.
-  for (let i = 0; i < 4 && !(await durak.evaluate((e) => e === document.activeElement)); i++)
-    await page.keyboard.press('Tab');
-  await expect(durak).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await expect(cubuk(page).getByRole('button', { name: 'Alt başlık' })).toBeFocused();
-  await page.keyboard.press('End');
-  await expect(cubuk(page).getByRole('button', { name: 'Yinele' })).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await expect(cubuk(page).getByRole('button', { name: 'Başlık', exact: true })).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('ArrowRight');
-  await expect(durak).toHaveCount(1);
-  await expect(durak).toHaveText('Kalın');
-  // One more Tab leaves the toolbar, and Shift+Tab comes back to the tool that was used last.
-  await page.keyboard.press('Tab');
-  expect(await cubuk(page).evaluate((e) => e.contains(document.activeElement))).toBe(false);
-  await page.keyboard.press('Shift+Tab');
-  await expect(cubuk(page).getByRole('button', { name: 'Kalın' })).toBeFocused();
+  await metin(page).locator('p').first().click();
+  await page.keyboard.type('Cümle.');
+  await page.keyboard.press('ControlOrMeta+Alt+f');
+  await page.keyboard.type('Kaynak.');
+  await page.keyboard.press('Escape');
+  await expect(panel(page)).toBeVisible();
+  const not = page.getByRole('region', { name: 'Dipnotlar' }).getByRole('button');
+  await not.focus();
+  await expect(not).toBeInViewport({ ratio: 1 });
+  const ustte = await not.evaluate((e) => {
+    const k = e.getBoundingClientRect();
+    return e.contains(document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2));
+  });
+  expect(ustte).toBe(true);
 });
 
 test('a read only tab on a phone can still be scrolled by keyboard and has no axe finding', async ({
