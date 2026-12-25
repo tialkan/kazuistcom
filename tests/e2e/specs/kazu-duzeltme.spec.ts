@@ -12,7 +12,18 @@ import { kayitliMetin } from './_kazu-depo.ts';
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const LISTE = 'kazu.duzeltme.v1';
 const YOL = 'kazu.yol.v1';
-const YL = ['danisman', 'konu', 'oneri', 'dersler', 'izinler', 'yazim', 'teslim', 'savunma', 'sonrasi'];
+const YL = [
+  'danisman',
+  'konu',
+  'oneri',
+  'dersler',
+  'izinler',
+  'veri',
+  'yazim',
+  'teslim',
+  'savunma',
+  'sonrasi',
+];
 const DR = [
   'danisman',
   'konu',
@@ -20,6 +31,7 @@ const DR = [
   'yeterlik',
   'oneri',
   'izinler',
+  'veri',
   'izleme',
   'yazim',
   'teslim',
@@ -107,6 +119,10 @@ test('every job that says to write leads to a field', async ({ context }) => {
     ['izinler', '3', 'yl'],
     ['izinler', '4', 'yl'],
     ['izinler', '5', 'yl'],
+    ['veri', '1', 'yl'],
+    ['veri', '2', 'yl'],
+    ['veri', '3', 'yl'],
+    ['veri', '5', 'dr'],
     ['sonrasi', '1', 'yl'],
     ['sonrasi', '3', 'yl'],
   ];
@@ -114,7 +130,10 @@ test('every job that says to write leads to a field', async ({ context }) => {
     // All jobs before this one are ticked, so it is the next one.
     const once = ['y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
     const y = yolculuk(duzey, asama, {
-      isler: Object.fromEntries(once.slice(0, once.indexOf(is)).map((n) => [`${asama}.${n}`, true])),
+      isler: {
+        ...Object.fromEntries(once.slice(0, once.indexOf(is)).map((n) => [`${asama}.${n}`, true])),
+        'kur.veri': true,
+      },
       alanlar: { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' },
     });
     // A fresh page each time: WebKit under Playwright now and then stops drawing after many quick reloads.

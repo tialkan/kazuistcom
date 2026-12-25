@@ -309,11 +309,11 @@
         "1": "Ana kavramınızı neyle ölçecek ya da nasıl gözleyeceksiniz?",
         "2": "Kime, hangi yolla ulaşabiliyorsunuz?",
         "3": "Beklediğiniz bulguyu başka ne açıklayabilir?",
-        "4": "Etik kurul onayı gerekiyor mu?"
+        "4": "Hangi kurulun ya da kurumun izni gerekiyor, sordunuz mu?"
       },
       "saglik": {
-        "1": "Asıl bakacağınız sonuç ölçütü tek mi?",
-        "2": "Kaç kişi ya da örnek gerektiğini hesapladınız mı?",
+        "1": "Araştırmanız yalnız gözlem mi, yoksa katılımcıya bir işlem uyguluyor musunuz?",
+        "2": "En çok hangi sonuca bakacaksınız, bunu veriden önce yazdınız mı?",
         "3": "Veri kimde ve hangi kurulun onayı gerekiyor?",
         "4": "Ölçütlerinize uyan kaç hasta ya da katılımcı geliyor?"
       },
@@ -321,17 +321,17 @@
         "1": "Sonucunuz neye göre, hangi ölçütle daha iyi olacak?",
         "2": "Kendinizi hangi yöntemle ya da sistemle karşılaştıracaksınız?",
         "3": "Cihaza ve veriye erişiminiz kesin mi?",
-        "4": "Başkası deneyi yineleyebilsin diye kodu ve veriyi paylaşabilecek misiniz?"
+        "4": "Başkası yineleyebilsin diye neyi paylaşabilirsiniz, neyi paylaşamazsınız?"
       },
       "egitim": {
         "1": "Hangi ilde ve hangi öğretim kademesinde çalışacaksınız?",
-        "2": "Kullanacağınız ölçeğin izni var mı?",
+        "2": "Kullanacağınız ölçeğin izni var mı, bu yaşta ve bu dilde denenmiş mi?",
         "3": "İzin ve uygulama takvimi öğretim yılına sığıyor mu?",
-        "4": "Katılımcılarınız on sekiz yaşından küçük mü?"
+        "4": "Katılımcılar kendi öğrencileriniz mi, katılmayı çekinmeden reddedebilirler mi?"
       },
       "beseri": {
         "1": "Birincil kaynağınız hangisi, dilini okuyabiliyor musunuz?",
-        "2": "Arşive ya da koleksiyona erişim izniniz var mı?",
+        "2": "Hangi baskıyı, nüshayı ya da çeviriyi kullanıyorsunuz, neden?",
         "3": "Dönem sınırınız neden bu?",
         "4": "Kaynağı kimin, hangi amaçla ürettiğini biliyor musunuz?"
       }
@@ -588,6 +588,102 @@
       "beklerken": "Beklerken okumaya ve veri gerektirmeyen bölümleri yazmaya devam edebilirsiniz.",
       "git": "İzinler aşamasını aç"
     },
+    "yontem": {
+      "soru": "Sorunuzu neyle cevaplayacaksınız?",
+      "yok": "Henüz belli değil",
+      "ipucu": "Size sorulacak soruları belirler. Emin değilseniz boş bırakın, sonra değiştirebilirsiniz.",
+      "ad": {
+        "nicel": "Sayısal veriyle",
+        "nitel": "Görüşme, gözlem ya da belgelerin yorumuyla",
+        "karma": "İkisiyle birlikte",
+        "deney": "Deney, ölçüm ya da benzetimle",
+        "metin": "Metin ve kaynak çözümlemesiyle"
+      },
+      "aciklama": {
+        "nicel": "Anket, test, kayıt ya da hazır veri seti; sayarak ve karşılaştırarak.",
+        "nitel": "Az sayıda kişi ya da durum; anlamı ve süreci çözümleyerek.",
+        "karma": "Sayısal veri ile görüşme, gözlem ya da belge yorumu birbirine bağlı.",
+        "deney": "Laboratuvar, yazılım, arazi, prototip, hesaplama.",
+        "metin": "Karar, mevzuat, arşiv belgesi, edebî eser, kuram."
+      },
+      "sorularBaslik": "Yönteminiz için önce bunları sorun",
+      "sorularAlt": "Bunlar genel sorulardır. Danışmanınızın sorusu önce gelir.",
+      "sorular": {
+        "yok": {
+          "1": "Sorunuz ne kadar olduğunu mu, nasıl olduğunu mu, yoksa ne anlama geldiğini mi soruyor?",
+          "2": "Yarın veri ya da kaynak elinize geçse ilk ne yaparsınız?",
+          "3": "En yakın üç çalışma hangi yöntemi, neden kullanmış?"
+        },
+        "nicel": {
+          "1": "Hangi beklentinizi veriyi görmeden önce yazdınız? Beklentiniz yoksa çalışmanızın keşif amaçlı olduğunu yazdınız mı?",
+          "2": "Kaç kayıt ya da katılımcı gerekiyor, bunu hangi hesaba dayandırıyorsunuz?",
+          "3": "Eksik ya da aykırı veriye ne yapacağınızı önceden yazdınız mı?",
+          "4": "Birlikte değiştiğini gösterdiğiniz iki şey için neden sonuç diyor musunuz, tasarımınız buna izin veriyor mu?"
+        },
+        "nitel": {
+          "1": "Kimi ya da neyi, hangi amaçla seçtiniz?",
+          "2": "Veri toplamayı neye göre bitireceksiniz? Seçtiğiniz yaklaşım bu ölçütü kullanıyor mu?",
+          "3": "Sizin konumunuz (meslektaş, öğretmen, komşu) söylenenleri nasıl etkiler?",
+          "4": "Bulgunuz başka hangi bağlama, hangi koşulla taşınabilir?"
+        },
+        "karma": {
+          "1": "Hangi bölüm önce geliyor, biri ötekinin neyini değiştirecek?",
+          "2": "İki bölümün sonucu çelişirse ne yapacaksınız?"
+        },
+        "deney": {
+          "1": "Karşılaştırdığınız yöntem aynı veriyle ve aynı koşulda mı çalıştı?",
+          "2": "Kaç kez yinelediniz, sonuçların değişkenliğini nasıl veriyorsunuz?",
+          "3": "Ayarları neye göre seçtiniz, iyi sonuç vermeyen denemeleri de yazacak mısınız?",
+          "4": "Kullandığınız kodun, verinin ve cihazın kullanım koşulunu okudunuz mu?"
+        },
+        "metin": {
+          "1": "Nerede, hangi sözcüklerle, hangi tarihte taradınız? Başkası aynı kaynaklara ulaşabilir mi?",
+          "2": "Hangi kaynakları neden dışarıda bıraktınız?",
+          "3": "Yönteminizin adını ve adımlarını metinde yazdınız mı?",
+          "4": "Ulaşamadığınız ya da yayımlanmamış kaynak sonucunuzu nasıl etkiler?"
+        }
+      },
+      "veri": {
+        "nicel": {
+          "deneme": "Soruları birkaç kişiye okutun ya da hazır verinin küçük bir parçasını açın; anlaşılmayanı ve eksik değeri yazın.",
+          "cozum": "Hangi karşılaştırmayı, hangi testle yapacaksınız, eksik veriye ne yapacaksınız?",
+          "ulasilan": "Kaç geçerli kayda ulaştınız, hesapladığınız sayı neydi?",
+          "sapma": "Beklentinizi veriden sonra değiştirdiyseniz bunu açıkça yazın."
+        },
+        "nitel": {
+          "deneme": "Görüşme ya da gözlem sorularınızı bir kez deneyin, işlemeyen soruyu yazın.",
+          "plan": "Çözümlemeye nasıl başlayacağınızı yazın ve danışmanınıza gösterin; veri geldikçe değişirse değişikliği tarihiyle ekleyin.",
+          "cozum": "Kodlamaya nereden başlayacaksınız, yorumunuzu nasıl denetleyeceksiniz?",
+          "ulasilan": "Kaç görüşme ya da gözlem yaptınız, durma ölçütünüze ne kadar yakınsınız?"
+        },
+        "karma": {
+          "deneme": "İki aracı ayrı ayrı küçük bir örnekte deneyin, neyi değiştirdiğinizi yazın.",
+          "cozum": "İki bölümün adımları neler, sonuçları nerede birleştireceksiniz?",
+          "ulasilan": "Her bölümde kaç kayda ulaştınız, hedefiniz neydi?"
+        },
+        "deney": {
+          "deneme": "Düzeneği ya da kodu bilinen bir örnekte çalıştırın, beklenen sonucu verip vermediğini yazın.",
+          "cozum": "Hangi ölçümü, kaç yinelemeyle, hangi karşılaştırmayla değerlendireceksiniz?",
+          "ulasilan": "Kaç deneme tamamlandı, kaçı başarısız oldu?",
+          "sapma": "Dışarıda bıraktığınız denemeleri de yazın."
+        },
+        "metin": {
+          "deneme": "Seçim ölçütünüzü beş belgede deneyin ve sonucu yazın: başkası aynı belgeleri seçer miydi?",
+          "cozum": "Her belgede neyi, hangi sırayla arayacaksınız?",
+          "ulasilan": "Kaç belge taradınız, kaçını neden elediniz?"
+        }
+      },
+      "savunma": {
+        "nitel": "Kimi neden seçtiğinizi ve bulgunun hangi bağlama taşınabileceğini söyleyin.",
+        "deney": "Hangi koşullarda denediğinizi, hangilerinde denemediğinizi söyleyin.",
+        "metin": "Hangi kaynakları taradığınızı, hangilerine ulaşamadığınızı söyleyin."
+      }
+    },
+    "veri": {
+      "dayanak": "Yönetmelikte ayrı bir aşama değildir, süresini danışmanınızla belirlersiniz.",
+      "insan": "Deneme uygulamasını izin çıkmadan yapıp yapamayacağınızı kurula sorun. Millî Eğitim Bakanlığına bağlı okullarda yalnız onaylanan veri toplama aracı kullanılır (Genelge 2024/41, m. 30); araçta değişiklik gerekirse önce izni veren birime sorun.",
+      "cozumBos": "Çözümleme adımlarınız boş; yöntem bölümünde buna ihtiyacınız olacak."
+    },
     "asama": {
       "danisman": {
         "ad": "Danışman ve çalışma alanı",
@@ -745,6 +841,40 @@
           "onaySayisi": {
             "etiket": "Onay sayısı",
             "ipucu": "Sayı yoksa belgenin adı"
+          }
+        }
+      },
+      "veri": {
+        "ad": "Veri toplama ve çözümleme",
+        "ne": "Veriyi toplar, önceden yazdığınız plana göre çözümler ve plandan ayrıldığınız yeri kaydedersiniz. Veri gelirken yöntem bölümünü yazmaya başlayabilirsiniz.",
+        "is": {
+          "1": "Aracınızı ya da işlem adımlarınızı küçük bir örnekte deneyin, neyi değiştirdiğinizi yazın.",
+          "2": "Çözümleme adımlarınızı veriye bakmadan önce yazın, danışmanınıza gösterin.",
+          "3": "Ham verinin nerede duracağını ve kimin erişeceğini belirleyin, ikinci bir kopya alın. Verinin ne kadar saklanacağını enstitünüze, izin aldıysanız izni veren kurula da sorun.",
+          "4": "İlk küçük parçayı çözümleyip danışmanınızla birlikte bakın, sonra devam edin.",
+          "5": "Plandan ayrıldığınız her yeri tarihiyle ve nedeniyle yazın.",
+          "onam": "Her katılımcıyı bilgilendirin ve açık rızasını alın (YÖK Etik Yönergesi m. 4/2-g). Kurula sunduğunuz metni kullanın."
+        },
+        "alan": {
+          "deneme": {
+            "etiket": "Küçük denemede ne aksadı, neyi değiştirdiniz?",
+            "ipucu": "Tarihini de yazın."
+          },
+          "cozum": {
+            "etiket": "Veri gelince sırasıyla hangi işlemleri yapacaksınız?",
+            "ipucu": "İlk üç adım yeter. Yazdığınız tarihi ekleyin."
+          },
+          "ulasilan": {
+            "etiket": "Kaç kayda ulaştınız, hedefiniz neydi?",
+            "ipucu": "Yalnız sayı ve tarih. Katılımcı adı ya da cevabı yazmayın."
+          },
+          "saklama": {
+            "etiket": "Ham veri nerede duruyor, kim erişebiliyor, ne zaman silinecek?",
+            "ipucu": "Parola ve katılımcı listesi yazmayın."
+          },
+          "sapma": {
+            "etiket": "Plandan nerede, ne zaman, neden ayrıldınız?",
+            "ipucu": "Yöntem bölümünüzde buna yer vereceksiniz."
           }
         }
       },
