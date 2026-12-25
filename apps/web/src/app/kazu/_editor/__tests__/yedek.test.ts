@@ -1,3 +1,4 @@
+import { KazuTaslakBody } from '@kazuist/contracts';
 import { describe, expect, it } from 'vitest';
 import { dusenler } from '../yapistirma.ts';
 import { yedekAdi, yedekCoz, yedekOlustur, YEDEK_EN_COK } from '../yedek.ts';
@@ -28,6 +29,31 @@ describe('backup file', () => {
     const elle = JSON.parse(dosya) as { taslak: object };
     elle.taslak = { ...elle.taslak, hesap: taslak.hesap };
     expect(JSON.stringify(yedekCoz(JSON.stringify(elle)))).not.toContain('b1');
+  });
+
+  it('carries raised and lowered figures and a fifth level heading, and the account contract takes them', () => {
+    const isaretli = (text: string, type: string) => ({ type: 'text', text, marks: [{ type }] });
+    const derin = {
+      type: 'doc',
+      content: [
+        { type: 'heading', attrs: { level: 6 }, content: [{ type: 'text', text: 'Beşinci düzey' }] },
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'text', text: '10' },
+            isaretli('6', 'superscript'),
+            isaretli('2', 'subscript'),
+            { type: 'dipnot', content: [isaretli('a', 'superscript')] },
+          ],
+        },
+      ],
+    };
+    const gelen = yedekCoz(yedekOlustur({ taslak: { ...taslak, govde: derin }, yolculuk: null }));
+    expect(gelen).toEqual({
+      ok: true,
+      yedek: { taslak: { tur: 'tez', baslik: 'Ad', govde: derin }, yolculuk: null },
+    });
+    expect(KazuTaslakBody.safeParse({ tur: 'tez', govde: derin }).success).toBe(true);
   });
 
   it('refuses what is not ours, another version, content it cannot open and oversize files', () => {
