@@ -4,7 +4,8 @@
 - Her sağlayıcı hatasının kendi türü ve mesajı var: `BYOK_ERROR_KINDS` ile `byok.json` `ozetHata` birlikte değişir (test).
 - Düşünme düzeyi her çağrıda açık; sınıra 2.000 token ve 45 saniye eklenir (`REASONING_RESERVE`), canlı ölçülmedi.
 - "Bu cihazda hatırla" kalktı; eski kalıcı anahtar ilk okumada oturuma taşınır ve silinir. Hukuki metinler hâlâ anıyor.
-- Görünmez karakterler maskelemeden önce silinir; plaka kuralı künyeyi atlar. Kaynaklar: `ai-gateway/SAGLAYICILAR.md`.
+- Görünmez karakterler maskelemeden önce silinir; plaka kuralı kanıtlı künyeyi atlar, bilinen açığı ve
+  kaynaklar `packages/ai-gateway/SAGLAYICILAR.md` sonunda.
 
 ## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
 
