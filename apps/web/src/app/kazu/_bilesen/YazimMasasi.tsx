@@ -303,16 +303,19 @@ function Giris({
           ) : null}
           <label className="kazu-ikincil kazu-yedekten">
             {G.yedek}
-            <input
-              type="file"
-              accept=".json,application/json"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                // the same file may be chosen again after a refusal
-                e.target.value = '';
-                if (f) onYedek(f);
-              }}
-            />
+            {/* A file chosen before the page can open it would be lost without a word. */}
+            {hazir ? (
+              <input
+                type="file"
+                accept=".json,application/json"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  // the same file may be chosen again after a refusal
+                  e.target.value = '';
+                  if (f) onYedek(f);
+                }}
+              />
+            ) : null}
           </label>
         </fieldset>
         <p className="kazu-giris__mesaj" role="status">

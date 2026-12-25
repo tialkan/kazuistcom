@@ -128,6 +128,7 @@ test('the start asks one question and offers one primary action that follows fro
   await expect(page.getByRole('radio', { name: 'Tez' })).toBeChecked();
   await expect(birincil).toHaveText(['Tez yol haritamı aç']);
   await expect(birincil).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('radio', { name: 'Tez' })).toBeEnabled();
   await page.getByRole('radio', { name: 'Tez' }).press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Makale' })).toBeChecked();
   await expect(birincil).toHaveText(['Yazmaya başla']);
@@ -198,6 +199,24 @@ test.describe('the desk on a phone', () => {
     await expect(metin(page)).not.toBeFocused();
     await page.setViewportSize(TELEFON);
     await expect(panel(page)).toBeVisible();
+  });
+
+  test('the hint in the first empty paragraph takes one line, so it runs over no heading', async ({
+    page,
+  }) => {
+    await masa(page);
+    await expect(metin(page)).toBeFocused();
+    const { en, boy, yazi } = await page.locator('.kazu-metin p.is-empty').evaluate((e) => {
+      const y = e.appendChild(document.createElement('span'));
+      y.textContent = e.getAttribute('data-placeholder');
+      y.style.whiteSpace = 'nowrap';
+      const en = y.getBoundingClientRect().width;
+      y.remove();
+      return { en, boy: e.clientWidth, yazi: e.getAttribute('data-placeholder') };
+    });
+    expect(yazi).toBeTruthy();
+    expect(en).toBeGreaterThan(0);
+    expect(en).toBeLessThanOrEqual(boy);
   });
 
   test('the title of the work and the save state are readable in the top bar', async ({ page }) => {

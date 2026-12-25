@@ -34,6 +34,8 @@ async function moveTo(
 /** Opens a new thesis draft and leaves the cursor in the empty paragraph under the first heading. */
 async function startWriting(page: Page, info: TestInfo) {
   await page.goto('/kazu');
+  // The server prints the form closed; it opens once the drafts of this browser are read.
+  await expect(button(page, 'Yazmaya başla')).toBeEnabled();
   await moveTo(page, page.getByRole('radio', { name: 'Tez' }), info);
   await page.keyboard.press('Space');
   await expect(page.getByRole('radio', { name: 'Tez' })).toBeChecked();
