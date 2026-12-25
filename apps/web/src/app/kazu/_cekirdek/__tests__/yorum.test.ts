@@ -217,6 +217,67 @@ describe('which comments are shown', () => {
   });
 });
 
+/** The text goes out with "10^6" and "H_2O" (#167); a model may write the figures raised and lowered instead. */
+describe('raised and lowered figures in a quote', () => {
+  it.each([
+    ['10⁶ çevrim boyunca', 'Numuneler 10^6 çevrim boyunca yüklendi.'],
+    ['10^6 çevrim boyunca', 'Numuneler 10⁶ çevrim boyunca yüklendi.'],
+    ['H₂O ölçümü yapıldı', 'Burada H_2O ölçümü yapıldı.'],
+    ['hız 3 m·s⁻¹ bulundu', 'Ortalama hız 3 m·s^−1 bulundu.'],
+    ['dizi xⁿ⁺¹ ile artar', 'Bu dizi x^(n+1) ile artar.'],
+    ['ortamda SO₄²⁻ iyonu var', 'Bu ortamda SO_4^(2-) iyonu var.'],
+  ])('"%s" stands in "%s"', (alinti, metin) => {
+    expect(capaDurur(alinti, metin)).toBe(true);
+  });
+
+  it.each([
+    ['10⁶ çevrim boyunca', 'Numuneler 106 çevrim boyunca yüklendi.'],
+    ['106 çevrim boyunca', 'Numuneler 10^6 çevrim boyunca yüklendi.'],
+    ['106 çevrim boyunca', 'Numuneler 10⁶ çevrim boyunca yüklendi.'],
+    ['10₆ çevrim boyunca', 'Numuneler 10^6 çevrim boyunca yüklendi.'],
+    ['10⁵ çevrim boyunca', 'Numuneler 10^6 çevrim boyunca yüklendi.'],
+    ['H²O ölçümü yapıldı', 'Burada H_2O ölçümü yapıldı.'],
+  ])('"%s" does not stand in "%s"', (alinti, metin) => {
+    expect(capaDurur(alinti, metin)).toBe(false);
+  });
+
+  const METIN = 'CO_2 salımı\nNumuneler 10^12 çevrim boyunca yüklendi ve her adımda H_2O kaybı ölçüldü.';
+  const sor1 = async (alinti: string, metin: string, ogrenci = METIN) => {
+    const h = await hazirla('bolum1', [{ ad: 'b', etiket: 'Bölüm', metin: ogrenci }], '');
+    return suz(`${JSON.stringify({ t: 'yorum', alan: 'A1', alinti, tur: 'soru', metin })}\n${son}`, h);
+  };
+
+  it.each([
+    ['10¹² çevrim boyunca', '10¹² sınırını neye göre seçtiniz?'],
+    ['10^12 çevrim boyunca', '10^12 sınırını neye göre seçtiniz?'],
+    ['her adımda H₂O kaybı', 'Burada H₂O kaybının nasıl ölçüldüğü yazılı değil.'],
+    ['her adımda H_2O kaybı', 'Burada H_2O kaybının nasıl ölçüldüğü yazılı değil.'],
+    // A heading of two words is quoted whole.
+    ['CO₂ salımı', 'Bu başlık neyin salımını anlatıyor?'],
+    [
+      'her adımda H₂O kaybı',
+      'Burada "yüklendi ve her adımda H₂O kaybı ölçüldü" iki iş anlatıyor. Hangisi önce, yazın.',
+    ],
+  ])('a comment on "%s" is shown as the model wrote it', async (alinti, metin) => {
+    expect(await sor1(alinti, metin)).toMatchObject({ elenen: 0, yorumlar: [{ alinti, metin }] });
+  });
+
+  it('the same comments stand when the student typed the raised figure', async () => {
+    const typed = METIN.replace('10^12', '10¹²').replace('H_2O', 'H₂O');
+    expect(await sor1('10^12 çevrim boyunca', '10^12 sınırını neye göre seçtiniz?', typed)).toMatchObject({
+      elenen: 0,
+    });
+    expect(await sor1('her adımda H_2O kaybı', 'Burada H_2O kaybı neden önemli?', typed)).toMatchObject({
+      elenen: 0,
+    });
+  });
+
+  it('a power or a formula that the student did not write is still an outside fact', async () => {
+    expect(await sor1('10¹² çevrim boyunca', 'Alanda 10¹⁵ çevrim beklenir.')).toMatchObject({ elenen: 1 });
+    expect(await sor1('10¹² çevrim boyunca', 'Burada N₂O kaybını da yazın.')).toMatchObject({ elenen: 1 });
+  });
+});
+
 describe('the call', () => {
   const akis =
     (olay: string[], istekler: RequestInit[] = []): FetchLike =>
