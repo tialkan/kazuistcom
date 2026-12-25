@@ -160,13 +160,42 @@ function isPlate(m: string, before: string, after: string): boolean {
   return !isCitation(letters, digits, before, after);
 }
 
+/** The digits go on: a decimal, a fraction, a page range or the next cell of a table row. */
+const NUMBER_BEFORE = /\d[ .,/-]?$|\/$/;
+const NUMBER_AFTER = /^(?:[ .,/-]?\d|\s*%)/;
+const THOUSANDS = /^\d{1,3}(?:([ .])\d{3})(?:\1\d{3})*$/;
+const PHONE_WORD_BEFORE =
+  /(?<!\p{L})(?:tel|telefon\p{L}{0,8}|gsm|cep|faks|santral|whatsapp)(?:\s+no\p{L}{0,8})?\s*[.:]?\s*$/iu;
+
+/** "+49 151 23456789", "0049 ...". A plus sign also stands before a growth figure ("+12 345 678 kişi"). */
+function isForeignPhone(m: string, before: string, after: string): boolean {
+  if (DOI_BEFORE.test(before) || NUMBER_BEFORE.test(before) || /^[.,/]?\d/.test(after)) return false;
+  const rest = m.replace(/^(?:\+|00)[ .-]?/, '');
+  const digits = rest.replace(/\D/g, '').length;
+  if (THOUSANDS.test(rest) && (digits < 10 || rest.endsWith('000'))) return false;
+  return m.startsWith('+') || digits >= 10;
+}
+
+/** Without the zero nothing but its shape marks a number, so it has to stand alone, not in a row of numbers. */
+const standsAlone = (_m: string, before: string, after: string): boolean =>
+  !DOI_BEFORE.test(before) && !NUMBER_BEFORE.test(before) && !NUMBER_AFTER.test(after);
+
 // Order matters: longer and checksummed identifiers first.
 const RULES: Rule[] = [
   {
     kind: 'email',
     label: 'E-POSTA',
     numbered: true,
-    re: new RegExp(`${B}[\\p{L}\\p{N}._%+-]+@[\\p{L}\\p{N}.-]+\\.[\\p{L}]{2,}${E}`, 'gu'),
+    // A run of name characters is tried once, from its start: a line of dots would otherwise be read again from each dot.
+    re: /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}(?![\p{L}\p{N}])/gu,
+  },
+  {
+    // First of the numbers: the rest of a foreign one may look like an identity or a Turkish phone number.
+    kind: 'telefon',
+    label: 'TELEFON',
+    numbered: true,
+    re: new RegExp(`${B}(?:\\+|00)[ .-]?[1-9](?:(?: ?\\(|\\)[ .-]?|[ .-])?\\d){6,14}${E}`, 'gu'),
+    check: isForeignPhone,
   },
   {
     kind: 'iban',
@@ -202,6 +231,26 @@ const RULES: Rule[] = [
     re: new RegExp(`${B}(?:\\+90${S}|0${S})\\(?[2-4]\\d{2}\\)?${S}\\d{3}${S}\\d{2}${S}\\d{2}${E}`, 'gu'),
   },
   {
+    kind: 'telefon',
+    label: 'TELEFON',
+    numbered: true,
+    // 312 444 55 66 and (312) 444 55 66: one kind of separator, and never a tab, which parts the cells of a table.
+    re: new RegExp(
+      `${B}(?:[2-4]\\d{2}|\\([2-4]\\d{2}\\))(?:${[' ', '\\.', '-'].map((a) => `${a}\\d{3}${a}\\d{2}${a}\\d{2}`).join('|')})${E}`,
+      'gu',
+    ),
+    check: standsAlone,
+  },
+  {
+    kind: 'telefon',
+    label: 'TELEFON',
+    numbered: true,
+    // Three and four digits at the end, or no separator at all, say "phone" only with a bracket or the word.
+    re: new RegExp(`${B}(?:[2-5]\\d{2}|\\([2-5]\\d{2}\\))[ .-]?\\d{3}[ .-]?\\d{2}[ .-]?\\d{2}${E}`, 'gu'),
+    check: (m, before, after) =>
+      standsAlone(m, before, after) && (m.startsWith('(') || PHONE_WORD_BEFORE.test(before)),
+  },
+  {
     kind: 'plaka',
     label: 'PLAKA',
     numbered: true,
@@ -220,6 +269,15 @@ const AROUND = 80;
  * between them, could disagree with the first one.
  */
 const LINE_EDGE = new RegExp(`[\\r\\n${PART_SEP}]`);
+
+/** What stands around the match, on its own line. */
+const surroundings = (all: string, at: number, end: number): [string, string] => [
+  all
+    .slice(Math.max(0, at - AROUND), at)
+    .split(LINE_EDGE)
+    .at(-1) ?? '',
+  all.slice(end, end + AROUND).split(LINE_EDGE)[0] ?? '',
+];
 
 /**
  * Drops invisible characters, then masks structural identifiers and person names. Repeated values reuse the same label, so
@@ -261,13 +319,7 @@ export async function scrub(text: string, ner?: NameRecognizer): Promise<ScrubRe
   for (const rule of RULES) {
     out = out.replace(rule.re, (m: string, at: number, all: string) => {
       if (rule.check) {
-        const end = at + m.length;
-        const before =
-          all
-            .slice(Math.max(0, at - AROUND), at)
-            .split(LINE_EDGE)
-            .at(-1) ?? '';
-        const after = all.slice(end, end + AROUND).split(LINE_EDGE)[0] ?? '';
+        const [before, after] = surroundings(all, at, at + m.length);
         if (!rule.check(m, before, after)) return m;
       }
       return labelFor(rule.label, rule.kind, m);
@@ -345,4 +397,33 @@ export async function scrubSourced(
 /** Puts original values back into model output, for display to the same user only. */
 export function restore(text: string, mapping: ReadonlyMap<string, string>): string {
   return text.replace(/\[[^\]\n]{1,24}-\d+\]/gu, (tag) => mapping.get(tag) ?? tag);
+}
+
+const PERSON_NUMBER_BEFORE =
+  /(?<!\p{L})(?:öğrenci|okul|hasta|protokol|sicil|pasaport)\p{L}{0,8}\s+(?:(?:protokol|sicil|kayıt|dosya)\s+)?(?:no|numara)\p{L}{0,8}\s*[:=]?\s*$/iu;
+const BOOK_NUMBER_BEFORE = /IS[BS]N(?:-?1[03])?\s*:?\s*$/iu;
+const COMPACT_DATE = /^(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])$/;
+const UNIT_AFTER = /^\s*(?:TL|₺|lira|avro|euro|dolar|USD|EUR|kişi|adet|ton|hektar)/iu;
+
+/**
+ * Numbers in an already masked text that may point to a person, such as a student number, each once. They have no
+ * checksum and no fixed length, so masking them would eat data; the student is told and decides. Citations, book
+ * numbers, addresses, decimals, dates and amounts are left out.
+ */
+export function longNumbers(text: string): string[] {
+  const found = new Set<string>();
+  for (const { 0: m, index } of text.matchAll(/(?<![\p{L}\p{N}])\d{5,12}(?![\p{L}\p{N}])/gu)) {
+    const [before, after] = surroundings(text, index, index + m.length);
+    if (PERSON_NUMBER_BEFORE.test(before)) found.add(m);
+    else if (
+      m.length >= 8 &&
+      !/\/\S*$|\d[.,-]$/.test(before) &&
+      !/^[/.,-]\d/.test(after) &&
+      !BOOK_NUMBER_BEFORE.test(before) &&
+      !UNIT_AFTER.test(after) &&
+      !COMPACT_DATE.test(m)
+    )
+      found.add(m);
+  }
+  return [...found];
 }
