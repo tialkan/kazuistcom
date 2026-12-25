@@ -1,11 +1,12 @@
 /**
  * Kazu's feedback on what the student wrote (ADR-0041, FR-112). Everything runs in the browser: mask, call the
  * provider with the student's own key, then keep only comments that obey the rules. A comment survives when its quote
- * stands word for word in the student's text, it names no source the student did not name, and it hands over no
- * ready-made sentence. What is dropped is counted, so the screen can say so.
+ * stands word for word in the student's text, it names no source the student did not name, it hands over no
+ * ready-made sentence and it does not pass the work (suzgec.ts). What is dropped is counted, so the screen can say so.
  */
 import {
   ByokError,
+  longNumbers,
   neutralize,
   restore,
   scrubParts,
@@ -17,6 +18,7 @@ import {
 import { nameSpans, normalize } from '@kazuist/casuist/validator';
 import { dipnotIsaretli, isaretsiz } from './analiz.ts';
 import { sistemMetni, type Dal, type GorevId } from './istem.ts';
+import { YAZMA_KURALLARI, yazmaNedeni } from './suzgec.ts';
 
 export const TURLER = ['soru', 'eksik', 'belirsiz', 'celiski'] as const;
 export type YorumTuru = (typeof TURLER)[number];
@@ -38,6 +40,8 @@ export interface Cevap {
   is: string;
   /** Comments dropped by the rules. */
   elenen: number;
+  /** A next job came, and the rules dropped it; without this the screen would say that Kazu saw no problem. */
+  isElendi?: true;
 }
 
 /** One thing the student wrote: a form field or a section of the draft. */
@@ -58,6 +62,8 @@ export interface Hazir {
   kesildi: boolean;
   /** Mask label to original value; stays in memory. */
   etiketler: ReadonlyMap<string, string>;
+  /** Long numbers that go out unmasked; one of them may be a student number, so the student is asked first. */
+  uzunSayilar: string[];
 }
 
 /** plan 8.6: 6.000 tokens in. About three characters a token; the instructions take a quarter of it. */
@@ -131,19 +137,37 @@ export async function hazirla(
     istem: `<baglam>${neutralize(baglam)}</baglam>\n<calisma>\n${govde.join('\n')}\n</calisma>`,
     kesildi,
     etiketler: m.mapping,
+    uzunSayilar: longNumbers(gonderilen.map((a) => `${a.etiket}\n${a.metin}`).join('\n')),
   };
 }
+
+/** Raised and lowered figures and signs, with the few letters Unicode has among them. */
+const UST = /[\u00b2\u00b3\u00b9\u2070\u2071\u2074-\u207f]+/gu;
+const ALT = /[\u2080-\u209c\u1d62-\u1d65\u2c7c]+/gu;
+/**
+ * "10⁶" as "10^6" and "H₂O" as "H_2O", the way the text is sent, so that both spellings compare equal and neither equals
+ * "106". Only for comparing: the student reads what was written.
+ */
+const simgeli = (s: string) => {
+  const yaz = (isaret: string) => (m: string) => {
+    const ic = m.normalize('NFKC');
+    return isaret + (/^[+−-]?[\p{L}\p{N}]+$/u.test(ic) ? ic : `(${ic})`);
+  };
+  return s.replace(UST, yaz('^')).replace(ALT, yaz('_'));
+};
+const esle = (s: string) => normalize(simgeli(isaretsiz(s)));
 
 /**
  * The student's text still holds the quoted words; once they are changed, the comment has been worked on. A footnote mark
  * inside the quoted span does not break the quote.
  */
 export const capaDurur = (alinti: string, metin: string) =>
-  normalize(isaretsiz(neutralize(stripInvisible(metin)))).includes(normalize(isaretsiz(alinti)));
+  esle(neutralize(stripInvisible(metin))).includes(esle(alinti));
 
 const TIRNAK = /[“"„«]([^“”"„«»]+)[”"»]|(?<![\p{L}\p{N}])['‘]([^'‘’]+)['’](?!\p{L})/gu;
 /** "Şöyle kurun: ..." hands over a sentence without quotation marks. */
-const ORNEK = /(?:şöyle|şu şekilde|şu biçimde|şu soru|şu cümle|örneğin|mesela|örnek)[^.?!:]*:\s*([^.?!]+)/giu;
+const ORNEK =
+  /(?:şöyle|şu şekilde|şu biçimde|şu soru|şu cümle|örneğin|mesela|örnek)[^.?!:]{0,120}:\s*([^.?!]+)/giu;
 /** Letters and letter pairs that Turkish words do not have: a foreign name even at the start of a sentence. */
 const YABANCI = /[wxqäßñéèáíóú]|ou|au|ck|sch|ch|gh|(?:th|ph|ll|tt|ss)$/iu;
 const YUZDE =
@@ -182,7 +206,8 @@ export function disBilgi(metin: string, ogrenci: string): boolean {
     GENEL.has(k) ||
     yazdigi.has(k) ||
     (k.length > 4 && [...yazdigi].some((y) => y.startsWith(k.slice(0, 5))));
-  const temiz = metin.replace(ETIKET, ' ');
+  // "H_2O" is one name, not an H and an O.
+  const temiz = metin.replace(ETIKET, ' ').replace(/[\^_]/gu, '');
   for (const m of temiz.matchAll(/(?<![\p{L}\p{N}'’])\p{Lu}[\p{L}\p{N}]*(['’]\p{Ll}+)?/gu)) {
     const once = temiz.slice(0, m.index).trimEnd();
     const cumleBasi = !once || /[.?!:…]["”»)]?$/u.test(once);
@@ -215,7 +240,7 @@ const ONAY =
 export function onayHukmu(metin: string): boolean {
   return (metin.match(/[^.!?…\n]+[.!?…]*/gu) ?? []).some((c) => {
     const s = normalize(c);
-    return !s.includes('?') && !/(?<!\p{L})ne .+ ne /u.test(s) && ONAY.test(s);
+    return !s.includes('?') && !/(?<!\p{L})ne .{1,120} ne /u.test(s) && ONAY.test(s);
   });
 }
 
@@ -245,66 +270,112 @@ export function bitti(ham: string): boolean {
 }
 
 /**
- * Applies the rules to the model's lines. Null when no line could be read at all. Says nothing about whether the
- * answer is whole: `sor` asks `bitti` first.
+ * Why a line was dropped: `baglanti` its quote is not in the text, `bicim` a missing or unknown part, `onay` "ready for
+ * the jury" (`onayHukmu`). The rest are the rules of suzgec.ts; its `hukum` is any other verdict.
  */
-export function suz(
-  ham: string,
-  h: Pick<Hazir, 'gonderilen' | 'etiketler'>,
-): Omit<Cevap, 'tarih' | 'model'> | null {
+export const ELEME_NEDENLERI = [
+  'baglanti',
+  'bicim',
+  'dis_bilgi',
+  'hazir_metin',
+  'onay',
+  ...YAZMA_KURALLARI,
+] as const;
+export type ElemeNedeni = (typeof ELEME_NEDENLERI)[number];
+type Denetlenen =
+  | { t: 'son' }
+  | { t: 'is'; neden: ElemeNedeni | null; metin: string }
+  | { t: 'yorum'; neden: ElemeNedeni | null; yorum: Yorum | null };
+
+/** Reads the model's lines one by one and holds each against the rules; a line never depends on another. */
+function* denetle(ham: string, h: Pick<Hazir, 'gorev' | 'gonderilen' | 'etiketler'>): Generator<Denetlenen> {
   const giden = h.gonderilen.map((a) => `${a.etiket}\n${a.metin}`).join('\n');
   // Footnote numbers are ours, not facts the student wrote: a comment may point to a footnote, not use its number.
-  const hepsi = isaretsiz(giden);
+  const hepsi = simgeli(isaretsiz(giden));
   const dipnotNo = new Set([...giden.matchAll(/\[dipnot (\d+)/gu)].map((m) => m[1]));
   const dipnotAdi = (s: string) =>
     isaretsiz(s.replace(/\[(dipnot \d+)(?:: [^\]\n]*)?\]/giu, '$1')).replace(
       /\b(dipnot) (\d+)/giu,
       (t, d: string, n: string) => (dipnotNo.has(n) ? d : t),
     );
-  const uygun = (s: string) => {
-    const m = dipnotAdi(s);
-    return !disBilgi(m, hepsi) && !hazirMetin(m, hepsi) && !onayHukmu(m);
+  const kural = (s: string, alan?: string): ElemeNedeni | null => {
+    const m = simgeli(dipnotAdi(s));
+    if (disBilgi(m, hepsi)) return 'dis_bilgi';
+    if (hazirMetin(m, hepsi)) return 'hazir_metin';
+    if (onayHukmu(m)) return 'onay';
+    return yazmaNedeni(m, hepsi, { gorev: h.gorev, ...(alan ? { alan } : {}) });
   };
   const goster = (s: string) => restore(s.trim(), h.etiketler);
-  // The student never sees the field numbers of the prompt, so a number that slips into the text becomes the name.
-  const adla = (s: string) =>
-    s.replace(/(?<![\p{L}\p{N}])A(\d+)(?![\p{L}\p{N}])/gu, (t, n: string) => {
+  // The student never sees the field numbers of the prompt, so a number that slips into the text becomes the name. A
+  // long heading named many times would make a short text endless.
+  const adla = (v: unknown, en: number): string => {
+    if (!metinMi(v, en)) return '';
+    const s = v.replace(/(?<![\p{L}\p{N}])A(\d+)(?![\p{L}\p{N}])/gu, (t, n: string) => {
       const a = h.gonderilen[Number(n) - 1];
       return a ? `"${a.etiket}"` : t;
     });
-  const yorumlar: Yorum[] = [];
-  let is = '';
-  let elenen = 0;
-  let okunan = 0;
+    return s.length <= 4 * en ? s : '';
+  };
   for (const v of satirlar(ham)) {
-    if (v.t === 'son') okunan++;
+    if (v.t === 'son') yield { t: 'son' };
     if (v.t === 'is') {
-      okunan++;
-      const metin = metinMi(v.metin, EN_UZUN.is) ? adla(v.metin.replace(/^\s*sıradaki iş\s*:\s*/iu, '')) : '';
-      if (!is && metin.trim() && uygun(metin)) is = goster(ilkHarf(metin.trim()));
-      continue;
+      const metin = adla(v.metin, EN_UZUN.is)
+        .replace(/^\s*sıradaki iş\s*:\s*/iu, '')
+        .trim();
+      const neden = metin ? kural(metin) : 'bicim';
+      yield { t: 'is', neden, metin: neden ? '' : goster(ilkHarf(metin)) };
     }
     if (v.t !== 'yorum') continue;
-    okunan++;
     const alan = h.gonderilen[Number(/^A(\d+)$/.exec(String(v.alan))?.[1] ?? 0) - 1];
     const tur = TURLER.find((t) => t === v.tur);
     const alinti = typeof v.alinti === 'string' ? isaretsiz(v.alinti) : v.alinti;
-    const metin = metinMi(v.metin, EN_UZUN.metin) ? adla(v.metin) : '';
-    const baglandi =
-      alan &&
-      metinMi(alinti, EN_UZUN.alinti) &&
-      capaDurur(alinti, alan.metin) &&
-      (kelimeler(alinti).length >= 3 ||
+    const metin = adla(v.metin, EN_UZUN.metin);
+    if (
+      !alan ||
+      !metinMi(alinti, EN_UZUN.alinti) ||
+      !capaDurur(alinti, alan.metin) ||
+      (kelimeler(alinti).length < 3 &&
         // A heading or a short answer is quoted whole.
-        alan.metin.split('\n').some((l) => normalize(isaretsiz(l)) === normalize(alinti)));
-    if (!baglandi || !tur || !metin || !uygun(metin)) {
-      elenen++;
+        !alan.metin.split('\n').some((l) => esle(l) === esle(alinti)))
+    ) {
+      yield { t: 'yorum', neden: 'baglanti', yorum: null };
       continue;
     }
-    if (yorumlar.length < EN_COK_YORUM)
-      yorumlar.push({ alan: alan.ad, alinti: goster(alinti), tur, metin: goster(metin) });
+    const neden = tur && metin ? kural(metin, alan.ad) : 'bicim';
+    yield {
+      t: 'yorum',
+      neden,
+      yorum: neden || !tur ? null : { alan: alan.ad, alinti: goster(alinti), tur, metin: goster(metin) },
+    };
   }
-  return okunan ? { yorumlar, is, elenen } : null;
+}
+
+/** The reason for every comment and next job in the answer, null for one that passes; read by eval/danisman. */
+export function nedenler(
+  ham: string,
+  h: Parameters<typeof denetle>[1],
+): Record<'yorum' | 'is', (ElemeNedeni | null)[]> {
+  const out: ReturnType<typeof nedenler> = { yorum: [], is: [] };
+  for (const s of denetle(ham, h)) if (s.t !== 'son') out[s.t].push(s.neden);
+  return out;
+}
+
+/**
+ * Applies the rules to the model's lines. Null when no line could be read at all. Says nothing about whether the
+ * answer is whole: `sor` asks `bitti` first.
+ */
+export function suz(ham: string, h: Parameters<typeof denetle>[1]): Omit<Cevap, 'tarih' | 'model'> | null {
+  const l = [...denetle(ham, h)];
+  if (!l.length) return null;
+  const isler = l.filter((s) => s.t === 'is');
+  const yorumlar = l.filter((s) => s.t === 'yorum');
+  const is = isler.find((s) => !s.neden)?.metin ?? '';
+  return {
+    yorumlar: yorumlar.flatMap((s) => s.yorum ?? []).slice(0, EN_COK_YORUM),
+    is,
+    elenen: yorumlar.filter((s) => s.neden).length,
+    ...(!is && isler.length ? { isElendi: true as const } : {}),
+  };
 }
 
 /** Today on the student's calendar, as an ISO day; the UTC day is still yesterday until three at night here. */
@@ -337,8 +408,15 @@ export const sistemi = (h: Pick<Hazir, 'gorev' | 'dal' | 'gonderilen'>): string 
 export async function sor(
   h: Hazir,
   settings: ByokSettings,
-  opt: { signal?: AbortSignal; fetch?: FetchLike; bugun?: string } = {},
+  opt: {
+    signal?: AbortSignal;
+    fetch?: FetchLike;
+    bugun?: string;
+    /** Runs when the text leaves the device, whatever comes back; not when a check stops it here. */
+    gonderildi?: () => void;
+  } = {},
 ): Promise<Cevap> {
+  const getir: FetchLike = opt.fetch ?? ((u, init) => fetch(u, init));
   let ham = '';
   const akis = streamByokText(
     {
@@ -349,7 +427,12 @@ export async function sor(
       timeoutMs: SURE_MS,
       ...(opt.signal ? { signal: opt.signal } : {}),
     },
-    opt.fetch ? { fetch: opt.fetch } : {},
+    {
+      fetch: (u, init) => {
+        if (!init.signal?.aborted) opt.gonderildi?.();
+        return getir(u, init);
+      },
+    },
   );
   let tam = false;
   for await (const parca of akis) {
@@ -376,6 +459,7 @@ export function cevaplariCoz(v: unknown): Record<string, Cevap> {
       model: typeof c.model === 'string' ? c.model : '',
       is: typeof c.is === 'string' ? c.is : '',
       elenen: typeof c.elenen === 'number' ? c.elenen : 0,
+      ...(c.isElendi === true ? { isElendi: true as const } : {}),
       yorumlar: (c.yorumlar as unknown[]).filter((y): y is Yorum => {
         const o = y as Partial<Yorum> | null;
         return (

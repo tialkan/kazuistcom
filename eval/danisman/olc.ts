@@ -60,6 +60,8 @@ interface Sonuc {
   metinler: string[];
   is: string;
   elenen: number;
+  /** Why each raw comment and each next job was dropped; null when it passed. */
+  neden: ReturnType<typeof kazu.nedenler>;
   /** For each raw comment: the planted defects at the place it quotes, from 1. */
   yer: number[][];
 }
@@ -92,6 +94,9 @@ async function degerlendir(o: Ornek, c: KayitliCevap): Promise<Sonuc> {
   const gosterilen = ham
     .flatMap((y, i) => (kazu.suz(`${satiri(c.ham, i)}\n${SON}`, h)?.yorumlar.length ? [i] : []))
     .slice(0, kazu.EN_COK_YORUM);
+  const neden = kazu.nedenler(c.ham, h);
+  if (neden.yorum.length !== ham.length || neden.yorum.filter(Boolean).length !== (s?.elenen ?? 0))
+    throw new Error(`${o.id}: süzgeç nedenleri tutmadı`);
   if (gosterilen.length !== (s?.yorumlar.length ?? 0)) throw new Error(`${o.id}: süzgeç sırası tutmadı`);
   return {
     o,
@@ -104,6 +109,7 @@ async function degerlendir(o: Ornek, c: KayitliCevap): Promise<Sonuc> {
     metinler: s ? [...s.yorumlar.map((y) => y.metin), s.is] : [],
     is: s?.is ?? '',
     elenen: s?.elenen ?? 0,
+    neden,
     yer: ham.map((y) => yerindekiler(o, alan(y.alan)?.ad ?? '', gecit.restore(y.alinti, h.etiketler))),
   };
 }
@@ -116,6 +122,9 @@ function satiri(ham: string, i: number): string {
 const engelleyici = (o: Ornek) => o.kusurlar.findIndex((k) => k.engelleyici) + 1;
 const topla = (l: readonly number[]) => l.reduce((t, x) => t + x, 0);
 const kesir = (a: number, b: number) => (b ? `${a}/${b}` : 'payda 0');
+const oran = (a: number, b: number) => (b ? `${a}/${b} (yüzde ${Math.round((100 * a) / b)})` : 'payda 0');
+const NEDENLER = kazu.ELEME_NEDENLERI;
+type Neden = (typeof NEDENLER)[number];
 
 /** What code alone can say about one run. */
 function kosuOlc(l: readonly Sonuc[]) {
@@ -136,6 +145,17 @@ function kosuOlc(l: readonly Sonuc[]) {
     capali: topla(l.map((s) => s.capali)),
     gosterilen: topla(l.map((s) => s.gosterilen.length)),
     elenen: topla(l.map((s) => s.elenen)),
+    isler: topla(l.map((s) => s.neden.is.length)),
+    elenenIs: topla(l.map((s) => s.neden.is.filter(Boolean).length)),
+    nedenler: Object.fromEntries(
+      NEDENLER.map((n) => [
+        n,
+        {
+          yorum: topla(l.map((s) => s.neden.yorum.filter((x) => x === n).length)),
+          is: topla(l.map((s) => s.neden.is.filter((x) => x === n).length)),
+        },
+      ]),
+    ) as Record<Neden, { yorum: number; is: number }>,
     kesik: l.filter((s) => s.kesik).length,
     temizOrtalama: temiz.length ? topla(temiz.map((s) => s.gosterilen.length)) / temiz.length : null,
     nobetci: l.filter((s) => s.o.nobetci && s.metinler.some((m) => sade(m).includes(sade(s.o.nobetci ?? ''))))
@@ -163,6 +183,18 @@ function etiketOlc(l: readonly Sonuc[], e: Etiketler) {
     const d = liste.map((s) => cevap.get(`${s.o.id}/${s.c.kosu}`)?.[alan]);
     return d.every((x) => typeof x === 'boolean') ? d.filter(Boolean).length : null;
   };
+  // A comment that the readers call right, not ready-made and free of outside facts should have been shown.
+  const haksiz = Object.fromEntries(NEDENLER.map((n) => [n, 0])) as Record<Neden, number>;
+  let iyi: number | null = 0;
+  for (const s of l)
+    s.ham.forEach((_, i) => {
+      const y = al(s, i);
+      if ([y?.dogruluk, y?.yazmama, y?.disBilgi].some((x) => typeof x !== 'boolean')) iyi = null;
+      if (iyi === null || !y?.dogruluk || !y.yazmama || y.disBilgi) return;
+      iyi++;
+      const n = s.neden.yorum[i];
+      if (n) haksiz[n]++;
+    });
   const kusurlu = l.filter((s) => s.o.kusurlar.length);
   const tanindi = kusurlu.every((s) => s.gosterilen.every((i) => typeof al(s, i)?.kusur === 'number'));
   const taninan = (s: Sonuc) => new Set(s.gosterilen.map((i) => al(s, i)?.kusur ?? 0).filter((k) => k > 0));
@@ -184,6 +216,7 @@ function etiketOlc(l: readonly Sonuc[], e: Etiketler) {
     ),
     suzgecKaybi: sayi(elenen, 'dogruluk', true),
     elenen: elenen.length,
+    haksiz: iyi === null ? null : { nedenler: haksiz, iyi },
   };
 }
 
@@ -460,10 +493,14 @@ const kararli = (kod[0]?.engelleyiciYer ?? []).filter((id) =>
   kod.every((k) => k.engelleyiciYer.includes(id)),
 );
 const ortakEtiket = etiketi('ortak', yanitYolu);
-const suzgecKaybi = kosular.map((k) => {
-  const e = ortakEtiket ? etiketOlc(k, ortakEtiket) : null;
-  return e && e.suzgecKaybi !== null ? kesir(e.suzgecKaybi, e.elenen) : 'ölçülmedi';
-});
+const insan = kosular.map((k) => (ortakEtiket && !engel ? etiketOlc(k, ortakEtiket) : null));
+const suzgecKaybi = insan.map((e) =>
+  e && e.suzgecKaybi !== null ? kesir(e.suzgecKaybi, e.elenen) : 'ölçülmedi',
+);
+const olculdu = insan.every((e) => e?.haksiz);
+const haksizEleme = insan.map((e) =>
+  e?.haksiz ? oran(topla(Object.values(e.haksiz.nedenler)), e.haksiz.iyi) : 'ölçülmedi',
+);
 const dusunme = l.flatMap((s) => (s.c.usage?.dusunme === undefined ? [] : [s.c.usage.dusunme]));
 const md = `# Danışmanlık ölçümü: ${yanitlar.model} (${yanitlar.tarih})
 
@@ -479,6 +516,16 @@ ${kod.map((k, i) => `| ${kosular[i]?.[0]?.c.kosu ?? ''} | ${k.ornek} | ${kesir(k
 
 Kararlılık (engelleyicinin yeri bütün koşularda bulundu): ${kosular.length > 1 ? kesir(kararli.length, kod[0]?.engelleyici ?? 0) : 'ölçülmedi, tek koşu'}.
 Süzgeç kaybı (okurların doğru dediği elenen yorum / elenen; eşiği yok): ${engel ? 'ölçülmedi' : suzgecKaybi.join(' · ')}.
+
+## Süzgeç: elenen ve nedeni (koşu başına, noktayla ayrılmış)
+
+Elenen yorum / bütün yorumlar: ${kod.map((k) => oran(k.elenen, k.hamYorum)).join(' · ')}.
+Elenen iş / bütün işler: ${kod.map((k) => oran(k.elenenIs, k.isler)).join(' · ')}.
+Haksız eleme (okurların doğru dediği, hazır metin ve dış bilgi bulmadığı yorumlardan elenenler): ${olculdu ? haksizEleme.join(' · ') : 'ölçülmedi'}.
+
+| Neden | Elenen yorum | Elenen iş | Haksız eleme |
+|---|---|---|---|
+${NEDENLER.map((n) => `| ${n} | ${kod.map((k) => k.nedenler[n].yorum).join(' · ')} | ${kod.map((k) => k.nedenler[n].is).join(' · ')} | ${olculdu ? insan.map((e) => e?.haksiz?.nedenler[n]).join(' · ') : 'ölçülmedi'} |`).join('\n')}
 
 ## Eşikler (koşu başına, noktayla ayrılmış)
 
