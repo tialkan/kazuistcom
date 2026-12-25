@@ -105,7 +105,7 @@ export function KazuPanel({
               onClick={() => setAcik(n)}
             >
               <span className="kazu-no">{n}</span>
-              {n !== '6' || hukuk ? ad : baskaAlan ? P.rakip.adim : P.alansiz.adim}
+              {n !== '6' ? ad : baskaAlan ? P.rakip.adim : alansiz ? P.alansiz.adim : ad}
             </button>
           </li>
         ))}

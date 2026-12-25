@@ -284,7 +284,11 @@ describe('permissions', () => {
     expect(coz(JSON.stringify(iki))).toEqual(iki);
     // It writes only the old key: that answer is the later one.
     expect(veriKaynaklari(alanYaz(iki, 'izinler.veri', 'insan'))).toEqual(['insan']);
-    expect(veriKaynagiIsaretle(hazir, 'uretim', true).alanlar['izinler.veri']).toBe('yayin');
+    // The older page has no such answer; "published" would tell its reader not to wait for a permission.
+    const uretim = veriKaynagiIsaretle(hazir, 'uretim', true);
+    expect(uretim.alanlar['izinler.veri'] ?? '').toBe('');
+    expect(veriKaynaklari(uretim)).toEqual(['uretim']);
+    expect(veriKaynaklari(alanYaz(uretim, 'izinler.veri', 'kapali'))).toEqual(['kapali']);
   });
 
   it('asks for the consent of the participants only when there are any, before the application', () => {

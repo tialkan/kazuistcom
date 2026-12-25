@@ -9,6 +9,7 @@
 - Masada iki ayrı ölçü var: `baskaAlan` modele giden yönergeyi, `hukuk` ekrandaki metni seçer. Alan yoksa yönerge eskisi gibidir.
 - Etiket modele gider, ipucu gitmez. Bu dal hiçbir etiketi, istemi ve bağlamı değiştirmedi. "Örnekleminiz neyi temsil ediyor" gibi
   etiketler ölçümle birlikte değişecek.
+- Dar ekranda panelde ilk dokunuş kayboluyor (eski hata, `kazu.css`): `docs/istekler/tez-danismani-panel-ilk-dokunus.md`.
 - Açık: "Veri toplama ve çözümleme" aşaması ve yöntem ailesi ayrı pakettir. Gerçek öğrenciyle denenmedi.
 
 ## 25 Aralık 2026, yedek süresi ve silme listesi metinlerde (hukuk-uyum/yedek-suresi)

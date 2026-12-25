@@ -167,7 +167,7 @@ gizlenmiş talimata karşı tam koruma değildir.
 - Kalıcı izin uyarısı yalnız insan ve kapalı kaynakta çıkar. Kendi verisini üreten ve açık veri kullanan öğrenciye izin
   gerekip gerekmediğini danışmanına ve enstitüsüne sorması söylenir. Kazu "izin gerekmez" demez.
 - Katılımcı varsa onam metni işi, başvurudan önce çıkar (Yönerge m. 4/2-g).
-- Kayıt: `izinler.kaynaklar` bütün seçimi, `izinler.veri` en sıkı olanı tutar; eski sürüm yalnız ikincisini okur. İkisi
+- Kayıt: `izinler.kaynaklar` bütün seçimi, `izinler.veri` en sıkı olanı tutar (üretilen ve açık veride boştur); eski sürüm yalnız ikincisini okur. İkisi
   uyuşmazsa eski sürümün yazdığı geçerlidir. `veriKaynaklari` "Veri toplama ve çözümleme" aşamasının da girdisi olacaktır.
 
 ### Tez izleme raporu
