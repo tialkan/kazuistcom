@@ -1,3 +1,11 @@
+## 25 Aralık 2026, mimar: denetim kaydı silinen hesabı unutur (mimar/denetim-kaydi-silme)
+
+- Migration 0011, ADR-0046 (Önerildi): `account.purge` artık `select audit_log_forget_user($1)` çağırır; numara ve son e-posta
+  `audit_log`'un her alanından çıkar. Sıra: önce migration, sonra worker-node.
+- `audit_log`'a sütun eklenirse tetikleyici onu kendiliğinden korur. Kişi numarası taşıyacaksa `audit_log_without_user` da değişir.
+- Yeni denetim satırına numara yazmak serbesttir, silmede çıkar. Silmeden sonra yazılan satır çıkmaz: ödeme uyarıları için
+  `docs/istekler/mimar-denetim-kaydi-odeme.md`. `kvkk_requests.contact_email` numarayı hâlâ taşır (ADR-0046, "Açık kalanlar").
+
 ## 25 Aralık 2026, altyapi: küçük kurulum ve 30 günün altında yedek (altyapi/kucuk-kurulum, yol haritası 2.1)
 
 - İlk yayının dosyası `infra/docker-compose.launch.yml` (8 GB, worker-py yok, sınırların toplamı 4.544 MB). `prod.yml` tam
