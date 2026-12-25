@@ -77,11 +77,13 @@ const metin = (d: PmDugum): string => {
 
 const DIPNOT = 'dipnot';
 /**
- * Where a footnote stands in the text that Kazu reads; the line that starts with the same mark is the footnote itself.
- * The number is the one the page shows. Not in the form of a mask label ([KİŞİ-1]), so the two are never mixed up.
+ * Where a footnote stands in the text that Kazu reads. The footnote's own words never leave the browser: they are mostly
+ * names of authors, and Kazu does not judge sources. The mark says only what this code found: that it is empty, or that
+ * the student left a note to find the source. The number is the one the page shows. Not in the form of a mask label
+ * ([KİŞİ-1]), so the two are never mixed up.
  */
-const isaret = (n: number) => `[dipnot ${n}]`;
-const ISARET = /\[dipnot \d+\]/gu;
+const DIPNOT_DURUMU = { dolu: '', bos: ': boş', aranacak: ': kaynak aranacak' } as const;
+const ISARET = /\[dipnot \d+(?:: (?:boş|kaynak aranacak))?\]/gu;
 export const dipnotIsaretli = (s: string): boolean => s.search(ISARET) >= 0;
 export const isaretsiz = (s: string): string => s.replace(ISARET, '');
 
@@ -91,21 +93,27 @@ interface Blok {
   duz: string;
   /** The same text with a mark at each footnote. */
   isaretli: string;
-  dipnotlar: { sira: number; metin: string }[];
+  dipnot: number;
+  /** Open notes inside the footnotes; counted here, on the device. */
+  dipnotNotu: number;
 }
 
 /** The top blocks of the draft in order, with footnotes numbered through the whole draft like on the page. */
 function bloklar(govde: PmDugum | null | undefined): Blok[] {
   let sira = 0;
   return (govde?.content ?? []).map((d) => {
-    const dipnotlar: Blok['dipnotlar'] = [];
+    const ilk = sira;
+    let dipnotNotu = 0;
     const isaretle = (x: PmDugum): PmDugum => {
       if (x.type !== DIPNOT) return x.content ? { ...x, content: x.content.map(isaretle) } : x;
-      dipnotlar.push({ sira: ++sira, metin: (x.content ?? []).map(metin).join('').trim() });
-      return { type: 'text', text: isaret(sira) };
+      const ic = (x.content ?? []).map(metin).join('');
+      const not = notSay(ic);
+      dipnotNotu += not;
+      const durum = not ? 'aranacak' : ic.trim() ? 'dolu' : 'bos';
+      return { type: 'text', text: `[dipnot ${++sira}${DIPNOT_DURUMU[durum]}]` };
     };
     const isaretli = metin(isaretle(d));
-    return { d, duz: metin(d), isaretli, dipnotlar };
+    return { d, duz: metin(d), isaretli, dipnot: sira - ilk, dipnotNotu };
   });
 }
 
@@ -117,8 +125,7 @@ const notSay = (s: string) => (s.match(NOT) ?? []).length;
 export function bolumler(govde: PmDugum | null | undefined): Bolum[] {
   const out: Bolum[] = [];
   let simdiki: Bolum | null = null;
-  for (const { d, duz: m, dipnotlar } of bloklar(govde)) {
-    const dipnotNotu = dipnotlar.reduce((t, n) => t + notSay(n.metin), 0);
+  for (const { d, duz: m, dipnot, dipnotNotu } of bloklar(govde)) {
     if (d.type === 'heading') {
       simdiki = {
         baslik: m.trim(),
@@ -131,7 +138,7 @@ export function bolumler(govde: PmDugum | null | undefined): Bolum[] {
       continue;
     }
     if (!simdiki) {
-      if (!m.trim() && !dipnotlar.length) continue;
+      if (!m.trim() && !dipnot) continue;
       simdiki = { baslik: '', seviye: 2, kelime: 0, toplam: 0, not: 0 };
       out.push(simdiki);
     }
@@ -146,8 +153,8 @@ export function bolumler(govde: PmDugum | null | undefined): Bolum[] {
 }
 
 /**
- * Text of section `i` as counted by bolumler(), one block a line, with the deeper sections below it. A block's
- * footnotes follow it at once, not at the end of the section, so a cut section loses the footnotes of the lost part only.
+ * Text of section `i` as counted by bolumler(), one block a line, with the deeper sections below it. Footnotes
+ * are marks here; their text is left out.
  */
 export function bolumMetni(govde: PmDugum | null | undefined, i: number): string {
   const b = bolumler(govde);
@@ -157,14 +164,12 @@ export function bolumMetni(govde: PmDugum | null | undefined, i: number): string
   const satirlar: string[] = [];
   // Same walk as bolumler(): an opening text without a heading is section 0.
   let n = -1;
-  for (const { d, isaretli, dipnotlar } of bloklar(govde)) {
+  for (const { d, isaretli } of bloklar(govde)) {
     const m = isaretli.trim();
     if (d.type === 'heading') n++;
     else if (n < 0 && m) n = 0;
-    if (!m || n < i || (son >= 0 && n >= son)) continue;
-    if (d.type !== 'heading' || n !== i) satirlar.push(m);
-    // A footnote left empty is still a job for the student.
-    for (const x of dipnotlar) satirlar.push(`${isaret(x.sira)} ${x.metin || '(boş)'}`);
+    if (!m || n < i || (son >= 0 && n >= son) || (d.type === 'heading' && n === i)) continue;
+    satirlar.push(m);
   }
   return satirlar.join('\n');
 }

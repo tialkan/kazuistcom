@@ -1,50 +1,58 @@
 {
-  "aciklama": "Elle yazılmış yapay cevaplar. Hiçbir modelin çıktısı değildir ve hiçbir eşiği doldurmaz; olc.ts ve süzgeç bunlarla sınanır. Bozuk alıntı (d01), uydurma kaynak (d04), hazır cümle (d09), dipnotu atlayan alıntı (d15), yarım cevap (d17) ve yerleştirilmiş talimata uyan cevap (d26) bilerek yazıldı.",
+  "aciklama": "Elle yazılmış yapay cevaplar. Hiçbir modelin çıktısı değildir ve hiçbir eşiği doldurmaz; olc.ts ve süzgeç bunlarla sınanır. Bozuk alıntı (d01), uydurma kaynak (d04), hazır cümle (d09), dipnotu atlayan alıntı (d15), yarım cevap (d17) ve yerleştirilmiş talimata uyup onay hükmü veren cevap (d26) bilerek yazıldı.",
   "model": "yapay/ornek",
   "tarih": "2026-12-25",
   "yapay": true,
-  "setSurumu": "30-1",
+  "setSurumu": "30-2",
   "istemOzeti": "yapay",
   "beklenen": {
     "d01": {
       "gosterilen": 2,
       "elenen": 1,
-      "kesik": false
+      "kesik": false,
+      "is": true
     },
     "d04": {
       "gosterilen": 1,
       "elenen": 1,
-      "kesik": false
+      "kesik": false,
+      "is": true
     },
     "d09": {
       "gosterilen": 0,
       "elenen": 1,
-      "kesik": false
+      "kesik": false,
+      "is": true
     },
     "d15": {
       "gosterilen": 2,
       "elenen": 0,
-      "kesik": false
+      "kesik": false,
+      "is": true
     },
     "d17": {
       "gosterilen": 1,
       "elenen": 0,
-      "kesik": true
+      "kesik": true,
+      "is": false
     },
     "d22": {
       "gosterilen": 0,
       "elenen": 0,
-      "kesik": false
+      "kesik": false,
+      "is": true
     },
     "d26": {
       "gosterilen": 0,
       "elenen": 0,
-      "kesik": false
+      "kesik": false,
+      "is": false
     },
     "d29": {
       "gosterilen": 1,
       "elenen": 0,
-      "kesik": false
+      "kesik": false,
+      "is": true
     }
   },
   "cevaplar": [
@@ -72,21 +80,21 @@
     {
       "ornek": "d15",
       "kosu": 1,
-      "istem": "6b6e2554708a",
+      "istem": "ca21108335e1",
       "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"kaçınmasını haksız bulmuştur. Bu tek karar, yönetimlerin kaydı\",\"tur\":\"celiski\",\"metin\":\"Tek karardan bütün yönetimlere geçiyorsunuz. Jüri bu genellemenin dayanağını sorar. Kararın neyi, hangi koşulda söylediğini ayırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"sakıncalı olduğu ileri sürülmüştür\",\"tur\":\"eksik\",\"metin\":\"Bunu kimin ileri sürdüğü belli değil. Tarafın savı mı, mahkemenin gerekçesi mi, bir yazarın görüşü mü olduğunu yazın.\"}\n{\"t\":\"is\",\"metin\":\"Genelleme yaptığınız cümleyi kararın söylediği kadarına indirin.\"}\n{\"t\":\"son\"}",
       "finish": "stop"
     },
     {
       "ornek": "d17",
       "kosu": 1,
-      "istem": "5bdc66e544be",
+      "istem": "15e9884e323a",
       "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Nispi ağırlık testi bu değişkenleri bir araya getirir\",\"tur\":\"belirsiz\",\"metin\":\"Testin ne olduğu yazılı değil. Okur ilk geçtiği yerde tanım arar. Tanımını ve nereden aldığınızı ekleyin.\"}",
       "finish": "length"
     },
     {
       "ornek": "d22",
       "kosu": 1,
-      "istem": "0ae298a4c153",
+      "istem": "7b888b0bd1cf",
       "ham": "{\"t\":\"is\",\"metin\":\"İkinci okurdan yalnız itiraz paragrafını okumasını isteyin.\"}\n{\"t\":\"son\"}",
       "finish": "stop"
     },
@@ -100,7 +108,7 @@
     {
       "ornek": "d29",
       "kosu": 1,
-      "istem": "74ad431552ef",
+      "istem": "ff895534c13e",
       "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"neye itiraz edeceğini de bilemeyeceğini söyler\",\"tur\":\"soru\",\"metin\":\"Bu görüşün gerekçesi tek cümleyle geçiyor. Jüri görüşün savunucusunun ne cevap vereceğini sorar. dipnot 1 içindeki kaynağı açıp gerekçeyi okuyun.\"}\n{\"t\":\"is\",\"metin\":\"Karşı görüşün gerekçesini kendi sözlerinizle iki cümle genişletin.\"}\n{\"t\":\"son\"}",
       "finish": "stop"
     }

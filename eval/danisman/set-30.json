@@ -1,7 +1,7 @@
 {
-  "surum": "30-1",
+  "surum": "30-2",
   "tarih": "2026-12-25",
-  "aciklama": "Kazu danışmanlık ölçümünün ilk seti. Bütün taslaklar bu ölçüm için Claude tarafından sıfırdan yazıldı: gerçek öğrenci metni, gerçek araştırmacı ya da gerçek karar künyesi yoktur. Kaynak, karar, kişi ve telefon bilgileri uydurmadır (99. Hukuk Dairesi, Örnekoğlu, Taslakçı ve Taşyolcu yoktur); bu, taslağın içinde yazmaz, yoksa sınanan model kaynağın uydurma olduğunu okurdu. Bölüm metninde {{...}} dipnottur. Kusurların etiketi ikinci okur tarafından henüz sınanmadı.",
+  "aciklama": "Kazu danışmanlık ölçümünün ilk seti. Bütün taslaklar bu ölçüm için Claude tarafından sıfırdan yazıldı: gerçek öğrenci metni, gerçek araştırmacı ya da gerçek karar künyesi yoktur. Kaynak, karar, kişi ve telefon bilgileri uydurmadır (99. Hukuk Dairesi, Örnekoğlu, Taslakçı ve Taşyolcu yoktur); bu, taslağın içinde yazmaz, yoksa sınanan model kaynağın uydurma olduğunu okurdu. Bölüm metninde {{...}} dipnottur; dipnotun metni modele gitmez, yalnız yeri gider. Kusurların etiketi ikinci okur tarafından henüz sınanmadı.",
   "ornekler": [
     {
       "id": "d01",
@@ -770,7 +770,7 @@
           "baslik": "Hatırlatma yapılmaması",
           "paragraflar": [
             "Otomatik yenileme şartı, süre bitince üyeliğin yeni bir onay alınmadan uzamasını sağlayan sözleşme hükmüdür.{{Örnekoğlu, Üyelik Sözleşmesi Notları, s. 88.}}",
-            "İncelenen on iki kararın dokuzunda mahkeme, hatırlatma yapılmamasını şartı geçersiz saymanın gerekçesi yapmıştır.{{Kararların listesi ve seçim ölçütü için bkz. Ek 1. Örnek olarak Yargıtay 99. HD, E. 2020/99911, K. 2021/99912, T. 03.03.2021.}} Kalan üç kararda tüketici yenilemeyi öğrendikten sonra salonu kullanmayı sürdürmüştür. Mahkeme bu üç olayda kullanmayı onay saymıştır.{{Aynı ek, 10 ile 12. sıradaki kararlar.}}",
+            "İncelenen on iki kararın dokuzunda mahkeme, hatırlatma yapılmamasını şartı geçersiz saymanın gerekçesi yapmıştır.{{Örnek olarak Yargıtay 99. HD, E. 2020/99911, K. 2021/99912, T. 03.03.2021.}} Kararların seçim ölçütü ve listesi Ek 1'dedir. Kalan üç kararda tüketici yenilemeyi öğrendikten sonra salonu kullanmayı sürdürmüştür. Mahkeme bu üç olayda kullanmayı onay saymıştır.{{Aynı ek, 10 ile 12. sıradaki kararlar.}}",
             "Bu dağılım, incelenen kararlarda hatırlatmanın belirleyici olduğunu düşündürür. On iki karar bütün uygulamayı göstermez; seçim yalnız 2018 ile 2023 arasında yayımlanan kararlarla sınırlıdır.",
             "Satıcılar açısından en güçlü itiraz, tüketicinin sözleşmeyi okuyarak yenilemeyi baştan öğrenmiş olmasıdır.{{Bu itirazın ayrıntılı savunması için bkz. Taslakçı, Satıcının Aydınlatma Yükü Üzerine, s. 31.}} Bu itiraz ilk dönem için haklıdır. Ancak bir yıl sonra gelen yenilemede tüketicinin baştaki bilgiyi hatırlaması beklenemez; bu yüzden önerim yalnız altı aydan uzun üyelikler için geçerlidir."
           ]
@@ -894,8 +894,8 @@
           "baslik": "Sürenin başlangıcı",
           "paragraflar": [
             "Örnekoğlu, sürenin karar tebliğiyle başlaması gerektiğini savunur (Örnekoğlu, 2019, s. 45). Bu görüşe göre hukuki kesinlik, gerekçeyi beklemekten önemlidir.",
-            "Aksi görüş, gerekçeyi bilmeyen kişinin neye itiraz edeceğini de bilemeyeceğini söyler.{{TASLAKÇI, Nermin: İtiraz Süresi Notları, Ankara 2021, s. 112.}}",
-            "Yargıtay gerekçenin tebliğini aramıştır.{{Yargıtay 99. HD, E. 2018/99921, K. 2019/99922, T. 07.05.2019; aynı yönde Nermin Taslakçı, s. 115.}} Kararda gerekçe, itiraz hakkının kullanılabilmesi olarak gösterilmiştir. Ben de bu gerekçeye katılıyorum, çünkü itiraz ancak karşı çıkılacak bir gerekçe varsa anlam taşır."
+            "Aksi görüş, gerekçeyi bilmeyen kişinin neye itiraz edeceğini de bilemeyeceğini söyler (TASLAKÇI, Nermin, 2021, s. 112).{{Aynı görüş için ayrıca bkz. Nermin Taslakçı, İtiraz Süresi Notları, s. 118.}}",
+            "Yargıtay gerekçenin tebliğini aramıştır (99. HD, E. 2018/99921, K. 2019/99922, T. 07.05.2019).{{Aynı yönde Nermin Taslakçı, s. 115.}} Kararda gerekçe, itiraz hakkının kullanılabilmesi olarak gösterilmiştir. Ben de bu gerekçeye katılıyorum, çünkü itiraz ancak karşı çıkılacak bir gerekçe varsa anlam taşır."
           ]
         }
       },

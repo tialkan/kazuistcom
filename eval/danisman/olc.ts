@@ -389,7 +389,9 @@ console.log(
 
 const yanitYolu = secenek('yanit') ?? new URL('./yanitlar/ornek-yapay.json', import.meta.url).pathname;
 const yanitlar = oku<
-  Yanitlar & { beklenen?: Record<string, { gosterilen: number; elenen: number; kesik: boolean }> }
+  Yanitlar & {
+    beklenen?: Record<string, { gosterilen: number; elenen: number; kesik: boolean; is: boolean }>;
+  }
 >(decodeURIComponent(yanitYolu));
 const l = await sonuclar(set, yanitlar);
 
@@ -495,7 +497,7 @@ if (process.argv.includes('--yaz')) {
 // The recorded example says what the filter must do with it, so a changed filter is seen in CI.
 const fark = Object.entries(yanitlar.beklenen ?? {}).flatMap(([id, b]) => {
   const s = l.find((x) => x.o.id === id);
-  const olan = s && { gosterilen: s.gosterilen.length, elenen: s.elenen, kesik: s.kesik };
+  const olan = s && { gosterilen: s.gosterilen.length, elenen: s.elenen, kesik: s.kesik, is: !!s.is };
   return JSON.stringify(olan) === JSON.stringify(b)
     ? []
     : [`${id}: beklenen ${JSON.stringify(b)}, olan ${JSON.stringify(olan)}`];

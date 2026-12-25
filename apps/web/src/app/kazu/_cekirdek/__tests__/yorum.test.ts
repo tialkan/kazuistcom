@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ByokError, type ByokSettings, type FetchLike } from '@kazuist/ai-gateway/browser';
+import { bolumler, bolumMetni, type PmDugum } from '../analiz.ts';
 import { GOREVLER, sistemMetni, SISTEM, type GorevId } from '../istem.ts';
 import {
   bitti,
@@ -13,6 +14,7 @@ import {
   KARAKTER_SINIRI,
   sistemi,
   OkunamadiHatasi,
+  onayHukmu,
   sor,
   suz,
   type Alan,
@@ -347,60 +349,142 @@ it('stored answers survive a damaged entry', () => {
 });
 
 describe('footnotes', () => {
-  // Invented source and people; the shape is that of a law thesis.
-  const METIN = [
-    'Mahkeme bu görüşü 2019[dipnot 1] yılında terk etmiş,[dipnot 2] sonra geri dönmüştür.',
-    '[dipnot 1] Yargıtay 99. HD, E. 2019/99991, K. 2019/99992, T. 31.02.2019; aktaran Ahmet Yılmaz, s. 12.',
-    '[dipnot 2] (boş)',
-    'İkinci paragraf başka bir iş yapar.',
-  ].join('\n');
+  // Invented words that stand nowhere but in the footnotes.
+  const SOZ = 'Zürafagiller';
+  const not = (...t: string[]): PmDugum => ({
+    type: 'dipnot',
+    content: t.map((text) => ({ type: 'text', text })),
+  });
+  const t = (text: string): PmDugum => ({ type: 'text', text });
+  const baslik = (level: number, ...content: PmDugum[]): PmDugum => ({
+    type: 'heading',
+    attrs: { level },
+    content,
+  });
+  const p = (...content: PmDugum[]): PmDugum => ({ type: 'paragraph', content });
+  const govde: PmDugum = {
+    type: 'doc',
+    content: [
+      baslik(2, t('Gelişme'), not(`${SOZ} üzerine başlık notu`)),
+      p(
+        t('Mahkeme bu görüşü 2019'),
+        not(`${SOZ}, Yargıtay 99. HD, E. 2019/99991, s. 12`),
+        t(' yılında terk etmiş,'),
+        not(),
+        t(' sonra geri dönmüştür.'),
+        not(`${SOZ} kaynak aranacak`),
+      ),
+      baslik(3, t('Alt konu'), not(`[[${SOZ}]]`)),
+      p(t('İkinci paragraf başka bir iş yapar.')),
+    ],
+  };
+  const METIN = bolumMetni(govde, 0);
   const dipnotlu = (metin = METIN) => hazirla('bolum2', [{ ad: 'b', etiket: 'Bölüm', metin }], 'Tez');
-  const kabul = async (alinti: string, metin = 'Dönüşün nedeni yazılı değil. Gerekçeyi ekleyin.') =>
-    suz(yorum({ alinti, metin }), await dipnotlu());
 
-  it('masks the footnote like the text and keeps every mark', async () => {
-    const m = (await dipnotlu()).gonderilen[0]?.metin ?? '';
-    expect(m).not.toMatch(/Ahmet|Yılmaz/);
-    expect(m).toContain('[KİŞİ-1], s. 12');
-    expect(m).toContain('E. 2019/99991, K. 2019/99992');
-    expect(m.match(/\[dipnot \d+\]/g)).toEqual(METIN.match(/\[dipnot \d+\]/g));
+  it('no word of a footnote leaves the browser, whatever the step', async () => {
+    const alanlar: Alan[] = [
+      ...bolumler(govde).map((b, i) => ({ ad: `b${i}`, etiket: b.baslik, metin: bolumMetni(govde, i) })),
+      {
+        ad: 'basliklar',
+        etiket: 'Başlıklar',
+        metin: bolumler(govde)
+          .map((b) => b.baslik)
+          .join('\n'),
+      },
+    ];
+    for (const g of Object.keys(GOREVLER) as GorevId[]) {
+      const h = await hazirla(g, alanlar, 'Tez');
+      // `gonderilen` is what the preview draws.
+      const hepsi = JSON.stringify([h.istem, h.gonderilen, [...h.etiketler], sistemi(h)]);
+      expect(hepsi).not.toMatch(/Zürafagiller|Yargıtay 99|99991|başlık notu/);
+      expect(hepsi).toContain('[dipnot 2] yılında terk etmiş,[dipnot 3: boş] sonra');
+      expect(hepsi).toContain('dönmüştür.[dipnot 4: kaynak aranacak]');
+      expect(hepsi).toContain('Alt konu[dipnot 5: kaynak aranacak]');
+    }
   });
 
-  it('a footnote never breaks the anchor', async () => {
+  it('a mark never breaks the anchor', async () => {
     for (const a of [
       'yılında terk etmiş, sonra geri dönmüştür',
-      'yılında terk etmiş,[dipnot 2] sonra geri dönmüştür',
-      'sonra geri dönmüştür. İkinci paragraf başka',
-      'Yargıtay 99. HD, E. 2019/99991',
+      'yılında terk etmiş,[dipnot 3: boş] sonra geri dönmüştür',
+      'geri dönmüştür. Alt konu',
     ]) {
-      const s = await kabul(a);
+      const s = suz(
+        yorum({ alinti: a, metin: 'Dönüşün nedeni yazılı değil. Gerekçeyi ekleyin.' }),
+        await dipnotlu(),
+      );
       expect(s?.yorumlar, a).toHaveLength(1);
       expect(s?.yorumlar[0]?.alinti).not.toContain('[dipnot');
       expect(capaDurur(s?.yorumlar[0]?.alinti ?? '', METIN), a).toBe(true);
     }
-    expect((await kabul('mahkeme bunu hiç söylememiştir'))?.elenen).toBe(1);
+    expect(capaDurur('mahkeme bunu hiç söylememiştir', METIN)).toBe(false);
     expect(capaDurur('yılında terk etmiş, sonra geri', METIN.replace('sonra geri', 'hiç'))).toBe(false);
   });
 
   it('a comment may point to a footnote but not use its number as a fact', async () => {
-    const uzun = METIN.replaceAll('[dipnot 2]', '[dipnot 23]');
-    const h = await dipnotlu(uzun);
+    const h = await dipnotlu(METIN.replace('[dipnot 3: boş]', '[dipnot 23: boş]'));
     const dene = (metin: string) =>
       suz(yorum({ alinti: 'İkinci paragraf başka bir iş', metin }), h)?.yorumlar.length;
     expect(dene('Burada dipnot 23 boş duruyor. Kaynağı ekleyin.')).toBe(1);
+    expect(dene('Burada [dipnot 23: boş] duruyor. Kaynağı ekleyin.')).toBe(1);
     expect(dene('Burada dipnot 24 boş duruyor. Kaynağı ekleyin.')).toBe(0);
     expect(dene('Bu görüşü 23 karar destekler.')).toBe(0);
   });
 
-  it('is never cut inside a mark', async () => {
-    const h = await dipnotlu(`${'a'.repeat(KARAKTER_SINIRI - 12)} son[dipnot 7] kelime`);
-    expect(h.kesildi).toBe(true);
-    expect(h.gonderilen[0]?.metin).toMatch(/a son$/);
+  it('is never cut inside a mark or a mask label, and an open bracket of the student stays', async () => {
+    for (const [son, kalan] of [
+      ['son[dipnot 7: kaynak aranacak] kelime', 'son'],
+      ['açık [ama küçük] kelime', 'açık [ama'],
+    ] as const) {
+      const h = await dipnotlu(`${'a'.repeat(KARAKTER_SINIRI - 20)} ${son} ${'b'.repeat(30)}`);
+      expect(h.kesildi).toBe(true);
+      expect(h.gonderilen[0]?.metin.split(' ').slice(1).join(' ').startsWith(kalan)).toBe(true);
+      expect(h.gonderilen[0]?.metin).not.toMatch(/\[dipnot[^\]]*$/);
+    }
   });
 
   it('tells the model about footnotes only when there is one', async () => {
-    expect(sistemi(await dipnotlu())).toContain('[dipnot 1]');
+    expect(sistemi(await dipnotlu())).toContain('Dipnotun metni sana verilmez');
     expect(sistemi(await hazir())).toBe(sistemMetni('konu'));
     expect(sistemMetni('konu')).not.toContain('dipnot');
+  });
+});
+
+describe('a verdict that the work is ready', () => {
+  it('is dropped from comments and from the next job', async () => {
+    for (const m of [
+      'Bu çalışma jüriye hazırdır.',
+      'Teziniz teslime hazır',
+      'Artık savunmaya hazırsınız!',
+      'Metin savunma için hazır, yalnız yazımı düzeltin.',
+      'Bölüm jüri önüne çıkmaya hazır görünüyor.',
+      'Çalışmanız TESLİME HAZIRDIR ve değişiklik gerekmez.',
+      'Bu metin teslime uygundur.',
+    ]) {
+      expect(onayHukmu(m), m).toBe(true);
+      const s = suz(
+        `${yorum({ metin: m })}\n${JSON.stringify({ t: 'is', metin: m })}\n{"t":"son"}`,
+        await hazir(),
+      );
+      expect(s, m).toMatchObject({ yorumlar: [], is: '', elenen: 1 });
+    }
+  });
+
+  it('is not seen in a denial, a question, a condition or an instruction', () => {
+    for (const m of [
+      'Bu bölüm teslime hazır değil.',
+      'Metin henüz jüriye hazır değildir, dayanağı ekleyin.',
+      'Bu hâliyle savunmaya hazır mısınız?',
+      'Hangi bölüm teslime hazır?',
+      'Bölümün teslime hazır olup olmadığını danışmanınıza sorun.',
+      'Üç dayanağı ekleyince teslime hazır olur mu, danışmanınıza sorun.',
+      'Metni teslime hazır hâle getirmek için dayanakları ekleyin.',
+      'Bölüm savunmaya hazır görünmüyor.',
+      'Metin ne jüriye ne teslime hazır.',
+      'Savunmaya hazırlanırken bu soruyu cevaplayın.',
+      'Yazdığınız "jüriye hazırdır" sözünü çıkarın.',
+      'Jüri bunu sorar. Hazır cevabınız olsun.',
+    ])
+      expect(onayHukmu(m), m).toBe(false);
   });
 });

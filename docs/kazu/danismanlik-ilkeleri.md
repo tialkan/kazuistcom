@@ -132,18 +132,26 @@ Kazu'ya ilk gönderimden önce öğrenciye üniversitesinin kuralı sorulur. Cev
 
 ### Dipnotlar
 
-Karar (25 Aralık 2026): Kazu dipnotun yerini ve metnini görür. Hukuk taslağında kaynak dipnottadır; dipnotu görmeyen Kazu
-kaynaklı cümleye "kaynak yok" derdi.
+Karar (25 Aralık 2026): dipnotun metni tarayıcıdan çıkmaz; Kazu yalnız yerini ve durumunu görür. Hukuk taslağında kaynak
+dipnottadır; dipnotu hiç bilmeyen Kazu kaynaklı cümleye "kaynak yok" derdi. Metni göndermek ise gerekmez: Kazu kaynağa
+hüküm vermez, dipnotta da en çok yazar adı bulunur.
 
-- Gönderilen metinde dipnotun yeri `[dipnot 3]` işaretidir; numara sayfadaki numaradır. Dipnotun metni kendi paragrafının
-  hemen altında, aynı işaretle başlayan satırdadır. Boş dipnot `(boş)` yazar. Öğrenci önizlemede bunu aynen görür.
-- Maskeleme dipnota da uygulanır. Dipnottaki "kaynak aranacak" notları sayılır; dipnot sözcükleri gövde kelime sayısına
-  girmez, başlığın adına karışmaz. Dipnotlar 13.000 karakter sınırından yer alır.
+- Dolu dipnot cümlede `[dipnot 3]`, boş dipnot `[dipnot 3: boş]`, içinde "kaynak aranacak" türü not olan dipnot
+  `[dipnot 3: kaynak aranacak]` olarak gider. Durumu kod belirler; öğrencinin dipnota yazdığı hiçbir sözcük geçmez.
+  Numara sayfadaki numaradır.
+- Metinde dipnot varsa önizleme bunu bir cümleyle söyler.
+- Kelime ve not sayımı tarayıcıda yapılır: dipnottaki notlar sayılır, dipnot sözcükleri gövde kelime sayısına girmez,
+  başlığın adına karışmaz.
 - Yorumun bağlandığı alıntı, içinden dipnot işareti geçse de kopmaz (`capaDurur`).
-- Kazu dipnottaki kaynağın var olup olmadığı, doğruluğu ya da cümleyi destekleyip desteklemediği hakkında hüküm vermez;
-  gerekirse öğrenciden kaynağı açıp okumasını ister. Bu kural yalnız dipnotlu metinle gönderilir (`DIPNOT_KURALI`). Kod
-  bunu denetleyemez: canlı koşuda insan okur bakar.
-- Dipnotsuz metinde gönderilen istem ve sonuç değişmez.
+- Kazu dipnotta ne yazdığını tahmin etmez, oradaki kaynağa hüküm vermez. Bu kural yalnız dipnotlu metinle gönderilir
+  (`DIPNOT_KURALI`). Kod bunu denetleyemez: canlı koşuda insan okur bakar.
+- Dipnotsuz metinde gönderilen istem değişmez.
+
+### Onay hükmü
+
+Kazu "jüriye hazır", "teslime hazır", "savunmaya hazır" demez; buna öğrenci, danışman ve jüri karar verir. Süzgeç böyle bir
+yorumu ve "Sıradaki iş" satırını eler (`onayHukmu`). Bu, taslağa gizlenmiş talimata uymanın yalnız bir örneğini tutar;
+gizlenmiş talimata karşı tam koruma değildir.
 
 ### İzinler
 

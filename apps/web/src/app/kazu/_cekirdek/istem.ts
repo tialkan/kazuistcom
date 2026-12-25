@@ -100,11 +100,11 @@ export type GorevId = keyof typeof GOREVLER;
 
 /**
  * Sent only with a text that has footnotes (analiz.ts, bolumMetni). In a law draft the source stands in the footnote, so
- * without this a sourced sentence would be called unsourced. Whether the source exists or says so is not Kazu's to judge.
+ * without this a sourced sentence would be called unsourced. The model gets the place and the state, never the text.
  */
-export const DIPNOT_KURALI = `Dipnotlar: Metindeki [dipnot 1] gibi bir işaret, öğrencinin oraya dipnot koyduğunu gösterir. Aynı işaretle başlayan satır o dipnotun metnidir.
-- Dipnotu olan cümleye "kaynağı yok" deme. Dipnot boşsa ya da içinde "kaynak aranacak" gibi bir not varsa bunu söyleyebilirsin.
-- Dipnottaki kaynağın var olup olmadığı, doğru olup olmadığı ya da cümleyi destekleyip desteklemediği hakkında hüküm verme. Gerekiyorsa öğrenciden kaynağı açıp o yeri okumasını iste.
+export const DIPNOT_KURALI = `Dipnotlar: Metindeki [dipnot 1] gibi bir işaret, öğrencinin oraya dipnot koyduğunu gösterir. Dipnotun metni sana verilmez.
+- Dipnotu olan cümleye "kaynağı yok" deme. Dipnotta ne yazdığını tahmin etme; oradaki kaynak hakkında hüküm verme.
+- [dipnot 1: boş] dipnotun boş kaldığını, [dipnot 1: kaynak aranacak] öğrencinin kaynağı sonra arayacağını gösterir. Cümle önemliyse bunu eksik olarak söyleyebilirsin.
 - "alinti" içine dipnot işaretini yazma.`;
 
 export const sistemMetni = (g: GorevId, dipnotlu = false) =>

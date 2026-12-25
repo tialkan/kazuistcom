@@ -1,7 +1,7 @@
 ## 25 Aralık 2026, danışmanlık ölçümü, anahtarsız yarısı (tez-danismani/danismanlik-olcumu, yol haritası 1.5)
 
-- `analiz.ts` dipnotu görür: `[dipnot 3]` işareti ve paragrafın altında metni. Masanın `dipnotsuz()` çağrılarını kaldırmak yazma'nın işi;
-  kalkana kadar Kazu dipnotu yine görmez. Dipnotsuz metinde istem ve sonuç aynıdır.
+- Dipnotun metni sağlayıcıya gitmez; `bolumMetni` yalnız yerini ve durumunu verir (`[dipnot 3: boş]`). Masanın iki `dipnotsuz()`
+  çağrısını 1.4'ten sonra yazma kaldırır; kalkana kadar işaret de gitmez. Dipnotsuz metinde istem aynıdır.
 - Ücretsiz model tez metnine kapalı (`kural.ts`, `modelAcik`); hukuki metinler eskidi: `docs/istekler/tez-danismani-ucretsiz-model.md`.
 - `eval/danisman/`: `node eval/danisman/olc.ts` anahtarsız, CI'da web testiyle koşar. Süzgeç davranışı bilerek değişirse
   `yanitlar/ornek-yapay.json` içindeki `beklenen` de değişir. Okurun işi: `docs/kazu/olcum-okur-yonergesi.md`.
