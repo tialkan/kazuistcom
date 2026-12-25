@@ -77,7 +77,7 @@ async function masa(page: Page, baslik = 'Düzeltme denemesi') {
   await expect(panel(page)).toBeVisible();
 }
 
-test('every job that says to write leads to a field', async ({ page }) => {
+test('every job that says to write leads to a field', async ({ context }) => {
   test.setTimeout(90_000);
   const isler: [string, string, 'yl' | 'dr'][] = [
     ['danisman', '1', 'yl'],
@@ -91,7 +91,6 @@ test('every job that says to write leads to a field', async ({ page }) => {
     ['sonrasi', '1', 'yl'],
     ['sonrasi', '3', 'yl'],
   ];
-  await page.goto('/kazu/yol', HAZIR);
   for (const [asama, is, duzey] of isler) {
     // All jobs before this one are ticked, so it is the next one.
     const once = ['y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
@@ -99,8 +98,10 @@ test('every job that says to write leads to a field', async ({ page }) => {
       isler: Object.fromEntries(once.slice(0, once.indexOf(is)).map((n) => [`${asama}.${n}`, true])),
       alanlar: { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' },
     });
-    await page.evaluate(([k, v]) => localStorage.setItem(k, v), [YOL, JSON.stringify(y)] as const);
-    await page.reload(HAZIR);
+    // A fresh page each time: WebKit under Playwright now and then stops drawing after many quick reloads.
+    const page = await context.newPage();
+    await koy(page, { [YOL]: y });
+    await page.goto('/kazu/yol', HAZIR);
     await page.getByRole('button', { name: 'Bu işe git' }).click();
     await expect
       .poll(
@@ -114,6 +115,7 @@ test('every job that says to write leads to a field', async ({ page }) => {
         { message: `${asama}.${is}` },
       )
       .toBe(true);
+    await page.close();
   }
 });
 
