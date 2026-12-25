@@ -12,7 +12,8 @@ export interface AuditEntry {
   diff?: Record<string, unknown> | null;
 }
 
-/** Append only audit log (plan 5.6/9). The trigger in migration 0002 blocks UPDATE and DELETE. */
+/** Append only audit log (plan 5.6/9). The trigger of migration 0011 blocks UPDATE and DELETE;
+ * only account.purge may take a deleted account out of a row (ADR-0046). */
 export async function writeAudit(db: Db, secret: string, e: AuditEntry): Promise<string> {
   const [row] = await db
     .insert(schema.auditLog)

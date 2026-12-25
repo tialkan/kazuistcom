@@ -51,6 +51,11 @@ export const consents = pgTable(
   (t) => [index('consents_user_kind_idx').on(t.userId, t.kind)],
 );
 
+/**
+ * Append only. account.purge takes the account's id and e-mail out of every column with audit_log_forget_user
+ * (migration 0011, ADR-0046); the trigger accepts no other change. A new column that can name a person must be added to
+ * audit_log_without_user.
+ */
 export const auditLog = pgTable(
   'audit_log',
   {
