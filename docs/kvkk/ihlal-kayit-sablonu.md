@@ -24,7 +24,7 @@ Kişisel Verileri Koruma Kurulu'nun 24 Ocak 2019 tarihli ve 2019/10 sayılı kar
 |---|---|
 | Bildirim formu (internet) | https://ihlalbildirim.kvkk.gov.tr/ |
 | Form kılavuzu | https://kvkk.gov.tr/SharedFolderServer/CMSFiles/369d954a-aaee-44ca-9ca6-105e8b4102f9.pdf |
-| Bildirimden sorumlu kişi | Tarık İsmet Alkan (docs/runbook/ihlal.md, "Adımlar") |
+| Bildirimden sorumlu kişi | Tarık (docs/runbook/ihlal.md) |
 | Yedek sorumlu | {{IHLAL_YEDEK_SORUMLU}} |
 | Barındırıcının haber vereceği adres | teknoloji@kulular.com |
 
