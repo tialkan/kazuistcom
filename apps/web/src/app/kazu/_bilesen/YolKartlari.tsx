@@ -4,8 +4,8 @@ import { useId, type ReactNode } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   alanYaz,
-  DONEM_ISLERI,
   donemAnahtari,
+  donemIsleri,
   ENSTITU_KURALLARI,
   enstituAdresi,
   enstituKurali,
@@ -50,25 +50,34 @@ function Kart({
   );
 }
 
-/** Registration, the monthly meeting and the summary: the jobs that come back every semester. */
+/** Registration, the monthly meeting, the summary and a doctorate's report: the jobs that come back every semester. */
 export function DonemKarti({
   y,
   guncelle,
+  onIzleme,
   ...kart
 }: {
   y: Yolculuk;
   guncelle: Guncelle;
+  /** Opens the stage where the monitoring report is written. */
+  onIzleme: () => void;
   acik: boolean;
   onAcik: (a: boolean) => void;
 }) {
   const D = Y.donem;
-  const metin = { kayit: D.kayit[y.duzey === 'yl' ? 'yl' : 'dr'], gorusme: D.gorusme, ozet: D.ozet };
-  const biten = DONEM_ISLERI.filter((is) => y.isler[donemAnahtari(y, is)]).length;
+  const isler = donemIsleri(y);
+  const metin = {
+    izleme: D.izleme,
+    kayit: D.kayit[y.duzey === 'yl' ? 'yl' : 'dr'],
+    gorusme: D.gorusme,
+    ozet: D.ozet,
+  };
+  const biten = isler.filter((is) => y.isler[donemAnahtari(y, is)]).length;
   return (
-    <Kart {...kart} baslik={D.baslik} sayac={doldur(D.sayac, { n: biten, toplam: DONEM_ISLERI.length })}>
+    <Kart {...kart} baslik={D.baslik} sayac={doldur(D.sayac, { n: biten, toplam: isler.length })}>
       <p className="kazu-soluk">{D.ne}</p>
       <ul className="kazu-kontrol">
-        {DONEM_ISLERI.map((is) => (
+        {isler.map((is) => (
           <li key={is}>
             <label>
               <input
@@ -88,6 +97,11 @@ export function DonemKarti({
               />{' '}
               {metin[is]}
             </label>
+            {is === 'izleme' ? (
+              <button type="button" className="kazu-metin-dugme" onClick={onIzleme}>
+                {Y.izlemeUyari.git}
+              </button>
+            ) : null}
           </li>
         ))}
       </ul>

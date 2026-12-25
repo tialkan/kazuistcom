@@ -67,7 +67,7 @@ describe('the gate in front of every request', () => {
           () => acik.push(g),
           (e: unknown) => expect(e).toBeInstanceOf(KuralKapaliHatasi),
         );
-      expect(acik.sort()).toEqual(['konu', 'savunma', 'yeterlik']);
+      expect(acik.sort()).toEqual(['konu', 'yeterlik']);
       expect(fetch).toHaveBeenCalledTimes(acik.length);
     },
   );
@@ -97,13 +97,12 @@ describe('the gate in front of every request', () => {
       // A consent given before this rule existed opens nothing.
       localStorage.setItem('kazu.yz.izin.v1', JSON.stringify({ gonderim: '2026-12-01', ucretsiz: true }));
       const kapali = GOREV.filter((g) => !modelAcik(model, g));
-      expect(kapali).toHaveLength(GOREV.length - 3);
+      expect(kapali).toHaveLength(GOREV.length - 2);
       for (const g of kapali)
         await expect(kapidanSor(await sorulan(g), { ...AYAR, model })).rejects.toThrow(UcretsizModelHatasi);
       expect(fetch).toHaveBeenCalledTimes(0);
-      for (const g of ['konu', 'yeterlik', 'savunma'] as const)
-        await kapidanSor(await sorulan(g), { ...AYAR, model });
-      expect(fetch).toHaveBeenCalledTimes(3);
+      for (const g of ['konu', 'yeterlik'] as const) await kapidanSor(await sorulan(g), { ...AYAR, model });
+      expect(fetch).toHaveBeenCalledTimes(2);
       expect(GOREV.every((g) => modelAcik(AYAR.model, g))).toBe(true);
     },
   );

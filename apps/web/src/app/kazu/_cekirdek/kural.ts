@@ -10,13 +10,14 @@ import { kuralOku, type Kural } from './yz-kayit.ts';
 
 /**
  * Steps that stay open when drafts may not be uploaded or the rule is unknown: the research question and the
- * preparation for an exam or a defence. Everything that is thesis text, or a summary of it such as the claim card,
- * stays closed. A new step has to be decided here to compile.
+ * preparation for the qualifying exam. Everything that is thesis text, or a summary of it, stays closed: the claim card,
+ * and the answers for the defence, which tell the contribution, the method and the limits of an unpublished thesis
+ * (docs/kararlar.md, 26 December 2026). A new step has to be decided here to compile.
  */
 const TASLAK_DISI: Record<GorevId, boolean> = {
   konu: true,
   yeterlik: true,
-  savunma: true,
+  savunma: false,
   iddia: false,
   oneri: false,
   izleme: false,
@@ -43,7 +44,7 @@ export class KuralKapaliHatasi extends Error {
 
 /**
  * A free model may run on terms the student has not read, so unpublished thesis text never goes to one, whatever the
- * student agreed to earlier (roadmap, section 7, decision 2). The question and the preparation answers may.
+ * student agreed to earlier (roadmap, section 7, decision 2). The question and the exam answers may.
  */
 export const modelAcik = (model: string, g: GorevId): boolean => TASLAK_DISI[g] || !isFreeModel(model);
 

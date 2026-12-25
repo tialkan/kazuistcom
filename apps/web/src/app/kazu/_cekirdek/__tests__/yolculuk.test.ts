@@ -10,11 +10,14 @@ import {
   coz,
   disiplini,
   donemAnahtari,
+  donemIsleri,
   DUZEYLER,
   duzeltmeSonGun,
   enstituAdresi,
   isAlani,
+  isSirasi,
   izinEksik,
+  izlemeEksik,
   kur,
   metinMaddeleri,
   niteligi,
@@ -24,7 +27,8 @@ import {
   simdiki,
   sorulanAsamalar,
   sure,
-  veriKaynagiSec,
+  veriKaynagiIsaretle,
+  veriKaynaklari,
   yeniYolculuk,
   type AsamaId,
 } from '../yolculuk.ts';
@@ -241,24 +245,79 @@ describe('permissions', () => {
     }
   });
 
+  it('takes more than one source; "only published" stands alone and finishes the stage', () => {
+    const isaretle = veriKaynagiIsaretle;
+    const iki = isaretle(isaretle(hazir, 'kapali', true), 'insan', true);
+    expect(veriKaynaklari(iki)).toEqual(['insan', 'kapali']);
+    const yayin = isaretle(iki, 'yayin', true);
+    expect(veriKaynaklari(yayin)).toEqual(['yayin']);
+    expect(yayin.tamam.izinler).toBe(true);
+    const uretim = isaretle(yayin, 'uretim', true);
+    expect(veriKaynaklari(uretim)).toEqual(['uretim']);
+    expect(uretim.tamam.izinler).toBeUndefined();
+    // No answer leaves no key behind, and the question is open again.
+    const bos = isaretle(uretim, 'uretim', false);
+    expect(bos.alanlar).toEqual(hazir.alanlar);
+    expect(simdiki(bos)?.id).toBe('izinler');
+    // Taking one of two back opens nothing again.
+    const biten = { ...iki, tamam: { ...iki.tamam, izinler: true as const } };
+    expect(isaretle(biten, 'kapali', false).tamam.izinler).toBe(true);
+    expect(isaretle(biten, 'acik', true).tamam.izinler).toBeUndefined();
+  });
+
+  it('does not keep warning a student who works in a laboratory or with an open data set', () => {
+    for (const v of ['uretim', 'acik'] as const) {
+      const y = veriKaynagiIsaretle(hazir, v, true);
+      expect(izinEksik(y)).toBe(false);
+      // The stage is a question to the advisor, so it is not finished by itself.
+      expect(simdiki(y)?.id).toBe('izinler');
+    }
+  });
+
+  it('reads an answer given before there were five sources, and one changed in an older open tab', () => {
+    for (const v of ['insan', 'kapali', 'yayin'] as const)
+      expect(veriKaynaklari(alanYaz(hazir, 'izinler.veri', v))).toEqual([v]);
+    for (const v of ['', 'baska']) expect(veriKaynaklari(alanYaz(hazir, 'izinler.veri', v))).toEqual([]);
+    // The older version reads the strictest source and drops nothing it does not know.
+    const iki = veriKaynagiIsaretle(veriKaynagiIsaretle(hazir, 'acik', true), 'kapali', true);
+    expect(iki.alanlar['izinler.veri']).toBe('kapali');
+    expect(coz(JSON.stringify(iki))).toEqual(iki);
+    // It writes only the old key: that answer is the later one.
+    expect(veriKaynaklari(alanYaz(iki, 'izinler.veri', 'insan'))).toEqual(['insan']);
+    expect(veriKaynagiIsaretle(hazir, 'uretim', true).alanlar['izinler.veri']).toBe('yayin');
+  });
+
+  it('asks for the consent of the participants only when there are any, before the application', () => {
+    const adlar = (v: 'insan' | 'kapali') =>
+      isSirasi('izinler', Object.keys(tr.yol.asama.izinler.is), veriKaynagiIsaretle(hazir, v, true));
+    expect(adlar('insan')).toEqual(['1', '2', 'onam', '3', '4', '5']);
+    expect(adlar('kapali')).toEqual(['1', '2', '3', '4', '5']);
+    expect(tr.yol.asama.izinler.is.onam).toContain('4/2-g');
+  });
+
+  it('tells nobody that no permission is needed', () => {
+    expect(JSON.stringify(tr.yol.izin)).not.toMatch(/izin (?:beklemez|gerekmez|gerekmiyor)/i);
+    expect(Object.keys(tr.yol.izin.not)).toEqual(Object.keys(tr.yol.izin.kaynak));
+  });
+
   it('is passed with one mark by a student who uses only published sources', () => {
     expect(simdiki(hazir)?.id).toBe('izinler');
-    const y = veriKaynagiSec(hazir, 'yayin');
+    const y = veriKaynagiIsaretle(hazir, 'yayin', true);
     expect(simdiki(y)?.id).toBe('yazim');
     expect(izinEksik(y)).toBe(false);
     // Another source opens the stage again.
-    expect(simdiki(veriKaynagiSec(y, 'insan'))?.id).toBe('izinler');
+    expect(simdiki(veriKaynagiIsaretle(y, 'insan', true))?.id).toBe('izinler');
   });
 
   it('does not call back a student who has finished the writing, but keeps a missing approval visible', () => {
     const y = kur(null, 'yl', 6, ['danisman', 'konu', 'dersler', 'yazim', 'teslim', 'savunma']);
     expect(simdiki(y)?.id).toBe('sonrasi');
-    expect(izinEksik(veriKaynagiSec(y, 'insan'))).toBe(true);
+    expect(izinEksik(veriKaynagiIsaretle(y, 'insan', true))).toBe(true);
   });
 
   it('keeps warning until both the date and the number of the approval are written', () => {
     for (const kaynak of ['insan', 'kapali'] as const) {
-      const y = veriKaynagiSec(hazir, kaynak);
+      const y = veriKaynagiIsaretle(hazir, kaynak, true);
       const yaz = (alanlar: Record<string, string>) => ({ ...y, alanlar: { ...y.alanlar, ...alanlar } });
       const tarih = { 'izinler.onayTarihi': '2026-12-25' };
       const sayi = { 'izinler.onaySayisi': 'E-1' };
@@ -270,6 +329,60 @@ describe('permissions', () => {
       expect(izinEksik({ ...yaz(tarih), tamam: { ...y.tamam, izinler: true } })).toBe(true);
       expect(izinEksik(yaz({ ...tarih, ...sayi }))).toBe(false);
     }
+  });
+});
+
+describe('monitoring reports of a doctorate (21/4, 22/3)', () => {
+  const once: AsamaId[] = ['danisman', 'konu', 'dersler', 'yeterlik'];
+  const y = (d: 'yl' | 'dr' | 'drl', b: AsamaId[]) => kur(null, d, 7, b);
+
+  it('are a job of the semester from the accepted proposal until the thesis is handed in', () => {
+    for (const d of ['dr', 'drl'] as const) {
+      expect(donemIsleri(y(d, once))).not.toContain('izleme');
+      expect(donemIsleri(y(d, [...once, 'oneri']))).toEqual(['izleme', 'kayit', 'gorusme', 'ozet']);
+      expect(donemIsleri(y(d, [...once, 'oneri', 'izleme']))).not.toContain('izleme');
+      expect(donemIsleri(y(d, [...once, 'oneri', 'yazim', 'teslim']))).not.toContain('izleme');
+    }
+    expect(donemIsleri(y('yl', ['danisman', 'konu', 'oneri']))).not.toContain('izleme');
+    expect(tr.yol.donem.izleme).toContain('m. 21/4');
+  });
+
+  it('are asked about before the thesis is handed in, and only in a doctorate', () => {
+    expect(izlemeEksik(y('dr', [...once, 'oneri', 'yazim']))).toBe(true);
+    expect(izlemeEksik(y('dr', [...once, 'oneri', 'izleme', 'yazim']))).toBe(false);
+    expect(izlemeEksik(y('yl', ['danisman', 'konu', 'oneri', 'yazim']))).toBe(false);
+    expect(tr.yol.izlemeUyari.metin).toContain('m. 22/3');
+  });
+});
+
+describe('advice that does not mislead', () => {
+  it('gives no hint from law on the journey', () => {
+    const ipuclari = Object.values(tr.yol.asama).flatMap((a) =>
+      Object.values('alan' in a ? a.alan : {}).map((f) => ('ipucu' in f ? f.ipucu : '')),
+    );
+    expect(ipuclari.join(' ')).not.toMatch(/mevzuat|kanun|mahkeme|vaka/iu);
+  });
+
+  it('asks a master’s student for no novelty at the defence (6/1, 15/6)', () => {
+    expect(tr.yol.asamaYl.savunma.ipucu.katki).toContain('Yeni bir buluş beklenmez');
+  });
+
+  it('leaves the labels as they were: they go to the model, the hints do not', () => {
+    const s = tr.yol.asama.savunma.alan;
+    expect(Object.values(s).map((f) => f.etiket)).toEqual([
+      'Teziniz olmasaydı alan neyi bilmeyecekti?',
+      'Neden bu soruyu seçtiniz?',
+      'Neden bu yöntem, neden başkası değil?',
+      'Örnekleminiz neyi temsil ediyor, neyi etmiyor?',
+      'Size yöneltilebilecek en güçlü itiraz ne, cevabınız ne?',
+      'Sonucunuzla çelişen kaynak hangisi, onu nasıl açıklıyorsunuz?',
+      'Bugün yeniden başlasanız neyi farklı yapardınız?',
+      'Bu tezden sonra cevaplanması gereken soru ne?',
+    ]);
+  });
+
+  it('names the programmes it is not for', () => {
+    expect(tr.yol.kur.duzeyIpucu).toMatch(/tezsiz.*sanatta yeterlik.*uzmanlık/i);
   });
 });
 
@@ -326,6 +439,7 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
       'sonuc.teslim.2',
       'sonuc.teslim.4',
       'sonuc.sonrasi.2',
+      'donem.izleme',
       'asama.yeterlik.ne',
       'asama.oneri.ne',
       'asama.oneri.is.3',
@@ -489,7 +603,7 @@ describe('stored journey', () => {
   });
 
   it('keeps the answers about permissions and the declaration', () => {
-    const y = beyanYaz(veriKaynagiSec(kur(null, 'yl', 4, ['danisman']), 'yayin'), {
+    const y = beyanYaz(veriKaynagiIsaretle(kur(null, 'yl', 4, ['danisman']), 'yayin', true), {
       dogrulama: 'Asıl kaynaktan denetledim.',
       bolumler: 'Yöntem',
       metin: true,
