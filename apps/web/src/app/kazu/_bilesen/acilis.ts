@@ -151,8 +151,13 @@ export function acilis({
       }
       const { yolculuk, yz } = sonuc.yedek;
       const gelen = sonuc.yedek.taslak as Taslak | null;
-      const depo = tarayiciDeposu();
-      if (yz && depo) kayitlariBirlestir(yz, depo);
+      // The record of AI use goes with the draft, or with the journey when the file holds no draft: a refused one leaves
+      // nothing of itself here.
+      const kayitAl = () => {
+        const depo = tarayiciDeposu();
+        if (yz && depo) kayitlariBirlestir(yz, depo);
+      };
+      if (!gelen && !yolculuk) kayitAl();
       let acilacak: Taslak | null = null;
       if (gelen) {
         if (!(await sahipOl())) return;
@@ -173,15 +178,20 @@ export function acilis({
           if (!(await yerel.yaz(gelen, null))) return mesaj(H.yazilamadi);
           acilacak = gelen;
         } else kilit.birak();
+        if (acilacak) kayitAl();
       }
       if (yolculuk) {
         const yol = yerelKopya(YOL_ANAHTARI);
         const eski = yol.oku();
         const govde = (v: object) => imza({ title: '', body: v as Record<string, unknown> });
-        if (!eski || (govde(eski) !== govde(yolculuk) && window.confirm(yazim.yedek.yolOnay))) {
+        const ayni = !!eski && govde(eski) === govde(yolculuk);
+        if (!eski || (!ayni && window.confirm(yazim.yedek.yolOnay))) {
           if (!(await yol.yaz(yolculuk, null))) return mesaj(H.yazilamadi);
-          if (!gelen) mesaj(yazim.yedek.yolAcildi);
-        }
+          if (!gelen) {
+            kayitAl();
+            mesaj(yazim.yedek.yolAcildi);
+          }
+        } else if (ayni && !gelen) kayitAl();
       }
       if (acilacak) ac(acilacak);
     },

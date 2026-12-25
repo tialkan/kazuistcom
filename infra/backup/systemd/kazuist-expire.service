@@ -1,0 +1,13 @@
+[Unit]
+Description=Kazuist backup retention, independent of the backup itself (docs/runbook/yedek.md, "Saklama")
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/kazuist/infra/backup/backup.sh expire
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=2h

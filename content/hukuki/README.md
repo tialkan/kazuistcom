@@ -25,7 +25,8 @@ Gövdede `{{...}}` biçimindeki yer tutucular (unvan dışı künye bilgileri, i
 önce doldurulur; dolmamış yer tutucu içeren sayfa yayımlanmamalıdır (istek: docs/istekler/hukuk-uyum-yayin-kapisi.md).
 `[DOĞRULANACAK: ...]` işaretleri onaydan önce kapatılır. Yurt dışı aktarım dayanağına bağlı işaretler
 (aydinlatma 5. bölüm) bilerek açık bırakıldı: dayanak tamamlanmadan metin yayımlanamasın diye (ADR-0033 ön koşul 1).
-Yedek süresindeki işaret (gizlilik 3. bölüm) aynı nedenle açıktır: yol haritası 2.1 bitmeden süre doğru değildir.
+Yedek süresindeki işaret (gizlilik 3. bölüm) sağlayıcı seçilince kapanır: süre, sağlayıcının silinen dosyayı en çok 7
+gün tutmasına dayanır.
 
 `version` kuralı: metin değişince sürüm o günün tarihi ve `.1` olur, aynı gün ikinci değişiklikte `.2`. `date` aynı
 gündür. Değişmeyen dosyanın sürümü değişmez, çünkü consents kayıtları bu değeri taşır.
@@ -96,7 +97,11 @@ yayından önce ilgili paketle gelir; o paket gelmezse metin değişir.
 | Ad maskelemenin sınırları; adres, doğum tarihi ve dosya numarası maskelenmez | yapay-zeka 3 | packages/casuist/src/answer/names.ts, ai-gateway pii.ts | Doğrulandı |
 | Tarayıcıdaki anahtarlar tabloyla aynıdır; çıkış ve hesap silme `kazu.` kayıtlarını kaldırmaz | cerezler 2, gizlilik 3 | apps/web/test/cerez-anahtarlari.test.ts; anahtarları temizleyen kod yok | Test her derlemede karşılaştırır |
 | Çalışma yalnız tarayıcıda durur, bizde kopyası yoktur | aydinlatma 2, gizlilik 1 ve 3, kosullar 7, cerezler 2 | yayin.ts `kazuHesabiAcik`: üretimde `KAZUIST_KAZU_HESAP=1` olmadıkça kapalı | Doğrulandı. Değişken açılırsa metinler önce güncellenir ("Kapalı özellikler") |
-| Silinen veriler yedeklerde en çok 30 gün kalabilir | gizlilik 3 | Yol haritası 2.1 (altyapi) | Ön koşul: bugün infra/backup/backup.sh `--keep-monthly 6` ve docs/runbook/yedek.md altı ay der. Metindeki işaret iş bitince kapanır |
+| Yedekleme düzenli çalışırken silinen veri yedekte en çok 30 gün kalır (21 yedek ömrü, 2 pay, en çok 7 sağlayıcı) | gizlilik 3 | infra/backup/lib.sh `check_retention`, `expire_snapshots`; retention-test.sh | Kod okumasıyla doğrulandı; toplam 30 günü aşarsa yedek çalışmaz. Ön koşul: sağlayıcı seçimi ve sunucuda kurulum |
+| Yedek alınamazsa eski yedekler yine silinir, son veri tabanı yedeği durur | gizlilik 3 | systemd/kazuist-expire.timer (günlük `backup.sh expire`); lib.sh `old_snapshots`; retention-test.sh adım 4 | CI benzetir. Ön koşul: zamanlayıcının sunucuda kurulu olması |
+| Silme listesi: hesap numarası ve iki tarih; silmeden 23 gün sonra çıkar | gizlilik 3, aydinlatma 2 | infra/backup/sql/deletions-load.sql, deletions-export.sql; lib.sh `deletion_sql`, `fetch_deletions` | Kod okumasıyla doğrulandı |
+| Geri yükleme silinen hesapları yeniden kapatır; tek tek silinen kayıtları, geri alınan izinleri ve son 15 dakikayı kapsamaz; kullanıcılara duyurulur | gizlilik 3 | sql/deletions-reapply.sql; docs/runbook/yedek.md, "Silinen hesaplar" | Yeniden kapatma kod okumasıyla doğrulandı; duyuru elle yapılır |
+| Web sunucusu erişim günlüğü tutulmaz | aydinlatma 2 (satır yok) | docs/runbook/ilk-kurulum.md, "Erişim günlüğü" | Karar; sunucuda denetlenmedi (ön koşul). Açılırsa aydinlatma 2'ye IP satırı eklenir |
 | /kazu ve /kazu/yol sunulur | kosullar 2 ve 3; uyari ve erisilebilirlik bu sayfaları anmaz | kazu/page.tsx, kazu/yol/page.tsx: üretimde gizleyen koşul yok; yayin.ts yalnız hesapta saklamayı kapatır (`kazuHesabiAcik`) | Kod okumasıyla doğrulandı; canlı ortamda denenmedi |
 | Hizmetin geri kalanı dar çekirdek: Ara ve kaynaklı özet, Kaydettiklerim, Yazma (şablon, kısaltma), Rehberler, /tespit | kosullar 2, uyari, erisilebilirlik, cerezler 2, aydinlatma 2 | (kabuk)/_kabuk/yayin.ts `ertelenenModuller` (pratik, kalemcik, atif-agi; üretimde 404); yazma/page.tsx Kalemcik kartı `modulGorunur` | Doğrulandı. Modül açılırsa (KAZUIST_MODULLER) metinler yeni sürümle güncellenir |
 | Yazma projeleri yalnız Kalemcik arayüzünde | aydinlatma 2 (satır yok) | kalemcik/_bilesen/Kalemcik.tsx tek istemci; /api/v1/writing-projects ucu çalışır kalır (ADR-0038 madde 8) | Doğrulandı; uç açık olduğu için docs/kvkk/envanter.md satır 16'da tutuldu |
