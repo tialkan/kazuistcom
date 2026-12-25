@@ -79,13 +79,20 @@ export function Kur({
         >
           <label className="kazu-alan">
             <span>{M.duzey}</span>
-            <select value={duzey} onChange={(e) => setDuzey(e.target.value as Duzey)}>
+            <select
+              value={duzey}
+              onChange={(e) => setDuzey(e.target.value as Duzey)}
+              aria-describedby={`${kimlik}-duzey`}
+            >
               {veri.duzeyler.map((d) => (
                 <option key={d.id} value={d.id}>
                   {d.ad}
                 </option>
               ))}
             </select>
+            <small id={`${kimlik}-duzey`} className="kazu-soluk">
+              {M.duzeyIpucu}
+            </small>
           </label>
           <label className="kazu-alan">
             <span>{M.yariyil}</span>
