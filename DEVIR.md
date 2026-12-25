@@ -1,3 +1,11 @@
+## 25 Aralık 2026, hukuki metinler yalnız BYOK yayınına göre (hukuk-uyum/metin-duzeltmeleri)
+
+- Yedi metin 2026-12-25.1 sürümünde ve hâlâ taslak. Kapalı özellikler metinlerden çıktı; açılmadan önce geri eklenecek
+  yerler `content/hukuki/README.md`, "Kapalı özellikler" tablosunda.
+- Yeni tarayıcı kaydı eklenirse `cerezler.md` 2. bölüme satır gerekir: `apps/web/test/cerez-anahtarlari.test.ts` yakalar.
+- Metinler PR #144 ve #145'in davranışını anlatır; ikisi main'e girmeden yayımlanmaz. #145 girince testteki `BEKLEYEN` silinir.
+- İstekler: `docs/istekler/hukuk-uyum-{riza-ekrani-metni,ilk-yayin-arayuz-metinleri,adr-0041-ek-madde-47}.md`.
+
 ## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
 
 - İşlerin sırası, sahibi ve ölçütü `docs/yol-haritasi.md`'dedir; plan.md 17.2 ve 18.2'nin yerini alır.

@@ -1,7 +1,7 @@
 # Hetzner ile Standart Sözleşme 2: imza ve Kurum'a bildirim kontrol listesi
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-23 (taslak 2: Ek I'e hesapta saklanan çalışmalar eklendi, ADR-0042; öncesi
-2026-11-15, taslak 1). Uyum garantisi vermez; hukukçu görüşünün yerine geçmez.
+TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-25 (taslak 3: Kurum'un 5 Şubat 2025 tarihli duyurusu işlendi, apostil ve
+imza tarihi eklendi; öncesi 2026-12-23, taslak 2). Uyum garantisi vermez; hukukçu görüşünün yerine geçmez.
 Bu ajan hiçbir sözleşme imzalamaz, Hetzner'a yazmaz ve Kurum'a bildirim göndermez; aşağıdaki her gönderim ve imza
 Tarık'ındır.
 
@@ -15,7 +15,7 @@ geçişi yapılmaz. Ayrıntılı değerlendirme: `aktarim.md`.
 |---|---|---|
 | 6698 sayılı Kanun m.9/4-(c) | Yeterlilik kararı yoksa, Kurul'un ilan ettiği standart sözleşme uygun güvencedir (m.5 veya m.6 şartından biri ve ilgili kişinin aktarılan ülkede hak arama imkânı ile birlikte) | mevzuat.gov.tr, MevzuatMetin/1.5.6698.pdf |
 | 6698 m.9/5 | "Standart sözleşme, imzalanmasından itibaren beş iş günü içinde veri sorumlusu veya veri işleyen tarafından Kuruma bildirilir." | Aynı PDF |
-| 6698 m.18/1-(d) ve m.18/2 | m.9/5 bildirimini yapmayan veri sorumlusu veya veri işleyene 50.000 TL'den 1.000.000 TL'ye kadar idari para cezası (7499 sayılı Kanunla eklendi, 2/3/2024) | Aynı PDF. Tutarlar kanun metnindekidir [DOĞRULANACAK: 2026 için yeniden değerlenmiş tutar, Kurum duyurusundan] |
+| 6698 m.18/1-(d) ve m.18/2 | m.9/5 bildirimini yapmayan veri sorumlusu veya veri işleyene 50.000 TL'den 1.000.000 TL'ye kadar idari para cezası (7499 sayılı Kanunla eklendi, 2/3/2024) | Aynı PDF. Tutarlar kanun metnindekidir. 2026 tutarı 90.308 TL ile 1.806.177 TL (Kurum'un ceza tablosu, 25 Aralık 2026'da okundu: kvkk.gov.tr/SharedFolderServer/CMSFiles/MTY5NTUyNTRkNDkxNGY.pdf); 2027 tablosu Ocak 2027'de yayımlanır |
 | Yönetmelik (RG 10/7/2024, 32598) m.14/3 | Standart sözleşme hiçbir değişiklik yapılmadan kullanılır; yabancı dilde de akdedilirse Türkçe metin esas alınır | resmigazete.gov.tr/eskiler/2024/07/20240710-2.htm |
 | Yönetmelik m.14/4 | Taraflarca veya temsile ve imzaya yetkili kişilerce imzalanması zorunlu | Aynı |
 | Yönetmelik m.14/5 | İmzaların tamamlanmasından itibaren beş iş günü içinde fiziken, KEP adresiyle ya da Kurul'un belirlediği diğer yöntemlerle bildirilir; bildirimi kimin yapacağı belirlenmemişse veri aktaran bildirir | Aynı |
@@ -23,6 +23,7 @@ geçişi yapılmaz. Ayrıntılı değerlendirme: `aktarim.md`.
 | Yönetmelik m.14/8 | Taraf bilgileri veya sözleşme içeriği değişirse ya da sözleşme sona ererse aynı usulle yeniden bildirilir | Aynı |
 | Standart Sözleşme 2 (Veri Sorumlusundan Veri İşleyene) | 18 madde ve Ek I (aktarımın detayları), Ek II (teknik ve idari tedbirler), Ek III (alt veri işleyenler). Madde 8'de iki seçenek (özel veya genel yetkilendirme, süre taraflarca yazılır); Madde 10(a) ikinci paragraf ve Madde 16 (bildirimi kimin yapacağı) tarafların tercihine bağlı; Madde 17 Türk hukuku, Madde 18 Türk mahkemeleri | kvkk.gov.tr/Icerik/7929/Standart-Sozlesmeler, PDF b531d656-9cea-4cdb-84ce-1ab92198c9b1.pdf (13 sayfa, tamamı okundu) |
 | Standart Sözleşme Bildirim Kılavuzu | Modülde hesap, yetkili kişi, taraf ve sözleşme ekleme ve "Kuruma Gönder" adımları (aşağıda bölüm 5) | standartsozlesme.kvkk.gov.tr/sharedFolder/kullanim-kilavuzu.pdf (1-38. sayfalar okundu) |
+| Kurum duyurusu, standart sözleşmelerde dikkat edilecekler | İki taraf da Türkçe metin üzerinde imza atar ve imza tarihini yazar; yetki belgesinde imzalayanın adı geçer; yalnız seçimlik veya alternatif maddelerde değişiklik yapılabilir; yabancı resmî belge apostil şerhiyle, yabancı dildeki her belge noter onaylı Türkçe çevirisiyle sunulur | kvkk.gov.tr/Icerik/8170, 25 Aralık 2026'da okundu |
 | Hetzner veri koruma sayfası | "We do not create or sign individual Data Processing Agreement (DPA)s." AV sözleşmesi hesapta onay kutusuyla kurulur; veri koruma soruları müşteri hesabından talep veya data-protection@hetzner.com | docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner |
 | Hetzner künyesi | Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany; Amtsgericht Ansbach HRB 6089; Tel. +49 (0)9831 505-0; info@hetzner.com | hetzner.com/legal/legal-notice |
 
@@ -93,7 +94,7 @@ doldurulur ve köşeli parantezli seçenekler seçilir; başka hiçbir ekleme, �
 
 | Yer | Seçenekler | Öneri ve gerekçe |
 |---|---|---|
-| Madde 8 alt veri işleyen | 1. Özel yetkilendirme veya 2. Genel yetkilendirme; ikisinde de "[Süreyi belirtin]" | Genel yetkilendirme: Hetzner bir alt işleyen listesiyle çalışıyor. Süre: {{ALT_ISLEYEN_BILDIRIM_SURESI}} (Hetzner'ın AV sözleşmesindeki bildirim süresiyle çelişmeyecek değer; Hetzner yanıtından sonra yazılır). Seçilmeyen seçenek metinden çıkarılır [DOĞRULANACAK: seçilmeyen seçeneğin metinden çıkarılmasının mı yoksa işaretlenmesinin mi beklendiği; ALO 198 veya standartsozlesme@kvkk.gov.tr] |
+| Madde 8 alt veri işleyen | 1. Özel yetkilendirme veya 2. Genel yetkilendirme; ikisinde de "[Süreyi belirtin]" | Genel yetkilendirme: Hetzner bir alt işleyen listesiyle çalışıyor. Süre: {{ALT_ISLEYEN_BILDIRIM_SURESI}} (Hetzner'ın AV sözleşmesindeki bildirim süresiyle çelişmeyecek değer; Hetzner yanıtından sonra yazılır). Seçilmeyen seçenek metinden çıkarılır: Kurum duyurusu yalnız seçimlik veya alternatif maddelerde değişikliğe izin verir (kvkk.gov.tr/Icerik/8170); çıkarma biçimini ayrıca anlatmaz |
 | Madde 10(a) ikinci paragraf (bağımsız uyuşmazlık çözüm kuruluşu) | Konur veya konmaz | Konmaması: tercihe bağlı bir ek yükümlülüktür; karar Tarık'ın |
 | Madde 16 (bildirimi kim yapar) | "Veri aktaran" veya "Veri alıcısı"; madde tamamen konmayabilir | "Veri aktaran" yazılarak konması: Kulular Türkiye'dedir ve modüle e-Devlet ile girebilir. Madde konmazsa da bildirim yine veri aktaranındır (Yönetmelik m.14/5) |
 
@@ -133,8 +134,9 @@ Ek III (alt veri işleyenler): Hetzner'ın listesi; her biri için ad, adres, ir
 | İmzalayanın adı soyadı ve unvanı | {{IMZA_YETKILISI_AD_UNVAN}} (imza sirkülerindeki yetkili) | Hetzner'ın yetkilisi |
 | İmza ve tarih | Islak imza veya güvenli elektronik imza [DOĞRULANACAK: modülün güvenli elektronik imzalı PDF'i kabul edip etmediği; kılavuz yalnız "taranıp PDF hâlinde" diyor] | Aynı |
 
-"İmzaların tamamlandığı tarih" ikinci (son) imzanın tarihidir; modülde zorunlu alandır ve beş iş günü buradan
-sayılır. Bu tarih kaydedilir: {{SS2_IMZA_TARIHI}}.
+İki taraf da imza tarihini sözleşme metnine yazar (kvkk.gov.tr/Icerik/8170). "İmzaların tamamlandığı tarih" ikinci
+(son) imzanın tarihidir; modülde zorunlu alandır ve beş iş günü buradan sayılır. Bu tarih kaydedilir:
+{{SS2_IMZA_TARIHI}}.
 
 ## 5. Bildirim (Tarık gönderir, Kurum'a)
 
@@ -153,8 +155,8 @@ sayılır. Bu tarih kaydedilir: {{SS2_IMZA_TARIHI}}.
 |---|---|---|---|
 | 1 | İmzalı Standart Sözleşme 2 (ekleriyle tek dosya) | Yalnız PDF, tek dosya (kılavuz s.32) | Taranmış imzalı nüsha |
 | 2 | Kulular imza yetkisi: imza sirküleri ve yetkiyi gösteren Ticaret Sicili Gazetesi | Ek dosya: jpeg, jpg, png, Word, Excel veya PDF (kılavuz s.31-32) | Yönetmelik m.14/6 |
-| 3 | Hetzner imza yetkisi: güncel ticaret sicili kaydı (Amtsgericht Ansbach HRB 6089) ve gerekiyorsa vekâletname | Ek dosya | Almanca veya İngilizce ise noter onaylı Türkçe çevirisi de eklenir (m.14/6) [DOĞRULANACAK: yabancı belgenin noterde çevrilmesi için apostil gerekip gerekmediği; notere sorulur] |
-| 4 | Sözleşmenin İngilizce çalışma çevirisi imzalı belgeye dahilse | Ek dosya | [DOĞRULANACAK: Türkçe metin esas olduğunda İngilizce nüshanın da noter onaylı çeviri gerektirip gerektirmediği] |
+| 3 | Hetzner imza yetkisi: güncel ticaret sicili kaydı (Amtsgericht Ansbach HRB 6089) ve gerekiyorsa vekâletname | Ek dosya | Almanca veya İngilizce ise noter onaylı Türkçe çevirisi de eklenir (m.14/6) Resmî sicil belgesi apostil şerhiyle sunulur (kvkk.gov.tr/Icerik/8170); Almanya Apostil Sözleşmesi'ne taraftır (hcch.net durum tablosu, 25 Aralık 2026) |
+| 4 | Sözleşmenin İngilizce çalışma çevirisi imzalı belgeye dahilse | Ek dosya | Duyuruya göre yabancı dildeki her belge noter onaylı Türkçe çevirisiyle sunulur; bu yüzden İngilizce çeviri imzalı belgeye katılmaz, yalnız çalışma metni olarak kalır |
 | 5 | Modüldeki yetkili kişinin yetki belgesi | Yalnız PDF (kılavuz s.14-15) | Yetkili kişinin Kulular adına modüle sözleşme yüklemeye yetkili olduğunu gösteren belge; Tarık şirket müdürüyse imza sirküleri yeterli olabilir [DOĞRULANACAK: Kurum'un kabul ettiği belge türü] |
 
 ### 5.3 Standart Sözleşme Bildirim Modülü adımları (kılavuza göre)
