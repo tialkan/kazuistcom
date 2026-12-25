@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { EditorContent, Node, useEditor, useEditorState, type JSONContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
+import { AltSimge, UstSimge } from './simge.ts';
 import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 
 const D = yazim.dipnot;
@@ -57,6 +58,8 @@ export function DipnotCubugu({
         horizontalRule: false,
         trailingNode: false,
       }),
+      UstSimge,
+      AltSimge,
       Placeholder.configure({ placeholder: D.yerTutucu }),
     ],
     content: belge(),

@@ -158,7 +158,7 @@ const yapiAlani = (govde: PmDugum | null): KazuAlani[] => [
     etiket: tr.sor.alan.basliklar,
     metin: bolumler(govde)
       .filter((b) => b.baslik)
-      .map((b) => `${b.seviye > 2 ? '  ' : ''}${b.baslik}`)
+      .map((b) => `${'  '.repeat(Math.max(0, b.seviye - 2))}${b.baslik}`)
       .join('\n'),
   },
 ];
@@ -335,7 +335,7 @@ function Yapi({ govde }: { govde: PmDugum | null }) {
       {b.length ? (
         <ol className="kazu-anahat">
           {b.map((x, i) => (
-            <li key={i} className={x.seviye > 2 ? 'alt' : ''}>
+            <li key={i} data-seviye={x.seviye}>
               <span>{x.baslik || P.yapi.adsiz}</span>
               <small className="kazu-soluk">
                 {x.toplam} {P.yapi.kelime}

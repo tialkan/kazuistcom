@@ -197,6 +197,15 @@ const ad = (s: string) =>
     .toLocaleLowerCase('tr-TR')
     .trim();
 
+/*
+ * The names a section goes by in Turkish theses, matched against `ad()`: "Sonuçlar", "Sonuç ve Öneriler", "Tartışma ve
+ * Sonuç" and a "Beşinci bölüm:" in front are all the conclusion; "Sonuçların tartışılması" is not.
+ */
+const OZET = /^(?:özet|öz)$/u;
+const KAYNAKCA = /^(?:kaynakça|kaynaklar)$/u;
+const SONUC =
+  /^(?:(?:[\p{L}\d]+\.? )?bölüm\s*[:.\p{Pd}]?\s*)?(?:genel )?(?:(?:tartışma|değerlendirme)(?:,| ve) )?sonuç(?:lar)?(?:(?:,| ve) (?:genel )?(?:öneri(?:ler)?|değerlendirme(?:ler)?|tartışma))*$/u;
+
 /**
  * The automatic checks; the reader-only checks are ticked by hand in the panel. `iskelet` holds the headings that this
  * kind of work starts with, so a deleted abstract counts as missing, and a seminar paper is not asked for one.
@@ -209,16 +218,16 @@ export function otomatikKontroller(
 ): Kontrol[] {
   const b = bolumler(govde);
   const notlar = b.reduce((t, x) => t + x.not, 0);
-  const bosBolum = b.filter((x) => x.baslik && x.toplam === 0 && ad(x.baslik) !== 'kaynakça');
-  const dolu = (x: string) => b.some((y) => ad(y.baslik) === ad(x) && y.toplam > 0);
+  const bosBolum = b.filter((x) => x.baslik && x.toplam === 0 && !KAYNAKCA.test(ad(x.baslik)));
+  const dolu = (uyan: RegExp) => b.some((y) => uyan.test(ad(y.baslik)) && y.toplam > 0);
   const gerekli = (x: string) => iskelet.some((y) => ad(y) === ad(x));
   const iddiaDolu = Object.values(c.iddia).every((v) => v.trim().length > 0);
   const yersiz = c.kaynaklar.filter((k) => k.eser.trim() && !k.yer.trim()).length;
   return [
     { id: 'baslik', durum: baslik.trim() ? 'tamam' : 'eksik' },
     { id: 'iddia', durum: iddiaDolu ? 'tamam' : 'eksik' },
-    ...(gerekli('Özet') ? [{ id: 'ozet', durum: dolu('Özet') ? 'tamam' : 'eksik' } as const] : []),
-    ...(gerekli('Sonuç') ? [{ id: 'sonuc', durum: dolu('Sonuç') ? 'tamam' : 'eksik' } as const] : []),
+    ...(gerekli('Özet') ? [{ id: 'ozet', durum: dolu(OZET) ? 'tamam' : 'eksik' } as const] : []),
+    ...(gerekli('Sonuç') ? [{ id: 'sonuc', durum: dolu(SONUC) ? 'tamam' : 'eksik' } as const] : []),
     { id: 'bosBolum', durum: bosBolum.length ? 'eksik' : 'tamam', sayi: bosBolum.length },
     { id: 'not', durum: notlar ? 'eksik' : 'tamam', sayi: notlar },
     { id: 'kaynakYer', durum: yersiz ? 'eksik' : 'tamam', sayi: yersiz },

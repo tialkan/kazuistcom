@@ -5,6 +5,10 @@ import { durak, sonraki } from './arac.ts';
 
 export interface Arac {
   ad: string;
+  /** Shown in place of the name, which stays the accessible one and must hold this text (WCAG 2.5.3). */
+  yazi?: string;
+  /** A visible label for the group this tool starts. */
+  grup?: string;
   yap: () => void;
   /** Only for tools that switch something on and off. */
   basili?: boolean;
@@ -53,6 +57,11 @@ export function AracCubugu({
       {araclar.map((a, i) => (
         <Fragment key={a.ad}>
           {a.ayrac ? <span className="kazu-ayrac" /> : null}
+          {a.grup ? (
+            <span className="kazu-arac__grup" aria-hidden="true">
+              {a.grup}
+            </span>
+          ) : null}
           <button
             ref={(b) => {
               dugmeler.current[i] = b;
@@ -62,11 +71,12 @@ export function AracCubugu({
             aria-pressed={a.basili}
             aria-keyshortcuts={a.kisayol}
             title={a.ipucu ?? a.ad}
+            aria-label={a.yazi ? a.ad : undefined}
             disabled={a.kapali}
             onFocus={() => setSon(i)}
             onClick={a.yap}
           >
-            {a.ad}
+            {a.yazi ?? a.ad}
           </button>
         </Fragment>
       ))}
