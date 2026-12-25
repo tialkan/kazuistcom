@@ -381,7 +381,7 @@ kazuist/
 | NLP işçisi | Python 3.12, FastAPI (yalnız iç ağ), uv, ONNX Runtime (CPU), Microsoft Presidio | NER adayları 6.4'te |
 | Embedding | Adaylar: BGE-M3, Qwen3-Embedding-0.6B, multilingual-e5-large; kendi sunucumuzda | nDCG@10 ve CPU gecikmesiyle seçilir (eval/embed) |
 | Belge | docx (npm) üretim; LibreOffice headless doğrulama; pdfplumber ve pdf.js çıkarım; DOCX XML'den kelime sayımı | |
-| Kaynakça | citeproc-js ve CSL (isnad-dipnotlu, isnad-metinici, OSCOLA, Bluebook); RIS, BibTeX | CSL stilleri CC BY-SA; atıf korunur |
+| Kaynakça | jgm/citeproc (BSD-2-Clause) ve CSL; önce tarayıcıda WASM, olmazsa sunucuda ayrı süreç (ADR-0045). Karar ve mevzuat CSL dışında, kural paketiyle. İçe alma: citation-js (CSL eklentisi olmadan) ile RIS, BibTeX | CSL stilleri CC BY-SA 3.0; atıf korunur. citeproc-js (CPAL/AGPL) kullanılmaz |
 | Ağ görünümü | D3 (SVG) veya Cytoscape.js | Tablo alternatifi zorunlu |
 | Tekrar | ts-fsrs | |
 | Ödeme | iyzico REST; Apple App Store Server Library (Node) ve App Store Server Notifications V2 | PayTR yedek bağdaştırıcı (ADR) |

@@ -63,7 +63,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | Yayın | orkestra (ADR-0043) | Kolaj görselleri: 23 sahne, 10 aşama nesnesi; `/kazu` site belirteçlerine geçti | kapı bekliyor | axe 63 sayfa ve genişlikte 0 ihlal, düzen kayması 0; ADR-0043 kabul edildi |
 | Denetim | orkestra ve alt ajanlar | Tam depo taraması (`review.md`, dal `denetim/tam-tarama`) | kapı bekliyor | Kapsam ve bulgular `review.md` içindedir |
 | Yayın | orkestra | Yol haritası (`docs/yol-haritasi.md`), 10 alanda kaynaklı uzmanlık dosyası, 18 ajan tanımının yenilenmesi, yeni `tez-danismani` ajanı | PR açık | Yalnız belge ve ajan tanımı; uygulama kodu değişmedi |
-| Yayın | mimar (mimar/riza-ve-kaynakca-kararlari) | Yol haritası 1.6b'nin sözleşme kısmı ve 1.9: ADR-0044 (rıza kayıtları, sözleşme v1.8, migration 0010) ve ADR-0045 (kaynakça motoru, karar ve mevzuat düğümleri) | PR açık | İki ADR de Önerildi. Migration geçici PostgreSQL 18.6'da dolu ve boş veri tabanında denendi. Kayıt formu ve hatırlatma `kimlik`'te (ADR-0044 sonu); ADR-0045 Tarık'ın onayını bekliyor, kodu yok |
+| Yayın | mimar (mimar/riza-ve-kaynakca-kararlari) | Yol haritası 1.6b'nin sözleşme kısmı ve 1.9: ADR-0044 (rıza kayıtları, sözleşme v1.8, migration 0010) ve ADR-0045 (kaynakça motoru, karar ve mevzuat düğümleri) | PR açık | ADR-0044 Önerildi, ADR-0045 kabul edildi (25 Aralık, Tarık). Migration geçici PostgreSQL 18.6'da dolu ve boş veri tabanında denendi. Kayıt formu ve hatırlatma `kimlik`'te (ADR-0044 sonu); ADR-0045'in kodu yok |
 | 3 | kalite-guvenlik, bagimsiz-denetci | Sertleştirme | bekliyor | |
 | 4 | sahip ajanlar, icerik | Kapalı beta | bekliyor | |
 | 5 | altyapi, seo, kalite-guvenlik | Genel yayın | bekliyor | |

@@ -4,8 +4,8 @@
   Önerildi). Eski istemci ve eski satırlar değişmeden çalışır. Sıra: önce migration, sonra uygulama.
 - Arayüz henüz eski: kayıt formu ve hatırlatma aydınlatma için hâlâ onay istiyor. İş listesi ADR-0044'ün sonunda, `kimlik`'in.
 - Aydınlatmanın verilip verilmediği `privacyNoticeKinds` ile okunur; `granted` bu türlerde anlam taşımaz.
-- ADR-0045 (Önerildi, Tarık onaylar): kaynakça motoru jgm/citeproc, citeproc-js alınmaz. Onaydan önce bağımlılık eklenmez.
-  plan.md 384. satır için cümle ADR'dedir; orkestra işler.
+- ADR-0045 (kabul edildi, Tarık): kaynakça motoru jgm/citeproc, citeproc-js alınmaz. plan.md 384. satır
+  buna göre değişti. Motorun tarayıcıda çalıştığı henüz denenmedi.
 
 ## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
 

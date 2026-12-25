@@ -3,7 +3,7 @@
 - Tarih: 2026-12-25
 - Karar kodu: yok (yol haritası paketi 1.9)
 - Kaynak: `docs/yol-haritasi.md` 1.9; `docs/uzmanlik/yazma.md`; aşağıdaki birincil kaynaklar ve deneme
-- Durum: Önerildi. Onay Tarık'ındır; onaydan önce bağımlılık eklenmez, kod yazılmaz.
+- Durum: Kabul edildi (Tarık İsmet Alkan, 25 Aralık 2026, sohbette)
 - Değiştirir: ADR-0040 madde 2'nin düğüm listesi (`karar` ve `mevzuat` eklenir), madde 3, "Lisanslar" bölümünün Pandoc
   cümlesi ve "Sonuçlar"daki "İşçi imajına ... Pandoc eklenir" satırının Pandoc kısmı. ADR-0040'ın kalanı geçerlidir.
 - İlgili kararlar: ADR-0042 (açık gövde şeması), plan.md 384. satır ve AGPL yasağı
@@ -122,7 +122,7 @@ Kural paketinin üretmesi gereken kalıplar (sınama girdisi olarak):
 | TOGÜHFD, daire | D 9 D, E 2021/14074, K 2022/12707, T 2.7.2014 | örnek yok |
 | SDÜHFD | Yargıtay 2 HD, 4558/3543, 11.03.2017. | örnek yok |
 
-## plan.md için önerilen metin (384. satır)
+## plan.md metni (384. satıra 25 Aralık 2026'da işlendi)
 
 `| Kaynakça | jgm/citeproc (BSD-2-Clause) ve CSL; önce tarayıcıda WASM, olmazsa sunucuda ayrı süreç (ADR-0045). Karar ve mevzuat CSL dışında, kural paketiyle. İçe alma: citation-js (CSL eklentisi olmadan) ile RIS, BibTeX | CSL stilleri CC BY-SA 3.0; atıf korunur. citeproc-js (CPAL/AGPL) kullanılmaz |`
 

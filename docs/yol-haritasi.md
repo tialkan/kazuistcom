@@ -100,7 +100,7 @@ başlar, dalını `origin/main`'den açar. Aynı anda en fazla üç ya da dört 
 | 1.6b Rıza ekranı | mimar, sonra kimlik | Koşul kabulü (18 yaş beyanıyla), aydınlatma ve pazarlama izninin ayrılması; "beni hatırla" seçimi | Aydınlatmaya bağlı "onay" sözü 0; önceden işaretli kutu 0 | `consentKinds` sözleşme değişikliği (ADR) |
 | 1.7 Yayın kapısı `/kazu`'yu ölçsün | kalite-guvenlik | `/kazu` ve `/kazu/yol` axe, CSP, yetki ve Lighthouse listelerine; LCP eşiği yayını durdursun | Dört listede de var ve yeşil | 1.2a, 1.3 |
 | 1.8 Dar yayın ve ilk beş dakika | on-yuz (kabuk, gizleme), yazma (masa, telefon), tez-danismani (yol), seo (dizin) | Derlemsiz açılışta `/ara`, `/yazma`, `/tespit` gizlenebilsin; `/kazu`'nun başlığı ve açıklaması sunucuda basılsın; girişte tek soru; telefonda Kazu panelinin yazıyı örtmemesi; araç çubuğu klavye kalıbı; ana sayfadan ürüne görünür yol | 375x667'de klavye açıkken en az 5 satır taslak; düğmeler en az 44 px; betik kapalıyken `/kazu`'da 1 h1 ve en az 120 kelime; ana sayfadan 1 tıklama | 1.2a, 1.3 |
-| 1.9 Yazım motoru kararı | mimar | ADR-0040 ve plan.md:384: AGPL'li citeproc-js yerine BSD lisanslı `citeproc`; `karar` ve `mevzuat` düğümleri | ADR "Önerildi", onay Tarık'ta | |
+| 1.9 Yazım motoru kararı | mimar | ADR-0040 ve plan.md:384: AGPL'li citeproc-js yerine BSD lisanslı `citeproc`; `karar` ve `mevzuat` düğümleri | **Karar verildi** (ADR-0045 kabul edildi, 25 Aralık 2026; PR #148) | |
 
 ### Aşama 2 ve 3: prova ve yayın
 
@@ -117,7 +117,7 @@ başlar, dalını `origin/main`'den açar. Aynı anda en fazla üç ya da dört 
 
 | Paket | Sahip | İş | Bekler |
 |---|---|---|---|
-| 4.1 Kaynakça | yazma, veri-toplama | İlk dilim: DOI ile künye getirme ve geri çekilmiş yayın uyarısı (tarayıcıdan, Crossref); sonra Zotero ve İSNAD dipnotu | 1.9 onayı (ilk dilim beklemez) |
+| 4.1 Kaynakça | yazma, veri-toplama | İlk dilim: DOI ile künye getirme ve geri çekilmiş yayın uyarısı (tarayıcıdan, Crossref); sonra Zotero ve İSNAD dipnotu | WASM denemesi (ilk dilim beklemez) |
 | 4.2 Üniversite kural paketleri | yazma | Atatürk SBE (hukukta İSNAD dipnotu), İTÜ, Yıldız Teknik SBE; anahtar enstitü ve anabilim dalı; her değer kılavuz sayfasıyla kaynaklı; enstitü nüshası ve YÖK nüshası | 1.3; insan onayı |
 | 4.3 Tek tıkla bağlanma | yz-gecidi, kimlik | Anahtar yapıştırmak yerine OpenRouter'a bağlan (PKCE); anahtar kalıcı depoda durmaz | 1.1 |
 | 4.4 Alan danışmanlığı | tez-danismani | Sosyal bilim, sağlık, mühendislik, eğitim ve beşerî bilimler için ayrı soru setleri; her alanı bir danışman okur | 1.5 |
