@@ -1,3 +1,12 @@
+## 25 Aralık 2026, danışmanlık ölçümü, anahtarsız yarısı (tez-danismani/danismanlik-olcumu, yol haritası 1.5)
+
+- Dipnotun metni sağlayıcıya gitmez; `bolumMetni` yalnız yerini ve durumunu verir (`[dipnot 3: boş]`). Masanın iki `dipnotsuz()`
+  çağrısını 1.4'ten sonra yazma kaldırır; kalkana kadar işaret de gitmez. Dipnotsuz metinde istem aynıdır.
+- Ücretsiz model tez metnine kapalı (`kural.ts`, `modelAcik`); hukuki metinler eskidi: `docs/istekler/tez-danismani-ucretsiz-model.md`.
+- `eval/danisman/`: `node eval/danisman/olc.ts` anahtarsız, CI'da web testiyle koşar. Süzgeç davranışı bilerek değişirse
+  `yanitlar/ornek-yapay.json` içindeki `beklenen` de değişir. Okurun işi: `docs/kazu/olcum-okur-yonergesi.md`.
+- Açık: canlı koşu, kör okuma ve etiketleme yapılmadı; hiçbir model eşiği ölçülmedi.
+
 ## 25 Aralık 2026, hukuki metinler yalnız BYOK yayınına göre (hukuk-uyum/metin-duzeltmeleri)
 
 - Yedi metin 2026-12-25.1 sürümünde ve hâlâ taslak. Kapalı özellikler metinlerden çıktı; açılmadan önce geri eklenecek
