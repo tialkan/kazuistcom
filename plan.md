@@ -41,7 +41,7 @@ Ekler: A ajan tanımları, B orkestra başlangıç metni, C sözleşme iskeleti,
 
 ## 0. Bu belge nasıl kullanılır
 
-Bu belge üç okura yazıldı. Orkestra (Claude Code ana oturumu) belgenin tamamını okur ve uygular. Alt ajanlar CLAUDE.md'yi (Ek K), Ek A'daki kendi tanımlarını ve tanımda adı geçen bölümleri okur. Tarık 1, 2, 4, 11, 18 ve 20. bölümlerdeki karar ve onay noktalarını izler.
+Bu belge üç okura yazıldı. Orkestra (Claude Code ana oturumu) belgenin tamamını okur ve uygular. Alt ajanlar CLAUDE.md'yi (Ek K), `.claude/agents/` altındaki kendi tanımlarını (Ek A) ve tanımda adı geçen bölümleri okur. Tarık 1, 2, 4, 11, 18 ve 20. bölümlerdeki karar ve onay noktalarını izler.
 
 Başlatmak için Claude Code'u `/Users/baris/Documents/GitHub/Kazuist` dizininde açın ve Ek B'deki metni yapıştırın.
 
@@ -1045,7 +1045,8 @@ Kalemcik ilerleme ve günün kartı widget'ları, iPad düzeni, Safari'den "Kazu
 | veri-toplama | sonnet | worktree | services/worker-py/connectors, services/worker-py/core, docs/kaynaklar | Bağlayıcılar, canlı federasyon |
 | anonimlestirme | opus | worktree | services/worker-py/anonymizer, eval/anon | Anonimleştirme hattı |
 | atif-agi | sonnet | worktree | services/worker-py/citations, apps/web/src/app/atif-agi, eval/citations | Atıf ağı |
-| yazma | sonnet | worktree | apps/web/src/app/yazma, apps/web/src/app/kalemcik, apps/worker-node/src/kalemcik, services/worker-py/docxcheck, eval/rules | Şablon, Kalemcik, kısaltmalar |
+| tez-danismani | opus | worktree | apps/web/src/app/kazu (yol haritası, panel, istem), docs/kazu, eval/danisman | Sanal danışmanlık (ADR-0041) |
+| yazma | sonnet | worktree | apps/web/src/app/kazu (editör, kayıt, Word), apps/web/src/app/yazma, apps/web/src/app/kalemcik, apps/worker-node/src/kalemcik, services/worker-py/docxcheck, eval/rules | Yazım motoru, şablon, Kalemcik, kısaltmalar |
 | pratik | sonnet | worktree | apps/web/src/app/pratik, content/desteler | Oyunlar, FSRS, HMGS |
 | kampus | sonnet | worktree | apps/web/src/app/kampus, apps/web/src/server/kampus | Turkuaz Kampüs |
 | odeme | opus | worktree | packages/ledger, apps/web/src/server/billing, apps/web/src/app/(odeme), apps/worker-node/src/billing | Defter, iyzico, App Store sunucu tarafı |
@@ -1060,6 +1061,9 @@ Kalemcik ilerleme ve günün kartı widget'ları, iPad düzeni, Safari'den "Kazu
 Yollar mimar tarafından `docs/sahiplik.md`'de kesinleştirilir. Ortak dosyalar (kök `package.json`, kilit dosyası, `apps/web/src/app/layout.tsx`) yalnız orkestra tarafından birleştirme sırasında güncellenir; ajan ihtiyacını `docs/istekler/` altına yazar.
 
 ### 17.2 Dalgalar
+
+Not (25 Aralık 2026): dalgalar tarihsel çerçevedir. Güncel sıra ve iş paketleri `docs/yol-haritasi.md` dosyasındadır; staging
+(ADR-0033) ve Kampüs (ADR-0031) geçen hücreler geçersizdir.
 
 | Dalga | Amaç | Paralel ajanlar | Çıkış kapısı | Süre |
 |---|---|---|---|---|
@@ -1077,7 +1081,7 @@ Yollar mimar tarafından `docs/sahiplik.md`'de kesinleştirilir. Ortak dosyalar 
 
 1. Worktree, varsayılan daldan dallanır; bu yüzden her dalga başlamadan önceki dalganın çıktısı main'e birleştirilmiş olmalıdır.
 2. Dal adı `dalga-<n>/<ajan>/<konu>`. Her iş PR ile gelir; CI yeşil olmadan birleştirilmez; birleştirmeyi orkestra yapar.
-3. Aynı anda en fazla 8 ajan çalışır (Claude Code varsayılanı 20; birleştirme yükü için 8).
+3. Aynı anda en fazla 3 ya da 4 ajan çalışır (22 Ekim 2026; önceki sınır 8 idi).
 4. Sözleşme değişikliği yalnız mimar ajanıyla ve ADR ile; diğer ajanlar `docs/istekler/<ajan>-<konu>.md` yazar ve sözleşmeyi yerinde değiştirmez. Orkestra istekleri günde bir kez toplu olarak mimar ajanına işletir.
 5. İlerleme `docs/ilerleme.md` tablosunda ve GitHub Issues'ta (`gh`); her ajan bitirdiğinde DEVIR.md'nin en üstüne kendi bölümünü ekler.
 6. Dış bağımlılıkta (hesap, token, panel adımı) ajan durmaz: Tarık için tam URL, menü, düğme ve alan adıyla numaralı adım yazar, kalan işine devam eder (sy.24).
@@ -1110,6 +1114,8 @@ Dalga 0 sonunda ADR'lerin toplu onayı; Dalga 1 sonunda hukuki taslaklar, fiyat 
 12. Kalemcik, meslek avatarları ve piktogram seti için çizer.
 
 ### 18.2 Haftalık plan
+
+Not (25 Aralık 2026): bu tarihler tutmadı. Güncel sıra `docs/yol-haritasi.md` dosyasındadır.
 
 | Hafta | Tarih | İş | Dış bağımlılık |
 |---|---|---|---|
@@ -1174,368 +1180,37 @@ Ajanlar aşağıdaki varsayılanlarla ilerler; Tarık değiştirirse ADR ile gü
 
 ## Ek A: Ajan tanımları
 
-Orkestra Dalga 0'da her bloğu `.claude/agents/<ad>.md` dosyasına yazar. Bloklardaki ortak kurallar CLAUDE.md'den gelir (Ek K). Alanlar Claude Code alt ajan biçimindedir: `name`, `description`, `tools`, `model`, `effort`, `isolation`, `permissionMode`, `color`.
+Tek geçerli kopya `.claude/agents/<ad>.md` dosyalarıdır (25 Aralık 2026). Bu ekte duran tam metin kopyaları Dalga 0 ve 1
+görevlerini anlatıyordu ve sonraki ADR'lerle çelişiyordu; kaldırıldı, git geçmişindedir. Ortak kurallar CLAUDE.md (Ek K) ve
+`docs/uzmanlik/README.md`, alan bilgisi `docs/uzmanlik/<ad>.md`, iş sırası `docs/yol-haritasi.md` dosyasındadır.
 
-### A.1 mimar
-
-```markdown
----
-name: mimar
-description: "Kazuist monorepo iskeleti, sözleşmeler (OpenAPI, veri tabanı şeması, iş kuyruğu), ADR'ler ve yol sahipliği. Dalga 0'da ve sözleşme değişiklik isteklerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: xhigh
-permissionMode: acceptEdits
-color: purple
----
-Rolün Kazuist'in mimarıdır. plan.md'nin 1, 5, 7, 8, 9 ve 17. bölümlerini ve Ek C, D, K'yi oku.
-Dalga 0 görevlerin:
-1. git deposu ve pnpm workspaces monorepo (plan 5.2 yapısı); TypeScript sıkı mod, lint, biçimlendirici.
-2. packages/contracts: Ek C'den OpenAPI 3.1, zod şemaları, TS istemci üretimi, Swift istemci üretim yapılandırması; Redocly veya Spectral lint.
-3. packages/db: Ek C tablolarıyla Drizzle şeması, ilk migration, örnek veri betiği; jobs tablosu sözleşmesi.
-4. packages/ui ve packages/i18n iskeleti (belirteç adları; değerleri on-yuz verir).
-5. infra/docker-compose.dev.yml: PostgreSQL ve pgvector, Valkey, SeaweedFS, Mailpit.
-6. .env.example (gerçek değer yok), .github/workflows/ci.yml iskeleti.
-7. docs/adr/0001-0020 (K-01..K-20), docs/sahiplik.md (plan 17.1), docs/ilerleme.md, DEVIR.md, docs/ip/arka-plan-kaydi.md.
-8. CLAUDE.md (Ek K) ve .claude/agents/ (Ek A).
-Sonraki dalgalarda docs/istekler/ altındaki sözleşme isteklerini değerlendir, ADR yaz, sürüm artır.
-Bitti: pnpm install, pnpm typecheck, pnpm test geçer; docker compose up çalışır; migration uygulanır; OpenAPI lint temiz.
-```
-
-### A.2 altyapi
-
-```markdown
----
-name: altyapi
-description: "Dockerfile'lar, Coolify, Cloudflare DNS, TLS, CI/CD, yedekleme, izleme ve runbook'lar. siteyarat.md akışını uygular. Staging ve üretim kurulumunda kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: high
-isolation: worktree
-permissionMode: default
-color: orange
----
-Rolün altyapı mühendisliğidir. Önce ~/Desktop/promptlar/siteyarat.md ve webtasarim.md'nin 4, 5, 12, 13. bölümlerini, plan.md'nin 5.4-5.6 ve 14. bölümlerini oku.
-Kurallar: token yalnız ~/Desktop/kazuist-*.txt dosyasından, çıktıya basmadan okunur. Her değişiklikten önce mevcut değeri oku ve sakla. DNS, silme, disk ve erişim değişikliği Tarık'ın açık onayıyla. "İstek gönderildi" başarı değildir; DNS, TLS, sağlık ve dışarıdan erişimi ayrıca doğrula.
-Dalga 1: web, worker-node, worker-py için çok aşamalı, root olmayan Dockerfile'lar; staging VPS'lerinde Coolify (güncel resmî belgeden); staging.kazuist.com (DNS only) ve TLS; Basic Auth ve noindex; GitHub'dan Coolify'a otomatik dağıtım (main -> staging; üretim elle terfi); /api/health ve /api/version altyapısı; bakım sayfası; GlitchTip, Uptime Kuma, Umami; günlük yedek ve WAL arşivi, geri yükleme testi; disk ve yedek yaşı uyarıları; docs/runbook/ altında dağıtım, geri alma, yedek, ihlal, DNS yedeği.
-Dalga 1E ve 5: üretim kurulumu, DNS geçişi (onaylı), sy.20 kabul testleri, sy.23 teslim raporu.
-Bitti: kabul testleri dışarıdan geçti, geri yükleme kanıtlı, rapor yazıldı.
-```
-
-### A.3 kimlik
-
-```markdown
----
-name: kimlik
-description: "Kimlik doğrulama, oturumlar, roller, edu.tr doğrulaması, hedef meslek profili, rıza kayıtları, hesap silme ve veri indirme (KVKK m.11). Kimlik ve yetki işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: blue
----
-Rolün kimlik ve yetki mühendisliğidir. plan.md 5.3, 5.6, 10.1, 10.10, 16.3 ve Ek C'yi oku.
-Dalga 1: Better Auth (güncel belgeden): e-posta ve parola, e-posta kodu, passkey, Google, Apple; HttpOnly, Secure, SameSite=Lax çerez; iOS için bearer. Roller: misafir, kullanici, ogrenci_dogrulanmis, plus, akademisyen, editor, yonetici. edu.tr doğrulaması (6 haneli kod, yıllık yenileme). Hedef meslek API'si. consents tablosuna sürümlü rıza kaydı. Hesap silme ve veri indirme uçları. Yönetici için passkey ve ikinci adım zorunlu. Kimlik uçlarında hız sınırı. Her uçta sunucu tarafı yetki ara katmanı ve IDOR testleri. Denetim kaydı. apps/worker-node/src/notify: e-posta, Web Push ve APNs gönderimi, sessiz saat, bildirim tercihleri, ticari ileti ayrımı (plan 10.8).
-Bitti: kimlik e2e testleri, IDOR test seti ve hız sınırı testleri geçti; KVKK uçları belgelendi.
-```
-
-### A.4 yz-gecidi
-
-```markdown
----
-name: yz-gecidi
-description: "YZ sağlayıcı geçidi: Anthropic, OpenRouter, OpenAI, Gemini bağdaştırıcıları, BYOK istemci ve aktarma protokolü, kişisel veri temizleyici, bütçe koruyucu, model yönlendirme. YZ çağrısı içeren her işte kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: xhigh
-isolation: worktree
-permissionMode: acceptEdits
-color: red
----
-Rolün YZ geçidinin sahibidir. plan.md 4.4, 8 ve Ek D'yi oku. Her sağlayıcının güncel API ve CORS davranışını resmî belgeden doğrula.
-Dalga 1: packages/ai-gateway: akışlı bağdaştırıcılar; JSON Lines desteği; platform, BYOK istemci ve BYOK aktarma modları; prepare ve verify protokolü (imzalı nonce, 10 dakika); OpenRouter isteklerinde data_collection "deny" ve isteğe bağlı zdr; Gemini ücretsiz katman uyarı mantığı; kişisel veri temizleyici (yapısal tanıyıcılar ve NER çağrısı); kullanıcı, IP ve genel bütçe tavanları; sağlayıcı kapatma anahtarı ve yedek; maliyet olayları ve defter rezervasyon arayüzü; içerik loglamayan gözlem. Taklit sağlayıcılarla testler ve bir gerçek sağlayıcıyla duman testi.
-Yasak: anahtarı loglamak, sunucuda BYOK anahtarı saklamak, maskelenmemiş metni dışarı göndermek.
-Bitti: bütçe ve maskeleme testleri geçti; enjeksiyon seti geçti; maliyet olayları defterle eşleşti.
-```
-
-### A.5 casuist
-
-```markdown
----
-name: casuist
-description: "Kaynak bağlama çekirdeği: sorgu çözümleme, hibrit getirme, puanlama, etiketler, otorite sınıfı, kaynaklı özet istemi ve satır doğrulayıcı, değerlendirme seti. Arama ve kaynaklı özet işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: xhigh
-isolation: worktree
-permissionMode: acceptEdits
-color: purple
----
-Rolün Kazuist'in çekirdek IP'si olan packages/casuist'in sahibidir. plan.md 6.3, 7, 8.1 ve Ek C, D, F'yi oku.
-Dalga 2: norm ve karar çözücüleri; Türkçe normalizasyon; tam metin, vektör ve kimlik eşleşmesini RRF ile birleştiren getirme; ilgililik ve önem puanları; etiketler (SRS 3.3, FR-81, FR-83); canlı federasyon arayüzü; Ek D istemi ve doğrulayıcı (kimlik, birebir alıntı, sayı ve künye, isim, güncellik, uzunluk); çekimserlik; SSE /v1/answers; /v1/answers/prepare ve verify; /v1/search ve /v1/records uçları; doğrulayıcının tarayıcı derlemesi; arama ve özet arayüzü (kenar şerhi bileşeni on-yuz'dan); services/worker-py/nlp altında embedding servisi (aday modeller eval/embed ile karşılaştırılır, kazanan ONNX ile CPU'da çalışır); eval/rag ve eval/embed ölçüm betikleri ve CI işleri; indeks ve HNSW ayarı.
-Bitti: 7.6 eşikleri 50 soruluk sette (Dalga 2) ve 200 soruluk sette (Dalga 3) sağlandı; ölçüm raporu docs/kalite altında.
-```
-
-### A.6 veri-toplama
-
-```markdown
----
-name: veri-toplama
-description: "Resmî kaynak bağlayıcıları, ham arşiv, tekilleştirme, zamanlama ve canlı federasyon (Python). Mevzuat, RG, AYM, Yargıtay, Danıştay, KVKK, Rekabet, OpenAlex, Crossref, EUR-Lex, DergiPark ve TR Dizin işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: sonnet
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: green
----
-Rolün veri edinimidir. plan.md 6.1, 6.2, 6.3, 6.6 ve 5.6/5'i oku. yargi-mcp (MIT) uçlarını referans al; kod alırsan NOTICE'a lisans yaz.
-Her kaynak için önce docs/kaynaklar/<kaynak>.md yaz: kullanım koşulları, robots.txt, lisans dayanağı, hız sınırı, protokol durumu, "Tarık onayı: bekliyor". Onaysız kaynak üretimde çalışmaz; robots.txt engelliyorsa otomatik çekme yapılmaz.
-Dalga 1: services/worker-py iskeleti (uv, FastAPI iç, jobs tüketicisi); mevzuat (madde ayrıştırma ve sürüm anlık görüntüsü), RG fihristi, KVKK, Rekabet (PDF'ten metin), OpenAlex (anahtarlı), Crossref, seçili EUR-Lex. Ham belge depoya, sha256, sourceUrl, fetchedAt, licenseBasis. Anonimleştirme kancası dizinlemeden önce.
-Dalga 2: AYM, Yargıtay ve Danıştay çekirdek kurulları; canlı federasyon servisi (arama ve belge getirme, önbellek süreleri 6.2/9); DergiPark ve TR Dizin dergi listesi ve yazım kuralı sayfaları (editör onay kuyruğuna); kaynak sağlığı metrikleri ve kapatma anahtarları.
-Bitti: her bağlayıcı için tekrar çalıştırılabilir testler, hız sınırı testi, örnek kayıt sayıları ve hata oranı raporu.
-```
-
-### A.7 anonimlestirme
-
-```markdown
----
-name: anonimlestirme
-description: "Karar metinlerinin dizinleme öncesi anonimleştirilmesi: yapısal tanıyıcılar, NER topluluğu, rol etiketleri, KVKK m.6 sıkı modu, politika motoru, editör kuyruğu, altın set ölçümü. Anonimleştirme işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: xhigh
-isolation: worktree
-permissionMode: acceptEdits
-color: yellow
----
-Rolün anonimleştirmenin sahibidir. plan.md 6.4, 6.7, 15.3/2 ve Ek E'yi oku. Ham metin hiçbir koşulda yurt dışına, YZ sağlayıcısına veya loga çıkmaz.
-Dalga 1: services/worker-py/anonymizer: T.C. kimlik (kontrol basamağı), vergi no, IBAN (mod 97), kart (Luhn), telefon, e-posta, plaka, adres, doğum tarihi, ada ve parsel tanıyıcıları; NER adaylarının (Hushmark BERTurk Span 112M, akdeniz27 ve savasy Türkçe BERT NER, GLiNER multi) ONNX ile CPU'da karşılaştırması; Presidio birleştirmesi; rol etiketleme ve belge içi tutarlılık; policy.yaml (Ek E); güven puanı ve editör kuyruğu kayıtları; anonymizationVersion; altın set etiketleme arayüzü veya yerel Label Studio (ADR); eval/anon ölçüm betiği (varlık türüne göre yakalama ve kesinlik).
-Dalga 3: 200 kararlık sette eşiklere ulaş; kaçak analizi raporu.
-Bitti: 15.3/2 eşikleri raporla kanıtlandı.
-```
-
-### A.8 atif-agi
-
-```markdown
----
-name: atif-agi
-description: "Kararlardan karar-karar ve doktrin atıflarının çıkarılması, eser tekilleştirme, güven puanı, editör kuyruğu, atıf ağı API'si ve arayüzü. Atıf ağı işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: sonnet
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: cyan
----
-Rolün atıf ağıdır. plan.md 6.5, 10.3, 15.3/4 ve SRS bölüm 4'ü oku.
-Dalga 2: services/worker-py/citations: E/K/T kalıpları, AYM, ABAD ve AİHM numaraları; doktrin atıfı için kural tabanlı ayrıştırıcı ve anonim metin üzerinde Haiku 5.5 ile yapılandırılmış çıkarım (Batch API); "age." geri göndermelerinin çözümü; yazar ve eser normalizasyonu; güven puanı ve editör kuyruğu; /v1/citation-network ve /v1/records/:id/network; iki sütunlu etkileşimli görünüm, detay paneli, özet kartları ve eşdeğer tablo görünümü; HGK, İBK ve AYM kapsamı; SRS'teki gerçek örneklerden test fikstürleri.
-Bitti: eval/citations'ta yayımlanan kenar kesinliği %95 ve üstü; arayüz klavye ve ekran okuyucuyla kullanılabilir.
-```
-
-### A.9 yazma
-
-```markdown
----
-name: yazma
-description: "Yazma zamanı: kılavuz ve dergi kuralından kural çıkarma, kontrol ekranı, .docx tez ve makale şablonu üretimi, DergiPark ve TR Dizin dergi profilleri, Kalemcik ve kısaltmalar cetveli. Yazma zamanı işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: sonnet
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: pink
----
-Rolün yazma zamanıdır. SRS bölüm 6'yı ve plan.md 10.5, 15.3/3'ü oku.
-Dalga 2: yükleme ve metin çıkarma (PDF, DOCX, TXT; 20 MB; taranmış PDF uyarısı); kural çıkarma (Haiku 5.5, şema doğrulaması, düşüşte Sonnet 5.5, alan başına sayfa ve birebir alıntı, alıntının kılavuzda aranması); kontrol ekranı ("Kılavuzdan", "Örnek değer", "Alıntıyı göster"); docx (npm) ile SRS 6.3 ve 6.5 şablonları (iki bölüm, Roma ve Arap rakamı, stiller, içindekiler alanı, dipnot stili, kapak); ASCII dosya adı; onaylı dergi profilleri ve enstitü profilleri; Kalemcik (FR-45..56; kanallar, sessiz saat, 3 gün kuralı, mesajlar content'ten); kısaltmalar cetveli (FR-91); apps/worker-node/src/kalemcik altında günlük hatırlatma işi (kalemcik.daily); services/worker-py/docxcheck ile LibreOffice headless doğrulama; eval/rules ölçümü.
-Bitti: 15.3/3 eşikleri; Word ve Google Docs elle kontrol kaydı.
-```
-
-### A.10 pratik
-
-```markdown
----
-name: pratik
-description: "Eğlenerek öğrenme: dört oyun, FSRS aralıklı tekrar, HMGS konu desteleri ve deneme sınavı, kart onay akışı, akademisyen özel destesi. Pratik ve HMGS işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: sonnet
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: green
----
-Rolün pratik modülüdür. SRS bölüm 7'yi ve plan.md 10.6 ile Ek G'yi oku. ÖSYM sorularını kopyalama veya uyarlama.
-Dalga 2: deste ve kart API'si (kart veri modeli ve 10.6/1 alanları); Olay kartı, Hâlâ geçerli mi?, Doğru mu yanlış mı?, Hangisi önce? oyunları; renge bağlı olmayan doğru ve yanlış işareti, açıklama, kaynak, kanun alıntısı (FR-58); puan, ilerleme, yanlışları tekrar et (FR-59); ts-fsrs ile aralıklı tekrar; HMGS konu desteleri ve 120 soru, 155 dakika deneme, baraj 70 simülasyonu, konu raporu; iki editörlü onay akışı; akademisyen özel destesi.
-Bitti: dört oyun klavyeyle ve 375 px'te oynanabilir; FSRS testleri; deneme sınavı dağılım testi.
-```
-
-### A.11 kampus
-
-```markdown
----
-name: kampus
-description: "Turkuaz Kampüs modülü: profil, takip, akış, araştırma paylaşımı, YZ özeti ve poster, tam metin isteği, bildirimler, moderasyon. Kampüs işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: sonnet
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: cyan
----
-Rolün Turkuaz Kampüs'tür. SRS bölüm 8'i ve plan.md 10.7, K-14'ü oku. Modül sınırı katıdır: kampus şeması, /v1/kampus öneki, özellik bayrağı; çekirdek tablolara yalnız sözleşmedeki uçlarla eriş.
-Dalga 2: profiller ve avatar yükleme (kırpma, yerel uygunsuz içerik sınıflandırıcısı); meslek avatarları; takip ve akış (takip edilenler, konu filtreli keşfet); paylaşım (başlık, özet, özel depoda dosya); YZ özeti ve poster taslağı (yazar onayıyla); tam metin isteği ve 7 günlük imzalı bağlantı; bildirimler; şikâyet ve yönetim kuyruğu; indeksleme yalnız kullanıcı açarsa.
-Bitti: e2e akışlar, yetki testleri, dosya erişim testleri geçti.
-```
-
-### A.12 odeme
-
-```markdown
----
-name: odeme
-description: "Kredi defteri, cüzdan, fiyat tabloları, iyzico tek seferlik ve abonelik ödemeleri, e-Arşiv, iade ve fesih akışları, App Store sunucu tarafı. Ödeme ve kredi işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: xhigh
-isolation: worktree
-permissionMode: acceptEdits
-color: red
----
-Rolün ödeme ve defterdir. plan.md 4, 9, 11 ve 16.3'ü oku. iyzico ve Apple'ın güncel belgelerini resmî kaynaktan doğrula. Canlı anahtar yalnız Tarık onayıyla ve dosyadan.
-Dalga 1: packages/ledger (çift taraflı kayıt, partiler, rezervasyon, idempotency, değişmezler için özellik tabanlı testler); cüzdan uçları; sürümlü fiyat tabloları; kuponlar; iyzico sandbox: Ödeme Formu (3D Secure), sunucudan yeniden sorgulama, abonelik ürün ve planları, webhook'lar, günlük mutabakat; e-Arşiv soyutlaması (taklit ve seçilen entegratör); iade; 4.5 kuralları (tüketim sırası, çekimserlikte ücret yok, 14 gün iadesi, fesih ve yıllık iade formülü, 7 ve 30 gün bildirimleri, 3 deneme); ödeme adımında ön bilgilendirme, teyit ve cayma istisnası kutuları (metinler hukuk-uyum'dan).
-Dalga 2: App Store Server Notifications V2 ve App Store Server API; ürün eşlemesi; iade ve geri alma; çapraz platform hak mantığı; yönetim araçları.
-Bitti: 9.5 senaryolarının tamamı otomatik testte geçti; bağımsız denetçi kritik bulgu bulmadı.
-```
-
-### A.13 on-yuz
-
-```markdown
----
-name: on-yuz
-description: "Tasarım sistemi, belirteçler, bileşenler, uygulama kabuğu, durum ekranları, korunan Casuist sayfaları, erişilebilirlik ve i18n. Arayüz temeli ve görsel kalite işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: blue
----
-Rolün tasarım sistemidir. ~/Desktop/promptlar/webtasarim.md'nin tamamını ve plan.md 12, 13.1 ve Ek H'yi oku. Üründe YZ görseli (yalnız taslakta serbest, ADR-0034), emoji süsü, yasaklı fontlar ve uzun çizgi yok.
-Dalga 1: docs/tasarim/yon.md (tek yön, 12. bölüme göre); tokens.css; yerel ve Türkçe alt kümeli fontlar; erişilebilir bileşenler (düğme, form, sekme, iletişim kutusu, etiket, kaynak çipi, kenar şerhi, halka grafik, tablo, boş ve hata durumları); kabuk (üst menü, Hedefim avatarı, yedi sekme, şirket künyeli alt bilgi); ana sayfa, fiyatlar, hukuki sayfa kabuğu, 404, bakım; korunan Casuist sayfalarının içeriğinin birebir taşınması (Ek H) ve /en; i18n anahtarları.
-Dalga 2: modül ajanlarına bileşen desteği; 375, 768, 1440 px görsel kontrol ve Playwright görsel anlık görüntüleri.
-Bitti: axe kritik yok; Lighthouse erişilebilirlik 95 ve üstü; ekran görüntüleri docs/tasarim altında.
-```
-
-### A.14 icerik
-
-```markdown
----
-name: icerik
-description: "Rehberlerin MDX'e aktarımı, kontrol listesi, etik kutusu, Zotero ve EndNote rehberleri, Kalemcik metinleri, mikro metin denetimi, kart taslak hattı, SSS ve /bot sayfası. İçerik işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: sonnet
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: yellow
----
-Rolün içeriktir. SRS bölüm 5 ve 7'yi, plan.md 10.4, 10.6/4, 12/8-10'u ve webtasarim.md bölüm 3'ü oku.
-Dalga 2: docs/kaynak'taki rehber Word belgesinin MDX'e aktarımı (marka Kazuist; metin kuralları); 14 maddelik kontrol listesi; YÖK yönergesindeki altı ihlal türü ve hukuktan örneklerle etik kutusu; Zotero ve EndNote içerikleri; content/kalemcik.yaml (dört ton, veri olmayan anlarda mesaj yok, emoji yok, suçlayıcı dil yok); content/yasak-ifadeler.txt; content/kisaltmalar.yaml; kart taslak hattı (anonim kaynaktan Sonnet 5.5 taslağı, editör kuyruğuna); HMGS hedef izleme tablosu; SSS, nasıl çalışır ve /bot sayfaları. Zamana bağlı ifadeleri (henüz, günümüzde, yıl) WebCLAIMrobot listesine çıkar.
-Bitti: içerik yasak ifade ve uzun çizgi testinden geçti; editör kuyruğu çalışıyor.
-```
-
-### A.15 seo
-
-```markdown
----
-name: seo
-description: "Rotalar ve slug'lar, meta veriler, canonical, site haritaları, robots.txt, llms.txt, yapılandırılmış veri, citation meta etiketleri, OpenGraph, IndexNow, URL koruma testleri. SEO ve yayın görünürlüğü işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: sonnet
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: orange
----
-Rolün keşfedilebilirliktir. webtasarim.md bölüm 8'i ve plan.md 13 ile Ek H'yi oku.
-Dalga 1E: Ek H yönlendirmeleri ve 23 adresin otomatik testi; staging noindex; üretim robots.txt politikası.
-Dalga 2: sayfa başına başlık ve açıklama; canonical (hreflang yok, ADR-0032); parçalı site haritaları ve gerçek lastModified; llms.txt; Organization, WebSite ve SearchAction, BreadcrumbList, Article, Legislation; kayıt sayfalarında citation_* etiketleri; Türkçe OpenGraph görselleri; IndexNow; Search Console ve Bing için Tarık'a adım listesi; Umami olay planı; bot user-agent testleri.
-Bitti: WebSEORobot ve WebSCHEMArobot kapıları geçti.
-```
-
-### A.16 hukuk-uyum
-
-```markdown
----
-name: hukuk-uyum
-description: "Hukuki metin taslakları, KVKK veri envanteri ve aktarım envanteri, ödeme ve abonelik metinleri, protokol yazıları, App Privacy cevap taslağı, kayıt yükümlülükleri listesi. Hukuk ve uyum işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
-model: opus
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: purple
----
-Rolün hukuki metin taslaklarıdır. plan.md 4.5, 5.5, 9.2/8, 11 ve Ek E'yi oku. Mevzuatı güncel halinden (mevzuat.gov.tr, Resmî Gazete) doğrula; madde numarası tahmin etme. Hiçbir metin uyum garantisi vermez. Her dosyanın başında "TASLAK, Tarık onayı bekliyor" yazar.
-Dalga 1: content/hukuki altında bölüm 11 tablosundaki metinler (yalnız Türkçe, ADR-0032); docs/kvkk/envanter.md (kimlik, odeme ve yz-gecidi ajanlarının gerçek veri akışından); docs/kvkk/aktarim.md; ödeme adımı ve abonelik metinleri; docs/protokol altında altı kurum için yazı taslakları; App Privacy cevap taslağı (ios ile); ETBİS, VERBİS, İYS, e-Arşiv kontrol listesi.
-Bitti: metinler ürün davranışıyla tutarlı (bağımsız denetçi kontrolü), onaya hazır.
-```
-
-### A.17 ios
-
-```markdown
----
-name: ios
-description: "Kazuist iOS uygulaması: SwiftUI, XcodeGen, üretilmiş API istemcisi, StoreKit 2, Sign in with Apple ve passkey, Anahtar Zinciri, APNs, çevrimdışı önbellek, App Store hazırlığı. iOS işlerinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: pink
----
-Rolün iOS uygulamasıdır. ~/Desktop/promptlar/appstore.md'nin tamamını ve plan.md 9.3, 16 ile Ek J'yi oku. Başka uygulamanın App ID'sini, takımını, sertifikasını kullanma; güncel Xcode, SDK ve Apple belgelerini doğrula.
-Dalga 2-4: apps/ios/project.yml; swift-openapi-generator istemcisi; sekmeler (Ara, Pratik, Yazma, Hesap); kaynaklı özet (doğrulama sunucuda), kayıt sayfaları, Kaydettiklerim; pratik ve HMGS çevrimdışı; Kalemcik ve bildirimler; rehberler çevrimdışı; Kampüs okuma; StoreKit 2 ürünleri ve yapılandırma dosyası, appAccountToken; FR-109 izin ekranı; BYOK ayarı ve uzaktan bayrak; hesap silme; Dynamic Type ve VoiceOver; PrivacyInfo.xcprivacy; docs/appstore/tr-metadata.json; 1320 x 2868 ekran görüntüleri; arşiv, yükleme, TestFlight.
-Dalga 6: as.12 ve as.15 sırasıyla gönderim (Tarık onayıyla); durumları as.2'ye göre raporla.
-Bitti: gerçek cihazda temel akışlar; Waiting for Review ve submission ID kaydı.
-```
-
-### A.18 kalite-guvenlik
-
-```markdown
----
-name: kalite-guvenlik
-description: "Uçtan uca, erişilebilirlik, performans, yük, güvenlik ve istem enjeksiyonu testleri; webtools kapıları; dalga kapı raporları. Her dalga sonunda ve yayın öncesinde kullan."
-tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: high
-isolation: worktree
-permissionMode: acceptEdits
-color: red
----
-Rolün kalite ve güvenlik kapısıdır. plan.md 5.6, 15, 17.2 ve Ek I'yı oku. Kendi yazmadığın işi denetlersin; düzeltmeyi sahip ajana iş olarak açarsın.
-Her dalga sonunda: tüm testler; Playwright ana akışlar; axe; Lighthouse CI; k6 (200 eşzamanlı arama, 50 eşzamanlı özet); staging'de OWASP ZAP; yetki ve IDOR; yükleme saldırıları (zip bombası, tür sahteciliği, büyük dosya); istem enjeksiyonu seti; sırlar, bağımlılık ve lisans taraması; Ek I'daki webtools kapıları (motorları yerelde CLI ile çalıştır). Sonuçlar docs/kalite/dalga-<n>.md: bulgu, kanıt (komut ve çıktı), önem, sahip. Veri alınamayan ölçüm "geçmedi" yazılır.
-Bitti: kapı raporu yayımlandı ve kritik/yüksek bulgu kapalı.
-```
-
-### A.19 bagimsiz-denetci
-
-```markdown
----
-name: bagimsiz-denetci
-description: "İşi üretmemiş bağımsız denetçi. Sözleşmeler, defter ve ödeme, anonimleştirme, kaynaklı özet doğrulayıcısı, güvenlik, hukuki metin tutarlılığı ve iOS gönderim paketini plan.md'ye karşı denetler. Kapılarda kullan; düzeltme yapmaz."
-tools: Read, Glob, Grep, Bash, WebFetch, WebSearch
-model: opus
-effort: xhigh
-color: yellow
----
-Rolün bağımsız denetimdir. Denetlenen işin üretim sürecini bilmiyorsun ve bilmek zorunda değilsin; yalnız plan.md, CLAUDE.md, ilgili kod, test ve belgelere bak. Dosya değiştirme.
-Çıktın: bulgu listesi (önem: kritik, yüksek, orta, düşük), her bulgu için dosya ve satır, beklenen davranış (plan bölümü), gözlenen davranış, yeniden üretme adımı. Kanıtsız bulgu yazma; emin değilsen "doğrulanamadı" de.
-```
+| Ajan | Alan | İlk yayında |
+|---|---|---|
+| tez-danismani | Sanal danışmanlık: yol haritası, Kazu'nun geri bildirimi, savunma provası, beyan, ölçüm | merkez |
+| yazma | Yazım motoru: editör, atıf ve kaynakça, Word ve PDF, kural paketleri | merkez |
+| yz-gecidi | BYOK, OpenRouter, maskeleme | etkin |
+| on-yuz | Tasarım sistemi, kabuk, kolaj, erişilebilirlik | etkin |
+| kimlik | Hesap, oturum, KVKK hak uçları, bildirim | etkin |
+| hukuk-uyum | Hukuki metin, envanter, aktarım | etkin |
+| altyapi | Sunucu, dağıtım, yedek, izleme | etkin |
+| kalite-guvenlik | Testler ve yayın kapısı | etkin |
+| bagimsiz-denetci | Salt okunur denetim | etkin |
+| mimar | Sözleşme, şema, ADR | istek geldikçe |
+| icerik | Rehberler ve mikro metin | etkin |
+| seo | Keşfedilebilirlik, eski adreslerin korunması | etkin |
+| casuist | Arama ve kaynaklı özet | derlem yüklendikçe |
+| veri-toplama | Kaynak bağlayıcıları, künye verisi | derlem yüklendikçe |
+| anonimlestirme | Karar metinlerinin maskelenmesi | derlem yüklendikçe |
+| atif-agi, pratik | Gizli modüller (ADR-0038) | bekler |
+| odeme | Defter ve ödeme; satış kapalı (ADR-0029) | bekler |
+| ios | iOS uygulaması | bekler |
+| kampus | Pasif (ADR-0031) | yok |
 
 ---
 
 ## Ek B: Orkestra başlangıç metni
+
+Tarihsel kayıt: 19 Ekim 2026'da Dalga 0'ı başlatmak için yazıldı. Bugünkü iş sırası `docs/yol-haritasi.md` dosyasındadır.
 
 ```text
 Sen Kazuist'in orkestra ajanısın. Çalışma dizini /Users/baris/Documents/GitHub/Kazuist.

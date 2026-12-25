@@ -66,5 +66,12 @@ yeni karar içermez.
 | 2026-11-15 | İlk yayın kapsamı | Dar çekirdek; Pratik, Kalemcik ve Atıf ağı gizli (ADR'nin kendisi "Önerildi") | ADR-0038 madde 8 |
 | 2026-11-17 | İlk yayında YZ | Yalnız BYOK; platform YZ anahtarları boş | `docs/ilerleme.md`, PR #122 |
 | 2026-11-28 | Yazım motoru | `/kazu` için Tiptap ve sürümlü belge | ADR-0040 |
+| 2026-12-23 | Ürünün ana amacı | Lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlık | ADR-0041 |
+| 2026-12-23 | `/kazu` belgeleri hesapta | Kabul; hukuki metin onayına kadar kapalı | ADR-0042 |
+| 2026-12-23 | Kolaj görselleri | Dekoratif kolajda Midjourney çıktısı serbest | ADR-0043 |
+| 2026-12-25 | Ajan düzeni | `/kazu` ikiye ayrıldı: yolculuk ve Kazu `tez-danismani`, yazım motoru `yazma` (orkestra varsayılanı) | `docs/sahiplik.md` |
+| 2026-12-25 | İş sırası | Güven, kapalı prova, yayın, derinlik, genişleme; güncel plan yol haritasıdır (orkestra varsayılanı) | `docs/yol-haritasi.md` |
+| 2026-12-25 | Kurumun YZ kuralı | "İzin vermiyor" cevabında Kazu'ya gönderim kapanır; "bilmiyorum" cevabında bölüm ve öneri metni kapalı kalır (orkestra varsayılanı) | `docs/yol-haritasi.md` bölüm 7 |
+| 2026-12-25 | Ürünün tanıtımdaki adı | "Sanal danışman" sözü avukat cevabına kadar arayüzde ve tanıtımda kullanılmaz (orkestra varsayılanı) | `docs/yol-haritasi.md` bölüm 7 |
 
 Onay bekleyen ADR'ler: 0033, 0038, 0039.

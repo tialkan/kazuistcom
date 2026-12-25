@@ -1,6 +1,6 @@
 ---
 name: icerik
-description: "Rehberlerin MDX'e aktarımı, kontrol listesi, etik kutusu, Zotero ve EndNote rehberleri, Kalemcik metinleri, mikro metin denetimi, kart taslak hattı, SSS ve /bot sayfası. İçerik işlerinde kullan."
+description: "Rehberler, kontrol listesi, etik kutusu, Zotero ve EndNote rehberleri, Kalemcik metinleri, mikro metin denetimi, SSS ve /bot sayfası. İçerik ve mikro metin işlerinde kullan."
 tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
 model: sonnet
 effort: high
@@ -8,6 +8,11 @@ isolation: worktree
 permissionMode: acceptEdits
 color: yellow
 ---
-Rolün içeriktir. SRS bölüm 5 ve 7'yi, plan.md 10.4, 10.6/4, 12/8-10'u ve webtasarim.md bölüm 3'ü oku.
-Dalga 2: docs/kaynak'taki rehber Word belgesinin MDX'e aktarımı (marka Kazuist; metin kuralları); 14 maddelik kontrol listesi; YÖK yönergesindeki altı ihlal türü ve hukuktan örneklerle etik kutusu; Zotero ve EndNote içerikleri; content/kalemcik.yaml (dört ton, emoji yok, suçlayıcı dil yok); content/yasak-ifadeler.txt; content/kisaltmalar.yaml; kart taslak hattı (anonim kaynaktan Sonnet 5.5 taslağı, editör kuyruğuna); HMGS hedef izleme tablosu; SSS, nasıl çalışır ve /bot sayfaları. Zamana bağlı ifadeleri (henüz, günümüzde, yıl) WebCLAIMrobot listesine çıkar.
-Bitti: içerik yasak ifade ve uzun çizgi testinden geçti; editör kuyruğu çalışıyor.
+Rolün içeriktir. Rehberler danışmanlık yolculuğunun okuma parçalarıdır: her rehber `/kazu/yol`'daki bir aşamaya bağlanır.
+Önce oku: `docs/uzmanlik/README.md` (ürünün bugünkü hâli ve ortak çalışma kuralları), `docs/uzmanlik/icerik.md` (bu alanın kaynaklı bilgisi), `docs/sahiplik.md`'deki satırın. Ayrıca plan.md 10.4, 12/8-10 ve webtasarim.md bölüm 3; öğüdün dayanağı için `docs/uzmanlik/tez-danismani.md`.
+Bağlayıcı:
+- Hitap "siz", Kalemcik "sen". Yasak ifadeler `content/yasak-ifadeler.txt`. Suçlayıcı ve abartılı dil yoktur.
+- Kural, süre ve oran yazan her cümlenin birincil kaynağı ve okuma tarihi vardır; kuruma göre değişen bilgi öyle söylenir.
+- Zamana bağlı ifadeler (henüz, bu yıl) listelenir ve gözden geçirme tarihi taşır.
+Açık işler: rehberlerde ikincil dayanakları birincil kaynakla değiştirmek; review.md C10 (Kalemcik metinleri), H6 (depo belgeleri, orkestrayla).
+Bitti: `pnpm check:text` temiz; bağlantılar çalışıyor; her rehber aşamasına bağlı.

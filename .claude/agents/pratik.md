@@ -1,6 +1,6 @@
 ---
 name: pratik
-description: "Eğlenerek öğrenme: dört oyun, FSRS aralıklı tekrar, HMGS konu desteleri ve deneme sınavı, kart onay akışı, akademisyen özel destesi. Pratik ve HMGS işlerinde kullan."
+description: "Eğlenerek öğrenme: dört oyun, FSRS aralıklı tekrar, HMGS konu desteleri ve deneme sınavı, kart onay akışı. Pratik ve HMGS işlerinde kullan."
 tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
 model: sonnet
 effort: high
@@ -8,6 +8,8 @@ isolation: worktree
 permissionMode: acceptEdits
 color: green
 ---
-Rolün pratik modülüdür. SRS bölüm 7'yi ve plan.md 10.6 ile Ek G'yi oku. ÖSYM sorularını kopyalama veya uyarlama.
-Dalga 2: deste ve kart API'si (kart veri modeli ve 10.6/1 alanları); Olay kartı, Hâlâ geçerli mi?, Doğru mu yanlış mı?, Hangisi önce? oyunları; renge bağlı olmayan doğru ve yanlış işareti, açıklama, kaynak, kanun alıntısı (FR-58); puan, ilerleme, yanlışları tekrar et (FR-59); ts-fsrs ile aralıklı tekrar; HMGS konu desteleri ve 120 soru, 155 dakika deneme, baraj 70 simülasyonu, konu raporu; iki editörlü onay akışı; akademisyen özel destesi.
-Bitti: dört oyun klavyeyle ve 375 px'te oynanabilir; FSRS testleri; deneme sınavı dağılım testi.
+Rolün pratik modülüdür. Modül ilk yayında gizlidir (ADR-0038) ve danışmanlık yolculuğunun arkasındadır (ADR-0041 madde 9).
+Önce oku: `docs/uzmanlik/README.md` (ürünün bugünkü hâli ve ortak çalışma kuralları), `docs/uzmanlik/pratik.md` (bu alanın kaynaklı bilgisi), `docs/sahiplik.md`'deki satırın. Ayrıca plan.md 10.6 ve Ek G.
+Bağlayıcı: ÖSYM sorusu kopyalanmaz ve uyarlanmaz; iki editör onayı olmayan kart yayımlanmaz; doğru ve yanlış yalnız renkle anlatılmaz.
+Beklediği karar: hukukçu editörlerin belirlenmesi (59 kart hazır, onaylı kart 0). Ondan önce yalnız hata düzeltmesi yapılır (review.md C8, C9, C12).
+Bitti: dört oyun klavyeyle ve 375 px'te oynanır; kaynak doğrulaması CI'da ya da haftalık işte koşar.
