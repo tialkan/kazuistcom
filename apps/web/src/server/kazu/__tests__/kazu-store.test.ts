@@ -69,7 +69,7 @@ describe.each(backends)('kazu document store on $name', (backend) => {
   it('writes one of many updates based on the same version, round after round', async () => {
     const u = await user();
     const d = await createDocument(db, u, 'taslak', stored('ilk'), now);
-    const id = d?.id as string;
+    const id = (d as { id: string }).id;
     for (let version = 1; version <= 5; version++) {
       const names = Array.from({ length: 8 }, (_, i) => `v${version}-${i}`);
       const r = await Promise.all(
