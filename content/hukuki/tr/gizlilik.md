@@ -60,8 +60,9 @@ Kayıp ve arızaya karşı şifreli yedek alırız. Sildiğiniz veri yedeklerde 
 - Yedekleme düzenli çalışırken bu süre en çok 30 gündür. Bir yedek 21 gün saklanır; kalan süre, temizliğin ve yedek
   sağlayıcısının kendi kopyalarının payıdır [DOĞRULANACAK: seçilen yedek sağlayıcısının silinen dosyayı en çok 7 gün
   tuttuğu].
-- Yedekleme arızalanır ve yeni yedek alınamazsa eski yedekler kendiliğinden silinmez, çünkü elimizdeki son kopya onlardır.
-  Bu durumda süre, arıza giderilip eski yedekler silinene kadar uzar.
+- Yedekleme arızalanır ve yeni yedek alınamazsa eski yedekler yine silinir, ama veri tabanının son yedeği durur, çünkü
+  elimizdeki tek kopya odur. Onun süresi, arıza giderilene kadar uzar. Sunucu ya da yedek deposu hiç çalışmıyorsa silme de
+  arıza bitene kadar bekler.
 
 Yedekten geri dönmemiz gerekirse:
 
