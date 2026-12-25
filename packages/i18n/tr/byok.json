@@ -1,18 +1,31 @@
 {
   "sayfa": {
     "baslik": "Kendi YZ anahtarınız",
-    "aciklama": "Kaynaklı özeti kendi OpenRouter anahtarınızla çıkarabilirsiniz. Anahtarınız yalnız bu tarayıcıda tutulur ve Kazuist sunucusuna gönderilmez.",
+    "aciklama": "Kazu'nun yorumları kendi OpenRouter anahtarınızla çalışır. Anahtarınız yalnız bu sekmede durur ve Kazuist sunucusuna gönderilmez.",
     "meta": "Kazuist'in YZ işlemlerini kendi OpenRouter anahtarınızla kullanın; anahtar yalnız tarayıcınızda tutulur.",
     "hesapBag": "Kendi YZ anahtarınız",
-    "hesapAciklama": "OpenRouter anahtarınızı yalnız bu tarayıcıda saklayın; kaynaklı özet kredi düşmeden çalışır."
+    "hesapAciklama": "OpenRouter anahtarınızı yalnız bu tarayıcıda tutun; Kazu'nun yorumları bu anahtarla çalışır."
+  },
+  "kazu": {
+    "baslik": "Kazu için anahtar",
+    "nedir": "OpenRouter, farklı şirketlerin yapay zekâ modellerini tek hesaptan kullandıran bir hizmettir. Hesabı siz açarsınız ve kullandığınızı OpenRouter'a siz ödersiniz. Yol haritası ve yazım masası anahtar olmadan da çalışır.",
+    "adim": {
+      "1": "OpenRouter'da hesap açın. Ücretli modeller için hesabınıza kredi yüklemeniz gerekir.",
+      "2": "API Keys sayfasında yalnız Kazuist için yeni bir anahtar oluşturun.",
+      "3": "Oluştururken düşük bir harcama sınırı (credit limit) ve bir son kullanma süresi (expiration), örneğin 30 gün, seçin. Anahtar başkasının eline geçerse zarar bu sınırla kalır; süre dolunca yenisini oluşturursunuz.",
+      "4": "Anahtarı hemen kopyalayın, çünkü OpenRouter tamamını yalnız bir kez gösterir. Aşağıdaki alana yapıştırıp kaydedin.",
+      "5": "Kaldığınız işe dönüp Kazu'ya sorun. Metniniz tarayıcınızda maskelenir ve doğrudan OpenRouter'a gider; Kazuist sunucusuna uğramaz."
+    },
+    "hesapAc": "openrouter.ai",
+    "anahtarSayfasi": "OpenRouter API Keys sayfası",
+    "don": "Kaldığınız işe dönün"
   },
   "nasil": {
-    "baslik": "Nasıl çalışır",
+    "baslik": "Kaynaklı özet nasıl çalışır",
     "1": "Sorunuz Kazuist sunucusunda kişisel verilerden arındırılır ve en ilgili kaynak pasajları seçilir.",
     "2": "Arındırılmış soru ve pasajlar tarayıcınıza döner; tarayıcınız bunları kendi anahtarınızla doğrudan OpenRouter'a gönderir.",
     "3": "Gelen her cümle gösterilmeden önce tarayıcınızda kaynağıyla karşılaştırılır, ardından Kazuist sunucusunda yeniden doğrulanır.",
-    "4": "Bu işlemler için platform kredisi ya da günlük ücretsiz hak düşmez; kullanım bedelini OpenRouter'a siz ödersiniz.",
-    "5": "Kazu'ya sorduğunuzda yazdığınız metin tarayıcınızda maskelenir ve doğrudan OpenRouter'a gider; Kazuist sunucusuna uğramaz."
+    "4": "Bu işlemler için platform kredisi ya da günlük ücretsiz hak düşmez; kullanım bedelini OpenRouter'a siz ödersiniz."
   },
   "form": {
     "baslik": "Anahtar ayarları",
@@ -40,7 +53,7 @@
     "kayitli": "Kayıtlı anahtar: {anahtar}. Model: {model}.",
     "oturumda": "Yalnız bu sekmede duruyor.",
     "yok": "Kayıtlı anahtar yok. Kaynaklı özet günlük ücretsiz hakkınızla çıkarılır.",
-    "yokByok": "Kayıtlı anahtar yok. Kaynaklı özet için OpenRouter anahtarınızı aşağıdan ekleyin.",
+    "yokByok": "Kayıtlı anahtar yok. OpenRouter anahtarınızı aşağıdan ekleyin.",
     "kaydedildi": "Anahtarınız bu sekme için kaydedildi.",
     "silindi": "Anahtar bu tarayıcıdan silindi.",
     "kaydedilemedi": "Tarayıcınız oturum deposuna izin vermiyor; anahtar kaydedilemedi.",
@@ -101,22 +114,22 @@
   },
   "fiyatlar": {
     "baslik": "Kendi anahtarınızla kullanın",
-    "metin": "OpenRouter anahtarınızı ekleyin; kaynaklı özet tarayıcınızdan doğrudan OpenRouter'a, kendi anahtarınızla gider. Anahtar yalnız tarayıcınızda tutulur ve Kazuist sunucusuna gönderilmez. Platform kredisi gerekmez.",
+    "metin": "OpenRouter anahtarınızı ekleyin; yapay zekâ istekleri tarayıcınızdan doğrudan OpenRouter'a, kendi anahtarınızla gider. Anahtar yalnız tarayıcınızda tutulur ve Kazuist sunucusuna gönderilmez. Platform kredisi gerekmez.",
     "bag": "Anahtarınızı ekleyin"
   },
   "satisKapali": {
     "baslik": "Kredi satışı henüz açılmadı",
     "metin": "Bütün özellikleri günlük ücretsiz hakla ve kendi anahtarınızla kullanabilirsiniz. Aşağıdaki paket fiyatları bilgi içindir; şu anda kredi satın alınamaz.",
-    "metinByok": "Bütün özellikleri kullanabilirsiniz; kaynaklı özeti kendi OpenRouter anahtarınızla çıkarabilirsiniz. Aşağıdaki paket fiyatları bilgi içindir; şu anda kredi satın alınamaz.",
+    "metinByok": "Bütün özellikleri kullanabilirsiniz; yapay zekâ kendi OpenRouter anahtarınızla çalışır. Aşağıdaki paket fiyatları bilgi içindir; şu anda kredi satın alınamaz.",
     "odemeMetin": "Şu anda kredi satın alınamaz. Bütün özellikleri günlük ücretsiz hakla ve kendi OpenRouter anahtarınızla kullanabilirsiniz.",
-    "odemeMetinByok": "Şu anda kredi satın alınamaz. Bütün özellikleri kullanabilirsiniz; kaynaklı özeti kendi OpenRouter anahtarınızla çıkarabilirsiniz.",
+    "odemeMetinByok": "Şu anda kredi satın alınamaz. Bütün özellikleri kullanabilirsiniz; yapay zekâ kendi OpenRouter anahtarınızla çalışır.",
     "byok": "Kendi anahtarınızı ekleyin",
     "fiyatlar": "Kullanım seçeneklerine bakın"
   },
   "teklif": {
     "giris": "Tüm özellikler ücretsizdir. Platformun günlük YZ hakkını kullanabilir veya kendi sağlayıcı anahtarınızla (BYOK) çalışabilirsiniz; BYOK kullanım bedelini kendi sağlayıcınıza ödersiniz. Kredi satışı henüz açılmadı.",
-    "girisByok": "Tüm özellikler ücretsizdir. Kaynaklı özet gibi YZ işlemlerini şu anda kendi sağlayıcı anahtarınızla (BYOK) kullanabilirsiniz; kullanım bedelini kendi sağlayıcınıza ödersiniz. Platform kredisi gerekmez.",
-    "ucretsizKrediByok": "Günlük ücretsiz özet hakkı şu anda sunulmuyor; kaynaklı özeti kendi anahtarınızla (BYOK) çıkarabilirsiniz.",
+    "girisByok": "Tüm özellikler ücretsizdir. Yapay zekâ işlemlerini şu anda kendi sağlayıcı anahtarınızla (BYOK) kullanabilirsiniz; kullanım bedelini kendi sağlayıcınıza ödersiniz. Platform kredisi gerekmez.",
+    "ucretsizKrediByok": "Günlük ücretsiz yapay zekâ hakkı şu anda sunulmuyor; kendi anahtarınızla (BYOK) çalışabilirsiniz.",
     "ucretsizOzellikByok": "Tüm özellikler; YZ işlemleri şimdilik kendi anahtarınızla (BYOK)"
   }
 }

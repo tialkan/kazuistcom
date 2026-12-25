@@ -35,7 +35,8 @@ içindir. Bunlar sınırdır, ölçüm değildir; ölçüm adım 6'dadır.
 | Hesapta taslak saklama | Hukuki metin onayı bekliyor (ADR-0042) | `/kazu` taslağı tarayıcıda kalır | `KAZUIST_KAZU_HESAP=1` |
 | Kampanya iletisi izni (PR #156) | İYS bağlantısı yok | İzin sorulmaz, verilemez; geri çekme çalışır | Panelden açılmaz: iki compose dosyasında sabit `KAZUIST_KAMPANYA_IZNI: '0'`; önce İYS bağlantısı |
 | Web Push, iOS bildirimi, Google ve Apple girişi | İlk yayında yok | Seçenek görünmez | `VAPID_*`, `APNS_*`, `GOOGLE_*`, `APPLE_*` |
-| Pratik, Kalemcik, Atıf ağı | ADR-0038 | 404 | `KAZUIST_MODULLER` |
+| Ara, Yazma, `/tespit`, Kaydettiklerim | ADR-0047 | Sayfalar ve uçları 404; hesabın kendi kaydını okuma, indirme ve silme uçları açık | `KAZUIST_MODULLER`: dosyadaki değer `-ara,-yazma,-tespit,-kaydettiklerim`. Biri açılacaksa listeden çıkarılmış hâli girilir; dördü açılacaksa `ara` yazılır (boş bırakmak kapalı tutar) |
+| Pratik, Kalemcik, Atıf ağı | ADR-0038 | Sayfalar ve uçları 404 | `KAZUIST_MODULLER`'e adı eklenir |
 | GlitchTip, Uptime Kuma, Umami | Bellek; ayrıca izlenen sunucu kendini izleyemez | İzleme dışarıdadır | Bu sunucuda açılmaz (`izleme.md`) |
 
 Kurallar: her adımdan önce mevcut değer okunur ve not edilir. DNS, silme, disk ve erişim değişikliği Tarık'ın açık
@@ -239,7 +240,7 @@ Küçük yığında on bir değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `
 | `KAZUIST_IMAGE_TAG` | hayır (öntanım `main`) | main'de yeşil commit'in tam sha'sı; üretimde her zaman sha | hepsi |
 | `KAZUIST_IMAGE_PREFIX` | hayır (öntanım `ghcr.io/tialkan/kazuist`) | değiştirilmez | hepsi |
 | `KAZUIST_ENV` | evet | kapalı provada `staging`, yayın günü `production`. Tek değişken üç hizmete de gider; worker-py imajının öntanımı `production` olduğu için provada `staging` açıkça girilmelidir (dosyada `:?`, boşken dağıtım olmaz) | web, worker-node, worker-py |
-| `KAZUIST_MODULLER` | hayır (öntanım boş) | on-yuz, PR 103 (`apps/web/src/app/(kabuk)/_kabuk/yayin.ts`); boş bırakılır, değer ve anlamı o dosyadan okunur | web |
+| `KAZUIST_MODULLER` | hayır | ADR-0047. Küçük yığında öntanım `-ara,-yazma,-tespit,-kaydettiklerim` (dosyada yazılı; panelde boş bırakmak da bunu verir), tam yığında boş. Yazım yanlışı sessizce yok sayılır; dağıtımdan sonra `for p in ara yazma tespit kaydettiklerim; do curl -s -o /dev/null -w "$p %{http_code}\n" "$APP_URL/$p"; done` dört kez 404 vermelidir | web |
 | `KAZUIST_KAZU_HESAP` | hayır (öntanım boş) | orkestra, ADR-0042 madde 9; aydınlatma metni ve envanter güncellenmeden `1` yapılmaz (`/kazu` taslağının hesapta saklanması) | web |
 | `APP_URL` | evet | `https://prova.kazuist.com` ya da `https://kazuist.com` (BETTER_AUTH_URL da bundan) | web, worker-node |
 | `POSTGRES_PASSWORD` | evet | `openssl rand -hex 32` (yalnız onaltılık; URL'ye kaçışsız girer) | postgres ve hepsinin DATABASE_URL'si |

@@ -5,6 +5,7 @@ import byok from '@kazuist/i18n/tr/byok.json' with { type: 'json' };
 import { Dugme, Tablo } from '@kazuist/ui';
 import { odemeAcik } from '@/server/billing/acik';
 import { gorunenPlanlar, islemler, paketler, promosyonVar, type Teklif } from './fiyatlar.ts';
+import { modulGorunur } from '../_kabuk/yayin.ts';
 import styles from './fiyatlar.module.css';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
@@ -24,10 +25,12 @@ export default function FiyatlarSayfasi() {
   const { platformYz, satisAcik } = teklif;
   const planlar = gorunenPlanlar(teklif);
   const giris = !platformYz ? byok.teklif.girisByok : satisAcik ? f.giris : byok.teklif.giris;
+  // The priced operations belong to the sourced summary and Yazma, which the first launch closes (ADR-0047).
+  const ozet = modulGorunur('ara');
   const kurallar = [
     f.kural['1'],
     ...(promosyonVar(teklif) ? [f.kural['2']] : []),
-    f.kural['3'],
+    ...(ozet ? [f.kural['3']] : []),
     f.kural['4'],
   ];
   return (
@@ -102,15 +105,17 @@ export default function FiyatlarSayfasi() {
         satirlar={paketler}
         not={f.kdv}
       />
-      <Tablo
-        baslik={f.islemler}
-        satirAnahtari={(p) => p.ad}
-        sutunlar={[
-          { anahtar: 'ad', baslik: s.islem, hucre: (p) => p.ad },
-          { anahtar: 'kredi', baslik: s.krediBedeli, hucre: (p) => p.kredi, sayisal: true },
-        ]}
-        satirlar={islemler}
-      />
+      {ozet ? (
+        <Tablo
+          baslik={f.islemler}
+          satirAnahtari={(p) => p.ad}
+          sutunlar={[
+            { anahtar: 'ad', baslik: s.islem, hucre: (p) => p.ad },
+            { anahtar: 'kredi', baslik: s.krediBedeli, hucre: (p) => p.kredi, sayisal: true },
+          ]}
+          satirlar={islemler}
+        />
+      ) : null}
       <h2>{f.kurallarBaslik}</h2>
       <ul className="duz-liste">
         {kurallar.map((k) => (

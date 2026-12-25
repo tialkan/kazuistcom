@@ -43,7 +43,7 @@ NOT_PASSED = {
 LAUNCH_ABSENT = {"worker-py"}
 LAUNCH_DIFF = {
     "postgres": {"command", "shm_size", "mem_limit", "memswap_limit"},
-    "web": {"environment.WORKER_PY_URL", "environment.KAZUIST_INTERNAL_TOKEN"},
+    "web": {"environment.WORKER_PY_URL", "environment.KAZUIST_INTERNAL_TOKEN", "environment.KAZUIST_MODULLER"},
 }
 # docs/uzmanlik/altyapi.md: everything on the server together stays below 5 GB in the rehearsal.
 LAUNCH_MEMORY_LIMIT = 5 * 1024**3
