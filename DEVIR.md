@@ -1,3 +1,12 @@
+## 25 Aralık 2026, mimar: rıza kayıtları ve kaynakça motoru (mimar/riza-ve-kaynakca-kararlari)
+
+- Sözleşme 1.8.0, migration 0010: `consent_kind` listesine `aydinlatma_sunuldu`, `aydinlatma_okundu`, `yas_beyani` (ADR-0044,
+  Önerildi). Eski istemci ve eski satırlar değişmeden çalışır. Sıra: önce migration, sonra uygulama.
+- Arayüz henüz eski: kayıt formu ve hatırlatma aydınlatma için hâlâ onay istiyor. İş listesi ADR-0044'ün sonunda, `kimlik`'in.
+- Aydınlatmanın verilip verilmediği `privacyNoticeKinds` ile okunur; `granted` bu türlerde anlam taşımaz.
+- ADR-0045 (Önerildi, Tarık onaylar): kaynakça motoru jgm/citeproc, citeproc-js alınmaz. Onaydan önce bağımlılık eklenmez.
+  plan.md 384. satır için cümle ADR'dedir; orkestra işler.
+
 ## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
 
 - İşlerin sırası, sahibi ve ölçütü `docs/yol-haritasi.md`'dedir; plan.md 17.2 ve 18.2'nin yerini alır.

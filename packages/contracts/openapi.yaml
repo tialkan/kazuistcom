@@ -1,15 +1,15 @@
 openapi: 3.1.0
 info:
   title: Kazuist API
-  version: 1.7.0
+  version: 1.8.0
   summary: Kazuist web and iOS API contract (single source of truth).
   description: |
-    Contract v1.7.0 for Kazuist (plan.md Ek C.1; changes in docs/adr/0023-sozlesme-v1-1.md,
+    Contract v1.8.0 for Kazuist (plan.md Ek C.1; changes in docs/adr/0023-sozlesme-v1-1.md,
     docs/adr/0026-sozlesme-v1-2.md, docs/adr/0027-kalici-siparis-belgeleri-ve-urun-surumleri.md,
     docs/adr/0028-hesap-silme-iade-yonetimi.md, docs/adr/0035-sozlesme-v1-5.md,
-    docs/adr/0038-sozlesme-v1-6-dar-cekirdek.md and docs/adr/0042-kazu-belgeleri-hesapta.md). All endpoints
-    validate input with zod and reject unknown fields; the one exception is the `body` of a Kazu document, which
-    keeps fields the server does not know (ADR-0042). Every error body is `{code, message, requestId}` and
+    docs/adr/0038-sozlesme-v1-6-dar-cekirdek.md, docs/adr/0042-kazu-belgeleri-hesapta.md and
+    docs/adr/0044-riza-kayitlari.md). All endpoints validate input with zod and reject unknown fields; the one
+    exception is the `body` of a Kazu document, which keeps fields the server does not know (ADR-0042). Every error body is `{code, message, requestId}` and
     never exposes internal structure. Paths are relative to the `/api` prefix of the web application.
 
     Implementation state (v1.5): every path either has a Route Handler under apps/web/src/app/api or carries
@@ -2710,7 +2710,9 @@ components:
       properties:
         kind: { $ref: '#/components/schemas/ConsentKind' }
         version: { type: string }
-        granted: { type: boolean }
+        granted:
+          type: boolean
+          description: Carries no meaning for the privacy notice kinds and `yas_beyani`; read `kind`.
         at: { type: string, format: date-time }
     ConsentInput:
       type: object
@@ -2719,9 +2721,20 @@ components:
       properties:
         kind: { $ref: '#/components/schemas/ConsentKind' }
         version: { type: string, maxLength: 40 }
-        granted: { type: boolean }
+        granted:
+          type: boolean
+          description: |
+            The decision. `aydinlatma_sunuldu`, `aydinlatma_okundu` and `yas_beyani` state a fact, so false is
+            refused with 400 for them.
     ConsentKind:
       type: string
+      description: |
+        Rows of three different natures (ADR-0044). Accepting terms or a contract: `kullanim_kosullari` and the
+        order texts. A privacy notice that was given, never consent: `aydinlatma_sunuldu` (shown),
+        `aydinlatma_okundu` (the user said they read and understood it) and `aydinlatma` (clients before v1.8; new
+        clients do not send it). Optional permission: `acik_riza_pazarlama` and the other explicit consents.
+        `yas_beyani` is the declaration, made while accepting the terms, of being 18 or older; its `version` is the
+        version of the terms. New values may be added; clients ignore kinds they do not know.
       enum:
         - aydinlatma
         - acik_riza_analitik
@@ -2734,6 +2747,9 @@ components:
         - abonelik_sozlesmesi
         - yillik_taahhutname
         - yz_ucretsiz_katman
+        - aydinlatma_sunuldu
+        - aydinlatma_okundu
+        - yas_beyani
     Profession:
       type: object
       additionalProperties: false

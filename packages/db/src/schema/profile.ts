@@ -11,7 +11,10 @@ import {
 import { users } from './auth.ts';
 import { createdAt, id, ts, updatedAt } from './_common.ts';
 
-/** Values come from contracts (append only); v1.1 added abonelik_sozlesmesi, yillik_taahhutname, yz_ucretsiz_katman. */
+/**
+ * Values come from contracts (append only); v1.1 added abonelik_sozlesmesi, yillik_taahhutname, yz_ucretsiz_katman,
+ * v1.8 (ADR-0044) aydinlatma_sunuldu, aydinlatma_okundu, yas_beyani.
+ */
 export const consentKind = pgEnum('consent_kind', consentKinds);
 
 export const profiles = pgTable('profiles', {
@@ -27,7 +30,10 @@ export const profiles = pgTable('profiles', {
   updatedAt: updatedAt(),
 });
 
-/** Append only: each grant or withdrawal is a new row with the text version shown to the user. */
+/**
+ * Append only: each grant or withdrawal is a new row with the text version shown to the user. Not every row is a
+ * consent: for contracts privacyNoticeKinds and yas_beyani `granted` carries no meaning, `kind` says what happened.
+ */
 export const consents = pgTable(
   'consents',
   {
