@@ -1,5 +1,6 @@
 # İstek: sağlık denetimi e-postada gönderimle aynı kuralı kullansın
 
+- Durum: **yapıldı** (#147, orkestra); testler `apps/web/test/health-deps.test.ts` içinde.
 - İsteyen: kimlik. Dal: `kimlik/hesap-saglamligi`. Tarih: 25 Aralık 2026.
 - Kime: altyapi (`apps/web/src/server/deps.ts`, `.env.example`, `docs/runbook/ilk-kurulum.md`).
 
