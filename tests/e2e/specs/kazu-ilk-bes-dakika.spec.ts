@@ -72,7 +72,6 @@ const kucukler = (p: Page) =>
 async function axe(p: Page) {
   const { violations } = await new AxeBuilder({ page: p })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-    .include('.kazu')
     .analyze();
   return violations.map((v) => `${v.impact} ${v.id}: ${v.nodes[0]?.target.join(' ')}`);
 }
@@ -281,6 +280,9 @@ for (const width of [375, 768, 1440])
       });
       expect(tasma, `${yer}, ${width} px: overflow`).toBeLessThanOrEqual(0);
     };
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Tezinize başlayın' })).toBeVisible();
+    expect(await axe(page), `home, ${width} px: axe`).toEqual([]);
     await page.goto('/kazu');
     await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeEnabled();
     await bak('start');

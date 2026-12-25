@@ -35,4 +35,24 @@ altyapi bu üç adımı kapıdan bağımsız koşturmalı.
 
 ## Sonuç
 
-(sahipleri dolduracak)
+25 Aralık 2026, on-yuz, dal on-yuz/ilk-bes-dakika. Aynı ayar (`lighthouserc.json` değiştirilmeden), yerel üretim derlemesi, 3000
+portu, 27 koşu; `lhci autorun` ve `check-complete.mjs` hatasız bitti. CI ölçümü PR'dadır.
+
+| Sayfa | LCP (ms) | Performans | Betik (KB, aktarılan) |
+|---|---|---|---|
+| `/kazu` | 2316, 2713, 1987 (ortanca 2316) | 0,96 ile 0,99 arası | 387'den 156'ya |
+| `/kazu/yol` | 2318, 2318, 2317 | 0,98 | 252'den 152'ye |
+
+Yapılan:
+
+- Giriş ekranı sunucuda bütün basılır. Editör, panel, hesap ve yedek kodu ayrı dosyadadır; öğrenci forma yönelince iner
+  (`_bilesen/masa-modulu.ts`). Yol haritası da kurulumdan ya da kayıtlı harita bulununca iner (`YolHaritasi.tsx`).
+- Yazı tipleri ikiye bölündü: Türkçe metnin harfleri ve seyrek karakterler. Ön yüklenen iki dosya 65 KB'tan 41 KB'a indi.
+- Kabuğun betiğinden sözlük çıktı; kolaj ve kabuk stilleri tek dosyada, `/kazu` stilleri tek dosyada.
+- Telefonda (600 px ve altı) giriş ekranının kolajı gösterilmez ve inmez.
+
+Pay azdır, bilinsin: LCP 150 ms'lik basamaklarla değişiyor (simüle ağda bir gidiş dönüş). İlk ekrandan önce inen 3 ile 5 KB
+ya da bir dosya fazlası `/kazu`'yu 2470'e, ikisi 2620'ye çıkarıyor; ölçülen en kötü tek koşu 2713. Kalan süreyi değiştiremediğimiz
+parça oluşturur: React ve Next.js çalışma zamanı yaklaşık 135 KB. Yalnız kabuktan oluşan sayfa bu çalışmadan önce 2700 ms
+idi. Kapı yeniden kızarırsa seçenekler: `experimental.inlineCss` (denemede `/kazu` bir basamak düştü, stiller önbelleğe girmez),
+hata sınırındaki yinelenen dosyanın teke inmesi, web bildiriminin (`manifest`) bu iki sayfada verilmemesi.

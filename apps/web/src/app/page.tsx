@@ -18,7 +18,7 @@ export default function Home() {
       secenek={{ kelime: true, gunes: 'kaydir', yazilar: Object.values(t.yazilar) }}
       logoAlt={t.logo}
       ust={
-        <nav className="kzw-yollar" aria-label={ortak().gezinme.ana}>
+        <nav className="kzw-yollar" aria-label={t.yollar}>
           <Link className="kzw-cta" href="/lansman">
             {t.cta}
           </Link>

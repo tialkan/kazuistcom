@@ -41,6 +41,10 @@ yüzey üzerinde 4.5:1'i geçer; packages/ui/test/tokens.test.ts bunu ölçer. K
   ön yüklenir. Lisanslar ve değişiklik notu: apps/web/public/fonts/NOTICE.txt.
 - Ölçek cesurdur: ana başlık clamp(2.25rem, 3.75rem), etiket 0.8125rem.
 
+Dik iki yazı tipi ikişer dosyadır (`docs/tasarim/yazi-ayir.py`): düz adlı dosya Türkçe metnin harflerini, `-ek` seyrek
+karakterleri tutar ve yalnız gerekince iner. Yeni karakter eklenirse `fonts.css` içindeki aralık da değişir;
+`tests/e2e/specs/yazi-tipleri.spec.ts` cihaz yazı tipine düşen karakteri bulur.
+
 ## Biçim ve derinlik
 
 Kâğıt kenarı köşelidir (2 px); yalnız avatar yuvarlaktır. Gölge yalnız iletişim kutusunda vardır. Kartlar yerine
@@ -59,6 +63,16 @@ diğer çizgili daire. Kayıt etiketlerinin ve otorite sınıflarının şekille
 Boş, hata (role=alert), yükleniyor (role=status, hareket azaltılınca durur), 404 ve bakım ekranları tasarlıdır.
 Form hatası her zaman var olan aria-live bölgesinde duyurulur, etiket görünür. Dokunma hedefi 44 px, odak halkası
 3 px mürekkep. "İçeriğe atla" kabuğun ilk öğesidir.
+
+## Yazım masası ve yol haritası
+
+- Girişte tek soru ve tek birincil düğme vardır; düğme yanıta göre değişir (kayıtlı taslak, yol haritası, masa).
+- İlk ekran sunucuda basılır ve küçük kalır: giriş dosyaları sözlük, editör ve çekirdek kodu almaz. LCP eşiği 2,5 saniyedir.
+- 900 px ve altında Kazu paneli metnin altındadır, üstüne binmez; ekran klavyesi açılınca yeri metne bırakır.
+- Araç çubuğu tek Tab durağıdır. Kabuk bu iki sayfada görünmez ve odak almaz.
+- Kolaj 600 px ve altında giriş ekranında gösterilmez.
+
+Ekran görüntüleri ve axe sonucu: `docs/tasarim/ekran/ilk-bes-dakika/`.
 
 ## Görseller
 

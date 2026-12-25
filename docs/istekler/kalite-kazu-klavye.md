@@ -57,4 +57,20 @@ yakalamaz.
 
 ## Sonuç
 
-(sahipleri dolduracak)
+25 Aralık 2026, on-yuz, dal on-yuz/ilk-bes-dakika. Yerel üretim derlemesinde Chrome ile sınandı.
+
+1. Düzeltildi. `/kazu` ve `/kazu/yol` açıkken kabuğun üstü, altı ve "İçeriğe atla" bağlantısı `display: none`
+   (`kazu.css`, `body:has(> main > .kazu)`). `kazu-odak.spec.ts` yeşil.
+2. Düzeltildi. Panel 900 px ve altında metnin üstünde değil altında durur. Klavye açılınca metne yer bırakıp kapanır.
+3. Tab ve Shift+Tab listede eskisi gibi düzey değiştirir (Word alışkanlığı), ama artık söylenir: imleç listedeyken sayfanın
+   altında bir satır çıkar. Esc'ten sonra basılan tek Tab metni değiştirmeden çıkar. Dokunmatik ekranda satır görünmez;
+   ekran okuyucu onu editörün açıklaması olarak okur.
+4. Düzeltildi. Masa açılınca odak ilk boş paragrafa, salt okunur sekmede sayfaya gider. Word düğmesi `aria-disabled` oldu.
+   Yol haritası kurulunca odak "Şimdi" başlığına gider.
+5. Düzeltildi. Araç çubuğu tek Tab durağıdır (ok tuşları, Home, End); Alt+F10 metinden çubuğa, Esc geri götürür. Tür seçimi
+   tarayıcının kendi radyo grubudur.
+6. Düzeltildi. 375 px'te başlık alanı en az 150 px, kayıt durumu altındadır.
+
+Testlerde değişen: `kazu-klavye.spec.ts` içinde "odak editöre 60 basışta varır" yerine "odak kendiliğinden editördedir";
+"Dipnot ekle"ye Shift+Tab yerine çubuk kalıbıyla (ok tuşları) gidilir; üç yeni test. `kazu-odak.spec.ts` düğmenin görünmesini
+değil açılmasını bekler, çünkü form artık sunucudan kapalı gelir. Hiçbir sınır gevşetilmedi.
