@@ -68,12 +68,15 @@ export const HUKUKI_TR: readonly string[] = [
 export const KALDIRILAN_EN: readonly string[] = ['/en', ...EK_H.filter((r) => r.gone).map((r) => r.path)];
 
 /**
- * Pages that must pass axe and the overflow check (plan 15.1 "ana sayfalarda axe"): the shell pages and every
- * launch module root (apps/web/src/app/(kabuk)/_kabuk/yayin.ts). All answer 200 without a session; /kaydettiklerim
+ * Pages that must pass axe and the overflow check (plan 15.1 "ana sayfalarda axe"): the shell pages, the writing desk
+ * and the thesis journey as they open the first time (in use: specs/kazu-kapi.spec.ts) and every launch module root
+ * (apps/web/src/app/(kabuk)/_kabuk/yayin.ts). All answer 200 without a session; /kaydettiklerim
  * shows its sign in state and /hesap/yz-anahtari keeps the key in the browser only.
  */
 export const ANA_SAYFALAR: readonly string[] = [
   '/',
+  '/kazu',
+  '/kazu/yol',
   '/fiyatlar',
   '/hukuki',
   '/hukuki/aydinlatma',

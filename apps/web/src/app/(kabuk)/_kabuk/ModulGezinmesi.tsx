@@ -1,31 +1,30 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ortak } from '@kazuist/i18n';
-import { etkinMi, moduller } from './rotalar.ts';
-
-type Modul = (typeof moduller)[number];
+import { etkinMi } from './rotalar.ts';
 
 /**
- * Module tabs. Client side only to mark the current section with aria-current. The shell passes the tabs
- * shown in this environment (yayin.ts); without the prop every tab is listed.
+ * Module tabs. Client side only to mark the current section with aria-current. The shell passes the tabs shown in this
+ * environment (yayin.ts) with their names: every page downloads this file, so it leaves the dictionary out.
  */
-export function ModulGezinmesi({ sekmeler = moduller }: { sekmeler?: readonly Modul[] }) {
+export function ModulGezinmesi({
+  etiket,
+  sekmeler,
+}: {
+  etiket: string;
+  sekmeler: readonly { href: string; ad: string }[];
+}) {
   const path = usePathname() ?? '/';
-  const t = ortak();
   return (
-    <nav className="kabuk-moduller" aria-label={t.gezinme.moduller}>
+    <nav className="kabuk-moduller" aria-label={etiket}>
       <ul>
-        {sekmeler.map((m) => {
-          const etkin = etkinMi(path, m.href);
-          return (
-            <li key={m.href}>
-              <Link href={m.href} aria-current={etkin ? 'page' : undefined}>
-                {t.gezinme.sekme[m.anahtar]}
-              </Link>
-            </li>
-          );
-        })}
+        {sekmeler.map((m) => (
+          <li key={m.href}>
+            <Link href={m.href} aria-current={etkinMi(path, m.href) ? 'page' : undefined}>
+              {m.ad}
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );

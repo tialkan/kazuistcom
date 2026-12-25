@@ -2,7 +2,7 @@
 import '@kazuist/ui/tokens.css';
 import '@kazuist/ui/fonts.css';
 import '@kazuist/ui/components.css';
-import { ortak } from '@kazuist/i18n';
+import t from '@kazuist/i18n/tr/hata.json';
 import { HataGovdesi } from './(kabuk)/_kabuk/HataGovdesi.tsx';
 
 /**
@@ -11,11 +11,10 @@ import { HataGovdesi } from './(kabuk)/_kabuk/HataGovdesi.tsx';
  * part that failed.
  */
 export default function GenelHata({ error, retry }: { error: unknown; retry: () => void }) {
-  const t = ortak();
   return (
     <html lang="tr">
       <body>
-        <title>{`${t.durum.hataBaslik} | ${t.marka}`}</title>
+        <title>{`${t.baslik} | ${t.marka}`}</title>
         <main id="icerik" className="kabuk-icerik">
           <HataGovdesi error={error} retry={retry} />
         </main>

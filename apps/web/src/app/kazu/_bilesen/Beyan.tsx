@@ -10,7 +10,6 @@ import {
   type BeyanEksigi,
 } from '../_cekirdek/beyan.ts';
 import { kayitlar, kullanimOzeti, type KullanimSatiri } from '../_cekirdek/yz-kayit.ts';
-import '../yol/yol.css';
 
 const B = tr.beyan;
 

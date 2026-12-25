@@ -7,9 +7,24 @@
   listesi o yedek durdukça kayıtlarını tutar (`list_keep_days`).
 - Yedek sağlayıcısı seçilince: `gizlilik.md` 3. bölümdeki işaret, `aydinlatma.md` 4 ve 5, envanter satır 29 ve 35.
 
+## 25 Aralık 2026, on-yuz: ilk beş dakika (on-yuz/ilk-bes-dakika, yol haritası 1.8)
+
+- `/kazu` ve `/kazu/yol` giriş ekranı sunucuda basılır. `YazimMasasi.tsx` ve `Yol.tsx` artık yalnız giriştir; masa `Masa.tsx`,
+  açma işleri `acilis.ts`, harita `YolHaritasi.tsx`. Giriş dosyalarına sözlük, `_editor` ya da `_cekirdek` değeri (tip değil) alan
+  her satır LCP'yi yükseltir: pay bir ya da iki küçük dosyadır (`docs/istekler/kalite-kazu-lcp.md`, Sonuç).
+- Önce masa iner, sonra sekme kilidi alınır. İnemezse hiçbir şey değişmez ve bu söylenir. Kayıt, kilit ve yedek mantığı aynıdır.
+- Aşağıdaki 1.7 bölümünün "KAPI BUGÜN KIRMIZI" notu bu dalla geçersizdir: CI'da (koşu 51789683429) LCP `/kazu` 1959 ile 2365,
+  `/kazu/yol` 2259 ile 2349 ms arası; `kazu-odak` ve `kazu-klavye` yeşil. #157'nin değişiklikleri bu daldadır.
+- `KAZUIST_MODULLER=-ara,-yazma,-tespit`: istenen modül üretimde gizlenir, öntanım açık. Öteki sahiplerin bağlantıları:
+  `docs/istekler/on-yuz-dar-yayin-gizleme.md`.
+- Hata sayfasının metinleri `packages/i18n/tr/hata.json`'da; `ModulGezinmesi` adları kabuktan alır. İkisi her sayfaya iner.
+- Yazı tipleri ikiye bölündü; sınayan `yazi-tipleri.spec.ts`. Tam dosyalar git geçmişindedir.
+- Açık: gerçek telefonda ve Safari'de denenmedi; klavye yüksekliği (300 px) varsayımdır. `infra/karsilama/site` yenilenmedi, canlı
+  ana sayfada `/kazu` bağlantısı bu yüzden yoktur.
+
 ## 25 Aralık 2026, mimar: denetim kaydı silinen hesabı unutur (mimar/denetim-kaydi-silme)
 
-- Migration 0011, ADR-0046 (Önerildi): `account.purge` artık `select audit_log_forget_user($1)` çağırır; numara ve son e-posta
+- Migration 0011, ADR-0046 (kabul edildi): `account.purge` artık `select audit_log_forget_user($1)` çağırır; numara ve son e-posta
   `audit_log`'un her alanından çıkar. Sıra: önce migration, sonra worker-node.
 - `audit_log`'a sütun eklenirse tetikleyici onu kendiliğinden korur. Kişi numarası taşıyacaksa `audit_log_without_user` da değişir.
 - Yeni denetim satırına numara yazmak serbesttir, silmede çıkar. Silmeden sonra yazılan satır çıkmaz: ödeme uyarıları için
@@ -52,6 +67,16 @@
   sunucu aynı anahtara bakar. Önceden verilmiş izin her zaman geri alınır.
 - Açmadan önce: İYS bağlantısı ve doğrulanmış adres denetimi. İstek: `docs/istekler/kimlik-kampanya-izni-kapali.md`.
 
+## 25 Aralık 2026, kalite-guvenlik: yayın kapısı `/kazu`'yu ölçüyor (kalite/kazu-kapisi, yol haritası 1.7)
+
+- `/kazu` ve `/kazu/yol` dört listede: axe (boş hâli ve kullanımdayken, 3 genişlik), CSP ve başlıklar, yetki, Lighthouse.
+- KAPI BUGÜN KIRMIZI, bilerek: LCP CI'da 4,7 ve 3,5 sn (eşik 2,5; `docs/istekler/kalite-kazu-lcp.md`) ve odak kabuğun
+  görünmeyen 28 bağlantısında dolaşıyor (`kazu-odak.spec.ts`; `docs/istekler/kalite-kazu-klavye.md`). Eşik gevşetilmez.
+- Kapı kırmızıyken CI üretim yığını ve yedekten dönme adımlarını atlar, `publish` imaj göndermez.
+- `infra/lighthouse/check-complete.mjs`: LHCI raporu olmayan ya da yönlenen sayfayı sessizce geçiriyordu; artık hata.
+- `/kazu` kendi içinde kayar: taşma denetimi belgeye değil `.kazu` katmanına da bakar (`tests/e2e/specs/_axe.ts`).
+- Klavye testlerinde yalnız `page.keyboard` kullanılır; `click` ve `fill` tuzağı gizler.
+
 ## 25 Aralık 2026, yazma: kaybolmayan metin (yazma/kaybolmayan-metin, yol haritası 1.4)
 
 - `/kazu` taslağı IndexedDB'de (`kazu/_editor/depo.ts`, `taslak-kaydi.ts`); eski kayıt geri okunmadan silinmez. Üstüne
@@ -60,7 +85,6 @@
 - "Yedeği indir" ve "Yedekten aç" (`yedek.ts`, sürümlü dosya). Yedekten açılan taslağın hesap bağı yoktur: hesapta
   yeniden saklanırsa ikinci bir belge olur.
 - Panel artık dipnotlu belgeyi alıyor. Çerez satırları, envanter ve ADR-0042 notu #154 ile işlendi.
-- Açık: "Yedekten aç"ta üstüne yazmaya "hayır" denince de yedekteki yapay zekâ kullanım kaydı cihazdakiyle birleşiyor.
 - Açık: gerçek Safari'de (7 gün kuralı, `beforeunload`, iOS) denenmedi.
 
 ## 25 Aralık 2026, kimlik: rıza ekranı ve "Beni hatırla" (kimlik/riza-ekrani, yol haritası 1.6b)
