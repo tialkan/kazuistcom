@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useRef, useState, type KeyboardEvent } from 'react';
+import { Fragment, useImperativeHandle, useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { durak, sonraki } from './arac.ts';
 
 export interface Arac {
@@ -15,15 +15,33 @@ export interface Arac {
   ayrac?: boolean;
 }
 
+export interface AracOdagi {
+  /** Focus on the tool used last. */
+  odakla(): void;
+}
+
 /** The formatting toolbar. On a narrow screen it is one row that scrolls sideways (kazu.css). */
-export function AracCubugu({ etiket, araclar }: { etiket: string; araclar: readonly Arac[] }) {
+export function AracCubugu({
+  etiket,
+  araclar,
+  onCik,
+  ref,
+}: {
+  etiket: string;
+  araclar: readonly Arac[];
+  /** Escape: back to the text. */
+  onCik: () => void;
+  ref?: Ref<AracOdagi>;
+}) {
   const dugmeler = useRef<(HTMLButtonElement | null)[]>([]);
   const [son, setSon] = useState(0);
   const kapali = araclar.map((a) => !!a.kapali);
   const sekme = durak(kapali, son);
+  useImperativeHandle(ref, () => ({ odakla: () => dugmeler.current[sekme]?.focus() }), [sekme]);
   const tus = (e: KeyboardEvent) => {
     // Alt and an arrow is the browser's own "back".
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'Escape') return onCik();
     const simdi = dugmeler.current.indexOf(document.activeElement as HTMLButtonElement);
     const yeni = simdi < 0 ? null : sonraki(e.key, simdi, kapali);
     if (yeni === null) return;

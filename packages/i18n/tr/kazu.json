@@ -20,6 +20,8 @@
     "yol": "Tez yol haritamı aç",
     "kayitli": "Bu cihazdaki taslağınız",
     "dogrudan": "Bölüm yazmaya hazırsanız doğrudan masayı açın.",
+    "aciliyor": "Masa açılıyor.",
+    "acilamadi": "Masa yüklenemedi. Bağlantınızı denetleyip yeniden deneyin. Kayıtlı metninize dokunulmadı.",
     "betiksiz": "Yazım masası ve yol haritası tarayıcınızda çalışır. Kullanmak için JavaScript'i açın."
   },
   "tanitim": {
@@ -335,6 +337,7 @@
     "kur": {
       "soru": "Tezinizde neredesiniz?",
       "alt": "Programınız, yarıyılınız ve bitirdikleriniz yeterli. Alanınızı da seçerseniz Kazu soruları ona göre sorar.",
+      "kayitli": "Bu cihazda kayıtlı yol haritanız varsa bu form yerine o açılır.",
       "duzey": "Programınız",
       "yariyil": "Kaçıncı yarıyıldasınız?",
       "yariyilIpucu": "Derslerin başladığı dönemden itibaren, süreden sayılmayanlarla birlikte sayın. Kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz (Yönetmelik m. {program}).",
@@ -361,6 +364,11 @@
       "hicbiri": "Hiçbiri",
       "secin": "Bitirdiklerinizi işaretleyin. Hiçbirini bitirmediyseniz \"Hiçbiri\" seçeneğini işaretleyin.",
       "basla": "Yol haritamı çıkar"
+    },
+    "yukleme": {
+      "aciliyor": "Yol haritanız açılıyor.",
+      "acilamadi": "Yol haritası yüklenemedi. Bağlantınızı denetleyip yeniden deneyin. Kayıtlı bilgileriniz duruyor.",
+      "yeniden": "Yeniden dene"
     },
     "duzey": {
       "yl": "Tezli yüksek lisans",

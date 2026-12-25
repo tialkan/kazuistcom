@@ -1,6 +1,8 @@
 /*
  * Local, subset web fonts (Latin, Latin-1, Turkish). Files: apps/web/public/fonts, licences OFL 1.1
  * (see NOTICE.txt there). KzSans and KzMono are renamed subsets of IBM Plex Sans and IBM Plex Mono.
+ * The upright faces come in two files: Turkish text, preloaded by the root layout, and the rest ("-ek"), fetched only by
+ * a page that has such a character (docs/tasarim/yazi-ayir.py).
  */
 @font-face {
   font-family: 'Source Serif 4';
@@ -8,6 +10,22 @@
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
+  unicode-range:
+    U+0020-007E, U+00A0, U+00A7, U+00A9, U+00AB, U+00B7, U+00BB, U+00C2, U+00C7, U+00CE, U+00D6, U+00DB-00DC,
+    U+00E2, U+00E7, U+00EE, U+00F6, U+00FB-00FC, U+011E-011F, U+0130-0131, U+015E-015F, U+2013, U+2018-2019,
+    U+201C-201D, U+2026;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('/fonts/SourceSerif4-ek.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+00A1-00A6, U+00A8, U+00AA, U+00AC-00B6, U+00B8-00BA, U+00BC-00C1, U+00C3-00C6, U+00C8-00CD, U+00CF-00D5,
+    U+00D7-00DA, U+00DD-00E1, U+00E3-00E6, U+00E8-00ED, U+00EF-00F5, U+00F7-00FA, U+00FD-00FF, U+0152-0153,
+    U+201A, U+201E, U+2022, U+2032-2033, U+2039-203A, U+20AC, U+20BA, U+2116, U+2122, U+2190-2193, U+2197,
+    U+2212;
 }
 @font-face {
   font-family: 'Source Serif 4';
@@ -22,6 +40,22 @@
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
+  unicode-range:
+    U+0020-007E, U+00A0, U+00A7, U+00A9, U+00AB, U+00B7, U+00BB, U+00C2, U+00C7, U+00CE, U+00D6, U+00DB-00DC,
+    U+00E2, U+00E7, U+00EE, U+00F6, U+00FB-00FC, U+011E-011F, U+0130-0131, U+015E-015F, U+2013, U+2018-2019,
+    U+201C-201D, U+2026;
+}
+@font-face {
+  font-family: 'KzSans';
+  src: url('/fonts/KzSans-ek.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+00A1-00A6, U+00A8, U+00AA, U+00AC-00B6, U+00B8-00BA, U+00BC-00C1, U+00C3-00C6, U+00C8-00CD, U+00CF-00D5,
+    U+00D7-00DA, U+00DD-00E1, U+00E3-00E6, U+00E8-00ED, U+00EF-00F5, U+00F7-00FA, U+00FD-00FF, U+0152-0153,
+    U+201A, U+201E, U+2022, U+2032-2033, U+2039-203A, U+20AC, U+20BA, U+2116, U+2122, U+2190-2193, U+2197,
+    U+2212;
 }
 @font-face {
   font-family: 'KzMono';

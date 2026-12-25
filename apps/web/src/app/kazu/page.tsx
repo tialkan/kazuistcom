@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
+import { Betiksiz } from './_bilesen/Betiksiz.tsx';
+import type { Tur } from './_bilesen/taslak.ts';
 import { Tanitim } from './_bilesen/Tanitim.tsx';
-import { YazimMasasi } from './_bilesen/YazimMasasi.tsx';
+import { YazimMasasi, type GirisMetni } from './_bilesen/YazimMasasi.tsx';
 import { kazuHesabiAcik } from '../(kabuk)/_kabuk/yayin.ts';
+import { Kolaj } from '../_kolaj/Kolaj.tsx';
 import './kazu.css';
 
 // Linked from the home page and the shell; no index until launch.
@@ -15,7 +19,31 @@ export const metadata: Metadata = {
 /** The on-screen keyboard shrinks the page instead of covering it; older iOS is handled in _editor/gorunen-alan.ts. */
 export const viewport: Viewport = { interactiveWidget: 'resizes-content' };
 
+/** The start screen offers the thesis first: the product is built around it (ADR-0041). */
+const TURLER = (Object.keys(tr.iskelet) as Tur[]).sort((a, b) => Number(b === 'tez') - Number(a === 'tez'));
+
+const { betiksiz: _, ezmeOnay: __, tur, ...G } = tr.giris;
+const metin: GirisMetni = {
+  ...G,
+  turler: TURLER.map((t) => [t, tur[t]] as const),
+  hesap: tr.hesap.ac,
+  yedek: yazim.yedek.ac,
+  silOnay: yazim.ayrilan.silOnay,
+};
+
 /** /kazu: every writing job starts here (ADR-0040). A plain text tool, no scene. */
 export default function Kazu() {
-  return <YazimMasasi hesapAcik={kazuHesabiAcik()} tanitim={<Tanitim metin={tr.tanitim} />} />;
+  return (
+    <YazimMasasi
+      hesapAcik={kazuHesabiAcik()}
+      metin={metin}
+      betiksiz={<Betiksiz />}
+      tanitim={
+        <>
+          <Tanitim metin={tr.tanitim} />
+          <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" sonra />
+        </>
+      }
+    />
+  );
 }

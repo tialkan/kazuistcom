@@ -1,0 +1,189 @@
+import tr from '@kazuist/i18n/tr/kazu.json';
+import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
+import { BOS_CALISMA, type PmDugum } from '../_cekirdek/analiz.ts';
+import {
+  bagi,
+  imza,
+  tarayiciDeposu,
+  yerelKopya,
+  type Bag,
+  type Belge,
+  type Icerik,
+} from '../_cekirdek/hesap.ts';
+import { kayitlariBirlestir } from '../_cekirdek/yz-kayit.ts';
+import { taninmayanIcerik } from '../_editor/icerik.ts';
+import type { SekmeKilidi } from '../_editor/sekme.ts';
+import type { TaslakKaydi } from '../_editor/taslak-kaydi.ts';
+import { YEDEK_EN_COK, yedekCoz } from '../_editor/yedek.ts';
+import { oku, type Taslak, type Tur } from './taslak.ts';
+import { YOL_ANAHTARI } from './yol-anahtari.ts';
+
+export type Uygula = (i: Icerik, bag: Bag) => Promise<boolean>;
+
+const TURLER = Object.keys(tr.iskelet) as Tur[];
+
+/** What keeps a stored text from being opened in this editor; see icerik.ts. */
+export const acilamayan = (govde: unknown): string[] =>
+  govde === undefined || govde === null ? [] : taninmayanIcerik(govde as PmDugum);
+
+/** The student's name for an unknown node or mark. */
+export const turAdi = (t: string) =>
+  t === 'yapi' ? yazim.acilamadi.yapi : ((yazim.word.tur as Record<string, string>)[t] ?? t);
+
+/** The draft as the account keeps it. */
+export const taslakIcerigi = ({ baslik, ...body }: Taslak): Icerik => ({ title: baslik.slice(0, 200), body });
+
+/** The draft in an account document, or null when it holds none this version can open. */
+export function icerikten({ title, body }: Icerik): Taslak | null {
+  const { tur, govde, calisma } = body as Partial<Taslak>;
+  if ((govde as { type?: unknown } | undefined)?.type !== 'doc') return null;
+  if (acilamayan(govde).length) return null;
+  return {
+    tur: TURLER.find((t) => t === tur) ?? 'tez',
+    baslik: title,
+    govde,
+    ...(calisma ? { calisma } : {}),
+  };
+}
+
+/**
+ * Another draft replaces the only one saved here, so ask first, unless the account holds the same text. The record is
+ * read again before this (`sahipOl`): another tab may have saved since.
+ */
+function ezmeOnayi(yerel: TaslakKaydi): boolean {
+  const eski = oku(yerel);
+  if (!eski) return true;
+  if (yerel.bag && yerel.bag.imza === imza(taslakIcerigi(eski))) return true;
+  const ad = eski.baslik?.trim() || tr.giris.adsiz;
+  return window.confirm(tr.giris.ezmeOnay.replace('{ad}', () => ad));
+}
+
+/** Skeleton document: one heading per section of the chosen type, each followed by an empty paragraph. */
+function iskelet(tur: Tur) {
+  return {
+    type: 'doc',
+    content: Object.values(tr.iskelet[tur]).flatMap((b) => [
+      { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: b }] },
+      { type: 'paragraph' },
+    ]),
+  };
+}
+
+/** The ways a draft gets on the desk. Each one asks for the draft (sekme.ts) before it reads or replaces anything. */
+export function acilis({
+  yerel,
+  kilit,
+  ac,
+  kapat,
+  mesaj,
+}: {
+  yerel: TaslakKaydi;
+  kilit: SekmeKilidi;
+  /** Puts a draft on the desk; the desk is built again around it. */
+  ac: (t: Taslak) => void;
+  /** Back to the start screen. */
+  kapat: () => void;
+  mesaj: (m: string) => void;
+}) {
+  /** Makes this tab the writing one, asking the other tab first, and reads the newest record. */
+  const sahipOl = async () => {
+    if (!(await kilit.dene())) {
+      if (!window.confirm(yazim.sekme.onay)) return false;
+      if ((await kilit.devral()) !== 'tamam') {
+        mesaj(yazim.sekme.alinamadi);
+        return false;
+      }
+    }
+    await yerel.benimse();
+    return true;
+  };
+  /** Opens a text of the account. */
+  const uygula: Uygula = async (i, bag) => {
+    const t = icerikten(i);
+    if (!t || !(await yerel.yaz(t, bag))) return false;
+    ac(t);
+    return true;
+  };
+  return {
+    uygula,
+    /** The desk again, from what is stored now. */
+    async yeniden() {
+      await yerel.benimse();
+      const t = oku(yerel);
+      if (t) ac(t);
+      else kapat();
+    },
+    async devam(kayitli: Taslak | null) {
+      if (await kilit.dene()) await yerel.benimse();
+      else await yerel.yukle();
+      const t = oku(yerel) ?? kayitli;
+      if (t) ac(t);
+    },
+    async baslat(tur: Tur, baslik: string) {
+      if (!(await sahipOl())) return;
+      if (!ezmeOnayi(yerel)) return kilit.birak();
+      yerel.yeni();
+      ac({ tur, baslik, govde: iskelet(tur), calisma: BOS_CALISMA });
+    },
+    async hesaptanAc(b: Belge) {
+      if (!(await sahipOl())) return true;
+      if (!ezmeOnayi(yerel)) {
+        kilit.birak();
+        return true;
+      }
+      return uygula(b, bagi(b));
+    },
+    async ayrilaniAc(no: string) {
+      if (!(await sahipOl())) return;
+      if (!(await yerel.ayrilaniAc(no))) return mesaj(yazim.yedek.hata.yazilamadi);
+      const t = oku(yerel);
+      if (t) ac(t);
+    },
+    /** Restores a backup file. Nothing that is here is replaced without a yes. */
+    async yedektenAc(dosya: File) {
+      const H = yazim.yedek.hata;
+      if (dosya.size > YEDEK_EN_COK) return mesaj(H.buyuk);
+      const sonuc = yedekCoz(await dosya.text());
+      if (!sonuc.ok) {
+        if (sonuc.neden !== 'tanimaz') return mesaj(H[sonuc.neden]);
+        const turler = sonuc.turler.map(turAdi).join(', ');
+        return mesaj(H.tanimaz.replace('{turler}', () => turler));
+      }
+      const { yolculuk, yz } = sonuc.yedek;
+      const gelen = sonuc.yedek.taslak as Taslak | null;
+      const depo = tarayiciDeposu();
+      if (yz && depo) kayitlariBirlestir(yz, depo);
+      let acilacak: Taslak | null = null;
+      if (gelen) {
+        if (!(await sahipOl())) return;
+        const eski = oku(yerel);
+        const fark = eski && imza(taslakIcerigi(eski)) !== imza(taslakIcerigi(gelen));
+        const onay =
+          !fark ||
+          window.confirm(
+            yazim.yedek.onay
+              .replace('{eski}', () => eski.baslik?.trim() || tr.giris.adsiz)
+              .replace('{yeni}', () => gelen.baslik?.trim() || tr.giris.adsiz),
+          );
+        // The same text is here already: open that one, or its account link would be lost for nothing.
+        if (eski && !fark) acilacak = eski;
+        else if (onay) {
+          if (fark && !(await yerel.ayir(JSON.stringify(eski), 'degistirildi'))) return mesaj(H.yazilamadi);
+          // No account link: the file may be older than the account copy and must not be sent over it unasked.
+          if (!(await yerel.yaz(gelen, null))) return mesaj(H.yazilamadi);
+          acilacak = gelen;
+        } else kilit.birak();
+      }
+      if (yolculuk) {
+        const yol = yerelKopya(YOL_ANAHTARI);
+        const eski = yol.oku();
+        const govde = (v: object) => imza({ title: '', body: v as Record<string, unknown> });
+        if (!eski || (govde(eski) !== govde(yolculuk) && window.confirm(yazim.yedek.yolOnay))) {
+          if (!(await yol.yaz(yolculuk, null))) return mesaj(H.yazilamadi);
+          if (!gelen) mesaj(yazim.yedek.yolAcildi);
+        }
+      }
+      if (acilacak) ac(acilacak);
+    },
+  };
+}

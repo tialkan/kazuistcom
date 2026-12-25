@@ -1,3 +1,6 @@
+/* The styles of the answers come along: every file before the first screen costs a phone one more round trip. */
+@import './yol/yol.css';
+
 /* /kazu: full screen above the product shell, on the same paper, ink and type. Collage only around the writing (start
    screens, stage titles), never in the editor or in the consent and preview boxes (ADR-0040, ADR-0043). */
 .kazu {
@@ -10,6 +13,10 @@
   font-family: var(--kz-font-body);
   font-size: 16px;
   line-height: 1.5;
+}
+/* The product shell lies under this layer: what cannot be seen must not take the focus either (WCAG 2.4.11). */
+body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
+  display: none;
 }
 .kazu h1,
 .kazu h2,
@@ -166,15 +173,6 @@
   padding: 10px 14px;
   border-left: 4px solid var(--kz-color-warning);
   background: var(--kz-color-surface-muted);
-}
-/* unseen but in its place until the page knows whether this browser holds a journey */
-.kazu-giris__kutu--bekliyor {
-  visibility: hidden;
-}
-@media (scripting: none) {
-  .kazu-giris__kutu--bekliyor {
-    display: none;
-  }
 }
 .kazu-alan {
   display: grid;
@@ -942,7 +940,8 @@
   display: block;
 }
 
-/* collage */
+/* collage. On a phone it would come under everything else, seen by few and downloaded by all: about 50 KB before the
+   first question can be answered (docs/istekler/kalite-kazu-lcp.md). Not displayed, a lazy image is not downloaded. */
 .kazu-kolaj {
   grid-area: kolaj;
   justify-self: center;
@@ -990,6 +989,11 @@
   }
   .kazu-asama__kolaj {
     height: 7.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .kazu-kolaj {
+    display: none;
   }
 }
 
@@ -1056,11 +1060,23 @@
   outline: 2px solid var(--kz-color-focus);
   outline-offset: 2px;
 }
+/* stays in sight of the button that was pressed, wherever the page is scrolled */
 .kazu-giris__mesaj {
+  position: sticky;
+  bottom: 12px;
+  z-index: 1;
   margin: 8px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--kz-color-text-muted);
+  border-radius: var(--kz-radius-sm);
+  background: var(--kz-color-surface);
 }
 .kazu-giris__mesaj:empty {
-  margin: 0;
+  display: none;
+}
+.kazu button[aria-disabled='true'] {
+  color: var(--kz-color-text-muted);
+  cursor: default;
 }
 .kazu-ayrilan {
   margin-top: 16px;
@@ -1090,6 +1106,25 @@
 /* when storage is full, the text and the warning come before the panel */
 @media (max-width: 900px) {
   .kazu-masa:has(.kazu-yedek--dolu) .kazu-panel {
+    display: none;
+  }
+}
+
+/* how to leave the text by keyboard; no use on a touch screen, and no room for it there */
+.kazu-klavye {
+  margin: 0;
+  padding: 4px 16px;
+  border-top: 1px solid var(--kz-color-border);
+  color: var(--kz-color-text-muted);
+  font-size: 0.85rem;
+}
+@media (max-width: 900px) {
+  .kazu-klavye:not(.kazu-klavye--liste) {
+    display: none;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .kazu-klavye {
     display: none;
   }
 }
