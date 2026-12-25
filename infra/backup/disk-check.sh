@@ -30,6 +30,8 @@ problems=""
 [ "$inodes" -lt "$limit" ] || problems="${problems}inode "
 if [ "$backup_age_h" -lt 0 ] || [ "$backup_age_h" -ge "$max_age_h" ]; then problems="${problems}backup-age "; fi
 if [ "$deletions_age_h" -lt 0 ] || [ "$deletions_age_h" -ge 2 ]; then problems="${problems}deletion-list "; fi
+# A deleted account is active: the database is older than the list, or support reopened it (docs/runbook/yedek.md).
+if [ "$(cat "$WORK_DIR/deletions-active" 2>/dev/null || echo 0)" != "0" ]; then problems="${problems}deleted-account-active "; fi
 if [ "$oldest_days" -lt 0 ] || [ "$oldest_days" -gt $((KEEP_DAYS + 1)) ]; then problems="${problems}retention "; fi
 
 fields="\"disk_pct\":${space},\"inode_pct\":${inodes},\"backup_age_hours\":${backup_age_h}"

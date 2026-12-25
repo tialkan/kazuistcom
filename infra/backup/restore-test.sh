@@ -131,10 +131,7 @@ fi
 # The deletion list works on this backup too (docs/runbook/yedek.md, "Silinen hesaplar").
 if [ -f "$WORK_DIR/deletions.tsv" ]; then
   log "deletion list applied" "$(deletion_sql "$name" "$PG_DB" "$WORK_DIR/deletions.tsv" reapply)"
-  # The session above is over and its list with it: compare the ids by hand.
-  back=$(cut -f1 "$WORK_DIR/deletions.tsv" | docker exec -i "$name" psql -U "$PG_USER" -d "$PG_DB" -v ON_ERROR_STOP=1 -tAq \
-    -c "CREATE TEMP TABLE l (id uuid)" -c "COPY l FROM stdin" \
-    -c "SELECT count(*) FROM users u JOIN l ON l.id = u.id WHERE u.deleted_at IS NULL")
+  back="$(listed_active "$name" "$PG_DB")"
   [ "$back" = "0" ] || die "${back} deleted accounts are active in the restored database"
 fi
 docker rm -f "$name" >/dev/null

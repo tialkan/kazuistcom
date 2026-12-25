@@ -9,6 +9,8 @@
 #   backup.sh deletions
 #                      refreshes the deletion list (docs/runbook/yedek.md, "Silinen hesaplar") and uploads it when it
 #                      changed. Runs every 15 minutes, so a deletion request is not lost with the server.
+#   backup.sh reopened <account id>
+#                      takes an account off the deletion list after support has reopened it.
 #   backup.sh expire   retention and prune only, for the case where the backup itself has been failing for days.
 #   backup.sh snapshots
 #                      lists snapshots.
@@ -50,11 +52,23 @@ case "$MODE" in
     check_retention
     # A running backup or prune can take a while; the list waits for it instead of failing.
     take_lock 1200
-    export_deletions "$(find_container "$PG_LABEL")"
+    pg="$(find_container "$PG_LABEL")"
+    export_deletions "$pg"
     if [ "$(sha256sum <"$WORK_DIR/deletions.tsv" | cut -d' ' -f1)" != "$(cat "$WORK_DIR/deletions-uploaded" 2>/dev/null)" ]; then
+      fetch_deletions || true
+      export_deletions "$pg"
       upload_deletions
     fi
     date -u +%Y-%m-%dT%H:%M:%SZ >"$WORK_DIR/last-deletions"
+    exit 0
+    ;;
+  reopened)
+    [[ "${2:-}" =~ ^[0-9a-f-]{36}$ ]] || die "account id missing"
+    take_lock 1200
+    fetch_deletions || die "no deletion list"
+    awk -F '\t' -v id="$2" '$1 != id' "$WORK_DIR/deletions.tsv" >"$WORK_DIR/deletions.tsv.new"
+    mv "$WORK_DIR/deletions.tsv.new" "$WORK_DIR/deletions.tsv"
+    upload_deletions
     exit 0
     ;;
   expire)
@@ -99,6 +113,7 @@ restic_run backup --host "$RESTIC_HOST" --tag postgres --no-scan /backup/postgre
 log "postgres uploaded"
 
 # 2. Deletion list, after the dump: it is never older than the database it will be applied to.
+fetch_deletions || true
 export_deletions "$pg"
 upload_deletions
 date -u +%Y-%m-%dT%H:%M:%SZ >"$WORK_DIR/last-deletions"
