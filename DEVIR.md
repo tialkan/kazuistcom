@@ -4,7 +4,8 @@
   açma işleri `acilis.ts`, harita `YolHaritasi.tsx`. Giriş dosyalarına sözlük, `_editor` ya da `_cekirdek` değeri (tip değil) alan
   her satır LCP'yi yükseltir: pay bir ya da iki küçük dosyadır (`docs/istekler/kalite-kazu-lcp.md`, Sonuç).
 - Önce masa iner, sonra sekme kilidi alınır. İnemezse hiçbir şey değişmez ve bu söylenir. Kayıt, kilit ve yedek mantığı aynıdır.
-- Kapı testleri yeşil: kabuk bu iki sayfada `display: none`, araç çubuğu tek durak, Alt+F10 ve Esc, odak kaybolmuyor.
+- Aşağıdaki 1.7 bölümünün "KAPI BUGÜN KIRMIZI" notu bu dalla geçersizdir: CI'da (koşu 51789683429) LCP `/kazu` 1959 ile 2365,
+  `/kazu/yol` 2259 ile 2349 ms arası; `kazu-odak` ve `kazu-klavye` yeşil. #157'nin değişiklikleri bu daldadır.
 - `KAZUIST_MODULLER=-ara,-yazma,-tespit`: istenen modül üretimde gizlenir, öntanım açık. Öteki sahiplerin bağlantıları:
   `docs/istekler/on-yuz-dar-yayin-gizleme.md`.
 - Hata sayfasının metinleri `packages/i18n/tr/hata.json`'da; `ModulGezinmesi` adları kabuktan alır. İkisi her sayfaya iner.
@@ -52,7 +53,7 @@
 ## 25 Aralık 2026, kalite-guvenlik: yayın kapısı `/kazu`'yu ölçüyor (kalite/kazu-kapisi, yol haritası 1.7)
 
 - `/kazu` ve `/kazu/yol` dört listede: axe (boş hâli ve kullanımdayken, 3 genişlik), CSP ve başlıklar, yetki, Lighthouse.
-- Kapı yazıldığı gün kırmızıydı (düzeltme: yukarıda, 1.8): LCP CI'da 4,7 ve 3,5 sn (eşik 2,5; `docs/istekler/kalite-kazu-lcp.md`) ve odak kabuğun
+- KAPI BUGÜN KIRMIZI, bilerek: LCP CI'da 4,7 ve 3,5 sn (eşik 2,5; `docs/istekler/kalite-kazu-lcp.md`) ve odak kabuğun
   görünmeyen 28 bağlantısında dolaşıyor (`kazu-odak.spec.ts`; `docs/istekler/kalite-kazu-klavye.md`). Eşik gevşetilmez.
 - Kapı kırmızıyken CI üretim yığını ve yedekten dönme adımlarını atlar, `publish` imaj göndermez.
 - `infra/lighthouse/check-complete.mjs`: LHCI raporu olmayan ya da yönlenen sayfayı sessizce geçiriyordu; artık hata.
