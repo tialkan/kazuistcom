@@ -73,6 +73,10 @@ yeni karar içermez.
 | 2026-12-25 | İş sırası | Güven, kapalı prova, yayın, derinlik, genişleme; güncel plan yol haritasıdır (orkestra varsayılanı) | `docs/yol-haritasi.md` |
 | 2026-12-25 | Kurumun YZ kuralı | "İzin vermiyor" cevabında Kazu'ya gönderim kapanır; "bilmiyorum" cevabında bölüm ve öneri metni kapalı kalır (orkestra varsayılanı) | `docs/yol-haritasi.md` bölüm 7 |
 | 2026-12-25 | Ürünün tanıtımdaki adı | "Sanal danışman" sözü avukat cevabına kadar arayüzde ve tanıtımda kullanılmaz (orkestra varsayılanı) | `docs/yol-haritasi.md` bölüm 7 |
+| 2026-12-26 | Karar yetkisi | Tarık: "bana sorma artık"; geri alınabilir kararları orkestra verir ve bildirir. DNS, canlı ödeme, veri silme, yıkıcı migration, satın alma ve hukuki metnin yayımı Tarık'ta kalır | sohbet |
+| 2026-12-26 | Silinen hesabın denetim kaydı | Kabul | ADR-0046 |
+| 2026-12-26 | Yayına kalan iş sırası | H1-H10; 4.6 ve 4.7 çıktı, 4.1 ve 4.2 daraldı (orkestra kararı, dört uzmanın incelemesi) | `docs/yol-haritasi.md` bölüm 5 |
+| 2026-12-26 | Word merkezli çalışma | Yön kabul; tam Word editörü hedeflenmez. Salt okunur Word açma provadaki cevaba kadar bekler (orkestra kararı) | `docs/yol-haritasi.md` bölüm 5 |
 | 2026-12-26 | Savunma cevapları ve yapay zekâ | Orkestra kararı (26 Aralık 2026): kurumu taslak yüklemeyi yasaklayan, "bilmiyorum" diyen ya da ücretsiz model seçen öğrencide savunma adımı da yapay zekâya kapanır; sabit sorular kalır, konu ve yeterlik açık kalır. Gerekçe: cevaplar yayımlanmamış tezin özetidir, aynı içerikteki iddia kartı zaten kapalıdır. Kanıtın sınırı: savunma hazırlığını taslak yükleme sayan açık bir kurum hükmü bulunmadı; karar kendi kuralımızla tutarlılığa dayanır. Kurumlar aksini yazılı söylerse yeniden açılır. 25 Aralık tarihli iki varsayılanı bu noktada değiştirir | `docs/yol-haritasi.md` bölüm 7, karar 1 ve 2; `kural.ts` |
 
 Onay bekleyen ADR'ler: 0033, 0038, 0039.

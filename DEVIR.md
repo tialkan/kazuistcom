@@ -21,6 +21,13 @@
   listesi o yedek durdukça kayıtlarını tutar (`list_keep_days`).
 - Yedek sağlayıcısı seçilince: `gizlilik.md` 3. bölümdeki işaret, `aydinlatma.md` 4 ve 5, envanter satır 29 ve 35.
 
+## Heyet kararı ve kalan on iş (orkestra, 26 Aralık 2026)
+
+- Dört uzman ürünü bağımsız inceledi, tez danışmanı ile denetçi on önermeyi tartıştı. Sonuç: `docs/yol-haritasi.md` bölüm 5, "Son sıra".
+- Çalışan: H1 (kimlik), H2 (yazma), H3 (tez-danismani), H4 (yz-gecidi). Sıradaki: H5 (on-yuz), H6, H7, H8, H9.
+- Tarık'ı bekleyen: H10 (OpenRouter anahtarı, sunucu, prova öğrencileri) ve bölüm 6 listesi.
+- Denenmeyen: gerçek öğrenci, gerçek model cevabı, gerçek Safari ve telefon, gerçek Word panosu.
+
 ## 25 Aralık 2026, on-yuz: ilk beş dakika (on-yuz/ilk-bes-dakika, yol haritası 1.8)
 
 - `/kazu` ve `/kazu/yol` giriş ekranı sunucuda basılır. `YazimMasasi.tsx` ve `Yol.tsx` artık yalnız giriştir; masa `Masa.tsx`,
