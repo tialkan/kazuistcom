@@ -5,11 +5,11 @@ import { Dugme } from '@kazuist/ui';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import byok from '@kazuist/i18n/tr/byok.json' with { type: 'json' };
 import { getMe } from '@/server/auth/account';
-import { pendingConsents, staffReady } from '@/server/auth/account-view';
+import { pendingTexts, staffReady } from '@/server/auth/account-view';
 import { requirePageSession } from '@/server/auth/page-session';
 import { findProfession } from '@/server/auth/professions';
 import styles from '../_bilesen/hesap.module.css';
-import { CikisDugmesi, ProfilFormu, RizaKutusu } from '../_bilesen/HesapEylemleri';
+import { AydinlatmaHatirlatma, CikisDugmesi, KosulHatirlatma, ProfilFormu } from '../_bilesen/HesapEylemleri';
 import { doldur } from '../_bilesen/istek';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
@@ -41,8 +41,8 @@ export default async function HesapPage() {
   const { principal, ctx } = await requirePageSession('/hesap');
   const me = await getMe(ctx, principal.userId);
   if (!me) redirect('/giris');
-  const [eksik, { staff }] = await Promise.all([
-    pendingConsents(ctx, principal.userId),
+  const [{ terms, notice }, { staff }] = await Promise.all([
+    pendingTexts(ctx, principal.userId),
     staffReady(ctx, principal),
   ]);
   const meslek = me.targetProfession ? findProfession(me.targetProfession)?.label : undefined;
@@ -53,7 +53,8 @@ export default async function HesapPage() {
         <p className="sayfa-ust__giris">{s.aciklama}</p>
         <Kolaj ad="hesap" />
       </header>
-      {eksik.length ? <RizaKutusu eksik={eksik} /> : null}
+      {terms ? <KosulHatirlatma surum={terms.version} degisti={terms.changed} /> : null}
+      {notice ? <AydinlatmaHatirlatma surum={notice.version} degisti={notice.changed} /> : null}
       {principal.emailVerified ? null : (
         <section className={`${styles.kutu} ${styles['kutu--uyari']}`} aria-labelledby="hesap-eposta-uyari">
           <h2 id="hesap-eposta-uyari">{e.uyariBaslik}</h2>

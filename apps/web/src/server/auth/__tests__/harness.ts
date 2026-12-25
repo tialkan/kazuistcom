@@ -6,6 +6,9 @@ import { migrationsFolder } from '@kazuist/db';
 import { drizzle } from 'drizzle-orm/pglite';
 import { eq } from 'drizzle-orm';
 import { migrate } from 'drizzle-orm/pglite/migrator';
+import { drizzle as drizzleNode } from 'drizzle-orm/node-postgres';
+import { migrate as migrateNode } from 'drizzle-orm/node-postgres/migrator';
+import pg from 'pg';
 import type { AuthConfig } from '../auth.ts';
 import { createAuthContext, setAuthContext, type AuthContext } from '../context.ts';
 import { schema, type Db } from '../db.ts';
@@ -36,7 +39,24 @@ export async function createHarness(
   const pg = await PGlite.create({ extensions: { vector, pg_trgm } });
   const raw = drizzle(pg, { schema });
   await migrate(raw, { migrationsFolder });
-  const db = raw as unknown as Db;
+  return { pg, ...harnessOn(raw as unknown as Db, opts) };
+}
+
+/**
+ * The same harness on a PostgreSQL server (KAZUIST_IT_DATABASE_URL). The database must be disposable: migrations are
+ * applied to it, and every test uses fresh addresses because runs share it.
+ */
+export async function createServerHarness(
+  url: string,
+  opts: { config?: Partial<AuthConfig>; mailer?: Mailer } = {},
+): Promise<Omit<Harness, 'pg'> & { pg: { close(): Promise<void> } }> {
+  const pool = new pg.Pool({ connectionString: url, max: 4 });
+  const raw = drizzleNode(pool, { schema });
+  await migrateNode(raw, { migrationsFolder });
+  return { pg: { close: () => pool.end() }, ...harnessOn(raw as unknown as Db, opts) };
+}
+
+function harnessOn(db: Db, opts: { config?: Partial<AuthConfig>; mailer?: Mailer }): Omit<Harness, 'pg'> {
   const mailer = new MemoryMailer();
   const clock = { now: new Date() };
   const hookCalls: string[] = [];
@@ -65,7 +85,7 @@ export async function createHarness(
     },
   });
   setAuthContext(ctx);
-  return { pg, db, ctx, mailer, clock, hookCalls };
+  return { db, ctx, mailer, clock, hookCalls };
 }
 
 let ipSeq = 0;

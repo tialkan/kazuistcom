@@ -1,6 +1,7 @@
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { passkeyClient } from '@better-auth/passkey/client';
 import { createAuthClient } from 'better-auth/client';
+import { rememberHeader } from '@/server/auth/remember-header';
 
 /**
  * Better Auth browser client, used only for the WebAuthn ceremonies (navigator.credentials). Every other
@@ -15,15 +16,20 @@ function yeniIstemci() {
   });
 }
 
+/** The choice for the sign in paths whose body has no field for it (server/auth/remember-me.ts). */
+export const hatirlaBasligi = (hatirla: boolean): Record<string, string> => ({
+  [rememberHeader]: hatirla ? '1' : '0',
+});
+
 let istemci: ReturnType<typeof yeniIstemci> | undefined;
 const al = () => (istemci ??= yeniIstemci());
 
 export const passkeyDestekleniyor = () =>
   typeof window !== 'undefined' && typeof window.PublicKeyCredential === 'function';
 
-/** Sign in with a passkey; true when a session was opened. */
-export async function passkeyIleGiris(): Promise<boolean> {
-  const r = await al().signIn.passkey();
+/** Sign in with a passkey; true when a session was opened. `hatirla` is the "Beni hatırla" box. */
+export async function passkeyIleGiris(hatirla: boolean): Promise<boolean> {
+  const r = await al().signIn.passkey({ fetchOptions: { headers: hatirlaBasligi(hatirla) } });
   return !r?.error;
 }
 

@@ -49,7 +49,7 @@
     },
     "kayit": {
       "baslik": "Hesap oluşturun",
-      "aciklama": "Hesap oluşturmak için kullanım koşullarını kabul etmeniz ve aydınlatma metnini okumanız gerekir."
+      "aciklama": "Hesap oluşturmak için kullanım koşullarını kabul etmeniz gerekir."
     },
     "eposta": {
       "baslik": "E-posta doğrulaması",
@@ -226,11 +226,21 @@
       "islemHata": "Hesabınız kapatılamadı. Lütfen yeniden deneyin."
     },
     "riza": {
-      "baslik": "Güncel metinleri onaylayın",
-      "aciklama": "Kullanım koşullarının veya aydınlatma metninin güncel sürümünü henüz onaylamadınız.",
-      "dugme": "Onaylayın",
-      "tamam": "Onayınız kaydedildi.",
-      "hata": "Onayınız kaydedilemedi. Lütfen yeniden deneyin."
+      "baslik": "Kullanım koşulları değişti",
+      "aciklama": "Kazuist'i kullanmayı sürdürmek için güncel kullanım koşullarını kabul edin.",
+      "ilkBaslik": "Kullanım koşullarını kabul edin",
+      "ilkAciklama": "Kazuist'i kullanmak için kullanım koşullarını kabul etmeniz gerekir.",
+      "dugme": "Kabul ediyorum",
+      "tamam": "Kaydedildi.",
+      "hata": "Kaydedilemedi. Lütfen yeniden deneyin."
+    },
+    "aydinlatma": {
+      "baslik": "Aydınlatma metnimiz güncellendi",
+      "aciklama": "Neyin değiştiğini {aydinlatma} okuyabilirsiniz.",
+      "ilkBaslik": "Aydınlatma metnimiz",
+      "dugme": "Okudum ve anladım",
+      "tamam": "Kaydedildi.",
+      "hata": "Kaydedilemedi. Lütfen yeniden deneyin."
     },
     "parola": {
       "baslik": "Parolanızı sıfırlayın",
@@ -517,11 +527,15 @@
     "bekleyin": "Gönderiliyor",
     "kayitBaglanti": "Hesabınız yok mu? Hesap oluşturun.",
     "girisBaglanti": "Hesabınız var mı? Giriş yapın.",
-    "riza": "{kosullar} okudum ve kabul ediyorum. {aydinlatma} okudum.",
+    "riza": "{kosullar} kabul ediyorum, 18 yaşını doldurdum.",
+    "aydinlatma": "Kişisel verilerinizi nasıl işlediğimizi {aydinlatma} okuyabilirsiniz.",
     "rizaKosullar": "Kullanım koşullarını",
-    "rizaAydinlatma": "Aydınlatma metnini",
-    "rizaGerekli": "Devam etmek için kullanım koşullarını kabul etmeniz gerekir.",
-    "rizaKayitHata": "Hesabınız oluşturuldu ancak onayınız kaydedilemedi. Hesabım sayfasında yeniden onaylayabilirsiniz.",
+    "rizaAydinlatma": "aydınlatma metninden",
+    "rizaGerekli": "Devam etmek için kullanım koşullarını kabul etmeniz ve 18 yaşını doldurmuş olmanız gerekir.",
+    "rizaKayitHata": "Hesabınız oluşturuldu, ancak koşulları kabul ettiğiniz kaydedilemedi. Hesabım sayfasında yeniden kabul edebilirsiniz.",
+    "kampanya": "Kampanya ve duyurular (isteğe bağlı)",
+    "kampanyaKayitHata": "Hesabınız oluşturuldu, ancak kampanya tercihiniz kaydedilemedi. Bildirimler sayfasından yeniden seçebilirsiniz.",
+    "hatirla": "Beni hatırla (30 gün, çerez kullanır)",
     "parolaUnuttum": "Parolanızı mı unuttunuz?",
     "kodlaDevam": "Parola yerine tek kullanımlık kod isteyin",
     "parolaylaDevam": "Parolayla devam edin",
