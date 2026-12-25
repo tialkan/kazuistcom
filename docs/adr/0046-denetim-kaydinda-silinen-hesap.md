@@ -31,7 +31,7 @@ Dolaylı bağlar (satır numara taşımaz, başka tabloya götürür):
 |---|---|
 | `diff.purgeJobId` ve `jobs.payload.userId` | İş satırı silinince: biten 14 gün, başarısız 90 gün (`JOB_RETENTION_DAYS`). Yedeğin silme listesi biten işi okuduğu için iş satırına dokunulmaz |
 | Sipariş, abonelik ve iade talebi numaraları | Kopmaz: saklanan mali kayıt, adsız `users` satırına bağlıdır (`retainedReferences`) |
-| `kvkk_request` numarası | Kopmaz: `kvkk_requests.contact_email` alanına `silindi-<numara>@kazuist.invalid` yazılıyor. Bu ADR değiştirmiyor, "Açık kalanlar" 2 |
+| `kvkk_request` numarası | Kopmaz: `kvkk_requests.contact_email` alanına `silindi-<numara>@kazuist.invalid` yazılıyordu; aynı PR'da sabit adres oldu. Tetikleyici bunu değiştirmiyor, "Açık kalanlar" 2 |
 | Oturum ve bildirim cihazı numaraları | Hesapla birlikte; o satırlar silinir |
 
 **İki özet farkı.** Web tarafı numarayı sunucu sırrıyla özetler; veritabanı tek başına eşleyemez. 0006 tetikleyicisi
@@ -113,6 +113,5 @@ Yerel PostgreSQL 18.6'da, 200.000 satırda ölçüldü: 3,7 ile 4,0 saniye; sür
 1. **Silmeden sonra yazılan satırlar.** Mali kaydı olan hesap adsız kalır ve numarası değişmez; tablodaki 3. sıradaki üç
    uyarı silmeden sonra da yazılabilir ve ham numarayı yeniden koyar. Düzeltme yazım yerindedir:
    `docs/istekler/mimar-denetim-kaydi-odeme.md`.
-2. **`kvkk_requests.contact_email`** silmeden sonra numarayı mezar taşı adresinin içinde taşır. Sabit bir adres
-   yeterlidir; yedek SQL'i bu alanı okumaz: `docs/istekler/mimar-kvkk-mezar-tasi-kimlik.md`.
+2. **`kvkk_requests.contact_email`** kapandı: alan artık herkeste aynı sabit adresi taşır (`docs/istekler/mimar-kvkk-mezar-tasi-kimlik.md`).
 3. Serbest metinde yalnız hesabın son e-postası aranır. Ad, telefon ya da eski adres yazıldıysa kalır.
