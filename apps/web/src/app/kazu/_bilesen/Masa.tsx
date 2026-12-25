@@ -10,6 +10,7 @@ import { imza, type Icerik } from '../_cekirdek/hesap.ts';
 import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
 import { cevaplariCoz } from '../_cekirdek/yorum.ts';
 import { AracCubugu, type Arac, type AracOdagi } from '../_editor/AracCubugu.tsx';
+import { BASLIKLAR, seviye } from '../_editor/baslik.ts';
 import {
   dipnotaDon,
   dipnotEkle,
@@ -147,8 +148,7 @@ export function Masa({
     selector: ({ editor: e }) =>
       e
         ? {
-            h2: e.isActive('heading', { level: 2 }),
-            h3: e.isActive('heading', { level: 3 }),
+            baslik: BASLIKLAR.find((n) => e.isActive('heading', { level: seviye(n) })) ?? 0,
             b: e.isActive('bold'),
             i: e.isActive('italic'),
             ul: e.isActive('bulletList'),
@@ -389,8 +389,6 @@ export function Masa({
   const bicimler = useMemo(
     () =>
       [
-        ['h2', tr.arac.baslik, () => zincir()?.toggleHeading({ level: 2 }).run()],
-        ['h3', tr.arac.altBaslik, () => zincir()?.toggleHeading({ level: 3 }).run()],
         ['b', tr.arac.kalin, () => zincir()?.toggleBold().run()],
         ['i', tr.arac.italik, () => zincir()?.toggleItalic().run()],
         ['ul', tr.arac.liste, () => zincir()?.toggleBulletList().run()],
@@ -400,8 +398,22 @@ export function Masa({
     [editor],
   );
   const kapali = !yazabilir;
+  const basliklar: Arac[] = BASLIKLAR.map((n) => {
+    const ad = yazim.baslik.duzey.replace('{n}', String(n));
+    return {
+      ad,
+      yazi: String(n),
+      ...(n === 1 ? { grup: yazim.baslik.etiket } : {}),
+      ipucu: yazim.baslik.kisayol.replaceAll('{n}', String(n)),
+      kisayol: `Control+Alt+${n} Meta+Alt+${n}`,
+      basili: durum?.baslik === n,
+      kapali,
+      yap: () => zincir()?.toggleHeading({ level: seviye(n) }).run(),
+    };
+  });
   const araclar: Arac[] = [
-    ...bicimler.map(([k, ad, yap]) => ({ ad, yap, basili: !!durum?.[k], kapali })),
+    ...basliklar,
+    ...bicimler.map(([k, ad, yap], i) => ({ ad, yap, basili: !!durum?.[k], kapali, ayrac: i === 0 })),
     {
       ad: yazim.dipnot.ekle,
       ipucu: yazim.dipnot.kisayol,

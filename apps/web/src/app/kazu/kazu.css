@@ -20,7 +20,10 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 }
 .kazu h1,
 .kazu h2,
-.kazu h3 {
+.kazu h3,
+.kazu h4,
+.kazu h5,
+.kazu h6 {
   font-family: var(--kz-font-heading);
   color: inherit;
 }
@@ -292,6 +295,13 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   background: var(--kz-color-surface-muted);
   border-color: var(--kz-color-text);
 }
+.kazu-arac__grup {
+  align-self: center;
+  flex-shrink: 0;
+  padding: 0 6px;
+  color: var(--kz-color-text-muted);
+  font-size: 0.88rem;
+}
 .kazu-ayrac {
   width: 1px;
   margin: 2px 6px;
@@ -336,6 +346,27 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   margin: 1.2em 0 0.3em;
   font-family: var(--kz-font-heading);
   font-size: 1.05rem;
+}
+.kazu-metin h4,
+.kazu-metin h5,
+.kazu-metin h6 {
+  margin: 1.1em 0 0.3em;
+  font-family: var(--kz-font-heading);
+  font-size: 1rem;
+}
+.kazu-metin h5 {
+  font-style: italic;
+}
+.kazu-metin h6 {
+  font-style: italic;
+  font-weight: 400;
+}
+/* a raised or lowered figure must not push the lines apart */
+.kazu-metin sup,
+.kazu-metin sub,
+.kazu-dipnot__metin sup,
+.kazu-dipnot__metin sub {
+  line-height: 0;
 }
 .kazu-metin blockquote {
   margin: 1em 0;
@@ -681,8 +712,17 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   gap: 8px;
   padding: 3px 0;
 }
-.kazu-anahat li.alt {
+.kazu-anahat li[data-seviye='3'] {
   padding-left: 14px;
+}
+.kazu-anahat li[data-seviye='4'] {
+  padding-left: 28px;
+}
+.kazu-anahat li[data-seviye='5'] {
+  padding-left: 42px;
+}
+.kazu-anahat li[data-seviye='6'] {
+  padding-left: 56px;
 }
 .kazu-turler--dikey {
   grid-template-columns: 1fr;

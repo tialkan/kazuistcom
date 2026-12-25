@@ -89,6 +89,35 @@ describe('otomatikKontroller', () => {
       otomatikKontroller({ type: 'doc', content }, 'B', BOS_CALISMA, iskelet).map((x) => [x.id, x]),
     );
 
+  it.each([
+    'Sonuç',
+    'Sonuçlar',
+    '5. SONUÇ VE ÖNERİLER',
+    'Sonuç ve Öneri',
+    'Sonuç ve Değerlendirme',
+    'Sonuç ve Tartışma',
+    'Tartışma ve Sonuç',
+    'BEŞİNCİ BÖLÜM: SONUÇ',
+    'V. TARTIŞMA, SONUÇ VE ÖNERİLER',
+    'Genel Sonuç',
+    'Sonuçlar ve Öneriler:',
+  ])('takes "%s" as the conclusion', (baslik) => {
+    expect(durumlar([h('Özet'), p('Var.'), h(baslik), p('Var.')]).sonuc?.durum).toBe('tamam');
+  });
+
+  it.each(['Sonuçların Tartışılması', 'Yargılama Sonuçları', 'Bulgular'])(
+    'does not take "%s" as the conclusion',
+    (baslik) => {
+      expect(durumlar([h(baslik), p('Var.')]).sonuc?.durum).toBe('eksik');
+    },
+  );
+
+  it('takes "Öz" as the abstract and leaves an empty "Kaynaklar" alone', () => {
+    const k = durumlar([h('Öz'), p('Var.'), h('Sonuç'), p('Var.'), h('Kaynaklar')]);
+    expect(k.ozet?.durum).toBe('tamam');
+    expect(k.bosBolum?.durum).toBe('tamam');
+  });
+
   it('does not call a section empty when its text sits under sub-headings', () => {
     const k = durumlar([
       h('Özet'),

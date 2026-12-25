@@ -5,11 +5,16 @@
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import UniqueID from '@tiptap/extension-unique-id';
+import { BaslikKisayollari, BASLIKLAR, seviye } from './baslik.ts';
 import { Dipnot } from './dipnot.ts';
 import { KIMLIKLI } from './kimlik.ts';
+import { AltSimge, UstSimge } from './simge.ts';
 
 export const eklentiler = (yerTutucu = '') => [
-  StarterKit.configure({ heading: { levels: [2, 3] } }),
+  StarterKit.configure({ heading: { levels: BASLIKLAR.map(seviye) } }),
+  BaslikKisayollari,
+  UstSimge,
+  AltSimge,
   Dipnot,
   UniqueID.configure({ types: KIMLIKLI }),
   Placeholder.configure({ placeholder: yerTutucu }),
