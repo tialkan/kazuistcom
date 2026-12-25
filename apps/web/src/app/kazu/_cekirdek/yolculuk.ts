@@ -216,27 +216,57 @@ export function kur(
   };
 }
 
-/** Where the data of the thesis comes from, kept with the other answers of the permissions stage. */
-export const VERI_KAYNAKLARI = ['insan', 'kapali', 'yayin'] as const;
+/**
+ * Where the data of the thesis comes from, the source with the strictest permission first. `uretim` is what the student
+ * makes in a laboratory, with software or in the field, `acik` an open data set, `yayin` published texts and nothing else.
+ */
+export const VERI_KAYNAKLARI = ['insan', 'kapali', 'uretim', 'acik', 'yayin'] as const;
 export type VeriKaynagi = (typeof VERI_KAYNAKLARI)[number];
-export const veriKaynagi = (y: Yolculuk): VeriKaynagi | null =>
-  VERI_KAYNAKLARI.find((v) => v === y.alanlar['izinler.veri']) ?? null;
-export const izinGerekir = (y: Yolculuk): boolean => {
-  const v = veriKaynagi(y);
-  return v === 'insan' || v === 'kapali';
-};
+/** One answer out of `insan`, `kapali` and `yayin`: all that journeys knew before 26 December 2026. */
+const ESKI_VERI = 'izinler.veri';
+const KAYNAKLAR = 'izinler.kaynaklar';
+/**
+ * The old answer is still written, so a page of the older version, open in another tab or on another device, reads the
+ * strictest source and keeps its warning. For `uretim` and `acik` it had no answer, and its "published" would tell the
+ * student not to wait for a permission; it gets none and asks again.
+ */
+const eskiDeger = (k: readonly VeriKaynagi[]): string =>
+  k.find((v) => v === 'insan' || v === 'kapali') ?? (k.includes('yayin') ? 'yayin' : '');
+/** An older page writes only its own answer; when the two disagree, that one came later. */
+export function veriKaynaklari(y: Yolculuk): readonly VeriKaynagi[] {
+  const eski = y.alanlar[ESKI_VERI] ?? '';
+  const yazili = (y.alanlar[KAYNAKLAR] ?? '').split(',');
+  const yeni = VERI_KAYNAKLARI.filter((v) => yazili.includes(v));
+  return yeni.length && eskiDeger(yeni) === eski ? yeni : VERI_KAYNAKLARI.filter((v) => v === eski);
+}
+export const izinGerekir = (y: Yolculuk): boolean =>
+  veriKaynaklari(y).some((v) => v === 'insan' || v === 'kapali');
 /** A permission is needed and its date or number is missing; ticking the stage as finished does not change that. */
 export const izinEksik = (y: Yolculuk): boolean =>
   izinGerekir(y) &&
   !(ayEkle(y.alanlar['izinler.onayTarihi'] ?? '', 0) && (y.alanlar['izinler.onaySayisi'] ?? '').trim());
-/** One mark is enough to pass the stage when only published sources are used; another source opens it again. */
-export function veriKaynagiSec(y: Yolculuk, v: VeriKaynagi): Yolculuk {
-  const tamam = Object.fromEntries(Object.entries(y.tamam).filter(([id]) => id !== 'izinler'));
+/**
+ * Marks one source. "Only published" and the others exclude each other, and it finishes the stage by itself. A source
+ * that is added opens the stage again; one of several taken back does not.
+ */
+export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean): Yolculuk {
+  const once = veriKaynaklari(y);
+  const kalan = once.filter((x) => x !== v && (!acik || (v !== 'yayin' && x !== 'yayin')));
+  const yeni = VERI_KAYNAKLARI.filter((x) => kalan.includes(x) || (acik && x === v));
+  const { izinler, ...tamam } = y.tamam;
+  const biter = yeni.includes('yayin') || (!acik && yeni.length > 0 && !!izinler);
   return {
-    ...y,
-    alanlar: { ...y.alanlar, 'izinler.veri': v },
-    tamam: v === 'yayin' ? { ...tamam, izinler: true } : tamam,
+    ...alanYaz(alanYaz(y, KAYNAKLAR, yeni.join(',')), ESKI_VERI, eskiDeger(yeni)),
+    tamam: biter ? { ...tamam, izinler: true } : tamam,
   };
+}
+
+/** The jobs of a stage in the order they are done. Consent is asked only from participants, before the application. */
+export function isSirasi(id: AsamaId, isler: readonly string[], y: Yolculuk): string[] {
+  if (id !== 'izinler') return [...isler];
+  const onam = veriKaynaklari(y).includes('insan') ? ['onam'] : [];
+  // Number keys come first in an object, whatever the order in the file.
+  return isler.filter((n) => n !== 'onam').flatMap((n) => (n === '2' ? [n, ...onam] : [n]));
 }
 
 /** The declaration answers live with the other fields and marks, so an older version of the page keeps them. */
@@ -344,8 +374,20 @@ export function enstituAdresi(y: Yolculuk): string | null {
 }
 
 /** Jobs of every semester; the semester is in the key, so a new one starts with empty boxes. */
-export const DONEM_ISLERI = ['kayit', 'gorusme', 'ozet'] as const;
-export const donemAnahtari = (y: Yolculuk, is: (typeof DONEM_ISLERI)[number]) => `donem.${y.yariyil}.${is}`;
+export type DonemIsi = 'izleme' | 'kayit' | 'gorusme' | 'ozet';
+/**
+ * The monitoring stage never becomes the next job (`YANINDA`), so its report is a job of the semester: from the accepted
+ * proposal until the thesis is handed in (21/4).
+ */
+export const donemIsleri = (y: Yolculuk): readonly DonemIsi[] => [
+  ...(y.duzey !== 'yl' && y.tamam.oneri && !y.tamam.izleme && !y.tamam.teslim ? (['izleme'] as const) : []),
+  'kayit',
+  'gorusme',
+  'ozet',
+];
+export const donemAnahtari = (y: Yolculuk, is: DonemIsi) => `donem.${y.yariyil}.${is}`;
+/** A doctoral thesis needs three reports (22/3), and the student has not said that they are finished. */
+export const izlemeEksik = (y: Yolculuk): boolean => y.duzey !== 'yl' && !y.tamam.izleme;
 
 /** Second defence after a correction decision: three months for a master's (9/8), six for a doctorate (22/6). */
 export const duzeltmeSonGun = (y: Yolculuk) => ayEkle(y.duzeltmeTarihi, y.duzey === 'yl' ? 3 : 6);
