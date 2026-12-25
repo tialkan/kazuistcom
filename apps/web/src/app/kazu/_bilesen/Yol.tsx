@@ -39,6 +39,7 @@ import {
 import type { PmDugum } from '../_cekirdek/analiz.ts';
 import { bagi, yerelKopya, type Bag, type Icerik } from '../_cekirdek/hesap.ts';
 import { hukukDisi, type Disiplin } from '../_cekirdek/disiplin.ts';
+import { Betiksiz } from './Betiksiz.tsx';
 import { Beyan } from './Beyan.tsx';
 import { DisiplinSec, DisiplinSorulari } from './Disiplin.tsx';
 import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
@@ -90,7 +91,7 @@ type Guncelle = (d: Yolculuk | ((onceki: Yolculuk) => Yolculuk)) => void;
 /** Stages whose fields Kazu reads; the stage and the instruction share the name. */
 const SORULAN = ['konu', 'yeterlik', 'oneri', 'izleme', 'savunma'] as const;
 
-export function Yol({ hesapAcik }: { hesapAcik: boolean }) {
+export function Yol({ hesapAcik, tanitim }: { hesapAcik: boolean; tanitim: ReactNode }) {
   const [hazir, setHazir] = useState(false);
   const [y, setY] = useState<Yolculuk | null>(null);
   const [kuruyor, setKuruyor] = useState(false);
@@ -130,7 +131,8 @@ export function Yol({ hesapAcik }: { hesapAcik: boolean }) {
     icerik: () => ({ title: Y.baslik, body: { ...son.current } }),
     uygula,
   });
-  if (!hazir) return <div className="kazu" />;
+  // The title and the introduction are in the server's HTML and stay where they are. The setup form keeps its room
+  // there, unseen: this browser may hold a journey already, and then the form is not what comes next.
   return (
     <div className="kazu kazu-yol">
       <header className="kazu-ust">
@@ -143,10 +145,16 @@ export function Yol({ hesapAcik }: { hesapAcik: boolean }) {
       </header>
       <div role="alert">{kayitHatasi ? <p className="kazu-uyari">{Y.kaydedilemedi}</p> : null}</div>
       <div className="kazu-yol__ic">
+        <h1>{Y.baslik}</h1>
+        <p className="kazu-soluk">{Y.aciklama}</p>
+        <Betiksiz />
         {y ? <HesapCubugu tur="yolculuk" durum={hesap.durum} islem={hesap.islem} /> : null}
         {!y || kuruyor ? (
           <Kur
+            key={hazir ? 'hazir' : 'bekliyor'}
             y={y}
+            bekliyor={!hazir}
+            tanitim={y ? null : tanitim}
             hesaptan={hesapAcik && !y ? <HesaptanAc tur="yolculuk" onAc={(b) => uygula(b, bagi(b))} /> : null}
             onKur={(...cevap) => {
               guncelle(kur(y, ...cevap));
@@ -163,10 +171,15 @@ export function Yol({ hesapAcik }: { hesapAcik: boolean }) {
 
 function Kur({
   y,
+  bekliyor,
+  tanitim,
   hesaptan,
   onKur,
 }: {
   y: Yolculuk | null;
+  /** The page does not know yet whether there is a journey to open. */
+  bekliyor: boolean;
+  tanitim: ReactNode;
   hesaptan: ReactNode;
   onKur: (
     d: Duzey,
@@ -204,8 +217,12 @@ function Kur({
   };
   return (
     <div className="kazu-giris kazu-yol__kur">
-      <form className="kazu-giris__kutu" onSubmit={gonder}>
-        <h1>{Y.kur.soru}</h1>
+      <form
+        className={`kazu-giris__kutu${bekliyor ? ' kazu-giris__kutu--bekliyor' : ''}`}
+        aria-labelledby={`${kimlik}-soru`}
+        onSubmit={gonder}
+      >
+        <h2 id={`${kimlik}-soru`}>{Y.kur.soru}</h2>
         <p className="kazu-soluk">{Y.kur.alt}</p>
         <label className="kazu-alan">
           <span>{Y.kur.duzey}</span>
@@ -303,6 +320,7 @@ function Kur({
         </button>
         {hesaptan}
       </form>
+      {tanitim}
       <Kolaj ad="yol" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" />
     </div>
   );
@@ -372,7 +390,6 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
   if (!asama) return null;
   return (
     <>
-      <h1>{Y.baslik}</h1>
       <p className="kazu-soluk">
         {[Y.duzey[y.duzey], `${y.yariyil}. yarıyıl`, ...(alan ? [tr.disiplin.ad[alan]] : [])].join(', ')}{' '}
         <button type="button" className="kazu-metin-dugme" onClick={onDegistir}>
