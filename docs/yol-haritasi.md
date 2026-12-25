@@ -179,10 +179,11 @@ Sırayla. İlk beşi olmadan prova başlayamaz; ikincisi üçüncüden önce gel
 İtiraz gelirse değişir; hiçbiri geri alınamaz değildir.
 
 1. **Kurum kuralı sorusu:** "izin vermiyor" cevabında Kazu'ya gönderim kapanır, sabit soru listesi çalışır. "İzin veriyor, ama
-   taslak yüklemeyi yasaklıyor" ve "bilmiyorum" cevaplarında tez metni (iddia kartı dahil) kapalı, konu ve hazırlık soruları açık
-   kalır; "bilmiyorum" ayrıca enstitüye sorma işini ve bilinen kuralların bağlantısını getirir.
-   Gerekçe: disiplin riski öğrencinindir, ürün onu sessizce riske sokmaz.
-2. **Ücretsiz model** bölüm metni için kapanır, konu ve hazırlık sorusunda açık kalır.
+   taslak yüklemeyi yasaklıyor" ve "bilmiyorum" cevaplarında tez metni (iddia kartı ve savunma cevapları dahil) kapalı, konu ve
+   yeterlik soruları açık kalır; "bilmiyorum" ayrıca enstitüye sorma işini ve bilinen kuralların bağlantısını getirir.
+   Gerekçe: disiplin riski öğrencinindir, ürün onu sessizce riske sokmaz. Savunma cevapları 26 Aralık 2026'da kapandı
+   (`kararlar.md`); önceki hâli açıktı.
+2. **Ücretsiz model** tez metni ve savunma cevapları için kapanır, konu ve yeterlik sorusunda açık kalır (26 Aralık 2026).
 3. **Anahtar** bağlanma akışı (4.3) gelene kadar yalnız açık sekmede tutulur; "cihazda sakla" kalkar.
 4. **Sunucu** için 8 GB'lık küçük kurulum hedeflenir; derlem yüklenince büyütülür.
 5. **Üniversite adı** yolculukta zorunlu sorulmaz; kurum kuralını öğrenci girer, biz yalnız kaynağı okunmuş kuralı öneririz.

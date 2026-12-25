@@ -89,11 +89,12 @@ test('a student who collects data from people is stopped at the permissions befo
   await kur(page, YAZIMDAN_ONCE, '4');
   await expect(simdi(page)).toContainText('İzinler');
   await page.getByRole('button', { name: 'Bu işe git' }).click();
-  const insan = page.getByRole('radio', { name: /İnsandan/ });
+  const insan = page.getByRole('checkbox', { name: /İnsandan/ });
   await expect(insan).toBeFocused();
   // The stage cannot be ticked off before the question about the data is answered.
   await expect(page.getByRole('button', { name: 'Bu aşamayı tamamladım' })).toHaveCount(0);
   await insan.check();
+  await expect(page.getByRole('checkbox', { name: /onam metnini hazırlayın/ })).toBeVisible();
   const uyari = page.getByRole('note').filter({ hasText: 'veri toplamaya başlamayın' });
   await expect(uyari).toBeVisible();
   await page.getByLabel('Onay tarihi').fill('2026-12-01');
@@ -111,12 +112,79 @@ test('a student who collects data from people is stopped at the permissions befo
 
 test('a student who uses only published sources passes the permissions with one mark', async ({ page }) => {
   await kur(page, YAZIMDAN_ONCE, '4');
-  await page.getByRole('radio', { name: /Yalnız yayımlanmış/ }).check();
+  await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
+  await expect(page.getByText('izin beklemezsiniz')).toHaveCount(0);
   await expect(simdi(page)).toContainText('Araştırma ve yazım');
   await expect(page.getByRole('note')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Tamamlanmadı olarak işaretle' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Sonraki aşamaya geç' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Araştırma ve yazım' })).toBeFocused();
+});
+
+test('a survey with company data shows both notes, and a laboratory brings no lasting warning', async ({
+  page,
+}) => {
+  await kur(page, YAZIMDAN_ONCE, '4');
+  const kaynak = (ad: RegExp) => page.getByRole('checkbox', { name: ad });
+  await kaynak(/İnsandan/).check();
+  await kaynak(/Kapalı bir kaynaktan/).check();
+  await expect(page.getByText('bilimsel araştırma ve yayın etiği kuruluna yapılır')).toBeVisible();
+  await expect(page.getByText('Veriyi elinde tutan kurumdan yazılı izin alın.')).toBeVisible();
+  await page.reload();
+  await expect(kaynak(/İnsandan/)).toBeChecked();
+  await expect(kaynak(/Kapalı bir kaynaktan/)).toBeChecked();
+  await kaynak(/İnsandan/).uncheck();
+  await kaynak(/Kapalı bir kaynaktan/).uncheck();
+  await kaynak(/Kendi ürettiğim veriden/).check();
+  await expect(page.getByRole('note')).toHaveCount(0);
+  await expect(page.getByRole('checkbox', { name: /onam metnini/ })).toHaveCount(0);
+  await expect(simdi(page)).toContainText('izin ya da kurul onayı gerekiyor mu?');
+  await page.getByRole('button', { name: 'Bu işe git' }).click();
+  await expect(page.getByRole('button', { name: 'Bu aşamayı tamamladım' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(simdi(page)).toContainText('Araştırma ve yazım');
+});
+
+test('an answer about the data saved before there were five sources opens as it was', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('kazu.yol.v1')) return;
+    const tamam = { danisman: true, konu: true, oneri: true, dersler: true };
+    const alanlar = { 'izinler.veri': 'kapali', 'izinler.kim': 'Şirket kayıtları' };
+    localStorage.setItem(
+      'kazu.yol.v1',
+      JSON.stringify({ duzey: 'yl', yariyil: 4, durumSoruldu: true, tamam, isler: {}, alanlar }),
+    );
+  });
+  await page.goto('/kazu/yol');
+  await expect(page.getByRole('checkbox', { name: /Kapalı bir kaynaktan/ })).toBeChecked();
+  await expect(page.getByLabel(/hangi araçla veri alacaksınız/)).toHaveValue('Şirket kayıtları');
+  await expect(asamalar(page)).toContainText('Onay tarihi ve sayısı eksik');
+});
+
+test('the monitoring report is a job of the semester, and the hand-in asks for three', async ({ page }) => {
+  await page.goto('/kazu/yol');
+  await page.getByLabel('Programınız').selectOption('dr');
+  await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('6');
+  for (const ad of [
+    'Danışmanım atandı',
+    'Tez konum enstitüde kesinleşti',
+    'Derslerimi ve seminerimi',
+    'Yeterlik sınavını geçtim',
+    'Tez önerim kabul edildi',
+  ])
+    await page.getByRole('checkbox', { name: ad }).check();
+  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  // The card is open without a tap while the report is not ticked.
+  await expect(page.getByRole('checkbox', { name: /Tez izleme raporunuzu hazırlayın/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Tez izleme raporlarını aç' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Tez izleme raporları' })).toBeFocused();
+  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  const uyari = page.getByRole('note').filter({ hasText: 'en az üç tez izleme raporu' });
+  await uyari.getByRole('button', { name: 'Tez izleme raporlarını aç' }).click();
+  await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await expect(uyari).toHaveCount(0);
+  await expect(page.getByRole('checkbox', { name: /Tez izleme raporunuzu hazırlayın/ })).toHaveCount(0);
 });
 
 test('a doctoral student gets the proposal date and a Word file of the proposal', async ({ page }) => {
@@ -226,12 +294,45 @@ test('a rejected doctoral proposal gets the date of the second defence', async (
   await expect(page.getByLabel('Kararın tarihi')).toHaveCount(0);
 });
 
+test('nobody is taken for a law student: without a field the desk asks for one', async ({ page }) => {
+  await page.goto('/kazu');
+  await page.getByLabel('Çalışmanın geçici başlığı').fill('Deneme');
+  await page.getByRole('button', { name: 'Yazmaya başla' }).click();
+  const panel = page.getByRole('complementary', { name: 'Kazu' });
+  await expect(panel.getByLabel('Araştırma sorunuz ne?')).not.toHaveAttribute('placeholder', /kanun/);
+  await panel.getByRole('button', { name: /Sınama ve karşı görüş/ }).click();
+  await expect(panel.getByText('Yukarıdan alanınızı seçin.')).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Vaka ekle' })).toHaveCount(0);
+  await panel.getByLabel(/En güçlü itiraz/).fill('Bir itiraz.');
+  await panel.getByLabel('Alanınız').selectOption('hukuk');
+  await expect(panel.getByRole('button', { name: 'Vaka ekle' })).toBeVisible();
+  await expect(panel.getByLabel(/En güçlü itiraz/)).toHaveValue('Bir itiraz.');
+});
+
+test('hard cases written before the field question stay on a desk without a field', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('kazu.taslak.v1')) return;
+    const vakalar = [{ tur: 'sinir', mevcut: 'Eski vakam', oneri: '', fark: '', kabul: '' }];
+    localStorage.setItem(
+      'kazu.taslak.v1',
+      JSON.stringify({ tur: 'tez', baslik: 'Eski taslak', calisma: { vakalar } }),
+    );
+  });
+  await page.goto('/kazu');
+  await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
+  const panel = page.getByRole('complementary', { name: 'Kazu' });
+  await panel.getByRole('button', { name: /Zor vaka ve karşı görüş/ }).click();
+  await expect(panel.locator('textarea').first()).toHaveValue('Eski vakam');
+  await expect(panel.getByRole('button', { name: 'Vaka ekle' })).toBeVisible();
+  await expect(panel.getByRole('heading', { name: "Kazu'nun yorumu" })).toBeVisible();
+});
+
 test('outside law the desk asks for a rival explanation instead of a case', async ({ page }) => {
   await page.goto('/kazu');
   await page.getByLabel('Çalışmanın geçici başlığı').fill('Deneme');
   await page.getByRole('button', { name: 'Yazmaya başla' }).click();
   const panel = page.getByRole('complementary', { name: 'Kazu' });
-  await expect(panel.getByRole('button', { name: /Zor vaka ve karşı görüş/ })).toBeVisible();
+  await expect(panel.getByRole('button', { name: /Zor vaka ve karşı görüş/ })).toHaveCount(0);
   await panel.getByLabel('Alanınız').selectOption('fen');
   await panel.getByRole('button', { name: /Rakip açıklama ve karşı görüş/ }).click();
   await panel.getByLabel('Aynı bulguyu sizinkinden başka ne açıklayabilir?').fill('Ölçüm sapması.');
