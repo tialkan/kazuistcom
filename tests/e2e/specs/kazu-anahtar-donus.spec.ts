@@ -66,3 +66,23 @@ test('the way back is only ever one of our own two pages', async ({ page, reques
   expect(metin).toMatch(/son kullanma/i);
   expect(metin).not.toMatch(/\d+([.,]\d+)?\s*(TL|dolar|\$|USD|kuruş|sent)/i);
 });
+
+test('a slow phone: a key typed before the page is ready is neither lost nor sent', async ({ page }) => {
+  let hazir = () => {};
+  const bekle = new Promise<void>((r) => (hazir = r));
+  await page.route('**/_next/static/**/*.js', async (r) => {
+    await bekle;
+    await r.continue();
+  });
+  const gidilen: string[] = [];
+  page.on('request', (r) => r.isNavigationRequest() && gidilen.push(r.url()));
+  await page.goto('/hesap/yz-anahtari', { waitUntil: 'commit' });
+  const alan = page.getByLabel('OpenRouter API anahtarı');
+  await alan.fill(ANAHTAR);
+  // Enter would submit the form the browser's own way and reload the page.
+  await alan.press('Enter');
+  hazir();
+  await page.getByRole('button', { name: 'Kaydet', exact: true }).click();
+  await expect(page.getByText('Anahtarınız bu sekme için kaydedildi.')).toBeVisible();
+  expect(gidilen).toHaveLength(1);
+});
