@@ -181,10 +181,10 @@ export function KazuyaSor({
         </p>
       ) : !modelAcik(ayar.model, gorev) ? (
         <>
-          <SabitSorular gorev={gorev} neden="ucretsiz" />
           <p>
             {doldur(S.model, { model: modelAdi(ayar.model) })} <a href={AYARLAR}>{S.modelDegistir}</a>
           </p>
+          <SabitSorular gorev={gorev} neden="ucretsiz" />
         </>
       ) : onayda ? (
         <div className="kazu-sor__onay" role="group" aria-label={S.onay.baslik}>
