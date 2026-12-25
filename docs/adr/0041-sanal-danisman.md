@@ -39,7 +39,8 @@
    metni gösterir ve görüşülen kişilerin adını yazmamayı söyler.
 6. **Tetikleme:** yalnız kullanıcı düğmeye basınca; otomatik kayıt çağrı yapmaz. Ücretsiz katmanda yayımlanmamış taslak
    göndermek kapalıdır (plan 8.4/2). 25 Aralık 2026: tez metni için onayla da açılmaz; yalnız konu, yeterlik ve savunma
-   adımlarında ayrı onayla ücretsiz model kullanılabilir (`kural.ts`, `modelAcik`). Dipnot metni hiç gönderilmez.
+   adımlarında ayrı onayla ücretsiz model kullanılabilir (`kural.ts`, `modelAcik`). 26 Aralık 2026: savunma adımı da
+   kapandı (`docs/kararlar.md`). Dipnot metni hiç gönderilmez.
 7. **Kullanım kaydı:** hangi adımda ve hangi modelle yorum alındığı cihazda, çalışma hesapta
    saklanıyorsa onunla birlikte hesapta da tutulur; öğrenci bundan yapay zekâ kullanım
    beyanı taslağı alır.

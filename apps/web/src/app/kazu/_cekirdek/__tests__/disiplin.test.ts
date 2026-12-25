@@ -22,7 +22,7 @@ describe('field of study (docs/uzmanlik/tez-danismani.md, criterion 8)', () => {
   it('asks nobody outside law about a judgment or a statute', () => {
     for (const d of DISIPLINLER.filter(hukukDisi))
       expect(Object.values(tr.disiplin.sorular[d]).join(' '), d).not.toMatch(HUKUK);
-    for (const x of [tr.panel.rakip, tr.panel.hukukDisi, tr.kural.sorularRakip])
+    for (const x of [tr.panel.rakip, tr.panel.alansiz, tr.panel.hukukDisi, tr.kural.sorularRakip])
       expect(JSON.stringify({ ...x, sakli: '' })).not.toMatch(HUKUK);
   });
 
