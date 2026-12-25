@@ -1,4 +1,4 @@
-import type { ConsentKind } from '@kazuist/contracts';
+import { privacyNoticeKinds } from '@kazuist/contracts';
 import { and, asc, eq, isNotNull } from 'drizzle-orm';
 import { hukukiMetinSurumu } from '@/app/(kabuk)/_hukuki/yukle';
 import { listConsents } from './account.ts';
@@ -10,42 +10,58 @@ import { hasPasskeySession, hasSecondStep, hasTotpEnabled } from './step-up.ts';
 
 /** Read models for the server rendered account pages (/hesap/**). Writes always go through the API. */
 
-/** Texts every account accepts (kayit form and the /hesap reminder); version = front matter version. */
-export const requiredConsentTexts = [
-  { kind: 'kullanim_kosullari', slug: 'kosullar' },
-  { kind: 'aydinlatma', slug: 'aydinlatma' },
-] as const satisfies readonly { kind: ConsentKind; slug: string }[];
+/** Versions of the legal texts the account screens show; they are written to consents.version. */
+export interface TextVersions {
+  /** Terms of use: accepted with a box, together with the statement of being 18 or older. */
+  kosullar: string;
+  /** Privacy notice: shown, never accepted (ADR-0044). */
+  aydinlatma: string;
+}
 
-export interface RequiredConsent {
-  kind: (typeof requiredConsentTexts)[number]['kind'];
-  version: string;
+function textVersion(slug: string): string {
+  const version = hukukiMetinSurumu(slug);
+  if (!version) throw new Error(`legal text ${slug} not found`);
+  return version;
 }
 
 /** Current versions from content/hukuki; a missing text is a deployment error and throws. */
-export function currentRequiredConsents(): RequiredConsent[] {
-  return requiredConsentTexts.map(({ kind, slug }) => {
-    const version = hukukiMetinSurumu(slug);
-    if (!version) throw new Error(`legal text ${slug} not found`);
-    return { kind, version };
-  });
+export const currentTextVersions = (): TextVersions => ({
+  kosullar: textVersion('kosullar'),
+  aydinlatma: textVersion('aydinlatma'),
+});
+
+/** A text the reader has not dealt with yet. */
+export interface PendingText {
+  version: string;
+  /**
+   * An older version was accepted (terms) or given (notice) before, so the text changed. False for accounts opened by
+   * e-mail code, Google or Apple, which meet the text for the first time, and after a withdrawal.
+   */
+  changed: boolean;
 }
 
 /**
- * Required texts whose current version the user has not accepted: no row, a withdrawal as the latest
- * row, or acceptance of an older version. Accounts opened by e-mail code, Google, Apple or iOS see the
- * reminder on /hesap because those flows have no consent box.
+ * What the reminder on /hesap shows (ADR-0044). Terms: until the latest row is a grant of the current version. Notice:
+ * until any row of the current version says it was given; `granted` means nothing on those kinds. A missing
+ * `yas_beyani` alone asks nothing: older accounts state it the next time they accept the terms.
  */
-export async function pendingConsents(
+export async function pendingTexts(
   ctx: AuthContext,
   userId: string,
-  required: RequiredConsent[] = currentRequiredConsents(),
-): Promise<RequiredConsent[]> {
-  const latest = new Map<string, { version: string; granted: boolean }>();
-  for (const c of await listConsents(ctx, userId)) latest.set(c.kind, c);
-  return required.filter((r) => {
-    const l = latest.get(r.kind);
-    return !l || !l.granted || l.version !== r.version;
-  });
+  current: TextVersions = currentTextVersions(),
+): Promise<{ terms: PendingText | null; notice: PendingText | null }> {
+  const rows = await listConsents(ctx, userId);
+  const terms = rows.filter((c) => c.kind === 'kullanim_kosullari').at(-1);
+  const notices = rows.filter((c) => (privacyNoticeKinds as readonly string[]).includes(c.kind));
+  return {
+    terms:
+      terms?.granted && terms.version === current.kosullar
+        ? null
+        : { version: current.kosullar, changed: terms?.granted ?? false },
+    notice: notices.some((c) => c.version === current.aydinlatma)
+      ? null
+      : { version: current.aydinlatma, changed: notices.length > 0 },
+  };
 }
 
 export interface SecurityStatus {
@@ -101,10 +117,12 @@ export interface MarketingConsent {
   granted: boolean;
 }
 
+/** Version of the open consent texts the campaign box shows (sign up form and /hesap/bildirimler). */
+export const marketingTextVersion = () => textVersion('acik-riza');
+
 /** Commercial message consent for /hesap/bildirimler (plan 10.8, 6563; separate from notification types). */
 export async function marketingConsent(ctx: AuthContext, userId: string): Promise<MarketingConsent> {
-  const version = hukukiMetinSurumu('acik-riza');
-  if (!version) throw new Error('legal text acik-riza not found');
+  const version = marketingTextVersion();
   const rows = (await listConsents(ctx, userId)).filter((c) => c.kind === 'acik_riza_pazarlama');
   return { version, granted: rows.at(-1)?.granted ?? false };
 }

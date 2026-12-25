@@ -1,3 +1,12 @@
+## 25 Aralık 2026, kimlik: rıza ekranı ve "Beni hatırla" (kimlik/riza-ekrani, yol haritası 1.6b)
+
+- Kayıt formu ve `/hesap` hatırlatması ADR-0044'e göre: koşullar ve yaş tek kutu (iki satır), aydınlatma kutusuz, kampanya
+  isteğe bağlı. Satırları `(hesap)/_bilesen/riza-kaydi.ts` yazar; neyin beklediğini `pendingTexts` söyler.
+- Her giriş yolunda öntanım oturum çerezidir; kalıcı oturum yalnız kutuyla. `server/auth/remember-me.ts` Better Auth'un
+  `dont_remember` çerezine dayanır: sürüm yükseltmesinde önce `beni-hatirla.test.ts` koşulur, yeni uç çıkarsa test düşer.
+- Google ve Apple düğmesi eklenirse seçim yönlendirmede taşınmaz: o yol hep oturum çerezi açar.
+- Açık: `cerezler.md` 1. bölüm ve CI satırı, `docs/istekler/kimlik-beni-hatirla-cerez-ve-ci.md`.
+
 ## 25 Aralık 2026, hukuki metinler yalnız BYOK yayınına göre (hukuk-uyum/metin-duzeltmeleri)
 
 - Yedi metin 2026-12-25.1 sürümünde ve hâlâ taslak. Kapalı özellikler metinlerden çıktı; açılmadan önce geri eklenecek

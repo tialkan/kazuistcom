@@ -19,12 +19,15 @@ const kendiKodlar: readonly unknown[] = ['personel_onayi', 'yaygin_parola', 'adr
  */
 export async function istek<T = unknown>(
   url: string,
-  init: { method?: string; govde?: unknown } = {},
+  init: { method?: string; govde?: unknown; basliklar?: Record<string, string> } = {},
 ): Promise<Yanit<T>> {
   try {
     const res = await fetch(url, {
       method: init.method ?? (init.govde === undefined ? 'GET' : 'POST'),
-      headers: init.govde === undefined ? undefined : { 'content-type': 'application/json' },
+      headers: {
+        ...(init.govde === undefined ? {} : { 'content-type': 'application/json' }),
+        ...init.basliklar,
+      },
       credentials: 'same-origin',
       cache: 'no-store',
       body: init.govde === undefined ? undefined : JSON.stringify(init.govde),
