@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { marketingConsent } from '@/server/auth/account-view';
+import { kampanyaIzniAcik } from '@/server/auth/kampanya';
 import { getNotificationPreferences } from '@/server/auth/notifications';
 import { requirePageSession } from '@/server/auth/page-session';
 import { AltSayfa } from '../../_bilesen/AltSayfa';
@@ -19,7 +20,7 @@ export default async function BildirimlerPage() {
   ]);
   return (
     <AltSayfa baslik={s.baslik} aciklama={s.aciklama}>
-      <BildirimTercihleri tercihler={tercihler} ticari={ticari} />
+      <BildirimTercihleri tercihler={tercihler} ticari={ticari} izinAcik={kampanyaIzniAcik()} />
     </AltSayfa>
   );
 }

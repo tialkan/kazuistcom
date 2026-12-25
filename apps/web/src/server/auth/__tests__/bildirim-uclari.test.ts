@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { and, eq } from 'drizzle-orm';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /** Read as text: importing worker-node source would pull its dependencies into the web type check and image. */
 const workerTypes = readFileSync(
@@ -60,6 +60,10 @@ afterAll(async () => {
 });
 
 describe('notification preferences', () => {
+  // `kampanya` is accepted only while campaign consent is open (kampanya-izni.test.ts has the closed state).
+  beforeEach(() => void vi.stubEnv('KAZUIST_KAMPANYA_IZNI', '1'));
+  afterEach(() => vi.unstubAllEnvs());
+
   it('starts empty (every type at its default) for a new account', async () => {
     const r = await notificationPrefsGet(api('/v1/notifications/preferences', a.token));
     expect(r.status).toBe(200);
@@ -243,6 +247,9 @@ describe('push targets', () => {
 });
 
 describe('commercial message consent on /hesap/bildirimler', () => {
+  beforeEach(() => void vi.stubEnv('KAZUIST_KAMPANYA_IZNI', '1'));
+  afterEach(() => vi.unstubAllEnvs());
+
   it('shows the acik-riza.md consent sentence word for word', () => {
     const md = readFileSync(
       new URL('../../../../../../content/hukuki/tr/acik-riza.md', import.meta.url),
