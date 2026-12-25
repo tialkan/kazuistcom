@@ -299,6 +299,25 @@ test.describe('sourced summary with the user key (/ara)', () => {
       await page.screenshot({ path: info.outputPath(`ara-byok-${width}.png`), fullPage: true });
     }
     await axe(page, info, 'ara-byok-mocked');
+
+    // The same sentence, but the output limit cuts the answer: an error, no shorter summary and no second request.
+    let cut = 0;
+    await page.route('https://openrouter.ai/api/v1/chat/completions', async (route) => {
+      if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+      cut++;
+      const content = modelReply(calls[0]?.body.messages[1]?.content ?? '').split('\n')[0];
+      const chunk = { choices: [{ delta: { content: `${content}\n` }, finish_reason: 'length' }] };
+      await route.fulfill({
+        status: 200,
+        headers: { ...CORS, 'content-type': 'text/event-stream' },
+        body: `data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`,
+      });
+    });
+    await page.getByRole('button', { name: 'Özeti yeniden çıkar' }).click();
+    await expect(page.getByRole('alert').filter({ hasText: 'Yanıt yarıda kesildi' })).toBeVisible();
+    await expect(page.getByText('Kaynak bu konuda bir düzenleme içeriyor.')).toHaveCount(0);
+    expect(cut).toBe(1);
+    expect(verified).toHaveLength(1);
   });
 });
 
