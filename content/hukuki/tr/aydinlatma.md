@@ -12,7 +12,7 @@ consent_kind: aydinlatma
 
 > TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürüm yalnız ilk yayında gerçekten yapılan işlemeleri
 > anlatır. Platform yapay zekâsı ve günlük ücretsiz hak, kredi satışı, iOS uygulaması, Google ve Apple ile giriş,
-> tarayıcı bildirimi, analitik ve hesapta saklama ilk yayında kapalı olduğu için çıkarıldı; biri açılmadan önce satırı
+> tarayıcı bildirimi, analitik, kampanya e-postası ve hesapta saklama ilk yayında kapalı olduğu için çıkarıldı; biri açılmadan önce satırı
 > geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). Haklar bölümü ve onay sözleri Kurul'un 18 Şubat 2026
 > tarihli ve 2026/347 sayılı ilke kararına göre düzeltildi (RG 24/3/2026, 33203). Yurt dışı aktarım dayanağı
 > (docs/kvkk/hetzner-standart-sozlesme-bildirimi.md) tamamlanmadan bu metin yayımlanamaz; aşağıdaki işaretler bu yüzden
@@ -43,7 +43,6 @@ Plaza No: 16 Çankaya / Ankara. Telefon: +90 505 781 48 46. E-posta: teknoloji@k
 | Yazma araçlarına (/yazma) verdiğiniz belge ve metin | Biçim denetimi ve kısaltmalar cetveli; işlem süresince bellekte okunur, kaydedilmez | m.5/2-c |
 | Kabul ettiğiniz kullanım koşullarının ve size sunulan aydınlatma metninin sürümü ve tarihi; 18 yaş beyanınız; verdiğiniz veya geri aldığınız izinler | Sözleşmenin, bilgilendirmenin ve izinlerin ispatı | m.5/2-ç ve m.5/2-e |
 | KVKK başvurusu (kimlik numarası şifreli saklanır), kaldırma talebi | Taleplerin sonuçlandırılması | m.5/2-ç ve m.5/2-e |
-| Kampanya e-postası izniniz ve e-posta adresiniz | Kampanya ve indirim duyuruları | Açık rıza (m.5/1); izin vermezseniz hiçbir hizmet etkilenmez |
 
 ### Yalnız cihazınızda kalanlar
 

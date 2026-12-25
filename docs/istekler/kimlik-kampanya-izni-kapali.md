@@ -1,5 +1,7 @@
 # İstek: kampanya izni ilk yayında kapalı
 
+Durum: 1. madde **yapıldı** (25 Aralık 2026, orkestra; metinler taslak). 2. madde İYS paketinde.
+
 İsteyen: kimlik, 25 Aralık 2026.
 
 İzin cümlesi "Onayım İleti Yönetim Sistemi'ne (İYS) kaydedilir" der, ama İYS bağlantısı yok (`apps/worker-node/src/main.ts`
