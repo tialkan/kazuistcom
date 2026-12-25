@@ -1,5 +1,7 @@
 # İstek: ücretsiz model tez metnine kapandı, hukuki metinler eskidi
 
+Durum: **yapıldı** (25 Aralık 2026, orkestra; hukuki metinler taslak).
+
 Kimden: tez-danismani (dal tez-danismani/danismanlik-olcumu). Kime: hukuk-uyum; 5. madde yz-gecidi, 6. madde mimar.
 Hukuki metinler, `byok.json` ve ADR bu dalda değiştirilmedi.
 
