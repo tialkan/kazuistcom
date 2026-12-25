@@ -243,7 +243,9 @@ export function YazimMasasi({ hesapAcik }: { hesapAcik: boolean }) {
             .replace('{eski}', () => eski.baslik?.trim() || tr.giris.adsiz)
             .replace('{yeni}', () => gelen.baslik?.trim() || tr.giris.adsiz),
         );
-      if (onay) {
+      // The same text is here already: open that one, or its account link would be lost for nothing.
+      if (eski && !fark) acilacak = eski;
+      else if (onay) {
         if (fark && !(await yerel.ayir(JSON.stringify(eski), 'degistirildi'))) return setMesaj(H.yazilamadi);
         // No account link: the file may be older than the account copy and must not be sent over it unasked.
         if (!(await yerel.yaz(gelen, null))) return setMesaj(H.yazilamadi);

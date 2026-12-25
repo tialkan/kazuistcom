@@ -478,6 +478,17 @@ test('an account copy this page cannot open is neither taken nor written over', 
   await page.getByRole('button', { name: 'Hesabıma kaydet' }).click();
   await expect(page.getByText('Hesabınıza kaydedildi.')).toBeVisible();
 
+  // Restoring the file of this very draft keeps it tied to the account.
+  const indirme = page.waitForEvent('download');
+  await page.locator('.kazu-yedek').getByRole('button', { name: 'Yedeği indir' }).click();
+  const dosya = test.info().outputPath('ayni.json');
+  await (await indirme).saveAs(dosya);
+  await page.goto('/kazu');
+  await page.locator('.kazu-yedekten input').setInputFiles(dosya);
+  await expect(metin(page)).toContainText('ortak metin');
+  await expect(page.getByText('Hesabınıza kaydedildi.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Hesabımda sakla' })).toHaveCount(0);
+
   // Another device with a newer page version stores a table.
   const [ozet] = (await (await page.request.get('/api/v1/kazu-documents')).json()) as { id: string }[];
   const uc = `/api/v1/kazu-documents/${ozet?.id}`;
