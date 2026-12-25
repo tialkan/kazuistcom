@@ -434,7 +434,10 @@ export function Masa({
       kisayol: `Control+Alt+${n} Meta+Alt+${n}`,
       basili: durum?.baslik === n,
       kapali,
-      yap: () => zincir()?.toggleHeading({ level: seviye(n) }).run(),
+      yap: () =>
+        zincir()
+          ?.toggleHeading({ level: seviye(n) })
+          .run(),
     };
   });
   const araclar: Arac[] = [

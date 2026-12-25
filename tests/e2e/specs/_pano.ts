@@ -136,7 +136,9 @@ export const yapistir = (page: Page, html: string, secici = '.kazu-metin') =>
       veri.setData('text/plain', 'düz metin');
       document
         .querySelector(s as string)
-        ?.dispatchEvent(new ClipboardEvent('paste', { clipboardData: veri, bubbles: true, cancelable: true }));
+        ?.dispatchEvent(
+          new ClipboardEvent('paste', { clipboardData: veri, bubbles: true, cancelable: true }),
+        );
     },
     [html, secici] as const,
   );

@@ -358,7 +358,11 @@ describe('taslakDocx five heading levels', () => {
 
   // Written from the output of the two level editor: an old draft must keep the Word file it had.
   it('writes a draft with two heading levels as before', async () => {
-    const x = await parcalar(doc(h(2, 'Giriş'), p('a'), h(3, 'Kavram'), p('b'), h(2, 'Sonuç'), p('c')), '', 'tez');
+    const x = await parcalar(
+      doc(h(2, 'Giriş'), p('a'), h(3, 'Kavram'), p('b'), h(2, 'Sonuç'), p('c')),
+      '',
+      'tez',
+    );
     expect(stilVeYazi(x.belge).filter((s) => !s.endsWith('|'))).toEqual([
       'IcindekilerBasligi|İÇİNDEKİLER',
       expect.stringMatching(/^TOC1\|Giriş/),
