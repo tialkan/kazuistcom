@@ -24,6 +24,10 @@ Kapsam dışı: platform anahtarıyla sunucu çağrıları, fiyatlandırma, KVKK
 | 503 | Yönlendirme koşulunu sağlayan sağlayıcı yok [K5]; `error_type: provider_overloaded` ise yalnız geçici yoğunluk | Gizlilik ayarına uyan uç yok, başka model; yoğunlukta biraz bekleyin |
 - **Akış ortası hata HTTP 200 içinde gelir:** SSE parçasında üst düzey `error {code, message, metadata.error_type}` ve `finish_reason: "error"` [K5]. **Boş ya da yarım cevap hata değildir:** akıl yürütme bütçeyi bitirirse 200, boş içerik ve `finish_reason: "length"` gelir; aynı isteği yinelemek çözmez [K5]. Moderasyon üst verisi `flagged_input` içinde kullanıcı metninden 100 karaktere kadar taşır [K5]. Loglanmaz, ekrana basılmaz.
 
+Kaynak numarası taşımayan eklerin (hesap bütçesi, `provider_overloaded`) okunduğu resmî sayfalar
+`packages/ai-gateway/SAGLAYICILAR.md` sonundaki "Güvenilir cevap" bölümündedir; canlı anahtarla denenmedi. `Retry-After`
+başlığının tarayıcıya açık olduğu 25 Aralık 2026'da canlı uçtan okundu (anahtarsız istek, `access-control-expose-headers`).
+
 ### 3. Veri politikası
 - `provider.data_collection`: `allow` (varsayılan) ya da `deny` [K11][K23]. `provider.zdr: true` hesap ve guardrail ayarıyla VEYA işler: istek yalnız sıkılaştırır, gevşetemez [K7].
 - Üç katman var: ZDR, Safety Retention, Retention and Training. **`zdr: true`, seçim yapmamış bireysel hesapta Safety Retention uçlarını dışlamaz**; yalnız hesaptaki "ZDR only" dışlar [K7]. Google modelleri Vertex'te 18.10.2026'dan beri bu katmanı zorunlu tutar, işaretlenen istem 90 güne kadar kalabilir. Çocuk istismarı taraması ZDR trafiğini de kapsar, işaretlenen içerik saklanabilir [K7]. Hesap ayarı istekten sıkıysa ve uyan sağlayıcı yoksa istek hata verir [K14]. Hesap yasaklarken istek `allow` derse ne olduğu açık yazılmıyor; uygulama hep `deny` gönderdiği için ürün etkilenmez.
