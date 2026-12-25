@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BOS_CALISMA, bolumler, bolumMetni, otomatikKontroller, type PmDugum } from '../analiz.ts';
+import { dipnotsuz } from '../../_editor/icerik.ts';
+import { BOS_CALISMA, bolumler, bolumMetni, isaretsiz, otomatikKontroller, type PmDugum } from '../analiz.ts';
 
 const h = (t: string, level = 2): PmDugum => ({
   type: 'heading',
@@ -117,5 +118,57 @@ describe('otomatikKontroller', () => {
     };
     const k = durumlar([h('1. ÖZET'), p('Var.'), kalin, p('Var.'), h('IV. Kaynakça')]);
     expect([k.ozet?.durum, k.sonuc?.durum, k.bosBolum?.sayi]).toEqual(['tamam', 'tamam', 0]);
+  });
+});
+
+describe('footnotes', () => {
+  const t = (text: string): PmDugum => ({ type: 'text', text });
+  const d = (...content: PmDugum[]): PmDugum => ({ type: 'dipnot', attrs: { id: 'x' }, content });
+  const blok = (type: string, ...content: PmDugum[]): PmDugum => ({ type, content });
+  const dipnotlu: PmDugum = {
+    type: 'doc',
+    content: [
+      { type: 'heading', attrs: { level: 2 }, content: [t('Özet'), d(t('Tezden üretildi.'))] },
+      blok('paragraph', t('Denetim'), d(t('Birinci not, kaynak aranacak')), t(' sınırlıdır.'), d()),
+      blok('paragraph', t('Dipnotsuz satır.')),
+      { type: 'heading', attrs: { level: 3 }, content: [t('Alt'), d(t('Alt not.'))] },
+      blok(
+        'bulletList',
+        blok('listItem', blok('paragraph', t('Madde.'), d(t('İki'), { type: 'hardBreak' }, t('satır.')))),
+      ),
+      { type: 'heading', attrs: { level: 2 }, content: [t('Sonuç')] },
+    ],
+  };
+
+  it('marks the place and the state, numbers through the draft and leaves the text out', () => {
+    expect(bolumMetni(dipnotlu, 0)).toBe(
+      [
+        'Denetim[dipnot 2: kaynak aranacak] sınırlıdır.[dipnot 3: boş]',
+        'Dipnotsuz satır.',
+        'Alt[dipnot 4]',
+        'Madde.[dipnot 5]',
+      ].join('\n'),
+    );
+    expect(bolumMetni(dipnotlu, 1)).toBe('Madde.[dipnot 5]');
+  });
+
+  it('counts open notes in footnotes but not their words, and names headings without them', () => {
+    expect(bolumler(dipnotlu)).toEqual([
+      { baslik: 'Özet', seviye: 2, kelime: 4, toplam: 5, not: 1 },
+      { baslik: 'Alt', seviye: 3, kelime: 1, toplam: 1, not: 0 },
+      { baslik: 'Sonuç', seviye: 2, kelime: 0, toplam: 0, not: 0 },
+    ]);
+    const k = otomatikKontroller(dipnotlu, 'B', BOS_CALISMA, TEZ);
+    expect(k.find((x) => x.id === 'ozet')?.durum).toBe('tamam');
+    expect(k.find((x) => x.id === 'not')).toEqual({ id: 'not', durum: 'eksik', sayi: 1 });
+  });
+
+  it('changes nothing else: without marks it is the text of the same draft without footnotes', () => {
+    const temiz = dipnotsuz(dipnotlu);
+    const sayi = (g: PmDugum) => bolumler(g).map(({ not: _, ...b }) => b);
+    expect(sayi(dipnotlu)).toEqual(sayi(temiz));
+    bolumler(dipnotlu).forEach((_, i) => {
+      expect(isaretsiz(bolumMetni(dipnotlu, i))).toBe(bolumMetni(temiz, i));
+    });
   });
 });

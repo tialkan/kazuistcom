@@ -63,9 +63,8 @@ describe('footnotes and the Kazu panel', () => {
     expect(kelimeler(doc)).toEqual({ metin: 5, dipnot: 3 });
   });
 
-  // analiz.ts joins inline nodes without a space, so it must get the text without footnotes.
   it('gives the panel the running text only', () => {
-    expect(bolumMetni(dipnotlu, 0)).toContain('sınırlıdır.Yargıtay');
+    expect(bolumMetni(dipnotlu, 0)).toContain('sınırlıdır.[dipnot 1: kaynak aranacak] Devamı');
     const temiz = dipnotsuz(dipnotlu);
     expect(bolumMetni(temiz, 0)).toBe('Denetim sınırlıdır. Devamı gelir.');
     expect(bolumler(temiz)[0]).toMatchObject({ kelime: 4, not: 0 });
