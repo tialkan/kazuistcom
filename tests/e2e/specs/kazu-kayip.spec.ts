@@ -124,14 +124,19 @@ test('two tabs: a tab that does not answer can be overruled, and it stops writin
   await burada(b).click();
   await expect(b.getByText('Öteki sekme yanıt vermiyor.')).toBeVisible({ timeout: 10_000 });
   await expect(metin(b)).toHaveAttribute('contenteditable', 'false');
+  // Typed in the silent tab and taken from it before its autosave ran.
+  await a.keyboard.type(' son-anda-yazilan');
   await b.getByRole('button', { name: 'Yine de burada yaz' }).click();
   await expect(metin(b)).toHaveAttribute('contenteditable', 'true');
   await expect(metin(b)).toContainText('sessiz sekme');
   await expect(metin(a)).toHaveAttribute('contenteditable', 'false');
+  await expect
+    .poll(async () => `${await kayitliMetin(b)} ${await ayrilanMetinleri(b)}`)
+    .toContain('son-anda-yazilan');
 });
 
 async function kapatipAc(context: BrowserContext, p: Page) {
-  await p.close({ runBeforeUnload: true });
+  await Promise.all([p.waitForEvent('close'), p.close({ runBeforeUnload: true })]);
   const q = await context.newPage();
   await q.goto('/kazu');
   await devam(q).click();
@@ -270,7 +275,7 @@ test('full database with room in localStorage: closing and reopening loses nothi
   await a.keyboard.insertText(`dolunca ${iri()} sonu`);
   await expect(a.getByRole('alert').filter({ hasText: 'kaydedilemiyor' })).toBeVisible();
   a.on('dialog', (d) => void d.accept());
-  await a.close({ runBeforeUnload: true });
+  await Promise.all([a.waitForEvent('close'), a.close({ runBeforeUnload: true })]);
   await cdp.detach().catch(() => {});
   const b = await context.newPage();
   await b.goto('/kazu');
@@ -420,6 +425,39 @@ test('pasting a table and a picture says what was left out', async ({ page }) =>
   );
   await expect(metin(page)).toContainText('hücre yazısı');
 });
+
+const SAFARI =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
+const YEDI_GUN = 'Safari, 7 gün açmadığınız sitelerin verisini siler.';
+
+for (const safari of [true, false])
+  test(`the line about backups tells their age${safari ? ' and, in Safari, the seven day rule' : ''}`, async ({
+    browser,
+    baseURL,
+  }) => {
+    const context = await browser.newContext({
+      baseURL,
+      locale: 'tr-TR',
+      ...(safari ? { userAgent: SAFARI } : {}),
+    });
+    const page = await context.newPage();
+    await yeni(page);
+    const satir = page.locator('.kazu-yedek');
+    await expect(satir).toContainText('Henüz yedek indirmediniz.');
+    await (safari ? expect(satir).toContainText(YEDI_GUN) : expect(satir).not.toContainText('Safari'));
+    await page.evaluate(() =>
+      localStorage.setItem('kazu.yedek.tarih.v1', new Date(Date.now() - 3 * 86_400_000).toISOString()),
+    );
+    await page.reload();
+    await devam(page).click();
+    await expect(satir).toContainText('Son yedek: 3 gün önce.');
+    const indirme = page.waitForEvent('download');
+    await satir.getByRole('button', { name: 'Yedeği indir' }).click();
+    await indirme;
+    await expect(satir).toContainText('Son yedek: bugün.');
+    await expect(satir).not.toContainText('Safari');
+    await context.close();
+  });
 
 /** Needs KAZUIST_KAZU_HESAP=1 on the server, like kazu-hesap.spec.ts. */
 test('an account copy this page cannot open is neither taken nor written over', async ({ page, baseURL }) => {

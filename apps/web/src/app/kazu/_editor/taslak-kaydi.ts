@@ -98,9 +98,10 @@ export function taslakKaydi(
 
   const ayir: TaslakKaydi['ayir'] = async (veri, neden) => {
     const d = await depo();
-    const var_ = await d.ayrilanlar().catch(() => []);
-    if (var_.some((a) => a.veri === veri)) return true;
-    return d.ayir({ no: rasgele(), tarih: new Date().toISOString(), neden, veri });
+    const saklandi = async () => (await d.ayrilanlar().catch(() => [])).some((a) => a.veri === veri);
+    if (await saklandi()) return true;
+    // True only once the copy is read back: callers remove the other copy on it.
+    return (await d.ayir({ no: rasgele(), tarih: new Date().toISOString(), neden, veri })) && saklandi();
   };
 
   /** `geriAl`: a text put in place of the one on the page; when it cannot be stored, the page keeps the old one. */

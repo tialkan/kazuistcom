@@ -121,6 +121,18 @@ describe('draft store', () => {
     expect((await saglam.depo.oku())?.veri).toBe(eski);
   });
 
+  it('keeps the old entry when the side copy of it cannot be read back', async () => {
+    const eski = JSON.stringify({ metin: 'eski sürümün yazdığı' });
+    const { depo } = veritabani(() => ({ ayir: async () => true })); // says yes, stores nothing
+    const a = sayfa(depo);
+    await a.t.benimse();
+    await a.t.yaz({ metin: 'şimdiki' });
+    a.kutu.setItem(ESKI_ANAHTAR, eski);
+    const b = sayfa(depo, a.kutu);
+    await b.t.benimse();
+    expect(b.kutu.getItem(ESKI_ANAHTAR)).toBe(eski);
+  });
+
   it('keeps the account version in the same record as its text', async () => {
     const { depo } = veritabani();
     const a = sayfa(depo);
