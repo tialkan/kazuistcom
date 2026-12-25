@@ -551,6 +551,7 @@
     "anahtarYok": "Kazu, yazdığınızı yapay zekâ ile okumak için sizin OpenRouter anahtarınızı kullanır. Anahtar yalnız bu tarayıcıda durur.",
     "anahtarEkle": "Anahtarınızı ekleyin",
     "ayarlar": "Anahtar ayarları",
+    "modelDegistir": "Ücretli bir model seçin",
     "model": "Model: {model}.",
     "bos": "Önce yukarıya birkaç cümle yazın. Kazu boş alana yorum yapmaz.",
     "onizle": "Gönderilecek metni göster",
@@ -610,7 +611,8 @@
     "kapali": {
       "yok": "Üniversiteniz izin vermediği için Kazu hiçbir metninizi yapay zekâya göndermez. Onun yerine aşağıdaki soruları kendiniz cevaplayın.",
       "taslak_yasak": "Üniversiteniz taslak yüklemeyi yasakladığı için bu adımdaki metin yapay zekâya gönderilmez. Onun yerine aşağıdaki soruları kendiniz cevaplayın.",
-      "bilinmiyor": "Kuralı öğrenene kadar bu adımdaki metin yapay zekâya gönderilmez, çünkü yayımlanmamış tez metni sayılabilir. Şimdilik aşağıdaki soruları kendiniz cevaplayın."
+      "bilinmiyor": "Kuralı öğrenene kadar bu adımdaki metin yapay zekâya gönderilmez, çünkü yayımlanmamış tez metni sayılabilir. Şimdilik aşağıdaki soruları kendiniz cevaplayın.",
+      "ucretsiz": "Seçtiğiniz model ücretsiz. Ücretsiz modellerde sağlayıcının koşulları farklı olabilir, bu yüzden Kazu yayımlanmamış tez metnini böyle bir modele göndermez. Bu adımda yorum almak için ücretli bir model seçin ya da aşağıdaki soruları kendiniz cevaplayın."
     },
     "sorularBaslik": "Kendinize sorun",
     "sorularSon": "Cevabı \"hayır\" olan ilk soru, sıradaki işinizdir.",

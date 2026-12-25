@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ByokSettings } from '@kazuist/ai-gateway/browser';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { GOREVLER, type GorevId } from '../istem.ts';
-import { gonderimAcik, kapidanSor, KuralKapaliHatasi } from '../kural.ts';
+import { gonderimAcik, kapidanSor, KuralKapaliHatasi, modelAcik, UcretsizModelHatasi } from '../kural.ts';
 import { hazirla } from '../yorum.ts';
 import { KURAL_CEVAPLARI, kuralOku, kuralYaz, type KuralCevabi } from '../yz-kayit.ts';
 
@@ -87,6 +87,26 @@ describe('the gate in front of every request', () => {
     await expect(kapidanSor(h, AYAR)).rejects.toThrow(KuralKapaliHatasi);
     expect(fetch).toHaveBeenCalledTimes(1);
   });
+
+  it.each(['deneme/model:free', 'openrouter/free', ' Deneme/Model:FREE '])(
+    'thesis text never goes to the free model %s, the question and the preparation may',
+    async (model) => {
+      vi.stubGlobal('localStorage', bellek());
+      const fetch = ag();
+      cevapla('izin');
+      // A consent given before this rule existed opens nothing.
+      localStorage.setItem('kazu.yz.izin.v1', JSON.stringify({ gonderim: '2026-12-01', ucretsiz: true }));
+      const kapali = GOREV.filter((g) => !modelAcik(model, g));
+      expect(kapali).toHaveLength(GOREV.length - 3);
+      for (const g of kapali)
+        await expect(kapidanSor(await sorulan(g), { ...AYAR, model })).rejects.toThrow(UcretsizModelHatasi);
+      expect(fetch).toHaveBeenCalledTimes(0);
+      for (const g of ['konu', 'yeterlik', 'savunma'] as const)
+        await kapidanSor(await sorulan(g), { ...AYAR, model });
+      expect(fetch).toHaveBeenCalledTimes(3);
+      expect(GOREV.every((g) => modelAcik(AYAR.model, g))).toBe(true);
+    },
+  );
 
   it('is the only way out: no other file of /kazu calls the provider', () => {
     const kok = fileURLToPath(new URL('../../', import.meta.url));
