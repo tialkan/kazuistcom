@@ -22,10 +22,23 @@ export const viewport: Viewport = { interactiveWidget: 'resizes-content' };
 /** The start screen offers the thesis first: the product is built around it (ADR-0041). */
 const TURLER = (Object.keys(tr.iskelet) as Tur[]).sort((a, b) => Number(b === 'tez') - Number(a === 'tez'));
 
-const { betiksiz: _, ezmeOnay: __, tur, ...G } = tr.giris;
+const G = tr.giris;
+// Field by field: what is listed here is sent to every visitor.
 const metin: GirisMetni = {
-  ...G,
-  turler: TURLER.map((t) => [t, tur[t]] as const),
+  soru: G.soru,
+  alt: G.alt,
+  turler: TURLER.map((t) => [t, G.tur[t]] as const),
+  kayitli: G.kayitli,
+  adsiz: G.adsiz,
+  devam: G.devam,
+  yolAlt: G.yolAlt,
+  yol: G.yol,
+  dogrudan: G.dogrudan,
+  baslikEtiket: G.baslikEtiket,
+  baslikIpucu: G.baslikIpucu,
+  basla: G.basla,
+  aciliyor: G.aciliyor,
+  acilamadi: G.acilamadi,
   hesap: tr.hesap.ac,
   yedek: yazim.yedek.ac,
   silOnay: yazim.ayrilan.silOnay,
