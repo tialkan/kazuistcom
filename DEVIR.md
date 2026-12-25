@@ -1,3 +1,19 @@
+## 26 Aralık 2026, yazma: Word'den yapıştırma ve beş başlık düzeyi (yazma/word-yapistirma)
+
+- Pano HTML'i editörden önce `_editor/pano.ts`'de yeniden yazılır: Word, LibreOffice ve Google Dokümanlar dipnotu `dipnot`
+  düğümü olur, "Başlık 1" en üst düzey kalır, silinen izli metin ve yorum gelmez; gelemeyen ve değişen her şey adı ve sayısıyla
+  söylenir. Editörden kopyalanan (`data-pm-slice`) dokunulmaz.
+- Saklanan başlık düzeyi 2 ile 6 arasıdır; "Başlık 1" düzey 2'dir. Yeni işaretler `superscript` ve `subscript` (düğmesi yok,
+  yalnız korunur). Editöre işaret ekleyen, dipnot editörüne de (`DipnotCubugu.tsx`) eklemelidir; yoksa not boş açılır.
+- İki düzeyli eski taslakların Word `document.xml`'i değişmeden aynıdır; içindekiler aralığı en derin başlığa göre `1-2`..`1-5`.
+- Teslim kontrolü "Sonuçlar", "Sonuç ve Öneriler", "Tartışma ve Sonuç", "Öz", "Kaynaklar" adlarını tanır.
+- **Denenmedi:** gerçek Word, LibreOffice ya da Google Dokümanlar panosu. Testlerdeki panolar elle yazıldı ya da dışa aktarımdan
+  kırpıldı. Windows'ta Word'ün dipnot gövdelerini panoya koyup koymadığı da bununla anlaşılacak; koymuyorsa ekranda "dipnotun
+  metni panoda yoktu" yazar.
+- Sınırlar: LibreOffice silinen metni işaretsiz verir (yalnız uyarılır); Word listeleri düz paragraf olur; Türkçe Windows
+  klavyesinde Ctrl+Alt+rakam AltGr karakteri yazabilir (araç çubuğu çalışır); Kazu'ya giden düz metinde "10⁶" "106" görünür.
+- Safari motoru denemesi: `KAZUIST_E2E_WEBKIT=1` (`docs/istekler/altyapi-e2e-webkit.md`).
+
 ## 25 Aralık 2026, yedek süresi ve silme listesi metinlerde (hukuk-uyum/yedek-suresi)
 
 - `gizlilik` ve `aydinlatma` 2026-12-25.2 sürümünde, hâlâ taslak. 30 gün yalnız yedekleme düzenli çalışırken geçerlidir;
