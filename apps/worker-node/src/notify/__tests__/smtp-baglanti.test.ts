@@ -51,6 +51,11 @@ describe('worker SMTP connection', () => {
     expect(srv.sent()).not.toMatch(/AUTH|MAIL FROM/);
   });
 
+  it('a malformed URL fails the send without repeating the URL', async () => {
+    const t = smtpTransport('smtp://u:gizli@mail.example.invalid:abc');
+    await expect(t.send(mail)).rejects.toThrow(/^MAIL_SMTP_URL is not a valid URL$/);
+  });
+
   it('a server that never greets ends in an error instead of holding the worker', async () => {
     const srv = await server(null);
     const t = smtpTransport(srv.url, undefined, undefined, { limits: { connectMs: 300, idleMs: 300 } });

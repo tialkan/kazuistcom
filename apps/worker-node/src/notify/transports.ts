@@ -21,6 +21,15 @@ export interface SmtpLimits {
 const isLoopback = (host: string) =>
   host === 'localhost' || host === '[::1]' || /^127(\.\d{1,3}){3}$/.test(host);
 
+/** A password with a bare percent sign is taken as written. */
+const decoded = (v: string) => {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+};
+
 /**
  * nodemailer options for MAIL_SMTP_URL. Port 465 or smtps: speaks TLS from the first byte; every other port must
  * upgrade with STARTTLS before the login and the message, otherwise nothing is sent (requireTLS). Plain text is left
@@ -29,6 +38,8 @@ const isLoopback = (host: string) =>
  * apps/web/src/server/auth/mailer.ts keeps the same function; change both.
  */
 export function smtpOptions(url: string, limits: SmtpLimits, plainLoopback = true) {
+  // The error of URL carries its input, that is the provider password; it must not reach a log.
+  if (!URL.canParse(url)) throw new Error('MAIL_SMTP_URL is not a valid URL');
   const u = new URL(url);
   const port = Number(u.port) || (u.protocol === 'smtps:' ? 465 : 587);
   const secure = u.protocol === 'smtps:' || port === 465;
@@ -37,9 +48,7 @@ export function smtpOptions(url: string, limits: SmtpLimits, plainLoopback = tru
     port,
     secure,
     requireTLS: !secure && !(plainLoopback && isLoopback(u.hostname)),
-    auth: u.username
-      ? { user: decodeURIComponent(u.username), pass: decodeURIComponent(u.password) }
-      : undefined,
+    auth: u.username ? { user: decoded(u.username), pass: decoded(u.password) } : undefined,
     connectionTimeout: limits.connectMs,
     greetingTimeout: limits.connectMs,
     socketTimeout: limits.idleMs,
@@ -59,9 +68,13 @@ export function smtpTransport(
   replyTo?: string,
   smtp: { limits?: SmtpLimits; plainLoopback?: boolean } = {},
 ): EmailTransport {
-  const t = nodemailer.createTransport(smtpOptions(url, smtp.limits ?? workerLimits, smtp.plainLoopback));
+  // Opened on first use: a malformed URL fails the mail job and does not stop the other jobs of the worker.
+  const open = () =>
+    nodemailer.createTransport(smtpOptions(url, smtp.limits ?? workerLimits, smtp.plainLoopback));
+  let t: ReturnType<typeof open> | undefined;
   return {
     async send(m: EmailMessage) {
+      t ??= open();
       const result = await t.sendMail({
         from,
         to: m.to,
