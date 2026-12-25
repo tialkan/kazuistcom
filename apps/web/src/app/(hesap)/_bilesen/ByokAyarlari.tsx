@@ -41,8 +41,9 @@ function kontrolMetni(r: KeyCheck): Bildirim {
  * here sends it to Kazuist. The stored key is never put back into the input, only its masked form is
  * shown. "Anahtarı dene" asks OpenRouter directly, which also tells whether the key is on the free tier.
  * `platformYz` (server side platformAiAvailable) decides whether "no key" may mention the daily free allowance.
+ * `donus` is the page of Kazu the student came from; the way back stands under the button once a key is kept.
  */
-export function ByokAyarlari({ platformYz }: { platformYz: boolean }) {
+export function ByokAyarlari({ platformYz, donus }: { platformYz: boolean; donus: string | null }) {
   const [yuklendi, setYuklendi] = useState(false);
   const [kayitli, setKayitli] = useState<ByokSettings | null>(null);
   const [secim, setSecim] = useState<string>(DEFAULT_BYOK_MODEL);
@@ -239,6 +240,11 @@ export function ByokAyarlari({ platformYz }: { platformYz: boolean }) {
               ))
             : null}
         </div>
+        {donus && kayitli ? (
+          <p>
+            <Dugme href={donus}>{b.kazu.don}</Dugme>
+          </p>
+        ) : null}
       </form>
     </>
   );

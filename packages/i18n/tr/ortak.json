@@ -1,8 +1,13 @@
 {
   "marka": "Kazuist",
-  "amac": "Hukuk kaynağını bulun, dayanağını görün, metninizi kurallarına uygun yazın.",
+  "amac": "Tezinizde sıradaki işi görün, metninizi kendiniz yazın, Kazu yazdıklarınızı sorgulasın.",
   "paylasim": {
     "kartAlt": "Kazuist adı ve amaç cümlesi",
+    "notlar": {
+      "1": "Tez yol haritası",
+      "2": "Yazım masası",
+      "3": "Kazu"
+    },
     "alanAdi": "kazuist.com"
   },
   "atla": "İçeriğe atla",
@@ -74,43 +79,6 @@
     "taslakBandi": "TASLAK: Bu metin onay bekliyor ve henüz yayımlanmadı. Yalnız deneme ortamında görünür.",
     "tablo": "Tablo"
   },
-  "anasayfa": {
-    "baslik": "Kazuist: hukuk kaynağını bulun, dayanağını görün",
-    "aciklama": "Mevzuat, mahkeme kararları, kurum kararları ve makaleler tek aramada. Özetteki her cümlenin dayanağı yanında gösterilir.",
-    "giris": "Mevzuatı, mahkeme kararlarını, bağımsız kurum kararlarını ve hukuk makalelerini tek aramada topluyoruz. Kısa özetteki her cümlenin yanında dayandığı kaynak durur; kaynak yoksa cümle yazılmaz.",
-    "aramaEtiketi": "Sorunuzu veya konunuzu yazın",
-    "aramaIpucu": "Örnek: kira artış oranı, haksız fiil zamanaşımı, KVKK açık rıza",
-    "aramaDugme": "Kaynakları ara",
-    "orneklerBaslik": "Bu sorularla başlayabilirsiniz",
-    "ornekler": {
-      "1": "Konut kirasında artış oranı nasıl belirlenir?",
-      "2": "Haksız fiilden doğan tazminat isteminde zamanaşımı",
-      "3": "KVKK'ya göre açık rıza hangi hâllerde gerekir?",
-      "4": "İşe iade davasında arabuluculuk şartı"
-    },
-    "serhBaslik": "Her cümle kaynağıyla birlikte okunur",
-    "serhGiris": "Kenar şerhi düzeni: cümle solda, dayandığı kaynak aynı hizada sağ kenarda. Telefonda kaynaklar cümlenin altına iner.",
-    "serhOrnekNotu": "Görünüm örneği. Cümleler Kişisel Verilerin Korunması Kanunu m.11 ile Türk Borçlar Kanunu m.49 ve m.72'nin resmî metninden kısaltılmıştır; bir sorunun yanıtı değildir.",
-    "serhOrnek1": "Herkes, veri sorumlusuna başvurarak kendisiyle ilgili kişisel veri işlenip işlenmediğini öğrenebilir ve işlenmişse buna ilişkin bilgi isteyebilir.",
-    "serhOrnek2": "Kusurlu ve hukuka aykırı bir fiille başkasına zarar veren, bu zararı gidermekle yükümlüdür. Tazminat istemi, zararın ve tazminat yükümlüsünün öğrenilmesinden başlayarak iki yılda, her hâlde fiilin işlenmesinden başlayarak on yılda zamanaşımına uğrar.",
-    "serhKaynak": "Bu cümlenin kaynakları",
-    "serhKunye": {
-      "1": "KVKK m.11",
-      "2": "TBK m.49",
-      "3": "TBK m.72"
-    },
-    "otoriteBaglayici": "Bağlayıcı norm",
-    "modullerBaslik": "Araştırmadan yazıma aynı yerde",
-    "modul": {
-      "ara": "Soru veya konu arayın; kaynak listesi ve kaynaklı kısa özet birlikte gelir.",
-      "yazma": "Enstitü kılavuzuna veya dergi kurallarına göre Word şablonu alın, yazma hedefinizi izleyin.",
-      "pratik": "Kartlı oyunlarla ve HMGS destelerinde konuları tekrar edin.",
-      "rehberler": "Makale ve tez rehberi, Zotero ve EndNote anlatımı, teslim öncesi kontrol listesi."
-    },
-    "tespitBaslik": "Yazım kuralları ve iz denetleyicisi",
-    "tespitMetin": "Yapay zekânın bilinen kötü yazı alışkanlıklarını metninizden ayıklayın: kural setini asistanınıza tek istemle verin, metninizi tarayıcıda denetleyin. Ücretsiz ve girişsizdir; metniniz cihazınızdan çıkmaz.",
-    "tespitBag": "Kuralları ve denetleyiciyi açın"
-  },
   "fiyatlar": {
     "baslik": "Fiyatlar",
     "aciklama": "Kazuist'in tüm özellikleri ücretsizdir. Kendi YZ anahtarınızı kullanabilir veya isteğe bağlı platform kredisi alabilirsiniz. Paket fiyatları KDV dahildir.",
@@ -160,8 +128,12 @@
     "eskiNot": "Bu sayfa önceki sitenin arşividir ve güncel değildir."
   },
   "karsilama": {
-    "baslik": "Kazuist: akademik yazım danışmanınız",
-    "aciklama": "Makalenizi ve tezinizi adım adım yazdıran akademik yazım danışmanı.",
+    "baslik": "Kazuist: tez yol haritası ve yazım masası",
+    "aciklama": "Yüksek lisans ve doktora öğrencileri için tez yol haritası ve yazım masası. Konu seçiminden savunmaya sıradaki işi gösterir; metni siz yazarsınız.",
+    "soz": {
+      "baslik": "Tez yol haritanız ve yazım masanız",
+      "metin": "Yüksek lisans ve doktora öğrencileri için. Konu seçiminden savunmaya kadar sıradaki işinizi gösterir; metni siz yazarsınız."
+    },
     "logo": "Kazuist ana sayfa",
     "basla": "Tezinize başlayın",
     "yollar": "Kazuist'e giriş",

@@ -541,8 +541,9 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
     border-top: 2px solid var(--kz-color-text);
     background: var(--kz-color-surface);
   }
-  /* what is being written in the panel needs the room more than the text above it */
-  .kazu-panel:focus-within {
+  /* what is being written in the panel needs the room more than the text above it; not :focus-within, which would move
+     the panel under a pressed finger (_bilesen/panel-boyu.ts) */
+  .panel-genis .kazu-panel {
     flex-basis: 75%;
   }
   .kazu-arac {
@@ -642,11 +643,18 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   font-size: 0.92rem;
 }
 .kazu-alan select {
-  padding: 8px;
+  /* Safari ignores the padding and the line height of its own select, so the control is drawn here */
+  appearance: none;
+  min-height: 44px;
+  padding: 8px 32px 8px 8px;
   border: 1px solid var(--kz-color-text-muted);
   border-radius: var(--kz-radius-sm);
   font: inherit;
-  background: var(--kz-color-surface);
+  color: inherit;
+  background:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%) right 16px center / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentcolor 50%) right 10px center / 6px 6px no-repeat,
+    var(--kz-color-surface);
 }
 .kazu-kayit {
   margin: 0 0 12px;

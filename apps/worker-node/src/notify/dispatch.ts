@@ -61,8 +61,10 @@ export class PushDeliveryError extends Error {
 }
 
 const paths: Record<NotificationType, string> = {
-  teslim_hatirlatmasi: '/yazma',
-  kalemcik: '/kalemcik',
+  // Yazma and Kalemcik are closed in the first launch (ADR-0047); the journey is open in every setting. When they
+  // open, these two and kalemcik/bildirim.ts lead to the project again.
+  teslim_hatirlatmasi: '/kazu/yol',
+  kalemcik: '/kazu/yol',
   // Kampus is passive (ADR-0031); these types are not produced, the link lands on the account page.
   tam_metin_istegi: '/hesap',
   tam_metin_cevabi: '/hesap',

@@ -30,6 +30,7 @@ import { useDipnot } from '../_editor/useDipnot.ts';
 import { dusenler } from '../_editor/yapistirma.ts';
 import { icerikten, taslakIcerigi, turAdi, type Uygula } from './acilis.ts';
 import { HesapCubugu, useHesap } from './Hesap.tsx';
+import { usePanelBoyu } from './panel-boyu.ts';
 import { KazuPanel } from './KazuPanel.tsx';
 import { oku, type MasaOlaylari, type Taslak } from './taslak.ts';
 
@@ -90,6 +91,7 @@ export function Masa({
   const [govde, setGovde] = useState<PmDugum | null>(() => icerik);
   // Beside the text on a wide screen, below it on a narrow one (kazu.css).
   const [panel, setPanel] = useState(true);
+  const panelGenis = usePanelBoyu();
   /** What the last download or paste left to say: why there is no file, what to check, what was left out. */
   const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(null);
   /** Tables and images do not go into the editor: say so. Always false, the paste itself goes on. */
@@ -417,7 +419,9 @@ export function Masa({
   ];
 
   return (
-    <div className={`kazu kazu-masa${panel ? ' panel-acik' : ''}${acikNot ? ' dipnot-acik' : ''}`}>
+    <div
+      className={`kazu kazu-masa${panel ? ' panel-acik' : ''}${panelGenis ? ' panel-genis' : ''}${acikNot ? ' dipnot-acik' : ''}`}
+    >
       <h1 className="kazu-gizli">{tr.baslik}</h1>
       <header className="kazu-ust">
         <a href="/kazu" className="kazu-marka" aria-label={yazim.ust.cikis}>

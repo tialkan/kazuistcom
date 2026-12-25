@@ -8,7 +8,13 @@ import Home from '../../page.tsx';
 import { GET as yazimKurallari } from '../../tespit/yazim-kurallari.md/route.ts';
 import { Bulunamadi } from './Bulunamadi.tsx';
 import { Kabuk } from './Kabuk.tsx';
-import { gizliModuller, kapatilabilirModuller, yolGizli } from './yayin.ts';
+import {
+  ertelenenModuller,
+  gizliModuller,
+  gorunenModuller,
+  kapatilabilirModuller,
+  yolGizli,
+} from './yayin.ts';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
 vi.mock('./Hedefim.tsx', () => ({ Hedefim: () => null }));
@@ -32,12 +38,23 @@ const yuzeyler = () =>
 const haritada = (kok: string, env: Record<string, string | undefined>) =>
   siteHaritasiAdresleri(env).some(({ yol }) => yol === kok || yol.startsWith(`${kok}/`));
 
-describe('a launch without a corpus can leave /ara, /yazma and /tespit out', () => {
-  it('shows all three by default, also when the deferred modules are opened', () => {
+/** The value the first launch runs with, read from the file the server is started from. */
+const yayinDegeri =
+  /KAZUIST_MODULLER: \$\{KAZUIST_MODULLER:-([^}]*)\}/.exec(
+    readFileSync(
+      fileURLToPath(new URL('../../../../../../infra/docker-compose.launch.yml', import.meta.url)),
+      'utf8',
+    ),
+  )?.[1] ?? '';
+/** /kaydettiklerim is a signed in page and never in the sitemap. */
+const haritaliMi = (m: string) => m !== 'kaydettiklerim';
+
+describe('a launch can leave /ara, /yazma, /tespit and /kaydettiklerim out', () => {
+  it('shows all four by default, also when the deferred modules are opened', () => {
     for (const env of [uretim, { ...uretim, KAZUIST_MODULLER: 'hepsi' }])
       for (const m of kapatilabilirModuller) {
         expect(yolGizli(`/${m}`, env), m).toBe(false);
-        expect(haritada(`/${m}`, env), m).toBe(true);
+        expect(haritada(`/${m}`, env), m).toBe(haritaliMi(m));
       }
   });
 
@@ -51,9 +68,30 @@ describe('a launch without a corpus can leave /ara, /yazma and /tespit out', () 
     expect(html).not.toMatch(new RegExp(`href="/${m}["/?#]`));
     for (const oteki of kapatilabilirModuller.filter((x) => x !== m)) {
       expect(yolGizli(`/${oteki}`, env), oteki).toBe(false);
-      expect(haritada(`/${oteki}`, env), oteki).toBe(true);
+      expect(haritada(`/${oteki}`, env), oteki).toBe(haritaliMi(oteki));
       expect(html, oteki).toContain(`href="/${oteki}"`);
     }
+  });
+
+  it('the launch file closes exactly these four, and nothing links to a closed module', async () => {
+    const env = { ...uretim, KAZUIST_MODULLER: yayinDegeri };
+    expect([...gizliModuller(env)].sort()).toEqual([...ertelenenModuller, ...kapatilabilirModuller].sort());
+    expect(gorunenModuller(env).map((m) => m.href)).toEqual(['/kazu', '/rehberler']);
+    ac(yayinDegeri);
+    const rehberler = await Promise.all([
+      import('../../rehberler/page.tsx'),
+      import('../../rehberler/makale/page.tsx'),
+      import('../../rehberler/tez/page.tsx'),
+      import('../../rehberler/kontrol-listesi/page.tsx'),
+      import('../../rehberler/etik/page.tsx'),
+      import('../../rehberler/zotero-endnote/page.tsx'),
+      import('../fiyatlar/page.tsx'),
+    ]);
+    const html = [yuzeyler(), ...rehberler.map((m) => renderToStaticMarkup(<m.default />))].join('\n');
+    for (const [, yol] of html.matchAll(/(?:href|action)="(\/[^"#?]*)/g))
+      expect(yolGizli(yol ?? '', env), yol).toBe(false);
+    // The sentence goes with its link: nobody is sent to a page by name either.
+    expect(html).not.toMatch(/iz denetleyici|Kaydettiklerim|Kaynaklı özet/);
   });
 
   it('hides several at once, next to opened modules, and ignores unknown names', () => {

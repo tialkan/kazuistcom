@@ -418,6 +418,19 @@ jobs:
       - name: E2E smoke against the production image (tests/e2e)
         if: success() || failure()
         run: KAZUIST_E2E_BASE_URL=http://localhost:3000 pnpm --dir tests/e2e exec playwright test
+      - name: First launch setting, no link leads to a closed page (ADR-0047)
+        # The same image with the value the launch file starts it with; app.env leaves the modules open.
+        if: success() || failure()
+        run: |
+          deger=$(sed -n 's/^ *KAZUIST_MODULLER: \${KAZUIST_MODULLER:-\(.*\)}$/\1/p' infra/docker-compose.launch.yml)
+          echo "KAZUIST_MODULLER=$deger"
+          test -n "$deger"
+          docker run -d --name web-dar --network host --env-file app.env -e PORT=3103 -e KAZUIST_ENV=staging \
+            -e BETTER_AUTH_URL=http://localhost:3103 -e APP_URL=http://localhost:3103 -e KAZUIST_MODULLER="$deger" kazuist-web:ci
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://localhost:3103/api/version && break; sleep 2; done
+          KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=http://localhost:3103 \
+            pnpm --dir tests/e2e exec playwright test dar-yayin ana-sayfa kazu-anahtar-donus
+          docker rm -f web-dar
       - name: Lighthouse CI budgets (mobile; performance 90 and 70 on /, accessibility 95, SEO 90; LCP 2.5 s on /kazu)
         if: success() || failure()
         env:

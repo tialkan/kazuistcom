@@ -46,8 +46,7 @@ export function amacSatirlari(amac: string = ortak().amac): string[] {
   return amac.split(/(?<=,)\s+/);
 }
 
-/** One margin note per clause: the product area that does what the clause says. */
+/** One margin note per clause: the part of the product that does what the clause says. */
 export function kenarNotlari(): string[] {
-  const s = ortak().gezinme.sekme;
-  return [s.ara, s.atifAgi, s.yazma];
+  return Object.values(ortak().paylasim.notlar);
 }
