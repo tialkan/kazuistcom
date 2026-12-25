@@ -138,7 +138,13 @@ test('from LibreOffice, footnotes and headings stay, and the unmarked deletions 
   await yapistir(page, LIBRE);
   const b = await kayitliBelge(page, 'Uydurma Eser');
   expect(basliklar(b)).toEqual(
-    expect.arrayContaining(['2:BİRİNCİ BÖLÜM', '3:I. Kavram', '4:A. Tanım', '5:1. Öğretide', '6:a) İlk görüş']),
+    expect.arrayContaining([
+      '2:BİRİNCİ BÖLÜM',
+      '3:I. Kavram',
+      '4:A. Tanım',
+      '5:1. Öğretide',
+      '6:a) İlk görüş',
+    ]),
   );
   expect(dipnotMetinleri(b)).toHaveLength(2);
   expect(dipnotMetinleri(b)[0]).toBe('Uydurma Yazar, Uydurma Eser (Ankara, 2020), 1.');
@@ -273,7 +279,7 @@ test('a Word file given to the backup button says where its text goes', async ({
     mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     buffer: Buffer.from('PK\u0003\u0004'),
   });
-  await expect(page.getByText('Word\'den kopyalayıp masaya yapıştırın')).toBeVisible();
+  await expect(page.getByText("Word'den kopyalayıp masaya yapıştırın")).toBeVisible();
 });
 
 for (const width of WIDTHS)

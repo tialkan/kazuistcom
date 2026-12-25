@@ -54,7 +54,9 @@ for (const yol of ['dugme', 'tus'] as const)
     }
   });
 
-test('Ctrl or Cmd, Alt and 0 turns a heading back into text, and the toolbar is one tab stop', async ({ page }) => {
+test('Ctrl or Cmd, Alt and 0 turns a heading back into text, and the toolbar is one tab stop', async ({
+  page,
+}) => {
   await yeni(page);
   await page.keyboard.type('Başlık olmayacak');
   await page.keyboard.press('ControlOrMeta+Alt+4');
@@ -68,8 +70,10 @@ test('the outline in the panel shows the depth of each level', async ({ page }) 
   await yeni(page);
   await bes(page, 'tus');
   await page.getByRole('button', { name: /Yapı/ }).click();
-  const sol = async (n: number) =>
-    (await page.locator('.kazu-anahat li').filter({ hasText: `Düzey ${n}` }).locator('span').boundingBox())!.x;
+  const sol = async (n: number) => {
+    const satir = page.locator('.kazu-anahat li').filter({ hasText: `Düzey ${n}` });
+    return (await satir.locator('span').boundingBox())?.x ?? Number.NaN;
+  };
   const x = [await sol(1), await sol(2), await sol(3), await sol(4), await sol(5)];
   expect([...x].sort((a, b) => a - b)).toEqual(x);
   expect(new Set(x).size).toBe(5);
@@ -83,6 +87,6 @@ for (const width of WIDTHS)
     await axeGate(page, info, `desk with five levels at ${width}`);
     await info.attach(`levels ${width}.png`, { body: await page.screenshot(), contentType: 'image/png' });
     const kutu = await dugme(page, 1).boundingBox();
-    expect(kutu!.width).toBeGreaterThanOrEqual(width <= 768 ? 44 : 24);
+    expect(kutu?.width ?? 0).toBeGreaterThanOrEqual(width <= 768 ? 44 : 24);
     await expect(metin(page)).toBeVisible();
   });

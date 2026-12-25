@@ -89,7 +89,9 @@ function yorumlar(doc: Document, govde: Element, libre: boolean, r: PanoRaporu, 
     if (ust && ust !== doc.body && ust.tagName === 'SUP' && !ust.textContent?.trim()) ust.remove();
   }
   sil(
-    hepsi(govde, '*').filter((e) => /mso-element\s*:\s*comment|mso-special-character\s*:\s*comment/i.test(stil(e))),
+    hepsi(govde, '*').filter((e) =>
+      /mso-element\s*:\s*comment|mso-special-character\s*:\s*comment/i.test(stil(e)),
+    ),
     govde,
   );
 }
@@ -206,7 +208,9 @@ function dipnotlar(govde: Element, silinmis: Set<string>, r: PanoRaporu) {
       const kopya = tanim.cloneNode(true) as Element;
       // the link back to the text, with the number around it
       for (const g of hepsi(kopya, 'a[href]'))
-        if (/#(?:_(?:ftn|edn)ref\d+|sd(?:foot|end)note\d+anc|ftnt_ref\d+)$/.test(g.getAttribute('href') ?? ''))
+        if (
+          /#(?:_(?:ftn|edn)ref\d+|sd(?:foot|end)note\d+anc|ftnt_ref\d+)$/.test(g.getAttribute('href') ?? '')
+        )
           g.remove();
       notIcerigi(kopya, not);
     } else r.bosDipnot++;

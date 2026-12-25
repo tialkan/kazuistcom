@@ -203,7 +203,12 @@ function bloklar(dugumler: PmDugum[], b: Baglam): Paragraph[] {
         const children = satirlar(d, b.sayim);
         // Word leaves a heading without text out of the table of contents, and so does the library.
         if (d.content?.some((c) => c.type === 'text' && c.text?.trim())) b.sayim.basliklar++;
-        out.push(new Paragraph({ heading: WORD_BASLIKLARI[wordSeviyesi(d) - 1]!, children }));
+        out.push(
+          new Paragraph({
+            heading: WORD_BASLIKLARI[wordSeviyesi(d) - 1] ?? HeadingLevel.HEADING_5,
+            children,
+          }),
+        );
         break;
       }
       case 'paragraph':
@@ -364,7 +369,10 @@ export async function taslakAktar(govde: PmDugum, baslik: string, tur = 'makale'
   // The third level and below are indented, so that they are not mistaken for a chapter or a section heading.
   const altBaslik = (ek: { italics?: boolean; bold?: boolean }, outlineLevel: number) => {
     const s = baslikStili(ek, 240, false);
-    return { run: { ...s.run, ...ek }, paragraph: { ...s.paragraph, indent: { left: cm(1.25) }, outlineLevel } };
+    return {
+      run: { ...s.run, ...ek },
+      paragraph: { ...s.paragraph, indent: { left: cm(1.25) }, outlineLevel },
+    };
   };
   const icindekilerSatiri = (id: string, ad: string, sol: number) => ({
     id,
