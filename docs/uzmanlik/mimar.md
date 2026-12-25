@@ -13,8 +13,8 @@ Yazım: 25.12.2026, orkestra. Bu dosya depodan çıkarıldı; yeni dış araşt�
 
 ## Bekleyen kararlar (uzmanlık araştırmasından)
 
-1. **Kaynakça motoru:** ADR-0045 (Önerildi, onay Tarık'ın) jgm/citeproc'u önerir; citeproc-js ve Pandoc alınmaz. Onaylanınca
-   `plan.md:384` ADR'deki cümleyle değişir. Onaydan önce bağımlılık eklenmez.
+1. **Kaynakça motoru:** ADR-0045 kabul edildi (25 Aralık 2026): jgm/citeproc; citeproc-js ve Pandoc alınmaz. İlk iş WASM
+   denemesi ve altın sınamadır.
 2. **Belgeye yeni düğüm türleri:** `karar` ve `mevzuat` ayrı atıf düğümleri (alanları ADR-0045'te). Dipnot ve `UniqueID` #147 ile geldi. Kayıtlı taslaklar eski şemayla
    açılmaya devam etmeli; bunun için sürüm alanı ve dönüştürücü gerekir.
 3. **Sürüm geçmişi:** YZ yorumundan önceki metnin tarihli kopyası savunmada kanıttır (`tez-danismani.md`). Önce tarayıcıda ve
