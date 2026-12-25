@@ -51,7 +51,11 @@ sırrı bilmediği için düz SHA-256 yazar. İade kararı veren görevlinin `us
    önce, aynı işlem içinde çalışır; hata olursa silmenin tamamı geri alınır ve iş yeniden denenir.
 4. **Arama bütün tabloda yapılır**, eylem ya da tür listesine bakılmaz: uyarı satırlarında hesap yalnız `diff` içindedir
    ve yeni bir yazım yeri listeyi eskitmesin. 200.000 satırda 3,7 saniye sürdü (yerel, PostgreSQL 18.6).
-5. `consents` ve 0002'deki ortak işlev değişmez.
+5. **Güvendiği iki alan `users.deleted_at` ve `users.email`'dir.** `users`'a yazabilen biri hesabı silinmiş işaretleyip
+   o hesabın izini çıkarabilir; başka hesabın izine ve satırların kalanına dokunamaz. E-posta yalnız adres biçimindeyse
+   aranır, yoksa `basarili` gibi bir kelime yazılan alan başka satırları da silerdi. Çıkarılan bilgi geri gelmez; bu
+   yüzden çağrı yalnız bekleme süresinin sonundaki silme işindedir.
+6. `consents` ve 0002'deki ortak işlev değişmez. Sözleşme değişmediği için sürüm 1.8.0 kalır.
 
 ## Değerlendirilen seçenekler
 
@@ -80,7 +84,7 @@ sırrı bilmediği için düz SHA-256 yazar. İade kararı veren görevlinin `us
 
 - `packages/db/test/migration-0011.test.ts`: her yazım yolundan bir satır; izin verilmeyen değişiklikler (tek tek her
   sütun, yarım temizlik, izinli değişikliğin yanında başka değişiklik, açık hesap, başka silinmiş hesap, hesap olmayan
-  numara, `DELETE`, `TRUNCATE`) hata veriyor.
+  numara, `DELETE`, `TRUNCATE`) hata veriyor. Adres olmayan bir `users.email` başka satırı değiştirmiyor.
 - `purge-integration.test.ts`: silinen ve adsızlaştırılan hesapta numara, e-posta ve düz özet hiçbir `audit_log`
   satırında yok; başka hesabın satırları duruyor. PGlite ve geçici PostgreSQL 18.6'da geçti.
 - Geçici PostgreSQL 18.6: dolu veri tabanında 0011 satırları değiştirmedi. Yedek al, sil, geri yükle, silme listesini
@@ -92,5 +96,5 @@ sırrı bilmediği için düz SHA-256 yazar. İade kararı veren görevlinin `us
    uyarı silmeden sonra da yazılabilir ve ham numarayı yeniden koyar. Düzeltme yazım yerindedir:
    `docs/istekler/mimar-denetim-kaydi-odeme.md`.
 2. **`kvkk_requests.contact_email`** silmeden sonra numarayı mezar taşı adresinin içinde taşır. Sabit bir adres
-   yeterlidir; yedek SQL'i bu alanı okumaz. `kimlik` karar verir.
+   yeterlidir; yedek SQL'i bu alanı okumaz: `docs/istekler/mimar-kvkk-mezar-tasi-kimlik.md`.
 3. Serbest metinde yalnız hesabın son e-postası aranır. Ad, telefon ya da eski adres yazıldıysa kalır.

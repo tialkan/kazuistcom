@@ -5,13 +5,14 @@
 -- The one allowed result for an account: its id leaves actor_id, the unkeyed hash of migration 0006 leaves actor_hash
 -- (anyone who knows the id can compute it; the keyed hash of the application stays), and the id and the e-mail become
 -- '[silindi]' in subject_id, reason and diff. Every other column and character stays. The e-mail is matched as a whole
--- address; a line break before it is \n in the text form of diff.
+-- address and only when it is one: users.email with a plain word must not open the rest of the trail. A line break before
+-- the address is \n in the text form of diff.
 CREATE FUNCTION audit_log_without_user(entry audit_log, uid uuid, mail text) RETURNS audit_log
 LANGUAGE plpgsql IMMUTABLE AS $$
 DECLARE
   pattern text := uid::text || coalesce(
     '|(?:(?<=\\[bfnrt])|(?<![[:alnum:]._%+-]))'
-    || regexp_replace(nullif(mail, ''), '([][\\.^$*+?(){}|])', '\\\1', 'g')
+    || regexp_replace(substring(mail from '^[^@[:space:]]+@[^@[:space:]]+$'), '([][\\.^$*+?(){}|])', '\\\1', 'g')
     || '(?![[:alnum:]_]|\.[[:alnum:]])', '');
 BEGIN
   entry.actor_id := nullif(entry.actor_id, uid);
