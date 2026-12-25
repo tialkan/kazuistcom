@@ -488,3 +488,35 @@ describe('a verdict that the work is ready', () => {
       expect(onayHukmu(m), m).toBe(false);
   });
 });
+
+describe('a raised figure in the section Kazu reads', () => {
+  const govde: PmDugum = {
+    type: 'doc',
+    content: [
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: 'Numuneler 10' },
+          { type: 'text', text: '6', marks: [{ type: 'superscript' }] },
+          { type: 'text', text: ' çevrim boyunca yüklendi.' },
+        ],
+      },
+    ],
+  };
+
+  it('is sent as written, and a comment quoting it keeps its place and may name the figure', async () => {
+    const metin = bolumMetni(govde, 0);
+    const h = await hazirla('bolum1', [{ ad: 'bolum', etiket: 'Bölüm', metin }], '');
+    expect(h.gonderilen[0]?.metin).toBe('Numuneler 10^6 çevrim boyunca yüklendi.');
+    expect(h.istem).toContain('10^6 çevrim');
+    const alinti = 'Numuneler 10^6 çevrim';
+    const c = suz(
+      `${JSON.stringify({ t: 'yorum', alan: 'A1', alinti, tur: 'soru', metin: '10^6 sınırını neye göre seçtiniz?' })}\n{"t":"son"}`,
+      h,
+    );
+    expect(c?.yorumlar).toEqual([
+      { alan: 'bolum', alinti, tur: 'soru', metin: '10^6 sınırını neye göre seçtiniz?' },
+    ]);
+    expect(capaDurur(alinti, bolumMetni(govde, 0))).toBe(true);
+  });
+});
