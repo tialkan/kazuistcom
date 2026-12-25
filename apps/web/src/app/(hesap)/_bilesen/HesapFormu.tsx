@@ -6,15 +6,17 @@ import { Dugme, FormAlani } from '@kazuist/ui';
 import { EpostaDogrulama } from './EpostaDogrulama';
 import styles from './hesap.module.css';
 import { istek } from './istek';
-import { passkeyDestekleniyor, passkeyIleGiris } from './passkey';
-import { RizaEtiketi } from './RizaEtiketi';
+import { hatirlaBasligi, passkeyDestekleniyor, passkeyIleGiris } from './passkey';
+import { aydinlatmaSunuldu, kampanyaYaz, kosullariKabulEt } from './riza-kaydi';
+import { BagliMetin, KosulKutusu } from './RizaEtiketi';
 
 const f = tr.form;
 
-/** Version of each text accepted on /kayit (content/hukuki front matter, read by the server page). */
-export interface KayitRizalari {
-  kullanim_kosullari: string;
+/** Version of each text shown on /kayit (content/hukuki front matter, read by the server page). */
+export interface KayitSurumleri {
+  kosullar: string;
   aydinlatma: string;
+  acikRiza: string;
 }
 
 type Kip = 'parola' | 'kod' | 'totp';
@@ -22,14 +24,16 @@ type Kip = 'parola' | 'kod' | 'totp';
 /**
  * Sign up and sign in for /kayit and /giris. Calls Better Auth on our own origin; the session cookie is
  * HttpOnly and set by the server. Sign in offers password, a one time e-mail code and a passkey; a
- * password sign in of an account with TOTP continues with the second step. Sign up requires the terms box
- * and then records both consents through POST /api/v1/me/consents; the address check follows and can be skipped.
+ * password sign in of an account with TOTP continues with the second step. Without
+ * "Beni hatırla" every one of them opens a session that ends with the browser (server/auth/remember-me.ts). Sign up
+ * asks for the terms and age in one box, shows the privacy notice without asking anything, offers campaign e-mail in
+ * an optional box, and records each separately (ADR-0044); the address check follows and can be skipped.
  * `ust` is the heading of /kayit: it asks to create an account, so the address check replaces it.
  */
 export function HesapFormu(
   props:
     | { kind: 'giris'; sonra: string }
-    | { kind: 'kayit'; sonra: string; rizalar: KayitRizalari; ust: ReactNode },
+    | { kind: 'kayit'; sonra: string; surumler: KayitSurumleri; ust: ReactNode },
 ) {
   const { kind, sonra } = props;
   const ust = props.kind === 'kayit' ? props.ust : null;
@@ -39,7 +43,9 @@ export function HesapFormu(
   const [error, setError] = useState<string | null>(null);
   const [bilgi, setBilgi] = useState<string | null>(null);
   const [rizaHata, setRizaHata] = useState(false);
+  const [kampanyaHata, setKampanyaHata] = useState(false);
   const [dogrulanacak, setDogrulanacak] = useState<string | null>(null);
+  const [hatirla, setHatirla] = useState(false);
 
   const git = () => window.location.assign(sonra);
 
@@ -55,24 +61,30 @@ export function HesapFormu(
         email,
         password: String(data.get('password') ?? ''),
         name: String(data.get('name') ?? '').trim() || email.split('@')[0],
+        rememberMe: false,
       },
     });
     if (!r.ok) {
       setError(r.mesaj ?? f.kayitHata);
       return;
     }
-    const kayitlar = await Promise.all(
-      (Object.entries(props.rizalar) as [keyof KayitRizalari, string][]).map(([kindKey, version]) =>
-        istek('/api/v1/me/consents', { govde: { kind: kindKey, version, granted: true } }),
-      ),
-    );
-    if (kayitlar.every((k) => k.ok)) setDogrulanacak(email);
+    const { surumler } = props;
+    // Each row on its own: a notice row that is not written brings back the notice section on /hesap.
+    const kabul = await kosullariKabulEt(surumler.kosullar);
+    await aydinlatmaSunuldu(surumler.aydinlatma);
+    if (data.get('acik_riza_pazarlama') === 'on')
+      setKampanyaHata(!(await kampanyaYaz(surumler.acikRiza, true, {})).ok);
+    if (kabul) setDogrulanacak(email);
     else setRizaHata(true);
   }
 
   async function parolaIleGiris(data: FormData) {
     const r = await istek<{ twoFactorRedirect?: boolean }>('/api/auth/sign-in/email', {
-      govde: { email: String(data.get('email') ?? ''), password: String(data.get('password') ?? '') },
+      govde: {
+        email: String(data.get('email') ?? ''),
+        password: String(data.get('password') ?? ''),
+        rememberMe: hatirla,
+      },
     });
     if (!r.ok) {
       setError(r.mesaj ?? f.girisHata);
@@ -106,6 +118,7 @@ export function HesapFormu(
   async function kodIleGiris(data: FormData) {
     const r = await istek('/api/auth/sign-in/email-otp', {
       govde: { email: eposta, otp: String(data.get('otp') ?? '') },
+      basliklar: hatirlaBasligi(hatirla),
     });
     if (r.ok) git();
     else setError(r.mesaj ?? f.kodHata);
@@ -126,7 +139,7 @@ export function HesapFormu(
       return;
     }
     setBusy(true);
-    const ok = await passkeyIleGiris().catch(() => false);
+    const ok = await passkeyIleGiris(hatirla).catch(() => false);
     setBusy(false);
     if (ok) git();
     else setError(f.passkeyHata);
@@ -147,7 +160,19 @@ export function HesapFormu(
     }
   }
 
-  if (dogrulanacak) return <EpostaDogrulama eposta={dogrulanacak} sonra={sonra} ilkGonder />;
+  const kampanyaNotu = kampanyaHata ? (
+    <p className={`${styles.hata} ${styles.dar}`} role="alert">
+      {f.kampanyaKayitHata}
+    </p>
+  ) : null;
+
+  if (dogrulanacak)
+    return (
+      <>
+        {kampanyaNotu}
+        <EpostaDogrulama eposta={dogrulanacak} sonra={sonra} ilkGonder />
+      </>
+    );
 
   if (rizaHata)
     return (
@@ -157,6 +182,7 @@ export function HesapFormu(
           <p className={styles.hata} role="alert">
             {f.rizaKayitHata}
           </p>
+          {kampanyaNotu}
           <Dugme href="/hesap">{tr.sayfa.hesap.baslik}</Dugme>
         </div>
       </>
@@ -248,9 +274,32 @@ export function HesapFormu(
             />
           )}
           {kind === 'kayit' && (
+            <>
+              <KosulKutusu />
+              <fieldset className={styles.grup}>
+                <legend>{f.kampanya}</legend>
+                <label className={styles.secim}>
+                  <input type="checkbox" name="acik_riza_pazarlama" />
+                  <span>{tr.sayfa.bildirimler.ticari.onay}</span>
+                </label>
+                <a href="/hukuki/acik-riza" target="_blank" rel="noopener">
+                  {tr.sayfa.bildirimler.ticari.metin}
+                </a>
+              </fieldset>
+              <p id="kayit-aydinlatma">
+                <BagliMetin metin={f.aydinlatma} />
+              </p>
+            </>
+          )}
+          {kind === 'giris' && (
             <label className={styles.secim}>
-              <input type="checkbox" name="riza" required />
-              <RizaEtiketi />
+              <input
+                type="checkbox"
+                name="hatirla"
+                checked={hatirla}
+                onChange={(e) => setHatirla(e.target.checked)}
+              />
+              <span>{f.hatirla}</span>
             </label>
           )}
           {bilgi ? (
@@ -275,6 +324,10 @@ export function HesapFormu(
         {kind === 'giris' && (
           <section aria-labelledby="hesap-diger">
             <h2 id="hesap-diger">{f.digerYollar}</h2>
+            {/* The e-mail code opens a new account for an unknown address, so the notice stands here too. */}
+            <p id="giris-aydinlatma">
+              <BagliMetin metin={f.aydinlatma} />
+            </p>
             <div className={styles.eylemler}>
               {kip === 'kod' ? (
                 <Dugme

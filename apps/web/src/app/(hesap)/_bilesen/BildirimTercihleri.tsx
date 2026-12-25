@@ -5,6 +5,7 @@ import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { Dugme } from '@kazuist/ui';
 import styles from './hesap.module.css';
 import { istek } from './istek';
+import { kampanyaYaz } from './riza-kaydi';
 
 const s = tr.sayfa.bildirimler;
 
@@ -74,18 +75,7 @@ export function BildirimTercihleri({
     setTBusy(true);
     setTDurum(null);
     setTError(null);
-    const riza = await istek('/api/v1/me/consents', {
-      govde: { kind: 'acik_riza_pazarlama', version: ticari.version, granted: onay },
-    });
-    if (!riza.ok) {
-      setTBusy(false);
-      setTError(riza.mesaj ?? s.ticari.hata);
-      return;
-    }
-    const r = await istek<Tercihler>('/api/v1/notifications/preferences', {
-      method: 'PUT',
-      govde: { email: { ...kayitli.email, kampanya: onay } },
-    });
+    const r = await kampanyaYaz<Tercihler>(ticari.version, onay, kayitli.email);
     setTBusy(false);
     if (r.ok && r.veri) {
       setKayitli(r.veri);
