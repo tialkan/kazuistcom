@@ -16,8 +16,11 @@ export interface Izin {
   ucretsiz: boolean;
 }
 
-/** What the student says their university allows (ADR-0041 item 5; docs/kazu/danismanlik-ilkeleri.md, "Etik"). */
-export const KURAL_CEVAPLARI = ['izin', 'beyan', 'yok', 'bilinmiyor'] as const;
+/**
+ * What the student says their university allows (ADR-0041 item 5; docs/kazu/danismanlik-ilkeleri.md, "Etik").
+ * `taslak_yasak`: AI may be used, but a thesis draft may not be uploaded (the rule of Hacettepe, section 4.2).
+ */
+export const KURAL_CEVAPLARI = ['izin', 'beyan', 'taslak_yasak', 'yok', 'bilinmiyor'] as const;
 export type KuralCevabi = (typeof KURAL_CEVAPLARI)[number];
 export interface Kural {
   cevap: KuralCevabi;

@@ -9,14 +9,15 @@ import { sor, type Cevap, type Hazir } from './yorum.ts';
 import { kuralOku, type Kural } from './yz-kayit.ts';
 
 /**
- * Steps that stay open while the rule is unknown: the research question and the preparation for an exam or a defence.
- * Everything that is thesis text, or a summary of it, stays closed. A new step has to be decided here to compile.
+ * Steps that stay open when drafts may not be uploaded or the rule is unknown: the research question and the
+ * preparation for an exam or a defence. Everything that is thesis text, or a summary of it such as the claim card,
+ * stays closed. A new step has to be decided here to compile.
  */
-const BILINMEZKEN: Record<GorevId, boolean> = {
+const TASLAK_DISI: Record<GorevId, boolean> = {
   konu: true,
-  iddia: true,
   yeterlik: true,
   savunma: true,
+  iddia: false,
   oneri: false,
   izleme: false,
   yapi: false,
@@ -29,7 +30,7 @@ const BILINMEZKEN: Record<GorevId, boolean> = {
 
 export function gonderimAcik(k: Kural | null, g: GorevId): boolean {
   if (!k || k.cevap === 'yok') return false;
-  return k.cevap === 'bilinmiyor' ? BILINMEZKEN[g] : true;
+  return k.cevap === 'izin' || k.cevap === 'beyan' || TASLAK_DISI[g];
 }
 
 /** The university's rule, as the student gave it, does not allow this request. */
