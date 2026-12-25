@@ -85,6 +85,8 @@ test('a student who collects data from people is stopped at the permissions befo
   await page.getByRole('button', { name: 'Bu işe git' }).click();
   const insan = page.getByRole('radio', { name: /İnsandan/ });
   await expect(insan).toBeFocused();
+  // The stage cannot be ticked off before the question about the data is answered.
+  await expect(page.getByRole('button', { name: 'Bu aşamayı tamamladım' })).toHaveCount(0);
   await insan.check();
   const uyari = page.getByRole('note').filter({ hasText: 'veri toplamaya başlamayın' });
   await expect(uyari).toBeVisible();
@@ -106,6 +108,7 @@ test('a student who uses only published sources passes the permissions with one 
   await page.getByRole('radio', { name: /Yalnız yayımlanmış/ }).check();
   await expect(simdi(page)).toContainText('Araştırma ve yazım');
   await expect(page.getByRole('note')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Tamamlanmadı olarak işaretle' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Sonraki aşamaya geç' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Araştırma ve yazım' })).toBeFocused();
 });
