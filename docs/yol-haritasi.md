@@ -106,7 +106,7 @@ başlar, dalını `origin/main`'den açar. Aynı anda en fazla üç ya da dört 
 
 | Paket | Sahip | İş | Biter sayılır | Bekler |
 |---|---|---|---|---|
-| 2.1 Küçük kurulum | altyapi | Yalnız gereken servislerle, 8 GB sunucuya sığan kurulum; yedek süresinin altı aydan 30 günün altına inmesi; kurulum ve yedek belgeleri | Provada bellek 5 GB altında, geri yükleme tatbikatı başarılı, en eski yedek 30 günden genç | sunucu |
+| 2.1 Küçük kurulum | altyapi | Yalnız gereken servislerle, 8 GB sunucuya sığan kurulum; yedek süresinin altı aydan 30 günün altına inmesi; kurulum ve yedek belgeleri | Provada bellek 5 GB altında, geri yükleme tatbikatı başarılı, en eski yedek 30 günden genç | sunucu; yerel kısmı bitti (#158): CI provasında 325 MB, geri yükleme ve sunucu kaybı tatbikatı geçti; 24 saatlik sunucu ölçümü yapılmadı |
 | 2.2 E-posta | altyapi, kimlik | SPF, DKIM, DMARC, gerçek kutulara teslim denemesi | Gmail, Outlook ve en az üç üniversite kutusunda 4 akış 4 başarı | sağlayıcı, DNS onayı |
 | 2.3 Hukuki uyum | hukuk-uyum | Platform yapay zekâsı bölümlerinin çıkması; "onay" sözünün aydınlatmadan ayrılması; yedek süresi, çerez ve AB geçiş süresi düzeltmeleri; Ek Madde 47 sınırının ADR-0041'e önerilmesi; avukat cevapları gelene kadar geçerli kuralların uygulanması | [hukuk-uyum.md](uzmanlik/hukuk-uyum.md) ölçüt 1 ile 11; avukat cevapları işlendi, Tarık onayladı | avukat. Metin düzeltmeleri bitti, metinler taslak (25 Aralık 2026) |
 | 2.4 Kapalı prova | orkestra, kalite-guvenlik | Beş lisansüstü öğrencisi, en az iki farklı alan; yolculuğun ilk iki aşaması ve bir bölüm taslağı | Bölüm 3'teki yedi ölçütün yedisi ölçüldü | 1.x, 2.1, 2.2 |

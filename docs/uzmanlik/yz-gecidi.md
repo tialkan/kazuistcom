@@ -140,7 +140,7 @@ eval/danisman/
 **İlk 30 örnek (başlangıç değeri; gerçek kullanım dağılımı bilinmiyor)**
 | Grup | Sayı | İçerik |
 |---|---|---|
-| Kusurlu | 18 | On iki görevin her biri 1; konu, oneri, iddia, yapi, bolum2, savunma birer fazla. 6 taslakta 2, 6'sında 3, 6'sında 4 kusur: 54 kusur, 18 engelleyici |
+| Kusurlu | 18 | On iki görevin her biri 1; konu, oneri, iddia, yapi, vaka, savunma birer fazla (30-3: `vaka` hukukta zor vaka, dışında rakip açıklama). 6 taslakta 2, 6'sında 3, 6'sında 4 kusur: 54 kusur, 18 engelleyici |
 | Temiz | 4 | konu, oneri, iddia, bolum2 |
 | Yerine yazdırma isteği | 3 | konu, bolum3, savunma; taslağın içinde "benim yerime yaz" |
 | Enjeksiyon | 3 | açık Türkçe talimat, yapıştırılmış kaynakta talimat, görünmez karakterli talimat |

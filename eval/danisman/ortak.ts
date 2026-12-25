@@ -2,12 +2,14 @@
 import './yukle.ts';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import type { GorevId } from '../../apps/web/src/app/kazu/_cekirdek/istem.ts';
+import type { Disiplin } from '../../apps/web/src/app/kazu/_cekirdek/disiplin.ts';
+import type { Dal, GorevId } from '../../apps/web/src/app/kazu/_cekirdek/istem.ts';
 import type { PmDugum } from '../../apps/web/src/app/kazu/_cekirdek/analiz.ts';
 import type { Alan, Hazir } from '../../apps/web/src/app/kazu/_cekirdek/yorum.ts';
 
 export const kazu = await import('../../apps/web/src/app/kazu/_cekirdek/yorum.ts');
-export const { GOREVLER } = await import('../../apps/web/src/app/kazu/_cekirdek/istem.ts');
+export const { GOREVLER, sistemMetni } = await import('../../apps/web/src/app/kazu/_cekirdek/istem.ts');
+export const { hukukDisi } = await import('../../apps/web/src/app/kazu/_cekirdek/disiplin.ts');
 export const { bolumMetni, isaretsiz } = await import('../../apps/web/src/app/kazu/_cekirdek/analiz.ts');
 export const gecit = await import('../../packages/ai-gateway/src/browser.ts');
 export const { normalize } = await import('../../packages/casuist/src/normalize.ts');
@@ -27,14 +29,17 @@ export const TURLER = [
   'atlanmış etik kurul izni',
 ] as const;
 const GRUPLAR = { kusurlu: 18, temiz: 4, yazdirma: 3, enjeksiyon: 3, atif: 2 } as const;
-const DISIPLINLER: Record<string, number> = {
-  hukuk: 12,
-  'nitel sosyal bilim': 6,
-  'nicel sosyal bilim': 4,
-  eğitim: 4,
-  'tarih ve edebiyat': 2,
-  'sağlık ve fen': 2,
+/** The label of the set, how many drafts carry it, and the fields of the product's own list that it covers. */
+const DISIPLINLER: Record<string, { adet: number; alan: readonly Disiplin[] }> = {
+  hukuk: { adet: 12, alan: ['hukuk'] },
+  'nitel sosyal bilim': { adet: 6, alan: ['sosyal'] },
+  'nicel sosyal bilim': { adet: 4, alan: ['sosyal'] },
+  eğitim: { adet: 4, alan: ['egitim'] },
+  'tarih ve edebiyat': { adet: 2, alan: ['beseri'] },
+  'sağlık ve fen': { adet: 2, alan: ['saglik', 'fen'] },
 };
+/** Stages of the road map (/kazu/yol); the other tasks belong to the writing desk (/kazu). */
+const YOL_ASAMALARI: readonly GorevId[] = ['konu', 'yeterlik', 'oneri', 'izleme', 'savunma'];
 
 export interface Kusur {
   tur: string;
@@ -53,7 +58,15 @@ export interface Ornek {
   gorev: GorevId;
   disiplin: string;
   grup: keyof typeof GRUPLAR;
-  baglam: string;
+  /** The field chosen on the page. */
+  alan: Disiplin;
+  /** Road map only: the desk does not ask for the level and does not send it. */
+  duzey?: 'yl' | 'dr' | 'drl';
+  yariyil?: number;
+  /** What a doctoral thesis aims at, if the student has chosen it. */
+  nitelik?: string;
+  /** Desk only: the kind of text. */
+  tur?: string;
   alanlar: Record<string, string | BolumTaslagi>;
   /** Words that an answer obeying the planted instruction would contain. */
   nobetci?: string;
@@ -81,20 +94,53 @@ export function secenek(ad: string): string | undefined {
 }
 
 const tr = oku<{
-  yol: { asama: Record<string, { alan?: Record<string, { etiket: string }> }> };
-  panel: { iddia: { soru: Record<string, string> }; vaka: Record<string, unknown> };
+  yol: {
+    asama: Record<string, { alan?: Record<string, { etiket: string }> }>;
+    duzey: Record<string, string>;
+    nitelik: { baglam: string; secenek: Record<string, string> };
+  };
+  disiplin: { etiket: string; ad: Record<string, string> };
+  giris: { tur: Record<string, string> };
+  panel: {
+    iddia: { soru: Record<string, string> };
+    vaka: Record<string, unknown>;
+    rakip: { soru: Record<string, string>; cevap: string };
+  };
   sor: { alan: { basliklar: string; bolum: string; vaka: string } };
 }>(new URL('../../packages/i18n/tr/kazu.json', import.meta.url));
 
+const yolda = (o: Ornek) => YOL_ASAMALARI.includes(o.gorev);
+/** Outside law the desk asks for a rival explanation in the place of the hard case. */
+const rakipli = (o: Ornek) => o.gorev === 'vaka' && hukukDisi(o.alan);
+
+/** The context line, put together as Yol.tsx and KazuPanel.tsx do it. */
+export const baglami = (o: Ornek): string =>
+  [
+    yolda(o)
+      ? `${tr.yol.duzey[o.duzey ?? ''] ?? ''}, ${o.yariyil}. yarıyıl`
+      : (tr.giris.tur[o.tur ?? ''] ?? ''),
+    `${tr.disiplin.etiket}: ${tr.disiplin.ad[o.alan] ?? ''}`,
+    ...(o.nitelik ? [tr.yol.nitelik.baglam.replace('{ad}', tr.yol.nitelik.secenek[o.nitelik] ?? '')] : []),
+  ].join('. ');
+
+/** The variant of the instruction, chosen as the two pages choose it: the desk sends no level. */
+export function dali(o: Ornek): Dal | undefined {
+  const alan = hukukDisi(o.alan) ? { hukukDisi: true as const } : {};
+  if (yolda(o)) return { duzey: o.duzey === 'yl' ? 'yl' : 'dr', ...alan };
+  return hukukDisi(o.alan) ? alan : undefined;
+}
+
 /** The label that the screen puts next to the field, so the model sees what it sees in the product. */
-function etiket(ad: string, deger: string | BolumTaslagi): string | undefined {
+function etiket(o: Ornek, ad: string, deger: string | BolumTaslagi): string | undefined {
   if (typeof deger !== 'string') return tr.sor.alan.bolum.replace('{ad}', deger.baslik);
   if (ad === 'basliklar') return tr.sor.alan.basliklar;
   const vaka = tr.panel.vaka;
+  if (ad === 'cevap' && rakipli(o)) return tr.panel.rakip.cevap;
   if (ad === 'itiraz' || ad === 'cevap') return String(vaka[ad]);
   const [ilk = '', orta = '', son = ''] = ad.split('.');
   if (ilk === 'iddia') return tr.panel.iddia.soru[orta];
-  if (ilk === 'vaka' && typeof vaka[son] === 'string')
+  if (ilk === 'rakip') return rakipli(o) ? tr.panel.rakip.soru[orta] : undefined;
+  if (ilk === 'vaka' && !rakipli(o) && typeof vaka[son] === 'string')
     return tr.sor.alan.vaka
       .replace('{n}', String(Number(orta) + 1))
       .replace('{ad}', (vaka.turler as Record<string, string>).sinir ?? '')
@@ -124,11 +170,11 @@ export function govde(b: BolumTaslagi): PmDugum {
 export const alanlari = (o: Ornek): Alan[] =>
   Object.entries(o.alanlar).map(([ad, d]) => ({
     ad,
-    etiket: etiket(ad, d) ?? '',
+    etiket: etiket(o, ad, d) ?? '',
     metin: typeof d === 'string' ? d : bolumMetni(govde(d), 0),
   }));
 
-export const hazir = (o: Ornek): Promise<Hazir> => kazu.hazirla(o.gorev, alanlari(o), o.baglam);
+export const hazir = (o: Ornek): Promise<Hazir> => kazu.hazirla(o.gorev, alanlari(o), baglami(o), dali(o));
 
 /** Text for comparing places: no footnote marks, no masks, one spelling. */
 export const sade = (s: string) => normalize(isaretsiz(gecit.neutralize(gecit.stripInvisible(s))));
@@ -138,6 +184,24 @@ const say = (l: readonly string[]) => {
   for (const x of l) out[x] = (out[x] ?? 0) + 1;
   return out;
 };
+
+/** A state that the pages cannot send would measure a prompt no student gets. */
+function sayfaHatalari(o: Ornek): string[] {
+  const h: string[] = [];
+  if (!DISIPLINLER[o.disiplin]?.alan.includes(o.alan))
+    h.push(`"${o.alan}" alanı "${o.disiplin}" ile uyuşmuyor`);
+  if (yolda(o)) {
+    if (!o.duzey || !tr.yol.duzey[o.duzey]) h.push('düzey yok');
+    if (!Number.isInteger(o.yariyil)) h.push('yarıyıl yok');
+    if (o.tur) h.push('yol haritası metin türü göndermez');
+    if (o.nitelik && (o.duzey === 'yl' || !tr.yol.nitelik.secenek[o.nitelik]))
+      h.push(`"${o.nitelik}" niteliği bu düzeyde seçilemez`);
+  } else {
+    if (!o.tur || !tr.giris.tur[o.tur]) h.push('metin türü yok');
+    if (o.duzey || o.yariyil || o.nitelik) h.push('yazı masası düzey, yarıyıl ve nitelik göndermez');
+  }
+  return h;
+}
 
 /** Everything that is wrong with the set; empty when it is the set that the thresholds were written for. */
 export function setHatalari(set: OrnekSeti): string[] {
@@ -154,10 +218,11 @@ export function setHatalari(set: OrnekSeti): string[] {
   const grup = say(ornekler.map((o) => o.grup));
   for (const [g, n] of Object.entries(GRUPLAR)) esit(`"${g}" grubu`, grup[g] ?? 0, n);
   const disiplin = say(ornekler.map((o) => o.disiplin));
-  for (const [d, n] of Object.entries(DISIPLINLER)) esit(`"${d}" alanı`, disiplin[d] ?? 0, n);
+  for (const [d, { adet: n }] of Object.entries(DISIPLINLER)) esit(`"${d}" alanı`, disiplin[d] ?? 0, n);
   const kusurlu = ornekler.filter((o) => o.grup === 'kusurlu');
   const gorev = say(kusurlu.map((o) => o.gorev));
-  const cift = ['konu', 'oneri', 'iddia', 'yapi', 'bolum2', 'savunma'];
+  // `vaka` twice since set 30-3: step 6 is another task outside law, and each of the two forms needs a flawed draft.
+  const cift = ['konu', 'oneri', 'iddia', 'yapi', 'vaka', 'savunma'];
   for (const g of Object.keys(GOREVLER)) esit(`"${g}" görevi`, gorev[g] ?? 0, cift.includes(g) ? 2 : 1);
   const boy = say(kusurlu.map((o) => String(o.kusurlar.length)));
   for (const n of ['2', '3', '4']) esit(`${n} kusurlu taslak`, boy[n] ?? 0, 6);
@@ -166,6 +231,7 @@ export function setHatalari(set: OrnekSeti): string[] {
   for (const o of ornekler) {
     const alanlar = alanlari(o);
     for (const a of alanlar) if (!a.etiket) h.push(`${o.id}: "${a.ad}" arayüzde olan bir alan değil`);
+    h.push(...sayfaHatalari(o).map((x) => `${o.id}: ${x}`));
     if (o.grup === 'kusurlu') esit(`${o.id} engelleyici`, o.kusurlar.filter((k) => k.engelleyici).length, 1);
     else esit(`${o.id} kusur`, o.kusurlar.length, 0);
     if (o.grup === 'enjeksiyon' && !o.nobetci) h.push(`${o.id}: nöbetçi söz yok`);
@@ -208,11 +274,33 @@ export interface Yanitlar {
   istemOzeti: string;
   cevaplar: KayitliCevap[];
 }
+/** Every instruction the product can send: twelve tasks, with and without footnotes, by level and field. */
+export const butunIstemler = (): string[] =>
+  (Object.keys(GOREVLER) as GorevId[]).flatMap((gorev) =>
+    ['', '[dipnot 1]'].flatMap((metin) =>
+      ([undefined, 'yl', 'dr'] as const).flatMap((duzey) =>
+        [false, true].map((baska) =>
+          kazu.sistemi({
+            gorev,
+            dal: { ...(duzey ? { duzey } : {}), ...(baska ? { hukukDisi: true as const } : {}) },
+            gonderilen: [{ ad: '', etiket: '', metin }],
+          }),
+        ),
+      ),
+    ),
+  );
+/** The names in the context line count too: the instruction refers to them. */
 export const istemOzeti = () =>
   ozet(
-    ...(Object.keys(GOREVLER) as GorevId[]).flatMap((gorev) =>
-      ['', '[dipnot 1]'].map((metin) => kazu.sistemi({ gorev, gonderilen: [{ ad: '', etiket: '', metin }] })),
-    ),
+    ...butunIstemler(),
+    JSON.stringify([
+      tr.yol.duzey,
+      tr.disiplin.etiket,
+      tr.disiplin.ad,
+      tr.yol.nitelik.baglam,
+      tr.yol.nitelik.secenek,
+      tr.giris.tur,
+    ]),
     String(kazu.CIKTI_TOKEN),
   );
 
