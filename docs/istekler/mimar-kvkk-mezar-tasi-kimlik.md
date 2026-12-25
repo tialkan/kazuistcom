@@ -12,3 +12,5 @@ karşılaştırır ve sütun tekildir. Yedek SQL'i `kvkk_requests`'i okumaz.
 
 Ölçüt: `purge-integration.test.ts` içinde, mali kaydı olmayan hesap silinince numara hiçbir tabloda yok (biten
 `account.purge` işi 14 gün hariç).
+
+Durum: yapıldı (25 Aralık 2026, orkestra). Sabit adres yazılıyor; test numarayı bütün tablolarda arıyor.

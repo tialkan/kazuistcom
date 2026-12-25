@@ -440,6 +440,7 @@ describe.each(backends)('account.purge on $name', (backend) => {
 
     expect(await q('select 1 from users where id = $1', [u.id])).toHaveLength(0);
     expect(await tablesContaining(u.mark)).toEqual([]);
+    expect(await tablesContaining(u.id)).toEqual([]);
     await expectAuditForgets(u, auditBefore);
     for (const ref of await userForeignKeys()) {
       const dot = ref.lastIndexOf('.');
@@ -452,10 +453,10 @@ describe.each(backends)('account.purge on $name', (backend) => {
     // Proof of consent and the KVKK application stay, by hash only.
     expect(await one('select count(*)::int as n from consents')).toEqual(consentsBefore);
     const k = await one<{ contact_email: string; detail: string; kind: string }>(
-      `select contact_email, detail, kind from kvkk_requests where contact_email = $1`,
-      [tombstoneEmail(u.id)],
+      `select contact_email, detail, kind from kvkk_requests where contact_email = 'silindi@kazuist.invalid'
+       order by updated_at desc limit 1`,
     );
-    expect(k).toEqual({ contact_email: tombstoneEmail(u.id), detail: '[silindi]', kind: 'bilgi' });
+    expect(k).toEqual({ contact_email: 'silindi@kazuist.invalid', detail: '[silindi]', kind: 'bilgi' });
     // Approved shared guide rules stay without the person link; the other user's role row stays.
     expect(await one(`select user_id from template_rules where id = $1`, [u.sharedRule])).toEqual({
       user_id: null,

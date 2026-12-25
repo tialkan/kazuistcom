@@ -163,9 +163,27 @@ expire_snapshots() {
   mkdir -p "$WORK_DIR"
   printf '%s\n' "$oldest" >"$WORK_DIR/oldest-snapshot"
   log "retention ok" "\"expired\":${#ids[@]},\"oldest_days\":$(((now - oldest) / 86400))"
-  if [ $((now - oldest)) -gt $(((KEEP_DAYS + 1) * 86400)) ]; then
-    die "the only database backup is older than ${KEEP_DAYS} days: fix the backup, then expire again"
-  fi
+}
+
+# oldest_age_days: age of the oldest snapshot after the last expire_snapshots, 0 when unknown.
+oldest_age_days() {
+  local oldest
+  oldest="$(cat "$WORK_DIR/oldest-snapshot" 2>/dev/null || echo 0)"
+  if [ "$oldest" = "0" ]; then echo 0; else echo $(((${KAZUIST_BACKUP_NOW:-$(date +%s)} - oldest) / 86400)); fi
+}
+
+# Separate from expire_snapshots and after prune_repository, so that the expired data is gone before the job fails.
+check_oldest() {
+  [ "$(oldest_age_days)" -le "$((KEEP_DAYS + 1))" ] ||
+    die "the only database backup is older than ${KEEP_DAYS} days: fix the backup"
+}
+
+# How long a purged account stays on the deletion list: as long as a backup can bring it back. That is longer than usual
+# when backups have been failing and an old last copy is still kept.
+list_keep_days() {
+  local age
+  age="$(oldest_age_days)"
+  echo $(((age > KEEP_DAYS ? age : KEEP_DAYS) + SLACK_DAYS))
 }
 
 # forget only drops the reference; the data goes with prune. --max-unused 0 because the default leaves up to 5% unused
@@ -181,7 +199,7 @@ prune_repository() {
 deletion_sql() {
   { cat "$SQL_DIR/deletions-load.sql" "$3" && printf '\\.\n' && cat "$SQL_DIR/deletions-$4.sql"; } |
     docker exec -i "$1" psql -X -q -At -F "$(printf '\t')" -U "$PG_USER" -d "$2" -v ON_ERROR_STOP=1 \
-      -v keep_days="$((KEEP_DAYS + SLACK_DAYS))" -f -
+      -v keep_days="$(list_keep_days)" -f -
 }
 
 # Adds the newest list of the repository to the local one (per account the later request wins). A new server has no

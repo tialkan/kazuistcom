@@ -40,7 +40,7 @@ export interface PurgeResult {
 /** Placeholder e-mail of an anonymised account; also the marker that a purge already ran. */
 export const tombstoneEmail = (userId: string) => `silindi-${userId}@kazuist.invalid`;
 
-type Arg = 'id' | 'email' | 'tomb';
+type Arg = 'id' | 'email';
 interface PurgeStep {
   table: string;
   sql: string;
@@ -103,13 +103,13 @@ export const purgeSteps: readonly PurgeStep[] = [
   // users row with deleted_at and its e-mail, so it runs before that row is deleted or anonymised.
   { table: 'consents', sql: 'update consents set user_id = null where user_id = $1' },
   { table: 'audit_log', sql: 'select audit_log_forget_user($1)' },
-  // KVKK m.11 applications: keep kind, status, dates, requester hash and the answer summary.
+  // KVKK m.11 applications: keep kind, status, dates, requester hash and the answer summary. The placeholder address is
+  // the same for everyone: tombstoneEmail carries the id.
   {
     table: 'kvkk_requests',
     sql: `update kvkk_requests set user_id = null, requester_name = null, nationality = null,
-          identity_enc = null, address = null, phone = null, contact_email = $2, detail = '[silindi]',
-          updated_at = now() where user_id = $1`,
-    args: ['id', 'tomb'],
+          identity_enc = null, address = null, phone = null, contact_email = 'silindi@kazuist.invalid',
+          detail = '[silindi]', updated_at = now() where user_id = $1`,
   },
   // Staff references on shared content: the content stays, the person link goes.
   { table: 'kvkk_requests', sql: 'update kvkk_requests set decided_by = null where decided_by = $1' },
@@ -200,7 +200,7 @@ export async function purgeAccount(deps: PurgeDeps, raw: unknown): Promise<Purge
     const tomb = tombstoneEmail(userId);
     if (u.email === tomb) return { status: 'skipped', reason: 'already_anonymised' };
 
-    const value: Record<Arg, string> = { id: userId, email: u.email, tomb };
+    const value: Record<Arg, string> = { id: userId, email: u.email };
     for (const step of purgeSteps)
       await tx.query(
         step.sql,
