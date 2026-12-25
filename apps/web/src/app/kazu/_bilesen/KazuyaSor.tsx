@@ -31,7 +31,7 @@ import {
 } from '../_cekirdek/kural.ts';
 import { KazuYuzu } from './KazuYuzu.tsx';
 import { KuralDurumu, KuralSorusu, SabitSorular, useKural } from './Kural.tsx';
-import { izinOku, izinYaz, kayitEkle, type Izin } from '../_cekirdek/yz-kayit.ts';
+import { izinOku, izinYaz, kayitEkle, type Izin, type YzKaydi } from '../_cekirdek/yz-kayit.ts';
 
 const S = tr.sor;
 const AYARLAR = '/hesap/yz-anahtari';
@@ -41,12 +41,25 @@ const modelAdi = (id: string) => OPENROUTER_BYOK_MODELS.find((m) => m.id === id)
 const gun = (iso: string) =>
   new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
+/** Long numbers the student has seen and let go. Kept until the page closes and never stored: they may be personal. */
+const gorulenSayilar = new Set<string>();
+
 function hataMetni(e: unknown): string {
   if (e instanceof KuralKapaliHatasi) return S.kuralKapali;
   if (e instanceof UcretsizModelHatasi) return tr.kural.kapali.ucretsiz;
   if (e instanceof ByokError && e.kind in byok.ozetHata) return byok.ozetHata[e.kind];
   return S.okunamadi;
 }
+
+type Durum = 'bos' | 'hazirlaniyor' | 'soruyor' | 'geldi' | 'geldiBos' | 'vazgecildi';
+const DURUM_METNI: Record<Durum, string> = {
+  bos: '',
+  hazirlaniyor: S.hazirlaniyor,
+  soruyor: S.okuyor,
+  geldi: S.geldi,
+  geldiBos: S.geldiBos,
+  vazgecildi: S.vazgecildi,
+};
 
 /**
  * "Kazu'ya sor" (ADR-0041, FR-112): masks the given fields in the browser, shows what will be sent, and calls
@@ -78,7 +91,7 @@ export function KazuyaSor({
   const [ucretsizOnay, setUcretsizOnay] = useState(false);
   const [onizle, setOnizle] = useState(false);
   const [giden, setGiden] = useState<Hazir | null>(null);
-  const [durum, setDurum] = useState<'bos' | 'soruyor' | 'geldi'>('bos');
+  const [durum, setDurum] = useState<Durum>('bos');
   const [hata, setHata] = useState('');
   const [kayitsiz, setKayitsiz] = useState(false);
   const iptal = useRef<AbortController | null>(null);
@@ -86,6 +99,11 @@ export function KazuyaSor({
   const [kuralDegisiyor, setKuralDegisiyor] = useState(false);
   const [kuralKayitsiz, setKuralKayitsiz] = useState(false);
   const baslikRef = useRef<HTMLHeadingElement>(null);
+  const onayRef = useRef<HTMLDivElement>(null);
+  // The consent takes the place of the button that was pressed, so it takes the focus too.
+  useEffect(() => {
+    if (onayda) onayRef.current?.focus();
+  }, [onayda]);
   const acik = gonderimAcik(kural, gorev);
   // The rule was closed here or in another tab while Kazu was reading.
   useEffect(() => {
@@ -125,16 +143,33 @@ export function KazuyaSor({
   const gonder = async (a: ByokSettings) => {
     setOnayda(false);
     setHata('');
-    setDurum('soruyor');
+    setDurum('hazirlaniyor');
     const ctl = new AbortController();
     iptal.current = ctl;
+    // Written when the text leaves and closed with the answer, so a cancelled or broken answer is declared too.
+    const kayit = { no: crypto.randomUUID(), tarih: bugun(), adim: gorev, model: a.model };
+    let gitti = false;
+    const kaydet = (durum: YzKaydi['durum'] & string) => setKayitsiz(!kayitEkle({ ...kayit, durum }));
     try {
-      const c = await kapidanSor(await hazirla(gorev, alanlar, baglam, dal), a, { signal: ctl.signal });
-      setKayitsiz(!kayitEkle({ tarih: c.tarih, adim: gorev, model: c.model }));
+      const h = await hazirla(gorev, alanlar, baglam, dal);
+      if (h.uzunSayilar.some((n) => !gorulenSayilar.has(n))) {
+        setDurum('bos');
+        setOnayda(true);
+        return;
+      }
+      const c = await kapidanSor(h, a, {
+        signal: ctl.signal,
+        gonderildi: () => {
+          gitti = true;
+          setDurum('soruyor');
+          kaydet('gonderildi');
+        },
+      });
+      kaydet('cevap');
       onCevap(c);
-      setDurum('geldi');
+      setDurum(c.elenen && !c.yorumlar.length ? 'geldiBos' : 'geldi');
     } catch (e) {
-      setDurum('bos');
+      setDurum(ctl.signal.aborted && gitti ? 'vazgecildi' : 'bos');
       if (!ctl.signal.aborted) setHata(hataMetni(e));
     }
   };
@@ -144,7 +179,8 @@ export function KazuyaSor({
     else setOnayda(true);
   };
   const onayla = () => {
-    if (!ayar) return;
+    if (!ayar || !giden) return;
+    for (const n of giden.uzunSayilar) gorulenSayilar.add(n);
     const yeni: Izin = {
       gonderim: izin?.gonderim ?? bugun(),
       ucretsiz: ucretsiz || !!izin?.ucretsiz,
@@ -192,7 +228,7 @@ export function KazuyaSor({
           <SabitSorular gorev={gorev} hukukDisi={!!dal?.hukukDisi} neden="ucretsiz" />
         </>
       ) : onayda ? (
-        <div className="kazu-sor__onay" role="group" aria-label={S.onay.baslik}>
+        <div ref={onayRef} tabIndex={-1} className="kazu-sor__onay" role="group" aria-label={S.onay.baslik}>
           <p>
             <strong>{S.onay.baslik}</strong>
           </p>
@@ -208,6 +244,7 @@ export function KazuyaSor({
               {S.onay.ucretsiz}
             </label>
           ) : null}
+          <UzunSayi h={giden} />
           <Giden h={giden} baglam={baglam} />
           <p className="kazu-sor__eylem">
             <button
@@ -229,7 +266,7 @@ export function KazuyaSor({
             <button
               type="button"
               className="kazu-birincil"
-              disabled={bos || durum === 'soruyor'}
+              disabled={bos || durum === 'soruyor' || durum === 'hazirlaniyor'}
               onClick={tikla}
             >
               {cevap ? S.yeniden : S.sor}
@@ -246,21 +283,33 @@ export function KazuyaSor({
           {bos ? null : (
             <details open={onizle} onToggle={(e) => setOnizle(e.currentTarget.open)}>
               <summary>{S.onizle}</summary>
+              <UzunSayi h={giden} />
               <Giden h={giden} baglam={baglam} />
             </details>
           )}
         </>
       )}
       <p role="status" className="kazu-soluk">
-        {durum === 'soruyor' ? S.okuyor : durum === 'geldi' ? S.geldi : ''}
+        {DURUM_METNI[durum]}
       </p>
       <div role="alert">
         {hata ? <p className="kazu-sor__hata">{hata}</p> : null}
         {kayitsiz ? <p className="kazu-sor__hata">{S.kayitsiz}</p> : null}
         {kuralKayitsiz ? <p className="kazu-sor__hata">{tr.kural.kayitsiz}</p> : null}
       </div>
-      {cevap ? <Yorumlar c={cevap} alanlar={alanlar} /> : null}
+      {cevap ? <Yorumlar c={cevap} alanlar={alanlar} gorev={gorev} hukukDisi={!!dal?.hukukDisi} /> : null}
     </section>
+  );
+}
+
+/** Numbers that go out as they are; only the student knows whether one of them is a person's. */
+function UzunSayi({ h }: { h: Hazir | null }) {
+  return (
+    <div role="status">
+      {h?.uzunSayilar.length ? (
+        <p className="kazu-sor__hata">{doldur(S.uzunSayi, { sayilar: h.uzunSayilar.join(', ') })}</p>
+      ) : null}
+    </div>
   );
 }
 
@@ -286,7 +335,17 @@ function Giden({ h, baglam }: { h: Hazir | null; baglam: string }) {
   );
 }
 
-function Yorumlar({ c, alanlar }: { c: Cevap; alanlar: Alan[] }) {
+function Yorumlar({
+  c,
+  alanlar,
+  gorev,
+  hukukDisi,
+}: {
+  c: Cevap;
+  alanlar: Alan[];
+  gorev: GorevId;
+  hukukDisi: boolean;
+}) {
   const alan = (ad: string) => alanlar.find((a) => a.ad === ad);
   return (
     <div className="kazu-yorumlar">
@@ -308,16 +367,19 @@ function Yorumlar({ c, alanlar }: { c: Cevap; alanlar: Alan[] }) {
           })}
         </ol>
       ) : (
-        <p>{c.elenen ? S.hepsiElendi : S.yorumYok}</p>
+        <p>{c.elenen ? doldur(S.hepsiElendi, { n: c.elenen }) : S.yorumYok}</p>
       )}
       {c.is ? (
         <p className="kazu-yorum__is">
           <strong>{S.is}</strong> {c.is}
         </p>
       ) : null}
+      {/* Everything was dropped, the next job too: the fixed questions leave the student something to do. */}
+      {c.elenen && !c.yorumlar.length && !c.is ? <SabitSorular gorev={gorev} hukukDisi={hukukDisi} /> : null}
       {c.elenen && c.yorumlar.length ? (
         <p className="kazu-soluk">{doldur(S.elenen, { n: c.elenen })}</p>
       ) : null}
+      {c.isElendi ? <p className="kazu-soluk">{S.isElendi}</p> : null}
       <p className="kazu-soluk">
         {c.tarih ? `${gun(c.tarih)}, ${modelAdi(c.model)}. ` : ''}
         {S.sinir}

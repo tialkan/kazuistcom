@@ -34,6 +34,12 @@ export interface YzKaydi {
   tarih: string;
   adim: GorevId;
   model: string;
+  /**
+   * Written as `gonderildi` when the text leaves the browser and closed with `cevap` when a whole answer came. A
+   * cancelled, cut or unreadable answer stays `gonderildi`: the text went out all the same. Entries from before this
+   * field were written with the answer, so its absence means `cevap`.
+   */
+  durum?: 'gonderildi' | 'cevap';
 }
 
 type Depo = Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>;
@@ -102,22 +108,38 @@ const kayitSuz = (v: unknown): YzKaydi[] =>
       )
     : [];
 export const kayitlar = (d = depo()): YzKaydi[] => kayitSuz(oku(KAYIT, d));
-export const kayitEkle = (k: Omit<YzKaydi, 'no'>, d = depo()) =>
-  yaz(KAYIT, [...kayitlar(d), { no: crypto.randomUUID(), ...k }].slice(-EN_COK_KAYIT), d);
+/** Adds an entry, or replaces the one with the same number: the answer closes the entry of its own request. */
+export function kayitEkle(k: Omit<YzKaydi, 'no'> & { no?: string }, d = depo()): boolean {
+  const hepsi = kayitlar(d);
+  const yeni: YzKaydi = { ...k, no: k.no ?? crypto.randomUUID() };
+  const i = hepsi.findIndex((x) => x.no === yeni.no);
+  if (i < 0) hepsi.push(yeni);
+  else hepsi[i] = yeni;
+  return yaz(KAYIT, hepsi.slice(-EN_COK_KAYIT), d);
+}
 
 /** Joins the usage list that came with an account document, so the declaration also covers the other device. */
 export function kayitlariBirlestir(gelen: unknown, d = depo()): boolean {
-  const eldeki = kayitlar(d);
-  const nolar = new Set(eldeki.map((k) => k.no));
-  const yeni = kayitSuz(gelen).filter((k) => !nolar.has(k.no));
-  if (!yeni.length) return true;
-  const hepsi = [...eldeki, ...yeni].sort((a, b) => (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
-  return yaz(KAYIT, hepsi.slice(-EN_COK_KAYIT), d);
+  const hepsi = new Map(kayitlar(d).map((k) => [k.no, k]));
+  let degisti = false;
+  for (const k of kayitSuz(gelen)) {
+    const e = hepsi.get(k.no);
+    // The other copy may know that the answer came; an answer is never taken back.
+    if (e && !(e.durum === 'gonderildi' && k.durum !== 'gonderildi')) continue;
+    hepsi.set(k.no, k);
+    degisti = true;
+  }
+  if (!degisti) return true;
+  const sirali = [...hepsi.values()].sort((a, b) => (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
+  return yaz(KAYIT, sirali.slice(-EN_COK_KAYIT), d);
 }
 
 export interface KullanimSatiri {
   adim: GorevId;
+  /** How often the text of this step went out. */
   sayi: number;
+  /** How many of these came back without an answer; absent when none did. */
+  cevapsiz?: number;
   ilk: string;
   son: string;
   modeller: string[];
@@ -127,14 +149,17 @@ export interface KullanimSatiri {
 export function kullanimOzeti(k: readonly YzKaydi[]): KullanimSatiri[] {
   const out = new Map<GorevId, KullanimSatiri>();
   for (const x of k) {
-    const s = out.get(x.adim);
-    if (!s) out.set(x.adim, { adim: x.adim, sayi: 1, ilk: x.tarih, son: x.tarih, modeller: [x.model] });
-    else {
+    let s = out.get(x.adim);
+    if (!s) {
+      s = { adim: x.adim, sayi: 1, ilk: x.tarih, son: x.tarih, modeller: [x.model] };
+      out.set(x.adim, s);
+    } else {
       s.sayi++;
       if (x.tarih < s.ilk) s.ilk = x.tarih;
       if (x.tarih > s.son) s.son = x.tarih;
       if (!s.modeller.includes(x.model)) s.modeller.push(x.model);
     }
+    if (x.durum === 'gonderildi') s.cevapsiz = (s.cevapsiz ?? 0) + 1;
   }
   return [...out.values()];
 }

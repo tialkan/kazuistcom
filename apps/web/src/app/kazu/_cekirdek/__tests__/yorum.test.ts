@@ -76,6 +76,20 @@ describe('what leaves the browser', () => {
   });
 });
 
+it('names the long numbers that go out as they are, and none that is masked', async () => {
+  const h = await hazirla(
+    'oneri',
+    [
+      { ad: 'a', etiket: 'Yöntem', metin: 'Öğrenci no 20214567123, T.C. 10000000146, +49 151 23456789.' },
+      { ad: 'b', etiket: 'Kaynak', metin: 'E. 2019/12345678, ISBN 9786053124445, nüfus 85.372.377.' },
+    ],
+    'Tez',
+  );
+  expect(h.uzunSayilar).toEqual(['20214567123']);
+  expect(h.istem).toContain('20214567123, T.C. [KİMLİK NO-1], [TELEFON-1].');
+  expect(h.istem).toContain('E. 2019/12345678, ISBN 9786053124445, nüfus 85.372.377.');
+});
+
 describe('which comments are shown', () => {
   it('keeps an anchored comment and the next job', async () => {
     const s = suz(`${yorum()}\n${son}`, await hazir());
@@ -320,6 +334,44 @@ describe('the call', () => {
     expect(hepsi.filter((c) => h.gonderilen.some((a) => a.metin.includes(c)))).toEqual([]);
   });
 
+  /** What the usage record needs (ADR-0041 item 7): the text left the device, whatever came back. */
+  it('says that the text was sent, once, before anything comes back', async () => {
+    const sira: string[] = [];
+    const fetch: FetchLike = (u, init) => {
+      sira.push('istek');
+      return sahte(`${yorum()}\n${son}`)(u, init);
+    };
+    await sor(await hazir(), AYAR, { fetch, gonderildi: () => sira.push('gonderildi') });
+    expect(sira).toEqual(['gonderildi', 'istek']);
+  });
+
+  it.each([
+    ['cut', akis([parca(`${yorum()}\n`, 'length'), '[DONE]'])],
+    ['unreadable', sahte('Merhaba!')],
+    ['refused', (() => Promise.resolve(new Response('{}', { status: 402 }))) as FetchLike],
+    ['broken connection', (() => Promise.reject(new TypeError('network'))) as FetchLike],
+  ])('an answer that is %s still counts as sent', async (_ad, fetch) => {
+    let kez = 0;
+    await expect(sor(await hazir(), AYAR, { fetch, gonderildi: () => kez++ })).rejects.toBeInstanceOf(Error);
+    expect(kez).toBe(1);
+  });
+
+  it('a request that is stopped on the device does not count as sent', async () => {
+    let kez = 0;
+    // Like the real one, it refuses an aborted signal.
+    const fetch: FetchLike = (u, init) =>
+      init.signal?.aborted
+        ? Promise.reject(new DOMException('aborted', 'AbortError'))
+        : sahte(`${yorum()}\n${son}`)(u, init);
+    const say = { gonderildi: () => kez++, fetch };
+    const h = await hazir();
+    await expect(sor({ ...h, istem: `${h.istem} 0532 123 45 67` }, AYAR, say)).rejects.toMatchObject({
+      kind: 'maskesiz_metin',
+    });
+    await expect(sor(h, AYAR, { ...say, signal: AbortSignal.abort() })).rejects.toBeInstanceOf(Error);
+    expect(kez).toBe(0);
+  });
+
   it('an unreadable answer throws', async () => {
     await expect(sor(await hazir(), AYAR, { fetch: sahte('Merhaba!') })).rejects.toBeInstanceOf(
       OkunamadiHatasi,
@@ -346,6 +398,10 @@ it('stored answers survive a damaged entry', () => {
     d: { tarih: '', model: '', yorumlar: [], is: '', elenen: 0 },
   });
   expect(cevaplariCoz(null)).toEqual({});
+  // The answer that had its next job dropped says so after a reload too.
+  expect(cevaplariCoz({ a: { ...iyi, is: '', isElendi: true } })).toEqual({
+    a: { ...iyi, is: '', isElendi: true },
+  });
 });
 
 describe('footnotes', () => {

@@ -820,16 +820,19 @@
     "gidenEtiket": "Gönderilecek metin",
     "hazirlaniyor": "Metin hazırlanıyor.",
     "kesildi": "Metin uzun olduğu için yalnız aşağıdaki kısmı gönderilir. Devamı için daha kısa bir alt bölüm seçin.",
+    "uzunSayi": "Metninizde uzun bir sayı var ve gizlenmeden gönderilir: {sayilar}. Öğrenci, hasta ya da protokol numarası gibi bir kişiyi gösteriyorsa önce metinden çıkarın.",
     "dipnot": "Dipnotlarınızın metni gönderilmez; yalnız yerleri ve boş ya da kaynağı aranacak olanlar bildirilir.",
     "okuyor": "Kazu okuyor. Uzun metinde bu üç dakikaya kadar sürebilir.",
     "geldi": "Kazu'nun yorumu hazır.",
+    "geldiBos": "Kazu'nun cevabı geldi, ama gösterilebilecek bir yorum yok.",
+    "vazgecildi": "Cevap beklenmedi. Metniniz gönderilmiş olduğu için bu adım yapay zekâ kullanım kaydınıza yazıldı.",
     "okunamadi": "Kazu'nun cevabı okunamadı. Yeniden deneyin ya da anahtar ayarlarından başka bir model seçin.",
     "kuralKapali": "Üniversitenizin yapay zekâ kuralı bu gönderime izin vermiyor. Metniniz gönderilmedi.",
     "kayitsiz": "Bu kullanım tarayıcınıza kaydedilemedi. Yapay zekâ kullanım beyanınıza bu adımı elle ekleyin.",
     "onay": {
       "baslik": "Yazdığınız metin OpenRouter'a gönderilecek",
       "metin": "Aşağıdaki metin tarayıcınızdan doğrudan OpenRouter'a (ABD), oradan {model} modelini çalıştıran şirkete gider. Kazuist sunucusuna uğramaz. Veri toplayan sağlayıcılar dışarıda bırakılır. Ücreti OpenRouter hesabınızdan düşer. Onayınız bu tarayıcıda hatırlanır; sonra yalnız düğmeye bastığınızda metin gider.",
-      "adlar": "Telefon, e-posta ve kimlik numarası ile tanınan adlar etiketle gizlenir, ama her ad yakalanamaz. Adres, doğum tarihi ve dosya numarası gizlenmez. Görüştüğünüz kişilerin adını, gizli dosya bilgisini ve sağlık, ceza kaydı gibi hassas bilgileri metinden çıkarın.",
+      "adlar": "Telefon, e-posta ve kimlik numarası ile tanınan adlar etiketle gizlenir, ama her ad yakalanamaz. Adres, doğum tarihi, öğrenci numarası ve dosya numarası gizlenmez. Görüştüğünüz kişilerin adını, gizli dosya bilgisini ve sağlık, ceza kaydı gibi hassas bilgileri metinden çıkarın.",
       "ucretsiz": "Seçtiğim model ücretsiz. Sağlayıcının koşullarının farklı olabileceğini biliyorum ve yayımlanmamış metnimin bu modele gitmesini kabul ediyorum.",
       "gonder": "Onaylıyorum, gönder"
     },
@@ -841,9 +844,10 @@
     },
     "degisti": "Bu yeri değiştirdiniz. Yorum eski metne ait.",
     "yorumYok": "Kazu bu metinde işi durduran bir sorun görmedi. Bu, metnin yeterli olduğu anlamına gelmez; danışmanınıza da okutun.",
-    "hepsiElendi": "Kazu'nun yorumları metninize bağlanamadığı ya da kaynak uydurma riski taşıdığı için gösterilmedi. Yeniden deneyin.",
+    "hepsiElendi": "Kazu'nun yazdığı {n} yorumun hiçbiri gösterilmedi. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan ya da çalışmanızı yeterli sayan yorumları eler. Bu, metninizde sorun olmadığı anlamına gelmez. Yeniden sorarsanız ücreti OpenRouter hesabınızdan yeniden düşer.",
     "is": "Sıradaki iş:",
-    "elenen": "Metninize bağlanamayan ya da kaynak uydurma riski taşıyan {n} yorum gösterilmedi.",
+    "elenen": "{n} yorum gösterilmedi. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan ya da çalışmanızı yeterli sayan yorumları eler; bu eleme de yanılabilir.",
+    "isElendi": "Kazu'nun sıradaki iş önerisi gösterilmedi. Kazu kaynak uydurma riski taşıyan, sizin yerinize yazan ya da çalışmanızı yeterli sayan önerileri eler.",
     "sinir": "Kazu yanılabilir. Yorumu kabul etmek zorunda değilsiniz; kararı siz ve danışmanınız verirsiniz.",
     "bolum": "Okunacak bölüm",
     "bolumYok": "Metinde henüz yazılmış bölüm yok.",
@@ -869,7 +873,7 @@
     "durum": "Üniversitenizin yapay zekâ kuralı için cevabınız: \"{cevap}\" ({tarih}).",
     "degistir": "Cevabı değiştir",
     "kayitsiz": "Cevabınız bu tarayıcıya kaydedilemedi. Sayfayı yenilerseniz yeniden sorulur.",
-    "beyanNot": "Yorum aldığınız her adım bu tarayıcıda kaydedilir; beyan taslağınızı teslim adımında bulursunuz.",
+    "beyanNot": "Kazu'ya metin gönderdiğiniz her adım bu tarayıcıda kaydedilir; beyan taslağınızı teslim adımında bulursunuz.",
     "kapali": {
       "yok": "Üniversiteniz izin vermediği için Kazu hiçbir metninizi yapay zekâya göndermez. Onun yerine aşağıdaki soruları kendiniz cevaplayın.",
       "taslak_yasak": "Üniversiteniz taslak yüklemeyi yasakladığı için bu adımdaki metin yapay zekâya gönderilmez. Onun yerine aşağıdaki soruları kendiniz cevaplayın.",
@@ -989,14 +993,14 @@
   },
   "beyan": {
     "baslik": "Yapay zekâ kullanım beyanı",
-    "aciklama": "Üniversiteler ve dergiler yapay zekâ kullanımının açıklanmasını isteyebilir. Kazu, bu tarayıcıda yorum aldığınız adımlardan bir taslak çıkarır; bilmediği yerleri siz doldurursunuz. Kurumunuzun formu varsa onu esas alın.",
+    "aciklama": "Üniversiteler ve dergiler yapay zekâ kullanımının açıklanmasını isteyebilir. Kazu, bu tarayıcıdan metin gönderdiğiniz adımlardan bir taslak çıkarır; cevap gelmeyen gönderimler de yazılır. Bilmediği yerleri siz doldurursunuz. Kurumunuzun formu varsa onu esas alın.",
     "dogrulama": {
       "etiket": "Kazu'nun yorumlarını nasıl doğruladınız?",
       "ipucu": "Hangi kaynağa baktınız, danışmanınız okudu mu, hangi yorumu neden kabul etmediniz?"
     },
     "bolumler": {
-      "etiket": "Hangi bölümler için yorum aldınız?",
-      "ipucu": "Bölüm adlarını virgülle ayırın."
+      "etiket": "Hangi bölümler için yorum istediniz?",
+      "ipucu": "Bölüm adlarını virgülle ayırın. Cevap gelmeyen gönderimlerin bölümünü de yazın."
     },
     "diger": {
       "etiket": "Kazu dışında yapay zekâ aracı kullandınız mı?",
@@ -1009,6 +1013,7 @@
     },
     "etiket": "Beyan taslağı",
     "giris": "Bu çalışmayı hazırlarken yapay zekâdan yorum aldım. Yazdığım metin, aşağıda adı geçen modellere gönderildi; bana soru ve eleştiri iletildi.",
+    "girisCevapsiz": "Bu çalışmayı hazırlarken yapay zekâdan yorum istedim. Yazdığım metin, aşağıda adı geçen modellere gönderildi; kullanılabilir bir cevap alınmadı.",
     "satir": {
       "arac": "Araç: Kazuist uygulamasındaki Kazu, OpenRouter üzerinden.",
       "tarih": "Kullanım tarihi: {ilk} ile {son} arasında.",
@@ -1016,6 +1021,8 @@
       "adimlar": "Kullanıldığı aşamalar:",
       "adim": "{adim}: {sayi} kez, {ilk} ile {son} arasında. Model: {model}. Amaç: {amac}. Bölüm: {bolum}.",
       "adimTek": "{adim}: {sayi} kez, {ilk}. Model: {model}. Amaç: {amac}. Bölüm: {bolum}.",
+      "cevapsiz": "Bu gönderimlerin {n} tanesinden kullanılabilir bir cevap alınmadı.",
+      "hepsiCevapsiz": "Kullanılabilir bir cevap alınmadı.",
       "diger": "Kullandığım öbür araçlar: {diger}",
       "dogrulama": "Doğrulama: {dogrulama}",
       "sorumluluk": "Çalışmanın sorumluluğu bana aittir."
@@ -1024,13 +1031,13 @@
       "dogrulama": "[yorumları nasıl doğruladığınızı yazın]",
       "bolumler": "[bölüm adını yazın]"
     },
-    "yok": "Bu tarayıcıda Kazu'dan yapay zekâ yorumu almadınız.",
+    "yok": "Bu tarayıcıdan Kazu'ya yapay zekâ yorumu için metin göndermediniz.",
     "kopyala": "Beyanı kopyala",
     "kopyalandi": "Kopyalandı.",
     "kopyalanamadi": "Kopyalanamadı. Metni seçip elle kopyalayın.",
     "eksik": {
       "dogrulama": "Doğrulama yolu boş. Beyanı vermeden önce yorumları nasıl doğruladığınızı yazın.",
-      "bolumler": "Bölüm adı boş. Beyanı vermeden önce hangi bölümler için yorum aldığınızı yazın."
+      "bolumler": "Bölüm adı boş. Beyanı vermeden önce hangi bölümler için yorum istediğinizi yazın."
     },
     "adim": {
       "konu": "Tez konusu ve araştırma sorusu",
