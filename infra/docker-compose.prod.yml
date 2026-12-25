@@ -81,7 +81,7 @@ services:
         max-file: '5'
 
   valkey:
-    image: valkey/valkey:9.0.6-alpine
+    image: valkey/valkey:9.0.9-alpine
     restart: unless-stopped
     labels:
       kazuist.service: valkey
