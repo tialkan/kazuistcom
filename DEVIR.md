@@ -1,3 +1,18 @@
+## 26 Aralık 2026, tez-danismani: "Veri toplama ve çözümleme" aşaması ve yöntem sorusu (tez-danismani/veri-asamasi, H7)
+
+- Aşama (`veri`) yalnız veri kaynağı seçilmiş ve "yalnız yayımlanmış metin" olmayan yolculukta görünür. Ekran `asamalar(d)` değil
+  `gorunenAsamalar(y)` kullanır; `asamalar(d)` metin ve sıra testleri içindir.
+- Eski yolculuk geri çağrılmaz: izinler bu aşama yokken bitmişse ya da yazım ve sonrası işaretliyse `veri` sıradaki iş olmaz,
+  listede durur (`veriGecildi`). İşaret `isler['kur.veri']`, izinler elle bitirilince yazılır; aşama işaretlemenin tek yolu
+  `asamaIsaretle`'dir. Kayıt açılırken hiçbir şey yazılmaz, yoksa hesap kopyası değişmiş sayılır.
+- Kurulum formu bu aşamayı sormaz (heyet metnindeki B4'ten ayrılış): kaynak o anda belli değildir, soru veri toplamayana da çıkardı.
+- `kur.yontem` ve `veri.*` modele gitmez. Yönteme göre `veri` aşamasının etiketleri değişir; Kazu'nun okuduğu aşamalarda yalnız
+  `ipucu` değişebilir, çünkü etiket istekle gider. `SORULAN`'a `veri` eklenmez; `kazu-veri.spec.ts` bunu tutar.
+- Yalnız yayımlanmış metinle çalışana yöntem sorulmaz, "metin ve kaynak" soruları gösterilir.
+- Yeni saklanan alanlar hukuki metinde henüz yok: `docs/istekler/tez-danismani-veri-asamasi.md`.
+- Hesaba kayıt doğrulanmış adres ister; e2e'de `adresiDogrula` çağrılmalı, yerelde 1025 ve 8025'te Mailpit gerekir.
+- **Denenmedi:** gerçek Safari, telefon, gerçek öğrenci ve danışman; soruları hiçbir alanın danışmanı okumadı.
+
 ## 26 Aralık 2026, tez-danismani: tek düzeltme listesi, masa ile yol bir arada (tez-danismani/duzeltme-listesi)
 
 - Liste `kazu.duzeltme.v1`'de ayrı durur (`_cekirdek/duzeltme.ts`), yolculuğa ve taslağa girmez: o ikisi hesaba, aşama alanları

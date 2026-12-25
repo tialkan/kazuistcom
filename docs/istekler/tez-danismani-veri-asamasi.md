@@ -15,12 +15,16 @@ yedeğe girer. Hesapta saklama kapalıyken sunucuya gitmez; açılırsa yolculuk
 | `veri.ulasilan` | Ulaşılan kayıt sayısı ve hedef | Serbest metin; ekranda "Katılımcı adı ya da cevabı yazmayın" yazar |
 | `veri.saklama` | Ham verinin yeri, kimin eriştiği, ne zaman silineceği | Serbest metin; ekranda "Parola ve katılımcı listesi yazmayın" yazar |
 | `veri.sapma` | Plandan ayrılınan yer, tarih ve neden | Serbest metin |
-| `isler['veri.*']`, `tamam.veri`, `isler['kur.veri']` | İş ve aşama işaretleri; sonuncusu aşamanın öğrenciye sorulduğunu söyler | İşaret |
+| `isler['veri.*']`, `tamam.veri`, `isler['kur.veri']` | İş ve aşama işaretleri; `kur.veri`, izinlerin bu aşama varken bitirildiğini söyler | İşaret |
+
+Öğrenci sonradan "yalnız yayımlanmış metin" seçerse aşama gizlenir ama yazdıkları silinmez: kayıtta ve yedekte kalır.
 
 ## Nereye gitmez
 
 Bu alanların hiçbiri ve yöntem ailesinin adı yapay zekâ sağlayıcısına gönderilmez. Aşamada "Kazu'ya sor" yoktur. Test:
-`tests/e2e/specs/kazu-veri.spec.ts` (istek gövdesinde ve önizlemede işaret sözcük aranır).
+`tests/e2e/specs/kazu-veri.spec.ts` (istek gövdesinde ve önizlemede
+işaret sözcük aranır; yöntem ailesi varken ve yokken giden isteğin aynı olduğu karşılaştırılır; hesaba kaydetmemiş üyenin
+sunucuya giden isteklerinde de aranır).
 
 ## Metinlerde gereken
 
