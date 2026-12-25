@@ -47,9 +47,10 @@ denetlenir:
   ile çalışır; restic'in öntanımı kullanılmayan verinin %5'ini depoda bırakır.
 - restic'in `--keep-*` kuralları etiketin en yeni yedeğine göre sayar. Artık alınmayan bir etiketin son kopyası bu kurallarla
   sonsuza kadar kalırdı; 21 gün sınırı bu yüzden saatle ölçülür.
+- Temizlik yedekten ayrı da çalışır: `kazuist-expire.timer` her gün `backup.sh expire` koşar. Yedek arızalıyken de süresi
+  dolan yedekler gider.
 - Son veritabanı yedeği hiçbir zaman kendiliğinden silinmez. Yedek haftalarca alınamazsa betik onu tutar ve hata verir;
-  `disk-check.sh` en eski yedek 22 günü geçince uyarır. Yedek bozukken eskileri yine de temizlemek için:
-  `/opt/kazuist/infra/backup/backup.sh expire`.
+  `disk-check.sh` en eski yedek 22 günü geçince uyarır. Silme listesi de o yedek durdukça kayıtlarını tutar.
 - Başka yere alınan her kopya aynı süreye bağlıdır: sunucu sağlayıcısının otomatik sunucu yedeği, elle alınan sunucu
   anlık görüntüsü, aylık dış kopya. Otomatik sunucu yedeği açılmaz; anlık görüntü iş bitince, en geç 7 günde silinir.
 
@@ -64,7 +65,8 @@ Hesap silme isteği hesabı hemen kapatır, oturumları bitirir ve 14 gün sonra
 | Yedekten sonra (silinmiş ya da bekliyor) | Hesap yedekte açık görünür. `restore.sh` silme listesindeki hesapları uygulama açılmadan yeniden kapatır, oturumlarını siler ve silme işini ilk tarihiyle yeniden kuyruğa koyar |
 
 Liste veritabanının dışında, `/var/lib/kazuist-backup/deletions.tsv` dosyasında ve restic deposunda durur. Bir kayıt silme
-tamamlandıktan 23 gün sonra listeden düşer; o günden sonra hesabı geri getirebilecek yedek kalmamıştır. Her yüklemeden önce
+tamamlandıktan 23 gün sonra listeden düşer; o günden sonra hesabı geri getirebilecek yedek kalmamıştır (daha eski bir son
+yedek duruyorsa kayıt da onunla birlikte kalır). Her yüklemeden önce
 depodaki son listeyle birleştirilir; eski bir sunucu listesi yenisinin yerine geçemez.
 
 Listedeki bir hesap veritabanında açık görünürse `disk-check.sh` `deleted-account-active` uyarısı verir. İki nedeni olur:
@@ -147,8 +149,8 @@ Bu düzenin kapsamadıkları, geri yüklemeden sonra elle bakılır ve olay kayd
    ```bash
    ln -sf /opt/kazuist/infra/backup/systemd/kazuist-* /etc/systemd/system/
    systemctl daemon-reload
-   systemctl enable --now kazuist-backup.timer kazuist-deletions.timer kazuist-disk-check.timer
-   systemctl list-timers 'kazuist-*'                 # üç satır
+   systemctl enable --now kazuist-backup.timer kazuist-expire.timer kazuist-deletions.timer kazuist-disk-check.timer
+   systemctl list-timers 'kazuist-*'                 # dört satır
    ```
 
 6. Geri yükleme testi (aşağıda). Geçmeden kurulum bitmiş sayılmaz.
