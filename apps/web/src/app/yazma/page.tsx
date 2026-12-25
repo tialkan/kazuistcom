@@ -37,12 +37,12 @@ export default async function YazmaSayfasi({
 }) {
   const sp = await searchParams;
   const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.slice(0, 200);
-  // Narrowed launch: the Kalemcik card is shown only where yayin.ts shows the module.
+  // Narrowed launch: a card is shown only where yayin.ts shows its module.
   const kartlar = [
     { anahtar: 'sablon', href: '/yazma/sablon' },
     { anahtar: 'denetim', href: '/yazma/sablon#denetim' },
     ...(modulGorunur('kalemcik') ? [{ anahtar: 'kalemcik', href: '/kalemcik' } as const] : []),
-    { anahtar: 'tespit', href: '/tespit' },
+    ...(modulGorunur('tespit') ? [{ anahtar: 'tespit', href: '/tespit' } as const] : []),
   ] as const;
   return (
     <div className="sayfa">

@@ -37,7 +37,8 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
-a:hover {
+/* :where: as weak as the plain `a` rule, so a link drawn as a button keeps its own colour under the mouse */
+a:where(:hover) {
   color: var(--kz-color-accent);
 }
 :focus-visible {

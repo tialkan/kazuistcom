@@ -10,6 +10,7 @@ import { oturum } from '../ara/_sunucu/oturum.ts';
 import { KaldirDugmesi } from './_bilesen/KaldirDugmesi.tsx';
 import { KopyalaKaynakca } from './_bilesen/KopyalaKaynakca.tsx';
 import { listSaved, type SavedRow } from './_sunucu/kutuphane.ts';
+import { modulGorunur } from '../(kabuk)/_kabuk/yayin.ts';
 import styles from './kaydettiklerim.module.css';
 import { Kolaj } from '../_kolaj/Kolaj.tsx';
 
@@ -153,7 +154,7 @@ export default async function KaydettiklerimSayfasi() {
         <BosDurum
           baslik={tr.bos.baslik}
           aciklama={<p>{tr.bos.aciklama}</p>}
-          eylem={<Dugme href="/ara">{tr.bos.bag}</Dugme>}
+          {...(modulGorunur('ara') ? { eylem: <Dugme href="/ara">{tr.bos.bag}</Dugme> } : {})}
         />
       )}
     </div>

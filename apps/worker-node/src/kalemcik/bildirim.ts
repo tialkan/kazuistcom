@@ -65,6 +65,7 @@ export function renderKalemcikNotice(refId: string): KalemcikMesaji | null {
   return {
     title: doldur(kaynak.baslik[k.hitap], d),
     body: ilkHarfBuyuk(doldur(govde[k.hitap], d)),
-    path: '/kalemcik',
+    // Not /kalemcik while the module is closed (ADR-0047, notify/dispatch.ts).
+    path: '/kazu/yol',
   };
 }

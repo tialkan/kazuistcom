@@ -9,6 +9,8 @@
 - Durum: Önerildi (15 Kasım 2026). Sözleşme ve şema kısmı yalnız ekler, yıkıcı adım yoktur. Dar çekirdek kararı
   (Karar madde 8) Tarık'ındır; orkestra 15 Kasım 2026'da mimara aktardı. Bu ADR o kararı kayda geçirir; metnin
   Tarık tarafından onaylanması beklenir.
+- Not (26 Aralık 2026): madde 8, ilk yayın için ADR-0047 ile değişti (Ara, Yazma, `/tespit` ve Kaydettiklerim
+  kapalı; kapalı modülün uçları da 404).
 - İlgili kararlar: ADR-0012 (veri edinimi), ADR-0023 (iş kuyruğu sözleşmesi), ADR-0033 (tek seferde yayın; madde 5
   bu ADR ile daralır), ADR-0035 (sözleşme v1.5, iş yükü doğrulaması), ADR-0036 (kaldırıcı adım, yazılmadı),
   ADR-0037 (embedding modeli)
