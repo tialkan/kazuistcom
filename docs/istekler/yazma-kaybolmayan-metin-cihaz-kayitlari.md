@@ -20,9 +20,9 @@ Tarih: 25 Aralık 2026.
 Yeni indirme: "Yedeği indir" düğmesi taslağı, tez yol haritasını ve yapay zekâ kullanım kaydını tek bir JSON dosyası
 olarak öğrencinin cihazına yazar. Sunucuya bir şey gitmez.
 
-## İstenen: hukuk-uyum (birleştirmeyi engelliyor)
+## İstenen: hukuk-uyum
 
-`apps/web/test/cerez-anahtarlari.test.ts` (main'de #148 ile) üç yeni anahtar için bu dalda DÜŞÜYOR:
+`apps/web/test/cerez-anahtarlari.test.ts` (main'de #148 ile) üç yeni anahtar için o dalda düşüyordu:
 `kazu.taslak.kurtarma.v1`, `kazu.taslak.ayrilan.v1`, `kazu.yedek.tarih.v1`. Satırlar kodla aynı birleştirmede
 girmelidir: kodsuz satır da aynı testi düşürür. Bu yüzden satırların bu dala (yazma/kaybolmayan-metin) işlenmesi
 gerekiyor.
