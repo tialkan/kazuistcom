@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import Link from 'next/link';
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import tr from '@kazuist/i18n/tr/kazu.json';
@@ -24,6 +24,7 @@ import { sekmeKilidi, tarayiciCevresi, type KilitOlaylari, type SekmeKilidi } fr
 import { taslakKaydi, type TaslakKaydi } from '../_editor/taslak-kaydi.ts';
 import { dusenler } from '../_editor/yapistirma.ts';
 import { YEDEK_EN_COK, yedekCoz } from '../_editor/yedek.ts';
+import { AracCubugu, type Arac } from '../_editor/AracCubugu.tsx';
 import { DipnotCubugu } from '../_editor/DipnotCubugu.tsx';
 import {
   dipnotaDon,
@@ -34,9 +35,11 @@ import {
   dipnotYaz,
 } from '../_editor/dipnot.ts';
 import { eklentiler } from '../_editor/eklentiler.ts';
+import { darEkran, useGorunenAlan } from '../_editor/gorunen-alan.ts';
 import { kelimeler, taninmayanIcerik } from '../_editor/icerik.ts';
 import { kimliklendir } from '../_editor/kimlik.ts';
 import { useDipnot } from '../_editor/useDipnot.ts';
+import { Betiksiz } from './Betiksiz.tsx';
 import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
 import { KazuPanel } from './KazuPanel.tsx';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
@@ -51,6 +54,8 @@ const KILIT = 'kazu.taslak';
 /** How long a handover waits for the account copy before letting go of the draft. */
 const HESAP_BEKLE = 2_000;
 const TURLER = Object.keys(tr.iskelet) as Tur[];
+/** The start screen offers the thesis first: the product is built around it (ADR-0041). */
+const SECIM: readonly Tur[] = ['tez', ...TURLER.filter((t) => t !== 'tez')];
 
 type Uygula = (i: Icerik, bag: Bag) => Promise<boolean>;
 const oku = (yerel: TaslakKaydi) => yerel.oku() as Taslak | null;
@@ -104,7 +109,7 @@ function iskelet(tur: Tur) {
   };
 }
 
-export function YazimMasasi({ hesapAcik }: { hesapAcik: boolean }) {
+export function YazimMasasi({ hesapAcik, tanitim }: { hesapAcik: boolean; tanitim: ReactNode }) {
   const [taslak, setTaslak] = useState<Taslak | null>(null);
   const [kayitli, setKayitli] = useState<Taslak | null>(null);
   const [ayrilanlar, setAyrilanlar] = useState<Ayrilan[]>([]);
@@ -150,7 +155,8 @@ export function YazimMasasi({ hesapAcik }: { hesapAcik: boolean }) {
     };
   }, [yerel]);
   const kilit = kilitRef.current;
-  if (!hazir || !kilit) return <div className="kazu" />;
+  // The start screen is in the server's HTML; its form opens once the drafts of this browser are read.
+  if (!hazir || !kilit) return <Giris hazir={false} tanitim={tanitim} />;
 
   /** Makes this tab the writing one, asking the other tab first, and reads the newest record. */
   const sahipOl = async () => {
@@ -267,6 +273,8 @@ export function YazimMasasi({ hesapAcik }: { hesapAcik: boolean }) {
   if (!taslak)
     return (
       <Giris
+        hazir
+        tanitim={tanitim}
         kayitli={kayitli}
         onDevam={devam}
         onBasla={baslat}
@@ -316,14 +324,7 @@ function Acilamadi({ turler, onDon }: { turler: string[]; onDon: () => void }) {
   );
 }
 
-function Giris({
-  kayitli,
-  onDevam,
-  onBasla,
-  hesaptanAc,
-  mesaj,
-  koruma,
-}: {
+type GirisEylemleri = {
   kayitli: Taslak | null;
   onDevam: () => Promise<void>;
   onBasla: (t: Taslak) => Promise<void>;
@@ -332,62 +333,86 @@ function Giris({
   mesaj: string | null;
   /** Restoring a backup and the kept copies. */
   koruma: ReactNode;
-}) {
-  const [tur, setTur] = useState<Tur>('makale');
+};
+
+/**
+ * One question, what the student is writing, and one primary action that follows from the answer: the saved draft if
+ * there is one, the road map for a thesis, the desk for the rest.
+ */
+function Giris({
+  hazir,
+  tanitim,
+  kayitli = null,
+  onDevam,
+  onBasla,
+  hesaptanAc = null,
+  mesaj = null,
+  koruma = null,
+}: { hazir: boolean; tanitim: ReactNode } & Partial<GirisEylemleri>) {
+  const [tur, setTur] = useState<Tur>('tez');
   const [baslik, setBaslik] = useState('');
+  const G = tr.giris;
+  const birincil = kayitli ? 'devam' : tur === 'tez' ? 'yol' : 'basla';
+  const sinif = (e: typeof birincil) => (e === birincil ? 'kazu-birincil' : 'kazu-ikincil');
   return (
     <div className="kazu kazu-giris">
       <section className="kazu-giris__kutu">
-        <aside className="kazu-giris__yol" aria-labelledby="kazu-giris-yol">
-          <h2 id="kazu-giris-yol">{tr.giris.yolBaslik}</h2>
-          <p className="kazu-soluk">{tr.giris.yolAlt}</p>
-          <Link href="/kazu/yol" className="kazu-ikincil kazu-yol__bag">
-            {tr.giris.yol}
-          </Link>
-        </aside>
-        <h1>{tr.giris.soru}</h1>
-        <p className="kazu-soluk">{tr.giris.alt}</p>
-        <div className="kazu-turler" role="radiogroup" aria-label={tr.giris.soru}>
-          {TURLER.map((t) => (
-            <button
-              key={t}
-              type="button"
-              role="radio"
-              aria-checked={tur === t}
-              className={tur === t ? 'secili' : ''}
-              onClick={() => setTur(t)}
-            >
-              {tr.giris.tur[t]}
+        <Link href="/" className="kazu-marka">
+          Kazuist
+        </Link>
+        <h1 id="kazu-soru">{G.soru}</h1>
+        <p className="kazu-soluk">{G.alt}</p>
+        <Betiksiz />
+        {kayitli ? (
+          <div className="kazu-giris__kayitli">
+            <p>
+              {G.kayitli}: <strong>{kayitli.baslik?.trim() || G.adsiz}</strong>
+            </p>
+            <button type="button" className={sinif('devam')} onClick={() => void onDevam?.()}>
+              {G.devam}
             </button>
-          ))}
-        </div>
-        <label className="kazu-alan">
-          <span>{tr.giris.baslikEtiket}</span>
-          <input value={baslik} onChange={(e) => setBaslik(e.target.value)} maxLength={200} />
-          <small className="kazu-soluk">{tr.giris.baslikIpucu}</small>
-        </label>
-        <div className="kazu-giris__eylem">
+          </div>
+        ) : null}
+        <fieldset className="kazu-giris__form" disabled={!hazir} aria-labelledby="kazu-soru">
+          <div className="kazu-turler" role="radiogroup" aria-labelledby="kazu-soru">
+            {SECIM.map((t) => (
+              <label key={t} className={tur === t ? 'secili' : ''}>
+                <input type="radio" name="tur" checked={tur === t} onChange={() => setTur(t)} />
+                {G.tur[t]}
+              </label>
+            ))}
+          </div>
+          {tur === 'tez' ? (
+            <div className="kazu-giris__yol">
+              <p>{G.yolAlt}</p>
+              <Link href="/kazu/yol" className={sinif('yol')}>
+                {G.yol}
+              </Link>
+              <p className="kazu-soluk">{G.dogrudan}</p>
+            </div>
+          ) : null}
+          <label className="kazu-alan">
+            <span>{G.baslikEtiket}</span>
+            <input value={baslik} onChange={(e) => setBaslik(e.target.value)} maxLength={200} />
+            <small className="kazu-soluk">{G.baslikIpucu}</small>
+          </label>
           <button
             type="button"
-            className="kazu-birincil"
+            className={sinif('basla')}
             onClick={() =>
-              void onBasla({ tur, baslik: baslik.trim(), govde: iskelet(tur), calisma: BOS_CALISMA })
+              void onBasla?.({ tur, baslik: baslik.trim(), govde: iskelet(tur), calisma: BOS_CALISMA })
             }
           >
-            {tr.giris.basla}
+            {G.basla}
           </button>
-          {kayitli ? (
-            <button type="button" className="kazu-ikincil" onClick={() => void onDevam()}>
-              {tr.giris.devam}
-            </button>
-          ) : null}
-        </div>
+        </fieldset>
         {hesaptanAc ? <HesaptanAc tur="taslak" onAc={(b) => hesaptanAc(b, bagi(b))} /> : null}
         <p className="kazu-giris__mesaj" role="status">
           {mesaj}
         </p>
         {koruma}
       </section>
+      {tanitim}
       <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" />
     </div>
   );
@@ -427,7 +452,8 @@ function Masa({
   // Blocks written before they had ids get them now.
   const [icerik] = useState(() => (ilk.govde ? kimliklendir(ilk.govde as PmDugum) : null));
   const [govde, setGovde] = useState<PmDugum | null>(() => icerik);
-  const [panel, setPanel] = useState(true);
+  // Beside the text on a wide screen, below it on a narrow one: there it opens only when asked for.
+  const [panel, setPanel] = useState(() => !darEkran());
   /** What the last download or paste left to say: why there is no file, what to check, what was left out. */
   const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(null);
   /** Tables and images do not go into the editor: say so. Always false, the paste itself goes on. */
@@ -484,6 +510,22 @@ function Masa({
           }
         : null,
   });
+  // Writing on a phone gives the whole room to the text: the keyboard and the panel do not fit together.
+  useEffect(() => {
+    if (!editor) return;
+    const odaklandi = () => {
+      if (darEkran()) setPanel(false);
+    };
+    editor.on('focus', odaklandi);
+    return () => {
+      editor.off('focus', odaklandi);
+    };
+  }, [editor]);
+  useGorunenAlan(
+    useCallback(() => {
+      if (editor?.isFocused) editor.commands.scrollIntoView();
+    }, [editor]),
+  );
   const dipnot = useDipnot(editor);
   const acikNot = durum?.notlar.find((n) => n.id === dipnot.acik?.id);
 
@@ -672,7 +714,7 @@ function Masa({
       setIndiriliyor(false);
     }
   };
-  const araclar = useMemo(
+  const bicimler = useMemo(
     () =>
       [
         ['h2', tr.arac.baslik, () => zincir()?.toggleHeading({ level: 2 }).run()],
@@ -685,39 +727,78 @@ function Masa({
       ] as const,
     [editor],
   );
+  const kapali = !yazabilir;
+  const araclar: Arac[] = [
+    ...bicimler.map(([k, ad, yap]) => ({ ad, yap, basili: !!durum?.[k], kapali })),
+    {
+      ad: yazim.dipnot.ekle,
+      ipucu: yazim.dipnot.kisayol,
+      kisayol: 'Control+Alt+F Meta+Alt+F',
+      kapali: kapali || !durum?.dipnotEklenir,
+      yap: () => {
+        const id = editor ? dipnotEkle(editor) : null;
+        if (id !== null) dipnot.yazmayaAc(id);
+      },
+    },
+    { ad: tr.arac.geri, yap: () => zincir()?.undo().run(), kapali, ayrac: true },
+    { ad: tr.arac.ileri, yap: () => zincir()?.redo().run(), kapali },
+  ];
 
   return (
     <div className={`kazu kazu-masa${panel ? ' panel-acik' : ''}${acikNot ? ' dipnot-acik' : ''}`}>
+      <h1 className="kazu-gizli">{tr.baslik}</h1>
       <header className="kazu-ust">
-        <a href="/kazu" className="kazu-marka">
-          Kazuist
+        <a href="/kazu" className="kazu-marka" aria-label={yazim.ust.cikis}>
+          <span className="kazu-genis">Kazuist</span>
+          <span className="kazu-marka__kisa" aria-hidden="true">
+            K
+          </span>
         </a>
-        <input
-          className="kazu-baslik"
-          value={baslik}
-          placeholder={tr.giris.tur[ilk.tur]}
-          aria-label={tr.giris.baslikEtiket}
-          onChange={(e) => setBaslik(e.target.value)}
-          readOnly={!yazabilir}
-          maxLength={200}
-        />
-        <span className="kazu-durum">
-          {!kaydeder || dolu || kayit === 'kaydedilemedi' ? null : `${tr.durum[kayit]} · `}
-          {durum?.kelime.metin ?? 0} {tr.durum.kelime}
-          {durum?.kelime.dipnot
-            ? ` · ${yazim.dipnot.kelime.replace('{n}', String(durum.kelime.dipnot))}`
-            : null}
-        </span>
-        <button type="button" className="kazu-ikincil" onClick={indir} disabled={indiriliyor}>
-          {indiriliyor ? tr.arac.hazirlaniyor : tr.arac.word}
+        {/* On a phone the state goes under the title, so the title keeps the width. */}
+        <div className="kazu-ust__orta">
+          <input
+            className="kazu-baslik"
+            value={baslik}
+            placeholder={tr.giris.tur[ilk.tur]}
+            aria-label={tr.giris.baslikEtiket}
+            onChange={(e) => setBaslik(e.target.value)}
+            readOnly={!yazabilir}
+            maxLength={200}
+          />
+          <span className="kazu-durum">
+            {!kaydeder || dolu || kayit === 'kaydedilemedi' ? null : tr.durum[kayit]}
+            <span className="kazu-durum__kelime">
+              {!kaydeder || dolu || kayit === 'kaydedilemedi' ? null : ' · '}
+              {durum?.kelime.metin ?? 0} {tr.durum.kelime}
+              {durum?.kelime.dipnot
+                ? ` · ${yazim.dipnot.kelime.replace('{n}', String(durum.kelime.dipnot))}`
+                : null}
+            </span>
+          </span>
+        </div>
+        <button
+          type="button"
+          className="kazu-ikincil"
+          aria-label={indiriliyor ? tr.arac.hazirlaniyor : tr.arac.word}
+          onClick={indir}
+          disabled={indiriliyor}
+        >
+          <span className="kazu-genis">{indiriliyor ? tr.arac.hazirlaniyor : tr.arac.word}</span>
+          <span className="kazu-dar">{yazim.ust.word}</span>
         </button>
         <button
           type="button"
           className="kazu-ikincil"
+          aria-label={panel ? tr.arac.kazuKapat : tr.arac.kazuAc}
           aria-expanded={panel}
-          onClick={() => setPanel((p) => !p)}
+          onClick={() => {
+            // The keyboard goes away before the panel takes its place.
+            if (!panel && darEkran()) editor?.commands.blur();
+            setPanel((p) => !p);
+          }}
         >
-          {panel ? tr.arac.kazuKapat : tr.arac.kazuAc}
+          <span className="kazu-genis">{panel ? tr.arac.kazuKapat : tr.arac.kazuAc}</span>
+          <span className="kazu-dar">{yazim.ust.kazu}</span>
         </button>
       </header>
       {kaydeder ? null : (
@@ -743,39 +824,7 @@ function Masa({
           </button>
         </div>
       ) : null}
-      <div className="kazu-arac" role="toolbar" aria-label={tr.arac.etiket}>
-        {araclar.map(([k, ad, f]) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={!!durum?.[k]}
-            onClick={f}
-            title={ad}
-            disabled={!yazabilir}
-          >
-            {ad}
-          </button>
-        ))}
-        <button
-          type="button"
-          title={yazim.dipnot.kisayol}
-          aria-keyshortcuts="Control+Alt+F Meta+Alt+F"
-          disabled={!yazabilir || !durum?.dipnotEklenir}
-          onClick={() => {
-            const id = editor ? dipnotEkle(editor) : null;
-            if (id !== null) dipnot.yazmayaAc(id);
-          }}
-        >
-          {yazim.dipnot.ekle}
-        </button>
-        <span className="kazu-ayrac" />
-        <button type="button" onClick={() => zincir()?.undo().run()} disabled={!yazabilir}>
-          {tr.arac.geri}
-        </button>
-        <button type="button" onClick={() => zincir()?.redo().run()} disabled={!yazabilir}>
-          {tr.arac.ileri}
-        </button>
-      </div>
+      <AracCubugu etiket={tr.arac.etiket} araclar={araclar} />
       {editor && yazabilir && dipnot.acik && acikNot ? (
         <DipnotCubugu
           key={acikNot.id}

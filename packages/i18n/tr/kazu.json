@@ -3,9 +3,9 @@
   "aciklama": "Makale ve tezinizi Kazu ile adım adım yazın.",
   "giris": {
     "soru": "Ne yazıyoruz?",
-    "alt": "Türü seçin; Kazu iskeleti ve adımları ona göre kurar.",
+    "alt": "Kazu, tezinizde ya da makalenizde sıradaki işi gösterir ve yazdıklarınızı sorgular. Metni siz yazarsınız.",
     "baslikEtiket": "Çalışmanın geçici başlığı",
-    "baslikIpucu": "Sonra değiştirebilirsiniz.",
+    "baslikIpucu": "Boş bırakabilirsiniz, sonra değiştirirsiniz.",
     "basla": "Yazmaya başla",
     "devam": "Kaldığınız yerden devam edin",
     "adsiz": "adsız taslak",
@@ -16,9 +16,26 @@
       "seminer": "Seminer ödevi",
       "bildiri": "Bildiri"
     },
-    "yolBaslik": "Tez mi yazıyorsunuz?",
-    "yolAlt": "Tez yol haritası hangi aşamada olduğunuzu ve sıradaki işi gösterir.",
-    "yol": "Tez yol haritamı aç"
+    "yolAlt": "Nereden başlayacağınızdan emin değilseniz yol haritasıyla başlayın. Hangi aşamada olduğunuzu ve sıradaki işi gösterir.",
+    "yol": "Tez yol haritamı aç",
+    "kayitli": "Bu cihazdaki taslağınız",
+    "dogrudan": "Bölüm yazmaya hazırsanız doğrudan masayı açın.",
+    "betiksiz": "Yazım masası ve yol haritası tarayıcınızda çalışır. Kullanmak için JavaScript'i açın."
+  },
+  "tanitim": {
+    "etiket": "Kazu hakkında",
+    "ne": {
+      "baslik": "Kazu ne yapar?",
+      "metin": "İşi sekiz adıma böler: tür, iddia, kaynaklar, yapı, ilk taslak, karşı görüş, düzeltme turları ve teslim öncesi kontrol. Her adımda size soru sorar ve eksik kalan yeri gösterir. Metninizi dipnotlarıyla birlikte Word dosyası olarak indirirsiniz."
+    },
+    "neDegil": {
+      "baslik": "Kazu ne yapmaz?",
+      "metin": "Sizin yerinize cümle, başlık ya da araştırma sorusu yazmaz. Tez danışmanınızın yerine geçmez. Kararı siz ve danışmanınız verirsiniz."
+    },
+    "nerede": {
+      "baslik": "Metniniz nerede durur?",
+      "metin": "Yazdıklarınız bu tarayıcıda saklanır, siz istemedikçe hiçbir yere gönderilmez. Kazu'nun yorumunu almak için kendi OpenRouter anahtarınızı kullanırsınız; ilk gönderimden önce size gidecek metni gösterir ve onayınızı ister. Üniversiteniz yapay zekâya izin vermiyorsa yorum istemeden adımlarla ve kontrol listeleriyle çalışırsınız."
+    }
   },
   "arac": {
     "etiket": "Biçim araçları",
@@ -296,6 +313,25 @@
     "baslik": "Tez yol haritam",
     "aciklama": "Tez konusundan savunmaya kadar hangi aşamada olduğunuzu ve sıradaki işi gösterir.",
     "masa": "Yazım masası",
+    "tanitim": {
+      "etiket": "Yol haritası hakkında",
+      "nasil": {
+        "baslik": "Yol haritası nasıl çalışır?",
+        "metin": "Programınızı, yarıyılınızı ve bitirdiğiniz aşamaları bir kez işaretlersiniz. Sayfa sıradaki işi yazar ve sizi o işin yapılacağı alana götürür. Aşamalar danışman ve çalışma alanıyla başlar, savunma ve diplomayla biter. Doktorada yeterlik sınavı ve tez izleme raporları da vardır."
+      },
+      "sure": {
+        "baslik": "Süreler nereden gelir?",
+        "metin": "En uzun süreler Yükseköğretim Kurulunun Lisansüstü Eğitim ve Öğretim Yönetmeliği'nden alınır. Üniversitenizin yönetmeliği daha kısa süre koyabilir, o durumda onun kuralı geçerlidir."
+      },
+      "sinir": {
+        "baslik": "Danışmanınızın yeri",
+        "metin": "Yol haritası tez danışmanınızın yerine geçmez. Danışmanınızın atanması, savunulabilirlik görüşü ve jüri üyeliği yönetmelik gereği sürer."
+      },
+      "nerede": {
+        "baslik": "Yazdıklarınız nerede durur?",
+        "metin": "Yazdıklarınız bu tarayıcıda saklanır, siz istemedikçe hiçbir yere gönderilmez."
+      }
+    },
     "kur": {
       "soru": "Tezinizde neredesiniz?",
       "alt": "Programınız, yarıyılınız ve bitirdikleriniz yeterli. Alanınızı da seçerseniz Kazu soruları ona göre sorar.",
