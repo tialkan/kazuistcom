@@ -37,12 +37,14 @@ import { getAuthContext } from './context.ts';
 import { confirmEduVerification, startEduVerification } from './edu.ts';
 import { checkIp, internalError, originAllowed, resolvePrincipal, withAuth, withPublic } from './guard.ts';
 import { apiError, json, rateLimited, readJson } from './http.ts';
+import { kampanyaIzniAcik } from './kampanya.ts';
 import { createGuestKvkkRequest, createKvkkRequest, verifyGuestKvkkRequest } from './kvkk.ts';
 import {
   getNotificationPreferences,
   registerApnsToken,
   registerWebPush,
   setNotificationPreferences,
+  turnsCampaignOn,
 } from './notifications.ts';
 import { MailUnavailableError, trackMail } from './mailer.ts';
 import { listProfessions } from './professions.ts';
@@ -118,6 +120,8 @@ export const consentsGet = withAuth({ rate: rules.meUser }, async (_req, p, ctx)
 export const consentsPost = withAuth({ rate: rules.meUser }, async (req, p, ctx) => {
   const body = ConsentInput.safeParse(await readJson(req));
   if (!body.success) return apiError('bad_request');
+  if (body.data.kind === 'acik_riza_pazarlama' && body.data.granted && !kampanyaIzniAcik())
+    return apiError('bad_request', tr.hata.kampanyaKapali);
   return json(await recordConsent(ctx, p, body.data, { userAgent: req.headers.get('user-agent') }), 201);
 });
 
@@ -169,6 +173,8 @@ export const notificationPrefsGet = withAuth({ rate: rules.meUser }, async (_req
 export const notificationPrefsPut = withAuth({ rate: rules.meUser }, async (req, p, ctx) => {
   const body = NotificationPreferencesInput.safeParse(await readJson(req));
   if (!body.success) return apiError('bad_request');
+  if (!kampanyaIzniAcik() && (await turnsCampaignOn(ctx, p.userId, body.data)))
+    return apiError('bad_request', tr.hata.kampanyaKapali);
   return json(await setNotificationPreferences(ctx, p, body.data));
 });
 

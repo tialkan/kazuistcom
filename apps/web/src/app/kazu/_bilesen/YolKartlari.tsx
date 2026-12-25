@@ -1,0 +1,285 @@
+'use client';
+
+import { useId, type ReactNode } from 'react';
+import tr from '@kazuist/i18n/tr/kazu.json';
+import {
+  alanYaz,
+  DONEM_ISLERI,
+  donemAnahtari,
+  ENSTITU_KURALLARI,
+  enstituAdresi,
+  enstituKurali,
+  ayEkle,
+  metinMaddeleri,
+  NITELIKLER,
+  niteligi,
+  ONERI_KARARLARI,
+  oneriKarari,
+  oneriKararSonGun,
+  type Yolculuk,
+} from '../_cekirdek/yolculuk.ts';
+
+const Y = tr.yol;
+type Guncelle = (d: (onceki: Yolculuk) => Yolculuk) => void;
+const doldur = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (m, k: string) => String(v[k] ?? m));
+const gun = (iso: string) =>
+  new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+export const enstituNo = (k: string) => `kazu-enstitu-${k}`;
+
+function Kart({
+  baslik,
+  sayac,
+  acik,
+  onAcik,
+  children,
+}: {
+  baslik: string;
+  sayac: string;
+  acik: boolean;
+  onAcik: (a: boolean) => void;
+  children: ReactNode;
+}) {
+  return (
+    <details className="yol-kart" open={acik} onToggle={(e) => onAcik(e.currentTarget.open)}>
+      <summary>
+        {baslik} <small className="kazu-soluk">{sayac}</small>
+      </summary>
+      {children}
+    </details>
+  );
+}
+
+/** Registration, the monthly meeting and the summary: the jobs that come back every semester. */
+export function DonemKarti({
+  y,
+  guncelle,
+  ...kart
+}: {
+  y: Yolculuk;
+  guncelle: Guncelle;
+  acik: boolean;
+  onAcik: (a: boolean) => void;
+}) {
+  const D = Y.donem;
+  const metin = { kayit: D.kayit[y.duzey === 'yl' ? 'yl' : 'dr'], gorusme: D.gorusme, ozet: D.ozet };
+  const biten = DONEM_ISLERI.filter((is) => y.isler[donemAnahtari(y, is)]).length;
+  return (
+    <Kart {...kart} baslik={D.baslik} sayac={doldur(D.sayac, { n: biten, toplam: DONEM_ISLERI.length })}>
+      <p className="kazu-soluk">{D.ne}</p>
+      <ul className="kazu-kontrol">
+        {DONEM_ISLERI.map((is) => (
+          <li key={is}>
+            <label>
+              <input
+                type="checkbox"
+                checked={!!y.isler[donemAnahtari(y, is)]}
+                onChange={(e) => {
+                  const bitti = e.target.checked;
+                  guncelle((s) => {
+                    const no = donemAnahtari(s, is);
+                    const kalan = Object.entries(s.isler).filter(([k]) => k !== no);
+                    return {
+                      ...s,
+                      isler: Object.fromEntries(bitti ? [...kalan, [no, true as const]] : kalan),
+                    };
+                  });
+                }}
+              />{' '}
+              {metin[is]}
+            </label>
+          </li>
+        ))}
+      </ul>
+    </Kart>
+  );
+}
+
+/** What only the institute can say. The card asks and keeps the answers with the page and the day they were read. */
+export function EnstituKarti({
+  y,
+  guncelle,
+  ...kart
+}: {
+  y: Yolculuk;
+  guncelle: Guncelle;
+  acik: boolean;
+  onAcik: (a: boolean) => void;
+}) {
+  const E = Y.enstitu;
+  const kimlik = useId();
+  const yaz = (k: string, v: string) => guncelle((s) => alanYaz(s, `enstitu.${k}`, v));
+  const ham = (k: string) => y.alanlar[`enstitu.${k}`] ?? '';
+  const adres = enstituAdresi(y);
+  const okuma = ayEkle(ham('okuma'), 0);
+  const dolu = ENSTITU_KURALLARI.filter((k) => enstituKurali(y, k)).length;
+  return (
+    <Kart {...kart} baslik={E.baslik} sayac={doldur(E.sayac, { n: dolu, toplam: ENSTITU_KURALLARI.length })}>
+      <p className="kazu-soluk">{E.ne}</p>
+      {ENSTITU_KURALLARI.map((k) => (
+        <label key={k} className="kazu-alan">
+          <span>{E.alan[k].etiket}</span>
+          <input
+            id={enstituNo(k)}
+            value={ham(k)}
+            placeholder={E.alan[k].ipucu}
+            onChange={(e) => yaz(k, e.target.value)}
+          />
+        </label>
+      ))}
+      <label className="kazu-alan">
+        <span>{E.adres}</span>
+        <input
+          type="url"
+          value={ham('adres')}
+          placeholder={E.adresIpucu}
+          aria-describedby={`${kimlik}-adres`}
+          onChange={(e) => yaz('adres', e.target.value)}
+        />
+      </label>
+      <p id={`${kimlik}-adres`} role="status">
+        {adres ? (
+          <a href={adres} target="_blank" rel="noopener noreferrer">
+            {E.ac}
+            <span className="kazu-gizli"> ({tr.orada.yeniSekme})</span>
+          </a>
+        ) : ham('adres').trim() ? (
+          E.adresHata
+        ) : null}
+      </p>
+      <label className="kazu-alan yol-kisa">
+        <span>{E.okuma}</span>
+        <input type="date" value={ham('okuma')} onChange={(e) => yaz('okuma', e.target.value)} />
+      </label>
+      <p role="status" className="kazu-soluk">
+        {okuma ? doldur(E.okundu, { tarih: gun(okuma) }) : null}
+      </p>
+    </Kart>
+  );
+}
+
+/** The same answers where they are needed: before the thesis is handed in. */
+export function EnstituOzeti({ y, onAc }: { y: Yolculuk; onAc: () => void }) {
+  const E = Y.enstitu;
+  const dolu = ENSTITU_KURALLARI.filter((k) => enstituKurali(y, k));
+  const eksik = ENSTITU_KURALLARI.filter((k) => !enstituKurali(y, k));
+  return (
+    <>
+      <h3>{E.baslik}</h3>
+      {dolu.length ? (
+        <dl className="yol-ozet">
+          {dolu.map((k) => (
+            <div key={k}>
+              <dt>{E.alan[k].etiket}</dt>
+              <dd>{enstituKurali(y, k)}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {eksik.length ? (
+        <div className="yol-uyari" role="note">
+          <p>{E.eksik}</p>
+          <ul>
+            {eksik.map((k) => (
+              <li key={k}>{E.alan[k].etiket}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <p>
+        <button type="button" className="kazu-ikincil" onClick={onAc}>
+          {E.kartiAc}
+        </button>
+      </p>
+      <p className="kazu-soluk">{E.oranNot}</p>
+    </>
+  );
+}
+
+/** The committee's decision on a doctoral proposal and the last day that follows from it. */
+export function OneriKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }) {
+  const K = Y.karar;
+  const karar = oneriKarari(y);
+  const son = oneriKararSonGun(y);
+  return (
+    <div className="kazu-yol__tarih">
+      <h3>{K.baslik}</h3>
+      <label className="kazu-alan">
+        <span>{K.soru}</span>
+        <select
+          value={karar ?? ''}
+          onChange={(e) => {
+            const v = e.target.value;
+            guncelle((s) => alanYaz(v ? s : alanYaz(s, 'oneri.kararTarihi', ''), 'oneri.karar', v));
+          }}
+        >
+          <option value="">{K.yok}</option>
+          {ONERI_KARARLARI.map((k) => (
+            <option key={k} value={k}>
+              {K.secenek[k]}
+            </option>
+          ))}
+        </select>
+      </label>
+      {karar ? (
+        <label className="kazu-alan">
+          <span>{K.tarih}</span>
+          <input
+            type="date"
+            value={y.alanlar['oneri.kararTarihi'] ?? ''}
+            onChange={(e) => {
+              const v = e.target.value;
+              guncelle((s) => alanYaz(s, 'oneri.kararTarihi', v));
+            }}
+          />
+        </label>
+      ) : null}
+      <p role="status">{karar && son ? doldur(K.son[karar], { tarih: gun(son) }) : null}</p>
+    </div>
+  );
+}
+
+/** Which of the three qualities of article 15/6 the doctoral thesis aims at. */
+export function NitelikSec({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }) {
+  const N = Y.nitelik;
+  const ad = useId();
+  const secili = niteligi(y);
+  return (
+    <fieldset className="yol-secim" aria-describedby={`${ad}-ipucu`}>
+      <legend>{N.soru}</legend>
+      <p id={`${ad}-ipucu`} className="kazu-soluk">
+        {N.ipucu}
+      </p>
+      {NITELIKLER.map((n) => (
+        <label key={n}>
+          <input
+            type="radio"
+            name={ad}
+            checked={secili === n}
+            onChange={() => guncelle((s) => alanYaz(s, 'konu.nitelik', n))}
+          />
+          <span>{N.secenek[n]}</span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+/** Limits and consequences of a stage. The keys `yl` and `drl` hold for that programme only. */
+export function Sonuclar({ y, asama }: { y: Yolculuk; asama: string }) {
+  // The master's proposal is the institute's matter; the regulation's articles are about the doctoral one.
+  if (!(asama in Y.sonuc) || (asama === 'oneri' && y.duzey === 'yl')) return null;
+  const liste = Object.entries(Y.sonuc[asama as keyof typeof Y.sonuc]).filter(
+    ([k]) => (k !== 'yl' && k !== 'drl') || k === y.duzey,
+  );
+  return (
+    <>
+      <h3>{Y.sonucBaslik}</h3>
+      <ul className="yol-sonuc">
+        {liste.map(([k, s]) => (
+          <li key={k}>{doldur(s, metinMaddeleri(y.duzey))}</li>
+        ))}
+      </ul>
+    </>
+  );
+}

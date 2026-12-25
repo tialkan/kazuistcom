@@ -75,6 +75,7 @@ numaraları o sürümündür.
 | Google ve Apple ile giriş | Giriş ekranında düğme yok; sunucu ayarı isteğe bağlı | aydinlatma 2, 3 ve 4; cerezler 1 (kazuist.state) |
 | Tarayıcı bildirimi | Arayüzde cihaz kaydı yapan kod yok | aydinlatma 2 ve 4 |
 | iOS uygulaması | Depoda yok | aydinlatma 2, 3 ve 4; kosullar 1; gizlilik 3 |
+| Kampanya izni | `kampanyaIzniAcik` (`KAZUIST_KAMPANYA_IZNI`); önce İYS bağlantısı ve doğrulanmış adres denetimi | aydinlatma 2 (kampanya satırı), acik-riza 2 ("şu anda kullanılmaz" notu çıkar) |
 | Analitik | Kodda yok | aydinlatma 2; cerezler 1 (cerezler 3 ve 4 metinleri hazır) |
 | Pratik | `KAZUIST_MODULLER` | aydinlatma 2, cerezler 2 (iki `kazuist.pratik` anahtarı) |
 
@@ -115,9 +116,9 @@ yayından önce ilgili paketle gelir; o paket gelmezse metin değişir.
 | Virüs taraması | (çıkarıldı) | kodda ClamAV yok | Metinden çıkarıldı |
 | JSON ve CSV veri indirme | gizlilik 4 | (hesap)/hesap/verilerim/page.tsx | Doğrulandı |
 | Hesap silmede 14 gün bekleme | gizlilik 3, kosullar 9 | ACCOUNT_PURGE_GRACE_DAYS varsayılanı 14 (.env.example) | Doğrulandı |
-| 18 yaş beyanı koşul kabulüyle | kosullar 4, gizlilik 6 | kayıt kutusu (hesap.json `form.riza`) | Kutu metninde yaş yok; istek docs/istekler/hukuk-uyum-riza-ekrani-metni.md |
+| 18 yaş beyanı koşul kabulüyle | kosullar 4, gizlilik 6 | kayıt kutusu (hesap.json `form.riza`) | Doğrulandı (yol haritası 1.6b) |
 | Kayıttan sonra e-posta adresi doğrulanır | aydinlatma 2 | server/auth/auth.ts `emailOTP`; kayıt sonrası adım PR #143 dalında | Kod main'de var; kayıt sonrası adım için ön koşul: PR #143 |
-| Koşul kabulü, 18 yaş beyanı ve sunulan aydınlatma sürümü ayrı kaydedilir | aydinlatma 2 | ADR-0044 (önerildi, `mimar/riza-ve-kaynakca-kararlari` dalı) | Ön koşul: bugün kayıt formu aydınlatmayı kabul satırıyla yazar; kimlik ayırınca doğru olur |
+| Koşul kabulü, 18 yaş beyanı ve sunulan aydınlatma sürümü ayrı kaydedilir | aydinlatma 2 | ADR-0044 (önerildi, `mimar/riza-ve-kaynakca-kararlari` dalı) | Doğrulandı: `_bilesen/riza-kaydi.ts` |
 | Kaldırma talebi e-postayla | kaldirma 2 | sitede form ve kayıt sayfası bağlantısı yok | Metin buna göre yazıldı |
 | Hesapsız KVKK başvurusu e-posta veya yazılı | basvuru | /hesap/kvkk var, hesapsız form yok | Metin buna göre yazıldı |
 | Yeni abonelik satılmaz | iade-ve-kredi 6, on-bilgilendirme 7, abonelik | (odeme)/odeme/page.tsx `abonelikSatisiKapali` | Doğrulandı |

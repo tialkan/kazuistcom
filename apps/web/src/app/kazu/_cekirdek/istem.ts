@@ -107,5 +107,41 @@ export const DIPNOT_KURALI = `Dipnotlar: Metindeki [dipnot 1] gibi bir işaret, 
 - [dipnot 1: boş] dipnotun boş kaldığını, [dipnot 1: kaynak aranacak] öğrencinin kaynağı sonra arayacağını gösterir. Cümle önemliyse bunu eksik olarak söyleyebilirsin.
 - "alinti" içine dipnot işaretini yazma.`;
 
-export const sistemMetni = (g: GorevId, dipnotlu = false) =>
-  `${SISTEM}${dipnotlu ? `\n\n${DIPNOT_KURALI}` : ''}\n\nBu adım:\n${GOREVLER[g]}`;
+/** What the page knows about the thesis and the instruction depends on. Absent parts change nothing. */
+export interface Dal {
+  /** A master's and a doctoral thesis are not held to the same contribution. */
+  duzey?: 'yl' | 'dr';
+  /** A field other than law: no question about cases, courts or statutes. */
+  hukukDisi?: true;
+}
+
+/** The task text of the proposal speaks of the doctoral committee; a master's proposal has none. */
+const YL_ONERI_EKI =
+  'Yüksek lisans önerisi komite önünde savunulmaz; yazılı olarak enstitüye verilir. Komite üyesi gibi değil, danışman gibi oku; savunmadan ve komiteden söz etme.';
+
+/** Outside law the hard case gives way to a rival explanation. Kazu asks for it and never supplies one. */
+const RAKIP_GOREVI = `Öğrenci bulgusunu rakip açıklamayla, sağlamlık denemesiyle ve karşı görüşle sınıyor. Şunlara bak:
+- Rakip açıklama aynı bulguyu gerçekten açıklar mı, yoksa kolay çürütülsün diye mi seçilmiş?
+- İki açıklamayı birbirinden ayıracak gözlem ya da kaynak yazılı mı?
+- Sağlamlık denemesi, sonucu gerçekten değiştirebilecek bir seçimi mi sınıyor?
+- İtiraz, savunucusunun kabul edeceği biçimde mi kurulmuş?
+- Cevap itirazı karşılıyor mu; iddiayı daraltması ya da bir maliyeti kabul etmesi gerekiyor mu?
+- Rakip açıklamayı sen üretme. Eksikse öğrencinin onu hangi soruyla ve hangi tür kaynakta arayacağını söyle.`;
+
+const KATKI: readonly GorevId[] = ['konu', 'oneri', 'savunma', 'iddia'];
+const DUZEY_EKI = {
+  yl: `Bu bir yüksek lisans tezi. Bilime yenilik getirmesini isteme; yöntemi yerinde uygulaması ve sınırlı katkısını açıkça söylemesi yeter.`,
+  dr: `Bu bir doktora tezi. Yönetmelik üç nitelikten en az birini ister: bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama. <baglam> hedeflediği niteliği söylüyorsa yazdıklarının o niteliğe uyup uymadığını sor; söylemiyorsa hangisini hedeflediğini sor. Niteliğin bulunduğuna ya da bulunmadığına hüküm verme.`,
+} as const;
+const HUKUK_DISI_EKI =
+  'Bu tez hukuk alanında değil. Mahkeme kararı, kanun ya da kural önerisi sorma; kavram, ölçüm, veri, kaynak ve yöntem üzerinden sor.';
+
+export const sistemMetni = (g: GorevId, dipnotlu = false, dal: Dal = {}) =>
+  [
+    SISTEM,
+    ...(dipnotlu ? [DIPNOT_KURALI] : []),
+    `Bu adım:\n${g === 'vaka' && dal.hukukDisi ? RAKIP_GOREVI : GOREVLER[g]}`,
+    ...(dal.duzey && KATKI.includes(g) ? [DUZEY_EKI[dal.duzey]] : []),
+    ...(dal.duzey === 'yl' && g === 'oneri' ? [YL_ONERI_EKI] : []),
+    ...(dal.hukukDisi ? [HUKUK_DISI_EKI] : []),
+  ].join('\n\n');

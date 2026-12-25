@@ -10,6 +10,7 @@
  */
 
 import type { BeyanBilgisi } from './beyan.ts';
+import { disiplinCoz, type Disiplin } from './disiplin.ts';
 import { cevaplariCoz, type Cevap } from './yorum.ts';
 
 /** Thesis master's; doctorate after a master's; doctorate straight after a bachelor's degree. */
@@ -37,6 +38,8 @@ export interface Asama {
   madde: string;
   /** The articles are those of the research ethics directive, not of the graduate education regulation. */
   etik?: true;
+  /** No article: the regulation leaves the stage to the university, so `madde` is empty and the page says so. */
+  kurum?: true;
 }
 
 /** Permissions come before any data is collected, so before the writing; a study of published sources skips them. */
@@ -60,6 +63,8 @@ const ASAMALAR: Record<Duzey, readonly Asama[]> = {
   yl: [
     { id: 'danisman', yariyil: 1, madde: '8/1' },
     { id: 'konu', yariyil: 2, madde: '8/1' },
+    // The regulation asks a master's student for a topic (8/1), not for a proposal; the institutes do.
+    { id: 'oneri', madde: '', kurum: true },
     { id: 'dersler', yariyil: 4, madde: '7/2' },
     IZINLER,
     { id: 'yazim', madde: '9/1' },
@@ -74,11 +79,29 @@ const ASAMALAR: Record<Duzey, readonly Asama[]> = {
 /** Articles named inside the texts, where a master's and a doctorate rest on different ones. */
 export const metinMaddeleri = (d: Duzey) =>
   d === 'yl'
-    ? { program: '7/1', juri: '9/5', duzeltme: '9/8', cilt: '10/1' }
-    : { program: '17/1', juri: '22/5', duzeltme: '22/6', cilt: '23/2' };
+    ? {
+        program: '7/1',
+        azami: '7/2',
+        juri: '9/5',
+        ret: '9/7',
+        duzeltme: '9/8',
+        duzeltmeAy: 'üç',
+        cilt: '10/1',
+      }
+    : {
+        program: '17/1',
+        azami: '17/3',
+        juri: '22/5',
+        ret: '22/6',
+        duzeltme: '22/6',
+        duzeltmeAy: 'altı',
+        cilt: '23/2',
+      };
 
 /** Longest possible programme, the upper bound of the semester field. */
 export const azamiYariyil = (d: Duzey): number => (d === 'yl' ? 6 : d === 'dr' ? 12 : 14);
+/** Most semesters the student can mark as not counted: four of leave, two for a disaster and two after a birth. */
+export const EN_COK_SAYILMAYAN = 8;
 
 export interface Yolculuk {
   duzey: Duzey;
@@ -110,8 +133,44 @@ export const yeniYolculuk = (duzey: Duzey, yariyil: number): Yolculuk => ({
 
 export const asamalar = (d: Duzey): readonly Asama[] => ASAMALAR[d];
 
+/**
+ * Writes one field. An emptied field leaves no key behind, and everything added after the first version lives here and
+ * in `isler` instead of in new keys of the document: an older version of the page, still open in another tab, rebuilds
+ * the document from the keys it knows and would drop a new one, also from the account copy.
+ */
+export function alanYaz(y: Yolculuk, anahtar: string, deger: string): Yolculuk {
+  const kalan = Object.entries(y.alanlar).filter(([k]) => k !== anahtar);
+  return { ...y, alanlar: Object.fromEntries(deger ? [...kalan, [anahtar, deger]] : kalan) };
+}
+
+/** Semesters the institute does not count; never as many as the student has been enrolled. */
+export function sayilmayan(y: Yolculuk): number {
+  const ham = y.alanlar['kur.sayilmayan'] ?? '';
+  return /^\d$/.test(ham) ? Math.min(Number(ham), EN_COK_SAYILMAYAN, Math.max(0, y.yariyil - 1)) : 0;
+}
+
+export const disiplini = (y: Yolculuk): Disiplin | null => disiplinCoz(y.alanlar['kur.disiplin']);
+
+/** What a doctoral thesis has to bring (15/6); at least one of the three. */
+export const NITELIKLER = ['yenilik', 'yontem', 'uygulama'] as const;
+export type Nitelik = (typeof NITELIKLER)[number];
+export const niteligi = (y: Yolculuk): Nitelik | null =>
+  y.duzey === 'yl' ? null : (NITELIKLER.find((n) => n === y.alanlar['konu.nitelik']) ?? null);
+
 /** Thesis monitoring runs beside the writing, so it never holds the student back from the next stage. */
 const YANINDA: ReadonlySet<AsamaId> = new Set(['izleme']);
+
+/** Set by the setup of a master's journey since it asks about the proposal. */
+const ONERI_SORULDU = 'kur.oneri';
+/**
+ * The master's proposal came later than the first journeys. A student who had passed that point before anybody asked is
+ * not called back to it, and neither is one whose writing is finished.
+ */
+function oneriGecildi(y: Yolculuk): boolean {
+  if (y.duzey !== 'yl') return false;
+  const sonra = ASAMALAR.yl.slice(ASAMALAR.yl.findIndex((a) => a.id === 'oneri') + 1);
+  return !!y.tamam.yazim || (!y.isler[ONERI_SORULDU] && sonra.some((a) => y.tamam[a.id]));
+}
 
 /**
  * The stage to work on now: the first one not finished. Null when only parallel stages or nothing is left. Once the
@@ -119,7 +178,11 @@ const YANINDA: ReadonlySet<AsamaId> = new Set(['izleme']);
  */
 export const simdiki = (y: Yolculuk): Asama | null =>
   ASAMALAR[y.duzey].find(
-    (a) => !y.tamam[a.id] && !YANINDA.has(a.id) && !(a.id === 'izinler' && y.tamam.yazim),
+    (a) =>
+      !y.tamam[a.id] &&
+      !YANINDA.has(a.id) &&
+      !(a.id === 'izinler' && y.tamam.yazim) &&
+      !(a.id === 'oneri' && oneriGecildi(y)),
   ) ?? null;
 
 /** Stages asked about in the setup. Permissions have their own question, and the last stage follows the defence. */
@@ -132,11 +195,17 @@ export function kur(
   duzey: Duzey,
   yariyil: number,
   bitenler: readonly AsamaId[],
+  ek: { sayilmayan?: number; disiplin?: Disiplin | null } = {},
 ): Yolculuk {
   const eski = y ?? yeniYolculuk(duzey, yariyil);
   const sorulan = new Set(sorulanAsamalar(duzey));
+  let yeni = eski;
+  if (ek.sayilmayan !== undefined)
+    yeni = alanYaz(yeni, 'kur.sayilmayan', ek.sayilmayan ? String(ek.sayilmayan) : '');
+  if (ek.disiplin !== undefined) yeni = alanYaz(yeni, 'kur.disiplin', ek.disiplin ?? '');
   return {
-    ...eski,
+    ...yeni,
+    isler: duzey === 'yl' ? { ...yeni.isler, [ONERI_SORULDU]: true } : yeni.isler,
     duzey,
     yariyil,
     durumSoruldu: true,
@@ -204,6 +273,8 @@ const IS_ALANI: Record<string, string> = {
   'konu.5': 'sinir',
   'yeterlik.3': 'cevap',
   'oneri.1': 'amac',
+  'oneri.y1': 'sonTarih',
+  'oneri.y2': 'amac',
   'izinler.1': 'kim',
   'izinler.2': 'kurul',
   'izinler.3': 'basvuru',
@@ -222,10 +293,11 @@ export type SureDurumu = { tur: 'gecti' | 'bu' | 'sorulmadi' } | { tur: 'kalan';
 /**
  * How the student stands against the semester limit; null without a limit or when the stage is finished. A limit
  * counts as passed only when the student has said which stages are finished; before that it would be a false alarm.
+ * Semesters the institute does not count are taken off first.
  */
 export function sure(a: Asama, y: Yolculuk): SureDurumu | null {
   if (a.yariyil === undefined || y.tamam[a.id]) return null;
-  const kalan = a.yariyil - y.yariyil;
+  const kalan = a.yariyil - (y.yariyil - sayilmayan(y));
   if (kalan < 0) return { tur: y.durumSoruldu ? 'gecti' : 'sorulmadi' };
   return kalan === 0 ? { tur: 'bu' } : { tur: 'kalan', yariyil: kalan };
 }
@@ -242,6 +314,39 @@ export function ayEkle(iso: string, ay: number): string | null {
 
 /** Thesis proposal defence: within six months of passing the qualifying exam (21/1). */
 export const oneriSonGun = (y: Yolculuk) => ayEkle(y.yeterlikTarihi, 6);
+/**
+ * After a decision of the committee: one month to correct the proposal (21/2); a new defence within three months with
+ * the same advisor, within six when both the advisor and the topic change (21/3).
+ */
+export const ONERI_KARARLARI = ['duzeltme', 'ret_ayni', 'ret_yeni'] as const;
+export type OneriKarari = (typeof ONERI_KARARLARI)[number];
+const KARAR_AYI: Record<OneriKarari, number> = { duzeltme: 1, ret_ayni: 3, ret_yeni: 6 };
+export const oneriKarari = (y: Yolculuk): OneriKarari | null =>
+  ONERI_KARARLARI.find((k) => k === y.alanlar['oneri.karar']) ?? null;
+export function oneriKararSonGun(y: Yolculuk): string | null {
+  const k = oneriKarari(y);
+  return k && ayEkle(y.alanlar['oneri.kararTarihi'] ?? '', KARAR_AYI[k]);
+}
+
+/** The rules every institute sets for itself; the product asks for them and never shows a value of its own. */
+export const ENSTITU_KURALLARI = ['oran', 'haric', 'tekKaynak', 'yayin', 'teslim'] as const;
+export type EnstituKurali = (typeof ENSTITU_KURALLARI)[number];
+export const enstituKurali = (y: Yolculuk, k: EnstituKurali): string =>
+  (y.alanlar[`enstitu.${k}`] ?? '').trim();
+/** The page of the rule, only when it is a web address: the text may come from the account copy and becomes a link. */
+export function enstituAdresi(y: Yolculuk): string | null {
+  try {
+    const u = new URL((y.alanlar['enstitu.adres'] ?? '').trim());
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Jobs of every semester; the semester is in the key, so a new one starts with empty boxes. */
+export const DONEM_ISLERI = ['kayit', 'gorusme', 'ozet'] as const;
+export const donemAnahtari = (y: Yolculuk, is: (typeof DONEM_ISLERI)[number]) => `donem.${y.yariyil}.${is}`;
+
 /** Second defence after a correction decision: three months for a master's (9/8), six for a doctorate (22/6). */
 export const duzeltmeSonGun = (y: Yolculuk) => ayEkle(y.duzeltmeTarihi, y.duzey === 'yl' ? 3 : 6);
 

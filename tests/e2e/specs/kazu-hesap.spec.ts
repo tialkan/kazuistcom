@@ -116,7 +116,7 @@ test('the thesis journey follows the student to another device', async ({ page, 
   await page.getByRole('checkbox').first().check();
   await expect
     .poll(async () => JSON.stringify(await belge(page)), { timeout: 15_000 })
-    .toMatch(/"isler":\{"[^}]+true/);
+    .toContain('"danisman.1":true');
 
   const iki = await ikinciCihaz(browser, email, baseURL);
   await iki.goto('/kazu/yol');
