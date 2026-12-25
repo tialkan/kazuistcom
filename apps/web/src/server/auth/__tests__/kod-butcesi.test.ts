@@ -32,10 +32,7 @@ const reset = (email: string, ip = freshIp()) =>
 const answer = async (r: Response) => ({
   status: r.status,
   retry: r.headers.get('retry-after'),
-  body: await r.text().then((t) => {
-    const { requestId: _id, ...rest } = JSON.parse(t) as Record<string, unknown>;
-    return rest;
-  }),
+  body: { ...((await r.json()) as Record<string, unknown>), requestId: undefined },
 });
 
 describe('one recipient', () => {
