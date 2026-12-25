@@ -35,13 +35,16 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
           </nav>
           <Hedefim oturum={oturum} />
         </div>
-        <ModulGezinmesi sekmeler={sekmeler} />
+        <ModulGezinmesi
+          etiket={t.gezinme.moduller}
+          sekmeler={sekmeler.map((m) => ({ href: m.href, ad: t.gezinme.sekme[m.anahtar] }))}
+        />
       </header>
       <main id="icerik" tabIndex={-1} className="kabuk-icerik">
         {children}
       </main>
       <footer className="kabuk-alt" aria-label={t.altBilgi.etiket}>
-        <Kolaj ad="alt-tren" className="kolaj-tren" boyut="19rem" />
+        <Kolaj ad="alt-tren" className="kolaj-tren" boyut="19rem" sonra />
         <div className="kabuk-alt__ic">
           <div className="kabuk-alt__marka">
             <p className="kabuk-alt__ad">{t.marka}</p>

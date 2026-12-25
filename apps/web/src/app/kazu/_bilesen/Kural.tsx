@@ -5,7 +5,6 @@ import tr from '@kazuist/i18n/tr/kazu.json';
 import type { GorevId } from '../_cekirdek/istem.ts';
 import { bugun } from '../_cekirdek/yorum.ts';
 import { KURAL_CEVAPLARI, kuralOku, kuralYaz, type Kural, type KuralCevabi } from '../_cekirdek/yz-kayit.ts';
-import '../yol/yol.css';
 
 const K = tr.kural;
 /** Tells the other parts of the page; other tabs hear of it through the `storage` event. */
