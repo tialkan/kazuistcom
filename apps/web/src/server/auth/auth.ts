@@ -14,8 +14,11 @@ import { writeAudit } from './audit.ts';
 import { isCommonPassword } from './common-passwords.ts';
 import type { Db } from './db.ts';
 import { schema } from './db.ts';
+import { mailboxHash } from './hash.ts';
 import { betterAuthLog } from './log.ts';
 import { noteMail, type Mailer } from './mailer.ts';
+import type { MailBudget, MailLimits } from './mail-budget.ts';
+import { passwordBackoff, type RateLimiter } from './rate-limit.ts';
 import { rememberMe, sessionExpiry } from './remember-me.ts';
 import { isFactorPath, mayChangeFactors } from './step-up.ts';
 import { stripUnprovenAccess } from './unproven.ts';
@@ -35,6 +38,16 @@ export interface AuthConfig {
   piiKey?: string;
   /** Days between DELETE /v1/me and account.purge (ADR-0023: at most 30; Tarik decides, default 14). */
   purgeGraceDays: number;
+  /** Ceilings on code mails (mail-budget.ts). */
+  mailLimits: MailLimits;
+  /** Staff address for warnings (STAFF_NOTICE_EMAIL). */
+  staffNoticeEmail?: string;
+}
+
+/** Limits that need the request as Better Auth reads it: its body may be JSON or form encoded. */
+export interface AuthLimits {
+  limiter: RateLimiter;
+  mailBudget: MailBudget;
 }
 
 interface HookCtx {
@@ -70,6 +83,17 @@ export const newPasswordFields: Readonly<Record<string, 'password' | 'newPasswor
 
 const addressCorrectionPaths = ['/email-otp/request-email-change', '/email-otp/change-email'];
 
+/** Better Auth endpoints that mail a code, and the body field with the recipient. */
+export const codeMailFields: Readonly<Record<string, 'email' | 'newEmail'>> = {
+  '/email-otp/send-verification-otp': 'email',
+  '/email-otp/request-password-reset': 'email',
+  '/forget-password/email-otp': 'email',
+  '/email-otp/request-email-change': 'newEmail',
+};
+
+const tooMany = (message: string, retryAfterSec: number) =>
+  new APIError('TOO_MANY_REQUESTS', { code: 'rate_limited', message }, { 'Retry-After': String(retryAfterSec) });
+
 /** Cross module account events (odeme: promo credits on sign up, cancellation and refunds on deletion). */
 export interface AccountHooks {
   onSignup(userId: string): Promise<void>;
@@ -102,7 +126,13 @@ export async function grantPromoIfVerified(db: Db, hooks: AccountHooks, userId: 
   return runHook('signup', () => hooks.onSignup(userId));
 }
 
-export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: AccountHooks = noAccountHooks) {
+export function createAuth(
+  db: Db,
+  config: AuthConfig,
+  mailer: Mailer,
+  hooks: AccountHooks,
+  { limiter, mailBudget }: AuthLimits,
+) {
   const rpID = new URL(config.baseUrl).hostname;
   const socialProviders: Record<string, unknown> = {};
   if (config.google) socialProviders.google = { ...config.google, prompt: 'select_account' };
@@ -217,27 +247,54 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
        * Common passwords are refused before the address is looked up or a reset code is spent, so the answer says
        * nothing about the account and the same code works with a better password. The address changes only while it is
        * unproven: changing a proven one needs re-authentication, which does not exist yet. Staff factors change only
-       * from a session that shows the enrolled ones (step-up.ts).
+       * from a session that shows the enrolled ones (step-up.ts). Code mails and wrong passwords are counted per
+       * address before the account is looked up (mail-budget.ts, passwordBackoff).
        */
       before: createAuthMiddleware(async (ctx) => {
+        const headers = ctx.request?.headers ?? new Headers(ctx.headers);
+        const bodyText = (name: string) => {
+          const v = (ctx.body as Record<string, unknown> | undefined)?.[name];
+          return typeof v === 'string' ? v : undefined;
+        };
+        if (ctx.path === '/sign-in/email') {
+          const email = bodyText('email');
+          const wait = email ? await limiter.attempt(passwordBackoff, mailboxHash(config.secret, email)) : 0;
+          if (wait) throw tooMany(tr.hata.parolaBekleme, wait);
+          return;
+        }
         const field = newPasswordFields[ctx.path];
         if (field) {
-          const password = (ctx.body as Record<string, unknown> | undefined)?.[field];
-          if (typeof password === 'string' && isCommonPassword(password))
+          const password = bodyText(field);
+          if (password && isCommonPassword(password))
             throw new APIError('BAD_REQUEST', { code: 'yaygin_parola', message: tr.hata.yayginParola });
           return;
         }
+        const to = codeMailFields[ctx.path] && bodyText(codeMailFields[ctx.path] as string);
+        const takeMail = async () => {
+          const r = to ? await mailBudget.take(headers, to) : 'ok';
+          if (r === 'site_full')
+            throw new APIError('SERVICE_UNAVAILABLE', { code: 'unavailable', message: tr.hata.epostaYok });
+          if (r !== 'ok') throw tooMany(tr.hata.kodCokFazla, r.retryAfterSec);
+        };
         const correction = addressCorrectionPaths.includes(ctx.path);
-        if (!correction && !isFactorPath(ctx.path)) return;
-        const s = await currentSession(ctx.request?.headers ?? new Headers(ctx.headers));
+        if (!correction && !isFactorPath(ctx.path)) return takeMail();
+        const s = await currentSession(headers);
         // Without a session the endpoint itself answers 401.
         if (correction) {
           if (s?.user.emailVerified)
             throw new APIError('FORBIDDEN', { code: 'adres_dogrulanmis', message: tr.hata.adresDogrulanmis });
+          if (s) await takeMail();
           return;
         }
         if (!s || (await mayChangeFactors(db, ctx.path, s.session.id, s.user.id, new Date()))) return;
         throw new APIError('FORBIDDEN', { code: 'personel_onayi', message: tr.hata.personelOnayi });
+      }),
+      /** The right password (a second step may still follow) ends the wait of the address. */
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== '/sign-in/email' || ctx.context.returned instanceof APIError) return;
+        const email = (ctx.body as { email?: unknown } | undefined)?.email;
+        if (typeof email === 'string')
+          await limiter.succeeded(passwordBackoff, mailboxHash(config.secret, email));
       }),
     },
     databaseHooks: {

@@ -1,8 +1,11 @@
+import { logError } from '@kazuist/log';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { sharedPool, sharedValkey } from '../deps.ts';
+import { staffNoticeEmail } from '../env.ts';
 import { createAuth, noAccountHooks, type AccountHooks, type AuthConfig, type KazuistAuth } from './auth.ts';
 import type { Db } from './db.ts';
 import { schema } from './db.ts';
+import { MailBudget, mailLimitsFromEnv } from './mail-budget.ts';
 import { smtpMailer, unconfiguredMailer, type Mailer } from './mailer.ts';
 import {
   MemoryRateLimitStore,
@@ -15,6 +18,7 @@ export interface AuthContext {
   db: Db;
   auth: KazuistAuth;
   limiter: RateLimiter;
+  mailBudget: MailBudget;
   mailer: Mailer;
   config: AuthConfig;
   hooks: AccountHooks;
@@ -31,11 +35,25 @@ export interface ContextDeps {
 }
 
 export function createAuthContext(deps: ContextDeps): AuthContext {
+  const { config, mailer } = deps;
+  const limiter = new RateLimiter(deps.store ?? new MemoryRateLimitStore());
+  const staff = config.staffNoticeEmail;
+  const mailBudget = new MailBudget({
+    limiter,
+    secret: config.secret,
+    limits: config.mailLimits,
+    trustedProxies: config.trustedProxies,
+    // In the background: the reader who asked for a code does not wait for our own mail.
+    notify: staff
+      ? (m) => void mailer.sendText(staff, m).catch((err: unknown) => logError('mail-budget', err))
+      : undefined,
+  });
   return {
     db: deps.db,
-    auth: createAuth(deps.db, deps.config, deps.mailer, deps.hooks ?? noAccountHooks),
+    auth: createAuth(deps.db, config, mailer, deps.hooks ?? noAccountHooks, { limiter, mailBudget }),
     hooks: deps.hooks ?? noAccountHooks,
-    limiter: new RateLimiter(deps.store ?? new MemoryRateLimitStore()),
+    limiter,
+    mailBudget,
     mailer: deps.mailer,
     config: deps.config,
     now: deps.now ?? (() => new Date()),
@@ -67,6 +85,8 @@ export function configFromEnv(env: Record<string, string | undefined> = process.
           }
         : undefined,
     piiKey: env.PII_ENCRYPTION_KEY,
+    mailLimits: mailLimitsFromEnv(env),
+    staffNoticeEmail: staffNoticeEmail(env),
     purgeGraceDays: Math.min(30, Math.max(1, Number(env.ACCOUNT_PURGE_GRACE_DAYS ?? '14') || 14)),
   };
 }

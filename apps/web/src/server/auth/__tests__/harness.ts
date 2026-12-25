@@ -14,6 +14,7 @@ import { createAuthContext, setAuthContext, type AuthContext } from '../context.
 import { schema, type Db } from '../db.ts';
 import { authHandler, meGet, stepUpConfirm } from '../handlers.ts';
 import type { StoredRole } from '../roles.ts';
+import { defaultMailLimits } from '../mail-budget.ts';
 import { MemoryMailer, type Mailer } from '../mailer.ts';
 import { MemoryRateLimitStore } from '../rate-limit.ts';
 
@@ -81,6 +82,7 @@ function harnessOn(db: Db, opts: { config?: Partial<AuthConfig>; mailer?: Mailer
       trustedProxies: 1,
       piiKey: Buffer.alloc(32, 7).toString('base64'),
       purgeGraceDays: 14,
+      mailLimits: { ...defaultMailLimits },
       ...opts.config,
     },
   });
