@@ -131,19 +131,20 @@
   margin: 0 10px 0 0;
   accent-color: var(--kz-color-text);
 }
-.kazu-giris__yol,
-.kazu-giris__kayitli {
+.kazu-giris__yol {
   margin: 0 0 16px;
   padding: 12px 16px;
   border: 1px solid var(--kz-color-border);
   border-radius: var(--kz-radius-sm);
   background: var(--kz-color-surface-muted);
 }
-.kazu-giris__kayitli {
-  margin-top: 16px;
+.kazu-giris__yol .kazu-birincil + .kazu-ikincil {
+  margin-top: 10px;
 }
-.kazu-giris__yol p,
-.kazu-giris__kayitli p {
+.kazu-giris__yol :is(button, a) {
+  width: 100%;
+}
+.kazu-giris__yol p {
   margin: 0 0 10px;
   overflow-wrap: anywhere;
 }

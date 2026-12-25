@@ -136,7 +136,7 @@ test('the start asks one question and offers one primary action that follows fro
   await page.goto('/kazu');
   await expect(birincil).toHaveText(['Kaldığınız yerden devam edin']);
   await expect(birincil).toBeInViewport({ ratio: 1 });
-  await expect(page.locator('.kazu-giris__kayitli')).toContainText(BASLIK);
+  await expect(page.locator('.kazu-giris__yol')).toContainText(BASLIK);
 });
 
 test.describe('the desk on a phone', () => {
