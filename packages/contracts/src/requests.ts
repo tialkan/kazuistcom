@@ -5,6 +5,7 @@ import {
   AdminRefundRequestItemResolveInput,
 } from './refund-review.ts';
 import {
+  acknowledgementKinds,
   ConsentKind,
   KvkkRelation,
   KvkkReplyChannel,
@@ -33,11 +34,16 @@ export const EduVerificationStart = z.strictObject({ email: z.email() });
 export const EduVerificationConfirm = z.strictObject({ code: z.string().regex(/^[0-9]{6}$/) });
 /** POST /auth/step-up/confirm (v1.5): TOTP code of a staff passkey session. */
 export const StepUpConfirmInput = z.strictObject({ code: z.string().regex(/^[0-9]{6}$/) });
-export const ConsentInput = z.strictObject({
-  kind: ConsentKind,
-  version: z.string().max(40),
-  granted: z.boolean(),
-});
+export const ConsentInput = z
+  .strictObject({
+    kind: ConsentKind,
+    version: z.string().max(40),
+    granted: z.boolean(),
+  })
+  .refine((c) => c.granted || !(acknowledgementKinds as readonly ConsentKind[]).includes(c.kind), {
+    message: 'an acknowledgement cannot be refused or withdrawn (ADR-0044)',
+    path: ['granted'],
+  });
 export const TargetProfessionInput = z.strictObject({
   professionId: z.string(),
   avatar: z.string().optional(),
