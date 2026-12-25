@@ -9,7 +9,7 @@ Kısaltmalar: LÖY = Lisansüstü Eğitim ve Öğretim Yönetmeliği [K1]; EYK =
 Depodaki madde numaraları ve süreler LÖY metniyle tek tek karşılaştırıldı, hata bulunmadı. Eksikler:
 - **Her yarıyıl tez kaydı:** Danışman atanmasını izleyen dönemden itibaren tez dönemi için her yarıyıl kayıt zorunludur (YL, 6/2). Yol haritası bunu dönem başı işi olarak hatırlatmalı. [K1]
 - **Ret sonrası:** YL tezinin reddi ilişik kesmedir (9/7); koşulları varsa tezsiz YL diploması istenebilir (9/9). Doktorada ret de ilişik kesmedir (22/6); lisansla girene tezsiz YL diploması yolu vardır (17/4). Kabulde ciltli tezin bir aylık teslim süresi talep halinde en çok bir ay uzar (10/1, 23/2). [K1]
-- **Doktora önerisi:** Düzeltme verilirse bir ay (21/2). Ret sonrası aynı danışmanla üç ay, danışman ya da konu değişirse altı ay; ikinci ret ilişik keser (21/3). Mazeretsiz altı ayda savunmaya girmeyen reddedilmiş sayılır (21/5). [K1]
+- **Doktora önerisi:** Düzeltme verilirse bir ay (21/2). Ret sonrası aynı danışmanla üç ay, danışman ve konu birlikte değişirse altı ay (yalnız biri değişirse yönetmelik susar, enstitüye sorulur); ikinci ret ilişik keser (21/3). Mazeretsiz altı ayda savunmaya girmeyen reddedilmiş sayılır (21/5). [K1]
 - **TİK:** Yeterlikten sonra bir ay içinde kurulur (20/1). Üst üste iki ya da aralıklı üç başarısız rapor ilişik keser (21/4). [K1]
 - **Yeterlik ön koşulu:** Yalnız dersler değil seminer de bitmiş olmalı; sınav yılda en çok iki kez yapılır (19/1). Jüri fazladan ders isteyebilir (19/6). [K1]
 - **Özgünlük ölçütü (doktora):** Bilime yenilik getirme, yeni yöntem geliştirme, bilinen yöntemi yeni alana uygulama niteliklerinden en az biri (15/6). Konu ve öneri aşamasında bu üçünden hangisinin seçildiği sorulmalı. [K1]

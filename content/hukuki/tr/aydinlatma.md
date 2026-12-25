@@ -85,8 +85,8 @@ anahtarınızı görmez.
 
 - Kaynaklı özette: sorunuz önce Kazuist sunucusunda maskelenir. Maskelenmiş soru ve kaynak pasajları tarayıcınıza
   döner, oradan OpenRouter'a gider.
-- "Kazu'ya sor"da: o adımda yazdıklarınız ya da seçtiğiniz bölüm, çalışma türünüz veya programınız ve yarıyılınızla
-  birlikte gider. Metni tarayıcınız maskeler. İstek de cevap da Kazuist sunucusundan geçmez.
+- "Kazu'ya sor"da: o adımda yazdıklarınız ya da seçtiğiniz bölüm, çalışma türünüz veya programınız ve yarıyılınızla,
+  seçtiyseniz çalışma alanınız ve doktora tezinizin hedeflediği nitelikle birlikte gider. Metni tarayıcınız maskeler. İstek de cevap da Kazuist sunucusundan geçmez.
 - Tarayıcınız göndermeden önce metinde kimlik numarası, telefon, e-posta ya da IBAN kalıp kalmadığını yeniden denetler;
   kalmışsa istek gönderilmez. Maskeleme ve bu denetim bütün adları ve ayrıntıları yakalamaz.
 - OpenRouter, IP adresinizi ve hesap bilgilerinizi kendi gizlilik politikasına göre işler.
