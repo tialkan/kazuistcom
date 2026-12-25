@@ -123,8 +123,27 @@ Kazu'ya ilk gönderimden önce öğrenciye üniversitesinin kuralı sorulur. Cev
 - Örnek verilen iki kural 25 Aralık 2026'da kaynağından okundu: Hacettepe Üniversitesi üretken yapay zekâ rehberi (Şubat
   2026, bölüm 4.2) ve Ankara Üniversitesi yönergesi (Senato 20 Ağustos 2026, m. 7/1-b ve ç). Bağlantılar `Kural.tsx`
   içindedir; metin değişince okuma tarihiyle birlikte güncellenir.
+- **Ücretsiz model** (yol haritası bölüm 7, karar 2): adı `:free` ile biten model ve `openrouter/free` yalnız konu,
+  yeterlik ve savunma adımlarında kullanılır. Tez metni ve onun özeti (yazım masasındaki bütün adımlar, öneri, izleme
+  raporu) böyle bir modele gitmez; daha önce verilmiş "ücretsiz model" onayı da bunu açmaz. Öğrenci nedenini, "Ücretli bir
+  model seçin" bağlantısını ve adımın sabit soru listesini görür. Kapı aynı yerdedir (`modelAcik`).
 - Beyan taslağı sekiz bilgi taşır: araç, model, tarih aralığı, aşama, amaç, bölüm, doğrulama yolu, sorumluluk. Kazu'nun
   bilmediği yer köşeli ayraçla boş kalır; "Metni ben yazdım" gibi cümleler öğrenci işaretlemeden eklenmez.
+
+### Dipnotlar
+
+Karar (25 Aralık 2026): Kazu dipnotun yerini ve metnini görür. Hukuk taslağında kaynak dipnottadır; dipnotu görmeyen Kazu
+kaynaklı cümleye "kaynak yok" derdi.
+
+- Gönderilen metinde dipnotun yeri `[dipnot 3]` işaretidir; numara sayfadaki numaradır. Dipnotun metni kendi paragrafının
+  hemen altında, aynı işaretle başlayan satırdadır. Boş dipnot `(boş)` yazar. Öğrenci önizlemede bunu aynen görür.
+- Maskeleme dipnota da uygulanır. Dipnottaki "kaynak aranacak" notları sayılır; dipnot sözcükleri gövde kelime sayısına
+  girmez, başlığın adına karışmaz. Dipnotlar 13.000 karakter sınırından yer alır.
+- Yorumun bağlandığı alıntı, içinden dipnot işareti geçse de kopmaz (`capaDurur`).
+- Kazu dipnottaki kaynağın var olup olmadığı, doğruluğu ya da cümleyi destekleyip desteklemediği hakkında hüküm vermez;
+  gerekirse öğrenciden kaynağı açıp okumasını ister. Bu kural yalnız dipnotlu metinle gönderilir (`DIPNOT_KURALI`). Kod
+  bunu denetleyemez: canlı koşuda insan okur bakar.
+- Dipnotsuz metinde gönderilen istem ve sonuç değişmez.
 
 ### İzinler
 
