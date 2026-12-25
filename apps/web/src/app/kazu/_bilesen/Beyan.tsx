@@ -2,39 +2,46 @@
 
 import { useEffect, useState } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import {
+  beyanEksikleri,
+  beyanMetni,
+  bolumSorulur,
+  type BeyanBilgisi,
+  type BeyanEksigi,
+} from '../_cekirdek/beyan.ts';
 import { kayitlar, kullanimOzeti, type KullanimSatiri } from '../_cekirdek/yz-kayit.ts';
+import '../yol/yol.css';
 
 const B = tr.beyan;
-const doldur = (s: string, v: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (m, k: string) => String(v[k] ?? m));
-const gun = (iso: string) =>
-  new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
-const satir = (s: KullanimSatiri) =>
-  doldur(s.ilk === s.son ? B.satirTek : B.satir, {
-    adim: B.adim[s.adim],
-    sayi: s.sayi,
-    ilk: gun(s.ilk),
-    son: gun(s.son),
-    model: s.modeller.join(', '),
-  });
-
-/** Draft of the AI use declaration, from what Kazu logged in this browser (ADR-0041 item 7). The student edits it. */
-export function Beyan() {
-  const [metin, setMetin] = useState<string | null>(null);
-  const [kopya, setKopya] = useState('');
-  useEffect(() => {
-    const k = kullanimOzeti(kayitlar());
-    setMetin(k.length ? [B.giris, ...k.map(satir), B.son].join('\n') : '');
-  }, []);
-  if (metin === null) return null;
+/**
+ * Draft of the AI use declaration, from what Kazu logged in this browser (ADR-0041 item 7) and what the student adds.
+ * The answers belong to the journey or the draft, so they are saved with it.
+ */
+export function Beyan({
+  bilgi,
+  onDegis,
+}: {
+  bilgi: BeyanBilgisi;
+  onDegis: (p: Partial<BeyanBilgisi>) => void;
+}) {
+  const [satirlar, setSatirlar] = useState<KullanimSatiri[] | null>(null);
+  const [kopya, setKopya] = useState<{ metin: string; eksik: BeyanEksigi[] } | null>(null);
+  useEffect(() => setSatirlar(kullanimOzeti(kayitlar())), []);
+  if (!satirlar) return null;
+  const metin = beyanMetni(satirlar, bilgi);
   const kopyala = async () => {
+    const eksik = beyanEksikleri(satirlar, bilgi);
     try {
       await navigator.clipboard.writeText(metin);
-      setKopya(B.kopyalandi);
+      setKopya({ metin: B.kopyalandi, eksik });
     } catch {
-      setKopya(B.kopyalanamadi);
+      setKopya({ metin: B.kopyalanamadi, eksik });
     }
+  };
+  const degis = (p: Partial<BeyanBilgisi>) => {
+    setKopya(null);
+    onDegis(p);
   };
   return (
     <section className="kazu-beyan" aria-labelledby="kazu-beyan">
@@ -42,14 +49,47 @@ export function Beyan() {
       <p className="kazu-soluk">{B.aciklama}</p>
       {metin ? (
         <>
+          {(['dogrulama', ...(bolumSorulur(satirlar) ? (['bolumler'] as const) : []), 'diger'] as const).map(
+            (a) => (
+              <label key={a} className="kazu-alan">
+                <span>{B[a].etiket}</span>
+                <textarea
+                  rows={2}
+                  value={bilgi[a]}
+                  placeholder={B[a].ipucu}
+                  onChange={(e) => degis({ [a]: e.target.value })}
+                />
+              </label>
+            ),
+          )}
+          <fieldset className="yol-secim">
+            <legend>{B.onay.baslik}</legend>
+            {(['metin', 'kaynak'] as const).map((a) => (
+              <label key={a}>
+                <input
+                  type="checkbox"
+                  checked={bilgi[a]}
+                  onChange={(e) => degis({ [a]: e.target.checked })}
+                />
+                <span>{B.onay[a]}</span>
+              </label>
+            ))}
+          </fieldset>
           <label className="kazu-alan">
             <span>{B.etiket}</span>
-            <textarea rows={8} value={metin} onChange={(e) => setMetin(e.target.value)} />
+            <textarea rows={12} readOnly value={metin} />
           </label>
           <button type="button" className="kazu-ikincil" onClick={() => void kopyala()}>
             {B.kopyala}
           </button>
-          <span role="status"> {kopya}</span>
+          <div role="status">
+            {kopya ? <p>{kopya.metin}</p> : null}
+            {kopya?.eksik.map((e) => (
+              <p key={e} className="yol-uyari">
+                {B.eksik[e]}
+              </p>
+            ))}
+          </div>
         </>
       ) : (
         <p>{B.yok}</p>

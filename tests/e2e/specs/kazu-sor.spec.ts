@@ -7,6 +7,12 @@ import { expect, test, type Page } from '@playwright/test';
 const ANAHTAR = 'sk-or-v1-test-0000000000000000000000000000000000';
 type Istek = { model: string; messages: { role: string; content: string }[]; provider: unknown };
 
+/** The university's rule is asked before anything else (kazu-kural.spec.ts); here it is already answered. */
+const kuralIzin = (page: Page) =>
+  page.addInitScript(() =>
+    localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: 'izin', tarih: '2026-12-01' })),
+  );
+
 async function kur(
   page: Page,
   satirlar: object[],
@@ -25,6 +31,7 @@ async function kur(
       ),
     [ANAHTAR, model] as const,
   );
+  await kuralIzin(page);
   await page.route('https://openrouter.ai/api/v1/chat/completions', async (route) => {
     istekler.push(route.request().postDataJSON() as Istek);
     if (bekle) await new Promise((r) => setTimeout(r, bekle));
@@ -40,6 +47,7 @@ async function kur(
 
 async function konuAsamasi(page: Page) {
   await page.goto('/kazu/yol');
+  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
   await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
 }
@@ -53,6 +61,7 @@ const YORUM = {
 };
 
 test('without a key nothing is sent and the student is told what to do', async ({ page }) => {
+  await kuralIzin(page);
   await konuAsamasi(page);
   await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı hangi koşulda ihlal eder?');
   await expect(page.getByRole('link', { name: 'Anahtarınızı ekleyin' })).toHaveAttribute(
@@ -107,9 +116,21 @@ test('the first question asks for consent, sends masked text and keeps what was 
   await expect(page.getByLabel(/Neyi kapsam dışında/)).toHaveValue('Kamu kurumları.');
 
   await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
-  await expect(page.getByLabel('Beyan taslağı')).toHaveValue(
-    /Tez konusu ve araştırma sorusu: 1 kez, .*anthropic\/claude-haiku-5\.5/,
+  const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
+  await expect(beyan).toHaveValue(
+    /Tez konusu ve araştırma sorusu: 1 kez, .*anthropic\/claude-haiku-5\.5\. Amaç: .* Bölüm: araştırma sorusu/,
   );
+  await expect(beyan).not.toHaveValue(/Metni ben yazdım/);
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: 'Beyanı kopyala' }).click();
+  await expect(page.getByText('Doğrulama yolu boş.')).toBeVisible();
+  await page.getByLabel(/yorumlarını nasıl doğruladınız/).fill('Her yorumu asıl kaynaktan denetledim.');
+  await page.getByRole('checkbox', { name: 'Metni ben yazdım.' }).check();
+  await page.getByRole('button', { name: 'Beyanı kopyala' }).click();
+  await expect(page.getByText('Doğrulama yolu boş.')).toHaveCount(0);
+  const kopya = await page.evaluate(() => navigator.clipboard.readText());
+  expect(kopya).toContain('Doğrulama: Her yorumu asıl kaynaktan denetledim.');
+  expect(kopya).toContain('Metni ben yazdım. Çalışmanın sorumluluğu bana aittir.');
 });
 
 test('in the writing desk only the chosen section and the claim are sent', async ({ page }) => {
@@ -142,6 +163,41 @@ test('in the writing desk only the chosen section and the claim are sent', async
   expect(giden).toContain('Kararlar elle seçildi.');
   expect(giden).toContain('Cevap budur.');
   expect(giden).not.toMatch(/Giriş metni|Gizli not/);
+});
+
+test('the declaration on the desk names the sections it knows and keeps the answers', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'kazu.yz.kayit.v1',
+      JSON.stringify([
+        { no: '1', tarih: '2026-12-20', adim: 'bolum2', model: 'anthropic/claude-haiku-5.5' },
+        { no: '2', tarih: '2026-12-21', adim: 'bolum2', model: 'anthropic/claude-haiku-5.5' },
+      ]),
+    );
+    if (localStorage.getItem('kazu.taslak.v1')) return;
+    const p = { type: 'paragraph', content: [{ type: 'text', text: 'Kararlar elle seçildi.' }] };
+    localStorage.setItem(
+      'kazu.taslak.v1',
+      JSON.stringify({ tur: 'tez', baslik: 'Deneme', govde: { type: 'doc', content: [p] } }),
+    );
+  });
+  const ac = async () => {
+    await page.goto('/kazu');
+    await page.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
+    await page.getByRole('button', { name: /Teslim öncesi kontrol/ }).click();
+  };
+  await ac();
+  await page.getByLabel(/yorumlarını nasıl doğruladınız/).fill('Her yorumu asıl kaynaktan denetledim.');
+  await page.getByLabel(/Hangi bölümler için/).fill('Yöntem');
+  await page.getByRole('checkbox', { name: 'Metni ben yazdım.' }).check();
+  await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('kazu.taslak.v1')))
+    .toMatch(/asıl kaynaktan.*"metin":true/);
+  await ac();
+  await expect(page.getByRole('textbox', { name: 'Beyan taslağı' })).toHaveValue(
+    /2 kez, 20 Aralık 2026 ile 21 Aralık 2026 arasında.*Bölüm: Yöntem\.\nDoğrulama: Her yorumu asıl kaynaktan denetledim\.\nMetni ben yazdım\. Çalışmanın sorumluluğu bana aittir\.$/,
+  );
 });
 
 test('a free model needs its own consent', async ({ page }) => {
