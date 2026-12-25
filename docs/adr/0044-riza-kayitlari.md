@@ -67,9 +67,10 @@ uç yoktur.
 
 ## Geri uyumluluk ve geri dönüş
 
-Migration satır ve sütuna dokunmaz. Uygulama önceki sürüme dönebilir: o sürüm yeni satırları okur, yalnız `aydinlatma`
-satırı aradığı için hatırlatma kutusunu yeniden gösterebilir. Enum değeri güvenle kaldırılamaz; kullanılmayan değer
-zararsızdır. Sıra: önce migration, sonra uygulama.
+Migration satır ve sütuna dokunmaz. Uygulama önceki sürüme dönebilir: o sürüm satırları okurken `kind` değerini şemadan
+geçirmez, yeni türleri olduğu gibi listeler. Yalnız `aydinlatma` satırı aradığı için hatırlatma kutusunu yeniden
+gösterebilir. Bu, 1379751 commit'inin kodundan okundu; önceki sürüm yeni satırlarla çalıştırılmadı. Enum değeri güvenle
+kaldırılamaz; kullanılmayan değer zararsızdır. Sıra: önce migration, sonra uygulama.
 
 ## Doğrulama
 
@@ -89,20 +90,24 @@ zararsızdır. Sıra: önce migration, sonra uygulama.
      tercihi, `BildirimTercihleri.tsx` ile aynı sırada. İşaretlenmezse hiçbir şey yazılmaz.
 2. **Giriş sayfası:** e-posta kodu, Google ve Apple yeni hesap açabildiği için aydınlatma bağlantısı o düğmelerin yanında
    da görünür.
-3. **`account-view.ts`:** `pendingConsents` ikiye ayrılır. Koşullar: güncel sürümde `granted = true` satırı yoksa bekler.
-   Aydınlatma: güncel sürümde `privacyNoticeKinds`'ten hiçbir satır yoksa bekler, `granted` okunmaz. Yalnız `yas_beyani`
-   eksik diye eski hesaba hatırlatma çıkmaz; beyan bir sonraki koşul kabulünde alınır.
-4. **Hatırlatma kutusu** (`RizaKutusu`, `hesap.json` `sayfa.riza`): koşullar için kutu ve kabul düğmesi; aydınlatma için
-   ayrı bölüm, bağlantı ve "Okudum ve anladım" düğmesi (`aydinlatma_okundu`). Aydınlatma bölümünde "onay", "kabul" ve
-   "rıza" sözü geçmez ve hesabın kullanımı buna bağlanmaz.
+3. **`account-view.ts`:** `pendingConsents` ikiye ayrılır. Koşullar: son `kullanim_kosullari` satırı güncel sürümde ve
+   `granted = true` değilse bekler. Aydınlatma: güncel sürümde `privacyNoticeKinds`'ten hiçbir satır yoksa bekler,
+   `granted` okunmaz. Yalnız `yas_beyani` eksik diye eski hesaba hatırlatma çıkmaz; beyan bir sonraki koşul kabulünde
+   alınır. Bu değişiklik formla aynı PR'da çıkar; yoksa yeni form `aydinlatma` yazmadığı için hatırlatma hiç kapanmaz.
+4. **Hatırlatma kutusu** (`RizaKutusu`, `hesap.json` `sayfa.riza`): koşullar için kayıt formundaki cümle ve kutu (18 yaş
+   beyanı dahil), aynı iki satır yazılır. Kod, Google ve Apple ile açılan hesap koşulları ilk kez burada kabul eder.
+   Aydınlatma için ayrı bölüm, bağlantı ve "Okudum ve anladım" düğmesi (`aydinlatma_okundu`). Aydınlatma bölümünde
+   "onay", "kabul" ve "rıza" sözü geçmez ve hesabın kullanımı buna bağlanmaz.
 5. **"Beni hatırla":** girişte boş kutu. Form `rememberMe` değerini her zaman açıkça gönderir; alan gönderilmezse Better Auth
    1.7.31 kalıcı oturum açar. Kayıtta kutu yoktur, `rememberMe: false` gider. Kaynak koddan okundu, çalıştırılmadı:
    - Parametreyi yalnız `/sign-in/email` ve `/sign-up/email` alır. E-posta kodu, passkey, Google ve Apple yolları almaz ve
      30 günlük çerez yazar; bu yollarda çerezi oturumla sınırlamak sunucuda ek iş ister. TOTP adımı ilk adımın seçimini
      `dont_remember` çerezinden okur.
    - `false` seçiminde oturum veri tabanında da bir gün sonra biter ve uzamaz.
-6. **Testler:** `hesap-arayuzu.test.ts` ve `tests/e2e/specs/hesap.spec.ts`; her giriş yolunda kutu boşken `Set-Cookie`
-   içinde `Max-Age` ve `Expires` olmadığı; aydınlatmaya bağlı "onay" sözü 0, önceden işaretli kutu 0.
+6. **Testler:** `hesap-arayuzu.test.ts` ve `tests/e2e/specs/hesap.spec.ts` değişir:
+   `docs/istekler/kimlik-p7-e2e-riza.md` tek kutu ve `aydinlatma` satırı bekliyordu. `idor-rate.test.ts` eski türle
+   yazar ve değişmeden geçmelidir. Yeni ölçütler: her giriş yolunda kutu boşken `Set-Cookie` içinde `Max-Age` ve
+   `Expires` olmadığı; aydınlatmaya bağlı "onay" sözü 0, önceden işaretli kutu 0.
 
 `hukuk-uyum` (paket 2.3): `aydinlatma.md` 2. bölümdeki "onayladığınız" ifadesi ve 18 yaş beyanı, `cerezler.md` oturum çerezi
 satırı, `docs/kvkk/envanter.md` satır 8.

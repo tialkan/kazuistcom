@@ -4,8 +4,8 @@
 - Karar kodu: yok (yol haritası paketi 1.9)
 - Kaynak: `docs/yol-haritasi.md` 1.9; `docs/uzmanlik/yazma.md`; aşağıdaki birincil kaynaklar ve deneme
 - Durum: Önerildi. Onay Tarık'ındır; onaydan önce bağımlılık eklenmez, kod yazılmaz.
-- Değiştirir: ADR-0040 madde 3, "Lisanslar" bölümünün Pandoc cümlesi ve "Sonuçlar"daki "İşçi imajına ... Pandoc eklenir"
-  satırının Pandoc kısmı. ADR-0040'ın kalanı geçerlidir.
+- Değiştirir: ADR-0040 madde 2'nin düğüm listesi (`karar` ve `mevzuat` eklenir), madde 3, "Lisanslar" bölümünün Pandoc
+  cümlesi ve "Sonuçlar"daki "İşçi imajına ... Pandoc eklenir" satırının Pandoc kısmı. ADR-0040'ın kalanı geçerlidir.
 - İlgili kararlar: ADR-0042 (açık gövde şeması), plan.md 384. satır ve AGPL yasağı
 
 ## Bağlam
@@ -27,7 +27,7 @@
 |---|---|---|---|---|---|---|
 | citeproc-js 2.5.0 | CPAL 1.0+ veya AGPL 3+ | Etkin | Evet | Denenmedi | Denenmedi | CSL stil dosyası |
 | **jgm/citeproc 0.14.3** | BSD-2-Clause | Etkin (16.12.2026) | Kanıtlanmadı; Pandoc'un resmî WASM paketi aynı motoru taşır, tek başına derlenmedi | Doğru (İ/ı, "vd.", "bs.") | Kılavuz örneklerinin çoğu birebir, sapmalar aşağıda | CSL stil dosyası; ilk dipnot numarasını bilir ("n 1") |
-| Hayagriva 0.10.1 | MIT veya Apache-2.0 | Etkin (22.12.2026) | WASM'a uygun dil (Rust); bizde derlenmedi | Hatalı: "Içinde" (açık hata #536) | jgm'ye yakın | CSL; ilk dipnot numarası çalışmıyor (#500), yıl eki sırası yanlış |
+| Hayagriva 0.10.1 | MIT veya Apache-2.0 | Etkin (22.12.2026) | Evet; npm'de 2024 tarihli WASM paketi var (0.0.1, 3,4 MB), güncel sürüm bizde derlenmedi | Hatalı: "Içinde" (açık hata #536) | jgm'ye yakın | CSL; ilk dipnot numarası çalışmıyor (#500), yıl eki sırası yanlış |
 | Citum 0.85.0 | MIT | Etkin, 1.0 öncesi, kırıcı değişiklik uyarısı var | Evet | Denenmedi | Denenmedi; deposunda İSNAD için sınama çıktısı var | Kendi YAML biçimi; CSL dosyası araçla çevrilir |
 | Pandoc 3.15 | GPL-2.0+ | Etkin | WASM 64 MB | jgm ile aynı | jgm ile aynı | CSL stil dosyası |
 | Kendi biçimleyicimiz | Bizim | Bizim | Evet | Bizim | Yazılır | Her stil elle yazılır |
