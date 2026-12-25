@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { ByokSettings, FetchLike } from '@kazuist/ai-gateway/browser';
+import { ByokError, type ByokSettings, type FetchLike } from '@kazuist/ai-gateway/browser';
 import { GOREVLER, sistemMetni, SISTEM, type GorevId } from '../istem.ts';
 import {
+  bitti,
   bugun,
   capaDurur,
   cevaplariCoz,
@@ -186,6 +187,8 @@ describe('which comments are shown', () => {
     expect(capaDurur('Hangi koşulda  ihlal', SORU)).toBe(true);
     expect(capaDurur('hangi koşulda ihlal', SORU.replace('hangi koşulda', 'ne zaman'))).toBe(false);
     expect(capaDurur('a ‹ b', 'a < b')).toBe(true);
+    // The model saw the text without its invisible characters; the student's copy still has them.
+    expect(capaDurur('hangi koşulda ihlal', 'hangi ko\u00adşul\u200fda \u202eihl\u{E0041}al')).toBe(true);
   });
 
   it('separates outside facts from the student’s own', () => {
@@ -198,13 +201,16 @@ describe('which comments are shown', () => {
 });
 
 describe('the call', () => {
-  const sahte = (metin: string, istekler: RequestInit[] = []): FetchLike => {
-    const olay = [JSON.stringify({ choices: [{ delta: { content: metin } }] }), '[DONE]'];
-    return (_u, init) => {
+  const akis =
+    (olay: string[], istekler: RequestInit[] = []): FetchLike =>
+    (_u, init) => {
       istekler.push(init);
       return Promise.resolve(new Response(olay.map((e) => `data: ${e}\n\n`).join(''), { status: 200 }));
     };
-  };
+  const parca = (content: string, finish_reason: string | null = null) =>
+    JSON.stringify({ choices: [{ delta: { content }, finish_reason }] });
+  const sahte = (metin: string, istekler: RequestInit[] = []): FetchLike =>
+    akis([parca(metin), '[DONE]'], istekler);
 
   it('sends the fixed instructions and the masked text, and nothing else of the student', async () => {
     const istekler: RequestInit[] = [];
@@ -218,6 +224,97 @@ describe('the call', () => {
       { role: 'user', content: h.istem },
     ]);
     expect(govde.provider).toMatchObject({ data_collection: 'deny' });
+  });
+
+  /** Roadmap 1.1: whatever arrived before the cut, the student gets an error and never a shorter `Cevap`. */
+  it.each([
+    ['the limit after a whole comment', [parca(`${yorum()}\n`), parca('{"t":"yor', 'length'), '[DONE]']],
+    ['the limit after the next job', [parca(`${yorum()}\n${son.split('\n')[0]}\n`, 'length'), '[DONE]']],
+    ['a limit eaten by reasoning, no text', [parca('', 'length'), '[DONE]']],
+    ['a normal stop without the end line', [parca(`${yorum()}\n`, 'stop'), '[DONE]']],
+    ['an end line that was cut itself', [parca(`${yorum()}\n{"t":"so`), '[DONE]']],
+    ['a stream that closes without [DONE]', [parca(`${yorum()}\n`)]],
+  ])('%s is yarim_cevap, asked once', async (_ad, olay) => {
+    const istekler: RequestInit[] = [];
+    const hata = await sor(await hazir(), AYAR, { fetch: akis(olay, istekler) }).then(
+      () => null,
+      (e: unknown) => e,
+    );
+    expect(hata).toBeInstanceOf(ByokError);
+    expect(hata).toMatchObject({ kind: 'yarim_cevap' });
+    expect(istekler).toHaveLength(1);
+  });
+
+  it('an error inside the stream after a whole comment throws and is not asked again', async () => {
+    const istekler: RequestInit[] = [];
+    const olay = [parca(`${yorum()}\n`), JSON.stringify({ error: { code: 502, message: 'x' } })];
+    await expect(sor(await hazir(), AYAR, { fetch: akis(olay, istekler) })).rejects.toMatchObject({
+      kind: 'akis_hatasi',
+    });
+    expect(istekler).toHaveLength(1);
+  });
+
+  it('a busy provider that names a wait time is not asked again either', async () => {
+    let kez = 0;
+    const fetch: FetchLike = () => {
+      kez++;
+      return Promise.resolve(new Response('{}', { status: 429, headers: { 'retry-after': '1' } }));
+    };
+    await expect(sor(await hazir(), AYAR, { fetch })).rejects.toMatchObject({ kind: 'saglayici_sinir' });
+    expect(kez).toBe(1);
+  });
+
+  it('an answer is whole once its end line arrived, in however many pieces', async () => {
+    const metin = `${yorum()}\n${son}`;
+    expect(bitti(metin)).toBe(true);
+    expect(bitti(metin.slice(0, -1))).toBe(false);
+    const harfler = [...metin].map((h) => parca(h));
+    const c = await sor(await hazir(), AYAR, { fetch: akis([...harfler, parca('\nBir de şu', 'length')]) });
+    expect(c.yorumlar).toHaveLength(1);
+    expect(c.is).toBe('Aradığınız koşulu bir cümleyle yazın.');
+  });
+
+  it('leaves room for reasoning and for the longest answer the filter shows', async () => {
+    const istekler: RequestInit[] = [];
+    await sor(await hazir(), AYAR, { fetch: sahte(`${yorum()}\n${son}`, istekler) });
+    const govde = JSON.parse(String(istekler[0]?.body)) as { max_tokens: number; reasoning: unknown };
+    expect(govde.reasoning).toEqual({ effort: 'low' });
+    const enUzun = [
+      ...Array.from({ length: EN_COK_YORUM }, () =>
+        yorum({ alinti: 'a'.repeat(400), metin: 'b'.repeat(700) }),
+      ),
+      JSON.stringify({ t: 'is', metin: 'c'.repeat(500) }),
+      '{"t":"son"}',
+    ].join('\n');
+    expect(govde.max_tokens).toBeGreaterThan(enUzun.length / 2.3 + 1_500);
+  });
+
+  it('no invisible character of the student or of the page reaches the request', async () => {
+    const araliklar = [
+      [0x200b, 0x200f],
+      [0x202a, 0x202e],
+      [0x2060, 0x2069],
+      [0xfeff, 0xfeff],
+      [0xe0000, 0xe007f],
+      [0xad, 0xad],
+    ] as const;
+    const hepsi = araliklar.flatMap(([a, b]) =>
+      Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)),
+    );
+    const g = hepsi.join('');
+    const h = await hazirla(
+      'konu',
+      [{ ad: 'soru', etiket: `Soru${g}nuz`, metin: `${SORU}${g} T.C. 10000${g}000146` }],
+      `Tezli${g} yüksek lisans`,
+    );
+    const istekler: RequestInit[] = [];
+    await sor(h, AYAR, { fetch: sahte(`${yorum()}\n${son}`, istekler) });
+    const govde = JSON.parse(String(istekler[0]?.body)) as { messages: { content: string }[] };
+    const giden = govde.messages.map((m) => m.content).join('');
+    expect(hepsi.filter((c) => giden.includes(c))).toEqual([]);
+    expect(giden).toContain('[KİMLİK NO-1]');
+    // What the student approves in the preview is what is sent.
+    expect(hepsi.filter((c) => h.gonderilen.some((a) => a.metin.includes(c)))).toEqual([]);
   });
 
   it('an unreadable answer throws', async () => {

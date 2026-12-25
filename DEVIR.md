@@ -1,3 +1,13 @@
+## 25 Aralık 2026, yz-gecidi: güvenilir cevap (yz-gecidi/guvenilir-cevap)
+
+- Yarım cevap artık hatadır (`yarim_cevap`): sınır, kopan akış ya da eksik son satır. Kendiliğinden yeniden deneme yok.
+- `/ara` özeti yarıda kalırsa cümleler ekrandan kalkar, yalnız hata görünür (`OzetAlani.tsx`, `byok.spec.ts`).
+- Her sağlayıcı hatasının kendi türü ve mesajı var: `BYOK_ERROR_KINDS` ile `byok.json` `ozetHata` birlikte değişir (test).
+- Düşünme düzeyi her çağrıda açık; sınıra 2.000 token ve 45 saniye eklenir (`REASONING_RESERVE`), canlı ölçülmedi.
+- "Bu cihazda hatırla" kalktı; eski kalıcı anahtar ilk okumada oturuma taşınır ve silinir. Hukuki metinler hâlâ anıyor.
+- Görünmez karakterler maskelemeden önce silinir; plaka kuralı kanıtlı künyeyi atlar, bilinen açığı ve
+  kaynaklar `packages/ai-gateway/SAGLAYICILAR.md` sonunda.
+
 ## 25 Aralık 2026, hesap sağlamlığı (kimlik/hesap-saglamligi)
 
 - Kod isteyen form, e-posta sunucusu takılırsa en geç 12 saniyede 503 verir. `localhost` dışında şifresiz gönderim yok;

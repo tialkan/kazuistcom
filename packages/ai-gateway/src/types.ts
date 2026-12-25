@@ -39,8 +39,18 @@ export interface OpenRouterOptions {
   zdr?: boolean;
 }
 
+/**
+ * Why the provider stopped (OpenRouter `finish_reason`, https://openrouter.ai/docs/api_reference/overview, read
+ * 2026-12-25). `length`: the output limit cut the answer, or reasoning ate all of it and the text is empty.
+ * `cut`: the stream closed without a finish reason and without `[DONE]`. Anything but `stop` is not a whole answer.
+ */
+export type FinishReason = 'stop' | 'length' | 'content_filter' | 'cut';
+
 export type StreamChunk =
-  { type: 'text'; text: string } | { type: 'usage'; inputTokens: number; outputTokens: number };
+  | { type: 'text'; text: string }
+  /** At most once, after the text and before `usage`; missing when the provider gives no known reason. */
+  | { type: 'finish'; reason: FinishReason }
+  | { type: 'usage'; inputTokens: number; outputTokens: number };
 
 /** review.md P8.5: every provider call has a deadline. */
 export const DEFAULT_PROVIDER_TIMEOUT_MS = 60_000;
@@ -65,10 +75,39 @@ export interface ProviderAdapter {
 
 export type FetchLike = (input: string, init: RequestInit) => Promise<Response>;
 
+/**
+ * What a status code alone does not say, as a closed set: 402 and 403 both cover a spent key limit, 503 covers "no
+ * provider fits the routing rules" and "the provider is overloaded". Provider text never becomes a cause.
+ */
+export type ProviderCause =
+  /** The account balance does not cover the request. */
+  | 'credits'
+  /** The key's own spending limit is used up. */
+  | 'key_limit'
+  /** Earlier requests still hold the balance; waiting is enough. */
+  | 'in_flight'
+  /** A guardrail or workspace budget of the account is used up. */
+  | 'account_budget'
+  /** A filter or the model itself declined the text. */
+  | 'content_policy'
+  | 'overloaded'
+  /** The output limit ended the answer, reported as an error. */
+  | 'truncated';
+
+export interface ProviderErrorInfo {
+  cause?: ProviderCause;
+  /** The error came inside a 200 stream, so part of the answer may have been produced and billed. */
+  midStream?: boolean;
+  /** `Retry-After` in seconds, when the provider sent it. */
+  retryAfterSeconds?: number;
+}
+
+/** Carries codes only. The provider's message, the flagged text and the request never enter this object. */
 export class ProviderError extends Error {
   constructor(
     readonly provider: ByokProvider,
     readonly status: number,
+    readonly info: ProviderErrorInfo = {},
   ) {
     super(`provider ${provider} returned status ${status}`);
     this.name = 'ProviderError';

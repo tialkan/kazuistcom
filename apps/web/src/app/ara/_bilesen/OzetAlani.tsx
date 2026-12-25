@@ -284,7 +284,8 @@ export function OzetAlani({
         </p>
       ) : null}
 
-      {cumleler.length ? (
+      {/* A summary that stopped on the way is an error, never a shorter summary (roadmap 1.1). */}
+      {cumleler.length && asama !== 'hata' ? (
         <div className={styles.ozetKagit}>
           <SerhliMetin etiket={ozet.baslik}>
             {cumleler.map((c) => (
