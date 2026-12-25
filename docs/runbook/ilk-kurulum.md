@@ -29,7 +29,7 @@ içindir. Bunlar sınırdır, ölçüm değildir; ölçüm adım 6'dadır.
 
 | Kapalı | Neden | Kapalıyken ne olur | Açmak için |
 |---|---|---|---|
-| worker-py (3 GB) | Sunucuda hukuk derlemi ve model yok | `/yazma` belge denetimi "Denetim hizmeti şu an kullanılamıyor" der; `/ara` sonuç bulmaz; derlem kaydını yeniden maskeleme işi (`anon.run`) kuyrukta bekler | 16 GB sunucu; `/srv/kazuist` klasörleri (adım 3); `KAZUIST_INTERNAL_TOKEN`; Coolify'da Docker Compose Location `/infra/docker-compose.prod.yml`; `backup.env`'de `KAZUIST_BACKUP_RAW_STORE=1`. Birim adları aynıdır; geçişten önce elle yedek alınır |
+| worker-py (3 GB) | Sunucuda hukuk derlemi ve model yok | `/yazma` belge denetimi "Denetim hizmeti şu an kullanılamıyor" der; `/ara` sonuç bulmaz; derlem kaydını yeniden maskeleme işi (`anon.run`) kuyrukta bekler | 16 GB sunucu; `/srv/kazuist` klasörleri (adım 3); `KAZUIST_INTERNAL_TOKEN`; Coolify'da Docker Compose Location `/infra/docker-compose.prod.yml`; `backup.env`'de `KAZUIST_BACKUP_RAW_STORE=1`. Birim adları aynı olduğundan veritabanının kalması beklenir, Coolify üzerinde denenmedi; geçişten önce elle yedek alınır |
 | Platform yapay zekâsı | İlk yayın yalnız BYOK | Özet ve Kazu, kullanıcının anahtarını ister | `OPENROUTER_API_KEY` ve `AI_DAILY_BUDGET_TRY`; önce hukuki metinler |
 | Ödeme | ADR-0029 | Satış ekranı kapalı | `IYZICO_*`; Tarık onayı ve hukuki metinler |
 | Hesapta taslak saklama | Hukuki metin onayı bekliyor (ADR-0042) | `/kazu` taslağı tarayıcıda kalır | `KAZUIST_KAZU_HESAP=1` |
@@ -56,7 +56,7 @@ komutu çalıştırılır.
    | 443/tcp | kapalı prova boyunca yalnız yönetici IP'leri; yayın günü herkes | ADR-0033 madde 1, "yalnız izinli IP" |
    | ICMP | herkes | ping |
 
-   8000, 6001, 6002 (Coolify paneli) açılmaz; panele SSH tüneliyle girilir (adım 4). Docker'ın yayımladığı portlar
+   8000, 6001, 6002 (Coolify paneli) açılmaz; panele SSH tüneliyle girilir (adım 2). Docker'ın yayımladığı portlar
    ufw'yi atlayabilir (Coolify güvenlik duvarı belgesi); bu yüzden asıl koruma sunucunun dışındaki
    sağlayıcı duvarıdır. Böyle bir duvarı olmayan sağlayıcı seçilmez.
 4. Sunucu siparişi: Ubuntu 24.04, x86, 4 vCPU, 8 GB RAM, 160 GB disk; SSH anahtarı ve güvenlik duvarı yukarıdakiler; ad
