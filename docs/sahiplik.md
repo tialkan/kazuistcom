@@ -28,7 +28,8 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
 | veri-toplama | `services/worker-py/connectors/**`, `services/worker-py/core/**` (jobs.py hariç), `services/worker-py/tests/{conftest,helpers,test_connectors,test_core,test_fetcher,test_discovery,test_judicial,test_scheduler}.py`, `services/worker-py/tests/fixtures/**`, `docs/kaynaklar/**` |
 | anonimlestirme | `services/worker-py/anonymizer/**`, `eval/anon/**` |
 | atif-agi | `services/worker-py/citations/**`, `apps/web/src/app/atif-agi/**`, `apps/web/src/app/api/v1/citation-network/**`, `apps/web/src/app/api/v1/records/[id]/network/**`, `eval/citations/**`, `packages/i18n/tr/atif-agi.json` |
-| yazma | `apps/web/src/app/yazma/**`, `apps/web/src/app/kalemcik/**`, `apps/web/src/app/tespit/**`, `apps/web/src/app/api/v1/{templates,journals,writing-projects,abbreviations,jobs}/**`, `apps/worker-node/src/kalemcik/**`, `services/worker-py/docxcheck/**`, `eval/rules/**`, `docs/tespit/**`, `packages/i18n/tr/yazma.json`, `packages/i18n/tr/kalemcik.json`, `packages/i18n/tr/tespit.json` |
+| tez-danismani | `apps/web/src/app/kazu/yol/**`, `apps/web/src/app/kazu/_bilesen/{Beyan,KazuPanel,KazuYuzu,KazuyaSor,Yol}.tsx`, `apps/web/src/app/kazu/_cekirdek/{analiz,istem,yolculuk,yorum,yz-kayit}.ts` ve testleri, `packages/i18n/tr/kazu.json`, `docs/kazu/**`, `eval/danisman/**` |
+| yazma | `apps/web/src/app/yazma/**`, `apps/web/src/app/kalemcik/**`, `apps/web/src/app/tespit/**`, `apps/web/src/app/api/v1/{templates,journals,writing-projects,abbreviations,jobs}/**`, `apps/worker-node/src/kalemcik/**`, `services/worker-py/docxcheck/**`, `eval/rules/**`, `docs/tespit/**`, `packages/i18n/tr/yazma.json`, `packages/i18n/tr/kalemcik.json`, `packages/i18n/tr/tespit.json`, `apps/web/src/app/kazu/{page.tsx,kazu.css}`, `apps/web/src/app/kazu/_bilesen/{Hesap,YazimMasasi}.tsx`, `apps/web/src/app/kazu/_cekirdek/{docx-aktar,hesap,kayitci}.ts` ve testleri, `apps/web/src/app/kazu/_editor/**`, `apps/web/src/app/api/v1/kazu-documents/**`, `apps/web/src/server/kazu/**`, `packages/i18n/tr/{kazu-belgeler,kazu-yazim}.json` |
 | pratik | `apps/web/src/app/pratik/**`, `apps/web/src/app/api/v1/decks/**`, `content/desteler/**`, `packages/i18n/tr/pratik.json` |
 | kampus | Pasif (ADR-0031): ajan çağrılmaz, yol verilmez. Eski yollar (`apps/web/src/app/kampus/**`, `apps/web/src/server/kampus/**`, `packages/i18n/tr/kampus.json`) oluşturulmaz. |
 | odeme | `packages/ledger/**`, `apps/web/src/server/billing/**`, `apps/web/src/app/(odeme)/**`, `apps/web/src/app/api/v1/{wallet,prices,checkout,subscriptions,refund-requests,invoices,webhooks,coupons}/**`, `apps/worker-node/src/billing/**`, `packages/i18n/tr/odeme.json` |
@@ -86,3 +87,11 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
   Mimar yazdı; `apps/web/src/app/kazu/**` ile birlikte orkestranındır, uç şekli sözleşmeden gelir. Aynı görevle kimlik
   yollarına dokunuldu: `apps/web/src/server/auth/{account,handlers}.ts` (hesap verisi indirmeye `kazuDocuments`) ve
   `apps/worker-node/src/account/**` (purge adımı ve testi); sahipleri değişmedi.
+- 2026-12-25, orkestra (orkestra varsayılanı, `docs/kararlar.md`): `/kazu` sahipsizdi, iki ajana verildi. Danışmanlık (yol
+  haritası, Kazu paneli, istem, süzgeç, beyan, ölçüm) yeni `tez-danismani` ajanının; yazım motoru (editör, kayıt, hesapta
+  saklama, Word çıktısı, belge uçları) `yazma` ajanınındır. `yazma` yeni editör kodunu `kazu/_editor/**` altına, yeni
+  metinleri `kazu-yazim.json`'a yazar; ikisi böylece aynı dosyada çalışmaz. `kazu.css` `yazma`'nındır, `tez-danismani`
+  değişikliğini PR'ında belirtir. `docs/uzmanlik/**` ve `docs/yol-haritasi.md` orkestranındır; ajan yanlış bulduğu bilgiyi
+  istek olarak bildirir. Tek seferlik istisna: yol haritası paketi 1.1 için `apps/web/src/app/kazu/_cekirdek/yorum.ts` ve
+  testini `yz-gecidi` değiştirir; o paket birleşene kadar `tez-danismani` bu iki dosyaya dokunmaz. Aynı paket
+  "cihazda hatırla" seçeneğini kaldırmak için `apps/web/src/app/(hesap)/_bilesen/ByokAyarlari.tsx` dosyasını da değiştirir.
