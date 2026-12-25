@@ -16,7 +16,7 @@ import {
 } from '@kazuist/ai-gateway/browser';
 import { nameSpans, normalize } from '@kazuist/casuist/validator';
 import { dipnotIsaretli, isaretsiz } from './analiz.ts';
-import { sistemMetni, type GorevId } from './istem.ts';
+import { sistemMetni, type Dal, type GorevId } from './istem.ts';
 
 export const TURLER = ['soru', 'eksik', 'belirsiz', 'celiski'] as const;
 export type YorumTuru = (typeof TURLER)[number];
@@ -49,6 +49,8 @@ export interface Alan {
 
 export interface Hazir {
   gorev: GorevId;
+  /** The variant of the instruction; absent when the level and the field are not known. */
+  dal?: Dal;
   /** What leaves the device, field by field; shown to the student. */
   gonderilen: Alan[];
   istem: string;
@@ -95,7 +97,12 @@ function kes(s: string, sinir: number): string {
 const oznitelik = (s: string) => neutralize(s).replace(/"/g, "'");
 
 /** Masks the filled fields and builds the prompt. `baglam` is fixed interface text, never the student's. */
-export async function hazirla(gorev: GorevId, alanlar: readonly Alan[], baglam: string): Promise<Hazir> {
+export async function hazirla(
+  gorev: GorevId,
+  alanlar: readonly Alan[],
+  baglam: string,
+  dal?: Dal,
+): Promise<Hazir> {
   const dolu = alanlar.filter((a) => a.metin.trim());
   // A heading written by the student may be a label (draft sections), so labels are masked with the texts.
   const m = await scrubParts(
@@ -119,6 +126,7 @@ export async function hazirla(gorev: GorevId, alanlar: readonly Alan[], baglam: 
   );
   return {
     gorev,
+    ...(dal ? { dal } : {}),
     gonderilen,
     istem: `<baglam>${neutralize(baglam)}</baglam>\n<calisma>\n${govde.join('\n')}\n</calisma>`,
     kesildi,
@@ -314,10 +322,11 @@ export class OkunamadiHatasi extends Error {
 }
 
 /** The fixed instruction for this request; the footnote rule goes along only when a footnote does. */
-export const sistemi = (h: Pick<Hazir, 'gorev' | 'gonderilen'>): string =>
+export const sistemi = (h: Pick<Hazir, 'gorev' | 'dal' | 'gonderilen'>): string =>
   sistemMetni(
     h.gorev,
     h.gonderilen.some((a) => dipnotIsaretli(a.metin)),
+    h.dal,
   );
 
 /**

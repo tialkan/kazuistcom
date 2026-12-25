@@ -159,6 +159,31 @@
       "itiraz": "En güçlü itiraz (savunucusunun kabul edeceği biçimde)",
       "cevap": "Cevabınız: öneriyi açıklığa kavuşturuyor, daraltıyor ya da bir maliyeti kabul ediyor musunuz?"
     },
+    "rakip": {
+      "adim": "Rakip açıklama ve karşı görüş",
+      "baslik": "Rakip açıklama ve sağlamlık denemesi",
+      "aciklama": "Bulgunuzu sizinkinden başka bir açıklamayla ve kendi seçimlerinizi değiştirerek sınayın.",
+      "soru": {
+        "aciklama": "Aynı bulguyu sizinkinden başka ne açıklayabilir?",
+        "ayiran": "O açıklama doğru olsaydı verinizde ya da kaynaklarınızda ne görürdünüz?",
+        "saglamlik": "Hangi seçiminizi değiştirirseniz sonuç değişebilir, denediniz mi?",
+        "sonuc": "Bu denemeden sonra iddianızda neyi daralttınız ya da değiştirdiniz?"
+      },
+      "ipucu": {
+        "aciklama": "Üçüncü bir etken, ters yönde bir ilişki, seçim yanlılığı, başka bir okuma.",
+        "ayiran": "İki açıklamayı birbirinden ayıracak gözlem.",
+        "saglamlik": "Ölçüm, örneklem, dönem, karşılaştırma tabanı ya da kaynak seçimi.",
+        "sonuc": "Değiştirmediyseniz nedenini yazın."
+      },
+      "cevap": "Cevabınız: iddianızı açıklığa kavuşturuyor, daraltıyor ya da bir maliyeti kabul ediyor musunuz?",
+      "sakli": "Daha önce yazdığınız {n} vaka duruyor. Alanınızı Hukuk seçerseniz yeniden görünür."
+    },
+    "hukukDisi": {
+      "sorunIpucu": "Hangi durum beklendiği gibi olmuyor, hangi iki bulgu birbirini tutmuyor?",
+      "kaynakAciklama": "Önce temel çalışmaları, kullanılan yöntemleri ve ana tartışmayı çıkarın. Her kaynağın yanına yerini ve desteklediği iddiayı yazın; son kontrolde bütün metni baştan aramazsınız.",
+      "eser": "Yazar ve eser",
+      "turIpucu": "Her önemli iddianın dayanağı var mı? Kaynak cümleyi bütünüyle mi, bir koşulla mı destekliyor? Kaynağın söylediği ile sizin yorumunuz ayrılmış mı?"
+    },
     "tur": {
       "baslik": "Düzeltme turları",
       "aciklama": "Düzeltmeyi turlarla yapın; silinecek bölümleri erken parlatmayın.",
@@ -201,16 +226,85 @@
       }
     }
   },
+  "disiplin": {
+    "etiket": "Alanınız",
+    "yok": "Seçilmedi",
+    "ipucu": "Kazu'nun soruları ve yazım adımları alana göre değişir.",
+    "yoldan": "Tez yol haritanızdaki seçim kullanılıyor.",
+    "ad": {
+      "hukuk": "Hukuk",
+      "sosyal": "Sosyal bilimler",
+      "saglik": "Sağlık bilimleri",
+      "fen": "Fen ve mühendislik",
+      "egitim": "Eğitim bilimleri",
+      "beseri": "Beşerî bilimler"
+    },
+    "sorularBaslik": "Alanınızda önce bunları sorun",
+    "sorular": {
+      "hukuk": {
+        "1": "Hangi kural hangi olayda cevapsız kalıyor?",
+        "2": "İnceleyeceğiniz kararları hangi ölçütle seçeceksiniz?",
+        "3": "Olan hukuk ile olması gereken hukuku ayırdınız mı?",
+        "4": "Konunuzu etkileyecek, bekleyen bir mevzuat değişikliği var mı?"
+      },
+      "sosyal": {
+        "1": "Ana kavramınızı neyle ölçecek ya da nasıl gözleyeceksiniz?",
+        "2": "Kime, hangi yolla ulaşabiliyorsunuz?",
+        "3": "Beklediğiniz bulguyu başka ne açıklayabilir?",
+        "4": "Etik kurul onayı gerekiyor mu?"
+      },
+      "saglik": {
+        "1": "Asıl bakacağınız sonuç ölçütü tek mi?",
+        "2": "Kaç kişi ya da örnek gerektiğini hesapladınız mı?",
+        "3": "Veri kimde ve hangi kurulun onayı gerekiyor?",
+        "4": "Ölçütlerinize uyan kaç hasta ya da katılımcı geliyor?"
+      },
+      "fen": {
+        "1": "Sonucunuz neye göre, hangi ölçütle daha iyi olacak?",
+        "2": "Kendinizi hangi yöntemle ya da sistemle karşılaştıracaksınız?",
+        "3": "Cihaza ve veriye erişiminiz kesin mi?",
+        "4": "Başkası deneyi yineleyebilsin diye kodu ve veriyi paylaşabilecek misiniz?"
+      },
+      "egitim": {
+        "1": "Hangi ilde ve hangi öğretim kademesinde çalışacaksınız?",
+        "2": "Kullanacağınız ölçeğin izni var mı?",
+        "3": "İzin ve uygulama takvimi öğretim yılına sığıyor mu?",
+        "4": "Katılımcılarınız on sekiz yaşından küçük mü?"
+      },
+      "beseri": {
+        "1": "Birincil kaynağınız hangisi, dilini okuyabiliyor musunuz?",
+        "2": "Arşive ya da koleksiyona erişim izniniz var mı?",
+        "3": "Dönem sınırınız neden bu?",
+        "4": "Kaynağı kimin, hangi amaçla ürettiğini biliyor musunuz?"
+      }
+    }
+  },
+  "orada": {
+    "baslik": "Orada aç",
+    "aciklama": "Aynı soruyu soran çalışma var mı, kaynağında bakın. Kazuist bu sitelerin sonuçlarını görmez.",
+    "sozcuk": "Arama sözcükleri",
+    "sozcukIpucu": "İki ya da üç ana kavram",
+    "site": {
+      "yok": "YÖK Ulusal Tez Merkezi",
+      "dergipark": "DergiPark",
+      "trdizin": "TR Dizin"
+    },
+    "not": "DergiPark ve TR Dizin bağlantıları sözcüklerinizi o siteye iletir. YÖK Ulusal Tez Merkezi bunu desteklemez; sözcükleri oradaki arama kutusuna yazın.",
+    "yeniSekme": "yeni sekmede açılır"
+  },
   "yol": {
     "baslik": "Tez yol haritam",
     "aciklama": "Tez konusundan savunmaya kadar hangi aşamada olduğunuzu ve sıradaki işi gösterir.",
     "masa": "Yazım masası",
     "kur": {
       "soru": "Tezinizde neredesiniz?",
-      "alt": "Üç bilgi yeterli. Kazu aşamaları, yönetmelikteki son süreleri ve sıradaki işi buna göre dizer.",
+      "alt": "Programınız, yarıyılınız ve bitirdikleriniz yeterli. Alanınızı da seçerseniz Kazu soruları ona göre sorar.",
       "duzey": "Programınız",
       "yariyil": "Kaçıncı yarıyıldasınız?",
-      "yariyilIpucu": "Derslerin başladığı dönemden itibaren sayın. Kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz (Yönetmelik m. {program}).",
+      "yariyilIpucu": "Derslerin başladığı dönemden itibaren, süreden sayılmayanlarla birlikte sayın. Kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz (Yönetmelik m. {program}).",
+      "sayilmayan": "Bunların kaçı süreden sayılmıyor?",
+      "sayilmayanYok": "Hiçbiri",
+      "sayilmayanIpucu": "Yalnız enstitünün karar verdiği yarıyılları yazın: doğum sonrası ek süre (Yönetmelik m. 35/9), afet ya da salgında ek süre (m. 35/8), enstitünüzün kuralı süreden saymıyorsa kayıt dondurma. Kendiliğinizden kayıt yaptırmadığınız yarıyıl bunlara girmez. Nedenini sormuyoruz.",
       "bitenler": "Hangilerini bitirdiniz?",
       "bitenlerIpucu": "Emin olmadığınızı boş bırakın. Sonra değiştirebilirsiniz.",
       "biten": {
@@ -223,6 +317,9 @@
         "yazim": "Tezin bütün bölümlerini yazdım",
         "teslim": "Tezimi enstitüye teslim ettim",
         "savunma": "Tezimi savundum"
+      },
+      "bitenYl": {
+        "oneri": "Tez önerim ya da konu formum onaylandı"
       },
       "yaDa": "ya da",
       "hicbiri": "Hiçbiri",
@@ -258,10 +355,13 @@
     "sure": {
       "kalan": "En geç {n}. yarıyılın sonu, {kalan} yarıyıl var (Yönetmelik m. {madde})",
       "bu": "Son süre bu yarıyılın sonu (Yönetmelik m. {madde})",
-      "gecti": "Yönetmelikteki süre {n}. yarıyılın sonuydu (m. {madde}). Enstitünüze durumunuzu sorun, izinli olduğunuz dönem varsa söyleyin.",
-      "sorulmadi": "Bunu tamamladınız mı? Yönetmelikteki süre {n}. yarıyılın sonudur (m. {madde})."
+      "gecti": "Yönetmelikteki süre {n}. yarıyılın sonuydu (m. {madde}). Süreden sayılmayan yarıyılınız varsa yukarıdan girin; yoksa durumunuzu enstitünüze sorun.",
+      "sorulmadi": "Bunu tamamladınız mı? Yönetmelikteki süre {n}. yarıyılın sonudur (m. {madde}).",
+      "gectiSayilmayan": "Yönetmelikteki süre, sayılmayan yarıyıllar düşülünce de geçmiş görünüyor (m. {madde}). Durumunuzu enstitünüze sorun.",
+      "eklendi": "Süreden sayılmayan yarıyıllar ({s}) hesaba katıldı; sayıyı enstitünüzden doğrulayın."
     },
     "dayanak": "Dayanak: Lisansüstü Eğitim ve Öğretim Yönetmeliği, m. {madde}",
+    "dayanakKurum": "Dayanak: enstitünüzün kuralı. Ulusal yönetmelik yüksek lisansta öneri savunması aramaz.",
     "dayanakEtik": "Dayanak: YÖK Bilimsel Araştırma ve Yayın Etiği Yönergesi, m. {madde}.",
     "etikKaynak": "Yönergenin metni (son değişiklik 28 Ağustos 2025)",
     "not": "Süreler Yükseköğretim Kurulunun yönetmeliğindeki en uzun sürelerdir. Üniversitenizin yönetmeliği daha kısa süre ya da ek koşul koyabilir, o durumda onun kuralı geçerlidir.",
@@ -271,7 +371,107 @@
       "yeterlik": "Yeterlik sınavını geçtiğiniz tarih",
       "oneriSon": "Tez önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (Yönetmelik m. 21/1).",
       "duzeltme": "Düzeltme kararı aldıysanız kararın tarihi",
-      "duzeltmeSon": "Düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (Yönetmelik m. {duzeltme})."
+      "duzeltmeSon": "Düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (Yönetmelik m. {duzeltme}).",
+      "kurumSon": "Enstitünüzün öneri için verdiği son tarih",
+      "kurumSonuc": "Önerinizi en geç {tarih} tarihine kadar verin (enstitünüzün kuralı)."
+    },
+    "karar": {
+      "baslik": "Komite düzeltme istediyse ya da öneriyi reddettiyse",
+      "soru": "Komitenin kararı",
+      "yok": "Böyle bir karar yok",
+      "secenek": {
+        "duzeltme": "Düzeltme istendi",
+        "ret_ayni": "Ret, aynı danışmanla devam ediyorum",
+        "ret_yeni": "Ret, danışmanımı ve tez konumu değiştiriyorum"
+      },
+      "tarih": "Kararın tarihi",
+      "son": {
+        "duzeltme": "Karar tarihinden hesaplandı: düzeltme için verilen bir ay {tarih} tarihinde doluyor (Yönetmelik m. 21/2).",
+        "ret_ayni": "Karar tarihinden hesaplandı: önerinizi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (Yönetmelik m. 21/3).",
+        "ret_yeni": "Karar tarihinden hesaplandı: yeni önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (Yönetmelik m. 21/3)."
+      }
+    },
+    "sonucBaslik": "Süreler ve sonuçlar",
+    "sonuc": {
+      "oneri": {
+        "1": "Düzeltme kararında bir ay süre verilir. Sürenin sonunda öneri kabul ya da reddedilir (Yönetmelik m. 21/2).",
+        "2": "Ret kararında aynı danışmanla üç ay, danışmanınızı ve tez konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz (Yönetmelik m. 21/3). Yalnız birini değiştirecekseniz süreyi enstitünüze sorun.",
+        "3": "Öneri ikinci savunmada da reddedilirse programla ilişiğiniz kesilir (Yönetmelik m. 21/3).",
+        "4": "Geçerli bir mazeretiniz olmadan altı ay içinde savunmaya girmezseniz öneriniz reddedilmiş sayılır (Yönetmelik m. 21/5)."
+      },
+      "izleme": {
+        "1": "Komite, yeterlik sınavını geçtikten sonra bir ay içinde kurulur (Yönetmelik m. 20/1).",
+        "2": "Komite çalışmanızı üst üste iki kez ya da aralıklı olarak üç kez başarısız bulursa programla ilişiğiniz kesilir (Yönetmelik m. 21/4)."
+      },
+      "teslim": {
+        "1": "Savunmaya azami süre dolmadan girmeniz gerekir (Yönetmelik m. {azami}). Teslim gününüzü bu tarihten geriye sayarak bulun.",
+        "2": "Jüri, tez kendisine verildikten sonra en geç bir ay içinde toplanır (Yönetmelik m. {juri}).",
+        "3": "Tezin savunmadan ne kadar önce verileceğini enstitünüzün kuralı belirler.",
+        "4": "Düzeltme kararı çıkarsa yeniden savunma için en geç {duzeltmeAy} ay vardır (Yönetmelik m. {duzeltme}). Azami sürenin sonuna yakınsanız bunun size nasıl uygulanacağını enstitünüze sorun."
+      },
+      "sonrasi": {
+        "1": "Tez reddedilirse programla ilişiğiniz kesilir (Yönetmelik m. {ret}). Düzeltmeden sonraki savunmada kabul edilmezse sonuç aynıdır (m. {duzeltme}).",
+        "yl": "Tezi reddedilen öğrenci, tezsiz programın ders, proje ve öbür koşullarını yerine getirmişse tezsiz yüksek lisans diploması isteyebilir (Yönetmelik m. 9/9).",
+        "drl": "Doktora tezinde başarılı olamayan öğrenci, tezsiz programın kredi, proje ve öbür koşullarını yerine getirmişse tezsiz yüksek lisans diploması isteyebilir (Yönetmelik m. 17/4).",
+        "2": "Ciltli kopyalar için enstitüden en çok bir ay ek süre isteyebilirsiniz (Yönetmelik m. {cilt})."
+      }
+    },
+    "donem": {
+      "baslik": "Bu dönemin işleri",
+      "sayac": "{n} / {toplam} bitti",
+      "ne": "Her yarıyıl yenilenir.",
+      "kayit": {
+        "yl": "Tez dönemi kaydınızı yaptırın. Danışman atanmasını izleyen dönemden başlayarak her yarıyıl zorunludur (Yönetmelik m. 6/2).",
+        "dr": "Dönem kaydınızı yaptırın. Tarihini ve koşulunu enstitünüzün kuralı belirler."
+      },
+      "gorusme": "Danışmanınızla ayda en az bir görüşme ayarlayın (Kazu'nun önerisi). Her görüşmeden sonra kararları ve sonraki tarihi yazın.",
+      "ozet": "Dönem sonunda biteni, geciken işi ve gelecek dönemin planını yarım sayfada yazıp danışmanınıza gönderin."
+    },
+    "enstitu": {
+      "baslik": "Enstitünüzün kuralları",
+      "sayac": "{n} / {toplam} yazılı",
+      "ne": "Bu bilgiler enstitüden enstitüye değişir, bu yüzden Kazu hazır değer göstermez. İlk yarıyılda öğrenin: yayın koşulunu son yarıyılda karşılamaya vakit kalmayabilir.",
+      "alan": {
+        "oran": {
+          "etiket": "Benzerlik oranı en çok ne olabilir?",
+          "ipucu": "Enstitünüzün belgesindeki sayıyı aynen yazın."
+        },
+        "haric": {
+          "etiket": "Bu orana neler katılmaz?",
+          "ipucu": "Kaynakça, doğrudan alıntı, ekler, kısa eşleşmeler."
+        },
+        "tekKaynak": {
+          "etiket": "Tek bir kaynakla benzerlik için ayrı sınır var mı?",
+          "ipucu": "Yoksa \"yok\" yazın."
+        },
+        "yayin": {
+          "etiket": "Savunma ya da mezuniyet için yayın isteniyor mu?",
+          "ipucu": "Kaç yayın, hangi dizin, kabul yazısı yeterli mi?"
+        },
+        "teslim": {
+          "etiket": "Tez, savunmadan ne kadar önce enstitüye verilir?",
+          "ipucu": "Jüriye ayrıca verilecekse onu da yazın."
+        }
+      },
+      "adres": "Kuralın yayımlandığı sayfa",
+      "adresIpucu": "https:// ile başlayan adres",
+      "adresHata": "Adres https:// ya da http:// ile başlamalı.",
+      "ac": "Kural sayfasını aç",
+      "okuma": "Kuralı okuduğunuz tarih",
+      "okundu": "{tarih} tarihinde okudunuz. Kurallar değişebilir; teslimden önce yeniden okuyun.",
+      "eksik": "Henüz yazmadıklarınız:",
+      "kartiAc": "Enstitü kurallarını aç",
+      "oranNot": "Düşük benzerlik oranı tezde intihal olmadığını göstermez. Raporu danışmanınızla birlikte okuyun."
+    },
+    "nitelik": {
+      "soru": "Doktora teziniz öncelikle hangisini hedefliyor?",
+      "ipucu": "Doktora tezinin bu üç nitelikten en az birini taşıması gerekir (Yönetmelik m. 15/6).",
+      "secenek": {
+        "yenilik": "Bilime yenilik getirmek",
+        "yontem": "Yeni bir bilimsel yöntem geliştirmek",
+        "uygulama": "Bilinen bir yöntemi yeni bir alana uygulamak"
+      },
+      "baglam": "Hedeflediği nitelik: {ad}"
     },
     "izin": {
       "soru": "Tezinizin verisi nereden gelecek?",
@@ -307,7 +507,7 @@
         "ad": "Tez konusu ve araştırma sorusu",
         "ne": "Geniş bir alandan, süresi içinde cevaplayabileceğiniz tek bir soruya inersiniz. İyi bir soru, cevabı bugün belli olmayan ve elinizdeki kaynakla araştırılabilen sorudur.",
         "is": {
-          "1": "Alanınızda birbiriyle çelişen iki görüş, iki karar ya da açıklanamayan bir durum bulun.",
+          "1": "Alanınızda birbiriyle çelişen iki görüş, iki bulgu ya da açıklanamayan bir durum bulun.",
           "2": "Bunu soru işaretiyle biten tek bir cümleye çevirin.",
           "3": "YÖK Ulusal Tez Merkezi'nde ve makale dizinlerinde aynı soruyu soran çalışma var mı bakın.",
           "4": "En yakın üç çalışmayı okuyun, sizin farkınızı bir cümleyle yazın.",
@@ -317,7 +517,7 @@
         "alan": {
           "gozlem": {
             "etiket": "Hangi sorun dikkatinizi çekti?",
-            "ipucu": "Çelişen iki karar, açıklanamayan bir bulgu, kuralın cevap vermediği bir olay."
+            "ipucu": "Çelişen iki görüş ya da bulgu, açıklanamayan bir durum, kuralın cevap vermediği bir olay."
           },
           "soru": {
             "etiket": "Araştırma sorunuz",
@@ -333,7 +533,7 @@
           },
           "kaynak": {
             "etiket": "Hangi kaynağa ya da veriye ulaşabiliyorsunuz?",
-            "ipucu": "Arşiv, karar, veri seti, görüşme. Ulaşamayacağınız kaynağa dayanan konu yürümez."
+            "ipucu": "Arşiv, belge, veri seti, görüşme. Ulaşamayacağınız kaynağa dayanan konu yürümez."
           },
           "sinir": {
             "etiket": "Neyi kapsam dışında bırakıyorsunuz?",
@@ -358,7 +558,8 @@
           "1": "Yeterlik komitesinin konu listesini ve önceki yılların sorularını isteyin.",
           "2": "Konuları haftalara bölün, her konu için bir sayfalık özet çıkarın.",
           "3": "Yazılı sınavı süre tutarak en az iki kez deneyin.",
-          "4": "Tez sorunuzu birkaç dakikada anlatmayı deneyin."
+          "4": "Tez sorunuzu birkaç dakikada anlatmayı deneyin.",
+          "5": "Bu aşamada yapay zekâ kullandıysanız enstitünüze sorun: şimdi ayrı bir beyan isteniyor mu?"
         },
         "alan": {
           "soru": {
@@ -383,7 +584,8 @@
           "2": "Raporu enstitünüzün öneri formuna aktarın.",
           "3": "Raporu savunmadan en az on beş gün önce komite üyelerine verin (m. 21/1).",
           "4": "Komitenin vereceği süreye uyan bir sunum hazırlayın ve prova edin.",
-          "5": "İnsandan veri toplayacaksanız enstitünüze sorun: etik kurul onayı tez önerisinden önce mi isteniyor?"
+          "5": "İnsandan veri toplayacaksanız enstitünüze sorun: etik kurul onayı tez önerisinden önce mi isteniyor?",
+          "6": "Bu aşamada yapay zekâ kullandıysanız enstitünüze sorun: şimdi ayrı bir beyan isteniyor mu?"
         },
         "alan": {
           "amac": {
@@ -449,7 +651,8 @@
         "is": {
           "1": "Toplantı tarihlerini takviminize yazın.",
           "2": "Raporu toplantıdan en az bir ay önce üyelere verin (m. 21/4).",
-          "3": "Komitenin her uyarısını ve ona verdiğiniz cevabı yazılı tutun."
+          "3": "Komitenin her uyarısını ve ona verdiğiniz cevabı yazılı tutun.",
+          "4": "Bu aşamada yapay zekâ kullandıysanız enstitünüze sorun: şimdi ayrı bir beyan isteniyor mu?"
         },
         "alan": {
           "yapilan": {
@@ -490,7 +693,7 @@
       },
       "savunma": {
         "ad": "Tez savunması",
-        "ne": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanır (Yönetmelik m. {juri}). Tezinizi sunar, ardından soruları cevaplarsınız. Aşağıdaki soruların cevabını yazabilen öğrenci savunmaya hazırdır.",
+        "ne": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanır (Yönetmelik m. {juri}). Tezinizi sunar, ardından soruları cevaplarsınız. Aşağıdaki soruların cevabını önceden yazın.",
         "is": {
           "1": "Sekiz soruyu yazılı cevaplayın.",
           "2": "Sunumu jürinin vereceği süreye indirin: soru, yöntem, bulgu, katkı, sınır.",
@@ -539,6 +742,19 @@
           "1": "Jürinin her düzeltme isteğini madde madde yazın, karşısına yaptığınız değişikliği ekleyin.",
           "2": "Ciltli kopyaları bir ay içinde enstitüye teslim edin (m. {cilt}).",
           "3": "Tezinizden çıkaracağınız makalenin sorusunu yazın."
+        }
+      }
+    },
+    "asamaYl": {
+      "oneri": {
+        "ad": "Tez önerisi",
+        "ne": "Konunuzu, amacınızı ve yönteminizi enstitünün onayına yazılı olarak sunarsınız. Formu, son tarihi ve onay yolunu enstitünüzün kuralı belirler. Enstitünüz ayrı bir öneri istemiyorsa aşamayı tamamlandı olarak işaretleyin.",
+        "is": {
+          "y1": "Enstitünüzün öneri ya da konu formunu bulun, son tarihini yazın.",
+          "y2": "Aşağıdaki alanları doldurup danışmanınıza okutun.",
+          "y3": "Metni enstitünüzün formuna aktarın ve danışmanınızın onayıyla verin.",
+          "y4": "İnsandan veri toplayacaksanız enstitünüze sorun: etik kurul onayı tez önerisinden önce mi isteniyor?",
+          "y5": "Bu aşamada yapay zekâ kullandıysanız enstitünüze sorun: şimdi ayrı bir beyan isteniyor mu?"
         }
       }
     }
@@ -717,6 +933,13 @@
         "3": "Her doğrudan alıntı işaretli ve sayfa numaralı mı?",
         "4": "Metindeki her atıfın kaynakçada karşılığı var mı?"
       }
+    },
+    "sorularRakip": {
+      "1": "Yazdığınız rakip açıklama aynı bulguyu gerçekten açıklıyor mu?",
+      "2": "İki açıklamayı ayıracak gözlemi ya da veriyi yazdınız mı?",
+      "3": "Sonucu değiştirebilecek en az bir seçiminizi değiştirip denediniz mi?",
+      "4": "İtirazı, onu savunan birinin kabul edeceği biçimde kurdunuz mu?",
+      "5": "Cevabınız itirazın kendisini karşılıyor mu?"
     }
   },
   "beyan": {
@@ -772,7 +995,7 @@
       "savunma": "Savunma hazırlığı",
       "iddia": "İddia kartı",
       "yapi": "Bölüm başlıkları",
-      "vaka": "Zor vaka ve karşı görüş",
+      "vaka": "Zor vaka ya da rakip açıklama ve karşı görüş",
       "bolum1": "Düzeltme, iddia ve yapı",
       "bolum2": "Düzeltme, çıkarım ve kaynaklar",
       "bolum3": "Düzeltme, paragraf ve cümle",
@@ -786,7 +1009,7 @@
       "savunma": "jüri sorularına hazırlanmak",
       "iddia": "iddiayı ve katkıyı sorgulamak",
       "yapi": "başlık sırasını denetlemek",
-      "vaka": "öneriyi zor örneklerle ve itirazla sınamak",
+      "vaka": "iddiayı zor örnekle ya da rakip açıklamayla ve itirazla sınamak",
       "bolum1": "iddia ve yapı sorunlarını görmek",
       "bolum2": "dayanağı eksik yerleri görmek",
       "bolum3": "paragraf ve anlatım sorunlarını görmek",
@@ -800,7 +1023,7 @@
       "savunma": "tez metni dışında, savunma hazırlığı",
       "iddia": "araştırma sorusu ve iddia",
       "yapi": "bölüm başlıkları",
-      "vaka": "zor vaka ve karşı görüş çalışması"
+      "vaka": "zor vaka ya da rakip açıklama ve karşı görüş çalışması"
     }
   },
   "hesap": {

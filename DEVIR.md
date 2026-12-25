@@ -1,3 +1,12 @@
+## 25 Aralık 2026, eksik aşamalar (tez-danismani/eksik-asamalar, yol haritası 1.2b)
+
+- `/kazu/yol`: yüksek lisans önerisi (maddesiz, `kurum: true`), süreden sayılmayan yarıyıl, öneri kararından son gün, "Süreler ve
+  sonuçlar", dönem işleri, enstitü kuralları kartı, "Orada aç". Masada alan seçimi; hukuk dışında rakip açıklama adımı.
+- Yolculuk belgesine yeni üst anahtar eklenmez, her şey `alanlar` ve `isler` içindedir: açık kalmış eski sekme tanımadığı
+  anahtarı siler, hesap kopyasından da gider. Alan `alanYaz` ile yazılır; boşalan alan anahtar bırakmaz.
+- İstem ekleri `Dal` (`istem.ts`); alan ve düzey bilinmiyorsa istem eskisiyle birebir aynıdır. Ölçüm seti ekleri sınamaz.
+- Açık: `docs/istekler/tez-danismani-{alan-iskeleti,yol-alanlari-hukuki-metin}.md`; ölçüt 7 iki insan okur bekliyor.
+
 ## 25 Aralık 2026, danışmanlık ölçümü, anahtarsız yarısı (tez-danismani/danismanlik-olcumu, yol haritası 1.5)
 
 - Dipnotun metni sağlayıcıya gitmez; `bolumMetni` yalnız yerini ve durumunu verir (`[dipnot 3: boş]`). Masanın iki `dipnotsuz()`

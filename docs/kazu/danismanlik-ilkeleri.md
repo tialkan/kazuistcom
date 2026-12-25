@@ -164,6 +164,35 @@ gizlenmiş talimata karşı tam koruma değildir.
 
 Öğrenciye hangi aşamaları bitirdiği sorulmadan "süre geçti" denmez. Her süre, dayandığı maddeyle birlikte yazılır.
 
+Enstitünün süreden saymadığı yarıyıllar (doğum sonrası ek süre m. 35/9, afet ve salgın m. 35/8, enstitü kuralı saymıyorsa
+kayıt dondurma) önce düşülür. Öğrenciye yalnız sayısı sorulur, nedeni sorulmaz. Süre öğrencinin kendi saydığı yarıyılla yazılır.
+
+### Kurumun belirlediği konular
+
+Yönetmeliğin senatoya bıraktığı konuda madde numarası yazılmaz, "enstitünüzün kuralı" yazılır.
+
+- **Yüksek lisans önerisi** ayrı aşamadır: jüri ve altı ay kuralı yoktur. Son tarihi öğrenci yazar; yazmazsa tarih gösterilmez.
+  Aşama eklenmeden önce bu noktayı geçmiş öğrenci geri çağrılmaz.
+- **Enstitü kuralları kartı** beş bilgiyi (oran, orana katılmayanlar, tek kaynak sınırı, yayın, teslim süresi) sayfanın adresi
+  ve okuma tarihiyle tutar. Kazu hazır ya da örnek değer göstermez. Teslim aşaması yazılanı ve eksik kalanı yeniden gösterir.
+- **Ret ve düzeltme:** doktora önerisinde karar tarihinden bir, üç ya da altı ay hesaplanır (m. 21/2, 21/3). Yönetmelik altı
+  ayı "danışman ve tez konusunu değiştiren" öğrenciye tanır; yalnız biri değişiyorsa öğrenci enstitüsüne yönlendirilir.
+
+### Alan ve düzey
+
+- Alan altı seçenekten biridir; serbest metin değildir, çünkü adı sağlayıcıya maskesiz gider. Sorular
+  `docs/uzmanlik/tez-danismani.md` 8. bölümden gelir; her alanı bir danışman okuyana kadar sentezdir.
+- Hukuk dışında zor vakanın yerini rakip açıklama ve sağlamlık denemesi alır. Rakip açıklamayı öğrenci yazar; Kazu üretmez.
+- Alan seçilmemişse masa eskisi gibi çalışır. Yol haritasında seçilen alan tez masasında kendiliğinden kullanılır.
+- Yüksek lisansta yenilik istenmez. Doktorada m. 15/6'daki üç nitelikten hangisinin hedeflendiği sorulur, var ya da yok denmez.
+- Bu farklar isteme ek olarak girer (`Dal`, `istem.ts`); alan ve düzey bilinmiyorsa istem değişmez. Ölçüm seti ekleri sınamaz.
+
+### Orada aç
+
+DergiPark, TR Dizin ve YÖK Ulusal Tez Merkezi'ne yalnız bağlantı verilir; Kazuist bu sitelere istek göndermez. Aranacak
+sözcükleri öğrenci yazar, araştırma sorusu kendiliğinden konmaz. Adresler 25 Aralık 2026'da denendi: ilk ikisi sözcüğü
+adresten okur, YÖK okumaz.
+
 ## Kazu'nun aşamaları (ürün akışı)
 
 1. Ne yazıyoruz? (makale, tez, seminer ödevi, bildiri; hedef dergi ya da kurum)
@@ -171,7 +200,7 @@ gizlenmiş talimata karşı tam koruma değildir.
 3. Alan haritası ve kaynak toplama (iddia ve kanıt eşlemesi burada başlar)
 4. Yapı: alt başlıkların iddiayı adım adım taşıması
 5. Sıfırıncı taslak
-6. Zor vaka testi ve karşı görüş provası (normatif iddiada)
+6. Zor vaka testi ve karşı görüş provası (normatif iddiada); hukuk dışında rakip açıklama ve sağlamlık denemesi
 7. Düzeltme turları
 8. Teslim öncesi tutarlılık kontrolü ve biçim (şablon, kaynakça stili)
 9. Dergiye gönderim: başlık, özet, sunuş yazısı, yayın sözleşmesi kontrolü

@@ -4,19 +4,27 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
+  alanYaz,
   asamalar,
   azamiYariyil,
   beyanBilgisi,
   beyanYaz,
   coz,
+  disiplini,
   DUZEYLER,
   duzeltmeSonGun,
+  EN_COK_SAYILMAYAN,
+  ENSTITU_KURALLARI,
+  enstituKurali,
   isAlani,
   izinEksik,
   izinGerekir,
   kur,
   metinMaddeleri,
+  niteligi,
   oneriSonGun,
+  ayEkle,
+  sayilmayan,
   simdiki,
   sorulanAsamalar,
   sure,
@@ -30,11 +38,23 @@ import {
 } from '../_cekirdek/yolculuk.ts';
 import type { PmDugum } from '../_cekirdek/analiz.ts';
 import { bagi, yerelKopya, type Bag, type Icerik } from '../_cekirdek/hesap.ts';
+import { hukukDisi, type Disiplin } from '../_cekirdek/disiplin.ts';
 import { Beyan } from './Beyan.tsx';
+import { DisiplinSec, DisiplinSorulari } from './Disiplin.tsx';
 import { HesapCubugu, HesaptanAc, useHesap } from './Hesap.tsx';
 import { KazuYuzu } from './KazuYuzu.tsx';
 import { KazuyaSor } from './KazuyaSor.tsx';
 import { KuralIsi } from './Kural.tsx';
+import { OradaAc } from './OradaAc.tsx';
+import {
+  DonemKarti,
+  EnstituKarti,
+  enstituNo,
+  EnstituOzeti,
+  NitelikSec,
+  OneriKarari,
+  Sonuclar,
+} from './YolKartlari.tsx';
 import { Kolaj, type KolajAdi } from '../../_kolaj/Kolaj.tsx';
 import '../yol/yol.css';
 
@@ -49,7 +69,9 @@ const gun = (iso: string) =>
 
 type AlanMetni = { etiket: string; ipucu?: string };
 type AsamaMetni = { ad: string; ne: string; is: Record<string, string>; alan?: Record<string, AlanMetni> };
-const metin = (id: AsamaId): AsamaMetni => Y.asama[id];
+/** A master's proposal shares the fields of the doctoral one; its text and jobs are its own. */
+const metin = (id: AsamaId, d: Duzey): AsamaMetni =>
+  d === 'yl' && id === 'oneri' ? { ...Y.asamaYl.oneri, alan: Y.asama.oneri.alan } : Y.asama[id];
 /** Fills in the article a text rests on; a master's and a doctorate rest on different ones. */
 const maddeli = (s: string, d: Duzey) => doldur(s, metinMaddeleri(d));
 
@@ -126,8 +148,8 @@ export function Yol({ hesapAcik }: { hesapAcik: boolean }) {
           <Kur
             y={y}
             hesaptan={hesapAcik && !y ? <HesaptanAc tur="yolculuk" onAc={(b) => uygula(b, bagi(b))} /> : null}
-            onKur={(duzey, yariyil, bitenler) => {
-              guncelle(kur(y, duzey, yariyil, bitenler));
+            onKur={(...cevap) => {
+              guncelle(kur(y, ...cevap));
               setKuruyor(false);
             }}
           />
@@ -146,11 +168,18 @@ function Kur({
 }: {
   y: Yolculuk | null;
   hesaptan: ReactNode;
-  onKur: (d: Duzey, yariyil: number, bitenler: AsamaId[]) => void;
+  onKur: (
+    d: Duzey,
+    yariyil: number,
+    bitenler: AsamaId[],
+    ek: { sayilmayan: number; disiplin: Disiplin | null },
+  ) => void;
 }) {
   const kimlik = useId();
   const [duzey, setDuzey] = useState<Duzey>(y?.duzey ?? 'yl');
   const [yariyil, setYariyil] = useState(y?.yariyil ?? 1);
+  const [sayilmaz, setSayilmaz] = useState(y ? sayilmayan(y) : 0);
+  const [disiplin, setDisiplin] = useState<Disiplin | null>(y ? disiplini(y) : null);
   const sorulan = sorulanAsamalar(duzey);
   const [isaretli, setIsaretli] = useState<ReadonlySet<AsamaId>>(
     () => new Set((Object.keys(y?.tamam ?? {}) as AsamaId[]).filter((id) => sorulan.includes(id))),
@@ -159,8 +188,11 @@ function Kur({
   const [hicbiri, setHicbiri] = useState(!!y?.durumSoruldu && !bitenler.length);
   const [secilmedi, setSecilmedi] = useState(false);
   const ilkKutu = useRef<HTMLInputElement>(null);
-  // One more than the longest programme, so a student past the limit can say so and see the warning.
-  const secenek = Array.from({ length: azamiYariyil(duzey) + 1 }, (_, i) => i + 1);
+  // One more than the longest programme, so a student past the limit can say so and see the warning, and the semesters
+  // an institute may leave out of the count on top.
+  const secenek = Array.from({ length: azamiYariyil(duzey) + 1 + EN_COK_SAYILMAYAN }, (_, i) => i + 1);
+  const secilen = Math.min(yariyil, secenek.length);
+  const enCok = Math.min(EN_COK_SAYILMAYAN, secilen - 1);
   const gonder = (e: FormEvent) => {
     e.preventDefault();
     if (!bitenler.length && !hicbiri) {
@@ -168,7 +200,7 @@ function Kur({
       ilkKutu.current?.focus();
       return;
     }
-    onKur(duzey, Math.min(yariyil, secenek.length), bitenler);
+    onKur(duzey, secilen, bitenler, { sayilmayan: Math.min(sayilmaz, enCok), disiplin });
   };
   return (
     <div className="kazu-giris kazu-yol__kur">
@@ -188,7 +220,7 @@ function Kur({
         <label className="kazu-alan">
           <span>{Y.kur.yariyil}</span>
           <select
-            value={Math.min(yariyil, secenek.length)}
+            value={secilen}
             onChange={(e) => setYariyil(Number(e.target.value))}
             aria-describedby="kazu-yariyil-ipucu"
           >
@@ -202,6 +234,26 @@ function Kur({
             {maddeli(Y.kur.yariyilIpucu, duzey)}
           </small>
         </label>
+        {enCok ? (
+          <label className="kazu-alan">
+            <span>{Y.kur.sayilmayan}</span>
+            <select
+              value={Math.min(sayilmaz, enCok)}
+              onChange={(e) => setSayilmaz(Number(e.target.value))}
+              aria-describedby={`${kimlik}-sayilmayan`}
+            >
+              {Array.from({ length: enCok + 1 }, (_, n) => (
+                <option key={n} value={n}>
+                  {n || Y.kur.sayilmayanYok}
+                </option>
+              ))}
+            </select>
+            <small id={`${kimlik}-sayilmayan`} className="kazu-soluk">
+              {Y.kur.sayilmayanIpucu}
+            </small>
+          </label>
+        ) : null}
+        <DisiplinSec deger={disiplin} onDegis={setDisiplin} />
         <fieldset className="yol-secim" aria-describedby={`${kimlik}-ipucu ${kimlik}-hata`}>
           <legend>{Y.kur.bitenler}</legend>
           <p id={`${kimlik}-ipucu`} className="kazu-soluk">
@@ -222,7 +274,11 @@ function Kur({
                   setSecilmedi(false);
                 }}
               />
-              <span>{Y.kur.biten[id as keyof typeof Y.kur.biten]}</span>
+              <span>
+                {duzey === 'yl' && id === 'oneri'
+                  ? Y.kur.bitenYl.oneri
+                  : Y.kur.biten[id as keyof typeof Y.kur.biten]}
+              </span>
             </label>
           ))}
           <p className="yol-secim__ya">{Y.kur.yaDa}</p>
@@ -261,7 +317,7 @@ const isaret = (kayit: Record<string, true>, anahtar: string, acik: boolean): Re
 /** The next job of a stage and the element it is done in. */
 function ilkIs(id: AsamaId, y: Yolculuk): { metin: string; yer: string } {
   if (id === 'izinler' && !izinGerekir(y)) return { metin: Y.izin.ilkIs, yer: alanNo(id, 'veri') };
-  const [n, is] = Object.entries(metin(id).is).find(([k]) => !y.isler[`${id}.${k}`]) ?? [];
+  const [n, is] = Object.entries(metin(id, y.duzey).is).find(([k]) => !y.isler[`${id}.${k}`]) ?? [];
   if (!n || !is) return { metin: Y.sonIs, yer: TAMAMLA };
   const alan = isAlani(id, n);
   return { metin: maddeli(is, y.duzey), yer: alan ? alanNo(id, alan) : isNo(id, n) };
@@ -270,13 +326,16 @@ function ilkIs(id: AsamaId, y: Yolculuk): { metin: string; yer: string } {
 function sureMetni(a: Asama, y: Yolculuk): { gecti: boolean; metin: string } | null {
   const s = sure(a, y);
   if (!s) return null;
+  const ek = sayilmayan(y);
+  const m = doldur(s.tur === 'gecti' && ek ? Y.sure.gectiSayilmayan : Y.sure[s.tur], {
+    // The student counts every semester, so the limit is written on the same count.
+    n: (a.yariyil ?? 0) + ek,
+    madde: a.madde.split(',')[0] ?? a.madde,
+    ...(s.tur === 'kalan' ? { kalan: s.yariyil } : {}),
+  });
   return {
     gecti: s.tur === 'gecti',
-    metin: doldur(Y.sure[s.tur], {
-      n: a.yariyil ?? 0,
-      madde: a.madde.split(',')[0] ?? a.madde,
-      ...(s.tur === 'kalan' ? { kalan: s.yariyil } : {}),
-    }),
+    metin: ek && s.tur !== 'gecti' ? `${m}. ${doldur(Y.sure.eklendi, { s: ek })}`.replace('..', '.') : m,
   };
 }
 
@@ -290,6 +349,8 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
     setSecili(id);
     setOdak(true);
   };
+  const [donemAcik, setDonemAcik] = useState(false);
+  const [enstituAcik, setEnstituAcik] = useState(false);
   // A new object on every tap, so a second tap leads there again.
   const [hedef, setHedef] = useState<{ yer: string } | null>(null);
   useEffect(() => {
@@ -301,12 +362,13 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
   const asama = liste.find((a) => a.id === secili) ?? simdi ?? liste[0];
   const is = simdi ? ilkIs(simdi.id, y) : null;
   const eksik = izinEksik(y);
+  const alan = disiplini(y);
   if (!asama) return null;
   return (
     <>
       <h1>{Y.baslik}</h1>
       <p className="kazu-soluk">
-        {Y.duzey[y.duzey]}, {y.yariyil}. yarıyıl{' '}
+        {[Y.duzey[y.duzey], `${y.yariyil}. yarıyıl`, ...(alan ? [tr.disiplin.ad[alan]] : [])].join(', ')}{' '}
         <button type="button" className="kazu-metin-dugme" onClick={onDegistir}>
           {Y.degistir}
         </button>
@@ -324,7 +386,7 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
         <h2 id="kazu-simdi">{Y.simdi}</h2>
         {simdi ? (
           <>
-            <p className="kazu-yol__buyuk">{metin(simdi.id).ad}</p>
+            <p className="kazu-yol__buyuk">{metin(simdi.id, y.duzey).ad}</p>
             {is ? (
               <>
                 <p id="kazu-siradaki">
@@ -351,6 +413,10 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
         )}
         <KuralIsi />
       </section>
+      <div className="yol-kartlar">
+        <DonemKarti y={y} guncelle={guncelle} acik={donemAcik} onAcik={setDonemAcik} />
+        <EnstituKarti y={y} guncelle={guncelle} acik={enstituAcik} onAcik={setEnstituAcik} />
+      </div>
       <div className="kazu-yol__iki">
         <nav aria-label={Y.asamalar}>
           <ol className="kazu-asamalar">
@@ -366,7 +432,7 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
                   >
                     <span className="kazu-no">{i + 1}</span>
                     <span>
-                      {metin(a.id).ad}
+                      {metin(a.id, y.duzey).ad}
                       {y.tamam[a.id] ? <span className="kazu-gizli">, {Y.tamam}</span> : null}
                       {s ? (
                         <small className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>
@@ -391,6 +457,11 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
           odak={odak}
           onSonraki={(yeni) => sec(simdiki(yeni)?.id ?? 'sonrasi')}
           onIzinler={() => sec('izinler')}
+          onEnstitu={() => {
+            setEnstituAcik(true);
+            const ilk = ENSTITU_KURALLARI.find((k) => !enstituKurali(y, k)) ?? ENSTITU_KURALLARI[0];
+            setHedef({ yer: enstituNo(ilk) });
+          }}
         />
       </div>
       <footer className="kazu-soluk kazu-yol__not">
@@ -413,6 +484,7 @@ function AsamaAyrinti({
   guncelle,
   onSonraki,
   onIzinler,
+  onEnstitu,
 }: {
   a: Asama;
   y: Yolculuk;
@@ -420,8 +492,12 @@ function AsamaAyrinti({
   guncelle: Guncelle;
   onSonraki: (y: Yolculuk) => void;
   onIzinler: () => void;
+  onEnstitu: () => void;
 }) {
-  const m = metin(a.id);
+  const m = metin(a.id, y.duzey);
+  const disiplin = disiplini(y);
+  const nitelik = niteligi(y);
+  const yl = y.duzey === 'yl';
   const s = sureMetni(a, y);
   const baslikRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -448,7 +524,7 @@ function AsamaAyrinti({
       </h2>
       <p>{maddeli(m.ne, y.duzey)}</p>
       {s ? <p className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>{s.metin}</p> : null}
-      {a.id === 'yeterlik' || a.id === 'oneri' ? (
+      {!yl && (a.id === 'yeterlik' || a.id === 'oneri') ? (
         <Tarih
           etiket={Y.tarih.yeterlik}
           deger={y.yeterlikTarihi}
@@ -457,6 +533,17 @@ function AsamaAyrinti({
           onDegis={(v) => guncelle({ ...y, yeterlikTarihi: v })}
         />
       ) : null}
+      {yl && a.id === 'oneri' ? (
+        <Tarih
+          kimlik={alanNo('oneri', 'sonTarih')}
+          etiket={Y.tarih.kurumSon}
+          deger={y.alanlar['oneri.sonTarih'] ?? ''}
+          sonuc={ayEkle(y.alanlar['oneri.sonTarih'] ?? '', 0)}
+          metin={Y.tarih.kurumSonuc}
+          onDegis={(v) => guncelle((s) => alanYaz(s, 'oneri.sonTarih', v))}
+        />
+      ) : null}
+      {!yl && a.id === 'oneri' ? <OneriKarari y={y} guncelle={guncelle} /> : null}
       {a.id === 'sonrasi' ? (
         <Tarih
           etiket={Y.tarih.duzeltme}
@@ -479,6 +566,14 @@ function AsamaAyrinti({
           )}
         </div>
       ) : null}
+      {a.id === 'konu' ? (
+        disiplin ? (
+          <DisiplinSorulari disiplin={disiplin} />
+        ) : (
+          <DisiplinSec deger={null} onDegis={(d) => guncelle((s) => alanYaz(s, 'kur.disiplin', d ?? ''))} />
+        )
+      ) : null}
+      <Sonuclar y={y} asama={a.id} />
       {isVar ? (
         <>
           <h3>{Y.isler}</h3>
@@ -504,6 +599,9 @@ function AsamaAyrinti({
           {Y.masayaGit}
         </Link>
       ) : null}
+      {a.id === 'konu' ? <OradaAc /> : null}
+      {a.id === 'konu' && !yl ? <NitelikSec y={y} guncelle={guncelle} /> : null}
+      {a.id === 'teslim' ? <EnstituOzeti y={y} onAc={onEnstitu} /> : null}
       {alanlar.length ? (
         <>
           <h3>{Y.calisma}</h3>
@@ -514,7 +612,7 @@ function AsamaAyrinti({
               id: alanNo(a.id, k),
               value: y.alanlar[`${a.id}.${k}`] ?? '',
               onChange: (e: { target: { value: string } }) =>
-                guncelle({ ...y, alanlar: { ...y.alanlar, [`${a.id}.${k}`]: e.target.value } }),
+                guncelle(alanYaz(y, `${a.id}.${k}`, e.target.value)),
               ...(f.ipucu ? { placeholder: f.ipucu } : {}),
             };
             return (
@@ -544,7 +642,12 @@ function AsamaAyrinti({
                   metin: y.alanlar[`${a.id}.${k}`] ?? '',
                 })),
               ]}
-              baglam={`${Y.duzey[y.duzey]}, ${y.yariyil}. yarıyıl`}
+              baglam={[
+                `${Y.duzey[y.duzey]}, ${y.yariyil}. yarıyıl`,
+                ...(disiplin ? [`${tr.disiplin.etiket}: ${tr.disiplin.ad[disiplin]}`] : []),
+                ...(nitelik ? [doldur(Y.nitelik.baglam, { ad: Y.nitelik.secenek[nitelik] })] : []),
+              ].join('. ')}
+              dal={{ duzey: yl ? 'yl' : 'dr', ...(hukukDisi(disiplin) ? { hukukDisi: true as const } : {}) }}
               cevap={y.yorumlar[a.id]}
               onCevap={(c) => guncelle((s) => ({ ...s, yorumlar: { ...s.yorumlar, [a.id]: c } }))}
             />
@@ -559,7 +662,7 @@ function AsamaAyrinti({
       ) : null}
       {a.id === 'teslim' ? <Beyan bilgi={beyanBilgisi(y)} onDegis={(p) => guncelle(beyanYaz(y, p))} /> : null}
       <p className="kazu-soluk">
-        {doldur(a.etik ? Y.dayanakEtik : Y.dayanak, { madde: a.madde })}
+        {a.kurum ? Y.dayanakKurum : doldur(a.etik ? Y.dayanakEtik : Y.dayanak, { madde: a.madde })}
         {a.etik ? (
           <>
             {' '}
@@ -584,7 +687,7 @@ function AsamaAyrinti({
   );
 }
 
-/** The permissions stage shares the sealed letter with the proposal; a master's journey has no proposal stage. */
+/** The permissions stage shares the sealed letter with the proposal. */
 const kolajAdi = (id: AsamaId): KolajAdi => (id === 'izinler' ? 'asama-oneri' : `asama-${id}`);
 
 /** Where the data comes from. "Only published sources" finishes the stage with that one mark. */
@@ -620,12 +723,14 @@ function VeriKaynagi({ y, guncelle, onSonraki }: { y: Yolculuk; guncelle: Guncel
 }
 
 function Tarih({
+  kimlik,
   etiket,
   deger,
   sonuc,
   metin: m,
   onDegis,
 }: {
+  kimlik?: string;
   etiket: string;
   deger: string;
   sonuc: string | null;
@@ -636,7 +741,7 @@ function Tarih({
     <div className="kazu-yol__tarih">
       <label className="kazu-alan">
         <span>{etiket}</span>
-        <input type="date" value={deger} onChange={(e) => onDegis(e.target.value)} />
+        <input id={kimlik} type="date" value={deger} onChange={(e) => onDegis(e.target.value)} />
       </label>
       <p role="status">{sonuc ? doldur(m, { tarih: gun(sonuc) }) : null}</p>
     </div>

@@ -12,7 +12,7 @@ import {
 import byok from '@kazuist/i18n/tr/byok.json';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { dipnotIsaretli } from '../_cekirdek/analiz.ts';
-import type { GorevId } from '../_cekirdek/istem.ts';
+import type { Dal, GorevId } from '../_cekirdek/istem.ts';
 import {
   bugun,
   capaDurur,
@@ -57,12 +57,15 @@ export function KazuyaSor({
   gorev,
   alanlar,
   baglam,
+  dal,
   cevap,
   onCevap,
 }: {
   gorev: GorevId;
   alanlar: Alan[];
   baglam: string;
+  /** Variant of the instruction for the level and the field; also picks the fixed questions. */
+  dal?: Dal;
   cevap: Cevap | undefined;
   /** Runs when the answer arrives, maybe after this step was closed: the owner must merge it into its latest state. */
   onCevap: (c: Cevap) => void;
@@ -101,12 +104,12 @@ export function KazuyaSor({
     return () => window.removeEventListener('focus', oku);
   }, []);
 
-  const imza = JSON.stringify([gorev, baglam, alanlar]);
+  const imza = JSON.stringify([gorev, baglam, alanlar, dal]);
   useEffect(() => {
     if (!onizle && !onayda) return;
     let guncel = true;
-    const [g, b, a] = JSON.parse(imza) as [GorevId, string, Alan[]];
-    void hazirla(g, a, b).then((h) => {
+    const [g, b, a, d] = JSON.parse(imza) as [GorevId, string, Alan[], Dal | null];
+    void hazirla(g, a, b, d ?? undefined).then((h) => {
       if (guncel) setGiden(h);
     });
     return () => {
@@ -126,7 +129,7 @@ export function KazuyaSor({
     const ctl = new AbortController();
     iptal.current = ctl;
     try {
-      const c = await kapidanSor(await hazirla(gorev, alanlar, baglam), a, { signal: ctl.signal });
+      const c = await kapidanSor(await hazirla(gorev, alanlar, baglam, dal), a, { signal: ctl.signal });
       setKayitsiz(!kayitEkle({ tarih: c.tarih, adim: gorev, model: c.model }));
       onCevap(c);
       setDurum('geldi');
@@ -174,6 +177,7 @@ export function KazuyaSor({
       {!kural || kuralDegisiyor ? null : !acik ? (
         <SabitSorular
           gorev={gorev}
+          hukukDisi={!!dal?.hukukDisi}
           neden={kural.cevap === 'yok' || kural.cevap === 'taslak_yasak' ? kural.cevap : 'bilinmiyor'}
         />
       ) : !ayar ? (
@@ -185,7 +189,7 @@ export function KazuyaSor({
           <p>
             {doldur(S.model, { model: modelAdi(ayar.model) })} <a href={AYARLAR}>{S.modelDegistir}</a>
           </p>
-          <SabitSorular gorev={gorev} neden="ucretsiz" />
+          <SabitSorular gorev={gorev} hukukDisi={!!dal?.hukukDisi} neden="ucretsiz" />
         </>
       ) : onayda ? (
         <div className="kazu-sor__onay" role="group" aria-label={S.onay.baslik}>
