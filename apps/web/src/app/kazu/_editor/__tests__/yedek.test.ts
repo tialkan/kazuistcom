@@ -1,6 +1,6 @@
 import { KazuTaslakBody } from '@kazuist/contracts';
 import { describe, expect, it } from 'vitest';
-import { bosSatir } from '../../_cekirdek/duzeltme.ts';
+import { bosSatir, EN_COK_METIN, EN_COK_SATIR } from '../../_cekirdek/duzeltme.ts';
 import { dusenler } from '../yapistirma.ts';
 import { yedekAdi, yedekCoz, yedekOlustur, YEDEK_EN_COK } from '../yedek.ts';
 
@@ -73,6 +73,19 @@ describe('backup file', () => {
       ok: false,
       neden: 'surum',
     });
+  });
+
+  it('opens again with the longest list it can hold', () => {
+    const uzun = 'ğ'.repeat(EN_COK_METIN);
+    const dolu = Array.from({ length: EN_COK_SATIR }, (_, i) => ({
+      ...bosSatir('juri'),
+      id: String(i),
+      istek: uzun,
+      yanit: uzun,
+    }));
+    const dosya = yedekOlustur({ taslak, yolculuk: yol, duzeltme: dolu });
+    expect(Buffer.byteLength(dosya)).toBeLessThan(YEDEK_EN_COK / 4);
+    expect(yedekCoz(dosya)).toMatchObject({ ok: true, yedek: { duzeltme: { length: EN_COK_SATIR } } });
   });
 
   it('refuses what is not ours, another version, content it cannot open and oversize files', () => {

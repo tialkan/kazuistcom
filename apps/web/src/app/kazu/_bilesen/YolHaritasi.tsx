@@ -144,7 +144,7 @@ export function YolHaritasi({
   veri: KurVerisi;
   kurulum: KurCevabi | null;
 }) {
-  const [yerel] = useState(() => yerelKopya(YOL_ANAHTARI));
+  const [yerel, setYerel] = useState(() => yerelKopya(YOL_ANAHTARI));
   const [y, setY] = useState<Yolculuk>(
     () =>
       (kurulum ? null : coz(JSON.stringify(yerel.oku()))) ??
@@ -196,9 +196,12 @@ export function YolHaritasi({
       <YolYedegi
         hesapta={hesap.durum?.t === 'kaydedildi'}
         onAcildi={() => {
-          // The file's journey is stored already, without an account link; the page has to follow it.
-          const yeni = coz(JSON.stringify(yerel.oku()));
+          // The file's journey is stored already, without an account link; the page has to follow it. A new copy of the
+          // entry starts the account part again, or the page would go on saying that the account holds this text.
+          const kopya = yerelKopya(YOL_ANAHTARI);
+          const yeni = coz(JSON.stringify(kopya.oku()));
           if (!yeni) return;
+          setYerel(kopya);
           son.current = yeni;
           setY(yeni);
           setKuruyor(false);

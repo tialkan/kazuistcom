@@ -4,7 +4,8 @@
  *
  * It holds the words of other people, so it lives apart on purpose: under its own key in this browser, never inside the
  * journey or the draft. What is in those two can be sent, the stage fields to the model and both documents to the
- * account. Nothing that builds a prompt or an account document may import this file (duzeltme.test.ts). Whether the list
+ * account. duzeltme.test.ts names the files that may read the list; that nothing of it leaves the browser is shown by
+ * kazu-duzeltme.spec.ts, since the pages on that list also ask Kazu and save to the account. Whether the list
  * may be kept in the account is a legal decision that has not been made (docs/kararlar.md, 26 December 2026).
  */
 import { tarayiciDeposu } from './hesap.ts';
