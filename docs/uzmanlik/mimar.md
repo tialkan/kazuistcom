@@ -4,9 +4,9 @@ Yazım: 25.12.2026, orkestra. Bu dosya depodan çıkarıldı; yeni dış araşt�
 
 ## Alanın bugünkü hâli
 
-- Sözleşme `packages/contracts/openapi.yaml`, sürüm 1.7.0; istemci üretilir (`pnpm --filter @kazuist/contracts generate`) ve
+- Sözleşme `packages/contracts/openapi.yaml`, sürüm 1.8.0; istemci üretilir (`pnpm --filter @kazuist/contracts generate`) ve
   `check:generated` ile denetlenir. İş yükleri zod ile `src/jobs.ts` içindedir.
-- Şema `packages/db/src/schema`, son migration `0009_v1_7_kazu_documents.sql`. Migration'lar geriye uyumludur: önce ekle,
+- Şema `packages/db/src/schema`, son migration `0010_v1_8_acknowledgement_kinds.sql`. Migration'lar geriye uyumludur: önce ekle,
   sonraki sürümde sil. Kaldıran adım ADR-0036 numarasını bekler ve Tarık'ın onayına bağlıdır.
 - Depolama kararı: `/kazu` belgesi bugün tek gövde JSON olarak saklanır (ADR-0042). ADR-0040 bölümlü ve sürümlü belgeyi
   hedefler; ikisi arasındaki sapma kayıtlıdır.
