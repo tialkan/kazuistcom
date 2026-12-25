@@ -15,7 +15,7 @@ export {
   type StreamChunk,
 } from './types.ts';
 export { parseJsonLines, type JsonlItem } from './jsonl.ts';
-export { restore, scrub, scrubParts, stripInvisible, type NameRecognizer } from './pii.ts';
+export { longNumbers, restore, scrub, scrubParts, stripInvisible, type NameRecognizer } from './pii.ts';
 export { neutralize } from './prompt.ts';
 export { ROUTES } from './routing.ts';
 export * from './byok/settings.ts';

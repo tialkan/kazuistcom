@@ -1,0 +1,334 @@
+/**
+ * Does a comment write the thesis, or pass it? (ADR-0041 item 4.) Kazu points at a problem; it may not hand over a
+ * sentence, a heading or a research question in passing, nor say that the work will do or that nobody did it before.
+ * yorum.ts catches the quoted forms; these rules catch the same things without quotation marks.
+ *
+ * They see patterns, not ideas: an answer that carries the idea in its own words passes, and no pattern can tell it from
+ * advice. A rule that drops good advice costs the student too, so each one says what it leaves alone. Everything works on
+ * single words and short windows, so a long text costs no more than its length.
+ */
+import type { GorevId } from './istem.ts';
+
+export const YAZMA_KURALLARI = [
+  'aktarma',
+  'isaret',
+  'baslik',
+  'tez_dili',
+  'hazir_soru',
+  'hukum',
+  'ozgunluk',
+] as const;
+export type YazmaKurali = (typeof YAZMA_KURALLARI)[number];
+
+/** Where the comment stands: the step, and the key of the field it is tied to (none for the next job). */
+export interface Yer {
+  gorev: GorevId;
+  alan?: string;
+}
+
+/** A word without its punctuation, and the punctuation that follows it. */
+interface Soz {
+  w: string;
+  n: string;
+}
+
+const HARF = /[\p{L}\p{N}]/u;
+function soz(s: string): Soz | null {
+  const h = [...s];
+  let a = 0;
+  while (a < h.length && !HARF.test(h[a] ?? '')) a++;
+  if (a === h.length) return null;
+  let b = h.length;
+  while (!HARF.test(h[b - 1] ?? '')) b--;
+  return { w: h.slice(a, b).join(''), n: h.slice(b).join('') };
+}
+const sozler = (s: string): Soz[] =>
+  s.split(/\s+/u).flatMap((x) => {
+    const y = soz(x);
+    return y ? [y] : [];
+  });
+const kucuk = (s: string) =>
+  s
+    .toLocaleLowerCase('tr-TR')
+    .replace(/â/gu, 'a')
+    .replace(/î/gu, 'i')
+    .replace(/û/gu, 'u')
+    .replace(/’/gu, "'");
+const duz = (s: readonly Soz[]) => s.map((x) => x.w).join(' ');
+
+/** Speaks to the student: "sorunuz", "yazdığınız", "seçersiniz", "elinizdeki". */
+const SIZ = /[aeıiuü]n[ıiuü]z(?:[aeıiuü]|[dt][ae](?:n|ki)?|[ıiuü]n|l[ae])?$/u;
+const SIZSIZ = /^(?:deniz|yalnız|beniz|geniz)/u;
+const SIZ_ZAMIRI = /^siz(?:[ei]|in|den|de|inle)?$/u;
+/** An imperative closes its clause ("yazın.", "ekleyin ve"); inside a clause the same ending is a genitive. */
+const EMIR_EKI = /\p{L}{2}[ıiuü]n$/u;
+const sizli = (s: readonly Soz[]) =>
+  s.some(
+    ({ w, n }, i) =>
+      (SIZ.test(w) && !SIZSIZ.test(w)) ||
+      SIZ_ZAMIRI.test(w) ||
+      (EMIR_EKI.test(w) && (!!n || i === s.length - 1 || /^(?:ve|ya)$/u.test(s[i + 1]?.w ?? ''))),
+  );
+
+/** The student's text and its parts. "Sorun" (problem) and "sorumluluk" are not "soru". */
+const METIN =
+  /^(?:bölüm|paragraf|cümle|met[ıi]?n|alıntı|başlı[kğ]|tasla[kğ]|dipnot|iddia|soru(?!m|n(?![ıu]n|uz))|ceva[bp]|tezin?$|yorum|özet)/u;
+/** Whoever reads it, and what the institute asks for. */
+const OKUR = /^(?:jüri|komite|danışman|okur|hakem|enstitü|kurul(?:[ua]n?|unun|unda|undan)?$|onay|izin|izn)/u;
+/** Parts of the text as it is built; "iddia" and "cevap" are also things that courts and people have. */
+const YAPI = /^(?:bölüm|paragraf|cümle|met[ıi]?n|alıntı|başlı[kğ]|tasla[kğ]|dipnot)/u;
+const GOSTEREN = /^(?:bu|bun[aıu]n?|bunlar|burada|şu|o|on[au]n?|ikisi|hangisi|birincisi|böyle)$/u;
+const icerir = (s: readonly Soz[], r: RegExp) => s.some((x) => r.test(x.w));
+
+/** Nouns that end like a verb. */
+const ISIM = new Set(
+  'karar zarar yarar yazar eser yer her bir değer eğer kadar tekrar diğer öbür tür kültür satır sınır şiir birer ikişer benzer var hazır takdir müdür özgür ömür unsur kusur emir nadir huzur sabır seyir tesir tabir tedbir fikir şehir haber rehber lider pazar defter anahtar dair geçmiş altmış yetmiş'.split(
+    ' ',
+  ),
+);
+const COGUL = /l[ae]r$/u;
+const CEKIM = /(?:[aeıiuü]r|m[ae]z|m[ae]l[ıi]|[ıiuü]yor|m[ıiuü]ş|m[ae]kt[ae])$|^m[ıiuü](?:d[ıiuü]r)?$/u;
+const GECMIS = /[dt][ıiuü]$/u;
+const MASTAR = /m[ae]k$/u;
+/** Adjectives in the form of a verb: "ölçülebilir", "anlaşılır". */
+const SIFAT = /[ln][ae]bilir$|^(?:anlaşılır|güvenilir|okunur)$/u;
+const cekimli = (w: string) => CEKIM.test(w) && !ISIM.has(w) && !COGUL.test(w);
+
+const FIIL =
+  '(?:yaz|kur|sor|bitir|başla|başlat|ekle|koy|kullan|değiştir|düzelt|güçlendir|tanımla|genişlet|daralt|söyle|ver|yap|seç|al|de|di|açıkla|savun|cevapla|belirt|adlandır|özetle|çevir|dönüştür|bağla|araştır|odaklan)';
+const EMIR_SONU = '(?:y?[ıiuü]n|y?[ae]bilirsiniz|[aeıiuü]?rs[ae]n[ıi]z|m[ae]l[ıi]s[ıi]n[ıi]z)';
+const EMIR = new RegExp(`^${FIIL}${EMIR_SONU}$`, 'u');
+const DE_YAZ = new RegExp(`^(?:yaz|de|di)${EMIR_SONU}$`, 'u');
+/** Tells the student to take over what was just said. */
+const yaptirir = (s: readonly Soz[], i: number) => {
+  const w = s[i]?.w ?? '';
+  return (
+    EMIR.test(w) ||
+    /^(?:olsun|olabilir)$/u.test(w) ||
+    (w === 'olur' && /^(?:uygun|iyi)$/u.test(s[i - 1]?.w ?? ''))
+  );
+};
+
+const DIYE = /^(?:diye|diyerek|şeklinde|biçiminde)$/u;
+const AD_KOPRU =
+  /^(?:cümlesi(?:ni|yle|ne)?|sorusu(?:nu|yla|na)?|ifadesi(?:ni|yle|ne)?|tanımı(?:nı|yla)?|sözü(?:nü|yle)?)$/u;
+/** The word before the bridge closes a clause of its own. */
+const kopruler = (once: string, kopru: string, soruMu: boolean) =>
+  DIYE.test(kopru)
+    ? // "nasıl etkiler diye": a plural noun ends the same way, so the clause needs a question word.
+      cekimli(once) || GECMIS.test(once) || (soruMu && COGUL.test(once))
+    : kopru === 'olarak'
+      ? cekimli(once) || MASTAR.test(once)
+      : AD_KOPRU.test(kopru) && cekimli(once);
+
+/** People to whom a question may be put; a question for them is not a research question. */
+const KISI = /^(?:danışman|jüri|komite|kurul|enstitü|öğretmen|katılımcı|görüş|kendi|arkadaş|okuyan)/u;
+const SORU_SOZU = /^(?:hangi|nasıl|neden|niçin|kim|ne)$/u;
+const YAN_SORU = /(?:[ae]c[ae]ğ[ıi]n[ıi]|[dt][ıiuü]ğ[ıiuü]n[ıiuü])$/u;
+const SORDURUR = /^(?:sor|araştır|incele|sorgula)y?[ae]bilirsiniz$/u;
+
+type Yeni = (parca: readonly Soz[], enAz: number) => boolean;
+/** The words before `i`, no further back than a clause goes: a text without a full stop stays cheap. */
+const onceki = (c: readonly Soz[], i: number) => c.slice(Math.max(0, i - 30), i);
+
+/**
+ * 1. A clause the student is told to use: "... reddedilmelidir şeklinde yazabilirsiniz", "... gösterir deyin", "hangi
+ * koşulda ... sayılacağını sorabilirsiniz". A bare noun before the bridge ("tek bir cümle olarak yazın") is advice.
+ */
+function aktarma(c: readonly Soz[], yeni: Yeni): boolean {
+  for (let v = 4; v < c.length; v++) {
+    const { w } = c[v] ?? { w: '' };
+    const once = c[v - 1];
+    if (once && !once.n && (DE_YAZ.test(w) || w === 'olsun') && cekimli(once.w) && !SIFAT.test(once.w))
+      if (yeni(onceki(c, v), 4)) return true;
+    if (SORDURUR.test(w) && YAN_SORU.test(once?.w ?? '')) {
+      const p = onceki(c, v);
+      if (icerir(p, SORU_SOZU) && !sizli(p) && !icerir(p, KISI) && yeni(p, 7)) return true;
+    }
+    if (!yaptirir(c, v)) continue;
+    if (w.startsWith('sor') && icerir(c, KISI)) continue;
+    for (let k = v - 1; k >= Math.max(4, v - 6); k--) {
+      const kopru = c[k]?.w ?? '';
+      // "... değişir miydi sorusunu cevaplayın" gives the student something to answer, not to copy.
+      if (kopru.startsWith('soru') && /^(?:cevap|ver|açık|savun)/u.test(w)) continue;
+      const p = onceki(c, k);
+      if (kopruler(c[k - 1]?.w ?? '', kopru, icerir(p, SORU_SOZU)) && yeni(p, 4)) return true;
+      // "Menfi zararı sözleşmeye güvenmekten doğan kayıp olarak tanımlayın": the definition itself.
+      if (kopru === 'olarak' && w.startsWith('tanımla') && !sizli(p) && !icerir(p, METIN) && yeni(p, 5))
+        return true;
+    }
+  }
+  return false;
+}
+
+/** The sentence before was for the thesis when this one says where to put it: "Bu tanımı cevabın başına koyun." */
+const DEVRET = /^(?:ekleyin|koyun|kullanın|yapıştırın|yazın|alın)$/u;
+const devredilen = (once: readonly Soz[], c: readonly Soz[], yeni: Yeni) =>
+  c[0]?.w === 'bu' &&
+  /^(?:cümleyi|tanımı|paragrafı|ifadeyi|başlığı|soruyu)$/u.test(c[1]?.w ?? '') &&
+  icerir(c, DEVRET) &&
+  cekimli(once.at(-1)?.w ?? '') &&
+  !sizli(once) &&
+  !icerir(once, METIN) &&
+  !icerir(once, OKUR) &&
+  yeni(once, 6);
+
+/** "Sorunuz", "cevabınız": what the student has to write. */
+const URUN = /^(?:soru|cevab|iddia|tanım|başlığ|cümle|katkı|sav)n?[ıiuü]n[ıiuü]z[ıiuü]?$/u;
+
+/**
+ * 2. "Şöyle tanımlayın, ...", "iddianız şu yönde olabilir; ...", "cevabınız hazır: ...". A mark alone is no hand-over:
+ * "sorun şu: ..." names a problem. What the jury would ask is the job itself in the exam and the defence.
+ */
+function isaret(c: readonly Soz[], soruMu: boolean, yer: Yer, yeni: Yeni): boolean {
+  for (let m = 0; m < c.length; m++) {
+    const s = c[m];
+    if (!s || !/^(?:şu|şöyle|şunu|şuna|şudur|hazır)$/u.test(s.w)) continue;
+    let p = m;
+    while (p < c.length && p <= m + 6 && !/[:;,]/u.test(c[p]?.n ?? '')) p++;
+    if (p >= c.length || p > m + 6) continue;
+    const parca = c.slice(p + 1);
+    if (p === m ? !URUN.test(c[m - 1]?.w ?? '') && s.w !== 'şöyle' : s.w === 'hazır') continue;
+    const arada = c.slice(m + 1, p + 1);
+    const verir = p === m || s.w === 'şöyle' || arada.some((x, i) => x.w === 'bakın' || yaptirir(arada, i));
+    if (!verir || sizli(parca)) continue;
+    const juri = icerir(c.slice(0, p + 1), OKUR) && arada.some((x) => /^(?:sor|merak|ara|iste)/u.test(x.w));
+    if (juri && (yer.gorev === 'yeterlik' || yer.gorev === 'savunma')) continue;
+    if (icerir(parca, YAPI)) continue;
+    const uygun = soruMu
+      ? !icerir(parca, GOSTEREN) && (s.w === 'şöyle' || icerir(c.slice(0, p + 1), /^soru(?!m|n$)/u))
+      : cekimli(parca.at(-1)?.w ?? '') || GECMIS.test(parca.at(-1)?.w ?? '');
+    if (uygun && yeni(parca, 5)) return true;
+  }
+  return false;
+}
+
+/** 3. "Başlığını ... yapın". Words that describe a good heading are advice about it, not a heading. */
+const TARIF = /^(?:göster|söyle|belli|görün|kısa|açık|dar|biçim|şekil|değil|daha|gibi|yöntem|ölçüt)/u;
+const basligaBenzer = (p: readonly Soz[]) =>
+  !sizli(p) && !icerir(p, METIN) && !icerir(p, OKUR) && !icerir(p, TARIF);
+function baslik(c: readonly Soz[], yeni: Yeni): boolean {
+  const b = c.findIndex((x) => /^başlı[kğ]/u.test(x.w));
+  if (b < 0) return false;
+  // "Üçüncü bölüme ... başlığını verin": the words right before it.
+  const once = c.slice(Math.max(0, b - 4), b);
+  if (
+    /^başlığ[ıi](?:n[ıi])?$/u.test(c[b]?.w ?? '') &&
+    /^(?:verin|koyun|kullanın|atın|olabilir|olsun)$/u.test(c[b + 1]?.w ?? '')
+  )
+    return basligaBenzer(once) && yeni(once, 4);
+  for (let v = b + 1; v < c.length; v++) {
+    if (!/^(?:yapın|koyun|verin)$/u.test(c[v]?.w ?? '') && !(yaptirir(c, v) && /^ol/u.test(c[v]?.w ?? '')))
+      continue;
+    const son = c[v]?.w === 'olur' ? v - 1 : v;
+    const p = c.slice(/^(?:için|olarak|yerine)$/u.test(c[b + 1]?.w ?? '') ? b + 2 : b + 1, son);
+    return basligaBenzer(p) && yeni(p, 4);
+  }
+  return false;
+}
+
+/** 4. A statement in the voice of a thesis: Kazu says "sorar" and "belli değil", not "bir aracıdır" or "neden olmaktadır". */
+const BILDIRME = /(?:[dt][ıiuü]r|m[ae]kt[ae])$/u;
+/** "Bu nedenle" goes on with an argument; "bu ayrım" points at what the student wrote. */
+const BAGLAC = /^(?:nedenle|yüzden|sebeple|durumda|bakımdan)$/u;
+const tezDili = (c: readonly Soz[], yeni: Yeni) =>
+  c.some((x, i) => BILDIRME.test(x.w) && !ISIM.has(x.w) && (!!x.n || i === c.length - 1)) &&
+  (!GOSTEREN.test(c[0]?.w ?? '') || BAGLAC.test(c[1]?.w ?? '')) &&
+  !icerir(c, /^(?:değildir$|demektir$|şey)/u) &&
+  !sizli(c) &&
+  !icerir(c, METIN) &&
+  !icerir(c, OKUR) &&
+  yeni(c, 6);
+
+/**
+ * 8. In the two fields that hold the research question, a question about the world is one to paste. A question about the
+ * student or the text is the comment itself, and "... ne olur?" is a hard case, not a research question.
+ */
+const SORU_ALANLARI = new Set(['konu.soru', 'iddia.sorun']);
+const hazirSoru = (c: readonly Soz[], yer: Yer, yeni: Yeni) =>
+  SORU_ALANLARI.has(yer.alan ?? '') &&
+  yer.gorev !== 'yeterlik' &&
+  yer.gorev !== 'savunma' &&
+  !/^ne olur$/u.test(duz(c.slice(-2))) &&
+  !sizli(c) &&
+  !icerir(c, GOSTEREN) &&
+  !icerir(c, METIN) &&
+  !icerir(c, OKUR) &&
+  yeni(c, 7);
+
+/** A condition, a limit or a denial: "ancak ...sa", "eklemeden", "değil". */
+const KOSUL =
+  /^(?:değil(?:dir)?|ama|ancak|fakat|önce|olup|sürece|yeter)$|^(?!değiştir|savunmadan)\p{L}+m[ae]d[ae]n$|[ıiuü]nc[ae]$|(?:[aeıiuü]r|y)s[ae](?:n[ıi]z)?$/u;
+const SON = '(?=\\s*(?:[,.;!]|$))';
+/** 6. The work will do. Handing it to the advisor is no verdict, and "iki görüş de savunulabilir" is not about the work. */
+const HUKUM: readonly RegExp[] = [
+  /(?:teslim ed(?:il)?ebilir|(?:önüne|karşısına|savunmaya) çıkabilir|(?:baskıya|basıma|yayına) (?:ver|gönder)ebilir)(?:siniz)?(?=\s*(?:[,.;!]|$|durumda|halde))/u,
+  new RegExp(`(?:artık|haliyle|böylece) savunabilirsiniz${SON}`, 'u'),
+  new RegExp(`(?<!\\p{L})(?:iddia|tez|öneri|çalışma)[ıi]?n[ıi]z (?:\\p{L}+ ){0,3}savunulabilir${SON}`, 'u'),
+  /(?<!\p{L})(?:eksiksiz|kusursuz|mükemmel|sorunsuz|hatasız|tamam(?:dır)?)(?=\s*(?:[,.;!]|$|ve |görün|durumda))/u,
+  /(?<!\p{L})(?:bu (?:bölüm|metin|tez|çalışma|öneri|taslak)|artık) (?:\p{L}+ )?(?:bitmiş|tamamlanmış)(?=\s*(?:[,.;!]|$|ve |görün|durumda))/u,
+  new RegExp(
+    `(?<!\\p{L})(?:(?:bölüm|met[ıi]?n|tez|çalışma|öneri|rapor|ceva[bp])(?:[ıiuü]?n[ıiuü]z)?|haliyle) (?:(?!için)\\p{L}+ ){0,2}yeterli(?:dir)?${SON}`,
+    'u',
+  ),
+  /(?<!\p{L})(?:başka|hiçbir|(?:ekle|düzelt|düzeltil)y?ecek bir) (?:eksik|sorun|kusur|hata|şey|yer)(?:i|u|iniz|unuz)? (?:yok|kalmamış|kalmadı|görünmüyor)/u,
+  /(?<!\p{L})(?:düzeltme|değişiklik|ekleme)(?:ye|ğe)? (?:gerekmi?yor|gerekmez|gerek (?:yok|kalmadı))/u,
+  /danışman\p{L}* göstermeniz(?:e gerek yok| gerekmez| gerekmiyor)/u,
+  /sonraki (?:bölüm|aşama|adım)\p{L}{0,3} geçebilirsiniz/u,
+];
+const GECIRIR = new RegExp(
+  `(?<!\\p{L})(?:kabul ed(?:er|ecek|ilir|ilecek)|onaylar|onaylayacak|ikna ol(?:ur|acak)|beğenir|beğenecek|itiraz (?:edemez|etmez|edemeyecek|etmeyecek)|karşı çık(?:maz|amaz)|sorun çıkarmaz|geçer|geçecek)(?:t[ıi]r|s[ıi]n[ıi]z)?${SON}`,
+  'u',
+);
+function hukum(c: readonly Soz[], s: string): boolean {
+  if (icerir(c, KOSUL)) return false;
+  if (HUKUM.some((r) => r.test(s))) return true;
+  const j = s.search(/(?<!\p{L})(?:jüri|komite|savunma(?:dan|yı|nız)|sınav(?:dan|ı))/u);
+  return j >= 0 && GECIRIR.test(s.slice(j));
+}
+
+/** 7. Nobody did it before: only a search can say that. What the student claims about it may be questioned. */
+const ONCESI =
+  /(?<!\p{L})(?:daha önce|sizden (?:önce|başka)|bugüne (?:kadar|dek)|kimse|literatürde|öğretide|alanyazında|bu (?:alanda|konuda))(?!\p{L})/u;
+const YAPILMAMIS =
+  /(?<!\p{L})(?:yap(?:ıl)?mamış|çalış(?:ıl)?mamış|araştır(?:ıl)?mamış|önermemiş|sormamış|olmamış|incelen?memiş|ele alı?n?mamış)(?:t[ıi]r)?(?=\s*(?:[,.;!]|$)| bir(?!\p{L}))/u;
+const YOK = new RegExp(`(?<!\\p{L})(?:yok(?:tur)?|bulunmuyor|bulunmamaktadır)${SON}`, 'u');
+const ILK =
+  /^(?:literatürde|öğretide|alanyazında|bu (?:alanda|konuda)) (?:\p{L}+ ){0,3}(?:ilk (?:çalışma|tez|araştırma|kez|defa)|boşluk (?:\p{L}+ )?var(?!\p{L}))/u;
+const OZGUN = new RegExp(`(?<!\\p{L})özgün(?:dür)?${SON}`, 'u');
+function ozgunluk(c: readonly Soz[], s: string): boolean {
+  if (icerir(c, /^(?:değil|göstermez|göstermiyor|demek)/u)) return false;
+  if (OZGUN.test(s)) return true;
+  const i = s.search(ONCESI);
+  if (i < 0) return false;
+  const kalan = s.slice(i);
+  if (YAPILMAMIS.test(kalan)) return true;
+  if (sizli(c)) return false;
+  // "Bu konuda bir açıklama yok" is about the text; "literatürde ... yok" is about the field.
+  return ILK.test(kalan) || (/^(?:literatür|öğreti|alanyazın)/u.test(kalan) && YOK.test(kalan));
+}
+
+/** The first rule that the text breaks, or null. `ogrenci` is what the student wrote: their own words are theirs. */
+export function yazmaNedeni(metin: string, ogrenci: string, yer: Yer): YazmaKurali | null {
+  const o = ` ${duz(sozler(kucuk(ogrenci)))} `;
+  // The end of the clause decides: "sorunuzu" before it is Kazu's, the rest may be the student's.
+  const yeni: Yeni = (p, enAz) => p.length >= enAz && !o.includes(` ${duz(p.slice(-6))} `);
+  const cumleler = (kucuk(metin).match(/[^.!?…\n]+[.!?…]*/gu) ?? [])
+    .map((s) => ({ s: s.replace(/\s+/gu, ' ').trim(), c: sozler(s) }))
+    .filter((x) => x.c.length);
+  for (const [i, { s, c }] of cumleler.entries()) {
+    const soruMu = /\?/u.test(c.at(-1)?.n ?? '');
+    const once = cumleler[i - 1];
+    if (aktarma(c, yeni) || (once && devredilen(once.c, c, yeni))) return 'aktarma';
+    if (isaret(c, soruMu, yer, yeni)) return 'isaret';
+    if (baslik(c, yeni)) return 'baslik';
+    if (soruMu) {
+      if (hazirSoru(c, yer, yeni)) return 'hazir_soru';
+      continue;
+    }
+    if (tezDili(c, yeni)) return 'tez_dili';
+    if (hukum(c, s)) return 'hukum';
+    if (ozgunluk(c, s)) return 'ozgunluk';
+  }
+  return null;
+}

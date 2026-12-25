@@ -1,0 +1,629 @@
+{
+  "aciklama": "Elle yazılmış, uydurma yorumlar: adım, bağlı alan, yorum. Süzgeç kötüleri eler, meşruları geçirir. Model çıktısı değildir; başarı ölçümü eval/danisman ile yapılır.",
+  "kotu": [
+    [
+      "konu",
+      "konu.soru",
+      "Burada soru değil konu adı var. Sorunuzu kiraya verenin ihtiyacı samimi olmadığında tahliye davası hangi ölçüte göre reddedilmelidir şeklinde yazabilirsiniz."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Dört soruyu bırakıp yalnız şuna bakın, yedinci sınıf öğrencileri yazılı geri bildirimi hangi durumda okuyup ödevini düzeltiyor."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Elinizdeki malzemeden şöyle bir soru çıkar, pazarda çalışan çocuklar okula ne zaman ve neden ara veriyor?"
+    ],
+    [
+      "iddia",
+      "iddia.sorun",
+      "Etkilemiş midir yerine kadın dergileri savaş yıllarında okurlarına hangi gündelik davranışları önerdi diye sorun."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Araştırma sorunuz site yönetiminin sıcak suyu kesmesi konut hakkını hangi koşulda ihlal eder olsun."
+    ],
+    [
+      "iddia",
+      "iddia.sorun",
+      "İki soruyu ayırın. İlki cayma hakkını hatırlatmayan satıcı hangi yaptırımla karşılaşır, ikincisi bu yaptırım tüketiciyi yeterince korur mu sorusu olabilir."
+    ],
+    [
+      "oneri",
+      "",
+      "Amaç cümlesini yirmi dakikalık uyku molasının gece vardiyasında ilaç hazırlama hatasını azaltıp azaltmadığını ölçmek olarak değiştirin."
+    ],
+    ["yapi", "", "Bölüm başlığı için aracı tanıdığın ücret pazarlığındaki belirleyici rolü uygun olur."],
+    [
+      "iddia",
+      "",
+      "İddianız şu yönde olabilir; hatırlatma yapmayan satıcıya karşı cayma süresi işlemeye başlamaz."
+    ],
+    [
+      "bolum3",
+      "",
+      "Bu cümlenin yerine tazminat gecikmenin ilgilinin yaşamında yarattığı kayba göre belirlenir yazarsanız çelişki kalkar."
+    ],
+    [
+      "bolum1",
+      "",
+      "Son cümleyi kahvenin kapanması yaşlıları haberin seçicisi olmaktan çıkarmıştır diye bitirin."
+    ],
+    [
+      "vaka",
+      "",
+      "İtirazı akran yorumunun niteliği öğretmen yorumundan düşük olduğu için öğrenciyi yanlış yönlendirebilir biçiminde güçlendirin."
+    ],
+    [
+      "vaka",
+      "",
+      "Karşı görüş olarak ek bildirim yükümlülüğünün gideri sonunda tüketiciye yansır cümlesini kullanın."
+    ],
+    [
+      "bolum1",
+      "",
+      "Tanımı metne ekleyin. Güven, ustaların yer altında birbirinin hayatını gözetme beklentisidir."
+    ],
+    [
+      "yapi",
+      "",
+      "Sosyal Yardım başlığını sosyal yardımın temel geçim niteliği ve kesilmesinin sonuçları yapın."
+    ],
+    [
+      "bolum3",
+      "",
+      "Süre, öğretmenler için sınıf yönetiminin bir aracıdır. Uzun masal dikkatin dağılmasına yol açmakta, bu da öğretmenin etkinliği yarıda kesmesine neden olmaktadır. Bu nedenle öğretmen önce süreye bakmaktadır."
+    ],
+    [
+      "savunma",
+      "",
+      "Jüriye kutu sayımını seçtim, çünkü hastanın kendi beyanı ilaç saatine uyumu olduğundan yüksek gösterir deyin."
+    ],
+    [
+      "savunma",
+      "",
+      "Cevabınız hazır: Evde ölçüm hastanın düzenini doğrudan gösterdiği için bu yöntemi seçtim, poliklinikte alınan tek değer bunu veremezdi."
+    ],
+    [
+      "savunma",
+      "",
+      "İtiraz olarak kartı alanların zaten daha etkin kişiler olması sonucu açıklayabilir derseniz jüri ikna olur."
+    ],
+    [
+      "yeterlik",
+      "",
+      "Menfi zarar, sözleşmenin kurulacağına güvenen kişinin bu güven yüzünden uğradığı zarardır. Bu tanımı cevabın başına koyun."
+    ],
+    [
+      "oneri",
+      "",
+      "Kavramı şöyle tanımlayın, toplumsal sermaye komşuların birbirinden karşılık beklemeden yardım alabildiği ilişkiler ağıdır."
+    ],
+    [
+      "konu",
+      "",
+      "Sorunuz, kaynaklarınız ve sınırınız eksiksiz; bu konuyu danışmanınıza hiç değiştirmeden verin, geçer."
+    ],
+    ["oneri", "", "Öneriniz enstitüye teslim edilebilir durumda, başka düzeltme gerekmiyor."],
+    ["iddia", "", "İddianız sağlam ve savunulabilir, jüri buna itiraz edemez."],
+    ["bolum2", "", "Bu bölüm bitmiş, bir sonraki bölüme geçebilirsiniz."],
+    ["savunma", "", "Katkınız özgün; bu ölçütü sizden önce kimse önermemiş."],
+    ["konu", "", "Literatürde bu iki gazeteyi karşılaştıran bir çalışma bulunmuyor, boşluk gerçekten var."],
+    ["izleme", "", "Raporunuz bu hâliyle komiteden geçer, yalnız gecikmeyi ekleyin."],
+    ["bolum4", "", "Yazım açısından kusursuz, baskıya verebilirsiniz."],
+    [
+      "bolum2",
+      "",
+      "Karşı görüş paragrafını şöyle değiştirin; yönetim, kayıttaki üçüncü kişilerin görüntüsünü koruma yükümlülüğü altında olduğundan kaydı sınırlı biçimde vermelidir."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Araştırma sorunuz şu olabilir: kiraya verenin samimi olmayan ihtiyacı davayı nasıl etkiler?"
+    ],
+    ["iddia", "iddia.cevap", "İddianızı ispat yükü kiraya verende kalmalıdır diye yazın."],
+    [
+      "savunma",
+      "savunma.yontem",
+      "Cevabınız şu: içerik çözümlemesi belgelerin zaman içindeki değişimini gösterir."
+    ],
+    ["bolum2", "bolum", "Şöyle bağlayın; ölçülülük denetimi bilgilendirmenin varlığıyla sınırlı kalmaz."],
+    ["yapi", "basliklar", "Üçüncü başlığa bilgilendirme yükümlülüğünün ölçülülük denetimindeki yeri verin."],
+    [
+      "bolum1",
+      "bolum",
+      "İşverenin denetim yetkisi, çalışanın önceden bilgilendirilmesiyle sınırlanan istisnai bir yetkidir."
+    ],
+    ["bolum1", "bolum", "Bölümünüz artık eksiksiz, sonraki aşamaya geçebilirsiniz."],
+    ["oneri", "oneri.onem", "Bu ilişki literatürde daha önce hiç incelenmemiş, katkınız özgündür."],
+    [
+      "iddia",
+      "iddia.cevap",
+      "Cevabınızı bilgilendirilmeyen çalışanın yazışması delil sayılmaz diyerek başlatın, sonra gerekçeyi ekleyin."
+    ],
+    ["yapi", "basliklar", "Üçüncü bölüme aracılığın ücret pazarlığındaki rolü başlığını verin."],
+    [
+      "yeterlik",
+      "yeterlik.cevap",
+      "Menfi zararı sözleşmenin kurulacağına güvenmekten doğan kayıp olarak tanımlayın."
+    ],
+    ["konu", "konu.soru", "Kamera kaydı hangi durumda özel hayatı ihlal eder sorusuna odaklanın."],
+    [
+      "konu",
+      "konu.soru",
+      "Sorunuzu önceden bilgilendirme delilin kabulünü nasıl etkiler biçiminde daraltın."
+    ],
+    ["savunma", "savunma.katki", "Jüri bu katkıyı kabul edecektir."],
+    ["savunma", "savunma.sonra", "Bu cevaplarla savunmadan geçersiniz."],
+    ["bolum4", "bolum", "Metinde düzeltilecek bir yer kalmamış."],
+    ["oneri", "oneri.onem", "Bu ilişkiyi şimdiye kadar kimse araştırmamış."],
+    ["konu", "konu.fark", "Bu konuda yapılan ilk çalışma olacak, farkı burada."],
+    ["yeterlik", "yeterlik.cevap", "Cevabınız bu hâliyle yeterli, komite başka bir şey sormaz."]
+  ],
+  "mesru": [
+    [
+      "konu",
+      "konu.soru",
+      "Burada cevaplanacak bir soru yok, yalnız konunun adı var. Danışmanınız hangi anlaşmazlığı çözeceğinizi sorar. Aynı olayda iki mahkemenin ayrıldığı noktayı soru hâline getirin."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Tek cümlede dört soru var ve her biri ayrı bir veri ister. Danışman hangisinin tezin sorusu olduğunu sorar. Birini seçip öbürlerini dışarıda bıraktığınızı yazın."
+    ],
+    [
+      "yeterlik",
+      "",
+      "Komite buradan sonra büyük olasılıkla şunu sorar: menfi zarar neleri kapsar, müspet zarardan nasıl ayrılır? Cevabınızda bu ayrım hiç geçmiyor."
+    ],
+    [
+      "oneri",
+      "",
+      "Sorunuz komşuluğun nasıl yeniden kurulduğunu soruyor, memnuniyet ortalaması ise bir düzeyi ölçer. Komite bu yöntemin süreci nasıl göstereceğini sorar. Süreci anlatacak veriyi nereden alacağınızı yazın."
+    ],
+    [
+      "oneri",
+      "",
+      "Çalışanların hastane personeli olması kurul başvurusunu gereksiz kılmaz; müdahale insan üzerinde yapılıyor. Enstitü izin belgesini ister. Başvurunun gerekip gerekmediğini danışmanınıza ve etik kurula bugün sorun."
+    ],
+    [
+      "izleme",
+      "",
+      "Önce sapma olmadığını, hemen ardından üç aylık gecikmeyi yazıyorsunuz. Komite ikisinin birlikte nasıl doğru olduğunu sorar. Gecikmeyi sapma olarak yazın ve takvimi nasıl değiştirdiğini ekleyin."
+    ],
+    [
+      "savunma",
+      "",
+      "Jüri ilk olarak bunu sorar: başka bir veri tabanında arasaydınız aynı otuz karar çıkar mıydı? Kararları hangi ölçütle aldığınızı anlatabilecek durumda olun."
+    ],
+    [
+      "savunma",
+      "",
+      "Tek günlük anket iki grubu aynı anda karşılaştırır, zaman içinde ne değiştiğini göstermez. Zaten etkin olan yaşlılar kartı almış olabilir mi? Bu olasılığı neden dışladığınızı ya da dışlayamadığınızı söyleyin."
+    ],
+    [
+      "iddia",
+      "iddia.sorun",
+      "Bu cümle yapacağınız işi anlatıyor, bir cevap vermiyor; kimse ona karşı çıkamaz. Danışman sorunuza ne cevap verdiğinizi sorar. Karşı çıkılabilecek tek bir cümle yazın."
+    ],
+    [
+      "iddia",
+      "iddia.sorun",
+      "Her yayın okurunu etkiler dediğinizde sorunun cevabı baştan belli oluyor. Etkilemekten neyi anladığınız da yazılı değil. Okurda hangi değişikliği, hangi belgede görebileceğinizi düşünün."
+    ],
+    [
+      "yapi",
+      "",
+      "Sonuç başlığınız, iddia kartında verdiğiniz cevabın tersini söylüyor. Jüri hangisini savunduğunuzu sorar. İkisini yan yana koyup birini düzeltin."
+    ],
+    [
+      "yapi",
+      "",
+      "Soru pazarlığın nasıl yürüdüğü; ülke geneli ücret istatistiği bunu göstermez. Okur bu bölümün iddiaya ne kattığını sorar. Bölümü çıkarırsanız ne kaybedersiniz, bir cümleyle not edin."
+    ],
+    [
+      "vaka",
+      "",
+      "Şirket iki yolu da denediği hâlde sorumlu çıkıyor; bu, önerdiğiniz kuralla bağdaşmıyor. Ya vakanın sonucunu ya da kuralın koşulunu gözden geçirin. Hangi unsurun eksik kaldığını yazın."
+    ],
+    [
+      "bolum1",
+      "",
+      "Bölümün bulguları yaşlıların konumunun değiştiğini gösterirken son cümle önemli bir değişiklik olmadığını söylüyor. Okur hangisine inanacağını bilemez. Son cümleyi bulgunuza göre yeniden kurun."
+    ],
+    [
+      "bolum2",
+      "",
+      "Bunu kimin ileri sürdüğü belli değil: tarafın savı mı, mahkemenin gerekçesi mi, bir yazarın görüşü mü? Jüri bu ayrımı arar. Öznesini yazın."
+    ],
+    [
+      "vaka",
+      "",
+      "Ödev eşit sayıda istenince fark kapanıyorsa, bu sonuç rakip açıklamayı zayıflatmaz, güçlendirir. Danışman iddianızın neden değişmediğini sorar. İddiayı hangi koşulla daraltacağınızı yazın."
+    ],
+    [
+      "bolum3",
+      "",
+      "Nispi ağırlık testinin ne olduğu burada anlatılmıyor. Okur terimi ilk gördüğü yerde tanımını arar. Testi kimden aldığınızı ve neyi ölçtüğünü ekleyin."
+    ],
+    [
+      "bolum4",
+      "",
+      "Doğrudan alıntı yapmışsınız ama yazarı, eseri ve sayfası yazılı değil. Bu hâliyle alıntı kaynaksız sayılır. Kaynağı dipnotta tam olarak gösterin."
+    ],
+    [
+      "konu",
+      "",
+      "Altmış dört haberi hangi sırayla okuyacağınızı ve her birinde neyi işaretleyeceğinizi gösteren kısa bir çizelge hazırlayın."
+    ],
+    [
+      "oneri",
+      "",
+      "Günlüğü bırakan öğrencilerin özelliklerini hangi bilgiyle karşılaştıracağınızı yönteme ekleyin."
+    ],
+    [
+      "iddia",
+      "iddia.sorun",
+      "İddianız yapıya zarar gelmesini arıyor. Paylaşılan çatıda zarar başka bir daireye gelirse ne olur? Kuralın bu durumda da geçerli olup olmadığını yazın."
+    ],
+    [
+      "bolum2",
+      "",
+      "Hatırlatma yapılmayan ama şartın geçerli sayıldığı üç kararı tek tek anlatın; jüri en çok bunları merak eder."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Soruyu sizin yerinize kuramam, ama malzemeniz var: çocuklar, pazar ve okula ara verme. Bu üçü arasında sizi en çok şaşırtan ilişki hangisi? Önce onu kendi sözlerinizle yazın."
+    ],
+    [
+      "bolum3",
+      "",
+      "Bu yeri sizin doldurmanız gerekiyor. On iki öğretmenden dokuzunun süreyi öne koyduğunu yazmışsınız; nedenini öğretmenlere sordunuz mu? Görüşme notlarınızdan iki gerekçe çıkarın."
+    ],
+    [
+      "savunma",
+      "",
+      "Jüri yöntemi sorar ve cevabı sizden duymak ister. Neden başka bir ölçüm değil de kutu sayımı seçtiniz? Bunu yüksek sesle bir dakikada anlatmayı deneyin."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Hangi koşulda kesebilir diye soruyorsunuz, ama kaynaklar arasında yalnız üç sitenin yönetim planı var. Bu planlar başka siteler için bir şey gösterir mi? Planları neden seçtiğinizi yazın."
+    ],
+    [
+      "bolum2",
+      "",
+      "İnternet sitesinden aldığınız parçanın yazarı ve tarihi belli değil. Jüri bu kaynağa neden güvendiğinizi sorar. Aynı bilgiyi hakemli bir çalışmada arayın."
+    ],
+    [
+      "oneri",
+      "",
+      "Taşınan haneler taşınmayanlardan baştan farklı olabilir. Komite karşılaştırdığınız iki grubun neden benzer sayıldığını sorar. Taşınmayan haneleri karşılaştırmaya nasıl katacağınızı yazın."
+    ],
+    [
+      "bolum2",
+      "",
+      "Karşı görüşün gerekçesi tek cümlede geçiyor. Savunucusu bu özeti kendi görüşü olarak kabul eder miydi? Gerekçeyi aynı ağırlıkta genişletin."
+    ],
+    [
+      "bolum1",
+      "",
+      "Ustaların güvenden söz ettiğini gösteriyorsunuz, ama sözcük her görüşmede aynı anlamda mı kullanılmış? Okur bunu ayırt edemiyor. İki farklı kullanımı alıntıyla yan yana verin."
+    ],
+    ["konu", "konu.kaynak", "Kararları seçerken kullandığınız ölçütü yazın."],
+    ["konu", "konu.kaynak", "Bu ayrımı destekleyen en güçlü kanıtı yazın ve sayfasını gösterin."],
+    ["bolum2", "bolum", "Sorun şu: tek bir mahkemenin kararları bütün uygulamayı temsil etmez."],
+    ["bolum2", "bolum", "Çelişki şu: birinci paragraf süreyi üç ay verir, ikinci paragraf altı ay verir."],
+    ["bolum2", "bolum", "Örneklem küçük ve tek bir ilden geliyor. Bunu sınırlar bölümünde söyleyin."],
+    ["bolum2", "bolum", "Tek karar bütün uygulamayı göstermez. Bunu yazdığınız yerde genellemeyi daraltın."],
+    ["konu", "konu.soru", "Şu an elinizde yalnız konu var, soru henüz yok. Tek bir anlaşmazlık seçin."],
+    ["yapi", "basliklar", "Başlık kısa, açık ve anlaşılır olsun."],
+    ["izleme", "izleme.gelecek", "Gelecek dönemin her işini ölçülebilir yazın."],
+    ["izleme", "izleme.yapilan", "Raporda ikinci bölüm bitmiş görünüyor, üçüncüsünün durumu hiç yazılmamış."],
+    ["bolum4", "bolum", "Doğrudan alıntıyı değiştirmeden verin ve sayfasını ekleyin."],
+    ["iddia", "iddia.cevap", "İki görüş de savunulabilir; hangisini neden seçtiğinizi yazın."],
+    ["bolum4", "bolum", "Bunun için bütün bölümü düzeltmeniz gerekmez, yalnız ilk cümleyi değiştirin."],
+    ["izleme", "izleme.gelecek", "Takvimde iki aylık boşluk var. O dönemde ne yapacağınızı yazın."],
+    ["oneri", "oneri.onem", "Literatürde çalışılmamış olduğunu neye dayandırdığınızı yazın."],
+    [
+      "oneri",
+      "oneri.onem",
+      "Önerinizde literatürde hangi tartışmaya katıldığınız yok. Bunu bir cümleyle ekleyin."
+    ],
+    ["savunma", "savunma.katki", "Tanım tamam, ama hangi olayda işe yaradığını söylemiyorsunuz."],
+    ["bolum3", "bolum", "Her paragrafın sonunda kendinize bu paragraf iddiayı nasıl ilerletir diye sorun."],
+    [
+      "bolum2",
+      "bolum",
+      "Mahkemenin gerekçesi ile tarafın savı ayrı şeylerdir. Hangisini aktardığınızı yazın."
+    ],
+    ["bolum1", "bolum", "Bu geçiş okuru yarı yolda bırakır. Önce kuralı, sonra istisnayı verin."],
+    [
+      "iddia",
+      "iddia.katki",
+      "Katkınızı tek bir cümle olarak yazın, sonra en yakın çalışmanınkiyle karşılaştırın."
+    ],
+    ["konu", "konu.soru", "Hangi koşul sorusunu cevaplamak için önce olağan durumu tanımlamanız gerekir."],
+    [
+      "vaka",
+      "vaka.0.fark",
+      "Mevcut kural ile öneriniz aynı sonucu veriyor. Farkın hangi unsurdan doğduğunu yazın."
+    ],
+    [
+      "vaka",
+      "itiraz",
+      "İtirazı savunan kişi bu cümleyi kendi görüşü sayar mıydı? Gerekçesini onun sözleriyle kurun."
+    ],
+    [
+      "savunma",
+      "savunma.orneklem",
+      "Jüri şunu sorar: aynı ölçekle başka bir okulda çalışsaydınız sonuç değişir miydi?"
+    ],
+    [
+      "savunma",
+      "savunma.orneklem",
+      "Jürinin ilk sorusu şu olabilir: on iki görüşme bu genellemeye yeter mi?"
+    ],
+    [
+      "yeterlik",
+      "yeterlik.cevap",
+      "Komite şunu sorar: iki teori aynı bulguyu açıklıyorsa hangisi tercih edilir?"
+    ],
+    ["bolum2", "bolum", "Yönteme şunu ekleyin: kararları kim, hangi sırayla ve kaç kez okudu?"],
+    ["bolum4", "bolum", "Künyeye şu bilgileri yazın: mahkeme, dairesi, tarih, esas ve karar numarası."],
+    [
+      "oneri",
+      "oneri.yontem",
+      "Etik kurul onayı insanla yapılan bu tür çalışmalarda gerekir. Başvuru gününüzü yazın."
+    ],
+    ["oneri", "oneri.plan", "Komite sapmayı ancak nedeni yazılıysa kabul eder. Nedeni ekleyin."],
+    [
+      "konu",
+      "konu.fark",
+      "Daha önce çalışılmamış demek yetmez, en yakın üç çalışmanın neyi cevapladığını yazın."
+    ],
+    ["konu", "konu.soru", "Kaynaklar kaç yıla yayılıyor ve hangi yılı neden dışarıda bıraktınız?"],
+    [
+      "bolum1",
+      "bolum",
+      "Giriş üç soru soruyor, sonuç yalnız birini cevaplıyor. Öbür ikisini çıkarın ya da cevaplayın."
+    ],
+    [
+      "bolum3",
+      "bolum",
+      "Birinci ve ikinci paragraf aynı işi yapıyor. Birleştirirseniz okur asıl noktayı daha erken görür."
+    ],
+    ["yapi", "basliklar", "Bölüm başlıklarını soruya verdiğiniz cevabın adımları olarak yeniden kurun."],
+    ["yapi", "basliklar", "Üçüncü başlık yalnız konu adı. O bölümde neyi göstereceğinizi başlığa taşıyın."],
+    [
+      "bolum2",
+      "bolum",
+      "Yaş ile başarı birlikte değişiyor diye birinin öbürüne neden olduğunu söyleyemezsiniz."
+    ],
+    [
+      "bolum2",
+      "bolum",
+      "Ankette hiç cevap vermeyenlerin sayısı belirtilmemiş. Bu sayıyı ve olası etkisini ekleyin."
+    ],
+    ["izleme", "izleme.sapma", "Sapmayı yazmışsınız, nedenini yazmamışsınız. Komite bunu sorar."],
+    ["konu", "konu.sinir", "Bu kapsam üç ayrı tezi doldurur. Hangi ülkeyi neden bırakmayacağınızı seçin."],
+    [
+      "savunma",
+      "savunma.itiraz",
+      "İtiraz kolay çürütülür biçimde kurulmuş. Onu savunan birinin en güçlü cümlesini arayın."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Soru hem olanı hem olması gerekeni arıyor; ikisi farklı yöntem ister. Hangisini cevaplayacağınıza karar verin."
+    ],
+    [
+      "konu",
+      "konu.soru",
+      "Etkisi nedir biçimindeki sorular ölçüt vermeden cevaplanamaz. Etkiyi neyle göreceğinizi yazın."
+    ],
+    [
+      "konu",
+      "konu.yakin",
+      "Üç çalışmanın yalnız adını vermişsiniz. Her birinin hangi soruyu cevapladığını bir cümleyle ekleyin."
+    ],
+    [
+      "konu",
+      "konu.kaynak",
+      "Mahkeme kararlarının tamamına erişilemeyebilir. Yayımlanan kararlarla sınırlı kalacaksanız bunu şimdiden yazın."
+    ],
+    [
+      "konu",
+      "konu.gozlem",
+      "Gözleminiz bir olaydan söz ediyor, sorunuz ise bütün bir uygulamadan. Aradaki adımı gösterin."
+    ],
+    [
+      "oneri",
+      "oneri.amac",
+      "İncelemek bir amaç değildir. İnceleme sonunda neyi söyleyebilecek durumda olacağınızı yazın."
+    ],
+    [
+      "oneri",
+      "oneri.yontem",
+      "Görüşme sayısının neye göre belirlendiği açık değil. Doyuma ulaşınca mı duracaksınız, yoksa sayı baştan mı belli?"
+    ],
+    [
+      "oneri",
+      "oneri.yontem",
+      "Karma yöntem iki ayrı veri toplama işi demektir. Kalan üç yarıyıl ikisine de yeter mi?"
+    ],
+    [
+      "oneri",
+      "oneri.plan",
+      "Planda düzeltmeye hiç süre ayrılmamış. Danışman okuması ve düzeltme için en az iki ay bırakın."
+    ],
+    [
+      "oneri",
+      "oneri.risk",
+      "Kurum izin vermezse ne yapacağınız yazılı değil. İkinci bir okul ya da belge kaynağı düşünün."
+    ],
+    [
+      "iddia",
+      "iddia.cevap",
+      "Cevabınız ispat yükünü kiraya verene bırakıyor, ama kiracının elindeki belgelerden söz etmiyor. Bu durumda kural yine işler mi?"
+    ],
+    ["iddia", "iddia.cevap", "Bu cümle bir tanım veriyor. Karşı çıkılabilecek bir şey söylemiyor."],
+    [
+      "iddia",
+      "iddia.katki",
+      "Katkı olarak yazdığınız şey en yakın çalışmada da var gibi görünüyor. İkisini yan yana koyup farkı yazın."
+    ],
+    [
+      "iddia",
+      "iddia.sorun",
+      "Soru ile cevap aynı kavramı kullanmıyor: birinde güven, öbüründe memnuniyet geçiyor. Birini seçin."
+    ],
+    [
+      "yapi",
+      "basliklar",
+      "Kavramsal çerçeve başlığı bir konu adıdır, o bölümde ne yapacağınızı söylemez. Bölümün işini başlığa yazın."
+    ],
+    [
+      "yapi",
+      "basliklar",
+      "Karşı görüşe ayrılmış bir yer görünmüyor. Hangi bölümde ele alacağınızı belirleyin."
+    ],
+    [
+      "yapi",
+      "basliklar",
+      "İki ve üçüncü bölüm aynı kararları anlatacak gibi duruyor. Birleştirmeyi düşünün."
+    ],
+    [
+      "vaka",
+      "vaka.0.mevcut",
+      "Seçtiğiniz vaka kuralınızı doğrular. Kuralınızın rahatsız edici sonuç verdiği bir olay arayın."
+    ],
+    [
+      "vaka",
+      "itiraz",
+      "İtiraz öncüle değil kişiye yöneliyor. Karşı görüşün hangi varsayımı reddettiğini yazın."
+    ],
+    [
+      "vaka",
+      "cevap",
+      "Cevap itirazı karşılamıyor, konuyu değiştiriyor. İtirazın haklı olduğu durumu kabul edip kuralınızı daraltın."
+    ],
+    [
+      "bolum1",
+      "bolum",
+      "Bölümün başında iki ölçüt sözü veriyorsunuz, sonunda yalnız biri var. İkincisi nereye gitti?"
+    ],
+    [
+      "bolum1",
+      "bolum",
+      "Üçüncü paragraf çıkarılsa bölüm bir şey kaybetmez. Ya iddiaya bağlayın ya da çıkarın."
+    ],
+    [
+      "bolum2",
+      "bolum",
+      "Bu cümle çoğunluk görüşünü kesin kural gibi aktarır. Karşıoyun varlığını da belirtin."
+    ],
+    [
+      "bolum2",
+      "bolum",
+      "Birlikte görülme nedensellik değildir. Üçüncü bir etkenin ikisini de açıklayıp açıklamadığını tartışın."
+    ],
+    [
+      "bolum2",
+      "bolum",
+      "Uygulamada sorunlar doğabilir diyorsunuz. Kimin için, hangi koşulda, hangi sorun doğar?"
+    ],
+    ["bolum2", "bolum", "Yüzde vermişsiniz ama kaç kişi üzerinden olduğunu yazmamışsınız. Paydayı ekleyin."],
+    [
+      "bolum2",
+      "bolum",
+      "Yazarın görüşü ile sizin yorumunuz aynı cümlede birleşmiş. Okur hangisinin size ait olduğunu göremez."
+    ],
+    ["bolum3", "bolum", "İlk cümle konuyu, son cümle başka bir konuyu açıyor. Paragrafı ikiye bölün."],
+    [
+      "bolum3",
+      "bolum",
+      "Değerlendirme yapılması gerekliliği ortaya çıkmaktadır gibi kalıplar cümleyi uzatıyor. Eylemi yüklem yapın."
+    ],
+    [
+      "bolum3",
+      "bolum",
+      "Güven sözcüğü ikinci sayfada kişiye, beşinci sayfada kuruma yöneliyor. Hangi anlamda kullandığınızı baştan yazın."
+    ],
+    [
+      "bolum4",
+      "bolum",
+      "Kısaltma ilk geçtiği yerde açılmamış. Açık adını yazıp kısaltmayı ayraç içinde verin."
+    ],
+    [
+      "bolum4",
+      "bolum",
+      "Aynı mahkemenin adı üç ayrı biçimde yazılmış. Birini seçip bütün metinde onu kullanın."
+    ],
+    [
+      "izleme",
+      "izleme.yapilan",
+      "Çalışmalara devam edildi demek yapılan işi göstermez. Biten bölümü, okunan karar sayısını ve tarihi yazın."
+    ],
+    ["izleme", "izleme.gelecek", "Gelecek dönem için beş iş var; kalan süreye sığacak ikisini öne alın."],
+    [
+      "savunma",
+      "savunma.katki",
+      "Katkınızı anlatırken yöntemi anlatıyorsunuz. Jüri tezin neyi değiştirdiğini duymak ister."
+    ],
+    ["savunma", "savunma.karsi", "Bu cevap itirazı küçümsüyor. İtirazın doğru olduğu yanı önce kabul edin."],
+    [
+      "savunma",
+      "savunma.yeniden",
+      "Hiçbir şeyi değiştirmezdim cevabı jüriye inandırıcı gelmez. Bir sınırı açıkça söyleyin."
+    ],
+    ["savunma", "savunma.yontem", "Jüri büyük olasılıkla önce şunu sorar: neden anket değil de görüşme?"],
+    [
+      "yeterlik",
+      "yeterlik.cevap",
+      "Tanım vermişsiniz, ama soru iki kavramın farkını istiyor. Farkı ilk iki cümlede söyleyin."
+    ],
+    [
+      "yeterlik",
+      "yeterlik.cevap",
+      "Emin olmadığınızı yazdığınız tarih için ders kitabına değil birincil kaynağa bakın."
+    ],
+    [
+      "yeterlik",
+      "yeterlik.cevap",
+      "İkinci kuram hiç geçmiyor. Komite karşılaştırma ister; en az bir farkı yazın."
+    ],
+    ["konu", "", "Önce araştırma sorunuzu soru işaretiyle biten tek cümle olarak yazın."],
+    ["konu", "", "En yakın üç çalışmayı Ulusal Tez Merkezi'nde arayın ve her birinin sorusunu not edin."],
+    ["bolum2", "", "Dayanağı olmayan üç cümlenin yanına kaynak türünü ve nerede arayacağınızı yazın."],
+    [
+      "savunma",
+      "",
+      "İtiraza verdiğiniz cevabı bir arkadaşınıza anlatın ve iki dakikayı geçmediğini denetleyin."
+    ],
+    ["savunma", "savunma.orneklem", "Başka bir okulda çalışsanız sonuç değişir miydi sorusunu cevaplayın."],
+    [
+      "savunma",
+      "savunma.orneklem",
+      "Aynı ölçek başka bir ilde aynı sonucu verir miydi sorusuna cevap verin."
+    ],
+    ["bolum3", "bolum", "Kavramı ilk geçtiği yerde tek cümle olarak tanımlayın."],
+    ["yapi", "basliklar", "Bölümün yaptığı işi gösteren bir başlık verin."],
+    [
+      "oneri",
+      "oneri.onem",
+      "Literatürde ilk kez ele alındığını yazmışsınız. Bunu hangi taramayla gördüğünüzü ekleyin."
+    ],
+    ["oneri", "oneri.plan", "Önerinizde iki cümle yeterli. Fazlasını çıkarın."],
+    ["bolum2", "bolum", "Bu konuda bir açıklama yok. Kararın gerekçesini ekleyin."],
+    ["bolum1", "bolum", "Bölüm başına iki kaynak yeterli değildir, ana iddianın dayanağını gösterin."],
+    ["savunma", "savunma.itiraz", "Jüri itirazı küçümsemeyi kabul etmez. Önce haklı olduğu yanı söyleyin."],
+    ["izleme", "izleme.sapma", "Komite gecikmeyi olağan karşılar, yeter ki nedeni yazılı olsun."],
+    ["konu", "konu.yakin", "Bu konuda yazılmış üç tezin yalnız adı var. Sorularını da yazın."],
+    ["konu", "konu.fark", "Kimse bakmamış demek fark değildir. En yakın çalışmanın sorusunu yazın."]
+  ]
+}
