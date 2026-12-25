@@ -44,6 +44,8 @@ describe('variants of the instruction', () => {
   it('holds a master’s thesis to a smaller contribution and gives no verdict on a doctoral one', () => {
     expect(sistemMetni('konu', false, { duzey: 'yl' })).toContain('Bilime yenilik getirmesini isteme');
     expect(sistemMetni('konu', false, { duzey: 'dr' })).toContain('hüküm verme');
+    expect(sistemMetni('oneri', false, { duzey: 'yl' })).toContain('komite önünde savunulmaz');
+    expect(sistemMetni('oneri', false, { duzey: 'dr' })).not.toContain('savunulmaz');
     expect(sistemMetni('yeterlik', false, { duzey: 'dr' })).toBe(sistemMetni('yeterlik'));
   });
 

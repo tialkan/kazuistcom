@@ -335,7 +335,13 @@ function sureMetni(a: Asama, y: Yolculuk): { gecti: boolean; metin: string } | n
   });
   return {
     gecti: s.tur === 'gecti',
-    metin: ek && s.tur !== 'gecti' ? `${m}. ${doldur(Y.sure.eklendi, { s: ek })}`.replace('..', '.') : m,
+    metin:
+      ek && s.tur !== 'gecti'
+        ? `${m}. ${doldur(a.id === 'savunma' ? Y.sure.eklendi : Y.sure.eklendiAra, { s: ek })}`.replace(
+            '..',
+            '.',
+          )
+        : m,
   };
 }
 

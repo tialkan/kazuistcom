@@ -115,6 +115,10 @@ export interface Dal {
   hukukDisi?: true;
 }
 
+/** The task text of the proposal speaks of the doctoral committee; a master's proposal has none. */
+const YL_ONERI_EKI =
+  'Yüksek lisans önerisi komite önünde savunulmaz; yazılı olarak enstitüye verilir. Komite üyesi gibi değil, danışman gibi oku; savunmadan ve komiteden söz etme.';
+
 /** Outside law the hard case gives way to a rival explanation. Kazu asks for it and never supplies one. */
 const RAKIP_GOREVI = `Öğrenci bulgusunu rakip açıklamayla, sağlamlık denemesiyle ve karşı görüşle sınıyor. Şunlara bak:
 - Rakip açıklama aynı bulguyu gerçekten açıklar mı, yoksa kolay çürütülsün diye mi seçilmiş?
@@ -138,5 +142,6 @@ export const sistemMetni = (g: GorevId, dipnotlu = false, dal: Dal = {}) =>
     ...(dipnotlu ? [DIPNOT_KURALI] : []),
     `Bu adım:\n${g === 'vaka' && dal.hukukDisi ? RAKIP_GOREVI : GOREVLER[g]}`,
     ...(dal.duzey && KATKI.includes(g) ? [DUZEY_EKI[dal.duzey]] : []),
+    ...(dal.duzey === 'yl' && g === 'oneri' ? [YL_ONERI_EKI] : []),
     ...(dal.hukukDisi ? [HUKUK_DISI_EKI] : []),
   ].join('\n\n');
