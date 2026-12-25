@@ -11,7 +11,8 @@
 #                      changed. Runs every 15 minutes, so a deletion request is not lost with the server.
 #   backup.sh reopened <account id>
 #                      takes an account off the deletion list after support has reopened it.
-#   backup.sh expire   retention and prune only, for the case where the backup itself has been failing for days.
+#   backup.sh expire   retention and prune only. Runs daily on its own timer, so that old backups go even while the
+#                      backup itself is failing; the last database backup always stays.
 #   backup.sh snapshots
 #                      lists snapshots.
 #
@@ -74,8 +75,10 @@ case "$MODE" in
   expire)
     check_retention
     take_lock 1200
+    [ ! -e "$WORK_DIR/restore-pending" ] || die "a restore is not finished (restore.sh)"
     expire_snapshots
     prune_repository
+    check_oldest
     exit 0
     ;;
   run) ;;
