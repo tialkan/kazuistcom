@@ -4,7 +4,7 @@ slug: gizlilik
 route: /hukuki/gizlilik
 lang: tr
 binding: true
-version: 2026-12-25.1
+version: 2026-12-25.2
 date: 2026-12-25
 status: taslak
 ---
@@ -12,8 +12,8 @@ status: taslak
 > TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürümde platform yapay zekâsı, satış kayıtları ve
 > hesapta saklama çıkarıldı (ilk yayında kapalı; content/hukuki/README.md, "Kapalı özellikler"), anahtarın yalnız açık
 > sekmede durduğu yazıldı ve ihlal bildirimine 72 saat eklendi (Kurul'un 24 Ocak 2019 tarihli ve 2019/10 sayılı kararı,
-> kvkk.gov.tr/Icerik/5362, 25 Aralık 2026'da okundu). Yedek süresi hedeftir: altyapı bunu yol haritası 2.1 ile kurar,
-> bugünkü betik daha uzun saklar (infra/backup/backup.sh). 3. bölümdeki işaret bu yüzden açıktır.
+> kvkk.gov.tr/Icerik/5362, 25 Aralık 2026'da okundu). 3. bölümdeki yedek süresi
+> infra/backup/lib.sh'e göre yazıldı (.2); işaret, yedek sağlayıcısı seçilene kadar açıktır.
 
 Bu politika, Kazuist'in kişisel verileri nasıl koruduğunu anlatır. Yasal bilgilendirme
 [aydınlatma metnindedir](/hukuki/aydinlatma); bu sayfa onu tamamlar.
@@ -53,8 +53,27 @@ içinde vazgeçebilirsiniz, süre bitince hesap verileri silinir.
 
 Hesap silindiğinde koşul kabulü, bilgilendirme, izin ve denetim kayıtlarında kimliğiniz yerine tek yönlü özet kalır.
 
-Silinen veriler yedeklerde en çok 30 gün daha kalabilir; bu sürenin sonunda yedekten de silinir [DOĞRULANACAK: yedek
-döngüsünün 30 günün altına indiği, yol haritası 2.1; yedek sağlayıcısının ayrıca kopya tutup tutmadığı].
+### Yedekler
+
+Kayıp ve arızaya karşı şifreli yedek alırız. Sildiğiniz veri yedeklerde bir süre daha kalır:
+
+- Yedekleme düzenli çalışırken bu süre en çok 30 gündür. Bir yedek 21 gün saklanır; kalan süre, temizliğin ve yedek
+  sağlayıcısının kendi kopyalarının payıdır [DOĞRULANACAK: seçilen yedek sağlayıcısının silinen dosyayı en çok 7 gün
+  tuttuğu].
+- Yedekleme arızalanır ve yeni yedek alınamazsa eski yedekler yine silinir, ama veri tabanının son yedeği durur, çünkü
+  elimizdeki tek kopya odur. Onun süresi, arıza giderilene kadar uzar. Sunucu ya da yedek deposu hiç çalışmıyorsa silme de
+  arıza bitene kadar bekler.
+
+Yedekten geri dönmemiz gerekirse:
+
+- Silinmesini istediğiniz hesabı yeniden kapatır ve sileriz. Bunun için hesap numaranızı, silme isteğinizin ve silmenin
+  tarihini ayrı bir listede tutarız; listede adınız ve e-posta adresiniz yoktur. Yedekleme düzenli çalışırken bu kayıt,
+  hesabınız silindikten 23 gün sonra listeden çıkar; listenin yedekteki eski kopyaları en çok 9 gün sonra silinir.
+- Sunucu birden kaybolursa son 15 dakikada gönderilen hesap silme istekleri listede olmayabilir.
+- Yedekten sonra tek tek sildiğiniz kayıtlar (örneğin bir not) ve geri aldığınız izinler eski haline dönebilir. Böyle bir
+  geri dönüşü kullanıcılara duyururuz; silme ya da geri alma işlemini yeniden yapmanız gerekebilir.
+
+### Satış kayıtları
 
 Kredi satışı henüz açılmamıştır; satış ve fatura kaydı oluşmaz.
 

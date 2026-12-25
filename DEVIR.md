@@ -1,3 +1,12 @@
+## 25 Aralık 2026, yedek süresi ve silme listesi metinlerde (hukuk-uyum/yedek-suresi)
+
+- `gizlilik` ve `aydinlatma` 2026-12-25.2 sürümünde, hâlâ taslak. 30 gün yalnız yedekleme düzenli çalışırken geçerlidir;
+  arıza ve geri yükleme istisnaları metinde yazılı.
+- `docs/kvkk/envanter.md`: satır 29 güncel, satır 35 silme listesi, açık madde 6 (erişim günlüğü) kapandı.
+- Yedek arızalıyken de süresi dolan yedekler gider: `kazuist-expire.timer` (günlük). Yalnız son veritabanı yedeği kalır ve silme
+  listesi o yedek durdukça kayıtlarını tutar (`list_keep_days`).
+- Yedek sağlayıcısı seçilince: `gizlilik.md` 3. bölümdeki işaret, `aydinlatma.md` 4 ve 5, envanter satır 29 ve 35.
+
 ## 25 Aralık 2026, altyapi: küçük kurulum ve 30 günün altında yedek (altyapi/kucuk-kurulum, yol haritası 2.1)
 
 - İlk yayının dosyası `infra/docker-compose.launch.yml` (8 GB, worker-py yok, sınırların toplamı 4.544 MB). `prod.yml` tam

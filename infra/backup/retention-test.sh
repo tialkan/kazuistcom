@@ -8,7 +8,8 @@
 # 2. Lets the clock run 20 more days without a new backup of the abandoned tag; after every day no snapshot is older
 #    than KEEP_DAYS and at least 7 daily copies are left.
 # 3. A 6 MB random file that is only in an expired snapshot is really gone from the repository after prune.
-# 4. With only one old database snapshot left, the script keeps it and fails loudly.
+# 4. With only one old database snapshot left, the script keeps it, removes the rest and fails loudly; the deletion list
+#    then keeps its rows as long as that copy exists.
 # 5. A provider that keeps deleted files too long, or an unknown period, is refused.
 
 JOB=retention-test
@@ -100,7 +101,11 @@ log "20 more days ok" "\"ages\":\"$left\""
 
 # 4. Backups stop: the last copy stays and the job fails.
 t=$((now + 60 * day))
-if (KAZUIST_BACKUP_NOW=$t expire_snapshots) 2>/dev/null; then die "an outdated last copy was accepted"; fi
+[ "$(KAZUIST_BACKUP_NOW=$((now + 20 * day)) list_keep_days)" = "$((KEEP_DAYS + SLACK_DAYS))" ] || die "list period with working backups"
+KAZUIST_BACKUP_NOW=$t expire_snapshots
+prune_repository
+if (KAZUIST_BACKUP_NOW=$t check_oldest) 2>/dev/null; then die "an outdated last copy was accepted"; fi
+[ "$(KAZUIST_BACKUP_NOW=$t list_keep_days)" = "$((40 + SLACK_DAYS))" ] || die "the deletion list forgets before the last copy"
 [ "$(ages "$t" | wc -w | tr -d ' ')" = "1" ] || die "the last database copy was not kept alone"
 
 # 5. The provider's own copies count.
