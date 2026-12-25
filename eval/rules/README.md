@@ -11,7 +11,9 @@ Sahibi yazma ajanıdır. Ölçüt: 10 kılavuzda çekirdek alanlarda (kenar boş
 - `ekran/`: 375, 768 ve 1440 px ekran görüntüleri (yalnız ana durumlar saklandı) ve 39 ölçümün tamamının axe ve yatay taşma sonucu (`dogrulama.json`: 0 ihlal, 0 taşma). Ölçüm yerel üretim derlemesi, PostgreSQL 18 betik veritabanı ve gerçek docxcheck servisiyle Brave (Chromium) üzerinde yapıldı.
 - `el-kontrol-kaydi.md`: Word ve Google Docs elle kontrol kaydı (bekliyor).
 
-## Son ölçüm (oracle, 7 Kasım 2026)
+## Son ölçüm (oracle, 25 Aralık 2026)
+
+25 Aralık ölçümü, tez şablonunda kapaklar ve onay sayfası numarasız kendi bölümüne alındıktan sonra yinelendi; sonuç değişmedi.
 
 Çekirdek alan: 43/43 (hat ve etiket tutarlılığı, model değil). Beş kılavuzdan üretilen .docx'in beşi ve üç sentetik tez/makale şablonu docxcheck ve LibreOffice denetiminden hatasız geçti. Plan ölçütü "çekirdek %95" **geçmedi**: canlı model ölçümü yapılamadı ve kılavuz sayısı 5 (gereken 10). "3 kılavuzda hatasız .docx" geçti.
 

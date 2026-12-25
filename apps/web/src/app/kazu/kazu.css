@@ -425,6 +425,15 @@
   .kazu-metin {
     padding: 28px 20px;
   }
+  /* the panel would cover the note being written; it returns when the note is closed */
+  .kazu-masa.dipnot-acik .kazu-panel {
+    display: none;
+  }
+  .kazu-durum {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
   /* over the top bar, so that the notice does not push the toolbar under the panel */
   .kazu-word {
     position: fixed;
@@ -433,13 +442,6 @@
     right: 0;
     left: 0;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  }
-  /* the panel would cover the note being written; it returns when the note is closed */
-  .kazu-masa.dipnot-acik .kazu-panel {
-    display: none;
-  }
-  .kazu-durum {
-    display: none;
   }
 }
 

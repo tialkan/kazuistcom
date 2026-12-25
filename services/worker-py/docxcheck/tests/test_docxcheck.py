@@ -18,6 +18,7 @@ from fastapi.testclient import TestClient
 from docxcheck import safe_zip
 from docxcheck.api import make_router
 from docxcheck.check import check_docx, count_words, tr_key, tr_upper
+from docxcheck.__main__ import main
 from docxcheck.libreoffice import convert_to_pdf, page_labels, roman_value, soffice_path, verify_numbering
 from docxcheck.rules import RuleError, Rules
 from docxcheck.safe_zip import DocxError
@@ -380,6 +381,14 @@ class TestLibreOfficeHeadless:
         # outer cover, inner cover and approval page are counted but print nothing
         assert result.front[:4] == ["", "", "", "iv"]
         assert result.main[:2] == ["1", "2"]
+
+    def test_command_line_accepts_the_thesis_template(self, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+        rules = tmp_path / "kurallar.json"
+        rules.write_text(json.dumps(TEZ_RULES), encoding="utf-8")
+        code = main([str(FIX / "tez.docx"), "--kind", "tez", "--rules", str(rules), "--libreoffice"])
+        out = json.loads(capsys.readouterr().out)
+        assert code == 0, out["libreoffice"]["problems"]
+        assert out["libreoffice"]["ok"] is True
 
     def test_article_template_prints_arabic_from_one(self) -> None:
         labels = page_labels(convert_to_pdf(makale()), "alt-orta")
