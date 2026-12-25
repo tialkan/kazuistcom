@@ -38,7 +38,7 @@ import {
 } from '@kazuist/ai-gateway';
 import byok from '@kazuist/i18n/tr/byok.json' with { type: 'json' };
 import ozet from '@kazuist/i18n/tr/ozet.json' with { type: 'json' };
-import { and, desc, eq, gt, isNotNull } from 'drizzle-orm';
+import { and, eq, gt, isNotNull } from 'drizzle-orm';
 import { withAuth, type Principal } from '@/server/auth/guard';
 import { apiError, json, noStore, rateLimited, readJson } from '@/server/auth/http';
 import { schema } from '@/server/auth/db';
@@ -86,17 +86,6 @@ async function eduVerified(ctx: AuthContext, userId: string, now: Date): Promise
     )
     .limit(1);
   return rows.length > 0;
-}
-
-/** Latest decision of the user for a consent kind (content/hukuki acik-riza madde 3: yz_aktarim). */
-async function consentGranted(ctx: AuthContext, userId: string, kind: 'yz_aktarim'): Promise<boolean> {
-  const [row] = await ctx.db
-    .select({ granted: schema.consents.granted })
-    .from(schema.consents)
-    .where(and(eq(schema.consents.userId, userId), eq(schema.consents.kind, kind)))
-    .orderBy(desc(schema.consents.createdAt))
-    .limit(1);
-  return row?.granted === true;
 }
 
 const IDEMPOTENCY = /^[\x21-\x7e]{8,100}$/;
@@ -168,25 +157,24 @@ function gatewayErrorResponse(e: unknown): Response | null {
   return null;
 }
 
-/** POST /v1/answers (SSE): retrieval, Ek D prompt through the gateway, line validation, abstention. */
+/**
+ * POST /v1/answers (SSE): retrieval, Ek D prompt through the gateway, line validation, abstention. Platform mode only.
+ * The contract still names byok_aktarma; it is refused here so that no reader's key reaches the server: a reader with a
+ * key asks from the browser (prepare and verify below).
+ */
 async function answer(req: Request, p: Principal, ctx: AuthContext): Promise<Response> {
   const key = req.headers.get('idempotency-key') ?? '';
   if (!IDEMPOTENCY.test(key)) return apiError('bad_request');
   const parsed = AnswerRequest.safeParse(await readJson(req));
   if (!parsed.success) return apiError('bad_request');
   const body = parsed.data;
-  if (body.mode === 'byok_aktarma') {
-    if (!body.byok) return apiError('bad_request');
-    if (!(await consentGranted(ctx, p.userId, 'yz_aktarim')))
-      return apiError('forbidden', ozet.hata.izinGerekli);
-  }
+  if (body.mode !== 'platform' || body.byok) return apiError('bad_request');
 
   const deps = summaryDeps();
   if (deps instanceof Response) return deps;
   // Platform AI not configured (no platform key or no AI_DAILY_BUDGET_TRY): nothing is searched, counted or sent;
   // the message points to BYOK, which /ara offers up front in this state anyway.
-  if (body.mode === 'platform' && !deps.platformAcik)
-    return apiError('unavailable', byok.ozet.platformKapali);
+  if (!deps.platformAcik) return apiError('unavailable', byok.ozet.platformKapali);
   const now = deps.now();
   const requestId = `ozet:${keyedHash(deps.hashSecret, 'istek', `${p.userId}:${key}`)}`;
   const userHash = keyedHash(deps.hashSecret, 'kullanici', p.userId);
@@ -219,12 +207,11 @@ async function answer(req: Request, p: Principal, ctx: AuthContext): Promise<Res
     );
   }
 
-  const platform = body.mode === 'platform';
   let free = false;
   let freeKey: string | null = null;
   // The free allowance needs a verified e-mail (kimlik, Principal.emailVerified); unverified accounts can still
   // sign in and use credits or BYOK.
-  if (platform && body.depth === 'standart' && p.emailVerified) {
+  if (body.depth === 'standart' && p.emailVerified) {
     const limit = (await eduVerified(ctx, p.userId, now))
       ? FREE_PER_DAY.eduDogrulanmis
       : FREE_PER_DAY.standart;
@@ -234,7 +221,7 @@ async function answer(req: Request, p: Principal, ctx: AuthContext): Promise<Res
       await deps.counters.incrBy(freeKey, 1, 2 * 86_400);
     }
   }
-  const credits = platform && !free ? CREDITS[body.depth] : 0;
+  const credits = free ? 0 : CREDITS[body.depth];
   const refundFree = async (): Promise<void> => {
     if (free && freeKey) await deps.counters.incrBy(freeKey, -1, 2 * 86_400);
   };
@@ -243,7 +230,7 @@ async function answer(req: Request, p: Principal, ctx: AuthContext): Promise<Res
   const run = deps.gateway.run({
     requestId,
     operation: body.depth === 'derin' ? 'derin_ozet' : 'ozet',
-    mode: platform ? 'platform' : 'byok_aktarma',
+    mode: 'platform',
     userId: p.userId,
     userHash,
     ipHash,
@@ -259,9 +246,6 @@ async function answer(req: Request, p: Principal, ctx: AuthContext): Promise<Res
       dataDay: x.dataDay,
       text: x.text,
     })),
-    ...(body.byok
-      ? { byok: { provider: body.byok.provider, model: body.byok.model, apiKey: body.byok.apiKey } }
-      : {}),
     signal: req.signal,
   });
   const it = run[Symbol.asyncIterator]();

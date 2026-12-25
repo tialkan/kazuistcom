@@ -30,6 +30,7 @@ Yeni iş ya da bildirim türü eklenir; mevcut türler değişmez.
 
 Yayın öncesi: 72 saatlik süre (FR-108) ekranın açılmasına bağlı kalmamalı.
 
-## Durum (denetim, 22 Aralık 2026): açık
+## Durum (26 Aralık 2026): kapandı
 
-Süre yalnız yönetim ekranında gösteriliyor (#121); işçi uyarısı için iş türü yok.
+Yeni iş türü gerekmedi. `apps/worker-node/src/notify/staff-notices.ts` tiki açık talepleri kurumsal adrese (`STAFF_NOTICE_EMAIL`)
+bildirir: açılınca ve gizleme kararının son anından 24 saat önce. `docs/runbook/basvurular.md`.

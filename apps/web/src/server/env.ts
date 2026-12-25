@@ -18,6 +18,16 @@ export const criticalEnv = [
   'MAIL_SMTP_URL',
 ] as const;
 
+/**
+ * Address that hears about KVKK applications, takedown requests (apps/worker-node/src/notify/staff-notices.ts) and the
+ * ceiling on code mails. Undefined when it is missing or not an address. Not in criticalEnv: the site works without
+ * it, but /api/health then says "degraded" (health.ts).
+ */
+export function staffNoticeEmail(env: Record<string, string | undefined> = process.env): string | undefined {
+  const v = env.STAFF_NOTICE_EMAIL?.trim();
+  return v && /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(v) ? v : undefined;
+}
+
 export function missingEnv(env: Record<string, string | undefined> = process.env): string[] {
   return criticalEnv.filter((k) => !env[k]);
 }

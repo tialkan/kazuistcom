@@ -14,6 +14,8 @@ export interface Mailer {
   /** False when no provider is configured: forms that send a code answer 503 before doing anything. */
   readonly configured: boolean;
   sendCode(to: string, purpose: CodePurpose, code: string): Promise<void>;
+  /** A notice that carries no code (account closed, staff warning). */
+  sendText(to: string, mail: { subject: string; text: string }): Promise<void>;
   /** Connects and logs in like sendCode but sends nothing; throws MailUnavailableError when that fails. */
   probe(): Promise<void>;
 }
@@ -29,9 +31,17 @@ export class MailUnavailableError extends Error {
  * callback reported a failure. `tried` stays false when Better Auth silently skipped the mail because the address
  * has no account (or already has one): authHandler then probes the provider, so an outage answers 503 for both.
  */
-const mailState = new AsyncLocalStorage<{ tried: boolean; failed: boolean }>();
+interface MailState {
+  tried: boolean;
+  failed: boolean;
+  /** The budget let this request send its code (mail-budget.ts). */
+  taken: boolean;
+}
+const mailState = new AsyncLocalStorage<MailState>();
 
-export function noteMail(what: 'tried' | 'failed'): void {
+export const mailTaken = (): boolean => mailState.getStore()?.taken === true;
+
+export function noteMail(what: keyof MailState): void {
   const s = mailState.getStore();
   if (s) s[what] = true;
 }
@@ -39,9 +49,9 @@ export function noteMail(what: 'tried' | 'failed'): void {
 export async function trackMail<T>(
   fn: () => Promise<T>,
 ): Promise<{ value: T; tried: boolean; failed: boolean }> {
-  const state = { tried: false, failed: false };
+  const state: MailState = { tried: false, failed: false, taken: false };
   const value = await mailState.run(state, fn);
-  return { value, ...state };
+  return { value, tried: state.tried, failed: state.failed };
 }
 
 const subjects: Record<CodePurpose, string> = tr.eposta.konu;
@@ -124,12 +134,12 @@ export function smtpMailer(
       clearTimeout(timer);
     }
   };
+  const sendText: Mailer['sendText'] = (to, m) =>
+    bounded((t) => t.sendMail({ from, to, subject: m.subject, text: m.text }));
   return {
     configured: true,
-    sendCode(to, purpose, code) {
-      const m = codeMail(purpose, code);
-      return bounded((t) => t.sendMail({ from, to, subject: m.subject, text: m.text }));
-    },
+    sendCode: (to, purpose, code) => sendText(to, codeMail(purpose, code)),
+    sendText,
     probe: () => bounded((t) => t.verify()),
   };
 }
@@ -140,6 +150,9 @@ export const unconfiguredMailer: Mailer = {
   async sendCode() {
     throw new MailUnavailableError('mail provider not configured');
   },
+  async sendText() {
+    throw new MailUnavailableError('mail provider not configured');
+  },
   async probe() {
     throw new MailUnavailableError('mail provider not configured');
   },
@@ -147,12 +160,17 @@ export const unconfiguredMailer: Mailer = {
 
 export class MemoryMailer implements Mailer {
   readonly sent: { to: string; purpose: CodePurpose; code: string }[] = [];
+  readonly texts: { to: string; subject: string; text: string }[] = [];
   /** Tests switch these to exercise the 503 paths: no provider, or a provider that fails. */
   configured = true;
   failing = false;
   async sendCode(to: string, purpose: CodePurpose, code: string) {
     if (!this.configured || this.failing) throw new MailUnavailableError('memory mailer unavailable');
     this.sent.push({ to, purpose, code });
+  }
+  async sendText(to: string, mail: { subject: string; text: string }) {
+    if (!this.configured || this.failing) throw new MailUnavailableError('memory mailer unavailable');
+    this.texts.push({ to, ...mail });
   }
   async probe() {
     if (!this.configured || this.failing) throw new MailUnavailableError('memory mailer unavailable');
