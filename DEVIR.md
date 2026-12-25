@@ -1,3 +1,13 @@
+## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
+
+- İşlerin sırası, sahibi ve ölçütü `docs/yol-haritasi.md`'dedir; plan.md 17.2 ve 18.2'nin yerini alır.
+- Her ajanın kaynaklı bilgisi `docs/uzmanlik/<ajan>.md`'de; `.claude/agents/*.md` tanımları oraya bağlanır. Ajan işe
+  `docs/uzmanlik/README.md` ile başlar. Yeni ajan: `tez-danismani` (`/kazu`'nun danışmanlık tarafı).
+- Sırayı değiştiren bulgular: 2547 Ek Madde 47 (hazır cümle ve özet üretilmez), üniversitelerin taslak yükleme yasağı,
+  yarım kesilen cevabın tam görünmesi, aydınlatma için onay istenemeyeceği (Kurul 2026/347), yol haritasındaki yanlış süre uyarısı.
+- Doğrulanamayan maddeler her dosyanın "Doğrulanamadı" bölümündedir; davranışı onlara bağlamayın.
+- Uygulama kodu değişmedi.
+
 ## 25 Aralık 2026, güvenlik sürümleri (guvenlik/surum-aralik)
 
 - Node 26.15.1 (CVE-2026-143945, kritik), Next.js 16.5.3, Valkey 9.0.9.
