@@ -48,6 +48,21 @@ export async function getNotificationPreferences(
 }
 
 /**
+ * True when `input` sets `kampanya` on a channel where it is not on yet. A channel map is replaced as a whole, so an
+ * account that agreed earlier sends its stored `kampanya: true` back with every other change; that is not a new consent.
+ */
+export async function turnsCampaignOn(
+  ctx: AuthContext,
+  userId: string,
+  input: NotificationPreferences,
+): Promise<boolean> {
+  const asked = (['email', 'webPush', 'apns'] as const).filter((k) => input[k]?.kampanya === true);
+  if (!asked.length) return false;
+  const stored = await getNotificationPreferences(ctx, userId);
+  return asked.some((k) => stored[k].kampanya !== true);
+}
+
+/**
  * PUT semantics per channel: a channel in the body replaces that channel's map, a channel left out keeps its
  * stored map. The change is audited with channel names only (consent evidence for kampanya, plan 10.8).
  */

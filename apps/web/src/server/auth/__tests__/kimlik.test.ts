@@ -133,7 +133,7 @@ describe('/v1/me', () => {
       consentsPost(
         api('/v1/me/consents', token, {
           method: 'POST',
-          body: JSON.stringify({ kind: 'acik_riza_pazarlama', version, granted }),
+          body: JSON.stringify({ kind: 'acik_riza_analitik', version, granted }),
         }),
       );
     expect((await post(true, '2026-10-01')).status).toBe(201);

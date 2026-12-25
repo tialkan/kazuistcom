@@ -16,7 +16,8 @@ const f = tr.form;
 export interface KayitSurumleri {
   kosullar: string;
   aydinlatma: string;
-  acikRiza: string;
+  /** Null while campaign consent is closed (server/auth/kampanya.ts): the box is not shown. */
+  acikRiza: string | null;
 }
 
 type Kip = 'parola' | 'kod' | 'totp';
@@ -27,7 +28,7 @@ type Kip = 'parola' | 'kod' | 'totp';
  * password sign in of an account with TOTP continues with the second step. Without
  * "Beni hatırla" every one of them opens a session that ends with the browser (server/auth/remember-me.ts). Sign up
  * asks for the terms and age in one box, shows the privacy notice without asking anything, offers campaign e-mail in
- * an optional box, and records each separately (ADR-0044); the address check follows and can be skipped.
+ * an optional box while that consent is open, and records each separately (ADR-0044); the address check follows and can be skipped.
  * `ust` is the heading of /kayit: it asks to create an account, so the address check replaces it.
  */
 export function HesapFormu(
@@ -72,7 +73,7 @@ export function HesapFormu(
     // Each row on its own: a notice row that is not written brings back the notice section on /hesap.
     const kabul = await kosullariKabulEt(surumler.kosullar);
     await aydinlatmaSunuldu(surumler.aydinlatma);
-    if (data.get('acik_riza_pazarlama') === 'on')
+    if (surumler.acikRiza && data.get('acik_riza_pazarlama') === 'on')
       setKampanyaHata(!(await kampanyaYaz(surumler.acikRiza, true, {})).ok);
     if (kabul) setDogrulanacak(email);
     else setRizaHata(true);
@@ -273,19 +274,21 @@ export function HesapFormu(
               required
             />
           )}
-          {kind === 'kayit' && (
+          {props.kind === 'kayit' && (
             <>
               <KosulKutusu />
-              <fieldset className={styles.grup}>
-                <legend>{f.kampanya}</legend>
-                <label className={styles.secim}>
-                  <input type="checkbox" name="acik_riza_pazarlama" />
-                  <span>{tr.sayfa.bildirimler.ticari.onay}</span>
-                </label>
-                <a href="/hukuki/acik-riza" target="_blank" rel="noopener">
-                  {tr.sayfa.bildirimler.ticari.metin}
-                </a>
-              </fieldset>
+              {props.surumler.acikRiza ? (
+                <fieldset className={styles.grup}>
+                  <legend>{f.kampanya}</legend>
+                  <label className={styles.secim}>
+                    <input type="checkbox" name="acik_riza_pazarlama" />
+                    <span>{tr.sayfa.bildirimler.ticari.onay}</span>
+                  </label>
+                  <a href="/hukuki/acik-riza" target="_blank" rel="noopener">
+                    {tr.sayfa.bildirimler.ticari.metin}
+                  </a>
+                </fieldset>
+              ) : null}
               <p id="kayit-aydinlatma">
                 <BagliMetin metin={f.aydinlatma} />
               </p>

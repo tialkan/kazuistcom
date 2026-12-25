@@ -1,3 +1,9 @@
+## 25 Aralık 2026, kimlik: kampanya izni ilk yayında kapalı (kimlik/kampanya-kapali)
+
+- İYS bağlantısı olmadığı için kampanya izni istenmez: `server/auth/kampanya.ts` `kampanyaIzniAcik`, öntanım kapalı. Sayfalar ve
+  sunucu aynı anahtara bakar. Önceden verilmiş izin her zaman geri alınır.
+- Açmadan önce: İYS bağlantısı ve doğrulanmış adres denetimi. İstek: `docs/istekler/kimlik-kampanya-izni-kapali.md`.
+
 ## 25 Aralık 2026, yazma: kaybolmayan metin (yazma/kaybolmayan-metin, yol haritası 1.4)
 
 - `/kazu` taslağı IndexedDB'de (`kazu/_editor/depo.ts`, `taslak-kaydi.ts`); eski kayıt geri okunmadan silinmez. Üstüne
