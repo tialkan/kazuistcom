@@ -811,3 +811,104 @@
     height: 7.5rem;
   }
 }
+
+/* where the text is, who is writing it, and the copies (_editor/Koruma.tsx) */
+.kazu-yedek {
+  max-width: 760px;
+  margin: -24px auto 4px;
+  font-size: 0.9rem;
+}
+.kazu-yedek p {
+  margin: 4px 0;
+}
+.kazu-yedek button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.kazu-yedek--dolu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  gap: 0 12px;
+  padding: 4px 16px 8px;
+  border-bottom: 1px solid var(--kz-color-danger);
+  background: var(--kz-color-surface);
+  color: var(--kz-color-danger);
+  font-weight: 600;
+}
+.kazu-sekme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--kz-color-text);
+  background: var(--kz-color-surface-muted);
+}
+.kazu-sekme p {
+  margin: 8px 0;
+}
+.kazu-sekme button {
+  min-height: 44px;
+}
+.kazu-arac button:disabled[aria-pressed='true'] {
+  background: transparent;
+}
+.kazu-yedekten {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+/* hidden from sight, not from the keyboard */
+.kazu-yedekten input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.kazu-yedekten:focus-within {
+  outline: 2px solid var(--kz-color-focus);
+  outline-offset: 2px;
+}
+.kazu-giris__mesaj {
+  margin: 8px 0 0;
+}
+.kazu-giris__mesaj:empty {
+  margin: 0;
+}
+.kazu-ayrilan {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kz-color-border);
+}
+.kazu-ayrilan h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+.kazu-ayrilan ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kazu-ayrilan li {
+  margin: 0 0 10px;
+}
+.kazu-ayrilan p {
+  margin: 4px 0;
+}
+.kazu-ayrilan button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* when storage is full, the text and the warning come before the panel */
+@media (max-width: 900px) {
+  .kazu-masa:has(.kazu-yedek--dolu) .kazu-panel {
+    display: none;
+  }
+}

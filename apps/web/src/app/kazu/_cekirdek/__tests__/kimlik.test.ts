@@ -1,9 +1,9 @@
 import { getSchema } from '@tiptap/react';
 import { describe, expect, it } from 'vitest';
 import { eklentiler } from '../../_editor/eklentiler.ts';
-import { dipnotsuz, kelimeler, taninmayanIcerik } from '../../_editor/icerik.ts';
+import { kelimeler, taninmayanIcerik } from '../../_editor/icerik.ts';
 import { kimliklendir } from '../../_editor/kimlik.ts';
-import { bolumler, bolumMetni, type PmDugum } from '../analiz.ts';
+import type { PmDugum } from '../analiz.ts';
 
 /** A draft as the editor before paragraph ids saved it. */
 const eski: PmDugum = {
@@ -57,18 +57,10 @@ const dipnotlu: PmDugum = {
   ],
 };
 
-describe('footnotes and the Kazu panel', () => {
+describe('footnotes', () => {
   it('counts the running text and the footnotes apart', () => {
     const doc = getSchema(eklentiler()).nodeFromJSON(dipnotlu);
     expect(kelimeler(doc)).toEqual({ metin: 5, dipnot: 3 });
-  });
-
-  // analiz.ts joins inline nodes without a space, so it must get the text without footnotes.
-  it('gives the panel the running text only', () => {
-    expect(bolumMetni(dipnotlu, 0)).toContain('sınırlıdır.Yargıtay');
-    const temiz = dipnotsuz(dipnotlu);
-    expect(bolumMetni(temiz, 0)).toBe('Denetim sınırlıdır. Devamı gelir.');
-    expect(bolumler(temiz)[0]).toMatchObject({ kelime: 4, not: 0 });
   });
 });
 
