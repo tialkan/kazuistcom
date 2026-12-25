@@ -109,6 +109,8 @@ describe('a long number that may be a student number', () => {
     ['Öğrenci numaram 190512.', ['190512']],
     ['Katılımcı 2021456712 görüşmeden çekildi', ['2021456712']],
     ['Hasta protokol no: 4471823', ['4471823']],
+    ['ÖĞRENCİ NO: 190512', ['190512']],
+    ['SİCİL NUMARASI 19051', ['19051']],
     ['20214567123 ve yine 20214567123', ['20214567123']],
   ])('%s', (t, beklenen) => {
     expect(longNumbers(t)).toEqual(beklenen);
@@ -129,6 +131,7 @@ describe('a long number that may be a student number', () => {
     'nüfus 85.372.377',
     'toplam 12500000 TL',
     'yaklaşık 45000000 kişi',
+    'TOPLAM 45000000 KİŞİ',
     '[KİMLİK NO-1] ve [TELEFON-1]',
     'n = 1250, 2019 yılı',
   ])('says nothing about %s', (t) => {

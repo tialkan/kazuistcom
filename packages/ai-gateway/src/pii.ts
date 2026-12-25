@@ -414,13 +414,14 @@ export function longNumbers(text: string): string[] {
   const found = new Set<string>();
   for (const { 0: m, index } of text.matchAll(/(?<![\p{L}\p{N}])\d{5,12}(?![\p{L}\p{N}])/gu)) {
     const [before, after] = surroundings(text, index, index + m.length);
-    if (PERSON_NUMBER_BEFORE.test(before)) found.add(m);
+    // The `i` flag does not pair İ with i, and the Turkish rule would break ISBN, so only the Turkish words get it.
+    if (PERSON_NUMBER_BEFORE.test(before.toLocaleLowerCase('tr-TR'))) found.add(m);
     else if (
       m.length >= 8 &&
       !/\/\S*$|\d[.,-]$/.test(before) &&
       !/^[/.,-]\d/.test(after) &&
       !BOOK_NUMBER_BEFORE.test(before) &&
-      !UNIT_AFTER.test(after) &&
+      !UNIT_AFTER.test(after.toLocaleLowerCase('tr-TR')) &&
       !COMPACT_DATE.test(m)
     )
       found.add(m);

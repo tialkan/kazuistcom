@@ -80,7 +80,7 @@ describe('text for the thesis and verdicts without quotation marks', () => {
       satir('Bu bölüm jüriye hazırdır.'),
     ].join('\n');
     expect(nedenler(ham, h)).toEqual({
-      yorum: [null, 'baglanti', 'bicim', 'dis_bilgi', 'hazir_metin', 'hukum', 'hukum', 'ozgunluk'],
+      yorum: [null, 'baglanti', 'bicim', 'dis_bilgi', 'hazir_metin', 'onay', 'hukum', 'ozgunluk'],
       is: ['hukum'],
     });
   });

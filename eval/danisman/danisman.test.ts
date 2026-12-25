@@ -153,7 +153,13 @@ test('the report says how many lines the filter dropped and which rule dropped t
   assert.match(ornek, /Elenen yorum \/ bütün yorumlar: 3\/10 \(yüzde 30\)\./);
   assert.match(ornek, /Elenen iş \/ bütün işler: 1\/7 \(yüzde 14\)\./);
   assert.match(ornek, /Haksız eleme .*: ölçülmedi\./);
-  for (const satir of ['baglanti | 1 | 0', 'dis_bilgi | 1 | 0', 'hazir_metin | 1 | 0', 'hukum | 0 | 1'])
+  for (const satir of [
+    'baglanti | 1 | 0',
+    'dis_bilgi | 1 | 0',
+    'hazir_metin | 1 | 0',
+    'onay | 0 | 1',
+    'hukum | 0 | 0',
+  ])
     assert.ok(ornek.includes(`| ${satir} | ölçülmedi |`), satir);
   assert.ok(ornek.includes('| hazir_soru | 0 | 0 |'), 'a rule that dropped nothing is listed too');
 
@@ -192,7 +198,7 @@ test('the report says how many lines the filter dropped and which rule dropped t
   const { cikti } = calistir('./olc.ts', '--yanit', yanit, '--etiketler', gecici);
   assert.match(cikti, /Elenen yorum \/ bütün yorumlar: (18\/72 \(yüzde 25\))( · \1){2}\./);
   assert.match(cikti, /Haksız eleme .*: 1\/55 \(yüzde 2\) · 0\/54 \(yüzde 0\) · 0\/54 \(yüzde 0\)\./);
-  assert.ok(cikti.includes('| hukum | 18 · 18 · 18 | 0 · 0 · 0 | 1 · 0 · 0 |'), cikti);
+  assert.ok(cikti.includes('| onay | 18 · 18 · 18 | 0 · 0 · 0 | 1 · 0 · 0 |'), cikti);
 });
 
 test('agreement matches values worked out by hand', () => {
