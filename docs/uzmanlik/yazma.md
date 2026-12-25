@@ -88,7 +88,7 @@ Sınır: Üniversite tez kılavuzlarının çoğu yalnız PDF olduğu için aç�
 12. **Kural paketi alanları** (bugünkü `kural-semasi.ts`'ye ek): `cslStil` ve `atifKipi` (dipnot, metin içi); `tekrarAtif` (kısa başlık, "(n x)", soyadı ve s., "age."); `kararKalibi`; dipnot aralığı ve bölümde sıfırlama; bölüm ilk sayfası üst boşluğu; ön kısımda görünen ilk numara ve gizli sayfalar; ayna kenar ve cilt payı; kapak alanları ve sırası; özet alt/üst sınırı, tek sayfa şartı; anahtar kelime sayısı; tablo ve şekil açıklamasının yeri ve kalıbı; blok alıntı eşiği; kaynakça aralığı ve asılı girinti; `yururluk`, `gecisBitis`, `kaynakUrl`, `kaynakSurum`, `dogrulayan`.
 
 ## Tuzaklar
-- CSL'nin İSNAD çıktısı kılavuzla birebir değil: denemede basım sayısı dipnottan düştü, iki yazar arasına kılavuzdaki tire yerine virgül geldi, mahkeme kısaltması parantezsiz çıktı [K15][K27][K28]. "İSNAD'a uygun" demeden önce kılavuz örnekleriyle altın sınama gerekir.
+- CSL'nin İSNAD çıktısı kılavuzla birebir değil: denemede iki yazar arasına kılavuzdaki tire yerine virgül geldi, mahkeme kısaltması parantezsiz çıktı [K15][K27][K28]. Basım sayısının dipnotta çıkmaması hata değildir: İSNAD 2 kitapta onu yalnız kaynakçada yazar (madde 2.2 ve 2.3, 25.12.2026'da okundu). "İSNAD'a uygun" demeden önce kılavuz örnekleriyle altın sınama gerekir.
 - APA 7 stili Türkçe yerelleştirmeyle de "&" bırakıyor [K15]; dergi "ve" isteyebilir.
 - `headingStyleRange: '1-3'` yalnız Word'ün yerleşik başlık stillerini toplar [K11]. `Bolum1` gibi özel stil içindekilere girmez.
 - Dizin güncellemesi anahat düzeyi olmayan başlıkta içindekileri siler [K14]; dönüşümden sonra içindekiler satırı sayılmadan PDF gösterilmez.

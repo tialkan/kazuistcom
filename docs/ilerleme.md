@@ -64,6 +64,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | Yayın | tez-danismani (paket 1.2a) | Üniversitenin yapay zekâ kuralı kapısı, "İzinler" aşaması, süre uyarısı düzeltmesi, "Bu işe git", sekiz bilgili beyan taslağı | kapı bekliyor | "İzin vermiyor" cevabında dış istek 0 (iki sayfada tarayıcı testi); gerçek OpenRouter anahtarıyla denenmedi; çerez metni isteği açık |
 | Denetim | orkestra ve alt ajanlar | Tam depo taraması (`review.md`, dal `denetim/tam-tarama`) | kapı bekliyor | Kapsam ve bulgular `review.md` içindedir |
 | Yayın | orkestra | Yol haritası (`docs/yol-haritasi.md`), 10 alanda kaynaklı uzmanlık dosyası, 18 ajan tanımının yenilenmesi, yeni `tez-danismani` ajanı | PR açık | Yalnız belge ve ajan tanımı; uygulama kodu değişmedi |
+| Yayın | mimar (mimar/riza-ve-kaynakca-kararlari) | Yol haritası 1.6b'nin sözleşme kısmı ve 1.9: ADR-0044 (rıza kayıtları, sözleşme v1.8, migration 0010) ve ADR-0045 (kaynakça motoru, karar ve mevzuat düğümleri) | PR açık | ADR-0044 Önerildi, ADR-0045 kabul edildi (25 Aralık, Tarık). Migration geçici PostgreSQL 18.6'da dolu ve boş veri tabanında denendi. Kayıt formu ve hatırlatma `kimlik`'te (ADR-0044 sonu); ADR-0045'in kodu yok |
 | 3 | kalite-guvenlik, bagimsiz-denetci | Sertleştirme | bekliyor | |
 | 4 | sahip ajanlar, icerik | Kapalı beta | bekliyor | |
 | 5 | altyapi, seo, kalite-guvenlik | Genel yayın | bekliyor | |
