@@ -229,8 +229,9 @@ Değerler Coolify > kaynak > Environment Variables'a "Is Secret" işaretli giril
 işaretli değişken boşken Coolify dağıtmaz. Rastgele değerler sunucuda üretilip doğrudan panele yapıştırılır; hiçbir
 yere kaydedilmez, Kulular parola yöneticisine yazılır.
 
-Küçük yığında on değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_URL`, `POSTGRES_PASSWORD`, `VALKEY_PASSWORD`,
-`BETTER_AUTH_SECRET`, `BYOK_SIGNING_SECRET`, `PII_ENCRYPTION_KEY`, `MAIL_SMTP_URL`, `MAIL_FROM`. Öbürleri boş kalır.
+Küçük yığında on bir değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_URL`, `POSTGRES_PASSWORD`, `VALKEY_PASSWORD`,
+`BETTER_AUTH_SECRET`, `BYOK_SIGNING_SECRET`, `PII_ENCRYPTION_KEY`, `MAIL_SMTP_URL`, `MAIL_FROM`,
+`STAFF_NOTICE_EMAIL`. Öbürleri boş kalır.
 "Kullanan" sütununda yalnız worker-py yazan satırlar küçük yığında yoktur.
 
 | Değişken | Zorunlu | Kaynak ya da üretim | Kullanan |
@@ -249,6 +250,9 @@ Küçük yığında on değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_
 | `KAZUIST_INTERNAL_TOKEN` | yalnız tam yığında evet | `openssl rand -hex 32`; küçük yığında girilmez | web, worker-py |
 | `MAIL_SMTP_URL` | evet | e-posta sağlayıcısının SMTP adresi (plan 14.6). 465 ya da `smtps://` doğrudan TLS'tir; öbür portlarda STARTTLS ve geçerli sertifika zorunludur, yoksa hiçbir ileti gitmez. Sorgu parametreleri (`?requireTLS=...`) yok sayılır. Dosyada `:?`: boşken dağıtım olmaz; web'de eksikse `/api/health` 503 döner, sağlayıcıya ulaşılamıyorsa 200 `degraded` (`izleme.md`) | web, worker-node |
 | `MAIL_FROM` | hayır | gönderen `"Kazuist" <bildirim@kazuist.com>` (boşken bu öntanım) | web, worker-node |
+| `STAFF_NOTICE_EMAIL` | yayında evet | KVKK başvurusu ve kaldırma talebi açılınca, süreleri dolmadan ve kod iletisi tavanı yaklaşınca haber verilen kurumsal kutu (`basvurular.md`). Boş ya da hatalıysa dağıtım olur ama `/api/health` `degraded` kalır ve kimseye haber gitmez | web, worker-node |
+| `MAIL_CODE_DAILY_LIMIT` | hayır | boş = 100: bütün sitede 24 saatte gönderilebilecek kod iletisi. Sağlayıcının aylık kotasına göre ayarlanır (yeni hesap başına 1 ya da 2 ileti); yayın günü yükseltilir. Dolunca kodla giriş, adres doğrulama ve parola sıfırlama durur, parola ve passkey çalışır; %80'de ve dolunca `STAFF_NOTICE_EMAIL` haber alır | web |
+| `MAIL_CODE_RECIPIENT_HOURLY`, `MAIL_CODE_RECIPIENT_DAILY` | hayır | boş = 5 ve 10: tek adrese saatte ve günde | web |
 | `AUTH_TRUSTED_ORIGINS` | hayır | ek kökenler, virgülle | web |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | hayır | Google Cloud Console | web |
 | `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET`, `APPLE_APP_BUNDLE_IDENTIFIER` | hayır | Apple Developer | web |
@@ -354,13 +358,16 @@ yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler
 4. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
    `PRATIK_ONIZLEME` boş; Deploy.
 5. Sağlayıcı güvenlik duvarı: 443 herkese açılır.
-6. Dış kabul testleri ve izleme yeniden; teslim raporu (siteyarat.md 23).
+6. İlk yönetici yayın alan adında kurulur (`basvurular.md`, "İlk yönetici"); deneme KVKK başvurusu açılıp iletinin
+   `STAFF_NOTICE_EMAIL` kutusuna düştüğü görülür.
+7. Dış kabul testleri ve izleme yeniden; teslim raporu (siteyarat.md 23).
 
 ## Tarık'tan gerekenler
 
 Sırayla: önce barındırıcıyla KVKK standart sözleşmesi (`docs/yol-haritasi.md` bölüm 6, iş 2; imza yoksa sunucu alınmaz),
 sonra e-posta sağlayıcısı (yol haritası 2.2; `MAIL_SMTP_URL` boşken dağıtım olmaz), sonra aşağıdakiler.
 
+- `STAFF_NOTICE_EMAIL` için her gün okunan bir kurumsal adres.
 - Sunucu siparişi (adım 0) ve IP'nin `~/Desktop/kazuist-uretim.txt` dosyasına yazılması.
 - GHCR okuma token'ı (imajlar özel kalırsa): https://github.com/settings/tokens > Generate new token > Generate new
   token (classic); Note `kazuist sunucu ghcr okuma`; Expiration 90 days; yalnız `read:packages`; Generate token.

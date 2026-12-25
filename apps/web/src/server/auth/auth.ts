@@ -14,8 +14,13 @@ import { writeAudit } from './audit.ts';
 import { isCommonPassword } from './common-passwords.ts';
 import type { Db } from './db.ts';
 import { schema } from './db.ts';
+import { loginHash } from './hash.ts';
 import { betterAuthLog } from './log.ts';
-import { noteMail, type Mailer } from './mailer.ts';
+import { mailTaken, noteMail, type Mailer } from './mailer.ts';
+import type { MailBudget, MailLimits } from './mail-budget.ts';
+import { passwordBackoff, type RateLimiter } from './rate-limit.ts';
+import { restoreHeader } from './restore-header.ts';
+import { closedAccount, dayTr, restoreAccount } from './restore.ts';
 import { rememberMe, sessionExpiry } from './remember-me.ts';
 import { isFactorPath, mayChangeFactors } from './step-up.ts';
 import { stripUnprovenAccess } from './unproven.ts';
@@ -35,6 +40,17 @@ export interface AuthConfig {
   piiKey?: string;
   /** Days between DELETE /v1/me and account.purge (ADR-0023: at most 30; Tarik decides, default 14). */
   purgeGraceDays: number;
+  /** Ceilings on code mails (mail-budget.ts). */
+  mailLimits: MailLimits;
+  /** Staff address for warnings (STAFF_NOTICE_EMAIL). */
+  staffNoticeEmail?: string;
+}
+
+/** The limits run in the hooks: they need the body as Better Auth reads it, JSON or form encoded. */
+export interface AuthDeps {
+  limiter: RateLimiter;
+  mailBudget: MailBudget;
+  now: () => Date;
 }
 
 interface HookCtx {
@@ -70,6 +86,21 @@ export const newPasswordFields: Readonly<Record<string, 'password' | 'newPasswor
 
 const addressCorrectionPaths = ['/email-otp/request-email-change', '/email-otp/change-email'];
 
+/** Better Auth endpoints that mail a code, and the body field with the recipient. */
+export const codeMailFields: Readonly<Record<string, 'email' | 'newEmail'>> = {
+  '/email-otp/send-verification-otp': 'email',
+  '/email-otp/request-password-reset': 'email',
+  '/forget-password/email-otp': 'email',
+  '/email-otp/request-email-change': 'newEmail',
+};
+
+const tooMany = (message: string, retryAfterSec: number) =>
+  new APIError(
+    'TOO_MANY_REQUESTS',
+    { code: 'rate_limited', message },
+    { 'Retry-After': String(retryAfterSec) },
+  );
+
 /** Cross module account events (odeme: promo credits on sign up, cancellation and refunds on deletion). */
 export interface AccountHooks {
   onSignup(userId: string): Promise<void>;
@@ -102,7 +133,13 @@ export async function grantPromoIfVerified(db: Db, hooks: AccountHooks, userId: 
   return runHook('signup', () => hooks.onSignup(userId));
 }
 
-export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: AccountHooks = noAccountHooks) {
+export function createAuth(
+  db: Db,
+  config: AuthConfig,
+  mailer: Mailer,
+  hooks: AccountHooks,
+  { limiter, mailBudget, now }: AuthDeps,
+) {
   const rpID = new URL(config.baseUrl).hostname;
   const socialProviders: Record<string, unknown> = {};
   if (config.google) socialProviders.google = { ...config.google, prompt: 'select_account' };
@@ -114,6 +151,24 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
     headers: Headers,
   ): Promise<{ session: { id: string }; user: { id: string; emailVerified: boolean } } | null> =>
     auth.api.getSession({ headers });
+
+  /**
+   * A code for a closed account. The code is checked like the endpoint itself does, so without the right one the answer
+   * is that of any address; checkVerificationOTP keeps a right one valid for the choice and the sign in that follows.
+   */
+  const openClosedAccount = async (headers: Headers, email?: string, otp?: string) => {
+    const closed = email && otp ? await closedAccount(db, email, config.purgeGraceDays) : null;
+    if (!closed || !email || !otp) return;
+    await auth.api.checkVerificationOTP({ body: { email, type: 'sign-in', otp } });
+    if (closed.purgeAt <= now())
+      throw new APIError('FORBIDDEN', { code: 'hesap_siliniyor', message: tr.hata.hesapSiliniyor });
+    if (headers.get(restoreHeader) !== '1')
+      throw new APIError('FORBIDDEN', {
+        code: 'hesap_geri_acilabilir',
+        message: tr.hata.hesapGeriAcilabilir.replace('{tarih}', dayTr(closed.purgeAt)),
+      });
+    await restoreAccount(db, config.secret, { id: closed.id, email }, config.purgeGraceDays, now());
+  };
 
   const auth = betterAuth({
     appName: 'Kazuist',
@@ -155,8 +210,9 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
       additionalFields: { authMethod: { type: 'string', required: false, input: false } },
     },
     // Returns the stored TOTP secret; an account without a password is asked for nothing, so any of its sessions
-    // could read it. The secret is shown once, in the answer of /two-factor/enable.
-    disabledPaths: ['/two-factor/get-totp-uri'],
+    // could read it. The secret is shown once, in the answer of /two-factor/enable. The core verification mail is a
+    // second way to the code mail that the pages do not use; it knows no limit of ours.
+    disabledPaths: ['/two-factor/get-totp-uri', '/send-verification-email'],
     /** Rate limiting is done in front of the handler with the shared Valkey limiter (rate-limit.ts). */
     rateLimit: { enabled: false },
     emailAndPassword: {
@@ -191,6 +247,8 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
         async sendVerificationOTP({ email, otp, type }) {
           noteMail('tried');
           try {
+            // A path that took nothing from the budget (codeMailFields misses it) mails nothing.
+            if (!mailTaken()) throw new Error('code mail outside the budget');
             await mailer.sendCode(email, type, otp);
           } catch (err) {
             noteMail('failed');
@@ -217,27 +275,57 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
        * Common passwords are refused before the address is looked up or a reset code is spent, so the answer says
        * nothing about the account and the same code works with a better password. The address changes only while it is
        * unproven: changing a proven one needs re-authentication, which does not exist yet. Staff factors change only
-       * from a session that shows the enrolled ones (step-up.ts).
+       * from a session that shows the enrolled ones (step-up.ts). Code mails and wrong passwords are counted per
+       * address before the account is looked up (mail-budget.ts, passwordBackoff).
        */
       before: createAuthMiddleware(async (ctx) => {
+        const headers = ctx.request?.headers ?? new Headers(ctx.headers);
+        const bodyText = (name: string) => {
+          const v = (ctx.body as Record<string, unknown> | undefined)?.[name];
+          return typeof v === 'string' ? v : undefined;
+        };
+        if (ctx.path === '/sign-in/email') {
+          const email = bodyText('email');
+          const wait = email ? await limiter.attempt(passwordBackoff, loginHash(config.secret, email)) : 0;
+          if (wait) throw tooMany(tr.hata.parolaBekleme, wait);
+          return;
+        }
+        if (ctx.path === '/sign-in/email-otp')
+          return openClosedAccount(headers, bodyText('email'), bodyText('otp'));
         const field = newPasswordFields[ctx.path];
         if (field) {
-          const password = (ctx.body as Record<string, unknown> | undefined)?.[field];
-          if (typeof password === 'string' && isCommonPassword(password))
+          const password = bodyText(field);
+          if (password && isCommonPassword(password))
             throw new APIError('BAD_REQUEST', { code: 'yaygin_parola', message: tr.hata.yayginParola });
           return;
         }
+        const to = codeMailFields[ctx.path] && bodyText(codeMailFields[ctx.path] as string);
+        const takeMail = async () => {
+          const r = to ? await mailBudget.take(headers, to) : 'ok';
+          if (r === 'site_full')
+            throw new APIError('SERVICE_UNAVAILABLE', { code: 'unavailable', message: tr.hata.epostaYok });
+          if (r !== 'ok') throw tooMany(tr.hata.kodCokFazla, r.retryAfterSec);
+          if (to) noteMail('taken');
+        };
         const correction = addressCorrectionPaths.includes(ctx.path);
-        if (!correction && !isFactorPath(ctx.path)) return;
-        const s = await currentSession(ctx.request?.headers ?? new Headers(ctx.headers));
+        if (!correction && !isFactorPath(ctx.path)) return takeMail();
+        const s = await currentSession(headers);
         // Without a session the endpoint itself answers 401.
         if (correction) {
           if (s?.user.emailVerified)
             throw new APIError('FORBIDDEN', { code: 'adres_dogrulanmis', message: tr.hata.adresDogrulanmis });
+          if (s) await takeMail();
           return;
         }
         if (!s || (await mayChangeFactors(db, ctx.path, s.session.id, s.user.id, new Date()))) return;
         throw new APIError('FORBIDDEN', { code: 'personel_onayi', message: tr.hata.personelOnayi });
+      }),
+      /** The right password (a second step may still follow) ends the wait of the address. */
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== '/sign-in/email' || ctx.context.returned instanceof APIError) return;
+        const email = (ctx.body as { email?: unknown } | undefined)?.email;
+        if (typeof email === 'string')
+          await limiter.succeeded(passwordBackoff, loginHash(config.secret, email));
       }),
     },
     databaseHooks: {
@@ -280,12 +368,19 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
       },
       session: {
         create: {
-          /** A deleted account cannot open sessions; every session records how it was opened. */
+          /**
+           * A deleted account cannot open sessions; every session records how it was opened. Whoever gets here holds the
+           * password or a passkey of the account, so the answer may say that it is closed and how to open it again; the
+           * way back from Google and Apple is a redirect, which only knows false.
+           */
           before: async (session, ctx) => {
             const [u] = await db
               .select({ deletedAt: schema.users.deletedAt })
               .from(schema.users)
               .where(eq(schema.users.id, session.userId));
+            const path = (ctx as HookCtx | null)?.path ?? '';
+            if (u?.deletedAt && !/^\/(callback|oauth2|sign-in\/social)/.test(path))
+              throw new APIError('FORBIDDEN', { code: 'hesap_kapali', message: tr.hata.hesapKapali });
             if (!u || u.deletedAt) return false;
             const prior = (session as { authMethod?: string | null }).authMethod ?? null;
             return {

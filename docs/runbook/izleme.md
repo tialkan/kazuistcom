@@ -31,10 +31,13 @@ sözleşmesi aktarım envanterine yazılır (hukuk-uyum; teknik veri olsa da kay
 | Disk, inode, yedek ve silme listesi yaşı, saklama süresi | Kalp atışı: `infra/backup/disk-check.sh` 5 dakikada bir; disk ya da inode %80, son başarılı yedek 8 saatten, silme listesi 2 saatten, en eski yedek 22 günden eski ise hata adresi. Günlükteki `problems` alanı hangisi olduğunu söyler | süre 5 dk, tolerans 10 dk |
 | Dağıtım hataları | Coolify > Settings > Notifications > Email | her başarısızlık |
 | Kaynak bağlayıcı sağlığı | worker-py logları (veri-toplama) | bağlayıcı başına |
+| Kod iletisi tavanı | web logu `"at":"mail-budget"` ve `STAFF_NOTICE_EMAIL` kutusuna ileti | günlük tavanın %80'i ve tamamı |
+| KVKK başvurusu ve kaldırma talebi | worker-node, `STAFF_NOTICE_EMAIL` kutusuna ileti (`basvurular.md`) | açılınca; son günden 10 gün, gizleme kararından 24 saat önce |
 | YZ harcaması | ai-gateway sayaçları | günlük tavanın %80'i |
 
 `/api/health` yanıtları: 200 `{"status":"ok"}` her şey hazır; 200 `{"status":"degraded"}` PostgreSQL ve Valkey
-hazır ama SMTP sağlayıcısına ulaşılamıyor (giriş ve doğrulama kodları gitmez; sonuç 5 dakika, hata 1 dakika önbellekte);
+hazır ama SMTP sağlayıcısına ulaşılamıyor (giriş ve doğrulama kodları gitmez; sonuç 5 dakika, hata 1 dakika önbellekte)
+ya da `STAFF_NOTICE_EMAIL` boş veya hatalı (KVKK başvurusunu kimse duymaz; web logunda `"at":"health"`);
 503 `{"status":"degraded"}` PostgreSQL ya da Valkey yok veya kritik ortam değişkeni eksik (eksik adlar yalnız web
 logunda, `"at":"health"` satırında). Yanıtta bağımlılık ya da değişken adı yoktur. 200 degraded web'i trafikten
 çıkarmaz (Traefik yalnız sağlıksız konteyneri düşürür); anahtar kelime `"ok"` olmadığı için monitör yine uyarır.

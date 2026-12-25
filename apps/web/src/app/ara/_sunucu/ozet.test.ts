@@ -252,18 +252,23 @@ describe('POST /v1/answers', () => {
     }
   });
 
-  it('BYOK relay needs the yz_aktarim consent and never reserves platform credits', async () => {
+  it('the BYOK relay is closed: 400 with or without a key and a consent, and nothing is searched or sent', async () => {
+    const withoutKey = { q: 'KVKK m.11', mode: 'byok_aktarma' };
     const body = {
-      q: 'KVKK m.11',
-      mode: 'byok_aktarma',
+      ...withoutKey,
       byok: { provider: 'anthropic', model: 'claude-haiku-5-5', apiKey: 'sk-test' },
     };
-    expect((await post(answersPost, '/v1/answers', body)).status).toBe(403);
+    expect((await post(answersPost, '/v1/answers', withoutKey)).status).toBe(400);
+    expect((await post(answersPost, '/v1/answers', body)).status).toBe(400);
     await h.db
       .insert(schema.consents)
       .values({ userId, userHash: 'h', kind: 'yz_aktarim', version: '2026-10-23.1', granted: true });
-    const ev = await events(await post(answersPost, '/v1/answers', body));
-    expect(ev.at(-1)).toMatchObject({ t: 'son', creditsCharged: 0 });
+    const res = await post(answersPost, '/v1/answers', body);
+    expect(res.status).toBe(400);
+    expect(await res.text()).not.toContain('sk-test');
+    // A key next to the platform mode is refused too: the browser never sends one here.
+    expect((await post(answersPost, '/v1/answers', { ...body, mode: 'platform' })).status).toBe(400);
+    expect(prompts).toEqual([]);
     expect(ledger.reservations.size).toBe(0);
   });
 

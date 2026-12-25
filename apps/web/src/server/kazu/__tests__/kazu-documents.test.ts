@@ -7,13 +7,13 @@ import {
   KazuVersionConflict,
 } from '@kazuist/contracts';
 import { eq } from 'drizzle-orm';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as itemRoute from '@/app/api/v1/kazu-documents/[id]/route.ts';
 import * as listRoute from '@/app/api/v1/kazu-documents/route.ts';
 import { schema } from '@/server/auth/db.ts';
 import { meExport } from '@/server/auth/handlers.ts';
 import { BASE, api, createHarness, params, signUp, type Harness } from '@/server/auth/__tests__/harness.ts';
-import { storableJson } from '../documents.ts';
+import { KAZU_ACCOUNT_MAX_BYTES, storableJson } from '../documents.ts';
 import { kazuRates } from '../handlers.ts';
 
 /** /api/v1/kazu-documents (contract v1.7, ADR-0042) through the route files, on PGlite with every migration. */
@@ -30,9 +30,19 @@ afterAll(async () => {
 });
 /** Fresh accounts per case: the draft limit and the rate limits are per user. */
 beforeEach(async () => {
-  a = (await signUp(`kazu-a-${++seq}@example.invalid`)).token;
-  b = (await signUp(`kazu-b-${seq}@example.invalid`)).token;
+  a = await verified(`kazu-a-${++seq}@example.invalid`);
+  b = await verified(`kazu-b-${seq}@example.invalid`);
 });
+afterEach(() => vi.unstubAllEnvs());
+
+/** A new document needs a proven address (ADR-0042, review of 25 December 2026). */
+const prove = (email: string) =>
+  h.db.update(schema.users).set({ emailVerified: true }).where(eq(schema.users.email, email));
+async function verified(email: string): Promise<string> {
+  const { token } = await signUp(email);
+  await prove(email);
+  return token;
+}
 
 const URL_ = '/v1/kazu-documents';
 const send = (method: string, json?: unknown): RequestInit => ({
@@ -89,6 +99,7 @@ describe('create, list, read, update, delete', () => {
 
   it('takes a cookie write only from our own origin', async () => {
     const { res } = await signUp(`kazu-cerez-${seq}@example.invalid`);
+    await prove(`kazu-cerez-${seq}@example.invalid`);
     const cookie = res.headers
       .getSetCookie()
       .map((c) => c.split(';')[0])
@@ -199,7 +210,85 @@ describe('two tabs or devices', () => {
   });
 });
 
+describe('closed in production until KAZUIST_KAZU_HESAP=1', () => {
+  const every = async (token: string | null, id: string) => [
+    await list(token),
+    await post(token, draft()),
+    await get(token, id),
+    await put(token, id, { ...draft(), baseVersion: 1 }),
+    await del(token, id),
+  ];
+
+  it('answers 404 on all five, with and without a session, and stores nothing', async () => {
+    const t = await created(a, draft());
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('KAZUIST_ENV', 'production');
+    vi.stubEnv('KAZUIST_KAZU_HESAP', '');
+    for (const token of [a, null])
+      for (const r of await every(token, t.id))
+        expect(await code(r)).toEqual({ status: 404, code: 'not_found' });
+    vi.stubEnv('KAZUIST_KAZU_HESAP', '1');
+    expect((await read(a, t.id)).version).toBe(1);
+    expect((await (await list(a)).json()) as unknown[]).toHaveLength(1);
+  });
+});
+
+/** Text PostgreSQL cannot compress much. */
+function noise(length: number): string {
+  let s = '';
+  while (s.length < length) s += Math.random().toString(36).slice(2);
+  return s.slice(0, length);
+}
+
 describe('limits', () => {
+  it('needs a proven address for a new document; an existing one can still be read, saved and deleted', async () => {
+    const email = `kazu-adres-${seq}@example.invalid`;
+    const { token } = await signUp(email);
+    const r = await post(token, draft());
+    expect(r.status).toBe(409);
+    expect(await r.json()).toMatchObject({ code: 'conflict', message: expect.stringMatching(/doğrula/) });
+    expect(await (await list(token)).json()).toEqual([]);
+    await prove(email);
+    const t = await created(token, draft());
+    await h.db.update(schema.users).set({ emailVerified: false }).where(eq(schema.users.email, email));
+    expect((await put(token, t.id, { ...draft('b'), baseVersion: 1 })).status).toBe(200);
+    expect((await read(token, t.id)).title).toBe('b');
+    expect((await del(token, t.id)).status).toBe(204);
+  });
+
+  it('holds a total size per account; a full account can read, shrink and delete, and starts again after it', async () => {
+    const big = noise(KAZU_BODY_MAX_BYTES - 1000);
+    const ids: string[] = [];
+    let refused: Response | undefined;
+    for (let i = 0; i < KAZU_MAX_DRAFTS && !refused; i++) {
+      const r = await post(a, draft(`t${i}`, big));
+      if (r.status === 201) ids.push(((await r.json()) as KazuDocumentMeta).id);
+      else refused = r;
+    }
+    expect(refused?.status).toBe(409);
+    expect(await refused?.json()).toMatchObject({
+      code: 'conflict',
+      message: expect.stringMatching(/10 MB/),
+    });
+    expect(ids.length * KAZU_BODY_MAX_BYTES).toBeLessThanOrEqual(
+      KAZU_ACCOUNT_MAX_BYTES + KAZU_BODY_MAX_BYTES,
+    );
+    // Small documents that grow later meet the same limit.
+    const small = await created(a, draft('küçük'));
+    const grown = await put(a, small.id, { ...draft('büyük', big), baseVersion: 1 });
+    expect(await code(grown)).toEqual({ status: 413, code: 'payload_too_large' });
+    expect(await read(a, small.id)).toMatchObject({ title: 'küçük', version: 1 });
+    // A stale version is still a conflict, never a size answer.
+    expect((await put(a, small.id, { ...draft('x', big), baseVersion: 9 })).status).toBe(409);
+    const [first, second] = ids as [string, string];
+    expect((await read(a, first)).title).toBe('t0');
+    expect((await put(a, first, { ...draft('kısaldı'), baseVersion: 1 })).status).toBe(200);
+    expect((await del(a, second)).status).toBe(204);
+    expect((await put(a, small.id, { ...draft('büyük', big), baseVersion: 1 })).status).toBe(200);
+    // Nobody else is affected.
+    await created(b, draft('', big));
+  });
+
   it('holds one road map per user', async () => {
     const [x, y] = await Promise.all([post(a, roadMap), post(a, roadMap)]);
     expect([x.status, y.status].sort()).toEqual([201, 409]);

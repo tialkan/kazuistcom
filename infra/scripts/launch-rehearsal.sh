@@ -138,6 +138,11 @@ wait_users() { # wait until exactly this many users are left
   for i in $(seq 1 40); do n=$(q "SELECT count(*) FROM users"); [ "$n" != "$1" ] || return 0; sleep 1; done
   fail "expected $1 users, found $n"
 }
+reopen() { # what "Hesabı geri açın" writes (apps/web/src/server/auth/restore.ts)
+  q "UPDATE users SET deleted_at = NULL, updated_at = now() WHERE id = '$1';
+     DELETE FROM jobs WHERE dedupe_key = 'account.purge:$1' AND status = 'queued';
+     INSERT INTO audit_log (actor_id, action, subject_type, subject_id) VALUES ('$1', 'user.deletion_cancelled', 'user', '$1')"
+}
 B old backup.sh init >/dev/null
 "${P[@]}" stop worker-node >/dev/null
 request_deletion "$early" '0 seconds'
@@ -145,8 +150,14 @@ B old backup.sh
 "${P[@]}" start worker-node >/dev/null
 request_deletion "$late" '14 days'
 request_deletion "$gone" '0 seconds'
+request_deletion "$stay" '14 days'
+B old backup.sh deletions
+"${sudo[@]}" grep -q "^$stay" "$tmp/old/deletions.tsv" || fail "a deletion request is not on the list"
+reopen "$stay"
 wait_users 2
 B old backup.sh deletions
+if "${sudo[@]}" grep -q "^$stay" "$tmp/old/deletions.tsv"; then fail "a reopened account is still on the deletion list"; fi
+q "INSERT INTO sessions (user_id, token, expires_at) VALUES ('$stay', 't2-$stay', now() + interval '30 days')"
 B old backup.sh expire
 B old restore-test.sh
 echo "during the restore the server also carries that container (limit 1g)"

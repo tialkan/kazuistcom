@@ -1,3 +1,5 @@
+import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
+import { logError } from '@kazuist/log';
 import { asc, desc, eq, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { AccountPurgePayload, ConsentInput, MePatch } from '@kazuist/contracts';
@@ -10,6 +12,7 @@ import { subjectHash } from './hash.ts';
 import { findProfession } from './professions.ts';
 import type { Principal } from './guard.ts';
 import { loadRoles } from './guard.ts';
+import { dayTr, purgeDate } from './restore.ts';
 
 export interface Me {
   id: string;
@@ -98,12 +101,12 @@ export async function setTargetProfession(
  * Account deletion (KVKK m.7, App Store 5.1.1(v)). Marks the user deleted, ends every session at once and
  * queues account.purge with run_after = now + grace period (ADR-0023, at most 30 days), all in one transaction:
  * an account is never closed without its purge. A purge already queued for the user is reused with the new
- * run_after. Returns the job id.
+ * run_after. Until then the owner of the address can open the account again (restore.ts). Returns the job id.
  */
 export async function deleteMe(ctx: AuthContext, p: Principal, requestRefund = true): Promise<string> {
   const now = ctx.now();
   const payload: AccountPurgePayload = { userId: p.userId };
-  const runAfter = new Date(now.getTime() + ctx.config.purgeGraceDays * 86_400_000);
+  const runAfter = purgeDate(now, ctx.config.purgeGraceDays);
   const job = await ctx.db.transaction(async (tx) => {
     await tx
       .update(schema.users)
@@ -132,6 +135,14 @@ export async function deleteMe(ctx: AuthContext, p: Principal, requestRefund = t
     subjectId: p.userId,
     diff: { purgeJobId: job.id, runAfter: runAfter.toISOString(), billingHook, requestRefund },
   });
+  // In the background and only to a proven address: a failing provider must not undo or delay the deletion.
+  if (p.emailVerified)
+    void ctx.mailer
+      .sendText(p.email, {
+        subject: tr.eposta.hesapKapandi.konu,
+        text: tr.eposta.hesapKapandi.metin.replace('{tarih}', dayTr(runAfter)),
+      })
+      .catch((err: unknown) => logError('deletion-mail', err));
   return job.id;
 }
 

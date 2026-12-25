@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { adresiDogrula } from './_eposta.ts';
 import { ayrilanMetinleri, kayitliMetin } from './_kazu-depo.ts';
 
 const metin = (p: Page) => p.getByRole('textbox', { name: 'Metin', exact: true });
@@ -474,15 +475,17 @@ for (const safari of [true, false])
 test('an account copy this page cannot open is neither taken nor written over', async ({ page, baseURL }) => {
   test.setTimeout(90_000);
   const origin = new URL(baseURL ?? 'http://localhost:3300').origin;
+  const email = `kalite-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`;
   const r = await page.request.post('/api/auth/sign-up/email', {
     headers: { origin, 'x-real-ip': `203.0.113.${Math.floor(Math.random() * 250) + 1}` },
     data: {
       name: 'Kalite Deneme',
-      email: `kalite-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`,
+      email,
       password: `kalite-${Math.random().toString(36).slice(2)}-Parola1`,
     },
   });
   expect(r.status(), await r.text()).toBe(200);
+  await adresiDogrula(page, email, baseURL);
   await yeni(page, 'Yabancı içerik');
   await page.keyboard.type('ortak metin ');
   await page.getByRole('button', { name: 'Hesabımda sakla' }).click();
