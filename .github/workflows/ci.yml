@@ -417,7 +417,7 @@ jobs:
       - name: E2E smoke against the production image (tests/e2e)
         if: success() || failure()
         run: KAZUIST_E2E_BASE_URL=http://localhost:3000 pnpm --dir tests/e2e exec playwright test
-      - name: Lighthouse CI budgets (mobile; performance 90 and 70 on /, accessibility 95, SEO 90)
+      - name: Lighthouse CI budgets (mobile; performance 90 and 70 on /, accessibility 95, SEO 90; LCP 2.5 s on /kazu)
         if: success() || failure()
         env:
           LHCI_VERSION: 0.15.1
@@ -427,6 +427,10 @@ jobs:
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           npx --yes "@lhci/cli@${LHCI_VERSION}" autorun --config=infra/lighthouse/lighthouserc.json
+      - name: Lighthouse measured every page (a missing measurement is a failure)
+        # The assertions above pass over a page without a report, a redirected one and a rule that matches no page.
+        if: success() || failure()
+        run: node --test infra/lighthouse/check-complete.test.mjs && node infra/lighthouse/check-complete.mjs
       - name: Production compose (infra/docker-compose.prod.yml) starts healthy with the CI images
         env:
           P: docker compose -p kazuist-prod -f prod-compose.yml --env-file prod.env
