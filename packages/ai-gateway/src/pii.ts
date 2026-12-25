@@ -66,18 +66,65 @@ export function isValidLuhn(raw: string): boolean {
   return sum % 10 === 0;
 }
 
+/**
+ * Characters nobody sees but the model reads: zero width and direction marks (U+200B to U+200F, U+202A to U+202E),
+ * joiners and isolates (U+2060 to U+2069), the byte order mark (U+FEFF) and the tag block (U+E0000 to U+E007F), which
+ * can carry a whole hidden instruction. The soft hyphen (U+00AD) comes with text copied from a PDF. They also split a
+ * number or a name so that no recogniser sees it, hence they go before masking.
+ */
+const INVISIBLE = /[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF\u{E0000}-\u{E007F}]/gu;
+
+export function stripInvisible(text: string): string {
+  return text.replace(INVISIBLE, '');
+}
+
 interface Rule {
   kind: string;
   label: string;
   numbered: boolean;
   re: RegExp;
-  check?: (m: string) => boolean;
+  /** `before` and `after` are the text right around the match. */
+  check?: (m: string, before: string, after: string) => boolean;
 }
 
 const B = '(?<![\\p{L}\\p{N}])';
 const E = '(?![\\p{L}\\p{N}])';
 /** At most one separator between digit groups (quality gate O-03); checksums guard false positives. */
 const S = '(?:[ \\t.\\-]|\\r?\\n)?';
+
+/** Turkish statutes students write without a dot between two article numbers: "m. 12 TMK 124". */
+const STATUTES = new Set('TCK TMK TBK TTK CMK HMK IIK KMK VUK SMK KTK GVK KVK DMK KHK'.split(' '));
+/** Court bodies and the letters of a case number (Esas, Karar, Tarih, Sayı, Cilt); they stand next to a year. */
+const COURT_MARKS = new Set('HD CD MD VD ID HGK CGK BGK IBK DDK BAM BIM AYM E K T S C D'.split(' '));
+const YEAR = '(?:19|20)\\d\\d';
+const PLATE_WORD_BEFORE = /plaka\p{L}*\s*(?:no\p{L}*)?\s*[:(]?\s*$/iu;
+const PLATE_WORD_AFTER = /^\s*(?:(?:no['’]?lu|numaralı|sayılı)\s+)?plaka/iu;
+/** Article, volume or page mark, a reporter, the year of a law report, a case number or a DOI that ended just before. */
+const CITED_BEFORE = new RegExp(
+  `(?:§|(?<!\\p{L})(?:m|md|madde|art|c|cilt|vol|bd|s|bge|atf|dtf)\\.?|[([]${YEAR}[)\\]])\\s*$|${YEAR}/$|10\\.\\d{4,9}/\\S*$`,
+  'iu',
+);
+/** An old style "number/year" goes on, or the year of a law report follows in brackets. */
+const CITED_AFTER = new RegExp(`^(?:/${YEAR}(?!\\d)|\\s*[([]${YEAR}[)\\]])`, 'u');
+/** The two digits were the day of a date: "22 HD 15.06.2016". */
+const REST_OF_DATE = /^[./-]\d{1,2}[./-]\d{2,4}(?!\d)/;
+
+/**
+ * Plates and citations share one shape ("22 HD 2016/1234", "12 TCK 1926", "BGE 79 II 123"). Only evidence of a
+ * citation lifts the mask, and the word "plaka" next to the match always keeps it: a wrong mask costs a comment, a
+ * missed plate is personal data that left the device. A law report without its year ("34 MLR 123") stays masked.
+ */
+function isPlate(m: string, before: string, after: string): boolean {
+  if (PLATE_WORD_BEFORE.test(before) || PLATE_WORD_AFTER.test(after)) return true;
+  const [, letters = '', digits = ''] = /([A-Z]+) ?(\d+)$/.exec(m) ?? [];
+  const year = /^(?:19|20)\d\d$/.test(digits);
+  if (STATUTES.has(letters) || /^[IVX]{2,3}$/.test(letters)) return false;
+  // "N" is the margin number of a commentary: "TBK 49 N 12".
+  if (letters === 'N' && digits.length < 4) return false;
+  if (year && (COURT_MARKS.has(letters) || /^\/\d/.test(after))) return false;
+  if (digits.length === 2 && REST_OF_DATE.test(after)) return false;
+  return !CITED_BEFORE.test(before) && !CITED_AFTER.test(after);
+}
 
 // Order matters: longer and checksummed identifiers first.
 const RULES: Rule[] = [
@@ -126,11 +173,15 @@ const RULES: Rule[] = [
     numbered: true,
     // Turkish plate: province 01..81, 1..3 letters, 2..4 digits.
     re: new RegExp(`${B}(?:0[1-9]|[1-7]\\d|8[01]) ?[A-Z]{1,3} ?\\d{2,4}${E}`, 'gu'),
+    check: isPlate,
   },
 ];
 
+/** How much text around a match a check may look at. */
+const AROUND = 24;
+
 /**
- * Masks structural identifiers and person names. Repeated values reuse the same label, so
+ * Drops invisible characters, then masks structural identifiers and person names. Repeated values reuse the same label, so
  * [KİŞİ-1] always means the same person within one request.
  */
 export async function scrub(text: string, ner?: NameRecognizer): Promise<ScrubResult> {
@@ -150,7 +201,7 @@ export async function scrub(text: string, ner?: NameRecognizer): Promise<ScrubRe
     return tag;
   };
 
-  let out = text;
+  let out = stripInvisible(text);
   if (ner) {
     const spans = [...(await ner.find(out))]
       .filter((s) => s.start >= 0 && s.end <= out.length && s.end > s.start)
@@ -167,8 +218,10 @@ export async function scrub(text: string, ner?: NameRecognizer): Promise<ScrubRe
     }
   }
   for (const rule of RULES) {
-    out = out.replace(rule.re, (m) => {
-      if (rule.check && !rule.check(m)) return m;
+    out = out.replace(rule.re, (m: string, at: number, all: string) => {
+      const end = at + m.length;
+      if (rule.check && !rule.check(m, all.slice(Math.max(0, at - AROUND), at), all.slice(end, end + AROUND)))
+        return m;
       return labelFor(rule.label, rule.kind, m);
     });
   }
@@ -189,11 +242,11 @@ export interface ScrubPartsResult {
 
 /**
  * Scrubs several texts (question and passages) with one label space, so [KİŞİ-1] means the same person in all
- * of them. Control characters are stripped first, so a question that contains the internal separator can no
+ * of them. Control and invisible characters are stripped first, so a question that contains the internal separator can no
  * longer shift the passages (review.md P8.5). Names are recognised per part, never across a boundary.
  */
 export async function scrubParts(parts: readonly string[], ner?: NameRecognizer): Promise<ScrubPartsResult> {
-  const clean = parts.map((p) => p.replace(CONTROL, ''));
+  const clean = parts.map((p) => stripInvisible(p).replace(CONTROL, ''));
   let perPart: NameRecognizer | undefined;
   if (ner) {
     const spans: NameSpan[] = [];

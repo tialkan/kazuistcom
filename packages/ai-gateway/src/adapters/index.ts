@@ -4,10 +4,12 @@ import {
   type AdapterCallOptions,
   type CompletionRequest,
   type FetchLike,
+  type FinishReason,
   type ProviderAdapter,
   type StreamChunk,
 } from '../types.ts';
 import { withDeadline } from './deadline.ts';
+import { causeOf, errorInfo, statusOf } from './errors.ts';
 import { readSse, safeJson } from './sse.ts';
 
 /*
@@ -15,7 +17,10 @@ import { readSse, safeJson } from './sse.ts';
  * - Anthropic Messages API, SSE events message_start, content_block_delta (text_delta), message_delta (usage).
  *   Browser calls need header anthropic-dangerous-direct-browser-access: true.
  * - OpenRouter and OpenAI chat completions, SSE `data:` chunks with choices[0].delta.content, `[DONE]` terminator,
- *   usage in the last chunk when stream_options.include_usage is set.
+ *   usage in the last chunk when stream_options.include_usage is set. OpenRouter (read 2026-12-25,
+ *   https://openrouter.ai/docs/api_reference/streaming): `finish_reason` comes on the last content chunk and again on
+ *   the usage chunk; an error after the 200 is a chunk with a top level `error` (or `choices[0].error`) and
+ *   `finish_reason: "error"`, possibly the first and only one.
  * - Gemini v1beta models/{model}:streamGenerateContent?alt=sse, header x-goog-api-key.
  * Every call runs under a deadline (adapters/deadline.ts, review.md P8.5).
  */
@@ -45,7 +50,8 @@ async function post(
   });
   ctx.arrived();
   if (!res.ok) {
-    // Body may echo the prompt; it is discarded, never logged.
+    // Body may echo the prompt: OpenRouter's is matched against known codes, then it is discarded, never logged.
+    if (provider === 'openrouter') throw new ProviderError(provider, res.status, await errorInfo(res));
     await res.body?.cancel().catch(() => undefined);
     throw new ProviderError(provider, res.status);
   }
@@ -60,6 +66,8 @@ export interface AdapterConfig {
 }
 
 const defaultFetch: FetchLike = (i, init) => fetch(i, init);
+
+const FINISH = new Set<unknown>(['stop', 'length', 'content_filter'] satisfies FinishReason[]);
 
 export function anthropicAdapter(cfg: AdapterConfig = {}): ProviderAdapter {
   const f = cfg.fetch ?? defaultFetch;
@@ -152,19 +160,31 @@ function chatCompletionsAdapter(
     const res = await post(f, provider, `${base}/chat/completions`, headers, body, ctx);
     let input = 0;
     let output = 0;
+    let finish: unknown;
+    let done = false;
     for await (const ev of readSse(res.body)) {
-      if (ev.data === '[DONE]') break;
+      if (ev.data === '[DONE]') {
+        done = true;
+        break;
+      }
       const d = rec(safeJson(ev.data));
-      if (d.error) throw new ProviderError(provider, 500);
-      const choices = Array.isArray(d.choices) ? d.choices : [];
-      const content = rec(rec(choices[0]).delta).content;
+      const choice = rec(Array.isArray(d.choices) ? d.choices[0] : undefined);
+      const error = d.error ?? choice.error;
+      if (error || choice.finish_reason === 'error') {
+        const cause = causeOf(error);
+        throw new ProviderError(provider, statusOf(error), { midStream: true, ...(cause ? { cause } : {}) });
+      }
+      const content = rec(choice.delta).content;
       if (typeof content === 'string' && content) yield { type: 'text', text: content };
+      finish = choice.finish_reason ?? finish;
       if (d.usage) {
         const u = rec(d.usage);
         input = num(u.prompt_tokens);
         output = num(u.completion_tokens);
       }
     }
+    if (FINISH.has(finish)) yield { type: 'finish', reason: finish as FinishReason };
+    else if (!finish && !done) yield { type: 'finish', reason: 'cut' };
     yield { type: 'usage', inputTokens: input, outputTokens: output };
   }
   return {

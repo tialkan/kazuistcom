@@ -1,3 +1,11 @@
+## 25 Aralık 2026, yz-gecidi: güvenilir cevap (yz-gecidi/guvenilir-cevap)
+
+- Yarım cevap artık hatadır (`yarim_cevap`): sınır, kopan akış ya da eksik son satır. Kendiliğinden yeniden deneme yok.
+- Her sağlayıcı hatasının kendi türü ve mesajı var: `BYOK_ERROR_KINDS` ile `byok.json` `ozetHata` birlikte değişir (test).
+- Düşünme düzeyi her çağrıda açık; sınıra 2.000 token ve 45 saniye eklenir (`REASONING_RESERVE`), canlı ölçülmedi.
+- "Bu cihazda hatırla" kalktı; eski kalıcı anahtar ilk okumada oturuma taşınır ve silinir. Hukuki metinler hâlâ anıyor.
+- Görünmez karakterler maskelemeden önce silinir; plaka kuralı künyeyi atlar. Kaynaklar: `ai-gateway/SAGLAYICILAR.md`.
+
 ## 25 Aralık 2026, yol haritası ve uzmanlık dosyaları (uzmanlik/yol-haritasi)
 
 - İşlerin sırası, sahibi ve ölçütü `docs/yol-haritasi.md`'dedir; plan.md 17.2 ve 18.2'nin yerini alır.

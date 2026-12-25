@@ -47,11 +47,10 @@ async function signUp(page: Page, baseURL: string | undefined): Promise<void> {
   expect(r.status(), await r.text()).toBe(200);
 }
 
-async function saveKey(page: Page, opts: { remember?: boolean } = {}): Promise<void> {
+async function saveKey(page: Page): Promise<void> {
   await page.goto('/hesap/yz-anahtari');
   await expect(page.getByTestId('byok-durum')).toContainText('Kayıtlı anahtar yok');
   await page.getByLabel('OpenRouter API anahtarı').fill(KEY);
-  if (opts.remember) await page.getByLabel('Bu cihazda hatırla').check();
   await page.getByRole('button', { name: 'Kaydet' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'kaydedildi' })).toBeVisible();
 }
@@ -110,7 +109,7 @@ async function mockOpenRouter(page: Page): Promise<ProviderCall[]> {
 }
 
 test.describe('BYOK settings page (/hesap/yz-anahtari)', () => {
-  test('stores the key in sessionStorage by default, in localStorage only on opt in, and removes it', async ({
+  test('stores the key in sessionStorage only, moves an old remembered one there and removes it', async ({
     page,
     baseURL,
   }) => {
@@ -129,12 +128,18 @@ test.describe('BYOK settings page (/hesap/yz-anahtari)', () => {
     // The stored key is never put back into the form.
     await expect(page.getByLabel('OpenRouter API anahtarı')).toHaveValue('');
 
-    await page.getByLabel('Bu cihazda hatırla').check();
-    await expect(page.getByRole('note').filter({ hasText: 'yerel deposunda' })).toBeVisible();
-    await page.getByRole('button', { name: 'Kaydet' }).click();
+    await expect(page.getByLabel('Bu cihazda hatırla')).toHaveCount(0);
+
+    // A key that an older version kept in localStorage: the first visit moves it and leaves no permanent copy.
+    await page.evaluate(() => {
+      localStorage.setItem('kazuist.byok.v1', sessionStorage.getItem('kazuist.byok.v1') ?? '');
+      sessionStorage.clear();
+    });
+    await page.reload();
+    await expect(page.getByTestId('byok-durum')).toContainText('sk-or-');
     s = await stored();
-    expect(s.session).toBeNull();
-    expect(s.local).toContain('openrouter');
+    expect(s.session).toContain('openrouter');
+    expect(s.local).toBeNull();
 
     await page.getByRole('button', { name: 'Anahtarı sil' }).click();
     s = await stored();
@@ -185,7 +190,6 @@ test.describe('BYOK settings page (/hesap/yz-anahtari)', () => {
     test(`axe and screenshot at ${width}px`, async ({ page }, info) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/hesap/yz-anahtari');
-      await page.getByLabel('Bu cihazda hatırla').check();
       await page.getByLabel('Başka bir model kimliği').check();
       await page.getByRole('textbox', { name: 'Model kimliği' }).fill('inclusionai/ling-3.2-flash:free');
       await axe(page, info, `yz-anahtari-${width}`);

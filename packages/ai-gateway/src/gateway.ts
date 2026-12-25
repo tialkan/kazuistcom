@@ -141,6 +141,8 @@ interface Call {
   texts(): AsyncGenerator<string>;
   /** Reads what is left after the caller stopped, so the usage chunk is counted. */
   drain(): Promise<void>;
+  /** The provider ended the answer before it was whole (output limit, filter or a closed stream). */
+  unfinished(): boolean;
   /**
    * Releases the stream slot, records platform spend, settles the hold and writes the cost event and the metric.
    * Never throws; a second call returns the first result.
@@ -394,8 +396,10 @@ export function createGateway(deps: GatewayDeps) {
 
     const s = stream;
     const f = first;
+    let unfinished = false;
     const record = (c: StreamChunk): void => {
-      if (c.type === 'usage') {
+      if (c.type === 'finish') unfinished = c.reason !== 'stop';
+      else if (c.type === 'usage') {
         inputTokens = c.inputTokens;
         outputTokens = c.outputTokens;
       }
@@ -416,6 +420,7 @@ export function createGateway(deps: GatewayDeps) {
         for (let cur = await s.next(); !cur.done; cur = await s.next()) record(cur.value);
         streamDone = true;
       },
+      unfinished: () => unfinished,
       finish,
     };
   }
@@ -440,6 +445,7 @@ export function createGateway(deps: GatewayDeps) {
 
     let dropped = 0;
     let sentences = 0;
+    let closed = false;
     let outcome: Outcome = 'hata';
     let errorKind: string | undefined;
     let pendingDone: { cost: CostEvent; abstained: boolean } | null = null;
@@ -452,6 +458,8 @@ export function createGateway(deps: GatewayDeps) {
           continue;
         }
         const line = item.line;
+        // `son` ends an answer; Ek D.1 rule 9 lets `yetersiz` stand alone.
+        closed = line.t !== 'cumle';
         if (line.t === 'cumle') {
           sentences++;
           const alinti: Record<string, string> = {};
@@ -463,6 +471,8 @@ export function createGateway(deps: GatewayDeps) {
       }
       // The parser stops at `son`; drain the rest so the usage chunk is counted. Text after `son` is ignored.
       await call.drain();
+      // No end line means the answer was cut: a technical error, never a short summary. Nothing is charged.
+      if (!closed) throw new GatewayError('unavailable', 503, 'answer cut short');
       outcome = sentences > 0 ? 'ok' : 'cekimser';
     } catch (e) {
       errorKind = e instanceof Error ? e.name : 'unknown';
@@ -494,7 +504,7 @@ export function createGateway(deps: GatewayDeps) {
         for await (const t of call.texts()) raw += t;
         await call.drain();
         const text = input.restoreLabels ? restore(raw, scrubbed.mapping) : raw;
-        const accepted = input.accept ? input.accept(text) : text.trim().length > 0;
+        const accepted = !call.unfinished() && (input.accept ? input.accept(text) : text.trim().length > 0);
         const cost = await call.finish(accepted ? 'ok' : 'cekimser', { charge: accepted });
         return { text, accepted, cost };
       } catch (e) {
