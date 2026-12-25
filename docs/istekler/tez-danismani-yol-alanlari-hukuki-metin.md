@@ -2,7 +2,7 @@
 
 Kimden: tez-danismani (dal tez-danismani/eksik-asamalar). Kime: hukuk-uyum. Yeni tarayıcı anahtarı yoktur.
 
-Durum: açık.
+Durum: **yapıldı** (25 Aralık 2026, orkestra; metinler taslak). "Orada aç" dış bağlantıdır, ekranda sözcüklerin iletildiği yazar.
 
 ## Ne değişiyor
 

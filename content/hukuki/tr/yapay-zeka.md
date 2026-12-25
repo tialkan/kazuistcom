@@ -110,8 +110,8 @@ bazı modeller o zaman kullanılamayabilir.
 2. İlk kullanımda gidecek metin gösterilir ve göndermek isteyip istemediğiniz sorulur. Cevabınız bu tarayıcıda
    hatırlanır. Sonraki kullanımlarda gidecek metni isterseniz önizlemede açabilirsiniz.
 3. O adımda yazdıklarınız ya da yazım masasında seçtiğiniz bölüm, gerektiğinde araştırma sorunuzla birlikte gider; bütün
-   çalışmanız gitmez. Yanında çalışma türünüz ya da yol haritasındaki programınız ve yarıyılınız da gider; önizleme
-   bunu da gösterir. Bir seferde en çok 13.000 karakter metin gönderilir.
+   çalışmanız gitmez. Yanında çalışma türünüz ya da yol haritasındaki programınız ve yarıyılınız, seçtiyseniz
+   çalışma alanınız ve doktora tezinizin hedeflediği nitelik de gider; önizleme bunları da gösterir. Bir seferde en çok 13.000 karakter metin gönderilir.
 4. Tarayıcınız metni maskeler, bir tanımlayıcı kalıp kalmadığını yeniden denetler ve metni sizin anahtarınızla doğrudan
    OpenRouter'a (ABD) gönderir. Kimlik numarası, telefon, e-posta ya da IBAN gibi bir tanımlayıcı kalmışsa istek
    gönderilmez. Bu denetim kişi adlarını kapsamaz. Dipnotlarınızın metni gönderilmez; yalnız yerleri ve boş ya da kaynağı
