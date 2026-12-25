@@ -117,6 +117,9 @@ Canlı anahtarla çağrı yapılmadı.
   değerlerle karşılaştırılır; gövdenin hiçbir parçası hata nesnesine ya da loga girmez (test).
 - Görünmez karakterler (U+00AD, U+200B-200F, U+202A-202E, U+2060-2069, U+FEFF, U+E0000-E007F) maskelemeden önce ve
   gönderimden hemen önce silinir.
-- Plaka kuralı künye ve atıf bağlamını ayıklar (`pii.ts` `isPlate`); yanında "plaka" yazan her eşleşme maskelenir.
-  Resmî plaka biçimi doğrulanamadı (mevzuat.gov.tr zaman aşımı), bu yüzden biçim daraltılmadı.
+- Plaka kuralı yalnız çevresiyle kanıtlanan künye ve atfı maskesiz bırakır (`pii.ts` `isCitation`): harfler tek
+  başına yetmez, aynı satırda madde işareti, esas numarası, "BGE" ya da mahkeme sözü de gerekir. Yanında "plaka" yazan
+  her eşleşme maskelenir. Bilinen açık: daire kısaltması ve yıl biçimindeki bir plaka ("06 HD 2016") mahkeme sözünün
+  yanındaysa ya da arkasından "/12" gelirse maskelenmez (test). Resmî plaka biçimi doğrulanamadı (mevzuat.gov.tr
+  zaman aşımı), bu yüzden biçim daraltılmadı.
 - Anahtar yalnız `sessionStorage`'dadır; eski `localStorage` kopyası ilk okumada taşınır ve silinir.

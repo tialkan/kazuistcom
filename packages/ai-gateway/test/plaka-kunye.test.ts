@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { scrub } from '../src/index.ts';
+import { assertMasked } from '../src/browser.ts';
+import { scrub, scrubParts, scrubSourced } from '../src/index.ts';
 
 /**
  * The plate rule must not eat citations: a masked chamber or article number changes what the student wrote, and
@@ -15,6 +16,7 @@ const KUNYE = [
   '15 HD 1234/2016',
   'E 2020/12 K 2021/34',
   'E. 2020/12 K 2021/345 T 10.02.2021',
+  'E 2020/12 K 2021/34 T 10.02.2021',
   'Danıştay 10 D 2015/678',
   'Dan. 13 D 2018 tarihli kararı',
   'Ankara BAM 21 HD 2019/1500',
@@ -92,19 +94,61 @@ describe('plates and citations', () => {
     expect(r.text).toMatch(/^Kazaya karışan \[PLAKA-1\](?:\/\[PLAKA-2\])? bulundu\.$/);
   });
 
-  it('a list number or a date next to a plate does not lift the mask', async () => {
-    expect((await scrub('1.34 ABC 123, 2.06 DEF 45')).text).toBe('1.[PLAKA-1], 2.[PLAKA-2]');
-    expect((await scrub('06 AB 1234/12.05.2020')).text).toBe('[PLAKA-1]/12.05.2020');
+  /** Each of these carries letters or a neighbour that a citation also has; that alone must not lift the mask. */
+  it.each([
+    '34 TCK 123',
+    '34 VI 1234',
+    '34 K 2015',
+    '06 HD 2016',
+    '34 N 123',
+    '34 S 1234',
+    '34 D 2015',
+    'apartman dairesi önünde 34 HD 2016',
+    'Sanık M. 34 ABC 123',
+    'Sanık M 34 ABC 123',
+    'Tanık S. 34 ABC 123',
+    'Tanık C. 34 ABC 123',
+    'Tip C 06 AB 1234',
+    'cadde 34 ABC 123',
+    'BGE kararından sonra 34 VI 1234',
+    '34 ABC 123 (2016)',
+    '(2016) 34 ABC 123',
+    '34 MLR 123',
+    '34 AB 2016/12',
+    '34 ABC 123/2016',
+    '34 ABC 12-05-2020',
+    '06 AB 1234/12.05.2020',
+    '1.34 ABC 123',
+    '2016/34 ABC 123',
+  ])('"%s" is masked without the word "plaka"', async (p) => {
+    const r = await scrub(`Kaza günü ${p} görüldü.`);
+    expect(r.counts.plaka).toBe(1);
+    expect(r.text).toContain('[PLAKA-1]');
   });
 
-  it('known limit: a law report without its year looks like a plate and stays masked', async () => {
-    expect((await scrub('34 MLR 123')).counts.plaka).toBe(1);
+  it('the neighbouring part or line never decides, so the check before sending agrees with the masker', async () => {
+    const parts = ['Yargıtay kararı', '06 HD 2016', 'karar tarihli', 'BGE', '34 VI 1234'];
+    const alone = await Promise.all(parts.map(async (p) => (await scrub(p)).text.replace(/-\d+\]/g, ']')));
+    const joined = (await scrubParts(parts)).parts.map((p) => p.replace(/-\d+\]/g, ']'));
+    expect(joined).toEqual(alone);
+    expect((await scrub(parts.join('\n'))).text.replace(/-\d+\]/g, ']')).toBe(alone.join('\n'));
+    // POST /v1/answers/verify rebuilds the passages without the question; the masks have to come out the same.
+    const passages = ['Araç 06 HD 2016'];
+    expect((await scrubSourced('kararı nedir?', passages)).passages).toEqual(
+      (await scrubSourced('', passages)).passages,
+    );
+    // Whatever stayed readable passes the last check in the prompt that is sent.
+    for (const c of [...KUNYE, ...ATIF]) {
+      const masked = await scrubParts([c, 'kararı', c]);
+      await expect(
+        assertMasked(masked.parts.map((p, i) => `<alan no="A${i}" ad="x">\n${p}\n</alan>`).join('\n')),
+      ).resolves.toBeUndefined();
+    }
   });
 
-  it.each(['22 HD 2016 plakalı araç', 'plakası 12 TCK 192', 'plaka no: 34 II 123', '34 N 12 numaralı plaka'])(
-    'the word "plaka" decides: %s',
-    async (t) => {
-      expect((await scrub(t)).counts.plaka).toBe(1);
-    },
-  );
+  it('known limit: a plate that reads like a chamber and a year next to a court word is not masked', async () => {
+    for (const p of ['kararda 06 HD 2016 geçiyor', '06 HD 2016/12', '06 HD 1234/2016'])
+      expect((await scrub(p)).counts.plaka, p).toBeUndefined();
+    expect((await scrub('kararda 06 HD 2016 plakalı araç geçiyor')).counts.plaka).toBe(1);
+  });
 });

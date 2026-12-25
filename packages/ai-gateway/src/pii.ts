@@ -83,7 +83,7 @@ interface Rule {
   label: string;
   numbered: boolean;
   re: RegExp;
-  /** `before` and `after` are the text right around the match. */
+  /** `before` and `after` are the text around the match, on the same line only (see LINE_EDGE). */
   check?: (m: string, before: string, after: string) => boolean;
 }
 
@@ -92,38 +92,72 @@ const E = '(?![\\p{L}\\p{N}])';
 /** At most one separator between digit groups (quality gate O-03); checksums guard false positives. */
 const S = '(?:[ \\t.\\-]|\\r?\\n)?';
 
-/** Turkish statutes students write without a dot between two article numbers: "m. 12 TMK 124". */
-const STATUTES = new Set('TCK TMK TBK TTK CMK HMK IIK KMK VUK SMK KTK GVK KVK DMK KHK'.split(' '));
-/** Court bodies and the letters of a case number (Esas, Karar, Tarih, Sayı, Cilt); they stand next to a year. */
-const COURT_MARKS = new Set('HD CD MD VD ID HGK CGK BGK IBK DDK BAM BIM AYM E K T S C D'.split(' '));
+const words = (s: string): ReadonlySet<string> => new Set(s.split(' '));
 const YEAR = '(?:19|20)\\d\\d';
+const IS_YEAR = new RegExp(`^${YEAR}$`);
+const STATUTE = 'TCK TMK TBK TTK CMK HMK IIK KMK VUK SMK KTK GVK KVK DMK KHK';
+const STATUTES = words(STATUTE);
+/** Chambers and boards that stand between a number and a year: "22 HD 2016/1234". */
+const COURTS = words('HD CD MD VD ID HGK CGK BGK IBK DDK BAM BIM AYM');
+/** Law reports whose volume and page look like a plate; the year in brackets has to be there too. */
+const REPORTERS = words('MLR CLJ LQR HLR YLJ CLR ALR DLR WLR SCR');
 const PLATE_WORD_BEFORE = /plaka\p{L}*\s*(?:no\p{L}*)?\s*[:(]?\s*$/iu;
 const PLATE_WORD_AFTER = /^\s*(?:(?:no['’]?lu|numaralı|sayılı)\s+)?plaka/iu;
-/** Article, volume or page mark, a reporter, the year of a law report, a case number or a DOI that ended just before. */
-const CITED_BEFORE = new RegExp(
-  `(?:§|(?<!\\p{L})(?:m|md|madde|art|c|cilt|vol|bd|s|bge|atf|dtf)\\.?|[([]${YEAR}[)\\]])\\s*$|${YEAR}/$|10\\.\\d{4,9}/\\S*$`,
-  'iu',
+/** An article mark or a statute right before the number. Lower case "m." only: "M." is a person's initial. */
+const ARTICLE_BEFORE = new RegExp(
+  `(?:§|(?<!\\p{L})(?:m\\.|md\\.|[Mm]adde|[Aa]rt\\.|${STATUTE.replaceAll(' ', '|')}))\\s*$`,
+  'u',
 );
-/** An old style "number/year" goes on, or the year of a law report follows in brackets. */
-const CITED_AFTER = new RegExp(`^(?:/${YEAR}(?!\\d)|\\s*[([]${YEAR}[)\\]])`, 'u');
-/** The two digits were the day of a date: "22 HD 15.06.2016". */
+/** "BGE 81 II 129, 85 III 45; 79 IV 101": nothing but numbers and marks since the name of the report. */
+const BGE_BEFORE = /(?<!\p{L})(?:BGE|ATF|DTF)(?!\p{L})[^\p{Ll}]*$/u;
+const VOLUME_BEFORE = /(?<!\p{L})(?:C\.?|[Cc]ilt)\s*$/u;
+const CASE_NUMBER_BEFORE = new RegExp(`(?<!\\d)${YEAR}/$`);
+const COUNCIL_BEFORE = /(?<!\p{L})(?:Danıştay|Dan\.)\s*$/u;
+const COURT_WORD = /yarg|danıştay|mahkeme|karar|tarihli/iu;
+const DOI_BEFORE = /(?<!\d)10\.\d{4,9}\/\S*$/;
+const YEAR_IN_BRACKETS_BEFORE = new RegExp(`[([]${YEAR}[)\\]]\\s*$`);
+const YEAR_IN_BRACKETS_AFTER = new RegExp(`^\\s*[([]${YEAR}[)\\]]`);
+/** The digits were the day of a date: "22 HD 15.06.2016". */
 const REST_OF_DATE = /^[./-]\d{1,2}[./-]\d{2,4}(?!\d)/;
+/** Old style "number/year". */
+const OVER_YEAR = new RegExp(`^/${YEAR}(?!\\d)`);
+
+/** Letters alone never prove a citation; each rule also asks for what stands around them. */
+function isCitation(letters: string, digits: string, before: string, after: string): boolean {
+  const year = IS_YEAR.test(digits);
+  const day = digits.length === 2 && REST_OF_DATE.test(after);
+  // "TCK 43 TCK 53", "m. 12 TMK 124", the margin number in "TBK 49 N 12". Three letters and four digits are not the
+  // usual plate, so a statute and its year ("12 TCK 1926") stand without an article mark.
+  if ((STATUTES.has(letters) || letters === 'N') && ARTICLE_BEFORE.test(before)) return true;
+  if (STATUTES.has(letters) && year) return true;
+  if (/^[IVX]{1,4}$/.test(letters) && BGE_BEFORE.test(before)) return true;
+  // Cilt 12 S 34
+  if (letters === 'S' && (year || digits.length < 4) && VOLUME_BEFORE.test(before)) return true;
+  // E 2020/12 K 2021/34 T 10.02.2021
+  if (/^[EKT]$/.test(letters) && (year || day) && CASE_NUMBER_BEFORE.test(before)) return true;
+  if (letters === 'D' && year && COUNCIL_BEFORE.test(before)) return true;
+  if (COURTS.has(letters)) {
+    if (day || OVER_YEAR.test(after)) return true;
+    if (
+      year &&
+      (/^\/\d/.test(after) || COURT_WORD.test(before.slice(-24)) || COURT_WORD.test(after.slice(0, 24)))
+    )
+      return true;
+  }
+  if (REPORTERS.has(letters) && (YEAR_IN_BRACKETS_BEFORE.test(before) || YEAR_IN_BRACKETS_AFTER.test(after)))
+    return true;
+  return DOI_BEFORE.test(before);
+}
 
 /**
- * Plates and citations share one shape ("22 HD 2016/1234", "12 TCK 1926", "BGE 79 II 123"). Only evidence of a
- * citation lifts the mask, and the word "plaka" next to the match always keeps it: a wrong mask costs a comment, a
- * missed plate is personal data that left the device. A law report without its year ("34 MLR 123") stays masked.
+ * Plates and citations share one shape ("22 HD 2016/1234", "BGE 79 II 123"). Only a citation proven by its
+ * surroundings lifts the mask, and the word "plaka" next to the match always keeps it: a wrong mask costs a comment,
+ * a missed plate is personal data that left the device.
  */
 function isPlate(m: string, before: string, after: string): boolean {
   if (PLATE_WORD_BEFORE.test(before) || PLATE_WORD_AFTER.test(after)) return true;
   const [, letters = '', digits = ''] = /([A-Z]+) ?(\d+)$/.exec(m) ?? [];
-  const year = /^(?:19|20)\d\d$/.test(digits);
-  if (STATUTES.has(letters) || /^[IVX]{2,3}$/.test(letters)) return false;
-  // "N" is the margin number of a commentary: "TBK 49 N 12".
-  if (letters === 'N' && digits.length < 4) return false;
-  if (year && (COURT_MARKS.has(letters) || /^\/\d/.test(after))) return false;
-  if (digits.length === 2 && REST_OF_DATE.test(after)) return false;
-  return !CITED_BEFORE.test(before) && !CITED_AFTER.test(after);
+  return !isCitation(letters, digits, before, after);
 }
 
 // Order matters: longer and checksummed identifiers first.
@@ -177,8 +211,15 @@ const RULES: Rule[] = [
   },
 ];
 
+const PART_SEP = '\u0000\u0001';
 /** How much text around a match a check may look at. */
-const AROUND = 24;
+const AROUND = 80;
+/**
+ * A check never looks past its line or part. Otherwise a passage's mask would depend on its neighbour (verify rebuilds
+ * the passages without the question, scrubSourced), and the last check before sending, which sees the parts with tags
+ * between them, could disagree with the first one.
+ */
+const LINE_EDGE = new RegExp(`[\\r\\n${PART_SEP}]`);
 
 /**
  * Drops invisible characters, then masks structural identifiers and person names. Repeated values reuse the same label, so
@@ -219,9 +260,16 @@ export async function scrub(text: string, ner?: NameRecognizer): Promise<ScrubRe
   }
   for (const rule of RULES) {
     out = out.replace(rule.re, (m: string, at: number, all: string) => {
-      const end = at + m.length;
-      if (rule.check && !rule.check(m, all.slice(Math.max(0, at - AROUND), at), all.slice(end, end + AROUND)))
-        return m;
+      if (rule.check) {
+        const end = at + m.length;
+        const before =
+          all
+            .slice(Math.max(0, at - AROUND), at)
+            .split(LINE_EDGE)
+            .at(-1) ?? '';
+        const after = all.slice(end, end + AROUND).split(LINE_EDGE)[0] ?? '';
+        if (!rule.check(m, before, after)) return m;
+      }
       return labelFor(rule.label, rule.kind, m);
     });
   }
@@ -231,7 +279,6 @@ export async function scrub(text: string, ner?: NameRecognizer): Promise<ScrubRe
 /** C0 controls except tab and line breaks, and DEL: meaningless in legal text, removed before scrubbing. */
 // eslint-disable-next-line no-control-regex -- the point is to match control characters
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
-const PART_SEP = '\u0000\u0001';
 
 export interface ScrubPartsResult {
   parts: string[];
