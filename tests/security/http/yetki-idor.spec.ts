@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import pg from 'pg';
-import { base, bearer, kayit, oturumCerezi, type Kullanici } from './yardim.ts';
+import { adresiDogrula, base, bearer, kayit, oturumCerezi, type Kullanici } from './yardim.ts';
 
 /** A valid /kazu draft (ADR-0042), so a refusal is about the caller and never about the body. */
 const TASLAK = {
@@ -99,8 +99,11 @@ test.describe('kullanici (signed in)', () => {
     expect(text).not.toContain(a.email);
   });
 
-  test("A cannot read, overwrite or delete B's /kazu document", async ({ request }) => {
+  test("A cannot read, overwrite or delete B's /kazu document", async ({ request, baseURL }) => {
     const list = '/api/v1/kazu-documents';
+    const refused = await request.post(list, { headers: bearer(b), data: TASLAK });
+    expect(refused.status(), 'unproven address').toBe(409);
+    await adresiDogrula(request, baseURL, b);
     const created = await request.post(list, { headers: bearer(b), data: TASLAK });
     expect(created.status(), (await created.text()).slice(0, 200)).toBe(201);
     const { id, version } = (await created.json()) as { id: string; version: number };

@@ -193,6 +193,9 @@ services:
       TRUSTED_PROXY_COUNT: '1'
       AUTH_TRUSTED_ORIGINS: ${AUTH_TRUSTED_ORIGINS:-}
       ACCOUNT_PURGE_GRACE_DAYS: ${ACCOUNT_PURGE_GRACE_DAYS:-}
+      MAIL_CODE_DAILY_LIMIT: ${MAIL_CODE_DAILY_LIMIT:-}
+      MAIL_CODE_RECIPIENT_HOURLY: ${MAIL_CODE_RECIPIENT_HOURLY:-}
+      MAIL_CODE_RECIPIENT_DAILY: ${MAIL_CODE_RECIPIENT_DAILY:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-}
@@ -216,6 +219,8 @@ services:
       # Required (plan 14.6): sign in and edu.tr codes are mailed synchronously; /api/health is 503 without it.
       MAIL_SMTP_URL: ${MAIL_SMTP_URL:?}
       MAIL_FROM: ${MAIL_FROM:-}
+      # Hears about KVKK applications and takedown requests; /api/health says "degraded" while it is empty.
+      STAFF_NOTICE_EMAIL: ${STAFF_NOTICE_EMAIL:-}
       # worker-py is not in this file. Empty on purpose: the document check of /yazma then answers 503 with a clear
       # message at once (apps/web/src/app/yazma/_sunucu/denetim.ts) instead of waiting for a host that does not exist.
       WORKER_PY_URL: ''
@@ -266,6 +271,8 @@ services:
       IYZICO_BASE_URL: ${IYZICO_BASE_URL:-}
       MAIL_SMTP_URL: ${MAIL_SMTP_URL:?}
       MAIL_FROM: ${MAIL_FROM:-}
+      # Hears about KVKK applications and takedown requests; /api/health says "degraded" while it is empty.
+      STAFF_NOTICE_EMAIL: ${STAFF_NOTICE_EMAIL:-}
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       VAPID_SUBJECT: ${VAPID_SUBJECT:-}
