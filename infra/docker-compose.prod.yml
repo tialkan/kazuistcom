@@ -1,4 +1,6 @@
-# Kazuist production stack on one server (ADR-0033): Coolify "Docker Compose" resource, Git source, this file.
+# Kazuist full production stack on one 16 GB server (ADR-0033): Coolify "Docker Compose" resource, Git source, this
+# file. The first launch uses infra/docker-compose.launch.yml (8 GB, no worker-py); the services both files share must
+# stay equal except for the differences listed in infra/scripts/compose-env-check.py, which CI enforces.
 # Every application image is built and tested in GitHub Actions and pulled from GHCR (.github/workflows/ci.yml,
 # job "publish"); nothing is built on the server. Runbook: docs/runbook/ilk-kurulum.md and coolify.md.
 #
@@ -164,6 +166,8 @@ services:
       - '3000'
     environment:
       NODE_ENV: production
+      # Heap limit measured in ADR-0042: the largest account export peaked at 595 MB RSS with it, inside the 1 GB limit.
+      NODE_OPTIONS: --max-old-space-size=512
       # "staging" during the closed rehearsal (ADR-0033 madde 1), "production" from launch day. One required
       # variable feeds web, worker-node and worker-py, so no service falls back to an image default (worker-py's
       # image defaults to production).

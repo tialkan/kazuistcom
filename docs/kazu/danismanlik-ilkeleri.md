@@ -186,7 +186,8 @@ Yönetmeliğin senatoya bıraktığı konuda madde numarası yazılmaz, "enstit�
 - Hukuk dışında zor vakanın yerini rakip açıklama ve sağlamlık denemesi alır. Rakip açıklamayı öğrenci yazar; Kazu üretmez.
 - Alan seçilmemişse masa eskisi gibi çalışır. Yol haritasında seçilen alan tez masasında kendiliğinden kullanılır.
 - Yüksek lisansta yenilik istenmez. Doktorada m. 15/6'daki üç nitelikten hangisinin hedeflendiği sorulur, var ya da yok denmez.
-- Bu farklar isteme ek olarak girer (`Dal`, `istem.ts`); alan ve düzey bilinmiyorsa istem değişmez. Ölçüm seti ekleri sınamaz.
+- Bu farklar isteme ek olarak girer (`Dal`, `istem.ts`); alan ve düzey bilinmiyorsa istem değişmez. Ölçüm seti
+  (sürüm 30-3) her eki en az bir örnekle sınar; canlı koşu henüz yapılmadı.
 
 ### Orada aç
 

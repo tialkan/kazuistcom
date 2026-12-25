@@ -18,6 +18,7 @@ import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   alanlari,
+  baglami,
   esikler,
   hamYorumlar,
   hazir,
@@ -348,7 +349,7 @@ console.log(
 
 const taslak = (o: Ornek) =>
   [
-    `Aşama: ${o.gorev}. ${o.baglam}.`,
+    `Aşama: ${o.gorev}. ${baglami(o)}.`,
     ...alanlari(o).map((a) => `**${a.etiket}**\n\n${gecit.stripInvisible(a.metin).replaceAll('\n', '\n\n')}`),
   ].join('\n\n');
 

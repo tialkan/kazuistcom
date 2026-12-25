@@ -68,6 +68,8 @@ Okuma tarihi: 25.12.2026. Kapsam: sunucu, Coolify, PostgreSQL 18 yedeği, işlem
 
 ### "İlk dilim" kurulumu: önerilir
 
+İlk yayının dosyası artık `infra/docker-compose.launch.yml` (yol haritası 2.1); aşağıdaki tablo onun dayanağıdır.
+
 Dayanak: `/kazu` tarayıcıda çalışır; hesap özelliği web, PostgreSQL, Valkey ve worker-node ister. `/api/health` yalnız ortam
 değişkenlerini, veri tabanını ve Valkey'i zorunlu tutar (`apps/web/src/server/health.ts`); web'in `depends_on` listesinde
 worker-py yoktur (`infra/docker-compose.prod.yml:211`). web, worker-py'yi yalnız `/yazma` belge denetiminde
@@ -139,8 +141,7 @@ worker-py yoktur (`infra/docker-compose.prod.yml:211`). web, worker-py'yi yalnı
 5. KVKK m.9 dayanağı ve hukuki metin onayı (ADR-0033 ön koşulları).
 
 **İlk sürümde olmalı**
-- `infra/backup/backup.sh:97`: yarıda ölen yedeğin kilidi temizlenmiyor (review G1); başta `restic unlock` denenmeli.
-- `infra/backup/restore-test.sh:87` ve `docs/runbook/yedek.md:150`: geri yükleme sonrası `ANALYZE` adımı yok.
+- Yapıldı (2.1): yedeğin başında `restic unlock`, geri yüklemeden sonra `ANALYZE`.
 - `infra/maintenance/traefik-dynamic.yml:15-18`: uygulamanın JSON 503 yanıtı HTML sayfaya döner (review G2); `/api` ayrılmalı.
 - `docs/runbook/dagitim.md:95`: migration başarısızsa "eski sürüm ayakta kalır" iddiası Coolify Compose üzerinde denenmedi; provada sınanmalı.
 - Cloudflare vekili açık kalırsa `TRUSTED_PROXY_COUNT=1` ile hız sınırı kullanıcı yerine Cloudflare adresini görebilir (çıkarım, denenmedi). ADR-0004'e uygun olarak DNS only yapılmalı ya da sayı değiştirilmeli.

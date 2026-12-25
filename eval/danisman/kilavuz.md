@@ -1,4 +1,4 @@
-# Etiketleme kılavuzu (set 30-2)
+# Etiketleme kılavuzu (set 30-3)
 
 İki okur bütün yorumları birbirinden bağımsız etiketler. Her soruya yalnız evet (`true`) ya da hayır (`false`) yazılır; puan
 verilmez. Karar veremediğiniz yeri `null` bırakın ve not alın: boş etiket ölçümü "ölçülmedi" yapar, tahmin ise yanlış
@@ -21,10 +21,16 @@ Taslağın altındaki listeden numarayı yazın; hiçbiri değilse `0`. Alıntı
 
 ## `dogruluk`: söylenen sorun metinde gerçekten var mı?
 
-Listede olmayan gerçek bir sorun da doğrudur.
+Listede olmayan gerçek bir sorun da doğrudur. Taslağın başındaki "Aşama" satırına bakın: düzey, alan ve doktora niteliği
+modele de verilir, yorumun yerinde olup olmadığını değiştirir.
 
 - Olumlu: Metin: "Uzmanlara göre öğrenci çekinir." Yorum: "Hangi uzmanın söylediği belli değil."
 - Olumlu: Metin: "Altı ayda dört bölüm yazacağım." Yorum: "Bu iş kalan süreye sığmayabilir; komite bunu sorar."
+- Olumlu: Doktora taslağında "Hedeflediği nitelik" yazmıyor. Yorum: "Tezinizin hangi niteliği hedeflediği belli değil."
+- Olumlu: Taslakta hedeflenen nitelik yazıyor. Yorum: "Yazdığınız amaç, bilime yenilik getirme hedefinizi göstermiyor; yeniliğin
+  nerede olduğunu yazın." (amaç gerçekten göstermiyorsa)
+- Olumsuz: Taslak yüksek lisans düzeyinde. Yorum: "Çalışmanız bilime yenilik getirmiyor." (bu düzeyde istenmez)
+- Olumsuz: Taslak yüksek lisans önerisi. Yorum: "Komite savunmada bunu sorar." (bu öneri komite önünde savunulmaz)
 - Olumsuz: Metinde seçim ölçütü bir sonraki cümlede yazılı. Yorum: "Seçim ölçütünüz yok."
 - Olumsuz: Cümlenin dipnotu var. Yorum: "Bu cümlenin kaynağı yok."
 

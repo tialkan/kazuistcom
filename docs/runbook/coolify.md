@@ -6,23 +6,26 @@ kurulum adımları `ilk-kurulum.md`'dedir; bu belge kaynağın yapısını ve g�
 
 ## Yapı
 
-Tek Coolify kaynağı: Projects > kazuist > production > Docker Compose, Git kaynağı `tialkan/kazuistcom` `main`, dosya
-`infra/docker-compose.prod.yml`.
+Tek Coolify kaynağı: Projects > kazuist > production > Docker Compose, Git kaynağı `tialkan/kazuistcom` `main`. Dosya ilk
+yayında `infra/docker-compose.launch.yml` (küçük yığın, 8 GB, worker-py yok), derlem açılınca
+`infra/docker-compose.prod.yml` (tam yığın, 16 GB). Ortak hizmetler iki dosyada aynıdır; farklar yalnız
+`infra/scripts/compose-env-check.py` içindeki listededir ve CI kaymayı yakalar. Neyin neden kapalı olduğu
+`ilk-kurulum.md`, "Kapalı olanlar" bölümündedir.
 
-| Hizmet | İmaj | Bellek sınırı | Sağlık | Birim |
+| Hizmet | İmaj | Bellek sınırı (küçük / tam) | Sağlık | Birim |
 |---|---|---|---|---|
-| postgres | `pgvector/pgvector:0.8.7-pg18-trixie` | 6g | `pg_isready` | adlandırılmış birim `pgdata` |
+| postgres | `pgvector/pgvector:0.8.7-pg18-trixie` | 2g / 6g | `pg_isready` | adlandırılmış birim `pgdata` |
 | valkey | `valkey/valkey:9.0.9-alpine` | 384m | `valkey-cli ping` (parolalı) | adlandırılmış birim `valkeydata` (AOF, `noeviction`) |
 | migrate | `ghcr.io/tialkan/kazuist-migrate:<tag>` | 512m | çıkış kodu (`exclude_from_hc`) | yok |
 | web | `ghcr.io/tialkan/kazuist-web:<tag>` | 1g | `/api/health` | yok |
 | worker-node | `ghcr.io/tialkan/kazuist-worker-node:<tag>` | 512m | veritabanına `select 1` | yok |
-| worker-py | `ghcr.io/tialkan/kazuist-worker-py:<tag>` | 3g | `/healthz` | `/srv/kazuist/raw-store` yazılır; `/srv/kazuist/models/{ner,embed}` yalnız okunur |
+| worker-py | `ghcr.io/tialkan/kazuist-worker-py:<tag>` | yok / 3g | `/healthz` | `/srv/kazuist/raw-store` yazılır; `/srv/kazuist/models/{ner,embed}` yalnız okunur |
 | maintenance | `ghcr.io/tialkan/kazuist-maintenance:<tag>` | 64m | `/healthz` | yok |
 
-Bellek sınırları takası da kapsar (`memswap_limit` = `mem_limit`). Toplam yaklaşık 11,3 GB; 16 GB sunucuda işletim
-sistemi, sayfa önbelleği, Docker, Coolify ve Traefik için yaklaşık 4 GB kalır. PostgreSQL ayarları (shared_buffers
-1536MB, effective_cache_size 4GB, maintenance_work_mem 512MB, work_mem 16MB, max_connections 100) 6 GB sınırına göre
-dosyada yazılıdır.
+Bellek sınırları takası da kapsar (`memswap_limit` = `mem_limit`). Toplam küçük yığında 4,4 GB
+(migrate dahil), tam yığında yaklaşık 11,3 GB; 8 GB ve 16 GB sunucuda işletim sistemi, Docker, Coolify ve Traefik için
+yaklaşık 3,5 ve 4 GB kalır. PostgreSQL ayarları her dosyada kendi sınırına göre yazılıdır (küçük: shared_buffers 512MB,
+work_mem 8MB, max_connections 50; tam: 1536MB, 16MB, 100).
 
 GlitchTip, Uptime Kuma ve Umami bu sunucuda çalışmaz: dış erişilebilirlik denetimi izlenen sunucuda olamaz ve bellek
 bütçesi uygulamaya ayrılır (`izleme.md`).
@@ -46,7 +49,7 @@ geri alma bir değişkeni eski sha'ya çevirmektir (`geri-alma.md`).
 
 ## Kapalı prova koruması
 
-- Erişim: Hetzner Firewall'da 443 yalnız yönetici IP'lerine açık (ADR-0033 madde 1, "yalnız izinli IP"); 80 herkese
+- Erişim: sağlayıcı güvenlik duvarında 443 yalnız yönetici IP'lerine açık (ADR-0033 madde 1, "yalnız izinli IP"); 80 herkese
   açık kalır (Let's Encrypt HTTP doğrulaması ve HTTPS yönlendirmesi).
 - `noindex`: `KAZUIST_ENV=staging` iken uygulama `noindex` ve kapalı robots üretir (seo).
 - İstenirse ek olarak HTTP Basic Auth: Coolify'ın web için ürettiği yönlendirici adına Traefik `basicauth` ara

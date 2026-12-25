@@ -1,0 +1,11 @@
+[Unit]
+Description=Kazuist deletion list, kept outside the database (docs/runbook/yedek.md)
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/kazuist/infra/backup/backup.sh deletions
+Nice=10
+TimeoutStartSec=30min

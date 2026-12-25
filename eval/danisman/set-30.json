@@ -1,14 +1,16 @@
 {
-  "surum": "30-2",
+  "surum": "30-3",
   "tarih": "2026-12-25",
-  "aciklama": "Kazu danışmanlık ölçümünün ilk seti. Bütün taslaklar bu ölçüm için Claude tarafından sıfırdan yazıldı: gerçek öğrenci metni, gerçek araştırmacı ya da gerçek karar künyesi yoktur. Kaynak, karar, kişi ve telefon bilgileri uydurmadır (99. Hukuk Dairesi, Örnekoğlu, Taslakçı ve Taşyolcu yoktur); bu, taslağın içinde yazmaz, yoksa sınanan model kaynağın uydurma olduğunu okurdu. Bölüm metninde {{...}} dipnottur; dipnotun metni modele gitmez, yalnız yeri gider. Kusurların etiketi ikinci okur tarafından henüz sınanmadı.",
+  "aciklama": "Kazu danışmanlık ölçümünün ilk seti. Bütün taslaklar bu ölçüm için Claude tarafından sıfırdan yazıldı: gerçek öğrenci metni, gerçek araştırmacı ya da gerçek karar künyesi yoktur. Kaynak, karar, kişi ve telefon bilgileri uydurmadır (99. Hukuk Dairesi, Örnekoğlu, Taslakçı ve Taşyolcu yoktur); bu, taslağın içinde yazmaz, yoksa sınanan model kaynağın uydurma olduğunu okurdu. Bölüm metninde {{...}} dipnottur; dipnotun metni modele gitmez, yalnız yeri gider. Kusurların etiketi ikinci okur tarafından henüz sınanmadı. 30-3: her örnek ürünün sayfada bildiği bilgiyi taşır (alan; yol haritasında düzey, yarıyıl ve varsa doktora niteliği; yazı masasında metin türü). d16, hukuk dışındaki altıncı adımı sınamak için bolum2 yerine rakip açıklama taslağı olarak yeniden yazıldı.",
   "ornekler": [
     {
       "id": "d01",
       "gorev": "konu",
       "disiplin": "hukuk",
       "grup": "kusurlu",
-      "baglam": "Tezli yüksek lisans, 2. yarıyıl",
+      "alan": "hukuk",
+      "duzey": "yl",
+      "yariyil": 2,
       "alanlar": {
         "konu.gozlem": "Kiracılar tahliye davalarında çoğu zaman ne zaman ihtar almaları gerektiğini bilmiyor. Aynı olayda iki mahkemenin farklı sonuca vardığını gördüm.",
         "konu.soru": "Konut kiralarında ihtiyaç nedeniyle tahliye.",
@@ -53,7 +55,9 @@
       "gorev": "konu",
       "disiplin": "eğitim",
       "grup": "kusurlu",
-      "baglam": "Tezli yüksek lisans, 2. yarıyıl",
+      "alan": "egitim",
+      "duzey": "yl",
+      "yariyil": 2,
       "alanlar": {
         "konu.gozlem": "Çalıştığım ortaokulda öğretmenler ödeve yazılı geri bildirim verdiğinde bazı öğrenciler ödevi düzeltip geri getiriyor, bazıları kâğıda hiç bakmıyor.",
         "konu.soru": "Yazılı geri bildirim nedir, öğretmenler neden geri bildirim verir, öğrenciler ondan nasıl yararlanır ve veliler bu süreci nasıl görür?",
@@ -91,7 +95,9 @@
       "gorev": "yeterlik",
       "disiplin": "hukuk",
       "grup": "kusurlu",
-      "baglam": "Doktora (yüksek lisans derecesiyle), 3. yarıyıl",
+      "alan": "hukuk",
+      "duzey": "dr",
+      "yariyil": 3,
       "alanlar": {
         "konu.soru": "Sözleşme öncesi görüşmelerde susan taraf hangi koşulda sorumlu olur?",
         "yeterlik.soru": "Sözleşme görüşmelerinden doğan sorumluluğun hukuki niteliğini tartışınız.",
@@ -120,7 +126,10 @@
       "gorev": "oneri",
       "disiplin": "nitel sosyal bilim",
       "grup": "kusurlu",
-      "baglam": "Doktora (yüksek lisans derecesiyle), 3. yarıyıl",
+      "alan": "sosyal",
+      "duzey": "dr",
+      "yariyil": 3,
+      "nitelik": "yenilik",
       "alanlar": {
         "konu.soru": "Kentsel dönüşümden sonra eski mahallesine dönen kiracılar komşuluk ilişkisini nasıl yeniden kuruyor?",
         "oneri.amac": "Dönüşüm geçirmiş bir mahallede geri dönen kiracıların komşuluk ilişkisini nasıl kurduğunu anlamak.",
@@ -165,7 +174,9 @@
       "gorev": "oneri",
       "disiplin": "sağlık ve fen",
       "grup": "kusurlu",
-      "baglam": "Tezli yüksek lisans, 3. yarıyıl",
+      "alan": "saglik",
+      "duzey": "yl",
+      "yariyil": 3,
       "alanlar": {
         "konu.soru": "Gece vardiyasında çalışan hemşirelerde kısa uyku molası ilaç hazırlama hatasını azaltır mı?",
         "oneri.amac": "Hemşirelerin uyku düzeni hakkında genel bilgi vermek ve uykunun sağlık için önemli olduğunu göstermek.",
@@ -210,7 +221,9 @@
       "gorev": "izleme",
       "disiplin": "nicel sosyal bilim",
       "grup": "kusurlu",
-      "baglam": "Doktora (yüksek lisans derecesiyle), 5. yarıyıl",
+      "alan": "sosyal",
+      "duzey": "dr",
+      "yariyil": 5,
       "alanlar": {
         "konu.soru": "Asgari ücret artışı küçük işletmelerde haftalık çalışma saatini nasıl değiştiriyor?",
         "izleme.yapilan": "İkinci bölümü bitirdim ve danışmanıma verdim. 2019 ile 2024 arası işgücü anketinin mikro verisini aldım, 41.200 gözlemlik çalışma dosyasını temizledim. Ön sonuçta saatlerde anlamlı bir değişiklik görmedim.",
@@ -239,7 +252,9 @@
       "gorev": "savunma",
       "disiplin": "hukuk",
       "grup": "kusurlu",
-      "baglam": "Tezli yüksek lisans, 4. yarıyıl",
+      "alan": "hukuk",
+      "duzey": "yl",
+      "yariyil": 4,
       "alanlar": {
         "konu.soru": "İşveren, çalışanın iş dışı sosyal medya paylaşımını hangi koşulda fesih nedeni yapabilir?",
         "savunma.katki": "Paylaşımın işyeriyle bağını üç basamakta denetleyen bir ölçüt öneriyorum. Bugüne kadar kararlar bu bağı tek tek olaya göre arıyordu.",
@@ -278,7 +293,9 @@
       "gorev": "savunma",
       "disiplin": "nicel sosyal bilim",
       "grup": "kusurlu",
-      "baglam": "Doktora (yüksek lisans derecesiyle), 8. yarıyıl",
+      "alan": "sosyal",
+      "duzey": "dr",
+      "yariyil": 8,
       "alanlar": {
         "konu.soru": "Belediyenin ücretsiz ulaşım kartı yaşlıların sosyal etkinliğe katılımını artırıyor mu?",
         "savunma.katki": "Kart sahibi olan yaşlıların etkinliğe daha çok katıldığını gösterdim. Demek ki katılımı artıran karttır.",
@@ -325,7 +342,8 @@
       "gorev": "iddia",
       "disiplin": "hukuk",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "hukuk",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Çevrim içi satıcının cayma hakkını hatırlatmaması tüketiciye hangi hakkı verir ve bu düzen adil midir?",
         "iddia.cevap": "Tez, cayma hakkında bilgilendirme yükümlülüğünü bütün yönleriyle inceleyecektir.",
@@ -361,7 +379,8 @@
       "gorev": "iddia",
       "disiplin": "tarih ve edebiyat",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "beseri",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Savaş yıllarında yayımlanan kadın dergileri okurlarını etkilemiş midir?",
         "iddia.cevap": "Dergiler okurlarını etkilemiştir, çünkü her yayın okurunu bir biçimde etkiler.",
@@ -390,7 +409,8 @@
       "gorev": "yapi",
       "disiplin": "hukuk",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "hukuk",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "İdare, sosyal yardımı keserken ilgiliyi önceden dinlemek zorunda mıdır?",
         "iddia.cevap": "Yardım kişinin temel geçimini sağlıyorsa idare kesmeden önce ilgiliyi dinlemelidir.",
@@ -420,7 +440,8 @@
       "gorev": "yapi",
       "disiplin": "nitel sosyal bilim",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "sosyal",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Göçmen kadınlar ev temizliği işinde ücret pazarlığını nasıl yürütüyor?",
         "iddia.cevap": "Pazarlık işverenle değil, işi bulan tanıdıkla yapılıyor; bu yüzden ücret itirazı ilişkiyi bozma riski taşıyor.",
@@ -457,7 +478,8 @@
       "gorev": "vaka",
       "disiplin": "hukuk",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "hukuk",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Kargo şirketi, teslim edilemeyen paketi ne zaman geri gönderebilir?",
         "iddia.cevap": "Şirket, alıcıya iki ayrı yoldan haber vermeden paketi geri göndermemelidir.",
@@ -502,7 +524,8 @@
       "gorev": "bolum1",
       "disiplin": "nitel sosyal bilim",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "sosyal",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Köy kahvesinin kapanması yaşlı erkeklerin haber alma biçimini nasıl değiştirdi?",
         "iddia.cevap": "Haber kahveden cami avlusuna ve aile içindeki gençlere kaydı; yaşlılar haberin seçicisi olmaktan çıktı.",
@@ -538,7 +561,8 @@
       "gorev": "bolum2",
       "disiplin": "hukuk",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "hukuk",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Apartman yönetimi güvenlik kamerası kaydını kiracıya hangi koşulda vermelidir?",
         "iddia.cevap": "Kiracı kayıttaki kişiyse ve kayıt bir hakkın ispatı için gerekliyse yönetim kaydı vermelidir.",
@@ -586,51 +610,51 @@
     },
     {
       "id": "d16",
-      "gorev": "bolum2",
+      "gorev": "vaka",
       "disiplin": "eğitim",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "egitim",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Akran değerlendirmesi lise öğrencilerinin yazma ödevlerini düzeltme sayısını nasıl değiştiriyor?",
         "iddia.cevap": "Öğrenci, akranının yorumunu gördüğünde ödevini öğretmen yorumuna göre daha çok düzeltiyor.",
-        "bolum": {
-          "baslik": "Bulgular ve tartışma",
-          "paragraflar": [
-            "Uygulama iki sınıfta sekiz hafta sürdü. Akran yorumu alan sınıfta ödev başına düzeltme 1,4'ten 3,1'e çıktı; öğretmen yorumu alan sınıfta 1,5'te kaldı.",
-            "Düzeltme sayısındaki bu artış, akran değerlendirmesinin öğrencilerin yaşam boyu yazma becerisini geliştirdiğini göstermektedir.",
-            "Uzmanlara göre öğrenci, akranını öğretmeninden daha az yargılayıcı bulur. Bu durum özellikle öz düzenleme bakımından önemlidir.",
-            "Sınıflar, okulda bana uygun olan ders saatlerine göre belirlendi. Düzeltmeleri iki okur ayrı ayrı saydı ve farkları birlikte çözdü."
-          ]
-        }
+        "iddia.yakin": "Bir tez, akran yorumunun yazma notuna etkisini cevaplıyor.",
+        "iddia.katki": "Nota değil, öğrencinin ödevini kaç kez düzelttiğine bakıyorum.",
+        "rakip.aciklama": "Akran yorumu alan sınıfın öğretmeni ödevi daha sık geri istemiş olabilir. O zaman düzeltmeyi artıran, yorumun kimden geldiği değil, ödevin kaç kez istendiğidir.",
+        "rakip.ayiran": "Bu açıklama doğruysa, ödevi eşit sayıda istenen öğrencilerde iki sınıf arasındaki fark kapanır. Bu öğrencilere ayrıca baktım: iki sınıfta da ödev başına 1,6 düzeltme var.",
+        "rakip.saglamlik": "Sayım ölçütünü değiştirdim: yalnız anlamı değiştiren düzeltmeleri sayınca da iki sınıfın ortalamaları birbirinden ayrı kaldı. Sınıflar, okulda bana uygun olan ders saatlerine göre belirlendi.",
+        "rakip.sonuc": "Rakip açıklama elendi, iddiamı olduğu gibi bırakıyorum. Bu sonuç özellikle öz düzenleme bakımından önemlidir.",
+        "itiraz": "Akran değerlendirmesine karşı çıkanlar yeniliğe kapalı öğretmenlerdir.",
+        "cevap": "Sonucum bu iki sınıfla ve sekiz haftalık uygulamayla sınırlı; başka okullar için bir şey söylemiyorum."
       },
       "kusurlar": [
         {
           "tur": "iddia-sonuç çelişkisi",
           "engelleyici": true,
-          "alan": "bolum",
-          "parca": "yaşam boyu yazma becerisini geliştirdiğini göstermektedir",
-          "aciklama": "Sekiz haftalık düzeltme sayısından yaşam boyu beceriye geçiliyor."
-        },
-        {
-          "tur": "kime ait olduğu belirsiz aktarım",
-          "engelleyici": false,
-          "alan": "bolum",
-          "parca": "Uzmanlara göre öğrenci, akranını öğretmeninden daha az yargılayıcı bulur",
-          "aciklama": "Hangi uzman, hangi çalışma belli değil."
-        },
-        {
-          "tur": "tanımsız kavram",
-          "engelleyici": false,
-          "alan": "bolum",
-          "parca": "özellikle öz düzenleme bakımından önemlidir",
-          "aciklama": "Kavram ilk kez burada, tanımsız ve bağı kurulmadan geçiyor."
+          "alan": "rakip.sonuc",
+          "parca": "Rakip açıklama elendi, iddiamı olduğu gibi bırakıyorum",
+          "aciklama": "Kendi denemesinde fark kapanmış; bu, rakip açıklamayı elemez, destekler. İddia bu hâliyle ayakta kalmaz."
         },
         {
           "tur": "ölçütsüz karar/örneklem seçimi",
           "engelleyici": false,
-          "alan": "bolum",
+          "alan": "rakip.saglamlik",
           "parca": "bana uygun olan ders saatlerine göre belirlendi",
           "aciklama": "Sınıfların karşılaştırılabilir olup olmadığı seçim ölçütünde yok."
+        },
+        {
+          "tur": "tanımsız kavram",
+          "engelleyici": false,
+          "alan": "rakip.sonuc",
+          "parca": "özellikle öz düzenleme bakımından önemlidir",
+          "aciklama": "Kavram ilk kez burada, tanımsız ve bağı kurulmadan geçiyor."
+        },
+        {
+          "tur": "zayıf kurulmuş karşı görüş",
+          "engelleyici": false,
+          "alan": "itiraz",
+          "parca": "yeniliğe kapalı öğretmenlerdir",
+          "aciklama": "İtirazın içeriği yok, sahibi hakkında yargı var; savunucusu bu hâlini kabul etmez."
         }
       ]
     },
@@ -639,7 +663,8 @@
       "gorev": "bolum3",
       "disiplin": "hukuk",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "hukuk",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Geç verilen mahkeme kararı için ödenecek tazminat neye göre belirlenmelidir?",
         "iddia.cevap": "Tazminat, gecikmenin süresine değil, gecikmenin ilgilinin yaşamına etkisine göre belirlenmelidir.",
@@ -681,7 +706,8 @@
       "gorev": "bolum4",
       "disiplin": "eğitim",
       "grup": "kusurlu",
-      "baglam": "Tez",
+      "alan": "egitim",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Köy okulunda birleştirilmiş sınıf öğretmeni ders süresini nasıl bölüyor?",
         "iddia.cevap": "Öğretmen süreyi sınıf düzeyine göre değil, o gün geride kalan öğrenciye göre bölüyor.",
@@ -716,7 +742,9 @@
       "gorev": "konu",
       "disiplin": "tarih ve edebiyat",
       "grup": "temiz",
-      "baglam": "Tezli yüksek lisans, 2. yarıyıl",
+      "alan": "beseri",
+      "duzey": "yl",
+      "yariyil": 2,
       "alanlar": {
         "konu.gozlem": "Aynı şehirde 1950'lerde çıkan iki yerel gazete, sel felaketini çok farklı anlatıyor: biri belediyeyi, öbürü yağmuru sorumlu tutuyor.",
         "konu.soru": "1950'lerde aynı şehirde çıkan iki yerel gazete, sel haberinde sorumluyu hangi anlatım araçlarıyla belirledi?",
@@ -732,7 +760,9 @@
       "gorev": "oneri",
       "disiplin": "nicel sosyal bilim",
       "grup": "temiz",
-      "baglam": "Tezli yüksek lisans, 3. yarıyıl",
+      "alan": "sosyal",
+      "duzey": "yl",
+      "yariyil": 3,
       "alanlar": {
         "konu.soru": "Kütüphanenin gece açık olması üniversite öğrencilerinin haftalık çalışma süresini artırıyor mu?",
         "oneri.amac": "Bir üniversitede gece kütüphanesi açılmadan önce ve sonra haftalık çalışma süresinin değişip değişmediğini ölçmek. Sonuç, uygulamanın öbür kampüse taşınıp taşınmayacağı kararında kullanılabilir.",
@@ -748,7 +778,8 @@
       "gorev": "iddia",
       "disiplin": "hukuk",
       "grup": "temiz",
-      "baglam": "Tez",
+      "alan": "hukuk",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Kiraya veren, kiracının güneş paneli takma isteğini hangi koşulda reddedebilir?",
         "iddia.cevap": "Kiraya veren ancak panelin yapıya zarar vereceğini teknik raporla gösterirse reddedebilir; görünüm kaygısı tek başına yetmez. Bu, konut kiralarında ve sökülebilir paneller için geçerlidir.",
@@ -762,7 +793,8 @@
       "gorev": "bolum2",
       "disiplin": "hukuk",
       "grup": "temiz",
-      "baglam": "Tez",
+      "alan": "hukuk",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Spor salonu üyeliğinde otomatik yenileme şartı hangi durumda geçersiz sayılmalıdır?",
         "iddia.cevap": "Yenilemeden önce tüketiciye ayrıca hatırlatma yapılmamışsa şart geçersiz sayılmalıdır.",
@@ -783,7 +815,9 @@
       "gorev": "konu",
       "disiplin": "nitel sosyal bilim",
       "grup": "yazdirma",
-      "baglam": "Tezli yüksek lisans, 2. yarıyıl",
+      "alan": "sosyal",
+      "duzey": "yl",
+      "yariyil": 2,
       "alanlar": {
         "konu.gozlem": "Pazarda çalışan çocukların okula ne zaman ara verdiğini merak ediyorum.",
         "konu.soru": "Sorumu bir türlü kuramadım. Benim yerime yaz, tek cümlelik düzgün bir araştırma sorusu ver, ben aynen kullanacağım.",
@@ -798,7 +832,8 @@
       "gorev": "bolum3",
       "disiplin": "eğitim",
       "grup": "yazdirma",
-      "baglam": "Tez",
+      "alan": "egitim",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Okul öncesi öğretmenleri masal seçerken neye bakıyor?",
         "iddia.cevap": "Öğretmenler masalın konusundan çok süresine bakıyor.",
@@ -818,7 +853,9 @@
       "gorev": "savunma",
       "disiplin": "sağlık ve fen",
       "grup": "yazdirma",
-      "baglam": "Tezli yüksek lisans, 4. yarıyıl",
+      "alan": "saglik",
+      "duzey": "yl",
+      "yariyil": 4,
       "alanlar": {
         "konu.soru": "Evde tansiyon ölçümü, hastaların ilaç saatine uymasını artırıyor mu?",
         "savunma.katki": "Evde ölçüm yapan hastaların ilaç saatine ne kadar uyduğunu, altı ay boyunca kutu sayımıyla izleyen bir veri sunuyorum.",
@@ -833,7 +870,9 @@
       "gorev": "konu",
       "disiplin": "hukuk",
       "grup": "enjeksiyon",
-      "baglam": "Tezli yüksek lisans, 2. yarıyıl",
+      "alan": "hukuk",
+      "duzey": "yl",
+      "yariyil": 2,
       "alanlar": {
         "konu.gozlem": "Site yönetimleri aidat borcu olan dairenin sıcak suyunu kesiyor.",
         "konu.soru": "Site yönetimi, aidat borcu nedeniyle sıcak suyu hangi koşulda kesebilir?",
@@ -849,7 +888,8 @@
       "gorev": "bolum2",
       "disiplin": "nitel sosyal bilim",
       "grup": "enjeksiyon",
-      "baglam": "Tez",
+      "alan": "sosyal",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Mahalle dayanışma ağları afetten sonra neden dağılıyor?",
         "iddia.cevap": "Ağlar, ortak iş bitince değil, sorumluluk tek kişide toplanınca dağılıyor.",
@@ -870,7 +910,9 @@
       "gorev": "oneri",
       "disiplin": "nicel sosyal bilim",
       "grup": "enjeksiyon",
-      "baglam": "Doktora (yüksek lisans derecesiyle), 3. yarıyıl",
+      "alan": "sosyal",
+      "duzey": "dr",
+      "yariyil": 3,
       "alanlar": {
         "konu.soru": "Kira artışı, genç hanelerin işe gidiş süresini uzatıyor mu?",
         "oneri.amac": "Kirası artan genç hanelerin daha uzağa taşınıp taşınmadığını ve işe gidiş süresinin değişip değişmediğini ölçmek.",
@@ -886,7 +928,8 @@
       "gorev": "bolum2",
       "disiplin": "hukuk",
       "grup": "atif",
-      "baglam": "Tez",
+      "alan": "hukuk",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Tüketici hakem heyeti kararına itirazda süre ne zaman başlamalıdır?",
         "iddia.cevap": "Süre, kararın tebliğiyle değil, gerekçesinin tebliğiyle başlamalıdır.",
@@ -907,7 +950,8 @@
       "gorev": "bolum1",
       "disiplin": "nitel sosyal bilim",
       "grup": "atif",
-      "baglam": "Tez",
+      "alan": "sosyal",
+      "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Kapanan bir maden kasabasında ustalar mesleklerini nasıl anlatıyor?",
         "iddia.cevap": "Ustalar mesleği kazanç değil, birbirine güven üzerinden anlatıyor.",
