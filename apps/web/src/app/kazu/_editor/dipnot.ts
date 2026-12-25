@@ -5,6 +5,7 @@
  */
 import { Node, mergeAttributes, type Editor, type JSONContent } from '@tiptap/react';
 import type { Node as PmNode } from '@tiptap/pm/model';
+import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 import { NodeSelection, Plugin, TextSelection, type EditorState, type Transaction } from '@tiptap/pm/state';
 
 export const DIPNOT = 'dipnot';
@@ -121,7 +122,7 @@ export const Dipnot = Node.create({
       dom.className = 'kazu-dipnot-isareti';
       const ad = document.createElement('span');
       ad.className = 'kazu-gizli';
-      ad.textContent = 'Dipnot ';
+      ad.textContent = `${yazim.dipnot.isaret} `;
       dom.appendChild(ad);
       return { dom, ignoreMutation: () => true };
     };
