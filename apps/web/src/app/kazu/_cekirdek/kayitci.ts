@@ -10,11 +10,24 @@ export interface Kayitci {
   simdi(): void;
 }
 
-export function kayitci(yaz: () => boolean, durum: (d: KayitDurumu) => void, gecikme = 800): Kayitci {
+export function kayitci(
+  yaz: () => boolean | Promise<boolean>,
+  durum: (d: KayitDurumu) => void,
+  gecikme = 800,
+): Kayitci {
   let id: ReturnType<typeof setTimeout> | null = null;
+  let sonNo = 0;
   const kaydet = () => {
     id = null;
-    durum(yaz() ? 'kaydedildi' : 'kaydedilemedi');
+    const no = ++sonNo;
+    // "Saved" speaks for the newest text only: an older write that ends while newer text waits says nothing.
+    const bitti = (ok: boolean) => {
+      if (!ok) durum('kaydedilemedi');
+      else if (no === sonNo && id === null) durum('kaydedildi');
+    };
+    const sonuc = yaz();
+    if (typeof sonuc === 'boolean') bitti(sonuc);
+    else void sonuc.then(bitti, () => bitti(false));
   };
   return {
     degisti() {

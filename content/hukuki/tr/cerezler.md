@@ -12,7 +12,8 @@ consent_kind: acik_riza_analitik
 
 > TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürümde 1. bölümden kullanılmayan çerezler (analitik,
 > Google ve Apple ile giriş) ve izin sütunu çıkarıldı. 2. bölümde kazuist.byok.v1 satırı yalnız oturum deposuna göre
-> yazıldı ve kazu.yz.kural.v1 satırı eklendi. Hesapta saklama ve Pratik ilk yayında kapalı olduğu için onların
+> yazıldı, kazu.yz.kural.v1 satırı ve yazım masasının yeni kayıtları (IndexedDB) eklendi. "Beni hatırla" kutusunun iki
+> çerezi yazıldı. Hesapta saklama ve Pratik ilk yayında kapalı olduğu için onların
 > anahtarları tabloda yoktur (content/hukuki/README.md, "Kapalı özellikler"). Tablo ile kodu
 > apps/web/test/cerez-anahtarlari.test.ts karşılaştırır.
 
@@ -24,30 +25,35 @@ Yayınları No: 69).
 
 | Çerez | Ne işe yarar | Süre |
 |---|---|---|
-| kazuist.session_token | Girişinizi korur. Tarayıcıyı kapatıp açtığınızda da girişiniz sürer | 30 gün; siteyi kullandıkça yenilenir. Çıkış yaptığınızda silinir |
+| kazuist.session_token | Girişinizi korur | "Beni hatırla" kutusunu işaretlemezseniz tarayıcıyı kapatınca silinir; oturumunuz en geç bir gün sonra sunucuda da biter. İşaretlerseniz 30 gün kalır ve siteyi kullandıkça yenilenir. Çıkış yaptığınızda silinir |
+| kazuist.dont_remember | "Beni hatırla" kutusunu işaretlemediğinizi hatırlar; girişinizin kalıcı olmamasını sağlar | Tarayıcıyı kapatınca ya da çıkış yaptığınızda silinir |
 | kazuist.better-auth-passkey | Geçiş anahtarıyla girişte ve yeni geçiş anahtarı eklerken, işlemi sizin başlattığınızı doğrular | 5 dakika |
 | kazuist.two_factor | İkinci adım doğrulamasında, işlemi sizin başlattığınızı doğrular | 10 dakika |
 
-Üçü de bizim çerezimizdir ve yalnız giriş için kullanılır. Yayındaki sitede adlarının başına __Secure- eklenir;
-HttpOnly, Secure ve SameSite=Lax ayarlıdırlar.
+Dördü de bizim çerezimizdir ve yalnız giriş için kullanılır. Yayındaki sitede adlarının başına __Secure- eklenir;
+HttpOnly, Secure ve SameSite=Lax ayarlıdırlar. Yeni hesap açtığınızda oturumunuz tarayıcıyla birlikte biter. Bazı
+tarayıcılar "kaldığım yerden devam et" ayarında kapanan oturumu geri getirir.
 
 Reklam, üçüncü taraf izleme ve analitik çerezi kullanılmaz. Bu yüzden şu anda çerez tercihi sorulmaz. Analitik
 etkinleştirilmeden önce bu tablo yeni sürümle güncellenir ve 3. bölümdeki panel gösterilir.
 
 ## 2. Tarayıcı depolaması
 
-Bazı özellikler, istediğiniz hizmeti sunmak için tarayıcınızın oturum deposunu (sessionStorage) veya yerel
-deposunu (localStorage) kullanır. Aşağıdaki kayıtlar cihazınızda kalır, sunucumuza gönderilmez. Hepsini tarayıcı
+Bazı özellikler, istediğiniz hizmeti sunmak için tarayıcınızın oturum deposunu (sessionStorage), yerel
+deposunu (localStorage) veya veri tabanını (IndexedDB) kullanır. Aşağıdaki kayıtlar cihazınızda kalır, sunucumuza gönderilmez. Hepsini tarayıcı
 ayarlarınızdan silebilirsiniz.
 
 | Anahtar | Ne işe yarar | Nerede ve ne kadar kalır |
 |---|---|---|
 | kazuist.rehber.v1 | Rehberlerde işaretlediğiniz adımlar | localStorage; siz silene kadar |
 | kazuist.byok.v1 | Kendi yapay zekâ anahtarınız (OpenRouter API anahtarı), seçtiğiniz model ve "gizlilik öncelikli" tercihiniz | sessionStorage; sekmeyi kapatınca ya da "Anahtarı sil" dediğinizde silinir |
-| kazu.taslak.v1 | Yazım masasındaki çalışmanız: türü, başlığı, metni, Kazu panelindeki notlarınız ve Kazu'nun yorumları | localStorage; yeni bir çalışma yerine geçene veya siz tarayıcı verilerini silene kadar |
+| kazu.taslak.v1 | Yazım masasındaki çalışmanız: türü, başlığı, metni, Kazu panelindeki notlarınız ve Kazu'nun yorumları | Tarayıcınızın veri tabanı (IndexedDB, "kazuist-kazu"); bu veri tabanı açılamıyorsa localStorage; yeni bir çalışma yerine geçene veya siz tarayıcı verilerini silene kadar |
+| kazu.taslak.kurtarma.v1 | Sayfa kapanırken ya da kayıt başarısız olduğunda çalışmanızın son hali; kaybolmasın diye | localStorage; sonraki başarılı kayıtta silinir |
+| kazu.taslak.ayrilan.v1 | Şimdiki çalışmanızın üstüne yazılmayan metin kopyaları (başka sekmede kalan, yedekten açınca yerinden çıkan) | Veri tabanı (IndexedDB) açılamıyorsa localStorage, açılıyorsa veri tabanı; siz "Sil" diyene veya tarayıcı verilerini silene kadar |
+| kazu.yedek.tarih.v1 | Son yedek dosyasını indirdiğiniz gün; "Son yedek: N gün önce" yazabilmek için | localStorage; siz tarayıcı verilerini silene kadar |
 | kazu.yol.v1 | Tez yol haritanız: programınız, yarıyılınız, bitirdiğiniz aşamalar, işaretledikleriniz, girdiğiniz tarihler, yazdığınız yanıtlar ve Kazu'nun yorumları. Verinizin kaynağı, etik kurul ya da kurum izninizin yeri, tarihi ve sayısı ile kullanım beyanınız için yazdıklarınız da buradadır | localStorage; siz tarayıcı verilerini silene kadar |
 | kazu.yz.kayit.v1 | Yapay zekâ kullanım kaydınız: Kazu'dan yorum aldığınız tarih, adım, model adı ve rastgele bir numara; en çok 1.000 satır. Yazdığınız metin bu kayıtta yer almaz. Kullanım beyanı taslağınız bundan çıkar | localStorage; siz tarayıcı verilerini silene kadar |
-| kazu.yz.izin.v1 | "Kazu'ya sor" için verdiğiniz gönderim onayının tarihi ve ücretsiz model onayınız | localStorage; siz tarayıcı verilerini silene kadar |
+| kazu.yz.izin.v1 | "Kazu'ya sor" için verdiğiniz gönderim onayının tarihi ve konu, yeterlik ve savunma adımları için verdiğiniz ücretsiz model onayınız | localStorage; siz tarayıcı verilerini silene kadar |
 | kazu.yz.kural.v1 | Üniversitenizin yapay zekâ kuralı için verdiğiniz cevap ve cevabın günü. Cevap beş seçenekten biridir: izin veriyor, beyan şartıyla izin veriyor, izin veriyor ama taslak yüklemeyi yasaklıyor, izin vermiyor, bilmiyorum. Kazu, metninizi bu cevaba göre gönderir ya da göndermez. Üniversitenizin adı sorulmaz | localStorage; siz cevabı değiştirene veya tarayıcı verilerini silene kadar |
 
 Yazım masasının ve yol haritasının kayıtlarını o tarayıcıyı kullanan herkes görebilir. Kazuist'ten çıkış yapmak ya da

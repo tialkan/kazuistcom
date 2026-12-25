@@ -125,7 +125,7 @@ kapalıdır; hukuki metinler güncellenip yayımlanınca `KAZUIST_KAZU_HESAP=1` 
 ### 10. İstemci (`apps/web/src/app/kazu/_cekirdek/hesap.ts`)
 
 - Tarayıcıdaki kopya çalışma kopyasıdır, hesaptaki onu izler. Öğrenci "Hesabımda sakla" demeden hiçbir şey gönderilmez.
-- Metnin dayandığı hesap sürümü, metinle aynı `localStorage` kaydında durur (`hesap: {id, surum, imza}`). Ayrı durursa
+- Metnin dayandığı hesap sürümü, metinle aynı kayıtta durur (25 Aralık 2026'dan beri taslakta IndexedDB, yol haritasında `localStorage`; `hesap: {id, surum, imza}`). Ayrı durursa
   ikinci sekme ya da dolu depo eski metni yeni sürümle eşler ve sonraki kayıt hesaptakini sormadan ezer.
 - Yalnız bir taraf değiştiyse o taraf alınır. İki taraf da değiştiyse öğrenci seçer; seçilmeyen metin
   `kazu.<tür>.yedek.v1` anahtarında kalır ve "Öbür metne dön" ile geri gelir. Yedeğe yer yoksa önce uyarılır.

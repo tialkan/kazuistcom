@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 import {
   hesaptakiler,
   hesaptanOku,
@@ -23,7 +24,10 @@ const an = (iso: string) =>
 /** Runs the account copy of one document for the life of the page. `durum` is null while the feature is off. */
 export function useHesap(
   acik: boolean,
-  secenek: Pick<Parameters<typeof saklayici>[0], 'tur' | 'yerel' | 'govde' | 'icerik' | 'uygula'>,
+  secenek: Pick<
+    Parameters<typeof saklayici>[0],
+    'tur' | 'yerel' | 'govde' | 'icerik' | 'uygula' | 'acilabilir'
+  >,
 ): { durum: HesapDurumu | null; islem: RefObject<Saklayici | null> } {
   const [durum, setDurum] = useState<HesapDurumu | null>(null);
   const islem = useRef<Saklayici | null>(null);
@@ -40,6 +44,7 @@ export function useHesap(
       govde: () => son.current.govde(),
       icerik: () => son.current.icerik(),
       uygula: (i, bag) => son.current.uygula(i, bag),
+      acilabilir: (i) => son.current.acilabilir?.(i) ?? true,
       durum: setDurum,
     });
     islem.current = s;
@@ -70,6 +75,17 @@ export function HesapCubugu({
   const [soruyor, setSoruyor] = useState(false);
   if (!durum) return null;
   const s = islem;
+  if (durum.t === 'cakisma' && durum.yabanci)
+    return (
+      <div className="kazu-hesap kazu-hesap--cakisma" role="alert">
+        <p>{yazim.hesap.yabanci}</p>
+        <p className="kazu-sor__eylem">
+          <button type="button" className="kazu-ikincil" onClick={() => window.location.reload()}>
+            {yazim.hesap.yenile}
+          </button>
+        </p>
+      </div>
+    );
   if (durum.t === 'cakisma')
     return (
       <div className="kazu-hesap kazu-hesap--cakisma" role="alert">
@@ -78,7 +94,7 @@ export function HesapCubugu({
         </p>
         {durum.yedeksiz ? <p>{H.yedeksiz}</p> : null}
         <p className="kazu-sor__eylem">
-          <button type="button" className="kazu-ikincil" onClick={() => s.current?.hesaptakiniAc()}>
+          <button type="button" className="kazu-ikincil" onClick={() => void s.current?.hesaptakiniAc()}>
             {H.hesaptaki}
           </button>
           <button type="button" className="kazu-ikincil" onClick={() => void s.current?.buradakiniKoru()}>
@@ -137,7 +153,7 @@ export function HesapCubugu({
           </button>
         ) : null}
         {durum.t === 'kaydedildi' && durum.yedek ? (
-          <button type="button" className="kazu-metin-dugme" onClick={() => s.current?.yedegeDon()}>
+          <button type="button" className="kazu-metin-dugme" onClick={() => void s.current?.yedegeDon()}>
             {H.yedek}
           </button>
         ) : null}
@@ -161,13 +177,19 @@ export function HesapCubugu({
  * Opens a document that was stored from another device. Asks the server only on a click. `onAc` answers false when the
  * document cannot be opened or stored in this browser.
  */
-export function HesaptanAc({ tur, onAc }: { tur: BelgeTuru; onAc: (b: Belge) => boolean }) {
+export function HesaptanAc({
+  tur,
+  onAc,
+}: {
+  tur: BelgeTuru;
+  onAc: (b: Belge) => boolean | Promise<boolean>;
+}) {
   const [liste, setListe] = useState<BelgeOzeti[] | null>(null);
   const [durum, setDurum] = useState<HesapDurumu | null>(null);
   const ac = async (id: string) => {
     const r = await hesaptanOku(id);
     if (!r.ok) setDurum(r.d);
-    else if (!onAc(r.belge)) setDurum({ t: 'hata' });
+    else if (!(await onAc(r.belge))) setDurum({ t: 'hata' });
   };
   const getir = async () => {
     setDurum({ t: 'kaydediliyor' });

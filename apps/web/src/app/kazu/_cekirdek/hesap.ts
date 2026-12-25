@@ -28,8 +28,11 @@ export type HesapDurumu =
   | { t: 'kaydediliyor' }
   /** `yedek`: the text that was not chosen in an earlier conflict can be brought back. */
   | { t: 'kaydedildi'; yedek: boolean }
-  /** Both sides changed; `belge` is the account's copy. `yedeksiz`: this browser has no room to keep the other text. */
-  | { t: 'cakisma'; belge: Belge; yedeksiz?: true }
+  /**
+   * Both sides changed; `belge` is the account's copy. `yedeksiz`: this browser has no room to keep the other text.
+   * `yabanci`: the account's copy holds content this page cannot open, so it is neither taken nor written over.
+   */
+  | { t: 'cakisma'; belge: Belge; yedeksiz?: true; yabanci?: true }
   | { t: 'oturum' }
   /** Deleted elsewhere, or this browser is signed in to another account. */
   | { t: 'yok' }
@@ -128,7 +131,7 @@ export interface YerelKopya {
   /** Reads the entry again, with its version. */
   oku(): Record<string, unknown> | null;
   /** False in private mode or with full storage: the page keeps working, but it must not say "saved". */
-  yaz(govde: object, bag?: Bag | null): boolean;
+  yaz(govde: object, bag?: Bag | null): boolean | Promise<boolean>;
   /** `govde`, the text on the page, is now based on `b`. The entry of another tab is left alone. */
   bagla(b: Bag | null, govde: object): void;
   /** The next text is a new document. */
@@ -245,10 +248,10 @@ export interface Saklayici {
   simdi(): Promise<void>;
   /** "Try again" after a failure: the first save or the next one. */
   yeniden(): Promise<void>;
-  hesaptakiniAc(): void;
+  hesaptakiniAc(): Promise<void>;
   buradakiniKoru(): Promise<void>;
   /** Swaps the text on the page with the one kept from the last conflict. */
-  yedegeDon(): void;
+  yedegeDon(): Promise<void>;
   /** Deletes the account copy; the browser copy stays. */
   sil(): Promise<void>;
   kapat(): void;
@@ -261,7 +264,9 @@ export function saklayici(o: {
   govde: () => object;
   icerik: () => Icerik;
   /** Shows another text and stores it here with its version. False when it cannot be opened or stored. */
-  uygula: (i: Icerik, bag: Bag) => boolean;
+  uygula: (i: Icerik, bag: Bag) => boolean | Promise<boolean>;
+  /** Whether this page can open the text at all. Left out: every text. */
+  acilabilir?: (i: Icerik) => boolean;
   durum: (d: HesapDurumu) => void;
   getir?: Getir;
   depo?: Depo | null;
@@ -269,7 +274,9 @@ export function saklayici(o: {
   const { yerel } = o;
   const getir = o.getir ?? agdan;
   const depo = o.depo === undefined ? tarayiciDeposu() : o.depo;
-  let cakisan: { belge: Belge; yedeksiz?: true } | null = null;
+  let cakisan: { belge: Belge; yedeksiz?: true; yabanci?: true } | null = null;
+  /** Another text is being put in place: what the page shows is neither the old nor the new one, so send nothing. */
+  let uygulaniyor = false;
   let zaman: ReturnType<typeof setTimeout> | null = null;
   let gidiyor: Promise<void> | null = null;
   let kapali = false;
@@ -281,8 +288,17 @@ export function saklayici(o: {
     if (!kapali) o.durum(d);
   };
   const cakisti = (belge: Belge, yedeksiz?: true) => {
-    cakisan = { belge, ...(yedeksiz ? { yedeksiz } : {}) };
+    const yabanci = o.acilabilir ? !o.acilabilir(belge) : false;
+    cakisan = { belge, ...(yabanci ? { yabanci } : yedeksiz ? { yedeksiz } : {}) };
     bildir({ t: 'cakisma', ...cakisan });
+  };
+  const uygula = async (i: Icerik, bag: Bag) => {
+    uygulaniyor = true;
+    try {
+      return await o.uygula(i, bag);
+    } finally {
+      uygulaniyor = false;
+    }
   };
   const bagla = (b: Bag | null) => yerel.bagla(b, o.govde());
   const gonderilen = (i: Icerik) => ({
@@ -334,12 +350,12 @@ export function saklayici(o: {
   const kaydedildi = () => bildir({ t: 'kaydedildi', yedek: !!yedek() });
 
   /** The account holds another version than the one this page knew. */
-  const karsilastir = (b: Belge, bilinen: string | null) => {
+  const karsilastir = async (b: Belge, bilinen: string | null) => {
     const burada = imza(o.icerik());
     const bag = bagi(b);
     if (burada === bag.imza) bagla(bag);
     else if (burada !== bilinen) return cakisti(b);
-    else if (!o.uygula(b, bag)) return cakisti(b, true);
+    else if (!(await uygula(b, bag))) return cakisti(b, true);
     kaydedildi();
   };
   const oku = async (id: string) => {
@@ -350,7 +366,7 @@ export function saklayici(o: {
 
   const yaz = async (): Promise<void> => {
     const bag = yerel.bag;
-    if (!bag || cakisan || kapali) return;
+    if (!bag || cakisan || kapali || uygulaniyor) return;
     const i = o.icerik();
     const yeni = imza(i);
     if (yeni === bag.imza) return kaydedildi();
@@ -367,7 +383,7 @@ export function saklayici(o: {
         if (imza(o.icerik()) !== yeni) kur(GECIKME);
       } else if (r.durum === 409) {
         const b = await oku(bag.id);
-        if (b && yerel.bag === bag) karsilastir(b, bag.imza);
+        if (b && yerel.bag === bag) await karsilastir(b, bag.imza);
       } else {
         bildir(r.d);
         if (r.durum === 429 || r.durum >= 500) kur(YENIDEN);
@@ -408,7 +424,7 @@ export function saklayici(o: {
       const [var_] = l.ok ? l.belgeler : [];
       if (!var_) return bildir(l.ok ? { t: 'hata' } : l.d);
       const b = await oku(var_.id);
-      if (b) karsilastir(b, null);
+      if (b) await karsilastir(b, null);
     } catch {
       bildir({ t: 'hata' });
     }
@@ -424,34 +440,35 @@ export function saklayici(o: {
       const b = await oku(bag.id);
       if (!b || yerel.bag !== bag) return;
       if (b.version === bag.surum) await gonder();
-      else karsilastir(b, bag.imza);
+      else await karsilastir(b, bag.imza);
     },
     degisti() {
       if (yerel.bag && !cakisan && !yok) kur(GECIKME);
     },
-    hesaptakiniAc() {
-      if (!cakisan) return;
+    async hesaptakiniAc() {
+      if (!cakisan || cakisan.yabanci || uygulaniyor) return;
       const { belge, yedeksiz } = cakisan;
       if (!yedekle(belge.id, o.icerik()) && !yedeksiz) return cakisti(belge, true);
-      if (!o.uygula(belge, bagi(belge))) return cakisti(belge, true);
+      if (!(await uygula(belge, bagi(belge)))) return cakisti(belge, true);
       cakisan = null;
       dur();
       kaydedildi();
     },
     async buradakiniKoru() {
-      if (!cakisan) return;
+      // Text this page cannot read is never written over: it may be the student's newer work.
+      if (!cakisan || cakisan.yabanci || uygulaniyor) return;
       const { belge, yedeksiz } = cakisan;
       if (!yedekle(belge.id, belge) && !yedeksiz) return cakisti(belge, true);
       cakisan = null;
       bagla(bagi(belge));
       await simdi();
     },
-    yedegeDon() {
+    async yedegeDon() {
       const eski = yedekHam();
       const y = yedek();
       const bag = yerel.bag;
-      if (!y || !bag || eski === null || !yedekle(bag.id, o.icerik())) return;
-      if (o.uygula(y, bag)) kur(0);
+      if (uygulaniyor || !y || !bag || eski === null || !yedekle(bag.id, o.icerik())) return;
+      if (await uygula(y, bag)) kur(0);
       else yedekYaz(eski);
     },
     async sil() {

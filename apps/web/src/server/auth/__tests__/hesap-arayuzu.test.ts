@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
+import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
-  currentRequiredConsents,
+  currentTextVersions,
   listOwnPasskeys,
-  pendingConsents,
+  marketingTextVersion,
+  pendingTexts,
   securityStatus,
 } from '../account-view.ts';
 import { schema } from '../db.ts';
@@ -40,40 +43,100 @@ describe('safeNext: the ?sonra= return path is never an open redirect', () => {
   });
 });
 
-describe('consent reminder on /hesap', () => {
+describe('reminders on /hesap (ADR-0044)', () => {
+  const current = { kosullar: '2026-10-23.1', aydinlatma: '2026-11-01.1' };
+  const account = async (email: string) => {
+    const { token } = await signUp(email);
+    const id = (await body(await meGet(api('/v1/me', token)))).id as string;
+    return {
+      pending: (v = current) => pendingTexts(h.ctx, id, v),
+      write: async (kind: string, version: string, granted = true) => {
+        const r = await consentsPost(
+          api('/v1/me/consents', token, {
+            method: 'POST',
+            body: JSON.stringify({ kind, version, granted }),
+          }),
+        );
+        return r.status;
+      },
+    };
+  };
+
   it('reads current versions from content/hukuki front matter', () => {
-    const c = currentRequiredConsents();
-    expect(c.map((x) => x.kind)).toEqual(['kullanim_kosullari', 'aydinlatma']);
-    for (const x of c) expect(x.version).toMatch(/^\d{4}-\d{2}-\d{2}\.\d+$/);
+    for (const v of [...Object.values(currentTextVersions()), marketingTextVersion()])
+      expect(v).toMatch(/^\d{4}-\d{2}-\d{2}\.\d+$/);
   });
 
-  it('is pending until the current version of both texts is granted, and again after a withdrawal', async () => {
-    const { token } = await signUp('riza@example.invalid');
-    const id = (await body(await meGet(api('/v1/me', token)))).id as string;
-    const required = [
-      { kind: 'kullanim_kosullari' as const, version: '2026-10-23.1' },
-      { kind: 'aydinlatma' as const, version: '2026-10-23.1' },
-    ];
-    expect(await pendingConsents(h.ctx, id, required)).toEqual(required);
-    const give = (kind: string, version: string, granted = true) =>
-      consentsPost(
-        api('/v1/me/consents', token, {
-          method: 'POST',
-          body: JSON.stringify({ kind, version, granted }),
-        }),
-      );
-    expect((await give('kullanim_kosullari', '2026-10-23.1')).status).toBe(201);
-    expect((await give('aydinlatma', '2026-01-01.1')).status).toBe(201);
-    // An older version does not count.
-    expect(await pendingConsents(h.ctx, id, required)).toEqual([required[1]]);
-    await give('aydinlatma', '2026-10-23.1');
-    expect(await pendingConsents(h.ctx, id, required)).toEqual([]);
-    await give('kullanim_kosullari', '2026-10-23.1', false);
-    expect(await pendingConsents(h.ctx, id, required)).toEqual([required[0]]);
-    // A newer published version asks again.
-    expect(await pendingConsents(h.ctx, id, [{ kind: 'aydinlatma', version: '2026-12-01.1' }])).toHaveLength(
-      1,
+  it('an account opened without a box meets both texts for the first time', async () => {
+    const a = await account('riza-ilk@example.invalid');
+    expect(await a.pending()).toEqual({
+      terms: { version: current.kosullar, changed: false },
+      notice: { version: current.aydinlatma, changed: false },
+    });
+  });
+
+  it('the rows of the sign up form close both', async () => {
+    const a = await account('riza-form@example.invalid');
+    expect(await a.write('yas_beyani', current.kosullar)).toBe(201);
+    expect((await a.pending()).terms).not.toBeNull();
+    expect(await a.write('kullanim_kosullari', current.kosullar)).toBe(201);
+    expect(await a.write('aydinlatma_sunuldu', current.aydinlatma)).toBe(201);
+    expect(await a.pending()).toEqual({ terms: null, notice: null });
+  });
+
+  it('terms: a new version and a withdrawal ask again; a missing age statement alone does not', async () => {
+    const a = await account('riza-kosul@example.invalid');
+    await a.write('kullanim_kosullari', '2026-01-01.1');
+    expect((await a.pending()).terms).toEqual({ version: current.kosullar, changed: true });
+    // No yas_beyani row, as in accounts opened before v1.8.
+    await a.write('kullanim_kosullari', current.kosullar);
+    expect((await a.pending()).terms).toBeNull();
+    await a.write('kullanim_kosullari', current.kosullar, false);
+    expect((await a.pending()).terms).toEqual({ version: current.kosullar, changed: false });
+  });
+
+  it.each([
+    ['aydinlatma', true],
+    ['aydinlatma', false],
+    ['aydinlatma_sunuldu', true],
+    ['aydinlatma_okundu', true],
+  ])('notice: a %s row (granted %s) of the current version is enough', async (kind, granted) => {
+    const a = await account(`riza-${kind.replace('_', '-')}-${granted}@example.invalid`);
+    await a.write(kind, '2026-01-01.1', granted);
+    expect((await a.pending()).notice).toEqual({ version: current.aydinlatma, changed: true });
+    expect(await a.write(kind, current.aydinlatma, granted)).toBe(201);
+    expect((await a.pending()).notice).toBeNull();
+    // A later row of another version does not bring it back.
+    await a.write(kind, '2026-01-01.1', granted);
+    expect((await a.pending()).notice).toBeNull();
+  });
+
+  it('a new notice version never asks for the terms, and the other way round', async () => {
+    const a = await account('riza-ayri@example.invalid');
+    await a.write('kullanim_kosullari', current.kosullar);
+    await a.write('aydinlatma_sunuldu', current.aydinlatma);
+    const next = '2027-01-01.1';
+    expect((await a.pending({ ...current, aydinlatma: next })).terms).toBeNull();
+    expect((await a.pending({ ...current, kosullar: next })).notice).toBeNull();
+  });
+});
+
+describe('sentences of the consent screens', () => {
+  it('nothing about the privacy notice speaks of approval, acceptance or consent', () => {
+    const notice = [tr.form.aydinlatma, tr.form.rizaAydinlatma, ...Object.values(tr.sayfa.aydinlatma)];
+    expect(notice.filter((s) => /onay|kabul|r[ıi]za/i.test(s))).toEqual([]);
+  });
+
+  it('the box holds the terms and the age, not the notice', () => {
+    expect(tr.form.riza).toBe('{kosullar} kabul ediyorum, 18 yaşını doldurdum.');
+  });
+
+  it('the campaign box is word for word the text of acik-riza.md', () => {
+    const metin = readFileSync(
+      new URL('../../../../../../content/hukuki/tr/acik-riza.md', import.meta.url),
+      'utf8',
     );
+    expect(metin.replace(/\s+/g, ' ')).toContain(tr.sayfa.bildirimler.ticari.onay);
   });
 });
 

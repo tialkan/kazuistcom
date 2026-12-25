@@ -16,6 +16,7 @@ import type { Db } from './db.ts';
 import { schema } from './db.ts';
 import { betterAuthLog } from './log.ts';
 import { noteMail, type Mailer } from './mailer.ts';
+import { rememberMe, sessionExpiry } from './remember-me.ts';
 import { isFactorPath, mayChangeFactors } from './step-up.ts';
 import { stripUnprovenAccess } from './unproven.ts';
 
@@ -207,6 +208,8 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
       // TOTP second step for the admin panel (plan 5.6/2). Passwordless so passkey only admins can enrol.
       twoFactor({ issuer: 'Kazuist', allowPasswordless: true }),
       bearer(),
+      // No cookie outlives the browser unless the reader ticked the box (ADR-0044, remember-me.ts); after bearer().
+      rememberMe(),
       nextCookies(),
     ],
     hooks: {
@@ -285,7 +288,13 @@ export function createAuth(db: Db, config: AuthConfig, mailer: Mailer, hooks: Ac
               .where(eq(schema.users.id, session.userId));
             if (!u || u.deletedAt) return false;
             const prior = (session as { authMethod?: string | null }).authMethod ?? null;
-            return { data: { ...session, authMethod: prior ?? authMethodFor(ctx as HookCtx | null) } };
+            return {
+              data: {
+                ...session,
+                authMethod: prior ?? authMethodFor(ctx as HookCtx | null),
+                expiresAt: sessionExpiry(session.expiresAt, ctx, new Date()),
+              },
+            };
           },
         },
       },

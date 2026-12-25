@@ -5,7 +5,8 @@ import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { Dugme, FormAlani } from '@kazuist/ui';
 import styles from './hesap.module.css';
 import { istek } from './istek';
-import { RizaEtiketi } from './RizaEtiketi';
+import { aydinlatmaOkundu, kosullariKabulEt } from './riza-kaydi';
+import { BagliMetin, KosulKutusu } from './RizaEtiketi';
 
 const h = tr.sayfa.hesap;
 
@@ -73,52 +74,75 @@ export function ProfilFormu({ ad }: { ad: string }) {
   );
 }
 
+type Durum = 'idle' | 'busy' | 'done' | 'error';
+
 /**
- * Reminder for accounts without a record of the current terms and privacy notice (accounts opened by
- * e-mail code, Google, Apple or iOS, or after a new version). Each text is a new consents row.
+ * Terms reminder: accounts opened by e-mail code, Google or Apple accept the terms here for the first time, the others
+ * after a new version (`degisti`). Same sentence, box and rows as the sign up form.
  */
-export function RizaKutusu({ eksik }: { eksik: { kind: string; version: string }[] }) {
-  const [state, setState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
-  const [isaret, setIsaret] = useState(false);
+export function KosulHatirlatma({ surum, degisti }: { surum: string; degisti: boolean }) {
+  const [state, setState] = useState<Durum>('idle');
+  const s = tr.sayfa.riza;
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!isaret) return;
+    // The box is `required`, so the browser stops an unticked form before this.
+    if (new FormData(e.currentTarget).get('riza') !== 'on') return;
     setState('busy');
-    const sonuc = await Promise.all(
-      eksik.map((c) =>
-        istek('/api/v1/me/consents', { govde: { kind: c.kind, version: c.version, granted: true } }),
-      ),
-    );
-    setState(sonuc.every((r) => r.ok) ? 'done' : 'error');
+    setState((await kosullariKabulEt(surum)) ? 'done' : 'error');
   }
   if (state === 'done')
     return (
       <p className={styles.durum} role="status">
-        {tr.sayfa.riza.tamam}
+        {s.tamam}
       </p>
     );
   return (
     <section className={`${styles.kutu} ${styles['kutu--uyari']}`} aria-labelledby="riza-baslik">
-      <h2 id="riza-baslik">{tr.sayfa.riza.baslik}</h2>
-      <p>{tr.sayfa.riza.aciklama}</p>
+      <h2 id="riza-baslik">{degisti ? s.baslik : s.ilkBaslik}</h2>
+      <p>{degisti ? s.aciklama : s.ilkAciklama}</p>
       <form onSubmit={submit}>
-        <label className={styles.secim}>
-          <input
-            type="checkbox"
-            name="riza"
-            required
-            checked={isaret}
-            onChange={(e) => setIsaret(e.target.checked)}
-          />
-          <RizaEtiketi />
-        </label>
-        <div role="alert">
-          {state === 'error' ? <p className={styles.hata}>{tr.sayfa.riza.hata}</p> : null}
-        </div>
+        <KosulKutusu />
+        <div role="alert">{state === 'error' ? <p className={styles.hata}>{s.hata}</p> : null}</div>
         <Dugme type="submit" disabled={state === 'busy'} aria-busy={state === 'busy'}>
-          {state === 'busy' ? tr.form.bekleyin : tr.sayfa.riza.dugme}
+          {state === 'busy' ? tr.form.bekleyin : s.dugme}
         </Dugme>
       </form>
+    </section>
+  );
+}
+
+/**
+ * Privacy notice: a separate section that asks for nothing. The button only records that the text was read and
+ * understood; no feature depends on it (ADR-0044, KVKK decision 2026/347).
+ */
+export function AydinlatmaHatirlatma({ surum, degisti }: { surum: string; degisti: boolean }) {
+  const [state, setState] = useState<Durum>('idle');
+  const s = tr.sayfa.aydinlatma;
+  async function okundu() {
+    setState('busy');
+    setState((await aydinlatmaOkundu(surum)).ok ? 'done' : 'error');
+  }
+  if (state === 'done')
+    return (
+      <p className={styles.durum} role="status">
+        {s.tamam}
+      </p>
+    );
+  return (
+    <section className={styles.kutu} aria-labelledby="aydinlatma-baslik">
+      <h2 id="aydinlatma-baslik">{degisti ? s.baslik : s.ilkBaslik}</h2>
+      <p>
+        <BagliMetin metin={degisti ? s.aciklama : tr.form.aydinlatma} />
+      </p>
+      <div role="alert">{state === 'error' ? <p className={styles.hata}>{s.hata}</p> : null}</div>
+      <Dugme
+        tur="ikincil"
+        disabled={state === 'busy'}
+        aria-busy={state === 'busy'}
+        onClick={() => void okundu()}
+      >
+        {state === 'busy' ? tr.form.bekleyin : s.dugme}
+      </Dugme>
     </section>
   );
 }

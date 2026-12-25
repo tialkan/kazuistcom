@@ -1,3 +1,26 @@
+## 25 Aralık 2026, yazma: kaybolmayan metin (yazma/kaybolmayan-metin, yol haritası 1.4)
+
+- `/kazu` taslağı IndexedDB'de (`kazu/_editor/depo.ts`, `taslak-kaydi.ts`); eski kayıt geri okunmadan silinmez. Üstüne
+  yazılmayan her metin "Ayrı kalan kopyalar"da durur. `kazu.yol.v1` yerinde kaldı.
+- Aynı anda tek sekme yazar (Web Locks, `sekme.ts`); Web Locks yoksa kayıt sürümü karşılaştırması geride kalanı durdurur.
+- "Yedeği indir" ve "Yedekten aç" (`yedek.ts`, sürümlü dosya). Yedekten açılan taslağın hesap bağı yoktur: hesapta
+  yeniden saklanırsa ikinci bir belge olur.
+- Panel artık dipnotlu belgeyi alıyor: `tez-danismani/danismanlik-olcumu` içindeki `analiz.ts` değişikliğinden SONRA
+  birleşmelidir, yoksa dipnot yazısı gövdeye yapışık okunur.
+- BİRLEŞMEYİ ENGELLEYEN: `cerez-anahtarlari.test.ts` üç yeni anahtar için düşüyor. Satırlar hukuk-uyum'un; hazır metin,
+  envanter ve ADR-0042 isteği `docs/istekler/yazma-kaybolmayan-metin-cihaz-kayitlari.md`.
+- Açık: gerçek Safari'de (7 gün kuralı, `beforeunload`, iOS) denenmedi.
+
+## 25 Aralık 2026, kimlik: rıza ekranı ve "Beni hatırla" (kimlik/riza-ekrani, yol haritası 1.6b)
+
+- Kayıt formu ve `/hesap` hatırlatması ADR-0044'e göre: koşullar ve yaş tek kutu (iki satır), aydınlatma kutusuz, kampanya
+  isteğe bağlı. Satırları `(hesap)/_bilesen/riza-kaydi.ts` yazar; neyin beklediğini `pendingTexts` söyler.
+- Her giriş yolunda öntanım oturum çerezidir; kalıcı oturum yalnız kutuyla. `server/auth/remember-me.ts` Better Auth'un
+  `dont_remember` çerezine dayanır: sürüm yükseltmesinde önce `beni-hatirla.test.ts` koşulur, yeni uç çıkarsa test düşer.
+- Bir günlük süre tarayıcı içindir. Yalnız token kullanan istemci bu çerezi göndermez; ilk oturum okumasında süre 30 güne uzar.
+- Google ve Apple düğmesi eklenirse seçim yönlendirmede taşınmaz: o yol hep oturum çerezi açar.
+- Açık: `cerezler.md` 1. bölüm ve CI satırı, `docs/istekler/kimlik-beni-hatirla-cerez-ve-ci.md`.
+
 ## 25 Aralık 2026, danışmanlık ölçümü, anahtarsız yarısı (tez-danismani/danismanlik-olcumu, yol haritası 1.5)
 
 - Dipnotun metni sağlayıcıya gitmez; `bolumMetni` yalnız yerini ve durumunu verir (`[dipnot 3: boş]`). Masanın iki `dipnotsuz()`
