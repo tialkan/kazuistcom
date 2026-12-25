@@ -1,3 +1,6 @@
+/* The styles of the answers come along: every file before the first screen costs a phone one more round trip. */
+@import './yol/yol.css';
+
 /* /kazu: full screen above the product shell, on the same paper, ink and type. Collage only around the writing (start
    screens, stage titles), never in the editor or in the consent and preview boxes (ADR-0040, ADR-0043). */
 .kazu {
@@ -11,6 +14,10 @@
   font-size: 16px;
   line-height: 1.5;
 }
+/* The product shell lies under this layer: what cannot be seen must not take the focus either (WCAG 2.4.11). */
+body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
+  display: none;
+}
 .kazu h1,
 .kazu h2,
 .kazu h3 {
@@ -21,6 +28,42 @@
   font: inherit;
   cursor: pointer;
 }
+/* 44 px targets (docs/tasarim/yon.md); links that look like buttons too */
+.kazu button,
+.kazu summary,
+.kazu select,
+.kazu .kazu-alan input,
+.kazu .kazu-birincil,
+.kazu .kazu-ikincil,
+.kazu .kazu-marka,
+.kazu .kazu-ust__bag {
+  box-sizing: border-box;
+  min-height: 44px;
+}
+.kazu button {
+  min-width: 44px;
+}
+.kazu-birincil,
+.kazu-ikincil,
+.kazu-marka,
+.kazu-ust__bag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.kazu summary {
+  padding-block: 10px;
+}
+.kazu-birincil,
+.kazu-ikincil {
+  text-align: center;
+  text-decoration: none;
+}
+/* the short labels of the top bar on a phone */
+.kazu-dar,
+.kazu-marka__kisa {
+  display: none;
+}
 .kazu :focus-visible {
   outline: 2px solid var(--kz-color-focus);
   outline-offset: 2px;
@@ -30,40 +73,105 @@
   font-size: 0.9rem;
 }
 
-/* start */
+/* start: the question and its answers, what Kazu is, the collage last on a phone */
 .kazu-giris {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 480px);
+  grid-template-areas: 'soru kolaj' 'soru tanitim';
+  grid-template-rows: auto 1fr;
   justify-content: center;
-  padding: 24px 16px;
+  align-items: start;
+  gap: 24px 64px;
+  padding: 24px 16px 48px;
 }
 .kazu-giris__kutu {
-  width: 100%;
-  max-width: 520px;
+  grid-area: soru;
+  min-width: 0;
 }
-.kazu-giris h1 {
+.kazu-giris h1,
+.kazu-yol__ic h1 {
   margin: 0 0 6px;
   font-size: var(--kz-text-3xl);
   font-weight: 600;
   line-height: var(--kz-leading-tight);
   letter-spacing: -0.02em;
 }
+.kazu-yol__kur h2 {
+  margin: 0 0 4px;
+  font-size: var(--kz-text-xl);
+}
+.kazu-giris__form {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
 .kazu-turler {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  margin: 24px 0;
+  margin: 16px 0;
 }
-.kazu-turler button {
-  padding: 14px 12px;
-  border: 1px solid var(--kz-color-border);
+.kazu-turler button,
+.kazu-turler label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--kz-color-text-muted);
   border-radius: var(--kz-radius-sm);
   background: var(--kz-color-surface);
   text-align: left;
+  cursor: pointer;
 }
-.kazu-turler button.secili {
+.kazu-turler .secili {
   border-color: var(--kz-color-focus);
   box-shadow: inset 0 0 0 1px var(--kz-color-focus);
+  background: var(--kz-color-surface-muted);
+}
+.kazu-turler input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0 10px 0 0;
+  accent-color: var(--kz-color-text);
+}
+.kazu-giris__yol {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--kz-color-border);
+  border-radius: var(--kz-radius-sm);
+  background: var(--kz-color-surface-muted);
+}
+.kazu-giris__yol .kazu-birincil + .kazu-ikincil {
+  margin-top: 10px;
+}
+.kazu-giris__yol :is(button, a) {
+  width: 100%;
+}
+.kazu-giris__yol p {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.kazu-giris__yol p:last-child {
+  margin: 10px 0 0;
+}
+.kazu-tanitim {
+  grid-area: tanitim;
+  min-width: 0;
+}
+.kazu-tanitim h2 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+.kazu-tanitim p {
+  margin: 0 0 16px;
+}
+.kazu-betiksiz {
+  padding: 10px 14px;
+  border-left: 4px solid var(--kz-color-warning);
   background: var(--kz-color-surface-muted);
 }
 .kazu-alan {
@@ -85,12 +193,6 @@
   font: inherit;
   resize: vertical;
 }
-.kazu-giris__eylem {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
 .kazu-birincil {
   padding: 10px 16px;
   border: 0;
@@ -111,6 +213,9 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  /* what the on-screen keyboard leaves (_editor/gorunen-alan.ts) */
+  bottom: auto;
+  height: var(--kazu-gorunen, 100dvh);
 }
 .kazu-ust {
   display: flex;
@@ -124,8 +229,17 @@
   font-weight: 700;
   text-decoration: none;
 }
+.kazu-ust__orta {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
 .kazu-baslik {
   flex: 1;
+  box-sizing: border-box;
+  min-height: 44px;
   min-width: 0;
   padding: 6px 8px;
   border: 1px solid transparent;
@@ -190,6 +304,7 @@
 }
 .kazu-sayfa {
   flex: 1;
+  min-height: 0;
   overflow: auto;
   padding: 32px 16px 80px;
   background: var(--kz-color-surface-muted);
@@ -205,6 +320,11 @@
   font-family: var(--kz-font-heading);
   font-size: 1.05rem;
   line-height: 1.7;
+  outline: none;
+}
+/* the caret shows where the focus is; a thick frame around the whole page would not leave while writing */
+.kazu .kazu-metin:focus-visible {
+  border-color: var(--kz-color-text-muted);
   outline: none;
 }
 .kazu-metin h2 {
@@ -409,32 +529,104 @@
   border-bottom-color: var(--kz-color-danger);
   color: var(--kz-color-danger);
 }
+/* The panel sits under the text, never over it. The same width is in _editor/gorunen-alan.ts. */
 @media (max-width: 900px) {
+  .kazu-govde {
+    flex-direction: column;
+  }
   .kazu-panel {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
     width: auto;
-    max-height: 55vh;
+    flex: 0 1 50%;
     border-left: 0;
-    border-top: 1px solid var(--kz-color-border);
+    border-top: 2px solid var(--kz-color-text);
     background: var(--kz-color-surface);
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  }
+  /* what is being written in the panel needs the room more than the text above it */
+  .kazu-panel:focus-within {
+    flex-basis: 75%;
+  }
+  .kazu-arac {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 8px;
+  }
+  .kazu-arac button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .kazu-ayrac {
+    flex-shrink: 0;
+  }
+  /* the state under the title, so the title keeps the width */
+  .kazu-ust__orta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .kazu-ust__orta .kazu-durum {
+    padding: 0 8px;
+    overflow: hidden;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+  }
+  /* read only: a row of tools that are all off only takes room, and nothing in it could be reached by keyboard */
+  .kazu-arac:not(:has(button:enabled)) {
+    display: none;
   }
   .kazu-metin {
     padding: 28px 20px;
   }
-  /* the panel would cover the note being written; it returns when the note is closed */
+  /* the note being written and the text need the room; the panel returns when the note is closed */
   .kazu-masa.dipnot-acik .kazu-panel {
-    display: none;
-  }
-  .kazu-durum {
     display: none;
   }
 }
 @media (max-width: 600px) {
-  /* over the top bar, so that the notice does not push the toolbar under the panel */
+  .kazu-genis {
+    display: none;
+  }
+  .kazu-dar {
+    display: inline;
+  }
+  .kazu-marka__kisa {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-left: 3px solid var(--kz-color-accent);
+    font-family: var(--kz-font-heading);
+    font-size: 1.25rem;
+  }
+  .kazu-masa .kazu-ust {
+    gap: 6px;
+    padding: 4px 8px;
+  }
+  .kazu-masa .kazu-marka {
+    min-width: 44px;
+  }
+  /* one row for the account: the state above says already that the text is on this device */
+  .kazu-masa .kazu-hesap {
+    padding: 0 16px;
+  }
+  .kazu-masa .kazu-hesap > p {
+    margin: 0;
+  }
+  .kazu-masa .kazu-hesap > p > .kazu-soluk,
+  .kazu-durum__kelime {
+    display: none;
+  }
+  .kazu-sayfa {
+    padding: 16px 0 24px;
+  }
+  .kazu-sayfa .kazu-yedek {
+    margin: -8px 16px 0;
+  }
+  .kazu-metin {
+    padding: 16px;
+    border-width: 1px 0;
+  }
+  /* over the top bar, so that the notice does not push the toolbar down */
   .kazu-word {
     position: fixed;
     z-index: 5;
@@ -507,6 +699,20 @@
   padding: 4px 0;
   font-size: 0.92rem;
 }
+.kazu-kontrol label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.kazu-kontrol input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--kz-color-text);
+}
 .kazu-kontrol li.tamam > span:first-child {
   color: var(--kz-color-success);
   font-weight: 700;
@@ -526,15 +732,8 @@
   margin: 0 auto;
   padding: 24px 16px 64px;
 }
-.kazu-yol__ic h1 {
-  margin: 0 0 4px;
-  font-size: var(--kz-text-3xl);
-  font-weight: 600;
-  line-height: var(--kz-leading-tight);
-  letter-spacing: -0.02em;
-}
 .kazu-yol__kur {
-  padding: 0;
+  padding: 16px 0 0;
 }
 .kazu-metin-dugme {
   padding: 0;
@@ -598,9 +797,7 @@
   font-size: 1rem;
 }
 .kazu-yol__bag {
-  display: inline-block;
   color: inherit;
-  text-decoration: none;
 }
 .kazu-yol__tarih {
   max-width: 420px;
@@ -609,20 +806,6 @@
   margin-top: 40px;
   padding-top: 12px;
   border-top: 1px solid var(--kz-color-border);
-}
-.kazu-giris__yol {
-  margin: 0 0 28px;
-  padding: 14px 16px;
-  border: 1px solid var(--kz-color-border);
-  border-radius: var(--kz-radius-sm);
-  background: var(--kz-color-surface-muted);
-}
-.kazu-giris__yol h2 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-.kazu-giris__yol p {
-  margin: 2px 0 10px;
 }
 @media (max-width: 760px) {
   .kazu-yol__iki {
@@ -754,6 +937,8 @@
   margin: 0 0 8px;
 }
 .kazu-hesap__liste button {
+  flex-direction: column;
+  align-items: flex-start;
   width: 100%;
   text-align: left;
 }
@@ -761,12 +946,12 @@
   display: block;
 }
 
-/* collage */
-.kazu-giris {
-  gap: 24px 64px;
-}
+/* collage. On a phone it would come under everything else, seen by few and downloaded by all: about 50 KB before the
+   first question can be answered (docs/istekler/kalite-kazu-lcp.md). Not displayed, a lazy image is not downloaded. */
 .kazu-kolaj {
-  height: 28rem;
+  grid-area: kolaj;
+  justify-self: center;
+  height: 22rem;
   min-width: 0;
 }
 .kazu-yuz {
@@ -797,18 +982,24 @@
   margin: 0 0 12px 20px;
 }
 @media (max-width: 60rem) {
-  /* not column-reverse: what overflows its bottom cannot be scrolled to */
   .kazu-giris {
-    flex-direction: column;
-    justify-content: flex-start;
+    grid-template-columns: minmax(0, 520px);
+    grid-template-areas: 'soru' 'tanitim' 'kolaj';
+    grid-template-rows: none;
+  }
+  .kazu-yol__kur {
+    justify-content: start;
   }
   .kazu-kolaj {
-    flex-shrink: 0;
-    order: -1;
     height: 11rem;
   }
   .kazu-asama__kolaj {
     height: 7.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .kazu-kolaj {
+    display: none;
   }
 }
 
@@ -875,11 +1066,23 @@
   outline: 2px solid var(--kz-color-focus);
   outline-offset: 2px;
 }
+/* stays in sight of the button that was pressed, wherever the page is scrolled */
 .kazu-giris__mesaj {
+  position: sticky;
+  bottom: 12px;
+  z-index: 1;
   margin: 8px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--kz-color-text-muted);
+  border-radius: var(--kz-radius-sm);
+  background: var(--kz-color-surface);
 }
 .kazu-giris__mesaj:empty {
-  margin: 0;
+  display: none;
+}
+.kazu button[aria-disabled='true'] {
+  color: var(--kz-color-text-muted);
+  cursor: default;
 }
 .kazu-ayrilan {
   margin-top: 16px;
@@ -909,6 +1112,25 @@
 /* when storage is full, the text and the warning come before the panel */
 @media (max-width: 900px) {
   .kazu-masa:has(.kazu-yedek--dolu) .kazu-panel {
+    display: none;
+  }
+}
+
+/* how to leave the text by keyboard; no use on a touch screen, and no room for it there */
+.kazu-klavye {
+  margin: 0;
+  padding: 4px 16px;
+  border-top: 1px solid var(--kz-color-border);
+  color: var(--kz-color-text-muted);
+  font-size: 0.85rem;
+}
+@media (max-width: 900px) {
+  .kazu-klavye:not(.kazu-klavye--liste) {
+    display: none;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .kazu-klavye {
     display: none;
   }
 }

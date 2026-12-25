@@ -75,7 +75,12 @@ describe('module tabs without a "coming soon" state (ADR-0033)', () => {
 
   it('links every tab and marks the current section', async () => {
     const { ModulGezinmesi } = await import('./ModulGezinmesi.tsx');
-    const html = renderToStaticMarkup(<ModulGezinmesi />);
+    const html = renderToStaticMarkup(
+      <ModulGezinmesi
+        etiket={t.gezinme.moduller}
+        sekmeler={moduller.map((m) => ({ href: m.href, ad: t.gezinme.sekme[m.anahtar] }))}
+      />,
+    );
     for (const m of moduller) expect(html).toContain(`href="${m.href}"`);
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     expect(html).toContain('<a aria-current="page" href="/yazma">');

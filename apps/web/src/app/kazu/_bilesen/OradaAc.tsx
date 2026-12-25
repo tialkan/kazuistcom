@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
-import '../yol/yol.css';
 
 const O = tr.orada;
 /**

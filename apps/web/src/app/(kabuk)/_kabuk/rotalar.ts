@@ -1,10 +1,11 @@
 import type { OrtakSozluk } from '@kazuist/i18n';
 
 /**
- * Module tabs of SRS section 2, in SRS order, with the frozen routes of plan 13.1. Turkuaz Kampus
- * is out of scope (ADR-0031), so the bar has six tabs.
+ * The writing desk first, since the product is built around it (ADR-0041), then the module tabs of SRS section 2, in
+ * SRS order, with the frozen routes of plan 13.1. Turkuaz Kampus is out of scope (ADR-0031).
  */
 export const moduller = [
+  { anahtar: 'kazu', href: '/kazu' },
   { anahtar: 'ara', href: '/ara' },
   { anahtar: 'atifAgi', href: '/atif-agi' },
   { anahtar: 'rehberler', href: '/rehberler' },

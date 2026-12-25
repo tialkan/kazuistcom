@@ -14,6 +14,7 @@
     "fiyatlar": "Fiyatlar",
     "arge": "Ar-Ge: Casuist",
     "sekme": {
+      "kazu": "Yazım masası",
       "ara": "Araştırma zamanı",
       "atifAgi": "Atıf ağı",
       "rehberler": "Rehberler",
@@ -141,16 +142,13 @@
   "durum": {
     "bulunamadiBaslik": "Bu sayfayı bulamadık",
     "bulunamadiAciklama": "Adres değişmiş veya yanlış yazılmış olabilir. Aradığınız bir kaynaksa arama kutusundan bulabilirsiniz.",
+    "bulunamadiAramasiz": "Adres değişmiş veya yanlış yazılmış olabilir. Tezinizi ya da makalenizi yazıyorsanız yazım masasından devam edebilirsiniz.",
     "anaSayfaya": "Ana sayfaya dön",
     "aramaya": "Kaynak ara",
     "bakimBaslik": "Kazuist kısa bir bakımda",
     "bakimAciklama": "Sistemi güncelliyoruz. Kaydettikleriniz ve kredileriniz korunur. Lütfen birkaç dakika sonra yeniden deneyin.",
     "bakimDurum": "Durum bilgisi bu sayfada güncellenir.",
     "yukleniyor": "Yükleniyor",
-    "hataBaslik": "Bu sayfa şu an açılamadı",
-    "hataAciklama": "Beklenmeyen bir sorun oluştu. Sayfayı yeniden deneyebilir ya da ana sayfaya dönebilirsiniz. Sorun sürerse alt bilgideki e-posta adresine yazın.",
-    "hataKodu": "Hata kaydı",
-    "yenidenDene": "Yeniden dene",
     "yukleniyorMetin": "Sayfa hazırlanıyor."
   },
   "casuist": {
@@ -165,7 +163,9 @@
     "baslik": "Kazuist: akademik yazım danışmanınız",
     "aciklama": "Makalenizi ve tezinizi adım adım yazdıran akademik yazım danışmanı.",
     "logo": "Kazuist ana sayfa",
-    "cta": "Akademik Yazım Danışmanı",
+    "basla": "Tezinize başlayın",
+    "yollar": "Kazuist'e giriş",
+    "cta": "Lansman",
     "lansman": {
       "baslik": "Kazuist lansmanı 12 Aralık'ta",
       "aciklama": "Kazuist 12 Aralık 2026'da saat 12.12'de açılıyor. Geri sayımı buradan izleyebilirsiniz.",
