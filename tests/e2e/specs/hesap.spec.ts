@@ -173,6 +173,10 @@ test.describe('closing the account', () => {
     expect(up.status(), await up.text()).toBe(200);
     await page.goto('/hesap/verilerim');
     await expect(page.getByText('verileriniz 14 gün sonra silinir')).toBeVisible();
+    // The export leaves the KVKK applications out, and the page says so (gizlilik 4).
+    await expect(page.getByText('KVKK başvurularınız ve yalnız tarayıcınızda duran')).toBeVisible();
+    const file = (await (await page.request.get('/api/v1/me/export?format=json')).json()) as object;
+    expect(Object.keys(file).filter((k) => /kvkk/i.test(k))).toEqual([]);
     await ihlalYok(page);
     await page.getByRole('checkbox', { name: 'Hesabımın kapatılacağını' }).check();
     await page.getByRole('button', { name: 'Hesabımı sil' }).click();

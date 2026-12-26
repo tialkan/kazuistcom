@@ -13,9 +13,17 @@ const config: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: staticSecurityHeaders() }];
   },
-  // Ek H rows 18-22: one 301 from the Casuist Turkish legal pages to the product legal pages.
   async redirects() {
     return [
+      // www to the bare domain in one step, API included; the query is carried over. The target is fixed, so nothing in the
+      // request can name another site. `value` is a regular expression for the whole host name.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www\\.kazuist\\.com' }],
+        destination: 'https://kazuist.com/:path*',
+        statusCode: 308,
+      },
+      // Ek H rows 18-22: one 301 from the Casuist Turkish legal pages to the product legal pages.
       {
         source: '/tr/hukuki/:belge(uyari|gizlilik|cerezler|yapay-zeka|erisilebilirlik)',
         destination: '/hukuki/:belge',

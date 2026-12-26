@@ -180,7 +180,7 @@
     },
     "veri": {
       "baslik": "Verilerim",
-      "aciklama": "Kişisel verilerinizi JSON veya CSV olarak indirebilir, hesabınızı silebilirsiniz.",
+      "aciklama": "Kişisel verilerinizi JSON veya CSV olarak indirebilir, hesabınızı silebilirsiniz. KVKK başvurularınız ve yalnız tarayıcınızda duran çalışmalarınız indirilen dosyada yer almaz.",
       "json": "JSON indir",
       "csv": "CSV indir",
       "sil": "Hesabımı sil"
@@ -216,7 +216,7 @@
     },
     "ogrenci": {
       "baslik": "Öğrenci doğrulaması",
-      "aciklama": "edu.tr uzantılı adresinize 6 haneli bir kod göndeririz. Doğrulama yılda bir yenilenir.",
+      "aciklama": "edu.tr uzantılı adresinize 6 haneli bir kod göndeririz.",
       "dogrulandi": "Öğrenci doğrulamanız etkin.",
       "eposta": "Kurum adresiniz (edu.tr)",
       "epostaIpucu": "Örnek: ad.soyad@ogr.universite.edu.tr",
