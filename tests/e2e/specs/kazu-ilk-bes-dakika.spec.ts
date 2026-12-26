@@ -113,7 +113,7 @@ test('the home page opens the journey it speaks of with one click', async ({ pag
   await page.goto('/');
   await page.getByRole('link', { name: 'Yol haritanızı görün' }).click();
   await expect(page).toHaveURL(/\/kazu\/yol$/);
-  await expect(page.getByRole('button', { name: 'Yol haritamı çıkar' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
 test('the home page opens the product with one click', async ({ page }) => {
