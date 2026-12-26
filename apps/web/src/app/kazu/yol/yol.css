@@ -318,6 +318,9 @@ small.yol-uyari {
   top: 0;
   z-index: 5;
 }
+.yol-geride:focus-visible {
+  outline-offset: -3px;
+}
 .yol-bildirim:empty {
   display: none;
 }

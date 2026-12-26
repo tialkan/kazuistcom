@@ -204,6 +204,47 @@ test('a backup says what happens to the journey here, and that one can be opened
   await expect(soru(a)).toHaveValue('Yeni ve uzun soru?');
 });
 
+test('text that could not be stored is not lost when a backup is opened over it', async ({ context }) => {
+  await hazirla(context, JSON.stringify(yolculuk({ 'konu.soru': 'Kayıtlı soru?' })));
+  const a = await ac(context);
+  await expect(soru(a)).toHaveValue('Kayıtlı soru?');
+  await a.evaluate(() => {
+    const p = Storage.prototype as Storage & { asil?: Storage['setItem'] };
+    p.asil = p.setItem;
+    p.setItem = () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+  await soru(a).fill('Yalnız ekranda duran soru?');
+  await a.evaluate(() => {
+    const p = Storage.prototype as Storage & { asil?: Storage['setItem'] };
+    if (p.asil) p.setItem = p.asil;
+  });
+  a.on('dialog', (d) => void d.accept());
+  await a
+    .locator('.kazu-yedekten input')
+    .setInputFiles(yedekDosyasi(yolculuk({ 'konu.soru': 'Yedekteki soru?' })));
+  await expect(soru(a)).toHaveValue('Yedekteki soru?');
+  await expect(kopyalar(a)).toContainText('Yalnız ekranda duran soru?');
+  await expect(kopyalar(a)).toContainText('Kayıtlı soru?');
+});
+
+test('a tab of a later version wrote the entry: this page keeps its text and leaves that entry alone', async ({
+  context,
+}) => {
+  await hazirla(context, JSON.stringify(yolculuk({ 'konu.soru': 'İlk soru?' })));
+  const a = await ac(context);
+  await soru(a).fill('Eski sayfadaki soru?');
+  const b = await context.newPage();
+  await b.goto('/hukuki/cerezler', HAZIR);
+  const yeni = JSON.stringify({ ...yolculuk({ 'konu.soru': 'Yarının sorusu?' }), duzey: 'sy' });
+  await b.evaluate(([k, v]) => localStorage.setItem(k, v), [YOL, yeni] as const);
+  await a.getByRole('button', { name: 'Güncel hâlini aç' }).click();
+  await expect(a.getByText('açılamayan bir yol haritası kaydı var')).toBeVisible();
+  expect(await kayit(a)).toBe(yeni);
+  expect(await ayrilanMetinleri(a)).toContain('Eski sayfadaki soru?');
+});
+
 for (const [ad, ham] of [
   ['broken', '{"duzey":"yl","yariyil":2,"alanlar":{"konu.soru":"Yarım kalan so'],
   ['of a later version', JSON.stringify({ ...yolculuk({ 'konu.soru': 'Yarının sorusu?' }), duzey: 'sy' })],
