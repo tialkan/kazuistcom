@@ -4,18 +4,16 @@ slug: cerezler
 route: /hukuki/cerezler
 lang: tr
 binding: true
-version: 2026-12-25.1
-date: 2026-12-25
+version: 2026-12-26.1
+date: 2026-12-26
 status: taslak
 consent_kind: acik_riza_analitik
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürümde 1. bölümden kullanılmayan çerezler (analitik,
-> Google ve Apple ile giriş) ve izin sütunu çıkarıldı. 2. bölümde kazuist.byok.v1 satırı yalnız oturum deposuna göre
-> yazıldı, kazu.yz.kural.v1 satırı ve yazım masasının yeni kayıtları (IndexedDB) eklendi. "Beni hatırla" kutusunun iki
-> çerezi yazıldı. Hesapta saklama ve Pratik ilk yayında kapalı olduğu için onların
-> anahtarları tabloda yoktur (content/hukuki/README.md, "Kapalı özellikler"). Tablo ile kodu
-> apps/web/test/cerez-anahtarlari.test.ts karşılaştırır.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 26 Aralık 2026. Düzeltme listesi ve son açılan adım satırları eklendi;
+> kullanım kaydı, ücretsiz model onayı ve yol haritası satırları güncellendi. /tespit ilk yayında kapalı olduğu için
+> çıkarıldı (ADR-0047). Hesapta saklama ve Pratik kapalı olduğundan onların anahtarları tabloda yoktur
+> (content/hukuki/README.md, "Kapalı özellikler"). Tablo ile kodu apps/web/test/cerez-anahtarlari.test.ts karşılaştırır.
 
 Dayanak: KVKK ve Kişisel Verileri Koruma Kurumu'nun çerez uygulamalarına ilişkin rehberi
 "Çerez Uygulamaları Hakkında Rehber" (Kurumun internet sitesindeki güncel sürüm: Temmuz 2025, KVKK
@@ -40,22 +38,22 @@ etkinleştirilmeden önce bu tablo yeni sürümle güncellenir ve 3. bölümdeki
 ## 2. Tarayıcı depolaması
 
 Bazı özellikler, istediğiniz hizmeti sunmak için tarayıcınızın oturum deposunu (sessionStorage), yerel
-deposunu (localStorage) veya veri tabanını (IndexedDB) kullanır. Aşağıdaki kayıtlar cihazınızda kalır, sunucumuza gönderilmez. Hepsini tarayıcı
-ayarlarınızdan silebilirsiniz.
+deposunu (localStorage) veya veri tabanını (IndexedDB) kullanır. Aşağıdaki kayıtlar cihazınızda
+kalır, sunucumuza gönderilmez. Hepsini tarayıcı ayarlarınızdan silebilirsiniz.
 
 | Anahtar | Ne işe yarar | Nerede ve ne kadar kalır |
 |---|---|---|
 | kazuist.rehber.v1 | Rehberlerde işaretlediğiniz adımlar | localStorage; siz silene kadar |
-| kazuist.byok.v1 | Kendi yapay zekâ anahtarınız (OpenRouter API anahtarı), seçtiğiniz model ve "gizlilik öncelikli" tercihiniz | sessionStorage; sekmeyi kapatınca ya da "Anahtarı sil" dediğinizde silinir |
+| kazuist.byok.v1 | Kendi yapay zekâ anahtarınız (OpenRouter API anahtarı), seçtiğiniz model ve "gizlilik öncelikli" tercihiniz | sessionStorage; sekmeyi kapatınca ya da "Anahtarı sil" dediğinizde silinir. Tarayıcınız kapanan sekmeyi geri açarsa anahtar da geri gelebilir |
 | kazu.taslak.v1 | Yazım masasındaki çalışmanız: türü, çalışma alanınız, başlığı, metni, Kazu panelindeki notlarınız ve Kazu'nun yorumları | Tarayıcınızın veri tabanı (IndexedDB, "kazuist-kazu"); bu veri tabanı açılamıyorsa localStorage; yeni bir çalışma yerine geçene veya siz tarayıcı verilerini silene kadar |
 | kazu.taslak.kurtarma.v1 | Sayfa kapanırken ya da kayıt başarısız olduğunda çalışmanızın son hali; kaybolmasın diye | localStorage; sonraki başarılı kayıtta silinir |
 | kazu.taslak.ayrilan.v1 | Şimdiki çalışmanızın üstüne yazılmayan metin kopyaları (başka sekmede kalan, yedekten açınca yerinden çıkan) | Veri tabanı (IndexedDB) açılamıyorsa localStorage, açılıyorsa veri tabanı; siz "Sil" diyene veya tarayıcı verilerini silene kadar |
 | kazu.yedek.tarih.v1 | Son yedek dosyasını indirdiğiniz gün; "Son yedek: N gün önce" yazabilmek için | localStorage; siz tarayıcı verilerini silene kadar |
-| kazu.yol.v1 | Tez yol haritanız: programınız, yarıyılınız, süreden sayılmayan yarıyıl sayısı (nedeni sorulmaz), çalışma alanınız, bitirdiğiniz aşamalar, öneri kararı, jürinin kararı, enstitünüzün kuralları, işaretledikleriniz, girdiğiniz tarihler, yazdığınız yanıtlar ve Kazu'nun yorumları. Verinizin kaynağı, etik kurul ya da kurum izninizin yeri, tarihi ve sayısı ile kullanım beyanınız için yazdıklarınız da buradadır | localStorage; siz tarayıcı verilerini silene kadar |
+| kazu.yol.v1 | Tez yol haritanız: programınız, yarıyılınız, süreden sayılmayan yarıyıl sayısı (nedeni sorulmaz), çalışma alanınız, yönteminiz, bitirdiğiniz aşamalar, öneri kararı, jürinin kararı, enstitünüzün kuralları, işaretledikleriniz, girdiğiniz tarihler, yazdığınız yanıtlar ve Kazu'nun yorumları. Verinizin kaynağı, etik kurul ya da kurum izninizin yeri, tarihi ve sayısı, veri toplama ve çözümleme notlarınız (veriyi nerede sakladığınız dahil) ile kullanım beyanınız için yazdıklarınız da buradadır | localStorage; siz tarayıcı verilerini silene kadar |
 | kazu.duzeltme.v1 | Düzeltme listeniz: danışmanınızın, tez izleme komitesinin, jürinin ya da enstitünün sizden istediği değişiklikler. Her satırda isteyenin görevi (adı sorulmaz), tarih, metindeki yeri, isteğin kendisi, türü, durumu ve sizin yanıtınız bulunur; en çok 300 satır. Liste hesabınıza kaydedilmez ve yapay zekâ sağlayıcısına gönderilmez; indirdiğiniz yedek dosyasına girer | localStorage; siz satırları ya da tarayıcı verilerini silene kadar |
 | kazu.masa.adim.v1 | Kazu panelinde en son açtığınız adımın numarası; masayı açınca oradan sürdürmek için | localStorage; yeni bir çalışmaya başlayana ya da siz tarayıcı verilerini silene kadar |
-| kazu.yz.kayit.v1 | Yapay zekâ kullanım kaydınız: Kazu'dan yorum aldığınız tarih, adım, model adı ve rastgele bir numara; en çok 1.000 satır. Yazdığınız metin bu kayıtta yer almaz. Kullanım beyanı taslağınız bundan çıkar | localStorage; siz tarayıcı verilerini silene kadar |
-| kazu.yz.izin.v1 | "Kazu'ya sor" için verdiğiniz gönderim onayının tarihi ve konu, yeterlik ve savunma adımları için verdiğiniz ücretsiz model onayınız | localStorage; siz tarayıcı verilerini silene kadar |
+| kazu.yz.kayit.v1 | Yapay zekâ kullanım kaydınız: Kazu'ya metin gönderdiğiniz tarih, adım, model adı, cevabın gelip gelmediği ve rastgele bir numara; en çok 1.000 satır. Yazdığınız metin bu kayıtta yer almaz. Kullanım beyanı taslağınız bundan çıkar | localStorage; siz tarayıcı verilerini silene kadar |
+| kazu.yz.izin.v1 | "Kazu'ya sor" için verdiğiniz gönderim onayının tarihi ve konu ve yeterlik adımları için verdiğiniz ücretsiz model onayınız | localStorage; siz tarayıcı verilerini silene kadar |
 | kazu.yz.kural.v1 | Üniversitenizin yapay zekâ kuralı için verdiğiniz cevap ve cevabın günü. Cevap beş seçenekten biridir: izin veriyor, beyan şartıyla izin veriyor, izin veriyor ama taslak yüklemeyi yasaklıyor, izin vermiyor, bilmiyorum. Kazu, metninizi bu cevaba göre gönderir ya da göndermez. Üniversitenizin adı sorulmaz | localStorage; siz cevabı değiştirene veya tarayıcı verilerini silene kadar |
 
 Yazım masasının ve yol haritasının kayıtlarını o tarayıcıyı kullanan herkes görebilir. Kazuist'ten çıkış yapmak ya da
@@ -63,16 +61,13 @@ hesabınızı silmek bu kayıtları tarayıcınızdan kaldırmaz. Ortak kullanı
 bir kopyasını aldıktan sonra tarayıcı verilerini silin.
 
 Tarayıcınız kendi anahtarınızı yalnız OpenRouter'a yaptığı isteklerde kullanır. Sekme açıkken o tarayıcıyı kullanan
-herkes anahtarı kullanabilir; ortak bir cihazda işiniz bitince sekmeyi kapatın.
-
-Yazım kuralları ve iz denetleyicisi (/tespit) tarayıcı deposu kullanmaz; yapıştırdığınız metin sayfayı
-kapattığınızda gider.
+herkes anahtarı kullanabilir; ortak bir cihazda işiniz bitince "Anahtarı sil" deyin.
 
 ## 3. Tercih paneli
 
-Bu bölüm analitik etkinleştirildiğinde uygulanır. İlk ziyarette "Kabul et" ve "Reddet" düğmeleri eşit büyüklükte ve eşit görünürlükte gösterilir. Reddetmek
-siteyi kullanmanızı engellemez. Tercihinizi her sayfanın altındaki "Çerez tercihleri" bağlantısından
-değiştirebilirsiniz.
+Bu bölüm analitik etkinleştirildiğinde uygulanır. İlk ziyarette "Kabul et" ve "Reddet" düğmeleri eşit büyüklükte ve eşit
+görünürlükte gösterilir. Reddetmek siteyi kullanmanızı engellemez. Tercihinizi her sayfanın altındaki "Çerez tercihleri"
+bağlantısından değiştirebilirsiniz.
 
 ### Tercih paneli metni
 

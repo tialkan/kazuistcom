@@ -66,6 +66,8 @@ ADR-0033 staging sunucusunu kaldırdı; kapalı prova üretim sunucusunda, geçi
 ### Yayın günü kaydı (onayınızla)
 
 1. DNS yedeği yeniden alınır (önceki `kazuist.com` A ve CNAME değerleri dosyada).
-2. `kazuist.com` A kaydı sunucu IP'sine, DNS only; `www` için A ya da CNAME (kanonik alana yönlendirme uygulamadadır).
+2. `kazuist.com` A kaydı sunucu IP'sine, DNS only; `www` için kayıt açılmaz: `www`yu kök
+   alana yönlendiren kod ya da ayar henüz yoktur (istek: `docs/istekler/hukuk-uyum-prova-hesabi-ve-www.md`). Kayıt
+   bugün varsa ne yapılacağına yedek alınırken Tarık karar verir.
 3. Doğrulama: `dig +short kazuist.com @1.1.1.1`, `dagitim.md` "Dış kabul testleri".
 4. Geri alma: yedekteki önceki değerler elle yazılır (`geri-alma.md`).

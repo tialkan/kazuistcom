@@ -4,16 +4,16 @@ slug: gizlilik
 route: /hukuki/gizlilik
 lang: tr
 binding: true
-version: 2026-12-25.2
-date: 2026-12-25
+version: 2026-12-26.1
+date: 2026-12-26
 status: taslak
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürümde platform yapay zekâsı, satış kayıtları ve
-> hesapta saklama çıkarıldı (ilk yayında kapalı; content/hukuki/README.md, "Kapalı özellikler"), anahtarın yalnız açık
-> sekmede durduğu yazıldı ve ihlal bildirimine 72 saat eklendi (Kurul'un 24 Ocak 2019 tarihli ve 2019/10 sayılı kararı,
-> kvkk.gov.tr/Icerik/5362, 25 Aralık 2026'da okundu). 3. bölümdeki yedek süresi
-> infra/backup/lib.sh'e göre yazıldı (.2); işaret, yedek sağlayıcısı seçilene kadar açıktır.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 26 Aralık 2026. Bu sürüm ilk yayını anlatır (ADR-0047): arama, yazma
+> araçları, /tespit ve yargı kararları bölümü çıkarıldı (content/hukuki/README.md, "Kapalı özellikler"). Silinen hesabı geri
+> açma yolu, indirilen dosyanın kapsamı ve anahtarın geri gelebildiği durum yazıldı. 72 saat süresi Kurul'un 24 Ocak 2019
+> tarihli ve 2019/10 sayılı kararındandır (kvkk.gov.tr/Icerik/5362, 25 Aralık 2026'da okundu). 3. bölümdeki işaret, yedek
+> sağlayıcısı seçilene kadar açıktır.
 
 Bu politika, Kazuist'in kişisel verileri nasıl koruduğunu anlatır. Yasal bilgilendirme
 [aydınlatma metnindedir](/hukuki/aydinlatma); bu sayfa onu tamamlar.
@@ -29,17 +29,16 @@ Bu politika, Kazuist'in kişisel verileri nasıl koruduğunu anlatır. Yasal bil
   tarayıcınızdan doğrudan OpenRouter'a gider ve her istekte veri toplayan sağlayıcılar dışarıda bırakılır. Maskeleme her
   adı yakalamaz. Ayrıntı: [Yapay zekâ politikası](/hukuki/yapay-zeka), 3. ve 4. bölümler.
 - Anahtarınız yalnız açık sekmede, tarayıcının oturum deposunda durur; sekmeyi kapatınca silinir. Kazuist sunucusuna
-  gönderilmez.
-- Yazım masasındaki taslağınız, tez yol haritanız, yapay zekâ kullanım kaydınız, rehber işaretleriniz ve /tespit
-  sayfasına yapıştırdığınız metin tarayıcınızda kalır, sunucumuza gönderilmez. Ayrıntı:
-  [Çerez politikası](/hukuki/cerezler).
-- Sorduğunuz sorular, yazdığınız metinler ve yapay zekâ cevapları sunucu kayıtlarına (log) yazılmaz.
+  gönderilmez. Tarayıcınız kapanan sekmeyi geri açarsa anahtar da geri gelebilir.
+- Yazım masasındaki taslağınız, tez yol haritanız, düzeltme listeniz, yapay zekâ kullanım kaydınız ve rehber
+  işaretleriniz tarayıcınızda kalır, sunucumuza gönderilmez. Ayrıntı: [Çerez politikası](/hukuki/cerezler).
+- Yazım masasına ve yol haritasına yazdıklarınız ile Kazu'nun yorumları sunucumuza gelmez, bu yüzden sunucu kayıtlarında
+  (log) da yer almaz.
 
 ## 2. Güvenlik
 
 Bağlantılar TLS ile şifrelenir. Oturum çerezleri HttpOnly, Secure ve SameSite=Lax ayarlıdır. Veri tabanı
-internete kapalıdır. Yazma araçlarına yüklenen dosyalar tür denetimi ve 20 MB boyut sınırından geçer, bellekte okunur
-ve diske yazılmaz. İki adımlı doğrulama anahtarları şifreli tutulur. Yönetici işlemleri denetim kaydına yazılır.
+internete kapalıdır. İki adımlı doğrulama anahtarları şifreli tutulur. Yönetici işlemleri denetim kaydına yazılır.
 
 Kişisel verileriniz kanuna aykırı yolla başkasının eline geçerse durumu öğrendiğimiz andan itibaren gecikmeden, en geç
 72 saat içinde Kişisel Verileri Koruma Kurulu'na bildiririz. Etkilenen kişileri belirledikten sonra onlara da makul olan
@@ -48,10 +47,14 @@ tarihli ve 2019/10 sayılı kararı).
 
 ## 3. Saklama ve silme
 
-Hesap verileri hesabınız açık olduğu sürece tutulur. Hesabınızı web'den silebilirsiniz; silme talebinden sonra 14 gün
-içinde vazgeçebilirsiniz, süre bitince hesap verileri silinir.
+Hesap verileri hesabınız açık olduğu sürece tutulur. Hesabınızı web'den silebilirsiniz (/hesap/verilerim). Silme
+talebinden sonra 14 gün içinde vazgeçebilirsiniz: giriş sayfasında e-posta adresinize tek kullanımlık kod isteyin, kodu
+girin ve hesabı geri açmayı seçin. Hesap kendiliğinden geri açılmaz. E-posta adresiniz doğrulanmışsa kapatma sırasında son
+günü yazan bir ileti göndeririz. Süre bitince hesap verileri silinir.
 
-Hesap silindiğinde koşul kabulü, bilgilendirme, izin ve denetim kayıtlarında kimliğiniz yerine tek yönlü özet kalır.
+Hesap silindiğinde koşul kabulü, bilgilendirme, izin ve denetim kayıtlarında kimliğiniz yerine gizli anahtarla alınmış
+tek yönlü bir özet kalır. Hesabınızdan yaptığınız KVKK başvurusunun türü, durumu, tarihleri ve cevabımızın özeti kalır;
+adınız, iletişim bilgileriniz ve yazdığınız açıklama silinir.
 
 ### Yedekler
 
@@ -69,9 +72,10 @@ Yedekten geri dönmemiz gerekirse:
 - Silinmesini istediğiniz hesabı yeniden kapatır ve sileriz. Bunun için hesap numaranızı, silme isteğinizin ve silmenin
   tarihini ayrı bir listede tutarız; listede adınız ve e-posta adresiniz yoktur. Yedekleme düzenli çalışırken bu kayıt,
   hesabınız silindikten 23 gün sonra listeden çıkar; listenin yedekteki eski kopyaları en çok 9 gün sonra silinir.
+  Hesabınızı geri açarsanız kayıt listenin bir sonraki yenilenmesinde çıkar.
 - Sunucu birden kaybolursa son 15 dakikada gönderilen hesap silme istekleri listede olmayabilir.
-- Yedekten sonra tek tek sildiğiniz kayıtlar (örneğin bir not) ve geri aldığınız izinler eski haline dönebilir. Böyle bir
-  geri dönüşü kullanıcılara duyururuz; silme ya da geri alma işlemini yeniden yapmanız gerekebilir.
+- Yedekten sonra geri aldığınız izinler ve değiştirdiğiniz hesap ayarları eski haline dönebilir. Böyle bir geri dönüşü
+  kullanıcılara duyururuz; işlemi yeniden yapmanız gerekebilir.
 
 ### Satış kayıtları
 
@@ -81,32 +85,34 @@ Kredi satışı henüz açılmamıştır; satış ve fatura kaydı oluşmaz.
 
 - Çalışmanız yalnız tarayıcınızda durur; bizde kopyası yoktur. Tarayıcı verilerini silerseniz ya da cihazınızı
   kaybederseniz onu geri getiremeyiz. Kendi yedeğinizi alın.
-- Hesabınızı silmek ya da çıkış yapmak, tarayıcınızdaki taslağı, yol haritasını ve kullanım kaydını kaldırmaz. Bunları
-  tarayıcı verilerini silerek kaldırırsınız. Ortak kullanılan bir bilgisayarda bunu unutmayın.
+- Hesabınızı silmek ya da çıkış yapmak, tarayıcınızdaki taslağı, yol haritasını, düzeltme listesini ve kullanım kaydını
+  kaldırmaz. Bunları tarayıcı verilerini silerek kaldırırsınız. Ortak kullanılan bir bilgisayarda bunu unutmayın.
 
 ### Kendi yapay zekâ anahtarınız
 
-Anahtarınız sekmeyi kapatınca silinir. Daha önce silmek isterseniz "Kendi YZ anahtarınız" sayfasındaki
-(/hesap/yz-anahtari) "Anahtarı sil" düğmesini kullanın. Anahtar bizde olmadığı için hesabınızı silmek onu etkilemez;
-OpenRouter hesabınızdaki anahtarı OpenRouter'da ayrıca iptal edebilirsiniz.
+Anahtarınız sekmeyi kapatınca silinir; tarayıcınız kapanan sekmeyi geri açarsa geri gelebilir. Kesin olarak silmek için
+"Kendi YZ anahtarınız" sayfasındaki (/hesap/yz-anahtari) "Anahtarı sil" düğmesini kullanın. Anahtar bizde olmadığı için
+hesabınızı silmek onu etkilemez; OpenRouter hesabınızdaki anahtarı OpenRouter'da ayrıca iptal edebilirsiniz.
 
 ## 4. Verilerinizi indirme
 
-Hesap sayfasından (/hesap/verilerim) hesap verilerinizi JSON ve CSV olarak indirebilirsiniz. Yalnız tarayıcınızda duran
-çalışmalar bu dosyada yer almaz.
+Hesap sayfasından (/hesap/verilerim) hesap verilerinizi JSON ve CSV olarak indirebilirsiniz. Dosyada şunlar vardır:
+kimlik ve profil bilgileriniz, rolleriniz, giriş yöntemleriniz ve geçiş anahtarlarınız, oturumlarınız, edu.tr
+doğrulamanız, koşul kabulü ile izin kayıtlarınız, bildirim tercihleriniz ve hesap etkinliğiniz.
+
+Dosyada olmayanlar: parola özeti gibi gizli güvenlik bilgileri, KVKK başvurularınız ve yalnız tarayıcınızda duran
+çalışmalarınız. Burada bulamadığınız bir veri için [başvuru](/hukuki/basvuru) yapabilirsiniz. Çalışmalarınızın yedeğini
+yazım masasından ya da yol haritasından indirirsiniz.
 
 ## 5. Yargı kararlarındaki kişisel veriler
 
-Kazuist, resmî kaynaklarda yayımlanmış kararları anonimleştirerek sunar. Taraf, vekil, tanık, bilirkişi,
-ilk derece hâkimi ve savcı adları; kimlik numarası, adres, telefon, IBAN, plaka gibi tanımlayıcılar
-maskelenir. Kişi adları arama dizinine ve öneri listelerine girmez. Sağlık, ceza mahkûmiyeti gibi özel
-nitelikli veriler genelleştirilir. Anonimleştirme otomatik bir işlemdir ve hata yapabilir. Bir kararda sizinle
-ilgili bilgi gördüyseniz [kaldırma talebi](/hukuki/kaldirma) gönderebilirsiniz.
+Kazuist şu anda yargı kararı yayımlamaz. Karar yayımlamaya başlarsa bu bölüm önce yeni sürümle yazılır.
 
 ## 6. Çocuklar
 
-Kazuist hukuk öğrencileri, akademisyenler ve meslek adayları için tasarlanmıştır; 18 yaşından küçüklere
-yönelik değildir. Hesap açarak ve kullanım koşullarını kabul ederek 18 yaşını doldurduğunuzu beyan edersiniz.
+Kazuist lisansüstü öğrenciler ve akademisyenler için tasarlanmıştır; 18 yaşından küçüklere yönelik değildir. Kayıt
+sayfasında kullanım koşullarını kabul ederken 18 yaşını doldurduğunuzu da beyan edersiniz. Hesabınız giriş sayfasındaki
+tek kullanımlık kodla açıldıysa bu beyan hesap sayfanızda istenir.
 
 ## 7. Değişiklikler
 

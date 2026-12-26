@@ -1,3 +1,14 @@
+## 26 Aralık 2026, hukuk-uyum: hukuki metinlerin, envanterin ve runbook'un dar yayın sürümü (hukuk-uyum/tek-surum, H8)
+
+- Sekiz metin `2026-12-26.1` taslağında; `status` hâlâ `taslak`. `acik-riza.md` bilerek değişmedi: sürümü iki testte sabit.
+- Söz ile kanıtı `docs/istekler/hukuk-uyum-soz-kanit.md`'de durur. Kod davranışı değişirse önce o satır aranır.
+- Kapalı modüllerin eski cümleleri `content/hukuki/README.md`, "Kapalı özellikler"de sürüm karmasıyla gösterilir; modül açılmadan
+  önce geri eklenir. Ara açılmadan önce onun sayacı `aydinlatma` 2 ile eşleştirilir.
+- `cerezler.md` `kazu.yol.v1` satırı H7'nin alanlarını (yöntem, veri toplama notları) şimdiden sayar; H7 birleşince
+  denetlenir, H7 düşerse oradan ve envanter satır 32'den çıkarılır.
+- Runbook: gerçek öğrenciyle deneme kapalı provadan ayrıldı; sentetik hesapları toplu silen komut ve `www` yönlendirmesi yok
+  (`docs/istekler/hukuk-uyum-prova-hesabi-ve-www.md`).
+
 ## 26 Aralık 2026, tez-danismani: tek düzeltme listesi, masa ile yol bir arada (tez-danismani/duzeltme-listesi)
 
 - Liste `kazu.duzeltme.v1`'de ayrı durur (`_cekirdek/duzeltme.ts`), yolculuğa ve taslağa girmez: o ikisi hesaba, aşama alanları
