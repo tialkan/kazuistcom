@@ -1,3 +1,16 @@
+## 26 Aralık 2026, kimlik: istek gövdesi sınırı ve kayıt kapısı (kimlik/istek-siniri)
+
+- İstek gövdesi yalnız `apps/web/src/server/body.ts` üzerinden okunur; öntanım 64 KB, daha büyüğü gereken uç sınırını kendisi verir
+  (özet doğrulama, kısaltma denetimi, `/kazu` belgeleri, dosya yükleme). `test/istek-siniri.test.ts` tip denetleyicisiyle bakar:
+  gövdeyi başka yerde okuyan yeni uç testi düşürür.
+- Kendi try/catch'i olan uç `BodyTooLarge`'ı yeniden atmalı, yoksa 413 yerine 500 döner.
+- Sayfa yollarının sınırı ayrı yerdedir: `next.config.ts`, `proxyClientMaxBodySize`. Sunucu eylemi (server action) eklenirse bu değer
+  gözden geçirilir.
+- Üretimde kullanım koşulları ya da aydınlatma metni taslakken yeni hesap açılmaz (`server/auth/sign-up-gate.ts`); metinler
+  `yayinda` olunca kendiliğinden açılır. Prova adresi kuralı tek yerde, `apps/worker-node/src/account/rehearsal-address.ts`: web imajı
+  worker paketlerini taşımadığı için bu dosyaya import eklenmez.
+- Hesap silme, kod satırlarını tam tanımlayıcıyla siler. Better Auth'a yeni bir kod türü eklenirse `purge.ts`'e de yazılır.
+
 ## 26 Aralık 2026, kimlik: prova hesapları ve www (kimlik/prova-hesaplari)
 
 - `node dist/rehearsal-accounts.js` (worker-node kabı): listeden okur, `--delete=<listelenen sayı>` olmadan yazmaz. Tek reddedilen

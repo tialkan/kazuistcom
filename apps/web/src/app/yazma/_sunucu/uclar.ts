@@ -13,6 +13,7 @@ import {
 } from '@kazuist/contracts';
 import { withAuth, withPublic } from '@/server/auth/guard.ts';
 import { apiError, json, rateLimited, readJson } from '@/server/auth/http.ts';
+import { BodyTooLarge, readForm } from '@/server/body.ts';
 import { clientIp, type RateRule } from '@/server/auth/rate-limit.ts';
 import { adaylariBul, onerilerleDoldur, sirala, type KisaltmaModeli } from '../_cekirdek/kisaltmalar.ts';
 import { yzEngelKodu } from '../_cekirdek/yz-engel.ts';
@@ -90,36 +91,22 @@ export function yuklemeHatasi(e: YuklemeHatasi): Response {
   return apiError(kod, hataMetni[e.kod]);
 }
 
-/**
- * Multipart body with a hard size cap. A declared length over the cap is refused before reading; without a
- * length the stream is counted while it is read, so a chunked upload cannot exceed it either.
- */
+/** Room for the 200,000 characters of AbbreviationsInput. */
+const KISALTMA_AZAMI_BAYT = 1024 * 1024;
+
+/** Multipart body with a hard size cap (server/body.ts). */
 export async function formVerisi(req: Request, azami = AZAMI_BAYT + 64 * 1024): Promise<FormData> {
-  const bildirilen = Number(req.headers.get('content-length') ?? '0');
-  if (bildirilen > azami) throw new YuklemeHatasi('cok_buyuk');
-  const tip = req.headers.get('content-type') ?? '';
-  if (!tip.toLowerCase().startsWith('multipart/form-data')) throw new YuklemeHatasi('bozuk');
-  const okuyucu = req.body?.getReader();
-  if (!okuyucu) throw new YuklemeHatasi('bos');
-  const parcalar: Uint8Array[] = [];
-  let toplam = 0;
-  for (;;) {
-    const { done, value } = await okuyucu.read();
-    if (done) break;
-    toplam += value.length;
-    if (toplam > azami) {
-      await okuyucu.cancel();
-      throw new YuklemeHatasi('cok_buyuk');
-    }
-    parcalar.push(value);
-  }
-  try {
-    return await new Response(new Blob(parcalar as BlobPart[]), {
-      headers: { 'content-type': tip },
-    }).formData();
-  } catch {
+  if (!(req.headers.get('content-type') ?? '').toLowerCase().startsWith('multipart/form-data'))
     throw new YuklemeHatasi('bozuk');
+  if (!req.body) throw new YuklemeHatasi('bos');
+  try {
+    const form = await readForm(req, azami);
+    if (form) return form;
+  } catch (e) {
+    if (e instanceof BodyTooLarge) throw new YuklemeHatasi('cok_buyuk');
+    throw e;
   }
+  throw new YuklemeHatasi('bozuk');
 }
 
 async function dosyaAl(req: Request): Promise<{ bayt: Uint8Array; ad: string; form: FormData }> {
@@ -339,7 +326,7 @@ export const kuralDelete = (_b = varsayilan) =>
 
 export const kisaltmalarPost = (b = varsayilan) =>
   withAuth({ rate: hizlar.kisaltma }, async (req, p, ctx) => {
-    const g = AbbreviationsInput.safeParse(await readJson(req));
+    const g = AbbreviationsInput.safeParse(await readJson(req, KISALTMA_AZAMI_BAYT));
     if (!g.success) return apiError('bad_request');
     let adaylar = adaylariBul(g.data.text);
     // X-Yazma-Oneri says why no suggestion came back: kapali (service off or failed), or the credit and cap

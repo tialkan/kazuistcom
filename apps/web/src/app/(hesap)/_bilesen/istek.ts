@@ -20,6 +20,7 @@ const kendiKodlar: readonly unknown[] = [
   'hesap_geri_acilabilir',
   'hesap_kapali',
   'hesap_siliniyor',
+  'kayit_kapali',
 ];
 
 /**
