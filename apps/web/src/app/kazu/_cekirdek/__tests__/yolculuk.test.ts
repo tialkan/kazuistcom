@@ -709,6 +709,17 @@ describe('stored journey', () => {
     expect(coz(JSON.stringify(yeni))).toEqual(yeni);
   });
 
+  it('writes back a field a later version added, but not the marks of the entry', () => {
+    const y = coz(
+      JSON.stringify({ duzey: 'yl', yariyil: 2, sonraki: { a: 1 }, hesap: { id: 'x' }, gordugu: 'y' }),
+    );
+    expect(y).toHaveProperty('sonraki', { a: 1 });
+    expect(y).not.toHaveProperty('hesap');
+    expect(y).not.toHaveProperty('gordugu');
+    expect(alanYaz(y as NonNullable<typeof y>, 'konu.soru', 'Soru?')).toHaveProperty('sonraki', { a: 1 });
+    expect(kur(y, 'dr', 3, [])).toHaveProperty('sonraki', { a: 1 });
+  });
+
   // Written by the page at 7f4083b, before the master's proposal, the field and the institute's rules.
   it.each([
     [

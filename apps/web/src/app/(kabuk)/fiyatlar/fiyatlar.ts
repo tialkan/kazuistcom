@@ -24,7 +24,7 @@ export const planlar: Plan[] = [
   {
     kod: 'ucretsiz',
     ad: 'Ücretsiz',
-    kime: 'Hesabı olan herkes',
+    kime: 'Herkes; günlük hak için hesap gerekir',
     fiyat: '0 TL',
     kredi: `${gunlukHak} ${promosyon}`,
     ozellik: 'Tüm özellikler; platform YZ işlemleri günlük ücretsiz hakla',

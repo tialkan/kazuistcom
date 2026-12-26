@@ -1,3 +1,9 @@
+## 26 Aralık 2026, orkestra: kapanış denetiminin küçük bulguları (dalga-3/son-kucukler, N1-N6)
+
+- Denetçi iki yüksek bulgunun kapandığını doğruladı; kodda yayını tutan bulgu kalmadı. Yayını tutan, hukuki metinlerdeki boş yerler ve onaydır.
+- Taslağı okunamayan yedek "Son yedek" sayılmaz (`yedekIndir(…, false)`).
+- `yolculuk.ts` `coz`, tanımadığı üst düzey alanı aynen geri yazar. Yolculuğa alan ekleyen, adını `BILINEN` listesine de ekler.
+
 ## 26 Aralık 2026, orkestra: ikinci denetim toplu dalı ve boşta kalan bağlantı (dalga-3/denetim-toplu)
 
 - `main`'in d151832 koşusunda bir e2e testi `ECONNRESET` ile düştü (kod aynı ağaçla PR'da geçmişti). Neden: Node boşta kalan
@@ -14,8 +20,7 @@
 - Sayfa yollarının sınırı ayrı yerdedir: `next.config.ts`, `proxyClientMaxBodySize`. Sunucu eylemi (server action) eklenirse bu değer
   gözden geçirilir.
 - Üretimde kullanım koşulları ya da aydınlatma metni taslakken yeni hesap açılmaz (`server/auth/sign-up-gate.ts`); metinler
-  `yayinda` olunca kendiliğinden açılır. Prova adresi kuralı tek yerde, `apps/worker-node/src/account/rehearsal-address.ts`: web imajı
-  worker paketlerini taşımadığı için bu dosyaya import eklenmez.
+  `yayinda` olunca kendiliğinden açılır. Prova adresine ayrıcalık yoktur: kapalı prova `staging` ortamındadır.
 - Hesap silme, kod satırlarını tam tanımlayıcıyla siler. Better Auth'a yeni bir kod türü eklenirse `purge.ts`'e de yazılır.
 
 ## 26 Aralık 2026, on-yuz: ikinci denetimin küçük bulguları (on-yuz/denetim-duzeltme, O2, D1, D2, D3)

@@ -533,6 +533,21 @@ const isaretler = (v: unknown): Record<string, true> =>
     ? Object.fromEntries(Object.entries(v).flatMap(([k, x]) => (x === true ? [[k, true as const]] : [])))
     : {};
 
+/** What this version reads from the entry, and the marks hesap.ts keeps in it, which are no part of the journey. */
+const BILINEN = new Set([
+  'duzey',
+  'yariyil',
+  'tamam',
+  'durumSoruldu',
+  'isler',
+  'alanlar',
+  'yeterlikTarihi',
+  'duzeltmeTarihi',
+  'yorumlar',
+  'hesap',
+  'gordugu',
+]);
+
 /** Reads a stored journey; anything unusable becomes empty instead of breaking the page. */
 export function coz(ham: string | null): Yolculuk | null {
   let v: unknown;
@@ -547,6 +562,8 @@ export function coz(ham: string | null): Yolculuk | null {
   const yariyil = o.yariyil;
   if (!duzey || typeof yariyil !== 'number' || !Number.isInteger(yariyil) || yariyil < 1) return null;
   return {
+    // A tab of an older version must not delete what a newer one added: a field unknown here is written back as it was.
+    ...Object.fromEntries(Object.entries(o).filter(([k]) => !BILINEN.has(k))),
     duzey,
     yariyil,
     tamam: isaretler(o.tamam),
