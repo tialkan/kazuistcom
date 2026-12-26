@@ -43,7 +43,10 @@ import {
 } from '../_cekirdek/yolculuk.ts';
 import type { PmDugum } from '../_cekirdek/analiz.ts';
 import type { Kimden } from '../_cekirdek/duzeltme.ts';
-import { bagi, yerelKopya, type Bag, type Belge, type Icerik } from '../_cekirdek/hesap.ts';
+import { bagi, tarayiciDeposu, yerelKopya, type Bag, type Belge, type Icerik } from '../_cekirdek/hesap.ts';
+import { Ayrilanlar } from '../_editor/Ayrilanlar.tsx';
+import type { Ayrilan } from '../_editor/depo.ts';
+import { yedekIndir } from '../_editor/Koruma.tsx';
 import { hukukDisi } from '../_cekirdek/disiplin.ts';
 import { Beyan } from './Beyan.tsx';
 import { DisiplinSec, DisiplinSorulari } from './Disiplin.tsx';
@@ -70,7 +73,9 @@ import {
 import { YolYedegi } from './YolYedegi.tsx';
 import { YontemSec, YontemSorulari } from './Yontem.tsx';
 import { Kolaj, type KolajAdi } from '../../_kolaj/Kolaj.tsx';
+import { kutu } from './taslak.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
+import { yolAyir, yolKopyalari, yolKopyasiniSil } from './yol-kopyalari.ts';
 import type { KurVerisi } from './kur-verisi.ts';
 
 const Y = tr.yol;
@@ -153,14 +158,42 @@ type Guncelle = (d: Yolculuk | ((onceki: Yolculuk) => Yolculuk)) => void;
 /** Stages whose fields Kazu reads; the stage and the instruction share the name. */
 const SORULAN = ['konu', 'yeterlik', 'oneri', 'izleme', 'savunma'] as const;
 
-/** Writes the journey of the account in this browser; false when it cannot be opened or stored. */
-export function hesaptanYaz(b: Belge): boolean {
-  const y = coz(JSON.stringify(b.body));
-  return !!y && yerelKopya(YOL_ANAHTARI).yaz(y, bagi(b)) === true;
+const hamKayit = (): string | null => {
+  try {
+    return tarayiciDeposu()?.getItem(YOL_ANAHTARI) ?? null;
+  } catch {
+    return null;
+  }
+};
+/** What this browser holds: a journey, nothing, or an entry this version cannot open. */
+export function kayitDurumu(): 'var' | 'yok' | 'okunamadi' {
+  const ham = hamKayit();
+  return ham === null ? 'yok' : coz(ham) ? 'var' : 'okunamadi';
 }
+/** Makes room for a new journey: the entry this version cannot open is kept apart. False when it could not be. */
+export async function okunamayaniAyir(): Promise<boolean> {
+  const ham = hamKayit();
+  if (ham === null) return true;
+  if (!(await yolAyir(ham, 'okunamadi'))) return false;
+  if (hamKayit() === ham) kutu()?.removeItem(YOL_ANAHTARI);
+  return true;
+}
+/** Said by Yol.tsx, which has no texts of its own before this file is here. */
+export const KAYIT_METNI = Y.sekme;
 
-/** Whether the entry in this browser is a journey this version can open. */
-export const acilabilir = () => coz(JSON.stringify(yerelKopya(YOL_ANAHTARI).oku())) !== null;
+/**
+ * Writes the journey of the account in this browser; false when it cannot be opened or stored. Another one that is here
+ * by now (a second tab) is kept apart.
+ */
+export async function hesaptanYaz(b: Belge): Promise<boolean> {
+  const y = coz(JSON.stringify(b.body));
+  if (!y) return false;
+  if (kayitDurumu() === 'okunamadi' && !(await okunamayaniAyir())) return false;
+  const kopya = yerelKopya(YOL_ANAHTARI);
+  const eski = kopya.oku();
+  if (eski && !(await yolAyir(JSON.stringify(eski), 'degistirildi'))) return false;
+  return kopya.yaz(y, bagi(b));
+}
 
 /**
  * The journey itself, from what this browser holds or from the answers just given (`kurulum`). It is loaded by Yol.tsx,
@@ -170,10 +203,12 @@ export function YolHaritasi({
   hesapAcik,
   veri,
   kurulum,
+  ilkBildirim = null,
 }: {
   hesapAcik: boolean;
   veri: KurVerisi;
   kurulum: KurCevabi | null;
+  ilkBildirim?: string | null;
 }) {
   const [yerel, setYerel] = useState(() => yerelKopya(YOL_ANAHTARI));
   const [y, setY] = useState<Yolculuk>(
@@ -187,9 +222,67 @@ export function YolHaritasi({
   // The latest journey: Kazu's answer arrives seconds later and must not undo what was typed meanwhile.
   const son = useRef(y);
   // Before the account copy starts (`useHesap` below), which reads what is stored.
+  /**
+   * This page fell behind another tab: it shows what it had, writes nothing, and keeps that text apart. `ayriliyor` until
+   * the copy is there.
+   */
+  const [geride, setGeride] = useState<'ayriliyor' | 'saklandi' | 'saklanamadi' | null>(null);
+  const [bildirim, setBildirim] = useState(ilkBildirim);
+  const [kopyalar, setKopyalar] = useState<Ayrilan[]>([]);
+  const kopyalariOku = () => void yolKopyalari().then(setKopyalar);
+  useEffect(kopyalariOku, []);
+  /** Keeps the text on the page apart, with what was typed while the copy was being written. */
+  const ekraniAyir = async (neden: Ayrilan['neden']) => {
+    for (;;) {
+      const v = son.current;
+      if (!(await yolAyir(JSON.stringify(v), neden))) return false;
+      if (v === son.current) return true;
+    }
+  };
+  const geriKaldi = () => {
+    setGeride('ayriliyor');
+    void ekraniAyir('baska-sekme').then((oldu) => {
+      // Not when the newest one was opened meanwhile.
+      setGeride((g) => (g ? (oldu ? 'saklandi' : 'saklanamadi') : g));
+      kopyalariOku();
+    });
+  };
+  /** Stores the journey on the page. A refusal is either another tab's newer entry or no room. */
+  const sakla = (v: Yolculuk, bag?: Bag | null) => {
+    const oldu = yerel.yaz(v, bag);
+    if (yerel.eski) geriKaldi();
+    return oldu;
+  };
   useEffect(() => {
-    if (kurulum) setKayitHatasi(!yerel.yaz(son.current));
+    if (kurulum) setKayitHatasi(!sakla(son.current) && !yerel.eski);
   }, [kurulum, yerel]);
+  const [kurNo, setKurNo] = useState(0);
+  useEffect(() => {
+    const yazildi = (e: StorageEvent) => {
+      if (e.key !== YOL_ANAHTARI || e.newValue === null || yerel.eski) return;
+      const yeni = coz(e.newValue);
+      const ne = yerel.baskaYazdi(e.oldValue, e.newValue, !!yeni);
+      if (ne === 'biliniyor') return;
+      if (ne === 'geride' || !yeni) return geriKaldi();
+      kopyalariOku();
+      const fark = JSON.stringify(yeni) !== JSON.stringify(son.current);
+      son.current = yeni;
+      if (!fark) return;
+      setY(yeni);
+      setBildirim(Y.sekme.guncellendi);
+      // The setup form holds answers of its own, given over the older journey.
+      setKurNo((n) => n + 1);
+    };
+    window.addEventListener('storage', yazildi);
+    return () => window.removeEventListener('storage', yazildi);
+  }, [yerel]);
+  const kaybolur = kayitHatasi || geride === 'saklanamadi';
+  useEffect(() => {
+    if (!kaybolur) return;
+    const sor = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener('beforeunload', sor);
+    return () => window.removeEventListener('beforeunload', sor);
+  }, [kaybolur]);
   // The setup form is gone and the focus with it: go on at the next job.
   const [kuruldu, setKuruldu] = useState(kurulum ? 1 : 0);
   useEffect(() => {
@@ -199,13 +292,13 @@ export function YolHaritasi({
     const yeni = typeof d === 'function' ? d(son.current) : d;
     son.current = yeni;
     setY(yeni);
-    setKayitHatasi(!yerel.yaz(yeni));
+    setKayitHatasi(!sakla(yeni) && !yerel.eski);
     hesap.islem.current?.degisti();
   };
   /** The account's journey replaces the one on the page; the form fields are drawn again from it. */
   const uygula = (i: Icerik, bag: Bag) => {
     const yeni = coz(JSON.stringify(i.body));
-    if (!yeni || !yerel.yaz(yeni, bag)) return false;
+    if (!yeni || !sakla(yeni, bag)) return false;
     son.current = yeni;
     setY(yeni);
     setKuruyor(false);
@@ -213,53 +306,134 @@ export function YolHaritasi({
     setKayitHatasi(false);
     return true;
   };
-  const hesap = useHesap(hesapAcik, {
+  // A page that fell behind sends nothing to the account either.
+  const hesap = useHesap(hesapAcik && !geride, {
     tur: 'yolculuk',
     yerel,
     govde: () => ({ ...son.current }),
     icerik: () => ({ title: Y.baslik, body: { ...son.current } }),
     uygula,
+    acilabilir: (i) => coz(JSON.stringify(i.body)) !== null,
   });
+  /**
+   * The page follows what is stored now: after a backup, a kept copy, or a tab that was ahead. A new copy of the entry
+   * starts the account part again, or the page would go on saying that the account holds this text.
+   */
+  const yenidenAc = () => {
+    const kopya = yerelKopya(YOL_ANAHTARI);
+    const yeni = coz(JSON.stringify(kopya.oku()));
+    kopyalariOku();
+    // Deleted, or written by a later version: the page starts over and says what it finds.
+    if (!yeni) return window.location.reload();
+    setYerel(kopya);
+    son.current = yeni;
+    setY(yeni);
+    setKuruyor(false);
+    setSurum((n) => n + 1);
+    setGeride(null);
+    setKayitHatasi(false);
+    setBildirim(null);
+  };
+  const gunceliAc = async () => {
+    if ((await ekraniAyir('baska-sekme')) || window.confirm(Y.sekme.birakOnay)) yenidenAc();
+  };
+  const kopyayiAc = async (a: Ayrilan) => {
+    const v = coz(a.veri);
+    if (!v || !(await ekraniAyir('degistirildi'))) return setBildirim(Y.sekme.saklanamadi);
+    // No account link: the copy may be older than the account's and must not be sent over it unasked.
+    if (!sakla(v, null)) return setKayitHatasi(!yerel.eski);
+    await yolKopyasiniSil(a.no);
+    yenidenAc();
+  };
   return (
     <>
-      <div role="alert">{kayitHatasi ? <p className="kazu-uyari">{Y.kaydedilemedi}</p> : null}</div>
-      <HesapCubugu tur="yolculuk" durum={hesap.durum} islem={hesap.islem} />
-      <YolYedegi
-        hesapta={hesap.durum?.t === 'kaydedildi'}
-        onAcildi={() => {
-          // The file's journey is stored already, without an account link; the page has to follow it. A new copy of the
-          // entry starts the account part again, or the page would go on saying that the account holds this text.
-          const kopya = yerelKopya(YOL_ANAHTARI);
-          const yeni = coz(JSON.stringify(kopya.oku()));
-          if (!yeni) return;
-          setYerel(kopya);
-          son.current = yeni;
-          setY(yeni);
-          setKuruyor(false);
-          setSurum((n) => n + 1);
-        }}
-      />
-      {kuruyor ? (
-        <Kur
-          veri={veri}
-          ilk={{
-            duzey: y.duzey,
-            yariyil: y.yariyil,
-            sayilmayan: sayilmayan(y),
-            disiplin: disiplini(y),
-            bitenler: Object.keys(y.tamam) as AsamaId[],
-            soruldu: !!y.durumSoruldu,
-          }}
-          onKur={(c) => {
-            guncelle(kur(son.current, c.duzey, c.yariyil, c.bitenler, c));
-            setKuruyor(false);
-            setKuruldu((n) => n + 1);
+      {geride ? (
+        <GerideUyarisi
+          saklanamadi={geride === 'saklanamadi'}
+          saklandi={geride === 'saklandi'}
+          onGuncel={() => void gunceliAc()}
+          onIndir={() => yedekIndir(null, son.current)}
+        />
+      ) : null}
+      <div className="yol-govde" inert={!!geride}>
+        <div role="alert">{kayitHatasi ? <p className="kazu-uyari">{Y.kaydedilemedi}</p> : null}</div>
+        <p role="status" className="yol-bildirim">
+          {bildirim}
+        </p>
+        {geride ? null : <HesapCubugu tur="yolculuk" durum={hesap.durum} islem={hesap.islem} />}
+        <YolYedegi
+          hesapta={hesap.durum?.t === 'kaydedildi'}
+          yolculuk={() => son.current}
+          onAcildi={() => {
+            // The page may hold more than what could be stored, and only what was stored is kept apart by now.
+            if (!kayitHatasi) return yenidenAc();
+            void ekraniAyir('degistirildi').then((oldu) => (oldu ? yenidenAc() : geriKaldi()));
           }}
         />
-      ) : (
-        <Harita key={surum} y={y} guncelle={guncelle} onDegistir={() => setKuruyor(true)} />
-      )}
+        <Ayrilanlar
+          liste={kopyalar}
+          adsiz={Y.sekme.adsiz}
+          onAc={(a) => void kopyayiAc(a)}
+          onSil={(a) => {
+            if (window.confirm(Y.sekme.silOnay)) void yolKopyasiniSil(a.no).then(kopyalariOku);
+          }}
+        />
+        {kuruyor ? (
+          <Kur
+            key={kurNo}
+            veri={veri}
+            ilk={{
+              duzey: y.duzey,
+              yariyil: y.yariyil,
+              sayilmayan: sayilmayan(y),
+              disiplin: disiplini(y),
+              bitenler: Object.keys(y.tamam) as AsamaId[],
+              soruldu: !!y.durumSoruldu,
+            }}
+            onKur={(c) => {
+              guncelle(kur(son.current, c.duzey, c.yariyil, c.bitenler, c));
+              setKuruyor(false);
+              setKuruldu((n) => n + 1);
+            }}
+          />
+        ) : (
+          <Harita key={surum} y={y} guncelle={guncelle} onDegistir={() => setKuruyor(true)} />
+        )}
+      </div>
     </>
+  );
+}
+
+/** Over a page that fell behind another tab; it stays in sight, because the student was typing further down. */
+function GerideUyarisi({
+  saklandi,
+  saklanamadi,
+  onGuncel,
+  onIndir,
+}: {
+  saklandi: boolean;
+  saklanamadi: boolean;
+  onGuncel: () => void;
+  onIndir: () => void;
+}) {
+  const S = Y.sekme;
+  const kutu = useRef<HTMLDivElement>(null);
+  // The field that had the focus is out of reach now.
+  useEffect(() => kutu.current?.focus({ preventScroll: true }), []);
+  return (
+    <div className="kazu-sekme yol-geride" role="alert" ref={kutu} tabIndex={-1}>
+      <p>
+        {S.degisti} {saklandi ? S.saklandi : saklanamadi ? S.saklanamadi : null}
+      </p>
+      <p className="kazu-sor__eylem">
+        <button type="button" className="kazu-ikincil" onClick={onGuncel}>
+          {S.guncel}
+        </button>
+        <button type="button" className="kazu-ikincil" onClick={onIndir}>
+          {S.indir}
+        </button>
+      </p>
+    </div>
   );
 }
 
@@ -509,7 +683,7 @@ function AsamaAyrinti({
     // The section is keyed by stage: this runs once for each stage that opens.
   }, []);
   const isaretle = (n: string, acik: boolean) =>
-    guncelle({ ...y, isler: isaret(y.isler, `${a.id}.${n}`, acik) });
+    guncelle((s) => ({ ...s, isler: isaret(s.isler, `${a.id}.${n}`, acik) }));
   const tamamla = () => {
     const bitti = !y.tamam[a.id];
     const yeni = asamaIsaretle(y, a.id, bitti);
@@ -538,7 +712,7 @@ function AsamaAyrinti({
           // Once the committee has decided, the limit follows from the decision.
           sonuc={oneriKarari(y) ? null : oneriSonGun(y)}
           metin={Y.tarih.oneriSon}
-          onDegis={(v) => guncelle({ ...y, yeterlikTarihi: v })}
+          onDegis={(v) => guncelle((s) => ({ ...s, yeterlikTarihi: v }))}
         />
       ) : null}
       {yl && a.id === 'oneri' ? (
@@ -641,7 +815,7 @@ function AsamaAyrinti({
               id: alanNo(a.id, k),
               value: y.alanlar[`${a.id}.${k}`] ?? '',
               onChange: (e: { target: { value: string } }) =>
-                guncelle(alanYaz(y, `${a.id}.${k}`, e.target.value)),
+                guncelle((s) => alanYaz(s, `${a.id}.${k}`, e.target.value)),
               ...(f.ipucu ? { placeholder: f.ipucu } : {}),
             };
             return (
@@ -689,7 +863,9 @@ function AsamaAyrinti({
           )}
         </>
       ) : null}
-      {a.id === 'teslim' ? <Beyan bilgi={beyanBilgisi(y)} onDegis={(p) => guncelle(beyanYaz(y, p))} /> : null}
+      {a.id === 'teslim' ? (
+        <Beyan bilgi={beyanBilgisi(y)} onDegis={(p) => guncelle((s) => beyanYaz(s, p))} />
+      ) : null}
       <p className="kazu-soluk">
         {a.id === 'veri'
           ? Y.veri.dayanak
@@ -754,7 +930,7 @@ function VeriKaynagi({ y, guncelle, onSonraki }: { y: Yolculuk; guncelle: Guncel
             id={i ? undefined : alanNo('izinler', 'veri')}
             type="checkbox"
             checked={secili.includes(v)}
-            onChange={(e) => guncelle(veriKaynagiIsaretle(y, v, e.target.checked))}
+            onChange={(e) => guncelle((s) => veriKaynagiIsaretle(s, v, e.target.checked))}
           />
           <span>{Y.izin.kaynak[v]}</span>
         </label>

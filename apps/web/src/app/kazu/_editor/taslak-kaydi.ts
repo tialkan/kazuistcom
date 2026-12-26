@@ -4,7 +4,15 @@
  * left in localStorage (the "tail") and taken over at the next opening.
  */
 import type { Bag, YerelKopya } from '../_cekirdek/hesap.ts';
-import { ESKI_ANAHTAR, eskiVeri, type Ayrilan, type Depo, type Kayit, type Surum } from './depo.ts';
+import {
+  ayriSakla,
+  ESKI_ANAHTAR,
+  eskiVeri,
+  type Ayrilan,
+  type Depo,
+  type Kayit,
+  type Surum,
+} from './depo.ts';
 
 export const KUYRUK_ANAHTARI = 'kazu.taslak.kurtarma.v1';
 
@@ -25,8 +33,9 @@ export interface TaslakKaydi extends YerelKopya {
   bekliyor(): boolean;
   /** A tab that gave up the draft writes nothing more, not even a late account version. */
   izinVer(v: boolean): void;
-  /** Keeps a text that is not the current one. */
-  ayir(veri: string, neden: Ayrilan['neden']): Promise<boolean>;
+  /** Keeps a text that is not the current one; also the thesis journey a backup takes the place of. */
+  ayir(veri: string, neden: Ayrilan['neden'], tur?: Ayrilan['tur']): Promise<boolean>;
+  /** The kept drafts. */
   ayrilanlar(): Promise<Ayrilan[]>;
   ayrilaniSil(no: string): Promise<void>;
   /** Makes a kept text the current one; the current one is kept in its place. Without an account link. */
@@ -96,13 +105,7 @@ export function taslakKaydi(
     }
   };
 
-  const ayir: TaslakKaydi['ayir'] = async (veri, neden) => {
-    const d = await depo();
-    const saklandi = async () => (await d.ayrilanlar().catch(() => [])).some((a) => a.veri === veri);
-    if (await saklandi()) return true;
-    // True only once the copy is read back: callers remove the other copy on it.
-    return (await d.ayir({ no: rasgele(), tarih: new Date().toISOString(), neden, veri })) && saklandi();
-  };
+  const ayir: TaslakKaydi['ayir'] = async (veri, neden, tur) => ayriSakla(await depo(), veri, neden, tur);
 
   /** `geriAl`: a text put in place of the one on the page; when it cannot be stored, the page keeps the old one. */
   const gonder = (veri: string, b: Bag | null, geriAl: boolean): Promise<boolean> => {
@@ -228,7 +231,7 @@ export function taslakKaydi(
       izin = v;
     },
     ayir,
-    ayrilanlar: async () => (await depo()).ayrilanlar().catch(() => []),
+    ayrilanlar: async () => (await (await depo()).ayrilanlar().catch(() => [])).filter((a) => !a.tur),
     ayrilaniSil: async (no) => (await depo()).sil(no),
     async ayrilaniAc(no) {
       const d = await depo();

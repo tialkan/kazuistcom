@@ -85,6 +85,13 @@ const bellek = () => {
 const ANAHTAR = 'kazu.test';
 const metni = (b: { body: unknown } | undefined) => (b?.body as { metin?: unknown } | undefined)?.metin;
 
+/** Another browser that holds the same entry. */
+const ayniKayit = (d: ReturnType<typeof bellek>) => {
+  const y = bellek();
+  y.setItem(ANAHTAR, d.getItem(ANAHTAR) ?? '');
+  return y;
+};
+
 /** One browser tab. It opens what the browser holds, like the page does. */
 function sekme(
   s: ReturnType<typeof sunucu>,
@@ -181,12 +188,12 @@ describe('account copy of a document', () => {
     expect(tek(s)?.version).toBe(3);
   });
 
-  it('two tabs: the second save overwrites nothing and asks; both texts can be reached afterwards', async () => {
+  it('two devices: the second save overwrites nothing and asks; both texts can be reached afterwards', async () => {
     const s = sunucu();
     const a = sekme(s);
     a.yaz('bir');
     await a.k.basla();
-    const b = sekme(s, a.depo);
+    const b = sekme(s, ayniKayit(a.depo));
     a.yaz('A sekmesi');
     await sure();
     b.yaz('B sekmesi');
@@ -213,7 +220,7 @@ describe('account copy of a document', () => {
     const a = sekme(s);
     a.yaz('bir');
     await a.k.basla();
-    const b = sekme(s, a.depo);
+    const b = sekme(s, ayniKayit(a.depo));
     a.yaz('A sekmesi');
     await sure();
     b.yaz('B sekmesi');
@@ -225,7 +232,7 @@ describe('account copy of a document', () => {
     expect(hesapta(s)).toBe('A sekmesi');
   });
 
-  it('a save that ends after another tab wrote the browser copy does not vouch for that copy', async () => {
+  it('a tab that fell behind stores nothing over the newer copy, and the account agrees with that copy', async () => {
     const s = sunucu();
     const a = sekme(s);
     a.yaz('bir');
@@ -233,12 +240,13 @@ describe('account copy of a document', () => {
     const b = sekme(s, a.depo);
     a.yaz('A sekmesi');
     b.yaz('B sekmesi');
+    expect(b.yerel.eski).toBe(true);
     b.k.kapat();
     await a.k.simdi();
     const c = await a.yenidenAc();
     await sure(60_000);
-    expect(c.metin).toBe('B sekmesi');
-    expect(c.son).toBe('cakisma');
+    expect(c.metin).toBe('A sekmesi');
+    expect(c.son).toBe('kaydedildi');
     expect(hesapta(s)).toBe('A sekmesi');
   });
 
@@ -574,5 +582,121 @@ describe('block ids (a draft saved before they existed)', () => {
     await b.k.ac();
     expect(b.duyulan).not.toContain('cakisma');
     expect(JSON.stringify(b.govde)).toContain('sonradan yazılan');
+  });
+});
+
+describe('a journey open in two tabs', () => {
+  const ac = (depo = bellek()) => {
+    const y = yerelKopya(ANAHTAR, depo);
+    y.oku();
+    return y;
+  };
+  const ham = (d: ReturnType<typeof bellek>) => d.getItem(ANAHTAR) ?? '';
+
+  it('writes only over the entry it last saw, and again once it has read the newer one', () => {
+    const depo = bellek();
+    const a = ac(depo);
+    expect(a.yaz({ metin: 'bir' })).toBe(true);
+    const b = ac(depo);
+    expect(b.yaz({ metin: 'iki' })).toBe(true);
+    expect(a.yaz({ metin: 'geride' })).toBe(false);
+    expect(a.eski).toBe(true);
+    expect(ham(depo)).toContain('iki');
+    // Once behind, a page never writes by luck.
+    b.yaz({ metin: 'bir' });
+    expect(a.yaz({ metin: 'geride' })).toBe(false);
+    expect(a.oku()).toEqual({ metin: 'bir' });
+    expect(a.yaz({ metin: 'güncel' })).toBe(true);
+  });
+
+  it('a page that never read the entry does not write over one that is there', () => {
+    const depo = bellek();
+    ac(depo).yaz({ metin: 'kurulan' });
+    const form = yerelKopya(ANAHTAR, depo);
+    expect(form.yaz({ metin: 'boş' })).toBe(false);
+    expect(ham(depo)).toContain('kurulan');
+  });
+
+  it('follows a tab that went on from the same text, several writes at once included', () => {
+    const depo = bellek();
+    const a = ac(depo);
+    a.yaz({ metin: 'bir' });
+    const b = ac(depo);
+    const adimlar = ['iki', 'üç'].map((metin) => {
+      const once = ham(depo);
+      b.yaz({ metin }, { id: 'x', surum: 2, imza: metin });
+      return [once, ham(depo)] as const;
+    });
+    for (const [once, simdi] of adimlar) expect(a.baskaYazdi(once, simdi, true)).toBe('alindi');
+    expect(a.bag?.imza).toBe('üç');
+    expect(a.yaz({ metin: 'dört' })).toBe(true);
+    // The mark is not part of the journey.
+    expect(ac(depo).oku()).toEqual({ metin: 'dört' });
+  });
+
+  it('news of an entry it has already read changes nothing', () => {
+    const depo = bellek();
+    const b = ac(depo);
+    b.yaz({ metin: 'bir' });
+    const once = ham(depo);
+    b.yaz({ metin: 'iki' });
+    const ara = ham(depo);
+    b.yaz({ metin: 'üç' });
+    const a = ac(depo);
+    expect(a.baskaYazdi(once, ara, true)).toBe('biliniyor');
+    expect(a.baskaYazdi(ara, ham(depo), true)).toBe('biliniyor');
+    expect(a.yaz({ metin: 'dört' })).toBe(true);
+  });
+
+  it('two tabs that write at the same moment: the one written over learns that its text was not seen', () => {
+    const depo = bellek();
+    const b = ac(depo);
+    b.yaz({ metin: 'ortak' });
+    const ortak = ham(depo);
+    // `a` lives in another process, whose view of the storage is a moment old.
+    const uzak = bellek();
+    uzak.setItem(ANAHTAR, ortak);
+    const a = ac(uzak);
+    b.yaz({ metin: 'B yazdı' });
+    const once = ham(depo);
+    a.yaz({ metin: 'A yazdı' });
+    depo.setItem(ANAHTAR, ham(uzak));
+    expect(b.baskaYazdi(once, ham(depo), true)).toBe('geride');
+    expect(b.yaz({ metin: 'B sürüyor' })).toBe(false);
+  });
+
+  it('is behind when the other tab had not seen its text, or wrote what this page cannot open', () => {
+    const benim = JSON.stringify({ metin: 'benim' });
+    const oteki = JSON.stringify({ metin: 'öteki' });
+    for (const [once, acilir, ne] of [
+      // A tab of an older version leaves no mark.
+      [benim, true, 'alindi'],
+      [JSON.stringify({ metin: 'daha eski' }), true, 'geride'],
+      [null, true, 'geride'],
+      [benim, false, 'geride'],
+    ] as const) {
+      const depo = bellek();
+      depo.setItem(ANAHTAR, benim);
+      const a = ac(depo);
+      depo.setItem(ANAHTAR, oteki);
+      expect(a.baskaYazdi(once, oteki, acilir)).toBe(ne);
+      expect(a.eski).toBe(ne === 'geride');
+    }
+  });
+
+  it('does not follow while it holds text that could not be stored', () => {
+    const depo = bellek();
+    const a = ac(depo);
+    a.yaz({ metin: 'bir' });
+    const once = ham(depo);
+    const { setItem } = depo;
+    depo.setItem = () => {
+      throw new Error('full');
+    };
+    expect(a.yaz({ metin: 'sığmayan' })).toBe(false);
+    expect(a.eski).toBe(false);
+    depo.setItem = setItem;
+    ac(depo).yaz({ metin: 'öteki' });
+    expect(a.baskaYazdi(once, ham(depo), true)).toBe('geride');
   });
 });

@@ -92,11 +92,16 @@ export const purgeSteps: readonly PurgeStep[] = [
   { table: 'notification_prefs', sql: 'delete from notification_prefs where user_id = $1' },
   { table: 'push_subscriptions', sql: 'delete from push_subscriptions where user_id = $1' },
   { table: 'profiles', sql: 'delete from profiles where user_id = $1' },
-  // Better Auth codes: identifiers embed the e-mail (email-verification-otp-<email>), some values the id.
+  // Better Auth codes. The identifier is <type>-otp-<email>, and change-email-otp-<user id>:<new email>; it is compared
+  // whole, because one address can be the end of another. Some values carry the id.
   {
     table: 'verifications',
-    sql: `delete from verifications where value = $1::text or position($1::text in value) > 0
-          or position(lower($2::text) in lower(identifier)) > 0`,
+    sql: `delete from verifications where position($1::text in value) > 0
+          or lower(identifier) in ('sign-in-otp-' || lower($2::text), 'email-verification-otp-' || lower($2::text),
+                                   'forget-password-otp-' || lower($2::text))
+          or (starts_with(identifier, 'change-email-otp-')
+              and (starts_with(identifier, 'change-email-otp-' || $1::text || ':')
+                   or lower(split_part(identifier, ':', 2)) = lower($2::text)))`,
     args: ['id', 'email'],
   },
   // Proof of consent and the audit trail stay by hash only (triggers allow only this change). The audit step needs the

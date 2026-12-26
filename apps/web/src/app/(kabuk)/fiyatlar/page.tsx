@@ -21,12 +21,12 @@ export const metadata: Metadata = { title: f.baslik, description: f.aciklama };
  */
 export default function FiyatlarSayfasi() {
   const s = f.sutun;
-  const teklif: Teklif = { platformYz: platformAiAvailable(), satisAcik: odemeAcik() };
+  // The priced operations belong to the sourced summary and Yazma, which the first launch closes (ADR-0047).
+  const ozet = modulGorunur('ara');
+  const teklif: Teklif = { platformYz: platformAiAvailable(), satisAcik: odemeAcik(), ozet };
   const { platformYz, satisAcik } = teklif;
   const planlar = gorunenPlanlar(teklif);
   const giris = !platformYz ? byok.teklif.girisByok : satisAcik ? f.giris : byok.teklif.giris;
-  // The priced operations belong to the sourced summary and Yazma, which the first launch closes (ADR-0047).
-  const ozet = modulGorunur('ara');
   const kurallar = [
     f.kural['1'],
     ...(promosyonVar(teklif) ? [f.kural['2']] : []),

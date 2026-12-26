@@ -9,8 +9,9 @@ const t = ortak().karsilama;
 export const metadata: Metadata = { title: { absolute: t.baslik }, description: t.aciklama };
 
 /**
- * Welcome screen: one scene, what Kazuist is and for whom on a slip of paper, and the way into the product. The countdown stays a quiet link until the owner decides
- * about the /lansman page (docs/yol-haritasi.md, section 6).
+ * Welcome screen: one scene, what Kazuist is and for whom on a slip of paper, and the two ways in: write (the desk) or see
+ * the way (the thesis journey). The countdown on /lansman is over and nothing links to it; what becomes of that page is
+ * the owner's decision (docs/yol-haritasi.md, section 6).
  */
 export default function Home() {
   return (
@@ -19,8 +20,8 @@ export default function Home() {
       logoAlt={t.logo}
       ust={
         <nav className="kzw-yollar" aria-label={t.yollar}>
-          <Link className="kzw-cta" href="/lansman">
-            {t.cta}
+          <Link className="kzw-yol" href="/kazu/yol">
+            {t.yol}
           </Link>
           <Link className="kzw-basla" href="/kazu">
             {t.basla}

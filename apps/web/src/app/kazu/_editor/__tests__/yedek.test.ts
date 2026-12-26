@@ -24,6 +24,7 @@ describe('backup file', () => {
     const r = yedekCoz(dosya);
     expect(r).toEqual({
       ok: true,
+      tarih: expect.any(String),
       yedek: { taslak: { tur: 'tez', baslik: 'Ad', govde }, yolculuk: yol },
     });
     // a link put there by hand is not taken either
@@ -52,6 +53,7 @@ describe('backup file', () => {
     const gelen = yedekCoz(yedekOlustur({ taslak: { ...taslak, govde: derin }, yolculuk: null }));
     expect(gelen).toEqual({
       ok: true,
+      tarih: expect.any(String),
       yedek: { taslak: { tur: 'tez', baslik: 'Ad', govde: derin }, yolculuk: null },
     });
     expect(KazuTaslakBody.safeParse({ tur: 'tez', govde: derin }).success).toBe(true);
@@ -65,7 +67,11 @@ describe('backup file', () => {
       kaynakId: 'word:3',
     };
     const r = yedekCoz(yedekOlustur({ taslak: null, yolculuk: null, duzeltme: [satir] }));
-    expect(r).toEqual({ ok: true, yedek: { taslak: null, yolculuk: null, duzeltme: [satir] } });
+    expect(r).toEqual({
+      ok: true,
+      tarih: expect.any(String),
+      yedek: { taslak: null, yolculuk: null, duzeltme: [satir] },
+    });
     expect(JSON.parse(yedekOlustur({ taslak, yolculuk: null, duzeltme: [] }))).not.toHaveProperty('duzeltme');
     // A list of a later version is not left out in silence.
     const dosya = JSON.parse(yedekOlustur({ taslak, yolculuk: null })) as object;

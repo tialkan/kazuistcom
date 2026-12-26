@@ -24,6 +24,7 @@ import { writeAudit } from '../auth/audit.ts';
 import { clientIp } from '../auth/rate-limit.ts';
 import { schema } from '../auth/db.ts';
 import { eq } from 'drizzle-orm';
+import { readForm, readJson, readText } from '../body.ts';
 import type { AuthContext } from '../auth/context.ts';
 import { BillingUnavailable, getBillingService } from './context.ts';
 import { BillingError, type BillingService, type Buyer } from '@kazuist/ledger/billing';
@@ -92,10 +93,6 @@ async function buyerOf(req: Request, p: Principal, ctx: AuthContext): Promise<Bu
   };
 }
 
-async function body(req: Request): Promise<unknown> {
-  return req.json().catch(() => null);
-}
-
 export const pricesGet = withPublic(rate.prices, async () =>
   withService(async (s) =>
     json(toPublicPriceTable(s.prices()), 200, { 'Cache-Control': 'public, max-age=300' }),
@@ -118,7 +115,7 @@ export const checkoutTopupPost = withAuth({ rate: rate.write }, async (req, p, c
   withService(async (s) => {
     const key = idemKey(req);
     if (!key) return apiError('bad_request');
-    const parsed = CheckoutTopupInput.safeParse(await body(req));
+    const parsed = CheckoutTopupInput.safeParse(await readJson(req));
     if (!parsed.success) return apiError('bad_request');
     return json(await s.startTopup(p.userId, key, parsed.data, await buyerOf(req, p, ctx)), 201);
   }),
@@ -128,7 +125,7 @@ export const checkoutSubscriptionPost = withAuth({ rate: rate.write }, async (re
   withService(async (s) => {
     const key = idemKey(req);
     if (!key) return apiError('bad_request');
-    const parsed = CheckoutSubscriptionInput.safeParse(await body(req));
+    const parsed = CheckoutSubscriptionInput.safeParse(await readJson(req));
     if (!parsed.success) return apiError('bad_request');
     return json(await s.startSubscription(p.userId, key, parsed.data, await buyerOf(req, p, ctx)), 201);
   }),
@@ -159,7 +156,7 @@ export function subscriptionCancelPost(req: Request, route: { params: Promise<{ 
     return withService(async (s) => {
       const key = idemKey(r);
       if (!key) return apiError('bad_request');
-      const parsed = CancelSubscriptionInput.safeParse(await body(r));
+      const parsed = CancelSubscriptionInput.safeParse(await readJson(r));
       if (!parsed.success) return apiError('bad_request');
       return json(await s.cancel(p.userId, id, parsed.data.mode, key));
     });
@@ -167,7 +164,7 @@ export function subscriptionCancelPost(req: Request, route: { params: Promise<{ 
 }
 
 export const refundRequestPost = withAuth({ rate: rate.write }, async (req, p, ctx) => {
-  const raw = await body(req);
+  const raw = await readJson(req);
   const orderId = (raw as { orderId?: unknown } | null)?.orderId;
   if (typeof orderId === 'string' && !(await owns(ctx, 'orders', orderId, p.userId)))
     return apiError('not_found');
@@ -193,23 +190,21 @@ export const iyzicoWebhookPost = withPublic(rate.webhook, async (req) =>
  */
 export const iyzicoFraudPost = withPublic(rate.ifn, async (req) =>
   withService(async (s) => {
-    const raw = await req.text();
-    if (raw.length > 2_000) return apiError('payload_too_large');
+    const raw = await readText(req, 2_000);
     const r = await s.handleFraudNotification(raw);
     return r.status === 200 ? json({ ok: true }) : apiError('bad_request');
   }),
 );
 
 export async function iyzicoWebhook(req: Request, s: BillingService): Promise<Response> {
-  const raw = await req.text();
-  if (raw.length > 64_000) return apiError('payload_too_large');
+  const raw = await readText(req, 64_000);
   const r = await s.handleWebhook(raw, req.headers.get('X-IYZ-SIGNATURE-V3'));
   if (r.status === 200) return json({ ok: true, duplicate: r.duplicate ?? false });
   return apiError(r.status === 401 ? 'unauthorized' : 'bad_request');
 }
 
 async function tokenFrom(req: Request): Promise<string | null> {
-  const form = await req.formData().catch(() => null);
+  const form = await readForm(req);
   const t = form?.get('token');
   return typeof t === 'string' && /^[A-Za-z0-9_-]{1,200}$/.test(t) ? t : null;
 }
@@ -245,7 +240,7 @@ export const subscriptionCallbackPost = withPublic(rate.webhook, async (req, ctx
 );
 
 export const couponRedeemPost = withAuth({ rate: rate.write }, async (req, p) => {
-  const input = CouponRedeemInput.safeParse(await body(req));
+  const input = CouponRedeemInput.safeParse(await readJson(req));
   if (!input.success) return apiError('bad_request');
   return withService(async (s) => json({ credits: await s.redeemCoupon(p.userId, input.data.code) }));
 });
@@ -253,7 +248,7 @@ export const adminChargebackPost = withAuth(
   { admin: true, rate: { name: 'admin-chargebacks', limit: 10, windowSec: 60 } },
   async (req, p, ctx) => {
     const key = idemKey(req);
-    const input = AdminChargebackInput.safeParse(await body(req));
+    const input = AdminChargebackInput.safeParse(await readJson(req));
     if (!key || !input.success) return apiError('bad_request');
     return withService(async (s) => {
       const result = await s.adminChargeback(p.userId, key, input.data);
@@ -272,7 +267,7 @@ export const adminPriceChangePost = withAuth(
   { admin: true, rate: { name: 'admin-price-changes', limit: 10, windowSec: 60 } },
   async (req, p, ctx) => {
     const key = idemKey(req);
-    const input = AdminPriceChangeInput.safeParse(await body(req));
+    const input = AdminPriceChangeInput.safeParse(await readJson(req));
     if (!key || !input.success) return apiError('bad_request');
     return withService(async (s) => {
       const result = await s.adminPriceChange(p.userId, key, input.data);
@@ -318,7 +313,7 @@ export function adminRefundRequestMutation(
     if (!uuidRe.test(requestId) || (kind === 'resolve' && (!itemId || !uuidRe.test(itemId))))
       return apiError('not_found');
     const key = idemKey(r);
-    const raw = await body(r);
+    const raw = await readJson(r);
     const schema =
       kind === 'decision'
         ? AdminRefundRequestDecisionInput
