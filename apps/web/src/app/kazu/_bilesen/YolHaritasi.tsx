@@ -261,7 +261,10 @@ export function YolHaritasi({
     const yazildi = (e: StorageEvent) => {
       if (e.key !== YOL_ANAHTARI || e.newValue === null || yerel.eski) return;
       const yeni = coz(e.newValue);
-      if (!yerel.baskaYazdi(e.oldValue, e.newValue, !!yeni) || !yeni) return geriKaldi();
+      const ne = yerel.baskaYazdi(e.oldValue, e.newValue, !!yeni);
+      if (ne === 'biliniyor') return;
+      if (ne === 'geride' || !yeni) return geriKaldi();
+      kopyalariOku();
       const fark = JSON.stringify(yeni) !== JSON.stringify(son.current);
       son.current = yeni;
       if (!fark) return;
@@ -320,7 +323,8 @@ export function YolHaritasi({
     const kopya = yerelKopya(YOL_ANAHTARI);
     const yeni = coz(JSON.stringify(kopya.oku()));
     kopyalariOku();
-    if (!yeni) return;
+    // Deleted, or written by a later version: the page starts over and says what it finds.
+    if (!yeni) return window.location.reload();
     setYerel(kopya);
     son.current = yeni;
     setY(yeni);
@@ -337,7 +341,7 @@ export function YolHaritasi({
     const v = coz(a.veri);
     if (!v || !(await ekraniAyir('degistirildi'))) return setBildirim(Y.sekme.saklanamadi);
     // No account link: the copy may be older than the account's and must not be sent over it unasked.
-    if (!sakla(v, null)) return;
+    if (!sakla(v, null)) return setKayitHatasi(!yerel.eski);
     await yolKopyasiniSil(a.no);
     yenidenAc();
   };
@@ -360,7 +364,11 @@ export function YolHaritasi({
         <YolYedegi
           hesapta={hesap.durum?.t === 'kaydedildi'}
           yolculuk={() => son.current}
-          onAcildi={yenidenAc}
+          onAcildi={() => {
+            // The page may hold more than what could be stored, and only what was stored is kept apart by now.
+            if (!kayitHatasi) return yenidenAc();
+            void ekraniAyir('degistirildi').then((oldu) => (oldu ? yenidenAc() : geriKaldi()));
+          }}
         />
         <Ayrilanlar
           liste={kopyalar}

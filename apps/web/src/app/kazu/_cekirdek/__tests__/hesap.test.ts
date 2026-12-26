@@ -627,27 +627,60 @@ describe('a journey open in two tabs', () => {
       b.yaz({ metin }, { id: 'x', surum: 2, imza: metin });
       return [once, ham(depo)] as const;
     });
-    for (const [once, simdi] of adimlar) expect(a.baskaYazdi(once, simdi, true)).toBe(true);
+    for (const [once, simdi] of adimlar) expect(a.baskaYazdi(once, simdi, true)).toBe('alindi');
     expect(a.bag?.imza).toBe('üç');
+    expect(a.yaz({ metin: 'dört' })).toBe(true);
+    // The mark is not part of the journey.
+    expect(ac(depo).oku()).toEqual({ metin: 'dört' });
+  });
+
+  it('news of an entry it has already read changes nothing', () => {
+    const depo = bellek();
+    const b = ac(depo);
+    b.yaz({ metin: 'bir' });
+    const once = ham(depo);
+    b.yaz({ metin: 'iki' });
+    const ara = ham(depo);
+    b.yaz({ metin: 'üç' });
+    const a = ac(depo);
+    expect(a.baskaYazdi(once, ara, true)).toBe('biliniyor');
+    expect(a.baskaYazdi(ara, ham(depo), true)).toBe('biliniyor');
     expect(a.yaz({ metin: 'dört' })).toBe(true);
   });
 
+  it('two tabs that write at the same moment: the one written over learns that its text was not seen', () => {
+    const depo = bellek();
+    const b = ac(depo);
+    b.yaz({ metin: 'ortak' });
+    const ortak = ham(depo);
+    // `a` lives in another process, whose view of the storage is a moment old.
+    const uzak = bellek();
+    uzak.setItem(ANAHTAR, ortak);
+    const a = ac(uzak);
+    b.yaz({ metin: 'B yazdı' });
+    const once = ham(depo);
+    a.yaz({ metin: 'A yazdı' });
+    depo.setItem(ANAHTAR, ham(uzak));
+    expect(b.baskaYazdi(once, ham(depo), true)).toBe('geride');
+    expect(b.yaz({ metin: 'B sürüyor' })).toBe(false);
+  });
+
   it('is behind when the other tab had not seen its text, or wrote what this page cannot open', () => {
-    const kur = () => {
-      const a = ac();
-      a.yaz({ metin: 'benim' });
-      return a;
-    };
     const benim = JSON.stringify({ metin: 'benim' });
     const oteki = JSON.stringify({ metin: 'öteki' });
-    for (const [once, acilir] of [
-      [JSON.stringify({ metin: 'daha eski' }), true],
-      [null, true],
-      [benim, false],
+    for (const [once, acilir, ne] of [
+      // A tab of an older version leaves no mark.
+      [benim, true, 'alindi'],
+      [JSON.stringify({ metin: 'daha eski' }), true, 'geride'],
+      [null, true, 'geride'],
+      [benim, false, 'geride'],
     ] as const) {
-      const a = kur();
-      expect(a.baskaYazdi(once, oteki, acilir)).toBe(false);
-      expect(a.eski).toBe(true);
+      const depo = bellek();
+      depo.setItem(ANAHTAR, benim);
+      const a = ac(depo);
+      depo.setItem(ANAHTAR, oteki);
+      expect(a.baskaYazdi(once, oteki, acilir)).toBe(ne);
+      expect(a.eski).toBe(ne === 'geride');
     }
   });
 
@@ -663,7 +696,7 @@ describe('a journey open in two tabs', () => {
     expect(a.yaz({ metin: 'sığmayan' })).toBe(false);
     expect(a.eski).toBe(false);
     depo.setItem = setItem;
-    expect(a.baskaYazdi(once, JSON.stringify({ metin: 'öteki' }), true)).toBe(false);
-    expect(a.eski).toBe(true);
+    ac(depo).yaz({ metin: 'öteki' });
+    expect(a.baskaYazdi(once, ham(depo), true)).toBe('geride');
   });
 });

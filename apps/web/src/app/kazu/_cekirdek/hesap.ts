@@ -100,7 +100,9 @@ function kimliksiz(dugum: unknown): unknown {
  */
 export function imza(i: Icerik): string {
   const body = { ...i.body, yz: undefined, govde: kimliksiz(i.body.govde) };
-  const s = JSON.stringify(kanonik({ title: i.title, body }));
+  return ozet(JSON.stringify(kanonik({ title: i.title, body })));
+}
+function ozet(s: string): string {
   let a = 0xdeadbeef;
   let b = 0x41c6ce57;
   for (let n = 0; n < s.length; n++) {
@@ -144,10 +146,11 @@ export interface SekmeliKopya extends YerelKopya {
   /** Another tab wrote something this page had not seen. Nothing is written any more until `oku`. */
   readonly eski: boolean;
   /**
-   * A `storage` event: another tab put `simdi` in place of `once`. True when that tab went on from what this page holds,
-   * so its entry is taken over and nothing is lost; otherwise the page fell behind. `acilir`: this page can open it.
+   * A `storage` event: another tab put `simdi` in place of `once`. `alindi`: that tab had seen what this page holds and
+   * went on from it, so its entry is taken over and nothing is lost. `biliniyor`: late news, this page is past it.
+   * `geride`: the page fell behind. `acilir`: this page can open the entry.
    */
-  baskaYazdi(once: string | null, simdi: string, acilir: boolean): boolean;
+  baskaYazdi(once: string | null, simdi: string, acilir: boolean): 'alindi' | 'biliniyor' | 'geride';
 }
 
 export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): SekmeliKopya {
@@ -159,7 +162,13 @@ export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): SekmeliKop
   let eksik = false;
   const yaz = (govde: object, b: Bag | null = bag) => {
     if (!depo || eski) return false;
-    const yeni = JSON.stringify({ ...govde, hesap: b ?? undefined });
+    // `gordugu`: the entry this one was written over, as this page knew it. Two tabs that write at the same moment both
+    // pass the check below; the mark tells the other one that its text was not seen (`oldValue` does not).
+    const yeni = JSON.stringify({
+      ...govde,
+      hesap: b ?? undefined,
+      gordugu: ham === null ? undefined : ozet(ham),
+    });
     try {
       const duran = depo.getItem(anahtar);
       // An entry that was deleted has nothing to lose.
@@ -192,6 +201,7 @@ export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): SekmeliKop
         const v = nesne(JSON.parse(ham ?? 'null'));
         if (!v) return null;
         const { hesap, ...govde } = v;
+        delete govde.gordugu;
         bag = bagCoz(hesap);
         return govde;
       } catch {
@@ -200,13 +210,21 @@ export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): SekmeliKop
     },
     yaz,
     baskaYazdi(once, simdi, acilir) {
-      if (eski || eksik || once !== ham || !acilir) {
-        eski = true;
-        return false;
+      try {
+        if (simdi === ham || depo?.getItem(anahtar) === ham) return 'biliniyor';
+        const v = acilir ? nesne(JSON.parse(simdi)) : null;
+        // A tab of an older version leaves no mark.
+        const gordu = ham !== null && once === ham && (v?.gordugu === undefined || v.gordugu === ozet(ham));
+        if (v && gordu && !eski && !eksik) {
+          ham = simdi;
+          bag = bagCoz(v.hesap);
+          return 'alindi';
+        }
+      } catch {
+        // Neither can be told: nothing is written over it.
       }
-      ham = simdi;
-      bag = bagCoz(nesne(JSON.parse(simdi))?.hesap);
-      return true;
+      eski = true;
+      return 'geride';
     },
     bagla(b, govde) {
       bag = b;
