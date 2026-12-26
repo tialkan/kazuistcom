@@ -12,6 +12,7 @@ import { kazuHesabiAcik } from '@/app/(kabuk)/_kabuk/yayin.ts';
 import { withAuth, type GuardOptions, type Handler, type RouteCtx } from '@/server/auth/guard.ts';
 import { apiError, json, noStore } from '@/server/auth/http.ts';
 import type { RateRule } from '@/server/auth/rate-limit.ts';
+import { BodyTooLarge, readJson } from '@/server/body.ts';
 import {
   KAZU_ACCOUNT_MAX_BYTES,
   createDocument,
@@ -50,38 +51,19 @@ const REQUEST_MAX_BYTES = KAZU_BODY_MAX_BYTES + 8 * 1024;
 const accountFull = tr.hata.toplamDolu.replace('{mb}', String(KAZU_ACCOUNT_MAX_BYTES / (1024 * 1024)));
 const tooLarge = () => apiError('payload_too_large', tr.hata.cokBuyuk);
 
-/** JSON of the request, read no further than the limit whatever Content-Length says; undefined when not JSON. */
-async function readLimited(req: Request): Promise<{ value: unknown } | 'too_large'> {
-  if (Number(req.headers.get('content-length') ?? '0') > REQUEST_MAX_BYTES) return 'too_large';
-  const reader = req.body?.getReader();
-  if (!reader) return { value: undefined };
-  const parts: Uint8Array[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.length;
-    if (size > REQUEST_MAX_BYTES) {
-      await reader.cancel();
-      return 'too_large';
-    }
-    parts.push(value);
-  }
-  try {
-    return { value: JSON.parse(Buffer.concat(parts).toString('utf8')) };
-  } catch {
-    return { value: undefined };
-  }
-}
-
 /** The validated input with its body only as the text to store, so the parsed one is free, or the error response. */
 async function readInput<T extends { title: string; body: unknown }>(
   req: Request,
   input: z.ZodType<T>,
 ): Promise<{ data: Omit<T, 'body'>; stored: StoredBody } | Response> {
-  const raw = await readLimited(req);
-  if (raw === 'too_large') return tooLarge();
-  const parsed = input.safeParse(raw.value);
+  let value: unknown;
+  try {
+    value = await readJson(req, REQUEST_MAX_BYTES);
+  } catch (err) {
+    if (err instanceof BodyTooLarge) return tooLarge();
+    throw err;
+  }
+  const parsed = input.safeParse(value);
   if (!parsed.success) return apiError('bad_request');
   const { body, ...data } = parsed.data;
   const text = storableJson(body);

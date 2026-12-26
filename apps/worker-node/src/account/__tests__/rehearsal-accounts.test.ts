@@ -6,8 +6,9 @@ import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createConsumer } from '../../queue.ts';
-import { createPurgeHandler } from '../purge.ts';
-import { isRehearsalAddress, rehearsalAccounts } from '../rehearsal-accounts.ts';
+import { createPurgeHandler, purgeAccount } from '../purge.ts';
+import { rehearsalAccounts } from '../rehearsal-accounts.ts';
+import { isRehearsalAddress } from '../rehearsal-address.ts';
 
 let db: PGlite;
 beforeAll(async () => {
@@ -150,5 +151,37 @@ describe('rehearsal accounts', () => {
     expect((await rehearsalAccounts(db, 'prova-1@kulular.example', 2)).outcome).toBe('refused_count');
     expect(await open()).toContain('prova-1@kulular.example');
     expect(await jobs()).toEqual([]);
+  });
+});
+
+describe('account.purge and the codes of other people', () => {
+  it('deletes the codes of the account and leaves an address that only contains it', async () => {
+    const id = await add('a@kulular.example');
+    const other = await add('ba@kulular.example');
+    const mine = [
+      'sign-in-otp-a@kulular.example',
+      'email-verification-otp-A@kulular.example',
+      'forget-password-otp-a@kulular.example',
+      `change-email-otp-${id}:yeni@kulular.example`,
+      `change-email-otp-${other}:a@kulular.example`,
+    ];
+    const theirs = [
+      'sign-in-otp-ba@kulular.example',
+      'email-verification-otp-ba@kulular.example',
+      'forget-password-otp-a@kulular.example.com',
+      'sign-in-otp-x-otp-a@kulular.example',
+      `change-email-otp-${other}:ba@kulular.example`,
+    ];
+    for (const i of [...mine, ...theirs])
+      await db.query(`insert into verifications (identifier, value, expires_at) values ($1, 'x', now())`, [
+        i,
+      ]);
+    await db.query(`insert into verifications (identifier, value, expires_at) values ('2fa-1', $1, now())`, [
+      id,
+    ]);
+    await db.query('update users set deleted_at = now() where id = $1', [id]);
+    await purgeAccount({ db, secret: 's' }, { userId: id });
+    const left = await rows<{ identifier: string }>('select identifier from verifications');
+    expect(left.map((r) => r.identifier).sort()).toEqual([...theirs].sort());
   });
 });

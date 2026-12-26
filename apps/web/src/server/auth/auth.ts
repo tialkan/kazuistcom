@@ -22,6 +22,7 @@ import { passwordBackoff, type RateLimiter } from './rate-limit.ts';
 import { restoreHeader } from './restore-header.ts';
 import { closedAccount, dayTr, restoreAccount } from './restore.ts';
 import { rememberMe, sessionExpiry } from './remember-me.ts';
+import { mayOpenAccount } from './sign-up-gate.ts';
 import { isFactorPath, mayChangeFactors } from './step-up.ts';
 import { stripUnprovenAccess } from './unproven.ts';
 
@@ -331,6 +332,14 @@ export function createAuth(
     databaseHooks: {
       user: {
         create: {
+          /**
+           * Every way to a new account ends here: password, e-mail code, Google, Apple (sign-up-gate.ts). An existing
+           * account never does, so signing in stays open.
+           */
+          before: async (user) => {
+            if (!mayOpenAccount(user.email))
+              throw new APIError('FORBIDDEN', { code: 'kayit_kapali', message: tr.hata.kayitKapali });
+          },
           after: async (user) => {
             await db.insert(schema.profiles).values({ userId: user.id }).onConflictDoNothing();
             await db

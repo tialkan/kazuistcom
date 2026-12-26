@@ -5,7 +5,11 @@ const config: NextConfig = {
   poweredByHeader: false,
   // Both would make `next dev` write an AGENTS.md into the repository on every start.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: {
+    agentUpgrade: false,
+    // Request body limit of the pages, which take no POST. The API is not behind src/proxy.ts; src/server/body.ts limits it.
+    proxyClientMaxBodySize: '64kb',
+  },
   output: 'standalone',
   reactStrictMode: true,
   transpilePackages: ['@kazuist/contracts', '@kazuist/i18n', '@kazuist/ui'],

@@ -389,16 +389,38 @@ silinir. Veri tabanından elle satır silinmez: denetim kaydı ve onay kayıtlar
 Ön koşullar ADR-0033 "Yayının ön koşulları" bölümündedir (KVKK m.9, hukuki metin onayı, yayın kapıları, sunucu dışı
 yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler yapılmaz.
 
-1. Anlık yedek: `systemctl start kazuist-backup.service && journalctl -u kazuist-backup -n 5`.
-2. Sentetik prova hesapları 7. bölümdeki "Sentetik hesapları silme" yoluyla silinmiştir; listedeki her adresin
+1. Kod ve metin, sunucuya dokunmadan önce (her biri yayımlanacak imajda olmalı):
+   - Hukuki metinlerin `status` alanı Tarık onayından sonra `yayinda`. Kullanım koşulları ya da aydınlatma metni taslakken
+     üretimde yeni hesap açılmaz (`apps/web/src/server/auth/sign-up-gate.ts`); yalnız prova adresleri açılır.
+   - `/kazu` ve `/kazu/yol` sayfalarındaki sabit `noindex` kaldırılır ve ikisi site haritasına eklenir (kod değişikliği:
+     `apps/web/src/app/kazu/`, `apps/web/src/app/(seo)/_seo/adresler.ts`; yol haritası 2.6).
+   - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6): 12 Aralık'ı sayan sayfa ve ana sayfadaki bağlantısı kalkar
+     ya da yenilenir.
+2. Anlık yedek: `systemctl start kazuist-backup.service && journalctl -u kazuist-backup -n 5`.
+3. Sentetik prova hesapları 7. bölümdeki "Sentetik hesapları silme" yoluyla silinmiştir; listedeki her adresin
    "hesap yok ya da silinmiş" olduğu görülür (silme Tarık onayıyla).
-3. DNS: `dns-yedek.md`, yedek alınır, Tarık onayıyla `kazuist.com` A kaydı sunucu IP'sine (DNS only).
-4. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
-   `PRATIK_ONIZLEME` boş; Deploy.
-5. Sağlayıcı güvenlik duvarı: 443 herkese açılır.
-6. İlk yönetici yayın alan adında kurulur (`basvurular.md`, "İlk yönetici"); deneme KVKK başvurusu açılıp iletinin
+4. DNS: `dns-yedek.md`, yedek alınır, Tarık onayıyla `kazuist.com` A kaydı sunucu IP'sine (DNS only). **Kesinti buradan
+   başlar:** eski site artık açılmaz, yenisi 6. adıma kadar yalnız yönetici IP'lerine açıktır. Sıra değişmez, çünkü
+   sertifika doğrulaması alan adının yeni sunucuyu göstermesini ister (80 portu açık olmalı). 5. ve 6. adım hazır
+   bekletilir, araya başka iş girmez; süre sunucuda ölçülmedi.
+5. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
+   `PRATIK_ONIZLEME` boş; `MAIL_CODE_DAILY_LIMIT` e-posta sağlayıcısının kotasına göre yükseltilir (boş = 100, yaklaşık 50
+   yeni hesap; dolunca kodla giriş, doğrulama ve sıfırlama o gün durur); Deploy.
+6. Yönetici IP'sinden: sertifika geçerli, `/api/health` `ok`. Sonra sağlayıcı güvenlik duvarında 443 herkese açılır.
+7. Metinler gerçekten görünüyor mu:
+
+   ```bash
+   for b in kosullar aydinlatma gizlilik cerezler yapay-zeka basvuru; do
+     printf '%s ' "$b"; curl -fsS "https://kazuist.com/hukuki/$b" | grep -qE '(metin|metni) hazırlanıyor|TASLAK' && echo KALDI || echo tamam
+   done
+   curl -fsS https://kazuist.com/kazu | grep -c 'noindex'     # 0
+   curl -fsS https://kazuist.com/robots.txt                   # site açık
+   ```
+
+   Sonra `/kayit`'ta "Şu anda yeni hesap açılmıyor" yazmadığı ve gerçek bir adresle hesap açılabildiği görülür.
+8. İlk yönetici yayın alan adında kurulur (`basvurular.md`, "İlk yönetici"); deneme KVKK başvurusu açılıp iletinin
    `STAFF_NOTICE_EMAIL` kutusuna düştüğü görülür.
-7. Dış kabul testleri ve izleme yeniden; teslim raporu (siteyarat.md 23).
+9. Dış kabul testleri ve izleme yeniden; teslim raporu (siteyarat.md 23).
 
 ## Tarık'tan gerekenler
 
