@@ -824,7 +824,7 @@ Eurostars ve IP: `docs/ip/arka-plan-kaydi.md` dosyası modül listesi, ilk commi
 
 webtasarim.md'nin tamamı bağlayıcıdır. Kazuist'e özgü kararlar (parantez içleri webtasarim.md maddeleri):
 
-1. Tek amaç cümlesi: "Hukuk kaynağını bulun, dayanağını görün, metninizi kurallarına uygun yazın."
+1. Tek amaç cümlesi: "Tezinizde sıradaki işi görün, metninizi kendiniz yazın, Kazu yazdıklarınızı sorgulasın." (26 Aralık 2026, ADR-0047)
 2. Yön: kâğıt ve mürekkep. Açık zemin, koyu mürekkep metin, tek vurgu rengi. İkinci marka rengi yoktur (ADR-0031 ile Turkuaz alt markası kalktı). Karanlık tema 1.0'da yoktur (wt.24 bilinçli karar).
 3. İmza öğesi "kenar şerhi": klasik şerh düzeninden gelen, cümleyle aynı hizada sağ kenarda duran kaynak notları. Mobilde cümle altına satır içi çip olarak katlanır. Ziyaretçi Kazuist'i ekran görüntüsünden bu düzenle tanır (wt.10).
 4. Tipografi (yasaklı listeden değil, wt.26): okuma ve başlık için Literata veya Source Serif 4; arayüz için IBM Plex Sans; künye, esas ve karar numarası için IBM Plex Mono. Fontlar yerel, alt kümeli, `font-display: swap` (wt.121). Alt küme Türkçe glifleri kapsar; İıŞşĞğÇçÖöÜü ve büyük-küçük dönüşüm testi CI'da.

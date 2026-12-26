@@ -46,9 +46,9 @@
   gönderilmeden önce gösterilir. Uyarılmış sayılar yalnız sayfa açıkken bellekte durur, saklanmaz.
 - Süzgeç karşılaştırırken "10⁶" ile "10^6", "H₂O" ile "H_2O" aynıdır, "106" ayrıdır (`yorum.ts`, `simgeli`; #167 metni böyle
   gönderir). Öğrenci yorumu modelin yazdığı biçimde görür.
-- Bulundu, düzeltilmedi: öğrencinin kendi cümlesini "Şu cümleniz ...: "..."" kalıbıyla tırnak içinde anan yorum, eski `ORNEK`
-  kuralına takılıp haksız yere elenir (kapanış tırnağı cümleye sayılıyor).
-- Hukuki metin ve ADR-0041 bu dalla güncellenmedi; cümleler `docs/istekler/yz-gecidi-suzgec-kayit.md`'de. Yayımdan önce gerekir.
+- Öğrencinin kendi cümlesini "Şu cümleniz ...: "..."" kalıbıyla tırnak içinde anan yorum artık elenmez (`yorum-alinti.test.ts`).
+  Dört sözcükten kısa alıntı bu istisnaya girmez.
+- ADR-0041 md. 4 ve 7 güncellendi. Hukuki metin bu dalla güncellenmedi; cümleler `docs/istekler/yz-gecidi-suzgec-kayit.md`'de. Yayımdan önce gerekir.
 - Açık: gerçek modelle ölçülmedi (anahtar yok).
 
 ## 26 Aralık 2026, kimlik: sunucu bulguları (kimlik/sunucu-kapilari)
