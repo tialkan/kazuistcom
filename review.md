@@ -188,7 +188,7 @@ Tam liste ve okunmayan yerler: [a-kimlik.md](docs/denetim/2026-12-22/a-kimlik.md
 | A7 | orta | worker `notify/dispatch.ts:274` | Worker'da `MAIL_SMTP_URL` boşsa zorunlu bildirimler sessizce atlanıyor | Açılış uyarısı, bu türlerde iş hatası |
 | A8 | orta, olası | `server/auth/takedown.ts:241` | Yeniden maskeleme metni değiştirmese de kayıt açılabilir | Metnin değiştiği denetlensin |
 | A9 | orta | `server/auth/kvkk.ts` | Hesapsız başvuruda kod yeniden gönderilemiyor; doğrulanmayan satırlar şifreli kimlik numarasıyla kalıyor | Yeniden gönderme ve temizlik işi |
-| A10 | düşük | `server/auth/edu.ts:184` | `expireEduVerifications` hiç çalışmıyor; öğrenci rolü düşmüyor | Zamanlanmış iş |
+| A10 | düşük | `server/auth/edu.ts` | Kapandı (26 Aralık 2026, #175): hiç çalışmayan `expireEduVerifications` ve "yılda bir yenilenir" sözü kaldırıldı | Yok |
 | A11 | düşük | çeşitli | 72 saat uyarısı yok; bağlanmamış yönetim uçları 503; `feature_flags` okunmuyor; `recordConsent` sürümü denetlemiyor; `searchUsers` N+1; Valkey kesintisinde 500; `edu.tr` yorumu koda aykırı; kullanılmayan `roleDescriptions`, `GUEST_MAX_ATTEMPTS` | Toplu bakım işi |
 
 ### B. Arama ve YZ
