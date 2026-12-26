@@ -33,8 +33,11 @@ const tarihOku = (): number | null => {
   }
 };
 
-/** The draft given, with the thesis journey, the correction list and the AI use list of this browser, as one file. */
-export function yedekIndir(taslak: object | null, yolculuk?: object) {
+/**
+ * The draft given, with the thesis journey, the correction list and the AI use list of this browser, as one file.
+ * `tam` is false when the draft of the desk could not be read: such a file does not count as the last backup.
+ */
+export function yedekIndir(taslak: object | null, yolculuk?: object, tam = true) {
   indir(
     yedekOlustur({
       taslak: taslak as Record<string, unknown> | null,
@@ -44,6 +47,7 @@ export function yedekIndir(taslak: object | null, yolculuk?: object) {
       duzeltme: duzeltmeler().al().satirlar,
     }),
   );
+  if (!tam) return;
   try {
     window.localStorage.setItem(YEDEK_TARIHI, new Date().toISOString());
   } catch {

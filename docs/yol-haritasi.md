@@ -118,7 +118,7 @@ Uzmanların hiçbiri gerçek öğrenci, gerçek model cevabı, gerçek Safari ya
 | H6 | Tek düzeltme listesi (danışman, komite, jüri) ve masa ile yolun birleşmesi: yedek, soru aktarımı, "sıradaki iş", anahtar sayfasından dönüş | tez-danismani, on-yuz | Liste modele gitmez (test); yalnız yol haritası dolu tarayıcının yedeği başka tarayıcıda açılır. **Birleşti** (#171). | H3 |
 | H7 | "Veri toplama ve çözümleme" aşaması, yöntem ailesi ve sabit alan soruları | tez-danismani | Yalnız yayımlanmış metinle çalışana çıkmaz; modele hiçbir alanı gitmez; bitmiş yolculuk geri çağrılmaz. **Birleşti** (#176). | H3, H6 |
 | H8 | Hukuki metinlerin, envanterin ve runbook'un tek yeni sürümü | hukuk-uyum | Her söz bir teste ya da komuta bağlı; hazır cümle ve maskeleme sözleri gerçeği söyler. **Birleşti** (#176); metinler taslak, onay bekliyor. | H1-H7 |
-| H9 | İkinci bağımsız denetim | bagimsiz-denetci | Kritik ve yüksek 0. Denetim bitti: kritik 0, yüksek 2. Düzeltmeler #180'de; denetçinin doğrulaması sürüyor. | H1-H8 |
+| H9 | İkinci bağımsız denetim | bagimsiz-denetci | Kritik ve yüksek 0. **Bitti:** kritik 0, yüksek 0 (düzeltmeler #180; kapandığını aynı denetçi doğruladı). | H1-H8 |
 | H10 | Gerçek anahtarla ölçüm ve kapalı prova | orkestra | Bölüm 3'teki ölçütler | anahtar, sunucu, öğrenciler |
 
 Takvim sıkışırsa önce H7 düşer. **Yayından sonra, bu sırayla:** OpenRouter'a tek tıkla bağlanma (4.3); Word dosyasını tarayıcıda salt
