@@ -110,15 +110,15 @@ Uzmanların hiçbiri gerçek öğrenci, gerçek model cevabı, gerçek Safari ya
 
 | # | İş | Sahip | Biter sayılır | Bekler |
 |---|---|---|---|---|
-| H1 | Kapalı saklama ucu 404, e-posta tavanı, başvurunun insana ulaşması, silinen hesabı 14 gün içinde geri açma | kimlik | Her madde testli; runbook ilk yöneticiyi ve başvuru cevabını anlatır | |
-| H2 | Word'den yapıştırma bozmasın; beş başlık düzeyi | yazma | Dipnot dipnot kalır, silinen metin ve yorum gelmez, çevrilemeyen her tür sayıyla söylenir; iki tarayıcı motorunda test | |
-| H3 | Yolculukta yanlış yönlendirme: izleme raporu, veri kaynağı sorusu (beş seçenek, çoklu), savunma kapısı, alan yoksa nötr metin | tez-danismani | Eski kayıt açılır; "izin beklemezsiniz" 0; savunma metni kurum yasağında, "bilmiyorum"da ve ücretsiz modelde gönderilmez | |
-| H4 | Kazu'nun süzgeci ve kullanım kaydı | yz-gecidi | Kuralı yazmayanın örneklerinde ölçülür; iptal edilen gönderim de kayda girer; son kabul gerçek model cevabıyla (1.5) | |
-| H5 | `/ara`, `/yazma`, `/tespit` ve kaydettiklerim ilk yayında sayfası ve ucuyla kapalı; ana sayfada ürünün ne olduğu | on-yuz | Dar yayında 404'e giden iç bağlantı 0; ana sayfada kaydırmadan ne olduğu okunur | H1 |
-| H6 | Tek düzeltme listesi (danışman, komite, jüri) ve masa ile yolun birleşmesi: yedek, soru aktarımı, "sıradaki iş", anahtar sayfasından dönüş | tez-danismani, on-yuz | Liste modele gitmez (test); yalnız yol haritası dolu tarayıcının yedeği başka tarayıcıda açılır | H3 |
-| H7 | "Veri toplama ve çözümleme" aşaması, yöntem ailesi ve sabit alan soruları | tez-danismani | Yalnız yayımlanmış metinle çalışana çıkmaz; modele hiçbir alanı gitmez; bitmiş yolculuk geri çağrılmaz | H3, H6 |
-| H8 | Hukuki metinlerin, envanterin ve runbook'un tek yeni sürümü | hukuk-uyum | Her söz bir teste ya da komuta bağlı; hazır cümle ve maskeleme sözleri gerçeği söyler | H1-H7 |
-| H9 | İkinci bağımsız denetim | bagimsiz-denetci | Kritik ve yüksek 0 | H1-H8 |
+| H1 | Kapalı saklama ucu 404, e-posta tavanı, başvurunun insana ulaşması, silinen hesabı 14 gün içinde geri açma | kimlik | Her madde testli; runbook ilk yöneticiyi ve başvuru cevabını anlatır. **Birleşti** (#171). | |
+| H2 | Word'den yapıştırma bozmasın; beş başlık düzeyi | yazma | Dipnot dipnot kalır, silinen metin ve yorum gelmez, çevrilemeyen her tür sayıyla söylenir; iki tarayıcı motorunda test. **Birleşti** (#171). | |
+| H3 | Yolculukta yanlış yönlendirme: izleme raporu, veri kaynağı sorusu (beş seçenek, çoklu), savunma kapısı, alan yoksa nötr metin | tez-danismani | Eski kayıt açılır; "izin beklemezsiniz" 0; savunma metni kurum yasağında, "bilmiyorum"da ve ücretsiz modelde gönderilmez. **Birleşti** (#164). | |
+| H4 | Kazu'nun süzgeci ve kullanım kaydı | yz-gecidi | Kuralı yazmayanın örneklerinde ölçülür; iptal edilen gönderim de kayda girer; son kabul gerçek model cevabıyla (1.5). **Birleşti** (#171, #172). | |
+| H5 | `/ara`, `/yazma`, `/tespit` ve kaydettiklerim ilk yayında sayfası ve ucuyla kapalı; ana sayfada ürünün ne olduğu | on-yuz | Dar yayında 404'e giden iç bağlantı 0; ana sayfada kaydırmadan ne olduğu okunur. **Birleşti** (#171). | H1 |
+| H6 | Tek düzeltme listesi (danışman, komite, jüri) ve masa ile yolun birleşmesi: yedek, soru aktarımı, "sıradaki iş", anahtar sayfasından dönüş | tez-danismani, on-yuz | Liste modele gitmez (test); yalnız yol haritası dolu tarayıcının yedeği başka tarayıcıda açılır. **Birleşti** (#171). | H3 |
+| H7 | "Veri toplama ve çözümleme" aşaması, yöntem ailesi ve sabit alan soruları | tez-danismani | Yalnız yayımlanmış metinle çalışana çıkmaz; modele hiçbir alanı gitmez; bitmiş yolculuk geri çağrılmaz. **Birleşti** (#176). | H3, H6 |
+| H8 | Hukuki metinlerin, envanterin ve runbook'un tek yeni sürümü | hukuk-uyum | Her söz bir teste ya da komuta bağlı; hazır cümle ve maskeleme sözleri gerçeği söyler. **Birleşti** (#176); metinler taslak, onay bekliyor. | H1-H7 |
+| H9 | İkinci bağımsız denetim | bagimsiz-denetci | Kritik ve yüksek 0. Denetim bitti: kritik 0, yüksek 2. Düzeltmeler #180'de; denetçinin doğrulaması sürüyor. | H1-H8 |
 | H10 | Gerçek anahtarla ölçüm ve kapalı prova | orkestra | Bölüm 3'teki ölçütler | anahtar, sunucu, öğrenciler |
 
 Takvim sıkışırsa önce H7 düşer. **Yayından sonra, bu sırayla:** OpenRouter'a tek tıkla bağlanma (4.3); Word dosyasını tarayıcıda salt
@@ -158,21 +158,43 @@ dosyasında yazılıdır. Beklerken yalnız hata düzeltmesi yapılır.
 
 ## 6. Yalnız Tarık'ın yapabileceği işler
 
-Sırayla. İlk beşi olmadan prova başlayamaz; ikincisi üçüncüden önce gelir, çünkü imza yoksa sunucu Türkiye'de aranır.
+Tek liste budur; başka belgedeki "Tarık'tan gerekenler" bölümleri buraya bağlanır. Sıra bağımlılık sırasıdır: 1 hiçbir şeyi
+beklemez, 2'nin cevabı 3 ile 4'ü belirler, 9'dan önce 1 ile 8 bitmiş olmalıdır.
+
+### A. Hemen yapılabilir, birbirini beklemez
 
 | # | İş | Nerede | Neyi açar |
 |---|---|---|---|
-| 1 | Düşük harcama sınırlı bir OpenRouter anahtarı oluşturup `~/Desktop/kazuist-openrouter-test.txt` dosyasına koymak | https://openrouter.ai/settings/keys, "Create Key", "Credit limit" 2 USD | Kazu'nun ilk gerçek denemesi ve ölçümü |
-| 2 | Hetzner'e KVKK standart sözleşmesini (Standart Sözleşme 2) imzalayıp imzalamadığını sormak | `docs/kvkk/hetzner-standart-sozlesme-bildirimi.md` içindeki taslak | Almanya'daki sunucuda kişisel veri; imza yoksa Türkiye'de barındırma gerekir |
-| 3 | Sunucu ve Storage Box satın almak | https://console.hetzner.com, "Servers" ve "Storage Boxes"; adımlar `docs/runbook/ilk-kurulum.md` ve `yedek.md` | Prova |
-| 4 | E-posta sağlayıcısını seçmek ve hesabı açmak | Aday: https://lettermint.co (AB altyapısı, ayda 300 ileti ücretsiz). Hesap açmadan önce KVKK standart sözleşmesini imzalayıp imzalamadıklarını sorun; Türkiye'de işletilen sağlayıcı bu adımı gerektirmez | Hesap, kod, parola sıfırlama |
-| 5 | Sekiz soruyu avukata iletmek, cevap gelince hukuki metinleri onaylamak | `~/Desktop/kazuist-avukat-dosyasi.md`, "Avukata sorular" | Yayın ve hesapta saklama |
-| 6 | DNS değişikliğine onay | https://dash.cloudflare.com, kazuist.com, DNS, Records | E-posta ve yayın |
-| 7 | Prova için beş lisansüstü öğrencisi ve iki okur danışman bulmak | | Bölüm 3'teki 1, 2 ve 3. ölçüt |
-| 8 | ADR-0033, 0038, 0039 onayı; Crossref ve OpenAlex kaynak onayı (`docs/kaynaklar/`); 1.9 gelince ADR-0040 değişikliğinin onayı | Sohbette "onaylıyorum" yeterli | Kaynakça işi |
-| 9 | Canlı `/lansman` sayfasındaki dolmuş geri sayım için karar | review.md O1 | Karşılama sayfasının düzeltilmesi |
-| 10 | Açılamayan dört kılavuzun PDF'ini `eval/rules/kilavuz/` klasörüne koymak: Hacettepe SBE, İstanbul SBE, Selçuk (Özel ve Kamu Hukuku), ODTÜ | Enstitülerin kendi siteleri | Kural paketleri |
-| 11 | Üretilen bir `.docx` dosyasını Word'de bir kez açıp bakmak | 1.3 bitince gönderilecek | Biçim ölçütü |
+| 1 | OpenRouter anahtarı oluşturmak, harcama sınırını 2 USD yapmak, değeri `~/Desktop/kazuist-openrouter-test.txt` dosyasına koymak (sohbete yazmadan) | https://openrouter.ai/settings/keys, "Create Key", "Credit limit" | Kazu'nun gerçek modelle ilk ölçümü (1.5, bölüm 3) |
+| 2 | Hetzner'e KVKK Standart Sözleşme 2'yi imzalayıp imzalamadığını sormak | Hazır metin: `docs/kvkk/hetzner-standart-sozlesme-bildirimi.md` | 5. iş. İmza yoksa Almanya'da sunucu alınmaz, Türkiye'de barındırma seçilir |
+| 3 | Aynı soruyu e-posta ve yedek sağlayıcısı adaylarına sormak; yedek sağlayıcısının silinen dosyayı en çok 7 gün tuttuğunu yazılı almak | Aday: https://lettermint.co; Türkiye'de işletilen sağlayıcı bu soruyu gerektirmez. Yedek: `docs/runbook/yedek.md` | 5 ve 6. iş |
+| 4 | Avukat dosyasını iletmek (iki soru listesi) | `~/Desktop/kazuist-avukat-dosyasi.md`, "Avukata sorular" ve "Ek sorular" | 7. iş |
+
+### B. Cevaplar gelince
+
+| # | İş | Nerede | Neyi açar |
+|---|---|---|---|
+| 5 | Sunucu ve yedek deposu satın almak; IP'yi `~/Desktop/kazuist-uretim.txt` dosyasına yazmak | https://console.hetzner.com, "Servers" ve "Storage Boxes"; ayrıntı `docs/runbook/ilk-kurulum.md` adım 0 ve `yedek.md` | Kapalı prova |
+| 6 | E-posta hesabını açmak; `STAFF_NOTICE_EMAIL` için her gün okunan kurumsal kutuyu ve onu kimin okuyacağını belirlemek; `teknoloji@kulular.com` kutusunun sağlayıcısını söylemek | Değerler Coolify, kaynak, "Environment Variables"; `docs/runbook/basvurular.md` | Hesap, kod, başvuruların insana ulaşması |
+| 7 | İlk yayında görünen sekiz hukuki metni ve künye bilgisini (sorumlu kişi, vergi dairesi, vergi numarası, KEP) onaylamak; başvuruya 30 gün, kaldırma talebine 10 iş günü sözünün tutulacağını kabul etmek | `content/hukuki/tr/`: kosullar, aydinlatma, gizlilik, cerezler, yapay-zeka, basvuru, kaldirma, uyari | Yayın. Kullanım koşulları ve aydınlatma metni `yayinda` olmadan üretimde hesap açılmaz |
+| 8 | DNS değişikliğine onay: prova alt alanı, e-posta kayıtları, yayın günü `kazuist.com` ve `www` | https://dash.cloudflare.com, kazuist.com, DNS, Records; `docs/runbook/dns-yedek.md` | E-posta ve yayın |
+
+### C. Yayın kararı
+
+| # | İş | Nerede | Neyi açar |
+|---|---|---|---|
+| 9 | Beş lisansüstü öğrencisi ve iki okur danışman bulmak; ne zaman ve hangi koşulla deneneceğine karar vermek | Koşullar: `docs/runbook/ilk-kurulum.md` bölüm 7 | Bölüm 3'teki 1, 2 ve 3. ölçüt |
+| 10 | Yayın günü: prova hesaplarının silinmesine, DNS geçişine ve sitenin arama motorlarına açılmasına açık onay; ilk yönetici hesabını açmak | `docs/runbook/ilk-kurulum.md` bölüm 8; `docs/runbook/basvurular.md`, "İlk yönetici" | Yayın |
+
+### D. Kısa kararlar ve elle denemeler
+
+| # | İş | Öneri |
+|---|---|---|
+| 11 | ADR-0033 (tek sunucu, ayrı deneme sunucusu olmadan yayın) onayı | Onaylamak; kod ve runbook buna göre yazıldı |
+| 12 | `/lansman` sayfası: kaldırmak, ana sayfaya yönlendirmek ya da bırakmak | Ana sayfaya yönlendirmek; ana sayfa artık oraya bağlanmıyor |
+| 13 | `~/Desktop/kazuist-ornek-tez.docx` dosyasını Word'de açıp içindekiler, dipnot ve sayfa numaralarına bakmak | Sonuç `eval/rules/el-kontrol-kaydi.md`'ye işlenir |
+| 14 | Word, LibreOffice ve Google Dokümanlar'dan dipnotlu bir sayfayı `/kazu`'ya yapıştırmak; `/kazu`'yu gerçek telefonda ve Safari'de açmak | Otomatik testler gerçek panoyu ve gerçek telefonu sınamadı |
+| 15 | Yayını beklemeyenler: Crossref ve OpenAlex kaynak onayı (`docs/kaynaklar/`); Hacettepe SBE, İstanbul SBE, Selçuk (Özel ve Kamu Hukuku) ve ODTÜ kılavuzlarının PDF'i (`eval/rules/kilavuz/`) | Yayından sonra |
 
 ## 7. Orkestranın verdiği varsayılan kararlar
 
