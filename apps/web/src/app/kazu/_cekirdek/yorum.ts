@@ -221,9 +221,16 @@ export function disBilgi(metin: string, ogrenci: string): boolean {
 /** True when the text offers a sentence that is not the student's: Kazu does not write the thesis. */
 export function hazirMetin(metin: string, ogrenci: string): boolean {
   const o = normalize(ogrenci);
-  return [...metin.matchAll(TIRNAK), ...metin.matchAll(ORNEK)]
-    .map((m) => m[1] ?? m[2] ?? '')
-    .some((ic) => kelimeler(ic).length >= 6 && !o.includes(normalize(ic)));
+  const yabanci = (ic: string) => kelimeler(ic).length >= 6 && !o.includes(normalize(ic));
+  const tirnakli = [...metin.matchAll(TIRNAK)].map((m) => ({ yer: m.index, ic: m[1] ?? m[2] ?? '' }));
+  if (tirnakli.some((t) => yabanci(t.ic))) return true;
+  return [...metin.matchAll(ORNEK)].some((m) => {
+    const ic = m[1] ?? '';
+    // "Şu cümleniz ...: "..." ifadesi": the student's own sentence follows the colon, and Kazu speaks about it. A few
+    // borrowed words are no such quote.
+    const alinti = tirnakli.find((t) => t.yer === m.index + m[0].length - ic.length)?.ic ?? '';
+    return !(kelimeler(alinti).length >= 4 && o.includes(normalize(alinti))) && yabanci(ic);
+  });
 }
 
 /**
