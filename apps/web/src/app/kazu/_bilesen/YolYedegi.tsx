@@ -7,7 +7,16 @@ import { YedekSatiri } from '../_editor/Koruma.tsx';
 const B = tr.yol.yedek;
 
 /** The backup line of the road map: a student who never opens the desk has the same work to lose. */
-export function YolYedegi({ hesapta, onAcildi }: { hesapta: boolean; onAcildi: () => void }) {
+export function YolYedegi({
+  hesapta,
+  yolculuk,
+  onAcildi,
+}: {
+  hesapta: boolean;
+  /** The journey on the page. */
+  yolculuk: () => object;
+  onAcildi: () => void;
+}) {
   const [mesaj, setMesaj] = useState<string | null>(null);
   const ac = async (f: File) => {
     setMesaj(null);
@@ -22,6 +31,7 @@ export function YolYedegi({ hesapta, onAcildi }: { hesapta: boolean; onAcildi: (
     <div className="yol-yedek">
       <YedekSatiri
         hesapta={hesapta}
+        yolculuk={yolculuk}
         taslak={async () => {
           setMesaj(null);
           try {

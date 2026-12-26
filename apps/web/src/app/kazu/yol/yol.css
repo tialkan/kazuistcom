@@ -311,3 +311,16 @@ small.yol-uyari {
 .kazu .kazu-alan select {
   height: 44px;
 }
+
+/* a page that fell behind another tab: the notice stays over the text the student was typing */
+.yol-geride {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.yol-bildirim:empty {
+  display: none;
+}
+.kazu-ayrilan li {
+  overflow-wrap: anywhere;
+}

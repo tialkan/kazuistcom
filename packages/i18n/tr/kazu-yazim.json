@@ -66,7 +66,7 @@
     "safari": "Safari, 7 gün açmadığınız sitelerin verisini siler.",
     "dolu": "Tarayıcıda yer kalmadı; son yazdıklarınız bu cihaza kaydedilemiyor. Sayfayı kapatmadan yedeği indirin.",
     "onay": "Bu cihazdaki \"{eski}\" taslağının yerine yedekteki \"{yeni}\" açılsın mı? Şimdiki taslak ayrı kopya olarak saklanır.",
-    "yolOnay": "Bu cihazda bir tez yol haritası var. Yedekteki onun yerini alsın mı?",
+    "yolOnay": "Bu cihazda bir tez yol haritası var. {tarih} tarihli yedekteki onun yerini alsın mı? Şimdiki yol haritanız silinmez, ayrı kopya olarak saklanır; yol haritası sayfasından geri açabilirsiniz.",
     "yolAcildi": "Yedekteki tez yol haritası açıldı.",
     "hata": {
       "bicim": "Bu dosya bir Kazuist yedeği değil ya da bozuk.",
@@ -75,7 +75,8 @@
       "buyuk": "Dosya çok büyük.",
       "tanimaz": "Yedekte bu sayfanın tanımadığı içerik var: {turler}. Hiçbir şey değiştirilmedi.",
       "yazilamadi": "Yedek bu tarayıcıya yazılamadı. Tarayıcıda yer açıp yeniden deneyin."
-    }
+    },
+    "yolDegisti": "Yol haritanız bu sırada başka bir sekmede değişti, yedekteki açılmadı. Yeniden deneyin."
   },
   "ayrilan": {
     "baslik": "Ayrı kalan kopyalar",
@@ -84,12 +85,23 @@
       "baska-sekme": "Başka sekme",
       "eski-surum": "Sayfanın eski sürümü",
       "yarim-kayit": "Kapanan sayfa",
-      "degistirildi": "Değiştirmeden önceki taslak"
+      "degistirildi": "Değiştirmeden önceki taslak",
+      "okunamadi": "Açılamayan kayıt"
     },
     "ac": "Bunu aç",
     "indir": "İndir",
     "sil": "Sil",
-    "silOnay": "Bu kopya silinsin mi?"
+    "silOnay": "Bu kopya silinsin mi?",
+    "yol": {
+      "aciklama": "Aşağıdaki yol haritaları şimdikinin üstüne yazılmadı, kaybolmasın diye saklandı.",
+      "neden": {
+        "baska-sekme": "Başka sekme",
+        "eski-surum": "Sayfanın eski sürümü",
+        "yarim-kayit": "Kapanan sayfa",
+        "degistirildi": "Değiştirmeden önceki yol haritası",
+        "okunamadi": "Açılamayan kayıt"
+      }
+    }
   },
   "yapistirma": {
     "tablo": "{n} tablo (hücrelerdeki yazı düz metin olarak geldi)",

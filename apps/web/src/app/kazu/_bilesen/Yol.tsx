@@ -41,16 +41,23 @@ export function Yol({
   const [modul, setModul] = useState<Modul | null>(null);
   const [kurulum, setKurulum] = useState<KurCevabi | null>(null);
   const [mesaj, setMesaj] = useState<string | null>(null);
+  /** There is an entry this version cannot open: said over the form. */
+  const [okunamadi, setOkunamadi] = useState<string | null>(null);
+  /** The form was sent, but another tab had set a journey up meanwhile. */
+  const [bildirim, setBildirim] = useState<string | null>(null);
   const yukle = async () => {
     const m = await haritaModulu();
     setModul(m);
     return m;
   };
-  /** Opens the journey stored here. A record that is no journey leaves the form. */
+  /** Opens the journey stored here. A record that cannot be opened leaves the form, and says that it is there. */
   const kayitliyiAc = async () => {
     setDurum('aciliyor');
     try {
-      setDurum((await yukle()).acilabilir() ? 'acik' : 'yeni');
+      const m = await yukle();
+      const kayit = m.kayitDurumu();
+      setOkunamadi(kayit === 'okunamadi' ? m.KAYIT_METNI.okunamadi : null);
+      setDurum(kayit === 'var' ? 'acik' : 'yeni');
     } catch {
       setDurum('acilamadi');
     }
@@ -71,8 +78,11 @@ export function Yol({
     mesgul.current = true;
     const bekle = setTimeout(() => setMesaj(metin.aciliyor), 200);
     try {
-      await yukle();
-      setKurulum(c);
+      const m = await yukle();
+      // Another tab may have set one up while this form was open; that one is opened, as the form promises.
+      if (m.kayitDurumu() === 'var') setBildirim(m.KAYIT_METNI.formUygulanmadi);
+      else if (await m.okunamayaniAyir()) setKurulum(c);
+      else return setMesaj(m.KAYIT_METNI.yerYok);
       setDurum('acik');
     } catch {
       setMesaj(metin.acilamadi);
@@ -92,7 +102,7 @@ export function Yol({
   };
 
   if (durum === 'acik' && modul)
-    return <modul.YolHaritasi hesapAcik={hesapAcik} veri={veri} kurulum={kurulum} />;
+    return <modul.YolHaritasi hesapAcik={hesapAcik} veri={veri} kurulum={kurulum} ilkBildirim={bildirim} />;
   if (durum === 'aciliyor') return <p role="status">{metin.aciliyor}</p>;
   if (durum === 'acilamadi')
     return (
@@ -104,47 +114,50 @@ export function Yol({
       </div>
     );
   return (
-    <Kur
-      veri={veri}
-      kapali={durum === 'bakiliyor'}
-      tanitim={tanitim}
-      onKur={(c) => void kur(c)}
-      onIlgi={() => void haritaModulu().catch(() => {})}
-      altinda={
-        <>
-          {hesapAcik ? (
-            <HesaptanAcici
-              tur="yolculuk"
-              etiket={metin.hesap}
-              onHata={() => setMesaj(metin.acilamadi)}
-              onAc={async (b) => {
-                const m = await yukle();
-                if (!m.hesaptanYaz(b)) return false;
-                setDurum('acik');
-                return true;
-              }}
-            />
-          ) : null}
-          <label className="kazu-ikincil kazu-yedekten">
-            {metin.yedekAc}
-            {/* A file chosen before the page can open it would be lost without a word. */}
-            {durum === 'yeni' ? (
-              <input
-                type="file"
-                accept=".json,application/json"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  e.target.value = '';
-                  if (f) void yedektenAc(f);
+    <>
+      <div role="alert">{okunamadi ? <p className="kazu-uyari">{okunamadi}</p> : null}</div>
+      <Kur
+        veri={veri}
+        kapali={durum === 'bakiliyor'}
+        tanitim={tanitim}
+        onKur={(c) => void kur(c)}
+        onIlgi={() => void haritaModulu().catch(() => {})}
+        altinda={
+          <>
+            {hesapAcik ? (
+              <HesaptanAcici
+                tur="yolculuk"
+                etiket={metin.hesap}
+                onHata={() => setMesaj(metin.acilamadi)}
+                onAc={async (b) => {
+                  const m = await yukle();
+                  if (!(await m.hesaptanYaz(b))) return false;
+                  setDurum('acik');
+                  return true;
                 }}
               />
             ) : null}
-          </label>
-          <p className="kazu-giris__mesaj" role="status">
-            {mesaj}
-          </p>
-        </>
-      }
-    />
+            <label className="kazu-ikincil kazu-yedekten">
+              {metin.yedekAc}
+              {/* A file chosen before the page can open it would be lost without a word. */}
+              {durum === 'yeni' ? (
+                <input
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = '';
+                    if (f) void yedektenAc(f);
+                  }}
+                />
+              ) : null}
+            </label>
+            <p className="kazu-giris__mesaj" role="status">
+              {mesaj}
+            </p>
+          </>
+        }
+      />
+    </>
   );
 }

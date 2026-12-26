@@ -138,18 +138,41 @@ export interface YerelKopya {
   yeni(): void;
 }
 
-export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): YerelKopya {
+/** A `YerelKopya` in localStorage, which any open tab can write: this page writes only over what it last saw. */
+export interface SekmeliKopya extends YerelKopya {
+  yaz(govde: object, bag?: Bag | null): boolean;
+  /** Another tab wrote something this page had not seen. Nothing is written any more until `oku`. */
+  readonly eski: boolean;
+  /**
+   * A `storage` event: another tab put `simdi` in place of `once`. True when that tab went on from what this page holds,
+   * so its entry is taken over and nothing is lost; otherwise the page fell behind. `acilir`: this page can open it.
+   */
+  baskaYazdi(once: string | null, simdi: string, acilir: boolean): boolean;
+}
+
+export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): SekmeliKopya {
   let bag: Bag | null = null;
   /** The entry as this page last read or wrote it. */
   let ham: string | null = null;
+  let eski = false;
+  /** The page holds text that could not be stored, so `ham` is not all of it. */
+  let eksik = false;
   const yaz = (govde: object, b: Bag | null = bag) => {
-    if (!depo) return false;
+    if (!depo || eski) return false;
     const yeni = JSON.stringify({ ...govde, hesap: b ?? undefined });
     try {
+      const duran = depo.getItem(anahtar);
+      // An entry that was deleted has nothing to lose.
+      if (duran !== null && duran !== ham) {
+        eski = true;
+        return false;
+      }
       depo.setItem(anahtar, yeni);
     } catch {
+      eksik = true;
       return false;
     }
+    eksik = false;
     ham = yeni;
     bag = b;
     return true;
@@ -158,8 +181,12 @@ export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): YerelKopya
     get bag() {
       return bag;
     },
+    get eski() {
+      return eski;
+    },
     oku() {
       bag = null;
+      eski = eksik = false;
       try {
         ham = depo?.getItem(anahtar) ?? null;
         const v = nesne(JSON.parse(ham ?? 'null'));
@@ -172,6 +199,15 @@ export function yerelKopya(anahtar: string, depo = tarayiciDeposu()): YerelKopya
       }
     },
     yaz,
+    baskaYazdi(once, simdi, acilir) {
+      if (eski || eksik || once !== ham || !acilir) {
+        eski = true;
+        return false;
+      }
+      ham = simdi;
+      bag = bagCoz(nesne(JSON.parse(simdi))?.hesap);
+      return true;
+    },
     bagla(b, govde) {
       bag = b;
       try {
