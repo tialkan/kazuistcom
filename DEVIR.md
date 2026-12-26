@@ -1,3 +1,14 @@
+## 26 Aralık 2026, on-yuz: ana sayfa telefonda daha az indirir (on-yuz/ana-lcp)
+
+- Dik tutulan telefonda gökyüzü `gok-dar.webp`'dir: `gok.webp`'nin orta 842 x 1343 pikseli, webp kalite 80. Seçim koşulu
+  (`max-aspect-ratio: 5/8`) hem `Sahne.tsx`'te hem `karsilama.css`'te yazılıdır; biri değişirse iki dosya birden iner.
+  `gok.webp` değişirse kesit de yeniden üretilir.
+- Sahne ve kendi görselleri (kalem, güneş, bulut, Kazu) sayfa yüklendikten sonra başlar. Tren ile KzMono sahnenin altında kalan alt
+  bilgidedir ve orada hiç inmez. Sınayan `ana-sayfa-yuk.spec.ts`.
+- Dağ özgün hâliyle durur: 480 px belirgin, 640 px hafif yumuşak göründü (2x ve 3x), dosya zaten ekranın istediğinden küçüktür.
+- LCP bütçesi (2500 ms, Lighthouse benzetimi) hâlâ aşılıyor; sayılar `docs/ilerleme.md`'de. Kalan yük ortak betikler (155 kB) ve dağdır
+  (74 kB).
+
 ## 26 Aralık 2026, tez-danismani: tek düzeltme listesi, masa ile yol bir arada (tez-danismani/duzeltme-listesi)
 
 - Liste `kazu.duzeltme.v1`'de ayrı durur (`_cekirdek/duzeltme.ts`), yolculuğa ve taslağa girmez: o ikisi hesaba, aşama alanları

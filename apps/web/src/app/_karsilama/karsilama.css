@@ -31,6 +31,13 @@
   overscroll-behavior: none;
   touch-action: none;
 }
+/* The shell's footer lies under the scene and is never seen here: no picture and no typeface for it. */
+body:has(.kzw) {
+  --kz-font-mono: ui-monospace, Menlo, Consolas, monospace;
+}
+body:has(.kzw) .kolaj-tren {
+  display: none;
+}
 .kzw h1,
 .kzw p {
   font-family: inherit;
@@ -126,6 +133,17 @@
   height: 9vh;
   background: url('/karsilama/gok.webp') center bottom / cover;
   mask-image: linear-gradient(to top, #000 40%, transparent);
+}
+/* A phone held upright: the part of the sky it shows, at the same resolution (Sahne.tsx preloads by this condition). */
+@media (max-aspect-ratio: 5/8) {
+  .kzw,
+  .kzw-haze {
+    background-image: url('/karsilama/gok-dar.webp');
+  }
+  /* The strip shows the whole sky across its width; the cut has the full height, so only its width is stretched. */
+  .kzw-haze {
+    background-size: 100% 56vw;
+  }
 }
 .kzw-glow {
   position: absolute;
@@ -483,6 +501,8 @@
   width: clamp(27px, 3.5vh, 45px);
   z-index: 1;
   transform-origin: 0 100%;
+  /* seen only while it writes (sahne.ts), not parked in the corner */
+  opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
 }
