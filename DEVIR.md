@@ -1,3 +1,10 @@
+## 26 Aralık 2026, orkestra: ikinci denetim toplu dalı ve boşta kalan bağlantı (dalga-3/denetim-toplu)
+
+- `main`'in d151832 koşusunda bir e2e testi `ECONNRESET` ile düştü (kod aynı ağaçla PR'da geçmişti). Neden: Node boşta kalan
+  bağlantıyı 5 saniyede kapatıyor. Traefik kendi ucunu 90 saniye açık tuttuğu için aynı kopma canlıda da olabilirdi. Web imajı artık
+  `KEEP_ALIVE_TIMEOUT=95000` ile çalışır; Traefik'in `idleConnTimeout` değeri artırılırsa bu da artmalıdır.
+- Tarık'ın yapacağı işlerin tek listesi `docs/yol-haritasi.md` bölüm 6'dadır.
+
 ## 26 Aralık 2026, kimlik: istek gövdesi sınırı ve kayıt kapısı (kimlik/istek-siniri)
 
 - İstek gövdesi yalnız `apps/web/src/server/body.ts` üzerinden okunur; öntanım 64 KB, daha büyüğü gereken uç sınırını kendisi verir

@@ -26,6 +26,9 @@ FROM ${NODE_IMAGE} AS runtime
 ARG GIT_COMMIT=unknown
 ARG BUILT_AT=1970-01-01T00:00:00.000Z
 ARG APP_VERSION=0.0.0
+# Node closes an idle connection after 5 s, Traefik keeps its side for 90 s (idleConnTimeout): a request sent on a closing
+# connection fails with ECONNRESET. The proxy must be the one that closes first.
+ENV KEEP_ALIVE_TIMEOUT=95000
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
