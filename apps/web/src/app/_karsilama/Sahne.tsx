@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { preload } from 'react-dom';
 import { ARALIK, HARFLER, KUM_DESEN, logoUrl, sahneKur, type SahneSecenek } from './sahne.ts';
 
+/** Up to this shape gok-dar.webp (842 x 1343, cut from the middle of gok.webp) covers the screen by its height. */
+const DAR = '(max-aspect-ratio: 5/8)';
 const KW = HARFLER.reduce((t, h) => t + h[0] + ARALIK, -ARALIK);
 
 /** KAZUIST wordmark drawn by hand as server rendered SVG letters, so it paints before any script runs. */
@@ -58,7 +60,10 @@ export function Sahne({
   children?: ReactNode;
 }) {
   // The sky is the first paint; fetch it ahead of the stylesheet that names it.
-  preload('/karsilama/gok.webp', { as: 'image', fetchPriority: 'high' });
+  // On a phone held upright only the middle third of the sky is in view, so it gets that part alone, at the same
+  // resolution. The same condition stands in karsilama.css; if the two differ, both files are downloaded.
+  preload('/karsilama/gok-dar.webp', { as: 'image', fetchPriority: 'high', media: DAR });
+  preload('/karsilama/gok.webp', { as: 'image', fetchPriority: 'high', media: `not all and ${DAR}` });
   preload('/karsilama/dag.webp', { as: 'image', fetchPriority: 'high' });
   const kok = useRef<HTMLDivElement>(null);
   const [logo, setLogo] = useState('');
@@ -68,14 +73,21 @@ export function Sahne({
     setLogo(logoUrl(2));
     const el = kok.current;
     if (!el) return;
-    // Start the motion once the browser is idle, so the first paint and input stay quick.
+    // Start the motion once the page has loaded and the browser is idle: the scene brings its own pictures, and on a
+    // slow line they would take the bandwidth from the mountain.
     let son: (() => void) | undefined;
     const bas = () => {
       son = sahneKur(el, { kelime, gunes, yazilar: yaziAnahtar ? yaziAnahtar.split('|') : [] });
     };
     const bekle = 'requestIdleCallback' in window;
-    const id = bekle ? window.requestIdleCallback(bas, { timeout: 1500 }) : window.setTimeout(bas, 300);
+    let id = 0;
+    const sirala = () => {
+      id = bekle ? window.requestIdleCallback(bas, { timeout: 1500 }) : window.setTimeout(bas, 300);
+    };
+    if (document.readyState === 'complete') sirala();
+    else window.addEventListener('load', sirala, { once: true });
     return () => {
+      window.removeEventListener('load', sirala);
       if (bekle) window.cancelIdleCallback(id);
       else clearTimeout(id);
       son?.();
@@ -123,7 +135,7 @@ export function Sahne({
       </div>
       <canvas className="kzw-kum" aria-hidden="true" />
       {secenek.yazilar?.length ? (
-        <img className="kzw-kalem" src="/karsilama/kalem.webp" alt="" aria-hidden="true" />
+        <img className="kzw-kalem" data-src="/karsilama/kalem.webp" alt="" aria-hidden="true" />
       ) : null}
       <div className="kzw-grain" aria-hidden="true" />
       {children}
