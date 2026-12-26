@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
+import { adresiDogrula } from './_eposta.ts';
 import { kayitliMetin } from './_kazu-depo.ts';
 
 /**
@@ -77,19 +78,22 @@ async function masa(page: Page, baslik = 'Düzeltme denemesi') {
   await expect(panel(page)).toBeVisible();
 }
 
+/** Signs up and proves the address: without that the account keeps no copy. */
 async function uyeOl(page: Page, baseURL: string | undefined) {
+  const email = `kalite-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`;
   const uye = await page.request.post('/api/auth/sign-up/email', {
     headers: {
       origin: new URL(baseURL ?? 'http://localhost:3300').origin,
       'x-real-ip': `203.0.113.${Math.floor(Math.random() * 250) + 1}`,
     },
     data: {
-      email: `kalite-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`,
+      email,
       password: `kalite-${Math.random().toString(36).slice(2)}-Parola1`,
       name: 'Kalite Deneme',
     },
   });
   expect(uye.status()).toBe(200);
+  await adresiDogrula(page, email, baseURL);
 }
 
 test('every job that says to write leads to a field', async ({ context }) => {
