@@ -2,11 +2,14 @@ import { randomUUID } from 'node:crypto';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import type { ErrorCode } from '@kazuist/contracts';
 
+export { readJson } from '../body.ts';
+
 const messages: Partial<Record<ErrorCode, string>> = {
   bad_request: tr.hata.gecersiz,
   unauthorized: tr.hata.girisGerekli,
   forbidden: tr.hata.yetkiYok,
   not_found: tr.hata.bulunamadi,
+  payload_too_large: tr.hata.istekBuyuk,
   rate_limited: tr.hata.cokFazla,
   internal: tr.hata.genel,
 };
@@ -46,12 +49,4 @@ export function json(body: unknown, status = 200, headers: Record<string, string
 
 export function rateLimited(retryAfterSec: number): Response {
   return apiError('rate_limited', undefined, { 'Retry-After': String(retryAfterSec) });
-}
-
-export async function readJson(req: Request): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    return undefined;
-  }
 }

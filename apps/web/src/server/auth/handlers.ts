@@ -37,6 +37,7 @@ import { codeMailFields } from './auth.ts';
 import { getAuthContext, type AuthContext } from './context.ts';
 import { confirmEduVerification, startEduVerification } from './edu.ts';
 import { checkIp, internalError, originAllowed, resolvePrincipal, withAuth, withPublic } from './guard.ts';
+import { readText, withReadBody } from '../body.ts';
 import { apiError, json, rateLimited, readJson } from './http.ts';
 import { kampanyaIzniAcik } from './kampanya.ts';
 import { createGuestKvkkRequest, createKvkkRequest, verifyGuestKvkkRequest } from './kvkk.ts';
@@ -84,7 +85,7 @@ export const mePatch = withAuth({ rate: rules.meUser }, async (req, p, ctx) => {
 });
 
 export const meDelete = withAuth({ rate: rules.meUser }, async (req, p, ctx) => {
-  const raw = await req.text();
+  const raw = await readText(req);
   let value: unknown = {};
   if (raw.trim()) {
     try {
@@ -339,7 +340,8 @@ export const adminReportsGet = notWired(null);
  * the address has an account: the first check comes before the lookup, and when Better Auth sent nothing the provider
  * is probed, so both cases fail together and take about the same time.
  */
-export async function authHandler(req: Request): Promise<Response> {
+export async function authHandler(incoming: Request): Promise<Response> {
+  let req = incoming;
   try {
     const ctx = await getAuthContext();
     const path = new URL(req.url).pathname.replace(/^\/api\/auth/, '');
@@ -350,6 +352,8 @@ export async function authHandler(req: Request): Promise<Response> {
       const c = await checkIp(ctx, req, sendsMail ? rules.codeIp : rules.signUpIp);
       if (!c.ok) return rateLimited(c.retryAfterSec);
     }
+    // Better Auth reads the body without a limit, so it only sees one that was read here.
+    req = await withReadBody(req);
     if (!sendsMail) return await ctx.auth.handler(req);
     if (!ctx.mailer.configured) return mailUnavailable();
     const { value, tried, failed } = await trackMail(() => ctx.auth.handler(req));

@@ -41,6 +41,7 @@ import ozet from '@kazuist/i18n/tr/ozet.json' with { type: 'json' };
 import { and, eq, gt, isNotNull } from 'drizzle-orm';
 import { withAuth, type Principal } from '@/server/auth/guard';
 import { apiError, json, noStore, rateLimited, readJson } from '@/server/auth/http';
+import { BodyTooLarge } from '@/server/body';
 import { schema } from '@/server/auth/db';
 import type { AuthContext } from '@/server/auth/context';
 import { clientIp } from '@/server/auth/rate-limit';
@@ -70,6 +71,9 @@ export const answerTexts: AnswerTexts = {
     destekleyici_kaynak: ozet.uyari.destekleyici,
   },
 };
+
+/** Room for the 20 lines of 4,000 characters of VerifyRequest. */
+const VERIFY_MAX_BYTES = 512 * 1024;
 
 /** Edu verification is valid for a year (plan 10.1/3). */
 async function eduVerified(ctx: AuthContext, userId: string, now: Date): Promise<boolean> {
@@ -310,6 +314,7 @@ export const answersPost = withAuth({ rate: casuistRules.answerUser }, async (re
   try {
     return await answer(req, p, ctx);
   } catch (e) {
+    if (e instanceof BodyTooLarge) throw e;
     return apiError('internal', undefined, {}, logError(req, e));
   }
 });
@@ -393,7 +398,7 @@ export const preparePost = withAuth({ rate: casuistRules.prepareUser }, async (r
  * masked like prepare did, and must match the signed digests; the prompt text is never parsed for passages.
  */
 export const verifyPost = withAuth({ rate: casuistRules.verifyUser }, async (req, p) => {
-  const parsed = VerifyRequest.safeParse(await readJson(req));
+  const parsed = VerifyRequest.safeParse(await readJson(req, VERIFY_MAX_BYTES));
   if (!parsed.success) return apiError('bad_request');
   const deps = summaryDeps();
   if (deps instanceof Response) return deps;

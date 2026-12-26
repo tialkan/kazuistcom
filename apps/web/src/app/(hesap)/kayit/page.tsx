@@ -4,6 +4,7 @@ import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { currentTextVersions, marketingTextVersion } from '@/server/auth/account-view';
 import { kampanyaIzniAcik } from '@/server/auth/kampanya';
 import { pageSession } from '@/server/auth/page-session';
+import { signUpOpen } from '@/server/auth/sign-up-gate';
 import styles from '../_bilesen/hesap.module.css';
 import { HesapFormu } from '../_bilesen/HesapFormu';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
@@ -30,6 +31,11 @@ export default async function KayitPage() {
           <header className="sayfa-ust">
             <h1>{s.baslik}</h1>
             <p className="sayfa-ust__giris">{s.aciklama}</p>
+            {signUpOpen() ? null : (
+              <p className={`${styles.kutu} ${styles['kutu--uyari']}`} role="note">
+                {tr.hata.kayitKapali}
+              </p>
+            )}
             <Kolaj ad="kayit" />
           </header>
         }
