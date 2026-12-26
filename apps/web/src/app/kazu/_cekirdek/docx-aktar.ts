@@ -20,6 +20,7 @@ import {
 } from 'docx';
 import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 import { sayfaTahmini } from '../../yazma/_cekirdek/sayfa-tahmini.ts';
+import { xmlMetni } from './xml-metni.ts';
 
 /**
  * Word export of the /kazu draft (ADR-0040: Word through the `docx` library). Turns the editor's ProseMirror JSON
@@ -83,6 +84,10 @@ export interface Aktarim {
     bosDipnot: number;
   };
 }
+
+/** The draft with every string in it, addresses included, as XML can hold it; the draft itself is not touched. */
+const temiz = (d: PmDugum): PmDugum =>
+  JSON.parse(JSON.stringify(d), (_, v: unknown) => (typeof v === 'string' ? xmlMetni(v) : v)) as PmDugum;
 
 const cm = (n: number) => Math.round(n * 567);
 const NUMARALI = 'kazu-numarali';
@@ -337,7 +342,9 @@ export async function taslakDocx(govde: PmDugum, baslik: string): Promise<Uint8A
 }
 
 /** Build the .docx for a draft. `tur` is the kind of work chosen on the start screen. */
-export async function taslakAktar(govde: PmDugum, baslik: string, tur = 'makale'): Promise<Aktarim> {
+export async function taslakAktar(ham: PmDugum, hamBaslik: string, tur = 'makale'): Promise<Aktarim> {
+  const govde = temiz(ham);
+  const baslik = xmlMetni(hamBaslik);
   const yabanci = yabanciTurler(govde);
   if (yabanci.size) throw new AktarilamayanIcerik([...yabanci]);
   const tez = tur === 'tez';

@@ -81,6 +81,21 @@ describe('/fiyatlar platform AI state', () => {
     expect(h).toContain('href="/hesap/yz-anahtari"');
   });
 
+  it('says who needs an account: nobody in the first launch, otherwise what it is needed for', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('KAZUIST_ENV', 'production');
+    sales(false);
+    platformAi(false);
+    vi.stubEnv('KAZUIST_MODULLER', '-ara,-yazma,-tespit,-kaydettiklerim');
+    expect(html()).toContain('Herkes; hesap gerekmez');
+    vi.stubEnv('KAZUIST_MODULLER', '');
+    expect(html()).not.toContain('hesap gerekmez');
+    expect(html()).toContain('kaynaklı özet ve kaydetme için hesap gerekir');
+    platformAi(true);
+    expect(html()).toContain('günlük hak için hesap gerekir');
+    expect(html()).not.toContain('Hesabı olan herkes');
+  });
+
   it('a platform key without AI_DAILY_BUDGET_TRY counts as platform AI off', () => {
     sales(false);
     platformAi(false);
@@ -104,6 +119,7 @@ describe('/fiyatlar platform AI state', () => {
         const rows = gorunenPlanlar({ platformYz, satisAcik });
         expect(rows.slice(1)).toEqual(planlar.slice(1));
       }
-    expect(gorunenPlanlar({ platformYz: true, satisAcik: true })).toEqual(planlar);
+    const [ucretsiz, ...oteki] = gorunenPlanlar({ platformYz: true, satisAcik: true });
+    expect([{ ...ucretsiz, kime: planlar[0]?.kime }, ...oteki]).toEqual(planlar);
   });
 });

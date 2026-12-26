@@ -91,7 +91,7 @@ describe('a launch can leave /ara, /yazma, /tespit and /kaydettiklerim out', () 
     for (const [, yol] of html.matchAll(/(?:href|action)="(\/[^"#?]*)/g))
       expect(yolGizli(yol ?? '', env), yol).toBe(false);
     // The sentence goes with its link: nobody is sent to a page by name either.
-    expect(html).not.toMatch(/iz denetleyici|Kaydettiklerim|Kaynaklı özet/);
+    expect(html).not.toMatch(/iz denetleyici|Kazuist yazım kural|Kaydettiklerim|Kaynaklı özet/i);
   });
 
   it('hides several at once, next to opened modules, and ignores unknown names', () => {

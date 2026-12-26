@@ -15,6 +15,7 @@ import {
 } from 'docx';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { doluSatirlar, gerekceEksik, type Satir } from './duzeltme.ts';
+import { xmlMetni } from './xml-metni.ts';
 
 const D = tr.duzeltme;
 /** Column widths in twips; together the text width of a landscape A4 page with 2 cm margins. */
@@ -45,7 +46,7 @@ const hucre = (metin: string, genislik: number, baslik: boolean) =>
     width: { size: genislik, type: WidthType.DXA },
     margins: { top: 60, bottom: 60, left: 90, right: 90 },
     ...(baslik ? { shading: { fill: 'EDEDED' } } : {}),
-    children: metin
+    children: xmlMetni(metin)
       .split('\n')
       .map((text) => new Paragraph({ children: [new TextRun({ text, ...(baslik ? { bold: true } : {}) })] })),
   });

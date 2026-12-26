@@ -1,5 +1,7 @@
 # İstek: ayrı kalan yol haritası kopyaları hukuki metinde (hukuk-uyum)
 
+Durum: **yapıldı** (orkestra, 26 Aralık 2026).
+
 Yol haritası artık başka sekmenin yazdığının üstüne yazmaz ve yedekten açınca şimdikini silmez; yerinden çıkan ya da açılamayan
 yol haritası ayrı kopya olarak saklanır. Yeni depo anahtarı yoktur: kopyalar taslak kopyalarıyla aynı yerdedir. Kopyalar cihazdan
 çıkmaz. Var olan satırlar yalnız "çalışmanız" dediği için yol haritasını kapsamaz.
