@@ -109,9 +109,16 @@ test.describe('before any script runs', () => {
   });
 });
 
+test('the home page opens the journey it speaks of with one click', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Yol haritanızı görün' }).click();
+  await expect(page).toHaveURL(/\/kazu\/yol$/);
+  await expect(page.getByRole('button', { name: 'Yol haritamı çıkar' })).toBeVisible();
+});
+
 test('the home page opens the product with one click', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Tezinize başlayın' }).click();
+  await page.getByRole('link', { name: 'Yazmaya başlayın' }).click();
   await expect(page).toHaveURL(/\/kazu$/);
   await expect(page.locator('h1')).toHaveText('Ne yazıyoruz?');
 });
@@ -281,7 +288,7 @@ for (const width of [375, 768, 1440])
       expect(tasma, `${yer}, ${width} px: overflow`).toBeLessThanOrEqual(0);
     };
     await page.goto('/');
-    await expect(page.getByRole('link', { name: 'Tezinize başlayın' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Yazmaya başlayın' })).toBeVisible();
     expect(await axe(page), `home, ${width} px: axe`).toEqual([]);
     await page.goto('/kazu');
     await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeEnabled();

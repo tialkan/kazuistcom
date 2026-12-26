@@ -1,3 +1,14 @@
+## 26 Aralık 2026, on-yuz: ikinci denetimin küçük bulguları (on-yuz/denetim-duzeltme, O2, D1, D2, D3)
+
+- Ana sayfada iki yol var: "Yazmaya başlayın" (`/kazu`) ve "Yol haritanızı görün" (`/kazu/yol`). `/lansman`'a hiçbir yerden bağlantı
+  yok; sayfa duruyor, akıbeti Tarık'ın kararı.
+- Word'e yazılan her metin `kazu/_cekirdek/xml-metni.ts`'den geçer; yeni bir Word yazıcısı da onu kullanmalıdır. Kapalı `/yazma`
+  araçlarının yazıcıları (`docx-uret.ts`, `kisaltmalar.ts`) kullanmıyor.
+- Rehber metni kapatılabilen bir aracı adıyla anmaz, yalnız bağlantı verir; bağlantı bayrağa uyar. Dar yayın testi adları da arar
+  (`KAPALI_ARAC`), `/hukuki` ve `/tr` dışında.
+- `/fiyatlar` "kime" sütunu hesabın nerede gerektiğini söyler. plan.md 4.2 satırı hâlâ "Hesabı olan herkes" der; `planlar` onunla
+  birebir kalır, gösterilen metin `gorunenPlanlar`'dadır.
+
 ## 26 Aralık 2026, kimlik: prova hesapları ve www (kimlik/prova-hesaplari)
 
 - `node dist/rehearsal-accounts.js` (worker-node kabı): listeden okur, `--delete=<listelenen sayı>` olmadan yazmaz. Tek reddedilen

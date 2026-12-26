@@ -2,6 +2,8 @@ import { getSchema } from '@tiptap/react';
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { eklentiler } from '../../_editor/eklentiler.ts';
+import { duzeltmeDocx } from '../duzeltme-docx.ts';
+import { bosSatir } from '../duzeltme.ts';
 import {
   AKTARILAN,
   AktarilamayanIcerik,
@@ -397,5 +399,51 @@ describe('dosyaAdi', () => {
   it('keeps Turkish letters and drops unsafe characters', () => {
     expect(dosyaAdi('İşveren: denetim / sınır?')).toBe('İşveren denetim  sınır.docx');
     expect(dosyaAdi('  ')).toBe('kazuist-taslak.docx');
+  });
+});
+
+/** XML 1.0 allows no other character, not even written as an entity; one of them and Word may refuse the file. */
+const GECERSIZ = /[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/u;
+
+describe('characters a Word file cannot hold', () => {
+  const kodlar = [0, 1, 2, 8, 0xb, 0xc, 0xe, 0x1b, 0x1f, 0xfffe, 0xffff];
+  const kotu = String.fromCharCode(...kodlar);
+  // Valid text that looks unusual: emoji with joiners, superscripts, a letter outside the first plane, soft hyphen.
+  const iyi = '👩🏽‍⚖️ 🇹🇷 m² x⁻¹ 𝔸 İıŞşĞğ â “tırnak” a\u00ADb \uFFFD';
+
+  it('are left out of the text, the title, footnotes and links; everything valid stays as it was', async () => {
+    const x = await parcalar(
+      doc(
+        h(2, 'Gi\u0002\uFFFEriş'),
+        p(`araş\uFFFEtırma ${iyi}`, fn(`dip${kotu}not ${iyi}`), {
+          ...t('bağ'),
+          marks: [{ type: 'link', attrs: { href: `https://ornek.example/a\uFFFEb` } }],
+        }),
+        p(`${iyi.slice(0, 1)}yarım`, `${'\uDE00'}yarım`),
+      ),
+      `Baş${kotu}lık ${iyi}`,
+      'tez',
+    );
+    for (const [ad, m] of Object.entries(x)) if (typeof m === 'string') expect(m, ad).not.toMatch(GECERSIZ);
+    expect(x.belge).toContain(`araştırma ${iyi}`);
+    expect(x.belge).toContain('Giriş');
+    expect(x.dipnot).toContain(`not ${iyi}`);
+    expect(x.cekirdek).toContain(`lık ${iyi}`);
+    expect(x.bag).toContain('https://ornek.example/ab');
+    // A heading with such a character still starts the main text.
+    expect(x.uyari.girisYok).toBe(false);
+  });
+
+  it('a line break of an old word processor does not join two words', async () => {
+    expect(yazisi(await xml(p('bir\u000biki\u000cüç'))).join('')).toBe('bir iki üç');
+  });
+
+  it('are left out of the correction list too', async () => {
+    const satir = { ...bosSatir('juri'), istek: `is${kotu}tek ${iyi}`, yer: 's. 1\uFFFE2', yanit: iyi };
+    const zip = unzipSync(await duzeltmeDocx([satir]));
+    const m = strFromU8(zip['word/document.xml'] ?? new Uint8Array());
+    expect(m).not.toMatch(GECERSIZ);
+    expect(m).toContain('s. 12');
+    expect(m.split(iyi)).toHaveLength(3);
   });
 });
