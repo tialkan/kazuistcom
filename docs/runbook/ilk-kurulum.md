@@ -391,7 +391,7 @@ yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler
 
 1. Kod ve metin, sunucuya dokunmadan önce (her biri yayımlanacak imajda olmalı):
    - Hukuki metinlerin `status` alanı Tarık onayından sonra `yayinda`. Kullanım koşulları ya da aydınlatma metni taslakken
-     üretimde yeni hesap açılmaz (`apps/web/src/server/auth/sign-up-gate.ts`); yalnız prova adresleri açılır.
+     üretimde yeni hesap açılmaz (`apps/web/src/server/auth/sign-up-gate.ts`); prova adresi için ayrıcalık yoktur (kapalı prova `staging` ortamındadır, orada kayıt açıktır).
    - `/kazu` ve `/kazu/yol` sayfalarındaki sabit `noindex` kaldırılır ve ikisi site haritasına eklenir (kod değişikliği:
      `apps/web/src/app/kazu/`, `apps/web/src/app/(seo)/_seo/adresler.ts`; yol haritası 2.6).
    - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6): 12 Aralık'ı sayan sayfa kalkar, ana sayfaya yönlenir
@@ -410,10 +410,14 @@ yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler
 7. Metinler gerçekten görünüyor mu:
 
    ```bash
-   for b in kosullar aydinlatma gizlilik cerezler yapay-zeka basvuru; do
-     printf '%s ' "$b"; curl -fsS "https://kazuist.com/hukuki/$b" | grep -qE '(metin|metni) hazırlanıyor|TASLAK' && echo KALDI || echo tamam
+   # Sayfa alınamazsa da KALDI yazar.
+   S=https://kazuist.com
+   for b in kosullar aydinlatma gizlilik cerezler yapay-zeka basvuru kaldirma uyari; do
+     printf '%s ' "$b"; g=$(curl -fsS "$S/hukuki/$b") && ! grep -qE '(metin|metni) hazırlanıyor|TASLAK' <<<"$g" && echo tamam || echo KALDI
    done
-   curl -fsS https://kazuist.com/kazu | grep -c 'noindex'     # 0
+   for y in kazu kazu/yol; do
+     printf '%s ' "$y"; g=$(curl -fsS "$S/$y") && ! grep -q noindex <<<"$g" && echo tamam || echo KALDI
+   done
    curl -fsS https://kazuist.com/robots.txt                   # site açık
    ```
 
