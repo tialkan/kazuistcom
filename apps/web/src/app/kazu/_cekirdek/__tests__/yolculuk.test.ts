@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { imza } from '../hesap.ts';
+import { GOREVLER } from '../istem.ts';
 import {
   alanYaz,
+  asamaIsaretle,
   asamalar,
   ayEkle,
   azamiYariyil,
@@ -18,6 +20,7 @@ import {
   savunmaKarari,
   savunmaKarariYaz,
   enstituAdresi,
+  gorunenAsamalar,
   isAlani,
   isSirasi,
   izinEksik,
@@ -34,7 +37,11 @@ import {
   veriKaynagiIsaretle,
   veriKaynaklari,
   yeniYolculuk,
+  YONTEM,
+  yontemi,
+  YONTEMLER,
   type AsamaId,
+  type VeriKaynagi,
 } from '../yolculuk.ts';
 
 const bul = (d: (typeof DUZEYLER)[number], id: AsamaId) => {
@@ -211,12 +218,13 @@ describe('field, quality and institute', () => {
 });
 
 describe('setup', () => {
-  it('asks about the finished stages, but not about permissions or the last stage', () => {
+  it('asks about the finished stages, but not about permissions, data or the last stage', () => {
     for (const d of DUZEYLER) {
       const s = sorulanAsamalar(d);
       expect(s).not.toContain('izinler');
+      expect(s).not.toContain('veri');
       expect(s).not.toContain('sonrasi');
-      expect(s).toHaveLength(asamalar(d).length - 2);
+      expect(s).toHaveLength(asamalar(d).length - 3);
       for (const id of s) expect(tr.yol.kur.biten[id as keyof typeof tr.yol.kur.biten]).toBeTruthy();
     }
   });
@@ -340,6 +348,123 @@ describe('permissions', () => {
   });
 });
 
+describe('collecting and analysing data', () => {
+  const hazir = kur(null, 'yl', 3, ['danisman', 'konu', 'oneri', 'dersler']);
+  const ids = (y: ReturnType<typeof kur>) => gorunenAsamalar(y).map((a) => a.id);
+  const kaynak = (v: VeriKaynagi, y = hazir) => veriKaynagiIsaretle(y, v, true);
+
+  it('stands between the permissions and the writing, without an article or a limit', () => {
+    for (const d of DUZEYLER) {
+      const s = asamalar(d).map((a) => a.id);
+      expect(s[s.indexOf('veri') - 1]).toBe('izinler');
+      expect(s.indexOf('veri')).toBeLessThan(s.indexOf('yazim'));
+      expect(bul(d, 'veri')).toEqual({ id: 'veri', madde: '', kurum: true });
+    }
+  });
+
+  it('is there only for a student who has said that data is collected', () => {
+    expect(ids(hazir)).not.toContain('veri');
+    for (const v of ['insan', 'kapali', 'uretim', 'acik'] as const) {
+      const y = asamaIsaretle(kaynak(v), 'izinler', true);
+      expect(ids(y), v).toContain('veri');
+      expect(simdiki(y)?.id, v).toBe('veri');
+      expect(simdiki(asamaIsaretle(y, 'veri', true))?.id, v).toBe('yazim');
+    }
+    const yayin = kaynak('yayin');
+    expect(ids(yayin)).not.toContain('veri');
+    expect(simdiki(yayin)?.id).toBe('yazim');
+  });
+
+  it('goes away with a change to published texts, and the notes wait', () => {
+    const y = alanYaz(asamaIsaretle(kaynak('insan'), 'izinler', true), 'veri.cozum', 'Üç adım.');
+    const yayin = kaynak('yayin', y);
+    expect(ids(yayin)).not.toContain('veri');
+    expect(simdiki(yayin)?.id).toBe('yazim');
+    expect(yayin.alanlar['veri.cozum']).toBe('Üç adım.');
+    // Another source later: the permissions first, then the data.
+    const yine = kaynak('uretim', yayin);
+    expect(simdiki(yine)?.id).toBe('izinler');
+    expect(simdiki(asamaIsaretle(yine, 'izinler', true))?.id).toBe('veri');
+  });
+
+  it('does not call back a journey that had passed this point before the stage existed', () => {
+    const once = ['danisman', 'konu', 'oneri', 'dersler', 'yeterlik', 'izinler'];
+    const eski = (d: 'yl' | 'dr' | 'drl', tamam: string[], v = 'insan') => {
+      const y = coz(
+        JSON.stringify({
+          duzey: d,
+          yariyil: 4,
+          tamam: Object.fromEntries(tamam.map((id) => [id, true])),
+          isler: {},
+          alanlar: { 'izinler.veri': v },
+        }),
+      );
+      if (!y) throw new Error('not opened');
+      return y;
+    };
+    for (const d of DUZEYLER) {
+      expect(simdiki(eski(d, once))?.id).toBe('yazim');
+      // It can be opened from the list, and finishing it changes nothing else.
+      expect(ids(eski(d, once))).toContain('veri');
+      const yazildi = [...once, 'izleme', 'yazim'];
+      expect(simdiki(eski(d, yazildi))?.id).toBe('teslim');
+      expect(simdiki(eski(d, [...yazildi, 'teslim', 'savunma', 'sonrasi']))).toBeNull();
+      expect(simdiki(eski(d, once, ''))?.id).toBe('yazim');
+      expect(simdiki(eski(d, once, 'yayin'))?.id).toBe('yazim');
+      // Not yet past the permissions: the stage comes in its turn.
+      const basta = eski(d, once.slice(0, -1));
+      expect(simdiki(basta)?.id).toBe('izinler');
+      expect(simdiki(asamaIsaretle(basta, 'izinler', true))?.id).toBe('veri');
+    }
+    // The writing finished while the data stage is open: the student is not sent back either.
+    const y = asamaIsaretle(asamaIsaretle(kaynak('acik'), 'izinler', true), 'yazim', true);
+    expect(simdiki(y)?.id).toBe('teslim');
+  });
+
+  it('opens an old record without writing anything into it', () => {
+    const eski = { ...hazir, alanlar: { 'izinler.veri': 'insan' }, isler: { 'izinler.1': true as const } };
+    expect(coz(JSON.stringify(eski))).toEqual(eski);
+  });
+
+  it('asks for consent only when people take part', () => {
+    const is = Object.keys(tr.yol.asama.veri.is);
+    expect(isSirasi('veri', is, kaynak('insan'))).toEqual(['1', '2', 'onam', '3', '4', '5']);
+    expect(isSirasi('veri', is, kaynak('acik'))).toEqual(['1', '2', '3', '4', '5']);
+  });
+
+  it('names no period of its own and leaves the storage time to the institute and the board', () => {
+    const metin = JSON.stringify([tr.yol.asama.veri, tr.yol.veri, tr.yol.yontem]);
+    expect(metin).not.toMatch(/\d+\s*(?:gün|ay|hafta|yıl)|izin (?:beklemez|gerekmez|gerekmiyor)/i);
+    expect(tr.yol.asama.veri.is['3']).toMatch(/enstitünüze.*kurula da sorun/);
+  });
+
+  it('is no task of the model', () => {
+    expect(Object.keys(GOREVLER)).not.toContain('veri');
+  });
+});
+
+describe('the method', () => {
+  it('has a name, an explanation, questions and its own texts for every family', () => {
+    const M = tr.yol.yontem;
+    for (const o of [M.ad, M.aciklama, M.veri]) expect(Object.keys(o).sort()).toEqual([...YONTEMLER].sort());
+    expect(Object.keys(M.sorular).sort()).toEqual([...YONTEMLER, 'yok'].sort());
+    for (const s of Object.values(M.sorular)) for (const x of Object.values(s)) expect(x).toContain('?');
+    // "Write" in a job leads to a field, whatever the method.
+    for (const f of Object.values(M.veri)) expect(f.deneme).toMatch(/yazın/);
+  });
+
+  it('is one of a fixed list, may stay open, and is not asked when only published texts are used', () => {
+    const y = yeniYolculuk('yl', 2);
+    expect(yontemi(y)).toBeNull();
+    expect(yontemi(alanYaz(y, YONTEM, 'baska'))).toBeNull();
+    const nitel = alanYaz(y, YONTEM, 'nitel');
+    expect(yontemi(nitel)).toBe('nitel');
+    const yayin = veriKaynagiIsaretle(nitel, 'yayin', true);
+    expect(yontemi(yayin)).toBe('metin');
+    expect(yontemi(veriKaynagiIsaretle(yayin, 'yayin', false))).toBe('nitel');
+  });
+});
+
 describe('monitoring reports of a doctorate (21/4, 22/3)', () => {
   const once: AsamaId[] = ['danisman', 'konu', 'dersler', 'yeterlik'];
   const y = (d: 'yl' | 'dr' | 'drl', b: AsamaId[]) => kur(null, d, 7, b);
@@ -418,6 +543,7 @@ describe('the next job', () => {
         'yeterlik',
         'oneri',
         'izinler',
+        'veri',
         'izleme',
         'yazim',
         'teslim',

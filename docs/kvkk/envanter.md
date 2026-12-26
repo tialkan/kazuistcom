@@ -123,8 +123,7 @@ Kesin görüş değildir; açık sorular avukata gider (docs/istekler/mimar-kazu
    (veri minimizasyonu, m.4/2-ç); kimlik ajanına önceki istek açık.
 3. `packages/db/src/schema/billing.ts` `order_legal_documents` açıklaması "restricted Turkish database" diyor;
    ADR-0033 ile veri tabanı Hetzner'dadır (mimar, istek dosyası).
-4. Satır 3, 31 ve 33 avukat cevabı bekliyor. Satır 32'deki veri toplama notları yol haritası H7 birleşince kodla
-   karşılaştırılır.
+4. Satır 3, 31 ve 33 avukat cevabı bekliyor.
 5. Yedek sağlayıcısı seçilmedi (satır 29). Seçilince konum, aktarım dayanağı ve anlık görüntü süresi bu envantere,
    aydınlatma 4'e ve gizlilik 3'e yazılır.
 6. Kapandı (25 Aralık 2026): Traefik erişim günlüğü tutulmaz, süre 0 gündür (altyapi kararı, docs/runbook/ilk-kurulum.md,
