@@ -394,8 +394,8 @@ yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler
      üretimde yeni hesap açılmaz (`apps/web/src/server/auth/sign-up-gate.ts`); yalnız prova adresleri açılır.
    - `/kazu` ve `/kazu/yol` sayfalarındaki sabit `noindex` kaldırılır ve ikisi site haritasına eklenir (kod değişikliği:
      `apps/web/src/app/kazu/`, `apps/web/src/app/(seo)/_seo/adresler.ts`; yol haritası 2.6).
-   - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6): 12 Aralık'ı sayan sayfa ve ana sayfadaki bağlantısı kalkar
-     ya da yenilenir.
+   - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6): 12 Aralık'ı sayan sayfa kalkar, ana sayfaya yönlenir
+     ya da yenilenir. Ana sayfadaki bağlantısı kaldırıldı.
 2. Anlık yedek: `systemctl start kazuist-backup.service && journalctl -u kazuist-backup -n 5`.
 3. Sentetik prova hesapları 7. bölümdeki "Sentetik hesapları silme" yoluyla silinmiştir; listedeki her adresin
    "hesap yok ya da silinmiş" olduğu görülür (silme Tarık onayıyla).
