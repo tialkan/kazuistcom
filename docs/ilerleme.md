@@ -83,7 +83,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | T | yazma (yazma/word-yapistirma) | /kazu: Word, LibreOffice ve Google Dokümanlar yapıştırmasında dipnot, başlık, silinen metin ve yorum; beş başlık düzeyi; "Sonuç" adları | #165 | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e geçti; gerçek pano denenmedi |
 | T | tez-danismani (tez-danismani/duzeltme-listesi) | Yol haritası H6: tek düzeltme listesi, masada sıradaki iş, yol haritasında yedek, jüri kararından sonra geri dönüş | #170 | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Word, Safari ve öğrenci denenmedi |
 | T | tez-danismani (tez-danismani/veri-asamasi) | Yol haritası H7: "Veri toplama ve çözümleme" aşaması, yöntem sorusu, sabit alan ve yöntem soruları | #174 | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Safari, öğrenci ve alan danışmanı denenmedi |
-| T | tez-danismani (tez-danismani/yol-sekme-kaybi) | Yol haritasında sessiz kayıp: iki sekme, açık kalan kurulum formu, yedekten açma, okunamayan kayıt (ikinci denetim Y1, O3) | #PRNO | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Safari ve telefon denenmedi |
+| T | tez-danismani (tez-danismani/yol-sekme-kaybi) | Yol haritasında sessiz kayıp: iki sekme, açık kalan kurulum formu, yedekten açma, okunamayan kayıt (ikinci denetim Y1, O3) | #178 | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Safari ve telefon denenmedi |
 
 ## 27 Ekim 2026: Ürün modeli önerisi
 
