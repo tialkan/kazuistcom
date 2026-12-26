@@ -8,8 +8,7 @@ Yol kısaltmaları: `K/` = `apps/web/src/app/kazu/_cekirdek/`, `B/` = `apps/web/
 `apps/web/src/server/auth/`, `G/` = `packages/ai-gateway/`, `E/` = `tests/e2e/specs/`.
 
 Durum: **test** (bir test düşer), **kod** (kod okumasıyla doğrulandı, onu tutan test gösterilmedi), **kurulumda** (sunucu
-kurulunca denetlenir), **elle** (ekibin yapacağı iş; kodda karşılığı yok), **H7** (veri toplama aşaması birleşince
-doğrulanacak), **kanıt yok** (yayından önce karar ister). "Elle" ve "kurulumda" satırlarının da bugün kanıtı yoktur: ilki
+kurulunca denetlenir), **elle** (ekibin yapacağı iş; kodda karşılığı yok), **kanıt yok** (yayından önce karar ister). "Elle" ve "kurulumda" satırlarının da bugün kanıtı yoktur: ilki
 ekibin taahhüdü, ikincisi kurulumda denetlenecek ayardır.
 
 ## Kazu'ya sor
@@ -66,7 +65,7 @@ ekibin taahhüdü, ikincisi kurulumda denetlenecek ayardır.
 | Taslak, yol haritası, rehber işaretleri cihazda kalır | gizlilik 1 ve 3, aydinlatma 2, kosullar 7 | `infra/docker-compose.launch.yml:183`; `apps/web/src/app/rehberler/_alan/ilerleme.ts` | kod |
 | Düzeltme listesi: en çok 300 satır, sağlayıcıya ve hesaba gitmez, yedeğe girer | cerezler 2, gizlilik 1 | `K/__tests__/duzeltme.test.ts:52`; `E/kazu-duzeltme.spec.ts:137`, `E/kazu-duzeltme.spec.ts:321` | test |
 | Kullanım kaydı en çok 1.000 satır | cerezler 2 | `K/yz-kayit.ts:10` | kod |
-| `kazu.yol.v1`: yönteminiz, veri toplama ve çözümleme notlarınız | cerezler 2 | H7 dalındaki istek `tez-danismani-veri-asamasi` ve e2e testi `kazu-veri` | H7 |
+| `kazu.yol.v1`: yönteminiz, veri toplama ve çözümleme notlarınız | cerezler 2 | `K/yolculuk.ts` `YONTEM`, `VERI`; kaydın yazıldığı: `E/kazu-veri.spec.ts:43`; sağlayıcıya ve sunucuya gitmediği: `E/kazu-veri.spec.ts:99` | test |
 | Çıkış ve hesap silme bu kayıtları kaldırmaz | cerezler 2, gizlilik 3 | `kazu.` anahtarlarını temizleyen kod yok | kod |
 | Dört giriş çerezi, süreleri; "Beni hatırla" boşsa oturum en geç bir günde biter | cerezler 1 | `A/auth.ts:202`; `A/__tests__/beni-hatirla.test.ts:277` (kutu boş), `A/__tests__/beni-hatirla.test.ts:286` (kutu işaretli); `E/hesap.spec.ts:378` | test |
 | Çerezler HttpOnly, Secure, SameSite=Lax | cerezler 1, gizlilik 2 | `A/auth.ts:204`; `E/hesap.spec.ts:24` | test; Secure yalnız üretimde |
