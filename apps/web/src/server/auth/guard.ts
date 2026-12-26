@@ -1,6 +1,7 @@
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { logRequestError } from '@kazuist/log';
 import { eq } from 'drizzle-orm';
+import { BodyTooLarge } from '../body.ts';
 import { getAuthContext, type AuthContext } from './context.ts';
 import { schema } from './db.ts';
 import { apiError, rateLimited } from './http.ts';
@@ -126,9 +127,10 @@ export function withAuth(opts: GuardOptions, handler: Handler) {
 /**
  * Structured log of an unexpected error (plan 14.7, ADR-0039): method, path, requestId and the sanitized error
  * (class, SQLSTATE, constraint, table, column; @kazuist/log); no message, body, query, header or personal data.
- * The same requestId goes to the client.
+ * The same requestId goes to the client. A body over its limit is the caller's error: 413, no log line.
  */
 export function internalError(req: Request, err: unknown): Response {
+  if (err instanceof BodyTooLarge) return apiError('payload_too_large');
   return apiError('internal', undefined, {}, logRequestError('api', req, err));
 }
 

@@ -16,7 +16,9 @@ export interface Kayit extends Surum {
 export interface Ayrilan {
   no: string;
   tarih: string;
-  neden: 'baska-sekme' | 'eski-surum' | 'yarim-kayit' | 'degistirildi';
+  neden: 'baska-sekme' | 'eski-surum' | 'yarim-kayit' | 'degistirildi' | 'okunamadi';
+  /** Left out: a draft of the desk. */
+  tur?: 'yolculuk';
   veri: string;
 }
 /** `eski`: another page wrote since; nothing was written. `dolu`: no room, or the storage refused. */
@@ -30,6 +32,23 @@ export interface Depo {
   ayir(a: Ayrilan): Promise<boolean>;
   ayrilanlar(): Promise<Ayrilan[]>;
   sil(no: string): Promise<void>;
+}
+
+/**
+ * Keeps a text apart, once. True only when the copy was read back: callers replace or remove the other one on it. Drafts
+ * and thesis journeys share this.
+ */
+export async function ayriSakla(
+  d: Depo,
+  veri: string,
+  neden: Ayrilan['neden'],
+  tur?: Ayrilan['tur'],
+): Promise<boolean> {
+  const saklandi = async () => (await d.ayrilanlar().catch(() => [])).some((a) => a.veri === veri);
+  if (await saklandi()) return true;
+  const no = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  const a: Ayrilan = { no, tarih: new Date().toISOString(), neden, ...(tur ? { tur } : {}), veri };
+  return (await d.ayir(a)) && saklandi();
 }
 
 export const ESKI_ANAHTAR = 'kazu.taslak.v1';

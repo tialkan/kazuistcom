@@ -59,7 +59,7 @@ export const yedekAdi = (an = new Date()) =>
   `kazuist-yedek-${new Intl.DateTimeFormat('sv-SE').format(an)}.json`;
 
 export type YedekSonucu =
-  | { ok: true; yedek: YedekIcerigi }
+  | { ok: true; yedek: YedekIcerigi; tarih: string }
   /** `bicim`: not a backup file of Kazuist. `surum`: written by another version. `tanimaz`: content named in `turler`. */
   | { ok: false; neden: 'bicim' | 'surum' | 'buyuk' }
   | { ok: false; neden: 'tanimaz'; turler: string[] };
@@ -83,6 +83,7 @@ export function yedekCoz(metin: string): YedekSonucu {
     if (yolculuk && !yolculukCoz(JSON.stringify(yolculuk))) return { ok: false, neden: 'bicim' };
     return {
       ok: true,
+      tarih: v.data.tarih,
       yedek: {
         taslak: taslak ? baglantisiz({ ...taslak, baslik }) : null,
         yolculuk: yolculuk ? baglantisiz(yolculuk) : null,

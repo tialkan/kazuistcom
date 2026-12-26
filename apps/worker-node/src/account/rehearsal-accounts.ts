@@ -1,6 +1,7 @@
 import type { AccountPurgePayload } from '@kazuist/contracts';
 import { enqueueJob } from '@kazuist/db/jobs';
 import type { SqlClient } from '../queue.ts';
+import { isRehearsalAddress } from './rehearsal-address.ts';
 
 /**
  * Closes the made up accounts of the closed rehearsal (docs/runbook/ilk-kurulum.md 7). Works from a list of addresses,
@@ -28,10 +29,6 @@ export interface RehearsalReport {
   count: number;
   outcome: 'listed' | 'queued' | 'refused_line' | 'refused_count';
 }
-
-/** A made up address: the reserved domain, or a local part that starts with `prova-` on any real domain. */
-export const isRehearsalAddress = (email: string): boolean =>
-  /^[^\s@]+@example\.invalid$/.test(email) || /^prova-[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 interface Row {
   id: string;

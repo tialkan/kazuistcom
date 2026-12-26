@@ -1,6 +1,6 @@
 {
   "slug": "makale",
-  "guncelleme": "2026-11-07",
+  "guncelleme": "2026-12-26",
   "baslik": "Makale yazım rehberi",
   "ozet": "Hukuk makalesini konudan gönderime kadar on iki adımda yazın. Her adımda ne yapacağınızı, nelere dikkat edeceğinizi ve ilgili kaynak aramasını bulursunuz.",
   "adimlar": [
@@ -77,8 +77,8 @@
     {
       "id": "m11",
       "baslik": "Dili, biçimi ve benzerliği denetleyin",
-      "aciklama": "Metni yüksek sesle okuyun, hataları kâğıt üzerinde arayın. Yapay zekâ yazı alışkanlıklarını Kazuist yazım kurallarıyla tarayın. Benzerlik raporu alıyorsanız raporu sayıyla değil, işaretlenen yerlerin kaynağıyla birlikte okuyun.",
-      "ipucu": "Kurumunuz ya da dergi yapay zekâ kullanımının beyanını istiyorsa kullandıysanız beyan edin. Kazuist yazım kuralları metni gizlemek için değil, kötü yazı alışkanlıklarını ayıklamak için yazıldı.",
+      "aciklama": "Metni yüksek sesle okuyun, hataları kâğıt üzerinde arayın. Yapay zekâ metinlerinde sık görülen içi boş kalıpları ayıklayın. Benzerlik raporu alıyorsanız raporu sayıyla değil, işaretlenen yerlerin kaynağıyla birlikte okuyun.",
+      "ipucu": "Kurumunuz ya da dergi yapay zekâ kullanımının beyanını istiyorsa kullandıysanız beyan edin. Kalıpları ayıklamak bu beyanın yerine geçmez.",
       "baglanti": { "href": "/tespit", "etiket": "Yazım kuralları ve iz denetleyicisi" }
     },
     {

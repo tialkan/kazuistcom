@@ -1,3 +1,47 @@
+## 26 Aralık 2026, orkestra: ikinci denetim toplu dalı ve boşta kalan bağlantı (dalga-3/denetim-toplu)
+
+- `main`'in d151832 koşusunda bir e2e testi `ECONNRESET` ile düştü (kod aynı ağaçla PR'da geçmişti). Neden: Node boşta kalan
+  bağlantıyı 5 saniyede kapatıyor. Traefik kendi ucunu 90 saniye açık tuttuğu için aynı kopma canlıda da olabilirdi. Web imajı artık
+  `KEEP_ALIVE_TIMEOUT=95000` ile çalışır; Traefik'in `idleConnTimeout` değeri artırılırsa bu da artmalıdır.
+- Tarık'ın yapacağı işlerin tek listesi `docs/yol-haritasi.md` bölüm 6'dadır.
+
+## 26 Aralık 2026, kimlik: istek gövdesi sınırı ve kayıt kapısı (kimlik/istek-siniri)
+
+- İstek gövdesi yalnız `apps/web/src/server/body.ts` üzerinden okunur; öntanım 64 KB, daha büyüğü gereken uç sınırını kendisi verir
+  (özet doğrulama, kısaltma denetimi, `/kazu` belgeleri, dosya yükleme). `test/istek-siniri.test.ts` tip denetleyicisiyle bakar:
+  gövdeyi başka yerde okuyan yeni uç testi düşürür.
+- Kendi try/catch'i olan uç `BodyTooLarge`'ı yeniden atmalı, yoksa 413 yerine 500 döner.
+- Sayfa yollarının sınırı ayrı yerdedir: `next.config.ts`, `proxyClientMaxBodySize`. Sunucu eylemi (server action) eklenirse bu değer
+  gözden geçirilir.
+- Üretimde kullanım koşulları ya da aydınlatma metni taslakken yeni hesap açılmaz (`server/auth/sign-up-gate.ts`); metinler
+  `yayinda` olunca kendiliğinden açılır. Prova adresi kuralı tek yerde, `apps/worker-node/src/account/rehearsal-address.ts`: web imajı
+  worker paketlerini taşımadığı için bu dosyaya import eklenmez.
+- Hesap silme, kod satırlarını tam tanımlayıcıyla siler. Better Auth'a yeni bir kod türü eklenirse `purge.ts`'e de yazılır.
+
+## 26 Aralık 2026, on-yuz: ikinci denetimin küçük bulguları (on-yuz/denetim-duzeltme, O2, D1, D2, D3)
+
+- Ana sayfada iki yol var: "Yazmaya başlayın" (`/kazu`) ve "Yol haritanızı görün" (`/kazu/yol`). `/lansman`'a hiçbir yerden bağlantı
+  yok; sayfa duruyor, akıbeti Tarık'ın kararı.
+- Word'e yazılan her metin `kazu/_cekirdek/xml-metni.ts`'den geçer; yeni bir Word yazıcısı da onu kullanmalıdır. Kapalı `/yazma`
+  araçlarının yazıcıları (`docx-uret.ts`, `kisaltmalar.ts`) kullanmıyor.
+- Rehber metni kapatılabilen bir aracı adıyla anmaz, yalnız bağlantı verir; bağlantı bayrağa uyar. Dar yayın testi adları da arar
+  (`KAPALI_ARAC`), `/hukuki` ve `/tr` dışında.
+- `/fiyatlar` "kime" sütunu hesabın nerede gerektiğini söyler. plan.md 4.2 satırı hâlâ "Hesabı olan herkes" der; `planlar` onunla
+  birebir kalır, gösterilen metin `gorunenPlanlar`'dadır.
+
+## 26 Aralık 2026, tez-danismani: yol haritasında sekme, yedek ve bozuk kayıt kaybı (tez-danismani/yol-sekme-kaybi, Y1 ve O3)
+
+- `yerelKopya.yaz` yazmadan önce kaydı son gördüğüyle karşılaştırır; farklıysa yazmaz, `eski` olur ve `oku()` çağrılana dek susar.
+  Kaydı okumadan `yaz` çağıran yeni kod, dolu kaydın üstüne yazamaz.
+- Öbür sekme bu sayfadakini görmüş olarak yazdıysa sayfa onu izler; görmeden yazdıysa ekrandaki hâl ayrı kopya olur. Kanıt kayıttaki
+  `gordugu` özetidir; `storage` olayının `oldValue`'su tek başına yetmez (aynı anda iki yazma). `gordugu` yolculuğun parçası değildir,
+  `oku` onu atar.
+- Yolculuk kopyaları taslaklarla aynı depodadır, `tur: 'yolculuk'` ile ayrılır: masa yalnız taslakları, `/kazu/yol` yalnız yolculukları
+  listeler. Yeni depo anahtarı yok. `ayriSakla` ikisinin ortak yazma ve geri okuma yoludur.
+- Açılamayan kayıt (bozuk ya da daha yeni sürüm) silinmez: `okunamadi` nedeniyle olduğu gibi ayrılır, yalnız indirilir.
+- Hukuki metin cümlesi hukuk-uyum'da: `docs/istekler/tez-danismani-yol-sekme-kaybi.md`.
+- **Denenmedi:** gerçek Safari, telefon, iki ayrı pencerede gerçek öğrenci; aynı anda yazma yalnız birim testte kuruldu.
+
 ## 26 Aralık 2026, kimlik: prova hesapları ve www (kimlik/prova-hesaplari)
 
 - `node dist/rehearsal-accounts.js` (worker-node kabı): listeden okur, `--delete=<listelenen sayı>` olmadan yazmaz. Tek reddedilen
