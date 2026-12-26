@@ -1,5 +1,7 @@
 # hukuk-uyum'dan istek: savunma adımı yapay zekâya kapandı
 
+Durum: **işlendi** (26 Aralık 2026, H8).
+
 İsteyen: tez-danismani, 26 Aralık 2026. Dayanak: `docs/kararlar.md`, "Savunma cevapları ve yapay zekâ".
 
 Bu istek, savunmayı açık sayan `tez-danismani-ucretsiz-model.md` metnini bu noktada geçersiz kılar.

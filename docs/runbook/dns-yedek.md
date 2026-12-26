@@ -66,6 +66,10 @@ ADR-0033 staging sunucusunu kaldırdı; kapalı prova üretim sunucusunda, geçi
 ### Yayın günü kaydı (onayınızla)
 
 1. DNS yedeği yeniden alınır (önceki `kazuist.com` A ve CNAME değerleri dosyada).
-2. `kazuist.com` A kaydı sunucu IP'sine, DNS only; `www` için A ya da CNAME (kanonik alana yönlendirme uygulamadadır).
+2. `kazuist.com` A kaydı sunucu IP'sine, DNS only.
+   `www` kaydı isteğe bağlıdır ve yalnız Tarık'ın onayıyla açılır. Uygulama `www.kazuist.com` isteğini 308 ile
+   `https://kazuist.com` altındaki aynı yola gönderir (`apps/web/next.config.ts`). Önce Coolify > web > Domains alanına
+   `https://www.kazuist.com:3000` eklenir ve Deploy yapılır, sonra `www` A kaydı aynı IP'ye, DNS only. Kayıt bugün varsa
+   ne yapılacağına yedek alınırken Tarık karar verir.
 3. Doğrulama: `dig +short kazuist.com @1.1.1.1`, `dagitim.md` "Dış kabul testleri".
 4. Geri alma: yedekteki önceki değerler elle yazılır (`geri-alma.md`).

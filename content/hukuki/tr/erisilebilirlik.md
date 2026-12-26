@@ -4,12 +4,13 @@ slug: erisilebilirlik
 route: /hukuki/erisilebilirlik
 lang: tr
 binding: true
-version: 2026-11-15.1
-date: 2026-11-15
+version: 2026-12-26.1
+date: 2026-12-26
 status: taslak
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 15 Kasım 2026. Mevcut sayfanın güncellenmiş hâlidir. Koyu tema
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 26 Aralık 2026. Kaynak kurumların PDF belgeleriyle ilgili
+> sınırlama, belgeler ilk yayında gösterilmediği için çıkarıldı (ADR-0047). Koyu tema
 > iddiası çıkarıldı (plan 12 madde 2: 1.0'da karanlık tema yok). Atıf ağı üretimde gösterilmediği için (ADR-0038
 > madde 8) atıf ağının tablo görünümü maddesi çıkarıldı; modül açıldığında geri eklenir. Uygunluk durumu yayın
 > öncesi ölçümle (review.md P10) doldurulur; ölçüm sonucu gelmeden yayımlanmaz. 10 iş günü cevap süresi varsayılan
@@ -34,8 +35,7 @@ sonucu gelmeden "tam uygun" ifadesiyle yayımlanmaz.
 
 ## Bilinen sınırlamalar
 
-Kaynak kurumlardan gelen bazı belgeler (PDF) erişilebilir biçimde olmayabilir. Ölçümde bulunan diğer sınırlamalar
-bu bölüme yazılır.
+[DOĞRULANACAK: ölçümde bulunan sınırlamalar; bulunmadıysa bu bölüm çıkarılır].
 
 ## Geri bildirim
 

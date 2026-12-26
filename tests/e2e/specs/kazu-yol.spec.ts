@@ -99,7 +99,10 @@ test('a student who collects data from people is stopped at the permissions befo
   await expect(uyari).toBeVisible();
   await page.getByLabel('Onay tarihi').fill('2026-12-01');
   await expect(uyari).toBeVisible();
-  // Marking the stage as finished does not silence it, and the writing stage repeats it.
+  // Marking the stage as finished does not silence it, and the data and writing stages repeat it.
+  await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Veri toplama ve çözümleme' })).toBeVisible();
+  await expect(uyari).toBeVisible();
   await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Araştırma ve yazım' })).toBeVisible();
   await expect(uyari).toBeVisible();
@@ -142,7 +145,7 @@ test('a survey with company data shows both notes, and a laboratory brings no la
   await page.getByRole('button', { name: 'Bu işe git' }).click();
   await expect(page.getByRole('button', { name: 'Bu aşamayı tamamladım' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(simdi(page)).toContainText('Araştırma ve yazım');
+  await expect(simdi(page)).toContainText('Veri toplama ve çözümleme');
 });
 
 test('an answer about the data saved before there were five sources opens as it was', async ({ page }) => {
@@ -266,7 +269,7 @@ test('the field changes the first questions, and the search opens at the source'
   await page.getByRole('checkbox', { name: 'Danışmanım atandı' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
   const konu = page.getByRole('region', { name: 'Tez konusu ve araştırma sorusu' });
-  await expect(konu).toContainText('Asıl bakacağınız sonuç ölçütü tek mi?');
+  await expect(konu).toContainText('En çok hangi sonuca bakacaksınız');
   await page.getByLabel('Arama sözcükleri').fill('uyku & bellek');
   const q = 'uyku%20%26%20bellek';
   // Addresses only: the test never leaves the site.

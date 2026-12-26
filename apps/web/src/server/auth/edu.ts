@@ -1,4 +1,4 @@
-import { and, desc, eq, gt, isNotNull, lt, sql } from 'drizzle-orm';
+import { and, desc, eq, gt, lt, sql } from 'drizzle-orm';
 import { writeAudit } from './audit.ts';
 import type { Db } from './db.ts';
 import { schema } from './db.ts';
@@ -7,7 +7,7 @@ import type { Mailer } from './mailer.ts';
 
 export const EDU_CODE_TTL_MS = 10 * 60 * 1000;
 export const EDU_MAX_ATTEMPTS = 5;
-/** Verification is renewed yearly (plan 10.1/3). */
+/** How long a verification counts for the student allowance (ara/_sunucu/ozet.ts); the role itself has no end date. */
 export const EDU_VALID_MS = 365 * 24 * 60 * 60 * 1000;
 
 /** edu.tr itself and every sub domain (ogr.example.edu.tr, example.edu.tr). */
@@ -175,46 +175,4 @@ export async function confirmEduVerification(
     subjectId: userId,
   });
   return 'verified';
-}
-
-/**
- * Yearly renewal: revoke the student role where the last verification is older than a year.
- * Meant for a daily job; returns the user ids that were revoked.
- */
-export async function expireEduVerifications(db: Db, secret: string, now: Date): Promise<string[]> {
-  const cutoff = new Date(now.getTime() - EDU_VALID_MS);
-  const verified = await db
-    .select({ userId: schema.profiles.userId })
-    .from(schema.profiles)
-    .where(eq(schema.profiles.eduVerified, true));
-  const revoked: string[] = [];
-  for (const { userId } of verified) {
-    const [fresh] = await db
-      .select({ id: schema.eduVerifications.id })
-      .from(schema.eduVerifications)
-      .where(
-        and(
-          eq(schema.eduVerifications.userId, userId),
-          isNotNull(schema.eduVerifications.verifiedAt),
-          gt(schema.eduVerifications.verifiedAt, cutoff),
-        ),
-      )
-      .limit(1);
-    if (fresh) continue;
-    await db
-      .update(schema.profiles)
-      .set({ eduVerified: false, updatedAt: now })
-      .where(eq(schema.profiles.userId, userId));
-    await db
-      .delete(schema.userRoles)
-      .where(and(eq(schema.userRoles.userId, userId), eq(schema.userRoles.roleId, 'ogrenci_dogrulanmis')));
-    await writeAudit(db, secret, {
-      actorId: null,
-      action: 'edu.expired',
-      subjectType: 'user',
-      subjectId: userId,
-    });
-    revoked.push(userId);
-  }
-  return revoked;
 }

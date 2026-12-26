@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
+import { adresiDogrula } from './_eposta.ts';
 import { kayitliMetin } from './_kazu-depo.ts';
 
 /**
@@ -11,7 +12,18 @@ import { kayitliMetin } from './_kazu-depo.ts';
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const LISTE = 'kazu.duzeltme.v1';
 const YOL = 'kazu.yol.v1';
-const YL = ['danisman', 'konu', 'oneri', 'dersler', 'izinler', 'yazim', 'teslim', 'savunma', 'sonrasi'];
+const YL = [
+  'danisman',
+  'konu',
+  'oneri',
+  'dersler',
+  'izinler',
+  'veri',
+  'yazim',
+  'teslim',
+  'savunma',
+  'sonrasi',
+];
 const DR = [
   'danisman',
   'konu',
@@ -19,6 +31,7 @@ const DR = [
   'yeterlik',
   'oneri',
   'izinler',
+  'veri',
   'izleme',
   'yazim',
   'teslim',
@@ -77,19 +90,22 @@ async function masa(page: Page, baslik = 'Düzeltme denemesi') {
   await expect(panel(page)).toBeVisible();
 }
 
+/** Signs up and proves the address: without that the account keeps no copy. */
 async function uyeOl(page: Page, baseURL: string | undefined) {
+  const email = `kalite-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`;
   const uye = await page.request.post('/api/auth/sign-up/email', {
     headers: {
       origin: new URL(baseURL ?? 'http://localhost:3300').origin,
       'x-real-ip': `203.0.113.${Math.floor(Math.random() * 250) + 1}`,
     },
     data: {
-      email: `kalite-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.invalid`,
+      email,
       password: `kalite-${Math.random().toString(36).slice(2)}-Parola1`,
       name: 'Kalite Deneme',
     },
   });
   expect(uye.status()).toBe(200);
+  await adresiDogrula(page, email, baseURL);
 }
 
 test('every job that says to write leads to a field', async ({ context }) => {
@@ -103,6 +119,10 @@ test('every job that says to write leads to a field', async ({ context }) => {
     ['izinler', '3', 'yl'],
     ['izinler', '4', 'yl'],
     ['izinler', '5', 'yl'],
+    ['veri', '1', 'yl'],
+    ['veri', '2', 'yl'],
+    ['veri', '3', 'yl'],
+    ['veri', '5', 'dr'],
     ['sonrasi', '1', 'yl'],
     ['sonrasi', '3', 'yl'],
   ];
@@ -110,7 +130,10 @@ test('every job that says to write leads to a field', async ({ context }) => {
     // All jobs before this one are ticked, so it is the next one.
     const once = ['y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
     const y = yolculuk(duzey, asama, {
-      isler: Object.fromEntries(once.slice(0, once.indexOf(is)).map((n) => [`${asama}.${n}`, true])),
+      isler: {
+        ...Object.fromEntries(once.slice(0, once.indexOf(is)).map((n) => [`${asama}.${n}`, true])),
+        'kur.veri': true,
+      },
       alanlar: { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' },
     });
     // A fresh page each time: WebKit under Playwright now and then stops drawing after many quick reloads.
