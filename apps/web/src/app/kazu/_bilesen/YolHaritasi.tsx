@@ -227,6 +227,7 @@ export function YolHaritasi({
    * the copy is there.
    */
   const [geride, setGeride] = useState<'ayriliyor' | 'saklandi' | 'saklanamadi' | null>(null);
+  const [taslaksiz, setTaslaksiz] = useState(false);
   const [bildirim, setBildirim] = useState(ilkBildirim);
   const [kopyalar, setKopyalar] = useState<Ayrilan[]>([]);
   const kopyalariOku = () => void yolKopyalari().then(setKopyalar);
@@ -269,13 +270,13 @@ export function YolHaritasi({
       son.current = yeni;
       if (!fark) return;
       setY(yeni);
-      setBildirim(Y.sekme.guncellendi);
+      setBildirim(kuruyor ? `${Y.sekme.guncellendi} ${Y.sekme.formYenilendi}` : Y.sekme.guncellendi);
       // The setup form holds answers of its own, given over the older journey.
       setKurNo((n) => n + 1);
     };
     window.addEventListener('storage', yazildi);
     return () => window.removeEventListener('storage', yazildi);
-  }, [yerel]);
+  }, [yerel, kuruyor]);
   const kaybolur = kayitHatasi || geride === 'saklanamadi';
   useEffect(() => {
     if (!kaybolur) return;
@@ -334,6 +335,17 @@ export function YolHaritasi({
     setKayitHatasi(false);
     setBildirim(null);
   };
+  /** The backup of a page that fell behind: what is on the page, and the draft of the desk like any other backup. */
+  const geridekiniIndir = async () => {
+    try {
+      const taslak = await (await import('./yol-yedegi.ts')).masadakiTaslak();
+      setTaslaksiz(false);
+      yedekIndir(taslak, son.current);
+    } catch {
+      setTaslaksiz(true);
+      yedekIndir(null, son.current, false);
+    }
+  };
   const gunceliAc = async () => {
     if ((await ekraniAyir('baska-sekme')) || window.confirm(Y.sekme.birakOnay)) yenidenAc();
   };
@@ -352,7 +364,8 @@ export function YolHaritasi({
           saklanamadi={geride === 'saklanamadi'}
           saklandi={geride === 'saklandi'}
           onGuncel={() => void gunceliAc()}
-          onIndir={() => yedekIndir(null, son.current)}
+          taslaksiz={taslaksiz}
+          onIndir={() => void geridekiniIndir()}
         />
       ) : null}
       <div className="yol-govde" inert={!!geride}>
@@ -408,11 +421,14 @@ export function YolHaritasi({
 function GerideUyarisi({
   saklandi,
   saklanamadi,
+  taslaksiz,
   onGuncel,
   onIndir,
 }: {
   saklandi: boolean;
   saklanamadi: boolean;
+  /** The file just given has no draft in it, because the draft could not be read. */
+  taslaksiz: boolean;
   onGuncel: () => void;
   onIndir: () => void;
 }) {
@@ -423,7 +439,8 @@ function GerideUyarisi({
   return (
     <div className="kazu-sekme yol-geride" role="alert" ref={kutu} tabIndex={-1}>
       <p>
-        {S.degisti} {saklandi ? S.saklandi : saklanamadi ? S.saklanamadi : null}
+        {S.degisti} {saklandi ? S.saklandi : saklanamadi ? S.saklanamadi : null}{' '}
+        {taslaksiz ? S.taslaksiz : null}
       </p>
       <p className="kazu-sor__eylem">
         <button type="button" className="kazu-ikincil" onClick={onGuncel}>
