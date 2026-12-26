@@ -114,6 +114,54 @@ for (const [yon, geride] of [
     await expect(kopyalar(eski)).toHaveCount(0);
   });
 
+test('an answer of Kazu that arrives late does not undo what another tab wrote meanwhile', async ({
+  context,
+}) => {
+  const alinti = 'hangi koşulda ihlal eder';
+  await hazirla(context, JSON.stringify(yolculuk({ 'konu.soru': `Kamera özel hayatı ${alinti}?` })));
+  const a = await context.newPage();
+  await a.addInitScript(() => {
+    localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: 'izin', tarih: '2026-12-01' }));
+    sessionStorage.setItem(
+      'kazuist.byok.v1',
+      JSON.stringify({
+        v: 1,
+        provider: 'openrouter',
+        model: 'anthropic/claude-haiku-5.5',
+        apiKey: 'sk-or-v1-test-0000000000000000000000000000000000',
+        zdr: false,
+      }),
+    );
+  });
+  let birak = () => {};
+  const bekle = new Promise<void>((r) => (birak = r));
+  let soruldu = false;
+  await a.route('https://openrouter.ai/api/v1/chat/completions', async (route) => {
+    soruldu = true;
+    await bekle;
+    const satirlar = [
+      { t: 'yorum', alan: 'A1', alinti, tur: 'belirsiz', metin: 'Geç gelen yorum: bir koşul seçin.' },
+      { t: 'son' },
+    ];
+    const content = satirlar.map((s) => JSON.stringify(s)).join('\n');
+    await route.fulfill({
+      headers: { 'content-type': 'text/event-stream', 'access-control-allow-origin': '*' },
+      body: `data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\ndata: [DONE]\n\n`,
+    });
+  });
+  await a.goto('/kazu/yol', HAZIR);
+  await a.getByRole('button', { name: "Kazu'ya sor" }).click();
+  await a.getByRole('button', { name: 'Onaylıyorum, gönder' }).click();
+  await expect.poll(() => soruldu).toBe(true);
+  const b = await ac(context);
+  await sinir(b).fill(UZUN);
+  await expect(sinir(a)).toHaveValue(UZUN);
+  birak();
+  await expect.poll(() => kayit(a)).toContain('Geç gelen yorum');
+  expect(await kayit(a)).toContain(UZUN);
+  await expect.poll(() => kayit(b)).toContain('Geç gelen yorum');
+});
+
 test('when the copy cannot be kept, the page says so and still gives the file', async ({ context }) => {
   await hazirla(context, JSON.stringify(yolculuk({ 'konu.soru': 'İlk soru?' })));
   const a = await context.newPage();
@@ -249,11 +297,12 @@ for (const [ad, ham] of [
   ['broken', '{"duzey":"yl","yariyil":2,"alanlar":{"konu.soru":"Yarım kalan so'],
   ['of a later version', JSON.stringify({ ...yolculuk({ 'konu.soru': 'Yarının sorusu?' }), duzey: 'sy' })],
 ] as const) {
-  test(`a record that is ${ad} is not written over by the setup form`, async ({ context }) => {
+  test(`a record that is ${ad} is not written over by the setup form`, async ({ context }, info) => {
     await hazirla(context, ham);
     const a = await ac(context);
     await expect(a.getByText('açılamayan bir yol haritası kaydı var')).toBeVisible();
     expect(await kayit(a)).toBe(ham);
+    await axeGate(a, info, `yol, açılamayan kayıt, ${ad}`);
     await formuDoldur(a);
     await kur(a);
     await expect(soru(a)).toBeVisible();

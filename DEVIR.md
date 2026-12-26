@@ -1,3 +1,16 @@
+## 26 Aralık 2026, tez-danismani: yol haritasında sekme, yedek ve bozuk kayıt kaybı (tez-danismani/yol-sekme-kaybi, Y1 ve O3)
+
+- `yerelKopya.yaz` yazmadan önce kaydı son gördüğüyle karşılaştırır; farklıysa yazmaz, `eski` olur ve `oku()` çağrılana dek susar.
+  Kaydı okumadan `yaz` çağıran yeni kod, dolu kaydın üstüne yazamaz.
+- Öbür sekme bu sayfadakini görmüş olarak yazdıysa sayfa onu izler; görmeden yazdıysa ekrandaki hâl ayrı kopya olur. Kanıt kayıttaki
+  `gordugu` özetidir; `storage` olayının `oldValue`'su tek başına yetmez (aynı anda iki yazma). `gordugu` yolculuğun parçası değildir,
+  `oku` onu atar.
+- Yolculuk kopyaları taslaklarla aynı depodadır, `tur: 'yolculuk'` ile ayrılır: masa yalnız taslakları, `/kazu/yol` yalnız yolculukları
+  listeler. Yeni depo anahtarı yok. `ayriSakla` ikisinin ortak yazma ve geri okuma yoludur.
+- Açılamayan kayıt (bozuk ya da daha yeni sürüm) silinmez: `okunamadi` nedeniyle olduğu gibi ayrılır, yalnız indirilir.
+- Hukuki metin cümlesi hukuk-uyum'da: `docs/istekler/tez-danismani-yol-sekme-kaybi.md`.
+- **Denenmedi:** gerçek Safari, telefon, iki ayrı pencerede gerçek öğrenci; aynı anda yazma yalnız birim testte kuruldu.
+
 ## 26 Aralık 2026, kimlik: prova hesapları ve www (kimlik/prova-hesaplari)
 
 - `node dist/rehearsal-accounts.js` (worker-node kabı): listeden okur, `--delete=<listelenen sayı>` olmadan yazmaz. Tek reddedilen
