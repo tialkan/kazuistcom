@@ -53,22 +53,33 @@ export interface Teklif {
   platformYz: boolean;
   /** odemeAcik(): the iyzico credentials are set, so credits can be bought. */
   satisAcik: boolean;
+  /** The module that asks for an account (/ara: sourced summary and saving) is shown (yayin.ts). */
+  ozet?: boolean;
 }
 
 /** Promo credits are spent on platform AI calls and come with the credit system, so both have to be on. */
 export const promosyonVar = (t: Teklif): boolean => t.platformYz && t.satisAcik;
 
+/** Kazu, the journey and the guides need no account (terms of use, section 4); what does need one is named. */
+const kime = (t: Teklif): string =>
+  t.platformYz
+    ? 'Herkes; günlük hak için hesap gerekir'
+    : t.ozet
+      ? 'Herkes; kaynaklı özet ve kaydetme için hesap gerekir'
+      : 'Herkes; hesap gerekmez';
+
 /**
- * Plan rows as offered right now. With the platform AI on and sales open this is plan 4.2 verbatim. Without the
- * platform AI the free plan cannot promise a daily allowance: it says that summaries run with the user's own key.
- * While sales are off the promo credit sentence is dropped.
+ * Plan rows as offered right now. With the platform AI on and sales open this is plan 4.2 but for who may use it free of
+ * charge, which the plan still ties to an account. Without the platform AI the free plan cannot promise a daily
+ * allowance: it says that the AI runs with the user's own key. While sales are off the promo credit sentence is dropped.
  */
 export function gorunenPlanlar(t: Teklif): Plan[] {
   return planlar.map((p) => {
     if (p.kod !== 'ucretsiz') return p;
+    const satir = { ...p, kime: kime(t) };
     if (!t.platformYz)
-      return { ...p, kredi: byok.teklif.ucretsizKrediByok, ozellik: byok.teklif.ucretsizOzellikByok };
-    return promosyonVar(t) ? p : { ...p, kredi: gunlukHak };
+      return { ...satir, kredi: byok.teklif.ucretsizKrediByok, ozellik: byok.teklif.ucretsizOzellikByok };
+    return promosyonVar(t) ? satir : { ...satir, kredi: gunlukHak };
   });
 }
 

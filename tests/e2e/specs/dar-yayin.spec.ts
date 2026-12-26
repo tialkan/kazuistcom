@@ -80,11 +80,28 @@ const adresler = (page: Page) =>
       .map((u) => u.pathname + u.search),
   );
 
+/**
+ * A closed tool by its name: a sentence sends the student there as well as a link does (second audit, D2). Words of
+ * ordinary use ("kısaltmalar cetveli", "arama") are not names.
+ */
+const KAPALI_ARAC =
+  /.{0,40}(?:Kazuist yazım kural|iz denetleyici|kaynaklı özet|Kaydettiklerim|Yazma zamanı|Kalemcik|Atıf ağı|\/tespit|\/yazma).{0,40}/gi;
+/** Texts about the service as a whole and the research pages: not the product's own directions. */
+const ANLATAN = /^\/(?:hukuki|tr|eski)(?:\/|$)/;
+/** What a visitor or a search engine reads: closed parts of the page included. */
+const yazilar = (page: Page) =>
+  page.evaluate(() => {
+    const govde = document.body.cloneNode(true) as HTMLElement;
+    govde.querySelectorAll('script, style').forEach((e) => e.remove());
+    return `${document.title}\n${document.querySelector('meta[name="description"]')?.getAttribute('content')}\n${govde.textContent}`;
+  });
+
 /** Follows every address once; returns the ones that answer 404 with the page that links to them. */
 async function dolas(page: Page, bas: string[], ilk: [string, string][] = []) {
   const kuyruk: [string, string][] = [...bas.map((b): [string, string] => [b, 'start']), ...ilk];
   const gorulen = new Set<string>();
   const olu: string[] = [];
+  const anilan: string[] = [];
   for (let k = kuyruk.shift(); k; k = kuyruk.shift()) {
     const [yol, nereden] = k;
     const u = new URL(yol, 'http://x');
@@ -101,9 +118,11 @@ async function dolas(page: Page, bas: string[], ilk: [string, string][] = []) {
       olu.push(`${yol} (from ${nereden})`);
       continue;
     }
+    if (DAR && !ANLATAN.test(u.pathname))
+      for (const m of (await yazilar(page)).matchAll(KAPALI_ARAC)) anilan.push(`${u.pathname}: ${m[0]}`);
     kuyruk.push(...(await adresler(page)).map((a): [string, string] => [a, u.pathname]));
   }
-  return { olu, gorulen };
+  return { olu, gorulen, anilan };
 }
 
 test('no public page links to a 404', async ({ page, request }) => {
@@ -118,12 +137,17 @@ test('no public page links to a 404', async ({ page, request }) => {
   // The page of the 404 itself is where a lost visitor starts again.
   await page.goto('/boyle-bir-sayfa-yok');
   const yitik = (await adresler(page)).map((a): [string, string] => [a, '404 page']);
-  const { olu, gorulen } = await dolas(
+  const { olu, gorulen, anilan } = await dolas(
     page,
-    ['/', '/kazu', '/kazu/yol', '/lansman', '/hesap/yz-anahtari', '/odeme', '/eski'],
+    ['/', '/kazu', '/kazu/yol', '/hesap/yz-anahtari', '/odeme', '/eski'],
     [...yitik, ...disaridan],
   );
   expect(olu).toEqual([]);
+  expect(anilan).toEqual([]);
+  // llms.txt is one file for every setting; the sitemap follows the flag.
+  expect(llms + (DAR ? harita : '')).not.toMatch(KAPALI_ARAC);
+  // The countdown is over: its page stays, but nothing leads to it.
+  expect(gorulen).not.toContain('/lansman');
   // The crawl really went through the site.
   for (const y of ['/rehberler/tez', '/rehberler/kontrol-listesi', '/hukuki/kosullar', '/fiyatlar', '/tr'])
     expect(gorulen, y).toContain(y);
@@ -157,8 +181,9 @@ test('the account pages link to no 404', async ({ page, baseURL }) => {
     data: { email: `dar-${Date.now()}-${son}@example.invalid`, password: `dar-${son}-Parola1`, name: 'Dar' },
   });
   expect(up.status(), await up.text()).toBe(200);
-  const { olu, gorulen } = await dolas(page, ['/hesap']);
+  const { olu, gorulen, anilan } = await dolas(page, ['/hesap']);
   expect(olu).toEqual([]);
+  expect(anilan).toEqual([]);
   for (const y of ['/hesap/verilerim', '/hesap/bildirimler', '/api/v1/me/export'])
     expect(gorulen, y).toContain(y);
 });

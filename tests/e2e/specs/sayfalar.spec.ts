@@ -44,12 +44,13 @@ async function imagesLoaded(page: Page) {
 }
 
 test.describe('product shell', () => {
-  test('home: welcome scene with one h1 and one call to action to /lansman', async ({ page }) => {
+  test('home: welcome scene with one h1, one way to write and one way to the journey', async ({ page }) => {
     const errors = await open(page, '/');
     await expect(page.locator('h1')).toHaveCount(1);
-    const cta = page.locator('.kzw-cta');
-    await expect(cta).toHaveCount(1);
-    await expect(cta).toHaveAttribute('href', '/lansman');
+    const yollar = page.getByRole('navigation', { name: "Kazuist'e giriş" }).getByRole('link');
+    await expect(yollar).toHaveText(['Yol haritanızı görün', 'Yazmaya başlayın']);
+    await expect(yollar.nth(0)).toHaveAttribute('href', '/kazu/yol');
+    await expect(yollar.nth(1)).toHaveAttribute('href', '/kazu');
     await expect(page.locator('.kzw-harf')).toHaveCount(7);
     // ADR-0032: Turkish only, no English link or language switch.
     await expect(page.locator('a[href="/en"]')).toHaveCount(0);
