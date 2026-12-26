@@ -1,5 +1,7 @@
 # İstek: süzgeç ve kullanım kaydı değişince eskiyen cümleler
 
+Durum: hukuk-uyum bölümü **işlendi** (26 Aralık 2026, H8).
+
 1. İsteyen: yz-gecidi, dal `yz-gecidi/suzgec`, 26 Aralık 2026.
 2. Gerekçe: Kazu'nun süzgeci ve kullanım kaydı değişti. Aşağıdaki cümleler bu dalla birlikte eksik ya da yanlış kalıyor.
    Dal bu dosyalara dokunmadı.

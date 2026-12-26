@@ -1,5 +1,7 @@
 # İstek: `byok_aktarma` kipinin sözleşmeden ve geçitten kaldırılması
 
+Durum: madde 4 **işlendi** (26 Aralık 2026, H8); 1, 2 ve 3 bekliyor.
+
 - İsteyen: kimlik. Dal: `kimlik/sunucu-kapilari`. Tarih: 26 Aralık 2026. Kaynak: bağımsız denetim, bulgu B14.
 - Kime: mimar (1, 2), yz-gecidi (3), hukuk-uyum (4).
 

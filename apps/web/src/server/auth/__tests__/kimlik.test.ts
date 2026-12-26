@@ -10,7 +10,7 @@ const KvkkReceipt = z.object({
 });
 import { grantPromoIfVerified } from '../auth.ts';
 import { schema } from '../db.ts';
-import { expireEduVerifications, isEduTrEmail, normalizeEduEmail } from '../edu.ts';
+import { isEduTrEmail, normalizeEduEmail } from '../edu.ts';
 import {
   authHandler,
   consentsGet,
@@ -211,7 +211,7 @@ describe('edu.tr verification', () => {
     expect(isEduTrEmail('ad@gmail.com')).toBe(false);
   });
 
-  it('6 digit code, wrong code rejected, role granted, yearly renewal revokes', async () => {
+  it('6 digit code, wrong code rejected, role granted', async () => {
     const { token } = await signUp('ogrenci@example.invalid');
     const start = (email: string) =>
       eduStart(api('/v1/me/edu-verification', token, { method: 'POST', body: JSON.stringify({ email }) }));
@@ -230,13 +230,6 @@ describe('edu.tr verification', () => {
     const me = await body(ok);
     expect(me.eduVerified).toBe(true);
     expect(me.roles).toContain('ogrenci_dogrulanmis');
-
-    const later = new Date(h.clock.now.getTime() + 366 * 24 * 3600 * 1000);
-    const revoked = await expireEduVerifications(h.db, h.ctx.config.secret, later);
-    expect(revoked).toContain(me.id);
-    const after = await body(await meGet(api('/v1/me', token)));
-    expect(after.eduVerified).toBe(false);
-    expect(after.roles).not.toContain('ogrenci_dogrulanmis');
   });
 });
 

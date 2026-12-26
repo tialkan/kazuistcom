@@ -5,7 +5,7 @@ import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   alanYaz,
-  asamalar,
+  asamaIsaretle,
   beyanBilgisi,
   beyanYaz,
   coz,
@@ -14,6 +14,7 @@ import {
   donemIsleri,
   ENSTITU_KURALLARI,
   enstituKurali,
+  gorunenAsamalar,
   isAlani,
   isSirasi,
   izinEksik,
@@ -33,10 +34,12 @@ import {
   VERI_KAYNAKLARI,
   veriKaynagiIsaretle,
   veriKaynaklari,
+  yontemi,
   type Asama,
   type AsamaId,
   type Duzey,
   type Yolculuk,
+  type Yontem,
 } from '../_cekirdek/yolculuk.ts';
 import type { PmDugum } from '../_cekirdek/analiz.ts';
 import type { Kimden } from '../_cekirdek/duzeltme.ts';
@@ -65,6 +68,7 @@ import {
   Sonuclar,
 } from './YolKartlari.tsx';
 import { YolYedegi } from './YolYedegi.tsx';
+import { YontemSec, YontemSorulari } from './Yontem.tsx';
 import { Kolaj, type KolajAdi } from '../../_kolaj/Kolaj.tsx';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
 import type { KurVerisi } from './kur-verisi.ts';
@@ -78,22 +82,49 @@ const gun = (iso: string) =>
   new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
 type AlanMetni = { etiket: string; ipucu?: string };
+/** What the method changes in the data stage: two jobs, two labels and a hint. */
+type YontemFarki = { deneme: string; plan?: string; cozum: string; ulasilan: string; sapma?: string };
 type AsamaMetni = { ad: string; ne: string; is: Record<string, string>; alan?: Record<string, AlanMetni> };
 /**
- * A master's proposal shares the fields of the doctoral one; its text and jobs are its own. At the defence only one hint
- * differs: the label goes to the model with the answer, the hint does not.
+ * A master's proposal shares the fields of the doctoral one; its text and jobs are its own. At the defence only hints
+ * differ, by level and by method: the label goes to the model with the answer, the hint does not. The labels of the data
+ * stage may follow the method, because nothing of that stage is sent.
  */
-function metin(id: AsamaId, d: Duzey): AsamaMetni {
-  if (d === 'yl' && id === 'oneri') return { ...Y.asamaYl.oneri, alan: Y.asama.oneri.alan };
-  if (d === 'yl' && id === 'savunma') {
+function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
+  const yl = y.duzey === 'yl';
+  const yontem = yontemi(y);
+  if (yl && id === 'oneri') return { ...Y.asamaYl.oneri, alan: Y.asama.oneri.alan };
+  if (id === 'savunma') {
     const m = Y.asama.savunma;
-    return { ...m, alan: { ...m.alan, katki: { ...m.alan.katki, ipucu: Y.asamaYl.savunma.ipucu.katki } } };
+    const orneklem = yontem && (Y.yontem.savunma as Partial<Record<Yontem, string>>)[yontem];
+    return {
+      ...m,
+      alan: {
+        ...m.alan,
+        ...(yl ? { katki: { ...m.alan.katki, ipucu: Y.asamaYl.savunma.ipucu.katki } } : {}),
+        ...(orneklem ? { orneklem: { ...m.alan.orneklem, ipucu: orneklem } } : {}),
+      },
+    };
+  }
+  if (id === 'veri' && yontem) {
+    const m = Y.asama.veri;
+    const f: YontemFarki = Y.yontem.veri[yontem];
+    return {
+      ...m,
+      is: { ...m.is, '1': f.deneme, ...(f.plan ? { '2': f.plan } : {}) },
+      alan: {
+        ...m.alan,
+        cozum: { ...m.alan.cozum, etiket: f.cozum },
+        ulasilan: { ...m.alan.ulasilan, etiket: f.ulasilan },
+        ...(f.sapma ? { sapma: { ...m.alan.sapma, ipucu: f.sapma } } : {}),
+      },
+    };
   }
   return Y.asama[id];
 }
 /** The jobs of a stage as the student sees them, in order. */
 function isleri(id: AsamaId, y: Yolculuk): [string, string][] {
-  const { is } = metin(id, y.duzey);
+  const { is } = metin(id, y);
   return isSirasi(id, Object.keys(is), y).map((n) => [n, is[n] ?? '']);
 }
 /** Fills in the article a text rests on; a master's and a doctorate rest on different ones. */
@@ -274,7 +305,7 @@ function sureMetni(a: Asama, y: Yolculuk): { gecti: boolean; metin: string } | n
 }
 
 function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; onDegistir: () => void }) {
-  const liste = asamalar(y.duzey);
+  const liste = gorunenAsamalar(y);
   const simdi = simdiki(y);
   const [secili, setSecili] = useState<AsamaId>(simdi?.id ?? 'sonrasi');
   // On a phone the stage opens below the list, so a chosen stage takes the focus and scrolls into view.
@@ -331,7 +362,7 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
         </h2>
         {simdi ? (
           <>
-            <p className="kazu-yol__buyuk">{metin(simdi.id, y.duzey).ad}</p>
+            <p className="kazu-yol__buyuk">{metin(simdi.id, y).ad}</p>
             {is ? (
               <>
                 <p id="kazu-siradaki">
@@ -402,7 +433,7 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
                   >
                     <span className="kazu-no">{i + 1}</span>
                     <span>
-                      {metin(a.id, y.duzey).ad}
+                      {metin(a.id, y).ad}
                       {y.tamam[a.id] ? <span className="kazu-gizli">, {Y.tamam}</span> : null}
                       {s ? (
                         <small className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>
@@ -467,7 +498,7 @@ function AsamaAyrinti({
   onDuzeltme: () => void;
   onEnstitu: () => void;
 }) {
-  const m = metin(a.id, y.duzey);
+  const m = metin(a.id, y);
   const disiplin = disiplini(y);
   const nitelik = niteligi(y);
   const yl = y.duzey === 'yl';
@@ -481,7 +512,7 @@ function AsamaAyrinti({
     guncelle({ ...y, isler: isaret(y.isler, `${a.id}.${n}`, acik) });
   const tamamla = () => {
     const bitti = !y.tamam[a.id];
-    const yeni = { ...y, tamam: isaret(y.tamam, a.id, bitti) };
+    const yeni = asamaIsaretle(y, a.id, bitti);
     guncelle(yeni);
     if (bitti) onSonraki(yeni);
   };
@@ -527,12 +558,12 @@ function AsamaAyrinti({
           y={y}
           yer={a.id}
           guncelle={guncelle}
-          adi={(id) => metin(id, y.duzey).ad}
+          adi={(id) => metin(id, y).ad}
           onAcildi={onSonraki}
         />
       ) : null}
       {a.id === 'izinler' ? <VeriKaynagi y={y} guncelle={guncelle} onSonraki={() => onSonraki(y)} /> : null}
-      {izinEksik(y) && (a.id === 'izinler' || a.id === 'yazim') ? (
+      {izinEksik(y) && (a.id === 'izinler' || a.id === 'veri' || a.id === 'yazim') ? (
         <div className="yol-uyari" role="note">
           <p>{Y.izin.eksik}</p>
           {a.id === 'izinler' ? (
@@ -559,6 +590,10 @@ function AsamaAyrinti({
           <DisiplinSec deger={null} onDegis={(d) => guncelle((s) => alanYaz(s, 'kur.disiplin', d ?? ''))} />
         )
       ) : null}
+      {a.id === 'konu' || a.id === 'oneri' || a.id === 'veri' ? (
+        <YontemSec y={y} guncelle={guncelle} />
+      ) : null}
+      {a.id === 'konu' || a.id === 'oneri' ? <YontemSorulari yontem={yontemi(y)} /> : null}
       <Sonuclar y={y} asama={a.id} />
       {isVar ? (
         <>
@@ -580,6 +615,7 @@ function AsamaAyrinti({
           </ul>
         </>
       ) : null}
+      {a.id === 'veri' && kaynaklar.includes('insan') ? <p className="kazu-soluk">{Y.veri.insan}</p> : null}
       {KIMDEN_GELIR[a.id] ? (
         <p>
           <button type="button" className="kazu-ikincil" onClick={onDuzeltme}>
@@ -655,7 +691,11 @@ function AsamaAyrinti({
       ) : null}
       {a.id === 'teslim' ? <Beyan bilgi={beyanBilgisi(y)} onDegis={(p) => guncelle(beyanYaz(y, p))} /> : null}
       <p className="kazu-soluk">
-        {a.kurum ? Y.dayanakKurum : doldur(a.etik ? Y.dayanakEtik : Y.dayanak, { madde: a.madde })}
+        {a.id === 'veri'
+          ? Y.veri.dayanak
+          : a.kurum
+            ? Y.dayanakKurum
+            : doldur(a.etik ? Y.dayanakEtik : Y.dayanak, { madde: a.madde })}
         {a.etik ? (
           <>
             {' '}
@@ -665,6 +705,7 @@ function AsamaAyrinti({
           </>
         ) : null}
       </p>
+      {a.id === 'veri' && !(y.alanlar['veri.cozum'] ?? '').trim() ? <p>{Y.veri.cozumBos}</p> : null}
       {tamamlanir ? (
         <button
           id={TAMAMLA}
@@ -693,8 +734,9 @@ function Son({ y, onKarar }: { y: Yolculuk; onKarar: () => void }) {
   );
 }
 
-/** The permissions stage shares the sealed letter with the proposal. */
-const kolajAdi = (id: AsamaId): KolajAdi => (id === 'izinler' ? 'asama-oneri' : `asama-${id}`);
+/** The permissions stage shares the sealed letter with the proposal, the data stage the picture of the courses. */
+const kolajAdi = (id: AsamaId): KolajAdi =>
+  id === 'izinler' ? 'asama-oneri' : id === 'veri' ? 'asama-dersler' : `asama-${id}`;
 
 /** Where the data comes from, every source that applies. "Only published sources" finishes the stage with that one mark. */
 function VeriKaynagi({ y, guncelle, onSonraki }: { y: Yolculuk; guncelle: Guncelle; onSonraki: () => void }) {
