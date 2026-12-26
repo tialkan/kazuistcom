@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
-import { ayrilanMetinleri } from './_kazu-depo.ts';
+import { ayrilanMetinleri, kayitliMetin } from './_kazu-depo.ts';
 
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const YOL = 'kazu.yol.v1';
@@ -162,6 +162,47 @@ test('an answer of Kazu that arrives late does not undo what another tab wrote m
   await expect.poll(() => kayit(b)).toContain('Geç gelen yorum');
 });
 
+for (const okunur of [true, false])
+  test(`the backup of a page that fell behind ${okunur ? 'holds the draft of the desk' : 'does not count without the draft'}`, async ({
+    context,
+  }) => {
+    await hazirla(context, JSON.stringify(yolculuk({ 'konu.soru': 'İlk soru?' })));
+    const masa = await context.newPage();
+    await masa.goto('/kazu', HAZIR);
+    await masa.getByRole('button', { name: 'Yazmaya başla' }).click();
+    await masa.getByRole('textbox', { name: 'Metin', exact: true }).fill('Tezin masadaki cümlesi.');
+    await expect.poll(() => kayitliMetin(masa)).toContain('Tezin masadaki cümlesi.');
+    await masa.close();
+
+    const a = await ac(context, true);
+    await expect(soru(a)).toHaveValue('İlk soru?');
+    const b = await ac(context);
+    await sinir(b).fill(UZUN);
+    await soru(a).fill('Geride kalan soru?');
+    await expect(a.getByText(DEGISTI)).toBeVisible();
+    if (!okunur)
+      await a.evaluate(() => {
+        IDBObjectStore.prototype.get = () => {
+          throw new DOMException('broken', 'UnknownError');
+        };
+      });
+    const inen = a.waitForEvent('download');
+    await a.locator('.kazu-sekme').getByRole('button', { name: 'Yedeği indir' }).click();
+    const dosya = test.info().outputPath('geride.json');
+    await (await inen).saveAs(dosya);
+    const metin = readFileSync(dosya, 'utf8');
+    expect(metin).toContain('Geride kalan soru?');
+    const tarih = await a.evaluate(() => localStorage.getItem('kazu.yedek.tarih.v1'));
+    if (okunur) {
+      expect(metin).toContain('Tezin masadaki cümlesi.');
+      expect(tarih).not.toBeNull();
+    } else {
+      expect(metin).not.toContain('Tezin masadaki cümlesi.');
+      expect(tarih).toBeNull();
+      await expect(a.getByText('İnen dosyada yalnız yol haritanız var')).toBeVisible();
+    }
+  });
+
 test('when the copy cannot be kept, the page says so and still gives the file', async ({ context }) => {
   await hazirla(context, JSON.stringify(yolculuk({ 'konu.soru': 'İlk soru?' })));
   const a = await context.newPage();
@@ -211,6 +252,7 @@ test('the form that changes the programme does not undo what another tab finishe
   await b.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
   await expect(a.getByRole('checkbox', { name: 'Tez konum enstitüde kesinleşti' })).toBeChecked();
   await expect(a.getByText(DEGISTI)).toBeVisible();
+  await expect(a.getByText('Açık olan form bu hâle göre yenilendi')).toBeVisible();
   await kur(a);
   expect(await kayit(a)).toContain('"konu":true');
 });

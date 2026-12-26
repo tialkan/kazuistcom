@@ -255,7 +255,7 @@ Hiçbir zaman kısılmayanlar: danışmanlık yolculuğu (FR-111..114), alıntı
 
 | Plan | Kime | Web fiyatı (KDV dahil) | Platform kredisi | Öne çıkan özellikler |
 |---|---|---|---|---|
-| Ücretsiz | Hesabı olan herkes | 0 TL | Günlük hak: 2 kaynaklı özet, edu.tr doğrulanmışsa 5. Açılışta 50 promosyon kredisi. | Tüm özellikler; platform YZ işlemleri günlük ücretsiz hakla |
+| Ücretsiz | Herkes; günlük hak için hesap gerekir | 0 TL | Günlük hak: 2 kaynaklı özet, edu.tr doğrulanmışsa 5. Açılışta 50 promosyon kredisi. | Tüm özellikler; platform YZ işlemleri günlük ücretsiz hakla |
 | BYOK | Kendi sağlayıcı anahtarını kullanan herkes | 0 TL | Platform kredisi gerekmez; sağlayıcı kullanım bedeli kullanıcıya aittir. | Tüm özellikler; YZ işlemleri kendi anahtarıyla, adil kullanım sınırıyla |
 | Platform kredisi | Kendi anahtarını kullanmadan platform YZ hizmetini seçen herkes | Paket ücreti | İsteğe bağlı 300, 1.000 veya 3.000 kredi | Tüm özellikler; platform YZ işlemlerinde kullandıkça kredi düşülür |
 

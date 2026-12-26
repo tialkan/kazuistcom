@@ -74,11 +74,9 @@ describe('sign up while the texts are drafts', () => {
     expect(await exists(email)).toBe(false);
   });
 
-  it.each(ways)('opens a rehearsal account by %s', async (way, open) => {
+  it('makes no exception for a rehearsal address', async () => {
     production();
-    const email = `prova-${way}@kisi.example`;
-    expect((await open(email)).status).toBe(200);
-    expect(await exists(email)).toBe(true);
+    expect((await byPassword('prova-1@kisi.example')).status).toBe(403);
   });
 
   it('lets an existing account sign in by password and by code', async () => {
