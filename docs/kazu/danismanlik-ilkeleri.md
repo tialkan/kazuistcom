@@ -192,7 +192,28 @@ Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya d
   gerekip gerekmediğini danışmanına ve enstitüsüne sorması söylenir. Kazu "izin gerekmez" demez.
 - Katılımcı varsa onam metni işi, başvurudan önce çıkar (Yönerge m. 4/2-g).
 - Kayıt: `izinler.kaynaklar` bütün seçimi, `izinler.veri` en sıkı olanı tutar (üretilen ve açık veride boştur); eski sürüm yalnız ikincisini okur. İkisi
-  uyuşmazsa eski sürümün yazdığı geçerlidir. `veriKaynaklari` "Veri toplama ve çözümleme" aşamasının da girdisi olacaktır.
+  uyuşmazsa eski sürümün yazdığı geçerlidir. `veriKaynaklari` "Veri toplama ve çözümleme" aşamasının da girdisidir.
+
+### Veri toplama ve çözümleme
+
+- Aşama yalnız veri toplayan ya da veri seti kullanan öğrenciye, izinlerden sonra çıkar. Yalnız yayımlanmış metinle çalışana aşama ve
+  yöntem sorusu çıkmaz.
+- Kazu veri çözümlemez, sonuç yorumlamaz. Bu aşamada "Kazu'ya sor" yoktur; alanlar ve yöntem seçimi modele gitmez.
+- Yönetmelik bu aşamayı saymaz; ekran bunu söyler ve süre vermez. Saklama süresi enstitüye ve izni veren kurula sorulur.
+- Onam işi yalnız katılımcı varsa çıkar (Yönerge m. 4/2-g). Bakanlık okullarında yalnız onaylanan araç kullanılır
+  (Genelge 2024/41, m. 30, 26 Aralık 2026'da okundu); araçta değişiklik için "izni veren birime sorun" denir, çünkü madde bunu düzenlemez.
+
+Yöntem sorularının dayanağı. **K**: ilgili bölüm okundu; **Ö**: kaynak yalnız özetinden biliniyor; gerisi mesleki yargıdır ve
+hiçbir alan danışmanına okutulmadı.
+
+| Soru | Dayanak |
+|---|---|
+| Beklentiyi veriden önce yazma; veriden sonra değişeni açıkça yazma | Ö: Kerr 1998 |
+| Kimi, hangi amaçla seçtiniz; bulgu hangi bağlama taşınır | K: Smith 2018 |
+| Veri toplamayı neye göre bitireceksiniz | Ö: Braun ve Clarke |
+| Yineleme, değişkenlik, ayar seçimi, kullanım koşulu | Ö: NeurIPS denetim listesi; öbür alanlara taşınması mesleki yargı |
+| Yöntemin adını ve adımlarını yazma | K: Hutchinson 2015, yalnız hukuk için |
+| Kurul ya da kurum izni, çekinmeden reddetme | K: Yönerge m. 4/2-g ve 4/2-ı; sorunun kendisi mesleki yargı |
 
 ### Tez izleme raporu
 

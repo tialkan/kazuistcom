@@ -32,7 +32,9 @@
    kodda süzülür: her yorum öğrencinin metninden birebir bir alıntıya bağlıdır, bağlanmayan yorum gösterilmez; en çok
    dört yorum verilir. Öğrencinin yazmadığı kaynak, kişi adı, yüzde, ondan büyük sayı ya da hazır cümle içeren yorumlar
    süzülür. Süzgeç riski azaltır, sıfırlamaz: cümle başında tek başına duran ve Türkçe kelimeye benzeyen bir soyadı
-   geçebilir (`yorum.test.ts`, bilinen açık).
+   geçebilir (`yorum.test.ts`, bilinen açık). 26 Aralık 2026 eki (orkestra kararı): tırnaksız da olsa teze yapıştırılacak
+   cümle, soru ya da başlık veren ve çalışmayı yeterli ya da özgün ilan eden yorumlar süzülür (`suzgec.ts`). Kurallar
+   kalıp görür, fikir görmez: hazır cümlenin bir bölümü geçer.
 5. **Veri yolu:** yalnız BYOK, istemci modu. Metin tarayıcıda `/ara` ile aynı tanıyıcılarla (yapısal desenler ve
    `packages/casuist` ad kuralları) maskelenir ve kullanıcının anahtarıyla doğrudan OpenRouter'a gider. Kazuist
    sunucusu bu metni görmez, bu yüzden sözleşme değişmez. Ad kuralları bütün adları yakalamaz; arayüz gönderilecek
@@ -41,7 +43,7 @@
    göndermek kapalıdır (plan 8.4/2). 25 Aralık 2026: tez metni için onayla da açılmaz; yalnız konu, yeterlik ve savunma
    adımlarında ayrı onayla ücretsiz model kullanılabilir (`kural.ts`, `modelAcik`). 26 Aralık 2026: savunma adımı da
    kapandı (`docs/kararlar.md`). Dipnot metni hiç gönderilmez.
-7. **Kullanım kaydı:** hangi adımda ve hangi modelle yorum alındığı cihazda, çalışma hesapta
+7. **Kullanım kaydı:** metnin hangi adımda ve hangi modele gönderildiği ve cevabın gelip gelmediği cihazda, çalışma hesapta
    saklanıyorsa onunla birlikte hesapta da tutulur; öğrenci bundan yapay zekâ kullanım
    beyanı taslağı alır.
 8. **Alan:** yolculuk bütün alanlara açıktır. Derin kaynak desteği hukukla başlar.

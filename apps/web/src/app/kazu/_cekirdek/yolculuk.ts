@@ -24,6 +24,7 @@ export type AsamaId =
   | 'yeterlik'
   | 'oneri'
   | 'izinler'
+  | 'veri'
   | 'izleme'
   | 'yazim'
   | 'teslim'
@@ -38,12 +39,15 @@ export interface Asama {
   madde: string;
   /** The articles are those of the research ethics directive, not of the graduate education regulation. */
   etik?: true;
-  /** No article: the regulation leaves the stage to the university, so `madde` is empty and the page says so. */
+  /** No article: the regulation does not name the stage, so `madde` is empty and the page says so. */
   kurum?: true;
 }
 
 /** Permissions come before any data is collected, so before the writing; a study of published sources skips them. */
 const IZINLER: Asama = { id: 'izinler', madde: '4/2-ı', etik: true };
+
+/** Collecting and analysing data; only for a thesis that collects any (`veriToplar`). Its fields never go to the model. */
+const VERI: Asama = { id: 'veri', madde: '', kurum: true };
 
 const doktora = (ders: number, yeterlik: number, azami: number): readonly Asama[] => [
   { id: 'danisman', yariyil: 2, madde: '18/1' },
@@ -52,6 +56,7 @@ const doktora = (ders: number, yeterlik: number, azami: number): readonly Asama[
   { id: 'yeterlik', yariyil: yeterlik, madde: '19/2, 19/5' },
   { id: 'oneri', madde: '21/1' },
   IZINLER,
+  VERI,
   { id: 'izleme', madde: '21/4, 22/3' },
   { id: 'yazim', madde: '22/1' },
   { id: 'teslim', madde: '22/2' },
@@ -67,6 +72,7 @@ const ASAMALAR: Record<Duzey, readonly Asama[]> = {
     { id: 'oneri', madde: '', kurum: true },
     { id: 'dersler', yariyil: 4, madde: '7/2' },
     IZINLER,
+    VERI,
     { id: 'yazim', madde: '9/1' },
     { id: 'teslim', madde: '9/2' },
     { id: 'savunma', yariyil: 6, madde: '7/1, 9/5' },
@@ -172,22 +178,52 @@ function oneriGecildi(y: Yolculuk): boolean {
   return !!y.tamam.yazim || (!y.isler[ONERI_SORULDU] && sonra.some((a) => y.tamam[a.id]));
 }
 
+/** Set when the permissions are finished in a version that has the data stage after them. */
+const VERI_SORULDU = 'kur.veri';
+/**
+ * The data stage came later too. A student who had finished the permissions before it existed, or has finished the
+ * writing, is not called back to it; the list still offers it.
+ */
+function veriGecildi(y: Yolculuk): boolean {
+  const sira = ASAMALAR[y.duzey];
+  const sonra = sira.slice(sira.findIndex((a) => a.id === 'yazim'));
+  return sonra.some((a) => y.tamam[a.id]) || (!!y.tamam.izinler && !y.isler[VERI_SORULDU]);
+}
+
+/** The stages this student sees: nobody who works with published texts only is asked about collecting data. */
+export const gorunenAsamalar = (y: Yolculuk): readonly Asama[] =>
+  ASAMALAR[y.duzey].filter((a) => a.id !== 'veri' || veriToplar(y));
+
+/** Marks a stage as finished or opens it again; the page has no other way to do it by hand. */
+export function asamaIsaretle(y: Yolculuk, id: AsamaId, bitti: boolean): Yolculuk {
+  const tamam = Object.fromEntries(Object.entries(y.tamam).filter(([k]) => k !== id));
+  return {
+    ...y,
+    tamam: bitti ? { ...tamam, [id]: true } : tamam,
+    isler: bitti && id === 'izinler' ? { ...y.isler, [VERI_SORULDU]: true } : y.isler,
+  };
+}
+
 /**
  * The stage to work on now: the first one not finished. Null when only parallel stages or nothing is left. Once the
  * writing is finished the permissions are no longer the next job; the list still shows a missing approval.
  */
 export const simdiki = (y: Yolculuk): Asama | null =>
-  ASAMALAR[y.duzey].find(
+  gorunenAsamalar(y).find(
     (a) =>
       !y.tamam[a.id] &&
       !YANINDA.has(a.id) &&
       !(a.id === 'izinler' && y.tamam.yazim) &&
+      !(a.id === 'veri' && veriGecildi(y)) &&
       !(a.id === 'oneri' && oneriGecildi(y)),
   ) ?? null;
 
-/** Stages asked about in the setup. Permissions have their own question, and the last stage follows the defence. */
+/**
+ * Stages asked about in the setup. Permissions have their own question, the data stage depends on its answer, and the
+ * last stage follows the defence.
+ */
 export const sorulanAsamalar = (d: Duzey): AsamaId[] =>
-  ASAMALAR[d].map((a) => a.id).filter((id) => id !== 'izinler' && id !== 'sonrasi');
+  ASAMALAR[d].map((a) => a.id).filter((id) => id !== 'izinler' && id !== 'veri' && id !== 'sonrasi');
 
 /** Setup or change of programme, semester and finished stages; everything else the student wrote stays. */
 export function kur(
@@ -241,6 +277,22 @@ export function veriKaynaklari(y: Yolculuk): readonly VeriKaynagi[] {
 }
 export const izinGerekir = (y: Yolculuk): boolean =>
   veriKaynaklari(y).some((v) => v === 'insan' || v === 'kapali');
+/** False as long as nobody has said where the data comes from. */
+export const veriToplar = (y: Yolculuk): boolean => veriKaynaklari(y).some((v) => v !== 'yayin');
+
+/**
+ * How the student answers the question of the thesis. It changes only what the page asks: it is not sent to the model,
+ * neither as a field nor in the context (yolculuk.test.ts, kazu-veri.spec.ts).
+ */
+export const YONTEMLER = ['nicel', 'nitel', 'karma', 'deney', 'metin'] as const;
+export type Yontem = (typeof YONTEMLER)[number];
+export const YONTEM = 'kur.yontem';
+/** Published texts leave one family, so the student is not asked and an earlier answer waits unused. */
+export function yontemi(y: Yolculuk): Yontem | null {
+  if (veriKaynaklari(y).includes('yayin')) return 'metin';
+  return YONTEMLER.find((v) => v === y.alanlar[YONTEM]) ?? null;
+}
+
 /** A permission is needed and its date or number is missing; ticking the stage as finished does not change that. */
 export const izinEksik = (y: Yolculuk): boolean =>
   izinGerekir(y) &&
@@ -261,9 +313,9 @@ export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean):
   };
 }
 
-/** The jobs of a stage in the order they are done. Consent is asked only from participants, before the application. */
+/** The jobs of a stage in the order they are done. Consent is asked only when there are participants. */
 export function isSirasi(id: AsamaId, isler: readonly string[], y: Yolculuk): string[] {
-  if (id !== 'izinler') return [...isler];
+  if (id !== 'izinler' && id !== 'veri') return [...isler];
   const onam = veriKaynaklari(y).includes('insan') ? ['onam'] : [];
   // Number keys come first in an object, whatever the order in the file.
   return isler.filter((n) => n !== 'onam').flatMap((n) => (n === '2' ? [n, ...onam] : [n]));
@@ -311,6 +363,10 @@ const IS_ALANI: Record<string, string> = {
   'izinler.3': 'basvuru',
   'izinler.4': 'b',
   'izinler.5': 'onayTarihi',
+  'veri.1': 'deneme',
+  'veri.2': 'cozum',
+  'veri.3': 'saklama',
+  'veri.5': 'sapma',
   'izleme.2': 'yapilan',
   'izleme.3': 'duzeltme',
   'yazim.1': 'masa',

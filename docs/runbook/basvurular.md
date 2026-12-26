@@ -21,6 +21,18 @@ logunda `STAFF_NOTICE_EMAIL` adı geçer (`izleme.md`). İleti gönderilemezse k
 İletiye güvenip tabloya bakmayı bırakmayın: haftada bir "Açık kayıtlar" sorgusunu çalıştırın. Adresini kodla doğrulamamış
 hesapsız başvuru için ileti gitmez, ama süresi başvuru anından işler; sorgu onları da gösterir.
 
+## E-postayla ya da postayla gelen başvuru
+
+`teknoloji@kulular.com` kutusuna, KEP'e ya da posta adresine gelen başvuru ve kaldırma talebi veri tabanına girmez: elle
+kayıt ekranı yoktur, "Açık kayıtlar" sorgusu onları göstermez ve hatırlatma iletisi gitmez. Süreler yine aynıdır ve
+başvurunun bize ulaştığı günden işler.
+
+1. Kutu her gün okunur. Gelen talebe alındığı yazılır.
+2. Geliş günü, talep türü, 72 saatlik ve 30 günlük son gün, karar, gerekçe ve cevap günü şirketin erişimi sınırlı kaydına
+   yazılır; depoya, sohbete ve bu runbook'a yazılmaz. Kaydın yerini Tarık belirler.
+3. İlk yayında gizlenecek içerik rehber ya da sabit bir sayfadır; ekranı yoktur, metin kodda değiştirilip dağıtılır
+   (`dagitim.md`). 72 saatlik söz buna göre planlanır.
+
 ## İlk yönetici
 
 Yönetim uçları passkey ile açılmış oturum ve o oturumda onaylanmış doğrulama uygulaması kodu ister. Sıra önemlidir: rol
@@ -144,3 +156,4 @@ SQL
 
 - `STAFF_NOTICE_EMAIL`: Coolify > kaynak > Environment Variables. Her gün okunan bir kurumsal kutu olmalı.
 - İlk yönetici hesabı: yukarıdaki adım 1 ile 5.
+- E-postayla gelen başvuruların kaydının nerede tutulacağı ve kimin okuyacağı.

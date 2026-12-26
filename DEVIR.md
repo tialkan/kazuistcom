@@ -1,3 +1,37 @@
+## 26 Aralık 2026, kimlik: prova hesapları ve www (kimlik/prova-hesaplari)
+
+- `node dist/rehearsal-accounts.js` (worker-node kabı): listeden okur, `--delete=<listelenen sayı>` olmadan yazmaz. Tek reddedilen
+  satır bütün listeyi durdurur. Kapatma adımları web'deki `deleteMe` ile aynı kalmalı; biri değişirse öbürü de değişir.
+- Komut silmeyi hemen yaptırır, 14 günlük geri açma süresi yoktur. Prova hesapları `prova-` ile başlayan adreslerle açılır.
+- `www.kazuist.com` yönlendirmesi `next.config.ts` içinde sabit adla; `www` DNS kaydı açılmadı, Tarık'ın onayını bekler.
+- `expireEduVerifications` kaldırıldı: öğrenci rolü kendiliğinden düşmez. Role süreli bir hak bağlanacaksa `eduStillValid` sorulur.
+
+## 26 Aralık 2026, tez-danismani: "Veri toplama ve çözümleme" aşaması ve yöntem sorusu (tez-danismani/veri-asamasi, H7)
+
+- Aşama (`veri`) yalnız veri kaynağı seçilmiş ve "yalnız yayımlanmış metin" olmayan yolculukta görünür. Ekran `asamalar(d)` değil
+  `gorunenAsamalar(y)` kullanır; `asamalar(d)` metin ve sıra testleri içindir.
+- Eski yolculuk geri çağrılmaz: izinler bu aşama yokken bitmişse ya da yazım ve sonrası işaretliyse `veri` sıradaki iş olmaz,
+  listede durur (`veriGecildi`). İşaret `isler['kur.veri']`, izinler elle bitirilince yazılır; aşama işaretlemenin tek yolu
+  `asamaIsaretle`'dir. Kayıt açılırken hiçbir şey yazılmaz, yoksa hesap kopyası değişmiş sayılır.
+- Kurulum formu bu aşamayı sormaz (heyet metnindeki B4'ten ayrılış): kaynak o anda belli değildir, soru veri toplamayana da çıkardı.
+- `kur.yontem` ve `veri.*` modele gitmez. Yönteme göre `veri` aşamasının etiketleri değişir; Kazu'nun okuduğu aşamalarda yalnız
+  `ipucu` değişebilir, çünkü etiket istekle gider. `SORULAN`'a `veri` eklenmez; `kazu-veri.spec.ts` bunu tutar.
+- Yalnız yayımlanmış metinle çalışana yöntem sorulmaz, "metin ve kaynak" soruları gösterilir.
+- Yeni saklanan alanlar hukuki metinde henüz yok: `docs/istekler/tez-danismani-veri-asamasi.md`.
+- Hesaba kayıt doğrulanmış adres ister; e2e'de `adresiDogrula` çağrılmalı, yerelde 1025 ve 8025'te Mailpit gerekir.
+- **Denenmedi:** gerçek Safari, telefon, gerçek öğrenci ve danışman; soruları hiçbir alanın danışmanı okumadı.
+
+## 26 Aralık 2026, hukuk-uyum: hukuki metinlerin, envanterin ve runbook'un dar yayın sürümü (hukuk-uyum/tek-surum, H8)
+
+- Sekiz metin `2026-12-26.1` taslağında; `status` hâlâ `taslak`. `acik-riza.md` bilerek değişmedi: sürümü iki testte sabit.
+- Söz ile kanıtı `docs/istekler/hukuk-uyum-soz-kanit.md`'de durur. Kod davranışı değişirse önce o satır aranır.
+- Kapalı modüllerin eski cümleleri `content/hukuki/README.md`, "Kapalı özellikler"de sürüm karmasıyla gösterilir; modül açılmadan
+  önce geri eklenir. Ara açılmadan önce onun sayacı `aydinlatma` 2 ile eşleştirilir.
+- `cerezler.md` `kazu.yol.v1` satırı H7'nin alanlarını (yöntem, veri toplama notları) şimdiden sayar; H7 birleşince
+  denetlenir, H7 düşerse oradan ve envanter satır 32'den çıkarılır.
+- Runbook: gerçek öğrenciyle deneme kapalı provadan ayrıldı; sentetik hesapları silen komut ve `www` yönlendirmesi sonradan yazıldı
+  (kimlik/prova-hesaplari).
+
 ## 26 Aralık 2026, on-yuz: ana sayfa telefonda daha az indirir (on-yuz/ana-lcp)
 
 - Dik tutulan telefonda gökyüzü `gok-dar.webp`'dir: `gok.webp`'nin orta 842 x 1343 pikseli, webp kalite 80. Seçim koşulu
@@ -57,9 +91,9 @@
   gönderilmeden önce gösterilir. Uyarılmış sayılar yalnız sayfa açıkken bellekte durur, saklanmaz.
 - Süzgeç karşılaştırırken "10⁶" ile "10^6", "H₂O" ile "H_2O" aynıdır, "106" ayrıdır (`yorum.ts`, `simgeli`; #167 metni böyle
   gönderir). Öğrenci yorumu modelin yazdığı biçimde görür.
-- Bulundu, düzeltilmedi: öğrencinin kendi cümlesini "Şu cümleniz ...: "..."" kalıbıyla tırnak içinde anan yorum, eski `ORNEK`
-  kuralına takılıp haksız yere elenir (kapanış tırnağı cümleye sayılıyor).
-- Hukuki metin ve ADR-0041 bu dalla güncellenmedi; cümleler `docs/istekler/yz-gecidi-suzgec-kayit.md`'de. Yayımdan önce gerekir.
+- Öğrencinin kendi cümlesini "Şu cümleniz ...: "..."" kalıbıyla tırnak içinde anan yorum artık elenmez (`yorum-alinti.test.ts`).
+  Dört sözcükten kısa alıntı bu istisnaya girmez.
+- ADR-0041 md. 4 ve 7 güncellendi. Hukuki metin bu dalla güncellenmedi; cümleler `docs/istekler/yz-gecidi-suzgec-kayit.md`'de. Yayımdan önce gerekir.
 - Açık: gerçek modelle ölçülmedi (anahtar yok).
 
 ## 26 Aralık 2026, kimlik: sunucu bulguları (kimlik/sunucu-kapilari)
