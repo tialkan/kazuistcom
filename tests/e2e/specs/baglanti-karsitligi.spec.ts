@@ -34,7 +34,7 @@ const oran = (p: Page, secici: string, no: number) =>
       return { ad: e.textContent, oran: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
     });
 
-const DUGMELER = 'a.kazu-birincil, a.kazu-ikincil, a.kz-dugme, a.kzw-basla';
+const DUGMELER = 'a.kazu-birincil, a.kazu-ikincil, a.kz-dugme, a.kzw-basla, a.kzw-yol';
 for (const yol of ['/', '/kazu', '/kazu/yol', '/fiyatlar', '/kaydettiklerim', '/boyle-bir-sayfa-yok'])
   test(`button-like links of ${yol} keep their contrast under the mouse`, async ({ page }) => {
     await page.goto(yol);

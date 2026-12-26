@@ -262,7 +262,7 @@ body:has(.kzw) .kolaj-tren {
   gap: 8px;
 }
 .kzw-basla,
-.kzw-cta {
+.kzw-yol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -283,14 +283,19 @@ body:has(.kzw) .kolaj-tren {
 .kzw-basla:hover {
   background: #ffe066;
 }
-.kzw-cta {
-  padding: 10px 12px;
+.kzw-yol {
+  padding: 10px 16px;
+  /* a ground of its own: on a phone the text lies over the turning sun */
+  background: #1d1d1d;
   color: #fff;
-  font-size: 13px;
-  text-underline-offset: 4px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.kzw-yol:hover {
+  background: #3a3a3a;
 }
 .kzw-basla:focus-visible,
-.kzw-cta:focus-visible,
+.kzw-yol:focus-visible,
 .kzw-geri:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
@@ -352,11 +357,23 @@ body:has(.kzw) .kolaj-tren {
     height: 24px;
   }
   .kzw-yollar {
-    gap: 0;
+    gap: 6px;
+  }
+  /* The link breaks after "haritanızı" and keeps its 44 px; the button stays on one line where there is room. */
+  .kzw-yol {
+    padding: 4px 10px;
+    font-size: 13px;
+    text-align: center;
   }
   .kzw-basla {
     padding: 10px 12px;
     font-size: 14px;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 640px) {
+  .kzw-basla {
+    white-space: nowrap;
   }
 }
 
