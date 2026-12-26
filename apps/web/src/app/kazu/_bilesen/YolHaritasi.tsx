@@ -683,7 +683,7 @@ function AsamaAyrinti({
     // The section is keyed by stage: this runs once for each stage that opens.
   }, []);
   const isaretle = (n: string, acik: boolean) =>
-    guncelle({ ...y, isler: isaret(y.isler, `${a.id}.${n}`, acik) });
+    guncelle((s) => ({ ...s, isler: isaret(s.isler, `${a.id}.${n}`, acik) }));
   const tamamla = () => {
     const bitti = !y.tamam[a.id];
     const yeni = asamaIsaretle(y, a.id, bitti);
@@ -712,7 +712,7 @@ function AsamaAyrinti({
           // Once the committee has decided, the limit follows from the decision.
           sonuc={oneriKarari(y) ? null : oneriSonGun(y)}
           metin={Y.tarih.oneriSon}
-          onDegis={(v) => guncelle({ ...y, yeterlikTarihi: v })}
+          onDegis={(v) => guncelle((s) => ({ ...s, yeterlikTarihi: v }))}
         />
       ) : null}
       {yl && a.id === 'oneri' ? (
@@ -815,7 +815,7 @@ function AsamaAyrinti({
               id: alanNo(a.id, k),
               value: y.alanlar[`${a.id}.${k}`] ?? '',
               onChange: (e: { target: { value: string } }) =>
-                guncelle(alanYaz(y, `${a.id}.${k}`, e.target.value)),
+                guncelle((s) => alanYaz(s, `${a.id}.${k}`, e.target.value)),
               ...(f.ipucu ? { placeholder: f.ipucu } : {}),
             };
             return (
@@ -863,7 +863,9 @@ function AsamaAyrinti({
           )}
         </>
       ) : null}
-      {a.id === 'teslim' ? <Beyan bilgi={beyanBilgisi(y)} onDegis={(p) => guncelle(beyanYaz(y, p))} /> : null}
+      {a.id === 'teslim' ? (
+        <Beyan bilgi={beyanBilgisi(y)} onDegis={(p) => guncelle((s) => beyanYaz(s, p))} />
+      ) : null}
       <p className="kazu-soluk">
         {a.id === 'veri'
           ? Y.veri.dayanak
@@ -928,7 +930,7 @@ function VeriKaynagi({ y, guncelle, onSonraki }: { y: Yolculuk; guncelle: Guncel
             id={i ? undefined : alanNo('izinler', 'veri')}
             type="checkbox"
             checked={secili.includes(v)}
-            onChange={(e) => guncelle(veriKaynagiIsaretle(y, v, e.target.checked))}
+            onChange={(e) => guncelle((s) => veriKaynagiIsaretle(s, v, e.target.checked))}
           />
           <span>{Y.izin.kaynak[v]}</span>
         </label>

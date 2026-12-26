@@ -31,7 +31,7 @@ const yolHam = () => {
 /** The day a backup was made; the file is the student's, so its date may be anything. */
 const gun = (iso: string) => {
   const t = new Date(iso);
-  return Number.isNaN(t.getTime()) ? '?' : new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long' }).format(t);
+  return Number.isNaN(t.getTime()) ? '' : new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long' }).format(t);
 };
 
 export type Uygula = (i: Icerik, bag: Bag) => Promise<boolean>;
@@ -222,7 +222,9 @@ export function acilis({
         const ham = yolHam();
         const govde = (v: object) => imza({ title: '', body: v as Record<string, unknown> });
         const ayni = !!eski && govde(eski) === govde(yolculuk);
-        const onay = () => window.confirm(yazim.yedek.yolOnay.replace('{tarih}', () => gun(sonuc.tarih)));
+        const tarih = gun(sonuc.tarih);
+        const onay = () =>
+          window.confirm(yazim.yedek.yolOnay.replace(' ({tarih})', () => (tarih ? ` (${tarih})` : '')));
         if (ham === null || (!ayni && (!okunur || onay()))) {
           if (ham !== null) {
             const [veri, neden] = okunur

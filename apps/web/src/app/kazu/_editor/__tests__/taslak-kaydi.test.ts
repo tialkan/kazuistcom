@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ESKI_ANAHTAR, yerelDeposu, type Depo } from '../depo.ts';
+import { ayriSakla, ESKI_ANAHTAR, yerelDeposu, type Depo } from '../depo.ts';
 import { KUYRUK_ANAHTARI, taslakKaydi } from '../taslak-kaydi.ts';
 
 const bellek = () => {
@@ -54,6 +54,22 @@ describe('draft store', () => {
     expect((await depo.oku())?.veri).toContain('B yazdı');
     expect((await a.t.ayrilanlar()).map((x) => [x.neden, x.veri.includes('A yazdı')])).toEqual([
       ['baska-sekme', true],
+    ]);
+  });
+
+  it('journeys kept without IndexedDB stay journeys, beside the drafts and never among them', async () => {
+    const depo = yerelDeposu(bellek());
+    const a = sayfa(depo);
+    expect(await a.t.ayir('{"baslik":"Taslak"}', 'degistirildi')).toBe(true);
+    expect(await a.t.ayir('{"duzey":"yl"}', 'degistirildi', 'yolculuk')).toBe(true);
+    expect(await ayriSakla(depo, '{"yarım', 'okunamadi', 'yolculuk')).toBe(true);
+    // Kept once, however often it is asked for.
+    expect(await ayriSakla(depo, '{"yarım', 'okunamadi', 'yolculuk')).toBe(true);
+    expect((await a.t.ayrilanlar()).map((x) => x.veri)).toEqual(['{"baslik":"Taslak"}']);
+    expect((await depo.ayrilanlar()).map((x) => [x.tur, x.neden])).toEqual([
+      [undefined, 'degistirildi'],
+      ['yolculuk', 'degistirildi'],
+      ['yolculuk', 'okunamadi'],
     ]);
   });
 
