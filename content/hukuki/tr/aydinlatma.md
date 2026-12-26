@@ -4,19 +4,18 @@ slug: aydinlatma
 route: /hukuki/aydinlatma
 lang: tr
 binding: true
-version: 2026-12-25.2
-date: 2026-12-25
+version: 2026-12-26.1
+date: 2026-12-26
 status: taslak
 consent_kind: aydinlatma
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 25 Aralık 2026. Bu sürüm yalnız ilk yayında gerçekten yapılan işlemeleri
-> anlatır. Platform yapay zekâsı ve günlük ücretsiz hak, kredi satışı, iOS uygulaması, Google ve Apple ile giriş,
-> tarayıcı bildirimi, analitik, kampanya e-postası ve hesapta saklama ilk yayında kapalı olduğu için çıkarıldı; biri açılmadan önce satırı
-> geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). Haklar bölümü ve onay sözleri Kurul'un 18 Şubat 2026
-> tarihli ve 2026/347 sayılı ilke kararına göre düzeltildi (RG 24/3/2026, 33203). 2. bölüme silme listesi eklendi (.2). Yurt dışı aktarım dayanağı
-> (docs/kvkk/hetzner-standart-sozlesme-bildirimi.md) tamamlanmadan bu metin yayımlanamaz; aşağıdaki işaretler bu yüzden
-> açıktır.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 26 Aralık 2026. Bu sürüm yalnız ilk yayında gerçekten yapılan işlemeleri
+> anlatır (ADR-0047). Arama, kaynaklı özet, Kaydettiklerim, yazma araçları ve yargı kararları bölümü bu sürümde çıkarıldı;
+> kapalı bir özellik açılmadan önce satırı geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). İşlem sınırı
+> sayacına e-posta özeti yazıldı. Haklar bölümü ve onay sözleri Kurul'un 18 Şubat 2026 tarihli ve 2026/347 sayılı ilke
+> kararına göredir (RG 24/3/2026, 33203). Yurt dışı aktarım dayanağı (docs/kvkk/hetzner-standart-sozlesme-bildirimi.md)
+> tamamlanmadan bu metin yayımlanamaz; aşağıdaki işaretler bu yüzden açıktır.
 
 Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi ve Aydınlatma
 Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ (RG 10/3/2018, 30356)
@@ -34,36 +33,26 @@ Plaza No: 16 Çankaya / Ankara. Telefon: +90 505 781 48 46. E-posta: teknoloji@k
 | E-posta adresi, ad soyad | Hesap açma, adresin size ait olduğunu doğrulama, giriş, hizmet bildirimleri | Sözleşmenin kurulması ve ifası (m.5/2-c) |
 | Giriş bilgileri: parola özeti, geçiş anahtarı (passkey) açık anahtarı, iki adımlı doğrulama anahtarı (şifreli), e-postanıza gönderilen doğrulama kodu | Hesap güvenliği | m.5/2-c |
 | Oturum bilgisi: IP adresi, tarayıcı bilgisi, giriş yöntemi | Oturum yönetimi, kötüye kullanımın önlenmesi | Meşru menfaat (m.5/2-f) ve hukuki yükümlülük (m.5/2-ç) |
-| İşlem sınırı sayacı: IP adresi veya hesap numarası | Kısa sürede çok sayıda istek gönderilmesini önlemek; sayaç en çok bir gün tutulur | m.5/2-f |
+| İşlem sınırı sayacı: IP adresi (IPv6'da adresin ilk 64 biti), hesap numarası ya da e-posta adresinin gizli anahtarla alınmış özeti. Özet, giriş, kod veya parola sıfırlama istenen adres için, o adresle hesap olmasa da tutulur | Kısa sürede çok sayıda istek gönderilmesini, bir adrese çok sayıda kod iletisi gitmesini ve parola denemelerini önlemek; sayaç en çok bir gün tutulur | m.5/2-f |
 | edu.tr e-posta adresi ve doğrulama kaydı | Öğrenci olduğunuzun doğrulanması | m.5/2-c |
 | Hedef meslek, görünüm, hitap ve bildirim tercihleri | Kişiselleştirme | m.5/2-c |
-| Kaydettikleriniz ve notlarınız | İstediğiniz hizmetin sunulması | m.5/2-c |
-| Arama kutusuna yazdıklarınız | Aramanın yapılması; kaydedilmez | m.5/2-c |
-| Kaynaklı özet için yazdığınız soru ve kendi anahtarınızla çıkarılan özetin cümleleri | Sorunun maskelenmesi, kaynakların seçilmesi ve cümlelerin kaynakla yeniden doğrulanması; ikisi de kaydedilmez | m.5/2-c |
-| Yazma araçlarına (/yazma) verdiğiniz belge ve metin | Biçim denetimi ve kısaltmalar cetveli; işlem süresince bellekte okunur, kaydedilmez | m.5/2-c |
 | Kabul ettiğiniz kullanım koşullarının ve size sunulan aydınlatma metninin sürümü ve tarihi; 18 yaş beyanınız; verdiğiniz veya geri aldığınız izinler | Sözleşmenin, bilgilendirmenin ve izinlerin ispatı | m.5/2-ç ve m.5/2-e |
 | Silme listesi: silinmesi istenen hesabın numarası, isteğin ve silmenin tarihi (ad ve e-posta yok) | Yedekten geri dönülürse hesabı yeniden silmek; süresi [gizlilik politikasının](/hukuki/gizlilik) 3. bölümünde | m.5/2-ç |
 | KVKK başvurusu (kimlik numarası şifreli saklanır), kaldırma talebi | Taleplerin sonuçlandırılması | m.5/2-ç ve m.5/2-e |
 
 ### Yalnız cihazınızda kalanlar
 
-Aşağıdakiler tarayıcınızda durur ve bize gönderilmez:
+Aşağıdakiler tarayıcınızda durur ve bize gönderilmez. "Kazu'ya sor" dediğinizde metninizin nereye gittiği 4. bölümdedir.
 
-- yazım masasındaki (/kazu) taslağınız ve tez yol haritanız (/kazu/yol),
+- yazım masasındaki (/kazu) taslağınız, tez yol haritanız (/kazu/yol) ve düzeltme listeniz,
 - yapay zekâ kullanım kaydınız ve üniversitenizin yapay zekâ kuralı için verdiğiniz cevap,
 - rehberlerdeki işaretleriniz,
-- kendi yapay zekâ anahtarınız,
-- yazım kuralları ve iz denetleyicisine (/tespit) yapıştırdığınız metin.
+- kendi yapay zekâ anahtarınız.
 
 Ayrıntı: [Çerez politikası](/hukuki/cerezler).
 
 Çalışmanızda başka kişilerin verisi olabilir: görüşme notu, dava ayrıntısı, sağlık bilgisi gibi. Kazu'ya sormadan önce
 bu kişileri tanıtan bilgileri çıkarın ya da kod adıyla değiştirin.
-
-### Yargı kararlarındaki kişiler
-
-Yargı kararlarında geçen kişilere ait veriler anonimleştirme politikamızla maskelenir. Ayrıntı:
-[Gizlilik politikası](/hukuki/gizlilik) ve [Telif ve kaldırma talebi politikası](/hukuki/kaldirma).
 
 ## 3. Toplama yöntemi
 
@@ -84,11 +73,10 @@ Yapay zekâ yalnız siz kendi OpenRouter anahtarınızı eklerseniz ve bir düğ
 sizin OpenRouter hesabınızla doğrudan OpenRouter, Inc.'e (ABD) gider. Kazuist sunucusu bu isteği göndermez ve
 anahtarınızı görmez.
 
-- Kaynaklı özette: sorunuz önce Kazuist sunucusunda maskelenir. Maskelenmiş soru ve kaynak pasajları tarayıcınıza
-  döner, oradan OpenRouter'a gider.
-- "Kazu'ya sor"da: o adımda yazdıklarınız ya da seçtiğiniz bölüm, çalışma türünüz veya programınız ve yarıyılınızla,
-  seçtiyseniz çalışma alanınız ve doktora tezinizin hedeflediği nitelikle birlikte gider. Metni tarayıcınız maskeler. İstek de cevap da Kazuist sunucusundan geçmez.
-- Tarayıcınız göndermeden önce metinde kimlik numarası, telefon, e-posta ya da IBAN kalıp kalmadığını yeniden denetler;
+- "Kazu'ya sor" dediğiniz adımda yazdıklarınız ya da seçtiğiniz bölüm, çalışma türünüz veya programınız ve
+  yarıyılınızla, seçtiyseniz çalışma alanınız ve doktora tezinizin hedeflediği nitelikle birlikte gider. Metni
+  tarayıcınız maskeler. İstek de cevap da Kazuist sunucusundan geçmez.
+- Tarayıcınız göndermeden önce metni yeniden denetler. Tanıdığı biçimde bir kimlik numarası, telefon, e-posta ya da IBAN
   kalmışsa istek gönderilmez. Maskeleme ve bu denetim bütün adları ve ayrıntıları yakalamaz.
 - OpenRouter, IP adresinizi ve hesap bilgilerinizi kendi gizlilik politikasına göre işler.
 
@@ -116,4 +104,4 @@ Başvurular talebin niteliğine göre en kısa sürede ve en geç otuz gün içi
 Başvurunuz reddedilir, cevap yetersiz bulunur veya süresinde cevap verilmezse Kişisel Verileri Koruma Kurulu'na
 şikâyette bulunabilirsiniz (KVKK m.14).
 
-Güncelleme tarihi: 25 Aralık 2026.
+Güncelleme tarihi: 26 Aralık 2026.

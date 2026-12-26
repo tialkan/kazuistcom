@@ -338,15 +338,31 @@ büyütmeden, yoksa sonra küçülmez) ve prova yinelenir. Sonuç satırı tesli
 
 ## 7. Kapalı prova (KAZUIST_ENV=staging)
 
-ADR-0033 madde 1: site herkese açık değildir, gerçek kişi verisi yoktur (anonim corpus, sentetik hesaplar, iyzico
-sandbox ya da ödemesiz kip), prova bitince sentetik hesaplar silinir.
+ADR-0033 madde 1 (durumu: önerildi, Tarık onayı bekliyor): site herkese açık değildir, gerçek kişi verisi yoktur
+(sentetik hesaplar, ödemesiz kip), prova bitince sentetik hesaplar silinir. Bu prova kurulumu ve bellek ölçümünü sınar.
 
-- Erişim: sağlayıcı güvenlik duvarında 443 yalnız yönetici IP'leri. Adres Tarık'ın onayladığı geçici alt alandır (`dns-yedek.md`,
-  "Kapalı prova kaydı"); DNS değişikliği onayla ve önceki kayıtlar yedeklendikten sonra.
+- **Gerçek öğrenci bu provaya alınmaz.** `docs/yol-haritasi.md` 2.4 aynı adımda beş gerçek öğrenci ister; bu iki kural
+  birlikte uygulanamaz. Öğrencilerle deneme ayrı bir adımdır ve şunlar tamamlanmadan başlamaz: ADR-0033 ön koşul 1
+  (barındırma için standart sözleşmenin imzası ve Kurum'a bildirimi), onaylanmış hukuki metinler, 443'ün kime açılacağına
+  ve öğrencilere ne söyleneceğine dair Tarık'ın yazılı kararı. Hesap açmadan kullanmak da bu koşulları kaldırmaz: sunucu
+  yine IP adresini işler.
+- Hesaplar uydurma adla ve ekibin okuyabildiği adreslerle açılır. Açılan her hesabın adresi provanın listesine yazılır;
+  listede olmayan hesap açılmaz, çünkü sonradan sentetik olduğunu gösteren bir işaret yoktur.
+- Erişim: sağlayıcı güvenlik duvarında 443 yalnız yönetici IP'leri. Adres Tarık'ın onayladığı geçici alt alandır
+  (`dns-yedek.md`, "Kapalı prova kaydı"); DNS değişikliği onayla ve önceki kayıtlar yedeklendikten sonra.
 - `noindex`: `KAZUIST_ENV=staging` iken uygulama her sayfada `noindex` verir ve robots kapalıdır
   (`apps/web/src/app/(seo)/_seo/ortam.ts`). Doğrulama: `curl -s https://<prova>/robots.txt` ve sayfa başlığında
   `noindex`.
 - Kabul testleri: plan 14.9 ve siteyarat.md 20 (`dagitim.md`, "Dış kabul testleri"), yönetici IP'sinden.
+- Provadan sonra kısa bir ikinci bağımsız denetim yapılır (yol haritası H9); yayın günü ondan sonradır.
+
+### Sentetik hesapları silme
+
+Toplu silen bir komut ya da betik yoktur; istek: `docs/istekler/hukuk-uyum-prova-hesabi-ve-www.md`. Bugünkü tek yol, listedeki
+her hesapla girip `/hesap/verilerim` sayfasından silmektir. Hesap hemen kapanır, verisi 14 gün sonra silinir
+(`ACCOUNT_PURGE_GRACE_DAYS`), yani son prova hesabı yayından en az 14 gün önce kapatılır ya da kapalı hesapların yayın
+gününde beklediği kabul edilir. Veri tabanından elle satır silinmez: denetim kaydı ve onay kayıtları yalnız silme işinin
+yolundan geçer.
 
 ## 8. Yayın günü (production)
 
@@ -354,7 +370,8 @@ sandbox ya da ödemesiz kip), prova bitince sentetik hesaplar silinir.
 yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler yapılmaz.
 
 1. Anlık yedek: `systemctl start kazuist-backup.service && journalctl -u kazuist-backup -n 5`.
-2. Sentetik prova hesapları ve sandbox kayıtları silinir (Tarık onayıyla; silinecek kimlikler önce listelenir).
+2. Sentetik prova hesapları 7. bölümdeki "Sentetik hesapları silme" yoluyla kapatılmıştır; listedeki her adresin
+   kapalı ya da silinmiş olduğu görülür (silme Tarık onayıyla).
 3. DNS: `dns-yedek.md`, yedek alınır, Tarık onayıyla `kazuist.com` A kaydı sunucu IP'sine (DNS only).
 4. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
    `PRATIK_ONIZLEME` boş; Deploy.

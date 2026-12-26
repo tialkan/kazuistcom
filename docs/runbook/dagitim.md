@@ -143,7 +143,7 @@ curl -fsS "https://$H/api/version"                            # beklenen commit
 curl -fsS "https://$H/robots.txt"; curl -fsS "https://$H/sitemap.xml" | head -5
 curl -s -o /dev/null -w '%{http_code}\n' "https://$H/.env"    # 404
 curl -s -o /dev/null -w '%{http_code}\n' "https://$H/.git/"   # 404
-curl -sSI "https://www.$H/" | head -3                         # kanonik alana yönlenir (DNS kaydı varsa)
+dig +short "www.$H" @1.1.1.1                                  # yeni kayıt açılmaz; eski kayıt varsa dns-yedek.md, "Yayın günü kaydı"
 echo | openssl s_client -connect "$H:443" -servername "$H" 2>/dev/null | openssl x509 -noout -subject -enddate
 nmap -Pn -p 22,5432,6379,8000,6001,6002,8001 <IP>             # 22 yalnız yönetici IP'sinden; diğerleri kapalı ya da filtreli
 ```
