@@ -34,11 +34,12 @@ const tarihOku = (): number | null => {
 };
 
 /** The draft given, with the thesis journey, the correction list and the AI use list of this browser, as one file. */
-export function yedekIndir(taslak: object | null) {
+export function yedekIndir(taslak: object | null, yolculuk?: object) {
   indir(
     yedekOlustur({
       taslak: taslak as Record<string, unknown> | null,
-      yolculuk: yerelKopya(YOL_ANAHTARI).oku(),
+      // The road map gives what is on the page, which may be more than what could be stored.
+      yolculuk: (yolculuk as Record<string, unknown> | undefined) ?? yerelKopya(YOL_ANAHTARI).oku(),
       yz: kayitlar(),
       duzeltme: duzeltmeler().al().satirlar,
     }),
@@ -55,10 +56,12 @@ type TaslakYaniti = object | null | Promise<object | null>;
 function IndirDugmesi({
   className,
   taslak,
+  yolculuk,
   sonra,
 }: {
   className: string;
   taslak: () => TaslakYaniti;
+  yolculuk?: (() => object) | undefined;
   sonra?: () => void;
 }) {
   return (
@@ -68,7 +71,7 @@ function IndirDugmesi({
       onClick={() => {
         const t = taslak();
         const bitir = (v: object | null) => {
-          yedekIndir(v);
+          yedekIndir(v, yolculuk?.());
           sonra?.();
         };
         // The road map has to look the draft up first; a refusal is told there.
@@ -99,7 +102,15 @@ export function DoluUyarisi({ dolu, taslak }: { dolu: boolean; taslak: () => obj
  * The quiet line about losing text: the age of the last backup, and nothing to worry about when the account holds a
  * copy. It scrolls with the page, so it costs the text no room on a phone.
  */
-export function YedekSatiri({ hesapta, taslak }: { hesapta: boolean; taslak: () => TaslakYaniti }) {
+export function YedekSatiri({
+  hesapta,
+  taslak,
+  yolculuk,
+}: {
+  hesapta: boolean;
+  taslak: () => TaslakYaniti;
+  yolculuk?: () => object;
+}) {
   const [bilgi, setBilgi] = useState<string | null>(null);
   const [indirildi, setIndirildi] = useState(0);
   const listeVar = duzeltmeler().al().satirlar.length > 0;
@@ -114,20 +125,28 @@ export function YedekSatiri({ hesapta, taslak }: { hesapta: boolean; taslak: () 
     <p className="kazu-yedek">
       {/* The correction list never goes to the account, so with one the age of the backup still counts. */}
       {hesapta && !listeVar ? null : <span className="kazu-soluk">{bilgi} </span>}
-      <IndirDugmesi className="kazu-metin-dugme" taslak={taslak} sonra={() => setIndirildi((n) => n + 1)} />
+      <IndirDugmesi
+        className="kazu-metin-dugme"
+        taslak={taslak}
+        yolculuk={yolculuk}
+        sonra={() => setIndirildi((n) => n + 1)}
+      />
     </p>
   );
 }
 
 /** A kept copy as a backup file, so it can be opened again anywhere. */
 export function ayrilaniIndir(a: Ayrilan) {
+  if (a.neden === 'okunamadi') return indir(a.veri);
   let taslak: Record<string, unknown> | null = null;
   try {
     taslak = JSON.parse(a.veri) as Record<string, unknown>;
   } catch {
     // kept as it was found: hand out the raw text
   }
-  indir(taslak ? yedekOlustur({ taslak, yolculuk: null }) : a.veri);
+  indir(
+    taslak ? yedekOlustur(a.tur ? { taslak: null, yolculuk: taslak } : { taslak, yolculuk: null }) : a.veri,
+  );
 }
 
 export type Devir = 'kaydedemedi' | 'yanit-yok' | null;

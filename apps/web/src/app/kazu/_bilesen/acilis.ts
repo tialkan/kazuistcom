@@ -11,6 +11,7 @@ import {
   type Belge,
   type Icerik,
 } from '../_cekirdek/hesap.ts';
+import { coz as yolculukCoz } from '../_cekirdek/yolculuk.ts';
 import { kayitlariBirlestir } from '../_cekirdek/yz-kayit.ts';
 import { taninmayanIcerik } from '../_editor/icerik.ts';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
@@ -19,6 +20,19 @@ import { YEDEK_EN_COK, yedekCoz } from '../_editor/yedek.ts';
 import { MASA_ADIMI } from './masa-adimi.ts';
 import { oku, type Taslak, type Tur } from './taslak.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
+
+const yolHam = () => {
+  try {
+    return tarayiciDeposu()?.getItem(YOL_ANAHTARI) ?? null;
+  } catch {
+    return null;
+  }
+};
+/** The day a backup was made; the file is the student's, so its date may be anything. */
+const gun = (iso: string) => {
+  const t = new Date(iso);
+  return Number.isNaN(t.getTime()) ? '?' : new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long' }).format(t);
+};
 
 export type Uygula = (i: Icerik, bag: Bag) => Promise<boolean>;
 
@@ -204,10 +218,19 @@ export function acilis({
       if (yolculuk) {
         const yol = yerelKopya(YOL_ANAHTARI);
         const eski = yol.oku();
+        const okunur = yolculukCoz(JSON.stringify(eski)) !== null;
+        const ham = yolHam();
         const govde = (v: object) => imza({ title: '', body: v as Record<string, unknown> });
         const ayni = !!eski && govde(eski) === govde(yolculuk);
-        if (!eski || (!ayni && window.confirm(yazim.yedek.yolOnay))) {
-          if (!(await yol.yaz(yolculuk, null))) return mesaj(H.yazilamadi);
+        const onay = () => window.confirm(yazim.yedek.yolOnay.replace('{tarih}', () => gun(sonuc.tarih)));
+        if (ham === null || (!ayni && (!okunur || onay()))) {
+          if (ham !== null) {
+            const [veri, neden] = okunur
+              ? ([JSON.stringify(eski), 'degistirildi'] as const)
+              : ([ham, 'okunamadi'] as const);
+            if (!(await yerel.ayir(veri, neden, 'yolculuk'))) return mesaj(H.yazilamadi);
+          }
+          if (!yol.yaz(yolculuk, null)) return mesaj(yol.eski ? yazim.yedek.yolDegisti : H.yazilamadi);
           if (!gelen) {
             mesaj(yazim.yedek.yolAcildi);
             // After it: what could not be taken matters more.
