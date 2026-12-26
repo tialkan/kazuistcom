@@ -1,3 +1,11 @@
+## 26 Aralık 2026, kimlik: prova hesapları ve www (kimlik/prova-hesaplari)
+
+- `node dist/rehearsal-accounts.js` (worker-node kabı): listeden okur, `--delete=<listelenen sayı>` olmadan yazmaz. Tek reddedilen
+  satır bütün listeyi durdurur. Kapatma adımları web'deki `deleteMe` ile aynı kalmalı; biri değişirse öbürü de değişir.
+- Komut silmeyi hemen yaptırır, 14 günlük geri açma süresi yoktur. Prova hesapları `prova-` ile başlayan adreslerle açılır.
+- `www.kazuist.com` yönlendirmesi `next.config.ts` içinde sabit adla; `www` DNS kaydı açılmadı, Tarık'ın onayını bekler.
+- `expireEduVerifications` kaldırıldı: öğrenci rolü kendiliğinden düşmez. Role süreli bir hak bağlanacaksa `eduStillValid` sorulur.
+
 ## 26 Aralık 2026, tez-danismani: "Veri toplama ve çözümleme" aşaması ve yöntem sorusu (tez-danismani/veri-asamasi, H7)
 
 - Aşama (`veri`) yalnız veri kaynağı seçilmiş ve "yalnız yayımlanmış metin" olmayan yolculukta görünür. Ekran `asamalar(d)` değil
@@ -21,8 +29,8 @@
   önce geri eklenir. Ara açılmadan önce onun sayacı `aydinlatma` 2 ile eşleştirilir.
 - `cerezler.md` `kazu.yol.v1` satırı H7'nin alanlarını (yöntem, veri toplama notları) şimdiden sayar; H7 birleşince
   denetlenir, H7 düşerse oradan ve envanter satır 32'den çıkarılır.
-- Runbook: gerçek öğrenciyle deneme kapalı provadan ayrıldı; sentetik hesapları toplu silen komut ve `www` yönlendirmesi yok
-  (`docs/istekler/hukuk-uyum-prova-hesabi-ve-www.md`).
+- Runbook: gerçek öğrenciyle deneme kapalı provadan ayrıldı; sentetik hesapları silen komut ve `www` yönlendirmesi sonradan yazıldı
+  (kimlik/prova-hesaplari).
 
 ## 26 Aralık 2026, tez-danismani: tek düzeltme listesi, masa ile yol bir arada (tez-danismani/duzeltme-listesi)
 
