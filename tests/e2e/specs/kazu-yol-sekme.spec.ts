@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { ayrilanMetinleri, kayitliMetin } from './_kazu-depo.ts';
-import { tamamla } from './_kazu-yol.ts';
+import { asamaAc, asamalariAc, haritaya, tamamla } from './_kazu-yol.ts';
 
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const YOL = 'kazu.yol.v1';
@@ -27,6 +27,7 @@ const kayit = (p: Page) => p.evaluate((k) => localStorage.getItem(k) ?? '', YOL)
 const soru = (p: Page) => p.getByLabel('Araştırma sorunuz');
 const sinir = (p: Page) => p.getByLabel(/Neyi kapsam dışında/);
 const kopyalar = (p: Page) => p.getByRole('region', { name: 'Ayrı kalan kopyalar' });
+const KONU = 'Tez konusu ve araştırma sorusu';
 const DEGISTI = 'Yol haritanız başka bir sekmede değişti.';
 
 /** The browser holds `ham` before the first page opens. */
@@ -44,6 +45,17 @@ async function ac(context: BrowserContext, sagir = false) {
       window.addEventListener('storage', (e) => e.stopImmediatePropagation(), { capture: true }),
     );
   await p.goto('/kazu/yol', HAZIR);
+  // Straight to the topic stage where a journey can be opened. The setup form is drawn first in every case, so what the
+  // browser holds decides.
+  const acilir = await p.evaluate((k) => {
+    try {
+      const { duzey } = JSON.parse(localStorage.getItem(k) ?? '{}') as { duzey?: string };
+      return duzey === 'yl' || duzey === 'dr';
+    } catch {
+      return false;
+    }
+  }, YOL);
+  if (acilir) await asamaAc(p, KONU);
   return p;
 }
 async function formuDoldur(p: Page) {
@@ -151,6 +163,7 @@ test('an answer of Kazu that arrives late does not undo what another tab wrote m
     });
   });
   await a.goto('/kazu/yol', HAZIR);
+  await asamaAc(a, KONU);
   await a.getByRole('button', { name: "Kazu'ya sor" }).click();
   await a.getByRole('button', { name: 'Onaylıyorum, gönder' }).click();
   await expect.poll(() => soruldu).toBe(true);
@@ -214,6 +227,7 @@ test('when the copy cannot be kept, the page says so and still gives the file', 
     };
   });
   await a.goto('/kazu/yol', HAZIR);
+  await asamaAc(a, KONU);
   const b = await ac(context);
   await sinir(b).fill(UZUN);
   await soru(a).fill('Yalnız ekranda duran soru?');
@@ -235,8 +249,11 @@ test('a setup form left open does not empty the journey set up in another tab', 
   const b = await ac(context);
   await formuDoldur(b);
   await kur(b);
+  await asamaAc(b, KONU);
   await soru(b).fill('Kurulan yolculuğun sorusu?');
   await kur(a);
+  await expect(a.getByText('Formdaki cevaplarınız uygulanmadı')).toBeVisible();
+  await asamaAc(a, KONU);
   await expect(soru(a)).toHaveValue('Kurulan yolculuğun sorusu?');
   await expect(a.getByText('Formdaki cevaplarınız uygulanmadı')).toBeVisible();
   expect(await kayit(a)).toContain('Kurulan yolculuğun sorusu?');
@@ -247,6 +264,7 @@ test('the form that changes the programme does not undo what another tab finishe
 }) => {
   await hazirla(context, JSON.stringify(yolculuk({ 'konu.soru': 'Soru?' })));
   const a = await ac(context);
+  await asamalariAc(a);
   await a.getByRole('button', { name: 'Program, yarıyıl ve bitenleri değiştir' }).click();
   await expect(a.getByRole('checkbox', { name: 'Tez konum enstitüde kesinleşti' })).not.toBeChecked();
   const b = await ac(context);
@@ -285,7 +303,10 @@ test('a backup says what happens to the journey here, and that one can be opened
     void d.accept();
   });
   const dosya = yedekDosyasi(yolculuk({ 'konu.soru': 'Eski yedekteki soru?' }));
+  await haritaya(a);
   await a.locator('.kazu-yedekten input').setInputFiles(dosya);
+  await expect(kopyalar(a)).toContainText('Yeni ve uzun soru?');
+  await asamaAc(a, KONU);
   await expect(soru(a)).toHaveValue('Eski yedekteki soru?');
   expect(sorulan).toHaveLength(1);
   expect(sorulan[0]).toContain('1 Aralık 2026');
@@ -312,9 +333,12 @@ test('text that could not be stored is not lost when a backup is opened over it'
     if (p.asil) p.setItem = p.asil;
   });
   a.on('dialog', (d) => void d.accept());
+  await haritaya(a);
   await a
     .locator('.kazu-yedekten input')
     .setInputFiles(yedekDosyasi(yolculuk({ 'konu.soru': 'Yedekteki soru?' })));
+  await expect(kopyalar(a)).toContainText('Yalnız ekranda duran soru?');
+  await asamaAc(a, KONU);
   await expect(soru(a)).toHaveValue('Yedekteki soru?');
   await expect(kopyalar(a)).toContainText('Yalnız ekranda duran soru?');
   await expect(kopyalar(a)).toContainText('Kayıtlı soru?');
@@ -348,6 +372,7 @@ for (const [ad, ham] of [
     await axeGate(a, info, `yol, açılamayan kayıt, ${ad}`);
     await formuDoldur(a);
     await kur(a);
+    await asamaAc(a, KONU);
     await expect(soru(a)).toBeVisible();
     expect(await ayrilanMetinleri(a)).toContain(ham);
     await expect(kopyalar(a)).toContainText('Açılamayan kayıt');
@@ -368,6 +393,7 @@ for (const [ad, ham] of [
     await a
       .locator('.kazu-yedekten input')
       .setInputFiles(yedekDosyasi(yolculuk({ 'konu.soru': 'Yedekteki soru?' })));
+    await asamaAc(a, KONU);
     await expect(soru(a)).toHaveValue('Yedekteki soru?');
     expect(await ayrilanMetinleri(a)).toContain(ham);
   });

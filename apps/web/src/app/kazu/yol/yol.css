@@ -157,12 +157,6 @@ small.yol-uyari {
   gap: 12px;
   margin: 16px 0;
 }
-@media (min-width: 60rem) {
-  .yol-kartlar {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
-}
 .yol-kart {
   min-width: 0;
   padding: 0 16px;
@@ -356,4 +350,86 @@ small.yol-uyari {
 }
 .kazu-ayrilan li {
   overflow-wrap: anywhere;
+}
+
+/* one thing at a time: the journey in a single column, its introduction only for those without one */
+.yol-dar {
+  max-width: 760px;
+}
+.kazu-yol__ic:has(.yol-govde) > .kazu-soluk {
+  display: none;
+}
+.kazu-yol__ic:has(.yol-govde) > h1 {
+  margin: 0 0 8px;
+  font-size: var(--kz-text-xl);
+}
+.yol-ust,
+.yol-yollar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin: 0;
+}
+.yol-yollar {
+  justify-content: flex-start;
+}
+.kazu .yol-ust button,
+.kazu .yol-yollar button,
+.kazu .yol-sorular button {
+  min-height: 44px;
+  text-align: left;
+}
+.kazu .yol-ileri {
+  min-height: 48px;
+  margin-top: 8px;
+}
+.yol-soru h2 {
+  margin: 8px 0 4px;
+}
+.yol-soru h2:focus,
+.yol-dar > h2:focus,
+.kazu-yol__simdi h2:focus {
+  outline: none;
+}
+.yol-soru > p {
+  margin: 0 0 12px;
+}
+.yol-soru > .yol-yollar {
+  margin: 4px 0 16px;
+}
+.yol-soru .yol-kart {
+  margin: 0 0 8px;
+}
+.yol-ilerleme {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--kz-color-text-muted);
+  font-family: var(--kz-font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.yol-alan > .kazu-soluk {
+  margin: -8px 0 16px;
+}
+.yol-sorular {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.yol-sorular li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  border-bottom: 1px solid var(--kz-color-border);
+}
+.yol-sorular li[aria-current] > button {
+  font-weight: 600;
+}
+a.yol-konu-bul {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
 }

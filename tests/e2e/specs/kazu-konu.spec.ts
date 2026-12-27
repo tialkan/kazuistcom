@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page, type Route } from '@playwright/test';
+import { asamaAc, yedegiAc } from './_kazu-yol.ts';
 import { axeGate, WIDTHS } from './_axe.ts';
 
 /**
@@ -176,9 +177,11 @@ test('the question goes to the road map when asked, and never over another one w
   await expect(page.getByText('Eski soru?')).toBeVisible();
 
   await page.getByRole('link', { name: 'Yol haritamı aç' }).click();
+  await asamaAc(page, 'Tez konusu ve araştırma sorusu');
   await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('soru sözü?');
   await expect(page.getByLabel(/Neyi kapsam dışında/)).toHaveValue('Yalnız bir okul');
   // The page says that the backup does not hold the candidates; it does not.
+  await yedegiAc(page);
   const inen = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Yedeği indir' }).click();
   const dosya = test.info().outputPath('yedek.json');
@@ -195,6 +198,7 @@ test('an open road map takes the question over as another tab’s change', async
   await p.reload(HAZIR);
   const yol = await context.newPage();
   await yol.goto('/kazu/yol', HAZIR);
+  await asamaAc(yol, 'Tez konusu ve araştırma sorusu');
   await expect(yol.getByLabel('Araştırma sorunuz')).toHaveValue('');
   await p.getByRole('button', { name: 'Bu soruyu yol haritama yaz' }).click();
   await expect(yol.getByLabel('Araştırma sorunuz')).toHaveValue('Aktarılan soru?');

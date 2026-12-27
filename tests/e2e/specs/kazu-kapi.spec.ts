@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { asamalariAc, listeyeGec } from './_kazu-yol.ts';
 import { outsideRequests } from './_ag.ts';
 import { axeGate, WIDTHS } from './_axe.ts';
 
@@ -79,7 +80,7 @@ for (const width of WIDTHS) {
     });
 
     test('/kazu/yol after its setup, every stage', async ({ page, baseURL }, info) => {
-      test.setTimeout(90_000);
+      test.setTimeout(240_000);
       const outside = await outsideRequests(page, baseURL);
       const csp = cspViolations(page);
       await readyToAsk(page);
@@ -88,13 +89,16 @@ for (const width of WIDTHS) {
       await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('2');
       await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
       await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
-      const stages = page.getByRole('navigation', { name: 'Aşamalar' }).getByRole('button');
-      await expect(stages.first()).toBeVisible();
+      const stages = (await asamalariAc(page)).getByRole('button');
+      await axeGate(page, info, '/kazu/yol the next job and the stages');
       const n = await stages.count();
       expect(n).toBeGreaterThan(5);
       for (let i = 0; i < n; i++) {
+        await asamalariAc(page);
         await stages.nth(i).click();
         const h2 = await page.locator('h2').first().innerText();
+        await axeGate(page, info, `/kazu/yol question of stage ${i + 1} ${h2}`);
+        await listeyeGec(page);
         await axeGate(page, info, `/kazu/yol stage ${i + 1} ${h2}`);
       }
       expect(csp).toEqual([]);

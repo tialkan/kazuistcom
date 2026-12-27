@@ -13,6 +13,12 @@ export type Taslak = {
   calisma?: Calisma;
   iddia?: Calisma['iddia'];
 };
+/** What the journey already knows of the thesis; it is not asked again. */
+export interface Yoldan {
+  tur: 'yl' | 'dr';
+  /** The research question, empty until written. */
+  soru: string;
+}
 /** What the writing desk answers to: another tab asking for the draft, or the storage having moved on. */
 export type MasaOlaylari = KilitOlaylari & { eski(): void };
 
