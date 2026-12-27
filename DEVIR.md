@@ -9,7 +9,8 @@
 - **Yayını tutar:** çerez metni satırı bekliyor (`docs/istekler/tez-danismani-konu-bulma.md`). `cerez-anahtarlari.test.ts` içindeki
   `BEKLEYEN` listesi satır girince boşaltılır.
 - Yol haritasından bağlantı bu dalda yok; o dosyalar başka pakette. Bağlantı eklenene kadar sayfaya yalnız adresle ulaşılır.
-- **Denenmedi:** gerçek öğrenci, telefon, Safari ve ekran okuyucu; Word sayfası LibreOffice ile ölçüldü, Word ile açılmadı.
+- **Denenmedi:** gerçek öğrenci, telefon, Safari ve ekran okuyucu; Word sayfasının tek sayfa olduğu LibreOffice ile elle ölçüldü
+  (cevap başına 300 karakter), testi yoktur; Word ile açılmadı.
 
 ## 26 Aralık 2026, orkestra: kapanış denetiminin küçük bulguları (dalga-3/son-kucukler, N1-N6)
 

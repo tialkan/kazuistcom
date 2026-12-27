@@ -42,7 +42,7 @@ export function sayfaParcalari(a: Aday, digerleri: readonly Aday[]): Parca[] {
 
 /**
  * The page for the advisor: portrait A4, single spaced, so that it stays one page. The writer of the drafts
- * (docx-aktar.ts) sets a thesis, 12 point with 1.5 spacing, and the same answers run to a second page there.
+ * (docx-aktar.ts) is not used, because it sets a thesis: 12 point with 1.5 spacing.
  */
 export async function konuDocx(a: Aday, digerleri: readonly Aday[]): Promise<Uint8Array> {
   const satir = (metin: string) =>
