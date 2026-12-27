@@ -44,13 +44,14 @@ import {
   IsListesi,
   isNo,
   IzinUyarisi,
+  Kapali,
   Tarih,
   VeriKaynagi,
   type Guncelle,
 } from './AsamaParcalari.tsx';
 import { Beyan } from './Beyan.tsx';
 import { DisiplinSec, DisiplinSorulari } from './Disiplin.tsx';
-import { DuzeltmeListesi, useDuzeltmeler } from './DuzeltmeListesi.tsx';
+import { DuzeltmeListesi, duzeltmeSayaci, useDuzeltmeler, type YazmaIstegi } from './DuzeltmeListesi.tsx';
 import { HesapCubugu, useHesap } from './Hesap.tsx';
 import { KazuYuzu } from './KazuYuzu.tsx';
 import { Kur, type KurCevabi } from './Kur.tsx';
@@ -71,7 +72,6 @@ import {
 } from './YolKartlari.tsx';
 import {
   BASLIK,
-  Kapali,
   KonuBul,
   MASA,
   soruBasligi,
@@ -155,7 +155,7 @@ export function YolHaritasi({
       (kurulum ? null : coz(JSON.stringify(yerel.oku()))) ??
       kur(null, kurulum?.duzey ?? 'yl', kurulum?.yariyil ?? 1, kurulum?.bitenler ?? [], kurulum ?? {}),
   );
-  const gorunum = useGorunum(!!kurulum);
+  const gorunum = useGorunum<YazmaIstegi>(!!kurulum);
   const kuruyor = gorunum.g.t === 'program';
   /** The setup form is answered, or the journey under it is another one now. */
   const formuKapat = () => kuruyor && gorunum.git({ t: 'harita' }, {}, true);
@@ -419,7 +419,7 @@ function Harita({
 }: {
   y: Yolculuk;
   guncelle: Guncelle;
-  gorunum: ReturnType<typeof useGorunum>;
+  gorunum: ReturnType<typeof useGorunum<YazmaIstegi>>;
 }) {
   const liste = gorunenAsamalar(y);
   const simdi = simdiki(y);
@@ -445,6 +445,7 @@ function Harita({
         <h2 id={BASLIK} tabIndex={-1}>
           {tr.duzeltme.baslik}
         </h2>
+        <p className="kazu-soluk yol-sayac">{duzeltmeSayaci(duzeltme)}</p>
         <DuzeltmeListesi yaz={yaz ?? null} kimden={kimden} />
       </>
     );

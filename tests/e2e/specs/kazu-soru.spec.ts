@@ -38,21 +38,32 @@ const kaydet = (page: Page) => page.getByRole('button', { name: 'Kaydet, sırada
 const kayit = (page: Page) => page.evaluate((k) => localStorage.getItem(k) ?? '', YOL);
 const INSAN = { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' };
 
-for (const [ad, duzey, alanlar] of [
+for (const [ad, duzey, alanlar, yeterlikTarihi = ''] of [
   ['a master’s with a survey', 'yl', { ...INSAN, 'kur.yontem': 'nicel' }],
-  ['a doctorate with interviews', 'dr', { ...INSAN, 'kur.yontem': 'nitel' }],
+  ['a doctorate with interviews', 'dr', { ...INSAN, 'kur.yontem': 'nitel' }, '2026-09-01'],
   ['a doctorate with mixed methods', 'dr', { ...INSAN, 'kur.yontem': 'karma', 'kur.disiplin': 'saglik' }],
   [
     'a review of published results',
     'yl',
     { 'izinler.veri': 'yayin', 'izinler.kaynaklar': 'yayin', 'kur.yontem': 'derleme' },
   ],
+  // The tallest screens: every source ticked, and the committee's refusal with all that follows from it.
+  [
+    'a refused proposal with data from everywhere',
+    'dr',
+    {
+      'izinler.veri': 'insan',
+      'izinler.kaynaklar': 'insan,kapali,uretim,acik',
+      'oneri.karar': 'ret_yeni',
+      'oneri.kararTarihi': '2026-11-01',
+    },
+  ],
 ] as const)
   test(`every question of ${ad} fits in two heights of a small phone`, async ({ page }, info) => {
     test.setTimeout(240_000);
     await page.setViewportSize({ width: 375, height: 667 });
     // The permissions are missing and every limit is behind: the warnings take room too.
-    await ac(page, yolculuk(['danisman'], alanlar, { duzey, yariyil: 14 }));
+    await ac(page, yolculuk(['danisman'], alanlar, { duzey, yariyil: 14, yeterlikTarihi }));
     const asamalar = (await asamalariAc(page)).getByRole('button');
     const n = await asamalar.count();
     const olcum: string[] = [];
@@ -72,7 +83,9 @@ for (const [ad, duzey, alanlar] of [
         await sorular.nth(j).click();
         await expect(page.locator('#kazu-baslik')).toContainText(`soru ${j + 1} / ${t}`);
         const o = await page.evaluate(() => {
-          for (const d of document.querySelectorAll('.kazu details')) (d as HTMLDetailsElement).open = false;
+          // The list this test opened itself; what the page opens on its own is measured.
+          for (const d of document.querySelectorAll<HTMLDetailsElement>('.kazu details'))
+            if (d.textContent?.startsWith('Bu aşamanın soruları')) d.open = false;
           const k = document.querySelector('.kazu') as HTMLElement;
           const say = (s: string) => s.split(/\s+/).filter((x) => /\p{L}/u.test(x)).length;
           let kelime = say(k.innerText);

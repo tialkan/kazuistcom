@@ -187,7 +187,6 @@ describe('the list stays on the device', () => {
       '_bilesen/KazuPanel.tsx',
       '_bilesen/YolHaritasi.tsx',
       '_bilesen/acilis.ts',
-      '_bilesen/yol-gorunumu.ts',
       '_cekirdek/duzeltme-docx.ts',
       '_cekirdek/duzeltme.ts',
       '_editor/Koruma.tsx',

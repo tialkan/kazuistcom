@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
@@ -21,6 +21,8 @@ import {
   beyanBilgisi,
   beyanYaz,
   disiplini,
+  geriDonus,
+  isAcik,
   izlemeEksik,
   oneriKarari,
   oneriSonGun,
@@ -30,13 +32,14 @@ import {
   type AsamaId,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
-import { doldur, maddeli, metin, sureMetni } from './asama-metni.ts';
+import { doldur, gun, maddeli, metin, sureMetni } from './asama-metni.ts';
 import {
   Alanlar,
   AsamaKazu,
   Dayanak,
   IsListesi,
   IzinUyarisi,
+  Kapali,
   kazuOkur,
   Tarih,
   VeriKaynagi,
@@ -72,7 +75,7 @@ const metni = (s: Soru): { soru: string; neden: string } =>
 export const soruBasligi = (s: Soru) => metni(s).soru;
 
 export interface Yollar {
-  git: (g: Gorunum, yaninda?: Yaninda) => void;
+  git: (g: Gorunum, yaninda?: Pick<Yaninda<never>, 'mesaj' | 'hedef'>) => void;
   /** Opens the correction list; `yeni` on a line to write on. */
   duzeltmeye: (yeni: boolean) => void;
   enstituye: () => void;
@@ -256,34 +259,6 @@ export function YolSorusu({
   );
 }
 
-/** Closed until wanted. `tembel`: what is inside starts with the first opening and then stays. */
-export function Kapali({
-  baslik,
-  sayac,
-  acik = false,
-  tembel = false,
-  children,
-}: {
-  baslik: string;
-  /** What it says about itself while closed. */
-  sayac?: string;
-  /** Open from the start: something of the student is inside. */
-  acik?: boolean;
-  tembel?: boolean;
-  children: ReactNode;
-}) {
-  const [ilk] = useState(acik);
-  const [acildi, setAcildi] = useState(acik || !tembel);
-  return (
-    <details className="yol-kart" open={ilk} onToggle={(e) => e.currentTarget.open && setAcildi(true)}>
-      <summary>
-        {baslik} {sayac ? <small className="kazu-soluk">{sayac}</small> : null}
-      </summary>
-      {acildi ? children : null}
-    </details>
-  );
-}
-
 function AsamaNedeni({ a, y }: { a: Asama; y: Yolculuk }) {
   const sure = sureMetni(a, y);
   return (
@@ -317,6 +292,7 @@ function Icerik({
   const yer = `${a}/${soru.id}`;
   const disiplin = disiplini(y);
   const yontem = yontemi(y);
+  const karar = yer === 'oneri/ver' && !yl ? oneriKarari(y) : null;
   const kaynaklar = veriKaynaklari(y);
   const alanlari = (l: readonly string[]) =>
     l.flatMap((k) => (m.alan?.[k] ? [[k, m.alan[k]] as [string, (typeof m.alan)[string]]] : []));
@@ -329,7 +305,7 @@ function Icerik({
         <IzinUyarisi a={a} y={y} onIzinler={() => git({ t: 'soru', asama: 'izinler', soru: 'onay' })} />
       )}
       {yer === 'danisman/ilgi' || yer === 'konu/gozlem' ? <KonuBul /> : null}
-      {yer === 'izinler/kaynak' ? <VeriKaynagi y={y} guncelle={guncelle} /> : null}
+      {yer === 'izinler/kaynak' ? <VeriKaynagi y={y} guncelle={guncelle} soruda /> : null}
       {yer === 'oneri/yontem' ? <YontemSec y={y} guncelle={guncelle} /> : null}
       {yer === 'sonrasi/karar' ? <SavunmaKarari y={y} guncelle={guncelle} /> : null}
       {yer === 'oneri/ver' && yl ? (
@@ -341,8 +317,8 @@ function Icerik({
           onDegis={(v) => guncelle((s) => alanYaz(s, 'oneri.sonTarih', v))}
         />
       ) : null}
-      {yer === 'yeterlik/hazir' || (yer === 'oneri/ver' && !yl) ? (
-        <YeterlikTarihi y={y} guncelle={guncelle} />
+      {yer === 'yeterlik/hazir' || (yer === 'oneri/ver' && !yl && !karar) ? (
+        <YeterlikTarihi y={y} guncelle={guncelle} kisa={a === 'oneri'} />
       ) : null}
       {a === 'teslim' && izlemeEksik(y) && (soru.id === 'kontrol' || son) ? (
         <div className="yol-uyari" role="note">
@@ -357,7 +333,18 @@ function Icerik({
         </div>
       ) : null}
       <Alanlar a={a} alanlar={alanlari(soru.alanlar)} y={y} guncelle={guncelle} acikIpucu />
-      {soru.elle.length ? <IsListesi a={a} isler={soru.elle.map(is)} y={y} guncelle={guncelle} /> : null}
+      {!soru.elle.length || (karar && geriDonus(y, 'oneri')) ? null : karar ? (
+        // The committee has decided: what follows from it comes first, the jobs before it are closed. Going back starts them
+        // anew, so they are not here while that is offered.
+        <Kapali
+          baslik={S.oneriIsleri}
+          sayac={`${soru.elle.filter((n) => !isAcik(a, n, y)).length} / ${soru.elle.length}`}
+        >
+          <IsListesi a={a} isler={soru.elle.map(is)} y={y} guncelle={guncelle} />
+        </Kapali>
+      ) : (
+        <IsListesi a={a} isler={soru.elle.map(is)} y={y} guncelle={guncelle} />
+      )}
       {yer === 'konu/onay' && !yl ? <NitelikSec y={y} guncelle={guncelle} /> : null}
       {yer === 'veri/deneme' && kaynaklar.includes('insan') ? (
         <p className="kazu-soluk">{Y.veri.insan}</p>
@@ -393,7 +380,7 @@ function Icerik({
           onAcildi={() => git({ t: 'harita' })}
         />
       ) : null}
-      {son && m.alan && a !== 'izinler' && a !== 'sonrasi' && a !== 'danisman' && a !== 'konu' ? (
+      {son && !karar && m.alan && a !== 'izinler' && a !== 'sonrasi' && a !== 'danisman' && a !== 'konu' ? (
         <WordIndir
           ad={m.ad}
           alanlar={Object.entries(m.alan).map(([k, f]) => [f.etiket, y.alanlar[`${a}.${k}`] ?? ''])}
@@ -430,7 +417,7 @@ function Icerik({
         </Kapali>
       ) : null}
       {yer === 'oneri/ver' && !yl ? (
-        <Kapali baslik={Y.karar.baslik} acik={!!oneriKarari(y)}>
+        <Kapali baslik={Y.karar.baslik} acik={!!karar}>
           <OneriKarari y={y} guncelle={guncelle} basliksiz />
         </Kapali>
       ) : null}
@@ -464,13 +451,26 @@ export function KonuBul() {
   );
 }
 
-export function YeterlikTarihi({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }) {
+/** `kisa`: a date written before is not asked for again, only the limit that follows from it is said. */
+export function YeterlikTarihi({
+  y,
+  guncelle,
+  kisa = false,
+}: {
+  y: Yolculuk;
+  guncelle: Guncelle;
+  kisa?: boolean;
+}) {
+  // Decided once: the field must not go away under the hand that fills it.
+  const [yazili] = useState(kisa && !!y.yeterlikTarihi);
+  // Once the committee has decided, the limit follows from the decision.
+  const son = oneriKarari(y) ? null : oneriSonGun(y);
+  if (yazili && son) return <p>{doldur(Y.tarih.oneriSon, { tarih: gun(son) })}</p>;
   return (
     <Tarih
       etiket={Y.tarih.yeterlik}
       deger={y.yeterlikTarihi}
-      // Once the committee has decided, the limit follows from the decision.
-      sonuc={oneriKarari(y) ? null : oneriSonGun(y)}
+      sonuc={son}
       metin={Y.tarih.oneriSon}
       onDegis={(v) => guncelle((s) => ({ ...s, yeterlikTarihi: v }))}
     />
