@@ -292,6 +292,33 @@ test('a long number is shown before it goes out, and asked about once', async ({
   expect(JSON.stringify(istekler)).not.toContain('23456789');
 });
 
+test('a word that may name a school is asked about, and one press hides it', async ({ page }) => {
+  const { istekler } = await kur(page, [YORUM, { t: 'son' }]);
+  await izinVar(page);
+  await konuAsamasi(page);
+  await page
+    .getByLabel('Araştırma sorunuz')
+    .fill('Yıldıztepe İlkokulu örneğinde kamera özel hayatı hangi koşulda ihlal eder?');
+  const sor = page.getByRole('button', { name: "Kazu'ya sor" });
+  await sor.click();
+  const onay = page.getByRole('group', { name: /OpenRouter'a gönderilecek/ });
+  await expect(onay).toBeFocused();
+  const kutu = page.getByRole('checkbox', { name: 'Yıldıztepe İlkokulu, gizle' });
+  await expect(kutu).not.toBeChecked();
+  expect(istekler).toHaveLength(0);
+  await kutu.focus();
+  await page.keyboard.press('Space');
+  await expect(kutu).toBeChecked();
+  await expect(kutu).toBeFocused();
+  await expect(onay).toContainText('[KİŞİ-1] örneğinde');
+  await page.getByRole('button', { name: 'Onaylıyorum, gönder' }).click();
+  await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
+  // Asked once: the next question goes straight out, with the word still hidden.
+  await page.getByRole('button', { name: "Kazu'ya yeniden sor" }).click();
+  await expect.poll(() => istekler.length).toBe(2);
+  expect(JSON.stringify(istekler)).not.toContain('Yıldıztepe');
+});
+
 test('a refused key is explained and the text stays', async ({ page }) => {
   await kur(page, [], { durum: 401 });
   await page.addInitScript(() =>

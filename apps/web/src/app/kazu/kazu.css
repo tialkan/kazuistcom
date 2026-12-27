@@ -204,6 +204,12 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   color: var(--kz-color-surface);
   font-weight: 600;
 }
+.kazu .kazu-birincil:disabled {
+  background: var(--kz-color-surface-muted);
+  color: var(--kz-color-text-muted);
+  box-shadow: inset 0 0 0 1px var(--kz-color-border);
+  cursor: not-allowed;
+}
 .kazu-ikincil {
   padding: 8px 12px;
   border: 1px solid var(--kz-color-border);
@@ -887,6 +893,23 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   border: 1px solid var(--kz-color-border);
   border-radius: var(--kz-radius-sm);
   background: var(--kz-color-surface-muted);
+}
+.kazu-sor__adlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  max-height: 176px;
+  margin: 0 0 8px;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+}
+.kazu-sor__adlar label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
 }
 .kazu-sor__kutu {
   display: block;

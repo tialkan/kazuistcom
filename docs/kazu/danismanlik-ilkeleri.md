@@ -211,6 +211,29 @@ görülmeden yazıldı. Eksikler sonradan giderildi, bu yüzden "ilk ölçüm" s
 Saklanan ve yedekten gelen cevap da aynı sınır ve kurallardan geçer (`cevaplariCoz`); elenen sayılır ve ekranda söylenir.
 Öğrenci alıntının yerini değiştirdiyse yorumdaki ad ve sayı artık metinde aranamaz; o yorumda yalnız bu kural uygulanmaz.
 
+### Kişisel bilgi maskesi
+
+`_cekirdek/kisi.ts` yalnız Kazu içindir; `/ara` ile ortak `names.ts` değişmedi. Ad listesi (`adlar.ts`) Wikidata'dandır (CC0 1.0,
+28 Aralık 2026'da okundu): yalnız ön adlar, kişi yok.
+
+- **Kural ile gizlenir:** listedeki ön ad ve soyadı; "danışmanım", "öğrencim", "katılımcı", "adlı öğrenci", "Hoca" gibi sözlerin
+  yanındaki ad; doğum tarihi; kapı numarası ya da "oturuyor" gibi bir söz taşıyan adres; önünde türü yazan kişi numarası.
+- **Gizlenmez:** kaynak gösterilen yazar, kurum, kanun, dava adı, yer ve olay tarihi. Kazu bunlar olmadan yorum yapamaz.
+- **Öğrenciye sorulur:** okul ve klinik adı, tek başına duran ad, tanınmayan ad ve soyadı. Onayda listelenir, tek dokunuşla gizlenir;
+  her sözcük sayfa kapanana kadar bir kez sorulur ve hiçbir yere kaydedilmez.
+- **Kapanmaz:** dolaylı tanıtım ("ilçedeki tek ..."), listede olmayan ve yanında hiçbir işaret bulunmayan ad.
+
+Ölçüm (28 Aralık 2026, yapay cümleler; iki küme de kuraldan önce yazıldı). İkinci kümenin ilk ölçümü son hâliyle aynıdır; o
+ölçümden sonra yalnız gereksiz bir soru giderildi (2'den 1'e):
+
+| Küme | Sızan, önce | Sızan, sonra | Yanlış gizlenen, önce | Yanlış gizlenen, sonra |
+|---|---|---|---|---|
+| 1. küme | 38/38 | 3/38, ikisi öğrenciye sorulur | 12/40 | 0/40 |
+| 2. küme | 33/33 | 3/33, ikisi öğrenciye sorulur | 10/35 | 0/35 |
+
+Kümeleri kuralı yazan ajan yazdı; gerçek öğrenci metninde oran daha kötü çıkabilir. Deponun Türkçe belgelerinde (188.000 sözcük)
+kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de kullanıldı.
+
 ### İzinler
 
 - Veri insandan ya da kapalı bir kaynaktan geliyorsa izin, veri toplamadan önce yazılı alınır (YÖK Bilimsel Araştırma ve
