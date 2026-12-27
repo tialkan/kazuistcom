@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { ayrilanMetinleri, kayitliMetin } from './_kazu-depo.ts';
+import { tamamla } from './_kazu-yol.ts';
 
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const YOL = 'kazu.yol.v1';
@@ -249,7 +250,7 @@ test('the form that changes the programme does not undo what another tab finishe
   await a.getByRole('button', { name: 'Program, yarıyıl ve bitenleri değiştir' }).click();
   await expect(a.getByRole('checkbox', { name: 'Tez konum enstitüde kesinleşti' })).not.toBeChecked();
   const b = await ac(context);
-  await b.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+  await tamamla(b);
   await expect(a.getByRole('checkbox', { name: 'Tez konum enstitüde kesinleşti' })).toBeChecked();
   await expect(a.getByText(DEGISTI)).toBeVisible();
   await expect(a.getByText('Açık olan form bu hâle göre yenilendi')).toBeVisible();

@@ -804,7 +804,7 @@ function AsamaAyrinti({
         />
       ) : null}
       {a.id === 'izinler' ? <VeriKaynagi y={y} guncelle={guncelle} onSonraki={() => onSonraki(y)} /> : null}
-      {a.id === 'izinler' && kaynaklar.includes('insan') ? <MebIzni /> : null}
+      {a.id === 'izinler' && izinGerekir(y) ? <MebIzni /> : null}
       {izinEksik(y) && (a.id === 'izinler' || a.id === 'veri' || a.id === 'yazim') ? (
         <div className="yol-uyari" role="note">
           <p>{Y.izin.eksik}</p>
