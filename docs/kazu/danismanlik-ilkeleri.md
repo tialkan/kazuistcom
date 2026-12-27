@@ -190,18 +190,29 @@ Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya d
   herkese açık veri seti, yalnız yayımlanmış metin. Son seçenek öbürleriyle birlikte işaretlenmez ve aşamayı tek işaretle bitirir.
 - Kalıcı izin uyarısı yalnız insan ve kapalı kaynakta çıkar. Kendi verisini üreten ve açık veri kullanan öğrenciye izin
   gerekip gerekmediğini danışmanına ve enstitüsüne sorması söylenir. Kazu "izin gerekmez" demez.
-- Katılımcı varsa onam metni işi, başvurudan önce çıkar (Yönerge m. 4/2-g).
+- İlk iş ölçme aracının son hâlidir: onaylanan araç izinsiz değiştirilmez. Deneme uygulaması için izin gerekip gerekmediği
+  denemeden önce kurula sorulur. Başvurusunu yapmış öğrenci bu işe geri çağrılmaz.
+- Başvurulacak kurul üniversiteye ve alana göre değişir (Yönerge m. 6/1 ve 6/2); ürün kurul adı vermez, enstitüye sordurur.
+- Katılımcı varsa onam metni işi, başvurudan önce çıkar (Yönerge m. 4/2-g). Reşit olmayan için veli onamı, kayıt için ayrı onay
+  istenir.
+- Millî Eğitim Bakanlığı kuralları Araştırma Uygulama İzinleri Yönergesi'ndendir (26.06.2025,
+  https://mevzuat.meb.gov.tr/dosyalar/2275.pdf; metin ve ekleri 27 Aralık 2026'da okundu): m. 5/1, 6/2, 7/1, 13/1, 14/5, 14/7, 15/5,
+  18/1, Ek-1, Ek-2 ve Ek-3. **2024/41 sayılı Genelge yürürlükten kalktı** (m. 20/1); üniversite sitelerinde kopyası durur, dayanak
+  gösterilmez. Genelgedeki 90 gün kuralı Yönerge'de yoktur; yazılmaz.
 - Kayıt: `izinler.kaynaklar` bütün seçimi, `izinler.veri` en sıkı olanı tutar (üretilen ve açık veride boştur); eski sürüm yalnız ikincisini okur. İkisi
   uyuşmazsa eski sürümün yazdığı geçerlidir. `veriKaynaklari` "Veri toplama ve çözümleme" aşamasının da girdisidir.
 
 ### Veri toplama ve çözümleme
 
-- Aşama yalnız veri toplayan ya da veri seti kullanan öğrenciye, izinlerden sonra çıkar. Yalnız yayımlanmış metinle çalışana aşama ve
-  yöntem sorusu çıkmaz.
+- Aşama, veri kaynağı seçilince izinlerden sonra çıkar. Yalnız yayımlanmış metinle çalışanda adı "Kaynak toplama ve
+  çözümleme"dir: üç iş, seçim ve eleme ölçütü; onam, izin ve ham veri işi ve yöntem sorusu yoktur. Bu aşamadan önceki sürümde
+  izinleri geçmiş ya da yazımı bitirmiş yolculuk geri çağrılmaz (`kur.kaynak`).
+- İzin gereken çalışmada ilk iş "deneyin, değiştirin" demez: aksayan not edilir, değişiklik önce izni verene sorulur.
 - Kazu veri çözümlemez, sonuç yorumlamaz. Bu aşamada "Kazu'ya sor" yoktur; alanlar ve yöntem seçimi modele gitmez.
 - Yönetmelik bu aşamayı saymaz; ekran bunu söyler ve süre vermez. Saklama süresi enstitüye ve izni veren kurula sorulur.
 - Onam işi yalnız katılımcı varsa çıkar (Yönerge m. 4/2-g). Bakanlık okullarında yalnız onaylanan araç kullanılır
-  (Genelge 2024/41, m. 30, 26 Aralık 2026'da okundu); araçta değişiklik için "izni veren birime sorun" denir, çünkü madde bunu düzenlemez.
+  (Araştırma Uygulama İzinleri Yönergesi m. 14/5); araçta değişiklik için "izni veren birime sorun" denir, çünkü madde bunun yolunu
+  düzenlemez.
 
 Yöntem sorularının dayanağı. **K**: ilgili bölüm okundu; **Ö**: kaynak yalnız özetinden biliniyor; gerisi mesleki yargıdır ve
 hiçbir alan danışmanına okutulmadı.

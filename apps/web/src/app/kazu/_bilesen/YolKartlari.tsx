@@ -39,12 +39,15 @@ export const enstituNo = (k: string) => `kazu-enstitu-${k}`;
 export const SAVUNMA_KARARI = 'kazu-savunma-karari';
 
 export function Kart({
+  kimlik,
   baslik,
   sayac,
   acik,
   onAcik,
   children,
 }: {
+  /** For a link from elsewhere on the page; the summary takes the focus. */
+  kimlik?: string;
   baslik: string;
   sayac: string;
   acik: boolean;
@@ -53,7 +56,7 @@ export function Kart({
 }) {
   return (
     <details className="yol-kart" open={acik} onToggle={(e) => onAcik(e.currentTarget.open)}>
-      <summary>
+      <summary id={kimlik}>
         {baslik} <small className="kazu-soluk">{sayac}</small>
       </summary>
       {children}
@@ -239,6 +242,30 @@ export function EnstituOzeti({ y, onAc }: { y: Yolculuk; onAc: () => void }) {
       </p>
       <p className="kazu-soluk">{E.oranNot}</p>
     </>
+  );
+}
+
+/** Read on 27 December 2026. It repealed the circular 2024/41 (art. 20), copies of which are still in circulation. */
+const MEB_YONERGESI = 'https://mevzuat.meb.gov.tr/dosyalar/2275.pdf';
+/** What the ministry of education asks of a study in its schools, on top of the ethics board. */
+export function MebIzni() {
+  const M = Y.izin.meb;
+  return (
+    <div className="yol-meb">
+      <h3>{M.baslik}</h3>
+      <p>{M.ne}</p>
+      <ul className="yol-sonuc">
+        {Object.entries(M.liste).map(([n, s]) => (
+          <li key={n}>{s}</li>
+        ))}
+      </ul>
+      <p>
+        <a href={MEB_YONERGESI} target="_blank" rel="noopener noreferrer">
+          {M.kaynak}
+          <span className="kazu-gizli"> ({tr.orada.yeniSekme})</span>
+        </a>
+      </p>
+    </div>
   );
 }
 

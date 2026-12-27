@@ -69,6 +69,7 @@ test('without a key nothing is sent and the student is told what to do', async (
     'href',
     '/hesap/yz-anahtari',
   );
+  await expect(page.getByRole('heading', { name: 'Kendinize sorun' })).toHaveCount(1);
   await expect(page.getByRole('button', { name: "Kazu'ya sor" })).toHaveCount(0);
 });
 

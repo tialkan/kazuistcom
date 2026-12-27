@@ -139,6 +139,11 @@ export function KazuyaSor({
   const bos = alanlar.reduce((t, a) => t + a.metin.trim().length, 0) < EN_AZ_KARAKTER;
   const ucretsiz = !!ayar && isFreeModel(ayar.model);
   const izinli = !!izin && (!ucretsiz || izin.ucretsiz);
+  // The step is open, but the student does not know the rule: the fixed list comes first, and the risk is said.
+  const bilinmiyor = kural?.cevap === 'bilinmiyor' && acik && !kuralDegisiyor;
+  const uygunModel = !!ayar && modelAcik(ayar.model, gorev);
+  const listeUstte = bilinmiyor && (!ayar || uygunModel);
+  const listeVar = !!kural && !kuralDegisiyor && (listeUstte || !acik || !uygunModel);
 
   const gonder = async (a: ByokSettings) => {
     setOnayda(false);
@@ -212,6 +217,13 @@ export function KazuyaSor({
           {...(kural ? { onVazgec: () => setKuralDegisiyor(false) } : {})}
         />
       )}
+      {listeUstte ? (
+        <>
+          <p>{tr.yol.sor.bilinmiyor}</p>
+          <SabitSorular gorev={gorev} hukukDisi={!!dal?.hukukDisi} />
+          <p>{tr.yol.sor.bilinmiyorRisk}</p>
+        </>
+      ) : null}
       {!kural || kuralDegisiyor ? null : !acik ? (
         <SabitSorular
           gorev={gorev}
@@ -219,9 +231,17 @@ export function KazuyaSor({
           neden={kural.cevap === 'yok' || kural.cevap === 'taslak_yasak' ? kural.cevap : 'bilinmiyor'}
         />
       ) : !ayar ? (
-        <p>
-          {S.anahtarYok} <a href={AYARLAR}>{S.anahtarEkle}</a>
-        </p>
+        <>
+          {listeUstte ? null : (
+            <>
+              <p>{tr.yol.sor.anahtarsiz}</p>
+              <SabitSorular gorev={gorev} hukukDisi={!!dal?.hukukDisi} />
+            </>
+          )}
+          <p>
+            {S.anahtarYok} <a href={AYARLAR}>{S.anahtarEkle}</a>
+          </p>
+        </>
       ) : !modelAcik(ayar.model, gorev) ? (
         <>
           <p>
@@ -299,7 +319,15 @@ export function KazuyaSor({
         {kayitsiz ? <p className="kazu-sor__hata">{S.kayitsiz}</p> : null}
         {kuralKayitsiz ? <p className="kazu-sor__hata">{tr.kural.kayitsiz}</p> : null}
       </div>
-      {cevap ? <Yorumlar c={cevap} alanlar={alanlar} gorev={gorev} hukukDisi={!!dal?.hukukDisi} /> : null}
+      {cevap ? (
+        <Yorumlar
+          c={cevap}
+          alanlar={alanlar}
+          gorev={gorev}
+          hukukDisi={!!dal?.hukukDisi}
+          listeVar={listeVar}
+        />
+      ) : null}
     </section>
   );
 }
@@ -342,11 +370,14 @@ function Yorumlar({
   alanlar,
   gorev,
   hukukDisi,
+  listeVar,
 }: {
   c: Cevap;
   alanlar: Alan[];
   gorev: GorevId;
   hukukDisi: boolean;
+  /** The fixed questions already stand above. */
+  listeVar: boolean;
 }) {
   const alan = (ad: string) => alanlar.find((a) => a.ad === ad);
   return (
@@ -377,7 +408,9 @@ function Yorumlar({
         </p>
       ) : null}
       {/* Everything was dropped, the next job too: the fixed questions leave the student something to do. */}
-      {c.elenen && !c.yorumlar.length && !c.is ? <SabitSorular gorev={gorev} hukukDisi={hukukDisi} /> : null}
+      {c.elenen && !c.yorumlar.length && !c.is && !listeVar ? (
+        <SabitSorular gorev={gorev} hukukDisi={hukukDisi} />
+      ) : null}
       {c.elenen && c.yorumlar.length ? (
         <p className="kazu-soluk">{doldur(S.elenen, { n: c.elenen })}</p>
       ) : null}

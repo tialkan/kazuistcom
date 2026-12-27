@@ -1,3 +1,13 @@
+## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
+
+- 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve
+  bağlantı `docs/kazu/danismanlik-ilkeleri.md` "İzinler" bölümünde. `docs/uzmanlik/tez-danismani.md` [K22] hâlâ genelgeyi gösterir.
+- Yeni işler sayı olmayan anahtarla eklendi (`izinler.arac`, `veri.y1`-`y3`), eski işaretler kaymaz. Sırayı `isSirasi`, açık işi
+  `acikIsler` verir; "sıradaki iş" ve "tamamladım" sorusu aynı listeyi kullanır.
+- `veri` aşaması artık yalnız yayımlanmış metinle çalışana da çıkar (metni `yol.asamaYayin`). `kur.kaynak` işareti olmayan eski
+  yolculuk geri çağrılmaz.
+- e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
+
 ## 26 Aralık 2026, orkestra: kapanış denetiminin küçük bulguları (dalga-3/son-kucukler, N1-N6)
 
 - Denetçi iki yüksek bulgunun kapandığını doğruladı; kodda yayını tutan bulgu kalmadı. Yayını tutan, hukuki metinlerdeki boş yerler ve onaydır.

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
+import { tamamla } from './_kazu-yol.ts';
 
 /**
  * The stage "collecting and analysing data" and the question about the method: who sees them, that nothing of them
@@ -8,6 +9,7 @@ import { axeGate, WIDTHS } from './_axe.ts';
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const YOL = 'kazu.yol.v1';
 const VERI = 'Veri toplama ve çözümleme';
+const KAYNAK = 'Kaynak toplama ve çözümleme';
 const YONTEM = 'Sorunuzu neyle cevaplayacaksınız?';
 const GIZLI = 'zümrütanka';
 
@@ -50,16 +52,19 @@ test('a student who collects data gets the stage after the permissions, in the w
   await expect(asamalar(page)).toContainText(VERI);
   await page.getByLabel('Onay tarihi').fill('2026-12-01');
   await page.getByLabel('Onay sayısı').fill('E-1');
-  await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+  await tamamla(page);
   await expect(simdi(page)).toContainText(VERI);
 
   await expect(detay(page)).toContainText('Yönetmelikte ayrı bir aşama değildir');
   await expect(detay(page)).toContainText('açık rızasını alın');
-  await expect(detay(page)).toContainText('Genelge 2024/41, m. 30');
+  await expect(detay(page)).toContainText('Araştırma Uygulama İzinleri Yönergesi m. 14/5');
+  // The instrument is approved: the first job is to see it work, not to change it.
+  await expect(detay(page)).toContainText('değiştirmeden önce izni veren kurula');
+  await expect(detay(page)).toContainText('kurulun istediği onaylar gelmeden başlamayın');
   await expect(detay(page)).toContainText('Çözümleme adımlarınız boş');
   await expect(page.getByLabel('Veri gelince sırasıyla hangi işlemleri yapacaksınız?')).toBeVisible();
   await page.getByLabel(YONTEM).selectOption('nitel');
-  await expect(detay(page)).toContainText('işlemeyen soruyu yazın');
+  await expect(detay(page)).not.toContainText('işlemeyen soruyu yazın');
   await page.getByLabel(/^Kodlamaya nereden başlayacaksınız/).fill('Önce açık kodlama.');
   await expect(detay(page)).not.toContainText('Çözümleme adımlarınız boş');
   // Kazu neither analyses data nor reads this stage.
@@ -67,7 +72,7 @@ test('a student who collects data gets the stage after the permissions, in the w
   await page.reload(HAZIR);
   await expect(page.getByLabel(YONTEM)).toHaveValue('nitel');
   await expect(page.getByLabel(/^Kodlamaya nereden başlayacaksınız/)).toHaveValue('Önce açık kodlama.');
-  await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+  await tamamla(page);
   await expect(simdi(page)).toContainText('Araştırma ve yazım');
 
   await ac(page, 'Tez konusu ve araştırma sorusu');
@@ -76,13 +81,28 @@ test('a student who collects data gets the stage after the permissions, in the w
   await expect(detay(page)).toContainText('ne anlama geldiğini mi soruyor?');
 });
 
-test('a student who works with published texts sees neither the stage nor its questions', async ({
+test('a student who works with published texts collects sources, without consent or raw data', async ({
   page,
 }) => {
   await koy(page, yolculuk(ONCE.slice(0, -1), { 'kur.yontem': 'nicel', 'veri.cozum': 'Eski not.' }));
   await page.goto('/kazu/yol', HAZIR);
   await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
+  await expect(simdi(page)).toContainText(KAYNAK);
+  await expect(simdi(page)).toContainText('Seçim ve eleme ölçütünüzü yazın');
+  await ac(page, KAYNAK);
+  await expect(detay(page).locator('input[type=checkbox]')).toHaveCount(3);
+  await expect(detay(page)).not.toContainText(/onam|açık rıza|ham veri|katılımcı|izin|saklama/i);
+  await page.getByRole('button', { name: 'Bu işe git' }).click();
+  const olcut = page.getByLabel('Seçim ve eleme ölçütünüz ne?');
+  await expect(olcut).toBeFocused();
+  await olcut.fill('Son on yılın kararları.');
+  // Written while the source was another one, for the same question: it is shown, not lost.
+  await expect(page.getByLabel(/^Her kaynakta neyi/)).toHaveValue('Eski not.');
+  await tamamla(page);
   await expect(simdi(page)).toContainText('Araştırma ve yazım');
+  await page.reload(HAZIR);
+  await ac(page, KAYNAK);
+  await expect(olcut).toHaveValue('Son on yılın kararları.');
   for (const ad of ['Tez konusu ve araştırma sorusu', 'Tez önerisi', 'Araştırma ve yazım']) {
     await ac(page, ad);
     await expect(page.getByRole('heading', { level: 2, name: ad })).toBeVisible();
@@ -221,6 +241,17 @@ test('a journey and a backup from before the stage go on where they were', async
     ),
   });
   const bitti = [...ONCE, 'yazim', 'teslim', 'savunma', 'sonrasi'];
+  // Published texts, past the permissions or finished: neither is called back to the new stage.
+  for (const [tamam, beklenen] of [
+    [ONCE, 'Araştırma ve yazım'],
+    [bitti, 'Tebrikler'],
+  ] as const) {
+    await page
+      .locator('.kazu-yedekten input')
+      .setInputFiles(dosya(yolculuk([...tamam], { 'izinler.veri': 'yayin' })));
+    await expect(asamalar(page)).toContainText(KAYNAK);
+    await expect(simdi(page)).toContainText(beklenen);
+  }
   await page
     .locator('.kazu-yedekten input')
     .setInputFiles(dosya(yolculuk(bitti, { 'izinler.veri': 'insan' })));
@@ -246,7 +277,7 @@ for (const w of WIDTHS)
     const sonra = await kutu.boundingBox();
     expect(Math.abs((sonra?.y ?? 0) - (once?.y ?? 0))).toBeLessThan(4);
 
-    await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+    await tamamla(page);
     await page.getByLabel(YONTEM).selectOption('karma');
     expect((await page.getByLabel(YONTEM).boundingBox())?.height).toBeGreaterThanOrEqual(44);
     await axeGate(page, info, `yol, veri, ${w}`);
