@@ -29,6 +29,7 @@ başlayan öğrenci o an ne yapacağını bu yığından kendisi bulmak zorunday
 
 - Yeni soru `_cekirdek/yol-sorusu.ts`'e eklenir; `yol-sorusu.test.ts` her alanın ve işin bir ekranda olduğunu, beş ekran sınırını
   ve metinleri denetler. Boy sınırı `kazu-soru.spec.ts`'dedir.
-- Taslağı olmayan öğrenci yol haritasından masaya geçince masanın açılış ekranı yine yol haritasını önerir. O ekran bu kararın
-  dışında kaldı.
+- Haritadan masaya `/kazu#devam` ile geçilir. Taslak varsa açılır; yoksa ve okunan bir yolculuk varsa masa doğrudan yazmaya
+  başlatır, tez türünü ve araştırma sorusunu yolculuktan alır. Adresi kendisi açan öğrenci ve yolculuğu olmayan ziyaretçi
+  bilinen açılış ekranını görür (`kazu-masaya-gecis.spec.ts`).
 - Geri dönüş: `YolHaritasi.tsx` içinde aşama düğmesini listeye bağlamak yeter; kayıtlar aynen açılır.
