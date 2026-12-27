@@ -5,6 +5,7 @@
         "http://localhost:3000/",
         "http://localhost:3000/kazu",
         "http://localhost:3000/kazu/yol",
+        "http://localhost:3000/kazu/konu",
         "http://localhost:3000/fiyatlar",
         "http://localhost:3000/tr",
         "http://localhost:3000/ara",
@@ -25,7 +26,7 @@
       "includePassedAssertions": true,
       "assertMatrix": [
         {
-          "matchingUrlPattern": "^http://localhost:3000/kazu(/yol)?$",
+          "matchingUrlPattern": "^http://localhost:3000/kazu(/yol|/konu)?$",
           "assertions": {
             "largest-contentful-paint": [
               "error",

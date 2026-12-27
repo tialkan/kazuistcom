@@ -18,6 +18,12 @@ const KAPALI = new Set([
   'kazu.${t}.yedek.v1',
 ]);
 
+/**
+ * Keys whose row waits for the owner of the legal texts; the sentence is ready in the named file. Take the key off here
+ * when the row lands: the last test below fails until then. The site must not open with a key still on this list.
+ */
+const BEKLEYEN = new Map([['kazu.konu.v1', 'docs/istekler/tez-danismani-konu-bulma.md']]);
+
 const ANAHTAR = /['"`](kazu(?:ist)?\.[\w.${}-]+\.v\d+)['"`]/g;
 
 function kaynaklar(dizin: string): string[] {
@@ -43,9 +49,15 @@ const tablo = new Set([...metin.matchAll(/^\| (kazu(?:ist)?\.\S+\.v\d+) \|/gm)].
 describe('storage table of the cookie policy', () => {
   it('has a row for every storage key of the code', () => {
     // A key listed here needs a row in content/hukuki/tr/cerezler.md (what it holds, where, how long).
-    expect([...kod].filter((k) => !KAPALI.has(k) && !tablo.has(k))).toEqual([]);
+    expect([...kod].filter((k) => !KAPALI.has(k) && !BEKLEYEN.has(k) && !tablo.has(k))).toEqual([]);
   });
   it('has no row for a key the code does not use, or for a hidden feature', () => {
     expect([...tablo].filter((k) => KAPALI.has(k) || !kod.has(k))).toEqual([]);
+  });
+  it('waits only for keys in use that have no row yet and a ready sentence', () => {
+    for (const [k, istek] of BEKLEYEN) {
+      expect(kod.has(k) && !tablo.has(k), k).toBe(true);
+      expect(readFileSync(join(KOK, istek), 'utf8')).toContain(`| ${k} |`);
+    }
   });
 });
