@@ -5,6 +5,7 @@ import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   alanYaz,
   yayinaDayali,
+  YAYIN_YONTEMLERI,
   YONTEM,
   YONTEMLER,
   yontemi,
@@ -14,7 +15,7 @@ import {
 
 const M = tr.yol.yontem;
 
-/** How the question will be answered. Not asked of a student who works with published texts only. */
+/** How the question will be answered. A student of published texts chooses between the two ways that are left. */
 export function YontemSec({
   y,
   guncelle,
@@ -23,11 +24,11 @@ export function YontemSec({
   guncelle: (d: (onceki: Yolculuk) => Yolculuk) => void;
 }) {
   const kimlik = useId();
-  if (yayinaDayali(y)) return null;
+  const yayin = yayinaDayali(y);
   const secili = yontemi(y);
   return (
     <label className="kazu-alan">
-      <span>{M.soru}</span>
+      <span>{yayin ? M.soruYayin : M.soru}</span>
       <select
         value={secili ?? ''}
         onChange={(e) => {
@@ -36,8 +37,8 @@ export function YontemSec({
         }}
         aria-describedby={kimlik}
       >
-        <option value="">{M.yok}</option>
-        {YONTEMLER.map((v) => (
+        {yayin ? null : <option value="">{M.yok}</option>}
+        {(yayin ? YAYIN_YONTEMLERI : YONTEMLER).map((v) => (
           <option key={v} value={v}>
             {M.ad[v]}
           </option>
