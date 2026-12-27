@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type CDPSession, type Page } from '@playwright/test';
 
 /** The way in (package A4): the keyboard, zoom, scripts off, and the student who comes back. */
 const DEVAM = 'Kaldığınız yerden devam edin';
@@ -73,7 +73,23 @@ test('scripts off: the text is there and both ways lead on', async ({ browser, b
   await c.close();
 });
 
-test('two fingers and the zoom wheel enlarge the home page', async ({ browser, baseURL }) => {
+/** Two fingers move apart in the middle of a phone's screen; answers how far the page was enlarged. */
+async function ikiParmakla(page: Page, cdp: CDPSession) {
+  await cdp.send('Input.synthesizePinchGesture', {
+    x: 180,
+    y: 330,
+    scaleFactor: 2,
+    gestureSourceType: 'touch',
+  });
+  const olcek = () => page.evaluate(() => visualViewport?.scale ?? 1);
+  await expect
+    .poll(olcek, { timeout: 3000 })
+    .toBeGreaterThan(1.5)
+    .catch(() => undefined);
+  return olcek();
+}
+
+test('two fingers and the zoom wheel enlarge the home page', async ({ browser, baseURL }, info) => {
   const c = await browser.newContext({
     hasTouch: true,
     isMobile: true,
@@ -84,13 +100,61 @@ test('two fingers and the zoom wheel enlarge the home page', async ({ browser, b
   await page.goto('/');
   await expect(page.locator('.kzw-poz').first()).toBeAttached();
   const cdp = await c.newCDPSession(page);
-  await cdp.send('Input.synthesizePinchGesture', {
-    x: 180,
-    y: 330,
-    scaleFactor: 2,
-    gestureSourceType: 'touch',
+
+  // What forbids zooming, asked one by one; this holds in every browser build.
+  const meta = (await page.locator('meta[name="viewport"]').getAttribute('content')) ?? '';
+  expect(meta).toContain('width=device-width');
+  expect(meta).not.toMatch(/user-scalable|maximum-scale/);
+  const engel = await page.evaluate(() => {
+    const kapali = new Set<string>();
+    for (let x = 5; x < innerWidth; x += 20)
+      for (let y = 5; y < innerHeight; y += 20)
+        for (let e = document.elementFromPoint(x, y); e; e = e.parentElement) {
+          const t = getComputedStyle(e).touchAction;
+          if (!/auto|manipulation|pinch-zoom/.test(t)) kapali.add(`${e.tagName}.${e.className}: ${t}`);
+        }
+    return [...kapali];
   });
-  await expect.poll(() => page.evaluate(() => visualViewport?.scale ?? 1)).toBeGreaterThan(1.5);
+  expect(engel).toEqual([]);
+  // Real touches through the browser: no listener of the page cancels a two finger move.
+  await page.evaluate(() => {
+    const kayit: { parmak: number; iptal: boolean }[] = [];
+    Object.assign(window, { kayit });
+    for (const tur of ['touchstart', 'touchmove'])
+      // Capture on the window comes first; the answer is read after every other listener has run.
+      window.addEventListener(
+        tur,
+        (e) =>
+          setTimeout(() =>
+            kayit.push({ parmak: (e as TouchEvent).touches.length, iptal: e.defaultPrevented }),
+          ),
+        { capture: true, passive: true },
+      );
+  });
+  const parmaklar = (ara: number) => [
+    { x: 180, y: 330 - ara, id: 0 },
+    { x: 180, y: 330 + ara, id: 1 },
+  ];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: parmaklar(30) });
+  for (const ara of [50, 70, 90])
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: parmaklar(ara) });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  const dokunus = () =>
+    page.evaluate(() => (window as unknown as { kayit: { parmak: number; iptal: boolean }[] }).kayit);
+  await expect.poll(async () => (await dokunus()).filter((d) => d.parmak === 2).length).toBeGreaterThan(1);
+  expect((await dokunus()).filter((d) => d.iptal)).toEqual([]);
+
+  // The enlargement itself, wherever this browser enlarges a blank page with the same gesture.
+  const bos = await c.newPage();
+  await bos.setContent(`<!doctype html><meta name="viewport" content="${meta}"><p>x</p>`);
+  const bosOlcek = await ikiParmakla(bos, await c.newCDPSession(bos));
+  await bos.close();
+  info.annotations.push({ type: 'pinch on a blank page', description: String(bosOlcek) });
+  if (bosOlcek > 1.5) {
+    await page.reload();
+    await expect(page.locator('.kzw-poz').first()).toBeAttached();
+    expect(await ikiParmakla(page, cdp)).toBeGreaterThan(1.5);
+  } else console.log(`pinch: this browser leaves a blank page at ${bosOlcek}; only the rules were checked`);
   // Ctrl and the wheel belong to the browser; the wheel alone moves the sun.
   const birakilan = (ctrlKey: boolean) =>
     page.evaluate(
