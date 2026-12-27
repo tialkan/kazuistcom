@@ -85,7 +85,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | T | tez-danismani (tez-danismani/duzeltme-listesi) | Yol haritası H6: tek düzeltme listesi, masada sıradaki iş, yol haritasında yedek, jüri kararından sonra geri dönüş | #170 | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Word, Safari ve öğrenci denenmedi |
 | T | tez-danismani (tez-danismani/veri-asamasi) | Yol haritası H7: "Veri toplama ve çözümleme" aşaması, yöntem sorusu, sabit alan ve yöntem soruları | #174 | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Safari, öğrenci ve alan danışmanı denenmedi |
 | T | tez-danismani (tez-danismani/yol-sekme-kaybi) | Yol haritasında sessiz kayıp: iki sekme, açık kalan kurulum formu, yedekten açma, okunamayan kayıt (ikinci denetim Y1, O3) | #178 | Vitest ve yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Safari ve telefon denenmedi |
-| T | tez-danismani (tez-danismani/konu-bulma) | `/kazu/konu`: konusu olmayan öğrenci için yapay zekâsız yedi soru, üç aday, danışmana götürülecek Word sayfası, yol haritasına aktarma (A3) | kapı bekliyor | Vitest ve yerel üretim derlemesinde Chromium e2e ve axe; çerez metni satırı ve yol haritası bağlantısı bekliyor; gerçek öğrenci, telefon ve Safari denenmedi |
+| T | tez-danismani (tez-danismani/konu-bulma) | `/kazu/konu`: konusu olmayan öğrenci için yapay zekâsız yedi soru, üç aday, danışmana götürülecek Word sayfası, yol haritasına aktarma (A3) | #183 | Vitest ve yerel üretim derlemesinde Chromium e2e ve axe; çerez metni satırı ve yol haritası bağlantısı bekliyor; gerçek öğrenci, telefon ve Safari denenmedi |
 
 ## 27 Ekim 2026: Ürün modeli önerisi
 
