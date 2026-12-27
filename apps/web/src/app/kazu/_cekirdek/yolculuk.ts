@@ -46,7 +46,7 @@ export interface Asama {
 /** Permissions come before any data is collected, so before the writing; a study of published sources skips them. */
 const IZINLER: Asama = { id: 'izinler', madde: '4/2-ı', etik: true };
 
-/** Collecting and analysing data; only for a thesis that collects any (`veriToplar`). Its fields never go to the model. */
+/** Collecting and analysing data, or published sources (`yayinaDayali`). Its fields never go to the model. */
 const VERI: Asama = { id: 'veri', madde: '', kurum: true };
 
 const doktora = (ders: number, yeterlik: number, azami: number): readonly Asama[] => [
@@ -180,19 +180,26 @@ function oneriGecildi(y: Yolculuk): boolean {
 
 /** Set when the permissions are finished in a version that has the data stage after them. */
 const VERI_SORULDU = 'kur.veri';
+/** Set when "only published" is marked in a version that has a stage for it; before that the writing came next. */
+const KAYNAK_SORULDU = 'kur.kaynak';
+/** Set when that mark is taken away in a journey that was past the stage: putting it back asks nothing new. */
+const KAYNAK_GECILDI = 'kur.kaynakGecildi';
 /**
- * The data stage came later too. A student who had finished the permissions before it existed, or has finished the
- * writing, is not called back to it; the list still offers it.
+ * The data stage came later too, and for published texts later still. A student who had passed that point before it
+ * existed, or has finished the writing, is not called back to it; the list still offers it.
  */
 function veriGecildi(y: Yolculuk): boolean {
   const sira = ASAMALAR[y.duzey];
   const sonra = sira.slice(sira.findIndex((a) => a.id === 'yazim'));
-  return sonra.some((a) => y.tamam[a.id]) || (!!y.tamam.izinler && !y.isler[VERI_SORULDU]);
+  return (
+    sonra.some((a) => y.tamam[a.id]) ||
+    (!!y.tamam.izinler && !y.isler[yayinaDayali(y) ? KAYNAK_SORULDU : VERI_SORULDU])
+  );
 }
 
-/** The stages this student sees: nobody who works with published texts only is asked about collecting data. */
+/** The stages this student sees: what is collected and analysed is asked once its source is known. */
 export const gorunenAsamalar = (y: Yolculuk): readonly Asama[] =>
-  ASAMALAR[y.duzey].filter((a) => a.id !== 'veri' || veriToplar(y));
+  ASAMALAR[y.duzey].filter((a) => a.id !== 'veri' || veriKaynaklari(y).length > 0);
 
 /** Marks a stage as finished or opens it again; the page has no other way to do it by hand. */
 export function asamaIsaretle(y: Yolculuk, id: AsamaId, bitti: boolean): Yolculuk {
@@ -277,8 +284,8 @@ export function veriKaynaklari(y: Yolculuk): readonly VeriKaynagi[] {
 }
 export const izinGerekir = (y: Yolculuk): boolean =>
   veriKaynaklari(y).some((v) => v === 'insan' || v === 'kapali');
-/** False as long as nobody has said where the data comes from. */
-export const veriToplar = (y: Yolculuk): boolean => veriKaynaklari(y).some((v) => v !== 'yayin');
+/** Published texts and nothing else: sources are collected, but nobody is asked and there is no raw data. */
+export const yayinaDayali = (y: Yolculuk): boolean => veriKaynaklari(y).includes('yayin');
 
 /**
  * How the student answers the question of the thesis. It changes only what the page asks: it is not sent to the model,
@@ -289,7 +296,7 @@ export type Yontem = (typeof YONTEMLER)[number];
 export const YONTEM = 'kur.yontem';
 /** Published texts leave one family, so the student is not asked and an earlier answer waits unused. */
 export function yontemi(y: Yolculuk): Yontem | null {
-  if (veriKaynaklari(y).includes('yayin')) return 'metin';
+  if (yayinaDayali(y)) return 'metin';
   return YONTEMLER.find((v) => v === y.alanlar[YONTEM]) ?? null;
 }
 
@@ -307,8 +314,13 @@ export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean):
   const yeni = VERI_KAYNAKLARI.filter((x) => kalan.includes(x) || (acik && x === v));
   const { izinler, ...tamam } = y.tamam;
   const biter = yeni.includes('yayin') || (!acik && yeni.length > 0 && !!izinler);
+  // A journey that has already passed the data stage would be called back from the writing.
+  const gecildi = veriGecildi(y) || !!y.isler[KAYNAK_GECILDI];
+  const isaret =
+    v !== 'yayin' ? null : acik ? (gecildi ? null : KAYNAK_SORULDU) : gecildi ? KAYNAK_GECILDI : null;
   return {
     ...alanYaz(alanYaz(y, KAYNAKLAR, yeni.join(',')), ESKI_VERI, eskiDeger(yeni)),
+    isler: isaret ? { ...y.isler, [isaret]: true } : y.isler,
     tamam: biter ? { ...tamam, izinler: true } : tamam,
   };
 }
@@ -318,7 +330,23 @@ export function isSirasi(id: AsamaId, isler: readonly string[], y: Yolculuk): st
   if (id !== 'izinler' && id !== 'veri') return [...isler];
   const onam = veriKaynaklari(y).includes('insan') ? ['onam'] : [];
   // Number keys come first in an object, whatever the order in the file.
-  return isler.filter((n) => n !== 'onam').flatMap((n) => (n === '2' ? [n, ...onam] : [n]));
+  return [
+    ...isler.filter((n) => n === ARAC),
+    ...isler.filter((n) => n !== 'onam' && n !== ARAC).flatMap((n) => (n === '2' ? [n, ...onam] : [n])),
+  ];
+}
+/** The instrument is finished before the application: what the board approved may not be changed afterwards. */
+const ARAC = 'arac';
+/**
+ * The visible jobs of a stage without a tick. A student who has applied, or holds the approval, is not sent back to
+ * finish the instrument; the job came later than the first journeys.
+ */
+export function acikIsler(id: AsamaId, isler: readonly string[], y: Yolculuk): string[] {
+  const basvurdu =
+    !!y.isler['izinler.3'] || !!y.alanlar['izinler.basvuru'] || (izinGerekir(y) && !izinEksik(y));
+  return isSirasi(id, isler, y).filter(
+    (n) => !y.isler[`${id}.${n}`] && !(id === 'izinler' && n === ARAC && basvurdu),
+  );
 }
 
 /** The declaration answers live with the other fields and marks, so an older version of the page keeps them. */
@@ -367,6 +395,9 @@ const IS_ALANI: Record<string, string> = {
   'veri.2': 'cozum',
   'veri.3': 'saklama',
   'veri.5': 'sapma',
+  'veri.y1': 'olcut',
+  'veri.y2': 'cozum',
+  'veri.y3': 'ulasilan',
   'izleme.2': 'yapilan',
   'izleme.3': 'duzeltme',
   'yazim.1': 'masa',

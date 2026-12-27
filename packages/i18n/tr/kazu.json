@@ -385,7 +385,7 @@
       "sayilmayanYok": "Hiçbiri",
       "sayilmayanIpucu": "Yalnız enstitünün karar verdiği yarıyılları yazın: doğum sonrası ek süre (Yönetmelik m. 35/9), afet ya da salgında ek süre (m. 35/8), enstitünüzün kuralı süreden saymıyorsa kayıt dondurma. Kendiliğinizden kayıt yaptırmadığınız yarıyıl bunlara girmez. Nedenini sormuyoruz.",
       "bitenler": "Hangilerini bitirdiniz?",
-      "bitenlerIpucu": "Emin olmadığınızı boş bırakın. Sonra değiştirebilirsiniz.",
+      "bitenlerIpucu": "Bitirdiğinizden emin olduklarınızı işaretleyin. Hiçbirini bitirmediyseniz \"Hiçbiri\" seçeneğini işaretleyin. Sonra değiştirebilirsiniz.",
       "biten": {
         "danisman": "Danışmanım atandı",
         "konu": "Tez konum enstitüde kesinleşti",
@@ -422,12 +422,25 @@
     "bitti": "Bütün aşamaları tamamladınız. Tebrikler.",
     "siradaki": "Sıradaki iş",
     "iseGit": "Bu işe git",
+    "bekleyen": "Düzeltme listenizde bekleyen istek: {n}",
+    "bekleyenAc": "Düzeltme listesini aç",
+    "sor": {
+      "anahtarsiz": "Yapay zekâ anahtarınız olmadan da ilerleyebilirsiniz. Yazdıklarınızı aşağıdaki sorularla kendiniz sınayın.",
+      "bilinmiyor": "Önce aşağıdaki soruları kendiniz cevaplayın.",
+      "bilinmiyorRisk": "Üniversitenizin kuralını henüz bilmiyorsunuz. Yapay zekâ kullanımı tümden yasaksa bu adımda yazdıklarınızı göndermek de yasağa girebilir. Göndermeden önce enstitünüze sorun."
+    },
     "sonIs": "Bu aşamanın işleri bitti. Aşamayı tamamladıysanız işaretleyin.",
     "isler": "Yapılacaklar",
     "calisma": "Çalışma alanı",
     "calismaAlt": "Yazdıklarınız bu cihaza kaydedilir.",
     "asamalar": "Aşamalar",
     "tamamla": "Bu aşamayı tamamladım",
+    "acikIs": {
+      "baslik": "Bu aşamada işaretlemediğiniz işler: {n} / {toplam}",
+      "ne": "Yaptıklarınız varsa işaretleyin. Kalanlar yapılmadan aşama bitmiş sayılsın mı? Aşamayı sonra yeniden açabilirsiniz.",
+      "gec": "Yine de tamamladım",
+      "don": "İşlere dön"
+    },
     "geriAl": "Tamamlanmadı olarak işaretle",
     "tamam": "tamamlandı",
     "sonraki": "Sonraki aşamaya geç",
@@ -577,11 +590,25 @@
         "yayin": "Yalnız yayımlanmış metinden: kitap, makale, karar"
       },
       "not": {
-        "insan": "Başvuru, üniversitenizin bilimsel araştırma ve yayın etiği kuruluna yapılır. İnsan üzerinde deney ya da klinik araştırma başka bir kurula gider; hangisi olduğunu danışmanınıza sorun. Millî Eğitim Bakanlığına bağlı bir okulda uygulama yapacaksanız ayrıca Bakanlık izni gerekir; o başvuruda enstitünün onayladığı tez önerisi ve etik kurul onayı istenir (Genelge 2024/41, m. 16 ve 22). Anketi bir kurumda uygulayacaksanız o kurumdan da izin alın (YÖK Etik Yönergesi m. 4/2-g).",
-        "kapali": "Veriyi elinde tutan kurumdan yazılı izin alın. Hasta dosyası gibi kişileri tanıtan kaynaklarda etik kurul onayı da istenebilir; danışmanınıza sorun. Hayvan deneyinde yerel etik kurul onayı zorunludur (Hayvan Deneyleri Etik Kurulları Yönetmeliği m. 11/1).",
+        "insan": "Başvurulacak kurul üniversiteye ve alana göre değişir. Bilimsel araştırma ve yayın etiği kurulları alanlara göre ayrı olabilir (YÖK Etik Yönergesi m. 6/1 ve 6/2); sağlık alanında girişimsel olmayan araştırmalar için başka bir kurul yetkili olabilir. İnsan üzerinde deney ve klinik araştırma da ayrı bir kurula gider. Kurulun tam adını başvurudan önce enstitünüze sorun. Araştırmayı bir kurumda yapacaksanız o kurumdan da izin alın (m. 4/2-g); bu izin kurul başvurusundan önce istenebilir, sırasını kurula sorun.",
+        "kapali": "Veriyi elinde tutan kurumdan yazılı izin alın. Hasta dosyası gibi kişileri tanıtan kaynaklarda etik kurul onayını başvurulacak kurula sorun; veri eskiden toplanmış olsa da onay istenebilir. Hayvan deneyinde yerel etik kurul onayı zorunludur (Hayvan Deneyleri Etik Kurulları Yönetmeliği m. 11/1).",
         "uretim": "Canlı örnek, koruma alanı ya da izne bağlı cihaz kullanıyorsanız gereken izni danışmanınıza sorun.",
         "acik": "Veri setinin kullanım koşulunu okuyun. Kişilere ait içerik varsa kurul onayı gerekip gerekmediğini danışmanınıza ve enstitünüze sorun.",
         "yayin": "Aşama tamamlandı olarak işaretlendi. Enstitünüz yayımlanmış kaynak için de bir belge istiyor mu, danışmanınıza sorun. Veri kaynağınız değişirse buraya dönüp cevabınızı değiştirin."
+      },
+      "meb": {
+        "baslik": "Millî Eğitim Bakanlığına bağlı okul ya da kurumda çalışacaksanız",
+        "ne": "Etik kurul onayından ayrı olarak Bakanlığın uygulama izni gerekir. Kuralları Bakanlığın Araştırma Uygulama İzinleri Yönergesi koyar:",
+        "liste": {
+          "1": "Başvuru yalnız Bakanlığın çevrim içi sisteminden yapılır (m. 5/1). Etik kurul onayı ve enstitünüzün onayladığı tez önerisi başvuruya eklenir (m. 6/2 ve 7/1).",
+          "2": "Başvuruda veli onam formu da istenir (m. 6/2, Ek-3). Katılımcı reşit değilse araştırmanın riskleri önceden velisine anlatılır (m. 15/1).",
+          "3": "Ses ya da görüntü kaydı alacaksanız uygulamadan önce katılımcının, öğrencide her velinin yazılı onayını alın. Onay vermeyenden kayıt alınmaz (Ek-1, Ek-2 ve Ek-3).",
+          "4": "Veri toplama aracının kullanım izni de başvuru belgeleri arasındadır (m. 6/2).",
+          "5": "Yalnız sistemde onaylanan araçla, onaylanan yöntem ve kapsamda uygulama yapılır (m. 14/5 ve 15/5).",
+          "6": "İzin, verildiği eğitim öğretim yılı için geçerlidir (m. 13/1). Başvuruyu, değerlendirme süresini hesaba katarak yapın (m. 14/7).",
+          "7": "Topladığınız veriyi ve kayıtları güvenli bir ortamda en az beş yıl saklamayı taahhüt edersiniz (m. 18/1, Ek-1)."
+        },
+        "kaynak": "Yönergenin metni (26 Haziran 2025; 27 Aralık 2026'da okundu)"
       },
       "eksik": "İzin belgenizin tarihi ve sayısı kayıtlı değil. Yazılı izin gelmeden veri toplamaya başlamayın (YÖK Etik Yönergesi m. 4/2-ı).",
       "eksikKisa": "Onay tarihi ve sayısı eksik",
@@ -681,7 +708,10 @@
     },
     "veri": {
       "dayanak": "Yönetmelikte ayrı bir aşama değildir, süresini danışmanınızla belirlersiniz.",
-      "insan": "Deneme uygulamasını izin çıkmadan yapıp yapamayacağınızı kurula sorun. Millî Eğitim Bakanlığına bağlı okullarda yalnız onaylanan veri toplama aracı kullanılır (Genelge 2024/41, m. 30); araçta değişiklik gerekirse önce izni veren birime sorun.",
+      "insan": "Millî Eğitim Bakanlığına bağlı okul ve kurumlarda yalnız onaylanan veri toplama aracı kullanılır (Araştırma Uygulama İzinleri Yönergesi m. 14/5). Araçta değişiklik gerekirse önce izni veren birime sorun.",
+      "denemeIzinli": "Onaylanan aracın ilk uygulamalarında ne aksadığını yazın. Soruyu, maddeyi ya da adımı değiştirmeden önce izni veren kurula ya da kuruma sorun.",
+      "denemeIzinliAlan": "İlk uygulamalarda ne aksadı, izni verene ne sordunuz?",
+      "degisiklik": "Onaylanan araçta ya da adımda bir şey değiştirmeden önce izni veren kurula ya da kuruma sorun.",
       "cozumBos": "Çözümleme adımlarınız boş; yöntem bölümünde buna ihtiyacınız olacak."
     },
     "asama": {
@@ -812,12 +842,13 @@
         "ad": "İzinler",
         "ne": "Veri toplamadan önce gereken izinleri alırsınız. İnsandan veri toplanacaksa (anket, görüşme, gözlem, test) etik kurul onayı gerekir. Etik kurul, araştırmanın katılımcı haklarına uygunluğunu inceleyip onay veren üniversite kuruludur.",
         "is": {
+          "arac": "Veri toplama aracınızın (anket, test, görüşme soruları, kayıt formu) son hâli hazır mı? Uzman görüşünü ve düzeltmeleri başvurudan önce bitirin; onaydan sonra aracı kendiliğinizden değiştiremezsiniz. Deneme uygulaması yapacaksanız bunun için de izin gerekip gerekmediğini denemeden önce kurula sorun.",
           "1": "Kimden ya da nereden, hangi araçla veri alacağınızı yazın.",
           "2": "Danışmanınıza ve enstitünüze sorun: hangi kurula ya da kuruma başvurulur, onay tez önerisinden önce mi istenir?",
           "3": "Başvuruyu yapın ve tarihini yazın.",
           "4": "İzin gecikirse izleyeceğiniz ikinci yolu yazın.",
           "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın. Birden çok izin varsa son gelenin tarihini, hepsinin sayısını yazın.",
-          "onam": "Katılımcı bilgilendirme ve onam metnini hazırlayın (YÖK Etik Yönergesi m. 4/2-g). On sekiz yaşından küçük katılımcı varsa veliden de izin gerekip gerekmediğini kurula sorun."
+          "onam": "Katılımcı bilgilendirme ve onam metnini hazırlayın (YÖK Etik Yönergesi m. 4/2-g). Reşit olmayan katılımcı için veli onamını, ses ya da görüntü kaydı için ayrı onayı da hazırlayın. Millî Eğitim Bakanlığına yapılan başvurunun formlarında bunlar vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3); başka yerde neyin istendiğini kurula sorun."
         },
         "alan": {
           "kim": {
@@ -853,7 +884,7 @@
           "3": "Ham verinin nerede duracağını ve kimin erişeceğini belirleyin, ikinci bir kopya alın. Verinin ne kadar saklanacağını enstitünüze, izin aldıysanız izni veren kurula da sorun.",
           "4": "İlk küçük parçayı çözümleyip danışmanınızla birlikte bakın, sonra devam edin.",
           "5": "Plandan ayrıldığınız her yeri tarihiyle ve nedeniyle yazın.",
-          "onam": "Her katılımcıyı bilgilendirin ve açık rızasını alın (YÖK Etik Yönergesi m. 4/2-g). Kurula sunduğunuz metni kullanın."
+          "onam": "Her katılımcıyı bilgilendirin ve açık rızasını alın (YÖK Etik Yönergesi m. 4/2-g). Kurula sunduğunuz metni kullanın. Veli onamı ve kayıt izni gibi kurulun istediği onaylar gelmeden başlamayın."
         },
         "alan": {
           "deneme": {
@@ -980,6 +1011,31 @@
           "makale": {
             "etiket": "Tezinizden çıkaracağınız makalenin sorusu",
             "ipucu": "Tezin tek bir bölümünden, tek bir soru."
+          }
+        }
+      }
+    },
+    "asamaYayin": {
+      "veri": {
+        "ad": "Kaynak toplama ve çözümleme",
+        "ne": "Hangi kaynağı neden aldığınızı ve her birinde neyi arayacağınızı belirler, sonra toplayıp çözümlersiniz. Karar, belge, kitap ya da makale olsun, okuyan aynı kaynaklara ulaşabilmelidir. Bir yandan yöntem bölümünü yazmaya başlayabilirsiniz.",
+        "is": {
+          "y1": "Seçim ve eleme ölçütünüzü yazın, beş kaynakta deneyin: başkası aynı kaynakları seçer miydi?",
+          "y2": "Her kaynakta neyi, hangi sırayla arayacağınızı yazın ve danışmanınıza gösterin.",
+          "y3": "Nerede, hangi sözcüklerle, hangi tarihte taradığınızı ve elediklerinizi nedeniyle yazın."
+        },
+        "alan": {
+          "olcut": {
+            "etiket": "Seçim ve eleme ölçütünüz ne?",
+            "ipucu": "Tür, dönem, dil, kurum ya da mahkeme. Neyi, neden dışarıda bırakıyorsunuz?"
+          },
+          "cozum": {
+            "etiket": "Her kaynakta neyi, hangi sırayla arayacaksınız?",
+            "ipucu": "İlk üç adım yeter. Yazdığınız tarihi ekleyin."
+          },
+          "ulasilan": {
+            "etiket": "Nerede ve ne zaman taradınız, kaç kaynak buldunuz, kaçını neden elediniz?",
+            "ipucu": "Veri tabanı ya da arşiv, arama sözcükleri, tarih ve sayı."
           }
         }
       }

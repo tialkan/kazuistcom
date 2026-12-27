@@ -49,15 +49,16 @@ export function Kur({
   const bitenler = sorulan.map((a) => a.id).filter((id) => isaretli.has(id));
   const [hicbiri, setHicbiri] = useState(!!ilk?.soruldu && !bitenler.length);
   const [secilmedi, setSecilmedi] = useState(false);
-  const ilkKutu = useRef<HTMLInputElement>(null);
+  const dugme = useRef<HTMLButtonElement>(null);
   const son = soru?.sonYariyil ?? 1;
   const secilen = Math.min(yariyil, son);
   const enCok = Math.min(veri.enCokSayilmayan, secilen - 1);
   const gonder = (e: FormEvent) => {
     e.preventDefault();
     if (!bitenler.length && !hicbiri) {
+      // The message stands beside the button: moving to the boxes would scroll it out of a phone's screen.
       setSecilmedi(true);
-      ilkKutu.current?.focus();
+      dugme.current?.focus();
       return;
     }
     onKur({ duzey, yariyil: secilen, bitenler, sayilmayan: Math.min(sayilmaz, enCok), disiplin });
@@ -131,15 +132,14 @@ export function Kur({
             </label>
           ) : null}
           <DisiplinAlani metin={veri.disiplin} deger={disiplin} onDegis={setDisiplin} />
-          <fieldset className="yol-secim" aria-describedby={`${kimlik}-ipucu ${kimlik}-hata`}>
+          <fieldset className="yol-secim" aria-describedby={`${kimlik}-ipucu`}>
             <legend>{M.bitenler}</legend>
             <p id={`${kimlik}-ipucu`} className="kazu-soluk">
               {M.bitenlerIpucu}
             </p>
-            {sorulan.map(({ id, ad }, i) => (
+            {sorulan.map(({ id, ad }) => (
               <label key={id}>
                 <input
-                  ref={i ? undefined : ilkKutu}
                   type="checkbox"
                   checked={isaretli.has(id)}
                   onChange={(e) => {
@@ -167,11 +167,16 @@ export function Kur({
               />
               <span>{M.hicbiri}</span>
             </label>
-            <p id={`${kimlik}-hata`} role="alert" className="yol-secim__hata">
-              {secilmedi ? M.secin : null}
-            </p>
           </fieldset>
-          <button type="submit" className="kazu-birincil">
+          <p id={`${kimlik}-hata`} role="alert" className="yol-secim__hata">
+            {secilmedi ? M.secin : null}
+          </p>
+          <button
+            ref={dugme}
+            type="submit"
+            className="kazu-birincil"
+            aria-describedby={secilmedi ? `${kimlik}-hata` : undefined}
+          >
             {M.basla}
           </button>
         </fieldset>
