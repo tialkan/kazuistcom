@@ -107,6 +107,12 @@ small.yol-uyari {
 .kazu .yol-acik-is button {
   min-height: 44px;
 }
+.yol-secim__hata:not(:empty) {
+  margin-bottom: 12px;
+}
+.yol-acik-is .kazu-sor__eylem {
+  margin-top: 12px;
+}
 .yol-meb a {
   display: inline-block;
   padding: 4px 0;

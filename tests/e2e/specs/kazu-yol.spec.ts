@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { axeGate, WIDTHS } from './_axe.ts';
 import { geriGelecek } from './_kazu-depo.ts';
 import { tamamla } from './_kazu-yol.ts';
 
@@ -412,3 +413,45 @@ test('outside law the desk asks for a rival explanation instead of a case', asyn
   await page.reload();
   expect(await geriGelecek(page)).toContain('Ölçüm sapması.');
 });
+
+for (const w of WIDTHS)
+  test(`the setup error, permissions, open jobs, sources and corrections at ${w} px`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width: w, height: 900 });
+    const bak = async (ad: string) => {
+      await axeGate(page, info, `yol, ${ad}, ${w}`);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+      await page.screenshot({ path: info.outputPath(`${ad}-${w}.png`) });
+    };
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'kazu.duzeltme.v1',
+        JSON.stringify({
+          surum: 1,
+          satirlar: [{ id: 'a', kaynak: 'danisman', istek: 'Yöntemi açın.', durum: 'bekliyor' }],
+        }),
+      ),
+    );
+    await page.goto('/kazu/yol');
+    await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('4');
+    await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+    await bak('kurulum');
+    for (const ad of YAZIMDAN_ONCE) await page.getByRole('checkbox', { name: ad }).check();
+    await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+    await page.getByRole('checkbox', { name: /İnsandan/ }).check();
+    await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+    await expect(page.getByRole('group', { name: /işaretlemediğiniz işler/ })).toBeFocused();
+    const enAz = async (ad: string) =>
+      expect((await page.getByRole('button', { name: ad }).boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    for (const ad of ['İşlere dön', 'Yine de tamamladım', 'Düzeltme listesini aç']) await enAz(ad);
+    // The question and both answers fit on one screen of a phone.
+    await expect(page.getByRole('button', { name: 'Yine de tamamladım' })).toBeInViewport();
+    await bak('izinler');
+    await simdi(page).screenshot({ path: info.outputPath(`simdi-${w}.png`) });
+    await page.locator('.yol-meb').screenshot({ path: info.outputPath(`meb-${w}.png`) });
+    await page.getByRole('checkbox', { name: /İnsandan/ }).uncheck();
+    await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
+    await page.getByRole('button', { name: 'Sonraki aşamaya geç' }).click();
+    await bak('kaynaklar');
+  });

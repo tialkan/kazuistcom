@@ -164,6 +164,9 @@ const ALAN_TURU: Record<string, 'date' | 'text'> = {
   'izinler.onaySayisi': 'text',
 };
 /** Element ids "the next job" can lead to. */
+/** Enough to recognise a job by, where the full text stands on the same page; "m. 4" ends no sentence. */
+const ilkCumle = (s: string) => /^.*?[.?](?=\s+\p{Lu}|$)/u.exec(s)?.[0] ?? s;
+
 const alanNo = (a: AsamaId, k: string) => `kazu-alan-${a}-${k}`;
 const isNo = (a: AsamaId, n: string) => `kazu-is-${a}-${n}`;
 const TAMAMLA = 'kazu-tamamla';
@@ -963,7 +966,7 @@ function AsamaAyrinti({
           </p>
           <ul>
             {acik.map(([n, ad]) => (
-              <li key={n}>{maddeli(ad, y.duzey)}</li>
+              <li key={n}>{ilkCumle(maddeli(ad, y.duzey))}</li>
             ))}
           </ul>
           <p>{Y.acikIs.ne}</p>
