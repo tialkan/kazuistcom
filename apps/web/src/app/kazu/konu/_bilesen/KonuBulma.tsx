@@ -5,7 +5,6 @@ import tr from '@kazuist/i18n/tr/kazu-konu.json';
 import {
   ADAYLAR,
   adayi,
-  bosKayit,
   cevabi,
   cevaplandi,
   cevapYaz,
@@ -18,7 +17,6 @@ import {
   SORULAR,
   yeniNo,
   type Aday,
-  type KonuDurumu,
   type KonuKaydi,
   type Konum,
   type Soru,
@@ -26,8 +24,8 @@ import {
 import { Adaylar } from './Adaylar.tsx';
 import { Arama } from './Arama.tsx';
 import { AyriKalanlar } from './AyriKalanlar.tsx';
+import { Ornek } from './Ornek.tsx';
 
-const SUNUCU: KonuDurumu = { kayit: bosKayit(), sorun: null };
 const T = String(SORULAR.length);
 export type Degistir = (f: (k: KonuKaydi) => KonuKaydi) => void;
 
@@ -38,17 +36,15 @@ function ilkKonum(k: KonuKaydi): Konum {
   return ilk ? { aday: ilk.id, adim: ADAYLAR } : { aday: yeniNo(), adim: 0 };
 }
 
+/** Loaded in the browser only (KonuAcici.tsx); until then IlkSoru.tsx is the first question. */
 export function KonuBulma() {
   const { kayit, sorun } = useSyncExternalStore(
     (f) => konular().abone(f),
     () => konular().al(),
-    () => SUNUCU,
   );
-  /** Null until this browser's record is read: the server prints the first question. */
-  const [konum, setKonum] = useState<Konum | null>(null);
+  const [konum, setKonum] = useState<Konum>(() => ilkKonum(konular().al().kayit));
   const baslik = useRef<HTMLHeadingElement>(null);
   const [gecis, setGecis] = useState(0);
-  useEffect(() => setKonum(ilkKonum(konular().al().kayit)), []);
   useEffect(() => {
     if (!gecis) return;
     baslik.current?.closest('.kazu')?.scrollTo(0, 0);
@@ -67,7 +63,7 @@ export function KonuBulma() {
   const degistir: Degistir = (f) =>
     konular().degistir((k) => {
       const yeni = f(k);
-      return konum && yeni !== k ? { ...yeni, konum } : yeni;
+      return yeni !== k ? { ...yeni, konum } : yeni;
     });
   const git = (k: Konum) => {
     setKonum(k);
@@ -75,9 +71,9 @@ export function KonuBulma() {
     // Looking around stores nothing; the place is kept with the words.
     konular().degistir((o) => (o.adaylar.length ? { ...o, konum: k } : o));
   };
-  const adim = konum?.adim ?? 0;
+  const adim = konum.adim;
   const soru = SORULAR[adim];
-  const aday = adayi(kayit, konum?.aday ?? '');
+  const aday = adayi(kayit, konum.aday);
   return (
     <>
       <div role="alert">
@@ -96,19 +92,18 @@ export function KonuBulma() {
       </div>
       {soru ? (
         <SoruEkrani
-          key={`${konum?.aday}-${soru}`}
+          key={`${konum.aday}-${soru}`}
           soru={soru}
           adim={adim}
           aday={aday}
           kayit={kayit}
-          kapali={!konum}
           ilk={adim === 0 && !dolu}
           baslik={baslik}
           degistir={degistir}
-          git={(n) => konum && git({ ...konum, adim: n })}
+          git={(n) => git({ ...konum, adim: n })}
         />
       ) : (
-        <Adaylar kayit={kayit} secili={konum?.aday ?? ''} baslik={baslik} degistir={degistir} git={git} />
+        <Adaylar kayit={kayit} secili={konum.aday} baslik={baslik} degistir={degistir} git={git} />
       )}
       <AyriKalanlar kayit={kayit} degistir={degistir} />
       {/* The list says where the words are kept, and what does not hold them, in its own line. */}
@@ -133,7 +128,6 @@ function SoruEkrani({
   adim,
   aday,
   kayit,
-  kapali,
   ilk,
   baslik,
   degistir,
@@ -143,7 +137,6 @@ function SoruEkrani({
   adim: number;
   aday: Aday;
   kayit: KonuKaydi;
-  kapali: boolean;
   /** Nothing is written yet: say what this page is. */
   ilk: boolean;
   baslik: React.RefObject<HTMLHeadingElement | null>;
@@ -185,7 +178,7 @@ function SoruEkrani({
       <p id={`${kimlik}-ne`}>{S.aciklama}</p>
       {son ? <Yazdiklariniz aday={aday} git={git} /> : null}
       <form onSubmit={ileri}>
-        <fieldset className="kazu-giris__form" disabled={kapali}>
+        <fieldset className="kazu-giris__form">
           {alanlar.map((alan) => {
             const metin = aday.cevap[alan] ?? '';
             return (
@@ -256,33 +249,14 @@ function SoruEkrani({
         </section>
       ) : null}
       {soru === 'yakin' || (is && soru === 'sasirtan') ? <Arama /> : null}
-      <details className="yol-kart">
-        <summary>{tr.ornek.ac}</summary>
-        <p className="kazu-soluk">{tr.ornek.not}</p>
-        <dl className="konu-ornek">
-          {(Object.keys(tr.ornek.alan) as (keyof typeof tr.ornek.alan)[]).map((a) => (
-            <div key={a}>
-              <dt>
-                {tr.ornek.iyi}, {tr.ornek.alan[a]}
-              </dt>
-              <dd>{S.iyi[a]}</dd>
-            </div>
-          ))}
-          <div>
-            <dt>{tr.ornek.zayif}</dt>
-            <dd>
-              {S.zayif} <em>{S.neden}</em>
-            </dd>
-          </div>
-        </dl>
-      </details>
+      <Ornek soru={soru} />
       {son ? null : (
         <details className="yol-kart">
           <summary>{tr.yazdiklarim.replace('{n}', String(kacCevap(aday))).replace('{t}', T)}</summary>
           <ol className="konu-liste">
             {SORULAR.map((s, i) => (
               <li key={s} aria-current={i === adim ? 'step' : undefined}>
-                <button type="button" className="kazu-metin-dugme" disabled={kapali} onClick={() => git(i)}>
+                <button type="button" className="kazu-metin-dugme" onClick={() => git(i)}>
                   {tr.sira[s].kisa}
                 </button>
                 <span className="konu-kisalt">{ozeti(aday, s)}</span>

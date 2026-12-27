@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu-konu.json';
 import { Betiksiz } from '../_bilesen/Betiksiz.tsx';
-import { KonuBulma } from './_bilesen/KonuBulma.tsx';
-import './konu.css';
+import { IlkSoru } from './_bilesen/IlkSoru.tsx';
+import { KonuAcici } from './_bilesen/KonuAcici.tsx';
+import '../kazu.css';
+import { KONU_STILI } from './stil.ts';
 
 export const metadata: Metadata = {
   title: tr.baslik,
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 export default function KazuKonu() {
   return (
     <div className="kazu kazu-konu">
+      <style dangerouslySetInnerHTML={{ __html: KONU_STILI }} />
       <header className="kazu-ust">
         <Link href="/" className="kazu-marka">
           Kazuist
@@ -25,7 +28,7 @@ export default function KazuKonu() {
       </header>
       <div className="konu-ic">
         <Betiksiz />
-        <KonuBulma />
+        <KonuAcici ilk={<IlkSoru />} metin={tr.acilis} />
       </div>
     </div>
   );
