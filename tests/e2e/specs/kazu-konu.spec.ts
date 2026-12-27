@@ -1,0 +1,279 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { axeGate, WIDTHS } from './_axe.ts';
+
+/**
+ * Finding a topic (/kazu/konu): seven questions without AI, on a phone and with a keyboard only, nothing lost between two
+ * tabs or after leaving, nothing sent anywhere, and the question handed to the road map only when the student says so.
+ */
+const HAZIR = { waitUntil: 'domcontentloaded' } as const;
+const KONU = 'kazu.konu.v1';
+const YOL = 'kazu.yol.v1';
+const TELEFON = { width: 375, height: 667 };
+const SORULAR = [
+  'Sizi ne şaşırttı?',
+  'Bu kimin sorunu?',
+  'Bunun nesi anlaşılamıyor?',
+  'En yakın iki çalışma',
+  'Hangi kaynağa ya da veriye ulaşabilirsiniz?',
+  'Süreniz ve bilginiz yeter mi?',
+  'Şimdi tek soruya indirin',
+] as const;
+const ALANLAR = ['sasirtan', 'kim', 'tartisma', 'yakin1', 'yakin2', 'kaynak', 'sure', 'soru'] as const;
+/** As long as the page of the advisor allows without a note (konu.ts, SAYFALIK). */
+const UZUN = 'Grup ödevinde öğretmenlerin değerlendirmeyi nasıl yaptığını merak ediyorum. '
+  .repeat(4)
+  .slice(0, 299);
+
+const baslik = (p: Page) => p.getByRole('heading', { level: 1 });
+const ileri = (p: Page) => p.getByRole('button', { name: /^Kaydet, / });
+const kutu = (p: Page, n = 0) => p.locator('.konu-ic textarea').nth(n);
+const kayit = (p: Page, anahtar = KONU) => p.evaluate((k) => localStorage.getItem(k) ?? '', anahtar);
+const koy = (p: Page, anahtar: string, v: unknown) =>
+  p.evaluate(([k, x]) => localStorage.setItem(k, x), [anahtar, JSON.stringify(v)] as const);
+const aday = (id: string, metin: (alan: string) => string) => ({
+  id,
+  cevap: Object.fromEntries(ALANLAR.map((a) => [a, metin(a)])),
+  is: {},
+  denetim: {},
+});
+const konuKaydi = (adaylar: object[], adim: number, id = 'a') => ({
+  surum: 1,
+  adaylar,
+  kalanlar: [],
+  konum: { aday: id, adim },
+});
+const yolculuk = (soru?: string) => ({
+  duzey: 'yl',
+  yariyil: 2,
+  durumSoruldu: true,
+  tamam: { danisman: true },
+  isler: {},
+  alanlar: { 'konu.sinir': 'Yalnız bir okul', ...(soru ? { 'konu.soru': soru } : {}) },
+  yeterlikTarihi: '',
+  duzeltmeTarihi: '',
+  yorumlar: {},
+});
+const boy = (p: Page) => p.locator('.kazu').evaluate((e) => e.scrollHeight);
+
+async function ac(context: BrowserContext, sagir = false) {
+  const p = await context.newPage();
+  if (sagir)
+    await p.addInitScript(() =>
+      window.addEventListener('storage', (e) => e.stopImmediatePropagation(), { capture: true }),
+    );
+  await p.goto('/kazu/konu', HAZIR);
+  await expect(
+    ileri(p)
+      .or(baslik(p).filter({ hasText: 'Aday' }))
+      .first(),
+  ).toBeEnabled();
+  return p;
+}
+
+test('seven questions with the keyboard on a phone; no AI and no word leaves the browser', async ({
+  page,
+  baseURL,
+}) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize(TELEFON);
+  const istekler: { url: string; method: string; govde: string }[] = [];
+  page.on('request', (r) => istekler.push({ url: r.url(), method: r.method(), govde: r.postData() ?? '' }));
+  await page.goto('/kazu/konu');
+  await expect(ileri(page)).toBeEnabled();
+  let n = 0;
+  for (const [i, soru] of SORULAR.entries()) {
+    // The heading says where one is, and after a step it is where the focus is.
+    await expect(baslik(page)).toHaveAccessibleName(`Soru ${i + 1} / 7 ${soru}`);
+    if (i) await expect(baslik(page)).toBeFocused();
+    else await baslik(page).focus();
+    if (i === 3) await expect(page.getByRole('link', { name: /DergiPark/ })).toBeVisible();
+    expect(await boy(page), soru).toBeLessThanOrEqual(2 * TELEFON.height);
+    if (i === 6) for (let k = 0; k < 6; k++) await page.keyboard.press('Tab');
+    for (let k = 0; k < (i === 3 ? 2 : 1); k++) {
+      await page.keyboard.press('Tab');
+      await page.keyboard.type(`gizlisöz${n} cevabı`);
+      n++;
+    }
+    await page.keyboard.press('Tab');
+    await expect(ileri(page)).toBeFocused();
+    await page.keyboard.press('Enter');
+  }
+  await expect(baslik(page)).toHaveText('Aday konularınız');
+  await expect(baslik(page)).toBeFocused();
+  await expect(page.getByRole('radio')).toBeChecked();
+  for (let k = 0; k < 4; k++) await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('checkbox').first()).toBeChecked();
+  expect(await boy(page)).toBeLessThanOrEqual(2 * TELEFON.height);
+  const inen = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Danışmana götüreceğim sayfayı indir' }).click();
+  expect((await inen).suggestedFilename()).toBe('Danışman görüşmesi konu adayım.docx');
+  await expect(page.getByText('Word dosyası indirildi.')).toBeVisible();
+
+  expect(n).toBe(8);
+  const own = new URL(baseURL ?? page.url()).origin;
+  expect(istekler.length).toBeGreaterThan(3);
+  for (const r of istekler) {
+    if (r.url.startsWith('blob:')) continue;
+    expect(new URL(r.url).origin, r.url).toBe(own);
+    expect(r.method, r.url).toBe('GET');
+    expect(new URL(r.url).pathname).not.toMatch(/^\/api\/v1\//);
+    expect(decodeURIComponent(r.url) + r.govde).not.toContain('gizlisöz');
+  }
+});
+
+test('"nothing comes to mind" gives a small job, and a student who leaves goes on where they were', async ({
+  page,
+}) => {
+  await page.goto('/kazu/konu');
+  await expect(ileri(page)).toBeEnabled();
+  // Looking at the page stores nothing.
+  expect(await kayit(page)).toBe('');
+  // An empty answer does not go on; it leads to the job.
+  await ileri(page).click();
+  await expect(page.getByRole('heading', { name: 'O zaman küçük bir iş' })).toBeFocused();
+  await expect(page.getByText('son on tezin adına bakın')).toBeVisible();
+  await expect(baslik(page)).toContainText('Soru 1 / 7');
+  await page.getByRole('button', { name: 'Bu işi sonra yapacağım, geç' }).click();
+  await expect(baslik(page)).toContainText('Soru 2 / 7');
+  await kutu(page).fill('Yarıda kalan cümle');
+  await page.reload();
+  await expect(baslik(page)).toContainText('Soru 2 / 7');
+  await expect(kutu(page)).toHaveValue('Yarıda kalan cümle');
+  await page.locator('summary', { hasText: 'Yazdıklarım: 1 / 7' }).click();
+  await expect(page.getByRole('listitem').first()).toContainText('Yapılacak iş');
+  await page.getByRole('button', { name: 'Araştırma sorum' }).click();
+  await expect(page.getByRole('listitem').nth(1)).toContainText('Yarıda kalan cümle');
+});
+
+test('the question goes to the road map when asked, and never over another one without a yes', async ({
+  page,
+}) => {
+  await page.goto('/kazu/konu', HAZIR);
+  await koy(page, KONU, konuKaydi([aday('a', (x) => `${x} sözü?`)], 7));
+  await page.reload(HAZIR);
+  const yaz = page.getByRole('button', { name: 'Bu soruyu yol haritama yaz' });
+  await yaz.click();
+  await expect(page.getByText('Bu tarayıcıda yol haritanız yok.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Yol haritamı kur' })).toHaveAttribute('href', '/kazu/yol');
+  expect(await kayit(page, YOL)).toBe('');
+
+  // The road map is set up later; the candidate has waited.
+  await koy(page, YOL, yolculuk('Eski soru?'));
+  await page.reload(HAZIR);
+  await yaz.click();
+  const sor = page.getByRole('group', { name: /Yol haritanızda başka bir soru yazılı/ });
+  await expect(sor).toBeFocused();
+  await expect(sor).toContainText('Eski soru?');
+  await sor.getByRole('button', { name: 'Eskisi kalsın' }).click();
+  await expect(yaz).toBeFocused();
+  expect(await kayit(page, YOL)).toContain('Eski soru?');
+  await yaz.click();
+  await sor.getByRole('button', { name: 'Yerine bunu yaz' }).click();
+  await expect(page.getByText('Soru yol haritanıza yazıldı.')).toBeVisible();
+  await page.locator('summary', { hasText: 'Ayrı kalan yazılar: 1' }).click();
+  await expect(page.getByText('Eski soru?')).toBeVisible();
+
+  await page.getByRole('link', { name: 'Yol haritamı aç' }).click();
+  await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('soru sözü?');
+  await expect(page.getByLabel(/Neyi kapsam dışında/)).toHaveValue('Yalnız bir okul');
+  // The page says that the backup does not hold the candidates; it does not.
+  const inen = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Yedeği indir' }).click();
+  const dosya = test.info().outputPath('yedek.json');
+  await (await inen).saveAs(dosya);
+  const yedek = readFileSync(dosya, 'utf8');
+  expect(yedek).toContain('soru sözü?');
+  expect(yedek).not.toContain('sasirtan sözü?');
+});
+
+test('an open road map takes the question over as another tab’s change', async ({ context }) => {
+  const p = await ac(context);
+  await koy(p, KONU, konuKaydi([aday('a', () => 'Aktarılan soru?')], 7));
+  await koy(p, YOL, yolculuk());
+  await p.reload(HAZIR);
+  const yol = await context.newPage();
+  await yol.goto('/kazu/yol', HAZIR);
+  await expect(yol.getByLabel('Araştırma sorunuz')).toHaveValue('');
+  await p.getByRole('button', { name: 'Bu soruyu yol haritama yaz' }).click();
+  await expect(yol.getByLabel('Araştırma sorunuz')).toHaveValue('Aktarılan soru?');
+});
+
+test('two tabs lose nothing: one follows the other, and one that heard nothing keeps both sentences', async ({
+  context,
+}) => {
+  const a = await ac(context);
+  await kutu(a).fill('Birinci sekmenin sözü');
+  const b = await ac(context);
+  await expect(kutu(b)).toHaveValue('Birinci sekmenin sözü');
+  await kutu(b).fill('İkinci sekmede düzeltildi');
+  await expect(kutu(a)).toHaveValue('İkinci sekmede düzeltildi');
+
+  const sagir = await ac(context, true);
+  await kutu(a).fill('Öbür sekmenin son sözü');
+  await kutu(sagir).fill('Duymayan sekmenin sözü');
+  await expect(kutu(sagir)).toHaveValue('Duymayan sekmenin sözü');
+  await expect(sagir.getByText('Bu cevap başka bir sekmede de değişti.')).toBeVisible();
+  for (const s of ['Öbür sekmenin son sözü', 'Duymayan sekmenin sözü']) expect(await kayit(a)).toContain(s);
+  await sagir.locator('summary', { hasText: 'Ayrı kalan yazılar: 1' }).click();
+  await sagir.getByRole('button', { name: 'Bunu kullan' }).click();
+  await expect(kutu(sagir)).toHaveValue('Öbür sekmenin son sözü');
+  await expect(kutu(a)).toHaveValue('Öbür sekmenin son sözü');
+});
+
+test('a record of a later version is given as a file before anything is written over it', async ({
+  page,
+}) => {
+  await page.goto('/kazu/konu', HAZIR);
+  await koy(page, KONU, { surum: 9, adaylar: 'yeni biçim' });
+  await page.reload(HAZIR);
+  await expect(page.getByText('açılamayan bir konu kaydı var')).toBeVisible();
+  await kutu(page).fill('Beklerken yazılan');
+  expect(await kayit(page)).toContain('yeni biçim');
+  const inen = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Kaydı dosya olarak indir ve yeniden başla' }).click();
+  const dosya = test.info().outputPath('kayit.json');
+  await (await inen).saveAs(dosya);
+  expect(readFileSync(dosya, 'utf8')).toContain('yeni biçim');
+  await expect.poll(() => kayit(page)).toContain('Beklerken yazılan');
+});
+
+for (const width of WIDTHS)
+  test(`three full candidates at ${width}px: axe, overflow and at most two screens of a phone`, async ({
+    page,
+  }, info) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width, height: width === 375 ? 667 : 900 });
+    await page.goto('/kazu/konu', HAZIR);
+    await axeGate(page, info, 'first question');
+    const ornek = page.locator('summary', { hasText: 'İyi ve zayıf örnek' });
+    await expect(page.locator('details[open]')).toHaveCount(0);
+    await ornek.click();
+    await axeGate(page, info, 'examples open');
+    for (const adim of [0, 3, 6, 7]) {
+      await koy(
+        page,
+        KONU,
+        konuKaydi(
+          ['a', 'b', 'c'].map((id) => aday(id, () => UZUN)),
+          adim,
+        ),
+      );
+      await page.reload(HAZIR);
+      await expect(baslik(page)).toContainText(adim === 7 ? 'Aday' : `Soru ${adim + 1} / 7`);
+      if (adim === 3) await expect(page.getByRole('link', { name: /DergiPark/ })).toBeVisible();
+      // The tallest state of a question: the small job is open too.
+      if (adim === 3) await page.getByRole('button', { name: 'Aklıma bir şey gelmiyor' }).click();
+      await axeGate(page, info, `step ${adim}`);
+      if (width === 375) expect(await boy(page), `step ${adim}`).toBeLessThanOrEqual(2 * TELEFON.height);
+    }
+    await expect(page.getByRole('radio')).toHaveCount(3);
+    await expect(page.getByRole('button', { name: 'Başka bir aday ekle' })).toHaveCount(0);
+    page.on('dialog', (d) => void d.accept());
+    await page.getByRole('button', { name: 'Bu adayı sil' }).click();
+    await expect(page.getByRole('radio')).toHaveCount(2);
+    await page.getByRole('button', { name: 'Başka bir aday ekle' }).click();
+    await expect(baslik(page)).toContainText('Soru 1 / 7');
+    await expect(kutu(page)).toHaveValue('');
+  });

@@ -1,3 +1,17 @@
+## 27 Aralık 2026, tez-danismani: konusu olmayana konu bulma akışı (tez-danismani/konu-bulma, A3)
+
+- `/kazu/konu`: yedi soru, en çok üç aday, yapay zekâ ve sunucu isteği yok. Dosyalar `apps/web/src/app/kazu/konu/`, metin
+  `packages/i18n/tr/kazu-konu.json`. Ürün konu, başlık ya da soru önermez, hüküm vermez; örnekler bilerek uydurmadır.
+- Sıra: en yakın iki çalışma, kaynak ve süreden önce sorulur. Öğrenci verinin nereden geldiğini o çalışmaların yönteminden öğrenir.
+- Kayıt `kazu.konu.v1`, `yerelKopya` korumasıyla. Yazma reddedilirse kayıt alan alan birleştirilir; aynı cevap iki sekmede
+  değiştiyse öbürü "Ayrı kalan yazılar"a gider. Okunamayan kaydın üstüne yazılmaz.
+- Adaylar yedeğe ve hesaba girmez, ekranda yazar. Yalnız soru, öğrenci isteyince `konu.soru`'ya geçer; dolu alan sorulur.
+- **Yayını tutar:** çerez metni satırı bekliyor (`docs/istekler/tez-danismani-konu-bulma.md`). `cerez-anahtarlari.test.ts` içindeki
+  `BEKLEYEN` listesi satır girince boşaltılır.
+- Yol haritasından bağlantı bu dalda yok; o dosyalar başka pakette. Bağlantı eklenene kadar sayfaya yalnız adresle ulaşılır.
+- **Denenmedi:** gerçek öğrenci, telefon, Safari ve ekran okuyucu; Word sayfasının tek sayfa olduğu LibreOffice ile elle ölçüldü
+  (cevap başına 300 karakter), testi yoktur; Word ile açılmadı.
+
 ## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
 
 - 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve

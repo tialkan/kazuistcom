@@ -139,7 +139,7 @@ test('no public page links to a 404', async ({ page, request }) => {
   const yitik = (await adresler(page)).map((a): [string, string] => [a, '404 page']);
   const { olu, gorulen, anilan } = await dolas(
     page,
-    ['/', '/kazu', '/kazu/yol', '/hesap/yz-anahtari', '/odeme', '/eski'],
+    ['/', '/kazu', '/kazu/yol', '/kazu/konu', '/hesap/yz-anahtari', '/odeme', '/eski'],
     [...yitik, ...disaridan],
   );
   expect(olu).toEqual([]);
