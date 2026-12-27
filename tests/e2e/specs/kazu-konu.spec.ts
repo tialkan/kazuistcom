@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page, type Route } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 
 /**
@@ -220,6 +220,55 @@ test('two tabs lose nothing: one follows the other, and one that heard nothing k
   await sagir.getByRole('button', { name: 'Bunu kullan' }).click();
   await expect(kutu(sagir)).toHaveValue('Öbür sekmenin son sözü');
   await expect(kutu(a)).toHaveValue('Öbür sekmenin son sözü');
+});
+
+/** Holds back the scripts that are not in the page's own HTML: the page in use, loaded after the first question. */
+async function sonrakiBetikler(p: Page, ne: (r: Route) => Promise<void>) {
+  const ilkler = new Set<string>();
+  await p.route('**/kazu/konu', async (r) => {
+    const yanit = await r.fetch();
+    for (const m of (await yanit.text()).matchAll(/static\/chunks\/([^"\\]+\.js)/g)) ilkler.add(m[1] ?? '');
+    await r.fulfill({ response: yanit });
+  });
+  await p.route('**/_next/static/chunks/*.js', (r) =>
+    ilkler.has(r.request().url().split('/').pop() ?? '') ? r.continue() : ne(r),
+  );
+}
+
+test('the first question is read before the page in use arrives, and an open part and the focus stay', async ({
+  page,
+}) => {
+  let birak = () => {};
+  const bekle = new Promise<void>((r) => (birak = r));
+  await sonrakiBetikler(page, async (r) => {
+    await bekle;
+    await r.continue();
+  });
+  await page.goto('/kazu/konu', HAZIR);
+  await expect(baslik(page)).toContainText(SORULAR[0]);
+  await expect(kutu(page)).toBeDisabled();
+  const ornek = page.locator('.konu-ic details').first();
+  await ornek.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(ornek).toHaveAttribute('open', '');
+  const once = await boy(page);
+  birak();
+  await expect(kutu(page)).toBeEnabled();
+  await expect(ornek).toHaveAttribute('open', '');
+  await expect(ornek.locator('summary')).toBeFocused();
+  expect(await boy(page)).toBe(once);
+});
+
+test('when the page in use does not arrive, the reader is told and can ask again', async ({ page }) => {
+  let kes = true;
+  await sonrakiBetikler(page, (r) => (kes ? r.abort() : r.continue()));
+  await page.goto('/kazu/konu', HAZIR);
+  const yeniden = page.locator('.konu-ic').getByRole('button', { name: 'Yeniden dene' });
+  await expect(yeniden).toBeVisible();
+  await expect(baslik(page)).toContainText(SORULAR[0]);
+  kes = false;
+  await yeniden.click();
+  await expect(kutu(page)).toBeEnabled();
 });
 
 test('a record of a later version is given as a file before anything is written over it', async ({

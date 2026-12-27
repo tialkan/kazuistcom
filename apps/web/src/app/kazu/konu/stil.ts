@@ -1,6 +1,10 @@
-@import '../kazu.css';
-
-/* /kazu/konu: one question on a screen, made for a phone first */
+/**
+ * Rules of /kazu/konu, on top of kazu.css: one question on a screen, made for a phone first.
+ *
+ * page.tsx prints them into the page. As konu.css they were a fourth stylesheet of 1.8 KB; on a phone it held a connection
+ * the scripts were waiting for, and LCP came about 130 ms later (together with the split in KonuAcici.tsx). Nothing processes this text: no @import, no nesting.
+ */
+export const KONU_STILI = `
 .konu-ic {
   max-width: 640px;
   margin: 0 auto;
@@ -223,3 +227,4 @@
     grid-column: 1 / -1;
   }
 }
+`;
