@@ -54,6 +54,8 @@ export function ByokAyarlari({ platformYz, donus }: { platformYz: boolean; donus
   const [modelHata, setModelHata] = useState('');
   const [bildirim, setBildirim] = useState<Bildirim>(null);
   const [deneniyor, setDeneniyor] = useState(false);
+  // Closed until the student opens it, or a wrong model name inside keeps the form from being saved.
+  const [ileri, setIleri] = useState(false);
 
   // The answer appears under the buttons, which may be the last thing on a small screen.
   const sonuc = useRef<HTMLDivElement>(null);
@@ -86,6 +88,7 @@ export function ByokAyarlari({ platformYz, donus }: { platformYz: boolean; donus
     const mHata = isValidModelId(model) ? '' : b.hata.modelBicim;
     setAnahtarHata(kp === 'bos' ? b.hata.anahtarBos : kp === 'bicim' ? b.hata.anahtarBicim : '');
     setModelHata(mHata);
+    if (mHata) setIleri(true);
     if (kp || mHata) return;
     const s: ByokSettings = {
       provider: 'openrouter',
@@ -153,64 +156,6 @@ export function ByokAyarlari({ platformYz, donus }: { platformYz: boolean; donus
         aria-labelledby="byok-form"
       >
         <h2 id="byok-form">{b.form.baslik}</h2>
-        <p>
-          <span className={styles.etiket}>{b.form.saglayici}</span>
-          {b.form.saglayiciAdi}
-        </p>
-        <p className={styles.soluk}>{b.form.saglayiciNot}</p>
-
-        <fieldset className={styles.grup}>
-          <legend>{b.form.model}</legend>
-          <div className={styles.secenekler}>
-            {OPENROUTER_BYOK_MODELS.map((m) => (
-              <label key={m.id} className={styles.secim}>
-                <input
-                  type="radio"
-                  name="model"
-                  value={m.id}
-                  checked={secim === m.id}
-                  onChange={() => setSecim(m.id)}
-                />
-                <span>
-                  {m.name}
-                  {m.id === DEFAULT_BYOK_MODEL ? ` (${b.form.onerilen})` : ''}{' '}
-                  <code className={styles.soluk}>{m.id}</code>
-                </span>
-              </label>
-            ))}
-            <label className={styles.secim}>
-              <input
-                type="radio"
-                name="model"
-                value={DIGER}
-                checked={secim === DIGER}
-                onChange={() => setSecim(DIGER)}
-              />
-              <span>{b.form.modelDiger}</span>
-            </label>
-          </div>
-        </fieldset>
-        {secim === DIGER ? (
-          <FormAlani
-            id="byok-model"
-            etiket={b.form.modelKimligi}
-            ipucu={b.form.modelKimligiIpucu}
-            value={ozelModel}
-            onChange={(e) => setOzelModel(e.target.value)}
-            maxLength={120}
-            autoComplete="off"
-            spellCheck={false}
-            autoCapitalize="none"
-            {...(modelHata ? { hata: modelHata } : {})}
-          />
-        ) : null}
-        {isFreeModel(model) ? (
-          <div className={`${styles.kutu} ${styles['kutu--uyari']}`} role="note">
-            <h3>{b.ucretsiz.baslik}</h3>
-            <p>{b.ucretsiz.metin}</p>
-          </div>
-        ) : null}
-
         <FormAlani
           id="byok-anahtar"
           etiket={b.form.anahtar}
@@ -227,11 +172,77 @@ export function ByokAyarlari({ platformYz, donus }: { platformYz: boolean; donus
 
         <p className={styles.soluk}>{b.form.saklama}</p>
 
-        <label className={styles.secim}>
-          <input type="checkbox" checked={zdr} onChange={(e) => setZdr(e.target.checked)} />
-          <span>{b.form.gizlilik}</span>
-        </label>
-        <p className={styles.soluk}>{b.form.gizlilikNot}</p>
+        <details className={styles.ileri} open={ileri} onToggle={(e) => setIleri(e.currentTarget.open)}>
+          <summary>{b.form.ileri}</summary>
+          <p className={styles.soluk}>
+            {b.form.ileriNot} {b.form.saglayiciNot}
+          </p>
+          <fieldset className={styles.grup}>
+            <legend>{b.form.model}</legend>
+            <div className={styles.secenekler}>
+              {OPENROUTER_BYOK_MODELS.map((m) => (
+                <label key={m.id} className={styles.secim}>
+                  <input
+                    type="radio"
+                    name="model"
+                    value={m.id}
+                    checked={secim === m.id}
+                    onChange={() => setSecim(m.id)}
+                  />
+                  <span>
+                    {m.name}
+                    {m.id === DEFAULT_BYOK_MODEL ? ` (${b.form.onerilen})` : ''}{' '}
+                    <code className={styles.soluk}>{m.id}</code>
+                  </span>
+                </label>
+              ))}
+              <label className={styles.secim}>
+                <input
+                  type="radio"
+                  name="model"
+                  value={DIGER}
+                  checked={secim === DIGER}
+                  onChange={() => setSecim(DIGER)}
+                />
+                <span>{b.form.modelDiger}</span>
+              </label>
+            </div>
+          </fieldset>
+          {secim === DIGER ? (
+            <FormAlani
+              id="byok-model"
+              etiket={b.form.modelKimligi}
+              ipucu={b.form.modelKimligiIpucu}
+              value={ozelModel}
+              onChange={(e) => setOzelModel(e.target.value)}
+              maxLength={120}
+              autoComplete="off"
+              spellCheck={false}
+              autoCapitalize="none"
+              {...(modelHata ? { hata: modelHata } : {})}
+            />
+          ) : null}
+          <label className={styles.secim}>
+            <input type="checkbox" checked={zdr} onChange={(e) => setZdr(e.target.checked)} />
+            <span>{b.form.gizlilik}</span>
+          </label>
+          <p className={styles.soluk}>
+            {b.form.gizlilikNot}{' '}
+            <a
+              href="https://openrouter.ai/docs/guides/features/zdr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {b.form.gizlilikBag}
+            </a>
+          </p>
+        </details>
+        {isFreeModel(model) ? (
+          <div className={`${styles.kutu} ${styles['kutu--uyari']}`} role="note">
+            <h3>{b.ucretsiz.baslik}</h3>
+            <p>{b.ucretsiz.metin}</p>
+          </div>
+        ) : null}
 
         <div className={styles.eylemler}>
           {/* Before hydration the browser itself would submit the form: the page reloads and the key is gone. */}

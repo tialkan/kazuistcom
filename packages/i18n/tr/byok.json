@@ -1,24 +1,33 @@
 {
   "sayfa": {
     "baslik": "Kendi YZ anahtarınız",
-    "aciklama": "Kazu'nun yorumları kendi OpenRouter anahtarınızla çalışır. Anahtarınız yalnız bu sekmede durur ve Kazuist sunucusuna gönderilmez.",
-    "meta": "Kazuist'in YZ işlemlerini kendi OpenRouter anahtarınızla kullanın; anahtar yalnız tarayıcınızda tutulur.",
+    "aciklama": "Anahtarsız da çalışırsınız.",
+    "meta": "Kazu'nun yapay zekâ yorumu isteğe bağlıdır ve kendi OpenRouter anahtarınızla çalışır. Anahtar yalnız açık sekmede durur ve sekmeyi kapatınca silinir.",
     "hesapBag": "Kendi YZ anahtarınız",
-    "hesapAciklama": "OpenRouter anahtarınızı yalnız bu tarayıcıda tutun; Kazu'nun yorumları bu anahtarla çalışır."
+    "hesapAciklama": "İsteğe bağlı: Kazu'nun yorumları OpenRouter anahtarınızla çalışır. Anahtar yalnız açık sekmede durur ve sekmeyi kapatınca silinir."
   },
   "kazu": {
     "baslik": "Kazu için anahtar",
-    "nedir": "OpenRouter, farklı şirketlerin yapay zekâ modellerini tek hesaptan kullandıran bir hizmettir. Hesabı siz açarsınız ve kullandığınızı OpenRouter'a siz ödersiniz. Yol haritası ve yazım masası anahtar olmadan da çalışır.",
+    "nedir": "Kazu'nun yazdığınızı okuyup yorumlamasını isterseniz bir anahtar gerekir. OpenRouter, farklı şirketlerin yapay zekâ modellerini tek hesaptan kullandıran bir hizmettir. Hesabı siz açarsınız ve kullandığınızı OpenRouter'a siz ödersiniz. Anahtar, o hesabı Kazu'nun yorumları için kullanmayı sağlayan uzun bir koddur; parola gibi gizli tutulur.",
     "adim": {
-      "1": "OpenRouter'da hesap açın. Ücretli modeller için hesabınıza kredi yüklemeniz gerekir.",
-      "2": "API Keys sayfasında yalnız Kazuist için yeni bir anahtar oluşturun.",
-      "3": "Oluştururken düşük bir harcama sınırı (credit limit) ve bir son kullanma süresi (expiration), örneğin 30 gün, seçin. Anahtar başkasının eline geçerse zarar bu sınırla kalır; süre dolunca yenisini oluşturursunuz.",
+      "1": "OpenRouter'da hesap açın. Ücretli modeller için hesabınıza önceden para yüklemeniz gerekir; OpenRouter buna kredi (credits) der.",
+      "2": "Anahtar sayfasında (API Keys) yalnız Kazuist için yeni bir anahtar oluşturun.",
+      "3": "Oluştururken iki sınır koyun. Harcama sınırı (credit limit), bu anahtarla en çok ne kadar harcanabileceğidir; düşük tutun. Son kullanma süresi (expiration), anahtarın kendiliğinden geçersiz olacağı zamandır; örneğin 30 gün seçin. Anahtar başkasının eline geçerse zarar bu sınırlarla kalır.",
       "4": "Anahtarı hemen kopyalayın, çünkü OpenRouter tamamını yalnız bir kez gösterir. Aşağıdaki alana yapıştırıp kaydedin.",
       "5": "Kaldığınız işe dönüp Kazu'ya sorun. Metniniz tarayıcınızda maskelenir ve doğrudan OpenRouter'a gider; Kazuist sunucusuna uğramaz."
     },
     "hesapAc": "openrouter.ai",
     "anahtarSayfasi": "OpenRouter API Keys sayfası",
     "don": "Kaldığınız işe dönün"
+  },
+  "maliyet": {
+    "baslik": "OpenRouter ne kadar ücret alıyor",
+    "tarih": "Bu bilgileri 28 Aralık 2026'da OpenRouter'ın kendi sayfalarında okuduk; değişmiş olabilir.",
+    "yukleme": "Kartla para yüklerken OpenRouter yüzde 5,5, en az 0,80 dolar ücret ekler. Örneğin 5 dolar yüklerseniz kartınızdan vergiler hariç 5,80 dolar çekilir.",
+    "model": "Kullanım, metnin uzunluğuna göre ücretlenir. Uzunluk jeton (token) ile sayılır; jeton, modelin metni böldüğü küçük parçadır. Önerilen model Claude Haiku 5.5'te bir milyon jeton, gönderilen metin için 0,10 dolardan, gelen cevap için 0,50 dolardan başlar. Çok uzun isteklerde fiyat artar.",
+    "olculmedi": "Bir yorumun size kaça geldiğini ölçmedik, bu yüzden tutar yazmıyoruz. Harcamanızı OpenRouter hesabınızda görürsünüz.",
+    "ucretBag": "OpenRouter ücretleri (İngilizce)",
+    "modelBag": "Modelin güncel fiyatı (İngilizce)"
   },
   "nasil": {
     "baslik": "Kaynaklı özet nasıl çalışır",
@@ -28,27 +37,28 @@
     "4": "Bu işlemler için platform kredisi ya da günlük ücretsiz hak düşmez; kullanım bedelini OpenRouter'a siz ödersiniz."
   },
   "form": {
-    "baslik": "Anahtar ayarları",
-    "saglayici": "Sağlayıcı",
-    "saglayiciAdi": "OpenRouter",
-    "saglayiciNot": "Tarayıcıdan doğrudan çağrı şimdilik yalnız OpenRouter ile çalışır. OpenRouter üzerinden Anthropic, OpenAI ve Google modellerini kullanabilirsiniz.",
+    "baslik": "Anahtarınızı ekleyin",
+    "saglayiciNot": "Kazu şimdilik yalnız OpenRouter ile çalışır. OpenRouter üzerinden Anthropic, OpenAI ve Google modellerini kullanabilirsiniz.",
     "model": "Model",
     "onerilen": "önerilen",
     "modelDiger": "Başka bir model kimliği",
     "modelKimligi": "Model kimliği",
-    "modelKimligiIpucu": "OpenRouter'daki biçimde yazın: yazar/model-adi.",
+    "modelKimligiIpucu": "Modelin OpenRouter'daki adıdır, yazar/model-adi biçiminde yazılır.",
     "anahtar": "OpenRouter API anahtarı",
-    "anahtarIpucu": "Anahtarı openrouter.ai hesabınızdaki Keys sayfasında oluşturabilirsiniz; genellikle sk-or- ile başlar. Yalnız Kazuist için, harcama sınırı koyduğunuz ayrı bir anahtar kullanmanızı öneririz.",
+    "anahtarIpucu": "Genellikle sk-or- ile başlar. Yalnız Kazuist için oluşturduğunuz, harcama sınırı olan anahtarı yapıştırın.",
     "anahtarKayitliIpucu": "Kayıtlı anahtarı değiştirmek için yenisini yazın; boş bırakırsanız kayıtlı anahtar kullanılmaya devam eder.",
-    "saklama": "Anahtar yalnız bu sekmede durur ve sekmeyi kapatınca silinir. Yeni bir sekmede yeniden girmeniz gerekir; bu yüzden anahtarınızı güvenli bir yerde, örneğin bir parola yöneticisinde saklayın.",
-    "gizlilik": "Gizlilik öncelikli: yalnız veri saklamayan (ZDR) uçları kullan",
-    "gizlilikNot": "Kazuist her istekte veri toplayan sağlayıcıları dışarıda bırakır. Bu seçenek isteği ayrıca yalnız sıfır veri saklama uçlarına yönlendirir; bazı modeller o zaman kullanılamayabilir.",
+    "saklama": "Anahtar yalnız açık sekmede durur ve sekmeyi kapatınca silinir. Kazuist sunucusuna gönderilmez. Tarayıcınız kapanan sekmeyi geri açarsa anahtar da geri gelebilir; kesin silmek için \"Anahtarı sil\" düğmesine basın. Yeni bir sekmede yeniden girmeniz gerekir; bu yüzden anahtarınızı bir parola yöneticisinde saklayın.",
+    "gizlilik": "Gizlilik öncelikli: yalnız metninizi işledikten sonra rutin olarak saklamayan sunucuları kullan",
+    "gizlilikNot": "OpenRouter buna Zero Data Retention (ZDR), yani sıfır veri saklama der; istisnalarını kendi sayfasında yazar. Bu seçenekle bazı modeller kullanılamayabilir. Seçmeseniz de Kazuist her istekte veri toplayan sağlayıcıları dışarıda bırakır.",
     "kaydet": "Kaydet",
     "sil": "Anahtarı sil",
-    "dene": "Anahtarı dene"
+    "dene": "Anahtarı dene",
+    "ileri": "İleri ayarlar: model ve gizlilik",
+    "ileriNot": "Değiştirmeniz gerekmez; önerilen model seçilidir.",
+    "gizlilikBag": "OpenRouter'ın açıklaması (İngilizce)"
   },
   "durum": {
-    "baslik": "Bu tarayıcıdaki durum",
+    "baslik": "Bu sekmedeki durum",
     "yukleniyor": "Tarayıcınızdaki ayarlar okunuyor.",
     "kayitli": "Kayıtlı anahtar: {anahtar}. Model: {model}.",
     "oturumda": "Yalnız bu sekmede duruyor.",
@@ -60,7 +70,7 @@
     "deneniyor": "Anahtar OpenRouter'da deneniyor.",
     "gecerli": "OpenRouter anahtarı kabul etti.",
     "ucretsizKatman": "Bu anahtar OpenRouter'ın ücretsiz katmanında: yalnız adı :free ile biten modeller günlük sınırlı sayıda kullanılabilir. Seçtiğiniz ücretli model bu anahtarla çalışmayabilir.",
-    "sinirsiz": "Bu anahtarda harcama sınırı yok. OpenRouter, sınırı olmayan anahtarların tarayıcıda kullanılmamasını öneriyor; Keys sayfasından bir sınır koyabilirsiniz."
+    "sinirsiz": "Bu anahtarda harcama sınırı yok. OpenRouter, sınırı olmayan anahtarların tarayıcıda kullanılmamasını öneriyor; anahtar sayfasından (API Keys) bir sınır koyabilirsiniz."
   },
   "hata": {
     "anahtarBos": "API anahtarını yazın.",
@@ -84,7 +94,7 @@
     "kendiAnahtarBag": "Kendi anahtarınızı ekleyin",
     "hakBitti": "Kendi OpenRouter anahtarınızla devam edebilirsiniz.",
     "platformKapali": "Platform üzerinden kaynaklı özet şu anda sunulmuyor.",
-    "yalnizByok": "Kaynaklı özet şu anda kendi OpenRouter anahtarınızla çıkarılır. Anahtarınız yalnız bu tarayıcıda tutulur ve Kazuist sunucusuna gönderilmez; kullanım bedeli OpenRouter hesabınıza yansır.",
+    "yalnizByok": "Kaynaklı özet şu anda kendi OpenRouter anahtarınızla çıkarılır. Anahtar yalnız açık sekmede durur ve sekmeyi kapatınca silinir; Kazuist sunucusuna gönderilmez. Kullanım bedeli OpenRouter hesabınıza yansır.",
     "dusmedi": "Bu özet kendi anahtarınızla çıkarıldı; kredi düşülmedi.",
     "sunucuReddetti": "Sunucudaki doğrulamadan geçmeyen bir cümle kaldırıldı."
   },
@@ -114,20 +124,17 @@
   },
   "fiyatlar": {
     "baslik": "Kendi anahtarınızla kullanın",
-    "metin": "OpenRouter anahtarınızı ekleyin; yapay zekâ istekleri tarayıcınızdan doğrudan OpenRouter'a, kendi anahtarınızla gider. Anahtar yalnız tarayıcınızda tutulur ve Kazuist sunucusuna gönderilmez. Platform kredisi gerekmez.",
+    "metin": "OpenRouter anahtarınızı ekleyin; yapay zekâ istekleri tarayıcınızdan doğrudan OpenRouter'a, kendi anahtarınızla gider. Anahtar yalnız açık sekmede durur ve sekmeyi kapatınca silinir; Kazuist sunucusuna gönderilmez. Platform kredisi gerekmez.",
     "bag": "Anahtarınızı ekleyin"
   },
   "satisKapali": {
     "baslik": "Kredi satışı henüz açılmadı",
-    "metin": "Bütün özellikleri günlük ücretsiz hakla ve kendi anahtarınızla kullanabilirsiniz. Aşağıdaki paket fiyatları bilgi içindir; şu anda kredi satın alınamaz.",
-    "metinByok": "Bütün özellikleri kullanabilirsiniz; yapay zekâ kendi OpenRouter anahtarınızla çalışır. Aşağıdaki paket fiyatları bilgi içindir; şu anda kredi satın alınamaz.",
     "odemeMetin": "Şu anda kredi satın alınamaz. Bütün özellikleri günlük ücretsiz hakla ve kendi OpenRouter anahtarınızla kullanabilirsiniz.",
     "odemeMetinByok": "Şu anda kredi satın alınamaz. Bütün özellikleri kullanabilirsiniz; yapay zekâ kendi OpenRouter anahtarınızla çalışır.",
     "byok": "Kendi anahtarınızı ekleyin",
     "fiyatlar": "Kullanım seçeneklerine bakın"
   },
   "teklif": {
-    "giris": "Tüm özellikler ücretsizdir. Platformun günlük YZ hakkını kullanabilir veya kendi sağlayıcı anahtarınızla (BYOK) çalışabilirsiniz; BYOK kullanım bedelini kendi sağlayıcınıza ödersiniz. Kredi satışı henüz açılmadı.",
     "girisByok": "Tüm özellikler ücretsizdir. Yapay zekâ işlemlerini şu anda kendi sağlayıcı anahtarınızla (BYOK) kullanabilirsiniz; kullanım bedelini kendi sağlayıcınıza ödersiniz. Platform kredisi gerekmez.",
     "ucretsizKrediByok": "Günlük ücretsiz yapay zekâ hakkı şu anda sunulmuyor; kendi anahtarınızla (BYOK) çalışabilirsiniz.",
     "ucretsizOzellikByok": "Tüm özellikler; YZ işlemleri şimdilik kendi anahtarınızla (BYOK)"

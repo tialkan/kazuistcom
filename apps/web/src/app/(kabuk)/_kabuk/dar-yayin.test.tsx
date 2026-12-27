@@ -123,6 +123,22 @@ describe('a launch can leave /ara, /yazma, /tespit and /kaydettiklerim out', () 
   });
 });
 
-it('the home page leads to the product in one click', () => {
-  expect(renderToStaticMarkup(<Home />)).toMatch(/<a [^>]*href="\/kazu"[^>]*>/);
+it('the home page leads to the product in one click, the journey first', () => {
+  const html = renderToStaticMarkup(<Home />);
+  expect([...html.matchAll(/href="(\/kazu[^"]*)"/g)].map((m) => m[1])).toEqual(['/kazu/yol', '/kazu']);
+  expect(html).toContain(t.anahtarsiz);
+});
+
+it('the journey stands before the desk in the tabs, the footer and on the not found page', () => {
+  for (const moduller of ['', yayinDegeri]) {
+    ac(moduller);
+    const kabuk = renderToStaticMarkup(<Kabuk oturum={null}>x</Kabuk>);
+    const [ust, alt] = kabuk.split('<main');
+    for (const parca of [ust, alt])
+      expect([...(parca ?? '').matchAll(/href="(\/kazu[^"]*)"/g)].map((m) => m[1])).toEqual([
+        '/kazu/yol',
+        '/kazu',
+      ]);
+    expect(renderToStaticMarkup(<Bulunamadi />)).toContain('href="/kazu/yol"');
+  }
 });

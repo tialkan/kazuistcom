@@ -254,3 +254,17 @@
 .alt {
   padding-bottom: var(--kz-space-12);
 }
+
+/* What not everybody needs on the key page: settings that can stay as they are, and prices (/hesap/yz-anahtari). */
+.ileri {
+  margin-block: var(--kz-space-4) var(--kz-space-6);
+  border-block: 1px solid var(--kz-color-border);
+}
+
+.ileri > summary {
+  min-height: 44px;
+  padding-block: var(--kz-space-3);
+  box-sizing: border-box;
+  font-weight: 600;
+  cursor: pointer;
+}

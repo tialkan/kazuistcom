@@ -44,11 +44,12 @@ async function imagesLoaded(page: Page) {
 }
 
 test.describe('product shell', () => {
-  test('home: welcome scene with one h1, one way to write and one way to the journey', async ({ page }) => {
+  test('home: welcome scene with one h1, the journey first and the desk second', async ({ page }) => {
     const errors = await open(page, '/');
     await expect(page.locator('h1')).toHaveCount(1);
     const yollar = page.getByRole('navigation', { name: "Kazuist'e giriş" }).getByRole('link');
-    await expect(yollar).toHaveText(['Yol haritanızı görün', 'Yazmaya başlayın']);
+    await expect(yollar.nth(0)).toHaveAccessibleName('Yol haritanızı görün');
+    await expect(yollar.nth(1)).toHaveAccessibleName('Yazmaya başlayın');
     await expect(yollar.nth(0)).toHaveAttribute('href', '/kazu/yol');
     await expect(yollar.nth(1)).toHaveAttribute('href', '/kazu');
     await expect(page.locator('.kzw-harf')).toHaveCount(7);
@@ -67,10 +68,17 @@ test.describe('product shell', () => {
     expect(errors).toEqual([]);
   });
 
-  test('/fiyatlar shows the plan and package tables', async ({ page }) => {
+  test('/fiyatlar shows the plan and package tables when something is sold, and nothing of them before', async ({
+    page,
+  }) => {
     const errors = await open(page, '/fiyatlar');
-    expect(await page.locator('table').count()).toBeGreaterThanOrEqual(2);
-    await expect(page.getByText(/kredi/i).first()).toBeVisible();
+    const kapali = (await page.getByTestId('satis-kapali').count()) > 0;
+    const tablolar = await page.locator('table').count();
+    if (kapali) {
+      expect(tablolar).toBe(0);
+      await expect(page.locator('main')).not.toContainText(/BYOK|promosyon|\d TL/);
+    } else expect(tablolar).toBeGreaterThanOrEqual(2);
+    await expect(page.locator('main').getByText(/kredi/i).first()).toBeVisible();
     expect(errors).toEqual([]);
   });
 
