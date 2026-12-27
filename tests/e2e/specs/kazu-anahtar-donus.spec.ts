@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { asamaAc } from './_kazu-yol.ts';
 
 /** From Kazu to the key page and back to the same work (council finding B8). */
 const ANAHTAR = 'sk-or-v1-test-0000000000000000000000000000000000';
@@ -40,11 +41,11 @@ test('the journey: back to the journey', async ({ page }) => {
   await page.goto('/kazu/yol');
   await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await page.getByRole('link', { name: 'Anahtarınızı ekleyin' }).first().click();
   await anahtarKaydet(page);
   await expect(page).toHaveURL(/\/kazu\/yol$/);
-  await expect(page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Şimdi' })).toBeVisible();
 });
 
 test('the way back is only ever one of our own two pages', async ({ page, request }) => {

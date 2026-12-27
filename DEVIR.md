@@ -1,3 +1,19 @@
+## 28 Aralık 2026, tez-danismani: yol haritasında tek iş, ekranda tek soru (tez-danismani/kisa-yol, B)
+
+- `/kazu/yol` artık tek işle açılır; aşamalar, dönem işleri, enstitü kuralları ve yedek altında kapalıdır. Aşama en çok beş soru
+  ekranıdır; "Bütün aşamayı tek listede göster" eski görünümü açar (ADR-0048).
+- Yeni soru, alan ya da iş `_cekirdek/yol-sorusu.ts`'e yazılır. `yol-sorusu.test.ts` ekrana konmamış alanı ve işi, eksik metni ve
+  altıncı ekranı yakalar. `isAlani` kalktı.
+- Ekranın yeri adrestedir (`#asama/soru`, `yol-gorunumu.ts`), yolculuk kaydında değil. Kayda yazılırsa her geçiş öbür sekmeyi uyarır.
+- "Danışmanıma soracağım" işareti `isler["sor.<asama>.<ekran>"]`. Yeni alanlar `konu.alt`, `oneri.arac`, `oneri.yaklasim` yapay
+  zekâya gitmez (`gonderilir`); göndermeden önce `eval/danisman` ile ölçülmeli.
+- Yöntem soruları Konu'dan Öneri'ye geçti. Yalnız yayımlanmış kaynakla çalışan, sayarak ya da birleştirerek çözümlemeyi seçebilir
+  (`derleme`); seçmezse eskisi gibi `metin`.
+- e2e: aşamaya `_kazu-yol.ts` ile gidilir (`asamaAc`, `soruAc`, `simdikiAsama`, `haritaya`, `yedegiAc`).
+- `BEKLEYEN` boş: `kazu.konu.v1` satırı çerez metnine ve envantere girdi, metinler hâlâ taslak.
+- **Kalan döngü:** taslağı olmayan öğrenci "Araştırma ve yazım"dan masaya geçince masanın açılış ekranı yine yol haritasını
+  önerir. Çözümü `YazimMasasi.tsx`'te.
+
 ## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
 
 - 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve
@@ -7,6 +23,7 @@
 - `veri` aşaması artık yalnız yayımlanmış metinle çalışana da çıkar (metni `yol.asamaYayin`). `kur.kaynak` işareti olmayan eski
   yolculuk geri çağrılmaz.
 - e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
+
 ## 27 Aralık 2026, tez-danismani: konusu olmayana konu bulma akışı (tez-danismani/konu-bulma, A3)
 
 - `/kazu/konu`: yedi soru, en çok üç aday, yapay zekâ ve sunucu isteği yok. Dosyalar `apps/web/src/app/kazu/konu/`, metin
