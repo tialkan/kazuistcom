@@ -47,6 +47,8 @@ async function signUp(page: Page, baseURL: string | undefined): Promise<void> {
   expect(r.status(), await r.text()).toBe(200);
 }
 
+const ileri = (page: Page) => page.getByText('İleri ayarlar: model ve gizlilik').click();
+
 async function saveKey(page: Page): Promise<void> {
   await page.goto('/hesap/yz-anahtari');
   await expect(page.getByTestId('byok-durum')).toContainText('Kayıtlı anahtar yok');
@@ -176,10 +178,14 @@ test.describe('BYOK settings page (/hesap/yz-anahtari)', () => {
     await page.goto('/hesap/yz-anahtari');
     await page.getByRole('button', { name: 'Kaydet' }).click();
     await expect(page.getByText('API anahtarını yazın.')).toBeVisible();
+    await ileri(page);
     await page.getByLabel('Başka bir model kimliği').check();
     await page.getByRole('textbox', { name: 'Model kimliği' }).fill('inclusionai/ling-3.2-flash:free');
     await expect(page.getByRole('heading', { name: 'Ücretsiz model uyarısı' })).toBeVisible();
     await page.getByRole('textbox', { name: 'Model kimliği' }).fill('bicimsiz');
+    // Closed again: the error inside opens the settings by itself.
+    await ileri(page);
+    await expect(page.getByRole('textbox', { name: 'Model kimliği' })).toBeHidden();
     await page.getByLabel('OpenRouter API anahtarı').fill(KEY);
     await page.getByRole('button', { name: 'Kaydet' }).click();
     await expect(page.getByText('Model kimliğini yazar/model-adi biçiminde yazın.')).toBeVisible();
@@ -190,8 +196,10 @@ test.describe('BYOK settings page (/hesap/yz-anahtari)', () => {
     test(`axe and screenshot at ${width}px`, async ({ page }, info) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/hesap/yz-anahtari');
+      await ileri(page);
       await page.getByLabel('Başka bir model kimliği').check();
       await page.getByRole('textbox', { name: 'Model kimliği' }).fill('inclusionai/ling-3.2-flash:free');
+      await page.getByText('OpenRouter ne kadar ücret alıyor').click();
       await axe(page, info, `yz-anahtari-${width}`);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

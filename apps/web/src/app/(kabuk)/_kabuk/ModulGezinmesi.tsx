@@ -15,12 +15,16 @@ export function ModulGezinmesi({
   sekmeler: readonly { href: string; ad: string }[];
 }) {
   const path = usePathname() ?? '/';
+  // /kazu/yol lies below /kazu and has a tab of its own: the longest address that fits is the current one.
+  const etkin = sekmeler
+    .filter((m) => etkinMi(path, m.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
   return (
     <nav className="kabuk-moduller" aria-label={etiket}>
       <ul>
         {sekmeler.map((m) => (
           <li key={m.href}>
-            <Link href={m.href} aria-current={etkinMi(path, m.href) ? 'page' : undefined}>
+            <Link href={m.href} aria-current={m.href === etkin ? 'page' : undefined}>
               {m.ad}
             </Link>
           </li>
