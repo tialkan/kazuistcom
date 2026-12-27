@@ -454,4 +454,17 @@ for (const w of WIDTHS)
     await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
     await page.getByRole('button', { name: 'Sonraki aşamaya geç' }).click();
     await bak('kaynaklar');
+    // Nothing is filled in yet: no words of the stage for people or raw data are left over.
+    await expect(page.locator('.kazu-yol__asama')).not.toContainText(
+      /onam|açık rıza|ham veri|katılımcı|izin|saklama|anket/i,
+    );
+    // Without a key the fixed questions stand in the place of the button.
+    await page.evaluate(() =>
+      localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: 'bilinmiyor', tarih: '2026-12-01' })),
+    );
+    await page.reload();
+    await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+    await expect(page.getByRole('heading', { name: 'Kendinize sorun' })).toHaveCount(1);
+    await page.getByRole('heading', { name: 'Kendinize sorun' }).scrollIntoViewIfNeeded();
+    await bak('anahtarsiz');
   });
