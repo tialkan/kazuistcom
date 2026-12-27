@@ -11,6 +11,7 @@
   (`derleme`); seçmezse eskisi gibi `metin`.
 - e2e: aşamaya `_kazu-yol.ts` ile gidilir (`asamaAc`, `soruAc`, `simdikiAsama`, `haritaya`, `yedegiAc`).
 - `BEKLEYEN` boş: `kazu.konu.v1` satırı çerez metnine ve envantere girdi, metinler hâlâ taslak.
+- `docs/uzmanlik/tez-danismani.md` [K22] artık yürürlükteki Yönerge'yi gösterir; aşağıdaki A1 notu bu açıdan eskidi.
 - **Kalan döngü:** taslağı olmayan öğrenci "Araştırma ve yazım"dan masaya geçince masanın açılış ekranı yine yol haritasını
   önerir. Çözümü `YazimMasasi.tsx`'te.
 

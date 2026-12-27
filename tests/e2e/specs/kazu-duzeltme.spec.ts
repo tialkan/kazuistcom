@@ -111,23 +111,24 @@ async function uyeOl(page: Page, baseURL: string | undefined) {
 
 test('every job that says to write leads to a field', async ({ context }) => {
   test.setTimeout(90_000);
-  const isler: [string, string, 'yl' | 'dr'][] = [
-    ['danisman', '1', 'yl'],
-    ['konu', '4', 'yl'],
-    ['konu', '5', 'yl'],
-    ['oneri', 'y1', 'yl'],
-    ['izinler', '1', 'yl'],
-    ['izinler', '3', 'yl'],
-    ['izinler', '4', 'yl'],
-    ['izinler', '5', 'yl'],
-    ['veri', '1', 'yl'],
-    ['veri', '2', 'yl'],
-    ['veri', '3', 'yl'],
-    ['veri', '5', 'dr'],
-    ['sonrasi', '1', 'yl'],
-    ['sonrasi', '3', 'yl'],
+  /** The last column: the very field of the job. */
+  const isler: [string, string, 'yl' | 'dr', string][] = [
+    ['danisman', '1', 'yl', 'ilgi'],
+    ['konu', '4', 'yl', 'fark'],
+    ['konu', '5', 'yl', 'sinir'],
+    ['oneri', 'y1', 'yl', 'sonTarih'],
+    ['izinler', '1', 'yl', 'kim'],
+    ['izinler', '3', 'yl', 'basvuru'],
+    ['izinler', '4', 'yl', 'b'],
+    ['izinler', '5', 'yl', 'onayTarihi'],
+    ['veri', '1', 'yl', 'deneme'],
+    ['veri', '2', 'yl', 'cozum'],
+    ['veri', '3', 'yl', 'saklama'],
+    ['veri', '5', 'dr', 'sapma'],
+    ['sonrasi', '1', 'yl', 'istek'],
+    ['sonrasi', '3', 'yl', 'makale'],
   ];
-  for (const [asama, is, duzey] of isler) {
+  for (const [asama, is, duzey, alan] of isler) {
     // All jobs before this one are ticked, so it is the next one.
     const once = ['arac', 'y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
     const y = yolculuk(duzey, asama, {
@@ -136,7 +137,16 @@ test('every job that says to write leads to a field', async ({ context }) => {
         'kur.veri': true,
       },
       // The last stage asks about the decision of the jury first.
-      alanlar: { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan', 'sonrasi.karar': 'duzeltme' },
+      alanlar: {
+        'izinler.veri': 'insan',
+        'izinler.kaynaklar': 'insan',
+        'sonrasi.karar': 'duzeltme',
+        // The questions without a job of their own that come before the asked one are answered.
+        ...(is === '5' ? { 'veri.ulasilan': 'Yarısı.' } : {}),
+        ...Object.fromEntries(
+          ['amac', 'onem', 'yontem', 'plan', 'risk'].map((k) => [`oneri.${k}`, 'Yazıldı.']),
+        ),
+      },
     });
     // A fresh page each time: WebKit under Playwright now and then stops drawing after many quick reloads.
     const page = await context.newPage();
@@ -146,8 +156,14 @@ test('every job that says to write leads to a field', async ({ context }) => {
     // The last stage's list of corrections is a screen of its own, one button away.
     if (`${asama}.${is}` === 'sonrasi.1')
       await page.getByRole('button', { name: 'Düzeltme listesini aç' }).click();
-    const alan = page.locator('.yol-dar').locator('textarea, input:not([type=checkbox]):not([type=file])');
-    await expect(alan.first(), `${asama}.${is}`).toBeInViewport();
+    const yer =
+      alan === 'istek'
+        ? page.getByLabel('Ne istendi?')
+        : alan === 'sonTarih'
+          ? page.getByLabel('Enstitünüzün öneri için verdiği son tarih')
+          : page.locator(`#kazu-alan-${asama}-${alan}`);
+    await yer.scrollIntoViewIfNeeded();
+    await expect(yer, `${asama}.${is}`).toBeEditable();
     await page.close();
   }
 });
@@ -174,6 +190,7 @@ test('ten requests are kept, asked a reason, handed over as a Word table and ope
   await expect(page.getByLabel('Kimden?')).toHaveValue('juri');
   await page.getByLabel('Durum').selectOption('yapmadim');
   await expect(page.getByText('İsteği yapmadıysanız gerekçesini yazın')).toBeVisible();
+  await expect(page.locator('.yol-sayac')).toContainText('1 istek bekliyor');
   await page.getByLabel('Neden yapmadınız?').fill('Veri kapalı.');
   await expect(page.getByText('İsteği yapmadıysanız gerekçesini yazın')).toHaveCount(0);
   await page.reload(HAZIR);

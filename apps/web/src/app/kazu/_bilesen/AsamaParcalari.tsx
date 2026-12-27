@@ -1,7 +1,7 @@
 'use client';
 
 /** The parts of a stage, the same on the screen of one question and in the list of the whole stage. */
-import { useId } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { hukukDisi } from '../_cekirdek/disiplin.ts';
 import { gonderilir } from '../_cekirdek/yol-sorusu.ts';
@@ -204,17 +204,21 @@ export function VeriKaynagi({
   y,
   guncelle,
   onSonraki,
+  soruda = false,
 }: {
   y: Yolculuk;
   guncelle: Guncelle;
+  /** On the screen of this one question: its heading already asks it, and several notes are closed. */
+  soruda?: boolean;
   /** Shown as a button once published sources have finished the stage. */
   onSonraki?: () => void;
 }) {
   const ad = useId();
   const secili = veriKaynaklari(y);
+  const notlar = secili.map((v) => <p key={v}>{Y.izin.not[v]}</p>);
   return (
     <fieldset className="yol-secim" aria-describedby={`${ad}-ipucu`}>
-      <legend>{Y.izin.soru}</legend>
+      <legend className={soruda ? 'kazu-gizli' : undefined}>{Y.izin.soru}</legend>
       <p id={`${ad}-ipucu`} className="kazu-soluk">
         {Y.izin.ipucu}
       </p>
@@ -231,11 +235,13 @@ export function VeriKaynagi({
           <span>{Y.izin.kaynak[v]}</span>
         </label>
       ))}
-      <div role="status">
-        {secili.map((v) => (
-          <p key={v}>{Y.izin.not[v]}</p>
-        ))}
-      </div>
+      {soruda && secili.length > 1 ? (
+        <Kapali baslik={Y.soru.izinNotlari} sayac={String(secili.length)}>
+          {notlar}
+        </Kapali>
+      ) : (
+        <div role="status">{notlar}</div>
+      )}
       {onSonraki && secili.includes('yayin') && y.tamam.izinler ? (
         <button type="button" className="kazu-birincil" onClick={onSonraki}>
           {Y.sonraki}
@@ -267,5 +273,33 @@ export function Tarih({
       </label>
       <p role="status">{sonuc ? doldur(m, { tarih: gun(sonuc) }) : null}</p>
     </div>
+  );
+}
+
+/** Closed until wanted. `tembel`: what is inside starts with the first opening and then stays. */
+export function Kapali({
+  baslik,
+  sayac,
+  acik = false,
+  tembel = false,
+  children,
+}: {
+  baslik: string;
+  /** What it says about itself while closed. */
+  sayac?: string;
+  /** Open from the start: something of the student is inside. */
+  acik?: boolean;
+  tembel?: boolean;
+  children: ReactNode;
+}) {
+  const [ilk] = useState(acik);
+  const [acildi, setAcildi] = useState(acik || !tembel);
+  return (
+    <details className="yol-kart" open={ilk} onToggle={(e) => e.currentTarget.open && setAcildi(true)}>
+      <summary>
+        {baslik} {sayac ? <small className="kazu-soluk">{sayac}</small> : null}
+      </summary>
+      {acildi ? children : null}
+    </details>
   );
 }

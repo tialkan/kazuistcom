@@ -455,6 +455,8 @@
       "alan": "Alanınızın soruları",
       "yontem": "Yönteminizin soruları",
       "yontemSec": "Yönteminiz: {ad}",
+      "izinNotlari": "Seçtikleriniz için ne gerekiyor?",
+      "oneriIsleri": "Öneriyi vermeden önceki işler",
       "izinSoruldu": "Danışmanıma ve enstitüme sordum, cevabını aldım.",
       "ara": "Tez ve makale arayın",
       "beyan": "Beyan taslağınız",
@@ -558,7 +560,7 @@
           },
           "hazir": {
             "soru": "Tez sorunuzu sözlü anlatabilir misiniz?",
-            "neden": "Sözlü sınavda tez konunuz da sorulabilir."
+            "neden": "Kendi sorunuzu anlatmak, sözlü cevap vermenin ilk provasıdır."
           }
         },
         "oneri": {
@@ -588,7 +590,7 @@
           },
           "ver": {
             "soru": "Öneriniz verilmeye hazır mı?",
-            "neden": "Formu ve onay yolunu enstitünüz belirler."
+            "neden": "Eksiği siz görürseniz öneriniz geri dönmez."
           }
         },
         "izinler": {

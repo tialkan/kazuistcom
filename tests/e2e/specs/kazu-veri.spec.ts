@@ -278,6 +278,8 @@ test('a journey and a backup from before the stage go on where they were', async
   await page
     .locator('.kazu-yedekten input')
     .setInputFiles(dosya(yolculuk(bitti, { 'izinler.veri': 'insan' })));
+  // The page congratulated before this file too: the record says when it is in.
+  await expect.poll(() => kayit(page)).toContain('"izinler.veri":"insan"');
   await expect(simdi(page)).toContainText('Tebrikler');
   await page
     .locator('.kazu-yedekten input')

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type { AsamaId } from '../_cekirdek/yolculuk.ts';
-import type { YazmaIstegi } from './DuzeltmeListesi.tsx';
 
 /**
  * What the page of the journey shows. Each view has an address after `#`, so the back button of the browser goes to the
@@ -33,23 +32,23 @@ export function gorunumOku(hash: string): Gorunum {
   return ad === 'duzeltme' || ad === 'program' ? { t: ad } : { t: 'liste', asama: ad as AsamaId };
 }
 
-/** What goes along with a view once: the back button brings the view back without it. */
-export interface Yaninda {
+/** `Yaz`: what the correction list is asked for; this file reads nothing of that list. What goes along with a view once: the back button brings the view back without it. */
+export interface Yaninda<Yaz> {
   /** A line about what just happened. */
   mesaj?: string;
   /** The element that takes the focus instead of the heading. */
   hedef?: string;
   /** The correction list opens on a line to write on. */
-  yaz?: YazmaIstegi;
+  yaz?: Yaz;
 }
-interface Durum extends Yaninda {
+interface Durum<Yaz> extends Yaninda<Yaz> {
   g: Gorunum;
   /** Grows with every change of the view: the new one then takes the focus. */
   gecis: number;
 }
 
-export function useGorunum(basla: boolean) {
-  const [d, setD] = useState<Durum>(() => ({
+export function useGorunum<Yaz>(basla: boolean) {
+  const [d, setD] = useState<Durum<Yaz>>(() => ({
     g: basla ? HARITA : gorunumOku(location.hash),
     gecis: basla ? 1 : 0,
   }));
@@ -58,7 +57,7 @@ export function useGorunum(basla: boolean) {
     window.addEventListener('popstate', oku);
     return () => window.removeEventListener('popstate', oku);
   }, []);
-  const git = (g: Gorunum, yaninda: Yaninda = {}, yerine = false) => {
+  const git = (g: Gorunum, yaninda: Yaninda<Yaz> = {}, yerine = false) => {
     const adres = location.pathname + location.search + adresi(g);
     try {
       if (yerine) history.replaceState(null, '', adres);
