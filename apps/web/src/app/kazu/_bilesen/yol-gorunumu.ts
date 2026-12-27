@@ -60,8 +60,12 @@ export function useGorunum(basla: boolean) {
   }, []);
   const git = (g: Gorunum, yaninda: Yaninda = {}, yerine = false) => {
     const adres = location.pathname + location.search + adresi(g);
-    if (yerine) history.replaceState(null, '', adres);
-    else if (adresi(g) !== location.hash) history.pushState(null, '', adres);
+    try {
+      if (yerine) history.replaceState(null, '', adres);
+      else if (adresi(g) !== location.hash) history.pushState(null, '', adres);
+    } catch {
+      // WebKit refuses the hundredth new address in half a minute; the view changes all the same.
+    }
     setD((o) => ({ ...yaninda, g, gecis: o.gecis + 1 }));
   };
   return { ...d, git };

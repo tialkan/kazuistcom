@@ -205,7 +205,8 @@ Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya d
 ### Veri toplama ve çözümleme
 
 - Aşama, veri kaynağı seçilince izinlerden sonra çıkar. Yalnız yayımlanmış metinle çalışanda adı "Kaynak toplama ve
-  çözümleme"dir: üç iş, seçim ve eleme ölçütü; onam, izin ve ham veri işi ve yöntem sorusu yoktur. Bu aşamadan önceki sürümde
+  çözümleme"dir: üç iş, seçim ve eleme ölçütü; onam, izin ve ham veri işi yoktur. Yöntem sorusu
+  yalnız kaynakları okuyup yorumlamayı ya da sayarak veya birleştirerek çözümlemeyi seçtirir (`derleme`, 28 Aralık 2026). Bu aşamadan önceki sürümde
   izinleri geçmiş ya da yazımı bitirmiş yolculuk geri çağrılmaz (`kur.kaynak`).
 - İzin gereken çalışmada ilk iş "deneyin, değiştirin" demez: aksayan not edilir, değişiklik önce izni verene sorulur.
 - Kazu veri çözümlemez, sonuç yorumlamaz. Bu aşamada "Kazu'ya sor" yoktur; alanlar ve yöntem seçimi modele gitmez.
@@ -229,7 +230,7 @@ hiçbir alan danışmanına okutulmadı.
 ### Tez izleme raporu
 
 Doktorada izleme aşaması yazımla yan yana yürür ve sıradaki iş olmaz. Bu yüzden rapor, öneri kabul edildikten teslime kadar
-dönem kartının ilk işidir (m. 21/4) ve işaretlenmemişse kart açık gelir. Teslim aşaması, izleme tamamlanmadıysa üç rapor
+dönem kartının ilk işidir (m. 21/4) ve işaretlenmemişse sayfanın başında, kapalı kartın dışında söylenir. Teslim aşaması, izleme tamamlanmadıysa üç rapor
 koşulunu (m. 22/3) hatırlatır.
 
 ### Düzeltme listesi

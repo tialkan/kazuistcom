@@ -58,6 +58,8 @@ for (const [ad, duzey, alanlar] of [
     const olcum: string[] = [];
     const uzun: string[] = [];
     for (let i = 0; i < n; i++) {
+      // WebKit allows a page a hundred new addresses in half a minute; a robot gets there, a reader does not.
+      await page.reload(HAZIR);
       await asamalariAc(page);
       await asamalar.nth(i).click();
       const sorular = page.locator('details', { hasText: 'Bu aşamanın soruları' }).locator('ol button');
