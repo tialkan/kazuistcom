@@ -60,11 +60,23 @@ test('the way back is only ever one of our own two pages', async ({ page, reques
   }
   await page.goto('/hesap/yz-anahtari');
   await expect(donus(page)).toHaveCount(0);
-  // No price is promised; the account, the limit and the expiry are told.
+  // First that no key is needed; the settings nobody has to touch are closed.
+  await expect(page.locator('main header')).toContainText('Anahtarsız da çalışırsınız.');
+  await expect(page.getByRole('radio').first()).toBeHidden();
+  // The account, the limit and the expiry are told. A price stands only in its own section, with its day and source.
+  await page.getByText('OpenRouter ne kadar ücret alıyor').click();
   const metin = await page.locator('main').innerText();
   expect(metin).toMatch(/harcama sınırı/i);
   expect(metin).toMatch(/son kullanma/i);
-  expect(metin).not.toMatch(/\d+([.,]\d+)?\s*(TL|dolar|\$|USD|kuruş|sent)/i);
+  const maliyet = page.locator('details').filter({ hasText: 'OpenRouter ne kadar ücret alıyor' });
+  await expect(maliyet).toContainText(
+    /\d{1,2} \p{L}+ 20\d\d'\p{L}+ OpenRouter'ın kendi sayfalarında okuduk/u,
+  );
+  for (const l of await maliyet.getByRole('link').all())
+    await expect(l).toHaveAttribute('href', /^https:\/\/openrouter\.ai\//);
+  expect(metin.replace(await maliyet.innerText(), '')).not.toMatch(
+    /\d+([.,]\d+)?\s*(TL|dolar|\$|USD|kuruş|sent)/i,
+  );
 });
 
 test('a slow phone: a key typed before the page is ready is neither lost nor sent', async ({ page }) => {

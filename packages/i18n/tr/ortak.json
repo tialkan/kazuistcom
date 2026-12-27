@@ -1,6 +1,7 @@
 {
   "marka": "Kazuist",
   "amac": "Tezinizde sıradaki işi görün, metninizi kendiniz yazın, Kazu yazdıklarınızı sorgulasın.",
+  "anahtarsiz": "Yol haritası ve yazım masası ücretsizdir, anahtar istemez. Yapay zekâ yorumu isteğe bağlıdır; kendi OpenRouter anahtarınızla çalışır.",
   "paylasim": {
     "kartAlt": "Kazuist adı ve amaç cümlesi",
     "notlar": {
@@ -19,6 +20,7 @@
     "fiyatlar": "Fiyatlar",
     "arge": "Ar-Ge: Casuist",
     "sekme": {
+      "yol": "Yol haritam",
       "kazu": "Yazım masası",
       "ara": "Araştırma zamanı",
       "atifAgi": "Atıf ağı",
@@ -105,12 +107,27 @@
       "2": "Promosyon kredisi 90 gün geçerlidir; iade edilmez ve nakde çevrilmez.",
       "3": "Kaynak yetersiz olduğu için özet üretilmezse veya teknik hata olursa kredi düşülmez.",
       "4": "20 kredinin üstündeki işlemlerde önce onayınız istenir."
+    },
+    "kapali": {
+      "aciklama": "Kazuist'te yol haritası, yazım masası ve rehberler ücretsizdir. Yapay zekâ yorumu isteğe bağlıdır ve kendi OpenRouter anahtarınızla çalışır.",
+      "ucretsizBaslik": "Ücretsiz olan",
+      "ucretsiz": {
+        "1": "Tez yol haritası: aşamalar, sıradaki iş, kontrol listeleri",
+        "2": "Yazım masası: metninizi yazar, Word olarak indirirsiniz",
+        "3": "Rehberler"
+      },
+      "hesapsiz": "Bunlar için hesap ve anahtar gerekmez.",
+      "gunluk": "Giriş yapınca günde 2 kaynaklı özet hakkınız olur; edu.tr adresinizi doğruladıysanız 5.",
+      "yorumBaslik": "İsteğe bağlı: yapay zekâ yorumu",
+      "yorum": "Kazu yazdığınızı okur ve soru sorar. Bunun ücretini Kazuist'e değil, kullandığınız kadar OpenRouter'a ödersiniz. Anahtarın nasıl alındığını ve OpenRouter'ın fiyatlarını anahtar sayfasında anlatıyoruz.",
+      "satisBaslik": "Kazuist şu anda bir şey satmıyor",
+      "satis": "Kredi satışı henüz açılmadı; Kazuist sizden kart bilgisi istemez."
     }
   },
   "durum": {
     "bulunamadiBaslik": "Bu sayfayı bulamadık",
     "bulunamadiAciklama": "Adres değişmiş veya yanlış yazılmış olabilir. Aradığınız bir kaynaksa arama kutusundan bulabilirsiniz.",
-    "bulunamadiAramasiz": "Adres değişmiş veya yanlış yazılmış olabilir. Tezinizi ya da makalenizi yazıyorsanız yazım masasından devam edebilirsiniz.",
+    "bulunamadiAramasiz": "Adres değişmiş veya yanlış yazılmış olabilir. Tezinize yol haritanızdan ya da yazım masasından devam edebilirsiniz.",
     "anaSayfaya": "Ana sayfaya dön",
     "aramaya": "Kaynak ara",
     "bakimBaslik": "Kazuist kısa bir bakımda",
@@ -137,7 +154,16 @@
     "logo": "Kazuist ana sayfa",
     "basla": "Yazmaya başlayın",
     "yol": "Yol haritanızı görün",
+    "devam": "Kaldığınız yerden devam edin",
     "yollar": "Kazuist'e giriş",
+    "alt": {
+      "etiket": "Site ve hukuki metinler",
+      "aydinlatma": "Aydınlatma",
+      "gizlilik": "Gizlilik",
+      "kosullar": "Koşullar",
+      "cerezler": "Çerezler",
+      "kunye": "Künye"
+    },
     "lansman": {
       "baslik": "Kazuist lansmanı 12 Aralık'ta",
       "aciklama": "Kazuist 12 Aralık 2026'da saat 12.12'de açılıyor. Geri sayımı buradan izleyebilirsiniz.",

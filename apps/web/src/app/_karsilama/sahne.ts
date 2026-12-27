@@ -26,41 +26,6 @@ export const HARFLER: Harf[] = [
 ];
 export const ARALIK = 24;
 
-function harfCiz(g: CanvasRenderingContext2D, h: Harf) {
-  g.lineWidth = 34;
-  g.lineCap = 'butt';
-  g.lineJoin = 'round';
-  const p = new Path2D(h[2]);
-  if (h[1] === 's') g.stroke(p);
-  else g.fill(p, h[1] === 'e' ? 'evenodd' : 'nonzero');
-}
-
-/** KAZUIST logo with IST in sun yellow, as a data URL. */
-export function logoUrl(olcek = 2): string {
-  let ax = 0;
-  const xs = HARFLER.map((h) => {
-    const x = ax;
-    ax += h[0] + ARALIK;
-    return x;
-  });
-  const W = ax - ARALIK;
-  const c = document.createElement('canvas');
-  c.width = Math.ceil((W + 4) * olcek);
-  c.height = Math.ceil(304 * olcek);
-  const g = c.getContext('2d');
-  if (!g) return '';
-  g.scale(olcek, olcek);
-  g.translate(2, 2);
-  HARFLER.forEach((h, i) => {
-    g.fillStyle = g.strokeStyle = i >= 4 ? '#FCD322' : '#fff';
-    g.save();
-    g.translate(xs[i] ?? 0, 0);
-    harfCiz(g, h);
-    g.restore();
-  });
-  return c.toDataURL();
-}
-
 export type SahneSecenek = { kelime: boolean; gunes: 'kaydir' | 'batis'; yazilar?: string[] };
 
 export function sahneKur(k: HTMLElement, s: SahneSecenek): () => void {
@@ -440,6 +405,8 @@ export function sahneKur(k: HTMLElement, s: SahneSecenek): () => void {
       k,
       'wheel',
       (e) => {
+        // Ctrl and the wheel, or two fingers on a touchpad: the browser's own zoom.
+        if (e.ctrlKey) return;
         hedef += e.deltaY / 9000;
         e.preventDefault();
       },
@@ -458,7 +425,7 @@ export function sahneKur(k: HTMLElement, s: SahneSecenek): () => void {
       k,
       'touchmove',
       (e) => {
-        const y = e.touches[0]?.clientY;
+        const y = e.touches.length === 1 ? e.touches[0]?.clientY : undefined;
         if (ty == null || y == null) return;
         hedef += (ty - y) / 4500;
         ty = y;

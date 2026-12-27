@@ -22,11 +22,10 @@ export function Bulunamadi() {
               <Dugme href="/ara" tur="ikincil">
                 {t.durum.aramaya}
               </Dugme>
-            ) : (
-              <Dugme href="/kazu" tur="ikincil">
-                {t.gezinme.sekme.kazu}
-              </Dugme>
-            )}
+            ) : null}
+            <Dugme href="/kazu/yol" tur="ikincil">
+              {t.gezinme.sekme.yol}
+            </Dugme>
           </>
         }
       />
