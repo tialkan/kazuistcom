@@ -12,8 +12,10 @@
 - e2e: aşamaya `_kazu-yol.ts` ile gidilir (`asamaAc`, `soruAc`, `simdikiAsama`, `haritaya`, `yedegiAc`).
 - `BEKLEYEN` boş: `kazu.konu.v1` satırı çerez metnine ve envantere girdi, metinler hâlâ taslak.
 - `docs/uzmanlik/tez-danismani.md` [K22] artık yürürlükteki Yönerge'yi gösterir; aşağıdaki A1 notu bu açıdan eskidi.
-- **Kalan döngü:** taslağı olmayan öğrenci "Araştırma ve yazım"dan masaya geçince masanın açılış ekranı yine yol haritasını
-  önerir. Çözümü `YazimMasasi.tsx`'te.
+- Haritadan masaya geçen, taslağı olmayan öğrenci doğrudan yazmaya başlar (`YazimMasasi.tsx`, `yoldan`). Yalnız `#devam` ile
+  gelene görünür. Araştırma sorusu iddia kartına yolculuktan geçer.
+- WebKit'te `kazu-konu` klavye testi araç farkından düşer: Safari'nin öntanımında Tab bağlantı ve düğmeleri atlar, Option+Tab
+  gezer. Bizim kodumuz olmayan boş sayfada da aynıdır.
 
 ## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
 

@@ -22,7 +22,18 @@
     "dogrudan": "Bölüm yazmaya hazırsanız doğrudan masayı açın.",
     "aciliyor": "Masa açılıyor.",
     "acilamadi": "Masa yüklenemedi. Bağlantınızı denetleyip yeniden deneyin. Kayıtlı metninize dokunulmadı.",
-    "betiksiz": "Yazım masası ve yol haritası tarayıcınızda çalışır. Kullanmak için JavaScript'i açın."
+    "betiksiz": "Yazım masası ve yol haritası tarayıcınızda çalışır. Kullanmak için JavaScript'i açın.",
+    "yoldan": {
+      "baslik": "Tezinizi yazmaya başlayın",
+      "alt": "Bölüm başlıkları hazır gelir, sırasını ve adını değiştirebilirsiniz. Metni siz yazarsınız.",
+      "tur": {
+        "yl": "Yüksek lisans tezi",
+        "dr": "Doktora tezi"
+      },
+      "soru": "Araştırma sorunuz",
+      "don": "Yol haritama dön",
+      "baska": "Tez dışında bir metin yazacağım"
+    }
   },
   "tanitim": {
     "etiket": "Kazu hakkında",
