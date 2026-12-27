@@ -356,6 +356,7 @@ export const beyanBilgisi = (y: Yolculuk): BeyanBilgisi => ({
   diger: y.alanlar['beyan.diger'] ?? '',
   metin: !!y.isler['beyan.metin'],
   kaynak: !!y.isler['beyan.kaynak'],
+  alindi: !!y.isler['beyan.alindi'],
 });
 export function beyanYaz(y: Yolculuk, p: Partial<BeyanBilgisi>): Yolculuk {
   const alanlar = { ...y.alanlar };
@@ -604,6 +605,6 @@ export function coz(ham: string | null): Yolculuk | null {
     alanlar: metinler(o.alanlar),
     yeterlikTarihi: typeof o.yeterlikTarihi === 'string' ? o.yeterlikTarihi : '',
     duzeltmeTarihi: typeof o.duzeltmeTarihi === 'string' ? o.duzeltmeTarihi : '',
-    yorumlar: cevaplariCoz(o.yorumlar),
+    yorumlar: cevaplariCoz(o.yorumlar, o.alanlar),
   };
 }

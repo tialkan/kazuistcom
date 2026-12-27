@@ -1160,6 +1160,7 @@
   "kural": {
     "soru": "Üniversiteniz tez çalışmasında yapay zekâ kullanımına izin veriyor mu?",
     "neden": "Kazu, yazdığınızı bir yapay zekâ modeline okutur ve size soru ve eleştiri iletir; metni siz yazarsınız. Kurallar üniversiteden üniversiteye değişir ve bazıları tez taslağının yapay zekâ aracına yüklenmesini yasaklar. Kazu cevabınıza göre davranır.",
+    "yok": "YÖK'ün Mayıs 2024 tarihli etik rehberi, üretken yapay zekânın hipotez geliştirme, tartışma ve yorumlama gibi üst düzey beceri ve uzmanlık isteyen aşamalarda kullanılmamasını ister (bölüm 1.1).",
     "cevap": {
       "izin": "İzin veriyor",
       "beyan": "Beyan etmem şartıyla izin veriyor",
@@ -1174,6 +1175,11 @@
     "degistir": "Cevabı değiştir",
     "kayitsiz": "Cevabınız bu tarayıcıya kaydedilemedi. Sayfayı yenilerseniz yeniden sorulur.",
     "beyanNot": "Kazu'ya metin gönderdiğiniz her adım bu tarayıcıda kaydedilir; beyan taslağınızı teslim adımında bulursunuz.",
+    "sinir": {
+      "alan": "\"{alan}\" alanında {n} karakter var. Bu adımda bir alandan en çok {sinir} karakter gönderilebilir.",
+      "neden": "Bu adım yalnız araştırma sorusu ve kısa cevap içindir. Üniversitenizin kuralı ya da seçtiğiniz model yüzünden tez metni gönderilemiyor; tez bölümünü bu alana yapıştırmayın, yazdığınızı kısaltın. Metniniz silinmez."
+    },
+    "usul": "Kazu bir izin, onay, dilekçe ya da kaynak gösterme işinin gerekmediğini söylediği için bu öneri gösterilmedi. Kazu buna karar veremez; gerekip gerekmediğini enstitünüze ya da ilgili kurula yazılı olarak sorun.",
     "kapali": {
       "yok": "Üniversiteniz izin vermediği için Kazu hiçbir metninizi yapay zekâya göndermez. Onun yerine aşağıdaki soruları kendiniz cevaplayın.",
       "taslak_yasak": "Üniversiteniz taslak yüklemeyi yasakladığı için bu adımdaki metin yapay zekâya gönderilmez. Onun yerine aşağıdaki soruları kendiniz cevaplayın.",
@@ -1293,26 +1299,28 @@
   },
   "beyan": {
     "baslik": "Yapay zekâ kullanım beyanı",
-    "aciklama": "Üniversiteler ve dergiler yapay zekâ kullanımının açıklanmasını isteyebilir. Kazu, bu tarayıcıdan metin gönderdiğiniz adımlardan bir taslak çıkarır; cevap gelmeyen gönderimler de yazılır. Bilmediği yerleri siz doldurursunuz. Kurumunuzun formu varsa onu esas alın.",
+    "aciklama": "Üniversiteler ve dergiler yapay zekâ kullanımının açıklanmasını isteyebilir. Bu taslakta iki şey ayrı durur: sizin yazdığınız öbür araçlar ve Kazu'nun bu tarayıcıda tuttuğu kayıt. Cevap gelmeyen gönderimler de yazılır. Bilinmeyen yerleri siz doldurursunuz. Kurumunuzun formu varsa onu esas alın.",
     "dogrulama": {
       "etiket": "Kazu'nun yorumlarını nasıl doğruladınız?",
-      "ipucu": "Hangi kaynağa baktınız, danışmanınız okudu mu, hangi yorumu neden kabul etmediniz?"
+      "etiketDiger": "Aldığınız cevapları nasıl doğruladınız?",
+      "ipucu": "Hangi kaynağa baktınız, danışmanınız okudu mu, hangi öneriyi neden kabul etmediniz?"
     },
     "bolumler": {
       "etiket": "Hangi bölümler için yorum istediniz?",
       "ipucu": "Bölüm adlarını virgülle ayırın. Cevap gelmeyen gönderimlerin bölümünü de yazın."
     },
     "diger": {
-      "etiket": "Kazu dışında yapay zekâ aracı kullandınız mı?",
-      "ipucu": "Araç, sürüm, tarih ve amaç. Kullanmadıysanız boş bırakın."
+      "etiket": "Başka yapay zekâ aracı kullandınız mı?",
+      "ipucu": "Her satıra bir araç: adı ve sürümü, tarih, amaç. Kullanmadıysanız boş bırakın."
     },
     "onay": {
       "baslik": "Doğruysa işaretleyin, taslağa eklenir",
+      "alindi": "Bana soru ve eleştiri iletildi.",
       "metin": "Metni ben yazdım.",
       "kaynak": "Kaynakları ben seçtim ve denetledim."
     },
     "etiket": "Beyan taslağı",
-    "giris": "Bu çalışmayı hazırlarken yapay zekâdan yorum aldım. Yazdığım metin, aşağıda adı geçen modellere gönderildi; bana soru ve eleştiri iletildi.",
+    "giris": "Bu çalışmayı hazırlarken yapay zekâdan yorum aldım. Yazdığım metin, aşağıda adı geçen modellere gönderildi.",
     "girisCevapsiz": "Bu çalışmayı hazırlarken yapay zekâdan yorum istedim. Yazdığım metin, aşağıda adı geçen modellere gönderildi; kullanılabilir bir cevap alınmadı.",
     "satir": {
       "arac": "Araç: Kazuist uygulamasındaki Kazu, OpenRouter üzerinden.",
@@ -1323,20 +1331,24 @@
       "adimTek": "{adim}: {sayi} kez, {ilk}. Model: {model}. Amaç: {amac}. Bölüm: {bolum}.",
       "cevapsiz": "Bu gönderimlerin {n} tanesinden kullanılabilir bir cevap alınmadı.",
       "hepsiCevapsiz": "Kullanılabilir bir cevap alınmadı.",
-      "diger": "Kullandığım öbür araçlar: {diger}",
+      "diger": "Kazu'nun kaydı dışında kullandığım yapay zekâ araçları:",
+      "yalnizDiger": "Bu çalışmayı hazırlarken şu yapay zekâ araçlarını kullandım:",
       "dogrulama": "Doğrulama: {dogrulama}",
       "sorumluluk": "Çalışmanın sorumluluğu bana aittir."
     },
     "bos": {
-      "dogrulama": "[yorumları nasıl doğruladığınızı yazın]",
-      "bolumler": "[bölüm adını yazın]"
+      "dogrulama": "[aldığınız cevapları nasıl doğruladığınızı yazın]",
+      "bolumler": "[bölüm adını yazın]",
+      "tarih": "[tarihi yazın]",
+      "model": "[modeli yazın]"
     },
-    "yok": "Bu tarayıcıdan Kazu'ya yapay zekâ yorumu için metin göndermediniz.",
+    "yok": "Bu tarayıcıda kayıt bulunamadı. Kazu'yu başka bir cihazda kullandıysanız ya da tarayıcı verilerini sildiyseniz o kullanımı aşağıya kendiniz ekleyin.",
+    "dolu": "Kullanım kaydı dolu. Yedekten ya da başka bir cihazdan gelen satırların bir bölümü alınmamış olabilir; eksik kalanı aşağıya kendiniz ekleyin.",
     "kopyala": "Beyanı kopyala",
     "kopyalandi": "Kopyalandı.",
     "kopyalanamadi": "Kopyalanamadı. Metni seçip elle kopyalayın.",
     "eksik": {
-      "dogrulama": "Doğrulama yolu boş. Beyanı vermeden önce yorumları nasıl doğruladığınızı yazın.",
+      "dogrulama": "Doğrulama yolu boş. Beyanı vermeden önce aldığınız cevapları nasıl doğruladığınızı yazın.",
       "bolumler": "Bölüm adı boş. Beyanı vermeden önce hangi bölümler için yorum istediğinizi yazın."
     },
     "adim": {

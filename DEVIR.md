@@ -1,3 +1,16 @@
+## 27 Aralık 2026, yz-gecidi: Kazu'nun sınırları ve beyan taslağı (yz-gecidi/kazu-sinirlari, A2; #182 üstüne)
+
+- Yeni eleme nedenleri `usul`, `dil`, `yonlendirme`; `Cevap.usul` ekrana "enstitünüze sorun" satırını koydurur. Ölçüm ve gerekçe
+  `docs/kazu/danismanlik-ilkeleri.md` "Usul hükmü, dil ve yönlendirme" bölümünde.
+- `cevaplariCoz(v, kaynak)` saklı cevabı da süzer; `kaynak` öğrencinin yazdığıdır. Yeni çağıran onu vermezse öğrencinin kendi adı ve
+  sayısı geçen yorum elenir.
+- Kullanım kaydında bu tarayıcının satırı hiç atılmaz; dışarıdan gelen liste 1.000 satıra kadar yer doldurur. Bozuk tarih ve model
+  boş okunur, beyanda köşeli ayraçla görünür.
+- Beyan bilgisine `alindi` eklendi. Eski `diger` metni durur; her satırı bir araç sayılır.
+- Ad maskesi `/ara` ile ortaktır: unvan zinciri ve ikinci ön ad artık soyadıyla birlikte gizlenir. Tireli öğrenci numarası gizlenmez,
+  uzun sayı gibi sorulur.
+- Yazım masasında anahtarsız öğrencinin sabit listesi #182 ile zaten geliyordu; yalnız e2e testi eklendi.
+
 ## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
 
 - 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve

@@ -122,7 +122,9 @@ test('the first question asks for consent, sends masked text and keeps what was 
   await expect(beyan).toHaveValue(
     /Tez konusu ve araştırma sorusu: 1 kez, .*anthropic\/claude-haiku-5\.5\. Amaç: .* Bölüm: araştırma sorusu/,
   );
-  await expect(beyan).not.toHaveValue(/Metni ben yazdım/);
+  await expect(beyan).not.toHaveValue(/Metni ben yazdım|soru ve eleştiri/);
+  await page.getByRole('checkbox', { name: 'Bana soru ve eleştiri iletildi.' }).check();
+  await expect(beyan).toHaveValue(/gönderildi\. Bana soru ve eleştiri iletildi\./);
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.getByRole('button', { name: 'Beyanı kopyala' }).click();
   await expect(page.getByText('Doğrulama yolu boş.')).toBeVisible();
@@ -339,4 +341,66 @@ test('no word of a footnote is previewed or sent, and the preview says so', asyn
   await expect.poll(() => istekler.length).toBe(1);
   expect(JSON.stringify(istekler)).toContain('[dipnot 1');
   expect(JSON.stringify(istekler)).not.toContain('Zürafagiller');
+});
+
+test('a dropped "no permission needed" sends the student to the institute', async ({ page }) => {
+  await kur(page, [{ ...YORUM, metin: 'Bu veri için izin gerekmez.' }, YORUM, { t: 'son' }]);
+  await izinVar(page);
+  await konuAsamasi(page);
+  await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı hangi koşulda ihlal eder?');
+  await page.getByRole('button', { name: "Kazu'ya sor" }).click();
+  await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
+  await expect(page.getByText(/enstitünüze ya da ilgili kurula yazılı olarak sorun/)).toBeVisible();
+  await expect(page.getByText('Bu veri için izin gerekmez.')).toHaveCount(0);
+});
+
+test('the declaration opens for a student who never used Kazu, and other tools stand on their own', async ({
+  page,
+}) => {
+  await konuAsamasi(page);
+  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await expect(page.getByText('Bu tarayıcıda kayıt bulunamadı.')).toBeVisible();
+  const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
+  await expect(beyan).toHaveCount(0);
+  const diger = page.getByLabel('Başka yapay zekâ aracı kullandınız mı?');
+  await diger.pressSequentially('DeepL, 3 Kasım 2026, özet çevirisi');
+  await expect(diger).toBeFocused();
+  await expect(beyan).toHaveValue(
+    /^Bu çalışmayı hazırlarken şu yapay zekâ araçlarını kullandım:\n- DeepL, 3 Kasım 2026, özet çevirisi\n/,
+  );
+  await expect(page.getByRole('checkbox', { name: 'Bana soru ve eleştiri iletildi.' })).toHaveCount(0);
+  await page.reload();
+  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await expect(diger).toHaveValue(/DeepL/);
+});
+
+test('broken days in the stored record, rule and answers do not take the page down', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: 'izin', tarih: 'dün' }));
+    localStorage.setItem(
+      'kazu.yz.kayit.v1',
+      JSON.stringify([{ no: '1', tarih: 'dün', adim: 'konu', model: 'Bu alan bir cümle taşıyor.' }]),
+    );
+    if (localStorage.getItem('kazu.yol.v1')) return;
+    const yorum = { alan: 'konu.soru', alinti: 'hangi koşulda ihlal', tur: 'eksik', metin: 'Koşulu yazın.' };
+    localStorage.setItem(
+      'kazu.yol.v1',
+      JSON.stringify({
+        duzey: 'yl',
+        yariyil: 2,
+        tamam: {},
+        durumSoruldu: true,
+        isler: {},
+        alanlar: { 'konu.soru': 'Kamera özel hayatı hangi koşulda ihlal eder?' },
+        yorumlar: { konu: { tarih: 'dün', model: 'x', is: '', elenen: 0, yorumlar: [yorum] } },
+      }),
+    );
+  });
+  await page.goto('/kazu/yol');
+  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await expect(page.getByText('Koşulu yazın.')).toBeVisible();
+  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await expect(page.getByRole('textbox', { name: 'Beyan taslağı' })).toHaveValue(
+    /Kullanım tarihi: \[tarihi yazın\]\.[\s\S]*Model: \[modeli yazın\]/,
+  );
 });
