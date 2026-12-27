@@ -8,7 +8,8 @@ import { basHarf, hedefimGorunumu } from './oturum.ts';
 import * as rotalar from './rotalar.ts';
 import { moduller } from './rotalar.ts';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/yazma/sablonlar' }));
+let yol = '/yazma/sablonlar';
+vi.mock('next/navigation', () => ({ usePathname: () => yol }));
 
 const t = ortak();
 
@@ -84,6 +85,17 @@ describe('module tabs without a "coming soon" state (ADR-0033)', () => {
     for (const m of moduller) expect(html).toContain(`href="${m.href}"`);
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     expect(html).toContain('<a aria-current="page" href="/yazma">');
+  });
+
+  it('marks one tab only, also for a page with a tab of its own below another', async () => {
+    const { ModulGezinmesi } = await import('./ModulGezinmesi.tsx');
+    const sekmeler = ['/kazu/yol', '/kazu'].map((href) => ({ href, ad: href }));
+    for (yol of ['/kazu/yol', '/kazu']) {
+      const html = renderToStaticMarkup(<ModulGezinmesi etiket="x" sekmeler={sekmeler} />);
+      expect(html.match(/aria-current="page"/g)).toHaveLength(1);
+      expect(html).toContain(`<a aria-current="page" href="${yol}">`);
+    }
+    yol = '/yazma/sablonlar';
   });
 
   it('has no "yakında" key or marker left in the shell', () => {

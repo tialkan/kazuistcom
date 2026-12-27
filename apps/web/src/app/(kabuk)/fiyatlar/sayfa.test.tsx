@@ -2,8 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ortak } from '@kazuist/i18n';
 import byok from '@kazuist/i18n/tr/byok.json' with { type: 'json' };
-import { gorunenPlanlar, planlar } from './fiyatlar.ts';
-import FiyatlarSayfasi from './page.tsx';
+import { gorunenPlanlar, islemler, paketler, planlar } from './fiyatlar.ts';
+import FiyatlarSayfasi, { generateMetadata } from './page.tsx';
 
 const GUNLUK = 'Günlük hak: 2 kaynaklı özet';
 const PROMO = '50 promosyon kredisi';
@@ -24,14 +24,35 @@ afterEach(() => vi.unstubAllEnvs());
 
 /** /fiyatlar in payments-off launch mode (K-09) and with sales open; BYOK is offered either way (K-08). */
 describe('/fiyatlar sales state', () => {
-  it('without iyzico credentials says that credit sales are not open and points to BYOK', () => {
+  it('without iyzico credentials says that nothing is sold, and shows no package, plan or term of the trade', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('KAZUIST_ENV', 'production');
     sales(false);
+    for (const on of [true, false])
+      for (const moduller of ['', '-ara,-yazma,-tespit,-kaydettiklerim']) {
+        platformAi(on);
+        vi.stubEnv('KAZUIST_MODULLER', moduller);
+        const h = html();
+        expect(h).toContain('data-testid="satis-kapali"');
+        expect(h).toContain('Kredi satışı henüz açılmadı');
+        expect(h).toContain('href="/hesap/yz-anahtari"');
+        expect(h).toContain(ortak().anahtarsiz);
+        expect(h).not.toContain('href="/odeme');
+        expect(h).not.toMatch(/BYOK|<table|promosyon|KDV|\d TL/);
+        for (const p of paketler) expect(h).not.toContain(p.ad);
+        // The allowance is a sourced summary: said only where the server gives one.
+        expect(h.includes(ortak().fiyatlar.kapali.gunluk)).toBe(on && !moduller);
+        expect(generateMetadata().description).toBe(ortak().fiyatlar.kapali.aciklama);
+      }
+  });
+
+  it('with sales open the plans, packages, operations and rules are all there', () => {
+    sales(true);
     platformAi(true);
     const h = html();
-    expect(h).toContain('data-testid="satis-kapali"');
-    expect(h).toContain('Kredi satışı henüz açılmadı');
-    expect(h).toContain('href="/hesap/yz-anahtari"');
-    expect(h).not.toContain('href="/odeme');
+    for (const x of [...planlar, ...paketler, ...islemler]) expect(h).toContain(x.ad);
+    for (const k of Object.values(ortak().fiyatlar.kural)) expect(h).toContain(k);
+    expect(generateMetadata().description).toBe(ortak().fiyatlar.aciklama);
   });
 
   it('with sales open drops the note but keeps the BYOK option', () => {
@@ -55,19 +76,8 @@ describe('/fiyatlar platform AI state', () => {
     expect(h).toContain(ortak().fiyatlar.giris);
   });
 
-  it('platform AI on, sales off: daily allowance stays, every promo credit mention goes', () => {
-    sales(false);
-    platformAi(true);
-    const h = html();
-    expect(h).toContain(GUNLUK);
-    expect(h).not.toContain(PROMO);
-    expect(h).not.toContain(PROMO_KURALI);
-    expect(h).toContain(byok.teklif.giris);
-    expect(h).toContain(byok.satisKapali.metin);
-  });
-
-  it('platform AI off (BYOK-only launch): no daily allowance or promo, BYOK is the way to a summary', () => {
-    sales(false);
+  it('platform AI off, sales open: no daily allowance or promo, the own key is the way to a summary', () => {
+    sales(true);
     platformAi(false);
     const h = html();
     expect(h).not.toContain(GUNLUK);
@@ -76,15 +86,15 @@ describe('/fiyatlar platform AI state', () => {
     expect(h).not.toContain(PROMO_KURALI);
     expect(h).toContain(byok.teklif.girisByok);
     expect(h).toContain(byok.teklif.ucretsizKrediByok);
-    expect(h).toContain(byok.satisKapali.metinByok);
-    expect(h).not.toContain(byok.satisKapali.metin);
     expect(h).toContain('href="/hesap/yz-anahtari"');
   });
 
-  it('says who needs an account: nobody in the first launch, otherwise what it is needed for', () => {
+  it('says who needs an account: nobody without /ara, otherwise what it is needed for', () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('KAZUIST_ENV', 'production');
     sales(false);
+    expect(html()).toContain(ortak().fiyatlar.kapali.hesapsiz);
+    sales(true);
     platformAi(false);
     vi.stubEnv('KAZUIST_MODULLER', '-ara,-yazma,-tespit,-kaydettiklerim');
     expect(html()).toContain('Herkes; hesap gerekmez');
@@ -97,20 +107,10 @@ describe('/fiyatlar platform AI state', () => {
   });
 
   it('a platform key without AI_DAILY_BUDGET_TRY counts as platform AI off', () => {
-    sales(false);
+    sales(true);
     platformAi(false);
     vi.stubEnv('OPENROUTER_API_KEY', 'yer-tutucu');
     expect(html()).toContain(byok.teklif.girisByok);
-  });
-
-  it('the visible intro speaks about credits in every state (e2e sayfalar.spec reads the first "kredi")', () => {
-    for (const on of [true, false])
-      for (const open of [true, false]) {
-        sales(open);
-        platformAi(on);
-        const giris = /<p class="sayfa-ust__giris">([^<]*)<\/p>/.exec(html())?.[1] ?? '';
-        expect(giris, `platform ${on}, sales ${open}`).toMatch(/kredi/i);
-      }
   });
 
   it('only the free plan row changes; BYOK and credit rows stay as in plan 4.2', () => {

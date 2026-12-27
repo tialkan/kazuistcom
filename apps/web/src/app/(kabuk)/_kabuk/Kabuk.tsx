@@ -17,7 +17,11 @@ import './kabuk.css';
 export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: KabukOturumu | null }) {
   const t = ortak();
   // Narrowed launch: modules production does not show yet leave the tabs and the footer (yayin.ts).
-  const sekmeler = gorunenModuller();
+  // The journey is a page of /kazu, not a module (the sitemap follows that list), and comes first: it holds the next job.
+  const sekmeler = [
+    { href: '/kazu/yol', ad: t.gezinme.sekme.yol },
+    ...gorunenModuller().map((m) => ({ href: m.href, ad: t.gezinme.sekme[m.anahtar] })),
+  ];
   return (
     <>
       <a className="kz-atla" href="#icerik">
@@ -35,10 +39,7 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
           </nav>
           <Hedefim oturum={oturum} />
         </div>
-        <ModulGezinmesi
-          etiket={t.gezinme.moduller}
-          sekmeler={sekmeler.map((m) => ({ href: m.href, ad: t.gezinme.sekme[m.anahtar] }))}
-        />
+        <ModulGezinmesi etiket={t.gezinme.moduller} sekmeler={sekmeler} />
       </header>
       <main id="icerik" tabIndex={-1} className="kabuk-icerik">
         {children}
@@ -57,7 +58,7 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
             <ul>
               {sekmeler.map((m) => (
                 <li key={m.href}>
-                  <Link href={m.href}>{t.gezinme.sekme[m.anahtar]}</Link>
+                  <Link href={m.href}>{m.ad}</Link>
                 </li>
               ))}
               {modulGorunur('tespit') ? (
