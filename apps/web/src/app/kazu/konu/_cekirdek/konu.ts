@@ -2,8 +2,8 @@
  * Finding a thesis topic (/kazu/konu): seven questions, up to three candidates, no AI. The product asks; every sentence
  * of a candidate is the student's.
  *
- * The order: the nearest studies come before sources and time, because their method sections show where such data is
- * found and how long it takes; a student without a topic cannot know that yet (docs/uzmanlik/tez-danismani.md, 7).
+ * The order is a choice of ours, not taken from a source: the nearest studies come before sources and time, because their
+ * method sections show where such data is found, which a student without a topic cannot know yet.
  */
 import { tarayiciDeposu, yerelKopya } from '../../_cekirdek/hesap.ts';
 
@@ -16,7 +16,10 @@ export const soruAlanlari = (s: Soru): readonly Alan[] => (s === 'yakin' ? ['yak
 export const DENETIMLER = ['1', '2', '3', '4', '5'] as const;
 export type Denetim = (typeof DENETIMLER)[number];
 export const EN_COK_ADAY = 3;
-/** Eight answers of this length still fit on the one page (konu-docx.test.ts); longer ones are kept, with a note. */
+/**
+ * Eight answers of this length, with every check and two other candidates, fit on one page: measured by hand with
+ * LibreOffice on 27 December 2026, no test counts the pages. Longer answers are kept, with a note.
+ */
 export const SAYFALIK = 300;
 /** The step after the last question: the list of candidates. */
 export const ADAYLAR = SORULAR.length;
