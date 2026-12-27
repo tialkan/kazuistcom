@@ -45,7 +45,7 @@
 - `hazirla` beşinci parametrede öğrencinin gizlediği sözcükleri alır; `Hazir.adaBenzeyen` onayda sorulan sözcüklerdir. İkisi de yalnız
   bellekte durur.
 - Kaynak gösterilen yazarın adı artık gizlenmeden gider; Kazu'nun yorumu o adı anabilir.
-- Hukuki metinde eskiyen cümleler: `docs/istekler/yz-gecidi-maske.md`. Ölçüm: `docs/kazu/danismanlik-ilkeleri.md`.
+- Hukuki taslaklardaki cümleler güncellendi (`docs/istekler/yz-gecidi-maske.md`). Ölçüm: `docs/kazu/danismanlik-ilkeleri.md`.
 
 ## 27 Aralık 2026, yz-gecidi: Kazu'nun sınırları ve beyan taslağı (yz-gecidi/kazu-sinirlari, A2; #182 üstüne)
 
@@ -68,9 +68,7 @@
 - Kayıt `kazu.konu.v1`, `yerelKopya` korumasıyla. Yazma reddedilirse kayıt alan alan birleştirilir; aynı cevap iki sekmede
   değiştiyse öbürü "Ayrı kalan yazılar"a gider. Okunamayan kaydın üstüne yazılmaz.
 - Adaylar yedeğe ve hesaba girmez, ekranda yazar. Yalnız soru, öğrenci isteyince `konu.soru`'ya geçer; dolu alan sorulur.
-- **Yayını tutar:** çerez metni satırı bekliyor (`docs/istekler/tez-danismani-konu-bulma.md`). `cerez-anahtarlari.test.ts` içindeki
-  `BEKLEYEN` listesi satır girince boşaltılır.
-- Yol haritasından bağlantı bu dalda yok; o dosyalar başka pakette. Bağlantı eklenene kadar sayfaya yalnız adresle ulaşılır.
+- Çerez metni satırı ve yol haritasından bağlantı kisa-yol paketiyle geldi.
 - **Denenmedi:** gerçek öğrenci, telefon, Safari ve ekran okuyucu; Word sayfasının tek sayfa olduğu LibreOffice ile elle ölçüldü
   (cevap başına 300 karakter), testi yoktur; Word ile açılmadı.
 
