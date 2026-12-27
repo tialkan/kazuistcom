@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import tr from '@kazuist/i18n/tr/kazu.json';
-import { beyanEksikleri, beyanMetni, BOS_BEYAN, bolumSorulur, okunanBolumler } from '../beyan.ts';
+import {
+  beyanEksikleri,
+  beyanMetni,
+  beyanTemizle,
+  BOS_BEYAN,
+  bolumSorulur,
+  okunanBolumler,
+} from '../beyan.ts';
 import { GOREVLER } from '../istem.ts';
 import { beyanBilgisi, beyanYaz, yeniYolculuk } from '../yolculuk.ts';
 import { kullanimOzeti, type YzKaydi } from '../yz-kayit.ts';
@@ -53,14 +60,43 @@ describe('declaration draft', () => {
   it('adds a sentence about the student only when the student ticks it', () => {
     expect(beyanMetni(OZET, { ...DOLU, metin: true })).toContain('Metni ben yazdım. Çalışmanın');
     expect(beyanMetni(OZET, { ...DOLU, kaynak: true })).toContain('Kaynakları ben seçtim ve denetledim.');
-    expect(beyanMetni(OZET, { ...DOLU, diger: 'DeepL, çeviri' })).toContain('öbür araçlar: DeepL, çeviri');
+    expect(beyanMetni(OZET, DOLU)).not.toContain(tr.beyan.onay.alindi);
+    expect(beyanMetni(OZET, { ...DOLU, alindi: true })).toContain(`gönderildi. ${tr.beyan.onay.alindi}\n`);
   });
 
   it('is empty without use, and asks for sections only after a revision round', () => {
-    expect(beyanMetni([], DOLU)).toBe('');
+    expect(beyanMetni([], { ...DOLU, metin: true })).toBe('');
     const konu = kullanimOzeti([kayit('konu', '2026-12-01')]);
     expect(bolumSorulur(konu)).toBe(false);
     expect(beyanEksikleri(konu, { ...BOS_BEYAN, dogrulama: 'x' })).toEqual([]);
+  });
+
+  it('keeps the tools the student adds apart from what Kazu logged, and stands without Kazu', () => {
+    const diger = 'DeepL, 3 Kasım 2026, özet çevirisi\n\n  Zotero eklentisi, Ekim 2026, kaynakça ';
+    const satirlar = '- DeepL, 3 Kasım 2026, özet çevirisi\n- Zotero eklentisi, Ekim 2026, kaynakça\n';
+    const m = beyanMetni(OZET, { ...DOLU, diger });
+    expect(m).toContain(`${tr.beyan.satir.diger}\n${satirlar}`);
+    expect(m.indexOf(tr.beyan.satir.adimlar)).toBeLessThan(m.indexOf(tr.beyan.satir.diger));
+    const yalniz = beyanMetni([], { ...BOS_BEYAN, diger, alindi: true });
+    expect(yalniz.startsWith(`${tr.beyan.satir.yalnizDiger}\n${satirlar}`)).toBe(true);
+    expect(yalniz).not.toMatch(/Kazu|OpenRouter|iletildi/);
+    expect(beyanEksikleri([], { ...BOS_BEYAN, diger })).toEqual(['dogrulama']);
+  });
+
+  it('a record with an unreadable day or model leaves a gap and does not break the page', () => {
+    const k = kullanimOzeti([kayit('konu', '', ''), kayit('konu', '2026-12-04')]);
+    expect(k).toMatchObject([{ sayi: 2, ilk: '2026-12-04', son: '2026-12-04' }]);
+    expect(beyanMetni(k, DOLU)).toContain(`Model: ${tr.beyan.bos.model}, anthropic/claude-haiku-5.5.`);
+    expect(beyanMetni(kullanimOzeti([kayit('konu', '')]), DOLU)).toContain(
+      `Kullanım tarihi: ${tr.beyan.bos.tarih}.`,
+    );
+  });
+
+  it('stored answers that are no text are read as empty', () => {
+    expect(beyanTemizle({ diger: 3, dogrulama: null, metin: 'evet', bolumler: 'Yöntem' })).toEqual({
+      ...BOS_BEYAN,
+      bolumler: 'Yöntem',
+    });
   });
 
   it('says how often a text went out and nothing came back', () => {

@@ -465,6 +465,104 @@ it('stored answers survive a damaged entry', () => {
   });
 });
 
+describe('answers read from a file or the browser', () => {
+  const kaynak = {
+    'konu.gozlem': 'Birinci bölümde 380 kişi var. Ahmet Yılmaz ile görüştüm.',
+    'konu.soru': SORU,
+  };
+  const y = {
+    alan: 'konu.gozlem',
+    alinti: 'Birinci bölümde 380 kişi',
+    tur: 'celiski',
+    metin: 'Sayıyı ekleyin.',
+  };
+  const oku = (p: object, k: unknown = kaynak) =>
+    cevaplariCoz({ konu: { tarih: '2026-12-23', model: 'a/b', is: '', elenen: 0, yorumlar: [], ...p } }, k)
+      .konu;
+
+  it('hold the limits of a live answer, and what is left out is counted', () => {
+    const c = oku({ yorumlar: Array(50).fill(y), elenen: 1 });
+    expect(c).toMatchObject({ elenen: 1 + 50 - EN_COK_YORUM });
+    expect(c?.yorumlar).toHaveLength(EN_COK_YORUM);
+    expect(oku({ yorumlar: [{ ...y, metin: 'Sayıyı ekleyin. '.repeat(100) }] })).toMatchObject({
+      yorumlar: [],
+      elenen: 1,
+    });
+  });
+
+  it('pass the same rules', () => {
+    for (const metin of [
+      'Bu bölüm jüriye hazırdır.',
+      'Ayrıntı https://ornek.example adresinde.',
+      'Bu veri için izin gerekmez.',
+      'Bu sayıyı 512 olarak düzeltin.',
+      'Mehmet Kaya bunu tartışıyor.',
+    ]) {
+      expect(oku({ yorumlar: [{ ...y, metin }] }), metin).toMatchObject({ yorumlar: [], elenen: 1 });
+      expect(oku({ is: metin }), metin).toMatchObject({ is: '', isElendi: true });
+    }
+    expect(oku({ is: 'Bu veri için izin gerekmez.' })).toMatchObject({ usul: true });
+  });
+
+  it('keep a comment that names what the student or the page wrote, and do not count it twice', () => {
+    const yorumlar = [
+      { ...y, metin: 'Birinci bölümde 380 yazıyor. Yöntemdeki sayıyla uzlaştırın.' },
+      { ...y, metin: 'Ahmet Yılmaz metinde açık duruyor. Adı çıkarın.' },
+      { ...y, metin: '"Araştırma sorunuz" alanındaki soruyla bağı görünmüyor.' },
+    ];
+    const c = oku({ yorumlar, elenen: 2 });
+    expect(c).toMatchObject({ yorumlar, elenen: 2 });
+    expect(cevaplariCoz({ konu: c }, kaynak).konu).toEqual(c);
+  });
+
+  it('keep a comment on a place that the student has changed since', () => {
+    const c = {
+      yorumlar: [{ ...y, metin: 'Birinci bölümde 380 yazıyor. Hangisi doğru?' }],
+      is: '380 sayısını denetleyin.',
+    };
+    expect(oku(c, { 'konu.gozlem': 'Birinci bölümde 412 kişi var.' })).toMatchObject({ ...c, elenen: 0 });
+  });
+
+  it("read the student's words from the paragraphs of a draft", () => {
+    const t = (text: string) => ({ type: 'text', text });
+    const taslak = {
+      govde: {
+        type: 'doc',
+        content: [{ type: 'paragraph', content: [t('Birinci bölümde '), t('380 kişi var.')] }],
+      },
+    };
+    expect(oku({ yorumlar: [{ ...y, metin: 'Buradaki 380 nereden geliyor?' }] }, taslak)).toMatchObject({
+      elenen: 0,
+    });
+    expect(oku({ yorumlar: [{ ...y, metin: 'Buradaki 512 nereden geliyor?' }] }, taslak)).toMatchObject({
+      elenen: 1,
+    });
+  });
+
+  it('are read against a whole thesis without freezing the page', () => {
+    const govde = 'Birinci bölümde 380 kişi var ve Ahmet Yılmaz ile görüştüm. '.repeat(8_000);
+    const cevap = {
+      tarih: '',
+      model: '',
+      is: 'Ölçütü yazın.',
+      elenen: 0,
+      yorumlar: Array(EN_COK_YORUM).fill(y),
+    };
+    const t = performance.now();
+    const c = cevaplariCoz({ konu: cevap, bolum2: cevap, iddia: cevap, butunluk: cevap }, { govde });
+    expect(c['butunluk']?.yorumlar).toHaveLength(EN_COK_YORUM);
+    expect(performance.now() - t).toBeLessThan(1_500);
+  });
+
+  it('show no broken day and no text in place of a model', () => {
+    expect(oku({ tarih: 'dün', model: 'Bu alan bir cümle taşıyor.', elenen: -3 })).toMatchObject({
+      tarih: '',
+      model: '',
+      elenen: 0,
+    });
+  });
+});
+
 describe('footnotes', () => {
   // Invented words that stand nowhere but in the footnotes.
   const SOZ = 'Zürafagiller';

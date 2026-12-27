@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EN_COK_KAYIT,
   izinOku,
   izinYaz,
+  kayitDolu,
   kayitEkle,
   kayitlar,
   kayitlariBirlestir,
   kullanimOzeti,
+  kuralOku,
   type YzKaydi,
 } from '../yz-kayit.ts';
 
@@ -93,4 +96,56 @@ describe('a text that was sent and an answer that came', () => {
     kayitlariBirlestir([k], a);
     expect(kayitlar(a)).toEqual([{ ...k, durum: 'cevap' }]);
   });
+});
+
+describe('a list that came from a file', () => {
+  const k: YzKaydi = { no: 'g', tarih: '2026-12-01', adim: 'konu', model: 'a/x', durum: 'gonderildi' };
+  const gelen = (n: number, p: Partial<YzKaydi> = {}) =>
+    Array.from({ length: n }, (_, i) => ({ ...k, no: `s${i}`, tarih: '2027-01-01', ...p }));
+
+  it('pushes nothing out that this browser logged, and says that the record is full', () => {
+    const d = bellek();
+    kayitEkle(k, d);
+    expect(kayitDolu(kayitlar(d))).toBe(false);
+    expect(kayitlariBirlestir(gelen(EN_COK_KAYIT + 5), d)).toBe(true);
+    expect(kayitlar(d)).toHaveLength(EN_COK_KAYIT);
+    expect(kayitlar(d)).toContainEqual(k);
+    expect(kayitDolu(kayitlar(d))).toBe(true);
+    // The next use of Kazu here is logged all the same, and still nothing goes.
+    kayitEkle({ ...k, no: 'yeni' }, d);
+    kayitlariBirlestir([{ ...k, no: 'fazla' }], d);
+    expect(kayitlar(d)).toHaveLength(EN_COK_KAYIT + 1);
+    expect(kayitlar(d).filter((x) => ['g', 'yeni'].includes(x.no))).toHaveLength(2);
+  });
+
+  it('does not rewrite an entry that is here', () => {
+    const d = bellek();
+    kayitEkle(k, d);
+    kayitlariBirlestir([{ ...k, model: 'b/y', tarih: '2020-01-01', durum: 'cevap' }], d);
+    expect(kayitlar(d)).toEqual([{ ...k, durum: 'cevap' }]);
+  });
+
+  it('keeps a use with an unreadable day or model, without the text in their place', () => {
+    const d = bellek();
+    kayitlariBirlestir(
+      [
+        { ...k, no: '1', tarih: 'dün' },
+        { ...k, no: '2', tarih: '2026-02-31' },
+        { ...k, no: '3', model: 'Bu alan bir cümle taşıyor.' },
+        { ...k, no: '4', adim: 'constructor' },
+      ],
+      d,
+    );
+    expect(kayitlar(d).map((x) => [x.no, x.tarih, x.model])).toEqual([
+      ['1', '', 'a/x'],
+      ['2', '', 'a/x'],
+      ['3', '2026-12-01', ''],
+    ]);
+  });
+});
+
+it('a stored rule with a broken day is still the rule', () => {
+  const d = bellek();
+  d.setItem('kazu.yz.kural.v1', '{"cevap":"yok","tarih":"dün"}');
+  expect(kuralOku(d)).toEqual({ cevap: 'yok', tarih: '' });
 });
