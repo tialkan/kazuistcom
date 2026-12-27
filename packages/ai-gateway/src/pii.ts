@@ -6,6 +6,8 @@
 export interface NameSpan {
   start: number;
   end: number;
+  /** Mask label when the span is no person, such as an address. */
+  label?: string;
 }
 
 /** Pluggable person name recogniser (NER). Implementations must not log the text. */
@@ -308,7 +310,10 @@ export async function scrub(text: string, ner?: NameRecognizer): Promise<ScrubRe
     // Assign numbers in reading order, replace from the end.
     const ordered = [...spans].sort((a, b) => a.start - b.start);
     const tags = new Map<NameSpan, string>();
-    for (const s of ordered) tags.set(s, labelFor('KİŞİ', 'kisi', out.slice(s.start, s.end)));
+    for (const s of ordered) {
+      const [label, kind] = s.label ? [s.label, 'diger'] : ['KİŞİ', 'kisi'];
+      tags.set(s, labelFor(label, kind, out.slice(s.start, s.end)));
+    }
     let last = Number.POSITIVE_INFINITY;
     for (const s of spans) {
       if (s.end > last) continue;
@@ -353,7 +358,7 @@ export async function scrubParts(parts: readonly string[], ner?: NameRecognizer)
     for (const p of clean) {
       for (const s of await ner.find(p))
         if (s.start >= 0 && s.end <= p.length && s.end > s.start)
-          spans.push({ start: s.start + offset, end: s.end + offset });
+          spans.push({ ...s, start: s.start + offset, end: s.end + offset });
       offset += p.length + PART_SEP.length;
     }
     perPart = { find: () => spans };

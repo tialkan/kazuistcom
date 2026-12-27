@@ -47,6 +47,9 @@ const gun = (iso: string) =>
 
 /** Long numbers the student has seen and let go. Kept until the page closes and never stored: they may be personal. */
 const gorulenSayilar = new Set<string>();
+/** The same for words that may name a person, and which of them the student hides. */
+const gorulenAdlar = new Set<string>();
+const gizlenenAdlar = new Set<string>();
 
 function hataMetni(e: unknown): string {
   if (e instanceof KuralKapaliHatasi) return S.kuralKapali;
@@ -96,6 +99,7 @@ export function KazuyaSor({
   const [ucretsizOnay, setUcretsizOnay] = useState(false);
   const [onizle, setOnizle] = useState(false);
   const [giden, setGiden] = useState<Hazir | null>(null);
+  const [gizlenen, setGizlenen] = useState<string[]>(() => [...gizlenenAdlar]);
   const [durum, setDurum] = useState<Durum>('bos');
   const [hata, setHata] = useState('');
   const [kayitsiz, setKayitsiz] = useState(false);
@@ -127,12 +131,12 @@ export function KazuyaSor({
     return () => window.removeEventListener('focus', oku);
   }, []);
 
-  const imza = JSON.stringify([gorev, baglam, alanlar, dal]);
+  const imza = JSON.stringify([gorev, baglam, alanlar, dal, gizlenen]);
   useEffect(() => {
     if (!onizle && !onayda) return;
     let guncel = true;
-    const [g, b, a, d] = JSON.parse(imza) as [GorevId, string, Alan[], Dal | null];
-    void hazirla(g, a, b, d ?? undefined).then((h) => {
+    const [g, b, a, d, s] = JSON.parse(imza) as [GorevId, string, Alan[], Dal | null, string[]];
+    void hazirla(g, a, b, d ?? undefined, s).then((h) => {
       if (guncel) setGiden(h);
     });
     return () => {
@@ -165,8 +169,11 @@ export function KazuyaSor({
       setKayitsiz(!yazildi);
     };
     try {
-      const h = await hazirla(gorev, alanlar, baglam, dal);
-      if (h.uzunSayilar.some((n) => !gorulenSayilar.has(n))) {
+      const h = await hazirla(gorev, alanlar, baglam, dal, [...gizlenenAdlar]);
+      if (
+        h.uzunSayilar.some((n) => !gorulenSayilar.has(n)) ||
+        h.adaBenzeyen.some((n) => !gorulenAdlar.has(n))
+      ) {
         setDurum('bos');
         setOnayda(true);
         return;
@@ -191,9 +198,15 @@ export function KazuyaSor({
     if (izinli) void gonder(ayar);
     else setOnayda(true);
   };
+  const gizle = (ad: string, evet: boolean) => {
+    if (evet) gizlenenAdlar.add(ad);
+    else gizlenenAdlar.delete(ad);
+    setGizlenen([...gizlenenAdlar]);
+  };
   const onayla = () => {
     if (!ayar || !giden) return;
     for (const n of giden.uzunSayilar) gorulenSayilar.add(n);
+    for (const n of giden.adaBenzeyen) gorulenAdlar.add(n);
     const yeni: Izin = {
       gonderim: izin?.gonderim ?? bugun(),
       ucretsiz: ucretsiz || !!izin?.ucretsiz,
@@ -274,6 +287,7 @@ export function KazuyaSor({
             </label>
           ) : null}
           <UzunSayi h={giden} />
+          <AdSorusu h={giden} gizlenen={gizlenen} onGizle={gizle} />
           <UzunAlan alanlar={uzun} />
           <Giden h={giden} baglam={baglam} />
           <p className="kazu-sor__eylem">
@@ -315,6 +329,7 @@ export function KazuyaSor({
             <details open={onizle} onToggle={(e) => setOnizle(e.currentTarget.open)}>
               <summary>{S.onizle}</summary>
               <UzunSayi h={giden} />
+              <AdSorusu h={giden} gizlenen={gizlenen} onGizle={gizle} />
               <Giden h={giden} baglam={baglam} />
             </details>
           )}
@@ -338,6 +353,39 @@ export function KazuyaSor({
         />
       ) : null}
     </section>
+  );
+}
+
+/** Words no rule could decide on. One press hides a word; the text below shows the mask at once. */
+function AdSorusu({
+  h,
+  gizlenen,
+  onGizle,
+}: {
+  h: Hazir | null;
+  gizlenen: readonly string[];
+  onGizle: (ad: string, evet: boolean) => void;
+}) {
+  const kimlik = useId();
+  const adlar = h?.adaBenzeyen ?? [];
+  return (
+    <>
+      <div role="status">{adlar.length ? <p id={kimlik}>{S.adSor}</p> : null}</div>
+      {adlar.length ? (
+        <div role="group" aria-labelledby={kimlik} className="kazu-sor__adlar">
+          {adlar.map((ad) => (
+            <label key={ad}>
+              <input
+                type="checkbox"
+                checked={gizlenen.includes(ad)}
+                onChange={(e) => onGizle(ad, e.target.checked)}
+              />
+              {doldur(S.adGizle, { ad })}
+            </label>
+          ))}
+        </div>
+      ) : null}
+    </>
   );
 }
 

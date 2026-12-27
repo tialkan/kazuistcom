@@ -18,6 +18,7 @@ import {
 import tr from '@kazuist/i18n/tr/kazu.json' with { type: 'json' };
 import { nameSpans, normalize } from '@kazuist/casuist/validator';
 import { dipnotIsaretli, isaretsiz } from './analiz.ts';
+import { kisiler, secilenler } from './kisi.ts';
 import { GOREVLER, sistemMetni, type Dal, type GorevId } from './istem.ts';
 import { usulNedeni, YAZMA_KURALLARI, sonuncu, yazmaNedeni, type Yer } from './suzgec.ts';
 import { gunMu, modelMi } from './yz-kayit.ts';
@@ -68,6 +69,8 @@ export interface Hazir {
   etiketler: ReadonlyMap<string, string>;
   /** Long numbers that go out unmasked; one of them may be a student number, so the student is asked first. */
   uzunSayilar: string[];
+  /** Words that may name a person: the ones that go out, and the ones the student chose to hide. */
+  adaBenzeyen: string[];
 }
 
 /** plan 8.6: 6.000 tokens in. About three characters a token; the instructions take a quarter of it. */
@@ -112,13 +115,24 @@ export async function hazirla(
   alanlar: readonly Alan[],
   baglam: string,
   dal?: Dal,
+  /** Words the student chose to hide; masked like a name. */
+  secilen: readonly string[] = [],
 ): Promise<Hazir> {
   const dolu = alanlar.filter((a) => a.metin.trim());
   // A heading written by the student may be a label (draft sections), so labels are masked with the texts.
-  const m = await scrubParts(
-    dolu.flatMap((a) => [a.etiket, a.metin.trim()]),
-    { find: nameSpans },
-  );
+  const parcalar = dolu.flatMap((a) => [a.etiket, a.metin.trim()]);
+  const aday = new Set<string>();
+  const m = await scrubParts(parcalar, {
+    find: (t) => {
+      const { gizle, soru } = kisiler(t);
+      for (const s of soru) aday.add(s);
+      for (const s of secilen) if (secilenler(t, [s]).length) aday.add(s);
+      const kendi = secilenler(t, secilen).filter(
+        (p) => !gizle.some((x) => p.start < x.end && p.end > x.start),
+      );
+      return [...gizle, ...kendi];
+    },
+  });
   let kalan = KARAKTER_SINIRI;
   let kesildi = false;
   const gonderilen: Alan[] = [];
@@ -141,6 +155,7 @@ export async function hazirla(
     istem: `<baglam>${neutralize(baglam)}</baglam>\n<calisma>\n${govde.join('\n')}\n</calisma>`,
     kesildi,
     etiketler: m.mapping,
+    adaBenzeyen: [...aday],
     uzunSayilar: longNumbers(gonderilen.map((a) => `${a.etiket}\n${a.metin}`).join('\n')),
   };
 }
@@ -208,7 +223,8 @@ export function disBilgi(metin: string, ogrenci: string): boolean {
   for (const n of metin.match(YUZDE) ?? []) if (!o.includes(normalize(n))) return true;
   for (const [m] of metin.matchAll(/(?:\bmadde|\bmd?\.)\s*\d+|\d+\.?\s*madde/giu))
     if (!o.includes(normalize(m))) return true;
-  if (nameSpans(metin).length) return true;
+  // An author whose name went out unmasked may be named; a masked person cannot stand in the text that was sent.
+  if (nameSpans(metin).some((s) => !ogrenci.includes(metin.slice(s.start, s.end)))) return true;
   const yazdigi = ogrenciKokleri(ogrenci);
   // Suffixes follow without an apostrophe on common words ("Yöntemin"), so a shared beginning is enough.
   const bilinen = (k: string) =>

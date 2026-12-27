@@ -1,3 +1,11 @@
+## 28 Aralık 2026, yz-gecidi: kişisel bilgi maskesi (yz-gecidi/maske-2; #185 üstüne)
+
+- `_cekirdek/kisi.ts` ve `adlar.ts` yalnız Kazu'nun maskesidir; `/ara` `names.ts` ile çalışmayı sürdürür ve değişmedi.
+- `hazirla` beşinci parametrede öğrencinin gizlediği sözcükleri alır; `Hazir.adaBenzeyen` onayda sorulan sözcüklerdir. İkisi de yalnız
+  bellekte durur.
+- Kaynak gösterilen yazarın adı artık gizlenmeden gider; Kazu'nun yorumu o adı anabilir.
+- Hukuki metinde eskiyen cümleler: `docs/istekler/yz-gecidi-maske.md`. Ölçüm: `docs/kazu/danismanlik-ilkeleri.md`.
+
 ## 27 Aralık 2026, yz-gecidi: Kazu'nun sınırları ve beyan taslağı (yz-gecidi/kazu-sinirlari, A2; #182 üstüne)
 
 - Yeni eleme nedenleri `usul`, `dil`, `yonlendirme`; `Cevap.usul` ekrana "enstitünüze sorun" satırını koydurur. Ölçüm ve gerekçe
