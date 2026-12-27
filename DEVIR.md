@@ -7,6 +7,19 @@
 - `veri` aşaması artık yalnız yayımlanmış metinle çalışana da çıkar (metni `yol.asamaYayin`). `kur.kaynak` işareti olmayan eski
   yolculuk geri çağrılmaz.
 - e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
+## 27 Aralık 2026, tez-danismani: konusu olmayana konu bulma akışı (tez-danismani/konu-bulma, A3)
+
+- `/kazu/konu`: yedi soru, en çok üç aday, yapay zekâ ve sunucu isteği yok. Dosyalar `apps/web/src/app/kazu/konu/`, metin
+  `packages/i18n/tr/kazu-konu.json`. Ürün konu, başlık ya da soru önermez, hüküm vermez; örnekler bilerek uydurmadır.
+- Sıra: en yakın iki çalışma, kaynak ve süreden önce sorulur. Öğrenci verinin nereden geldiğini o çalışmaların yönteminden öğrenir.
+- Kayıt `kazu.konu.v1`, `yerelKopya` korumasıyla. Yazma reddedilirse kayıt alan alan birleştirilir; aynı cevap iki sekmede
+  değiştiyse öbürü "Ayrı kalan yazılar"a gider. Okunamayan kaydın üstüne yazılmaz.
+- Adaylar yedeğe ve hesaba girmez, ekranda yazar. Yalnız soru, öğrenci isteyince `konu.soru`'ya geçer; dolu alan sorulur.
+- **Yayını tutar:** çerez metni satırı bekliyor (`docs/istekler/tez-danismani-konu-bulma.md`). `cerez-anahtarlari.test.ts` içindeki
+  `BEKLEYEN` listesi satır girince boşaltılır.
+- Yol haritasından bağlantı bu dalda yok; o dosyalar başka pakette. Bağlantı eklenene kadar sayfaya yalnız adresle ulaşılır.
+- **Denenmedi:** gerçek öğrenci, telefon, Safari ve ekran okuyucu; Word sayfasının tek sayfa olduğu LibreOffice ile elle ölçüldü
+  (cevap başına 300 karakter), testi yoktur; Word ile açılmadı.
 
 ## 26 Aralık 2026, orkestra: kapanış denetiminin küçük bulguları (dalga-3/son-kucukler, N1-N6)
 
