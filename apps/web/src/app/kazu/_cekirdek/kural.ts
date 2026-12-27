@@ -3,9 +3,9 @@
  * carries the disciplinary risk, so nothing leaves the browser before the student has said what the rule is. This is
  * the only file that may call `sor`; hiding the button is not enough, because the answer can change in another tab.
  */
-import { isFreeModel, type ByokSettings } from '@kazuist/ai-gateway/browser';
+import { isFreeModel, restore, type ByokSettings } from '@kazuist/ai-gateway/browser';
 import type { GorevId } from './istem.ts';
-import { sor, type Cevap, type Hazir } from './yorum.ts';
+import { sor, type Alan, type Cevap, type Hazir } from './yorum.ts';
 import { kuralOku, type Kural } from './yz-kayit.ts';
 
 /**
@@ -56,13 +56,37 @@ export class UcretsizModelHatasi extends Error {
   }
 }
 
+/**
+ * Where thesis text is closed, two steps stay open for a question and an exam answer, and a chapter pasted there would
+ * go out under the wrong name in the declaration. Characters a field may then hold: a question takes 100 to 300, the
+ * reasons for it or the three nearest studies with the question of each 1.000 to 1.500, and a page of a handwritten
+ * exam answer about 1.800. A thesis section begins at several pages.
+ */
+export const ACIK_ALAN_SINIRI = 2_000;
+export const alanSinirli = (k: Kural | null, model: string, g: GorevId): boolean =>
+  TASLAK_DISI[g] && (k?.cevap === 'taslak_yasak' || k?.cevap === 'bilinmiyor' || isFreeModel(model));
+export const uzunAlanlar = (alanlar: readonly Alan[]): Alan[] =>
+  alanlar.filter((a) => a.metin.trim().length > ACIK_ALAN_SINIRI);
+
+/** A field of an open step holds more than a question or an answer. */
+export class UzunAlanHatasi extends Error {
+  constructor() {
+    super('a field is too long for a step without thesis text');
+    this.name = 'UzunAlanHatasi';
+  }
+}
+
 /** Asks Kazu, if the rule allows it at this moment; the stored answer is read again right before the request. */
 export async function kapidanSor(
   h: Hazir,
   ayar: ByokSettings,
   opt: Parameters<typeof sor>[2] = {},
 ): Promise<Cevap> {
-  if (!gonderimAcik(kuralOku(), h.gorev)) throw new KuralKapaliHatasi();
+  const kural = kuralOku();
+  if (!gonderimAcik(kural, h.gorev)) throw new KuralKapaliHatasi();
   if (!modelAcik(ayar.model, h.gorev)) throw new UcretsizModelHatasi();
+  // Counted as the student wrote it, without the mask labels; the page counts the same way.
+  const yazilan = h.gonderilen.map((a) => ({ ...a, metin: restore(a.metin, h.etiketler) }));
+  if (alanSinirli(kural, ayar.model, h.gorev) && uzunAlanlar(yazilan).length) throw new UzunAlanHatasi();
   return sor(h, ayar, opt);
 }

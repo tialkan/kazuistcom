@@ -203,3 +203,45 @@ test('"I do not know" keeps thesis text closed and gives the student the job of 
   await expect(page.getByText('Bekleyen iş:')).toHaveCount(0);
   expect(disari).toEqual([]);
 });
+
+test('the desk gives the fixed list to a student without a key and to one who does not know the rule', async ({
+  page,
+  baseURL,
+}) => {
+  const disari = await hazirla(page, baseURL, 'izin');
+  await page.addInitScript(() => sessionStorage.removeItem('kazuist.byok.v1'));
+  await masada(page);
+  const liste = page.getByRole('heading', { name: 'Kendinize sorun' });
+  await expect(liste).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Anahtarınızı ekleyin' })).toBeVisible();
+  await page.getByRole('button', { name: 'Cevabı değiştir' }).click();
+  await expect(page.getByText(/YÖK'ün Mayıs 2024 tarihli etik rehberi/)).toBeVisible();
+  await cevapla(page, 'Bilmiyorum');
+  await expect(liste).toHaveCount(1);
+  await expect(sorDugmesi(page)).toHaveCount(0);
+  expect(disari).toEqual([]);
+});
+
+test('a chapter pasted into the question field waits until it is shortened', async ({ page, baseURL }) => {
+  const disari = await hazirla(page, baseURL, 'taslak_yasak');
+  await yolda(page);
+  const alan = page.getByLabel('Hangi sorun dikkatinizi çekti?');
+  await alan.fill('Katılımcılar iki okuldan seçildi. '.repeat(80));
+  await expect(page.getByText(/alanında 2\.719 karakter var\. .*en çok 2\.000 karakter/)).toBeVisible();
+  await expect(sorDugmesi(page)).toBeDisabled();
+  await alan.fill('Aynı olayda mahkemeler iki ayrı sonuca varıyor.');
+  await expect(sorDugmesi(page)).toBeEnabled();
+  await expect(page.getByText(/karakter var\./)).toHaveCount(0);
+  await cevapVer(page, 'izin');
+  await alan.fill('Katılımcılar iki okuldan seçildi. '.repeat(80));
+  await expect(sorDugmesi(page)).toBeEnabled();
+  expect(disari).toEqual([]);
+});
+
+/** The same page after the answer to the rule was changed in another tab. */
+async function cevapVer(page: Page, cevap: string) {
+  await page.evaluate((c) => {
+    localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: c, tarih: '2026-12-25' }));
+    window.dispatchEvent(new Event('focus'));
+  }, cevap);
+}

@@ -174,6 +174,18 @@ describe('validator helpers', () => {
       'Av. Ayşe Demir',
     ]);
     expect(heuristicNames.find('ONUR KURULU, KEMAL KANUNU')).toEqual([]);
+    // A chain of titles belongs to one name, and a second given name does not leave the surname out.
+    for (const ad of [
+      'Prof. Dr. Nevzat Tokgözlü',
+      'Dr. Öğr. Üyesi Perihan Yalınkaya',
+      'PROF. DR. NEVZAT TOKGÖZLÜ',
+      'Öğr. Gör. H. Sevilay Karakuzu',
+      'Ayşe Nur Demirkazık',
+    ])
+      expect(heuristicNames.find(`Metni ${ad} okudu.`)).toEqual([ad]);
+    expect(heuristicNames.find('Dr. Öğr. Üyesi kadrosu, Öğr. Sayısı, Prof. Dr. unvanı')).toEqual([]);
+    expect(heuristicNames.find('Ali Kaya Yargıtay kararını okudu.\nAli Kaya\nGiriş')).toEqual(['Ali Kaya']);
+    expect(heuristicNames.find('Dr. Ayşe Konya')).toEqual(['Dr. Ayşe Konya']);
     expect(
       heuristicNames.find(
         '[Hâkim 1] [Üye 2] [Çocuk A] [Bilirkişi 1] [Davacı Vekili] [Doğum Tarihi] [KİŞİ-2]',

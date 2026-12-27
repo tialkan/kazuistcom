@@ -23,11 +23,15 @@ import {
   type Hazir,
 } from '../_cekirdek/yorum.ts';
 import {
+  ACIK_ALAN_SINIRI,
+  alanSinirli,
   gonderimAcik,
   kapidanSor,
   KuralKapaliHatasi,
   modelAcik,
   UcretsizModelHatasi,
+  UzunAlanHatasi,
+  uzunAlanlar,
 } from '../_cekirdek/kural.ts';
 import { KazuYuzu } from './KazuYuzu.tsx';
 import { KuralDurumu, KuralSorusu, SabitSorular, useKural } from './Kural.tsx';
@@ -47,6 +51,7 @@ const gorulenSayilar = new Set<string>();
 function hataMetni(e: unknown): string {
   if (e instanceof KuralKapaliHatasi) return S.kuralKapali;
   if (e instanceof UcretsizModelHatasi) return tr.kural.kapali.ucretsiz;
+  if (e instanceof UzunAlanHatasi) return tr.kural.sinir.neden;
   if (e instanceof ByokError && e.kind in byok.ozetHata) return byok.ozetHata[e.kind];
   return S.okunamadi;
 }
@@ -144,6 +149,7 @@ export function KazuyaSor({
   const uygunModel = !!ayar && modelAcik(ayar.model, gorev);
   const listeUstte = bilinmiyor && (!ayar || uygunModel);
   const listeVar = !!kural && !kuralDegisiyor && (listeUstte || !acik || !uygunModel);
+  const uzun = ayar && alanSinirli(kural, ayar.model, gorev) ? uzunAlanlar(alanlar) : [];
 
   const gonder = async (a: ByokSettings) => {
     setOnayda(false);
@@ -256,6 +262,7 @@ export function KazuyaSor({
           </p>
           <p>{doldur(S.onay.metin, { model: modelAdi(ayar.model) })}</p>
           <p>{S.onay.adlar}</p>
+          <p>{tr.kural.yok}</p>
           {ucretsiz ? (
             <label className="kazu-sor__kutu">
               <input
@@ -267,12 +274,13 @@ export function KazuyaSor({
             </label>
           ) : null}
           <UzunSayi h={giden} />
+          <UzunAlan alanlar={uzun} />
           <Giden h={giden} baglam={baglam} />
           <p className="kazu-sor__eylem">
             <button
               type="button"
               className="kazu-birincil"
-              disabled={!giden || (ucretsiz && !ucretsizOnay)}
+              disabled={!giden || !!uzun.length || (ucretsiz && !ucretsizOnay)}
               onClick={onayla}
             >
               {S.onay.gonder}
@@ -284,11 +292,12 @@ export function KazuyaSor({
         </div>
       ) : (
         <>
+          <UzunAlan alanlar={uzun} />
           <p className="kazu-sor__eylem">
             <button
               type="button"
               className="kazu-birincil"
-              disabled={bos || durum === 'soruyor' || durum === 'hazirlaniyor'}
+              disabled={bos || !!uzun.length || durum === 'soruyor' || durum === 'hazirlaniyor'}
               onClick={tikla}
             >
               {cevap ? S.yeniden : S.sor}
@@ -339,6 +348,24 @@ function UzunSayi({ h }: { h: Hazir | null }) {
       {h?.uzunSayilar.length ? (
         <p className="kazu-sor__hata">{doldur(S.uzunSayi, { sayilar: h.uzunSayilar.join(', ') })}</p>
       ) : null}
+    </div>
+  );
+}
+
+/** In a step that takes no thesis text, a field that holds more than a question or an answer; the button waits. */
+function UzunAlan({ alanlar }: { alanlar: readonly Alan[] }) {
+  return (
+    <div role="status">
+      {alanlar.map((a) => (
+        <p key={a.ad} className="kazu-sor__hata">
+          {doldur(tr.kural.sinir.alan, {
+            alan: a.etiket,
+            n: a.metin.trim().length.toLocaleString('tr-TR'),
+            sinir: ACIK_ALAN_SINIRI.toLocaleString('tr-TR'),
+          })}
+        </p>
+      ))}
+      {alanlar.length ? <p className="kazu-soluk">{tr.kural.sinir.neden}</p> : null}
     </div>
   );
 }
@@ -415,6 +442,7 @@ function Yorumlar({
         <p className="kazu-soluk">{doldur(S.elenen, { n: c.elenen })}</p>
       ) : null}
       {c.isElendi ? <p className="kazu-soluk">{S.isElendi}</p> : null}
+      {c.usul ? <p>{tr.kural.usul}</p> : null}
       <p className="kazu-soluk">
         {c.tarih ? `${gun(c.tarih)}, ${modelAdi(c.model)}. ` : ''}
         {S.sinir}

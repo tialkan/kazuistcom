@@ -7,7 +7,8 @@ import { GOREVLER, type GorevId } from './istem.ts';
 const IZIN = 'kazu.yz.izin.v1';
 const KAYIT = 'kazu.yz.kayit.v1';
 const KURAL = 'kazu.yz.kural.v1';
-const EN_COK_KAYIT = 1_000;
+/** How far lists from other places may fill the record. What this browser logs itself is never cut. */
+export const EN_COK_KAYIT = 1_000;
 
 export interface Izin {
   /** ISO day of the consent to send masked text to OpenRouter. */
@@ -31,8 +32,10 @@ export interface Kural {
 export interface YzKaydi {
   /** Random number of the entry, so copies from two devices can be joined. */
   no: string;
+  /** ISO day; empty when the stored one cannot be read. */
   tarih: string;
   adim: GorevId;
+  /** Model id; empty when the stored one is not one. */
   model: string;
   /**
    * Written as `gonderildi` when the text leaves the browser and closed with `cevap` when a whole answer came. A
@@ -41,6 +44,15 @@ export interface YzKaydi {
    */
   durum?: 'gonderildi' | 'cevap';
 }
+
+/** An ISO day that exists: a broken one throws in the date formatter and takes the page down with it. */
+export const gunMu = (v: unknown): v is string =>
+  typeof v === 'string' &&
+  /^\d{4}-\d\d-\d\d$/u.test(v) &&
+  new Date(`${v}T00:00:00Z`).toJSON()?.slice(0, 10) === v;
+/** The shape of a model id ("anthropic/claude-haiku-5.5", "x/y:free"); free text in its place is not shown. */
+export const modelMi = (v: unknown): v is string =>
+  typeof v === 'string' && /^[\p{L}\p{N}~][\p{L}\p{N}._:/@~-]{0,99}$/u.test(v);
 
 type Depo = Pick<Storage, 'getItem' | 'setItem'> & Partial<Pick<Storage, 'removeItem'>>;
 const depo = (): Depo | null => {
@@ -80,7 +92,7 @@ export function kuralOku(d = depo()): Kural | null {
   if (kaydedilemeyen) return kaydedilemeyen;
   const v = oku(KURAL, d) as Partial<Kural> | null;
   const cevap = KURAL_CEVAPLARI.find((c) => c === v?.cevap);
-  return cevap ? { cevap, tarih: typeof v?.tarih === 'string' ? v.tarih : '' } : null;
+  return cevap ? { cevap, tarih: gunMu(v?.tarih) ? v.tarih : '' } : null;
 }
 export function kuralYaz(k: Kural, d = depo()): boolean {
   const oldu = yaz(KURAL, k, d);
@@ -97,15 +109,22 @@ export function kuralYaz(k: Kural, d = depo()): boolean {
 
 const kayitSuz = (v: unknown): YzKaydi[] =>
   Array.isArray(v)
-    ? (v as (Partial<YzKaydi> | null)[]).filter(
-        (k): k is YzKaydi =>
-          !!k &&
-          typeof k.no === 'string' &&
-          typeof k.tarih === 'string' &&
-          typeof k.adim === 'string' &&
-          k.adim in GOREVLER &&
-          typeof k.model === 'string',
-      )
+    ? (v as (Partial<YzKaydi> | null)[])
+        .filter(
+          (k): k is YzKaydi =>
+            !!k &&
+            typeof k.no === 'string' &&
+            typeof k.tarih === 'string' &&
+            typeof k.adim === 'string' &&
+            Object.hasOwn(GOREVLER, k.adim) &&
+            typeof k.model === 'string',
+        )
+        // The use itself is kept: the student fills the gap, and no free text gets into the declaration as a model.
+        .map((k) =>
+          gunMu(k.tarih) && modelMi(k.model)
+            ? k
+            : { ...k, tarih: gunMu(k.tarih) ? k.tarih : '', model: modelMi(k.model) ? k.model : '' },
+        )
     : [];
 export const kayitlar = (d = depo()): YzKaydi[] => kayitSuz(oku(KAYIT, d));
 /** Adds an entry, or replaces the one with the same number: the answer closes the entry of its own request. */
@@ -115,24 +134,39 @@ export function kayitEkle(k: Omit<YzKaydi, 'no'> & { no?: string }, d = depo()):
   const i = hepsi.findIndex((x) => x.no === yeni.no);
   if (i < 0) hepsi.push(yeni);
   else hepsi[i] = yeni;
-  return yaz(KAYIT, hepsi.slice(-EN_COK_KAYIT), d);
+  return yaz(KAYIT, hepsi, d);
 }
 
-/** Joins the usage list that came with an account document, so the declaration also covers the other device. */
+/**
+ * Joins the usage list that came with an account document or a backup, so the declaration also covers the other device.
+ * Entries that are here already are neither replaced nor pushed out: the list may come from anybody. When it does not
+ * fit, its oldest entries stay out, and `kayitDolu` lets the page say so.
+ */
 export function kayitlariBirlestir(gelen: unknown, d = depo()): boolean {
   const hepsi = new Map(kayitlar(d).map((k) => [k.no, k]));
+  const yeni = new Map<string, YzKaydi>();
   let degisti = false;
   for (const k of kayitSuz(gelen)) {
     const e = hepsi.get(k.no);
+    if (!e) yeni.set(k.no, k);
     // The other copy may know that the answer came; an answer is never taken back.
-    if (e && !(e.durum === 'gonderildi' && k.durum !== 'gonderildi')) continue;
-    hepsi.set(k.no, k);
-    degisti = true;
+    else if (e.durum === 'gonderildi' && k.durum !== 'gonderildi') {
+      hepsi.set(k.no, { ...e, durum: 'cevap' });
+      degisti = true;
+    }
   }
-  if (!degisti) return true;
-  const sirali = [...hepsi.values()].sort((a, b) => (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
-  return yaz(KAYIT, sirali.slice(-EN_COK_KAYIT), d);
+  if (!degisti && !yeni.size) return true;
+  const sirala = (l: Iterable<YzKaydi>) =>
+    [...l].sort((a, b) => (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
+  const yer = Math.max(0, EN_COK_KAYIT - hepsi.size);
+  return yaz(
+    KAYIT,
+    sirala([...hepsi.values(), ...sirala(yeni.values()).slice(yeni.size - Math.min(yer, yeni.size))]),
+    d,
+  );
 }
+/** The record is as long as lists from other places may make it, so a part of one may have been left out. */
+export const kayitDolu = (k: readonly YzKaydi[]): boolean => k.length >= EN_COK_KAYIT;
 
 export interface KullanimSatiri {
   adim: GorevId;
@@ -155,7 +189,7 @@ export function kullanimOzeti(k: readonly YzKaydi[]): KullanimSatiri[] {
       out.set(x.adim, s);
     } else {
       s.sayi++;
-      if (x.tarih < s.ilk) s.ilk = x.tarih;
+      if (x.tarih && (!s.ilk || x.tarih < s.ilk)) s.ilk = x.tarih;
       if (x.tarih > s.son) s.son = x.tarih;
       if (!s.modeller.includes(x.model)) s.modeller.push(x.model);
     }
