@@ -442,6 +442,13 @@ describe('collecting and analysing data', () => {
     expect(simdiki(eski([...bitti, 'yazim']))?.id).toBe('teslim');
     expect(simdiki(eski([...bitti, 'yazim', 'teslim', 'savunma', 'sonrasi']))).toBeNull();
     expect(ids(eski(bitti))).toContain('veri');
+    // Taking the mark away and putting it back does not call the writing back either.
+    const yeniden = (y: ReturnType<typeof eski>) =>
+      veriKaynagiIsaretle(veriKaynagiIsaretle(y, 'yayin', false), 'yayin', true);
+    expect(simdiki(yeniden(eski(bitti)))?.id).toBe('yazim');
+    expect(simdiki(yeniden(eski([...bitti, 'yazim'])))?.id).toBe('teslim');
+    // A journey that has the stage keeps it.
+    expect(simdiki(yeniden(kaynak('yayin')))?.id).toBe('veri');
   });
 
   it('changes its words with a change to published texts, and the notes wait', () => {

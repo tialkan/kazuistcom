@@ -182,6 +182,8 @@ function oneriGecildi(y: Yolculuk): boolean {
 const VERI_SORULDU = 'kur.veri';
 /** Set when "only published" is marked in a version that has a stage for it; before that the writing came next. */
 const KAYNAK_SORULDU = 'kur.kaynak';
+/** Set when that mark is taken away in a journey that was past the stage: putting it back asks nothing new. */
+const KAYNAK_GECILDI = 'kur.kaynakGecildi';
 /**
  * The data stage came later too, and for published texts later still. A student who had passed that point before it
  * existed, or has finished the writing, is not called back to it; the list still offers it.
@@ -312,10 +314,13 @@ export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean):
   const yeni = VERI_KAYNAKLARI.filter((x) => kalan.includes(x) || (acik && x === v));
   const { izinler, ...tamam } = y.tamam;
   const biter = yeni.includes('yayin') || (!acik && yeni.length > 0 && !!izinler);
+  // A journey that has already passed the data stage would be called back from the writing.
+  const gecildi = veriGecildi(y) || !!y.isler[KAYNAK_GECILDI];
+  const isaret =
+    v !== 'yayin' ? null : acik ? (gecildi ? null : KAYNAK_SORULDU) : gecildi ? KAYNAK_GECILDI : null;
   return {
     ...alanYaz(alanYaz(y, KAYNAKLAR, yeni.join(',')), ESKI_VERI, eskiDeger(yeni)),
-    // Not for a journey that has already passed the data stage: it would be called back from the writing.
-    isler: acik && v === 'yayin' && !veriGecildi(y) ? { ...y.isler, [KAYNAK_SORULDU]: true } : y.isler,
+    isler: isaret ? { ...y.isler, [isaret]: true } : y.isler,
     tamam: biter ? { ...tamam, izinler: true } : tamam,
   };
 }

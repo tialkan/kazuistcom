@@ -60,7 +60,7 @@ test('a student who collects data gets the stage after the permissions, in the w
   await expect(detay(page)).toContainText('Araştırma Uygulama İzinleri Yönergesi m. 14/5');
   // The instrument is approved: the first job is to see it work, not to change it.
   await expect(detay(page)).toContainText('değiştirmeden önce izni veren kurula');
-  await expect(detay(page)).toContainText('veli onamı gelmeden başlamayın');
+  await expect(detay(page)).toContainText('kurulun istediği onaylar gelmeden başlamayın');
   await expect(detay(page)).toContainText('Çözümleme adımlarınız boş');
   await expect(page.getByLabel('Veri gelince sırasıyla hangi işlemleri yapacaksınız?')).toBeVisible();
   await page.getByLabel(YONTEM).selectOption('nitel');
@@ -91,7 +91,7 @@ test('a student who works with published texts collects sources, without consent
   await expect(simdi(page)).toContainText('Seçim ve eleme ölçütünüzü yazın');
   await ac(page, KAYNAK);
   await expect(detay(page).locator('input[type=checkbox]')).toHaveCount(3);
-  await expect(detay(page)).not.toContainText(/onam|açık rıza|ham veri|katılımcı/i);
+  await expect(detay(page)).not.toContainText(/onam|açık rıza|ham veri|katılımcı|izin|saklama/i);
   await page.getByRole('button', { name: 'Bu işe git' }).click();
   const olcut = page.getByLabel('Seçim ve eleme ölçütünüz ne?');
   await expect(olcut).toBeFocused();
