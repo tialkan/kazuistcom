@@ -39,7 +39,8 @@ etkinleştirilmeden önce bu tablo yeni sürümle güncellenir ve 3. bölümdeki
 
 Bazı özellikler, istediğiniz hizmeti sunmak için tarayıcınızın oturum deposunu (sessionStorage), yerel
 deposunu (localStorage) veya veri tabanını (IndexedDB) kullanır. Aşağıdaki kayıtlar cihazınızda
-kalır, sunucumuza gönderilmez. Hepsini tarayıcı ayarlarınızdan silebilirsiniz.
+kalır, sunucumuza gönderilmez. Hepsini tarayıcı ayarlarınızdan silebilirsiniz. Ana sayfa, sizi kaldığınız yere götürmek için bu
+tarayıcıda yol haritası ya da taslak kaydı olup olmadığına bakar; kaydın içeriğini okumaz.
 
 | Anahtar | Ne işe yarar | Nerede ve ne kadar kalır |
 |---|---|---|

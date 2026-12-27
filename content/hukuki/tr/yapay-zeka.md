@@ -63,9 +63,12 @@ yapabilir.
 ### Maskelemenin yakalayamadıkları
 
 Adlar kurallarla tanınır: unvanla yazılan adlar (Av., Dr., Sayın gibi) ve bilinen bir ön adla birlikte yazılan
-soyadları. Tek başına yazılan ad ya da soyadı, listede olmayan adlar ve yabancı adlar gözden kaçabilir. Adres, doğum
-tarihi, öğrenci numarası ve dosya numarası maskelenmez. Alışılmadık biçimde yazılmış bir numara ya da adres de gözden
-kaçabilir. Bir kişi adı geçmeden de olay ayrıntısından tanınabilir.
+soyadları. Tek başına yazılan ad ya da soyadı, listede olmayan adlar ve yabancı adlar gözden kaçabilir. Alışılmadık
+biçimde yazılmış bir numara ya da adres de gözden kaçabilir. Bir kişi adı geçmeden de olay ayrıntısından tanınabilir.
+
+"Kazu'ya sor" bunlara ek olarak doğum tarihini, kapı numarasıyla yazılmış adresi ve önünde ne olduğu yazan öğrenci, hasta,
+protokol ya da sicil numarasını maskelemeye çalışır. Kaynak gösterdiğiniz yazarların adı, kurum adları ve dosya numarası
+maskelenmez. Öbür yapay zekâ özelliklerinde adres, doğum tarihi, öğrenci numarası ve dosya numarası maskelenmez.
 
 Bu yüzden "Kazu'ya sor" demeden önce:
 
@@ -94,7 +97,8 @@ bazı modeller o zaman kullanılamayabilir.
    Çalışmanızın kendiliğinden kaydedilmesi Kazu'ya metin göndermez.
 2. İlk kullanımda gidecek metin gösterilir ve göndermek isteyip istemediğiniz sorulur. Cevabınız bu tarayıcıda
    hatırlanır. Sonraki kullanımlarda gidecek metni isterseniz önizlemede açabilirsiniz. Metinde öğrenci numarası
-   olabilecek uzun bir sayı varsa metin yeniden gösterilir ve sorulur. Bu sayı gizlenmez.
+   olabilecek uzun bir sayı varsa metin yeniden gösterilir ve sorulur; bu sayı gizlenmez. Bir kişiyi ya da
+   küçük bir kurumu gösterebilecek sözcükler de listelenir, işaretlediğiniz sözcük gizlenir.
 3. O adımda yazdıklarınız ya da yazım masasında seçtiğiniz bölüm, gerektiğinde araştırma sorunuzla birlikte gider; bütün
    çalışmanız gitmez. Yanında çalışma türünüz ya da yol haritasındaki programınız ve yarıyılınız, seçtiyseniz çalışma
    alanınız ve doktora tezinizin hedeflediği nitelik de gider; önizleme bunları da gösterir. Bir seferde en çok 13.000

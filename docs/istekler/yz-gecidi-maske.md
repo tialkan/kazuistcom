@@ -1,5 +1,7 @@
 # İstek: maske genişleyince eskiyen cümleler
 
+Durum: **işlendi** (28 Aralık 2026, orkestra). Metinler taslaktır, onayı Tarık'tadır.
+
 1. İsteyen: yz-gecidi, dal `yz-gecidi/maske-2`, 28 Aralık 2026.
 2. Gerekçe: "Kazu'ya sor" artık daha çok bilgiyi maskeliyor ve karar veremediği sözcükleri öğrenciye soruyor. Aşağıdaki cümleler
    eksik kaldı. Dal bu dosyalara dokunmadı. `/ara` maskesi değişmedi; ortak cümleler iki akışı ayırmalıdır.
