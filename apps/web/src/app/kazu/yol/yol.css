@@ -89,6 +89,30 @@ small.yol-uyari {
   margin-top: 10px;
 }
 
+.yol-uyari ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.yol-uyari li {
+  padding: 3px 0;
+}
+.yol-bekleyen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+}
+.kazu .yol-bekleyen button,
+.kazu .yol-acik-is button {
+  min-height: 44px;
+}
+.yol-meb a {
+  display: inline-block;
+  padding: 4px 0;
+  color: inherit;
+}
+
 /* the university's rule */
 .kural-kapali h4 {
   margin: 12px 0 4px;

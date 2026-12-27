@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
+  acikIsler,
   alanYaz,
   asamaIsaretle,
   beyanBilgisi,
@@ -34,6 +35,7 @@ import {
   VERI_KAYNAKLARI,
   veriKaynagiIsaretle,
   veriKaynaklari,
+  yayinaDayali,
   yontemi,
   type Asama,
   type AsamaId,
@@ -42,7 +44,7 @@ import {
   type Yontem,
 } from '../_cekirdek/yolculuk.ts';
 import type { PmDugum } from '../_cekirdek/analiz.ts';
-import type { Kimden } from '../_cekirdek/duzeltme.ts';
+import { bekleyenler, type Kimden } from '../_cekirdek/duzeltme.ts';
 import { bagi, tarayiciDeposu, yerelKopya, type Bag, type Belge, type Icerik } from '../_cekirdek/hesap.ts';
 import { Ayrilanlar } from '../_editor/Ayrilanlar.tsx';
 import type { Ayrilan } from '../_editor/depo.ts';
@@ -64,6 +66,7 @@ import {
   EnstituOzeti,
   GeriDonusTeklifi,
   Kart,
+  MebIzni,
   NitelikSec,
   OneriKarari,
   SAVUNMA_KARARI,
@@ -93,7 +96,8 @@ type AsamaMetni = { ad: string; ne: string; is: Record<string, string>; alan?: R
 /**
  * A master's proposal shares the fields of the doctoral one; its text and jobs are its own. At the defence only hints
  * differ, by level and by method: the label goes to the model with the answer, the hint does not. The labels of the data
- * stage may follow the method, because nothing of that stage is sent.
+ * stage may follow the method, because nothing of that stage is sent. With published texts only, the stage is about
+ * sources; with a permission, its first job no longer invites a change of the approved instrument.
  */
 function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
   const yl = y.duzey === 'yl';
@@ -111,12 +115,14 @@ function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
       },
     };
   }
-  if (id === 'veri' && yontem) {
-    const m = Y.asama.veri;
+  if (id === 'veri' && yayinaDayali(y)) return Y.asamaYayin.veri;
+  if (id === 'veri') {
+    const m = izinGerekir(y) ? izinliVeri(yontem) : Y.asama.veri;
+    if (!yontem) return m;
     const f: YontemFarki = Y.yontem.veri[yontem];
     return {
       ...m,
-      is: { ...m.is, '1': f.deneme, ...(f.plan ? { '2': f.plan } : {}) },
+      is: { ...m.is, ...(izinGerekir(y) ? {} : { '1': f.deneme }), ...(f.plan ? { '2': f.plan } : {}) },
       alan: {
         ...m.alan,
         cozum: { ...m.alan.cozum, etiket: f.cozum },
@@ -127,10 +133,26 @@ function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
   }
   return Y.asama[id];
 }
+/** The data stage of a student whose instrument was approved. A laboratory or a text still has its own first trial. */
+function izinliVeri(yontem: Yontem | null): typeof Y.asama.veri {
+  const m = Y.asama.veri;
+  const kendi = yontem === 'deney' || yontem === 'metin' ? Y.yontem.veri[yontem].deneme : null;
+  return {
+    ...m,
+    is: { ...m.is, '1': kendi ? `${kendi} ${Y.veri.degisiklik}` : Y.veri.denemeIzinli },
+    alan: { ...m.alan, deneme: { ...m.alan.deneme, etiket: Y.veri.denemeIzinliAlan } },
+  };
+}
 /** The jobs of a stage as the student sees them, in order. */
 function isleri(id: AsamaId, y: Yolculuk): [string, string][] {
   const { is } = metin(id, y);
   return isSirasi(id, Object.keys(is), y).map((n) => [n, is[n] ?? '']);
+}
+/** Those of them that are still open. The permissions show their jobs only when a permission is certain. */
+function acikIsleri(id: AsamaId, y: Yolculuk): [string, string][] {
+  if (id === 'izinler' && !izinGerekir(y)) return [];
+  const { is } = metin(id, y);
+  return acikIsler(id, Object.keys(is), y).map((n) => [n, is[n] ?? '']);
 }
 /** Fills in the article a text rests on; a master's and a doctorate rest on different ones. */
 const maddeli = (s: string, d: Duzey) => doldur(s, metinMaddeleri(d));
@@ -145,6 +167,7 @@ const ALAN_TURU: Record<string, 'date' | 'text'> = {
 const alanNo = (a: AsamaId, k: string) => `kazu-alan-${a}-${k}`;
 const isNo = (a: AsamaId, n: string) => `kazu-is-${a}-${n}`;
 const TAMAMLA = 'kazu-tamamla';
+const DUZELTME_KARTI = 'kazu-duzeltme-karti';
 /** Not an element: the job is done on a line of the correction list. */
 const LISTE = 'duzeltme-listesi';
 /** Whose requests a stage brings. */
@@ -466,7 +489,7 @@ function ilkIs(id: AsamaId, y: Yolculuk): { metin: string; yer: string } {
     return veriKaynaklari(y).length
       ? { metin: Y.izin.sorIs, yer: TAMAMLA }
       : { metin: Y.izin.ilkIs, yer: alanNo(id, 'veri') };
-  const [n, is] = isleri(id, y).find(([k]) => !y.isler[`${id}.${k}`]) ?? [];
+  const [n, is] = acikIsleri(id, y)[0] ?? [];
   if (!n || !is) return { metin: Y.sonIs, yer: TAMAMLA };
   const alan = isAlani(id, n);
   if (alan === 'duzeltme') return { metin: maddeli(is, y.duzey), yer: LISTE };
@@ -528,6 +551,7 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
   const asama = liste.find((a) => a.id === secili) ?? simdi ?? liste[0];
   const is = simdi ? ilkIs(simdi.id, y) : null;
   const eksik = izinEksik(y);
+  const bekleyen = bekleyenler(duzeltme.satirlar).length;
   const alan = disiplini(y);
   if (!asama) return null;
   return (
@@ -586,6 +610,21 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
             }}
           />
         )}
+        {bekleyen ? (
+          <p className="yol-bekleyen">
+            <span>{doldur(Y.bekleyen, { n: bekleyen })}</span>
+            <button
+              type="button"
+              className="kazu-ikincil"
+              onClick={() => {
+                setListeAcik(true);
+                setHedef({ yer: DUZELTME_KARTI });
+              }}
+            >
+              {Y.bekleyenAc}
+            </button>
+          </p>
+        ) : null}
         <KuralIsi />
       </section>
       <div className="yol-kartlar">
@@ -600,6 +639,7 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
         <EnstituKarti y={y} guncelle={guncelle} acik={enstituAcik} onAcik={setEnstituAcik} />
         <div className="yol-genis">
           <Kart
+            kimlik={DUZELTME_KARTI}
             baslik={tr.duzeltme.baslik}
             sayac={duzeltmeSayaci(duzeltme)}
             acik={listeAcik}
@@ -701,8 +741,18 @@ function AsamaAyrinti({
   }, []);
   const isaretle = (n: string, acik: boolean) =>
     guncelle((s) => ({ ...s, isler: isaret(s.isler, `${a.id}.${n}`, acik) }));
+  const acik = acikIsleri(a.id, y);
+  // Finishing with open jobs is allowed, but asked about once.
+  const [soruluyor, setSoruluyor] = useState(false);
+  const soruRef = useRef<HTMLDivElement>(null);
+  const sorusu = soruluyor && acik.length > 0 && !y.tamam[a.id];
+  useEffect(() => {
+    if (sorusu) soruRef.current?.focus();
+  }, [sorusu]);
   const tamamla = () => {
     const bitti = !y.tamam[a.id];
+    if (bitti && acik.length && !sorusu) return setSoruluyor(true);
+    setSoruluyor(false);
     const yeni = asamaIsaretle(y, a.id, bitti);
     guncelle(yeni);
     if (bitti) onSonraki(yeni);
@@ -754,6 +804,7 @@ function AsamaAyrinti({
         />
       ) : null}
       {a.id === 'izinler' ? <VeriKaynagi y={y} guncelle={guncelle} onSonraki={() => onSonraki(y)} /> : null}
+      {a.id === 'izinler' && kaynaklar.includes('insan') ? <MebIzni /> : null}
       {izinEksik(y) && (a.id === 'izinler' || a.id === 'veri' || a.id === 'yazim') ? (
         <div className="yol-uyari" role="note">
           <p>{Y.izin.eksik}</p>
@@ -899,7 +950,40 @@ function AsamaAyrinti({
         ) : null}
       </p>
       {a.id === 'veri' && !(y.alanlar['veri.cozum'] ?? '').trim() ? <p>{Y.veri.cozumBos}</p> : null}
-      {tamamlanir ? (
+      {sorusu ? (
+        <div
+          ref={soruRef}
+          tabIndex={-1}
+          className="yol-uyari yol-acik-is"
+          role="group"
+          aria-labelledby="kazu-acik-is"
+        >
+          <p id="kazu-acik-is">
+            <strong>{doldur(Y.acikIs.baslik, { n: acik.length, toplam: isleri(a.id, y).length })}</strong>
+          </p>
+          <ul>
+            {acik.map(([n, ad]) => (
+              <li key={n}>{maddeli(ad, y.duzey)}</li>
+            ))}
+          </ul>
+          <p>{Y.acikIs.ne}</p>
+          <p className="kazu-sor__eylem">
+            <button
+              type="button"
+              className="kazu-birincil"
+              onClick={() => {
+                setSoruluyor(false);
+                document.getElementById(isNo(a.id, acik[0]?.[0] ?? ''))?.focus();
+              }}
+            >
+              {Y.acikIs.don}
+            </button>
+            <button type="button" className="kazu-ikincil" onClick={tamamla}>
+              {Y.acikIs.gec}
+            </button>
+          </p>
+        </div>
+      ) : tamamlanir ? (
         <button
           id={TAMAMLA}
           type="button"

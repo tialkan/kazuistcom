@@ -4,7 +4,7 @@ import { useId } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   alanYaz,
-  veriKaynaklari,
+  yayinaDayali,
   YONTEM,
   YONTEMLER,
   yontemi,
@@ -23,7 +23,7 @@ export function YontemSec({
   guncelle: (d: (onceki: Yolculuk) => Yolculuk) => void;
 }) {
   const kimlik = useId();
-  if (veriKaynaklari(y).includes('yayin')) return null;
+  if (yayinaDayali(y)) return null;
   const secili = yontemi(y);
   return (
     <label className="kazu-alan">
