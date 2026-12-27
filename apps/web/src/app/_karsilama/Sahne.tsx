@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { preload } from 'react-dom';
-import { ARALIK, HARFLER, KUM_DESEN, logoUrl, sahneKur, type SahneSecenek } from './sahne.ts';
+import { ARALIK, HARFLER, KUM_DESEN, sahneKur, type SahneSecenek } from './sahne.ts';
 
 /** Up to this shape gok-dar.webp (842 x 1343, cut from the middle of gok.webp) covers the screen by its height. */
 const DAR = '(max-aspect-ratio: 5/8)';
@@ -45,18 +45,44 @@ function Kelime() {
     </div>
   );
 }
+
+/** The same letters in the top bar, IST in sun yellow. In the server's HTML, so the link is seen without scripts too. */
+function Logo({ ad }: { ad: string }) {
+  let ax = 0;
+  return (
+    <svg className="kzw-logo" viewBox={`-2 -2 ${KW + 4} 304`} role="img" aria-label={ad}>
+      {HARFLER.map((h, i) => {
+        const x = ax;
+        ax += h[0] + ARALIK;
+        const renk = i >= 4 ? '#fcd322' : '#fff';
+        return (
+          <path
+            key={i}
+            d={h[2]}
+            transform={`translate(${x})`}
+            {...(h[1] === 's'
+              ? { fill: 'none', stroke: renk, strokeWidth: 34 }
+              : { fill: renk, fillRule: h[1] === 'e' ? 'evenodd' : 'nonzero' })}
+          />
+        );
+      })}
+    </svg>
+  );
+}
 import './karsilama.css';
 
-/** Full-screen welcome scene; `ust` is the right side of the top bar, `children` sit above the scene. */
+/** Full-screen welcome scene; `ust` is the right side of the top bar, `alt` the strip at its foot, `children` sit above the scene. */
 export function Sahne({
   secenek,
   logoAlt,
   ust,
+  alt,
   children,
 }: {
   secenek: SahneSecenek;
   logoAlt: string;
   ust?: ReactNode;
+  alt?: ReactNode;
   children?: ReactNode;
 }) {
   // The sky is the first paint; fetch it ahead of the stylesheet that names it.
@@ -66,11 +92,9 @@ export function Sahne({
   preload('/karsilama/gok.webp', { as: 'image', fetchPriority: 'high', media: `not all and ${DAR}` });
   preload('/karsilama/dag.webp', { as: 'image', fetchPriority: 'high' });
   const kok = useRef<HTMLDivElement>(null);
-  const [logo, setLogo] = useState('');
   const { kelime, gunes, yazilar } = secenek;
   const yaziAnahtar = yazilar?.join('|') ?? '';
   useEffect(() => {
-    setLogo(logoUrl(2));
     const el = kok.current;
     if (!el) return;
     // Start the motion once the page has loaded and the browser is idle: the scene brings its own pictures, and on a
@@ -141,14 +165,11 @@ export function Sahne({
       {children}
       <div className="kzw-ust">
         <a href="/">
-          {logo ? (
-            <img className="kzw-logo" src={logo} alt={logoAlt} />
-          ) : (
-            <span className="kzw-gizli">{logoAlt}</span>
-          )}
+          <Logo ad={logoAlt} />
         </a>
         {ust}
       </div>
+      {alt}
     </div>
   );
 }
