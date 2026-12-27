@@ -22,7 +22,6 @@ import {
   savunmaKarariYaz,
   enstituAdresi,
   gorunenAsamalar,
-  isAlani,
   isSirasi,
   izinEksik,
   izlemeEksik,
@@ -607,58 +606,6 @@ describe('the setup form', () => {
   it('does not ask for an empty form that it then refuses', () => {
     expect(tr.yol.kur.bitenlerIpucu).not.toMatch(/boş bırak/);
     expect(tr.yol.kur.bitenlerIpucu).toContain('"Hiçbiri"');
-  });
-});
-
-describe('the next job', () => {
-  it('leads to a field that exists', () => {
-    const alanli: string[] = [];
-    const yl = { is: tr.yol.asamaYl.oneri.is, alan: { ...tr.yol.asama.oneri.alan, sonTarih: {} } };
-    for (const [id, a] of [
-      ...Object.entries(tr.yol.asama),
-      ['oneri', yl],
-      ['veri', tr.yol.asamaYayin.veri],
-    ] as [AsamaId, { is: object; alan?: object }][])
-      for (const n of Object.keys(a.is)) {
-        const alan = isAlani(id, n);
-        if (!alan) continue;
-        alanli.push(`${id}.${n}`);
-        if (alan === 'masa') expect(['yazim', 'teslim']).toContain(id);
-        else if (alan === 'duzeltme') expect(['izleme', 'yazim', 'sonrasi']).toContain(id);
-        else expect(Object.keys(a.alan ?? {}), `${id}.${n}`).toContain(alan);
-      }
-    // Every stage with fields leads its first own job there, or this list is wrong.
-    expect(new Set(alanli.map((x) => x.split('.')[0]))).toEqual(
-      new Set([
-        'danisman',
-        'konu',
-        'yeterlik',
-        'oneri',
-        'izinler',
-        'veri',
-        'izleme',
-        'yazim',
-        'teslim',
-        'savunma',
-        'sonrasi',
-      ]),
-    );
-  });
-
-  it('has a place to write for every job that says to write', () => {
-    const yaz = /(?<!\p{L})(?:yazın|yazılı tutun|yazıp)(?!\p{L})/u;
-    const isler = [
-      ...Object.entries(tr.yol.asama).flatMap(([id, a]) =>
-        Object.entries(a.is).map(([n, s]) => [id, n, s] as const),
-      ),
-      ...Object.entries(tr.yol.asamaYl.oneri.is).map(([n, s]) => ['oneri', n, s] as const),
-      ...Object.entries(tr.yol.asamaYayin.veri.is).map(([n, s]) => ['veri', n, s] as const),
-    ].filter(([, , s]) => yaz.test(s));
-    expect(isler.length).toBeGreaterThan(10);
-    expect(isler.filter(([id, n]) => !isAlani(id as AsamaId, n)).map(([id, n]) => `${id}.${n}`)).toEqual([
-      // the calendar of the student, not a text
-      'izleme.1',
-    ]);
   });
 });
 

@@ -26,28 +26,19 @@ import {
   type GeriDonus,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
+import { doldur, gun } from './asama-metni.ts';
 
 const Y = tr.yol;
 type Guncelle = (d: (onceki: Yolculuk) => Yolculuk) => void;
-const doldur = (s: string, v: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (m, k: string) => String(v[k] ?? m));
-const gun = (iso: string) =>
-  new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 export const enstituNo = (k: string) => `kazu-enstitu-${k}`;
 
-/** The jury's decision, where the last card leads. */
-export const SAVUNMA_KARARI = 'kazu-savunma-karari';
-
 export function Kart({
-  kimlik,
   baslik,
   sayac,
   acik,
   onAcik,
   children,
 }: {
-  /** For a link from elsewhere on the page; the summary takes the focus. */
-  kimlik?: string;
   baslik: string;
   sayac: string;
   acik: boolean;
@@ -56,7 +47,7 @@ export function Kart({
 }) {
   return (
     <details className="yol-kart" open={acik} onToggle={(e) => onAcik(e.currentTarget.open)}>
-      <summary id={kimlik}>
+      <summary>
         {baslik} <small className="kazu-soluk">{sayac}</small>
       </summary>
       {children}
@@ -208,13 +199,21 @@ export function EnstituKarti({
 }
 
 /** The same answers where they are needed: before the thesis is handed in. */
-export function EnstituOzeti({ y, onAc }: { y: Yolculuk; onAc: () => void }) {
+export function EnstituOzeti({
+  y,
+  onAc,
+  basliksiz = false,
+}: {
+  y: Yolculuk;
+  onAc: () => void;
+  basliksiz?: boolean;
+}) {
   const E = Y.enstitu;
   const dolu = ENSTITU_KURALLARI.filter((k) => enstituKurali(y, k));
   const eksik = ENSTITU_KURALLARI.filter((k) => !enstituKurali(y, k));
   return (
     <>
-      <h3>{E.baslik}</h3>
+      {basliksiz ? null : <h3>{E.baslik}</h3>}
       {dolu.length ? (
         <dl className="yol-ozet">
           {dolu.map((k) => (
@@ -248,11 +247,11 @@ export function EnstituOzeti({ y, onAc }: { y: Yolculuk; onAc: () => void }) {
 /** Read on 27 December 2026. It repealed the circular 2024/41 (art. 20), copies of which are still in circulation. */
 const MEB_YONERGESI = 'https://mevzuat.meb.gov.tr/dosyalar/2275.pdf';
 /** What the ministry of education asks of a study in its schools, on top of the ethics board. */
-export function MebIzni() {
+export function MebIzni({ basliksiz = false }: { basliksiz?: boolean }) {
   const M = Y.izin.meb;
   return (
     <div className="yol-meb">
-      <h3>{M.baslik}</h3>
+      {basliksiz ? null : <h3>{M.baslik}</h3>}
       <p>{M.ne}</p>
       <ul className="yol-sonuc">
         {Object.entries(M.liste).map(([n, s]) => (
@@ -270,13 +269,21 @@ export function MebIzni() {
 }
 
 /** The committee's decision on a doctoral proposal and the last day that follows from it. */
-export function OneriKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }) {
+export function OneriKarari({
+  y,
+  guncelle,
+  basliksiz = false,
+}: {
+  y: Yolculuk;
+  guncelle: Guncelle;
+  basliksiz?: boolean;
+}) {
   const K = Y.karar;
   const karar = oneriKarari(y);
   const son = oneriKararSonGun(y);
   return (
     <div className="kazu-yol__tarih">
-      <h3>{K.baslik}</h3>
+      {basliksiz ? null : <h3>{K.baslik}</h3>}
       <label className="kazu-alan">
         <span>{K.soru}</span>
         <select
@@ -322,7 +329,6 @@ export function SavunmaKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle
       <label className="kazu-alan">
         <span>{K.soru}</span>
         <select
-          id={SAVUNMA_KARARI}
           value={karar ?? ''}
           onChange={(e) => {
             const v = SAVUNMA_KARARLARI.find((k) => k === e.target.value) ?? null;

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
-import { tamamla } from './_kazu-yol.ts';
+import { asamaAc, asamalariAc, haritaya, simdikiAsama, tamamla } from './_kazu-yol.ts';
 
 /**
  * The stage "collecting and analysing data" and the question about the method: who sees them, that nothing of them
@@ -11,6 +11,7 @@ const YOL = 'kazu.yol.v1';
 const VERI = 'Veri toplama ve çözümleme';
 const KAYNAK = 'Kaynak toplama ve çözümleme';
 const YONTEM = 'Sorunuzu neyle cevaplayacaksınız?';
+const YAYIN_YONTEMI = 'Yayımlanmış kaynakları nasıl çözümleyeceksiniz?';
 const GIZLI = 'zümrütanka';
 
 const isaretli = (idler: string[]) => Object.fromEntries(idler.map((id) => [id, true]));
@@ -40,20 +41,21 @@ const kayit = (page: Page) => page.evaluate((k) => localStorage.getItem(k) ?? ''
 const simdi = (page: Page) => page.getByRole('region', { name: 'Şimdi' });
 const asamalar = (page: Page) => page.getByRole('navigation', { name: 'Aşamalar' });
 const detay = (page: Page) => page.locator('.kazu-yol__asama');
-const ac = (page: Page, ad: string) => asamalar(page).getByRole('button', { name: ad }).click();
+const ac = asamaAc;
 
 test('a student who collects data gets the stage after the permissions, in the words of the method', async ({
   page,
 }) => {
   await koy(page, yolculuk(ONCE.slice(0, -1), {}));
   await page.goto('/kazu/yol', HAZIR);
+  await asamalariAc(page);
   await expect(asamalar(page)).not.toContainText(VERI);
+  await simdikiAsama(page);
   await page.getByRole('checkbox', { name: /İnsandan/ }).check();
-  await expect(asamalar(page)).toContainText(VERI);
   await page.getByLabel('Onay tarihi').fill('2026-12-01');
   await page.getByLabel('Onay sayısı').fill('E-1');
   await tamamla(page);
-  await expect(simdi(page)).toContainText(VERI);
+  await expect(page.getByRole('heading', { level: 2, name: VERI })).toBeFocused();
 
   await expect(detay(page)).toContainText('Yönetmelikte ayrı bir aşama değildir');
   await expect(detay(page)).toContainText('açık rızasını alın');
@@ -73,9 +75,14 @@ test('a student who collects data gets the stage after the permissions, in the w
   await expect(page.getByLabel(YONTEM)).toHaveValue('nitel');
   await expect(page.getByLabel(/^Kodlamaya nereden başlayacaksınız/)).toHaveValue('Önce açık kodlama.');
   await tamamla(page);
+  await haritaya(page);
   await expect(simdi(page)).toContainText('Araştırma ve yazım');
 
+  // The method belongs to the proposal; the topic asks neither for it nor about it.
   await ac(page, 'Tez konusu ve araştırma sorusu');
+  await expect(page.getByLabel(YONTEM)).toHaveCount(0);
+  await expect(detay(page)).not.toContainText('Kimi ya da neyi, hangi amaçla seçtiniz?');
+  await ac(page, 'Tez önerisi');
   await expect(detay(page)).toContainText('Kimi ya da neyi, hangi amaçla seçtiniz?');
   await page.getByLabel(YONTEM).selectOption('');
   await expect(detay(page)).toContainText('ne anlama geldiğini mi soruyor?');
@@ -86,19 +93,20 @@ test('a student who works with published texts collects sources, without consent
 }) => {
   await koy(page, yolculuk(ONCE.slice(0, -1), { 'kur.yontem': 'nicel', 'veri.cozum': 'Eski not.' }));
   await page.goto('/kazu/yol', HAZIR);
+  await simdikiAsama(page);
   await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
+  await haritaya(page);
   await expect(simdi(page)).toContainText(KAYNAK);
-  await expect(simdi(page)).toContainText('Seçim ve eleme ölçütünüzü yazın');
+  await expect(simdi(page)).toContainText('Hangi kaynağı alacak, hangisini eleyeceksiniz?');
   await ac(page, KAYNAK);
   await expect(detay(page).locator('input[type=checkbox]')).toHaveCount(3);
   await expect(detay(page)).not.toContainText(/onam|açık rıza|ham veri|katılımcı|izin|saklama/i);
-  await page.getByRole('button', { name: 'Bu işe git' }).click();
   const olcut = page.getByLabel('Seçim ve eleme ölçütünüz ne?');
-  await expect(olcut).toBeFocused();
   await olcut.fill('Son on yılın kararları.');
   // Written while the source was another one, for the same question: it is shown, not lost.
   await expect(page.getByLabel(/^Her kaynakta neyi/)).toHaveValue('Eski not.');
   await tamamla(page);
+  await haritaya(page);
   await expect(simdi(page)).toContainText('Araştırma ve yazım');
   await page.reload(HAZIR);
   await ac(page, KAYNAK);
@@ -107,11 +115,18 @@ test('a student who works with published texts collects sources, without consent
     await ac(page, ad);
     await expect(page.getByRole('heading', { level: 2, name: ad })).toBeVisible();
     await expect(page.getByLabel(YONTEM)).toHaveCount(0);
+    // The proposal asks which of the two ways published texts leave; the old answer is not one of them.
+    await expect(page.getByLabel(YAYIN_YONTEMI)).toHaveCount(ad === 'Tez önerisi' ? 1 : 0);
     await expect(page.locator('main')).not.toContainText(VERI);
     await expect(page.locator('main')).not.toContainText('Kaç kayıt ya da katılımcı gerekiyor');
   }
-  await ac(page, 'Tez konusu ve araştırma sorusu');
+  await ac(page, 'Tez önerisi');
   await expect(detay(page)).toContainText('Hangi kaynakları neden dışarıda bıraktınız?');
+  // A review that counts or combines results gets questions and a label of its own.
+  await page.getByLabel(YAYIN_YONTEMI).selectOption('derleme');
+  await expect(detay(page)).toContainText('Hangi çalışmaları alacağınızı taramadan önce yazdınız mı?');
+  await ac(page, KAYNAK);
+  await expect(page.getByLabel(/^Her kaynaktan hangi sayıyı ya da kategoriyi/)).toHaveValue('Eski not.');
   // The note waits, should the source change again.
   expect(await kayit(page)).toContain('Eski not.');
 });
@@ -132,6 +147,8 @@ test('nothing of the stage and no method is previewed, sent to the model or, wit
       ['deneme', 'cozum', 'ulasilan', 'saklama', 'sapma'].map((k) => [`veri.${k}`, `${GIZLI} ${k}`]),
     ),
     'kur.yontem': 'nitel',
+    // The new questions of the method and the small questions stay on the device too.
+    ...Object.fromEntries(['konu.alt', 'oneri.arac', 'oneri.yaklasim'].map((k) => [k, `${GIZLI} ${k}`])),
   };
   /** What the model gets from the topic, the proposal and the desk. */
   const sor = async (alanlar: Record<string, string>) => {
@@ -181,6 +198,7 @@ test('nothing of the stage and no method is previewed, sent to the model or, wit
     await page.goto('/kazu/yol', HAZIR);
     if (alanlar['veri.sapma']) {
       // Typed on the page as well, so the save after typing is watched too.
+      await ac(page, VERI);
       await page.getByLabel(/^Plandan nerede, ne zaman/).fill(`${GIZLI} sonradan`);
       await expect.poll(() => kayit(page)).toContain(`${GIZLI} sonradan`);
     }
@@ -222,6 +240,7 @@ test('a journey and a backup from before the stage go on where they were', async
   await koy(page, yolculuk(ONCE, { 'izinler.veri': 'kapali' }));
   await page.goto('/kazu/yol', HAZIR);
   await expect(simdi(page)).toContainText('Araştırma ve yazım');
+  await asamalariAc(page);
   // Offered in the list, not as the next job.
   await expect(asamalar(page)).toContainText(VERI);
 
@@ -249,17 +268,24 @@ test('a journey and a backup from before the stage go on where they were', async
     await page
       .locator('.kazu-yedekten input')
       .setInputFiles(dosya(yolculuk([...tamam], { 'izinler.veri': 'yayin' })));
-    await expect(asamalar(page)).toContainText(KAYNAK);
+    // The page is drawn again once the file is in, with the list closed.
+    await expect(async () => {
+      await asamalariAc(page);
+      await expect(asamalar(page)).toContainText(KAYNAK, { timeout: 1000 });
+    }).toPass();
     await expect(simdi(page)).toContainText(beklenen);
   }
   await page
     .locator('.kazu-yedekten input')
     .setInputFiles(dosya(yolculuk(bitti, { 'izinler.veri': 'insan' })));
+  // The page congratulated before this file too: the record says when it is in.
+  await expect.poll(() => kayit(page)).toContain('"izinler.veri":"insan"');
   await expect(simdi(page)).toContainText('Tebrikler');
   await page
     .locator('.kazu-yedekten input')
     .setInputFiles(dosya(yolculuk(ONCE.slice(0, 2), { 'konu.soru': 'Yedekteki soru?' })));
   await expect(simdi(page)).toContainText('Tez önerisi');
+  await asamalariAc(page);
   await expect(asamalar(page)).not.toContainText(VERI);
 });
 
@@ -268,12 +294,13 @@ for (const w of WIDTHS)
     await page.setViewportSize({ width: w, height: 900 });
     await koy(page, yolculuk(ONCE.slice(0, -1), {}));
     await page.goto('/kazu/yol', HAZIR);
-    // The list above grows by one stage; the box under the finger must not move away.
+    // The stage grows by jobs and fields; the box under the finger must not move away.
+    await simdikiAsama(page);
     const kutu = page.getByRole('checkbox', { name: /İnsandan/ });
     await kutu.scrollIntoViewIfNeeded();
     const once = await kutu.boundingBox();
     await kutu.check();
-    await expect(asamalar(page)).toContainText(VERI);
+    await expect(page.getByLabel('Onay tarihi')).toBeVisible();
     const sonra = await kutu.boundingBox();
     expect(Math.abs((sonra?.y ?? 0) - (once?.y ?? 0))).toBeLessThan(4);
 

@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import { danismanaSor, danismanaSorulacak, siradakiEkran, sorular } from '../_cekirdek/yol-sorusu.ts';
 import {
-  acikIsler,
   alanYaz,
   asamaIsaretle,
+  ayEkle,
   beyanBilgisi,
   beyanYaz,
   coz,
@@ -15,174 +16,86 @@ import {
   donemIsleri,
   ENSTITU_KURALLARI,
   enstituKurali,
+  geriDonus,
   gorunenAsamalar,
-  isAlani,
-  isSirasi,
   izinEksik,
   izinGerekir,
   izlemeEksik,
   kur,
-  metinMaddeleri,
-  niteligi,
-  geriDonus,
-  oneriKarari,
-  oneriSonGun,
-  ayEkle,
   savunmaKarari,
   sayilmayan,
   simdiki,
-  sure,
-  VERI_KAYNAKLARI,
-  veriKaynagiIsaretle,
   veriKaynaklari,
-  yayinaDayali,
   yontemi,
   type Asama,
   type AsamaId,
-  type Duzey,
   type Yolculuk,
-  type Yontem,
 } from '../_cekirdek/yolculuk.ts';
-import type { PmDugum } from '../_cekirdek/analiz.ts';
-import { bekleyenler, type Kimden } from '../_cekirdek/duzeltme.ts';
+import { bekleyenler, doluSatirlar, type Kimden } from '../_cekirdek/duzeltme.ts';
 import { bagi, tarayiciDeposu, yerelKopya, type Bag, type Belge, type Icerik } from '../_cekirdek/hesap.ts';
 import { Ayrilanlar } from '../_editor/Ayrilanlar.tsx';
 import type { Ayrilan } from '../_editor/depo.ts';
 import { yedekIndir } from '../_editor/Koruma.tsx';
-import { hukukDisi } from '../_cekirdek/disiplin.ts';
+import { acikIsleri, doldur, ilkCumle, isleri, maddeli, metin, sureMetni } from './asama-metni.ts';
+import {
+  Alanlar,
+  AsamaKazu,
+  Dayanak,
+  IsListesi,
+  isNo,
+  IzinUyarisi,
+  Kapali,
+  Tarih,
+  VeriKaynagi,
+  type Guncelle,
+} from './AsamaParcalari.tsx';
 import { Beyan } from './Beyan.tsx';
 import { DisiplinSec, DisiplinSorulari } from './Disiplin.tsx';
 import { DuzeltmeListesi, duzeltmeSayaci, useDuzeltmeler, type YazmaIstegi } from './DuzeltmeListesi.tsx';
 import { HesapCubugu, useHesap } from './Hesap.tsx';
 import { KazuYuzu } from './KazuYuzu.tsx';
-import { KazuyaSor } from './KazuyaSor.tsx';
 import { Kur, type KurCevabi } from './Kur.tsx';
 import { KuralIsi } from './Kural.tsx';
 import { OradaAc } from './OradaAc.tsx';
+import { WordIndir } from './WordIndir.tsx';
 import {
   DonemKarti,
   EnstituKarti,
   enstituNo,
   EnstituOzeti,
   GeriDonusTeklifi,
-  Kart,
   MebIzni,
   NitelikSec,
   OneriKarari,
-  SAVUNMA_KARARI,
   SavunmaKarari,
   Sonuclar,
 } from './YolKartlari.tsx';
+import {
+  BASLIK,
+  KonuBul,
+  MASA,
+  soruBasligi,
+  UstSatir,
+  YeterlikTarihi,
+  YolSorusu,
+  type Yollar,
+} from './YolSorusu.tsx';
 import { YolYedegi } from './YolYedegi.tsx';
 import { YontemSec, YontemSorulari } from './Yontem.tsx';
 import { Kolaj, type KolajAdi } from '../../_kolaj/Kolaj.tsx';
 import { kutu } from './taslak.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
+import { useGorunum } from './yol-gorunumu.ts';
 import { yolAyir, yolKopyalari, yolKopyasiniSil } from './yol-kopyalari.ts';
 import type { KurVerisi } from './kur-verisi.ts';
 
 const Y = tr.yol;
-const YONETMELIK = 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5';
-const ETIK_YONERGE = 'https://www.yok.gov.tr/documents/documents/68fb63b8b2511.pdf';
-const doldur = (s: string, v: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (m, k: string) => String(v[k] ?? m));
-const gun = (iso: string) =>
-  new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
-
-type AlanMetni = { etiket: string; ipucu?: string };
-/** What the method changes in the data stage: two jobs, two labels and a hint. */
-type YontemFarki = { deneme: string; plan?: string; cozum: string; ulasilan: string; sapma?: string };
-type AsamaMetni = { ad: string; ne: string; is: Record<string, string>; alan?: Record<string, AlanMetni> };
-/**
- * A master's proposal shares the fields of the doctoral one; its text and jobs are its own. At the defence only hints
- * differ, by level and by method: the label goes to the model with the answer, the hint does not. The labels of the data
- * stage may follow the method, because nothing of that stage is sent. With published texts only, the stage is about
- * sources; with a permission, its first job no longer invites a change of the approved instrument.
- */
-function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
-  const yl = y.duzey === 'yl';
-  const yontem = yontemi(y);
-  if (yl && id === 'oneri') return { ...Y.asamaYl.oneri, alan: Y.asama.oneri.alan };
-  if (id === 'savunma') {
-    const m = Y.asama.savunma;
-    const orneklem = yontem && (Y.yontem.savunma as Partial<Record<Yontem, string>>)[yontem];
-    return {
-      ...m,
-      alan: {
-        ...m.alan,
-        ...(yl ? { katki: { ...m.alan.katki, ipucu: Y.asamaYl.savunma.ipucu.katki } } : {}),
-        ...(orneklem ? { orneklem: { ...m.alan.orneklem, ipucu: orneklem } } : {}),
-      },
-    };
-  }
-  if (id === 'veri' && yayinaDayali(y)) return Y.asamaYayin.veri;
-  if (id === 'veri') {
-    const m = izinGerekir(y) ? izinliVeri(yontem) : Y.asama.veri;
-    if (!yontem) return m;
-    const f: YontemFarki = Y.yontem.veri[yontem];
-    return {
-      ...m,
-      is: { ...m.is, ...(izinGerekir(y) ? {} : { '1': f.deneme }), ...(f.plan ? { '2': f.plan } : {}) },
-      alan: {
-        ...m.alan,
-        cozum: { ...m.alan.cozum, etiket: f.cozum },
-        ulasilan: { ...m.alan.ulasilan, etiket: f.ulasilan },
-        ...(f.sapma ? { sapma: { ...m.alan.sapma, ipucu: f.sapma } } : {}),
-      },
-    };
-  }
-  return Y.asama[id];
-}
-/** The data stage of a student whose instrument was approved. A laboratory or a text still has its own first trial. */
-function izinliVeri(yontem: Yontem | null): typeof Y.asama.veri {
-  const m = Y.asama.veri;
-  const kendi = yontem === 'deney' || yontem === 'metin' ? Y.yontem.veri[yontem].deneme : null;
-  return {
-    ...m,
-    is: { ...m.is, '1': kendi ? `${kendi} ${Y.veri.degisiklik}` : Y.veri.denemeIzinli },
-    alan: { ...m.alan, deneme: { ...m.alan.deneme, etiket: Y.veri.denemeIzinliAlan } },
-  };
-}
-/** The jobs of a stage as the student sees them, in order. */
-function isleri(id: AsamaId, y: Yolculuk): [string, string][] {
-  const { is } = metin(id, y);
-  return isSirasi(id, Object.keys(is), y).map((n) => [n, is[n] ?? '']);
-}
-/** Those of them that are still open. The permissions show their jobs only when a permission is certain. */
-function acikIsleri(id: AsamaId, y: Yolculuk): [string, string][] {
-  if (id === 'izinler' && !izinGerekir(y)) return [];
-  const { is } = metin(id, y);
-  return acikIsler(id, Object.keys(is), y).map((n) => [n, is[n] ?? '']);
-}
-/** Fills in the article a text rests on; a master's and a doctorate rest on different ones. */
-const maddeli = (s: string, d: Duzey) => doldur(s, metinMaddeleri(d));
-
-/** Fields that are not free text. */
-const ALAN_TURU: Record<string, 'date' | 'text'> = {
-  'izinler.basvuru': 'date',
-  'izinler.onayTarihi': 'date',
-  'izinler.onaySayisi': 'text',
-};
-/** Element ids "the next job" can lead to. */
-/** Enough to recognise a job by, where the full text stands on the same page; "m. 4" ends no sentence. */
-const ilkCumle = (s: string) => /^.*?[.?](?=\s+\p{Lu}|$)/u.exec(s)?.[0] ?? s;
-
-const alanNo = (a: AsamaId, k: string) => `kazu-alan-${a}-${k}`;
-const isNo = (a: AsamaId, n: string) => `kazu-is-${a}-${n}`;
-const TAMAMLA = 'kazu-tamamla';
-const DUZELTME_KARTI = 'kazu-duzeltme-karti';
-/** Not an element: the job is done on a line of the correction list. */
-const LISTE = 'duzeltme-listesi';
 /** Whose requests a stage brings. */
 const KIMDEN_GELIR: Partial<Record<AsamaId, Kimden>> = {
   izleme: 'komite',
   yazim: 'danisman',
   sonrasi: 'juri',
 };
-
-type Guncelle = (d: Yolculuk | ((onceki: Yolculuk) => Yolculuk)) => void;
-/** Stages whose fields Kazu reads; the stage and the instruction share the name. */
-const SORULAN = ['konu', 'yeterlik', 'oneri', 'izleme', 'savunma'] as const;
 
 const hamKayit = (): string | null => {
   try {
@@ -242,7 +155,10 @@ export function YolHaritasi({
       (kurulum ? null : coz(JSON.stringify(yerel.oku()))) ??
       kur(null, kurulum?.duzey ?? 'yl', kurulum?.yariyil ?? 1, kurulum?.bitenler ?? [], kurulum ?? {}),
   );
-  const [kuruyor, setKuruyor] = useState(false);
+  const gorunum = useGorunum<YazmaIstegi>(!!kurulum);
+  const kuruyor = gorunum.g.t === 'program';
+  /** The setup form is answered, or the journey under it is another one now. */
+  const formuKapat = () => kuruyor && gorunum.git({ t: 'harita' }, {}, true);
   const [kayitHatasi, setKayitHatasi] = useState(false);
   const [surum, setSurum] = useState(0);
   // The latest journey: Kazu's answer arrives seconds later and must not undo what was typed meanwhile.
@@ -310,11 +226,18 @@ export function YolHaritasi({
     window.addEventListener('beforeunload', sor);
     return () => window.removeEventListener('beforeunload', sor);
   }, [kaybolur]);
-  // The setup form is gone and the focus with it: go on at the next job.
-  const [kuruldu, setKuruldu] = useState(kurulum ? 1 : 0);
+  // A new view starts at its top, and its heading takes the focus with it.
   useEffect(() => {
-    if (kuruldu) document.getElementById('kazu-simdi')?.focus();
-  }, [kuruldu]);
+    const e = gorunum.gecis ? document.getElementById(gorunum.hedef ?? BASLIK) : null;
+    if (!e) return;
+    e.closest('.kazu')?.scrollTo(0, 0);
+    e.focus({ preventScroll: true });
+    if (gorunum.hedef) e.scrollIntoView({ block: 'center' });
+  }, [gorunum.gecis]);
+  // The form was just sent from the page's own address.
+  useEffect(() => {
+    if (kurulum && location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }, [kurulum]);
   const guncelle: Guncelle = (d) => {
     const yeni = typeof d === 'function' ? d(son.current) : d;
     son.current = yeni;
@@ -328,7 +251,7 @@ export function YolHaritasi({
     if (!yeni || !sakla(yeni, bag)) return false;
     son.current = yeni;
     setY(yeni);
-    setKuruyor(false);
+    formuKapat();
     setSurum((n) => n + 1);
     setKayitHatasi(false);
     return true;
@@ -355,7 +278,7 @@ export function YolHaritasi({
     setYerel(kopya);
     son.current = yeni;
     setY(yeni);
-    setKuruyor(false);
+    formuKapat();
     setSurum((n) => n + 1);
     setGeride(null);
     setKayitHatasi(false);
@@ -399,44 +322,52 @@ export function YolHaritasi({
         <p role="status" className="yol-bildirim">
           {bildirim}
         </p>
-        {geride ? null : <HesapCubugu tur="yolculuk" durum={hesap.durum} islem={hesap.islem} />}
-        <YolYedegi
-          hesapta={hesap.durum?.t === 'kaydedildi'}
-          yolculuk={() => son.current}
-          onAcildi={() => {
-            // The page may hold more than what could be stored, and only what was stored is kept apart by now.
-            if (!kayitHatasi) return yenidenAc();
-            void ekraniAyir('degistirildi').then((oldu) => (oldu ? yenidenAc() : geriKaldi()));
-          }}
-        />
-        <Ayrilanlar
-          liste={kopyalar}
-          adsiz={Y.sekme.adsiz}
-          onAc={(a) => void kopyayiAc(a)}
-          onSil={(a) => {
-            if (window.confirm(Y.sekme.silOnay)) void yolKopyasiniSil(a.no).then(kopyalariOku);
-          }}
-        />
         {kuruyor ? (
-          <Kur
-            key={kurNo}
-            veri={veri}
-            ilk={{
-              duzey: y.duzey,
-              yariyil: y.yariyil,
-              sayilmayan: sayilmayan(y),
-              disiplin: disiplini(y),
-              bitenler: Object.keys(y.tamam) as AsamaId[],
-              soruldu: !!y.durumSoruldu,
-            }}
-            onKur={(c) => {
-              guncelle(kur(son.current, c.duzey, c.yariyil, c.bitenler, c));
-              setKuruyor(false);
-              setKuruldu((n) => n + 1);
-            }}
-          />
+          <>
+            <UstSatir git={gorunum.git} />
+            <Kur
+              key={kurNo}
+              veri={veri}
+              ilk={{
+                duzey: y.duzey,
+                yariyil: y.yariyil,
+                sayilmayan: sayilmayan(y),
+                disiplin: disiplini(y),
+                bitenler: Object.keys(y.tamam) as AsamaId[],
+                soruldu: !!y.durumSoruldu,
+              }}
+              onKur={(c) => {
+                guncelle(kur(son.current, c.duzey, c.yariyil, c.bitenler, c));
+                formuKapat();
+              }}
+            />
+          </>
         ) : (
-          <Harita key={surum} y={y} guncelle={guncelle} onDegistir={() => setKuruyor(true)} />
+          <div className="yol-dar">
+            <Harita key={surum} y={y} guncelle={guncelle} gorunum={gorunum} />
+            {gorunum.g.t === 'harita' ? (
+              <Kapali baslik={Y.soru.arac}>
+                <YolYedegi
+                  hesapta={hesap.durum?.t === 'kaydedildi'}
+                  yolculuk={() => son.current}
+                  onAcildi={() => {
+                    // The page may hold more than what could be stored, and only what was stored is kept apart by now.
+                    if (!kayitHatasi) return yenidenAc();
+                    void ekraniAyir('degistirildi').then((oldu) => (oldu ? yenidenAc() : geriKaldi()));
+                  }}
+                />
+              </Kapali>
+            ) : null}
+            {geride ? null : <HesapCubugu tur="yolculuk" durum={hesap.durum} islem={hesap.islem} />}
+            <Ayrilanlar
+              liste={kopyalar}
+              adsiz={Y.sekme.adsiz}
+              onAc={(a) => void kopyayiAc(a)}
+              onSil={(a) => {
+                if (window.confirm(Y.sekme.silOnay)) void yolKopyasiniSil(a.no).then(kopyalariOku);
+              }}
+            />
+          </div>
         )}
       </div>
     </>
@@ -480,235 +411,267 @@ function GerideUyarisi({
   );
 }
 
-/** Sets or removes one mark; a removed mark leaves no key behind. */
-const isaret = (kayit: Record<string, true>, anahtar: string, acik: boolean): Record<string, true> => ({
-  ...Object.fromEntries(Object.entries(kayit).filter(([k]) => k !== anahtar)),
-  ...(acik ? { [anahtar]: true as const } : {}),
-});
-
-/** The next job of a stage and the element it is done in. */
-function ilkIs(id: AsamaId, y: Yolculuk): { metin: string; yer: string } {
-  if (id === 'izinler' && !izinGerekir(y))
-    return veriKaynaklari(y).length
-      ? { metin: Y.izin.sorIs, yer: TAMAMLA }
-      : { metin: Y.izin.ilkIs, yer: alanNo(id, 'veri') };
-  const [n, is] = acikIsleri(id, y)[0] ?? [];
-  if (!n || !is) return { metin: Y.sonIs, yer: TAMAMLA };
-  const alan = isAlani(id, n);
-  if (alan === 'duzeltme') return { metin: maddeli(is, y.duzey), yer: LISTE };
-  return { metin: maddeli(is, y.duzey), yer: alan ? alanNo(id, alan) : isNo(id, n) };
-}
-
-function sureMetni(a: Asama, y: Yolculuk): { gecti: boolean; metin: string } | null {
-  const s = sure(a, y);
-  if (!s) return null;
-  const ek = sayilmayan(y);
-  const m = doldur(s.tur === 'gecti' && ek ? Y.sure.gectiSayilmayan : Y.sure[s.tur], {
-    // The student counts every semester, so the limit is written on the same count.
-    n: (a.yariyil ?? 0) + ek,
-    madde: a.madde.split(',')[0] ?? a.madde,
-    ...(s.tur === 'kalan' ? { kalan: s.yariyil } : {}),
-  });
-  return {
-    gecti: s.tur === 'gecti',
-    metin:
-      ek && s.tur !== 'gecti'
-        ? `${m}. ${doldur(a.id === 'savunma' ? Y.sure.eklendi : Y.sure.eklendiAra, { s: ek })}`.replace(
-            '..',
-            '.',
-          )
-        : m,
-  };
-}
-
-function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; onDegistir: () => void }) {
+/** One view at a time: the next job with the rest closed under it, a question, a whole stage, or the corrections. */
+function Harita({
+  y,
+  guncelle,
+  gorunum: { g, git, mesaj, yaz },
+}: {
+  y: Yolculuk;
+  guncelle: Guncelle;
+  gorunum: ReturnType<typeof useGorunum<YazmaIstegi>>;
+}) {
   const liste = gorunenAsamalar(y);
   const simdi = simdiki(y);
-  const [secili, setSecili] = useState<AsamaId>(simdi?.id ?? 'sonrasi');
-  // On a phone the stage opens below the list, so a chosen stage takes the focus and scrolls into view.
-  const [odak, setOdak] = useState(false);
-  const sec = (id: AsamaId) => {
-    setSecili(id);
-    setOdak(true);
-  };
-  // Two failed reports in a row end the doctorate (21/4), so a report that is still open is not left behind a closed card.
-  const [donemAcik, setDonemAcik] = useState(
-    () => donemIsleri(y).includes('izleme') && !y.isler[donemAnahtari(y, 'izleme')],
-  );
-  const [enstituAcik, setEnstituAcik] = useState(false);
   const duzeltme = useDuzeltmeler();
-  const [listeAcik, setListeAcik] = useState(false);
-  const [yazma, setYazma] = useState<YazmaIstegi | null>(null);
-  const listeyeYaz = (id: AsamaId) => {
-    setListeAcik(true);
-    setYazma({ kimden: KIMDEN_GELIR[id] ?? 'danisman' });
+  const [enstituAcik, setEnstituAcik] = useState(false);
+  const [donemAcik, setDonemAcik] = useState(false);
+  const a = g.t === 'soru' || g.t === 'liste' ? liste.find((x) => x.id === g.asama) : undefined;
+  const kimden = KIMDEN_GELIR[(a ?? simdi)?.id ?? 'sonrasi'] ?? 'danisman';
+  const yollar: Yollar = {
+    git,
+    duzeltmeye: (yeni) => git({ t: 'duzeltme' }, yeni ? { yaz: { kimden } } : {}),
+    enstituye: () => {
+      setEnstituAcik(true);
+      const ilk = ENSTITU_KURALLARI.find((k) => !enstituKurali(y, k)) ?? ENSTITU_KURALLARI[0];
+      git({ t: 'harita' }, { hedef: enstituNo(ilk) });
+    },
   };
-  // A new object on every tap, so a second tap leads there again.
-  const [hedef, setHedef] = useState<{ yer: string } | null>(null);
-  useEffect(() => {
-    const e = hedef && document.getElementById(hedef.yer);
-    if (!e) return;
-    e.focus({ preventScroll: true });
-    e.scrollIntoView({ block: 'center' });
-  }, [hedef]);
-  const asama = liste.find((a) => a.id === secili) ?? simdi ?? liste[0];
-  const is = simdi ? ilkIs(simdi.id, y) : null;
-  const eksik = izinEksik(y);
+  const { duzeltmeye } = yollar;
+  if (g.t === 'duzeltme')
+    return (
+      <>
+        <UstSatir git={git} />
+        <h2 id={BASLIK} tabIndex={-1}>
+          {tr.duzeltme.baslik}
+        </h2>
+        <p className="kazu-soluk yol-sayac">{duzeltmeSayaci(duzeltme)}</p>
+        <DuzeltmeListesi yaz={yaz ?? null} kimden={kimden} />
+      </>
+    );
+  if (a && g.t === 'soru') {
+    const soru = sorular(a.id, y).find((s) => s.id === g.soru) ?? siradakiEkran(a.id, y);
+    return (
+      <YolSorusu
+        key={`${a.id}/${soru.id}`}
+        a={a}
+        soru={soru}
+        y={y}
+        guncelle={guncelle}
+        mesaj={mesaj}
+        {...yollar}
+      />
+    );
+  }
+  if (a)
+    return (
+      <>
+        <UstSatir {...yollar} />
+        <AsamaAyrinti
+          key={a.id}
+          a={a}
+          y={y}
+          guncelle={guncelle}
+          onSonraki={(yeni) => git({ t: 'liste', asama: simdiki(yeni)?.id ?? 'sonrasi' })}
+          onAsama={(id) => git({ t: 'liste', asama: id })}
+          onDuzeltme={() => duzeltmeye(true)}
+          onEnstitu={yollar.enstituye}
+          onTekTek={() => git({ t: 'soru', asama: a.id, soru: siradakiEkran(a.id, y).id })}
+        />
+      </>
+    );
+
+  const sec = (id: AsamaId) => git({ t: 'soru', asama: id, soru: siradakiEkran(id, y).id });
   const bekleyen = bekleyenler(duzeltme.satirlar).length;
   const alan = disiplini(y);
-  if (!asama) return null;
+  const biten = liste.filter((x) => y.tamam[x.id]).length;
+  const sorulacak = danismanaSorulacak(y);
+  // The list of the stages is closed, so a limit that has passed is said here.
+  const sureler = liste.flatMap((x) => {
+    const s = sureMetni(x, y);
+    return s && (s.gecti || x.id === simdi?.id) ? [{ id: x.id, ...s }] : [];
+  });
+  const is = simdi ? siradakiEkran(simdi.id, y) : null;
+  // Two failed reports in a row end the doctorate (21/4), so a report that is still open is said outside its closed card.
+  const izlemeAcik = donemIsleri(y).includes('izleme') && !y.isler[donemAnahtari(y, 'izleme')];
+  /** The writing is done at the desk, so its stage leads there first. */
+  const masada = simdi?.id === 'yazim';
   return (
     <>
-      <p className="kazu-soluk">
-        {[Y.duzey[y.duzey], `${y.yariyil}. yarıyıl`, ...(alan ? [tr.disiplin.ad[alan]] : [])].join(', ')}{' '}
-        <button type="button" className="kazu-metin-dugme" onClick={onDegistir}>
-          {Y.degistir}
-        </button>
+      <p role="status" className="yol-bildirim">
+        {mesaj}
       </p>
+      <section className="kazu-yol__simdi" aria-labelledby={BASLIK}>
+        <KazuYuzu className="kazu-yuz kazu-yuz--buyuk" />
+        <h2 id={BASLIK} tabIndex={-1}>
+          {Y.simdi}
+        </h2>
+        {bekleyen ? (
+          <>
+            <p className="kazu-yol__buyuk">{Y.soru.duzeltmeIs}</p>
+            <p id="kazu-siradaki">{doldur(Y.bekleyen, { n: bekleyen })}</p>
+            <button
+              type="button"
+              className="kazu-birincil yol-ise-git"
+              aria-describedby="kazu-siradaki"
+              onClick={() => duzeltmeye(false)}
+            >
+              {Y.bekleyenAc}
+            </button>
+            {simdi ? (
+              <p>
+                {Y.soru.yoldakiIs}{' '}
+                <button type="button" className="kazu-metin-dugme" onClick={() => sec(simdi.id)}>
+                  {metin(simdi.id, y).ad}
+                </button>
+              </p>
+            ) : null}
+          </>
+        ) : simdi && is ? (
+          <>
+            <p className="kazu-soluk">{metin(simdi.id, y).ad}</p>
+            <p id="kazu-siradaki" className="kazu-yol__buyuk">
+              {masada ? Y.soru.yaz : soruBasligi(is)}
+            </p>
+            {masada ? (
+              <Link href={MASA} className="kazu-birincil yol-ise-git" aria-describedby="kazu-siradaki">
+                {Y.masayaGit}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="kazu-birincil yol-ise-git"
+                aria-describedby="kazu-siradaki"
+                onClick={() => sec(simdi.id)}
+              >
+                {Y.iseGit}
+              </button>
+            )}
+          </>
+        ) : (
+          <Son y={y} onKarar={() => git({ t: 'soru', asama: 'sonrasi', soru: 'karar' })} />
+        )}
+        {sureler.map((s) => (
+          <p key={s.id} className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>
+            {s.id === simdi?.id ? null : `${metin(s.id, y).ad}: `}
+            {s.metin}
+          </p>
+        ))}
+        {izlemeAcik ? (
+          <p>
+            {Y.soru.izlemeAcik}{' '}
+            <button type="button" className="kazu-metin-dugme" onClick={() => sec('izleme')}>
+              {Y.izlemeUyari.git}
+            </button>
+          </p>
+        ) : null}
+        <p className="yol-yollar">
+          {masada && !bekleyen ? (
+            <button type="button" className="kazu-metin-dugme" onClick={() => sec('yazim')}>
+              {Y.soru.yazSorular}
+            </button>
+          ) : null}
+          <button type="button" className="kazu-metin-dugme" onClick={() => duzeltmeye(true)}>
+            {Y.soru.duzeltmeAldim}
+          </button>
+          {!bekleyen && doluSatirlar(duzeltme.satirlar).length ? (
+            <button type="button" className="kazu-metin-dugme" onClick={() => duzeltmeye(false)}>
+              {tr.duzeltme.ac}
+            </button>
+          ) : null}
+        </p>
+      </section>
       {y.durumSoruldu ? null : (
         <div className="yol-durum">
           <p>{Y.durumYok}</p>
-          <button type="button" className="kazu-ikincil" onClick={onDegistir}>
+          <button type="button" className="kazu-ikincil" onClick={() => git({ t: 'program' })}>
             {Y.durumIsaretle}
           </button>
         </div>
       )}
-      <section className="kazu-yol__simdi" aria-labelledby="kazu-simdi">
-        <KazuYuzu className="kazu-yuz kazu-yuz--buyuk" />
-        <h2 id="kazu-simdi" tabIndex={-1}>
-          {Y.simdi}
-        </h2>
-        {simdi ? (
-          <>
-            <p className="kazu-yol__buyuk">{metin(simdi.id, y).ad}</p>
-            {is ? (
-              <>
-                <p id="kazu-siradaki">
-                  <strong>{Y.siradaki}:</strong> {is.metin}
-                </p>
-                <button
-                  type="button"
-                  className="kazu-birincil yol-ise-git"
-                  aria-describedby="kazu-siradaki"
-                  onClick={() => {
-                    if (is.yer === LISTE) return listeyeYaz(simdi.id);
-                    setSecili(simdi.id);
-                    // The field takes the focus here, not the title of the stage.
-                    setOdak(false);
-                    setHedef({ yer: is.yer });
-                  }}
-                >
-                  {Y.iseGit}
-                </button>
-              </>
-            ) : null}
-          </>
-        ) : (
-          <Son
-            y={y}
-            onKarar={() => {
-              setSecili('sonrasi');
-              setOdak(false);
-              setHedef({ yer: SAVUNMA_KARARI });
-            }}
-          />
-        )}
-        {bekleyen ? (
-          <p className="yol-bekleyen">
-            <span>{doldur(Y.bekleyen, { n: bekleyen })}</span>
-            <button
-              type="button"
-              className="kazu-ikincil"
-              onClick={() => {
-                setListeAcik(true);
-                setHedef({ yer: DUZELTME_KARTI });
-              }}
-            >
-              {Y.bekleyenAc}
+      <div className="yol-kartlar">
+        <Kapali
+          baslik={Y.soru.asamalar.baslik}
+          sayac={doldur(Y.soru.asamalar.sayac, { n: biten, t: liste.length })}
+        >
+          <nav aria-label={Y.asamalar}>
+            <ol className="kazu-asamalar">
+              {liste.map((x, i) => {
+                const s = sureMetni(x, y);
+                return (
+                  <li key={x.id}>
+                    <button
+                      type="button"
+                      className={y.tamam[x.id] ? 'tamam' : ''}
+                      aria-current={simdi?.id === x.id ? 'step' : undefined}
+                      onClick={() => sec(x.id)}
+                    >
+                      <span className="kazu-no">{i + 1}</span>
+                      <span>
+                        {metin(x.id, y).ad}
+                        {y.tamam[x.id] ? <span className="kazu-gizli">, {Y.tamam}</span> : null}
+                        {x.id === 'yazim' ? <small className="kazu-sure">{Y.soru.masada}</small> : null}
+                        {s ? (
+                          <small className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>
+                            {s.metin}
+                          </small>
+                        ) : null}
+                        {x.id === 'izinler' && izinEksik(y) ? (
+                          <small className="yol-uyari">{Y.izin.eksikKisa}</small>
+                        ) : null}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+          <p className="kazu-soluk">
+            {[Y.duzey[y.duzey], `${y.yariyil}. yarıyıl`, ...(alan ? [tr.disiplin.ad[alan]] : [])].join(', ')}{' '}
+            <button type="button" className="kazu-metin-dugme" onClick={() => git({ t: 'program' })}>
+              {Y.degistir}
             </button>
           </p>
+        </Kapali>
+        {sorulacak.length ? (
+          <Kapali baslik={Y.soru.sorulacaklar.baslik} sayac={String(sorulacak.length)}>
+            <p className="kazu-soluk">{Y.soru.sorulacaklar.ne}</p>
+            <ul className="yol-sorular">
+              {sorulacak.map(({ asama, ekran }) => (
+                <li key={`${asama}/${ekran.id}`}>
+                  <button
+                    type="button"
+                    className="kazu-metin-dugme"
+                    onClick={() => git({ t: 'soru', asama, soru: ekran.id })}
+                  >
+                    {soruBasligi(ekran)}
+                  </button>
+                  <small className="kazu-soluk">{metin(asama, y).ad}</small>
+                  <button
+                    type="button"
+                    className="kazu-metin-dugme"
+                    aria-label={`${Y.soru.sorulacaklar.cikar}: ${soruBasligi(ekran)}`}
+                    onClick={() => guncelle((s) => danismanaSor(s, asama, ekran.id, false))}
+                  >
+                    {Y.soru.sorulacaklar.cikar}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </Kapali>
         ) : null}
-        <KuralIsi />
-      </section>
-      <div className="yol-kartlar">
         <DonemKarti
           y={y}
           guncelle={guncelle}
           onIzleme={() => sec('izleme')}
-          onDuzeltme={() => listeyeYaz('yazim')}
+          onDuzeltme={() => duzeltmeye(false)}
           acik={donemAcik}
           onAcik={setDonemAcik}
         />
         <EnstituKarti y={y} guncelle={guncelle} acik={enstituAcik} onAcik={setEnstituAcik} />
-        <div className="yol-genis">
-          <Kart
-            kimlik={DUZELTME_KARTI}
-            baslik={tr.duzeltme.baslik}
-            sayac={duzeltmeSayaci(duzeltme)}
-            acik={listeAcik}
-            onAcik={setListeAcik}
-          >
-            <DuzeltmeListesi yaz={yazma} kimden={KIMDEN_GELIR[asama.id] ?? 'danisman'} />
-          </Kart>
-        </div>
       </div>
-      <div className="kazu-yol__iki">
-        <nav aria-label={Y.asamalar}>
-          <ol className="kazu-asamalar">
-            {liste.map((a, i) => {
-              const s = sureMetni(a, y);
-              return (
-                <li key={a.id}>
-                  <button
-                    type="button"
-                    className={y.tamam[a.id] ? 'tamam' : ''}
-                    aria-current={asama.id === a.id ? 'step' : undefined}
-                    onClick={() => sec(a.id)}
-                  >
-                    <span className="kazu-no">{i + 1}</span>
-                    <span>
-                      {metin(a.id, y).ad}
-                      {y.tamam[a.id] ? <span className="kazu-gizli">, {Y.tamam}</span> : null}
-                      {s ? (
-                        <small className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>
-                          {s.metin}
-                        </small>
-                      ) : null}
-                      {a.id === 'izinler' && eksik ? (
-                        <small className="yol-uyari">{Y.izin.eksikKisa}</small>
-                      ) : null}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-        <AsamaAyrinti
-          key={asama.id}
-          a={asama}
-          y={y}
-          guncelle={guncelle}
-          odak={odak}
-          onSonraki={(yeni) => sec(simdiki(yeni)?.id ?? 'sonrasi')}
-          onAsama={sec}
-          onDuzeltme={() => listeyeYaz(asama.id)}
-          onEnstitu={() => {
-            setEnstituAcik(true);
-            const ilk = ENSTITU_KURALLARI.find((k) => !enstituKurali(y, k)) ?? ENSTITU_KURALLARI[0];
-            setHedef({ yer: enstituNo(ilk) });
-          }}
-        />
-      </div>
-      <footer className="kazu-soluk kazu-yol__not">
-        <p>{Y.sinir}</p>
-        <p>
-          {Y.not}{' '}
-          <a href={YONETMELIK} target="_blank" rel="noopener noreferrer">
-            {Y.kaynak}
-          </a>
-        </p>
-      </footer>
+      <KuralIsi />
+      <p className="kazu-soluk">{Y.sinir}</p>
     </>
   );
 }
@@ -716,34 +679,26 @@ function Harita({ y, guncelle, onDegistir }: { y: Yolculuk; guncelle: Guncelle; 
 function AsamaAyrinti({
   a,
   y,
-  odak,
   guncelle,
   onSonraki,
   onAsama,
   onDuzeltme,
   onEnstitu,
+  onTekTek,
 }: {
   a: Asama;
   y: Yolculuk;
-  odak: boolean;
   guncelle: Guncelle;
   onSonraki: (y: Yolculuk) => void;
   onAsama: (id: AsamaId) => void;
   onDuzeltme: () => void;
   onEnstitu: () => void;
+  onTekTek: () => void;
 }) {
   const m = metin(a.id, y);
   const disiplin = disiplini(y);
-  const nitelik = niteligi(y);
   const yl = y.duzey === 'yl';
   const s = sureMetni(a, y);
-  const baslikRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    if (odak) baslikRef.current?.focus();
-    // The section is keyed by stage: this runs once for each stage that opens.
-  }, []);
-  const isaretle = (n: string, acik: boolean) =>
-    guncelle((s) => ({ ...s, isler: isaret(s.isler, `${a.id}.${n}`, acik) }));
   const acik = acikIsleri(a.id, y);
   // Finishing with open jobs is allowed, but asked about once.
   const [soruluyor, setSoruluyor] = useState(false);
@@ -766,28 +721,23 @@ function AsamaAyrinti({
   const kaynaklar = veriKaynaklari(y);
   const tamamlanir = isVar || (kaynaklar.length > 0 && !kaynaklar.includes('yayin'));
   const alanlar = isVar ? Object.entries(m.alan ?? {}) : [];
-  const gorev = SORULAN.find((g) => g === a.id);
   return (
-    <section className="kazu-yol__asama" aria-labelledby="kazu-asama">
+    <section className="kazu-yol__asama" aria-labelledby={BASLIK}>
       <Kolaj ad={kolajAdi(a.id)} className="kolaj kazu-asama__kolaj" boyut="9rem" />
-      <h2 id="kazu-asama" ref={baslikRef} tabIndex={-1}>
+      <h2 id={BASLIK} tabIndex={-1}>
         {m.ad}
       </h2>
+      <p>
+        <button type="button" className="kazu-metin-dugme" onClick={onTekTek}>
+          {Y.soru.tekTek}
+        </button>
+      </p>
       <p>{maddeli(m.ne, y.duzey)}</p>
+      {a.id === 'danisman' || a.id === 'konu' ? <KonuBul /> : null}
       {s ? <p className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>{s.metin}</p> : null}
-      {!yl && (a.id === 'yeterlik' || a.id === 'oneri') ? (
-        <Tarih
-          etiket={Y.tarih.yeterlik}
-          deger={y.yeterlikTarihi}
-          // Once the committee has decided, the limit follows from the decision.
-          sonuc={oneriKarari(y) ? null : oneriSonGun(y)}
-          metin={Y.tarih.oneriSon}
-          onDegis={(v) => guncelle((s) => ({ ...s, yeterlikTarihi: v }))}
-        />
-      ) : null}
+      {!yl && (a.id === 'yeterlik' || a.id === 'oneri') ? <YeterlikTarihi y={y} guncelle={guncelle} /> : null}
       {yl && a.id === 'oneri' ? (
         <Tarih
-          kimlik={alanNo('oneri', 'sonTarih')}
           etiket={Y.tarih.kurumSon}
           deger={y.alanlar['oneri.sonTarih'] ?? ''}
           sonuc={ayEkle(y.alanlar['oneri.sonTarih'] ?? '', 0)}
@@ -808,18 +758,7 @@ function AsamaAyrinti({
       ) : null}
       {a.id === 'izinler' ? <VeriKaynagi y={y} guncelle={guncelle} onSonraki={() => onSonraki(y)} /> : null}
       {a.id === 'izinler' && izinGerekir(y) ? <MebIzni /> : null}
-      {izinEksik(y) && (a.id === 'izinler' || a.id === 'veri' || a.id === 'yazim') ? (
-        <div className="yol-uyari" role="note">
-          <p>{Y.izin.eksik}</p>
-          {a.id === 'izinler' ? (
-            <p>{Y.izin.beklerken}</p>
-          ) : (
-            <button type="button" className="kazu-metin-dugme" onClick={() => onAsama('izinler')}>
-              {Y.izin.git}
-            </button>
-          )}
-        </div>
-      ) : null}
+      <IzinUyarisi a={a.id} y={y} onIzinler={() => onAsama('izinler')} />
       {a.id === 'teslim' && izlemeEksik(y) ? (
         <div className="yol-uyari" role="note">
           <p>{Y.izlemeUyari.metin}</p>
@@ -835,29 +774,13 @@ function AsamaAyrinti({
           <DisiplinSec deger={null} onDegis={(d) => guncelle((s) => alanYaz(s, 'kur.disiplin', d ?? ''))} />
         )
       ) : null}
-      {a.id === 'konu' || a.id === 'oneri' || a.id === 'veri' ? (
-        <YontemSec y={y} guncelle={guncelle} />
-      ) : null}
-      {a.id === 'konu' || a.id === 'oneri' ? <YontemSorulari yontem={yontemi(y)} /> : null}
+      {a.id === 'oneri' || a.id === 'veri' ? <YontemSec y={y} guncelle={guncelle} /> : null}
+      {a.id === 'oneri' ? <YontemSorulari yontem={yontemi(y)} /> : null}
       <Sonuclar y={y} asama={a.id} />
       {isVar ? (
         <>
           <h3>{Y.isler}</h3>
-          <ul className="kazu-kontrol">
-            {isleri(a.id, y).map(([n, ad]) => (
-              <li key={n}>
-                <label>
-                  <input
-                    id={isNo(a.id, n)}
-                    type="checkbox"
-                    checked={!!y.isler[`${a.id}.${n}`]}
-                    onChange={(e) => isaretle(n, e.target.checked)}
-                  />{' '}
-                  {maddeli(ad, y.duzey)}
-                </label>
-              </li>
-            ))}
-          </ul>
+          <IsListesi a={a.id} isler={isleri(a.id, y)} y={y} guncelle={guncelle} />
         </>
       ) : null}
       {a.id === 'veri' && kaynaklar.includes('insan') ? <p className="kazu-soluk">{Y.veri.insan}</p> : null}
@@ -869,7 +792,7 @@ function AsamaAyrinti({
         </p>
       ) : null}
       {a.id === 'yazim' || a.id === 'teslim' ? (
-        <Link id={alanNo(a.id, 'masa')} href="/kazu" className="kazu-ikincil kazu-yol__bag">
+        <Link href={MASA} className="kazu-ikincil kazu-yol__bag">
           {Y.masayaGit}
         </Link>
       ) : null}
@@ -880,52 +803,8 @@ function AsamaAyrinti({
         <>
           <h3>{Y.calisma}</h3>
           <p className="kazu-soluk">{Y.calismaAlt}</p>
-          {alanlar.map(([k, f]) => {
-            const tur = ALAN_TURU[`${a.id}.${k}`];
-            const ortak = {
-              id: alanNo(a.id, k),
-              value: y.alanlar[`${a.id}.${k}`] ?? '',
-              onChange: (e: { target: { value: string } }) =>
-                guncelle((s) => alanYaz(s, `${a.id}.${k}`, e.target.value)),
-              ...(f.ipucu ? { placeholder: f.ipucu } : {}),
-            };
-            return (
-              <label key={k} className={tur ? 'kazu-alan yol-kisa' : 'kazu-alan'}>
-                <span>{f.etiket}</span>
-                {tur ? <input type={tur} {...ortak} /> : <textarea rows={3} {...ortak} />}
-              </label>
-            );
-          })}
-          {gorev ? (
-            <KazuyaSor
-              gorev={gorev}
-              // The research question goes along, so an answer that drifts away from it can be seen.
-              alanlar={[
-                ...(a.id === 'konu'
-                  ? []
-                  : [
-                      {
-                        ad: 'konu.soru',
-                        etiket: Y.asama.konu.alan.soru.etiket,
-                        metin: y.alanlar['konu.soru'] ?? '',
-                      },
-                    ]),
-                ...alanlar.map(([k, f]) => ({
-                  ad: `${a.id}.${k}`,
-                  etiket: f.etiket,
-                  metin: y.alanlar[`${a.id}.${k}`] ?? '',
-                })),
-              ]}
-              baglam={[
-                `${Y.duzey[y.duzey]}, ${y.yariyil}. yarıyıl`,
-                ...(disiplin ? [`${tr.disiplin.etiket}: ${tr.disiplin.ad[disiplin]}`] : []),
-                ...(nitelik ? [doldur(Y.nitelik.baglam, { ad: Y.nitelik.secenek[nitelik] })] : []),
-              ].join('. ')}
-              dal={{ duzey: yl ? 'yl' : 'dr', ...(hukukDisi(disiplin) ? { hukukDisi: true as const } : {}) }}
-              cevap={y.yorumlar[a.id]}
-              onCevap={(c) => guncelle((s) => ({ ...s, yorumlar: { ...s.yorumlar, [a.id]: c } }))}
-            />
-          ) : null}
+          <Alanlar a={a.id} alanlar={alanlar} y={y} guncelle={guncelle} />
+          <AsamaKazu a={a.id} y={y} guncelle={guncelle} />
           {a.id === 'izinler' ? null : (
             <WordIndir
               ad={m.ad}
@@ -937,21 +816,7 @@ function AsamaAyrinti({
       {a.id === 'teslim' ? (
         <Beyan bilgi={beyanBilgisi(y)} onDegis={(p) => guncelle((s) => beyanYaz(s, p))} />
       ) : null}
-      <p className="kazu-soluk">
-        {a.id === 'veri'
-          ? Y.veri.dayanak
-          : a.kurum
-            ? Y.dayanakKurum
-            : doldur(a.etik ? Y.dayanakEtik : Y.dayanak, { madde: a.madde })}
-        {a.etik ? (
-          <>
-            {' '}
-            <a href={ETIK_YONERGE} target="_blank" rel="noopener noreferrer">
-              {Y.etikKaynak}
-            </a>
-          </>
-        ) : null}
-      </p>
+      <Dayanak a={a} />
       {a.id === 'veri' && !(y.alanlar['veri.cozum'] ?? '').trim() ? <p>{Y.veri.cozumBos}</p> : null}
       {sorusu ? (
         <div
@@ -987,12 +852,7 @@ function AsamaAyrinti({
           </p>
         </div>
       ) : tamamlanir ? (
-        <button
-          id={TAMAMLA}
-          type="button"
-          className={y.tamam[a.id] ? 'kazu-ikincil' : 'kazu-birincil'}
-          onClick={tamamla}
-        >
+        <button type="button" className={y.tamam[a.id] ? 'kazu-ikincil' : 'kazu-birincil'} onClick={tamamla}>
           {y.tamam[a.id] ? Y.geriAl : Y.tamamla}
         </button>
       ) : null}
@@ -1017,109 +877,3 @@ function Son({ y, onKarar }: { y: Yolculuk; onKarar: () => void }) {
 /** The permissions stage shares the sealed letter with the proposal, the data stage the picture of the courses. */
 const kolajAdi = (id: AsamaId): KolajAdi =>
   id === 'izinler' ? 'asama-oneri' : id === 'veri' ? 'asama-dersler' : `asama-${id}`;
-
-/** Where the data comes from, every source that applies. "Only published sources" finishes the stage with that one mark. */
-function VeriKaynagi({ y, guncelle, onSonraki }: { y: Yolculuk; guncelle: Guncelle; onSonraki: () => void }) {
-  const ad = useId();
-  const secili = veriKaynaklari(y);
-  return (
-    <fieldset className="yol-secim" aria-describedby={`${ad}-ipucu`}>
-      <legend>{Y.izin.soru}</legend>
-      <p id={`${ad}-ipucu`} className="kazu-soluk">
-        {Y.izin.ipucu}
-      </p>
-      {VERI_KAYNAKLARI.map((v, i) => (
-        <label key={v}>
-          <input
-            id={i ? undefined : alanNo('izinler', 'veri')}
-            type="checkbox"
-            checked={secili.includes(v)}
-            onChange={(e) => guncelle((s) => veriKaynagiIsaretle(s, v, e.target.checked))}
-          />
-          <span>{Y.izin.kaynak[v]}</span>
-        </label>
-      ))}
-      <div role="status">
-        {secili.map((v) => (
-          <p key={v}>{Y.izin.not[v]}</p>
-        ))}
-      </div>
-      {secili.includes('yayin') && y.tamam.izinler ? (
-        <button type="button" className="kazu-birincil" onClick={onSonraki}>
-          {Y.sonraki}
-        </button>
-      ) : null}
-    </fieldset>
-  );
-}
-
-function Tarih({
-  kimlik,
-  etiket,
-  deger,
-  sonuc,
-  metin: m,
-  onDegis,
-}: {
-  kimlik?: string;
-  etiket: string;
-  deger: string;
-  sonuc: string | null;
-  metin: string;
-  onDegis: (v: string) => void;
-}) {
-  return (
-    <div className="kazu-yol__tarih">
-      <label className="kazu-alan">
-        <span>{etiket}</span>
-        <input id={kimlik} type="date" value={deger} onChange={(e) => onDegis(e.target.value)} />
-      </label>
-      <p role="status">{sonuc ? doldur(m, { tarih: gun(sonuc) }) : null}</p>
-    </div>
-  );
-}
-
-/** The filled fields of a stage as a Word document: one heading per question, one paragraph per line. */
-function WordIndir({ ad, alanlar }: { ad: string; alanlar: [string, string][] }) {
-  const [durum, setDurum] = useState<'bos' | 'hazirlaniyor' | 'hata'>('bos');
-  const dolu = alanlar.filter(([, v]) => v.trim());
-  const indir = async () => {
-    setDurum('hazirlaniyor');
-    try {
-      const { dosyaAdi, taslakDocx } = await import('../_cekirdek/docx-aktar.ts');
-      const govde: PmDugum = {
-        type: 'doc',
-        content: dolu.flatMap(([etiket, v]) => [
-          { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: etiket }] },
-          ...v
-            .split(/\n+/)
-            .filter((x) => x.trim())
-            .map((x) => ({ type: 'paragraph', content: [{ type: 'text', text: x.trim() }] })),
-        ]),
-      };
-      const bayt = await taslakDocx(govde, ad);
-      const url = URL.createObjectURL(new Blob([bayt as BlobPart]));
-      const bag = document.createElement('a');
-      bag.href = url;
-      bag.download = dosyaAdi(ad);
-      bag.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setDurum('bos');
-    } catch {
-      setDurum('hata');
-    }
-  };
-  return (
-    <p>
-      <button
-        type="button"
-        className="kazu-ikincil"
-        disabled={!dolu.length || durum === 'hazirlaniyor'}
-        onClick={() => void indir()}
-      >
-        {durum === 'hazirlaniyor' ? Y.hazirlaniyor : Y.word}
-      </button>
-      <span role="alert">{durum === 'hata' ? ` ${Y.wordHata}` : null}</span>
-    </p>
-  );
-}

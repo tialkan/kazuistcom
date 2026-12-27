@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { geriGelecek } from './_kazu-depo.ts';
-import { tamamla } from './_kazu-yol.ts';
+import { asamaAc, asamalariAc, haritaya, listeyeGec, simdikiAsama, soruAc, tamamla } from './_kazu-yol.ts';
 
 /** /kazu/yol: a beginner must always see the stage they are in, the next job and the regulation's limit. */
 
@@ -31,24 +31,30 @@ test('a new master’s student is led from the first stage to the topic', async 
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
   await expect(simdi(page)).toContainText('Danışman ve çalışma alanı');
   // Second semester and the student says there is no advisor yet: the limit of article 8/1 is behind.
+  await expect(simdi(page)).toContainText('1. yarıyılın sonuydu (m. 8/1)');
+  await asamalariAc(page);
   await expect(asamalar(page)).toContainText('1. yarıyılın sonuydu (m. 8/1)');
   await tamamla(page);
+  await haritaya(page);
   await expect(simdi(page)).toContainText('Tez konusu ve araştırma sorusu');
-  await expect(simdi(page)).toContainText('Alanınızda birbiriyle çelişen');
-  await page.getByRole('checkbox', { name: /Alanınızda birbiriyle çelişen/ }).check();
-  await expect(simdi(page)).toContainText('Bunu soru işaretiyle biten tek bir cümleye çevirin');
+  await expect(simdi(page)).toContainText('Konunuz hangi sorundan çıkıyor?');
 
-  // One tap leads to the field of that job, also from another stage.
-  await page.getByRole('button', { name: 'Bu işe git' }).click();
-  await expect(page.getByLabel('Araştırma sorunuz')).toBeFocused();
-  await page.getByRole('button', { name: /Dersler ve seminer/ }).click();
-  await page.getByRole('button', { name: 'Bu işe git' }).click();
-  await expect(page.getByLabel('Araştırma sorunuz')).toBeFocused();
+  // One tap leads to the question, and what is written there does the job.
+  const git = page.getByRole('button', { name: 'Bu işe git' });
+  await git.click();
+  await expect(page.getByRole('heading', { level: 2, name: /Konunuz hangi sorundan/ })).toBeFocused();
+  await page.getByLabel('Hangi sorun dikkatinizi çekti?').fill('İki karar çelişiyor.');
+  await page.getByRole('button', { name: 'Kaydet, sıradaki soru' }).click();
   await expect(page.getByLabel('Araştırma sorunuz')).toBeInViewport();
-
+  // Also from another stage.
+  await soruAc(page, /Dersler ve seminer/);
+  await haritaya(page);
+  await expect(simdi(page)).toContainText('Tek cümleyle neyi soruyorsunuz?');
+  await git.click();
   await page.getByLabel('Araştırma sorunuz').fill('Yeterli mi?');
   await page.reload();
   await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('Yeterli mi?');
+  await listeyeGec(page);
   await expect(page.getByRole('checkbox', { name: /Alanınızda birbiriyle çelişen/ })).toBeChecked();
 });
 
@@ -72,14 +78,16 @@ test('a journey saved before the setup asked about finished stages opens without
     );
   });
   await page.goto('/kazu/yol');
+  await asamalariAc(page);
   await expect(asamalar(page)).toContainText('Bunu tamamladınız mı?');
   await expect(asamalar(page)).not.toContainText('sonuydu');
   await page.getByRole('button', { name: 'Bitirdiklerimi işaretle' }).click();
   await expect(page.getByLabel('Kaçıncı yarıyıldasınız?')).toHaveValue('3');
   await page.getByRole('checkbox', { name: 'Danışmanım atandı' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await asamalariAc(page);
   await expect(asamalar(page)).not.toContainText('Bunu tamamladınız mı?');
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('Eski soru?');
   await expect(page.getByRole('checkbox', { name: /Alanınızda birbiriyle çelişen/ })).toBeChecked();
 });
@@ -98,15 +106,21 @@ test('a student who collects data from people is stopped at the permissions befo
   await expect(simdi(page)).toContainText('İzinler');
   await page.getByRole('button', { name: 'Bu işe git' }).click();
   const insan = page.getByRole('checkbox', { name: /İnsandan/ });
-  await expect(insan).toBeFocused();
-  // The stage cannot be ticked off before the question about the data is answered.
+  await expect(insan).toBeInViewport();
+  // The stage cannot be left behind before the question about the data is answered, one by one or in the list.
+  await page.getByRole('button', { name: 'Kaydet, sıradaki soru' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: /\S/ })).toBeVisible();
+  await expect(insan).toBeVisible();
+  await listeyeGec(page);
   await expect(page.getByRole('button', { name: 'Bu aşamayı tamamladım' })).toHaveCount(0);
   await insan.check();
   await expect(page.getByRole('checkbox', { name: /onam metnini hazırlayın/ })).toBeVisible();
   // The instrument comes before the application, and the rules of the ministry are named with their source.
-  await expect(simdi(page)).toContainText('son hâli hazır mı?');
+  await haritaya(page);
+  await expect(simdi(page)).toContainText('Kimden, neyle veri alacaksınız?');
   await page.getByRole('button', { name: 'Bu işe git' }).click();
-  await expect(page.getByRole('checkbox', { name: /son hâli hazır mı/ })).toBeFocused();
+  await expect(page.getByRole('checkbox', { name: /son hâli hazır mı/ })).toBeVisible();
+  await listeyeGec(page);
   await expect(page.locator('.yol-meb')).toContainText('veli onam formu');
   await expect(page.locator('.yol-meb').getByRole('link')).toHaveAttribute(
     'href',
@@ -123,26 +137,32 @@ test('a student who collects data from people is stopped at the permissions befo
   await tamamla(page);
   await expect(page.getByRole('heading', { level: 2, name: 'Araştırma ve yazım' })).toBeVisible();
   await expect(uyari).toBeVisible();
+  await asamalariAc(page);
   await expect(asamalar(page)).toContainText('Onay tarihi ve sayısı eksik');
+  await asamaAc(page, 'Araştırma ve yazım');
   await page.getByRole('button', { name: 'İzinler aşamasını aç' }).click();
   await page.getByLabel('Onay sayısı').fill('E-1');
   await expect(uyari).toHaveCount(0);
+  await asamalariAc(page);
   await expect(asamalar(page)).not.toContainText('Onay tarihi ve sayısı eksik');
 });
 
 test('a student who uses only published sources passes the permissions with one mark', async ({ page }) => {
   await kur(page, YAZIMDAN_ONCE, '4');
+  await simdikiAsama(page);
   await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
   await expect(page.getByText('izin beklemezsiniz')).toHaveCount(0);
-  await expect(simdi(page)).toContainText('Kaynak toplama ve çözümleme');
   await expect(page.getByRole('note')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Tamamlanmadı olarak işaretle' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Sonraki aşamaya geç' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Kaynak toplama ve çözümleme' })).toBeFocused();
+  await haritaya(page);
+  await expect(simdi(page)).toContainText('Kaynak toplama ve çözümleme');
 });
 
 test('finishing a stage with open jobs is asked about once, and allowed', async ({ page }) => {
   await kur(page, ['Hiçbiri']);
+  await simdikiAsama(page);
   const bitir = page.getByRole('button', { name: 'Bu aşamayı tamamladım' });
   const soru = page.getByRole('group', { name: 'Bu aşamada işaretlemediğiniz işler: 3 / 4' });
   const kutular = page.locator('.kazu-yol__asama input[type=checkbox]');
@@ -151,17 +171,18 @@ test('finishing a stage with open jobs is asked about once, and allowed', async 
   await bitir.click();
   await expect(soru).toBeFocused();
   await expect(soru.getByRole('listitem')).toHaveCount(3);
-  await expect(simdi(page)).toContainText('Danışman ve çalışma alanı');
+  await expect(page.getByRole('heading', { level: 2, name: 'Danışman ve çalışma alanı' })).toBeVisible();
   await soru.getByRole('button', { name: 'İşlere dön' }).click();
   await expect(soru).toHaveCount(0);
   await expect(kutular.first()).toBeFocused();
   await bitir.click();
   await soru.getByRole('button', { name: 'Yine de tamamladım' }).click();
-  await expect(simdi(page)).toContainText('Tez konusu ve araştırma sorusu');
+  await expect(page.getByRole('heading', { level: 2, name: 'Tez konusu ve araştırma sorusu' })).toBeFocused();
   // With every job ticked there is nothing to ask.
   const sayi = await kutular.count();
   for (let i = 0; i < sayi; i++) await kutular.nth(i).check();
   await bitir.click();
+  await haritaya(page);
   await expect(simdi(page)).not.toContainText('Tez konusu ve araştırma sorusu');
 });
 
@@ -189,7 +210,7 @@ test('waiting corrections are counted beside the next job, one tap from the list
   await page.reload();
   await expect(simdi(page)).toContainText('Düzeltme listenizde bekleyen istek: 2');
   await simdi(page).getByRole('button', { name: 'Düzeltme listesini aç' }).click();
-  await expect(page.locator('#kazu-duzeltme-karti')).toBeFocused();
+  await expect(page.getByRole('heading', { level: 2, name: 'Düzeltme listesi' })).toBeFocused();
   await expect(page.getByText('Yöntemi açın.').first()).toBeVisible();
 });
 
@@ -197,6 +218,7 @@ test('a survey with company data shows both notes, and a laboratory brings no la
   page,
 }) => {
   await kur(page, YAZIMDAN_ONCE, '4');
+  await simdikiAsama(page);
   const kaynak = (ad: RegExp) => page.getByRole('checkbox', { name: ad });
   await kaynak(/İnsandan/).check();
   await kaynak(/Kapalı bir kaynaktan/).check();
@@ -210,10 +232,11 @@ test('a survey with company data shows both notes, and a laboratory brings no la
   await kaynak(/Kendi ürettiğim veriden/).check();
   await expect(page.getByRole('note')).toHaveCount(0);
   await expect(page.getByRole('checkbox', { name: /onam metnini/ })).toHaveCount(0);
-  await expect(simdi(page)).toContainText('izin ya da kurul onayı gerekiyor mu?');
+  await haritaya(page);
+  await expect(simdi(page)).toContainText('Bu veri için izin gerekiyor mu?');
   await page.getByRole('button', { name: 'Bu işe git' }).click();
-  await expect(page.getByRole('button', { name: 'Bu aşamayı tamamladım' })).toBeFocused();
-  await page.keyboard.press('Enter');
+  await page.getByRole('checkbox', { name: /Danışmanıma ve enstitüme sordum/ }).check();
+  await page.getByRole('button', { name: 'Kaydet, aşamayı bitir' }).click();
   await expect(simdi(page)).toContainText('Veri toplama ve çözümleme');
 });
 
@@ -228,8 +251,10 @@ test('an answer about the data saved before there were five sources opens as it 
     );
   });
   await page.goto('/kazu/yol');
+  await simdikiAsama(page);
   await expect(page.getByRole('checkbox', { name: /Kapalı bir kaynaktan/ })).toBeChecked();
   await expect(page.getByLabel(/hangi araçla veri alacaksınız/)).toHaveValue('Şirket kayıtları');
+  await asamalariAc(page);
   await expect(asamalar(page)).toContainText('Onay tarihi ve sayısı eksik');
 });
 
@@ -246,16 +271,19 @@ test('the monitoring report is a job of the semester, and the hand-in asks for t
   ])
     await page.getByRole('checkbox', { name: ad }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
-  // The card is open without a tap while the report is not ticked.
-  await expect(page.getByRole('checkbox', { name: /Tez izleme raporunuzu hazırlayın/ })).toBeVisible();
+  // Said without a tap while the report is not ticked.
+  await expect(simdi(page)).toContainText('Tez izleme raporunuz henüz işaretlenmedi');
   await page.getByRole('button', { name: 'Tez izleme raporlarını aç' }).click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Tez izleme raporları' })).toBeFocused();
-  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await expect(page.getByRole('heading', { level: 2, name: /^Tez izleme raporları/ })).toBeFocused();
+  await soruAc(page, /Teslim ve benzerlik raporu/);
   const uyari = page.getByRole('note').filter({ hasText: 'en az üç tez izleme raporu' });
   await uyari.getByRole('button', { name: 'Tez izleme raporlarını aç' }).click();
+  await listeyeGec(page);
   await tamamla(page);
-  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await soruAc(page, /Teslim ve benzerlik raporu/);
   await expect(uyari).toHaveCount(0);
+  await haritaya(page);
+  await expect(simdi(page)).not.toContainText('henüz işaretlenmedi');
   await expect(page.getByRole('checkbox', { name: /Tez izleme raporunuzu hazırlayın/ })).toHaveCount(0);
 });
 
@@ -264,9 +292,9 @@ test('a doctoral student gets the proposal date and a Word file of the proposal'
   await page.getByLabel('Programınız').selectOption('dr');
   await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
-  await page.getByRole('button', { name: /Yeterlik sınavı/ }).click();
+  await asamaAc(page, /Yeterlik sınavı/);
   await page.getByLabel('Kitaba bakmadan yazdığınız cevap').fill('Güvenirlik ölçmenin tutarlılığıdır.');
-  await page.getByRole('button', { name: /Tez önerisi savunması/ }).click();
+  await asamaAc(page, /Tez önerisi savunması/);
   await page.getByLabel('Yeterlik sınavını geçtiğiniz tarih').fill('2026-12-23');
   await expect(page.getByText('en geç 23 Haziran 2027')).toBeVisible();
   await page.getByLabel('Araştırmanın amacı').fill('Bir amaç.');
@@ -280,24 +308,26 @@ test('a master’s student writes the proposal on the institute’s terms, witho
 }) => {
   await kur(page, YAZIMDAN_ONCE.slice(0, 2), '2');
   await expect(simdi(page)).toContainText('Tez önerisi');
+  await simdikiAsama(page);
   const asama = page.getByRole('region', { name: 'Tez önerisi' });
   await expect(asama).toContainText('Dayanak: enstitünüzün kuralı');
   await expect(asama).not.toContainText('m. 21');
   await expect(asama.getByText('Yeterlik sınavını geçtiğiniz tarih')).toHaveCount(0);
   await expect(asama).not.toContainText('en geç');
-  await page.getByRole('button', { name: 'Bu işe git' }).click();
   const son = page.getByLabel('Enstitünüzün öneri için verdiği son tarih');
-  await expect(son).toBeFocused();
   await son.fill('2027-03-01');
   await expect(asama).toContainText('en geç 1 Mart 2027 tarihine kadar verin (enstitünüzün kuralı)');
 });
 
 test('semesters that do not count are taken off before a limit is called passed', async ({ page }) => {
   await kur(page, [...YAZIMDAN_ONCE, 'Tezin bütün bölümlerini yazdım'], '7');
+  await expect(simdi(page)).toContainText('6. yarıyılın sonuydu (m. 7/1)');
+  await asamalariAc(page);
   await expect(asamalar(page)).toContainText('6. yarıyılın sonuydu (m. 7/1)');
   await page.getByRole('button', { name: 'Program, yarıyıl ve bitenleri değiştir' }).click();
   await page.getByLabel('Bunların kaçı süreden sayılmıyor?').selectOption('2');
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await asamalariAc(page);
   await expect(asamalar(page)).not.toContainText('sonuydu');
   await expect(asamalar(page)).toContainText('En geç 8. yarıyılın sonu, 1 yarıyıl var');
   // The regulation leaves these semesters out of the longest duration only, so an earlier limit says so.
@@ -306,6 +336,7 @@ test('semesters that do not count are taken off before a limit is called passed'
   await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('6');
   await page.getByRole('checkbox', { name: 'Derslerimi ve seminerimi' }).uncheck();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await asamalariAc(page);
   await expect(asamalar(page)).toContainText('yalnız azami süre için');
 });
 
@@ -324,7 +355,7 @@ test('the institute’s rules are asked once and stand again before the thesis i
     'https://ornek.edu.tr/kural',
   );
   await page.reload();
-  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
   const asama = page.getByRole('region', { name: 'Teslim ve benzerlik raporu' });
   await expect(asama).toContainText('Belgedeki sayı');
   await asama.getByRole('button', { name: 'Enstitü kurallarını aç' }).click();
@@ -337,6 +368,7 @@ test('the field changes the first questions, and the search opens at the source'
   await page.getByLabel('Alanınız').selectOption('Sağlık bilimleri');
   await page.getByRole('checkbox', { name: 'Danışmanım atandı' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await simdikiAsama(page);
   const konu = page.getByRole('region', { name: 'Tez konusu ve araştırma sorusu' });
   await expect(konu).toContainText('En çok hangi sonuca bakacaksınız');
   await page.getByLabel('Arama sözcükleri').fill('uyku & bellek');
@@ -358,7 +390,7 @@ test('a rejected doctoral proposal gets the date of the second defence', async (
   await page.getByLabel('Programınız').selectOption('dr');
   await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
-  await page.getByRole('button', { name: /Tez önerisi savunması/ }).click();
+  await asamaAc(page, /Tez önerisi savunması/);
   await page.getByLabel('Komitenin kararı').selectOption('ret_ayni');
   await page.getByLabel('Kararın tarihi').fill('2026-12-23');
   await expect(page.getByText('en geç 23 Mart 2027')).toBeVisible();
@@ -439,16 +471,18 @@ for (const w of WIDTHS)
     await bak('kurulum');
     for (const ad of YAZIMDAN_ONCE) await page.getByRole('checkbox', { name: ad }).check();
     await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+    const enAz = async (ad: string) =>
+      expect((await page.getByRole('button', { name: ad }).boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    for (const ad of ['Düzeltme listesini aç', 'Düzeltme aldım']) await enAz(ad);
+    await simdi(page).screenshot({ path: info.outputPath(`simdi-${w}.png`) });
+    await simdikiAsama(page);
     await page.getByRole('checkbox', { name: /İnsandan/ }).check();
     await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
     await expect(page.getByRole('group', { name: /işaretlemediğiniz işler/ })).toBeFocused();
-    const enAz = async (ad: string) =>
-      expect((await page.getByRole('button', { name: ad }).boundingBox())?.height).toBeGreaterThanOrEqual(44);
-    for (const ad of ['İşlere dön', 'Yine de tamamladım', 'Düzeltme listesini aç']) await enAz(ad);
+    for (const ad of ['İşlere dön', 'Yine de tamamladım']) await enAz(ad);
     // The question and both answers fit on one screen of a phone.
     await expect(page.getByRole('button', { name: 'Yine de tamamladım' })).toBeInViewport();
     await bak('izinler');
-    await simdi(page).screenshot({ path: info.outputPath(`simdi-${w}.png`) });
     await page.locator('.yol-meb').screenshot({ path: info.outputPath(`meb-${w}.png`) });
     await page.getByRole('checkbox', { name: /İnsandan/ }).uncheck();
     await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
@@ -463,7 +497,7 @@ for (const w of WIDTHS)
       localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: 'bilinmiyor', tarih: '2026-12-01' })),
     );
     await page.reload();
-    await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+    await asamaAc(page, /Tez konusu ve araştırma sorusu/);
     await expect(page.getByRole('heading', { name: 'Kendinize sorun' })).toHaveCount(1);
     await page.getByRole('heading', { name: 'Kendinize sorun' }).scrollIntoViewIfNeeded();
     await bak('anahtarsiz');

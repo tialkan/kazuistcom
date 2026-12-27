@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { asamaAc } from './_kazu-yol.ts';
 import { kayitliMetin } from './_kazu-depo.ts';
 
 /**
@@ -50,7 +51,7 @@ async function konuAsamasi(page: Page) {
   await page.goto('/kazu/yol');
   await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
 }
 
 const YORUM = {
@@ -113,11 +114,11 @@ test('the first question asks for consent, sends masked text and keeps what was 
   await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı ne zaman ihlal eder?');
   await expect(page.getByText('Bu yeri değiştirdiniz.')).toBeVisible();
   await page.reload();
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
   await expect(page.getByLabel(/Neyi kapsam dışında/)).toHaveValue('Kamu kurumları.');
 
-  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
   const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
   await expect(beyan).toHaveValue(
     /Tez konusu ve araştırma sorusu: 1 kez, .*anthropic\/claude-haiku-5\.5\. Amaç: .* Bölüm: araştırma sorusu/,
@@ -235,18 +236,18 @@ test('a text that went out without an answer is in the declaration, and is close
   await expect(page.getByText('Cevap beklenmedi. Metniniz gönderilmiş olduğu için')).toBeVisible();
   expect(istekler).toHaveLength(1);
 
-  const teslim = page.getByRole('button', { name: /Teslim ve benzerlik raporu/ });
+  const teslim = () => asamaAc(page, /Teslim ve benzerlik raporu/);
   const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
-  await teslim.click();
+  await teslim();
   await expect(beyan).toHaveValue(
     /yapay zekâdan yorum istedim[\s\S]*1 kez, [^\n]*Kullanılabilir bir cevap alınmadı\./,
   );
   await expect(beyan).not.toHaveValue(/yorum aldım|Doğrulama:/);
 
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await page.getByRole('button', { name: "Kazu'ya sor" }).click();
   await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
-  await teslim.click();
+  await teslim();
   await expect(beyan).toHaveValue(
     /yorum aldım[\s\S]*: 2 kez, [^\n]*Bu gönderimlerin 1 tanesinden kullanılabilir bir cevap alınmadı\./,
   );

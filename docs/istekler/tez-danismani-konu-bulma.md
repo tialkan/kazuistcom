@@ -1,6 +1,7 @@
 # tez-danismani: konu bulma kaydı (`/kazu/konu`)
 
-Durum: **bekliyor**. Kime: hukuk-uyum. Tarih: 27 Aralık 2026.
+Durum: **işlendi** (28 Aralık 2026, tez-danismani/kisa-yol): iki satır yerinde, `BEKLEYEN` boş. Metinler taslaktır, onayı hukuk-uyum
+ve Tarık'tadır. Kime: hukuk-uyum. Tarih: 27 Aralık 2026.
 
 `/kazu/konu`, konusu olmayan öğrenciye yedi soru sorar ve en çok üç aday tutar. Yapay zekâ ve sunucu isteği yoktur. Yeni bir
 tarayıcı kaydı açılır: `kazu.konu.v1`. Hukuki metinlere bu dalda dokunulmadı; cümleler aşağıda hazırdır.

@@ -1,3 +1,32 @@
+## 28 Aralık 2026, tez-danismani: yol haritasında tek iş, ekranda tek soru (tez-danismani/kisa-yol, B)
+
+- `/kazu/yol` artık tek işle açılır; aşamalar, dönem işleri, enstitü kuralları ve yedek altında kapalıdır. Aşama en çok beş soru
+  ekranıdır; "Bütün aşamayı tek listede göster" eski görünümü açar (ADR-0048).
+- Yeni soru, alan ya da iş `_cekirdek/yol-sorusu.ts`'e yazılır. `yol-sorusu.test.ts` ekrana konmamış alanı ve işi, eksik metni ve
+  altıncı ekranı yakalar. `isAlani` kalktı.
+- Ekranın yeri adrestedir (`#asama/soru`, `yol-gorunumu.ts`), yolculuk kaydında değil. Kayda yazılırsa her geçiş öbür sekmeyi uyarır.
+- "Danışmanıma soracağım" işareti `isler["sor.<asama>.<ekran>"]`. Yeni alanlar `konu.alt`, `oneri.arac`, `oneri.yaklasim` yapay
+  zekâya gitmez (`gonderilir`); göndermeden önce `eval/danisman` ile ölçülmeli.
+- Yöntem soruları Konu'dan Öneri'ye geçti. Yalnız yayımlanmış kaynakla çalışan, sayarak ya da birleştirerek çözümlemeyi seçebilir
+  (`derleme`); seçmezse eskisi gibi `metin`.
+- e2e: aşamaya `_kazu-yol.ts` ile gidilir (`asamaAc`, `soruAc`, `simdikiAsama`, `haritaya`, `yedegiAc`).
+- `BEKLEYEN` boş: `kazu.konu.v1` satırı çerez metnine ve envantere girdi, metinler hâlâ taslak.
+- `docs/uzmanlik/tez-danismani.md` [K22] artık yürürlükteki Yönerge'yi gösterir; aşağıdaki A1 notu bu açıdan eskidi.
+- Haritadan masaya geçen, taslağı olmayan öğrenci doğrudan yazmaya başlar (`YazimMasasi.tsx`, `yoldan`). Yalnız `#devam` ile
+  gelene görünür. Araştırma sorusu iddia kartına yolculuktan geçer.
+- WebKit'te `kazu-konu` klavye testi araç farkından düşer: Safari'nin öntanımında Tab bağlantı ve düğmeleri atlar, Option+Tab
+  gezer. Bizim kodumuz olmayan boş sayfada da aynıdır.
+
+## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
+
+- 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve
+  bağlantı `docs/kazu/danismanlik-ilkeleri.md` "İzinler" bölümünde. `docs/uzmanlik/tez-danismani.md` [K22] hâlâ genelgeyi gösterir.
+- Yeni işler sayı olmayan anahtarla eklendi (`izinler.arac`, `veri.y1`-`y3`), eski işaretler kaymaz. Sırayı `isSirasi`, açık işi
+  `acikIsler` verir; "sıradaki iş" ve "tamamladım" sorusu aynı listeyi kullanır.
+- `veri` aşaması artık yalnız yayımlanmış metinle çalışana da çıkar (metni `yol.asamaYayin`). `kur.kaynak` işareti olmayan eski
+  yolculuk geri çağrılmaz.
+- e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
+
 ## 28 Aralık 2026, on-yuz: girişin düzeni (on-yuz/giris-duzeni, A4)
 
 - Ana sayfada kabuk `/kazu`'daki gibi `display: none` ile kapanır (`karsilama.css`); yasal bağlantılar, künye, Rehberler ve Fiyatlar
@@ -45,15 +74,6 @@
 - **Denenmedi:** gerçek öğrenci, telefon, Safari ve ekran okuyucu; Word sayfasının tek sayfa olduğu LibreOffice ile elle ölçüldü
   (cevap başına 300 karakter), testi yoktur; Word ile açılmadı.
 
-## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
-
-- 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve
-  bağlantı `docs/kazu/danismanlik-ilkeleri.md` "İzinler" bölümünde. `docs/uzmanlik/tez-danismani.md` [K22] hâlâ genelgeyi gösterir.
-- Yeni işler sayı olmayan anahtarla eklendi (`izinler.arac`, `veri.y1`-`y3`), eski işaretler kaymaz. Sırayı `isSirasi`, açık işi
-  `acikIsler` verir; "sıradaki iş" ve "tamamladım" sorusu aynı listeyi kullanır.
-- `veri` aşaması artık yalnız yayımlanmış metinle çalışana da çıkar (metni `yol.asamaYayin`). `kur.kaynak` işareti olmayan eski
-  yolculuk geri çağrılmaz.
-- e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
 
 ## 26 Aralık 2026, orkestra: kapanış denetiminin küçük bulguları (dalga-3/son-kucukler, N1-N6)
 
