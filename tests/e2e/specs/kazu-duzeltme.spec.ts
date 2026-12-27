@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { adresiDogrula } from './_eposta.ts';
 import { kayitliMetin } from './_kazu-depo.ts';
+import { tamamla } from './_kazu-yol.ts';
 
 /**
  * The correction list, and the desk and the road map as one place: the next job, the question written once, a backup for
@@ -427,7 +428,7 @@ test('a correction decision offers the way back instead of congratulations', asy
   await expect(simdi(page)).toContainText(/teslim/i);
 
   // Defended again: once the new decision is written, the journey ends.
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+  for (let i = 0; i < 3; i++) await tamamla(page);
   await expect(simdi(page)).not.toContainText('Tebrikler');
   await page.getByRole('button', { name: 'Kararı aç' }).click();
   await page.getByLabel('Jürinin kararı').selectOption('kabul');

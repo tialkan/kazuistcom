@@ -118,6 +118,23 @@ async function ac2(page: Page, ad: string) {
   else await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
 }
 
+test('a student who does not know the rule gets the fixed list first, then the risk, then the button', async ({
+  page,
+  baseURL,
+}) => {
+  const disari = await hazirla(page, baseURL);
+  await yolda(page);
+  await cevapla(page, 'Bilmiyorum');
+  const liste = page.getByRole('heading', { name: 'Kendinize sorun' });
+  await expect(liste).toHaveCount(1);
+  const risk = page.getByText('Göndermeden önce enstitünüze sorun.');
+  await expect(sorDugmesi(page)).toBeEnabled();
+  const y = async (l: typeof risk) => (await l.boundingBox())?.y ?? 0;
+  expect(await y(liste)).toBeLessThan(await y(risk));
+  expect(await y(risk)).toBeLessThan(await y(sorDugmesi(page)));
+  expect(disari).toEqual([]);
+});
+
 test('a university that allows AI but forbids uploading drafts keeps the desk closed', async ({
   page,
   baseURL,
