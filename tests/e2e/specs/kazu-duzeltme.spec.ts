@@ -129,7 +129,7 @@ test('every job that says to write leads to a field', async ({ context }) => {
   ];
   for (const [asama, is, duzey] of isler) {
     // All jobs before this one are ticked, so it is the next one.
-    const once = ['y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
+    const once = ['arac', 'y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
     const y = yolculuk(duzey, asama, {
       isler: {
         ...Object.fromEntries(once.slice(0, once.indexOf(is)).map((n) => [`${asama}.${n}`, true])),
