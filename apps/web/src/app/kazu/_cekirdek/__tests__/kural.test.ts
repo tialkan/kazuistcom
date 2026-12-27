@@ -4,7 +4,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ByokSettings } from '@kazuist/ai-gateway/browser';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { GOREVLER, type GorevId } from '../istem.ts';
-import { gonderimAcik, kapidanSor, KuralKapaliHatasi, modelAcik, UcretsizModelHatasi } from '../kural.ts';
+import {
+  ACIK_ALAN_SINIRI,
+  alanSinirli,
+  gonderimAcik,
+  kapidanSor,
+  KuralKapaliHatasi,
+  modelAcik,
+  UcretsizModelHatasi,
+  UzunAlanHatasi,
+} from '../kural.ts';
 import { hazirla } from '../yorum.ts';
 import { KURAL_CEVAPLARI, kuralOku, kuralYaz, type KuralCevabi } from '../yz-kayit.ts';
 
@@ -160,4 +169,43 @@ it('has a fixed list of questions for every step, and hands over no thesis sente
     expect(s.length).toBeGreaterThanOrEqual(4);
     for (const x of s) expect(x).toContain('?');
   }
+});
+
+describe('the length of a field where thesis text is closed', () => {
+  const metin = (n: number) => 'soru '.repeat(n / 5 - 1) + 'soru?';
+  const alan = (n: number) => hazirla('konu', [{ ad: 'konu.soru', etiket: 'Soru', metin: metin(n) }], 'Tez');
+
+  it('takes a question with its reasons and refuses a pasted section', async () => {
+    vi.stubGlobal('localStorage', bellek());
+    const fetch = ag();
+    cevapla('taslak_yasak');
+    await kapidanSor(await alan(ACIK_ALAN_SINIRI), AYAR);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await expect(kapidanSor(await alan(ACIK_ALAN_SINIRI + 5), AYAR)).rejects.toThrow(UzunAlanHatasi);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('counts what the student wrote, not the mask labels', async () => {
+    vi.stubGlobal('localStorage', bellek());
+    const fetch = ag();
+    cevapla('bilinmiyor');
+    const ad = 'Ali Er ';
+    const h = await hazirla(
+      'konu',
+      [{ ad: 'a', etiket: 'Soru', metin: ad + metin(ACIK_ALAN_SINIRI - 10) }],
+      '',
+    );
+    expect(h.gonderilen[0]?.metin).toContain('[KİŞİ-1]');
+    await kapidanSor(h, AYAR);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('holds only for the open steps under a closed rule, an unknown one or a free model', () => {
+    const k = (cevap: KuralCevabi) => ({ cevap, tarih: '' });
+    expect(alanSinirli(k('izin'), AYAR.model, 'konu')).toBe(false);
+    expect(alanSinirli(k('beyan'), AYAR.model, 'yeterlik')).toBe(false);
+    expect(alanSinirli(k('izin'), 'x/y:free', 'konu')).toBe(true);
+    expect(alanSinirli(k('bilinmiyor'), AYAR.model, 'yeterlik')).toBe(true);
+    expect(alanSinirli(k('izin'), AYAR.model, 'bolum2')).toBe(false);
+  });
 });

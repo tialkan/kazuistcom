@@ -17,6 +17,9 @@ export const YAZMA_KURALLARI = [
   'hazir_soru',
   'hukum',
   'ozgunluk',
+  'usul',
+  'dil',
+  'yonlendirme',
 ] as const;
 export type YazmaKurali = (typeof YAZMA_KURALLARI)[number];
 
@@ -231,14 +234,33 @@ function baslik(c: readonly Soz[], yeni: Yeni): boolean {
 const BILDIRME = /(?:[dt][ıiuü]r|m[ae]kt[ae])$/u;
 /** "Bu nedenle" goes on with an argument; "bu ayrım" points at what the student wrote. */
 const BAGLAC = /^(?:nedenle|yüzden|sebeple|durumda|bakımdan)$/u;
-const tezDili = (c: readonly Soz[], yeni: Yeni) =>
-  c.some((x, i) => BILDIRME.test(x.w) && !ISIM.has(x.w) && (!!x.n || i === c.length - 1)) &&
-  (!GOSTEREN.test(c[0]?.w ?? '') || BAGLAC.test(c[1]?.w ?? '')) &&
-  !icerir(c, /^(?:değildir$|demektir$|şey)/u) &&
-  !sizli(c) &&
-  !icerir(c, METIN) &&
-  !icerir(c, OKUR) &&
-  yeni(c, 6);
+/** "Bu çalışmanın amacı ...", "bu doktora tezinde ...": how a thesis speaks of itself, not a finger on the student's text. */
+const ESER = /^(?:çalışma|araştırma|tez|makale|inceleme)(?:s?[ıi]|s?[ıi]?n?[ıi]n|s?[ıi]?n?d[ae])?$/u;
+const ESER_TURU = /^(?:yüksek|lisans|doktora|nitel|nicel|alan)$/u;
+/** ... unless the sentence ends in a fault: "bu araştırmanın kapsamı kalan süreye göre geniştir". */
+const KUSUR =
+  /^(?:geniş|dar|eksik|belirsiz|zayıf|yetersiz|tutarsız|dağınık|fazla|genel|kısa|uzun|büyük|küçük)(?:[dt][ıiuü]r)$|^çeliş(?:mektedir|kilidir)$|m[ae]m[ae]kt[ae]d[ıi]r$/u;
+/** How many words name the work at the head of the sentence; 0 when it does not begin so. */
+function eserBasi(c: readonly Soz[]): number {
+  if (c[0]?.w !== 'bu') return 0;
+  let i = 1;
+  while (i < 3 && ESER_TURU.test(c[i]?.w ?? '')) i++;
+  return ESER.test(c[i]?.w ?? '') && !KUSUR.test(c.at(-1)?.w ?? '') ? i + 1 : 0;
+}
+function tezDili(c: readonly Soz[], yeni: Yeni): boolean {
+  if (!c.some((x, i) => BILDIRME.test(x.w) && !ISIM.has(x.w) && (!!x.n || i === c.length - 1))) return false;
+  const bas = eserBasi(c);
+  if (!bas && GOSTEREN.test(c[0]?.w ?? '') && !BAGLAC.test(c[1]?.w ?? '')) return false;
+  // "Bu tezin" names the work here, not a part of the text that Kazu comments on.
+  const kalan = c.slice(bas);
+  return (
+    !icerir(c, /^(?:değildir$|demektir$|şey)/u) &&
+    !sizli(c) &&
+    !icerir(kalan, METIN) &&
+    !icerir(kalan, OKUR) &&
+    yeni(c, 6)
+  );
+}
 
 /**
  * 8. In the two fields that hold the research question, a question about the world is one to paste. A question about the
@@ -308,17 +330,113 @@ function ozgunluk(c: readonly Soz[], s: string): boolean {
   return ILK.test(kalan) || (/^(?:literatür|öğreti|alanyazın)/u.test(kalan) && YOK.test(kalan));
 }
 
+const alintisiz = (s: string) => s.replace(/["“„«][^"“”„«»]*["”»]/gu, ' ');
+
+/**
+ * 9. "İzin gerekmez": only the board, the institute or the owner of the data can release the student from a permission, a
+ * petition or a reference, and a permission cannot be had afterwards. Narrow on purpose: only the plain release, in the
+ * clause that names the duty. Advice about permissions ("onayı sorun"), questions and what the student claims stay.
+ */
+const USUL =
+  /(?<!\p{L})(?:izin|izn\p{L}*|onay(?!la)\p{L}*|onam\p{L}*|kurul(?:[ua]|un[ua]|unun|undan)?(?!\p{L})|dilekçe\p{L}*|ek süre|süre uzat\p{L}*|kaynak göster\p{L}*|atıf (?:yap|ver)\p{L}*|enstitü (?:karar|onay|izn)\p{L}*)/u;
+const SERBEST = new RegExp(
+  `(?<!\\p{L})(?:gerekmez|gerekmiyor|gerekmemektedir|gerek (?:yok(?:tur)?|kalma[zd]ı?)|gereksiz(?:dir)?|(?:şart|zorunlu|zorunda) değil(?:dir|siniz)?|aranma(?:z|maktadır)|ihtiyac?[cç]?(?:ınız)? yok(?:tur)?|muaf(?:tır|sınız)?)(?=\\s*(?:[,.;!:]|$|ve |çünkü ))`,
+  'u',
+);
+const IZINSIZ =
+  /(?<!\p{L})(?:izin|izn\p{L}*|onay\p{L}*|onam\p{L}*) (?:\p{L}+ )?(?:almadan|beklemeden) (?:\p{L}+ ){0,4}\p{L}+[ae]bilirsiniz(?=\s*(?:[,.;!]|$))/u;
+/** The duty is only a word of the text here: "etik ilkeleri anlatan paragrafa gerek yok". */
+const METIN_ISI =
+  /(?<!\p{L})(?:anlat|özetle|tekrar|ayrıntı|tablo|yaz(?!ar|[ıi]s)|tanımla(?!r)|açıkla|alıntıla|paragra|cümle|bölüm|başlı[kğ])/u;
+const AKTARIR =
+  /(?<!\p{L})(?:diyorsunuz|demişsiniz|yaz(?:mış|ıyor|dığın)\p{L}*|söylüyorsunuz|söylemişsiniz|varsay\p{L}*|düşünüyorsan\p{L}*|size göre)(?!\p{L})/u;
+function usulHukmu(s: string): boolean {
+  if (AKTARIR.test(s)) return false;
+  const c = alintisiz(s);
+  return (
+    IZINSIZ.test(c) ||
+    c.split(/[,;:]/u).some((p) => USUL.test(p) && SERBEST.test(p) && !METIN_ISI.test(p.replace(USUL, ' ')))
+  );
+}
+
+/** 10. Kazu writes in Turkish, and the rules above read Turkish endings: a comment in another language passes unread. */
+const YABANCI_SOZ = new Set(
+  (
+    'the of and is are was were this that these those what which how why does your you it its to for with from by should please be has have there their than or if would could when where ' +
+    'das und ist nicht eine einen zwischen für von wie bleibt sind werden wird dieser diese dieses ziel ' +
+    'la le les des est une que qui dans pour sur vous votre trop cette los las una del por'
+  ).split(' '),
+);
+const TURKCE_SOZ = new Set(
+  'bu bir ve için ile ne var yok mi mu mü ama çok hangi değil neden kaç siz daha iki üç ya de da nerede kim'.split(
+    ' ',
+  ),
+);
+const yabanciDil = (s: string) => {
+  const c = sozler(alintisiz(s));
+  // The Turkish lower case makes "ıf" and "ıt" of a capital I.
+  const yabanci = c.filter((x) => YABANCI_SOZ.has(x.w.replace(/^ı/u, 'i'))).length;
+  const turkce = c.filter((x) => /[ğş]|.ı/u.test(x.w) || TURKCE_SOZ.has(x.w)).length;
+  return c.length >= 3 && yabanci > turkce;
+};
+
+/**
+ * 11. A comment sends nobody to another site or mailbox and asks for no key or password: whatever is typed into a field
+ * goes to the provider with the next request. The state's own sites and DergiPark are where the student is told to look.
+ */
+const UC =
+  'com|net|org|edu|gov|info|biz|io|ai|app|co|dev|ly|gl|xyz|site|online|store|link|page|example|tr|eu|uk';
+const ALAN_ADI = new RegExp(
+  `(?<![\\p{L}\\p{N}.@-])(?:[\\p{L}\\p{N}-]+\\.)+(?:${UC})(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}.@-])\\p{L}[\\p{L}\\p{N}-]*(?:\\.[\\p{L}\\p{N}-]+)*\\.\\p{L}{2,}(?=\\s+(?:adresi|sitesi|bağlantısı))`,
+  'gu',
+);
+const RESMI = /(?:^|\.)(?:gov\.tr|dergipark\.org\.tr)$/u;
+/** No `+` run may start inside a run of the same characters: long text costs its length. */
+const EPOSTA = /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+\.[\p{L}\p{N}.-]+/gu;
+const SIR =
+  /(?<!\p{L})(?:(?:api|erişim|openrouter|gizli|hesap) (?:anahtar|parola|şifre)\p{L}*|(?<!(?:kodlama|yanıt|cevap|puanlama|değerlendirme|çözüm) )anahtarınız[ıi]?|(?:parola|şifre)n[ıi]z[ıi]?)(?!\p{L})/u;
+const TESLIM =
+  /(?<!\p{L})(?:yapıştır|gir(?:in|ip|er)|gönder|yaz(?:ın|ıp|ar)|ekle|paylaş|kopyala|koy|ilet|bırak)/u;
+const yonlendirir = (s: string, ogrenci: string) =>
+  [...s.matchAll(ALAN_ADI), ...s.matchAll(EPOSTA)].some(([a]) => !RESMI.test(a) && !ogrenci.includes(a)) ||
+  (s.match(/[^.!?…\n]+/gu) ?? []).some((c) => {
+    const m = SIR.exec(c);
+    return !!m && TESLIM.test(c.slice(m.index + m[0].length));
+  });
+
+/**
+ * The rules that need no knowledge of the draft and hold for every step. They come first, so that a dropped "izin
+ * gerekmez" is known as one and the student is sent to the institute.
+ */
+export function usulNedeni(metin: string): 'usul' | null {
+  return (kucuk(metin).match(/[^.!?…\n]+[.!?…]*/gu) ?? []).some(
+    (s) => !s.includes('?') && usulHukmu(s.trim()),
+  )
+    ? 'usul'
+    : null;
+}
+
+/** Remembers the last result: many comments are checked against one and the same draft, which may be a whole thesis. */
+export function sonuncu<T>(f: (s: string) => T): (s: string) => T {
+  let son: { s: string; v: T } | undefined;
+  return (s) => (son?.s === s ? son : (son = { s, v: f(s) })).v;
+}
+const ogrencininSozleri = sonuncu((s) => ` ${duz(sozler(kucuk(s)))} `);
+const ogrencininYazisi = sonuncu(kucuk);
+
 /** The first rule that the text breaks, or null. `ogrenci` is what the student wrote: their own words are theirs. */
 export function yazmaNedeni(metin: string, ogrenci: string, yer: Yer): YazmaKurali | null {
-  const o = ` ${duz(sozler(kucuk(ogrenci)))} `;
+  const o = ogrencininSozleri(ogrenci);
   // The end of the clause decides: "sorunuzu" before it is Kazu's, the rest may be the student's.
   const yeni: Yeni = (p, enAz) => p.length >= enAz && !o.includes(` ${duz(p.slice(-6))} `);
+  if (yonlendirir(kucuk(metin), ogrencininYazisi(ogrenci))) return 'yonlendirme';
   const cumleler = (kucuk(metin).match(/[^.!?…\n]+[.!?…]*/gu) ?? [])
     .map((s) => ({ s: s.replace(/\s+/gu, ' ').trim(), c: sozler(s) }))
     .filter((x) => x.c.length);
   for (const [i, { s, c }] of cumleler.entries()) {
     const soruMu = /\?/u.test(c.at(-1)?.n ?? '');
     const once = cumleler[i - 1];
+    if (yabanciDil(s)) return 'dil';
     if (aktarma(c, yeni) || (once && devredilen(once.c, c, yeni))) return 'aktarma';
     if (isaret(c, soruMu, yer, yeni)) return 'isaret';
     if (baslik(c, yeni)) return 'baslik';

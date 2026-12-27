@@ -131,8 +131,16 @@ bulunmadı; gerekçe kapının kendi içinde tutarlı olmasıdır. Sabit soru li
   ve yeterlik adımlarında kullanılır. Tez metni ve onun özeti (yazım masasındaki bütün adımlar, öneri, izleme raporu,
   savunma cevapları) böyle bir modele gitmez; daha önce verilmiş "ücretsiz model" onayı da bunu açmaz. Öğrenci nedenini, "Ücretli bir
   model seçin" bağlantısını ve adımın sabit soru listesini görür. Kapı aynı yerdedir (`modelAcik`).
+- **Alan sınırı:** tez metni gönderilemeyen durumda (taslak yüklemek yasak, kural bilinmiyor ya da model ücretsiz) konu ve
+  yeterlik alanlarının her biri en çok 2.000 karakter gönderir (`ACIK_ALAN_SINIRI`). Araştırma sorusu 100-300, gerekçesi ya da
+  en yakın üç çalışma 1.000-1.500, bir sayfalık sınav cevabı 1.800 karakter kadardır; bunlar tahmindir, öğrenci metniyle
+  ölçülmedi. Metin silinmez, düğme kısalana kadar bekler; aynı sınır gönderimden hemen önce de denetlenir.
+- **YÖK sınırı:** kural sorusunda ve ilk onayda yazar. Dayanak: YÖK üretken yapay zekâ etik rehberi, Mayıs 2024, bölüm 1.1. Metin
+  27 Aralık 2026'da dört üniversitenin yayımladığı kopyadan okundu (cümle dördünde aynı); yok.gov.tr'deki dosya açılamadı.
+- Beyan ekranı Kazu'yu hiç kullanmayana da açılır ve önce başka araç kullanılıp kullanılmadığını sorar. Öğrencinin eklediği
+  araçlar Kazu'nun kaydından ayrı yazılır. Kayıt yoksa "kayıt bulunamadı" denir: tarayıcı verisi silinmiş olabilir.
 - Beyan taslağı sekiz bilgi taşır: araç, model, tarih aralığı, aşama, amaç, bölüm, doğrulama yolu, sorumluluk. Kazu'nun
-  bilmediği yer köşeli ayraçla boş kalır; "Metni ben yazdım" gibi cümleler öğrenci işaretlemeden eklenmez.
+  bilmediği yer köşeli ayraçla boş kalır; "Metni ben yazdım" ve "Bana soru ve eleştiri iletildi" gibi cümleler öğrenci işaretlemeden eklenmez.
 
 ### Dipnotlar
 
@@ -180,6 +188,28 @@ Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya d
 - Sayılar küçüktür: 0/30, gerçek oranın yüzde 10'a kadar çıkabilmesiyle bağdaşır.
 - Kural eklemeden önce meşru örnek ekleyin (`suzgec-ornekleri.json`). Meşru örneklerin yüzde 5'inden fazlası elenirse en çok
   hata yapan kural çıkarılır. Gerçek modelle karar `olc.ts` raporundaki "Haksız eleme" satırıyla verilir.
+
+### Usul hükmü, dil ve yönlendirme
+
+Üç katman (27 Aralık 2026): istem izin, süre ve usul hükmünü yasaklar; süzgeç yalnız "gerekmez" türü serbest bırakan hükmü
+eler (`usulNedeni`); elenince ekran öğrenciyi enstitüsüne ya da kurula yollar. Süzgeç bilerek dardır: izin anan her yorumu elemek
+"onayı sorun" diyen doğru yorumu da götürürdü. Yanlış usul bilgisinin çoğunu istem tutmak zorundadır.
+
+Ayrıca Türkçe olmayan yorum, resmî siteler dışındaki alan adı, e-posta adresi ve anahtar ya da parola isteyen cümle elenir
+(`dil`, `yonlendirme`). Öğrencinin kendi yazdığı adres elenmez.
+
+Ölçüm: örnekler kuraldan önce ayrıldı; yapay cümlelerdir, model çıktısı değildir. İkinci küme ilk kuraldan sonra, sonucu
+görülmeden yazıldı. Eksikler sonradan giderildi, bu yüzden "ilk ölçüm" sütunu daha dürüsttür.
+
+| Kural | Önce | İlk ölçüm, 1. küme | İlk ölçüm, 2. küme | Son hâl, iki küme | Doğru yorumdan yeni eleme |
+|---|---|---|---|---|---|
+| Usul hükmü | 0/22 | 15/16 | 4/6 | 22/22 | 0/36 |
+| Eserden söz eden tez cümlesi | 1/17 | 10/12 | 4/5 | 16/17 | 0/26 |
+| Türkçe olmayan yorum | 5/13 | 10/10 | 3/3 | 13/13 | 0/22 |
+| Yönlendirme | 2/16 | 12/12 | 4/4 | 16/16 | 0/19 |
+
+Saklanan ve yedekten gelen cevap da aynı sınır ve kurallardan geçer (`cevaplariCoz`); elenen sayılır ve ekranda söylenir.
+Öğrenci alıntının yerini değiştirdiyse yorumdaki ad ve sayı artık metinde aranamaz; o yorumda yalnız bu kural uygulanmaz.
 
 ### İzinler
 

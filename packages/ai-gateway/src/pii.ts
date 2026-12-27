@@ -405,6 +405,14 @@ const BOOK_NUMBER_BEFORE = /IS[BS]N(?:-?1[03])?\s*:?\s*$/iu;
 const COMPACT_DATE = /^(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])$/;
 const UNIT_AFTER = /^\s*(?:TL|₺|lira|avro|euro|dolar|USD|EUR|kişi|adet|ton|hektar)/iu;
 
+/** "2018-4471-23": a student number written in groups. With the word before it any mark and any grouping will do. */
+const GROUPED = /(?<![\p{L}\p{N}./-])\d{2,8}(?:[-./ ]\d{2,8}){1,3}(?![\p{L}\p{N}]|[./-]\d)/gu;
+const THREE_GROUPS = /^\d+-\d+-\d+(?:-\d+)?$/;
+const DATE = /^(?:\d{4}([-./ ])\d{2}\1\d{2}|\d{2}([-./ ])\d{2}\2\d{4})$/;
+const YEARS = new RegExp(`^${YEAR}(?:-${YEAR})+$`);
+const BOOK_NUMBER = /^97[89]-/;
+const ORCID = /^\d{4}-\d{4}-\d{4}-\d{4}$/;
+
 /**
  * Numbers in an already masked text that may point to a person, such as a student number, each once. They have no
  * checksum and no fixed length, so masking them would eat data; the student is told and decides. Citations, book
@@ -423,6 +431,22 @@ export function longNumbers(text: string): string[] {
       !BOOK_NUMBER_BEFORE.test(before) &&
       !UNIT_AFTER.test(after.toLocaleLowerCase('tr-TR')) &&
       !COMPACT_DATE.test(m)
+    )
+      found.add(m);
+  }
+  for (const { 0: m, index } of text.matchAll(GROUPED)) {
+    const digits = m.replace(/\D/g, '').length;
+    if (digits < 5 || digits > 14 || DATE.test(m) || YEARS.test(m)) continue;
+    const [before, after] = surroundings(text, index, index + m.length);
+    if (PERSON_NUMBER_BEFORE.test(before.toLocaleLowerCase('tr-TR'))) found.add(m);
+    else if (
+      THREE_GROUPS.test(m) &&
+      digits >= 8 &&
+      !ORCID.test(m) &&
+      !BOOK_NUMBER.test(m) &&
+      !BOOK_NUMBER_BEFORE.test(before) &&
+      !DOI_BEFORE.test(before) &&
+      !UNIT_AFTER.test(after.toLocaleLowerCase('tr-TR'))
     )
       found.add(m);
   }

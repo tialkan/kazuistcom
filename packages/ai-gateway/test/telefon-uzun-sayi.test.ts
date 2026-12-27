@@ -93,6 +93,8 @@ describe('phone numbers written the international way or without the leading zer
       '+',
       '1-',
       'öğrenci no ',
+      '12-',
+      '12-34-5678 ',
     ]) {
       const t = performance.now();
       const uzun = s.repeat(Math.ceil(100_000 / s.length));
@@ -112,6 +114,9 @@ describe('a long number that may be a student number', () => {
     ['ÖĞRENCİ NO: 190512', ['190512']],
     ['SİCİL NUMARASI 19051', ['19051']],
     ['20214567123 ve yine 20214567123', ['20214567123']],
+    ['Okul no: 2018-4471-23', ['2018-4471-23']],
+    ['Öğrenci numaram 18.4471.236', ['18.4471.236']],
+    ['Katılımcı 2018-4471-23 çekildi', ['2018-4471-23']],
   ])('%s', (t, beklenen) => {
     expect(longNumbers(t)).toEqual(beklenen);
   });
@@ -134,6 +139,13 @@ describe('a long number that may be a student number', () => {
     'TOPLAM 45000000 KİŞİ',
     '[KİMLİK NO-1] ve [TELEFON-1]',
     'n = 1250, 2019 yılı',
+    '2018-2019 öğretim yılı',
+    '2024-03-15 ve 15-03-2024 günleri',
+    'PISA 2015-2018-2022',
+    's. 1234-1256',
+    'ISBN 978-605-312-444-5',
+    'ORCID 0000-0002-1825-0097',
+    'doi.org/10.1016/2018-4471-23',
   ])('says nothing about %s', (t) => {
     expect(longNumbers(t)).toEqual([]);
   });
