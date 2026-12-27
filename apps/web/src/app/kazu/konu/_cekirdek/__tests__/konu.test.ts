@@ -1,0 +1,248 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import tr from '@kazuist/i18n/tr/kazu-konu.json';
+import { yeniYolculuk } from '../../../_cekirdek/yolculuk.ts';
+import {
+  ADAYLAR,
+  adayi,
+  adaySil,
+  bosKayit,
+  cevabi,
+  cevapYaz,
+  denetle,
+  isAl,
+  kalanIsler,
+  kalanKullan,
+  konuCoz,
+  konuDeposu,
+  KONU_ANAHTARI,
+  SORULAR,
+  type KonuKaydi,
+} from '../konu.ts';
+import { yolaYaz } from '../konu-yola.ts';
+
+const YOL = 'kazu.yol.v1';
+function sahteDepo(ilk: Record<string, string> = {}) {
+  const m = new Map(Object.entries(ilk));
+  const d = {
+    dolu: false,
+    getItem: (k: string) => m.get(k) ?? null,
+    setItem: (k: string, v: string) => {
+      if (d.dolu) throw new Error('quota');
+      m.set(k, v);
+    },
+  };
+  return d;
+}
+const kayitli = (d: ReturnType<typeof sahteDepo>) =>
+  konuCoz(JSON.parse(d.getItem(KONU_ANAHTARI) ?? 'null')) as KonuKaydi;
+const metinler = (k: KonuKaydi) => JSON.stringify([k.adaylar, k.kalanlar]);
+
+describe('the record', () => {
+  it('stores nothing until something is written, then every change', () => {
+    const d = sahteDepo();
+    const s = konuDeposu(d);
+    s.degistir((k) => k);
+    expect(d.getItem(KONU_ANAHTARI)).toBeNull();
+    s.degistir((k) => cevapYaz(k, 'a', 'sasirtan', 'Neden?'));
+    expect(konuDeposu(d).al().kayit.adaylar[0]?.cevap.sasirtan).toBe('Neden?');
+  });
+  it('drops a small job once the question is answered', () => {
+    let k = isAl(bosKayit(), 'a', 'yakin');
+    expect(kalanIsler(adayi(k, 'a'))).toEqual(['yakin']);
+    k = cevapYaz(k, 'a', 'yakin2', 'B. Hayalî');
+    expect(kalanIsler(adayi(k, 'a'))).toEqual([]);
+  });
+  it('keeps what a later version added', () => {
+    const ham = { surum: 1, adaylar: [{ id: 'a', cevap: { yeni: 'x' }, ek: 1 }], baska: { z: 1 } };
+    const d = sahteDepo({ [KONU_ANAHTARI]: JSON.stringify(ham) });
+    konuDeposu(d).degistir((k) => cevapYaz(k, 'a', 'kim', 'Öğretmen'));
+    const v = JSON.parse(d.getItem(KONU_ANAHTARI) ?? '') as typeof ham;
+    expect(v.baska).toEqual({ z: 1 });
+    expect(v.adaylar[0]).toMatchObject({ ek: 1, cevap: { yeni: 'x', kim: 'Öğretmen' } });
+  });
+  it.each(['{bozuk', '[]', '"x"', JSON.stringify({ surum: 2, adaylar: [] }), '{"surum":1,"adaylar":[3]}'])(
+    'never writes over a record it cannot read: %s',
+    (ham) => {
+      const d = sahteDepo({ [KONU_ANAHTARI]: ham });
+      const s = konuDeposu(d);
+      expect(s.al().sorun).toBe('okunamadi');
+      s.degistir((k) => cevapYaz(k, 'a', 'kim', 'Yeni söz'));
+      expect(d.getItem(KONU_ANAHTARI)).toBe(ham);
+      // What was typed meanwhile is stored once the student has taken the old record out.
+      s.yenidenBasla();
+      expect(s.al().sorun).toBeNull();
+      expect(cevabi(adayi(kayitli(d), 'a'), 'kim')).toBe('Yeni söz');
+    },
+  );
+  it('says so when there is no room, and stores everything with the next word that fits', () => {
+    const d = sahteDepo();
+    const s = konuDeposu(d);
+    d.dolu = true;
+    s.degistir((k) => cevapYaz(k, 'a', 'kim', 'Bir'));
+    expect(s.al().sorun).toBe('yazilamadi');
+    d.dolu = false;
+    s.degistir((k) => cevapYaz(k, 'a', 'sure', 'İki'));
+    expect(s.al().sorun).toBeNull();
+    expect(metinler(kayitli(d))).toMatch(/Bir.*İki/);
+  });
+  it('works without storage', () => {
+    const s = konuDeposu(null);
+    s.degistir((k) => cevapYaz(k, 'a', 'kim', 'Bir'));
+    expect(s.al().sorun).toBe('yazilamadi');
+    expect(cevabi(adayi(s.al().kayit, 'a'), 'kim')).toBe('Bir');
+  });
+});
+
+describe('two tabs', () => {
+  const iki = () => {
+    const d = sahteDepo();
+    konuDeposu(d).degistir((k) => cevapYaz(k, 'a', 'sasirtan', 'Ortak söz'));
+    return { d, a: konuDeposu(d), b: konuDeposu(d) };
+  };
+  it('a tab that heard nothing loses no word of either side', () => {
+    const { d, a, b } = iki();
+    b.degistir((k) => cevapYaz(k, 'a', 'kim', 'B kim'));
+    b.degistir((k) => cevapYaz(k, 'b2', 'sasirtan', 'B aday'));
+    b.degistir((k) => denetle(k, 'a', '2', true));
+    a.degistir((k) => cevapYaz(k, 'a', 'kaynak', 'A kaynak'));
+    const k = kayitli(d);
+    for (const s of ['Ortak söz', 'B kim', 'B aday', 'A kaynak']) expect(metinler(k)).toContain(s);
+    expect(adayi(k, 'a').denetim).toEqual({ 2: true });
+    expect(k.kalanlar).toEqual([]);
+  });
+  it('the same answer changed in both: the one being typed stays, the other is set aside and can come back', () => {
+    const { d, a, b } = iki();
+    b.degistir((k) => cevapYaz(k, 'a', 'sasirtan', 'B sözü'));
+    a.degistir((k) => cevapYaz(k, 'a', 'sasirtan', 'A sözü'));
+    let k = kayitli(d);
+    expect(cevabi(adayi(k, 'a'), 'sasirtan')).toBe('A sözü');
+    expect(k.kalanlar.map((x) => x.metin)).toEqual(['B sözü']);
+    a.degistir((x) => kalanKullan(x, x.kalanlar[0]?.id ?? ''));
+    k = kayitli(d);
+    expect(cevabi(adayi(k, 'a'), 'sasirtan')).toBe('B sözü');
+    expect(k.kalanlar.map((x) => x.metin)).toEqual(['A sözü']);
+  });
+  it('a candidate deleted in one tab stays when the other has written in it, and goes when not', () => {
+    const bir = iki();
+    bir.b.degistir((k) => adaySil(k, 'a'));
+    bir.a.degistir((k) => cevapYaz(k, 'a', 'kim', 'Yeni'));
+    expect(metinler(kayitli(bir.d))).toContain('Yeni');
+    const iki2 = iki();
+    iki2.b.degistir((k) => adaySil(k, 'a'));
+    iki2.a.degistir((k) => cevapYaz(k, 'c', 'kim', 'Yeni'));
+    expect(kayitli(iki2.d).adaylar.map((x) => x.id)).toEqual(['c']);
+  });
+  it('a set-aside sentence deleted in one tab does not come back', () => {
+    const { d, a, b } = iki();
+    b.degistir((k) => cevapYaz(k, 'a', 'sasirtan', 'B sözü'));
+    a.degistir((k) => cevapYaz(k, 'a', 'sasirtan', 'A sözü'));
+    const c = konuDeposu(d);
+    a.degistir((k) => ({ ...k, kalanlar: [] }));
+    c.degistir((k) => cevapYaz(k, 'a', 'sure', 'C süre'));
+    expect(kayitli(d).kalanlar).toEqual([]);
+  });
+  it('follows the other tab when it had seen this page, without its marks', () => {
+    const { d, a, b } = iki();
+    const once = d.getItem(KONU_ANAHTARI);
+    b.degistir((k) => cevapYaz(k, 'a', 'kim', 'B kim'));
+    a.baskaYazdi(once, d.getItem(KONU_ANAHTARI));
+    expect(cevabi(adayi(a.al().kayit, 'a'), 'kim')).toBe('B kim');
+    expect(a.al().kayit).not.toHaveProperty('gordugu');
+    a.degistir((k) => cevapYaz(k, 'a', 'sure', 'A süre'));
+    expect(kayitli(d).kalanlar).toEqual([]);
+    expect(metinler(kayitli(d))).toMatch(/B kim.*A süre/);
+  });
+  it('joins what was typed here but had found no room', () => {
+    const { d, a, b } = iki();
+    d.dolu = true;
+    a.degistir((k) => cevapYaz(k, 'a', 'sure', 'Yer bulamayan'));
+    d.dolu = false;
+    const once = d.getItem(KONU_ANAHTARI);
+    b.degistir((k) => cevapYaz(k, 'a', 'kim', 'B kim'));
+    a.baskaYazdi(once, d.getItem(KONU_ANAHTARI));
+    expect(metinler(kayitli(d))).toMatch(/B kim.*Yer bulamayan|Yer bulamayan.*B kim/);
+  });
+});
+
+describe('the question goes to the road map only when asked', () => {
+  const yol = (soru?: string) => ({
+    ...yeniYolculuk('yl', 2),
+    hesap: { id: 'h', surum: 3, imza: 'i' },
+    alanlar: { 'konu.sinir': 'Dokunulmaz', ...(soru ? { 'konu.soru': soru } : {}) },
+  });
+  const oku = (d: ReturnType<typeof sahteDepo>) =>
+    JSON.parse(d.getItem(YOL) ?? '{}') as ReturnType<typeof yol> & { alanlar: Record<string, string> };
+
+  it('fills an empty field and touches nothing else', () => {
+    const d = sahteDepo({ [YOL]: JSON.stringify({ ...yol(), ilerideki: 1 }) });
+    expect(yolaYaz(' Yeni soru? ', null, d)).toEqual({ t: 'yazildi', eski: '' });
+    expect(oku(d).alanlar).toEqual({ 'konu.sinir': 'Dokunulmaz', 'konu.soru': 'Yeni soru?' });
+    expect(oku(d)).toMatchObject({ hesap: { surum: 3 }, ilerideki: 1, yariyil: 2 });
+    expect(yolaYaz('Yeni soru?', null, d)).toEqual({ t: 'ayni' });
+  });
+  it('asks before it replaces, and again when the question has changed since', () => {
+    const d = sahteDepo({ [YOL]: JSON.stringify(yol('Eski?')) });
+    const once = d.getItem(YOL);
+    expect(yolaYaz('Yeni?', null, d)).toEqual({ t: 'dolu', soru: 'Eski?' });
+    expect(yolaYaz('Yeni?', 'Daha eski?', d)).toEqual({ t: 'dolu', soru: 'Eski?' });
+    expect(d.getItem(YOL)).toBe(once);
+    expect(yolaYaz('Yeni?', 'Eski?', d)).toEqual({ t: 'yazildi', eski: 'Eski?' });
+  });
+  it('writes nothing where there is no road map, or one it cannot read', () => {
+    const bos = sahteDepo();
+    expect(yolaYaz('Yeni?', null, bos)).toEqual({ t: 'yok' });
+    expect(bos.getItem(YOL)).toBeNull();
+    const bozuk = sahteDepo({ [YOL]: '{"duzey":"x"}' });
+    expect(yolaYaz('Yeni?', null, bozuk)).toEqual({ t: 'okunamadi' });
+    expect(bozuk.getItem(YOL)).toBe('{"duzey":"x"}');
+    const dolu = sahteDepo({ [YOL]: JSON.stringify(yol()) });
+    dolu.dolu = true;
+    expect(yolaYaz('Yeni?', null, dolu)).toEqual({ t: 'yazilamadi' });
+  });
+});
+
+describe('the texts and the files', () => {
+  it('asks at most seven questions, each with a job and examples of three fields', () => {
+    expect(SORULAR.length).toBeLessThanOrEqual(7);
+    expect(ADAYLAR).toBe(SORULAR.length);
+    expect(Object.keys(tr.sira)).toEqual([...SORULAR]);
+    for (const s of SORULAR) expect(Object.keys(tr.sira[s].iyi).length).toBeGreaterThanOrEqual(3);
+  });
+  /** The whole list of what these files may use: neither Kazu's AI nor a request of any kind. */
+  it('uses no AI and sends nothing', () => {
+    const KOK = fileURLToPath(new URL('../..', import.meta.url));
+    const dosyalar = (dizin: string): string[] =>
+      readdirSync(dizin, { withFileTypes: true }).flatMap((e) =>
+        e.name === '__tests__'
+          ? []
+          : e.isDirectory()
+            ? dosyalar(join(dizin, e.name))
+            : /\.tsx?$/.test(e.name)
+              ? [join(dizin, e.name)]
+              : [],
+      );
+    const kod = dosyalar(KOK).map((f) => readFileSync(f, 'utf8'));
+    expect(kod.length).toBeGreaterThan(6);
+    const alinan = new Set(
+      kod.flatMap((k) => [...k.matchAll(/(?:from|import\()\s*'([^']+)'/g)].map((m) => m[1] ?? '')),
+    );
+    expect([...alinan].filter((a) => !/^\.\/|^\.\.\/_(?:cekirdek|bilesen)\//.test(a)).sort()).toEqual([
+      '../../_bilesen/OradaAc.tsx',
+      '../../_bilesen/yol-anahtari.ts',
+      '../../_cekirdek/docx-aktar.ts',
+      '../../_cekirdek/hesap.ts',
+      '../../_cekirdek/xml-metni.ts',
+      '../../_cekirdek/yolculuk.ts',
+      '@kazuist/i18n/tr/kazu-konu.json',
+      'docx',
+      'next',
+      'next/link',
+      'react',
+    ]);
+    for (const k of kod)
+      expect(k).not.toMatch(/\bfetch\b|XMLHttpRequest|sendBeacon|WebSocket|EventSource|saklayici|hesaptan/);
+  });
+});
