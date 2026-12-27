@@ -12,21 +12,64 @@ import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 const t = ortak();
 const f = t.fiyatlar;
 
-export const metadata: Metadata = { title: f.baslik, description: f.aciklama };
+export const generateMetadata = (): Metadata => ({
+  title: f.baslik,
+  description: odemeAcik() ? f.aciklama : f.kapali.aciklama,
+});
 
 /**
- * Payments-off launch mode (K-09) and BYOK-only launch: sales and platform AI are read per request on the server,
- * so turning either on needs no rebuild and no setting reaches the browser. The page promises only what the server
- * can run: the daily free allowance needs the platform AI (platformAiAvailable), promo credits need sales as well.
+ * Sales and platform AI are read per request on the server, so turning either on needs no rebuild and no setting
+ * reaches the browser. While nothing is sold (K-09) the page says only what is free and what is optional; the plans,
+ * packages and rules of plan 4.2-4.4 come with the sales.
  */
 export default function FiyatlarSayfasi() {
+  return odemeAcik() ? <SatisAcik /> : <SatisKapali />;
+}
+
+function SatisKapali() {
+  const k = f.kapali;
+  // The daily allowance is a sourced summary: it needs the platform AI and /ara.
+  const gunluk = platformAiAvailable() && modulGorunur('ara');
+  return (
+    <div className="sayfa">
+      <header className="sayfa-ust">
+        <h1>{f.baslik}</h1>
+        <p className="sayfa-ust__giris">{t.anahtarsiz}</p>
+      </header>
+      <section aria-labelledby="ucretsiz">
+        <h2 id="ucretsiz">{k.ucretsizBaslik}</h2>
+        <ul className="duz-liste">
+          {Object.values(k.ucretsiz).map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </ul>
+        <p>{k.hesapsiz}</p>
+        {gunluk ? <p>{k.gunluk}</p> : null}
+        <Dugme href="/kazu/yol">{t.karsilama.yol}</Dugme>
+      </section>
+      <section aria-labelledby="yorum" className={styles.byok}>
+        <h2 id="yorum">{k.yorumBaslik}</h2>
+        <p>{k.yorum}</p>
+        <Dugme href="/hesap/yz-anahtari" tur="ikincil">
+          {byok.fiyatlar.bag}
+        </Dugme>
+      </section>
+      <section aria-labelledby="satis-kapali" data-testid="satis-kapali">
+        <h2 id="satis-kapali">{k.satisBaslik}</h2>
+        <p>{k.satis}</p>
+      </section>
+    </div>
+  );
+}
+
+/** Promises only what the server can run: the daily allowance and the promo credits need the platform AI. */
+function SatisAcik() {
   const s = f.sutun;
   // The priced operations belong to the sourced summary and Yazma, which the first launch closes (ADR-0047).
   const ozet = modulGorunur('ara');
-  const teklif: Teklif = { platformYz: platformAiAvailable(), satisAcik: odemeAcik(), ozet };
-  const { platformYz, satisAcik } = teklif;
+  const teklif: Teklif = { platformYz: platformAiAvailable(), satisAcik: true, ozet };
   const planlar = gorunenPlanlar(teklif);
-  const giris = !platformYz ? byok.teklif.girisByok : satisAcik ? f.giris : byok.teklif.giris;
+  const giris = teklif.platformYz ? f.giris : byok.teklif.girisByok;
   const kurallar = [
     f.kural['1'],
     ...(promosyonVar(teklif) ? [f.kural['2']] : []),
@@ -87,12 +130,6 @@ export default function FiyatlarSayfasi() {
           {byok.fiyatlar.bag}
         </Dugme>
       </section>
-      {satisAcik ? null : (
-        <section aria-labelledby="satis-kapali" className={styles.satisKapali} data-testid="satis-kapali">
-          <h2 id="satis-kapali">{byok.satisKapali.baslik}</h2>
-          <p>{platformYz ? byok.satisKapali.metin : byok.satisKapali.metinByok}</p>
-        </section>
-      )}
       <Tablo
         baslik={f.paketler}
         satirAnahtari={(p) => p.ad}

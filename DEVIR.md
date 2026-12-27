@@ -1,3 +1,15 @@
+## 28 Aralık 2026, on-yuz: girişin düzeni (on-yuz/giris-duzeni, A4)
+
+- Ana sayfada kabuk `/kazu`'daki gibi `display: none` ile kapanır (`karsilama.css`); yasal bağlantılar, künye, Rehberler ve Fiyatlar
+  sahnenin altındaki şerittedir. Kabuğa eklenen yeni bir bağlantı ana sayfada görünmez, şeride ayrıca yazılır.
+- "Yol haritam" sekmesi `Kabuk.tsx`'te eklenir, `rotalar.ts`'te değil: site haritası o listeyi izler ve `/kazu/yol` dizine kapalıdır.
+- Ana sayfa bu tarayıcıda kayıt olup olmadığına bakar (`_karsilama/kayitli.ts`), içeriğini okumaz. Olmayan veri tabanını açmak onu boş
+  yaratır ve masa kaydedemez olur; bu yüzden yaratma iptal edilir. Kayıt adları `/kazu`'dan kopyadır, `kayitli.test.ts` karşılaştırır.
+- İlk yayının tek sözü `ortak.json` `anahtarsiz`'dır; ana sayfa, `/fiyatlar` ve anahtar sayfası onu basar.
+- `/fiyatlar` satış kapalıyken ayrı ve kısa bir sayfadır; iyzico bilgileri girilince plan.md 4.2-4.4 içeriği olduğu gibi döner.
+- Anahtar sayfasındaki OpenRouter ücretleri 28 Aralık 2026'da okundu (`byok.json` `maliyet`). Önerilen model değişirse testi düşer;
+  fiyat değişirse düşmez, yayından önce yeniden okunmalıdır.
+
 ## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
 
 - 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve

@@ -32,7 +32,7 @@ for (const [ad, width, height, dosya] of [
 test('nothing that is not seen comes before the first screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const { hepsi, once } = await indirilen(page, '/');
-  // The footer lies under the scene: its train and its mono type are never seen here.
+  // The footer is hidden under the scene: its train and its mono type are never seen here.
   expect(hepsi.filter((a) => /alt-tren|KzMono/.test(a))).toEqual([]);
   // The pen, the sun, the clouds and Kazu come when the scene starts, after the page has loaded.
   expect(once.filter((a) => a.startsWith('/karsilama/')).sort()).toEqual([
@@ -45,8 +45,7 @@ test('nothing that is not seen comes before the first screen', async ({ page }) 
 test('the train and the mono type are back on the next page', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => (document.documentElement.dataset.ayni = '1'));
-  // The footer is under the scene, so no pointer reaches it; the link itself navigates without a reload.
-  await page.locator('footer a[href="/rehberler"]').first().dispatchEvent('click');
+  await page.getByRole('link', { name: 'Rehberler' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Rehberler' })).toBeVisible();
   await expect(page.locator('html[data-ayni]')).toBeAttached();
   const tren = page.locator('.kolaj-tren');
