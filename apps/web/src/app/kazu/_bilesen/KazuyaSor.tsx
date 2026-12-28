@@ -23,11 +23,15 @@ import {
   type Hazir,
 } from '../_cekirdek/yorum.ts';
 import {
+  ACIK_ALAN_SINIRI,
+  alanSinirli,
   gonderimAcik,
   kapidanSor,
   KuralKapaliHatasi,
   modelAcik,
   UcretsizModelHatasi,
+  UzunAlanHatasi,
+  uzunAlanlar,
 } from '../_cekirdek/kural.ts';
 import { KazuYuzu } from './KazuYuzu.tsx';
 import { KuralDurumu, KuralSorusu, SabitSorular, useKural } from './Kural.tsx';
@@ -43,10 +47,14 @@ const gun = (iso: string) =>
 
 /** Long numbers the student has seen and let go. Kept until the page closes and never stored: they may be personal. */
 const gorulenSayilar = new Set<string>();
+/** The same for words that may name a person, and which of them the student hides. */
+const gorulenAdlar = new Set<string>();
+const gizlenenAdlar = new Set<string>();
 
 function hataMetni(e: unknown): string {
   if (e instanceof KuralKapaliHatasi) return S.kuralKapali;
   if (e instanceof UcretsizModelHatasi) return tr.kural.kapali.ucretsiz;
+  if (e instanceof UzunAlanHatasi) return tr.kural.sinir.neden;
   if (e instanceof ByokError && e.kind in byok.ozetHata) return byok.ozetHata[e.kind];
   return S.okunamadi;
 }
@@ -91,6 +99,7 @@ export function KazuyaSor({
   const [ucretsizOnay, setUcretsizOnay] = useState(false);
   const [onizle, setOnizle] = useState(false);
   const [giden, setGiden] = useState<Hazir | null>(null);
+  const [gizlenen, setGizlenen] = useState<string[]>(() => [...gizlenenAdlar]);
   const [durum, setDurum] = useState<Durum>('bos');
   const [hata, setHata] = useState('');
   const [kayitsiz, setKayitsiz] = useState(false);
@@ -122,12 +131,12 @@ export function KazuyaSor({
     return () => window.removeEventListener('focus', oku);
   }, []);
 
-  const imza = JSON.stringify([gorev, baglam, alanlar, dal]);
+  const imza = JSON.stringify([gorev, baglam, alanlar, dal, gizlenen]);
   useEffect(() => {
     if (!onizle && !onayda) return;
     let guncel = true;
-    const [g, b, a, d] = JSON.parse(imza) as [GorevId, string, Alan[], Dal | null];
-    void hazirla(g, a, b, d ?? undefined).then((h) => {
+    const [g, b, a, d, s] = JSON.parse(imza) as [GorevId, string, Alan[], Dal | null, string[]];
+    void hazirla(g, a, b, d ?? undefined, s).then((h) => {
       if (guncel) setGiden(h);
     });
     return () => {
@@ -144,6 +153,7 @@ export function KazuyaSor({
   const uygunModel = !!ayar && modelAcik(ayar.model, gorev);
   const listeUstte = bilinmiyor && (!ayar || uygunModel);
   const listeVar = !!kural && !kuralDegisiyor && (listeUstte || !acik || !uygunModel);
+  const uzun = ayar && alanSinirli(kural, ayar.model, gorev) ? uzunAlanlar(alanlar) : [];
 
   const gonder = async (a: ByokSettings) => {
     setOnayda(false);
@@ -159,8 +169,11 @@ export function KazuyaSor({
       setKayitsiz(!yazildi);
     };
     try {
-      const h = await hazirla(gorev, alanlar, baglam, dal);
-      if (h.uzunSayilar.some((n) => !gorulenSayilar.has(n))) {
+      const h = await hazirla(gorev, alanlar, baglam, dal, [...gizlenenAdlar]);
+      if (
+        h.uzunSayilar.some((n) => !gorulenSayilar.has(n)) ||
+        h.adaBenzeyen.some((n) => !gorulenAdlar.has(n))
+      ) {
         setDurum('bos');
         setOnayda(true);
         return;
@@ -185,9 +198,15 @@ export function KazuyaSor({
     if (izinli) void gonder(ayar);
     else setOnayda(true);
   };
+  const gizle = (ad: string, evet: boolean) => {
+    if (evet) gizlenenAdlar.add(ad);
+    else gizlenenAdlar.delete(ad);
+    setGizlenen([...gizlenenAdlar]);
+  };
   const onayla = () => {
     if (!ayar || !giden) return;
     for (const n of giden.uzunSayilar) gorulenSayilar.add(n);
+    for (const n of giden.adaBenzeyen) gorulenAdlar.add(n);
     const yeni: Izin = {
       gonderim: izin?.gonderim ?? bugun(),
       ucretsiz: ucretsiz || !!izin?.ucretsiz,
@@ -256,6 +275,7 @@ export function KazuyaSor({
           </p>
           <p>{doldur(S.onay.metin, { model: modelAdi(ayar.model) })}</p>
           <p>{S.onay.adlar}</p>
+          <p>{tr.kural.yok}</p>
           {ucretsiz ? (
             <label className="kazu-sor__kutu">
               <input
@@ -267,12 +287,14 @@ export function KazuyaSor({
             </label>
           ) : null}
           <UzunSayi h={giden} />
+          <AdSorusu h={giden} gizlenen={gizlenen} onGizle={gizle} />
+          <UzunAlan alanlar={uzun} />
           <Giden h={giden} baglam={baglam} />
           <p className="kazu-sor__eylem">
             <button
               type="button"
               className="kazu-birincil"
-              disabled={!giden || (ucretsiz && !ucretsizOnay)}
+              disabled={!giden || !!uzun.length || (ucretsiz && !ucretsizOnay)}
               onClick={onayla}
             >
               {S.onay.gonder}
@@ -284,11 +306,12 @@ export function KazuyaSor({
         </div>
       ) : (
         <>
+          <UzunAlan alanlar={uzun} />
           <p className="kazu-sor__eylem">
             <button
               type="button"
               className="kazu-birincil"
-              disabled={bos || durum === 'soruyor' || durum === 'hazirlaniyor'}
+              disabled={bos || !!uzun.length || durum === 'soruyor' || durum === 'hazirlaniyor'}
               onClick={tikla}
             >
               {cevap ? S.yeniden : S.sor}
@@ -306,6 +329,7 @@ export function KazuyaSor({
             <details open={onizle} onToggle={(e) => setOnizle(e.currentTarget.open)}>
               <summary>{S.onizle}</summary>
               <UzunSayi h={giden} />
+              <AdSorusu h={giden} gizlenen={gizlenen} onGizle={gizle} />
               <Giden h={giden} baglam={baglam} />
             </details>
           )}
@@ -332,6 +356,39 @@ export function KazuyaSor({
   );
 }
 
+/** Words no rule could decide on. One press hides a word; the text below shows the mask at once. */
+function AdSorusu({
+  h,
+  gizlenen,
+  onGizle,
+}: {
+  h: Hazir | null;
+  gizlenen: readonly string[];
+  onGizle: (ad: string, evet: boolean) => void;
+}) {
+  const kimlik = useId();
+  const adlar = h?.adaBenzeyen ?? [];
+  return (
+    <>
+      <div role="status">{adlar.length ? <p id={kimlik}>{S.adSor}</p> : null}</div>
+      {adlar.length ? (
+        <div role="group" aria-labelledby={kimlik} className="kazu-sor__adlar">
+          {adlar.map((ad) => (
+            <label key={ad}>
+              <input
+                type="checkbox"
+                checked={gizlenen.includes(ad)}
+                onChange={(e) => onGizle(ad, e.target.checked)}
+              />
+              {doldur(S.adGizle, { ad })}
+            </label>
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 /** Numbers that go out as they are; only the student knows whether one of them is a person's. */
 function UzunSayi({ h }: { h: Hazir | null }) {
   return (
@@ -339,6 +396,24 @@ function UzunSayi({ h }: { h: Hazir | null }) {
       {h?.uzunSayilar.length ? (
         <p className="kazu-sor__hata">{doldur(S.uzunSayi, { sayilar: h.uzunSayilar.join(', ') })}</p>
       ) : null}
+    </div>
+  );
+}
+
+/** In a step that takes no thesis text, a field that holds more than a question or an answer; the button waits. */
+function UzunAlan({ alanlar }: { alanlar: readonly Alan[] }) {
+  return (
+    <div role="status">
+      {alanlar.map((a) => (
+        <p key={a.ad} className="kazu-sor__hata">
+          {doldur(tr.kural.sinir.alan, {
+            alan: a.etiket,
+            n: a.metin.trim().length.toLocaleString('tr-TR'),
+            sinir: ACIK_ALAN_SINIRI.toLocaleString('tr-TR'),
+          })}
+        </p>
+      ))}
+      {alanlar.length ? <p className="kazu-soluk">{tr.kural.sinir.neden}</p> : null}
     </div>
   );
 }
@@ -415,6 +490,7 @@ function Yorumlar({
         <p className="kazu-soluk">{doldur(S.elenen, { n: c.elenen })}</p>
       ) : null}
       {c.isElendi ? <p className="kazu-soluk">{S.isElendi}</p> : null}
+      {c.usul ? <p>{tr.kural.usul}</p> : null}
       <p className="kazu-soluk">
         {c.tarih ? `${gun(c.tarih)}, ${modelAdi(c.model)}. ` : ''}
         {S.sinir}

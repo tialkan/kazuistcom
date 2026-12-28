@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { asamaAc, haritaya } from './_kazu-yol.ts';
 
 /**
  * The university's AI rule in front of "Kazu'ya sor". A student whose university forbids it must not send anything by
@@ -60,11 +61,11 @@ async function yolda(page: Page) {
   await page.goto('/kazu/yol');
   await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı hangi koşulda ihlal eder?');
 }
 async function savunmada(page: Page) {
-  await page.getByRole('button', { name: /Tez savunması/ }).click();
+  await asamaAc(page, /Tez savunması/);
   await page.getByLabel(/Neden bu yöntem/).fill('Görüşme yaptım, çünkü süreci soruyorum.');
 }
 async function masada(page: Page) {
@@ -115,7 +116,7 @@ for (const [ad, ac] of [
 /** Back to the same step after a reload; the journey is already set up. */
 async function ac2(page: Page, ad: string) {
   if (ad === '/kazu') await masada(page);
-  else await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  else await asamaAc(page, /Tez konusu ve araştırma sorusu/);
 }
 
 test('a student who does not know the rule gets the fixed list first, then the risk, then the button', async ({
@@ -191,15 +192,59 @@ test('"I do not know" keeps thesis text closed and gives the student the job of 
   // The question itself may still be discussed.
   await yolda(page);
   await expect(sorDugmesi(page)).toBeEnabled();
+  await haritaya(page);
   await expect(page.getByText('Bekleyen iş: enstitünüze yapay zekâ kuralını sorun')).toBeVisible();
   await savunmada(page);
   await expect(sorDugmesi(page)).toHaveCount(0);
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
 
   // Once the rule is known, the answer is changed on the spot and the job is gone.
   await page.getByRole('button', { name: 'Cevabı değiştir' }).click();
   await cevapla(page, 'İzin vermiyor');
   await expect(sorDugmesi(page)).toHaveCount(0);
+  await haritaya(page);
   await expect(page.getByText('Bekleyen iş:')).toHaveCount(0);
   expect(disari).toEqual([]);
 });
+
+test('the desk gives the fixed list to a student without a key and to one who does not know the rule', async ({
+  page,
+  baseURL,
+}) => {
+  const disari = await hazirla(page, baseURL, 'izin');
+  await page.addInitScript(() => sessionStorage.removeItem('kazuist.byok.v1'));
+  await masada(page);
+  const liste = page.getByRole('heading', { name: 'Kendinize sorun' });
+  await expect(liste).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Anahtarınızı ekleyin' })).toBeVisible();
+  await page.getByRole('button', { name: 'Cevabı değiştir' }).click();
+  await expect(page.getByText(/YÖK'ün Mayıs 2024 tarihli etik rehberi/)).toBeVisible();
+  await cevapla(page, 'Bilmiyorum');
+  await expect(liste).toHaveCount(1);
+  await expect(sorDugmesi(page)).toHaveCount(0);
+  expect(disari).toEqual([]);
+});
+
+test('a chapter pasted into the question field waits until it is shortened', async ({ page, baseURL }) => {
+  const disari = await hazirla(page, baseURL, 'taslak_yasak');
+  await yolda(page);
+  const alan = page.getByLabel('Hangi sorun dikkatinizi çekti?');
+  await alan.fill('Katılımcılar iki okuldan seçildi. '.repeat(80));
+  await expect(page.getByText(/alanında 2\.719 karakter var\. .*en çok 2\.000 karakter/)).toBeVisible();
+  await expect(sorDugmesi(page)).toBeDisabled();
+  await alan.fill('Aynı olayda mahkemeler iki ayrı sonuca varıyor.');
+  await expect(sorDugmesi(page)).toBeEnabled();
+  await expect(page.getByText(/karakter var\./)).toHaveCount(0);
+  await cevapVer(page, 'izin');
+  await alan.fill('Katılımcılar iki okuldan seçildi. '.repeat(80));
+  await expect(sorDugmesi(page)).toBeEnabled();
+  expect(disari).toEqual([]);
+});
+
+/** The same page after the answer to the rule was changed in another tab. */
+async function cevapVer(page: Page, cevap: string) {
+  await page.evaluate((c) => {
+    localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: c, tarih: '2026-12-25' }));
+    window.dispatchEvent(new Event('focus'));
+  }, cevap);
+}

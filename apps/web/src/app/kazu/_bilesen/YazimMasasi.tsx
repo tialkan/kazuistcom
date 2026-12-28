@@ -7,7 +7,7 @@ import type { Ayrilanlar } from '../_editor/Ayrilanlar.tsx';
 import type { Ayrilan } from '../_editor/depo.ts';
 import { HesaptanAcici } from './HesaptanAcici.tsx';
 import type { KayitYeri } from './kayit-yeri.ts';
-import type { MasaOlaylari, Taslak, Tur } from './taslak.ts';
+import type { MasaOlaylari, Taslak, Tur, Yoldan } from './taslak.ts';
 
 /**
  * The start screen of /kazu. The server prints it whole and this file makes it work; two more downloads follow. The
@@ -33,6 +33,15 @@ export interface GirisMetni {
   baslikEtiket: string;
   baslikIpucu: string;
   basla: string;
+  /** For a student who comes from the writing stage of the road map. */
+  yoldan: {
+    baslik: string;
+    alt: string;
+    tur: Record<Yoldan['tur'], string>;
+    soru: string;
+    don: string;
+    baska: string;
+  };
   hesap: string;
   yedek: string;
   aciliyor: string;
@@ -42,6 +51,8 @@ export interface GirisMetni {
 
 type Modul = typeof import('./masa-modulu.ts');
 const masaModulu = () => import('./masa-modulu.ts');
+
+const DEVAM = '#devam';
 
 /** After the first paint: the storage must not compete with the first screen. A tab in the background paints nothing. */
 const ilkBoyama = () =>
@@ -69,6 +80,8 @@ export function YazimMasasi({
   const [mesaj, setMesaj] = useState<string | null>(null);
   /** Null until the drafts of this browser are read; the form opens then. */
   const [yer, setYer] = useState<KayitYeri | null>(null);
+  /** Set when the road map sent a student here who has nothing to go on with: the map must not be offered again. */
+  const [yoldan, setYoldan] = useState<Yoldan | null>(null);
   const [surum, setSurum] = useState(0);
   const olaylar = useRef<MasaOlaylari | null>(null);
   const { acilamadi } = metin;
@@ -84,6 +97,7 @@ export function YazimMasasi({
           if (iptal) return y.kilit.kapat();
           kilit = y.kilit;
           setAyrilanlar(y.ayrilanlar);
+          if (!y.kayitli && location.hash === DEVAM) setYoldan(y.yoldan);
           setYer(y);
         },
         () => {
@@ -139,10 +153,10 @@ export function YazimMasasi({
     }
   };
 
-  // Back from the key page (`#devam`, (hesap)/_bilesen/kazu-donus.ts): the saved draft opens at once.
+  // From the road map or back from the key page (`#devam`, (hesap)/_bilesen/kazu-donus.ts): the saved draft opens at once.
   const devamDendi = useRef(false);
   useEffect(() => {
-    if (!yer?.kayitli || devamDendi.current || location.hash !== '#devam') return;
+    if (!yer?.kayitli || devamDendi.current || location.hash !== DEVAM) return;
     devamDendi.current = true;
     history.replaceState(history.state, '', location.pathname);
     void yap((a) => a.devam(yer.kayitli));
@@ -175,7 +189,9 @@ export function YazimMasasi({
       kayitli={yer?.kayitli ?? null}
       mesaj={mesaj}
       onDevam={() => void yap((a, y) => a.devam(y.kayitli))}
-      onBasla={(tur, baslik) => void yap((a) => a.baslat(tur, baslik))}
+      onBasla={(tur, baslik) => void yap((a) => a.baslat(tur, baslik, yoldan?.soru))}
+      yoldan={yoldan}
+      onBaska={() => setYoldan(null)}
       onYedek={(f) => void yap((a) => a.yedektenAc(f))}
       hesaptanAc={hesapAcik ? async (b) => (await yap((a) => a.hesaptanAc(b))) ?? false : null}
       onHata={() => setMesaj(metin.acilamadi)}
@@ -225,6 +241,8 @@ function Giris({
   mesaj,
   onDevam,
   onBasla,
+  yoldan,
+  onBaska,
   onYedek,
   hesaptanAc,
   onHata,
@@ -238,6 +256,9 @@ function Giris({
   mesaj: string | null;
   onDevam: () => void;
   onBasla: (tur: Tur, baslik: string) => void;
+  yoldan: Yoldan | null;
+  /** The student writes something other than the thesis. */
+  onBaska: () => void;
   onYedek: (f: File) => void;
   /** Null while storing in the account is off. */
   hesaptanAc: ((b: Belge) => Promise<boolean>) | null;
@@ -247,6 +268,7 @@ function Giris({
 }) {
   const [tur, setTur] = useState<Tur>('tez');
   const [baslik, setBaslik] = useState('');
+  const h1 = useRef<HTMLHeadingElement>(null);
   const birincil = kayitli ? 'devam' : tur === 'tez' ? 'yol' : 'basla';
   const sinif = (e: typeof birincil) => (e === birincil ? 'kazu-birincil' : 'kazu-ikincil');
   // The desk starts to load when the student turns to the form, so a click on "start" waits less. A failure is told
@@ -258,8 +280,10 @@ function Giris({
         <Link href="/" className="kazu-marka">
           Kazuist
         </Link>
-        <h1 id="kazu-soru">{G.soru}</h1>
-        <p className="kazu-soluk">{G.alt}</p>
+        <h1 id="kazu-soru" ref={h1} tabIndex={-1}>
+          {yoldan ? G.yoldan.baslik : G.soru}
+        </h1>
+        <p className="kazu-soluk">{yoldan ? G.yoldan.alt : G.alt}</p>
         {betiksiz}
         <fieldset
           className="kazu-giris__form"
@@ -268,45 +292,77 @@ function Giris({
           onFocus={isin}
           onPointerEnter={isin}
         >
-          <div className="kazu-turler" role="radiogroup" aria-labelledby="kazu-soru">
-            {G.turler.map(([t, ad]) => (
-              <label key={t} className={tur === t ? 'secili' : ''}>
-                <input type="radio" name="tur" checked={tur === t} onChange={() => setTur(t)} />
-                {ad}
-              </label>
-            ))}
-          </div>
-          {/* The saved draft takes the place of the advice for a new student, so nothing moves when it is found. */}
-          {kayitli || tur === 'tez' ? (
+          {yoldan ? (
             <div className="kazu-giris__yol">
-              {kayitli ? (
-                <>
-                  <p>
-                    {G.kayitli}: <strong>{kayitli.baslik?.trim() || G.adsiz}</strong>
-                  </p>
-                  <button type="button" className={sinif('devam')} onClick={onDevam}>
-                    {G.devam}
-                  </button>
-                </>
-              ) : (
-                <p>{G.yolAlt}</p>
-              )}
-              {tur === 'tez' ? (
-                <Link href="/kazu/yol" className={sinif('yol')}>
-                  {G.yol}
-                </Link>
+              <p>
+                <strong>{G.yoldan.tur[yoldan.tur]}</strong>
+              </p>
+              {yoldan.soru ? (
+                <p>
+                  {G.yoldan.soru}: <q>{yoldan.soru}</q>
+                </p>
               ) : null}
-              {kayitli ? null : <p className="kazu-soluk">{G.dogrudan}</p>}
+              <button type="button" className="kazu-birincil" onClick={() => onBasla('tez', '')}>
+                {G.basla}
+              </button>
+              <Link href="/kazu/yol" className="kazu-ikincil">
+                {G.yoldan.don}
+              </Link>
+              <button
+                type="button"
+                className="kazu-metin-dugme"
+                onClick={() => {
+                  onBaska();
+                  // The button goes away with this screen.
+                  h1.current?.focus();
+                }}
+              >
+                {G.yoldan.baska}
+              </button>
             </div>
-          ) : null}
-          <label className="kazu-alan">
-            <span>{G.baslikEtiket}</span>
-            <input value={baslik} onChange={(e) => setBaslik(e.target.value)} maxLength={200} />
-            <small className="kazu-soluk">{G.baslikIpucu}</small>
-          </label>
-          <button type="button" className={sinif('basla')} onClick={() => onBasla(tur, baslik.trim())}>
-            {G.basla}
-          </button>
+          ) : (
+            <>
+              <div className="kazu-turler" role="radiogroup" aria-labelledby="kazu-soru">
+                {G.turler.map(([t, ad]) => (
+                  <label key={t} className={tur === t ? 'secili' : ''}>
+                    <input type="radio" name="tur" checked={tur === t} onChange={() => setTur(t)} />
+                    {ad}
+                  </label>
+                ))}
+              </div>
+              {/* The saved draft takes the place of the advice for a new student, so nothing moves when it is found. */}
+              {kayitli || tur === 'tez' ? (
+                <div className="kazu-giris__yol">
+                  {kayitli ? (
+                    <>
+                      <p>
+                        {G.kayitli}: <strong>{kayitli.baslik?.trim() || G.adsiz}</strong>
+                      </p>
+                      <button type="button" className={sinif('devam')} onClick={onDevam}>
+                        {G.devam}
+                      </button>
+                    </>
+                  ) : (
+                    <p>{G.yolAlt}</p>
+                  )}
+                  {tur === 'tez' ? (
+                    <Link href="/kazu/yol" className={sinif('yol')}>
+                      {G.yol}
+                    </Link>
+                  ) : null}
+                  {kayitli ? null : <p className="kazu-soluk">{G.dogrudan}</p>}
+                </div>
+              ) : null}
+              <label className="kazu-alan">
+                <span>{G.baslikEtiket}</span>
+                <input value={baslik} onChange={(e) => setBaslik(e.target.value)} maxLength={200} />
+                <small className="kazu-soluk">{G.baslikIpucu}</small>
+              </label>
+              <button type="button" className={sinif('basla')} onClick={() => onBasla(tur, baslik.trim())}>
+                {G.basla}
+              </button>
+            </>
+          )}
           {hesaptanAc ? (
             <HesaptanAcici tur="taslak" etiket={G.hesap} onAc={hesaptanAc} onHata={onHata} />
           ) : null}

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { adresiDogrula } from './_eposta.ts';
 import { kayitliMetin } from './_kazu-depo.ts';
-import { tamamla } from './_kazu-yol.ts';
+import { asamaAc, haritaya, simdikiAsama, soruAc, tamamla, yedegiAc } from './_kazu-yol.ts';
 
 /**
  * The correction list, and the desk and the road map as one place: the next job, the question written once, a backup for
@@ -111,23 +111,24 @@ async function uyeOl(page: Page, baseURL: string | undefined) {
 
 test('every job that says to write leads to a field', async ({ context }) => {
   test.setTimeout(90_000);
-  const isler: [string, string, 'yl' | 'dr'][] = [
-    ['danisman', '1', 'yl'],
-    ['konu', '4', 'yl'],
-    ['konu', '5', 'yl'],
-    ['oneri', 'y1', 'yl'],
-    ['izinler', '1', 'yl'],
-    ['izinler', '3', 'yl'],
-    ['izinler', '4', 'yl'],
-    ['izinler', '5', 'yl'],
-    ['veri', '1', 'yl'],
-    ['veri', '2', 'yl'],
-    ['veri', '3', 'yl'],
-    ['veri', '5', 'dr'],
-    ['sonrasi', '1', 'yl'],
-    ['sonrasi', '3', 'yl'],
+  /** The last column: the very field of the job. */
+  const isler: [string, string, 'yl' | 'dr', string][] = [
+    ['danisman', '1', 'yl', 'ilgi'],
+    ['konu', '4', 'yl', 'fark'],
+    ['konu', '5', 'yl', 'sinir'],
+    ['oneri', 'y1', 'yl', 'sonTarih'],
+    ['izinler', '1', 'yl', 'kim'],
+    ['izinler', '3', 'yl', 'basvuru'],
+    ['izinler', '4', 'yl', 'b'],
+    ['izinler', '5', 'yl', 'onayTarihi'],
+    ['veri', '1', 'yl', 'deneme'],
+    ['veri', '2', 'yl', 'cozum'],
+    ['veri', '3', 'yl', 'saklama'],
+    ['veri', '5', 'dr', 'sapma'],
+    ['sonrasi', '1', 'yl', 'istek'],
+    ['sonrasi', '3', 'yl', 'makale'],
   ];
-  for (const [asama, is, duzey] of isler) {
+  for (const [asama, is, duzey, alan] of isler) {
     // All jobs before this one are ticked, so it is the next one.
     const once = ['arac', 'y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
     const y = yolculuk(duzey, asama, {
@@ -135,25 +136,34 @@ test('every job that says to write leads to a field', async ({ context }) => {
         ...Object.fromEntries(once.slice(0, once.indexOf(is)).map((n) => [`${asama}.${n}`, true])),
         'kur.veri': true,
       },
-      alanlar: { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' },
+      // The last stage asks about the decision of the jury first.
+      alanlar: {
+        'izinler.veri': 'insan',
+        'izinler.kaynaklar': 'insan',
+        'sonrasi.karar': 'duzeltme',
+        // The questions without a job of their own that come before the asked one are answered.
+        ...(is === '5' ? { 'veri.ulasilan': 'Yarısı.' } : {}),
+        ...Object.fromEntries(
+          ['amac', 'onem', 'yontem', 'plan', 'risk'].map((k) => [`oneri.${k}`, 'Yazıldı.']),
+        ),
+      },
     });
     // A fresh page each time: WebKit under Playwright now and then stops drawing after many quick reloads.
     const page = await context.newPage();
     await koy(page, { [YOL]: y });
     await page.goto('/kazu/yol', HAZIR);
     await page.getByRole('button', { name: 'Bu işe git' }).click();
-    await expect
-      .poll(
-        () =>
-          page.evaluate(() => {
-            const e = document.activeElement;
-            return (
-              e instanceof HTMLTextAreaElement || (e instanceof HTMLInputElement && e.type !== 'checkbox')
-            );
-          }),
-        { message: `${asama}.${is}` },
-      )
-      .toBe(true);
+    // The last stage's list of corrections is a screen of its own, one button away.
+    if (`${asama}.${is}` === 'sonrasi.1')
+      await page.getByRole('button', { name: 'Düzeltme listesini aç' }).click();
+    const yer =
+      alan === 'istek'
+        ? page.getByLabel('Ne istendi?')
+        : alan === 'sonTarih'
+          ? page.getByLabel('Enstitünüzün öneri için verdiği son tarih')
+          : page.locator(`#kazu-alan-${asama}-${alan}`);
+    await yer.scrollIntoViewIfNeeded();
+    await expect(yer, `${asama}.${is}`).toBeEditable();
     await page.close();
   }
 });
@@ -168,8 +178,8 @@ test('ten requests are kept, asked a reason, handed over as a Word table and ope
     [LISTE]: { surum: 1, satirlar: Array.from({ length: 9 }, (_, i) => satir(String(i + 1))) },
   });
   await page.goto('/kazu/yol', HAZIR);
-  // One tap from the last stage to a line to write on.
-  await page.getByRole('button', { name: 'Bu işe git' }).click();
+  // One tap from the first screen to a line to write on, whatever the stage.
+  await page.getByRole('button', { name: 'Düzeltme aldım' }).click();
   const istek = page.getByLabel('Ne istendi?');
   await expect(istek).toBeFocused();
   await expect(istek).toBeInViewport();
@@ -180,19 +190,21 @@ test('ten requests are kept, asked a reason, handed over as a Word table and ope
   await expect(page.getByLabel('Kimden?')).toHaveValue('juri');
   await page.getByLabel('Durum').selectOption('yapmadim');
   await expect(page.getByText('İsteği yapmadıysanız gerekçesini yazın')).toBeVisible();
-  await expect(page.locator('.yol-genis summary')).toContainText('1 istek bekliyor');
+  await expect(page.locator('.yol-sayac')).toContainText('1 istek bekliyor');
   await page.getByLabel('Neden yapmadınız?').fill('Veri kapalı.');
   await expect(page.getByText('İsteği yapmadıysanız gerekçesini yazın')).toHaveCount(0);
   await page.reload(HAZIR);
   expect(await liste(page)).toHaveLength(10);
-
-  await page.locator('.yol-kart summary', { hasText: 'Düzeltme listesi' }).click();
+  // The reload stays on the list; the back button leads to the journey.
+  await page.goBack();
+  await simdi(page).getByRole('button', { name: 'Düzeltme listesini aç' }).click();
   await page.getByLabel('Kimin istekleri?').selectOption('juri');
   const word = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Word tablosu olarak indir' }).click();
   expect((await word).suggestedFilename()).toMatch(/\.docx$/);
 
   // The student never opened the desk: the road map warns and gives the file.
+  await yedegiAc(page);
   await expect(page.locator('.kazu-yedek')).toContainText('Henüz yedek indirmediniz.');
   const inen = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Yedeği indir' }).click();
@@ -207,8 +219,9 @@ test('ten requests are kept, asked a reason, handed over as a Word table and ope
   await expect(simdi(b)).toContainText('Düzeltme, teslim ve diploma');
   expect(await liste(b)).toHaveLength(10);
   // Opened once more, nothing is doubled, and a row written here since stays.
-  await b.getByRole('button', { name: 'Düzeltme listesini aç' }).last().click();
+  await b.getByRole('button', { name: 'Düzeltme aldım' }).click();
   await b.getByLabel('Ne istendi?').fill('Burada yazılan');
+  await haritaya(b);
   await b.locator('.kazu-yedekten input').setInputFiles(dosya);
   await expect.poll(async () => (await liste(b)).length).toBe(11);
   await b.context().close();
@@ -224,6 +237,7 @@ test('a backup made on the road map holds the draft of the desk', async ({ page 
     JSON.stringify(yolculuk('yl', 'konu')),
   ] as const);
   await page.goto('/kazu/yol', HAZIR);
+  await yedegiAc(page);
   const inen = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Yedeği indir' }).click();
   const dosya = test.info().outputPath('iki.json');
@@ -320,8 +334,9 @@ test('a backup opened over a journey of the account is not sent over it, and the
       }),
     ),
   });
-  await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('Eski dosyadaki soru?');
   await expect(page.getByText('Hesabınıza kaydedildi.')).toHaveCount(0);
+  await asamaAc(page, 'Tez konusu ve araştırma sorusu');
+  await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('Eski dosyadaki soru?');
   await expect(page.getByText('Bu çalışma yalnız bu cihazda duruyor.')).toBeVisible();
   await page.getByLabel(/Neyi kapsam dışında/).fill('Sonradan yazılan');
   // Longer than the pause before the account copy is written.
@@ -337,6 +352,7 @@ test('one limit stands after a decision on the proposal, not two', async ({ page
     }),
   });
   await page.goto('/kazu/yol', HAZIR);
+  await simdikiAsama(page);
   const asama = page.locator('.kazu-yol__asama');
   await expect(asama).toContainText('1 Şubat 2027');
   await expect(asama).not.toContainText('1 Aralık 2026');
@@ -384,12 +400,13 @@ test('nothing of the list is previewed, sent to the model or kept in the account
   const onay = page.getByRole('group', { name: /OpenRouter'a gönderilecek/ });
 
   await page.goto('/kazu/yol', HAZIR);
-  await page.getByRole('button', { name: /^\d+ Tez izleme raporları/ }).click();
-  await page.getByRole('button', { name: 'Düzeltme listesini aç' }).last().click();
-  // The reports come back every half year and are never the next job by themselves; their button leads to a line.
+  await soruAc(page, /^\d+ Tez izleme raporları/);
+  await page.getByRole('button', { name: 'Düzeltme aldım' }).click();
+  // From a stage the list opens on a line, with the people whose requests that stage brings.
   await expect(page.getByLabel('Ne istendi?')).toBeFocused();
   await expect(page.getByLabel('Kimden?')).toHaveValue('komite');
   await expect(page.locator('.kazu-duzeltme')).toContainText(GIZLI);
+  await asamaAc(page, /^\d+ Tez izleme raporları/);
   await page.getByRole('button', { name: "Kazu'ya sor" }).click();
   await expect(onay).toContainText('Anket bitti');
   await expect(onay).not.toContainText(GIZLI);
@@ -400,6 +417,7 @@ test('nothing of the list is previewed, sent to the model or kept in the account
   await page.getByRole('button', { name: 'Hesabıma kaydet' }).click();
   await expect(page.getByText('Hesabınıza kaydedildi.')).toBeVisible();
   // The account has no copy of the list, so the age of the backup is still told.
+  await yedegiAc(page);
   await expect(page.locator('.kazu-yedek')).toContainText('Henüz yedek indirmediniz.');
 
   await masa(page);
@@ -421,19 +439,23 @@ test('a correction decision offers the way back instead of congratulations', asy
   await page.goto('/kazu/yol', HAZIR);
   await expect(simdi(page)).not.toContainText('Tebrikler');
   await page.getByRole('button', { name: 'Kararı aç' }).click();
-  await expect(page.getByLabel('Jürinin kararı')).toBeFocused();
+  await expect(page.getByRole('heading', { level: 2, name: /Jüri ne karar verdi/ })).toBeFocused();
   await expect(page.getByLabel('Jürinin kararı')).toHaveValue('duzeltme');
   await page.getByRole('button', { name: 'Bu aşamaları yeniden aç' }).click();
-  await expect(simdi(page)).toContainText('Sıradaki iş');
+  await expect(simdi(page).getByRole('button', { name: 'Bu işe git' })).toBeVisible();
   await expect(simdi(page)).toContainText(/teslim/i);
 
   // Defended again: once the new decision is written, the journey ends.
   for (let i = 0; i < 3; i++) await tamamla(page);
+  await haritaya(page);
   await expect(simdi(page)).not.toContainText('Tebrikler');
   await page.getByRole('button', { name: 'Kararı aç' }).click();
   await page.getByLabel('Jürinin kararı').selectOption('kabul');
+  await haritaya(page);
   await expect(simdi(page)).toContainText('Tebrikler');
+  await asamaAc(page, 'Düzeltme, teslim ve diploma');
   await page.getByLabel('Jürinin kararı').selectOption('ret');
+  await haritaya(page);
   await expect(simdi(page)).not.toContainText('Tebrikler');
 });
 
@@ -451,7 +473,7 @@ for (const w of WIDTHS)
       },
     });
     await page.goto('/kazu/yol', HAZIR);
-    await page.getByRole('button', { name: 'Bu işe git' }).click();
+    await page.getByRole('button', { name: 'Düzeltme aldım' }).click();
     await expect(page.getByLabel('Ne istendi?')).toBeFocused();
     await axeGate(page, info, `yol, liste, ${w}`);
     expect((await page.getByLabel('Durum').boundingBox())?.height).toBeGreaterThanOrEqual(44);

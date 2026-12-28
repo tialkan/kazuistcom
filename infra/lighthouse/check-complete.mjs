@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Pages that must be in the list, and the limits that must stop the release there. */
-export const REQUIRED = ['/kazu', '/kazu/yol'];
+export const REQUIRED = ['/kazu', '/kazu/yol', '/kazu/konu'];
 export const LIMITS = { 'largest-contentful-paint': 2500, 'cumulative-layout-shift': 0.1 };
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));

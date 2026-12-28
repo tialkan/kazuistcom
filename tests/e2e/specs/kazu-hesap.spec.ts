@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
+import { simdikiAsama } from './_kazu-yol.ts';
 import { adresiDogrula } from './_eposta.ts';
 
 /**
@@ -115,6 +116,7 @@ test('the thesis journey follows the student to another device', async ({ page, 
   await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
   await sakla(page);
+  await simdikiAsama(page);
   await page.getByRole('checkbox').first().check();
   await expect
     .poll(async () => JSON.stringify(await belge(page)), { timeout: 15_000 })
@@ -123,6 +125,7 @@ test('the thesis journey follows the student to another device', async ({ page, 
   const iki = await ikinciCihaz(browser, email, baseURL);
   await iki.goto('/kazu/yol');
   await iki.getByRole('button', { name: 'Hesabımdaki çalışmayı aç' }).click();
+  await simdikiAsama(iki);
   await expect(iki.getByRole('checkbox').first()).toBeChecked();
   await expect(kaydedildi(iki)).toBeVisible();
   await ihlalYok(iki);

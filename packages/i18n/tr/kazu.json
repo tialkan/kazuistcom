@@ -22,7 +22,18 @@
     "dogrudan": "Bölüm yazmaya hazırsanız doğrudan masayı açın.",
     "aciliyor": "Masa açılıyor.",
     "acilamadi": "Masa yüklenemedi. Bağlantınızı denetleyip yeniden deneyin. Kayıtlı metninize dokunulmadı.",
-    "betiksiz": "Yazım masası ve yol haritası tarayıcınızda çalışır. Kullanmak için JavaScript'i açın."
+    "betiksiz": "Yazım masası ve yol haritası tarayıcınızda çalışır. Kullanmak için JavaScript'i açın.",
+    "yoldan": {
+      "baslik": "Tezinizi yazmaya başlayın",
+      "alt": "Bölüm başlıkları hazır gelir, sırasını ve adını değiştirebilirsiniz. Metni siz yazarsınız.",
+      "tur": {
+        "yl": "Yüksek lisans tezi",
+        "dr": "Doktora tezi"
+      },
+      "soru": "Araştırma sorunuz",
+      "don": "Yol haritama dön",
+      "baska": "Tez dışında bir metin yazacağım"
+    }
   },
   "tanitim": {
     "etiket": "Kazu hakkında",
@@ -353,7 +364,7 @@
   "yol": {
     "baslik": "Tez yol haritam",
     "aciklama": "Tez konusundan savunmaya kadar hangi aşamada olduğunuzu ve sıradaki işi gösterir.",
-    "masa": "Yazım masası",
+    "masa": "Tez dışı metin yazın",
     "tanitim": {
       "etiket": "Yol haritası hakkında",
       "nasil": {
@@ -420,7 +431,6 @@
     "durumIsaretle": "Bitirdiklerimi işaretle",
     "simdi": "Şimdi",
     "bitti": "Bütün aşamaları tamamladınız. Tebrikler.",
-    "siradaki": "Sıradaki iş",
     "iseGit": "Bu işe git",
     "bekleyen": "Düzeltme listenizde bekleyen istek: {n}",
     "bekleyenAc": "Düzeltme listesini aç",
@@ -429,7 +439,333 @@
       "bilinmiyor": "Önce aşağıdaki soruları kendiniz cevaplayın.",
       "bilinmiyorRisk": "Üniversitenizin kuralını henüz bilmiyorsunuz. Yapay zekâ kullanımı tümden yasaksa bu adımda yazdıklarınızı göndermek de yasağa girebilir. Göndermeden önce enstitünüze sorun."
     },
-    "sonIs": "Bu aşamanın işleri bitti. Aşamayı tamamladıysanız işaretleyin.",
+    "soru": {
+      "ilerleme": "{asama}, soru {n} / {t}",
+      "ilerlemeKisa": "{asama}, soru {n}",
+      "kaydet": "Kaydet, sıradaki soru",
+      "bitir": "Kaydet, aşamayı bitir",
+      "don": "Kaydet, yol haritama dön",
+      "danisman": "Danışmanıma soracağım",
+      "gec": "Şimdilik geç",
+      "onceki": "Önceki soru",
+      "harita": "Yol haritam",
+      "bosKaldi": "Önceki soru açık kaldı. Dilediğinizde dönersiniz.",
+      "listede": "Önceki soru açık kaldı ve danışmanınıza soracaklarınıza eklendi.",
+      "bitti": "{asama} aşaması tamamlandı.",
+      "sorulari": "Bu aşamanın soruları: {n} / {t}",
+      "durum": {
+        "tamam": "cevaplandı",
+        "sorulacak": "danışmana sorulacak",
+        "acik": "açık"
+      },
+      "tumu": "Bütün aşamayı tek listede göster",
+      "tekTek": "Soruları tek tek göster",
+      "dayanak": "Neden soruluyor? Dayanak",
+      "kazu": "Kazu'ya sor (isteğe bağlı)",
+      "kazuVar": "Kazu'nun yorumu",
+      "alan": "Alanınızın soruları",
+      "yontem": "Yönteminizin soruları",
+      "yontemSec": "Yönteminiz: {ad}",
+      "izinNotlari": "Seçtikleriniz için ne gerekiyor?",
+      "oneriIsleri": "Öneriyi vermeden önceki işler",
+      "izinSoruldu": "Danışmanıma ve enstitüme sordum, cevabını aldım.",
+      "ara": "Tez ve makale arayın",
+      "beyan": "Beyan taslağınız",
+      "istege": "Alt sorularınız ve beklentiniz (isteğe bağlı)",
+      "gitmez": "Bu cevap yapay zekâya gönderilmez, Kazu'nun yorumuna girmez.",
+      "konuBul": "Konunuz yoksa yedi soruyla bulun",
+      "duzeltmeAldim": "Düzeltme aldım",
+      "acik": {
+        "baslik": "Bu aşamada açık kalan sorular: {n} / {t}",
+        "ne": "Açık sorular dururken aşama bitmiş sayılsın mı? Sonra yeniden dönebilirsiniz.",
+        "gec": "Yine de tamamladım",
+        "don": "İlk açık soruya dön"
+      },
+      "sorulacaklar": {
+        "baslik": "Danışmanınıza soracaklarınız",
+        "ne": "Görüşmeye bu listeyle gidin. Soruyu cevaplayınca listeden çıkar.",
+        "cikar": "Listeden çıkar"
+      },
+      "asamalar": {
+        "baslik": "Bütün aşamalar",
+        "sayac": "{n} / {t} tamam"
+      },
+      "masada": "Yazım masasında yazılır",
+      "yaz": "Metninizi yazım masasında yazın.",
+      "yazSorular": "Aşamanın sorularını aç",
+      "duzeltmeIs": "Sizden istenen düzeltmeler bekliyor.",
+      "yoldakiIs": "Yol haritanızdaki sıradaki iş:",
+      "izlemeAcik": "Tez izleme raporunuz henüz işaretlenmedi.",
+      "arac": "Yedek ve kayıt",
+      "ekran": {
+        "danisman": {
+          "ilgi": {
+            "soru": "Neyi merak ediyorsunuz?",
+            "neden": "Görüşmeye hazırlıksız giderseniz konu size önerilir, siz seçmemiş olursunuz."
+          },
+          "hocalar": {
+            "soru": "Bölümünüzde kim, ne çalışıyor?",
+            "neden": "Konunuza yakın tez yönetmiş bir danışman size daha çok yardım eder."
+          },
+          "gorusme": {
+            "soru": "Hangi iki öğretim üyesiyle görüşeceksiniz?",
+            "neden": "Çalışma düzenini baştan sorarsanız sonra şaşırmazsınız."
+          },
+          "tercih": {
+            "soru": "Tercihinizi yazılı bildirdiniz mi?",
+            "neden": "Görüşmek yetmez, danışman resmî kararla atanır."
+          }
+        },
+        "konu": {
+          "gozlem": {
+            "soru": "Konunuz hangi sorundan çıkıyor?",
+            "neden": "Tez, bir konu adından değil, açıklanamayan bir durumdan başlar."
+          },
+          "soru": {
+            "soru": "Tek cümleyle neyi soruyorsunuz?",
+            "neden": "Sonraki bütün aşamalar bu soruya bakar. Cevabı bugün belli olmamalı."
+          },
+          "yakin": {
+            "soru": "Bu soruya sizden önce kim yaklaştı?",
+            "neden": "Aynı soruyu soran bir tez varsa bunu savunmada değil, şimdi öğrenin."
+          },
+          "kaynak": {
+            "soru": "Elinizde hangi kaynak var, neyi dışarıda bırakıyorsunuz?",
+            "neden": "Ulaşamayacağınız kaynağa dayanan konu yürümez."
+          },
+          "onay": {
+            "soru": "Konunuz kesinleşti mi?",
+            "neden": "Öneriyi ve izinleri bu konunun üzerine kuracaksınız."
+          }
+        },
+        "dersler": {
+          "odev": {
+            "soru": "Ders ödevleriniz tezinize yarıyor mu?",
+            "neden": "Ödevi sorunuza yaklaştırırsanız tezin ilk okumaları da biter."
+          },
+          "not": {
+            "soru": "Okuduklarınızı nasıl kaydediyorsunuz?",
+            "neden": "Sayfası yazılmamış bir notu tezde kullanamazsınız."
+          },
+          "yontem": {
+            "soru": "Yöntem dersini aldınız mı?",
+            "neden": "Yönteminizi danışmanınız değil, siz açıklayacaksınız."
+          },
+          "kredi": {
+            "soru": "Eksik krediniz var mı?",
+            "neden": "Eksik ders, bitmiş tezi bekletir."
+          }
+        },
+        "yeterlik": {
+          "hazirlik": {
+            "soru": "Neye, hangi sırayla çalışacaksınız?",
+            "neden": "Konu listesi, neyi çalışmayacağınızı da gösterir."
+          },
+          "cevap": {
+            "soru": "Kitaba bakmadan cevaplayabiliyor musunuz?",
+            "neden": "Sınavda bilgiyi süre içinde yazmanız da gerekir."
+          },
+          "emin": {
+            "soru": "Cevabınızın neresinden emin değilsiniz?",
+            "neden": "Önce bu yerleri çalışırsanız vaktiniz boşa gitmez."
+          },
+          "hazir": {
+            "soru": "Tez sorunuzu sözlü anlatabilir misiniz?",
+            "neden": "Kendi sorunuzu anlatmak, sözlü cevap vermenin ilk provasıdır."
+          }
+        },
+        "oneri": {
+          "amac": {
+            "soru": "Ne yapmak istiyorsunuz, bu neden gerekli?",
+            "neden": "Öneriyi okuyan önce bu iki cevabı arar."
+          },
+          "yontem": {
+            "soru": "Nasıl bir yol izleyeceksiniz?",
+            "neden": "Yöntem, sorunuzun istediği kanıta göre seçilir."
+          },
+          "arac": {
+            "soru": "Neyle ölçeceksiniz?",
+            "neden": "İzin başvurusuna aracın son hâli girer; bu yüzden izinden önce soruyoruz."
+          },
+          "yaklasim": {
+            "soru": "Hangi nitel yaklaşımla çalışacaksınız?",
+            "neden": "Kimi seçeceğiniz, ne zaman duracağınız ve nasıl çözümleyeceğiniz buna bağlıdır."
+          },
+          "karma": {
+            "soru": "Neyle ölçecek, neyi nasıl yorumlayacaksınız?",
+            "neden": "Karma çalışmada iki tarafın da dayanağı sorulur."
+          },
+          "plan": {
+            "soru": "Ne zaman ne bitecek, ne aksayabilir?",
+            "neden": "Payı olmayan plan ilk gecikmede bozulur."
+          },
+          "ver": {
+            "soru": "Öneriniz verilmeye hazır mı?",
+            "neden": "Eksiği siz görürseniz öneriniz geri dönmez."
+          }
+        },
+        "izinler": {
+          "kaynak": {
+            "soru": "Tezinizin verisi nereden gelecek?",
+            "neden": "Hangi iznin gerektiği buna bağlıdır."
+          },
+          "sor": {
+            "soru": "Bu veri için izin gerekiyor mu?",
+            "neden": "Bunu danışmanınız ve enstitünüz bilir."
+          },
+          "kim": {
+            "soru": "Kimden, neyle veri alacaksınız?",
+            "neden": "Onaydan sonra aracı kendiliğinizden değiştiremezsiniz."
+          },
+          "kurul": {
+            "soru": "Hangi kurula başvuracaksınız?",
+            "neden": "Yetkili kurul üniversiteye ve alana göre değişir."
+          },
+          "basvuru": {
+            "soru": "Başvurunuzu yaptınız mı?",
+            "neden": "İzin gecikirse boş beklememek için ikinci bir yolunuz olsun."
+          },
+          "onay": {
+            "soru": "Yazılı izin geldi mi?",
+            "neden": "Yazılı izin gelmeden veri toplanmaz."
+          }
+        },
+        "veri": {
+          "deneme": {
+            "soru": "İlk denemede ne oldu?",
+            "neden": "Aksayan yeri küçük örnekte görürseniz bütün veriyi yeniden toplamazsınız."
+          },
+          "cozum": {
+            "soru": "Veriyi nasıl çözümleyeceksiniz?",
+            "neden": "Planı veriden önce yazarsanız sonuca göre yol değiştirmezsiniz."
+          },
+          "saklama": {
+            "soru": "Veriyi toplamaya hazır mısınız?",
+            "neden": "Kaybolan ya da başkasının eline geçen veri geri alınamaz."
+          },
+          "ulasilan": {
+            "soru": "Kaç kayda ulaştınız?",
+            "neden": "İlk parçaya danışmanınızla bakarsanız hata büyümeden görünür."
+          },
+          "sapma": {
+            "soru": "Planınızdan nerede ayrıldınız?",
+            "neden": "Bu değişiklikleri yöntem bölümünde açıklayacaksınız."
+          }
+        },
+        "veriYayin": {
+          "olcut": {
+            "soru": "Hangi kaynağı alacak, hangisini eleyeceksiniz?",
+            "neden": "Başkası aynı ölçütle aynı kaynaklara ulaşabilmelidir."
+          },
+          "cozum": {
+            "soru": "Kaynaklarda neyi arayacaksınız?",
+            "neden": "Her kaynağa aynı soruları sorarsanız cevapları karşılaştırabilirsiniz."
+          },
+          "ulasilan": {
+            "soru": "Nerede aradınız, neyi elediniz?",
+            "neden": "Elediğiniz kaynaklar da yönteminizin parçasıdır."
+          }
+        },
+        "izleme": {
+          "yapilan": {
+            "soru": "Bu dönemde ne yaptınız?",
+            "neden": "Komite sayı ve tarih görmek ister."
+          },
+          "sapma": {
+            "soru": "Plandan ne saptı?",
+            "neden": "Sapmayı siz yazarsanız komitenin sorusunu önceden cevaplarsınız."
+          },
+          "gelecek": {
+            "soru": "Gelecek dönemde ne bitecek?",
+            "neden": "Sonraki raporda bu plana bakılır."
+          },
+          "ver": {
+            "soru": "Raporunuz toplantıya hazır mı?",
+            "neden": "Komite raporu önceden okur, toplantıda sorar."
+          }
+        },
+        "yazim": {
+          "iddia": {
+            "soru": "İddianızı yazdınız mı?",
+            "neden": "Yazım masasında ilk iş iddia kartıdır; bölümler ondan çıkar."
+          },
+          "taslak": {
+            "soru": "Bölümlerinizin taslağı bitti mi?",
+            "neden": "Önce bitirip sonra düzeltirseniz bütünü görürsünüz."
+          },
+          "danisman": {
+            "soru": "Biten bölümü danışmanınıza gönderdiniz mi?",
+            "neden": "Somut soru sorarsanız somut cevap alırsınız."
+          },
+          "son": {
+            "soru": "Girişi ve sonucu birlikte yazdınız mı?",
+            "neden": "Sonuç, girişte sorduğunuz soruyu cevaplamalıdır."
+          }
+        },
+        "teslim": {
+          "kontrol": {
+            "soru": "Teslim öncesi kontrol bitti mi?",
+            "neden": "Eksikleri jüriden önce siz görün."
+          },
+          "bicim": {
+            "soru": "Teziniz enstitünüzün kurallarına uyuyor mu?",
+            "neden": "Biçim ve benzerlik kuralı enstitüden enstitüye değişir."
+          },
+          "kaynakca": {
+            "soru": "Atıflarınız ile kaynakçanız tutuyor mu?",
+            "neden": "Karşılığı olmayan atıfı okuyan denetleyemez."
+          },
+          "beyan": {
+            "soru": "Yapay zekâ kullandınız mı?",
+            "neden": "Beyan gerekip gerekmediğini üniversitenizin kuralı belirler."
+          },
+          "sunum": {
+            "soru": "Tezi danışmanınıza sundunuz mu?",
+            "neden": "Tezi enstitüye, savunulabilirlik görüşüyle danışmanınız verir."
+          }
+        },
+        "savunma": {
+          "katki": {
+            "soru": "Teziniz alana ne ekledi?",
+            "neden": "Yazdığınız cevabı savunmada kendi sözünüzle söylersiniz."
+          },
+          "yontem": {
+            "soru": "Yönteminizi savunabilir misiniz?",
+            "neden": "Neyi neden elediğinizi de söyleyebilmelisiniz."
+          },
+          "itiraz": {
+            "soru": "Size nasıl itiraz edilebilir?",
+            "neden": "En güçlü itirazı ilk kez savunmada duymayın."
+          },
+          "sonra": {
+            "soru": "Neyi farklı yapardınız, sırada ne var?",
+            "neden": "Eksiğini bilen araştırmacı daha rahat savunur."
+          },
+          "prova": {
+            "soru": "Savunmaya hazır mısınız?",
+            "neden": "Prova, sürenin yetip yetmediğini gösterir."
+          }
+        },
+        "sonrasi": {
+          "karar": {
+            "soru": "Jüri ne karar verdi?",
+            "neden": "Kalan işler bu karara göre değişir."
+          },
+          "duzeltme": {
+            "soru": "Jürinin istediklerini listeye yazdınız mı?",
+            "neden": "Her isteğin karşısında yaptığınız değişiklik görünmelidir."
+          },
+          "cilt": {
+            "soru": "Ciltli kopyaları verdiniz mi?",
+            "neden": "Kabul edilen tez ciltlenip enstitüye verilir."
+          },
+          "makale": {
+            "soru": "Tezinizden hangi makale çıkar?",
+            "neden": "Bir makaleye tezin tek bölümü ve tek sorusu yeter."
+          }
+        }
+      }
+    },
     "isler": "Yapılacaklar",
     "calisma": "Çalışma alanı",
     "calismaAlt": "Yazdıklarınız bu cihaza kaydedilir.",
@@ -581,7 +917,6 @@
       "soru": "Tezinizin verisi nereden gelecek?",
       "ipucu": "Uyanların hepsini işaretleyin.",
       "ilkIs": "Verinizin nereden geleceğini işaretleyin.",
-      "sorIs": "Danışmanınıza ve enstitünüze sorun: bu veri için izin ya da kurul onayı gerekiyor mu? Cevabı alınca aşamayı tamamlayın.",
       "kaynak": {
         "insan": "İnsandan: anket, görüşme, gözlem, test ya da deney",
         "kapali": "Kapalı bir kaynaktan: hasta dosyası, kurum arşivi, şirket verisi, hayvan deneyi",
@@ -624,14 +959,16 @@
         "nitel": "Görüşme, gözlem ya da belgelerin yorumuyla",
         "karma": "Sayısal veri ve yorum birlikte",
         "deney": "Deney, ölçüm ya da benzetimle",
-        "metin": "Metin ve kaynak çözümlemesiyle"
+        "metin": "Metin ve kaynak çözümlemesiyle",
+        "derleme": "Yayımlanmış sonuçları sayarak ya da birleştirerek"
       },
       "aciklama": {
         "nicel": "Anket, test, kayıt ya da hazır veri seti; sayarak ve karşılaştırarak.",
         "nitel": "Az sayıda kişi ya da durum; anlamı ve süreci çözümleyerek.",
         "karma": "Sayısal veri ile görüşme, gözlem ya da belge yorumu birbirine bağlı.",
         "deney": "Laboratuvar, yazılım, arazi, prototip, hesaplama.",
-        "metin": "Karar, mevzuat, arşiv belgesi, edebî eser, kuram."
+        "metin": "Karar, mevzuat, arşiv belgesi, edebî eser, kuram.",
+        "derleme": "Meta-analiz, sayısal içerik çözümlemesi, sistematik derleme."
       },
       "sorularBaslik": "Yönteminiz için önce bunları sorun",
       "sorularAlt": "Bunlar genel sorulardır. Danışmanınızın sorusu önce gelir.",
@@ -668,6 +1005,12 @@
           "2": "Hangi kaynakları neden dışarıda bıraktınız?",
           "3": "Yönteminizin adını ve adımlarını metinde yazdınız mı?",
           "4": "Ulaşamadığınız ya da yayımlanmamış kaynak sonucunuzu nasıl etkiler?"
+        },
+        "derleme": {
+          "1": "Hangi çalışmaları alacağınızı taramadan önce yazdınız mı?",
+          "2": "Her kaynaktan hangi sayıyı ya da kategoriyi, hangi kurala göre çıkaracaksınız? İkinci bir kişi aynı sonuca varır mı?",
+          "3": "Kaynaklar aynı şeyi farklı biçimde ölçmüşse sonuçlarını birleştirmenin dayanağı ne?",
+          "4": "Yayımlanmamış ya da ulaşamadığınız çalışmalar sonucunuzu nasıl etkiler?"
         }
       },
       "veri": {
@@ -698,13 +1041,20 @@
           "deneme": "Seçim ölçütünüzü beş belgede deneyin ve sonucu yazın: başkası aynı belgeleri seçer miydi?",
           "cozum": "Her belgede neyi, hangi sırayla arayacaksınız?",
           "ulasilan": "Kaç belge taradınız, kaçını neden elediniz?"
+        },
+        "derleme": {
+          "deneme": "Çıkarma formunuzu beş kaynakta deneyin ve sonucu yazın: ikinci bir kişi aynı değerleri çıkarır mıydı?",
+          "cozum": "Her kaynaktan hangi sayıyı ya da kategoriyi çıkaracak, bunları nasıl birleştireceksiniz?",
+          "ulasilan": "Kaç kaynak taradınız, kaçını neden elediniz?"
         }
       },
       "savunma": {
         "nitel": "Kimi neden seçtiğinizi ve bulgunun hangi bağlama taşınabileceğini söyleyin.",
         "deney": "Hangi koşullarda denediğinizi, hangilerinde denemediğinizi söyleyin.",
-        "metin": "Hangi kaynakları taradığınızı, hangilerine ulaşamadığınızı söyleyin."
-      }
+        "metin": "Hangi kaynakları taradığınızı, hangilerine ulaşamadığınızı söyleyin.",
+        "derleme": "Hangi kaynakları taradığınızı, hangilerine ulaşamadığınızı söyleyin."
+      },
+      "soruYayin": "Yayımlanmış kaynakları nasıl çözümleyeceksiniz?"
     },
     "veri": {
       "dayanak": "Yönetmelikte ayrı bir aşama değildir, süresini danışmanınızla belirlersiniz.",
@@ -750,6 +1100,10 @@
           "soru": {
             "etiket": "Araştırma sorunuz",
             "ipucu": "Tek cümle, soru işaretiyle bitsin. Konu adı yazmayın."
+          },
+          "alt": {
+            "etiket": "Ana sorunuzu cevaplamak için önce hangi küçük soruları cevaplamanız gerekiyor?",
+            "ipucu": "Sınayacağınız bir beklenti varsa onu da yazın."
           },
           "yakin": {
             "etiket": "Size en yakın üç çalışma ve cevapladıkları soru",
@@ -808,7 +1162,7 @@
         "ad": "Tez önerisi savunması",
         "ne": "Araştırmanın amacını, yöntemini ve çalışma planını tez izleme komitesi önünde savunursunuz. Yazılı raporu savunmadan en az on beş gün önce üyelere vermeniz gerekir (Yönetmelik m. 21/1).",
         "is": {
-          "1": "Aşağıdaki alanları doldurup rapor taslağını çıkarın.",
+          "1": "Bu aşamanın alanlarını doldurup rapor taslağını çıkarın.",
           "2": "Raporu enstitünüzün öneri formuna aktarın.",
           "3": "Raporu savunmadan en az on beş gün önce komite üyelerine verin (m. 21/1).",
           "4": "Komitenin vereceği süreye uyan bir sunum hazırlayın ve prova edin.",
@@ -827,6 +1181,14 @@
           "yontem": {
             "etiket": "Yöntem",
             "ipucu": "Hangi kaynağı ya da veriyi, hangi ölçütle seçip nasıl inceleyeceksiniz?"
+          },
+          "arac": {
+            "etiket": "Ölçme aracınızın ölçmek istediğiniz şeyi ölçtüğünü nereden biliyorsunuz?",
+            "ipucu": "Kimlerde denenmiş, siz kendi verinizde neyi denetleyeceksiniz?"
+          },
+          "yaklasim": {
+            "etiket": "Nitel yaklaşımınızın adı ne ve sorunuza neden o uyuyor?",
+            "ipucu": "Örneğin durum çalışması, fenomenoloji, gömülü kuram, tematik analiz."
           },
           "plan": {
             "etiket": "Çalışma planı",
@@ -1046,7 +1408,7 @@
         "ne": "Konunuzu, amacınızı ve yönteminizi enstitünün onayına yazılı olarak sunarsınız. Formu, son tarihi ve onay yolunu enstitünüzün kuralı belirler. Enstitünüz ayrı bir öneri istemiyorsa aşamayı tamamlandı olarak işaretleyin.",
         "is": {
           "y1": "Enstitünüzün öneri ya da konu formunu bulun, son tarihini yazın.",
-          "y2": "Aşağıdaki alanları doldurup danışmanınıza okutun.",
+          "y2": "Bu aşamanın alanlarını doldurup danışmanınıza okutun.",
           "y3": "Metni enstitünüzün formuna aktarın ve danışmanınızın onayıyla verin.",
           "y4": "İnsandan veri toplayacaksanız enstitünüze sorun: etik kurul onayı tez önerisinden önce mi isteniyor?",
           "y5": "Bu aşamada yapay zekâ kullandıysanız enstitünüze sorun: şimdi ayrı bir beyan isteniyor mu?"
@@ -1109,7 +1471,7 @@
     "sor": "Kazu'ya sor",
     "yeniden": "Kazu'ya yeniden sor",
     "vazgec": "Vazgeç",
-    "anahtarYok": "Kazu, yazdığınızı yapay zekâ ile okumak için sizin OpenRouter anahtarınızı kullanır. Anahtar yalnız bu tarayıcıda durur.",
+    "anahtarYok": "Kazu, yazdığınızı yapay zekâ ile okumak için sizin OpenRouter anahtarınızı kullanır. Anahtar yalnız eklediğiniz sekmede durur ve sekme kapanınca silinir.",
     "anahtarEkle": "Anahtarınızı ekleyin",
     "ayarlar": "Anahtar ayarları",
     "modelDegistir": "Ücretli bir model seçin",
@@ -1121,6 +1483,8 @@
     "hazirlaniyor": "Metin hazırlanıyor.",
     "kesildi": "Metin uzun olduğu için yalnız aşağıdaki kısmı gönderilir. Devamı için daha kısa bir alt bölüm seçin.",
     "uzunSayi": "Metninizde uzun bir sayı var ve gizlenmeden gönderilir: {sayilar}. Öğrenci, hasta ya da protokol numarası gibi bir kişiyi gösteriyorsa önce metinden çıkarın.",
+    "adSor": "Bunlar bir kişiyi ya da küçük bir kurumu gösterebilir ve olduğu gibi gönderilir. Gizlemek istediğinizi işaretleyin.",
+    "adGizle": "{ad}, gizle",
     "dipnot": "Dipnotlarınızın metni gönderilmez; yalnız yerleri ve boş ya da kaynağı aranacak olanlar bildirilir.",
     "okuyor": "Kazu okuyor. Uzun metinde bu üç dakikaya kadar sürebilir.",
     "geldi": "Kazu'nun yorumu hazır.",
@@ -1132,7 +1496,7 @@
     "onay": {
       "baslik": "Yazdığınız metin OpenRouter'a gönderilecek",
       "metin": "Aşağıdaki metin tarayıcınızdan doğrudan OpenRouter'a (ABD), oradan {model} modelini çalıştıran şirkete gider. Kazuist sunucusuna uğramaz. Veri toplayan sağlayıcılar dışarıda bırakılır. Ücreti OpenRouter hesabınızdan düşer. Onayınız bu tarayıcıda hatırlanır; sonra yalnız düğmeye bastığınızda metin gider.",
-      "adlar": "Telefon, e-posta ve kimlik numarası ile tanınan adlar etiketle gizlenir, ama her ad yakalanamaz. Adres, doğum tarihi, öğrenci numarası ve dosya numarası gizlenmez. Görüştüğünüz kişilerin adını, gizli dosya bilgisini ve sağlık, ceza kaydı gibi hassas bilgileri metinden çıkarın.",
+      "adlar": "Telefon, e-posta, kimlik ve öğrenci numarası, açık adres, doğum tarihi ve tanınan adlar etiketle gizlenir, ama hepsi yakalanamaz. Kaynak gösterdiğiniz yazarların adı, kurum adları, dosya numarası ve kişiyi dolaylı tanıtan ayrıntılar gizlenmez. Görüştüğünüz kişilerin adını, gizli dosya bilgisini ve sağlık, ceza kaydı gibi hassas bilgileri metinden çıkarın.",
       "ucretsiz": "Seçtiğim model ücretsiz. Sağlayıcının koşullarının farklı olabileceğini biliyorum ve bu adımda yazdıklarımın bu modele gitmesini kabul ediyorum.",
       "gonder": "Onaylıyorum, gönder"
     },
@@ -1144,10 +1508,10 @@
     },
     "degisti": "Bu yeri değiştirdiniz. Yorum eski metne ait.",
     "yorumYok": "Kazu bu metinde işi durduran bir sorun görmedi. Bu, metnin yeterli olduğu anlamına gelmez; danışmanınıza da okutun.",
-    "hepsiElendi": "Kazu {n} yorum yazdı, ama gösterilebilecek olan çıkmadı. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan ya da çalışmanızı yeterli sayan yorumları eler. Bu, metninizde sorun olmadığı anlamına gelmez. Yeniden sorarsanız ücreti OpenRouter hesabınızdan yeniden düşer.",
+    "hepsiElendi": "Kazu {n} yorum yazdı, ama gösterilebilecek olan çıkmadı. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan, çalışmanızı yeterli sayan, bir iznin gerekmediğini söyleyen, sizi başka bir siteye yönlendiren ya da Türkçe olmayan yorumları eler. Bu, metninizde sorun olmadığı anlamına gelmez. Yeniden sorarsanız ücreti OpenRouter hesabınızdan yeniden düşer.",
     "is": "Sıradaki iş:",
-    "elenen": "{n} yorum gösterilmedi. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan ya da çalışmanızı yeterli sayan yorumları eler; bu eleme de yanılabilir.",
-    "isElendi": "Kazu'nun sıradaki iş önerisi gösterilmedi. Kazu kaynak uydurma riski taşıyan, sizin yerinize yazan ya da çalışmanızı yeterli sayan önerileri eler.",
+    "elenen": "{n} yorum gösterilmedi. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan, çalışmanızı yeterli sayan, bir iznin gerekmediğini söyleyen, sizi başka bir siteye yönlendiren ya da Türkçe olmayan yorumları eler; bu eleme de yanılabilir.",
+    "isElendi": "Kazu'nun sıradaki iş önerisi gösterilmedi. Kazu kaynak uydurma riski taşıyan, sizin yerinize yazan, çalışmanızı yeterli sayan, bir iznin gerekmediğini söyleyen, sizi başka bir siteye yönlendiren ya da Türkçe olmayan önerileri eler.",
     "sinir": "Kazu yanılabilir. Yorumu kabul etmek zorunda değilsiniz; kararı siz ve danışmanınız verirsiniz.",
     "bolum": "Okunacak bölüm",
     "bolumYok": "Metinde henüz yazılmış bölüm yok.",
@@ -1160,6 +1524,7 @@
   "kural": {
     "soru": "Üniversiteniz tez çalışmasında yapay zekâ kullanımına izin veriyor mu?",
     "neden": "Kazu, yazdığınızı bir yapay zekâ modeline okutur ve size soru ve eleştiri iletir; metni siz yazarsınız. Kurallar üniversiteden üniversiteye değişir ve bazıları tez taslağının yapay zekâ aracına yüklenmesini yasaklar. Kazu cevabınıza göre davranır.",
+    "yok": "YÖK'ün Mayıs 2024 tarihli etik rehberi, üretken yapay zekânın hipotez geliştirme, tartışma ve yorumlama gibi üst düzey beceri ve uzmanlık isteyen aşamalarda kullanılmamasını ister (bölüm 1.1).",
     "cevap": {
       "izin": "İzin veriyor",
       "beyan": "Beyan etmem şartıyla izin veriyor",
@@ -1174,6 +1539,11 @@
     "degistir": "Cevabı değiştir",
     "kayitsiz": "Cevabınız bu tarayıcıya kaydedilemedi. Sayfayı yenilerseniz yeniden sorulur.",
     "beyanNot": "Kazu'ya metin gönderdiğiniz her adım bu tarayıcıda kaydedilir; beyan taslağınızı teslim adımında bulursunuz.",
+    "sinir": {
+      "alan": "\"{alan}\" alanında {n} karakter var. Bu adımda bir alandan en çok {sinir} karakter gönderilebilir.",
+      "neden": "Bu adım yalnız araştırma sorusu ve kısa cevap içindir. Üniversitenizin kuralı ya da seçtiğiniz model yüzünden tez metni gönderilemiyor; tez bölümünü bu alana yapıştırmayın, yazdığınızı kısaltın. Metniniz silinmez."
+    },
+    "usul": "Kazu bir izin, onay, dilekçe ya da kaynak gösterme işinin gerekmediğini söylediği için bu öneri gösterilmedi. Kazu buna karar veremez; gerekip gerekmediğini enstitünüze ya da ilgili kurula yazılı olarak sorun.",
     "kapali": {
       "yok": "Üniversiteniz izin vermediği için Kazu hiçbir metninizi yapay zekâya göndermez. Onun yerine aşağıdaki soruları kendiniz cevaplayın.",
       "taslak_yasak": "Üniversiteniz taslak yüklemeyi yasakladığı için bu adımdaki metin yapay zekâya gönderilmez. Onun yerine aşağıdaki soruları kendiniz cevaplayın.",
@@ -1293,26 +1663,28 @@
   },
   "beyan": {
     "baslik": "Yapay zekâ kullanım beyanı",
-    "aciklama": "Üniversiteler ve dergiler yapay zekâ kullanımının açıklanmasını isteyebilir. Kazu, bu tarayıcıdan metin gönderdiğiniz adımlardan bir taslak çıkarır; cevap gelmeyen gönderimler de yazılır. Bilmediği yerleri siz doldurursunuz. Kurumunuzun formu varsa onu esas alın.",
+    "aciklama": "Üniversiteler ve dergiler yapay zekâ kullanımının açıklanmasını isteyebilir. Bu taslakta iki şey ayrı durur: sizin yazdığınız öbür araçlar ve Kazu'nun bu tarayıcıda tuttuğu kayıt. Cevap gelmeyen gönderimler de yazılır. Bilinmeyen yerleri siz doldurursunuz. Kurumunuzun formu varsa onu esas alın.",
     "dogrulama": {
       "etiket": "Kazu'nun yorumlarını nasıl doğruladınız?",
-      "ipucu": "Hangi kaynağa baktınız, danışmanınız okudu mu, hangi yorumu neden kabul etmediniz?"
+      "etiketDiger": "Aldığınız cevapları nasıl doğruladınız?",
+      "ipucu": "Hangi kaynağa baktınız, danışmanınız okudu mu, hangi öneriyi neden kabul etmediniz?"
     },
     "bolumler": {
       "etiket": "Hangi bölümler için yorum istediniz?",
       "ipucu": "Bölüm adlarını virgülle ayırın. Cevap gelmeyen gönderimlerin bölümünü de yazın."
     },
     "diger": {
-      "etiket": "Kazu dışında yapay zekâ aracı kullandınız mı?",
-      "ipucu": "Araç, sürüm, tarih ve amaç. Kullanmadıysanız boş bırakın."
+      "etiket": "Başka yapay zekâ aracı kullandınız mı?",
+      "ipucu": "Her satıra bir araç: adı ve sürümü, tarih, amaç. Kullanmadıysanız boş bırakın."
     },
     "onay": {
       "baslik": "Doğruysa işaretleyin, taslağa eklenir",
+      "alindi": "Bana soru ve eleştiri iletildi.",
       "metin": "Metni ben yazdım.",
       "kaynak": "Kaynakları ben seçtim ve denetledim."
     },
     "etiket": "Beyan taslağı",
-    "giris": "Bu çalışmayı hazırlarken yapay zekâdan yorum aldım. Yazdığım metin, aşağıda adı geçen modellere gönderildi; bana soru ve eleştiri iletildi.",
+    "giris": "Bu çalışmayı hazırlarken yapay zekâdan yorum aldım. Yazdığım metin, aşağıda adı geçen modellere gönderildi.",
     "girisCevapsiz": "Bu çalışmayı hazırlarken yapay zekâdan yorum istedim. Yazdığım metin, aşağıda adı geçen modellere gönderildi; kullanılabilir bir cevap alınmadı.",
     "satir": {
       "arac": "Araç: Kazuist uygulamasındaki Kazu, OpenRouter üzerinden.",
@@ -1323,20 +1695,24 @@
       "adimTek": "{adim}: {sayi} kez, {ilk}. Model: {model}. Amaç: {amac}. Bölüm: {bolum}.",
       "cevapsiz": "Bu gönderimlerin {n} tanesinden kullanılabilir bir cevap alınmadı.",
       "hepsiCevapsiz": "Kullanılabilir bir cevap alınmadı.",
-      "diger": "Kullandığım öbür araçlar: {diger}",
+      "diger": "Kazu'nun kaydı dışında kullandığım yapay zekâ araçları:",
+      "yalnizDiger": "Bu çalışmayı hazırlarken şu yapay zekâ araçlarını kullandım:",
       "dogrulama": "Doğrulama: {dogrulama}",
       "sorumluluk": "Çalışmanın sorumluluğu bana aittir."
     },
     "bos": {
-      "dogrulama": "[yorumları nasıl doğruladığınızı yazın]",
-      "bolumler": "[bölüm adını yazın]"
+      "dogrulama": "[aldığınız cevapları nasıl doğruladığınızı yazın]",
+      "bolumler": "[bölüm adını yazın]",
+      "tarih": "[tarihi yazın]",
+      "model": "[modeli yazın]"
     },
-    "yok": "Bu tarayıcıdan Kazu'ya yapay zekâ yorumu için metin göndermediniz.",
+    "yok": "Bu tarayıcıda kayıt bulunamadı. Kazu'yu başka bir cihazda kullandıysanız ya da tarayıcı verilerini sildiyseniz o kullanımı aşağıya kendiniz ekleyin.",
+    "dolu": "Kullanım kaydı dolu. Yedekten ya da başka bir cihazdan gelen satırların bir bölümü alınmamış olabilir; eksik kalanı aşağıya kendiniz ekleyin.",
     "kopyala": "Beyanı kopyala",
     "kopyalandi": "Kopyalandı.",
     "kopyalanamadi": "Kopyalanamadı. Metni seçip elle kopyalayın.",
     "eksik": {
-      "dogrulama": "Doğrulama yolu boş. Beyanı vermeden önce yorumları nasıl doğruladığınızı yazın.",
+      "dogrulama": "Doğrulama yolu boş. Beyanı vermeden önce aldığınız cevapları nasıl doğruladığınızı yazın.",
       "bolumler": "Bölüm adı boş. Beyanı vermeden önce hangi bölümler için yorum istediğinizi yazın."
     },
     "adim": {

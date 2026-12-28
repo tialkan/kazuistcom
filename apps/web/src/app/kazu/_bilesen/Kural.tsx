@@ -65,6 +65,7 @@ export function KuralSorusu({
         <p id={`${ad}-neden`} className="kazu-soluk">
           {K.neden}
         </p>
+        <p className="kazu-soluk">{K.yok}</p>
         {KURAL_CEVAPLARI.map((c) => (
           <label key={c} className="kural-secenek">
             <input type="radio" name={ad} required checked={secim === c} onChange={() => setSecim(c)} />

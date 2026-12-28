@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { asamaAc } from './_kazu-yol.ts';
 import { kayitliMetin } from './_kazu-depo.ts';
 
 /**
@@ -50,7 +51,7 @@ async function konuAsamasi(page: Page) {
   await page.goto('/kazu/yol');
   await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
 }
 
 const YORUM = {
@@ -113,16 +114,18 @@ test('the first question asks for consent, sends masked text and keeps what was 
   await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı ne zaman ihlal eder?');
   await expect(page.getByText('Bu yeri değiştirdiniz.')).toBeVisible();
   await page.reload();
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
   await expect(page.getByLabel(/Neyi kapsam dışında/)).toHaveValue('Kamu kurumları.');
 
-  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
   const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
   await expect(beyan).toHaveValue(
     /Tez konusu ve araştırma sorusu: 1 kez, .*anthropic\/claude-haiku-5\.5\. Amaç: .* Bölüm: araştırma sorusu/,
   );
-  await expect(beyan).not.toHaveValue(/Metni ben yazdım/);
+  await expect(beyan).not.toHaveValue(/Metni ben yazdım|soru ve eleştiri/);
+  await page.getByRole('checkbox', { name: 'Bana soru ve eleştiri iletildi.' }).check();
+  await expect(beyan).toHaveValue(/gönderildi\. Bana soru ve eleştiri iletildi\./);
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.getByRole('button', { name: 'Beyanı kopyala' }).click();
   await expect(page.getByText('Doğrulama yolu boş.')).toBeVisible();
@@ -233,18 +236,18 @@ test('a text that went out without an answer is in the declaration, and is close
   await expect(page.getByText('Cevap beklenmedi. Metniniz gönderilmiş olduğu için')).toBeVisible();
   expect(istekler).toHaveLength(1);
 
-  const teslim = page.getByRole('button', { name: /Teslim ve benzerlik raporu/ });
+  const teslim = () => asamaAc(page, /Teslim ve benzerlik raporu/);
   const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
-  await teslim.click();
+  await teslim();
   await expect(beyan).toHaveValue(
     /yapay zekâdan yorum istedim[\s\S]*1 kez, [^\n]*Kullanılabilir bir cevap alınmadı\./,
   );
   await expect(beyan).not.toHaveValue(/yorum aldım|Doğrulama:/);
 
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await page.getByRole('button', { name: "Kazu'ya sor" }).click();
   await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
-  await teslim.click();
+  await teslim();
   await expect(beyan).toHaveValue(
     /yorum aldım[\s\S]*: 2 kez, [^\n]*Bu gönderimlerin 1 tanesinden kullanılabilir bir cevap alınmadı\./,
   );
@@ -288,6 +291,33 @@ test('a long number is shown before it goes out, and asked about once', async ({
   await page.getByRole('button', { name: "Kazu'ya yeniden sor" }).click();
   await expect.poll(() => istekler.length).toBe(2);
   expect(JSON.stringify(istekler)).not.toContain('23456789');
+});
+
+test('a word that may name a school is asked about, and one press hides it', async ({ page }) => {
+  const { istekler } = await kur(page, [YORUM, { t: 'son' }]);
+  await izinVar(page);
+  await konuAsamasi(page);
+  await page
+    .getByLabel('Araştırma sorunuz')
+    .fill('Yıldıztepe İlkokulu örneğinde kamera özel hayatı hangi koşulda ihlal eder?');
+  const sor = page.getByRole('button', { name: "Kazu'ya sor" });
+  await sor.click();
+  const onay = page.getByRole('group', { name: /OpenRouter'a gönderilecek/ });
+  await expect(onay).toBeFocused();
+  const kutu = page.getByRole('checkbox', { name: 'Yıldıztepe İlkokulu, gizle' });
+  await expect(kutu).not.toBeChecked();
+  expect(istekler).toHaveLength(0);
+  await kutu.focus();
+  await page.keyboard.press('Space');
+  await expect(kutu).toBeChecked();
+  await expect(kutu).toBeFocused();
+  await expect(onay).toContainText('[KİŞİ-1] örneğinde');
+  await page.getByRole('button', { name: 'Onaylıyorum, gönder' }).click();
+  await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
+  // Asked once: the next question goes straight out, with the word still hidden.
+  await page.getByRole('button', { name: "Kazu'ya yeniden sor" }).click();
+  await expect.poll(() => istekler.length).toBe(2);
+  expect(JSON.stringify(istekler)).not.toContain('Yıldıztepe');
 });
 
 test('a refused key is explained and the text stays', async ({ page }) => {
@@ -339,4 +369,66 @@ test('no word of a footnote is previewed or sent, and the preview says so', asyn
   await expect.poll(() => istekler.length).toBe(1);
   expect(JSON.stringify(istekler)).toContain('[dipnot 1');
   expect(JSON.stringify(istekler)).not.toContain('Zürafagiller');
+});
+
+test('a dropped "no permission needed" sends the student to the institute', async ({ page }) => {
+  await kur(page, [{ ...YORUM, metin: 'Bu veri için izin gerekmez.' }, YORUM, { t: 'son' }]);
+  await izinVar(page);
+  await konuAsamasi(page);
+  await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı hangi koşulda ihlal eder?');
+  await page.getByRole('button', { name: "Kazu'ya sor" }).click();
+  await expect(page.getByText('Hangi koşulu aradığınız belli değil.')).toBeVisible();
+  await expect(page.getByText(/enstitünüze ya da ilgili kurula yazılı olarak sorun/)).toBeVisible();
+  await expect(page.getByText('Bu veri için izin gerekmez.')).toHaveCount(0);
+});
+
+test('the declaration opens for a student who never used Kazu, and other tools stand on their own', async ({
+  page,
+}) => {
+  await konuAsamasi(page);
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
+  await expect(page.getByText('Bu tarayıcıda kayıt bulunamadı.')).toBeVisible();
+  const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
+  await expect(beyan).toHaveCount(0);
+  const diger = page.getByLabel('Başka yapay zekâ aracı kullandınız mı?');
+  await diger.pressSequentially('DeepL, 3 Kasım 2026, özet çevirisi');
+  await expect(diger).toBeFocused();
+  await expect(beyan).toHaveValue(
+    /^Bu çalışmayı hazırlarken şu yapay zekâ araçlarını kullandım:\n- DeepL, 3 Kasım 2026, özet çevirisi\n/,
+  );
+  await expect(page.getByRole('checkbox', { name: 'Bana soru ve eleştiri iletildi.' })).toHaveCount(0);
+  await page.reload();
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
+  await expect(diger).toHaveValue(/DeepL/);
+});
+
+test('broken days in the stored record, rule and answers do not take the page down', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('kazu.yz.kural.v1', JSON.stringify({ cevap: 'izin', tarih: 'dün' }));
+    localStorage.setItem(
+      'kazu.yz.kayit.v1',
+      JSON.stringify([{ no: '1', tarih: 'dün', adim: 'konu', model: 'Bu alan bir cümle taşıyor.' }]),
+    );
+    if (localStorage.getItem('kazu.yol.v1')) return;
+    const yorum = { alan: 'konu.soru', alinti: 'hangi koşulda ihlal', tur: 'eksik', metin: 'Koşulu yazın.' };
+    localStorage.setItem(
+      'kazu.yol.v1',
+      JSON.stringify({
+        duzey: 'yl',
+        yariyil: 2,
+        tamam: {},
+        durumSoruldu: true,
+        isler: {},
+        alanlar: { 'konu.soru': 'Kamera özel hayatı hangi koşulda ihlal eder?' },
+        yorumlar: { konu: { tarih: 'dün', model: 'x', is: '', elenen: 0, yorumlar: [yorum] } },
+      }),
+    );
+  });
+  await page.goto('/kazu/yol');
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
+  await expect(page.getByText('Koşulu yazın.')).toBeVisible();
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
+  await expect(page.getByRole('textbox', { name: 'Beyan taslağı' })).toHaveValue(
+    /Kullanım tarihi: \[tarihi yazın\]\.[\s\S]*Model: \[modeli yazın\]/,
+  );
 });
