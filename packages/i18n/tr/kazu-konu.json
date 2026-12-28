@@ -14,9 +14,9 @@
       "kisa": "Beni şaşırtan",
       "is": "Bölümünüzde yazılmış son on tezin adına bakın. En çok merak ettiğinizi seçin, neden merak ettiğinizi bir cümleyle yazın.",
       "iyi": {
-        "egitim": "Örnekköy Ortaokulu'nda ödevini hiç yapmayan öğrenciler, grup ödevinde en çok çalışanlar oluyor.",
-        "hukuk": "Uydurma Sitesi'nde iki komşu aynı gürültü için dava açmış; biri kazanmış, öbürü kaybetmiş.",
-        "fen": "Hayalî Sera'daki nem ölçer her sabah yanlış değer gösteriyor, öğlene doğru düzeliyor."
+        "egitim": "Staj yaptığım okulda ödevini hiç yapmayan öğrenciler, grup ödevinde en çok çalışanlar oluyordu.",
+        "hukuk": "Aynı sitede iki komşu aynı gürültü için dava açmış; biri kazanmış, öbürü kaybetmiş.",
+        "fen": "Çalıştığım seradaki nem ölçer her sabah yanlış değer gösteriyor, öğlene doğru düzeliyor."
       },
       "zayif": "Eğitimde motivasyon ilgimi çekiyor.",
       "neden": "Bu bir alan adı. Neyi görüp şaşırdığınız yazmıyor."
@@ -40,7 +40,7 @@
       "kisa": "Anlaşılamayan",
       "is": "Konuya yakın bir makalenin girişini ve sonucunu okuyun. Yazarın \"bilinmiyor\" ya da \"tartışmalı\" dediği yeri kendi sözünüzle yazın.",
       "iyi": {
-        "egitim": "Grup ödevinin çalışmayanı sakladığı söylenir. Örnekköy'de tersi oluyor, nedeni bilinmiyor.",
+        "egitim": "Grup ödevinin çalışmayanı sakladığı söylenir. Bu sınıfta tersi oluyordu, nedeni bilinmiyor.",
         "hukuk": "İki karar da aynı kurala dayanıyor, ama gürültünün ne zaman katlanılmaz sayıldığını açıklamıyor.",
         "fen": "Üretici sorunu pile bağlıyor. Pil değişince de sabah sapması sürüyor."
       },
@@ -66,9 +66,9 @@
       "kisa": "Ulaşabildiğim kaynak",
       "is": "En yakın iki çalışmanın yöntem bölümüne bakın: veriyi nereden almışlar? Siz oraya nasıl ulaşırsınız, bir cümleyle yazın.",
       "iyi": {
-        "egitim": "Örnekköy'de iki öğretmene ulaşabiliyorum. Öğrencilerle görüşmek için kimden izin alacağımı bilmiyorum.",
-        "hukuk": "Uydurma Sitesi'nin iki kararı bende var. Benzerlerini nasıl bulacağımı kütüphaneye soracağım.",
-        "fen": "Hayalî Sera'nın bir yıllık ölçüm kaydı bende var. İkinci bir ölçeri ödünç isteyeceğim."
+        "egitim": "İki ortaokulda birer öğretmen tanıyorum, yedinci sınıf öğrencilerine onlarla ulaşabilirim. Öğrencilerle görüşmek için hangi izinler gerektiğini danışmanıma soracağım.",
+        "hukuk": "2015 ile 2024 arasında verilmiş, tam metni açık elli gürültü kararı buldum. Daha eskilerini nasıl bulacağımı kütüphaneye soracağım.",
+        "fen": "Seranın geçen kıştan nem kaydı bende var, ama çiy ölçülmemiş. Bu kış çiyi de ölçmek için bir yüzey ıslaklığı ölçeri ödünç isteyeceğim."
       },
       "zayif": "İnternetten araştırırım.",
       "neden": "Hangi kaynak, nerede ve size açık mı, yazmıyor."
@@ -92,9 +92,9 @@
       "kisa": "Araştırma sorum",
       "is": "Şu üçünü ayrı ayrı yazın: kim ya da ne, nerede, hangi dönem. Sonra üçünü tek bir soru cümlesinde birleştirin.",
       "iyi": {
-        "egitim": "Örnekköy Ortaokulu'nda ödev yapmayan yedinci sınıf öğrencileri, grup ödevinde neden çalıştıklarını nasıl anlatıyor?",
-        "hukuk": "Uydurma Sitesi'nin gürültü davalarında mahkeme \"katlanılmaz\" sözünü hangi olgulara dayandırmış?",
-        "fen": "Hayalî Sera'daki nem ölçerin sabah sapması, üstündeki çiyle birlikte nasıl değişiyor?"
+        "egitim": "Bir ildeki iki ortaokulda ödev yapmayan yedinci sınıf öğrencileri, 2026-2027 güz döneminde grup ödevinde neden çalıştıklarını nasıl anlatıyor?",
+        "hukuk": "2015 ile 2024 arasında verilen komşu gürültüsü kararlarında mahkemeler \"katlanılmaz\" sözünü hangi olgulara dayandırmış?",
+        "fen": "Isıtmasız bir serada kasım ile mart arasında nem ölçerin sabah sapması, üstündeki çiyle birlikte nasıl değişiyor?"
       },
       "zayif": "Grup ödevinin eğitimdeki yeri ve önemi",
       "neden": "Bu bir başlık. Soru sormuyor; kimi ve nereyi söylemiyor."
@@ -153,7 +153,9 @@
       "2": "Bu soruya iki farklı cevap verecek iki kişi düşünebiliyor musunuz?",
       "3": "Beklediğiniz cevap çıkmazsa da yazacak bir şeyiniz olur mu?",
       "4": "Ulaşabildiğiniz kaynak bu soruyu cevaplamaya yeter mi?",
-      "5": "Kişilerden ya da bir kurumdan veri alacaksanız kimden izin gerektiğini biliyor musunuz?"
+      "5": "Kişilerden ya da bir kurumdan veri alacaksanız kimden izin gerektiğini biliyor musunuz?",
+      "6": "Tez Merkezi'nde aradınız, soruyu henüz cevaplanmamış mı buldunuz?",
+      "7": "Cevabı hangi kanıtın vereceği belli mi, toplamaya süreniz yeter mi?"
     }
   },
   "adaylar": {
@@ -168,7 +170,7 @@
     "silOnay": "Bu adayın bütün cevapları silinsin mi? Geri alınamaz.",
     "ekle": "Başka bir aday ekle",
     "tamam": "Üç adayınız var. Yenisini eklemek için birini silin.",
-    "nerede": "Adaylar yalnız bu tarayıcıda durur. Hesabınıza ve indirdiğiniz yedek dosyasına girmez; saklamak için sayfayı Word olarak indirin."
+    "nerede": "Adaylar yalnız bu tarayıcıda durur, hesabınıza ve yedeğinize girmez. Saklamak için sayfayı Word olarak indirin."
   },
   "word": {
     "indir": "Danışmana götüreceğim sayfayı indir",
@@ -187,7 +189,7 @@
     "sorusuz": "Yol haritanıza yazmak için önce yedinci soruyu cevaplayın.",
     "yazildi": "Soru yol haritanıza yazıldı. Oradaki soru, yol haritanızın yedeğine ve hesapta saklıyorsanız hesabınıza da girer.",
     "ayni": "Bu soru yol haritanızda zaten yazılı.",
-    "yok": "Bu tarayıcıda yol haritanız yok. Adaylarınız burada durur; yol haritanızı kurup bu sayfaya dönünce yazabilirsiniz.",
+    "yok": "Bu tarayıcıda yol haritanız yok. Seçiminiz burada duruyor; yol haritanızı kurunca orada size önerilir.",
     "kur": "Yol haritamı kur",
     "ac": "Yol haritamı aç",
     "okunamadi": "Yol haritanızın kaydı açılamadı, bu yüzden hiçbir şey yazılmadı.",
@@ -195,7 +197,21 @@
     "dolu": "Yol haritanızda başka bir soru yazılı:",
     "doluSoru": "Yerine bu aday yazılsın mı? Eski soru bu sayfada \"Ayrı kalan yazılar\" altında durur.",
     "degistir": "Yerine bunu yaz",
-    "birak": "Eskisi kalsın"
+    "birak": "Eskisi kalsın",
+    "aktar": {
+      "baslik": "Öbür cevaplarınız da yol haritanızdaki boş yerlere yazılsın mı?",
+      "teklif": "Konu bulmada seçtiğiniz aday, yol haritanızdaki boş yerlere yazılsın mı?",
+      "alan": {
+        "soru": "Araştırma sorunuz",
+        "gozlem": "Hangi sorun dikkatinizi çekti?",
+        "yakin": "Size en yakın üç çalışma ve cevapladıkları soru",
+        "kaynak": "Hangi kaynağa ya da veriye ulaşabiliyorsunuz?"
+      },
+      "not": "Dolu yerlere dokunulmaz. Yol haritasına yazılanlar onun yedeğine ve hesapta saklıyorsanız hesabınıza girer; yalnız siz Kazu'ya sorarsanız yapay zekâ sağlayıcısına gider.",
+      "yaz": "Bunları yaz",
+      "birak": "Yazma",
+      "yazildi": "Cevaplarınız yol haritanıza yazıldı."
+    }
   },
   "kalan": {
     "baslik": "Ayrı kalan yazılar: {n}",

@@ -25,7 +25,11 @@ export interface GirisMetni {
   /** In the order they are offered. */
   turler: readonly (readonly [Tur, string])[];
   kayitli: string;
+  /** A draft without a title, by its kind, and by the day it was last open when that is known. */
+  adsizTur: string;
+  adsizTarih: string;
   adsiz: string;
+  konu: string;
   devam: string;
   yolAlt: string;
   yol: string;
@@ -187,6 +191,8 @@ export function YazimMasasi({
       betiksiz={betiksiz}
       tanitim={tanitim}
       kayitli={yer?.kayitli ?? null}
+      tarih={yer?.tarih ?? null}
+      yolVar={!!yer?.yoldan}
       mesaj={mesaj}
       onDevam={() => void yap((a, y) => a.devam(y.kayitli))}
       onBasla={(tur, baslik) => void yap((a) => a.baslat(tur, baslik, yoldan?.soru))}
@@ -238,6 +244,8 @@ function Giris({
   betiksiz,
   tanitim,
   kayitli,
+  tarih,
+  yolVar,
   mesaj,
   onDevam,
   onBasla,
@@ -253,6 +261,10 @@ function Giris({
   betiksiz: ReactNode;
   tanitim: ReactNode;
   kayitli: Taslak | null;
+  /** ISO day. */
+  tarih: string | null;
+  /** A journey is stored in this browser. */
+  yolVar: boolean;
   mesaj: string | null;
   onDevam: () => void;
   onBasla: (tur: Tur, baslik: string) => void;
@@ -336,16 +348,21 @@ function Giris({
                   {kayitli ? (
                     <>
                       <p>
-                        {G.kayitli}: <strong>{kayitli.baslik?.trim() || G.adsiz}</strong>
+                        {G.kayitli}: <strong>{kayitli.baslik?.trim() || adsiz(G, kayitli.tur, tarih)}</strong>
                       </p>
                       <button type="button" className={sinif('devam')} onClick={onDevam}>
                         {G.devam}
                       </button>
                     </>
                   ) : (
-                    <p>{G.yolAlt}</p>
+                    <p>
+                      {G.yolAlt}{' '}
+                      <Link href="/kazu/konu" prefetch={false}>
+                        {G.konu}
+                      </Link>
+                    </p>
                   )}
-                  {tur === 'tez' ? (
+                  {tur === 'tez' || yolVar ? (
                     <Link href="/kazu/yol" className={sinif('yol')}>
                       {G.yol}
                     </Link>
@@ -391,4 +408,15 @@ function Giris({
       {tanitim}
     </div>
   );
+}
+
+/** Says which text it is when the student gave it no title. */
+function adsiz(G: GirisMetni, tur: Tur, tarih: string | null): string {
+  const ad = G.turler.find(([t]) => t === tur)?.[1];
+  if (!ad) return G.adsiz;
+  if (!tarih) return G.adsizTur.replace('{tur}', ad);
+  const gun = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(tarih),
+  );
+  return G.adsizTarih.replace('{tur}', ad).replace('{tarih}', gun);
 }

@@ -378,6 +378,18 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 .kzw .kzw-soz p + p {
   margin-top: 6px;
 }
+.kzw-soz .kzw-konu {
+  display: inline-block;
+  padding: 4px 0;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kzw-soz .kzw-konu:focus-visible {
+  outline: 3px solid var(--kz-color-text);
+  outline-offset: 2px;
+}
 /* No free sky beside the sun: the slip lies on the foot of the mountain, above the letters. */
 @media (max-width: 1000px), (max-height: 560px) {
   .kzw-soz {

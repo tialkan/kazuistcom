@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
@@ -86,6 +86,7 @@ import {
 import {
   BASLIK,
   KonuBul,
+  konuKaydiVar,
   MASA,
   soruBasligi,
   UstSatir,
@@ -645,6 +646,7 @@ function Harita({
           ) : null}
         </p>
       </section>
+      <KonuTeklifi y={y} guncelle={guncelle} />
       {y.durumSoruldu ? null : (
         <div className="yol-durum">
           <p>{Y.durumYok}</p>
@@ -725,6 +727,19 @@ function Harita({
       <p className="kazu-soluk">{Y.sinir}</p>
     </>
   );
+}
+
+/** The candidate chosen on /kazu/konu before there was a journey. Its code comes only where candidates are stored. */
+function KonuTeklifi(p: { y: Yolculuk; guncelle: Guncelle }) {
+  const [Teklif, setTeklif] = useState<ComponentType<typeof p> | null>(null);
+  useEffect(() => {
+    if (konuKaydiVar())
+      import('../konu/_bilesen/YolTeklifi.tsx').then(
+        (m) => setTeklif(() => m.YolTeklifi),
+        () => {},
+      );
+  }, []);
+  return Teklif ? <Teklif {...p} /> : null;
 }
 
 const SOR_KARTI = 'kazu-sorulacaklar';

@@ -34,7 +34,8 @@ async function ac(page: Page, y: object, adres = '/kazu/yol') {
 }
 const simdi = (page: Page) => page.getByRole('region', { name: 'Şimdi' });
 const baslik = (page: Page, ad: RegExp) => page.getByRole('heading', { level: 2, name: ad });
-const kaydet = (page: Page) => page.getByRole('button', { name: 'Kaydet, sıradaki soru' });
+/** The button on, whether or not a job on the screen stays open. */
+const kaydet = (page: Page) => page.getByRole('button', { name: /sıradaki soru$/ });
 const kayit = (page: Page) => page.evaluate((k) => localStorage.getItem(k) ?? '', YOL);
 const INSAN = { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' };
 

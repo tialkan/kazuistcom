@@ -22,6 +22,7 @@ import {
   type Soru,
 } from '../_cekirdek/konu.ts';
 import { Adaylar } from './Adaylar.tsx';
+import { adresYaz, konumOku } from './konu-adresi.ts';
 import { Arama } from './Arama.tsx';
 import { AyriKalanlar } from './AyriKalanlar.tsx';
 import { Ornek } from './Ornek.tsx';
@@ -31,6 +32,9 @@ export type Degistir = (f: (k: KonuKaydi) => KonuKaydi) => void;
 
 /** Where the student left; an empty browser starts a candidate that is stored with its first word. */
 function ilkKonum(k: KonuKaydi): Konum {
+  // Back from another page, or a reload: this entry of the history knows its question.
+  const burasi = konumOku(location.hash, history.state);
+  if (burasi && k.adaylar.some((a) => a.id === burasi.aday)) return burasi;
   if (k.konum && k.adaylar.some((a) => a.id === k.konum?.aday)) return k.konum;
   const ilk = k.adaylar[0];
   return ilk ? { aday: ilk.id, adim: ADAYLAR } : { aday: yeniNo(), adim: 0 };
@@ -65,12 +69,26 @@ export function KonuBulma() {
       const yeni = f(k);
       return yeni !== k ? { ...yeni, konum } : yeni;
     });
-  const git = (k: Konum) => {
+  const goster = (k: Konum) => {
     setKonum(k);
     setGecis((n) => n + 1);
     // Looking around stores nothing; the place is kept with the words.
     konular().degistir((o) => (o.adaylar.length ? { ...o, konum: k } : o));
   };
+  const git = (k: Konum, yerine = false) => {
+    // The screen that is left gets its address first, so the back button finds it.
+    if (!yerine) adresYaz(konum, true);
+    adresYaz(k, yerine);
+    goster(k);
+  };
+  useEffect(() => {
+    const geri = () => {
+      const k = konumOku(location.hash, history.state);
+      if (k) goster(k);
+    };
+    window.addEventListener('popstate', geri);
+    return () => window.removeEventListener('popstate', geri);
+  }, []);
   const adim = konum.adim;
   const soru = SORULAR[adim];
   const aday = adayi(kayit, konum.aday);

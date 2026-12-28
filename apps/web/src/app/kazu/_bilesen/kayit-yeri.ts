@@ -1,7 +1,7 @@
 import { tarayiciTaslakDeposu, type Ayrilan } from '../_editor/depo.ts';
 import { sekmeKilidi, tarayiciCevresi, type SekmeKilidi } from '../_editor/sekme.ts';
 import { taslakKaydi, type TaslakKaydi } from '../_editor/taslak-kaydi.ts';
-import { kutu, oku, type MasaOlaylari, type Taslak, type Yoldan } from './taslak.ts';
+import { kutu, oku, tarihOku, type MasaOlaylari, type Taslak, type Yoldan } from './taslak.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
 
 const KILIT = 'kazu.taslak';
@@ -11,6 +11,8 @@ export interface KayitYeri {
   yerel: TaslakKaydi;
   kilit: SekmeKilidi;
   kayitli: Taslak | null;
+  /** ISO day of the last save; null for a draft from before it was kept. */
+  tarih: string | null;
   ayrilanlar: Ayrilan[];
   /** Null without a journey that can be read. */
   yoldan: Yoldan | null;
@@ -43,5 +45,5 @@ export async function kayitYeriniAc(olaylar: () => MasaOlaylari | null): Promise
   // Moving an older entry writes, so it happens only while no other tab is writing.
   if (!(await kilit.bosken(async () => void (await yerel.benimse())))) await yerel.yukle();
   const ayrilanlar = await yerel.ayrilanlar();
-  return { yerel, kilit, kayitli: oku(yerel), ayrilanlar, yoldan: yoldan() };
+  return { yerel, kilit, kayitli: oku(yerel), tarih: tarihOku(), ayrilanlar, yoldan: yoldan() };
 }

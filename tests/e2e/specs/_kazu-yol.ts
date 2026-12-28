@@ -3,6 +3,9 @@ import { expect, type Page } from '@playwright/test';
 /** The road map shows one thing at a time (ADR-0048); these lead a test from one view to another as a student goes. */
 const kart = (page: Page, baslik: string) => page.locator('summary', { hasText: baslik });
 const BITIR = 'Bu aşamayı tamamladım';
+/** The student says that every permission is here in writing. */
+export const izinGeldi = (page: Page) =>
+  page.getByRole('checkbox', { name: /Gereken bütün izinler yazılı geldi/ });
 
 /** To the first screen, with the single next job. */
 export async function haritaya(page: Page) {

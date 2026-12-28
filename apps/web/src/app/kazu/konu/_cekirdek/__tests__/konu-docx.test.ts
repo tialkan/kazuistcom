@@ -9,7 +9,7 @@ const aday: Aday = {
   id: 'a',
   cevap: { sasirtan: 'İlk <söz> & "ötesi"', yakin1: 'Bir\nİki', soru: 'Kim, nerede?' },
   is: { kaynak: true, sasirtan: true },
-  denetim: { 1: true, 2: true, 3: true, 5: true },
+  denetim: { 1: true, 2: true, 3: true, 5: true, 6: true, 7: true },
 };
 
 describe('the page for the advisor', () => {

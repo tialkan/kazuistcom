@@ -24,6 +24,20 @@ export type MasaOlaylari = KilitOlaylari & { eski(): void };
 
 export const oku = (yerel: TaslakKaydi) => yerel.oku() as Taslak | null;
 
+/** The day the draft was last saved on the desk, beside the draft: inside it the day would count as a change of the text. */
+const TARIH = 'kazu.taslak.tarih.v1';
+export const tarihYaz = (an = new Date()): void => {
+  try {
+    kutu()?.setItem(TARIH, new Intl.DateTimeFormat('sv-SE').format(an));
+  } catch {
+    // Without room the start screen names only the kind of text.
+  }
+};
+export const tarihOku = (): string | null => {
+  const t = kutu()?.getItem(TARIH) ?? '';
+  return /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/.test(t) ? t : null;
+};
+
 /** The server renders the page too, and Node has a localStorage of its own; a browser may refuse its own. */
 export const kutu = (): Storage | null => {
   try {

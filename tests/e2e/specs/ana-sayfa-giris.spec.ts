@@ -272,6 +272,53 @@ for (const width of [320, 375, 768, 1440]) {
   });
 }
 
+test('no topic yet: the way to one is seen on the home page, the desk and the setup form', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  for (const yol of ['/', '/kazu', '/kazu/yol']) {
+    await page.goto(yol);
+    const bag = page.getByRole('link', { name: /Tez konunuz yoksa buradan başlayın/ });
+    await expect(bag).toBeInViewport({ ratio: 1 });
+    await expect(bag).toHaveAttribute('href', '/kazu/konu');
+  }
+  await page.getByRole('link', { name: /Tez konunuz yoksa/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Sizi ne şaşırttı?');
+  await expect(page.locator('.konu-ic textarea')).toBeEnabled();
+  await page.locator('.konu-ic textarea').fill(CUMLE);
+  // The unfinished candidate: that there is one is said, not what it is.
+  const giden = await anaSayfa(page);
+  await expect(yollar(page).nth(0)).toHaveAccessibleName(DEVAM);
+  await expect(yollar(page).nth(1)).toHaveAccessibleName('Yol haritanızı görün');
+  expect(await kayma(page)).toBe(0);
+  expect(await page.content()).not.toContain(CUMLE);
+  expect(giden.join('\n')).not.toContain('kazu.konu.v1');
+  await yollar(page).nth(0).click();
+  await expect(page.locator('.konu-ic textarea')).toHaveValue(CUMLE);
+});
+
+test('a draft without a title is named by its kind and day, with the way to the journey', async ({
+  page,
+}) => {
+  await yolKur(page);
+  await page.goto('/kazu');
+  await page.getByRole('radio', { name: 'Makale' }).check();
+  await page.getByRole('button', { name: 'Yazmaya başla' }).click();
+  await page.getByRole('textbox', { name: 'Metin', exact: true }).locator('p').first().click();
+  await page.keyboard.type(CUMLE);
+  await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
+  await page.goto('/kazu');
+  await expect(
+    page.getByText(/^Bu cihazdaki taslağınız: Makale, adı yok, son açtığınız gün \d+ \S+ \d{4}$/),
+  ).toBeVisible();
+  await page.getByRole('radio', { name: 'Makale' }).check();
+  await expect(page.getByRole('link', { name: 'Tez yol haritamı aç' })).toBeVisible();
+  // A draft from before the day was kept.
+  await page.evaluate(() => localStorage.removeItem('kazu.taslak.tarih.v1'));
+  await page.reload();
+  await expect(page.getByText('Bu cihazdaki taslağınız: Makale, adı yok')).toBeVisible();
+});
+
 test('blocked storage: the home page stays as it is', async ({ page }) => {
   const hatalar: string[] = [];
   page.on('pageerror', (e) => hatalar.push(e.message));

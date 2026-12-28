@@ -33,7 +33,10 @@
       "soru": "Araştırma sorunuz",
       "don": "Yol haritama dön",
       "baska": "Tez dışında bir metin yazacağım"
-    }
+    },
+    "adsizTur": "{tur}, adı yok",
+    "adsizTarih": "{tur}, adı yok, son açtığınız gün {tarih}",
+    "konu": "Tez konunuz yoksa buradan başlayın."
   },
   "tanitim": {
     "etiket": "Kazu hakkında",
@@ -414,7 +417,8 @@
       "yaDa": "ya da",
       "hicbiri": "Hiçbiri",
       "secin": "Bitirdiklerinizi işaretleyin. Hiçbirini bitirmediyseniz \"Hiçbiri\" seçeneğini işaretleyin.",
-      "basla": "Yol haritamı çıkar"
+      "basla": "Yol haritamı çıkar",
+      "konu": "Tez konunuz yoksa buradan başlayın"
     },
     "yukleme": {
       "aciliyor": "Yol haritanız açılıyor.",
@@ -775,7 +779,8 @@
       "kaydetAcik": "Sonra yapacağım, sıradaki soru",
       "isKaldi": "Önceki sorudaki işi işaretlemediniz, açık kaldı. Dilediğinizde dönersiniz.",
       "gorusme": "Danışmanınıza {n} soru götürün.",
-      "gorusmeAc": "Listeyi aç"
+      "gorusmeAc": "Listeyi aç",
+      "konuBulVar": "Konu bulmada bıraktığınız adaylara dönün"
     },
     "isler": "Yapılacaklar",
     "calisma": "Çalışma alanı",

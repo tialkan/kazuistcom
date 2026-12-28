@@ -6,11 +6,31 @@
 export const YOL = 'kazu.yol.v1';
 /** The draft without IndexedDB, and the end of a draft whose page closed before it was stored. */
 export const TASLAKLAR = ['kazu.taslak.v1', 'kazu.taslak.kurtarma.v1'] as const;
+/** Candidates for a topic. */
+export const KONU = 'kazu.konu.v1';
 export const VT = 'kazuist-kazu';
 
 export interface Kayitli {
   yol: boolean;
   taslak: boolean;
+  konu: boolean;
+}
+
+/** One of the two buttons: where it leads, and which of the wordings of the page it shows. */
+export interface Giris {
+  href: string;
+  yazi: 'yol' | 'devam' | 'basla';
+}
+/**
+ * The two ways in. What was left in this browser comes first: the journey, since it holds the next job, then the draft,
+ * then the candidates for a topic.
+ */
+export function girisler(k: Kayitli): readonly [Giris, Giris] {
+  const yolGor: Giris = { href: '/kazu/yol', yazi: 'yol' };
+  const basla: Giris = { href: '/kazu', yazi: 'basla' };
+  if (k.yol) return [{ href: '/kazu/yol', yazi: 'devam' }, basla];
+  if (k.taslak) return [{ href: '/kazu#devam', yazi: 'devam' }, yolGor];
+  return k.konu ? [{ href: '/kazu/konu', yazi: 'devam' }, yolGor] : [yolGor, basla];
 }
 
 /**
@@ -50,6 +70,7 @@ export async function kayitliVarMi(): Promise<Kayitli> {
   const varMi = (ad: string) => window.localStorage.getItem(ad) !== null;
   return {
     yol: await dene(() => varMi(YOL)),
+    konu: await dene(() => varMi(KONU)),
     taslak: (await dene(() => TASLAKLAR.some(varMi))) || (await dene(() => vtdeTaslak(window.indexedDB))),
   };
 }
