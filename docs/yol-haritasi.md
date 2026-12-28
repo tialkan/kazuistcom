@@ -139,9 +139,9 @@ yüksek bulgu yazmadı; yöntem uzmanı bir kritik, UX uzmanı üç yüksek bulg
 | E1 | İzin sırası, yayımlanmış kaynakla çalışan öğrenci | tez-danismani | Birleşti (#182) |
 | E2 | Ana sayfa, menü, dönen öğrenci, anahtar ve fiyat sayfası | on-yuz | Birleşti (#186) |
 | E3 | Konu bulma, Kazu'nun sınırları, kişisel bilgi maskesi, ekranda tek soru (ADR-0048) | tez-danismani, yz-gecidi | #185 |
-| E4 | Ölçüm kümesine altı yöntem kusuru | yz-gecidi | #189 |
+| E4 | Ölçüm kümesine altı yöntem kusuru | yz-gecidi | Birleşti (#189) |
 | E5 | İzin uyarısı bütün izinler gelmeden kalkmaz; konu bulmanın kapısı, cevapların taşınması, danışman listesinin indirilmesi | tez-danismani | Sürüyor |
-| E6 | Maskede çakışan parça, süzgeç kaçakları | yz-gecidi | Sürüyor |
+| E6 | Maskede çakışan parça, süzgeç kaçakları | yz-gecidi | #185 ile (ayrıntı #190) |
 | E7 | Yöntem içeriğinin kalanı; alt soru, veri, araç ve çözümleme tablosu; soru değişince izin ve planı yeniden sorma; bulguyu yorumdan ayırma | tez-danismani | E5'ten sonra |
 | E8 | Ana sayfanın telefonda açılışı 2,5 saniyenin altına | on-yuz | Sırada; CI'da yaklaşık 3 saniye, yayını durdurmaz |
 
