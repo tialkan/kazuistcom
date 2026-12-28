@@ -410,7 +410,9 @@ export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean):
     v !== 'yayin' ? null : acik ? (gecildi ? null : KAYNAK_SORULDU) : gecildi ? KAYNAK_GECILDI : null;
   const yeniIzin = acik && !once.includes(v) && (v === 'insan' || v === 'kapali');
   const isler = yeniIzin
-    ? Object.fromEntries(Object.entries(y.isler).filter(([k]) => k !== HEPSI && k !== BEKLIYOR && !k.startsWith(HEPSI_KAYNAK)))
+    ? Object.fromEntries(
+        Object.entries(y.isler).filter(([k]) => k !== HEPSI && k !== BEKLIYOR && !k.startsWith(HEPSI_KAYNAK)),
+      )
     : y.isler;
   return {
     ...alanYaz(alanYaz(y, KAYNAKLAR, yeni.join(',')), ESKI_VERI, eskiDeger(yeni)),

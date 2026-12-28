@@ -99,11 +99,7 @@ export const degismeyen = (a: Aday, y: Yolculuk): Aktarim['alan'][] =>
     .map((x) => x.alan);
 /** Writes what was shown. A field filled meanwhile keeps its text. */
 export const aktar = (y: Yolculuk, l: readonly Aktarim[]): Yolculuk =>
-  l.reduce(
-    (o, { alan, metin }) =>
-      yoldaki(o, alan) ? o : alanYaz(o, `konu.${alan}`, metin),
-    y,
-  );
+  l.reduce((o, { alan, metin }) => (yoldaki(o, alan) ? o : alanYaz(o, `konu.${alan}`, metin)), y);
 
 /** The other answers that still find an empty place in the stored road map. */
 export function bosaGidecek(a: Aday, depo = tarayiciDeposu()): Aktarim[] {

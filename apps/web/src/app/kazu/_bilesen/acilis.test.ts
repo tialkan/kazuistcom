@@ -59,7 +59,9 @@ const yollar = {
   'a new start': (a: ReturnType<typeof masa>['a']) => a.baslat('tez', ''),
   'the account copy': (a: ReturnType<typeof masa>['a']) => a.hesaptanAc(belge),
   'a backup file': (a: ReturnType<typeof masa>['a']) =>
-    a.yedektenAc(new File([yedekOlustur({ taslak: { tur: 'tez', baslik: 'Yedek', govde }, yolculuk: null })], 'y.json')),
+    a.yedektenAc(
+      new File([yedekOlustur({ taslak: { tur: 'tez', baslik: 'Yedek', govde }, yolculuk: null })], 'y.json'),
+    ),
 };
 
 describe('a stored draft that cannot be read', () => {

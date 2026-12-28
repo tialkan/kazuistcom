@@ -538,10 +538,37 @@ const gorevi = (k: string): GorevId => {
 const sigar = (s: string, en: number) =>
   s.length <= 4 * en && s.replace(/"[^"]*"/gu, 'A1').length <= en + 100;
 
+/** More section answers than any thesis has (some thirty headings, four rounds); a file may hold any number of them. */
+export const EN_COK_BOLUM = 200;
+const BOLUM = /^bolum[1-4](?::|$)/;
+/** The stored answers that are read, and how many are left out: unknown steps, and all but the newest of the sections. */
+function okunacak(v: unknown): { okunan: [string, Partial<Cevap>][]; atlanan: number } {
+  const hepsi = Object.entries(v && typeof v === 'object' ? v : {}).filter(
+    (e): e is [string, Partial<Cevap>] => Array.isArray((e[1] as Partial<Cevap> | null)?.yorumlar),
+  );
+  const gunu = (c: Partial<Cevap>) => (gunMu(c.tarih) ? c.tarih : '');
+  const bolum = hepsi.filter(([k]) => BOLUM.test(k));
+  const yeni = new Set(
+    bolum.length > EN_COK_BOLUM
+      ? bolum
+          .slice()
+          .sort(([, a], [, b]) => (gunu(a) < gunu(b) ? 1 : gunu(a) > gunu(b) ? -1 : 0))
+          .slice(0, EN_COK_BOLUM)
+          .map(([k]) => k)
+      : bolum.map(([k]) => k),
+  );
+  const okunan = hepsi.filter(
+    ([k]) => yeni.has(k) || k === 'rakip' || (!BOLUM.test(k) && GOREV_ADLARI.some((g) => g === k)),
+  );
+  return { okunan, atlanan: hepsi.length - okunan.length };
+}
+/** How many stored answers `cevaplariCoz` leaves out; the page says it, because the next save drops them. */
+export const atlananCevap = (v: unknown): number => okunacak(v).atlanan;
+
 /** The quotes of every stored comment, none longer than a comment may hold. */
-const alintilari = (v: object): string[] =>
-  Object.values(v as Record<string, { yorumlar?: unknown } | null>).flatMap((c) =>
-    Array.isArray(c?.yorumlar)
+const alintilari = (v: readonly [string, Partial<Cevap>][]): string[] =>
+  v.flatMap(([, c]) =>
+    Array.isArray(c.yorumlar)
       ? (c.yorumlar as (Partial<Yorum> | null)[])
           .slice(0, EN_COK_YORUM)
           .map((y) => y?.alinti)
@@ -557,13 +584,11 @@ const alintilari = (v: object): string[] =>
  * longer be looked up; only that rule is then left out, and the screen says that the comment is about the old text.
  */
 export function cevaplariCoz(v: unknown, kaynak?: unknown): Record<string, Cevap> {
-  if (!v || typeof v !== 'object') return {};
+  const { okunan } = okunacak(v);
   const out: Record<string, Cevap> = {};
   // One text for every answer, so that its derived forms are built once; a quote is the student's words as well.
   let metinler: { duzYazi: string; hepsi: string; yazdigi: string } | undefined;
-  for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
-    const c = x as Partial<Cevap> | null;
-    if (!c || typeof c !== 'object' || !Array.isArray(c.yorumlar)) continue;
+  for (const [k, c] of okunan) {
     const yorumlar = (c.yorumlar as unknown[]).filter((y): y is Yorum => {
       const o = y as Partial<Yorum> | null;
       return (
@@ -581,7 +606,7 @@ export function cevaplariCoz(v: unknown, kaynak?: unknown): Record<string, Cevap
     if (yorumlar.length || is) {
       if (!metinler) {
         const yazdigi = simgeli(yazilan(kaynak));
-        const ek = [ALAN_ADLARI, ...Object.keys(v), ...alintilari(v)].join('\n');
+        const ek = [ALAN_ADLARI, ...okunan.map(([k]) => k), ...alintilari(okunan)].join('\n');
         metinler = { yazdigi, duzYazi: esle(yazdigi), hepsi: `${yazdigi}\n${simgeli(ek)}` };
       }
       const { duzYazi, hepsi: o, yazdigi } = metinler;

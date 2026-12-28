@@ -27,7 +27,17 @@ import {
   type Aday,
   type KonuKaydi,
 } from '../konu.ts';
-import { aktar, aktarilacak, bosaGidecek, cevaplariYaz, degismeyen, doluKalan, KARSILIK, soruyuYaz, yolaYaz } from '../konu-yola.ts';
+import {
+  aktar,
+  aktarilacak,
+  bosaGidecek,
+  cevaplariYaz,
+  degismeyen,
+  doluKalan,
+  KARSILIK,
+  soruyuYaz,
+  yolaYaz,
+} from '../konu-yola.ts';
 import { adimAdresi, adimOku, konumOku } from '../../_bilesen/konu-adresi.ts';
 import kazu from '@kazuist/i18n/tr/kazu.json';
 

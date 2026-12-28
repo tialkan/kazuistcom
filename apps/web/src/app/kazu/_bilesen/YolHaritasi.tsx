@@ -67,6 +67,7 @@ import { KazuYuzu } from './KazuYuzu.tsx';
 import { Kur, type KurCevabi } from './Kur.tsx';
 import { KuralIsi } from './Kural.tsx';
 import { OradaAc } from './OradaAc.tsx';
+import { atlananCevap } from '../_cekirdek/yorum.ts';
 import { SorulacakListe, type Sorulacak } from './SorulacakListe.tsx';
 import { Esleme, eslemeMetni } from './Esleme.tsx';
 import { SoruDegisti } from './SoruDegisti.tsx';
@@ -148,6 +149,12 @@ export async function hesaptanYaz(b: Belge): Promise<boolean> {
   return kopya.yaz(y, bagi(b));
 }
 
+/** Said while the entry still holds them: the next save writes only the answers that were read. */
+const atlananMetni = (kayit: unknown): string | null => {
+  const n = atlananCevap((kayit as { yorumlar?: unknown } | null)?.yorumlar);
+  return n ? doldur(tr.sor.atlanan, { n }) : null;
+};
+
 type TeklifBileseni = ComponentType<{ y: Yolculuk; guncelle: Guncelle; odak: string }>;
 
 /**
@@ -189,7 +196,7 @@ export function YolHaritasi({
    */
   const [geride, setGeride] = useState<'ayriliyor' | 'saklandi' | 'saklanamadi' | null>(null);
   const [taslaksiz, setTaslaksiz] = useState(false);
-  const [bildirim, setBildirim] = useState(ilkBildirim);
+  const [bildirim, setBildirim] = useState(() => ilkBildirim ?? atlananMetni(yerel.oku()));
   const [kopyalar, setKopyalar] = useState<Ayrilan[]>([]);
   const kopyalariOku = () => void yolKopyalari().then(setKopyalar);
   useEffect(kopyalariOku, []);
@@ -301,7 +308,7 @@ export function YolHaritasi({
     setSurum((n) => n + 1);
     setGeride(null);
     setKayitHatasi(false);
-    setBildirim(null);
+    setBildirim(atlananMetni(kopya.oku()));
   };
   /** The backup of a page that fell behind: what is on the page, and the draft of the desk like any other backup. */
   const geridekiniIndir = async () => {
