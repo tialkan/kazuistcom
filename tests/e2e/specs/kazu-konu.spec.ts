@@ -343,7 +343,7 @@ for (const width of WIDTHS)
 
 test('the other answers fill the empty places of the road map after they were shown, and no full one', async ({
   page,
-}) => {
+}, info) => {
   await page.goto('/kazu/konu', HAZIR);
   await koy(page, KONU, konuKaydi([aday('a', (x) => `${x} sözü?`)], 7));
   const y = yolculuk();
@@ -352,6 +352,7 @@ test('the other answers fill the empty places of the road map after they were sh
   await page.getByRole('button', { name: 'Bu soruyu yol haritama yaz' }).click();
   const obur = page.getByRole('group', { name: /Öbür cevaplarınız/ });
   await expect(obur.locator('dt')).toHaveCount(2);
+  await axeGate(page, info, 'answers offered');
   expect(await kayit(page, YOL)).not.toContain('sasirtan sözü?');
   await obur.getByRole('button', { name: 'Bunları yaz' }).click();
   await expect(page.getByText('Cevaplarınız yol haritanıza yazıldı.')).toBeVisible();
@@ -365,7 +366,7 @@ test('the other answers fill the empty places of the road map after they were sh
   });
 });
 
-test('a candidate chosen before there was a road map is offered there once', async ({ page }) => {
+test('a candidate chosen before there was a road map is offered there once', async ({ page }, info) => {
   await page.goto('/kazu/konu', HAZIR);
   await koy(page, KONU, { ...konuKaydi([aday('a', (x) => `${x} sözü?`)], 7), secilen: 'a' });
   await page.goto('/kazu/yol', HAZIR);
@@ -373,6 +374,7 @@ test('a candidate chosen before there was a road map is offered there once', asy
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
   const teklif = page.getByRole('group', { name: /Konu bulmada seçtiğiniz aday/ });
   await expect(teklif.locator('dd').first()).toHaveText('soru sözü?');
+  await axeGate(page, info, 'candidate offered');
   expect(await kayit(page, YOL)).not.toContain('soru sözü?');
   await teklif.getByRole('button', { name: 'Bunları yaz' }).click();
   await expect(teklif).toHaveCount(0);
