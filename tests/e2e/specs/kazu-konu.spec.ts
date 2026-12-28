@@ -373,6 +373,11 @@ test('a candidate chosen before there was a road map is offered there once', asy
   await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
   await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
   const teklif = page.getByRole('group', { name: /Konu bulmada seçtiğiniz aday/ });
+  // Closed at first; what would be written is seen before the button that writes it.
+  await expect(teklif.getByRole('button', { name: 'Bunları yaz' })).toHaveCount(0);
+  await axeGate(page, info, 'candidate offered, closed');
+  await teklif.getByRole('button', { name: 'Yazılacakları göster' }).click();
+  await expect(teklif).toBeFocused();
   await expect(teklif.locator('dd').first()).toHaveText('soru sözü?');
   await axeGate(page, info, 'candidate offered');
   expect(await kayit(page, YOL)).not.toContain('soru sözü?');
@@ -382,6 +387,26 @@ test('a candidate chosen before there was a road map is offered there once', asy
   await page.reload(HAZIR);
   await expect(page.getByRole('region', { name: 'Şimdi' })).toBeVisible();
   await expect(teklif).toHaveCount(0);
+});
+
+test('a long candidate is offered with the road map, small and without moving the page', async ({ page }) => {
+  await page.setViewportSize(TELEFON);
+  await page.goto('/kazu/konu', HAZIR);
+  await koy(page, KONU, { ...konuKaydi([aday('a', () => UZUN)], 7), secilen: 'a' });
+  await koy(page, YOL, yolculuk());
+  await page.addInitScript(() => {
+    const w = window as unknown as { kayma: number };
+    w.kayma = 0;
+    new PerformanceObserver((l) => {
+      for (const e of l.getEntries()) w.kayma += (e as PerformanceEntry & { value: number }).value;
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/kazu/yol');
+  const teklif = page.getByRole('group', { name: /Konu bulmada seçtiğiniz aday/ });
+  await expect(teklif).toBeVisible();
+  expect((await teklif.boundingBox())?.height).toBeLessThan(200);
+  await page.waitForLoadState('networkidle');
+  expect(await page.evaluate(() => (window as unknown as { kayma: number }).kayma)).toBeLessThan(0.01);
 });
 
 test('the back button goes to the question before, and the address holds only a number', async ({ page }) => {
@@ -396,19 +421,18 @@ test('the back button goes to the question before, and the address holds only a 
     adresler.push(new URL(page.url()).hash);
   }
   expect(adresler).toEqual(['#2', '#3', '#4']);
-  await page.goBack({ waitUntil: 'commit' });
+  await page.goBack();
   await expect(baslik(page)).toContainText('Soru 3 / 7');
   await expect(baslik(page)).toBeFocused();
   await expect(kutu(page)).toHaveValue('Gizli cevap 2');
-  // WebKit under Playwright may never report the load of this page after a reload; the screens are what is awaited.
-  await page.reload(HAZIR);
+  await page.reload();
   await expect(baslik(page)).toContainText('Soru 3 / 7');
-  await page.goBack({ waitUntil: 'commit' });
-  await page.goBack({ waitUntil: 'commit' });
+  await page.goBack();
+  await page.goBack();
   await expect(baslik(page)).toContainText('Soru 1 / 7');
-  await page.goForward({ waitUntil: 'commit' });
+  await page.goForward();
   await expect(baslik(page)).toContainText('Soru 2 / 7');
-  await page.goBack({ waitUntil: 'commit' });
-  await page.goBack({ waitUntil: 'commit' });
+  await page.goBack();
+  await page.goBack();
   await expect(page).toHaveURL(/\/kazu$/);
 });

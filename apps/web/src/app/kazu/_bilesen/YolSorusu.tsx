@@ -478,7 +478,7 @@ function Icerik({
 }
 
 /** Candidates for a topic are stored in this browser; only whether they are is looked at. */
-export const konuKaydiVar = (): boolean => {
+const konuKaydiVar = (): boolean => {
   try {
     return kutu()?.getItem('kazu.konu.v1') != null;
   } catch {
