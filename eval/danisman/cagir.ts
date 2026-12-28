@@ -1,5 +1,5 @@
 /**
- * Canlı koşu: 30 taslağı seçilen modele üç kez okutur, ham cevapları yanitlar/ altına yazar. Para harcar.
+ * Canlı koşu: setteki taslakları seçilen modele üç kez okutur, ham cevapları yanitlar/ altına yazar. Para harcar.
  *
  *   node eval/danisman/cagir.ts --model anthropic/claude-haiku-5.5                       # planı yazar, istek yapmaz
  *   node eval/danisman/cagir.ts --model anthropic/claude-haiku-5.5 --anahtar <dosya> --calistir

@@ -341,7 +341,7 @@ Yönetmeliğin senatoya bıraktığı konuda madde numarası yazılmaz, "enstit�
   ister; ipucu düzeltmesi istemez.
 - Yüksek lisansta yenilik istenmez. Doktorada m. 15/6'daki üç nitelikten hangisinin hedeflendiği sorulur, var ya da yok denmez.
 - Bu farklar isteme ek olarak girer (`Dal`, `istem.ts`); alan ve düzey bilinmiyorsa istem değişmez. Ölçüm seti
-  (sürüm 30-3) her eki en az bir örnekle sınar; canlı koşu henüz yapılmadı.
+  (sürüm 30-4) her eki en az bir örnekle sınar; canlı koşu henüz yapılmadı.
 
 ### Orada aç
 

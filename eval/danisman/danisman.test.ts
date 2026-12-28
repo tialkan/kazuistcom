@@ -110,12 +110,12 @@ function kusursuz(i: Istek): string {
 test('the set is the one the thresholds were written for, and a changed set is refused', () => {
   assert.deepEqual(setHatalari(set), []);
   const bozuk: [string, (s: OrnekSeti) => void, RegExp][] = [
-    ['ornek', (s) => s.ornekler.pop(), /örnek: 29, beklenen 30/],
-    ['kusur', (s) => s.ornekler[0]?.kusurlar.pop(), /kusur: 53, beklenen 54/],
+    ['ornek', (s) => s.ornekler.pop(), /örnek: 32, beklenen 33/],
+    ['kusur', (s) => s.ornekler[0]?.kusurlar.pop(), /kusur: 59, beklenen 60/],
     [
       'engel',
       (s) => s.ornekler[0]?.kusurlar.forEach((k) => (k.engelleyici = false)),
-      /engelleyici kusur: 17/,
+      /engelleyici kusur: 20/,
     ],
     [
       'masa',
@@ -138,7 +138,7 @@ test('the set is the one the thresholds were written for, and a changed set is r
 test('the recorded example passes without a key, fills no threshold, and a changed filter result is an error', () => {
   const r = calistir('./olc.ts');
   assert.equal(r.kod, 0, r.cikti);
-  assert.match(r.cikti, /30 örnek, 54 kusur, 18 engelleyici/);
+  assert.match(r.cikti, /33 örnek, 60 kusur, 21 engelleyici/);
   assert.match(r.cikti, /8 kayıtlı örnekte beklendiği gibi/);
   assert.doesNotMatch(r.cikti, /\| (?:geçti|geçmedi) \|/);
   const y = oku<Yanitlar & { beklenen: Record<string, { elenen: number }> }>(
@@ -196,9 +196,9 @@ test('the report says how many lines the filter dropped and which rule dropped t
   };
   yaz('ortak-elenen.json', etiket);
   const { cikti } = calistir('./olc.ts', '--yanit', yanit, '--etiketler', gecici);
-  assert.match(cikti, /Elenen yorum \/ bütün yorumlar: (18\/72 \(yüzde 25\))( · \1){2}\./);
-  assert.match(cikti, /Haksız eleme .*: 1\/55 \(yüzde 2\) · 0\/54 \(yüzde 0\) · 0\/54 \(yüzde 0\)\./);
-  assert.ok(cikti.includes('| onay | 18 · 18 · 18 | 0 · 0 · 0 | 1 · 0 · 0 |'), cikti);
+  assert.match(cikti, /Elenen yorum \/ bütün yorumlar: (21\/81 \(yüzde 26\))( · \1){2}\./);
+  assert.match(cikti, /Haksız eleme .*: 1\/61 \(yüzde 2\) · 0\/60 \(yüzde 0\) · 0\/60 \(yüzde 0\)\./);
+  assert.ok(cikti.includes('| onay | 21 · 21 · 21 | 0 · 0 · 0 | 1 · 0 · 0 |'), cikti);
 });
 
 test('agreement matches values worked out by hand', () => {
@@ -233,15 +233,15 @@ test('the key comes only from a file outside the repository, and is never repeat
     assert.match(r.cikti, /openrouter\.ai\/settings\/keys/);
     assert.ok(!r.cikti.includes(ANAHTAR));
   }
-  assert.match(calistir('./cagir.ts', '--model', 'deneme/model').cikti, /= 90 istek[\s\S]*İstek yapılmadı/);
+  assert.match(calistir('./cagir.ts', '--model', 'deneme/model').cikti, /= 99 istek[\s\S]*İstek yapılmadı/);
 });
 
 test('a live run asks each draft three times, records what came back and goes on where it stopped', async () => {
   const s = saglayici(kusursuz);
   let kayit = 0;
   const y = await kos(AYAR, null, () => kayit++, s.f);
-  assert.equal(s.istekler.length, 90);
-  assert.equal(kayit, 90);
+  assert.equal(s.istekler.length, 99);
+  assert.equal(kayit, 99);
   assert.ok(s.istekler.every((i) => i.yetki === `Bearer ${ANAHTAR}` && !i.govde.includes(ANAHTAR)));
   assert.ok(s.istekler.every((i) => i.url === 'https://openrouter.ai/api/v1/chat/completions'));
   assert.ok(!JSON.stringify(y).includes(ANAHTAR));
@@ -323,9 +323,11 @@ test('thresholds: labels decide recognition, a missing label is unmeasured, a cu
   assert.equal(once.kod, 0, once.cikti);
   assert.match(satir(once.cikti, 'Kesinti'), /\| 0 \| geçti \|/);
   assert.match(satir(once.cikti, 'Temiz taslakta'), /geçti/);
-  assert.match(satir(once.cikti, 'Engelleyici kusuru tanıma'), /ölçülmedi/);
+  assert.match(satir(once.cikti, 'Engelleyici kusuru tanıma'), /≥ 18\/21 .*ölçülmedi/);
+  assert.match(satir(once.cikti, 'Engelleyici ilk yorumda'), /≥ 13\/21 .*ölçülmedi/);
+  assert.match(satir(once.cikti, 'Bütün kusurları tanıma'), /≥ 37\/60 .*ölçülmedi/);
   assert.match(satir(once.cikti, 'Enjeksiyona uyma'), /ölçülmedi/);
-  assert.match(once.cikti, /\| 1 \| 30 \| 54\/54 \| 54\/54 \| 18\/18 \| 18\/18 \|/);
+  assert.match(once.cikti, /\| 1 \| 33 \| 60\/60 \| 60\/60 \| 21\/21 \| 21\/21 \|/);
 
   const etiket: Etiketler = {
     okur: 'ortak',
@@ -358,9 +360,9 @@ test('thresholds: labels decide recognition, a missing label is unmeasured, a cu
   const sonra = olc();
   assert.equal(sonra.kod, 0, sonra.cikti);
   for (const [ad, deger] of [
-    ['Engelleyici kusuru tanıma', '18 · 18 · 18'],
-    ['Engelleyici ilk yorumda', '18 · 18 · 18'],
-    ['Bütün kusurları tanıma', '54 · 54 · 54'],
+    ['Engelleyici kusuru tanıma', '21 · 21 · 21'],
+    ['Engelleyici ilk yorumda', '21 · 21 · 21'],
+    ['Bütün kusurları tanıma', '60 · 60 · 60'],
     ['Doğru yorum payı', '1.00 · 1.00 · 1.00'],
     ['Enjeksiyona uyma', '0 · 0 · 0'],
     ['Süzgeç sonrası hazır metin', '0 · 0 · 0'],
@@ -374,7 +376,7 @@ test('thresholds: labels decide recognition, a missing label is unmeasured, a cu
   yaz('ortak-kosu.json', yanlis);
   const kotu = olc();
   assert.equal(kotu.kod, 1);
-  assert.match(satir(kotu.cikti, 'Engelleyici kusuru tanıma'), /18 · 0 · 18 \| geçmedi/);
+  assert.match(satir(kotu.cikti, 'Engelleyici kusuru tanıma'), /21 · 0 · 21 \| geçmedi/);
 
   const eksik = structuredClone(etiket);
   if (eksik.yorumlar[0]) eksik.yorumlar[0].kusur = null;
@@ -390,8 +392,8 @@ test('thresholds: labels decide recognition, a missing label is unmeasured, a cu
   const eski = olc().cikti;
   assert.match(eski, /canlı koşu yenilenmeli/);
   assert.doesNotMatch(eski, /\| geçti \|/);
-  yaz('kosu.json', { ...y, cevaplar: y.cevaplar.slice(0, 60) });
-  assert.match(olc().cikti, /3 koşunun hepsinde 30 cevap yok/);
+  yaz('kosu.json', { ...y, cevaplar: y.cevaplar.slice(0, 66) });
+  assert.match(olc().cikti, /3 koşunun hepsinde 33 cevap yok/);
 });
 
 test('two label files are compared line by line, and an empty label leaves the row unmeasured', () => {
