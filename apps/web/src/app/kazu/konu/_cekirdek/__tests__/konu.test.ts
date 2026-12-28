@@ -394,6 +394,19 @@ describe('the examples', () => {
     for (const v of Object.values(tr.sira.soru.iyi)) expect(v).toMatch(/\d{4}|kasım ile mart/);
     expect(tr.ornek.not).toMatch(/uydurma/);
   });
+  it('stand in every named field, with the invented studies marked as such and the source fitting the question', () => {
+    const alanlar = Object.keys(tr.ornek.alan);
+    expect(alanlar).toEqual(expect.arrayContaining(['egitim', 'hukuk', 'fen', 'saglik', 'sosyal']));
+    for (const s of SORULAR) expect(Object.keys(tr.sira[s].iyi).sort(), s).toEqual([...alanlar].sort());
+    const { soru, yakin, kaynak } = tr.sira;
+    for (const v of Object.values(yakin.iyi)) expect(v).toMatch(/^\p{L}\. (?:Uydurma|Hayalî|Örnek) \(209\d\): .+\? /u);
+    // One question, not one that ends in yes or no.
+    for (const v of Object.values(soru.iyi)) expect(v).toMatch(/^[^?]*(?:nasıl|neden|hangi)[^?]*\?$/);
+    // Whoever is asked about in the question is reached in the source.
+    expect([soru.iyi.saglik, kaynak.iyi.saglik].every((v) => v.includes('hasta'))).toBe(true);
+    expect([soru.iyi.sosyal, kaynak.iyi.sosyal].every((v) => v.includes('park'))).toBe(true);
+    for (const v of [kaynak.iyi.saglik, kaynak.iyi.sosyal]) expect(v).toMatch(/izinler gerektiğini danışmanıma/);
+  });
 });
 
 describe('the texts and the files', () => {
