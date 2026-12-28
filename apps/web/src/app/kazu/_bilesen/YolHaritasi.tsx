@@ -86,7 +86,6 @@ import {
 import {
   BASLIK,
   KonuBul,
-  konuKaydiVar,
   MASA,
   soruBasligi,
   UstSatir,
@@ -148,6 +147,8 @@ export async function hesaptanYaz(b: Belge): Promise<boolean> {
   return kopya.yaz(y, bagi(b));
 }
 
+type TeklifBileseni = ComponentType<{ y: Yolculuk; guncelle: Guncelle }>;
+
 /**
  * The journey itself, from what this browser holds or from the answers just given (`kurulum`). It is loaded by Yol.tsx,
  * which has made sure that one of the two is there.
@@ -157,11 +158,14 @@ export function YolHaritasi({
   veri,
   kurulum,
   ilkBildirim = null,
+  Teklif = null,
 }: {
   hesapAcik: boolean;
   veri: KurVerisi;
   kurulum: KurCevabi | null;
   ilkBildirim?: string | null;
+  /** The offer of a candidate from /kazu/konu, where candidates are stored (Yol.tsx). */
+  Teklif?: TeklifBileseni | null;
 }) {
   const [yerel, setYerel] = useState(() => yerelKopya(YOL_ANAHTARI));
   const [y, setY] = useState<Yolculuk>(
@@ -358,7 +362,7 @@ export function YolHaritasi({
           </>
         ) : (
           <div className="yol-dar">
-            <Harita key={surum} y={y} guncelle={guncelle} gorunum={gorunum} />
+            <Harita key={surum} y={y} guncelle={guncelle} gorunum={gorunum} Teklif={Teklif} />
             {gorunum.g.t === 'harita' ? (
               <Kapali baslik={Y.soru.arac}>
                 <YolYedegi
@@ -430,10 +434,12 @@ function Harita({
   y,
   guncelle,
   gorunum: { g, git, mesaj, yaz },
+  Teklif,
 }: {
   y: Yolculuk;
   guncelle: Guncelle;
   gorunum: ReturnType<typeof useGorunum<YazmaIstegi>>;
+  Teklif: TeklifBileseni | null;
 }) {
   const liste = gorunenAsamalar(y);
   const simdi = simdiki(y);
@@ -646,7 +652,7 @@ function Harita({
           ) : null}
         </p>
       </section>
-      <KonuTeklifi y={y} guncelle={guncelle} />
+      {Teklif ? <Teklif y={y} guncelle={guncelle} /> : null}
       {y.durumSoruldu ? null : (
         <div className="yol-durum">
           <p>{Y.durumYok}</p>
@@ -727,19 +733,6 @@ function Harita({
       <p className="kazu-soluk">{Y.sinir}</p>
     </>
   );
-}
-
-/** The candidate chosen on /kazu/konu before there was a journey. Its code comes only where candidates are stored. */
-function KonuTeklifi(p: { y: Yolculuk; guncelle: Guncelle }) {
-  const [Teklif, setTeklif] = useState<ComponentType<typeof p> | null>(null);
-  useEffect(() => {
-    if (konuKaydiVar())
-      import('../konu/_bilesen/YolTeklifi.tsx').then(
-        (m) => setTeklif(() => m.YolTeklifi),
-        () => {},
-      );
-  }, []);
-  return Teklif ? <Teklif {...p} /> : null;
 }
 
 const SOR_KARTI = 'kazu-sorulacaklar';

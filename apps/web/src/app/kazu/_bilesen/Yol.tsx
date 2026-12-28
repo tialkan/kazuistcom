@@ -18,6 +18,19 @@ export interface YolMetni {
 
 type Modul = typeof import('./YolHaritasi.tsx');
 const haritaModulu = () => import('./YolHaritasi.tsx');
+type Teklif = typeof import('../konu/_bilesen/YolTeklifi.tsx').YolTeklifi;
+/**
+ * The offer of a candidate chosen on /kazu/konu. Its code comes only where candidates are stored, and together with the
+ * journey: arriving later it would push down the cards under it. The journey opens without it if it does not come.
+ */
+const teklifModulu = async (): Promise<Teklif | null> => {
+  try {
+    if (kutu()?.getItem('kazu.konu.v1') == null) return null;
+    return (await import('../konu/_bilesen/YolTeklifi.tsx')).YolTeklifi;
+  } catch {
+    return null;
+  }
+};
 
 /**
  * The first screen of /kazu/yol. The server prints the setup form; a first visit loads only this file and the form.
@@ -39,6 +52,7 @@ export function Yol({
   /** `bakiliyor` until this browser's storage is read; `aciliyor` while a stored journey is being opened. */
   const [durum, setDurum] = useState<'bakiliyor' | 'yeni' | 'aciliyor' | 'acilamadi' | 'acik'>('bakiliyor');
   const [modul, setModul] = useState<Modul | null>(null);
+  const [teklif, setTeklif] = useState<Teklif | null>(null);
   const [kurulum, setKurulum] = useState<KurCevabi | null>(null);
   const [mesaj, setMesaj] = useState<string | null>(null);
   /** There is an entry this version cannot open: said over the form. */
@@ -46,8 +60,9 @@ export function Yol({
   /** The form was sent, but another tab had set a journey up meanwhile. */
   const [bildirim, setBildirim] = useState<string | null>(null);
   const yukle = async () => {
-    const m = await haritaModulu();
+    const [m, t] = await Promise.all([haritaModulu(), teklifModulu()]);
     setModul(m);
+    setTeklif(() => t);
     return m;
   };
   /** Opens the journey stored here. A record that cannot be opened leaves the form, and says that it is there. */
@@ -102,7 +117,15 @@ export function Yol({
   };
 
   if (durum === 'acik' && modul)
-    return <modul.YolHaritasi hesapAcik={hesapAcik} veri={veri} kurulum={kurulum} ilkBildirim={bildirim} />;
+    return (
+      <modul.YolHaritasi
+        hesapAcik={hesapAcik}
+        veri={veri}
+        kurulum={kurulum}
+        ilkBildirim={bildirim}
+        Teklif={teklif}
+      />
+    );
   if (durum === 'aciliyor') return <p role="status">{metin.aciliyor}</p>;
   if (durum === 'acilamadi')
     return (
