@@ -538,6 +538,15 @@ describe('answers read from a file or the browser', () => {
     expect(oku({ is: 'Bu veri için izin gerekmez.' })).toMatchObject({ usul: true });
   });
 
+  it("take an address for the student's own only when it stands in the draft", () => {
+    const metin = 'Verinin alındığı ornek.example sitesinin tarihini yazın.';
+    const alinti = 'Veri ornek.example sitesinden alındı';
+    expect(oku({ yorumlar: [{ ...y, alinti, metin }] })).toMatchObject({ yorumlar: [], elenen: 1 });
+    expect(
+      oku({ yorumlar: [{ ...y, alinti, metin }] }, { 'konu.gozlem': `${alinti}.` })?.yorumlar,
+    ).toHaveLength(1);
+  });
+
   it('keep a comment that names what the student or the page wrote, and do not count it twice', () => {
     const yorumlar = [
       { ...y, metin: 'Birinci bölümde 380 yazıyor. Yöntemdeki sayıyla uzlaştırın.' },

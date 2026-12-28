@@ -392,7 +392,7 @@ yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler
 1. Kod ve metin, sunucuya dokunmadan önce (her biri yayımlanacak imajda olmalı):
    - Hukuki metinlerin `status` alanı Tarık onayından sonra `yayinda`. Kullanım koşulları ya da aydınlatma metni taslakken
      üretimde yeni hesap açılmaz (`apps/web/src/server/auth/sign-up-gate.ts`); prova adresi için ayrıcalık yoktur (kapalı prova `staging` ortamındadır, orada kayıt açıktır).
-   - `/kazu` ve `/kazu/yol` sayfalarındaki sabit `noindex` kaldırılır ve ikisi site haritasına eklenir (kod değişikliği:
+   - `/kazu`, `/kazu/yol` ve `/kazu/konu` sayfalarındaki sabit `noindex` kaldırılır ve üçü site haritasına eklenir (kod değişikliği:
      `apps/web/src/app/kazu/`, `apps/web/src/app/(seo)/_seo/adresler.ts`; yol haritası 2.6).
    - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6): 12 Aralık'ı sayan sayfa kalkar, ana sayfaya yönlenir
      ya da yenilenir. Ana sayfadaki bağlantısı kaldırıldı.
