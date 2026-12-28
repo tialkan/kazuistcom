@@ -445,7 +445,7 @@ function Icerik({
       ) : null}
       {yer === 'oneri/yontem' ? (
         <Kapali baslik={S.yontem}>
-          <YontemSorulari yontem={yontem} />
+          <YontemSorulari y={y} />
         </Kapali>
       ) : null}
       {yer === 'veri/cozum' ? (

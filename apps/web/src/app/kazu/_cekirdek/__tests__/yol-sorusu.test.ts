@@ -253,6 +253,12 @@ describe('questions about the method', () => {
     }
   });
 
+  it('asks for the instrument in an experiment with people too', () => {
+    const y = veriKaynagiIsaretle(yontemle('deney'), 'insan', true);
+    expect(alanlari(y)).toContain('arac');
+    expect(sorular('oneri', y).length).toBeLessThanOrEqual(EN_COK_SORU);
+  });
+
   it('keeps an answer in sight after the method has changed', () => {
     const y = alanYaz(alanYaz(yontemle('nicel'), 'oneri.arac', 'Ölçek.'), YONTEM, 'nitel');
     expect(alanlari(y)).toEqual(expect.arrayContaining(['arac', 'yaklasim']));

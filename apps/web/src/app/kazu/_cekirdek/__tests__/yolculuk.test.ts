@@ -42,6 +42,8 @@ import {
   veriKaynaklari,
   yeniYolculuk,
   YONTEM,
+  uygulamaSorulur,
+  yontemDegisti,
   yontemi,
   YONTEMLER,
   type AsamaId,
@@ -312,7 +314,10 @@ describe('permissions', () => {
       isSirasi('izinler', Object.keys(tr.yol.asama.izinler.is), veriKaynagiIsaretle(hazir, v, true));
     expect(adlar('insan')).toEqual(['arac', '1', '2', 'onam', '3', '4', '5', 'hepsi']);
     expect(adlar('kapali')).toEqual(['arac', '1', '2', '3', '4', '5', 'hepsi']);
-    expect(tr.yol.asama.izinler.is.onam).toContain('4/2-g');
+    // The article is about surveys and attitude studies, and about publishing; it is not stretched to an interview.
+    expect(tr.yol.asama.izinler.is.onam).toMatch(/Anket ve tutum.*yayımlamak.*4\/2-g/);
+    expect(tr.yol.asama.veri.is.onam).not.toContain('4/2-g');
+    expect(tr.yol.izin.not.insan).not.toContain('4/2-g');
   });
 
   it('asks for the final instrument first, and not of a student who has already applied', () => {
@@ -341,8 +346,27 @@ describe('permissions', () => {
     const { liste } = tr.yol.izin.meb;
     for (const [n, s] of Object.entries(liste)) expect(s, n).toMatch(/m\. \d+\/\d+|Ek-\d/);
     const metin = Object.values(liste).join(' ');
-    for (const x of ['veli onam formu', 'Ses ya da görüntü kaydı', 'onaylanan araçla'])
+    for (const x of [
+      'veli onam formu',
+      'Ses ya da görüntü kaydı',
+      'onaylanan araçla',
+      'öğrenci için velisinin',
+      'm. 9/1-c',
+      'm. 12/1',
+      'm. 12/2',
+      'm. 13/1',
+      '14/2',
+      'm. 16/1',
+      'm. 16/2',
+    ])
       expect(metin).toContain(x);
+  });
+
+  it('says that the ministry comes after the committee, and what an own measurement may still need', () => {
+    expect(tr.yol.izin.not.insan).toMatch(/Bakanlık izni, etik kurul onayından sonra .*m\. 6\/2/);
+    expect(tr.yol.izin.not.uretim).toMatch(/^Hayvanla .*"Kapalı bir kaynaktan".*"İnsandan"/);
+    for (const v of ['"Kapalı bir kaynaktan"', '"İnsandan"'])
+      expect(Object.values(tr.yol.izin.kaynak).some((k) => k.startsWith(v.replaceAll('"', '')))).toBe(true);
   });
 
   it('tells nobody that no permission is needed', () => {
@@ -602,6 +626,49 @@ describe('the method', () => {
   });
 });
 
+describe('an experiment with people', () => {
+  const y = (m: string, v?: 'insan' | 'uretim') => {
+    const s = alanYaz(yeniYolculuk('yl', 2), YONTEM, m);
+    return v ? veriKaynagiIsaretle(s, v, true) : s;
+  };
+
+  it('is asked about groups, instrument, practitioner and loss, whatever name the student gave it', () => {
+    for (const m of ['nicel', 'karma']) expect(uygulamaSorulur(y(m)), m).toBe(true);
+    expect(uygulamaSorulur(y('deney', 'insan'))).toBe(true);
+    for (const s of [y('deney'), y('deney', 'uretim'), y('nitel', 'insan'), y('')])
+      expect(uygulamaSorulur(s)).toBe(false);
+    const U = tr.yol.yontem.uygulama;
+    const metin = Object.values(U.sorular).join(' ');
+    for (const x of [/denk/, /Ölçme aracınız/, /uygulayan kişi/, /Yarıda bırakan/]) expect(metin).toMatch(x);
+    for (const s of Object.values(U.sorular)) expect(s).toMatch(/\?$/);
+    // The choice itself says where such a study belongs.
+    expect(tr.yol.yontem.aciklama.deney).toContain(`"${tr.yol.yontem.ad.nicel}"`);
+  });
+});
+
+describe('a method that the source of the data has changed', () => {
+  const nicel = alanYaz(yeniYolculuk('yl', 2), YONTEM, 'nicel');
+
+  it('is told to the student, and what was chosen stays', () => {
+    const yayin = veriKaynagiIsaretle(nicel, 'yayin', true);
+    expect(yontemDegisti(yayin)).toEqual({ eski: 'nicel', yeni: 'metin' });
+    expect(yayin.alanlar[YONTEM]).toBe('nicel');
+    expect(yontemDegisti(nicel)).toBeNull();
+    for (const m of ['', 'metin', 'derleme', 'baska'])
+      expect(yontemDegisti(alanYaz(yayin, YONTEM, m)), m).toBeNull();
+  });
+});
+
+describe('the course on method in a master’s', () => {
+  it('is a job of the semester until it is taken, because the proposal comes before the courses', () => {
+    const y = yeniYolculuk('yl', 1);
+    expect(donemIsleri(y)[0]).toBe('yontemDersi');
+    expect(donemIsleri({ ...y, isler: { 'dersler.3': true } })).not.toContain('yontemDersi');
+    expect(donemIsleri({ ...y, tamam: { dersler: true } })).not.toContain('yontemDersi');
+    expect(donemIsleri(yeniYolculuk('dr', 1))).not.toContain('yontemDersi');
+  });
+});
+
 describe('monitoring reports of a doctorate (21/4, 22/3)', () => {
   const once: AsamaId[] = ['danisman', 'konu', 'dersler', 'yeterlik'];
   const y = (d: 'yl' | 'dr' | 'drl', b: AsamaId[]) => kur(null, d, 7, b);
@@ -705,9 +772,13 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
       'sonuc.sonrasi.2',
       'donem.izleme',
       'izin.meb.liste.7',
+      'izin.meb.liste.9',
+      'izin.meb.liste.10',
+      'izin.meb.liste.11',
       'asama.yeterlik.ne',
       'asama.oneri.ne',
       'asama.oneri.is.3',
+      'asama.veri.alan.saklama.ipucu',
       'asama.izleme.ne',
       'asama.izleme.is.2',
       'asama.savunma.ne',

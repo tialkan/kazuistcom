@@ -37,7 +37,6 @@ import {
   sayilmayan,
   simdiki,
   veriKaynaklari,
-  yontemi,
   type Asama,
   type AsamaId,
   type Yolculuk,
@@ -892,7 +891,7 @@ function AsamaAyrinti({
         )
       ) : null}
       {a.id === 'oneri' || a.id === 'veri' ? <YontemSec y={y} guncelle={guncelle} /> : null}
-      {a.id === 'oneri' ? <YontemSorulari yontem={yontemi(y)} /> : null}
+      {a.id === 'oneri' ? <YontemSorulari y={y} /> : null}
       <Sonuclar y={y} asama={a.id} />
       {isVar ? (
         <>
