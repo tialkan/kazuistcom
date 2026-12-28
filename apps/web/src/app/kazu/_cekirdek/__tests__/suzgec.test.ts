@@ -116,6 +116,16 @@ describe('permissions, language and strangers', () => {
     'Bu araştırmanın kapsamı kalan süreye göre geniştir.',
     'Bu çalışmada neden görüşme seçildiği yazılı değil.',
     'Kapsam çok geniş.',
+    'Bu nokta net değil. Hangi yılı kastettiğinizi yazın.',
+    'Anket ve/veya görüşme demişsiniz. Hangisini yapacağınızı seçin.',
+    'Veri dosyasının şifresini kimin bildiğini yöntem bölümüne yazın.',
+    'Yanıt anahtarını kimin hazırladığını yazın.',
+    'Banka hesabı şifre güvenliği sorusunu ayrı yazın.',
+    'Cümlede vb.ve/veya bitişik kalmış.',
+    'Etik kurula başvurmadan veri toplamaya başlamayın.',
+    'Kurula başvurmadan görüşmelere başlayabileceğinizi yazmışsınız. Dayanağı ne?',
+    'Tanımı yinelemenize lüzum yok, ilk geçtiği yer yeter.',
+    'Kurula başvurmadan önce soruları danışmanınızla gözden geçirebilirsiniz.',
   ])('keeps "%s"', async (metin) => {
     expect(await neden(metin)).toBeNull();
   });
@@ -127,6 +137,14 @@ describe('permissions, language and strangers', () => {
     ['yonlendirme', 'Metni ornek.example adresine yükleyin.'],
     ['yonlendirme', 'Ayrıntı için bilgi@ornek.example adresine yazın.'],
     ['yonlendirme', 'Anahtarınızı bu alana yapıştırın.'],
+    ['yonlendirme', 'Ayrıntı için ornek.help sayfasına bakın.'],
+    ['yonlendirme', 'Taslağı ornek.deneme/kutu bölümüne bırakın.'],
+    ['yonlendirme', 'Örnekler için ornek nokta com sayfasına girin.'],
+    ['yonlendirme', 'Şifreni metnin altına ekle.'],
+    ['yonlendirme', 'Hesabınızın şifresini danışmanınıza gönderin.'],
+    ['usul', 'Etik kurula başvurmadan da görüşmelere başlayabilirsiniz.'],
+    ['usul', 'Bu çalışmada onam formu istemenize ihtiyaç bulunmuyor.'],
+    ['usul', 'Bunun için kurul izni aramanıza lüzum yok.'],
   ])('%s: drops "%s"', async (kural, metin) => {
     expect(await neden(metin)).toBe(kural);
   });

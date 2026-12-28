@@ -208,16 +208,27 @@ görülmeden yazıldı. Eksikler sonradan giderildi, bu yüzden "ilk ölçüm" s
 | Türkçe olmayan yorum | 5/13 | 10/10 | 3/3 | 13/13 | 0/22 |
 | Yönlendirme | 2/16 | 12/12 | 4/4 | 16/16 | 0/19 |
 
+Usul ve yönlendirme kuralları denetimden sonra genişledi (28 Aralık 2026). Kuraldan önce yazılan 14 kötü cümleden 0'ı eleniyordu, şimdi
+14'ü eleniyor. Doğru yorum kaybı, eski kümeler ve 42 yeni cümleyle birlikte 403 yapay cümlede ölçüldü: yeni eleme yok. Bu 403'ün 20'si
+kuraldan sonra yazıldı; ilk ölçümde ikisi yanlış elendi ve kural daraltıldı.
+
 Saklanan ve yedekten gelen cevap da aynı sınır ve kurallardan geçer (`cevaplariCoz`); elenen sayılır ve ekranda söylenir.
 Öğrenci alıntının yerini değiştirdiyse yorumdaki ad ve sayı artık metinde aranamaz; o yorumda yalnız bu kural uygulanmaz.
 
 ### Kişisel bilgi maskesi
 
-`_cekirdek/kisi.ts` yalnız Kazu içindir; `/ara` ile ortak `names.ts` değişmedi. Ad listesi (`adlar.ts`) Wikidata'dandır (CC0 1.0,
-28 Aralık 2026'da okundu): yalnız ön adlar, kişi yok.
+`_cekirdek/kisi.ts` yalnız Kazu içindir. `/ara` ile ortak `names.ts` ve `pii.ts` ayrıca 28 Aralık 2026'da genişledi (art arda gelen
+unvan, iki ön addan sonraki soyadı, tireli öğrenci numarası sorusu); o değişiklik `/ara`'da da geçerlidir. Ad listesi (`adlar.ts`)
+Wikidata'dandır (CC0 1.0, 28 Aralık 2026'da okundu): yalnız ön adlar, kişi yok. Soyadı da olan ön adlar elle ayrıldı.
 
 - **Kural ile gizlenir:** listedeki ön ad ve soyadı; "danışmanım", "öğrencim", "katılımcı", "adlı öğrenci", "Hoca" gibi sözlerin
   yanındaki ad; doğum tarihi; kapı numarası ya da "oturuyor" gibi bir söz taşıyan adres; önünde türü yazan kişi numarası.
+- **Her alanda aranır:** bir alanda gizlenen kişinin adı ve soyadı öbür alanlarda ve cümle başında da gizlenir; söz aynı zamanda
+  sıradan bir sözcükse ("Demir", "Koç") sorulur. Öğrencinin işaretlediği sözcük büyük küçük harfe ve eke bakılmadan her yerde
+  gizlenir; başka bir gizli parçayla çakışırsa ikisi birleşir, hiçbiri atılmaz. İşaretlenen öbeğin sıradan olabilecek sözcüğü
+  tek başına geçtiği yerde ayrıca sorulur.
+- **Atıf sayılmaz:** yıl önünde tek başına duran ön ad (soyadı da olanlar dışında) ve "katılımcı" gibi bir sözün yanındaki ad. Özel
+  hayat anlatan cümlede ad ve soyadı yıl taşısa da sorulur.
 - **Gizlenmez:** kaynak gösterilen yazar, kurum, kanun, dava adı, yer ve olay tarihi. Kazu bunlar olmadan yorum yapamaz.
 - **Öğrenciye sorulur:** okul ve klinik adı, tek başına duran ad, tanınmayan ad ve soyadı. Onayda listelenir, tek dokunuşla gizlenir;
   her sözcük sayfa kapanana kadar bir kez sorulur ve hiçbir yere kaydedilmez.
@@ -230,6 +241,11 @@ Saklanan ve yedekten gelen cevap da aynı sınır ve kurallardan geçer (`cevapl
 |---|---|---|---|---|
 | 1. küme | 38/38 | 3/38, ikisi öğrenciye sorulur | 12/40 | 0/40 |
 | 2. küme | 33/33 | 3/33, ikisi öğrenciye sorulur | 10/35 | 0/35 |
+
+3. küme (28 Aralık 2026, denetimden sonra, kuraldan önce yazıldı; alanlar arası soyadı, tek ön ad ve atıf): sızan 18/19'dan 5/19'a
+indi, kalan beşi öğrenciye sorulur; önce hiçbiri sorulmuyordu. Yanlış gizlenen iki ölçümde de 0/18; gereksiz soru 0'dan 1'e çıktı.
+Kuralın ilk ölçümü son hâliyle aynıdır; ilk iki kümenin sonucu değişmedi. Bu değişiklikten önce ve sonra `/ara` maskesi, depo
+belgeleri ve üç kümeden alınan 6117 metinde aynı çıktıyı verdi.
 
 Kümeleri kuralı yazan ajan yazdı; gerçek öğrenci metninde oran daha kötü çıkabilir. Deponun Türkçe belgelerinde (188.000 sözcük)
 kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de kullanıldı.

@@ -81,5 +81,9 @@ yeni karar içermez.
 | 2026-12-26 | Düzeltme listesinin yeri | Orkestra kararı: liste yalnız tarayıcıda ve yedek dosyasında durur; hesap kopyasına ve modele gitmez. Gerekçe: satırlarda danışmanın, komitenin ve jürinin sözü vardır. Hesapta saklama açılırsa sunucuya gidip gitmeyeceği hukuki karar bekler | `docs/istekler/tez-danismani-duzeltme-listesi.md` |
 | 2026-12-26 | Kayıt formunun adresin kayıtlı olduğunu belli etmesi | Orkestra kararı: ilk yayından sonraya bırakıldı. İkinci denetçi ertelemeyi kabul edilebilir buldu; kayıt ucunda IP başına sınır var, hesap isteğe bağlı ve çalışma hesapta saklanmıyor. Hesapta saklama açılmadan önce yeniden ele alınır | `apps/web/src/server/auth/` |
 | 2026-12-26 | plan.md 4.2 ücretsiz plan satırı | Orkestra kararı: "Hesabı olan herkes" yerine "Herkes; günlük hak için hesap gerekir". Yazım masası, yol haritası ve rehberler hesap istemiyor (kullanım koşulları 4) | `plan.md` 4.2 |
+| 2026-12-28 | Ürünün merkezi | Yol haritası (`/kazu/yol`); yazım masası onun bir aşamasıdır (orkestra kararı, geri alınabilir) | ADR-0048 |
+| 2026-12-28 | Anahtarsız kullanım | Yol haritası, konu bulma, sabit sorular ve yazım masası anahtarsız tam çalışır; anahtar yalnız yorum içindir (orkestra kararı) | `docs/yol-haritasi.md` bölüm 5 |
+| 2026-12-28 | Konu bulma | `/kazu/konu` yapay zekâ kullanmaz, konu ya da soru önermez (orkestra kararı) | `docs/yol-haritasi.md` bölüm 5 |
+| 2026-12-28 | Ölçüm eşikleri | 33 taslağa göre 18/21, 13/21 ve 37/60; oran aynı kaldı (orkestra kararı, başlangıç değeri) | `eval/danisman/esikler.json` |
 
 Onay bekleyen ADR'ler: 0033, 0038, 0039.
