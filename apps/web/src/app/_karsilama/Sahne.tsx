@@ -90,7 +90,8 @@ export function Sahne({
   // resolution. The same condition stands in karsilama.css; if the two differ, both files are downloaded.
   preload('/karsilama/gok-dar.webp', { as: 'image', fetchPriority: 'high', media: DAR });
   preload('/karsilama/gok.webp', { as: 'image', fetchPriority: 'high', media: `not all and ${DAR}` });
-  preload('/karsilama/dag.webp', { as: 'image', fetchPriority: 'high' });
+  // A browser without AVIF skips this and takes dag.webp from the <picture> below.
+  preload('/karsilama/dag.avif', { as: 'image', type: 'image/avif', fetchPriority: 'high' });
   const kok = useRef<HTMLDivElement>(null);
   const { kelime, gunes, yazilar } = secenek;
   const yaziAnahtar = yazilar?.join('|') ?? '';
@@ -148,7 +149,10 @@ export function Sahne({
         <div className="kzw-glow" />
       </div>
       <div className="kzw-ly kzw-l-dag" aria-hidden="true">
-        <img className="kzw-dag" src="/karsilama/dag.webp" alt="" fetchPriority="high" />
+        <picture>
+          <source srcSet="/karsilama/dag.avif" type="image/avif" />
+          <img className="kzw-dag" src="/karsilama/dag.webp" alt="" fetchPriority="high" />
+        </picture>
       </div>
       <canvas className="kzw-yazi" aria-hidden="true" />
       <div className="kzw-ly kzw-l-kz" aria-hidden="true">
