@@ -19,6 +19,7 @@ import {
 } from '../_cekirdek/yolculuk.ts';
 import { doldur, gun, maddeli, metin, type AlanMetni } from './asama-metni.ts';
 import { KazuyaSor } from './KazuyaSor.tsx';
+import { YontemDegisti } from './Yontem.tsx';
 
 const Y = tr.yol;
 const ETIK_YONERGE = 'https://www.yok.gov.tr/documents/documents/68fb63b8b2511.pdf';
@@ -266,6 +267,9 @@ export function VeriKaynagi({
       ) : (
         <div role="status">{notlar}</div>
       )}
+      <div role="status">
+        <YontemDegisti y={y} />
+      </div>
       {onSonraki && secili.includes('yayin') && y.tamam.izinler ? (
         <button type="button" className="kazu-birincil" onClick={onSonraki}>
           {Y.sonraki}

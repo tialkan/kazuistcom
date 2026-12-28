@@ -244,7 +244,7 @@ test('a survey with company data shows both notes, and a laboratory brings no la
   const kaynak = (ad: RegExp) => page.getByRole('checkbox', { name: ad });
   await kaynak(/İnsandan/).check();
   await kaynak(/Kapalı bir kaynaktan/).check();
-  await expect(page.getByText('Başvurulacak kurul üniversiteye ve alana göre değişir.')).toBeVisible();
+  await expect(page.getByText('Başvurulacak kurul üniversiteye ve alana göre değişir')).toBeVisible();
   await expect(page.getByText('Veriyi elinde tutan kurumdan yazılı izin alın.')).toBeVisible();
   await page.reload();
   await expect(kaynak(/İnsandan/)).toBeChecked();

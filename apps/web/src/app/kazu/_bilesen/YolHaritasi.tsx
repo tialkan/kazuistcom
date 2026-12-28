@@ -37,7 +37,6 @@ import {
   sayilmayan,
   simdiki,
   veriKaynaklari,
-  yontemi,
   type Asama,
   type AsamaId,
   type Yolculuk,
@@ -69,6 +68,8 @@ import { Kur, type KurCevabi } from './Kur.tsx';
 import { KuralIsi } from './Kural.tsx';
 import { OradaAc } from './OradaAc.tsx';
 import { SorulacakListe, type Sorulacak } from './SorulacakListe.tsx';
+import { Esleme, eslemeMetni } from './Esleme.tsx';
+import { SoruDegisti } from './SoruDegisti.tsx';
 import { WordIndir } from './WordIndir.tsx';
 import {
   DonemKarti,
@@ -652,6 +653,7 @@ function Harita({
           ) : null}
         </p>
       </section>
+      <SoruDegisti y={y} guncelle={guncelle} git={git} odak={BASLIK} />
       {Teklif ? <Teklif y={y} guncelle={guncelle} /> : null}
       {y.durumSoruldu ? null : (
         <div className="yol-durum">
@@ -885,7 +887,7 @@ function AsamaAyrinti({
         )
       ) : null}
       {a.id === 'oneri' || a.id === 'veri' ? <YontemSec y={y} guncelle={guncelle} /> : null}
-      {a.id === 'oneri' ? <YontemSorulari yontem={yontemi(y)} /> : null}
+      {a.id === 'oneri' ? <YontemSorulari y={y} /> : null}
       <Sonuclar y={y} asama={a.id} />
       {isVar ? (
         <>
@@ -914,11 +916,15 @@ function AsamaAyrinti({
           <h3>{Y.calisma}</h3>
           <p className="kazu-soluk">{Y.calismaAlt}</p>
           <Alanlar a={a.id} alanlar={alanlar} y={y} guncelle={guncelle} />
+          {a.id === 'oneri' ? <Esleme y={y} guncelle={guncelle} /> : null}
           <AsamaKazu a={a.id} y={y} guncelle={guncelle} />
           {a.id === 'izinler' ? null : (
             <WordIndir
               ad={m.ad}
-              alanlar={alanlar.map(([k, f]) => [f.etiket, y.alanlar[`${a.id}.${k}`] ?? ''])}
+              alanlar={[
+                ...alanlar.map(([k, f]): [string, string] => [f.etiket, y.alanlar[`${a.id}.${k}`] ?? '']),
+                ...(a.id === 'oneri' ? eslemeMetni(y) : []),
+              ]}
             />
           )}
         </>

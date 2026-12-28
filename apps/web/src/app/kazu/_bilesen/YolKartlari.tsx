@@ -76,6 +76,7 @@ export function DonemKarti({
   const isler = donemIsleri(y);
   const ozet = `donem.${y.yariyil}.ozetMetni`;
   const metin = {
+    yontemDersi: D.yontemDersi,
     izleme: D.izleme,
     kayit: D.kayit[y.duzey === 'yl' ? 'yl' : 'dr'],
     gorusme: D.gorusme,

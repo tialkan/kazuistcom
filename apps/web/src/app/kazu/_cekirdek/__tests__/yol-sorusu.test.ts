@@ -253,6 +253,12 @@ describe('questions about the method', () => {
     }
   });
 
+  it('asks for the instrument in an experiment with people too', () => {
+    const y = veriKaynagiIsaretle(yontemle('deney'), 'insan', true);
+    expect(alanlari(y)).toContain('arac');
+    expect(sorular('oneri', y).length).toBeLessThanOrEqual(EN_COK_SORU);
+  });
+
   it('keeps an answer in sight after the method has changed', () => {
     const y = alanYaz(alanYaz(yontemle('nicel'), 'oneri.arac', 'Ölçek.'), YONTEM, 'nitel');
     expect(alanlari(y)).toEqual(expect.arrayContaining(['arac', 'yaklasim']));
@@ -274,6 +280,8 @@ describe('questions about the method', () => {
       tr.yol.asama.oneri.alan.arac,
       tr.yol.asama.oneri.alan.yaklasim,
       tr.yol.soru,
+      tr.yol.esleme,
+      tr.yol.asama.veri.alan.bulgu,
     ]);
     expect(metin).not.toMatch(
       /t testi|anova|ki-kare|regresyon|en az \d+ (?:kişi|katılımcı|görüşme)|p\s*[<=]/iu,
@@ -283,7 +291,15 @@ describe('questions about the method', () => {
 
 describe('fields that stay on the device', () => {
   it('are the new ones, and every other field goes as before', () => {
-    expect([...YALNIZ_CIHAZDA]).toEqual(['konu.alt', 'oneri.arac', 'oneri.yaklasim']);
+    expect([...YALNIZ_CIHAZDA]).toEqual([
+      'konu.alt',
+      'konu.dayanak',
+      'oneri.arac',
+      'oneri.yaklasim',
+      'oneri.esleme',
+      'veri.bulgu',
+      'veri.yorum',
+    ]);
     const giden = (id: 'konu' | 'oneri') =>
       Object.keys(tr.yol.asama[id].alan).filter((k) => gonderilir(id, k));
     expect(giden('konu')).toEqual(['gozlem', 'soru', 'yakin', 'fark', 'kaynak', 'sinir']);
