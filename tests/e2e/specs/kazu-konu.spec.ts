@@ -329,7 +329,7 @@ for (const width of WIDTHS)
       // The tallest state of a question: the small job is open too.
       if (adim === 3) await page.getByRole('button', { name: 'Aklıma bir şey gelmiyor' }).click();
       await axeGate(page, info, `step ${adim}`);
-      if (width === 375) expect(await boy(page), `step ${adim}`).toBeLessThanOrEqual(2 * TELEFON.height);
+      if (width === 375) expect(await boy(page), `step ${adim}`).toBeLessThanOrEqual(1311);
     }
     await expect(page.getByRole('radio')).toHaveCount(3);
     await expect(page.getByRole('button', { name: 'Başka bir aday ekle' })).toHaveCount(0);
@@ -394,18 +394,19 @@ test('the back button goes to the question before, and the address holds only a 
     adresler.push(new URL(page.url()).hash);
   }
   expect(adresler).toEqual(['#2', '#3', '#4']);
-  await page.goBack();
+  await page.goBack({ waitUntil: 'commit' });
   await expect(baslik(page)).toContainText('Soru 3 / 7');
   await expect(baslik(page)).toBeFocused();
   await expect(kutu(page)).toHaveValue('Gizli cevap 2');
+  // WebKit under Playwright may never report the load of this page after a reload; the screens are what is awaited.
   await page.reload(HAZIR);
   await expect(baslik(page)).toContainText('Soru 3 / 7');
-  await page.goBack();
-  await page.goBack();
+  await page.goBack({ waitUntil: 'commit' });
+  await page.goBack({ waitUntil: 'commit' });
   await expect(baslik(page)).toContainText('Soru 1 / 7');
-  await page.goForward();
+  await page.goForward({ waitUntil: 'commit' });
   await expect(baslik(page)).toContainText('Soru 2 / 7');
-  await page.goBack();
-  await page.goBack();
+  await page.goBack({ waitUntil: 'commit' });
+  await page.goBack({ waitUntil: 'commit' });
   await expect(page).toHaveURL(/\/kazu$/);
 });

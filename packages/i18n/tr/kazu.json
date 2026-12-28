@@ -973,11 +973,18 @@
       "geldi": "İzin geldi",
       "sorulsun": {
         "baslik": "Gereken bütün izinler yazılı geldi mi?",
-        "ne": "İzinler aşamanız tamamlanmış görünüyor, ama bütün izinlerin geldiğini işaretlemediniz.",
+        "ne": "İzinler aşamanız tamamlanmış görünüyor, ama bunu işaretlemediniz.",
         "evet": "Evet, hepsi geldi",
         "hayir": "Hayır, bekliyorum"
       },
-      "hangileri": "Çalışmanıza göre gerekebilir: etik kurul onayı, araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni, Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni."
+      "hangileri": {
+        "giris": "Çalışmanıza göre gerekebilir:",
+        "liste": {
+          "etik": "Etik kurul onayı",
+          "kurum": "Araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni",
+          "bakanlik": "Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni"
+        }
+      }
     },
     "yontem": {
       "soru": "Sorunuzu neyle cevaplayacaksınız?",
