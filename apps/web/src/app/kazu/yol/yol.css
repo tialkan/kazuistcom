@@ -433,3 +433,26 @@ a.yol-konu-bul {
   min-height: 44px;
   color: inherit;
 }
+/* what the student left open on the screen before: read before the new question is answered */
+.yol-kaldi:not(:empty) {
+  padding: 8px 12px;
+  border-left: 4px solid var(--kz-color-warning);
+  background: var(--kz-color-surface-muted);
+  font-weight: 600;
+}
+.yol-izin-kisa {
+  margin: 0 0 12px;
+}
+.kazu .yol-izin-kisa button {
+  min-height: 44px;
+}
+.yol-sorular .kazu-metin-dugme {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#kazu-sorulacaklar {
+  min-width: 0;
+}
+#kazu-sorulacaklar:focus {
+  outline: none;
+}
