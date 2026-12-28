@@ -483,8 +483,15 @@
       },
       "sorulacaklar": {
         "baslik": "Danışmanınıza soracaklarınız",
-        "ne": "Görüşmeye bu listeyle gidin. Soruyu cevaplayınca listeden çıkar.",
-        "cikar": "Listeden çıkar"
+        "ne": "Görüşmeye bu listeyle gidin. Cevapladığınız soru listeden çıkar.",
+        "cikar": "Listeden çıkar",
+        "duzeltme": "Düzeltme listenizden",
+        "kopyala": "Listeyi kopyala",
+        "kopyalandi": "Liste kopyalandı.",
+        "kopyalanamadi": "Tarayıcı kopyalamaya izin vermedi. Metni aşağıdan seçip kopyalayın.",
+        "metin": "Liste",
+        "dosya": "Danışmanıma soracaklarım",
+        "notlar": "Danışmanımın notu"
       },
       "asamalar": {
         "baslik": "Bütün aşamalar",
@@ -764,7 +771,11 @@
             "neden": "Bir makaleye tezin tek bölümü ve tek sorusu yeter."
           }
         }
-      }
+      },
+      "kaydetAcik": "Sonra yapacağım, sıradaki soru",
+      "isKaldi": "Önceki sorudaki işi işaretlemediniz, açık kaldı. Dilediğinizde dönersiniz.",
+      "gorusme": "Danışmanınıza {n} soru götürün.",
+      "gorusmeAc": "Listeyi aç"
     },
     "isler": "Yapılacaklar",
     "calisma": "Çalışma alanı",
@@ -945,10 +956,23 @@
         },
         "kaynak": "Yönergenin metni (26 Haziran 2025; 27 Aralık 2026'da okundu)"
       },
-      "eksik": "İzin belgenizin tarihi ve sayısı kayıtlı değil. Yazılı izin gelmeden veri toplamaya başlamayın (YÖK Etik Yönergesi m. 4/2-ı).",
+      "eksik": "Gereken bütün izinlerin yazılı geldiğini işaretlemediniz. Yazılı izin gelmeden veri toplamaya başlamayın (YÖK Etik Yönergesi m. 4/2-ı).",
       "eksikKisa": "Onay tarihi ve sayısı eksik",
       "beklerken": "Beklerken okumaya ve veri gerektirmeyen bölümleri yazmaya devam edebilirsiniz.",
-      "git": "İzinler aşamasını aç"
+      "git": "İzinler aşamasını aç",
+      "kisa": "Yazılı izin gelmeden veri toplamaya başlamayın.",
+      "bekleniyor": "Yazılı izin bekleniyor",
+      "bekliyorum": "İzni bekliyorum",
+      "bekliyorMesaj": "İzni beklediğiniz kaydedildi. İzinler aşaması açık duruyor.",
+      "beklerkenIs": "İzni beklerken okuyun ve kuramsal bölümü yazın.",
+      "geldi": "İzin geldi",
+      "sorulsun": {
+        "baslik": "Gereken bütün izinler yazılı geldi mi?",
+        "ne": "İzinler aşamanız tamamlanmış görünüyor, ama bütün izinlerin geldiğini işaretlemediniz.",
+        "evet": "Evet, hepsi geldi",
+        "hayir": "Hayır, bekliyorum"
+      },
+      "hangileri": "Çalışmanıza göre gerekebilir: etik kurul onayı, araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni, Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni."
     },
     "yontem": {
       "soru": "Sorunuzu neyle cevaplayacaksınız?",
@@ -1210,7 +1234,8 @@
           "3": "Başvuruyu yapın ve tarihini yazın.",
           "4": "İzin gecikirse izleyeceğiniz ikinci yolu yazın.",
           "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın. Birden çok izin varsa son gelenin tarihini, hepsinin sayısını yazın.",
-          "onam": "Katılımcı bilgilendirme ve onam metnini hazırlayın (YÖK Etik Yönergesi m. 4/2-g). Reşit olmayan katılımcı için veli onamını, ses ya da görüntü kaydı için ayrı onayı da hazırlayın. Millî Eğitim Bakanlığına yapılan başvurunun formlarında bunlar vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3); başka yerde neyin istendiğini kurula sorun."
+          "onam": "Katılımcı bilgilendirme ve onam metnini hazırlayın (YÖK Etik Yönergesi m. 4/2-g). Reşit olmayan katılımcı için veli onamını, ses ya da görüntü kaydı için ayrı onayı da hazırlayın. Millî Eğitim Bakanlığına yapılan başvurunun formlarında bunlar vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3); başka yerde neyin istendiğini kurula sorun.",
+          "hepsi": "Gereken bütün izinler yazılı geldi: çalışmanıza göre etik kurul onayı, araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni, Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni."
         },
         "alan": {
           "kim": {

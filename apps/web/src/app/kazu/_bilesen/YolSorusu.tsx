@@ -5,10 +5,10 @@ import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   acikEkranlar,
-  bosMu,
   cevaplandi,
   danismanaSor,
   danismanaSorulacak,
+  ekrandakiIsler,
   ekranKaydet,
   IZIN_SORULDU,
   sorular,
@@ -23,6 +23,7 @@ import {
   disiplini,
   geriDonus,
   isAcik,
+  izinEksik,
   izlemeEksik,
   oneriKarari,
   oneriSonGun,
@@ -81,6 +82,12 @@ export interface Yollar {
   enstituye: () => void;
 }
 
+/**
+ * Where the full warning about the permission stands: the first screen after the student has said where the data comes
+ * from, and the screens on which data are collected. On the others one line says it.
+ */
+const TAM_UYARI = new Set(['izinler/kim', 'veri/saklama', 'veri/deneme', 'veri/ulasilan']);
+
 /** The heading of the view on the page; it takes the focus when the view changes. */
 export const BASLIK = 'kazu-baslik';
 
@@ -127,7 +134,10 @@ export function YolSorusu({
   const [kaynaksiz, setKaynaksiz] = useState(false);
   const [soruluyor, setSoruluyor] = useState(false);
   const araRef = useRef<HTMLDivElement>(null);
-  const acik = acikEkranlar(a.id, y);
+  const hepsiAcik = acikEkranlar(a.id, y);
+  /** A permission is missing: the stage ends in waiting for it, and that question is no reason to ask about open ones. */
+  const bekler = a.id === 'izinler' && izinEksik(y);
+  const acik = bekler ? hepsiAcik.filter((s) => s.id !== 'onay') : hepsiAcik;
   const ara = soruluyor && acik.length > 0;
   useEffect(() => {
     if (ara) araRef.current?.focus();
@@ -136,16 +146,22 @@ export function YolSorusu({
   const soruya = (s: Soru, m?: string) => git({ t: 'soru', asama: a.id, soru: s.id }, m ? { mesaj: m } : {});
   const bitir = () => {
     guncelle((s) => asamaIsaretle(s, a.id, true));
-    haritaya(doldur(S.bitti, { asama: m.ad }));
+    haritaya(bekler ? Y.izin.bekliyorMesaj : doldur(S.bitti, { asama: m.ad }));
   };
   const kaynakYok = a.id === 'izinler' && !veriKaynaklari(y).length;
+  /** A box on this screen is not ticked: the button says that the job stays open, and so does the next screen. */
+  const isKaldi = (s: Yolculuk) => soru.elle.some((n) => isAcik(a.id, n, s));
   const kaydet = () => {
     if (kaynakYok) return setKaynaksiz(true);
     const yeni = ekranKaydet(y, a.id, soru);
     guncelle((s) => ekranKaydet(s, a.id, soru));
-    if (sonraki) return soruya(sonraki, bosMu(a.id, soru, yeni) ? S.bosKaldi : undefined);
-    if (yeni.tamam[a.id]) return haritaya();
-    if (acikEkranlar(a.id, yeni).length) return setSoruluyor(true);
+    if (sonraki)
+      return soruya(
+        sonraki,
+        isKaldi(yeni) ? S.isKaldi : cevaplandi(a.id, soru, yeni) ? undefined : S.bosKaldi,
+      );
+    if (yeni.tamam[a.id] && !bekler) return haritaya();
+    if (acikEkranlar(a.id, yeni).some((s) => !bekler || s.id !== 'onay')) return setSoruluyor(true);
     bitir();
   };
   /** Without an advisor there is nobody to ask yet: the question is only passed. */
@@ -156,7 +172,7 @@ export function YolSorusu({
     if (sonraki) soruya(sonraki, bildirim);
     else haritaya(bildirim);
   };
-  const bitenler = liste.length - acik.length;
+  const bitenler = liste.length - hepsiAcik.length;
   return (
     <>
       <UstSatir {...yollar} />
@@ -168,7 +184,7 @@ export function YolSorusu({
           {t.soru}
         </h2>
         <p>{t.neden}</p>
-        <p role="status" className="yol-bildirim kazu-soluk">
+        <p role="status" className="yol-bildirim yol-kaldi">
           {mesaj}
         </p>
         <Icerik a={a.id} soru={soru} y={y} guncelle={guncelle} {...yollar} />
@@ -204,13 +220,23 @@ export function YolSorusu({
                 {S.acik.don}
               </button>
               <button type="button" className="kazu-ikincil" onClick={bitir}>
-                {S.acik.gec}
+                {bekler ? Y.izin.bekliyorum : S.acik.gec}
               </button>
             </p>
           </div>
         ) : (
           <button type="button" className="kazu-birincil yol-ileri" onClick={kaydet}>
-            {sonraki || kaynakYok ? S.kaydet : y.tamam[a.id] ? S.don : S.bitir}
+            {kaynakYok
+              ? S.kaydet
+              : sonraki
+                ? isKaldi(y)
+                  ? S.kaydetAcik
+                  : S.kaydet
+                : bekler
+                  ? Y.izin.bekliyorum
+                  : y.tamam[a.id]
+                    ? S.don
+                    : S.bitir}
           </button>
         )}
         <p className="yol-yollar">
@@ -302,7 +328,12 @@ function Icerik({
     <>
       {/* The first question decides whether a permission is needed at all; its own note says so. */}
       {yer === 'izinler/kaynak' ? null : (
-        <IzinUyarisi a={a} y={y} onIzinler={() => git({ t: 'soru', asama: 'izinler', soru: 'onay' })} />
+        <IzinUyarisi
+          a={a}
+          y={y}
+          kisa={!TAM_UYARI.has(yer)}
+          onIzinler={() => git({ t: 'soru', asama: 'izinler', soru: 'onay' })}
+        />
       )}
       {yer === 'danisman/ilgi' || yer === 'konu/gozlem' ? <KonuBul /> : null}
       {yer === 'izinler/kaynak' ? <VeriKaynagi y={y} guncelle={guncelle} soruda /> : null}
@@ -332,6 +363,11 @@ function Icerik({
           </button>
         </div>
       ) : null}
+      {ekrandakiIsler(a, soru).map((n) => (
+        <p key={n} className="kazu-soluk">
+          {maddeli(m.is[n] ?? '', y.duzey)}
+        </p>
+      ))}
       <Alanlar a={a} alanlar={alanlari(soru.alanlar)} y={y} guncelle={guncelle} acikIpucu />
       {!soru.elle.length || (karar && geriDonus(y, 'oneri')) ? null : karar ? (
         // The committee has decided: what follows from it comes first, the jobs before it are closed. Going back starts them

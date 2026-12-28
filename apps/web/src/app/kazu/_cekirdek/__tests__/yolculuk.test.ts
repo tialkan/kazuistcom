@@ -23,7 +23,11 @@ import {
   enstituAdresi,
   gorunenAsamalar,
   isSirasi,
+  izinBekliyor,
+  izinCevapla,
   izinEksik,
+  izinSorulur,
+  onayKaydiEksik,
   izlemeEksik,
   kur,
   metinMaddeleri,
@@ -306,8 +310,8 @@ describe('permissions', () => {
   it('asks for the consent of the participants only when there are any, before the application', () => {
     const adlar = (v: 'insan' | 'kapali') =>
       isSirasi('izinler', Object.keys(tr.yol.asama.izinler.is), veriKaynagiIsaretle(hazir, v, true));
-    expect(adlar('insan')).toEqual(['arac', '1', '2', 'onam', '3', '4', '5']);
-    expect(adlar('kapali')).toEqual(['arac', '1', '2', '3', '4', '5']);
+    expect(adlar('insan')).toEqual(['arac', '1', '2', 'onam', '3', '4', '5', 'hepsi']);
+    expect(adlar('kapali')).toEqual(['arac', '1', '2', '3', '4', '5', 'hepsi']);
     expect(tr.yol.asama.izinler.is.onam).toContain('4/2-g');
   });
 
@@ -363,20 +367,76 @@ describe('permissions', () => {
     expect(izinEksik(veriKaynagiIsaretle(y, 'insan', true))).toBe(true);
   });
 
-  it('keeps warning until both the date and the number of the approval are written', () => {
+  /** The permission has come, as the student ticks it. */
+  const geldi = (y: ReturnType<typeof kur>) => izinCevapla(y, true);
+  const iki = (y: ReturnType<typeof kur>) =>
+    alanYaz(alanYaz(y, 'izinler.onayTarihi', '2026-12-25'), 'izinler.onaySayisi', 'E-1');
+
+  it('keeps warning until the student says that every permission came, whatever is written', () => {
     for (const kaynak of ['insan', 'kapali'] as const) {
       const y = veriKaynagiIsaretle(hazir, kaynak, true);
-      const yaz = (alanlar: Record<string, string>) => ({ ...y, alanlar: { ...y.alanlar, ...alanlar } });
-      const tarih = { 'izinler.onayTarihi': '2026-12-25' };
-      const sayi = { 'izinler.onaySayisi': 'E-1' };
       expect(izinEksik(y)).toBe(true);
-      expect(izinEksik(yaz(tarih))).toBe(true);
-      expect(izinEksik(yaz(sayi))).toBe(true);
-      expect(izinEksik(yaz({ ...tarih, 'izinler.onaySayisi': '  ' }))).toBe(true);
-      // Ticking the stage as finished does not silence it.
-      expect(izinEksik({ ...yaz(tarih), tamam: { ...y.tamam, izinler: true } })).toBe(true);
-      expect(izinEksik(yaz({ ...tarih, ...sayi }))).toBe(false);
+      // The first of two permissions brings a date and a number too.
+      expect(izinEksik(iki(y))).toBe(true);
+      expect(izinEksik({ ...iki(y), tamam: { ...y.tamam, izinler: true } })).toBe(true);
+      expect(izinEksik(geldi(y))).toBe(false);
+      // Without the date the student goes on and is reminded of it.
+      expect(onayKaydiEksik(geldi(y))).toBe(true);
+      expect(onayKaydiEksik(geldi(alanYaz(iki(y), 'izinler.onaySayisi', '  ')))).toBe(true);
+      expect(onayKaydiEksik(geldi(iki(y)))).toBe(false);
     }
+  });
+
+  it('never finishes the stage while a permission is missing, and gives work that needs no data', () => {
+    for (const d of DUZEYLER) {
+      const basta = kur(null, d, 4, sorulanAsamalar(d).slice(0, d === 'yl' ? 4 : 5));
+      const y = asamaIsaretle(veriKaynagiIsaretle(basta, 'insan', true), 'izinler', true);
+      expect(y.tamam.izinler).toBeUndefined();
+      expect(izinBekliyor(y)).toBe(true);
+      expect(simdiki(y)?.id, d).toBe('yazim');
+      // Written before the permission came: back to it, and then to the data.
+      const yazdi = asamaIsaretle(y, 'yazim', true);
+      expect(simdiki(yazdi)?.id, d).toBe('izinler');
+      expect(simdiki(asamaIsaretle(geldi(yazdi), 'izinler', true))?.id, d).toBe('veri');
+      expect(simdiki(asamaIsaretle(geldi(y), 'izinler', true))?.id, d).toBe('veri');
+      expect(simdiki(asamaIsaretle(yazdi, 'teslim', true))?.id, d).toBe('savunma');
+      expect(coz(JSON.stringify(y))).toEqual(y);
+    }
+  });
+
+  it('asks once about permissions finished earlier without that mark, and changes nothing before the answer', () => {
+    for (const once of [hazir, iki(hazir)]) {
+      const kayit = JSON.stringify({
+        ...veriKaynagiIsaretle(once, 'insan', true),
+        tamam: { ...hazir.tamam, izinler: true },
+        isler: { 'kur.veri': true, 'kur.oneri': true },
+      });
+      const eski = coz(kayit);
+      if (!eski) throw new Error('not opened');
+      expect(JSON.parse(JSON.stringify(eski))).toEqual(JSON.parse(kayit));
+      expect(izinSorulur(eski)).toBe(true);
+      // Nobody is sent to collect data meanwhile.
+      expect(simdiki(eski)?.id).toBe('yazim');
+      const hayir = izinCevapla(eski, false);
+      expect([izinSorulur(hayir), izinEksik(hayir), hayir.tamam.izinler]).toEqual([false, true, true]);
+      expect(simdiki(hayir)?.id).toBe('yazim');
+      const evet = geldi(hayir);
+      expect([izinSorulur(evet), izinEksik(evet), simdiki(evet)?.id]).toEqual([false, false, 'veri']);
+      expect(izinSorulur(asamaIsaretle(eski, 'teslim', true))).toBe(false);
+    }
+  });
+
+  it('asks anew when a source is added that needs a permission of its own', () => {
+    const y = geldi(veriKaynagiIsaretle(hazir, 'insan', true));
+    expect(izinEksik(veriKaynagiIsaretle(y, 'uretim', true))).toBe(false);
+    expect(izinEksik(veriKaynagiIsaretle(y, 'kapali', true))).toBe(true);
+    // Marking the same source again is no new source.
+    expect(veriKaynagiIsaretle(y, 'insan', true).isler).toEqual(y.isler);
+  });
+
+  it('names beside that mark which permissions may be needed', () => {
+    for (const x of [/etik kurul onayı/, /kurumun izni/, /Bakanlık izni/])
+      expect(tr.yol.asama.izinler.is.hepsi).toMatch(x);
   });
 });
 
@@ -384,6 +444,8 @@ describe('collecting and analysing data', () => {
   const hazir = kur(null, 'yl', 3, ['danisman', 'konu', 'oneri', 'dersler']);
   const ids = (y: ReturnType<typeof kur>) => gorunenAsamalar(y).map((a) => a.id);
   const kaynak = (v: VeriKaynagi, y = hazir) => veriKaynagiIsaretle(y, v, true);
+  /** The permissions are finished with all of them here. */
+  const izinli = (y: ReturnType<typeof kur>) => asamaIsaretle(izinCevapla(y, true), 'izinler', true);
 
   it('stands between the permissions and the writing, without an article or a limit', () => {
     for (const d of DUZEYLER) {
@@ -397,7 +459,7 @@ describe('collecting and analysing data', () => {
   it('is there once the student has said where the data comes from', () => {
     expect(ids(hazir)).not.toContain('veri');
     for (const v of ['insan', 'kapali', 'uretim', 'acik'] as const) {
-      const y = asamaIsaretle(kaynak(v), 'izinler', true);
+      const y = izinli(kaynak(v));
       expect(ids(y), v).toContain('veri');
       expect(simdiki(y)?.id, v).toBe('veri');
       expect(simdiki(asamaIsaretle(y, 'veri', true))?.id, v).toBe('yazim');
@@ -451,7 +513,7 @@ describe('collecting and analysing data', () => {
   });
 
   it('changes its words with a change to published texts, and the notes wait', () => {
-    const y = alanYaz(asamaIsaretle(kaynak('insan'), 'izinler', true), 'veri.cozum', 'Üç adım.');
+    const y = alanYaz(izinli(kaynak('insan')), 'veri.cozum', 'Üç adım.');
     const yayin = kaynak('yayin', y);
     expect(simdiki(yayin)?.id).toBe('veri');
     expect(yayin.alanlar['veri.cozum']).toBe('Üç adım.');
@@ -488,7 +550,7 @@ describe('collecting and analysing data', () => {
       // Not yet past the permissions: the stage comes in its turn.
       const basta = eski(d, once.slice(0, -1));
       expect(simdiki(basta)?.id).toBe('izinler');
-      expect(simdiki(asamaIsaretle(basta, 'izinler', true))?.id).toBe('veri');
+      expect(simdiki(izinli(basta))?.id).toBe('veri');
     }
     // The writing finished while the data stage is open: the student is not sent back either.
     const y = asamaIsaretle(asamaIsaretle(kaynak('acik'), 'izinler', true), 'yazim', true);
@@ -502,7 +564,8 @@ describe('collecting and analysing data', () => {
 
   it('asks for consent only when people take part', () => {
     const is = Object.keys(tr.yol.asama.veri.is);
-    expect(isSirasi('veri', is, kaynak('insan'))).toEqual(['1', '2', 'onam', '3', '4', '5']);
+    expect(isSirasi('veri', is, kaynak('insan'))).toEqual(['2', '3', 'onam', '1', '4', '5']);
+    expect(isSirasi('veri', is, kaynak('kapali'))).toEqual(['2', '3', '1', '4', '5']);
     expect(isSirasi('veri', is, kaynak('acik'))).toEqual(['1', '2', '3', '4', '5']);
   });
 

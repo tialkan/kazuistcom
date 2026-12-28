@@ -180,6 +180,14 @@ function oneriGecildi(y: Yolculuk): boolean {
 
 /** Set when the permissions are finished in a version that has the data stage after them. */
 const VERI_SORULDU = 'kur.veri';
+/**
+ * "Every permission I need is here in writing": the only thing that ends the warning. A date or a number does not, because
+ * the first of several permissions brings one too.
+ */
+export const IZIN_HEPSI = 'hepsi';
+const HEPSI = `izinler.${IZIN_HEPSI}`;
+/** The student said that the permission has not come yet. The prefix is no stage, so it is no job of one. */
+const BEKLIYOR = 'izin.bekliyor';
 /** Set when "only published" is marked in a version that has a stage for it; before that the writing came next. */
 const KAYNAK_SORULDU = 'kur.kaynak';
 /** Set when that mark is taken away in a journey that was past the stage: putting it back asks nothing new. */
@@ -190,19 +198,23 @@ const KAYNAK_GECILDI = 'kur.kaynakGecildi';
  */
 function veriGecildi(y: Yolculuk): boolean {
   const sira = ASAMALAR[y.duzey];
-  const sonra = sira.slice(sira.findIndex((a) => a.id === 'yazim'));
-  return (
-    sonra.some((a) => y.tamam[a.id]) ||
-    (!!y.tamam.izinler && !y.isler[yayinaDayali(y) ? KAYNAK_SORULDU : VERI_SORULDU])
-  );
+  const sonra = sira.slice(sira.findIndex((a) => a.id === 'yazim')).filter((a) => y.tamam[a.id]);
+  // Written while the permission was on its way: the data are still to come.
+  if (y.isler[BEKLIYOR] && y.isler[VERI_SORULDU]) return sonra.some((a) => a.id !== 'yazim');
+  return sonra.length > 0 || (!!y.tamam.izinler && !y.isler[yayinaDayali(y) ? KAYNAK_SORULDU : VERI_SORULDU]);
 }
 
 /** The stages this student sees: what is collected and analysed is asked once its source is known. */
 export const gorunenAsamalar = (y: Yolculuk): readonly Asama[] =>
   ASAMALAR[y.duzey].filter((a) => a.id !== 'veri' || veriKaynaklari(y).length > 0);
 
-/** Marks a stage as finished or opens it again; the page has no other way to do it by hand. */
+/**
+ * Marks a stage as finished or opens it again; the page has no other way to do it by hand. The permissions are not
+ * finished while one is missing: the student waits instead, and is shown work that needs no data.
+ */
 export function asamaIsaretle(y: Yolculuk, id: AsamaId, bitti: boolean): Yolculuk {
+  if (bitti && id === 'izinler' && izinEksik(y))
+    return { ...y, isler: { ...y.isler, [BEKLIYOR]: true, [VERI_SORULDU]: true } };
   const tamam = Object.fromEntries(Object.entries(y.tamam).filter(([k]) => k !== id));
   return {
     ...y,
@@ -213,17 +225,20 @@ export function asamaIsaretle(y: Yolculuk, id: AsamaId, bitti: boolean): Yolculu
 
 /**
  * The stage to work on now: the first one not finished. Null when only parallel stages or nothing is left. Once the
- * writing is finished the permissions are no longer the next job; the list still shows a missing approval.
+ * writing is finished the permissions are no longer the next job; the list still shows a missing approval. No data stage
+ * without the permission. A student who waits for it writes meanwhile, and comes back to it when the writing is done.
  */
 export const simdiki = (y: Yolculuk): Asama | null =>
   gorunenAsamalar(y).find(
     (a) =>
       !y.tamam[a.id] &&
       !YANINDA.has(a.id) &&
-      !(a.id === 'izinler' && y.tamam.yazim) &&
-      !(a.id === 'veri' && veriGecildi(y)) &&
+      !(a.id === 'izinler' && (izinBekliyor(y) ? !y.tamam.yazim || veriBitti(y) : y.tamam.yazim)) &&
+      !(a.id === 'veri' && (izinEksik(y) || veriGecildi(y))) &&
       !(a.id === 'oneri' && oneriGecildi(y)),
   ) ?? null;
+
+const veriBitti = (y: Yolculuk) => !!y.tamam.veri || veriGecildi(y);
 
 /**
  * Stages asked about in the setup. Permissions have their own question, the data stage depends on its answer, and the
@@ -305,13 +320,28 @@ export function yontemi(y: Yolculuk): Yontem | null {
   return yayinaDayali(y) ? (YAYIN_YONTEMLERI.find((v) => v === secilen) ?? 'metin') : secilen;
 }
 
-/** A permission is needed and its date or number is missing; ticking the stage as finished does not change that. */
-export const izinEksik = (y: Yolculuk): boolean =>
-  izinGerekir(y) &&
-  !(ayEkle(y.alanlar['izinler.onayTarihi'] ?? '', 0) && (y.alanlar['izinler.onaySayisi'] ?? '').trim());
+/** A permission is needed and the student has not said that all of them came; finishing the stage does not change that. */
+export const izinEksik = (y: Yolculuk): boolean => izinGerekir(y) && !y.isler[HEPSI];
+/** The student has said that a permission is still to come. */
+export const izinBekliyor = (y: Yolculuk): boolean => izinEksik(y) && !!y.isler[BEKLIYOR];
+const onayKaydi = (y: Yolculuk) =>
+  !!ayEkle(y.alanlar['izinler.onayTarihi'] ?? '', 0) && !!(y.alanlar['izinler.onaySayisi'] ?? '').trim();
+/** All permissions are here, but the date or the number of the document is not written down yet. */
+export const onayKaydiEksik = (y: Yolculuk): boolean => izinGerekir(y) && !izinEksik(y) && !onayKaydi(y);
+/**
+ * A journey whose permissions were finished in an earlier version, with a date or without anything: asked once whether all
+ * of them came. The record stays as it was until the student answers.
+ */
+export const izinSorulur = (y: Yolculuk): boolean =>
+  izinEksik(y) && !izinBekliyor(y) && !!y.tamam.izinler && !y.tamam.teslim;
+export const izinCevapla = (y: Yolculuk, geldi: boolean): Yolculuk => ({
+  ...y,
+  isler: { ...y.isler, [geldi ? HEPSI : BEKLIYOR]: true },
+});
 /**
  * Marks one source. "Only published" and the others exclude each other, and it finishes the stage by itself. A source
- * that is added opens the stage again; one of several taken back does not.
+ * that is added opens the stage again; one of several taken back does not. A new source that needs a permission asks
+ * anew whether all of them came.
  */
 export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean): Yolculuk {
   const once = veriKaynaklari(y);
@@ -323,17 +353,28 @@ export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean):
   const gecildi = veriGecildi(y) || !!y.isler[KAYNAK_GECILDI];
   const isaret =
     v !== 'yayin' ? null : acik ? (gecildi ? null : KAYNAK_SORULDU) : gecildi ? KAYNAK_GECILDI : null;
+  const yeniIzin = acik && !once.includes(v) && (v === 'insan' || v === 'kapali');
+  const isler = yeniIzin
+    ? Object.fromEntries(Object.entries(y.isler).filter(([k]) => k !== HEPSI && k !== BEKLIYOR))
+    : y.isler;
   return {
     ...alanYaz(alanYaz(y, KAYNAKLAR, yeni.join(',')), ESKI_VERI, eskiDeger(yeni)),
-    isler: isaret ? { ...y.isler, [isaret]: true } : y.isler,
+    isler: isaret ? { ...isler, [isaret]: true } : isler,
     tamam: biter ? { ...tamam, izinler: true } : tamam,
   };
 }
 
-/** The jobs of a stage in the order they are done. Consent is asked only when there are participants. */
+/**
+ * The jobs of a stage in the order they are done. Consent is asked only when there are participants. After a permission
+ * the first use of the instrument is real data, so the plan, the storage and the consent come before it.
+ */
 export function isSirasi(id: AsamaId, isler: readonly string[], y: Yolculuk): string[] {
   if (id !== 'izinler' && id !== 'veri') return [...isler];
   const onam = veriKaynaklari(y).includes('insan') ? ['onam'] : [];
+  if (id === 'veri' && izinGerekir(y)) {
+    const ilk = (n: string) => n === '2' || n === '3';
+    return [...isler.filter(ilk), ...onam, ...isler.filter((n) => n !== 'onam' && !ilk(n))];
+  }
   // Number keys come first in an object, whatever the order in the file.
   return [
     ...isler.filter((n) => n === ARAC),
@@ -351,7 +392,9 @@ export function isAcik(id: AsamaId, is: string, y: Yolculuk): boolean {
   return !(
     id === 'izinler' &&
     is === ARAC &&
-    (y.isler['izinler.3'] || y.alanlar['izinler.basvuru'] || (izinGerekir(y) && !izinEksik(y)))
+    (y.isler['izinler.3'] ||
+      y.alanlar['izinler.basvuru'] ||
+      (izinGerekir(y) && (onayKaydi(y) || !izinEksik(y))))
   );
 }
 /** The visible jobs of a stage that are still open, in order. */

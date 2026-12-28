@@ -6,6 +6,8 @@
 import {
   gorunenAsamalar,
   isAcik,
+  IZIN_HEPSI,
+  izinEksik,
   izinGerekir,
   savunmaKarari,
   veriKaynaklari,
@@ -61,6 +63,27 @@ export function gorunenAlanlar(id: AsamaId, alanlar: readonly string[], y: Yolcu
  */
 export const YALNIZ_CIHAZDA: ReadonlySet<string> = new Set(['konu.alt', 'oneri.arac', 'oneri.yaklasim']);
 export const gonderilir = (id: AsamaId, k: string): boolean => !YALNIZ_CIHAZDA.has(`${id}.${k}`);
+
+/**
+ * With a permission the first use of the approved instrument is real data: the plan, the storage and the consent come
+ * before it. Without one a small trial comes first, and the plan rests on it.
+ */
+function veriSorulari(y: Yolculuk): Soru[] {
+  const deneme = { deneme: { alanlar: ['deneme'], yazinca: { '1': ['deneme'] } } };
+  const cozum = { cozum: { alanlar: ['cozum'], yazinca: { '2': ['cozum'] } } };
+  const saklama = {
+    saklama: {
+      alanlar: ['saklama'],
+      yazinca: { '3': ['saklama'] },
+      elle: veriKaynaklari(y).includes('insan') ? ['onam'] : [],
+    },
+  };
+  return kume('veri', {
+    ...(izinGerekir(y) ? { ...cozum, ...saklama, ...deneme } : { ...deneme, ...cozum, ...saklama }),
+    ulasilan: { alanlar: ['ulasilan'], elle: ['4'] },
+    sapma: { alanlar: ['sapma'], yazinca: { '5': ['sapma'] } },
+  });
+}
 
 /** The questions of a stage, in order; at most `EN_COK_SORU`. */
 export function sorular(id: AsamaId, y: Yolculuk): Soru[] {
@@ -124,6 +147,7 @@ export function sorular(id: AsamaId, y: Yolculuk): Soru[] {
         onay: {
           alanlar: ['onayTarihi', 'onaySayisi'],
           yazinca: { '5': ['onayTarihi', 'onaySayisi'] },
+          elle: [IZIN_HEPSI],
         },
       });
     }
@@ -134,17 +158,7 @@ export function sorular(id: AsamaId, y: Yolculuk): Soru[] {
           cozum: { alanlar: ['cozum'], yazinca: { y2: ['cozum'] } },
           ulasilan: { alanlar: ['ulasilan'], yazinca: { y3: ['ulasilan'] } },
         });
-      return kume(id, {
-        deneme: { alanlar: ['deneme'], yazinca: { '1': ['deneme'] } },
-        cozum: { alanlar: ['cozum'], yazinca: { '2': ['cozum'] } },
-        saklama: {
-          alanlar: ['saklama'],
-          yazinca: { '3': ['saklama'] },
-          elle: veriKaynaklari(y).includes('insan') ? ['onam'] : [],
-        },
-        ulasilan: { alanlar: ['ulasilan'], elle: ['4'] },
-        sapma: { alanlar: ['sapma'], yazinca: { '5': ['sapma'] } },
-      });
+      return veriSorulari(y);
     case 'izleme':
       return kume(id, {
         yapilan: { alanlar: ['yapilan'] },
@@ -184,6 +198,24 @@ export function sorular(id: AsamaId, y: Yolculuk): Soru[] {
       });
   }
 }
+/**
+ * Jobs done by writing whose text says no more than the question and the field on the same screen; the text of every other
+ * one stands over its field.
+ */
+const AYNI_SOZ: ReadonlySet<string> = new Set([
+  'danisman.1',
+  'konu.1',
+  'konu.2',
+  'konu.5',
+  'izinler.1',
+  'izinler.3',
+  'izinler.4',
+  'veri.5',
+  'sonrasi.3',
+]);
+export const ekrandakiIsler = (id: AsamaId, s: Soru): string[] =>
+  Object.keys(s.yazinca).filter((n) => !AYNI_SOZ.has(`${id}.${n}`));
+
 /** Not a job of the texts: the answer of a student whose source needs no certain permission. */
 export const IZIN_SORULDU = 'sor';
 
@@ -191,6 +223,8 @@ export const IZIN_SORULDU = 'sor';
 export function cevaplandi(id: AsamaId, s: Soru, y: Yolculuk): boolean {
   if (id === 'izinler' && s.id === 'kaynak') return veriKaynaklari(y).length > 0;
   if (id === 'sonrasi' && s.id === 'karar') return savunmaKarari(y) !== null;
+  // A student who cannot find the date goes on; the map reminds of it.
+  if (id === 'izinler' && s.id === 'onay') return !izinEksik(y);
   const dolu = (k: string) => yazili(y, id, k);
   const yazilan = Object.entries(s.yazinca);
   const ortulu = new Set(yazilan.flatMap(([, k]) => k));
@@ -200,12 +234,6 @@ export function cevaplandi(id: AsamaId, s: Soru, y: Yolculuk): boolean {
     s.alanlar.every((k) => ortulu.has(k) || dolu(k))
   );
 }
-/** Nothing at all was answered here. */
-export const bosMu = (id: AsamaId, s: Soru, y: Yolculuk): boolean =>
-  !cevaplandi(id, s, y) &&
-  !s.alanlar.some((k) => yazili(y, id, k)) &&
-  ![...s.elle, ...Object.keys(s.yazinca)].some((n) => y.isler[`${id}.${n}`]);
-
 /** The prefix is no stage, so a decision that opens stages again (`geriDon`) leaves the list for the advisor alone. */
 const sorAnahtari = (id: AsamaId, soru: string) => `sor.${id}.${soru}`;
 const isaretle = (y: Yolculuk, k: string, acik: boolean): Yolculuk => {
@@ -235,6 +263,11 @@ export function ekranKaydet(y: Yolculuk, id: AsamaId, s: Soru): Yolculuk {
 
 export const acikEkranlar = (id: AsamaId, y: Yolculuk): Soru[] =>
   sorular(id, y).filter((s) => !cevaplandi(id, s, y));
+/** Every open question of the stage is one for the advisor: the next job is the meeting. */
+export function gorusmeSirasi(id: AsamaId, y: Yolculuk): boolean {
+  const acik = acikEkranlar(id, y);
+  return acik.length > 0 && acik.every((s) => sorulacak(y, id, s));
+}
 /** The question to go on with: one for the advisor comes after the others, and a finished stage ends at its last. */
 export function siradakiEkran(id: AsamaId, y: Yolculuk): Soru {
   const acik = acikEkranlar(id, y);
