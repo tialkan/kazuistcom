@@ -9,6 +9,15 @@
 
 Gerekenler: Python 3, Pillow, NumPy. Kesimi bozulanlar kullanılmaz: `kumsaati`, `mikrofon`, `ayak2`.
 
+## Karşılama sahnesinin türev dosyaları
+
+Türev, kaynağının kökenini ve koşullarını taşır (ADR-0043, "Lisans ve koşullar" ve "Kaynak dosyalar"). Yeni üretim yoktur.
+
+| Türev | Kaynağı | Nasıl |
+|---|---|---|
+| `gok-dar.webp` | `gok.webp` | Orta 842 x 1343 piksel, webp kalite 80 |
+| `dag.avif` | `dag.webp` (723 x 800) | Üstteki 672 satır; avifenc 1.4.2: `-s 0 -q 45 --qalpha 60 -y 420 -a tune=iq` |
+
 ## Eksik parçalar için istemler
 
 Ortak son: `one single isolated object centered with wide margin, soft even studio light, realistic photograph, crisp edges, plain pure blue #0000ff background --ar 1:1 --style raw --stylize 50 --no text, letters, logo, shadow, people`
