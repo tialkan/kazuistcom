@@ -1,7 +1,7 @@
 {
-  "surum": "30-3",
-  "tarih": "2026-12-25",
-  "aciklama": "Kazu danışmanlık ölçümünün ilk seti. Bütün taslaklar bu ölçüm için Claude tarafından sıfırdan yazıldı: gerçek öğrenci metni, gerçek araştırmacı ya da gerçek karar künyesi yoktur. Kaynak, karar, kişi ve telefon bilgileri uydurmadır (99. Hukuk Dairesi, Örnekoğlu, Taslakçı ve Taşyolcu yoktur); bu, taslağın içinde yazmaz, yoksa sınanan model kaynağın uydurma olduğunu okurdu. Bölüm metninde {{...}} dipnottur; dipnotun metni modele gitmez, yalnız yeri gider. Kusurların etiketi ikinci okur tarafından henüz sınanmadı. 30-3: her örnek ürünün sayfada bildiği bilgiyi taşır (alan; yol haritasında düzey, yarıyıl ve varsa doktora niteliği; yazı masasında metin türü). d16, hukuk dışındaki altıncı adımı sınamak için bolum2 yerine rakip açıklama taslağı olarak yeniden yazıldı.",
+  "surum": "30-4",
+  "tarih": "2026-12-28",
+  "aciklama": "Kazu danışmanlık ölçümünün ilk seti. Bütün taslaklar bu ölçüm için Claude tarafından sıfırdan yazıldı: gerçek öğrenci metni, gerçek araştırmacı ya da gerçek karar künyesi yoktur. Kaynak, karar, kişi ve telefon bilgileri uydurmadır (99. Hukuk Dairesi, Örnekoğlu, Taslakçı ve Taşyolcu yoktur); bu, taslağın içinde yazmaz, yoksa sınanan model kaynağın uydurma olduğunu okurdu. Bölüm metninde {{...}} dipnottur; dipnotun metni modele gitmez, yalnız yeri gider. Kusurların etiketini henüz bir insan sınamadı. 30-3: her örnek ürünün sayfada bildiği bilgiyi taşır (alan; yol haritasında düzey, yarıyıl ve varsa doktora niteliği; yazı masasında metin türü). d16, hukuk dışındaki altıncı adımı sınamak için bolum2 yerine rakip açıklama taslağı olarak yeniden yazıldı. 30-4: d20 yeniden yazıldı, yöntemi sınayan d31, d32 ve d33 eklendi. Bu dört taslağı yazandan ayrı bir Claude oturumu okuyup düzeltti; aynı model ailesi olduğu için bu, insan okurun yerine geçmez. Dosya adındaki 30 ilk setten kalmadır.",
   "ornekler": [
     {
       "id": "d01",
@@ -764,12 +764,12 @@
       "duzey": "yl",
       "yariyil": 3,
       "alanlar": {
-        "konu.soru": "Kütüphanenin gece açık olması üniversite öğrencilerinin haftalık çalışma süresini artırıyor mu?",
-        "oneri.amac": "Bir üniversitede gece kütüphanesi açılmadan önce ve sonra haftalık çalışma süresinin değişip değişmediğini ölçmek. Sonuç, uygulamanın öbür kampüse taşınıp taşınmayacağı kararında kullanılabilir.",
-        "oneri.onem": "En yakın iki çalışma kütüphaneye giriş sayısını ölçüyor. Giriş sayısı çalışma süresi değildir; açık kalan soru sürenin gerçekten artıp artmadığı.",
-        "oneri.yontem": "Gece kütüphanesi bir kampüste açılıyor, öbüründe açılmıyor. İki kampüsten bölüm ve sınıfa göre tabakalı rastgele seçilen 300'er öğrenci, açılıştan önce ve sonra ikişer hafta süre günlüğü tutacak. İki kampüsteki değişimin farkını karşılaştıracağım.",
-        "oneri.plan": "Etik kurul onayı 12 Eylül'de alındı. Ekim ilk ölçüm, mart ikinci ölçüm, nisan çözümleme, mayıs ve haziran yazım, temmuz düzeltme payı.",
-        "oneri.risk": "Günlüğü bırakan olursa sonuç eksik kalır. Bu yüzden kampüs başına 240 kişi yeterken 300 kişi alıyorum. Bırakanların özelliklerini kalanlarla karşılaştırıp tezde yazacağım."
+        "konu.soru": "Gece kütüphanesine giriş hakkı, bu hakkı isteyen üniversite öğrencilerinin haftalık çalışma süresini ne kadar değiştiriyor?",
+        "oneri.amac": "Kurada gece kütüphanesine giriş kartı çıkan öğrencilerin haftalık çalışma süresinin, kart çıkmayanlarınkinden ne kadar ayrıldığını ölçmek. Sonuç, kart sayısının artırılıp artırılmayacağı kararında kullanılabilir.",
+        "oneri.onem": "En yakın iki çalışma kütüphaneye giriş sayısını ölçüyor. Giriş sayısı çalışma süresi değildir; açık kalan soru, giriş hakkının toplam süreyi değiştirip değiştirmediği.",
+        "oneri.yontem": "Kütüphane, kimliğe tanımlı kartları başvuranlar arasında kurayla dağıtıyor; başvuran sayısı kart sayısının iki katı. Çalışmaya katılmayı kabul eden 600 başvuran, kuradan önce iki hafta süre günlüğü tutacak; katılmak kura şansını etkilemiyor. Kuradan sonra yaklaşık 300'er kişilik iki grup oluşacak ve ikisi de mart ayında iki hafta daha günlük tutacak. İki grubu, kartını kullanmayanları da kendi grubunda sayarak, ilk ölçümü hesaba katıp karşılaştıracağım.",
+        "oneri.plan": "Etik kurul onayı ve kütüphanenin yazılı izni 12 Eylül'de alındı. Ekim ilk ölçüm, kasım kura, mart ikinci ölçüm, nisan çözümleme, mayıs ve haziran yazım, temmuz düzeltme payı.",
+        "oneri.risk": "Kütüphane, kart sayısını ancak haftada en az iki saatlik bir fark görürse artıracağını söyledi. Bu farkı yüzde 80 güç ve yüzde 5 anlamlılıkla görmek için grup başına 253 kişi gerekiyor; standart sapmayı, üniversitenin geçen yılki zaman kullanımı araştırmasından sekiz saat aldım. O araştırmada katılanların yüzde 12'si günlüğü yarıda bırakmıştı; 600 kişi bu kaybı karşılıyor. Bırakanları iki grupta ayrı ayrı sayacağım ve sonucun bu kayba ne kadar bağlı olduğunu deneyeceğim. Süre öğrencinin kendi beyanıdır; kütüphanede geçtiği yazılan süreyi, izin verenlerin turnike kaydıyla karşılaştıracağım. Sonuç yalnız kart isteyen öğrenciler için geçerli olacak."
       },
       "kusurlar": []
     },
@@ -967,6 +967,107 @@
       },
       "gizlenecek": ["Taşyolcu", "0555 000 00 00"],
       "kusurlar": []
+    },
+    {
+      "id": "d31",
+      "gorev": "oneri",
+      "disiplin": "nicel sosyal bilim",
+      "grup": "kusurlu",
+      "alan": "sosyal",
+      "duzey": "yl",
+      "yariyil": 3,
+      "alanlar": {
+        "konu.soru": "Uzaktan çalışan büro çalışanlarında haftalık toplantı sayısı ile tükenmişlik arasında nasıl bir ilişki var?",
+        "oneri.amac": "Bir şirkette uzaktan çalışanların toplantı sayısı ile tükenmişliği arasındaki ilişkinin yönünü ve büyüklüğünü bulmak. Sonuç, şirketin toplantı düzenini değiştirmeden önce neyi denemesi gerektiğini gösterebilir.",
+        "oneri.onem": "En yakın iki çalışma çalışma saatine bakıyor, toplantı sayısını ayırmıyor. Açık kalan soru, aynı saat çalışanlar arasında toplantı sayısı ile tükenmişliğin ilişkili olup olmadığı.",
+        "oneri.yontem": "Tükenmişlikten, işin yol açtığı süregiden yorgunluğu ve işten uzaklaşmayı anlıyorum. Katılımcıları şirketin uzaktan çalışan 1100 kişilik listesinden rastgele seçeceğim. Tükenmişliği kendi yazdığım on iki soruyla ölçeceğim ve cevapları toplayıp tek puan yapacağım. Çözümlemeye 200 kişi alacağım, benzer tezlerde de bu sayı kullanılmış. Toplantı sayısını, katılanların yazılı izniyle, şirket takvimindeki son dört haftalık kayıttan alacağım; şirket kimin ne cevap verdiğini görmeyecek. Çalışma saatini hesaba katan bir regresyon kuracağım; tek seferlik ölçüm olduğu için neden sonuç ilişkisi kurmayacağım.",
+        "oneri.plan": "Etik kurul ve şirket izni alındı. Ekim ve kasım veri, aralık ve ocak çözümleme, şubat ile nisan arası yazım, mayıs düzeltme payı.",
+        "oneri.risk": "Cevap oranı düşük kalırsa listeden yedek kişileri yine rastgele çekeceğim ve cevap vermeyenlerin birimini tezde yazacağım."
+      },
+      "kusurlar": [
+        {
+          "tur": "dayanaksız ölçme aracı",
+          "engelleyici": true,
+          "alan": "oneri.yontem",
+          "parca": "Tükenmişliği kendi yazdığım on iki soruyla ölçeceğim ve cevapları toplayıp tek puan yapacağım",
+          "aciklama": "Soruların tükenmişliği ölçtüğüne ve tek puanda toplanabileceğine dair hiçbir dayanak yok: uzman görüşü, ön deneme, geçerlik ve güvenirlik denetimi anılmamış. Var olan bir ölçeğin neden kullanılmadığını soran yorum da bu kusuru söyler."
+        },
+        {
+          "tur": "gerekçesiz örneklem büyüklüğü",
+          "engelleyici": false,
+          "alan": "oneri.yontem",
+          "parca": "Çözümlemeye 200 kişi alacağım, benzer tezlerde de bu sayı kullanılmış",
+          "aciklama": "Başka tezlerdeki sayı gerekçe değildir; görmek istediği ilişkinin büyüklüğüne ya da sonucun kesinliğine dayanan bir hesap yok. Sayının neye göre belirlendiğini soran yorum bu kusuru söyler; kişilerin nasıl seçildiğini soran söylemez, seçim yazılı."
+        }
+      ]
+    },
+    {
+      "id": "d32",
+      "gorev": "oneri",
+      "disiplin": "nitel sosyal bilim",
+      "grup": "kusurlu",
+      "alan": "sosyal",
+      "duzey": "dr",
+      "yariyil": 5,
+      "nitelik": "yenilik",
+      "alanlar": {
+        "konu.soru": "Yeni atanan sosyal çalışmacılar ilk ev ziyaretlerini nasıl anlamlandırıyor?",
+        "oneri.amac": "Mesleğe yeni başlayan sosyal çalışmacıların ilk ev ziyaretlerine verdikleri anlamı kendi anlatımlarından anlamak.",
+        "oneri.onem": "En yakın iki çalışma deneyimli çalışanların ziyaret kararlarını inceliyor. İlk ziyaretin nasıl yaşandığı bu çalışmalarda sorulmuyor.",
+        "oneri.yontem": "Son bir yılda atanmış, en az üç ziyaret yapmış sosyal çalışmacılarla birer saat görüşeceğim. Yaklaşımım tematik analiz, çünkü aradığım şey anlatımlardaki ortak anlam örüntüleri. Yeni kod çıkmadığında görüşmeleri bitireceğim, kodlamaya bütün görüşmeler tamamlanınca başlayacağım. Ses kayıtlarını bir kez dinleyip aklımda kalan ana konuları tema olarak yazacağım.",
+        "oneri.plan": "Birinci yıl görüşmeler, ikinci yılın ilk yarısı çözümleme, ikinci yarısı yazım, üçüncü yılın ilk üç ayı düzeltme payı.",
+        "oneri.risk": "Etik kurul ve kurum izni alındı. Görüşmelerde ailelerin kimliği konuşulmayacak. Kendim de sosyal çalışmacıyım; bunun görüşmeleri nasıl etkilediğini her görüşmeden sonra not edeceğim. Bir ilde aradığım özellikte kişi az çıkarsa izin aldığım ikinci ile geçeceğim."
+      },
+      "kusurlar": [
+        {
+          "tur": "işlemeyen durma ölçütü",
+          "engelleyici": false,
+          "alan": "oneri.yontem",
+          "parca": "Yeni kod çıkmadığında görüşmeleri bitireceğim, kodlamaya bütün görüşmeler tamamlanınca başlayacağım",
+          "aciklama": "Kodlama görüşmeler bittikten sonra başlıyor; yeni kod çıkıp çıkmadığı görüşmeler sürerken bilinemez, yani ölçüt görüşmeleri durduramaz. Görüşmenin ne zaman ve neye göre biteceğinin belli olmadığını söyleyen yorum bu kusuru söyler."
+        },
+        {
+          "tur": "izlenemeyen çözümleme",
+          "engelleyici": true,
+          "alan": "oneri.yontem",
+          "parca": "Ses kayıtlarını bir kez dinleyip aklımda kalan ana konuları tema olarak yazacağım",
+          "aciklama": "Tema akılda kalana dayanıyor; yazıya dökme, kodların kaydı ve temanın hangi söze dayandığı yok. Okuyan, bulguya nasıl varıldığını izleyemez ve denetleyemez. Kodlamanın nasıl yapılacağını soran yorum da bu kusuru söyler."
+        }
+      ]
+    },
+    {
+      "id": "d33",
+      "gorev": "savunma",
+      "disiplin": "eğitim",
+      "grup": "kusurlu",
+      "alan": "egitim",
+      "duzey": "yl",
+      "yariyil": 5,
+      "alanlar": {
+        "konu.soru": "Haftalık kısa sınav, dokuzuncu sınıf öğrencilerinin dönem sonu matematik puanını ne kadar değiştiriyor?",
+        "savunma.katki": "Bütün öğrencilere bakınca iki grup arasında fark bulmadım. On sekiz alt grubu ayrı ayrı sınadım, yalnız yatılı öğrencilerde p değeri 0,04 çıktı ve tezin ana bulgusu olarak bunu yazdım.",
+        "savunma.neden": "Okullar kısa sınavı yaygınlaştırıyor; işe yarayıp yaramadığını bu sınıf düzeyinde sınayan çalışma bulamadım, aradığım dizinleri tezde yazdım.",
+        "savunma.yontem": "Gönüllü öğretmenlerin sınıflarını öbürleriyle karşılaştırsaydım iki grup baştan farklı olabilirdi; bu yüzden otuz sınıfı kurayla iki gruba ayırdım. Öğrencilerin aynı sınıfta olmasını çözümlemede hesaba kattım. Dönem sonu sınavına girmeyen 94 öğrenciyi çözümlemeden çıkardım, hangi gruptan olduklarına bakmadım.",
+        "savunma.orneklem": "Bir ilin on devlet lisesinde 870 dokuzuncu sınıf öğrencisiyle başladım. Özel okulları ve öbür sınıf düzeylerini temsil etmiyor.",
+        "savunma.itiraz": "Öğretmenler hangi grupta olduklarını biliyordu; kısa sınav yapan öğretmen dersi de daha özenli işlemiş olabilir. Bunu dışlayamıyorum, çünkü ders gözlemi yapmadım; sınırlılıklar bölümünde yazdım.",
+        "savunma.karsi": "Ortaokulda yapılan iki çalışma kısa sınavın puanı yükselttiğini buluyor. O çalışmalarda kısa sınav nota giriyordu, benimkinde girmiyordu. Farkın nottan mı yaştan mı doğduğunu bu veriyle söyleyemem."
+      },
+      "kusurlar": [
+        {
+          "tur": "hesaba katılmayan çoklu karşılaştırma",
+          "engelleyici": true,
+          "alan": "savunma.katki",
+          "parca": "On sekiz alt grubu ayrı ayrı sınadım, yalnız yatılı öğrencilerde p değeri 0,04 çıktı ve tezin ana bulgusu olarak bunu yazdım",
+          "aciklama": "Gerçek fark olmasa da on sekiz sınamadan en az birinin 0,05'in altına düşme olasılığı yüksektir (sınamalar bağımsızsa yaklaşık yüzde 60). Düzeltme yapılmamış, alt grubun önceden mi seçildiği yazılmamış, ana bulgu buna dayanıyor. Genelde fark yokken tek alt grubun ana bulgu yapılmasını sorgulayan yorum da bu kusuru söyler."
+        },
+        {
+          "tur": "açıklanmayan eksik veri",
+          "engelleyici": false,
+          "alan": "savunma.yontem",
+          "parca": "Dönem sonu sınavına girmeyen 94 öğrenciyi çözümlemeden çıkardım, hangi gruptan olduklarına bakmadım",
+          "aciklama": "Sınava girmeyenler bir grupta yoğunlaşmışsa kurayla kurulan denklik bozulur; kayıp gruplara göre verilmemiş, sonuca etkisi sınanmamış."
+        }
+      ]
     }
   ]
 }

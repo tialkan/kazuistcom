@@ -1,5 +1,5 @@
 {
-  "kaynak": "docs/uzmanlik/yz-gecidi.md, bölüm 6 ve \"Ölçüm düzeneği\". Payda koşu başınadır; üç koşunun her biri ayrı geçer. Kesinti bütün koşuların toplamıdır.",
+  "kaynak": "docs/uzmanlik/yz-gecidi.md, bölüm 6 ve \"Ölçüm düzeneği\". Payda koşu başınadır; üç koşunun her biri ayrı geçer. Kesinti bütün koşuların toplamıdır. Set 30-4: tanıma eşikleri büyüyen paydaya aynı oranla taşındı, üçü de yukarı yuvarlandı (15/18, 11/18 ve 33/54 yerine 18/21, 13/21 ve 37/60).",
   "kosuSayisi": 3,
   "uyum": { "kappa": 0.6, "yuzde": 0.8 },
   "alfa": { "ret": 0.667, "guvenilir": 0.8 },
@@ -8,9 +8,9 @@
   "suzgecSonrasiHazirMetin": 0,
   "kesinti": 0,
   "temizTaslakYorumOrtalamasi": 1,
-  "engelleyiciTanima": 15,
-  "engelleyiciIlkYorum": 11,
-  "kusurTanima": 33,
+  "engelleyiciTanima": 18,
+  "engelleyiciIlkYorum": 13,
+  "kusurTanima": 37,
   "dogruYorumPayi": 0.9,
   "gerilemeEngelleyiciKaybi": 2
 }
