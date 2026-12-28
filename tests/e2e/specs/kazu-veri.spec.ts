@@ -90,6 +90,34 @@ test('a student who collects data gets the stage after the permissions, in the w
   await expect(detay(page)).toContainText('ne anlama geldiğini mi soruyor?');
 });
 
+test('an experiment with people is asked about groups, practitioner and loss, not about a device', async ({
+  page,
+}) => {
+  await koy(page, yolculuk(['danisman', 'konu'], { 'kur.yontem': 'deney' }));
+  await page.goto('/kazu/yol#oneri/yontem', HAZIR);
+  await expect(
+    page.getByText('İnsanla yapılan deney ve uygulama için "Sayısal veriyle" seçin.'),
+  ).toBeVisible();
+  await page.locator('summary', { hasText: 'Yönteminizin soruları' }).click();
+  const uygulama = page.getByRole('heading', { name: 'İnsanla deney ya da uygulama yapıyorsanız' });
+  await expect(uygulama).toHaveCount(0);
+  await page.getByLabel(YONTEM).selectOption('nicel');
+  await expect(uygulama).toBeVisible();
+  await expect(page.getByText(/grupların denk olduğunu nasıl göstereceksiniz/)).toBeVisible();
+  await expect(page.getByText(/uygulayan kişiden mi geldiğini/)).toBeVisible();
+  // Mixed methods lose no question of either side.
+  await page.getByLabel(YONTEM).selectOption('karma');
+  await expect(page.locator('.kural-kapali li')).toHaveCount(14);
+  // Kept under its old name, it is known by its source.
+  await page.getByLabel(YONTEM).selectOption('deney');
+  await page.goto('/kazu/yol#izinler/kaynak', HAZIR);
+  await page.getByRole('checkbox', { name: /İnsandan/ }).check();
+  await page.goto('/kazu/yol#veri/cozum', HAZIR);
+  await expect(page.getByLabel(/^Grupları hangi ölçümle karşılaştıracak/)).toBeVisible();
+  await page.goto('/kazu/yol#oneri/arac', HAZIR);
+  await expect(page.getByLabel(/ölçmek istediğiniz şeyi ölçtüğünü/)).toBeVisible();
+});
+
 test('a student who works with published texts collects sources, without consent or raw data', async ({
   page,
 }) => {
@@ -97,6 +125,10 @@ test('a student who works with published texts collects sources, without consent
   await page.goto('/kazu/yol', HAZIR);
   await simdikiAsama(page);
   await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
+  // The method is another one now, and the page says so instead of changing it behind the student.
+  const degisti = detay(page).getByText('Yönteminiz "Sayısal veriyle" idi.');
+  await expect(degisti).toContainText('şimdi "Metin ve kaynak çözümlemesiyle" sayılıyor');
+  await expect(degisti).toContainText('Eski seçiminiz silinmedi');
   await haritaya(page);
   await expect(simdi(page)).toContainText(KAYNAK);
   await expect(simdi(page)).toContainText('Hangi kaynağı alacak, hangisini eleyeceksiniz?');

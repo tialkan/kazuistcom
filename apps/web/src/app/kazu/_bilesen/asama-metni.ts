@@ -3,6 +3,7 @@ import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   acikIsler,
   isSirasi,
+  insanlaDeney,
   izinGerekir,
   metinMaddeleri,
   sayilmayan,
@@ -33,8 +34,8 @@ export type AsamaMetni = {
   alan?: Record<string, AlanMetni>;
 };
 /**
- * A master's proposal shares the fields of the doctoral one; its text and jobs are its own. At the defence only hints
- * differ, by level and by method: the label goes to the model with the answer, the hint does not. The labels of the data
+ * A master's proposal shares the fields of the doctoral one; its text and jobs are its own. There and at the defence only
+ * hints differ, by level and by method: the label goes to the model with the answer, the hint does not. The labels of the data
  * stage may follow the method, because nothing of that stage is sent. With published texts only, the stage is about
  * sources; with a permission, its first job no longer invites a change of the approved instrument.
  */
@@ -44,14 +45,18 @@ export function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
   if (id === 'oneri') {
     const { alan } = Y.asama.oneri;
     const gorunen = gorunenAlanlar(id, Object.keys(alan), y);
+    const yol = yontem && Y.yontem.oneri[insanlaDeney(y) ? 'nicel' : yontem];
+    const metinler = yol ? { ...alan, yontem: { ...alan.yontem, ipucu: yol } } : alan;
     return {
       ...(yl ? Y.asamaYl.oneri : Y.asama.oneri),
-      alan: Object.fromEntries(Object.entries(alan).filter(([k]) => gorunen.includes(k))),
+      alan: Object.fromEntries(Object.entries(metinler).filter(([k]) => gorunen.includes(k))),
     };
   }
   if (id === 'savunma') {
     const m = Y.asama.savunma;
-    const orneklem = yontem && (Y.yontem.savunma as Partial<Record<Yontem, string>>)[yontem];
+    const orneklem = insanlaDeney(y)
+      ? Y.yontem.uygulama.savunma
+      : yontem && (Y.yontem.savunma as Partial<Record<Yontem, string>>)[yontem];
     return {
       ...m,
       alan: {
@@ -67,9 +72,9 @@ export function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
     return { ...m, alan: { ...m.alan, cozum: { ...m.alan.cozum, etiket: Y.yontem.veri.derleme.cozum } } };
   }
   if (id === 'veri') {
-    const m = izinGerekir(y) ? izinliVeri(yontem) : Y.asama.veri;
+    const m = izinGerekir(y) ? izinliVeri(insanlaDeney(y) ? 'nicel' : yontem) : Y.asama.veri;
     if (!yontem) return m;
-    const f: YontemFarki = Y.yontem.veri[yontem];
+    const f: YontemFarki = insanlaDeney(y) ? Y.yontem.uygulama.veri : Y.yontem.veri[yontem];
     return {
       ...m,
       is: { ...m.is, ...(izinGerekir(y) ? {} : { '1': f.deneme }), ...(f.plan ? { '2': f.plan } : {}) },

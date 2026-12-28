@@ -5,6 +5,7 @@
  */
 import {
   gorunenAsamalar,
+  insanlaDeney,
   isAcik,
   IZIN_HEPSI,
   izinEksik,
@@ -53,7 +54,7 @@ export function gorunenAlanlar(id: AsamaId, alanlar: readonly string[], y: Yolcu
   const m = yontemi(y);
   return alanlar.filter((k) => {
     const kime = YONTEM_ALANI[k];
-    return !kime || (m !== null && kime.includes(m)) || yazili(y, id, k);
+    return !kime || (m !== null && kime.includes(m)) || (k === 'arac' && insanlaDeney(y)) || yazili(y, id, k);
   });
 }
 

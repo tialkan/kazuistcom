@@ -48,6 +48,13 @@ for (const [ad, duzey, alanlar, yeterlikTarihi = ''] of [
     'yl',
     { 'izinler.veri': 'yayin', 'izinler.kaynaklar': 'yayin', 'kur.yontem': 'derleme' },
   ],
+  ['an experiment with people', 'yl', { ...INSAN, 'kur.yontem': 'deney' }],
+  // Published texts have changed the method.
+  [
+    'published texts after a survey',
+    'yl',
+    { 'izinler.veri': 'yayin', 'izinler.kaynaklar': 'yayin', 'kur.yontem': 'nicel' },
+  ],
   // The tallest screens: every source ticked, and the committee's refusal with all that follows from it.
   [
     'a refused proposal with data from everywhere',

@@ -320,6 +320,19 @@ export function yontemi(y: Yolculuk): Yontem | null {
   return yayinaDayali(y) ? (YAYIN_YONTEMLERI.find((v) => v === secilen) ?? 'metin') : secilen;
 }
 
+/** The answer that waits unused because only published texts are read now, so that the page can say it. */
+export function yontemDegisti(y: Yolculuk): { eski: Yontem; yeni: Yontem } | null {
+  const eski = YONTEMLER.find((v) => v === y.alanlar[YONTEM]);
+  const yeni = yontemi(y);
+  return eski && yeni && eski !== yeni ? { eski, yeni } : null;
+}
+/** "Experiment" stands for a laboratory; with people in it the questions are those of an intervention. */
+export const insanlaDeney = (y: Yolculuk): boolean =>
+  yontemi(y) === 'deney' && veriKaynaklari(y).includes('insan');
+/** Groups, practitioner and loss are asked about where an intervention with people is possible. */
+export const uygulamaSorulur = (y: Yolculuk): boolean =>
+  yontemi(y) === 'nicel' || yontemi(y) === 'karma' || insanlaDeney(y);
+
 /** A permission is needed and the student has not said that all of them came; finishing the stage does not change that. */
 export const izinEksik = (y: Yolculuk): boolean => izinGerekir(y) && !y.isler[HEPSI];
 /** The student has said that a permission is still to come. */
@@ -551,12 +564,14 @@ export function enstituAdresi(y: Yolculuk): string | null {
 }
 
 /** Jobs of every semester; the semester is in the key, so a new one starts with empty boxes. */
-export type DonemIsi = 'izleme' | 'kayit' | 'gorusme' | 'ozet';
+export type DonemIsi = 'yontemDersi' | 'izleme' | 'kayit' | 'gorusme' | 'ozet';
 /**
  * The monitoring stage never becomes the next job (`YANINDA`), so its report is a job of the semester: from the accepted
- * proposal until the thesis is handed in (21/4).
+ * proposal until the thesis is handed in (21/4). A master's proposal comes before the courses, so the course on method is
+ * one too until it is taken.
  */
 export const donemIsleri = (y: Yolculuk): readonly DonemIsi[] => [
+  ...(y.duzey === 'yl' && !y.tamam.dersler && !y.isler['dersler.3'] ? (['yontemDersi'] as const) : []),
   ...(y.duzey !== 'yl' && y.tamam.oneri && !y.tamam.izleme && !y.tamam.teslim ? (['izleme'] as const) : []),
   'kayit',
   'gorusme',

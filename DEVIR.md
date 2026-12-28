@@ -1,3 +1,14 @@
+## 28 Aralık 2026, tez-danismani: yöntem sorularının kalanı (tez-danismani/yontem-2, D1)
+
+- İnsanla deney: `insanlaDeney` ("deney" ile "İnsandan" birlikte) ve `uygulamaSorulur` `yolculuk.ts`'tedir. Metni `yontem.uygulama`.
+  Veri kaynağı öneriden sonra işaretlendiği için asıl yönlendirme yöntem seçeneğinin açıklamasındadır.
+- Yöntem alanının ipucu yönteme göre değişir (`yontem.oneri`), etiket değişmez: etiket modele gider, ipucu gitmez.
+- Kaynak "yalnız yayımlanmış metin" olunca değişen yöntem ekranda yazar (`yontemDegisti`); kayıt değişmez.
+- Bakanlık yönergesinin maddeleri 28 Aralık'ta birincil metinden yeniden okundu. Süre yazan her madde `yolculuk.test.ts` listesindedir.
+- Veri kaynağı sorusunun notu 375 px'te en uzun ekranlardandır; uzatmadan önce `KAZU_OLCUM=1` ile `kazu-soru.spec.ts` çalıştırın.
+- Açık: `istem.ts` konu görevi "evet ya da hayır ile bitiyor mu?" ölçütünü taşıyor; değiştirmek `eval/danisman` ölçümü ister. Tez
+  iskeleti için `docs/istekler/tez-danismani-tez-iskeleti.md`.
+
 ## 28 Aralık 2026, tez-danismani: izin işareti, konu bulmanın kapısı ve danışman listesi (tez-danismani/ikinci-tur, C)
 
 - İzin uyarısını yalnız `izinler.hepsi` işi kaldırır; tarih ve sayı kaldırmaz. `izin.bekliyor` işareti "İzni bekliyorum" durumudur.
