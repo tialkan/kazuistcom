@@ -1,11 +1,12 @@
 /**
- * Personal data in a student's text that the shared rules miss (packages/casuist names.ts, which /ara uses too, stays as it
- * is): more names, names by what stands around them, birth dates, addresses and personal numbers. An author, an
- * institution, a statute, a case name or a place is left alone, since Kazu cannot comment on a thesis without them. What a
- * rule cannot decide is not masked but returned as `soru`, and the student decides before anything is sent.
+ * Personal data in a student's text that the shared rules (packages/casuist names.ts and packages/ai-gateway pii.ts, which
+ * /ara uses too) miss, for Kazu only: more names, names by what stands around them, birth dates, addresses and personal
+ * numbers. An author, an institution, a statute, a case name or a place is left alone, since Kazu cannot comment on a
+ * thesis without them. What a rule cannot decide is not masked but returned as `soru`, and the student decides before
+ * anything is sent.
  */
 import { nameSpans } from '@kazuist/casuist/validator';
-import { ADLAR, CIFT_ANLAMLI } from './adlar.ts';
+import { ADLAR, CIFT_ANLAMLI, SOYADI_DA } from './adlar.ts';
 
 export interface Parca {
   start: number;
@@ -36,7 +37,15 @@ const YER = kume(
 /** Beginnings of the nouns that close the name of an institution, a rule, a street or a scale. */
 const KURUM =
   /^(?:üniversite|enstitü|fakülte|okul|ilkokul|ortaokul|anaokul|kolej|lise|vakf|vakıf|derne|hastane|merkez|klini|müze|kütüphane|cadde|soka|bulvar|mahalle|meydan|park|köprü|havaliman|stad|baraj|bakanlı|başkanlı|müdürlü|kurul|kurum|kuruluş|konsey|plaza|teknik|eğitim|sağlık|bilişim|bilim|sistem|ulusal|mahkeme|daire|kanun|yasa|yönetmeli|yönerge|genelge|sözleşme|protokol|tüzü|bildirge|belge|rapor|hukuk|hakk|hakları|suç|ölçe|envanter|anket|form|test|akademi|birli|oda|parti|sendika|holding|şirket|gazete|dergi|yayın|kitab|devlet|cumhuriyet|imparator|denizi|dağ|göl|nehr|ova|köy|ilçe|semt|bölge|belediye|valili|kaymakam|proje|program|planı|savaş|antlaşma|ödül|kupa|tiyatro|sinema|hareket|dönem|devri(?!m)|teori|kuram|model|yöntem|ilke|dava|karar|başvuru)/u;
+/** The short ones also begin surnames ("Dağdelen"), so only an ending may follow them. */
+const KISA_KURUM = /^(?:dağ|göl|ova|köy|oda|park|suç|form|test|semt|dava|karar|ilke|plan)/u;
 const OKUL = /^(?:ilkokul|ortaokul|anaokul|kreş|lise|klini|merkez|hastane|huzurev|dershane|kurs)/u;
+/** Words of the sentence, not of a name; when the student marks one along with a name, only the name is looked for. */
+const SIRADAN = kume(
+  'ben sen o biz siz onlar bana sana ona bize size onlara beni seni onu bizi sizi onları benim senin onun bizim sizin onların bu şu bunu bunun buna şunu burada orada şimdi sonra önce ardından ayrıca ancak fakat ama çünkü böylece yine hem ya da de ki ne nasıl neden hangi kim daha en çok az her hiç bazı birçok bütün tüm bir iki üç dört beş altı yedi sekiz dokuz on ilk son ikinci üçüncü diğer öbür başka yalnız sadece belki artık bugün dün yarın sabah akşam geçen gelen özel genel yeni eski büyük küçük ile ve veya ise için gibi kadar göre olan sayın bay bayan prof dr doç yrd arş gör öğr uzm av',
+);
+const KURUM_SOZU =
+  /^(?:üniversite|enstitü|fakülte|(?:ilk|orta|ana)?okul|lise|kreş|kolej|hastane|merkez|klini[kğ]|kurs|dershane|vak[ıf]f?|derne[kğ]|müze|mahalle|sokak|cadde|şirket|holding|belediye)(?:ler|lar)?(?:s?[ıiuü])?(?:n?[dt][ae]n?|n?[ıiuü]n|n?[yae])?$/u;
 /** The sentence speaks of someone who was met, not of someone who was read. */
 const TANISMA =
   /(?<!\p{L})(?:bana|beni|benim|benimle|bize|bizimle|görüştü|görüşme|görüşül|konuştu|anlat|söyledi|dedi|ağla|cevapla|yanıtla|katılımcı|görüşmeci|öğrencim|danışman|hasta(?!\p{L})|yaşında|oturuyor|yaşıyor|çalışıyor|listede)/u;
@@ -46,7 +55,7 @@ const EK = "(?:['’]\\p{L}+)?";
 const BIR_AD = `\\p{Lu}[\\p{L}.]*(?:[ \\t]\\p{Lu}[\\p{L}.]*){0,3}`;
 /** "(2019)", ", 2015: 42", "ve Ali Çelik (2021)", "vd. (2020)", "ve ark. (2019)". */
 const YAZAR_YIL = new RegExp(
-  `^${EK}(?:(?:,| ve| &|;)[ ]${BIR_AD}${EK}){0,3}(?:,? (?:ve )?(?:vd|ark|diğ|diğerleri|arkadaşları)\\p{L}*\\.?${EK})?(?:[ ]?[(\\[]|,[ ])${YIL}(?!\\d)`,
+  `^${EK}(?:(?:,| ve| &|;)[ ]${BIR_AD}${EK}){0,3}(?:,? (?:ve )?(?:vd|ark|diğ|diğerleri|arkadaşları)\\p{L}*\\.?${EK})?(?:[ ]?[(\\[]|,[ ])${YIL}(?!\\d|['’]\\p{L}| (?:yıl|sene|doğum|yaz|kış|bahar))`,
   'u',
 );
 /** "Kemal Oğuzman, Borçlar Hukuku, İstanbul 2020" */
@@ -64,6 +73,11 @@ const TAMLANAN =
 /** "GitHub", "EndNote": a product, not a surname. */
 const BASKA = /\p{Ll}\p{Lu}/u;
 const TUMU = /^\p{Lu}{2,}$/u;
+/** A judgement of a court, by its slash or its "v.": a single given name may stand there. */
+const TARAF = /^(?: ?\/ ?\p{Lu}| v\.? \p{Lu})/u;
+/** The sentence tells the life of a person: no author is spoken of so, even with a year behind the name. */
+const OZEL_HAYAT =
+  /(?<!\p{L})(?:bana (?!göre)|bize (?!göre)|beni |benimle|bizimle|evinde|evimde|eşi(?!t)|kocası|karısı|yaşında|doğumlu|boşan|ağla|taburcu|görüştüğüm|konuştuğum)/u;
 const BAGLAC = kume('ile ve için veya ise gibi olan bir bu');
 
 interface Soz {
@@ -79,14 +93,14 @@ interface Soz {
 
 function sozler(t: string): Soz[] {
   const out: Soz[] = [];
-  for (const m of t.matchAll(/(\p{L}+)(['’]\p{L}+)?/gu)) {
+  for (const m of t.matchAll(/(\p{L}[\p{L}\p{M}]*)(['’]\p{L}+)?/gu)) {
     const s = m.index;
     const govde = m[1] ?? '';
     const once = out.at(-1);
     out.push({
       s,
       e: s + govde.length,
-      k: kucult(govde),
+      k: kucult(govde.normalize('NFC')),
       buyuk: /^\p{Lu}/u.test(govde),
       ekli: !!m[2],
       bitisik: !!once && !once.ekli && /^[ \t\u00a0]+$/.test(t.slice(once.e, s)),
@@ -95,6 +109,13 @@ function sozler(t: string): Soz[] {
   return out;
 }
 
+/** Case endings and possessives that may follow a name without an apostrophe. */
+const EKLER =
+  /^(?:l[ae]r)?(?:[ıiuü]?m(?:[ıiuü]z)?|[ıiuü]?n[ıiuü]z|s?[ıiuü])?(?:n?[dt][ae](?:n|k[ıi]\p{L}{0,4})?|n?[ıiuü]n|[yn]?[ıiuüae]|y?l[ae]|c[ae])?$/u;
+const kurumMu = (k: string) => {
+  const kisa = KISA_KURUM.exec(k)?.[0];
+  return kisa ? EKLER.test(k.slice(kisa.length)) : KURUM.test(k);
+};
 const listede = (k: string) => ADLAR.has(k) || CIFT_ANLAMLI.has(k);
 
 /** The sentence around a place, not further than 200 characters away. */
@@ -165,17 +186,41 @@ const KURALLAR: { label: string; re: RegExp; kosul?: (m: string, satir: string) 
 ];
 
 export interface Bulunan {
+  /** In reading order; they may overlap, and the scrubber hides overlapping ones as one. */
   gizle: Parca[];
   /** Words that may name a person and are not masked, as they stand in the text, each once. */
   soru: string[];
 }
+/** One text, looked at by itself. */
+interface Bakis {
+  t: string;
+  w: Soz[];
+  gizle: Parca[];
+  soru: Parca[];
+  /** Words of the names that were masked, in lower case. */
+  adlar: Set<string>;
+}
 
-export function kisiler(t: string): Bulunan {
+/** Which places of a text are hidden; a list of spans would be read again for every word of a long text. */
+const ortu = (t: string, parcalar: readonly Parca[] = []) => {
+  const yer = new Uint8Array(t.length);
+  const ekle = (p: Parca) => void yer.fill(1, p.start, p.end);
+  parcalar.forEach(ekle);
+  return { ekle, var: (p: Parca) => !yer.subarray(p.start, p.end).includes(0) };
+};
+/** First word of a sentence, a line or the text. */
+const basta = (t: string, s: number) => !/[^\s.!?]\s*$/u.test(t.slice(Math.max(0, s - 3), s));
+
+function bak(t: string): Bakis {
   const gizle: Parca[] = [];
-  const soru = new Set<string>();
+  const soru: Parca[] = [];
+  const gizli = ortu(t);
   const ekle = (p: Parca) => {
-    if (!gizle.some((x) => p.start < x.end && p.end > x.start)) gizle.push(p);
+    if (gizli.var(p)) return;
+    gizle.push(p);
+    gizli.ekle(p);
   };
+  const sor = (start: number, end: number) => soru.push({ start, end });
   for (const { label, re, kosul } of KURALLAR)
     for (const m of t.matchAll(re)) {
       const satir =
@@ -197,12 +242,19 @@ export function kisiler(t: string): Bulunan {
     }
     return d;
   };
+  /** The words of the sentence at the head of a phrase are left out of the question. */
+  const sorAd = (d: readonly Soz[]) => {
+    const bas = d.findIndex((y, j) => j === d.length - 1 || !SIRADAN.has(y.k));
+    const ilk = d[bas];
+    const son = d.at(-1);
+    if (ilk && son && son.e - ilk.s > 1) sor(ilk.s, son.e);
+  };
   const adlar = new Set<string>();
   const kapat = (d: Soz[]) => {
     const son = d.at(-1);
     if (!son || !d[0]) return;
     ekle({ start: d[0].s, end: son.e });
-    for (const x of d) if (x.k.length > 3) adlar.add(x.k);
+    for (const x of d) if (!SIRADAN.has(x.k)) adlar.add(x.k);
   };
   for (const p of nameSpans(t)) {
     // Only the ones behind a title: given names are looked at below, with what stands around them.
@@ -211,7 +263,7 @@ export function kisiler(t: string): Bulunan {
     if (!anilan(t, p.end)) {
       ekle(p);
       for (const x of w)
-        if (x.s >= p.start && x.e <= p.end && x.k.length > 3 && !YER.has(x.k)) adlar.add(x.k);
+        if (x.s >= p.start && x.e <= p.end && !SIRADAN.has(x.k) && !YER.has(x.k)) adlar.add(x.k);
     }
   }
 
@@ -227,12 +279,11 @@ export function kisiler(t: string): Bulunan {
         kapat([x]);
         // The next word may be the surname or the verb.
         const s = w[i + 1];
-        if (s?.bitisik && s.k.length > 3) soru.add(t.slice(s.s, s.e));
+        if (s?.bitisik && s.k.length > 3) sor(s.s, s.e);
       }
       continue;
     }
-    if (once?.buyuk && x.bitisik && !yakin && !rol && gizle.some((p) => p.start <= once.s && p.end >= once.e))
-      continue;
+    if (once?.buyuk && x.bitisik && !yakin && !rol && gizli.var({ start: once.s, end: once.e })) continue;
     if ((yakin || rol) && /^\p{Lu}\.[ ]?\p{Lu}\./u.test(t.slice(x.s, x.s + 6))) {
       ekle({
         start: x.s,
@@ -241,21 +292,23 @@ export function kisiler(t: string): Bulunan {
       continue;
     }
     // A sentence may begin with the sign itself, or with a word that only looks like the first half of a name.
-    if (!yakin && !rol && (YAKIN.has(x.k) || ROL.has(x.k)) && !KURUM.test(w[i + 1]?.k ?? '')) continue;
+    if (!yakin && !rol && (YAKIN.has(x.k) || ROL.has(x.k)) && !kurumMu(w[i + 1]?.k ?? '')) continue;
     const d = dizi(i);
     const sonraki = w[i + d.length];
-    const kurum = d.findIndex((y, j) => j > 0 && KURUM.test(y.k));
+    const kurum = d.findIndex((y, j) => j > 0 && kurumMu(y.k));
     if (
       kurum > 0 ||
       (sonraki?.bitisik && /^(?:ilçe|mahalle|semt|köyü|cadde|soka|üniversite)/u.test(sonraki.k))
     ) {
       const son = d[kurum];
       if (son && OKUL.test(son.k) && !YER.has(x.k) && !d.some((y) => /^(?:ulusal|tez|veri|yök)$/u.test(y.k)))
-        soru.add(t.slice(x.s, son.e));
+        sorAd(d.slice(0, kurum + 1));
       // The words up to the noun are the name of the institution, not of a person.
       i += Math.max(kurum, 0);
       continue;
     }
+    // "... İLE GÖRÜŞME" in a heading typed in capitals.
+    if (BAGLAC.has(x.k)) continue;
     if (YER.has(x.k) && !(CIFT_ANLAMLI.has(x.k) && d.length > 1)) continue;
     if (TARIHI.has(x.k) && !yakin && d.length > 1) {
       i += d.length - 1;
@@ -292,19 +345,27 @@ export function kisiler(t: string): Bulunan {
     }
     const metin = t.slice(x.s, son.e);
     if (yakin) {
-      if (!KURUM.test(x.k) && (ad || (x.k.length > 2 && !/^\p{Lu}{2,4}$/u.test(metin)))) kapat(kisi);
+      if (!kurumMu(x.k) && (ad || (x.k.length > 2 && !/^\p{Lu}{2,4}$/u.test(metin)))) kapat(kisi);
       continue;
     }
     if (hitap === 1 || hitap === 2) {
       if (ad) kapat(d.slice(0, hitap));
-      else if (!KURUM.test(x.k)) soru.add(t.slice(x.s, d[hitap - 1]?.e));
+      else if (!kurumMu(x.k)) sorAd(d.slice(0, hitap));
       continue;
     }
     if (sonraki && ADLI.has(sonraki.k) && ROL.has(w[i + d.length + 1]?.k ?? '')) {
       if (x.k.length > 2) kapat(kisi);
       continue;
     }
-    if (anilan(t, son.e)) {
+    // "Rukiye (2023)" is no author: a source is cited by its surname. "KAYA, Mehmet (2015)" is one, and so is a case.
+    const tekAd =
+      n === 1 &&
+      ADLAR.has(x.k) &&
+      !SOYADI_DA.has(x.k) &&
+      !(once?.buyuk && !ADLAR.has(once.k) && /^, ?$/.test(ara)) &&
+      !TARAF.test(t.slice(son.e, son.e + 8));
+    if (!rol && !tekAd && anilan(t, son.e)) {
+      if (OZEL_HAYAT.test(cumle(t, x.s, son.e))) sorAd(kisi);
       i += n - 1;
       continue;
     }
@@ -315,7 +376,7 @@ export function kisiler(t: string): Bulunan {
     if (n > 1 && ad) {
       // "Ege Bölgesi", "Savaş Sonrası": a word with a compound's ending after a name that is also a word.
       if (ADLAR.has(x.k) || listede(d[1]?.k ?? '') || !TAMLANAN.test(d[1]?.k ?? '')) kapat(kisi);
-      else if (TANISMA.test(cumle(t, x.s, son.e))) soru.add(metin);
+      else if (TANISMA.test(cumle(t, x.s, son.e))) sorAd(kisi);
       i += n - 1;
       continue;
     }
@@ -323,33 +384,162 @@ export function kisiler(t: string): Bulunan {
     if (n === 1 && ad) {
       const tanisma = TANISMA.test(c) || (x.ekli && /^['’]y?[ae] göre/u.test(t.slice(x.e, x.e + 10)));
       if (ADLAR.has(x.k) && tanisma) kapat(kisi);
-      else if (ADLAR.has(x.k) || (tanisma && (x.ekli || (!!once?.k && !/[.!?\n]/u.test(ara)))))
-        soru.add(metin);
+      else if (ADLAR.has(x.k) || (tanisma && (x.ekli || (!!once?.k && !/[.!?\n]/u.test(ara))))) sorAd(kisi);
       continue;
     }
-    if (n > 1 && TANISMA.test(c) && !kisi.some((y) => KURUM.test(y.k))) soru.add(metin);
+    if (n > 1 && TANISMA.test(c) && !kisi.some((y) => kurumMu(y.k))) sorAd(kisi);
     if (n > 1) i += n - 1;
   }
 
-  // Somebody masked once is masked again when only one of the names is used.
-  if (adlar.size)
-    for (const x of w) {
-      if (!x.buyuk || !adlar.has(x.k) || anilan(t, x.e)) continue;
-      const basta = !/[^\s.!?]\s*$/u.test(t.slice(Math.max(0, x.s - 3), x.s));
-      if (ADLAR.has(x.k) || x.ekli || !basta) {
-        const sonra = w[w.indexOf(x) + 1];
-        if (!(sonra?.bitisik && KURUM.test(sonra.k))) ekle({ start: x.s, end: x.e });
-      }
-    }
-  const acik = [...soru].filter((s) => !gizle.some((p) => !p.label && t.slice(p.start, p.end).includes(s)));
-  return { gizle: gizle.sort((a, b) => a.start - b.start), soru: acik };
+  return { t, w, gizle, soru, adlar };
 }
 
-/** Every place where the student's own choice of words stands. */
-export function secilenler(t: string, secilen: readonly string[]): Parca[] {
+/** One spelling for a word typed with or without the Turkish letters of the capital i. */
+const kat = (k: string) => k.replace(/ı/gu, 'i');
+/** Where the stem ends in the text, or -1 when the token is another word. */
+function kokBiter(t: string, x: Soz, kok: string): number {
+  const k = kat(x.k);
+  if (!k.startsWith(kok)) return -1;
+  const kalan = k.slice(kok.length);
+  // A capital says that it is a name; in lower case only an ending may follow ("dede", not "dedektif").
+  if (kalan && !(x.buyuk || EKLER.test(kalan))) return -1;
+  // Letters written with a separate accent take more than one place in the text.
+  let e = Math.min(x.e, x.s + kok.length);
+  while (e < x.e && kat(kucult(t.slice(x.s, e).normalize('NFC'))) !== kok) e++;
+  return e;
+}
+
+/** What the student marked, as words to look for: `hep` hides the word wherever it stands, otherwise it is asked about. */
+interface Aranan {
+  kok: string;
+  hep: boolean;
+}
+
+/** Every place where the marked words stand together, in any case and with any ending. */
+function birlikte(b: Bakis, kokler: readonly string[]): Parca[] {
   const out: Parca[] = [];
-  for (const s of secilen)
-    for (let i = t.indexOf(s); s && i >= 0; i = t.indexOf(s, i + s.length))
-      if (!/[\p{L}\p{N}]/u.test(t[i - 1] ?? '')) out.push({ start: i, end: i + s.length });
+  const son = kokler.length - 1;
+  for (let i = 0; i + son < b.w.length; i++) {
+    let e = -1;
+    for (let j = 0; j <= son; j++) {
+      const x = b.w[i + j] as Soz;
+      const kok = kokler[j] as string;
+      if (j < son ? kat(x.k) !== kok : (e = kokBiter(b.t, x, kok)) < 0) break;
+      if (j && !/^\s+$/u.test(b.t.slice((b.w[i + j - 1] as Soz).e, x.s))) {
+        e = -1;
+        break;
+      }
+    }
+    if (e >= 0) out.push({ start: (b.w[i] as Soz).s, end: e });
+  }
   return out;
 }
+
+/**
+ * The words of a marked phrase one by one, since a person is seldom called by the whole name twice. Words of the sentence
+ * and the noun of an institution stay out. A word that the text also uses in lower case may be a common one that only
+ * began the sentence, or a part of an institution's name: hiding it everywhere is then the student's decision.
+ */
+function sozleri(bakislar: readonly Bakis[], secilen: readonly string[]): Aranan[] {
+  const out = new Map<string, boolean>();
+  for (const s of secilen) {
+    const d = sozler(s);
+    const kurum = d.some((x) => KURUM_SOZU.test(x.k));
+    const kokler = d.map((x) => kat(x.k));
+    for (const [i, x] of d.entries()) {
+      const kok = kokler[i] as string;
+      if (d.length > 1) {
+        if (kok.length < 2 || [SIRADAN, ROL, YAKIN, HITAP, ADLI].some((l) => l.has(x.k))) continue;
+        if (KURUM_SOZU.test(x.k)) continue;
+      }
+      const kucuk = () => bakislar.some((b) => b.w.some((y) => !y.buyuk && kokBiter(b.t, y, kok) >= 0));
+      const ilk = () =>
+        i === 0 && bakislar.every((b) => birlikte(b, kokler).every((p) => basta(b.t, p.start)));
+      const belirsiz =
+        d.length > 1 &&
+        !ADLAR.has(x.k) &&
+        ((YER.has(x.k) && !CIFT_ANLAMLI.has(x.k)) || ((kurum || ilk()) && kucuk()));
+      out.set(kok, !belirsiz || !!out.get(kok));
+    }
+  }
+  return [...out].map(([kok, hep]) => ({ kok, hep }));
+}
+
+/**
+ * Personal data in all fields of one request. A name that is masked in one field, and a word that the student marked, are
+ * looked for in the others too. `soru` also holds what was marked, so that it can be let go again.
+ */
+export function kisileriBul(metinler: readonly string[], secilen: readonly string[] = []): Bulunan[] {
+  const bakislar = metinler.map(bak);
+  const adlar = new Set(bakislar.flatMap((b) => [...b.adlar]));
+  const kucukler = new Set(bakislar.flatMap((b) => b.w.filter((x) => !x.buyuk).map((x) => x.k)));
+  const arananlar = sozleri(bakislar, secilen);
+  const secimler = secilen.map((s) => ({ s, kokler: sozler(s).map((x) => kat(x.k)) }));
+  return bakislar.map((b) => {
+    const { t, w } = b;
+    const gizle = [...b.gizle];
+    const soru = [...b.soru];
+    const gizli = ortu(t, gizle);
+    const sakla = (p: Parca) => {
+      gizle.push(p);
+      gizli.ekle(p);
+    };
+    /** The masked name at the head of the word: the word itself, or what stands before an ending. */
+    const adi = (x: Soz): string => {
+      if (adlar.has(x.k)) return x.k;
+      for (let n = x.buyuk ? x.k.length - 1 : 0; n > 3; n--)
+        if (adlar.has(x.k.slice(0, n)) && EKLER.test(x.k.slice(n))) return x.k.slice(0, n);
+      return '';
+    };
+    for (const [i, x] of w.entries()) {
+      // Somebody masked once is masked again when only one of the names is used, here or in another field.
+      const ad = adi(x);
+      const yer = { start: x.s, end: ad ? kokBiter(t, x, kat(ad)) : x.e };
+      if (!ad || gizli.var(yer)) continue;
+      // The whole run of capitalised words decides whether an institution or a source is named here.
+      let j = i;
+      while (j < i + 3 && !w[j]?.ekli && w[j + 1]?.bitisik && w[j + 1]?.buyuk) j++;
+      if (w.slice(i + 1, j + 1).some((y) => kurumMu(y.k))) continue;
+      const net = ADLAR.has(ad);
+      const tek = j === i;
+      const kaynak = anilan(t, (w[j] as Soz).e) && !(tek && net && !SOYADI_DA.has(ad));
+      if (kaynak && !tek) {
+        // The whole name of somebody who is masked, or an author who only shares a part of it.
+        if (w.slice(i, j + 1).every((y) => adlar.has(y.k))) sakla({ start: x.s, end: (w[j] as Soz).e });
+        continue;
+      }
+      const cift = CIFT_ANLAMLI.has(ad);
+      // A surname that is a word too, at the start of a sentence, a very short one, or one that is cited: only the
+      // student can tell.
+      const belli =
+        !(kaynak && tek) &&
+        (net || (x.buyuk && ad.length > 3 && (x.ekli || !basta(t, x.s) || !(cift || kucukler.has(ad)))));
+      if (belli) sakla(yer);
+      else if (x.buyuk ? ad.length > 1 : ad.length > 3 && !cift) soru.push(yer);
+    }
+    const kendi: Parca[] = secimler.flatMap(({ kokler }) => (kokler.length > 1 ? birlikte(b, kokler) : []));
+    const gecen = new Set<string>();
+    for (const x of w)
+      for (const { kok, hep } of arananlar) {
+        const end = kokBiter(t, x, kok);
+        if (end < 0) continue;
+        (hep ? kendi : soru).push({ start: x.s, end });
+        gecen.add(kok);
+      }
+    const acik = soru
+      .filter((p) => !gizli.var(p))
+      .sort((a, c) => a.start - c.start)
+      .map((p) => t.slice(p.start, p.end));
+    const isaretli = secimler
+      .filter(
+        ({ kokler }) => kokler.some((k) => gecen.has(k)) || (kokler.length > 1 && birlikte(b, kokler).length),
+      )
+      .map(({ s }) => s);
+    return {
+      gizle: [...gizle, ...kendi].sort((a, c) => a.start - c.start),
+      soru: [...new Set([...acik, ...isaretli])],
+    };
+  });
+}
+
+export const kisiler = (t: string): Bulunan => kisileriBul([t])[0] as Bulunan;
