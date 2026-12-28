@@ -769,10 +769,14 @@ function IzinDurumu({
       <p id="kazu-izin-sor">
         <strong>{T.baslik}</strong>
       </p>
-      <p>
-        {T.ne} {Y.izin.kisa}
-      </p>
-      <p>{Y.izin.hangileri}</p>
+      <p>{T.ne}</p>
+      <p>{Y.izin.hangileri.giris}</p>
+      <ul>
+        {Object.values(Y.izin.hangileri.liste).map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
+      <p>{Y.izin.kisa}</p>
       <p className="kazu-sor__eylem">
         <button type="button" className="kazu-ikincil" onClick={() => onCevap(true)}>
           {T.evet}

@@ -443,6 +443,28 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   }
 }
 
+/* The smallest phones: the slip with its link stays clear of the bar. */
+@media (max-width: 360px), (max-height: 560px) {
+  .kzw .kzw-soz {
+    padding: 8px 14px;
+  }
+  .kzw .kzw-soz h1 {
+    margin-bottom: 4px;
+  }
+  .kzw .kzw-soz p + p {
+    margin-top: 3px;
+  }
+}
+@media (max-height: 560px) {
+  .kzw .kzw-soz p:nth-last-child(-n + 2) {
+    display: inline;
+  }
+  .kzw-soz .kzw-konu {
+    margin-left: 6px;
+    padding: 2px 0;
+  }
+}
+
 /* Launch countdown */
 .kzw-geri-sayim {
   position: absolute;

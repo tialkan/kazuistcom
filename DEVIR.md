@@ -1,3 +1,18 @@
+## 28 Aralık 2026, tez-danismani: izin işareti, konu bulmanın kapısı ve danışman listesi (tez-danismani/ikinci-tur, C)
+
+- İzin uyarısını yalnız `izinler.hepsi` işi kaldırır; tarih ve sayı kaldırmaz. `izin.bekliyor` işareti "İzni bekliyorum" durumudur.
+  İzin eksikken `simdiki` veri aşamasını vermez. İşaretsiz tamamlanmış eski kayıtta `izinSorulur` doğrudur ve haritada bir kez
+  sorulur; kayıt cevaba kadar değişmez.
+- Tam uyarının çıktığı ekranlar `YolSorusu.tsx` `TAM_UYARI`'dadır; öbürlerinde tek satır çıkar. Yeni veri ekranı eklenirse oraya bakın.
+- `kazu.konu.v1` kaydına `secilen` eklendi: yol haritası yokken seçilen aday, kurulunca `YolTeklifi.tsx` ile önerilir. Aktarma
+  yalnız boş alanlara yazar; eşleme `konu-yola.ts` `KARSILIK`'tadır.
+- Yeni anahtar `kazu.taslak.tarih.v1` (son açılış günü) çerez metninde ve envanterdedir. Eski taslakta gün görünmez.
+- `/kazu/konu` adresi yalnız soru numarası taşır (`#1`..`#8`); aday kimliği `history.state`'tedir.
+- Word sayfası yazıcısı ortaktır: `_cekirdek/sayfa-docx.ts`.
+- Ana sayfada üst çubuk DOM'da metinden önce gelir; Tab sırası logo, yol haritası, masa, konu bağlantısıdır.
+- Playwright WebKit'te `/kazu/konu` yenilenince `load` olayı bazen hiç gelmiyor. Bekleyen istek yok ve sayfa çalışıyor; başka bir
+  sayfadan gelip yenilemek yetiyor. Nedeni bulunmadı, gerçek Safari'de bakılmadı.
+
 ## 28 Aralık 2026, tez-danismani: yol haritasında tek iş, ekranda tek soru (tez-danismani/kisa-yol, B)
 
 - `/kazu/yol` artık tek işle açılır; aşamalar, dönem işleri, enstitü kuralları ve yedek altında kapalıdır. Aşama en çok beş soru

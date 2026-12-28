@@ -163,7 +163,7 @@ test('every open question is for the advisor: the next job is the meeting, with 
   const inen = page.waitForEvent('download');
   await kart.getByRole('button', { name: 'Word olarak indir' }).click();
   const d = await inen;
-  expect(d.suggestedFilename()).toBe('Danışmanıma soracaklarım.docx');
+  expect(d.suggestedFilename().normalize('NFC')).toBe('Danışmanıma soracaklarım.docx');
   const yol = test.info().outputPath('liste.docx');
   await d.saveAs(yol);
   const m = parcalar(readFileSync(yol)).get('word/document.xml') ?? '';
@@ -186,8 +186,7 @@ test('the list is copied, or shown to be copied by hand where the browser refuse
   await simdi(page).getByRole('button', { name: 'Listeyi aç' }).click();
   const kopyala = page.getByRole('button', { name: 'Listeyi kopyala' });
   await kopyala.click();
-  const metin = page.locator('details textarea');
-  await expect(metin).toHaveAccessibleName('Liste');
+  const metin = page.getByRole('textbox', { name: 'Liste', exact: true });
   await expect(metin).toHaveValue(/Hangi bölümde\?/);
   await page.evaluate(() => ((window as unknown as { izinli: boolean }).izinli = true));
   await kopyala.click();

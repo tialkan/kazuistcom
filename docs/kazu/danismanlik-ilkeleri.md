@@ -238,7 +238,11 @@ kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de 
 
 - Veri insandan ya da kapalı bir kaynaktan geliyorsa izin, veri toplamadan önce yazılı alınır (YÖK Bilimsel Araştırma ve
   Yayın Etiği Yönergesi m. 4/2-ı). Yol haritasında "İzinler" aşaması bu yüzden yazımdan önce gelir.
-- Onay tarihi ve sayısı yazılmadan uyarı kalkmaz; aşamayı "tamamladım" diye işaretlemek de kaldırmaz.
+- Uyarı yalnız öğrenci "Gereken bütün izinler yazılı geldi" işini işaretleyince kalkar (`izinler.hepsi`). Birden çok izin
+  gerekebildiği için bir izne ait tarih ve sayı uyarıyı kaldırmaz; ikisi istenir, ama bulamayan öğrenciyi durdurmaz.
+- İşaret yoksa İzinler "tamamlandı" olmaz, "İzni bekliyorum" olur (`izin.bekliyor`). Bu arada sıradaki iş okuma ve kuramsal
+  bölümdür; veri toplama açılmaz. İşaretsiz tamamlanmış eski kayıtta soru haritada bir kez sorulur, kayıt cevaptan önce değişmez.
+- Uyarı ilk izin ekranında ve verinin toplandığı, denendiği, saklandığı ekranlarda tamdır; öbürlerinde tek satırdır.
 - Veri kaynağı beş seçenektir, birden çoğu işaretlenir ve her birinin notu görünür: insan, kapalı kaynak, kendi ürettiği veri,
   herkese açık veri seti, yalnız yayımlanmış metin. Son seçenek öbürleriyle birlikte işaretlenmez ve aşamayı tek işaretle bitirir.
 - Kalıcı izin uyarısı yalnız insan ve kapalı kaynakta çıkar. Kendi verisini üreten ve açık veri kullanan öğrenciye izin
@@ -257,6 +261,8 @@ kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de 
 
 ### Veri toplama ve çözümleme
 
+- İzin gereken çalışmada soru sırası: çözümleme planı, saklama ve onam, ilk uygulama, ulaşılan, sapma. Plan ve onam veriden önce
+  gelir; izin gerekmeyende sıra değişmez.
 - Aşama, veri kaynağı seçilince izinlerden sonra çıkar. Yalnız yayımlanmış metinle çalışanda adı "Kaynak toplama ve
   çözümleme"dir: üç iş, seçim ve eleme ölçütü; onam, izin ve ham veri işi yoktur. Yöntem sorusu
   yalnız kaynakları okuyup yorumlamayı ya da sayarak veya birleştirerek çözümlemeyi seçtirir (`derleme`, 28 Aralık 2026). Bu aşamadan önceki sürümde
@@ -285,6 +291,13 @@ hiçbir alan danışmanına okutulmadı.
 Doktorada izleme aşaması yazımla yan yana yürür ve sıradaki iş olmaz. Bu yüzden rapor, öneri kabul edildikten teslime kadar
 dönem kartının ilk işidir (m. 21/4) ve işaretlenmemişse sayfanın başında, kapalı kartın dışında söylenir. Teslim aşaması, izleme tamamlanmadıysa üç rapor
 koşulunu (m. 22/3) hatırlatır.
+
+### Danışmana sorulacaklar ve konu bulma
+
+- Aşamanın bütün açık soruları danışman listesindeyse sıradaki iş görüşmedir. Liste kopyalanır ya da Word olarak iner; düzeltme
+  listesinin "soracağım" satırları da içindedir.
+- Konu bulmadaki cevaplar yol haritasının yalnız boş alanlarına, önce gösterilip öğrenci "Bunları yaz" deyince yazılır. Karşılığı
+  olmayan cevap (kimin sorunu, süre) aktarılmaz.
 
 ### Düzeltme listesi
 
