@@ -6,7 +6,8 @@
 - "Bütün izinler geldi" işaretinin yanında hangi kaynaklar için verildiği durur (`izin.kaynak.<kaynak>`). İş kutusunu okuyan ve yazan
   her yer `isIsaretli` ve `isIsaretle` kullanmalıdır; `isler['izinler.hepsi']` tek başına yetmez. Listesiz eski işaret geçerlidir.
 - `cevaplariCoz` yalnız bilinen adımları ve en yeni 200 bölüm cevabını okur; kalanı `atlananCevap` sayar, ekran söyler, sonraki kayıtta
-  silinir. 2.000 cevaplı dosyada açılış (Chrome, ortanca): masa 17,4 saniyeden 0,15 saniyeye, yol haritası 4,5 saniyeden 0,19 saniyeye.
+  silinir. 2.000 cevaplı dosyada açılış (Chrome, ortanca): tanınmayan adımlarla masa 17,4 saniyeden 0,15'e, yol haritası 4,5'ten 0,19'a;
+  hepsi bölüm cevabıysa masa 21,3 saniyeden 0,5'e, yol haritası 4,5'ten 0,3'e. İkincisini 200 sınırı tutar.
 - Basılan düğme ekrandan gidiyorsa odağı işlemi yapan taşır; hedef `odak` ya da `odakla` ile verilir (`kazu-kapanis.spec.ts`).
 - Veri toplayan tezin ilk başlıkları `tr.iskeletVeri`'dedir; `tr.iskelet`'e eklenmez, oradaki her anahtar bir çalışma türüdür.
 

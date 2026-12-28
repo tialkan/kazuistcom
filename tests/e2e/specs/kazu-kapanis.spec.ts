@@ -273,6 +273,12 @@ for (const width of WIDTHS)
     await dugme(page, 'Yerine bunu yaz').click();
     await expect(page.getByText('Dolu olduğu için değişmeyen:')).toBeVisible();
     await bak('transfer with a filled place');
+    await page.evaluate((k) => localStorage.removeItem(k), KONU);
+    await page.reload(HAZIR);
+    await expect(page.getByText('kopyası bu tarayıcıda duruyor')).toBeVisible();
+    await bak('first question with a kept copy');
+    if (width === 375)
+      expect(await page.locator('.kazu').evaluate((e) => e.scrollHeight)).toBeLessThanOrEqual(1311);
     await page.goto('/kazu/yol#program', HAZIR);
     await expect(page.locator('form h2')).toBeVisible();
     await bak('setup form as a view');

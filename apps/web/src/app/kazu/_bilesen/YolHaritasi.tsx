@@ -196,7 +196,8 @@ export function YolHaritasi({
    */
   const [geride, setGeride] = useState<'ayriliyor' | 'saklandi' | 'saklanamadi' | null>(null);
   const [taslaksiz, setTaslaksiz] = useState(false);
-  const [bildirim, setBildirim] = useState(() => ilkBildirim ?? atlananMetni(yerel.oku()));
+  // Not read for a new journey: `oku` takes what is stored as seen, and another tab may just have written there.
+  const [bildirim, setBildirim] = useState(() => ilkBildirim ?? (kurulum ? null : atlananMetni(yerel.oku())));
   const [kopyalar, setKopyalar] = useState<Ayrilan[]>([]);
   const kopyalariOku = () => void yolKopyalari().then(setKopyalar);
   useEffect(kopyalariOku, []);
