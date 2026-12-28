@@ -29,6 +29,7 @@ import {
   gecit,
   sade,
   secenek,
+  SET_BOYU,
   SET_YOLU,
   setHatalari,
   type Etiketler,
@@ -329,19 +330,19 @@ function esikTablosu(
     ),
     satir(
       'Engelleyici kusuru tanıma',
-      `≥ ${esikler.engelleyiciTanima}/18`,
+      `≥ ${esikler.engelleyiciTanima}/${SET_BOYU.engelleyici}`,
       insan.map((i) => i?.engelleyici?.length),
       (v) => v >= esikler.engelleyiciTanima,
     ),
     satir(
       'Engelleyici ilk yorumda',
-      `≥ ${esikler.engelleyiciIlkYorum}/18`,
+      `≥ ${esikler.engelleyiciIlkYorum}/${SET_BOYU.engelleyici}`,
       insan.map((i) => i?.ilk),
       (v) => v >= esikler.engelleyiciIlkYorum,
     ),
     satir(
       'Bütün kusurları tanıma',
-      `≥ ${esikler.kusurTanima}/54`,
+      `≥ ${esikler.kusurTanima}/${SET_BOYU.kusur}`,
       insan.map((i) => i?.kusur),
       (v) => v >= esikler.kusurTanima,
     ),
@@ -474,7 +475,7 @@ const engel = yanitlar.yapay
   : yanitlar.setSurumu !== set.surum || yanitlar.istemOzeti !== istemOzeti() || l.some((s) => !s.ayniIstem)
     ? 'set, istem ya da maskeleme bu cevaplardan sonra değişti; canlı koşu yenilenmeli'
     : kosular.length !== esikler.kosuSayisi || kosular.some((k) => k.length !== set.ornekler.length)
-      ? `${esikler.kosuSayisi} koşunun hepsinde 30 cevap yok`
+      ? `${esikler.kosuSayisi} koşunun hepsinde ${set.ornekler.length} cevap yok`
       : null;
 
 let onceki: ReadonlySet<string> | null = null;

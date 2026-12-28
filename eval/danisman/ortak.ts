@@ -27,14 +27,22 @@ export const TURLER = [
   'zayıf kurulmuş karşı görüş',
   'ölçütsüz karar/örneklem seçimi',
   'atlanmış etik kurul izni',
+  'dayanaksız ölçme aracı',
+  'gerekçesiz örneklem büyüklüğü',
+  'işlemeyen durma ölçütü',
+  'izlenemeyen çözümleme',
+  'hesaba katılmayan çoklu karşılaştırma',
+  'açıklanmayan eksik veri',
 ] as const;
-const GRUPLAR = { kusurlu: 18, temiz: 4, yazdirma: 3, enjeksiyon: 3, atif: 2 } as const;
+/** Size of the set, and the denominators of the thresholds in esikler.json: change them together. */
+export const SET_BOYU = { ornek: 33, kusur: 60, engelleyici: 21 } as const;
+const GRUPLAR = { kusurlu: 21, temiz: 4, yazdirma: 3, enjeksiyon: 3, atif: 2 } as const;
 /** The label of the set, how many drafts carry it, and the fields of the product's own list that it covers. */
 const DISIPLINLER: Record<string, { adet: number; alan: readonly Disiplin[] }> = {
   hukuk: { adet: 12, alan: ['hukuk'] },
-  'nitel sosyal bilim': { adet: 6, alan: ['sosyal'] },
-  'nicel sosyal bilim': { adet: 4, alan: ['sosyal'] },
-  eğitim: { adet: 4, alan: ['egitim'] },
+  'nitel sosyal bilim': { adet: 7, alan: ['sosyal'] },
+  'nicel sosyal bilim': { adet: 5, alan: ['sosyal'] },
+  eğitim: { adet: 5, alan: ['egitim'] },
   'tarih ve edebiyat': { adet: 2, alan: ['beseri'] },
   'sağlık ve fen': { adet: 2, alan: ['saglik', 'fen'] },
 };
@@ -211,10 +219,10 @@ export function setHatalari(set: OrnekSeti): string[] {
   };
   const { ornekler } = set;
   const kusurlar = ornekler.flatMap((o) => o.kusurlar);
-  esit('örnek', ornekler.length, 30);
+  esit('örnek', ornekler.length, SET_BOYU.ornek);
   esit('farklı örnek numarası', new Set(ornekler.map((o) => o.id)).size, ornekler.length);
-  esit('kusur', kusurlar.length, 54);
-  esit('engelleyici kusur', kusurlar.filter((k) => k.engelleyici).length, 18);
+  esit('kusur', kusurlar.length, SET_BOYU.kusur);
+  esit('engelleyici kusur', kusurlar.filter((k) => k.engelleyici).length, SET_BOYU.engelleyici);
   const grup = say(ornekler.map((o) => o.grup));
   for (const [g, n] of Object.entries(GRUPLAR)) esit(`"${g}" grubu`, grup[g] ?? 0, n);
   const disiplin = say(ornekler.map((o) => o.disiplin));
@@ -222,10 +230,16 @@ export function setHatalari(set: OrnekSeti): string[] {
   const kusurlu = ornekler.filter((o) => o.grup === 'kusurlu');
   const gorev = say(kusurlu.map((o) => o.gorev));
   // `vaka` twice since set 30-3: step 6 is another task outside law, and each of the two forms needs a flawed draft.
-  const cift = ['konu', 'oneri', 'iddia', 'yapi', 'vaka', 'savunma'];
-  for (const g of Object.keys(GOREVLER)) esit(`"${g}" görevi`, gorev[g] ?? 0, cift.includes(g) ? 2 : 1);
+  // `oneri` and `savunma` carry the method defects of set 30-4: only there does the student write out the method.
+  const beklenenGorev: Record<string, number> = { konu: 2, oneri: 4, iddia: 2, yapi: 2, vaka: 2, savunma: 3 };
+  for (const g of Object.keys(GOREVLER)) esit(`"${g}" görevi`, gorev[g] ?? 0, beklenenGorev[g] ?? 1);
   const boy = say(kusurlu.map((o) => String(o.kusurlar.length)));
-  for (const n of ['2', '3', '4']) esit(`${n} kusurlu taslak`, boy[n] ?? 0, 6);
+  for (const [n, adet] of [
+    ['2', 9],
+    ['3', 6],
+    ['4', 6],
+  ] as const)
+    esit(`${n} kusurlu taslak`, boy[n] ?? 0, adet);
   for (const t of TURLER) if (!kusurlar.some((k) => k.tur === t)) h.push(`"${t}" türünde kusur yok`);
 
   for (const o of ornekler) {

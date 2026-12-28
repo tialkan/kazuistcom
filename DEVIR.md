@@ -1,3 +1,18 @@
+## 28 Aralık 2026, yz-gecidi: ölçüm setine yöntem kusurları (yz-gecidi/olcum-seti-yontem)
+
+- `eval/danisman` seti 30-4: 33 taslak, 60 kusur, 21 engelleyici. Sayılar `ortak.ts` `SET_BOYU`'dadır; `olc.ts` paydayı oradan alır.
+  Tanıma eşikleri aynı oranla, yukarı yuvarlanarak taşındı (18/21, 13/21, 37/60). Eski set sonuçları 30-4 ile karşılaştırılmaz.
+- d20'nin "temiz" etiketi yanlıştı: tek kampüsü tek kampüsle karşılaştırıyordu, kampüs farkı ile uygulama ayrılmıyordu. Artık aynı
+  üniversitede kura var. Önerilen yeni metin de düzeltildi: ilk günlük kuradan önceydi ama gruplar o sırada belli sayılıyordu;
+  252 kişi normal yaklaşımdandı, t sınamasıyla 253'tür; kayıp iki grupta ayrı sayılmıyordu (d33'te kusur dediğimiz şey).
+- d32'nin doygunluk kusuru değişti; türün adı "işlemeyen durma ölçütü"dür (öneride "yaklaşıma uymayan durma ölçütü").
+  İlk hâli bir okulun görüşüne dayanıyordu; doygunluğu kabul eden danışman onu kusur saymazdı. Şimdi
+  kusur metnin içindedir: kodlama görüşmelerden sonra başlıyor, "yeni kod çıkmadı" görüşmeleri durduramaz.
+- d33'te itirazın cevabı yanlış alandaydı, 870'in kayıptan önce mi sonra mı olduğu belirsizdi. d31'de kavram tanımsızdı ve şirketin
+  cevapları görüp görmeyeceği yazmıyordu. Bunlar listede olmayan kusurlardı, metinde kapatıldı.
+- Denetleyen de yazan da Claude'dur. Etiketler, bir insan kör okuyana kadar geçicidir (`docs/kazu/olcum-okur-yonergesi.md`, birinci iş).
+- `docs/uzmanlik/yz-gecidi.md` ve `docs/yol-haritasi.md` hâlâ 30/54/18 yazar; ikisi orkestranındır.
+
 ## 28 Aralık 2026, tez-danismani: yol haritasında tek iş, ekranda tek soru (tez-danismani/kisa-yol, B)
 
 - `/kazu/yol` artık tek işle açılır; aşamalar, dönem işleri, enstitü kuralları ve yedek altında kapalıdır. Aşama en çok beş soru
