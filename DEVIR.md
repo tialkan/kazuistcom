@@ -1,3 +1,13 @@
+## 28 Aralık 2026, tez-danismani: WebKit'te bitmeyen yenileme ve aday önerisi (tez-danismani/webkit-yenileme)
+
+- Yenilenen sayfada `load` gelmemesi WebKit motorunun kusurudur, ama tetikleyen bizdik: önden yüklenen yazı tipi yeniden sorulup 304
+  alınınca oluyordu. Yalnız Playwright'ta değil, macOS'un kendi WebKit'inde de görüldü. Yazı tipleri artık bir yıl önbellekte
+  kalır ve yeniden sorulmaz.
+- Yazı tipi adresi `?v=<sha256'nın ilk 8 hanesi>` taşır (`fonts.css`, `karsilama.css`, `layout.tsx`). Dosya değişirse sürüm de
+  değişmelidir; `font-surumu.test.ts` yakalar. `v` olmadan istenen yazı tipi uzun süre saklanmaz.
+- `yenileme.spec.ts` yeniden yükleme testini yalnız WebKit'te koşar; CI'da WebKit yoktur, orada yalnız önbellek başlığına bakılır.
+- Yol haritasındaki aday önerisi kapalı gelir ("Yazılacakları göster") ve kodu haritayla birlikte iner; LCP 3748 ms'den 608 ms'ye indi.
+
 ## 28 Aralık 2026, on-yuz: ana sayfanın dağı AVIF (on-yuz/ana-sayfa-hizi)
 
 - Dağ `dag.avif`'tir (34 kB); `dag.webp` (75 kB) AVIF açmayan tarayıcıya kalır. AVIF'te en alttaki 128 satır yoktur, ekranın altında
@@ -51,11 +61,6 @@
 - `/kazu/konu` adresi yalnız soru numarası taşır (`#1`..`#8`); aday kimliği `history.state`'tedir.
 - Word sayfası yazıcısı ortaktır: `_cekirdek/sayfa-docx.ts`.
 - Ana sayfada üst çubuk DOM'da metinden önce gelir; Tab sırası logo, yol haritası, masa, konu bağlantısıdır.
-- Playwright WebKit'te `/kazu`, `/kazu/yol` ve `/kazu/konu`, başka bir sayfadan gelip yenilenince `load` olayını çoğu kez
-  vermiyor. `/kazu/konu`'da bekleyen istek görülmedi ve soru ekranı geliyor; geçmişe yazma kapatılınca da sürüyor. Nedeni
-  bulunmadı, gerçek Safari'de bakılmadı.
-- Açık: uzun yazılmış bir aday yol haritasında önerilirken LCP 3748 ms (bütçe 2500). Tarayıcıda çizilen her şey bu anda gelir;
-  öbür durumlarda en büyük öğe sunucudan gelen giriş yazısı olduğu için ölçüm 600 ms'nin altındadır.
 
 ## 28 Aralık 2026, tez-danismani: yol haritasında tek iş, ekranda tek soru (tez-danismani/kisa-yol, B)
 
