@@ -106,5 +106,13 @@ const CIFT =
 
 const kume = (s: string): ReadonlySet<string> =>
   new Set(s.split(' ').map((x) => x.toLocaleLowerCase('tr-TR')));
+/** The ones in NET that are frequent surnames as well, chosen by hand: alone in front of a year they cite an author. */
+const SOYADI =
+  'Akif Aksel Alpay Alper Alptekin Andaç Aygün Ayhan Aykut Aytaç Aytekin Ayvaz Barlas Batur Berk Bircan Birol Cengiz ' +
+  'Çetiner Ercan Erdal Erdinç Erdoğan Ergun Ergül Ergün Erkan Erkin Erkut Erman Erol Ersan Ersoy Ertan Ertuğrul Gencay ' +
+  'Gökalp Gökay Gökçe Gökçen Göksel Gültekin Güray Gürkan Gürol Kayhan Köksal Kutay Kıvanç Oktay Olcay Orhan Oğuz Özay ' +
+  'Özer Özgen Özhan Özker Sarp Sevim Sezen Soner Şenel Şener Tamer Tanju Tansel Taylan Tezcan Tezer Timuçin Tolunay ' +
+  'Tugay Tunay Tuncay Tuncer Turgay Turgut Turhan Tuğrul Türkan Türkay Uğur Vural Yağız Yiğit Yurdusev';
 export const ADLAR = kume(NET);
+export const SOYADI_DA = kume(SOYADI);
 export const CIFT_ANLAMLI = kume(CIFT);
