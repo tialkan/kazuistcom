@@ -1,3 +1,14 @@
+## 28 Aralık 2026, yz-gecidi: gizlenen ad her alanda gizli (yz-gecidi/maske-3)
+
+- `scrub` çakışan parçaları birleştirir (`mergeSpans`); eskiden biri atılıyordu. `NameRecognizer.find` ikinci değişken olarak isteğin
+  bütün alanlarını alır. `/ara` parçaları çakışmadığı için çıktısı aynıdır.
+- `kisileriBul(alanlar, secilen)` maskeyi bütün alanlara birlikte uygular; `kisiler(t)` tek alanlık kısayoldur, `secilenler` kalktı.
+  Ada benzeyen ama sıradan sözcük de olabilen söz `adaBenzeyen` ile sorulur; onay ekranı bu yüzden biraz daha sık açılabilir.
+- Soyadı da olan ön adlar `adlar.ts` `SOYADI`'dadır ve elle seçilmiştir. Yıl önünde tek başına atıf sayılmaları buna bağlıdır.
+- `maske-secim.test.ts` tohumlu özellik testidir: düşerse iletideki tohumla yeniden üretilir. Birleştirmeyi yalnız ikinci özellik sınar.
+- Aşağıdaki A2 ve maske-2 kayıtlarında `/ara` için "değişmedi" diyen söz eskidir: `names.ts` ve `pii.ts` A2 ile genişledi.
+- Ölçüm ve kalan açıklar `docs/kazu/danismanlik-ilkeleri.md` "Kişisel bilgi maskesi" bölümünde.
+
 ## 28 Aralık 2026, yz-gecidi: ölçüm setine yöntem kusurları (yz-gecidi/olcum-seti-yontem)
 
 - `eval/danisman` seti 30-4: 33 taslak, 60 kusur, 21 engelleyici. Sayılar `ortak.ts` `SET_BOYU`'dadır; `olc.ts` paydayı oradan alır.

@@ -18,7 +18,7 @@ import {
 import tr from '@kazuist/i18n/tr/kazu.json' with { type: 'json' };
 import { nameSpans, normalize } from '@kazuist/casuist/validator';
 import { dipnotIsaretli, isaretsiz } from './analiz.ts';
-import { kisiler, secilenler } from './kisi.ts';
+import { kisileriBul, type Bulunan } from './kisi.ts';
 import { GOREVLER, sistemMetni, type Dal, type GorevId } from './istem.ts';
 import { usulNedeni, YAZMA_KURALLARI, sonuncu, yazmaNedeni, type Yer } from './suzgec.ts';
 import { gunMu, modelMi } from './yz-kayit.ts';
@@ -122,15 +122,19 @@ export async function hazirla(
   // A heading written by the student may be a label (draft sections), so labels are masked with the texts.
   const parcalar = dolu.flatMap((a) => [a.etiket, a.metin.trim()]);
   const aday = new Set<string>();
+  // Looked for in all fields at once: a name masked in one field must not stand open in the next.
+  let bulunan: ReadonlyMap<string, Bulunan> | undefined;
   const m = await scrubParts(parcalar, {
-    find: (t) => {
-      const { gizle, soru } = kisiler(t);
-      for (const s of soru) aday.add(s);
-      for (const s of secilen) if (secilenler(t, [s]).length) aday.add(s);
-      const kendi = secilenler(t, secilen).filter(
-        (p) => !gizle.some((x) => p.start < x.end && p.end > x.start),
-      );
-      return [...gizle, ...kendi];
+    find: (t, hepsi = [t]) => {
+      if (!bulunan) {
+        const b = kisileriBul(hepsi, secilen);
+        bulunan = new Map(hepsi.map((p, i) => [p, b[i] as Bulunan]));
+      }
+      const b = bulunan.get(t);
+      // Nothing leaves unread: a text that was not looked at with the others stops the request.
+      if (!b) throw new Error('Masking: a field was not checked.');
+      for (const s of b.soru) aday.add(s);
+      return b.gizle;
     },
   });
   let kalan = KARAKTER_SINIRI;
@@ -556,7 +560,7 @@ export function cevaplariCoz(v: unknown, kaynak?: unknown): Record<string, Cevap
   if (!v || typeof v !== 'object') return {};
   const out: Record<string, Cevap> = {};
   // One text for every answer, so that its derived forms are built once; a quote is the student's words as well.
-  let metinler: { duzYazi: string; hepsi: string } | undefined;
+  let metinler: { duzYazi: string; hepsi: string; yazdigi: string } | undefined;
   for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
     const c = x as Partial<Cevap> | null;
     if (!c || typeof c !== 'object' || !Array.isArray(c.yorumlar)) continue;
@@ -578,14 +582,15 @@ export function cevaplariCoz(v: unknown, kaynak?: unknown): Record<string, Cevap
       if (!metinler) {
         const yazdigi = simgeli(yazilan(kaynak));
         const ek = [ALAN_ADLARI, ...Object.keys(v), ...alintilari(v)].join('\n');
-        metinler = { duzYazi: esle(yazdigi), hepsi: `${yazdigi}\n${simgeli(ek)}` };
+        metinler = { yazdigi, duzYazi: esle(yazdigi), hepsi: `${yazdigi}\n${simgeli(ek)}` };
       }
-      const { duzYazi, hepsi: o } = metinler;
+      const { duzYazi, hepsi: o, yazdigi } = metinler;
       const durur = (y: Yorum) => duzYazi.includes(esle(y.alinti));
       const gorev = gorevi(k);
       const gecer = (s: string, eski: boolean, alan?: string) => {
         const m = simgeli(s);
-        const yer = { gorev, ...(alan ? { alan } : {}) };
+        // A quote and a step name come from the file too, so an address in them is nobody's.
+        const yer = { gorev, adresler: yazdigi, ...(alan ? { alan } : {}) };
         const n = eski
           ? BAGLANTI.test(m)
             ? 'dis_bilgi'
