@@ -2,13 +2,23 @@
 import { tarayiciDeposu, yerelKopya } from '../../_cekirdek/hesap.ts';
 import { alanYaz, coz, type Yolculuk } from '../../_cekirdek/yolculuk.ts';
 import { YOL_ANAHTARI } from '../../_bilesen/yol-anahtari.ts';
-import { cevabi, type Aday, type Alan } from './konu.ts';
+import {
+  cevabi,
+  kalanEkle,
+  kalanSil,
+  konular,
+  type Aday,
+  type Alan,
+  type KonuDeposu,
+  type KonuKaydi,
+} from './konu.ts';
 
 const SORU = 'konu.soru';
 
 export type YolSonucu =
   | { t: 'yazildi'; eski: string }
-  | { t: 'ayni' | 'yok' | 'okunamadi' | 'yazilamadi' }
+  /** `ayrilamadi`: the question that would be replaced found no room on this page, so it stays where it is. */
+  | { t: 'ayni' | 'yok' | 'okunamadi' | 'yazilamadi' | 'ayrilamadi' }
   /** Another question is written there; nothing was changed. */
   | { t: 'dolu'; soru: string };
 
@@ -29,6 +39,24 @@ export function yolaYaz(soru: string, gorulen: string | null, depo = tarayiciDep
   if (duran === soru.trim()) return { t: 'ayni' };
   if (duran && duran !== gorulen) return { t: 'dolu', soru: duran };
   return kopya.yaz(alanYaz(y, SORU, soru.trim())) ? { t: 'yazildi', eski: duran } : { t: 'yazilamadi' };
+}
+
+/** `yolaYaz`, but the question it replaces is stored on this page first: with a full storage it would be nowhere. */
+export function soruyuYaz(
+  aday: Aday,
+  gorulen: string | null,
+  konu: Pick<KonuDeposu, 'al'> = konular(),
+  degistir: (f: (k: KonuKaydi) => KonuKaydi) => void = konular().degistir,
+  depo = tarayiciDeposu(),
+): YolSonucu {
+  const soru = cevabi(aday, 'soru');
+  if (!gorulen) return yolaYaz(soru, gorulen, depo);
+  const once = new Set(konu.al().kayit.kalanlar.map((x) => x.id));
+  degistir((k) => kalanEkle(k, { neden: 'yol', aday: aday.id, alan: 'soru', metin: gorulen }));
+  const s: YolSonucu = konu.al().sorun === null ? yolaYaz(soru, gorulen, depo) : { t: 'ayrilamadi' };
+  const eklenen = konu.al().kayit.kalanlar.find((x) => !once.has(x.id) && x.metin === gorulen);
+  if (s.t !== 'yazildi' && eklenen) degistir((k) => kalanSil(k, eklenen.id));
+  return s;
 }
 
 /**

@@ -11,7 +11,7 @@ import {
   DENETIMLER,
   EN_COK_ADAY,
   kacCevap,
-  kalanEkle,
+  konular,
   SORULAR,
   yeniNo,
   type Aday,
@@ -174,10 +174,8 @@ function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
   }, [dolu]);
   const yaz = async (gorulen: string | null) => {
     try {
-      const { bosaGidecek, yolaYaz } = await import('../_cekirdek/konu-yola.ts');
-      const s = yolaYaz(soru, gorulen);
-      if (s.t === 'yazildi' && s.eski)
-        degistir((k) => kalanEkle(k, { neden: 'yol', aday: aday.id, alan: 'soru', metin: s.eski }));
+      const { bosaGidecek, soruyuYaz } = await import('../_cekirdek/konu-yola.ts');
+      const s = soruyuYaz(aday, gorulen, konular(), degistir);
       // Without a road map the choice is kept, and offered there once it is set up.
       degistir((k) => adaySec(k, s.t === 'yok' ? aday.id : null));
       setOburleri(s.t === 'yazildi' || s.t === 'ayni' ? bosaGidecek(aday) : []);

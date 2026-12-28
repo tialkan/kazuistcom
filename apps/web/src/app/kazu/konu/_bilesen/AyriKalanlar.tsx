@@ -7,7 +7,16 @@ import type { Degistir } from './KonuBulma.tsx';
 const K = tr.kalan;
 
 /** Sentences that lost their place, until the student uses or deletes them. */
-export function AyriKalanlar({ kayit, degistir }: { kayit: KonuKaydi; degistir: Degistir }) {
+export function AyriKalanlar({
+  kayit,
+  degistir,
+  odakla,
+}: {
+  kayit: KonuKaydi;
+  degistir: Degistir;
+  /** The row, and its button with it, goes away: the heading of the question takes the focus. */
+  odakla: () => void;
+}) {
   if (!kayit.kalanlar.length) return null;
   return (
     <details className="yol-kart">
@@ -26,7 +35,10 @@ export function AyriKalanlar({ kayit, degistir }: { kayit: KonuKaydi; degistir: 
                   <button
                     type="button"
                     className="kazu-metin-dugme"
-                    onClick={() => degistir((k) => kalanKullan(k, x.id))}
+                    onClick={() => {
+                      degistir((k) => kalanKullan(k, x.id));
+                      odakla();
+                    }}
                   >
                     {K.kullan}
                   </button>
@@ -34,7 +46,10 @@ export function AyriKalanlar({ kayit, degistir }: { kayit: KonuKaydi; degistir: 
                 <button
                   type="button"
                   className="kazu-metin-dugme"
-                  onClick={() => degistir((k) => kalanSil(k, x.id))}
+                  onClick={() => {
+                    degistir((k) => kalanSil(k, x.id));
+                    odakla();
+                  }}
                 >
                   {K.sil}
                 </button>
