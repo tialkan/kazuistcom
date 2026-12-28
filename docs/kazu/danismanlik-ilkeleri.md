@@ -256,6 +256,7 @@ kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de 
   Yayın Etiği Yönergesi m. 4/2-ı). Yol haritasında "İzinler" aşaması bu yüzden yazımdan önce gelir.
 - Uyarı yalnız öğrenci "Gereken bütün izinler yazılı geldi" işini işaretleyince kalkar (`izinler.hepsi`). Birden çok izin
   gerekebildiği için bir izne ait tarih ve sayı uyarıyı kaldırmaz; ikisi istenir, ama bulamayan öğrenciyi durdurmaz.
+  İşaret yalnız verildiği kaynakları kapsar; izin isteyen yeni bir kaynak eklenince yeniden sorulur.
 - İşaret yoksa İzinler "tamamlandı" olmaz, "İzni bekliyorum" olur (`izin.bekliyor`). Bu arada sıradaki iş okuma ve kuramsal
   bölümdür; veri toplama açılmaz. İşaretsiz tamamlanmış eski kayıtta soru haritada bir kez sorulur, kayıt cevaptan önce değişmez.
 - Uyarı ilk izin ekranında ve verinin toplandığı, denendiği, saklandığı ekranlarda tamdır; öbürlerinde tek satırdır.
@@ -290,8 +291,8 @@ kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de 
 - Karma yöntemde iki tarafın bütün soruları görünür. Öneride yöntem alanının ipucu yönteme göre değişir; etiket değişmez, çünkü
   modele etiket gider.
 - Yüksek lisansta öneri derslerden önce geldiği için yöntem dersi, alınana kadar dönem işlerinin başındadır.
-- Hukuk dışında: masada nitel çalışmanın sağlamlık ipucu ayrıdır (uymayan örnek, ikinci göz); veri toplayan teze Yöntem, Bulgular,
-  Tartışma başlıkları hatırlatılır.
+- Hukuk dışında: masada nitel çalışmanın sağlamlık ipucu ayrıdır (uymayan örnek, ikinci göz); veri toplayan tez masada Kuramsal
+  çerçeve, Yöntem, Bulgular ve Tartışma başlıklarıyla açılır, öğrenci değiştirir; var olan taslakta yalnız hatırlatılır.
 - **Alt soru eşlemesi** (`_cekirdek/esleme.ts`): öneride her alt soru için veri, araç ve çözümleme. İsteğe bağlıdır; başlanmış
   satırda boş kalan yer sayılır ve yöntem sorusunu açık tutar. Ürün hücre doldurmaz, öneri yazmaz; "Alt sorularımı buraya al"
   yalnız öğrencinin kendi satırlarını aynen kopyalar. Word dosyasında boş yer "boş" diye yazar.

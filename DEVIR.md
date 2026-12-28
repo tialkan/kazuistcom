@@ -1,3 +1,15 @@
+## 28 Aralık 2026, tez-danismani: kapanış denetiminin düşük bulguları (tez-danismani/kapanis)
+
+- Üzerine yazmadan önce ayır, ayrıldığını doğrula: açılamayan taslak `TaslakKaydi.okunamayan()` ile görülür ve `ayir` ile kopyalanır
+  (`acilis.ts`: yeni çalışma, hesaptan ve yedekten açma). Konu bulmada açılamayan kayıt `kazu.konu.ayrilan.v1`'e, yerinden çıkan
+  soru önce `kalanlar`'a yazılır (`soruyuYaz`). Kopya sığmazsa hiçbir şey değişmez.
+- "Bütün izinler geldi" işaretinin yanında hangi kaynaklar için verildiği durur (`izin.kaynak.<kaynak>`). İş kutusunu okuyan ve yazan
+  her yer `isIsaretli` ve `isIsaretle` kullanmalıdır; `isler['izinler.hepsi']` tek başına yetmez. Listesiz eski işaret geçerlidir.
+- `cevaplariCoz` yalnız bilinen adımları ve en yeni 200 bölüm cevabını okur; kalanı `atlananCevap` sayar, ekran söyler, sonraki kayıtta
+  silinir. 2.000 cevaplı dosyada açılış (Chrome, ortanca): masa 17,4 saniyeden 0,15 saniyeye, yol haritası 4,5 saniyeden 0,19 saniyeye.
+- Basılan düğme ekrandan gidiyorsa odağı işlemi yapan taşır; hedef `odak` ya da `odakla` ile verilir (`kazu-kapanis.spec.ts`).
+- Veri toplayan tezin ilk başlıkları `tr.iskeletVeri`'dedir; `tr.iskelet`'e eklenmez, oradaki her anahtar bir çalışma türüdür.
+
 ## 28 Aralık 2026, tez-danismani: WebKit'te bitmeyen yenileme ve aday önerisi (tez-danismani/webkit-yenileme)
 
 - Yenilenen sayfada `load` gelmemesi WebKit motorunun kusurudur, ama tetikleyen bizdik: önden yüklenen yazı tipi yeniden sorulup 304

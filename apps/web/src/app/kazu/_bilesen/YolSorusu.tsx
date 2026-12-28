@@ -191,7 +191,8 @@ export function YolSorusu({
         <p role="status" className="yol-bildirim yol-kaldi">
           {mesaj}
         </p>
-        {(a.id === 'konu' && soru.id !== 'soru') || a.id === 'veri' ? (
+        {/* With the permission missing, the full warning already keeps the student from collecting. */}
+        {(a.id === 'konu' && soru.id !== 'soru') || (a.id === 'veri' && !izinEksik(y)) ? (
           <SoruDegisti y={y} guncelle={guncelle} git={git} odak={BASLIK} kisa />
         ) : null}
         <Icerik a={a.id} soru={soru} y={y} guncelle={guncelle} {...yollar} />

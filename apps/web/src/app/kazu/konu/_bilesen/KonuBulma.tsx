@@ -137,7 +137,8 @@ export function KonuBulma() {
         <Adaylar kayit={kayit} secili={konum.aday} baslik={baslik} degistir={degistir} git={git} />
       )}
       <AyriKalanlar kayit={kayit} degistir={degistir} odakla={basligaOdak} />
-      {sorun === 'okunamadi' ? null : <AcilamayanKopya odakla={basligaOdak} />}
+      {/* On the first question only: the list of candidates fills two screens of a phone already. */}
+      {adim || sorun === 'okunamadi' ? null : <AcilamayanKopya odakla={basligaOdak} />}
       {/* The list says where the words are kept, and what does not hold them, in its own line. */}
       {soru ? <p className="kazu-soluk konu-not">{tr.not}</p> : null}
     </>
