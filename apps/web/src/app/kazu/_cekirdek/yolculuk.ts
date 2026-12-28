@@ -203,6 +203,11 @@ const VERI_SORULDU = 'kur.veri';
  */
 export const IZIN_HEPSI = 'hepsi';
 const HEPSI = `izinler.${IZIN_HEPSI}`;
+/**
+ * Beside it, one mark for every source it was given for. An older version of the page, open somewhere, adds a source and
+ * leaves the first mark. A journey without any of these was marked before they existed; its mark counts as it did.
+ */
+const HEPSI_KAYNAK = 'izin.kaynak.';
 /** The student said that the permission has not come yet. The prefix is no stage, so it is no job of one. */
 const BEKLIYOR = 'izin.bekliyor';
 /** Set when "only published" is marked in a version that has a stage for it; before that the writing came next. */
@@ -351,7 +356,26 @@ export const uygulamaSorulur = (y: Yolculuk): boolean =>
   yontemi(y) === 'nicel' || yontemi(y) === 'karma' || insanlaDeney(y);
 
 /** A permission is needed and the student has not said that all of them came; finishing the stage does not change that. */
-export const izinEksik = (y: Yolculuk): boolean => izinGerekir(y) && !y.isler[HEPSI];
+export const izinEksik = (y: Yolculuk): boolean => izinGerekir(y) && !hepsiGeldi(y);
+const izinliKaynaklar = (y: Yolculuk) => veriKaynaklari(y).filter((v) => v === 'insan' || v === 'kapali');
+const hepsiGeldi = (y: Yolculuk): boolean =>
+  !!y.isler[HEPSI] &&
+  (!Object.keys(y.isler).some((k) => k.startsWith(HEPSI_KAYNAK)) ||
+    izinliKaynaklar(y).every((v) => y.isler[HEPSI_KAYNAK + v]));
+
+/** Whether the box of a job is ticked; the one about the permissions only when it covers the sources of today. */
+export const isIsaretli = (y: Yolculuk, id: AsamaId, is: string): boolean =>
+  `${id}.${is}` === HEPSI ? hepsiGeldi(y) : !!y.isler[`${id}.${is}`];
+/** Ticks the box of a job or empties it; an emptied one leaves no key behind. */
+export function isIsaretle(y: Yolculuk, id: AsamaId, is: string, acik: boolean): Yolculuk {
+  const no = `${id}.${is}`;
+  const isler = Object.fromEntries(
+    Object.entries(y.isler).filter(([k]) => k !== no && (no !== HEPSI || !k.startsWith(HEPSI_KAYNAK))),
+  );
+  if (!acik) return { ...y, isler };
+  const kaynak = no === HEPSI ? izinliKaynaklar(y).map((v) => [HEPSI_KAYNAK + v, true as const]) : [];
+  return { ...y, isler: { ...isler, [no]: true, ...Object.fromEntries(kaynak) } };
+}
 /** The student has said that a permission is still to come. */
 export const izinBekliyor = (y: Yolculuk): boolean => izinEksik(y) && !!y.isler[BEKLIYOR];
 const onayKaydi = (y: Yolculuk) =>
@@ -364,10 +388,11 @@ export const onayKaydiEksik = (y: Yolculuk): boolean => izinGerekir(y) && !izinE
  */
 export const izinSorulur = (y: Yolculuk): boolean =>
   izinEksik(y) && !izinBekliyor(y) && !!y.tamam.izinler && !y.tamam.teslim;
-export const izinCevapla = (y: Yolculuk, geldi: boolean): Yolculuk => ({
-  ...y,
-  isler: { ...y.isler, [geldi ? HEPSI : BEKLIYOR]: true },
-});
+export const izinCevapla = (y: Yolculuk, geldi: boolean): Yolculuk =>
+  geldi
+    ? isIsaretle(y, 'izinler', IZIN_HEPSI, true)
+    : // Who waits still has the data ahead, so the stage for them is asked about once the permission is here.
+      { ...y, isler: { ...y.isler, [BEKLIYOR]: true, [VERI_SORULDU]: true } };
 /**
  * Marks one source. "Only published" and the others exclude each other, and it finishes the stage by itself. A source
  * that is added opens the stage again; one of several taken back does not. A new source that needs a permission asks
@@ -385,7 +410,7 @@ export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean):
     v !== 'yayin' ? null : acik ? (gecildi ? null : KAYNAK_SORULDU) : gecildi ? KAYNAK_GECILDI : null;
   const yeniIzin = acik && !once.includes(v) && (v === 'insan' || v === 'kapali');
   const isler = yeniIzin
-    ? Object.fromEntries(Object.entries(y.isler).filter(([k]) => k !== HEPSI && k !== BEKLIYOR))
+    ? Object.fromEntries(Object.entries(y.isler).filter(([k]) => k !== HEPSI && k !== BEKLIYOR && !k.startsWith(HEPSI_KAYNAK)))
     : y.isler;
   return {
     ...alanYaz(alanYaz(y, KAYNAKLAR, yeni.join(',')), ESKI_VERI, eskiDeger(yeni)),
@@ -418,7 +443,7 @@ const ARAC = 'arac';
  * job came later than the first journeys.
  */
 export function isAcik(id: AsamaId, is: string, y: Yolculuk): boolean {
-  if (y.isler[`${id}.${is}`]) return false;
+  if (isIsaretli(y, id, is)) return false;
   return !(
     id === 'izinler' &&
     is === ARAC &&

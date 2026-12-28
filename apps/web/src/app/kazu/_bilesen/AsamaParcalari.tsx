@@ -8,6 +8,8 @@ import { gonderilir } from '../_cekirdek/yol-sorusu.ts';
 import {
   alanYaz,
   disiplini,
+  isIsaretle,
+  isIsaretli,
   izinEksik,
   niteligi,
   VERI_KAYNAKLARI,
@@ -100,10 +102,10 @@ export function IsListesi({
             <input
               id={isNo(a, n)}
               type="checkbox"
-              checked={!!y.isler[`${a}.${n}`]}
+              checked={isIsaretli(y, a, n)}
               onChange={(e) => {
                 const acik = e.target.checked;
-                guncelle((s) => ({ ...s, isler: isaret(s.isler, `${a}.${n}`, acik) }));
+                guncelle((s) => isIsaretle(s, a, n, acik));
               }}
             />{' '}
             {maddeli(ad, y.duzey)}
@@ -113,12 +115,6 @@ export function IsListesi({
     </ul>
   );
 }
-/** Sets or removes one mark; a removed mark leaves no key behind. */
-const isaret = (kayit: Record<string, true>, anahtar: string, acik: boolean): Record<string, true> => ({
-  ...Object.fromEntries(Object.entries(kayit).filter(([k]) => k !== anahtar)),
-  ...(acik ? { [anahtar]: true as const } : {}),
-});
-
 /** Stages whose fields Kazu reads; the stage and the instruction share the name. */
 const SORULAN = ['konu', 'yeterlik', 'oneri', 'izleme', 'savunma'] as const;
 export const kazuOkur = (id: AsamaId): boolean => SORULAN.some((g) => g === id);

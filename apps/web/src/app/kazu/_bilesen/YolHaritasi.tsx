@@ -148,7 +148,7 @@ export async function hesaptanYaz(b: Belge): Promise<boolean> {
   return kopya.yaz(y, bagi(b));
 }
 
-type TeklifBileseni = ComponentType<{ y: Yolculuk; guncelle: Guncelle }>;
+type TeklifBileseni = ComponentType<{ y: Yolculuk; guncelle: Guncelle; odak: string }>;
 
 /**
  * The journey itself, from what this browser holds or from the answers just given (`kurulum`). It is loaded by Yol.tsx,
@@ -346,6 +346,7 @@ export function YolHaritasi({
             <UstSatir git={gorunum.git} />
             <Kur
               key={kurNo}
+              baslikNo={BASLIK}
               veri={veri}
               ilk={{
                 duzey: y.duzey,
@@ -619,7 +620,11 @@ function Harita({
         {izinAcik ? (
           <IzinDurumu
             y={y}
-            onCevap={(geldi) => guncelle((s) => izinCevapla(s, geldi))}
+            onCevap={(geldi) => {
+              guncelle((s) => izinCevapla(s, geldi));
+              // The question goes away with the button that answered it.
+              document.getElementById(BASLIK)?.focus();
+            }}
             onIzinler={() => git({ t: 'soru', asama: 'izinler', soru: 'onay' })}
           />
         ) : null}
@@ -654,7 +659,7 @@ function Harita({
         </p>
       </section>
       <SoruDegisti y={y} guncelle={guncelle} git={git} odak={BASLIK} />
-      {Teklif ? <Teklif y={y} guncelle={guncelle} /> : null}
+      {Teklif ? <Teklif y={y} guncelle={guncelle} odak={BASLIK} /> : null}
       {y.durumSoruldu ? null : (
         <div className="yol-durum">
           <p>{Y.durumYok}</p>
@@ -717,7 +722,7 @@ function Harita({
               acik={sorAcik}
               onAcik={setSorAcik}
             >
-              <SorulacakListe liste={sorulacak} />
+              <SorulacakListe liste={sorulacak} odak={BASLIK} />
             </Kart>
           </div>
         ) : null}

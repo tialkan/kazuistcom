@@ -24,6 +24,9 @@ import {
   gorunenAsamalar,
   isSirasi,
   izinBekliyor,
+  isAcik,
+  isIsaretle,
+  isIsaretli,
   izinCevapla,
   izinEksik,
   izinSorulur,
@@ -456,6 +459,44 @@ describe('permissions', () => {
     expect(izinEksik(veriKaynagiIsaretle(y, 'kapali', true))).toBe(true);
     // Marking the same source again is no new source.
     expect(veriKaynagiIsaretle(y, 'insan', true).isler).toEqual(y.isler);
+  });
+
+  it('counts the mark only for the sources it was given for', () => {
+    const insan = geldi(veriKaynagiIsaretle(hazir, 'insan', true));
+    // An older version of the page adds a source and leaves the mark where it is.
+    const ekle = (y: typeof insan) => ({
+      ...y,
+      alanlar: { ...y.alanlar, 'izinler.kaynaklar': 'insan,kapali', 'izinler.veri': 'insan' },
+      tamam: { ...y.tamam, izinler: true as const },
+    });
+    const y = ekle(insan);
+    expect([izinEksik(y), izinSorulur(y), simdiki(y)?.id]).toEqual([true, true, 'yazim']);
+    expect(isAcik('izinler', 'hepsi', y)).toBe(true);
+    // The box reads as empty, so it can be ticked again, for both this time.
+    expect(isIsaretli(y, 'izinler', 'hepsi')).toBe(false);
+    const yine = isIsaretle(y, 'izinler', 'hepsi', true);
+    expect([izinEksik(yine), isIsaretli(yine, 'izinler', 'hepsi')]).toEqual([false, true]);
+    expect(izinEksik(isIsaretle(yine, 'izinler', 'hepsi', false))).toBe(true);
+    // One source fewer needs nothing new.
+    expect(izinEksik(veriKaynagiIsaretle(yine, 'kapali', false))).toBe(false);
+    // A mark from before the list was kept goes on counting, and reading it writes nothing.
+    const eski = ekle({ ...insan, isler: { 'izinler.hepsi': true } });
+    expect(izinEksik(eski)).toBe(false);
+    expect(coz(JSON.stringify(eski))).toEqual(eski);
+  });
+
+  it('brings the data stage when the permission comes after "I am waiting", also in a journey from before that stage', () => {
+    const eski = {
+      ...veriKaynagiIsaretle(hazir, 'insan', true),
+      tamam: { ...hazir.tamam, izinler: true as const },
+      isler: { 'kur.oneri': true as const },
+    };
+    const hayir = izinCevapla(eski, false);
+    expect(simdiki(hayir)?.id).toBe('yazim');
+    // The stage counts as finished already, so only the box is ticked.
+    expect(simdiki(isIsaretle(hayir, 'izinler', 'hepsi', true))?.id).toBe('veri');
+    // All permissions were here before the stage existed: not called back to it, as before.
+    expect(simdiki(geldi(eski))?.id).toBe('yazim');
   });
 
   it('names beside that mark which permissions may be needed', () => {

@@ -23,6 +23,7 @@ export function Kur({
   altinda = null,
   onKur,
   onIlgi,
+  baslikNo,
 }: {
   veri: KurVerisi;
   /** The answers given before, when they are being changed. */
@@ -35,9 +36,12 @@ export function Kur({
   onKur: (c: KurCevabi) => void;
   /** The student turned to the form. */
   onIlgi?: () => void;
+  /** Set where the form is one view of the page: the heading takes the focus under this id (YolHaritasi.tsx). */
+  baslikNo?: string;
 }) {
   const M = veri.metin;
   const kimlik = useId();
+  const soruNo = baslikNo ?? `${kimlik}-soru`;
   const [duzey, setDuzey] = useState<Duzey>(ilk?.duzey ?? 'yl');
   const [yariyil, setYariyil] = useState(ilk?.yariyil ?? 1);
   const [sayilmaz, setSayilmaz] = useState(ilk?.sayilmayan ?? 0);
@@ -66,8 +70,10 @@ export function Kur({
   };
   return (
     <div className="kazu-giris kazu-yol__kur">
-      <form className="kazu-giris__kutu" aria-labelledby={`${kimlik}-soru`} onSubmit={gonder}>
-        <h2 id={`${kimlik}-soru`}>{M.soru}</h2>
+      <form className="kazu-giris__kutu" aria-labelledby={soruNo} onSubmit={gonder}>
+        <h2 id={soruNo} tabIndex={baslikNo ? -1 : undefined}>
+          {M.soru}
+        </h2>
         <p className="kazu-soluk">
           {M.alt}
           {ilk ? null : ` ${M.kayitli}`}
@@ -82,7 +88,7 @@ export function Kur({
         <fieldset
           className="kazu-giris__form"
           disabled={kapali}
-          aria-labelledby={`${kimlik}-soru`}
+          aria-labelledby={soruNo}
           onFocus={onIlgi}
           onPointerEnter={onIlgi}
         >

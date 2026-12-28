@@ -6,10 +6,21 @@ import type { Aktarim } from '../_cekirdek/konu-yola.ts';
 
 const Y = tr.yol.aktar;
 
+/** The places that keep their own text, by the names they have on the road map. */
+export function Degismeyen({ alanlar }: { alanlar: readonly Aktarim['alan'][] }) {
+  if (!alanlar.length) return null;
+  return (
+    <p>
+      {Y.degismeyen} {alanlar.map((x) => `"${Y.alan[x]}"`).join(', ')}
+    </p>
+  );
+}
+
 /** Shows word for word what would be written in the empty places of the road map, before anything is. */
 export function AktarimListesi({
   baslik,
   liste,
+  kalan,
   kutu,
   onYaz,
   onBirak,
@@ -17,6 +28,8 @@ export function AktarimListesi({
 }: {
   baslik: string;
   liste: readonly Aktarim[];
+  /** Filled places, which are not written over. */
+  kalan: readonly Aktarim['alan'][];
   kutu?: Ref<HTMLDivElement>;
   onYaz: () => void;
   onBirak: () => void;
@@ -36,6 +49,7 @@ export function AktarimListesi({
           </div>
         ))}
       </dl>
+      <Degismeyen alanlar={kalan} />
       <p className="kazu-soluk">{Y.not}</p>
       <p className="kazu-sor__eylem">
         <button type="button" className="kazu-ikincil" onClick={onYaz}>

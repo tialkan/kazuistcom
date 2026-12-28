@@ -74,8 +74,9 @@ export interface Aktarim {
   metin: string;
 }
 
-/** What would be written: the student's own words, one line each, and only where the road map is empty. */
-export function aktarilacak(a: Aday, y: Yolculuk): Aktarim[] {
+const yoldaki = (y: Yolculuk, alan: Aktarim['alan']) => (y.alanlar[`konu.${alan}`] ?? '').trim();
+/** The candidate's answers that have a place in the road map, one line each. */
+function karsiliklar(a: Aday): Aktarim[] {
   const hepsi: Aktarim[] = [
     { alan: 'soru', metin: cevabi(a, 'soru') },
     ...(Object.keys(KARSILIK) as YolAlani[]).map((alan) => ({
@@ -86,13 +87,21 @@ export function aktarilacak(a: Aday, y: Yolculuk): Aktarim[] {
         .join('\n'),
     })),
   ];
-  return hepsi.filter(({ alan, metin }) => metin && !(y.alanlar[`konu.${alan}`] ?? '').trim());
+  return hepsi.filter((x) => x.metin);
 }
+/** What would be written: the student's own words, and only where the road map is empty. */
+export const aktarilacak = (a: Aday, y: Yolculuk): Aktarim[] =>
+  karsiliklar(a).filter(({ alan }) => !yoldaki(y, alan));
+/** The places that keep another text, so the student knows which ones still speak of the earlier topic. */
+export const degismeyen = (a: Aday, y: Yolculuk): Aktarim['alan'][] =>
+  karsiliklar(a)
+    .filter(({ alan, metin }) => yoldaki(y, alan) && yoldaki(y, alan) !== metin)
+    .map((x) => x.alan);
 /** Writes what was shown. A field filled meanwhile keeps its text. */
 export const aktar = (y: Yolculuk, l: readonly Aktarim[]): Yolculuk =>
   l.reduce(
     (o, { alan, metin }) =>
-      (o.alanlar[`konu.${alan}`] ?? '').trim() ? o : alanYaz(o, `konu.${alan}`, metin),
+      yoldaki(o, alan) ? o : alanYaz(o, `konu.${alan}`, metin),
     y,
   );
 
@@ -100,6 +109,10 @@ export const aktar = (y: Yolculuk, l: readonly Aktarim[]): Yolculuk =>
 export function bosaGidecek(a: Aday, depo = tarayiciDeposu()): Aktarim[] {
   const y = coz(JSON.stringify(yerelKopya(YOL_ANAHTARI, depo).oku()));
   return y ? aktarilacak(a, y).filter((x) => x.alan !== 'soru') : [];
+}
+export function doluKalan(a: Aday, depo = tarayiciDeposu()): Aktarim['alan'][] {
+  const y = coz(JSON.stringify(yerelKopya(YOL_ANAHTARI, depo).oku()));
+  return y ? degismeyen(a, y).filter((x) => x !== 'soru') : [];
 }
 export function cevaplariYaz(l: readonly Aktarim[], depo = tarayiciDeposu()): boolean {
   const kopya = yerelKopya(YOL_ANAHTARI, depo);

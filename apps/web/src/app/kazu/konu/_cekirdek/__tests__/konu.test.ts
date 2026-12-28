@@ -27,7 +27,7 @@ import {
   type Aday,
   type KonuKaydi,
 } from '../konu.ts';
-import { aktar, aktarilacak, bosaGidecek, cevaplariYaz, KARSILIK, soruyuYaz, yolaYaz } from '../konu-yola.ts';
+import { aktar, aktarilacak, bosaGidecek, cevaplariYaz, degismeyen, doluKalan, KARSILIK, soruyuYaz, yolaYaz } from '../konu-yola.ts';
 import { adimAdresi, adimOku, konumOku } from '../../_bilesen/konu-adresi.ts';
 import kazu from '@kazuist/i18n/tr/kazu.json';
 
@@ -311,6 +311,20 @@ describe('the other answers go to the road map', () => {
     expect(JSON.stringify(aktarilacak(aday, y()))).not.toMatch(/Öğretmenin|Altı ay/);
     const dolu = y({ 'konu.gozlem': 'Benim cümlem.', 'konu.yakin': '  ' });
     expect(aktarilacak(aday, dolu).map((x) => x.alan)).toEqual(['soru', 'yakin', 'kaynak']);
+  });
+  it('names the places that keep an older text, and only those', () => {
+    const a = {
+      ...bosAday('a'),
+      cevap: { soru: 'Yeni soru?', sasirtan: 'Yeni gözlem', kaynak: 'Aynı kaynak', sure: 'Bir yıl' },
+    };
+    const y = {
+      ...yeniYolculuk('yl', 2),
+      alanlar: { 'konu.soru': 'Yeni soru?', 'konu.gozlem': 'Eski gözlem', 'konu.kaynak': ' Aynı kaynak' },
+    };
+    expect(degismeyen(a, y)).toEqual(['gozlem']);
+    expect(degismeyen(a, yeniYolculuk('yl', 2))).toEqual([]);
+    expect(doluKalan(a, sahteDepo({ [YOL]: JSON.stringify(y) }))).toEqual(['gozlem']);
+    expect(doluKalan(a, sahteDepo())).toEqual([]);
   });
   it('writes what was shown, and never over a field that was filled meanwhile', () => {
     const l = aktarilacak(aday, y());

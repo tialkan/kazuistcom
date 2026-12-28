@@ -27,7 +27,21 @@ export const duzMetin = (liste: readonly Pick<Sorulacak, 'nereden' | 'soru'>[]):
   );
 
 /** What the student takes to the advisor, on the page, to copy, and as a Word file. Nothing of it is sent anywhere. */
-export function SorulacakListe({ liste }: { liste: readonly Sorulacak[] }) {
+export function SorulacakListe({
+  liste,
+  odak,
+}: {
+  liste: readonly Sorulacak[];
+  /** Takes the focus when the last row is taken off. */
+  odak: string;
+}) {
+  /** The row goes away with its button: on to the question of the next one, never to a second "take off". */
+  const cikar = (dugme: HTMLElement, is: () => void) => {
+    const li = dugme.closest('li');
+    const komsu = (li?.nextElementSibling ?? li?.previousElementSibling)?.querySelector('button');
+    (komsu ?? document.getElementById(odak))?.focus();
+    is();
+  };
   const [durum, setDurum] = useState<'bos' | 'hazirlaniyor' | 'hata' | 'kopyalandi' | 'kopyalanamadi'>('bos');
   const metin = duzMetin(liste);
   const kopyala = async () => {
@@ -69,7 +83,7 @@ export function SorulacakListe({ liste }: { liste: readonly Sorulacak[] }) {
                 type="button"
                 className="kazu-metin-dugme"
                 aria-label={`${L.cikar}: ${x.soru}`}
-                onClick={x.onCikar}
+                onClick={(e) => x.onCikar && cikar(e.currentTarget, x.onCikar)}
               >
                 {L.cikar}
               </button>
