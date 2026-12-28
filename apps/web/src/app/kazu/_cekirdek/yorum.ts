@@ -560,7 +560,7 @@ export function cevaplariCoz(v: unknown, kaynak?: unknown): Record<string, Cevap
   if (!v || typeof v !== 'object') return {};
   const out: Record<string, Cevap> = {};
   // One text for every answer, so that its derived forms are built once; a quote is the student's words as well.
-  let metinler: { duzYazi: string; hepsi: string } | undefined;
+  let metinler: { duzYazi: string; hepsi: string; yazdigi: string } | undefined;
   for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
     const c = x as Partial<Cevap> | null;
     if (!c || typeof c !== 'object' || !Array.isArray(c.yorumlar)) continue;
@@ -582,14 +582,15 @@ export function cevaplariCoz(v: unknown, kaynak?: unknown): Record<string, Cevap
       if (!metinler) {
         const yazdigi = simgeli(yazilan(kaynak));
         const ek = [ALAN_ADLARI, ...Object.keys(v), ...alintilari(v)].join('\n');
-        metinler = { duzYazi: esle(yazdigi), hepsi: `${yazdigi}\n${simgeli(ek)}` };
+        metinler = { yazdigi, duzYazi: esle(yazdigi), hepsi: `${yazdigi}\n${simgeli(ek)}` };
       }
-      const { duzYazi, hepsi: o } = metinler;
+      const { duzYazi, hepsi: o, yazdigi } = metinler;
       const durur = (y: Yorum) => duzYazi.includes(esle(y.alinti));
       const gorev = gorevi(k);
       const gecer = (s: string, eski: boolean, alan?: string) => {
         const m = simgeli(s);
-        const yer = { gorev, ...(alan ? { alan } : {}) };
+        // A quote and a step name come from the file too, so an address in them is nobody's.
+        const yer = { gorev, adresler: yazdigi, ...(alan ? { alan } : {}) };
         const n = eski
           ? BAGLANTI.test(m)
             ? 'dis_bilgi'
