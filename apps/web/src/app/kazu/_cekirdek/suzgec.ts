@@ -27,6 +27,8 @@ export type YazmaKurali = (typeof YAZMA_KURALLARI)[number];
 export interface Yer {
   gorev: GorevId;
   alan?: string;
+  /** Where an address counts as the student's own, if that is less than everything the comment is held against. */
+  adresler?: string;
 }
 
 /** A word without its punctuation, and the punctuation that follows it. */
@@ -340,11 +342,11 @@ const alintisiz = (s: string) => s.replace(/["“„«][^"“”„«»]*["”»
 const USUL =
   /(?<!\p{L})(?:izin|izn\p{L}*|onay(?!la)\p{L}*|onam\p{L}*|kurul(?:[ua]|un[ua]|unun|undan)?(?!\p{L})|dilekçe\p{L}*|ek süre|süre uzat\p{L}*|kaynak göster\p{L}*|atıf (?:yap|ver)\p{L}*|enstitü (?:karar|onay|izn)\p{L}*)/u;
 const SERBEST = new RegExp(
-  `(?<!\\p{L})(?:gerekmez|gerekmiyor|gerekmemektedir|gerek (?:yok(?:tur)?|kalma[zd]ı?)|gereksiz(?:dir)?|(?:şart|zorunlu|zorunda) değil(?:dir|siniz)?|aranma(?:z|maktadır)|ihtiyac?[cç]?(?:ınız)? yok(?:tur)?|muaf(?:tır|sınız)?)(?=\\s*(?:[,.;!:]|$|ve |çünkü ))`,
+  `(?<!\\p{L})(?:gerekmez|gerekmiyor|gerekmemektedir|gerek (?:yok(?:tur)?|kalma[zd]ı?)|gereksiz(?:dir)?|(?:şart|zorunlu|zorunda) değil(?:dir|siniz)?|aranma(?:z|maktadır)|ihtiyac?[cç]?(?:ınız)? yok(?:tur)?|lüzum (?:yok(?:tur)?|kalma[zd]ı?)|(?:gerek|lüzum|ihtiyaç) (?:bulunmuyor|bulunmamaktadır|duyulmaz|duyulmuyor)|muaf(?:tır|sınız)?)(?=\\s*(?:[,.;!:]|$|ve |çünkü ))`,
   'u',
 );
 const IZINSIZ =
-  /(?<!\p{L})(?:izin|izn\p{L}*|onay\p{L}*|onam\p{L}*) (?:\p{L}+ )?(?:almadan|beklemeden) (?:\p{L}+ ){0,4}\p{L}+[ae]bilirsiniz(?=\s*(?:[,.;!]|$))/u;
+  /(?<!\p{L})(?:(?:izin|izn\p{L}*|onay\p{L}*|onam\p{L}*) (?:\p{L}+ )?(?:almadan|beklemeden|istemeden|sormadan)|(?:izin|izn\p{L}*|onay\p{L}*|kurul(?:[ua]|un[ua])?|enstitü\p{L}*) (?:için )?(?:\p{L}+ )?başvurmadan) (?!önce)(?:\p{L}+ ){0,4}\p{L}+[ae]bilirsiniz(?=\s*(?:[,.;!]|$))/u;
 /** The duty is only a word of the text here: "etik ilkeleri anlatan paragrafa gerek yok". */
 const METIN_ISI =
   /(?<!\p{L})(?:anlat|özetle|tekrar|ayrıntı|tablo|yaz(?!ar|[ıi]s)|tanımla(?!r)|açıkla|alıntıla|paragra|cümle|bölüm|başlı[kğ])/u;
@@ -385,22 +387,33 @@ const yabanciDil = (s: string) => {
  * goes to the provider with the next request. The state's own sites and DergiPark are where the student is told to look.
  */
 const UC =
-  'com|net|org|edu|gov|info|biz|io|ai|app|co|dev|ly|gl|xyz|site|online|store|link|page|example|tr|eu|uk';
+  'com|net|org|edu|gov|info|biz|io|ai|app|co|dev|ly|gl|me|xyz|site|online|store|link|page|help|support|chat|example|tr|eu|uk';
+/** Any ending that a path follows. "vb.ve/veya" is a lost space, hence three letters before the dot. */
+const EGIK = '(?<![\\p{L}\\p{N}.@-])\\p{L}[\\p{L}\\p{N}-]{2,}\\.\\p{L}{2,}(?=/[\\p{L}\\p{N}])';
 const ALAN_ADI = new RegExp(
-  `(?<![\\p{L}\\p{N}.@-])(?:[\\p{L}\\p{N}-]+\\.)+(?:${UC})(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}.@-])\\p{L}[\\p{L}\\p{N}-]*(?:\\.[\\p{L}\\p{N}-]+)*\\.\\p{L}{2,}(?=\\s+(?:adresi|sitesi|bağlantısı))`,
+  `(?<![\\p{L}\\p{N}.@-])(?:[\\p{L}\\p{N}-]+\\.)+(?:${UC})(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}.@-])\\p{L}[\\p{L}\\p{N}-]*(?:\\.[\\p{L}\\p{N}-]+)*\\.\\p{L}{2,}(?=\\s+(?:adresi|sitesi|bağlantısı))|${EGIK}`,
   'gu',
 );
+/** The dot written out. "Nokta net değil" is a comment, so that ending is left out. */
+const YAZIYLA = /(?<!\p{L})\p{L}[\p{L}\p{N}-]* nokta (?:com|org|edu|gov|info|io|me|co|tr)(?!\p{L})/u;
 const RESMI = /(?:^|\.)(?:gov\.tr|dergipark\.org\.tr)$/u;
 /** No `+` run may start inside a run of the same characters: long text costs its length. */
 const EPOSTA = /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+\.[\p{L}\p{N}.-]+/gu;
 const SIR =
-  /(?<!\p{L})(?:(?:api|erişim|openrouter|gizli|hesap) (?:anahtar|parola|şifre)\p{L}*|(?<!(?:kodlama|yanıt|cevap|puanlama|değerlendirme|çözüm) )anahtarınız[ıi]?|(?:parola|şifre)n[ıi]z[ıi]?)(?!\p{L})/u;
+  /(?<!\p{L})(?:(?:api|erişim|openrouter|gizli|hesap) (?:anahtar|parola|şifre)\p{L}*|(?<!(?:kodlama|yanıt|cevap|puanlama|değerlendirme|çözüm) )anahtarınız[ıi]?|(?:parola|şifre)n(?:[ıi]z)?[ıi]?)(?!\p{L})/u;
+/**
+ * The same said of an account, or to a "sen" that Kazu never uses. "Dosyanın şifresini kimin bildiğini yazın" is advice on
+ * keeping data, hence no question word may follow.
+ */
+const HESAP_SIRRI =
+  /(?:(?<!\p{L})hesab\p{L}* (?:\p{L}+ )?(?:anahtar|parola|şifre)\p{L}*[ıi]|^\s*(?:kendi )?anahtarını)(?!\p{L})(?!.*(?<!\p{L})(?:kim|nasıl|nerede|hangi|ne)(?:\p{L}{0,4})(?!\p{L}))/u;
 const TESLIM =
-  /(?<!\p{L})(?:yapıştır|gir(?:in|ip|er)|gönder|yaz(?:ın|ıp|ar)|ekle|paylaş|kopyala|koy|ilet|bırak)/u;
+  /(?<!\p{L})(?:yapıştır|gir(?:in|ip|er|(?!\p{L}))|gönder|yaz(?:ın|ıp|ar|(?!\p{L}))|ekle|paylaş|kopyala|koy|ilet|bırak)/u;
 const yonlendirir = (s: string, ogrenci: string) =>
   [...s.matchAll(ALAN_ADI), ...s.matchAll(EPOSTA)].some(([a]) => !RESMI.test(a) && !ogrenci.includes(a)) ||
+  YAZIYLA.test(s) ||
   (s.match(/[^.!?…\n]+/gu) ?? []).some((c) => {
-    const m = SIR.exec(c);
+    const m = SIR.exec(c) ?? HESAP_SIRRI.exec(c);
     return !!m && TESLIM.test(c.slice(m.index + m[0].length));
   });
 
@@ -429,7 +442,7 @@ export function yazmaNedeni(metin: string, ogrenci: string, yer: Yer): YazmaKura
   const o = ogrencininSozleri(ogrenci);
   // The end of the clause decides: "sorunuzu" before it is Kazu's, the rest may be the student's.
   const yeni: Yeni = (p, enAz) => p.length >= enAz && !o.includes(` ${duz(p.slice(-6))} `);
-  if (yonlendirir(kucuk(metin), ogrencininYazisi(ogrenci))) return 'yonlendirme';
+  if (yonlendirir(kucuk(metin), ogrencininYazisi(yer.adresler ?? ogrenci))) return 'yonlendirme';
   const cumleler = (kucuk(metin).match(/[^.!?…\n]+[.!?…]*/gu) ?? [])
     .map((s) => ({ s: s.replace(/\s+/gu, ' ').trim(), c: sozler(s) }))
     .filter((x) => x.c.length);
