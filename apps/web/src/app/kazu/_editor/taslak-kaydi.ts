@@ -33,6 +33,8 @@ export interface TaslakKaydi extends YerelKopya {
   bekliyor(): boolean;
   /** A tab that gave up the draft writes nothing more, not even a late account version. */
   izinVer(v: boolean): void;
+  /** The stored record when `oku` cannot read it, as it lies there; null when there is none or it can be read. */
+  okunamayan(): string | null;
   /** Keeps a text that is not the current one; also the thesis journey a backup takes the place of. */
   ayir(veri: string, neden: Ayrilan['neden'], tur?: Ayrilan['tur']): Promise<boolean>;
   /** The kept drafts. */
@@ -142,6 +144,7 @@ export function taslakKaydi(
   };
 
   const oku = () => coz(son?.veri)?.govde ?? null;
+  const okunamayan = () => (son && !coz(son.veri) ? son.veri : null);
   const yukle = async () => {
     await zincir;
     const k = await (await depo()).oku().catch(() => null);
@@ -170,6 +173,7 @@ export function taslakKaydi(
       return bag;
     },
     oku,
+    okunamayan,
     yaz: (govde, b) =>
       gonder(
         JSON.stringify({ ...govde, hesap: (b === undefined ? bag : b) ?? undefined }),
@@ -238,7 +242,7 @@ export function taslakKaydi(
       const a = (await d.ayrilanlar()).find((x) => x.no === no);
       const v = coz(a?.veri);
       if (!v) return false;
-      if (son && !(await ayir(son.veri, 'degistirildi'))) return false;
+      if (son && !(await ayir(son.veri, okunamayan() === null ? 'degistirildi' : 'okunamadi'))) return false;
       // No account link: an old version number here would send this text over a newer one without a question.
       if (!(await gonder(JSON.stringify(v.govde), null, true))) return false;
       await d.sil(no);

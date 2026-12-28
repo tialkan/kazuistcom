@@ -63,12 +63,25 @@ export function icerikten({ title, body }: Icerik): Taslak | null {
 }
 
 /**
+ * A record that cannot be read is not "no record": it is kept apart as it lies there before anything is written over it.
+ * True when nothing stands in the way.
+ */
+async function okunamayaniAyir(yerel: TaslakKaydi, mesaj: (m: string) => void): Promise<boolean> {
+  const ham = yerel.okunamayan();
+  if (ham === null) return true;
+  if (!window.confirm(tr.giris.okunamadiOnay)) return false;
+  if (await yerel.ayir(ham, 'okunamadi')) return true;
+  mesaj(tr.giris.okunamadiKaldi);
+  return false;
+}
+
+/**
  * Another draft replaces the only one saved here, so ask first, unless the account holds the same text. The record is
  * read again before this (`sahipOl`): another tab may have saved since.
  */
-function ezmeOnayi(yerel: TaslakKaydi): boolean {
+async function ezmeOnayi(yerel: TaslakKaydi, mesaj: (m: string) => void): Promise<boolean> {
   const eski = oku(yerel);
-  if (!eski) return true;
+  if (!eski) return okunamayaniAyir(yerel, mesaj);
   if (yerel.bag && yerel.bag.imza === imza(taslakIcerigi(eski))) return true;
   const ad = eski.baslik?.trim() || tr.giris.adsiz;
   return window.confirm(tr.giris.ezmeOnay.replace('{ad}', () => ad));
@@ -138,7 +151,7 @@ export function acilis({
     /** `sorun`: the research question of the journey, for the claim card. */
     async baslat(tur: Tur, baslik: string, sorun = '') {
       if (!(await sahipOl())) return;
-      if (!ezmeOnayi(yerel)) return kilit.birak();
+      if (!(await ezmeOnayi(yerel, mesaj))) return kilit.birak();
       yerel.yeni();
       try {
         window.localStorage.removeItem(MASA_ADIMI);
@@ -154,7 +167,7 @@ export function acilis({
     },
     async hesaptanAc(b: Belge) {
       if (!(await sahipOl())) return true;
-      if (!ezmeOnayi(yerel)) {
+      if (!(await ezmeOnayi(yerel, mesaj))) {
         kilit.birak();
         return true;
       }
@@ -202,6 +215,7 @@ export function acilis({
       let acilacak: Taslak | null = null;
       if (gelen) {
         if (!(await sahipOl())) return;
+        if (!(await okunamayaniAyir(yerel, mesaj))) return kilit.birak();
         const eski = oku(yerel);
         const fark = eski && imza(taslakIcerigi(eski)) !== imza(taslakIcerigi(gelen));
         const onay =
