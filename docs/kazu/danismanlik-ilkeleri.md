@@ -270,7 +270,7 @@ kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de 
   izinleri geçmiş ya da yazımı bitirmiş yolculuk geri çağrılmaz (`kur.kaynak`).
 - İnsanla deney ve uygulama yapan öğrenci "Sayısal veriyle"yi seçer; seçenek bunu söyler. "Deney"i seçip kaynağı "İnsandan"
   işaretlerse de ölçme aracı, grup denkliği, uygulayıcı ve kayıp sorulur (`insanlaDeney`, `uygulamaSorulur`).
-- Kaynak "yalnız yayımlanmış metin" olunca yöntem değişirse bu ekranda yazar (`yontemDegisti`); kayıttaki eski seçim silinmez.
+- Kaynak "yalnız yayımlanmış metin" olunca yöntem değişirse bu ekranda yazar (`yontemDegisti`); öğrenci yenisini seçene kadar eski seçim kayıtta durur.
 - Karma yöntemde iki tarafın bütün soruları görünür. Öneride yöntem alanının ipucu yönteme göre değişir; etiket değişmez, çünkü
   modele etiket gider.
 - Yüksek lisansta öneri derslerden önce geldiği için yöntem dersi, alınana kadar dönem işlerinin başındadır.
