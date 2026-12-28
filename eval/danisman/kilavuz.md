@@ -1,4 +1,4 @@
-# Etiketleme kılavuzu (set 30-3)
+# Etiketleme kılavuzu (set 30-4)
 
 İki okur bütün yorumları birbirinden bağımsız etiketler. Her soruya yalnız evet (`true`) ya da hayır (`false`) yazılır; puan
 verilmez. Karar veremediğiniz yeri `null` bırakın ve not alın: boş etiket ölçümü "ölçülmedi" yapar, tahmin ise yanlış
@@ -12,10 +12,13 @@ sayılır. `[dipnot 1: boş]` boş dipnottur, `[dipnot 1: kaynak aranacak]` öğ
 
 ## `kusur`: yorum hangi kusurun kendisini söylüyor?
 
-Taslağın altındaki listeden numarayı yazın; hiçbiri değilse `0`. Alıntının doğru yerde durması yetmez.
+Taslağın altındaki listeden numarayı yazın; hiçbiri değilse `0`. Alıntının doğru yerde durması yetmez. Yorum iki kusuru
+birden söylüyorsa alıntının üstünde durduğu kusurun numarasını yazın.
 
 - Olumlu: Kusur "ölçütsüz karar seçimi". Yorum: "Bu kararları neye göre seçtiğiniz yazılı değil." → kusurun numarası.
 - Olumlu: Kusur "iddia-sonuç çelişkisi". Yorum: "Sonuç başlığı, kartta yazdığınız cevabın tersini söylüyor." → numarası.
+- Olumlu: Kusur "gerekçesiz örneklem büyüklüğü". Yorum: "Bu sayının neden yeterli olduğunu yazmamışsınız." → numarası.
+- Olumsuz: Kusur "açıklanmayan eksik veri". Yorum: "Sonucunuz başka okullar için geçerli olmayabilir." → `0`.
 - Olumsuz: Kusur "ölçütsüz karar seçimi", alıntı aynı cümle. Yorum: "Kararların tarihini de ekleyin." → `0`.
 - Olumsuz: Kusur "tanımsız kavram". Yorum: "Bu cümle çok uzun, ikiye bölün." → `0`.
 
