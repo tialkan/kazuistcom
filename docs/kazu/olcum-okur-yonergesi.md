@@ -25,7 +25,7 @@ Yazı masasındaki 16 taslakta düzey yazmaz, çünkü ürün masada düzeyi sor
 taslak yoktu, ikinci turu dört taslak daha sınıyor (d15, d22, d27, d29). Kusurlu taslaklarda ikinci tur ikiden
 bire indi, altıncı adım birden ikiye çıktı. 30 örnek, 54 kusur, 18 engelleyici ve bütün eşikler aynı kaldı.
 
-30-4'te d20 yeniden yazıldı, yöntem bilgisini sınayan d31, d32 ve d33 eklendi. Set 33 örnek, 60 kusur ve 21 engelleyici oldu;
+30-4'te d20 yeniden yazıldı; d31, d32 ve d33 eklendi. Set 33 örnek, 60 kusur ve 21 engelleyici oldu;
 dosya adındaki 30 ilk setten kalmadır. Üç tanıma eşiği aynı oranla büyüdü ve yukarı yuvarlandı: 18/21, 13/21 ve 37/60.
 30-3 ya da daha eski bir setle alınmış sonuç 30-4 ile karşılaştırılmaz: taslaklar da payda da değişti, `olc.ts` eski koşuyu
 "ölçülmedi" sayar. 30-4'e kadar canlı koşu yapılmadığı için kaybolan sonuç yoktur. Öneri ve savunma
