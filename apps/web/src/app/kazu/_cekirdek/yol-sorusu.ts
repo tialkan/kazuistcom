@@ -3,8 +3,10 @@
  * (kazu.json, yol.asama), so what was written before the screens existed is found on one of them; yol-sorusu.test.ts holds
  * that for every programme, source and method. Pure functions, no browser.
  */
+import { eslemeBosu } from './esleme.ts';
 import {
   gorunenAsamalar,
+  insanlaDeney,
   isAcik,
   IZIN_HEPSI,
   izinEksik,
@@ -53,7 +55,7 @@ export function gorunenAlanlar(id: AsamaId, alanlar: readonly string[], y: Yolcu
   const m = yontemi(y);
   return alanlar.filter((k) => {
     const kime = YONTEM_ALANI[k];
-    return !kime || (m !== null && kime.includes(m)) || yazili(y, id, k);
+    return !kime || (m !== null && kime.includes(m)) || (k === 'arac' && insanlaDeney(y)) || yazili(y, id, k);
   });
 }
 
@@ -61,8 +63,17 @@ export function gorunenAlanlar(id: AsamaId, alanlar: readonly string[], y: Yolcu
  * Never given to "Kazu'ya sor", and the page says so beside each. The instruction for the topic calls more than one
  * question a flaw, and none of the instructions was measured with these fields (eval/danisman).
  */
-export const YALNIZ_CIHAZDA: ReadonlySet<string> = new Set(['konu.alt', 'oneri.arac', 'oneri.yaklasim']);
-export const gonderilir = (id: AsamaId, k: string): boolean => !YALNIZ_CIHAZDA.has(`${id}.${k}`);
+export const YALNIZ_CIHAZDA: ReadonlySet<string> = new Set([
+  'konu.alt',
+  'konu.dayanak',
+  'oneri.arac',
+  'oneri.yaklasim',
+  'oneri.esleme',
+  'veri.bulgu',
+  'veri.yorum',
+]);
+export const gonderilir = (id: AsamaId, k: string): boolean =>
+  !YALNIZ_CIHAZDA.has(`${id}.${k.split('.')[0] ?? k}`);
 
 /**
  * With a permission the first use of the approved instrument is real data: the plan, the storage and the consent come
@@ -80,7 +91,7 @@ function veriSorulari(y: Yolculuk): Soru[] {
   };
   return kume('veri', {
     ...(izinGerekir(y) ? { ...cozum, ...saklama, ...deneme } : { ...deneme, ...cozum, ...saklama }),
-    ulasilan: { alanlar: ['ulasilan'], elle: ['4'] },
+    ulasilan: { alanlar: ['ulasilan'], istege: ['bulgu', 'yorum'], elle: ['4'] },
     sapma: { alanlar: ['sapma'], yazinca: { '5': ['sapma'] } },
   });
 }
@@ -156,7 +167,7 @@ export function sorular(id: AsamaId, y: Yolculuk): Soru[] {
         return kume('veriYayin', {
           olcut: { alanlar: ['olcut'], yazinca: { y1: ['olcut'] } },
           cozum: { alanlar: ['cozum'], yazinca: { y2: ['cozum'] } },
-          ulasilan: { alanlar: ['ulasilan'], yazinca: { y3: ['ulasilan'] } },
+          ulasilan: { alanlar: ['ulasilan'], istege: ['bulgu', 'yorum'], yazinca: { y3: ['ulasilan'] } },
         });
       return veriSorulari(y);
     case 'izleme':
@@ -225,6 +236,7 @@ export function cevaplandi(id: AsamaId, s: Soru, y: Yolculuk): boolean {
   if (id === 'sonrasi' && s.id === 'karar') return savunmaKarari(y) !== null;
   // A student who cannot find the date goes on; the map reminds of it.
   if (id === 'izinler' && s.id === 'onay') return !izinEksik(y);
+  if (id === 'oneri' && s.id === 'yontem' && eslemeBosu(y)) return false;
   const dolu = (k: string) => yazili(y, id, k);
   const yazilan = Object.entries(s.yazinca);
   const ortulu = new Set(yazilan.flatMap(([, k]) => k));

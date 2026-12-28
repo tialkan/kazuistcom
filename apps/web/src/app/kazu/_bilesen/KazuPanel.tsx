@@ -17,7 +17,7 @@ import { hukukDisi, type Disiplin } from '../_cekirdek/disiplin.ts';
 import type { GorevId } from '../_cekirdek/istem.ts';
 import { bekleyenler } from '../_cekirdek/duzeltme.ts';
 import { masaIsleri, type MasaAdimi, type MasaIsAdi } from '../_cekirdek/masa-isi.ts';
-import { coz, disiplini } from '../_cekirdek/yolculuk.ts';
+import { coz, disiplini, yontemi } from '../_cekirdek/yolculuk.ts';
 import type { Alan as KazuAlani } from '../_cekirdek/yorum.ts';
 import { Beyan } from './Beyan.tsx';
 import { DisiplinSec } from './Disiplin.tsx';
@@ -34,8 +34,10 @@ type Adim = keyof typeof P.asama;
 interface Yoldan {
   disiplin: Disiplin | null;
   soru: string;
+  /** Changes hints only; it is not sent with a question to Kazu. */
+  nitel: boolean;
 }
-const YOLDAN_YOK: Yoldan = { disiplin: null, soru: '' };
+const YOLDAN_YOK: Yoldan = { disiplin: null, soru: '', nitel: false };
 /**
  * The field and the research question of the journey in the same browser, so a thesis student is not asked twice. Read,
  * never written.
@@ -43,7 +45,13 @@ const YOLDAN_YOK: Yoldan = { disiplin: null, soru: '' };
 function yoldan(): Yoldan {
   try {
     const y = coz(localStorage.getItem(YOL_ANAHTARI));
-    return y ? { disiplin: disiplini(y), soru: (y.alanlar['konu.soru'] ?? '').trim() } : YOLDAN_YOK;
+    return y
+      ? {
+          disiplin: disiplini(y),
+          soru: (y.alanlar['konu.soru'] ?? '').trim(),
+          nitel: yontemi(y) === 'nitel',
+        }
+      : YOLDAN_YOK;
   } catch {
     return YOLDAN_YOK;
   }
@@ -225,12 +233,12 @@ export function KazuPanel({
         {acik === '2' ? kazu('iddia', iddiaAlanlari(calisma)) : null}
         {acik === '3' ? <OradaAc /> : null}
         {acik === '3' ? <Kaynaklar c={calisma} guncelle={guncelle} hukuk={hukuk} /> : null}
-        {acik === '4' ? <Yapi govde={govde} /> : null}
+        {acik === '4' ? <Yapi govde={govde} veriyle={tur === 'tez' && baskaAlan} /> : null}
         {acik === '4' ? kazu('yapi', [...iddiaAlanlari(calisma), ...yapiAlani(govde)]) : null}
         {acik === '5' ? <SifirinciTaslak govde={govde} /> : null}
         {acik === '6' ? (
           baskaAlan ? (
-            <RakipAciklama c={calisma} guncelle={guncelle} />
+            <RakipAciklama c={calisma} guncelle={guncelle} nitel={yol.nitel} />
           ) : alansiz ? (
             <Alansiz c={calisma} guncelle={guncelle} />
           ) : (
@@ -480,12 +488,14 @@ function Kaynaklar({ c, guncelle, hukuk }: AlanliBolge) {
   );
 }
 
-function Yapi({ govde }: { govde: PmDugum | null }) {
+/** `veriyle`: a thesis outside law, whose parts are often method, findings and discussion. */
+function Yapi({ govde, veriyle }: { govde: PmDugum | null; veriyle: boolean }) {
   const b = bolumler(govde);
   return (
     <section className="kazu-kart">
       <h3>{P.yapi.baslik}</h3>
       <p className="kazu-soluk">{P.yapi.aciklama}</p>
+      {veriyle ? <p className="kazu-soluk">{P.yapi.veriyle}</p> : null}
       {b.length ? (
         <ol className="kazu-anahat">
           {b.map((x, i) => (
@@ -593,17 +603,17 @@ function ZorVaka({ c, guncelle }: Bolge) {
 }
 
 /** The step outside law: another explanation of the same finding, and what happens when a choice is changed. */
-function RakipAciklama({ c, guncelle }: Bolge) {
+function RakipAciklama({ c, guncelle, nitel }: Bolge & { nitel: boolean }) {
   return (
     <section className="kazu-kart">
       <h3>{P.rakip.baslik}</h3>
-      <p className="kazu-soluk">{P.rakip.aciklama}</p>
+      <p className="kazu-soluk">{nitel ? P.rakip.nitel.aciklama : P.rakip.aciklama}</p>
       {RAKIP_SORULARI.map((s) => (
         <Alan
           key={s}
           etiket={P.rakip.soru[s]}
           deger={c.rakip?.[s] ?? ''}
-          ipucu={P.rakip.ipucu[s]}
+          ipucu={nitel && s === 'saglamlik' ? P.rakip.nitel.saglamlik : P.rakip.ipucu[s]}
           onDegis={(v) => guncelle({ rakip: { ...c.rakip, [s]: v } })}
         />
       ))}

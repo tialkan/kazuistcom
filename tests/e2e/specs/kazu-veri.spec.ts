@@ -1,5 +1,7 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
+import { parcalar } from './_docx.ts';
 import { asamaAc, asamalariAc, haritaya, izinGeldi, simdikiAsama, tamamla } from './_kazu-yol.ts';
 
 /**
@@ -90,6 +92,130 @@ test('a student who collects data gets the stage after the permissions, in the w
   await expect(detay(page)).toContainText('ne anlama geldiğini mi soruyor?');
 });
 
+test('an experiment with people is asked about groups, practitioner and loss, not about a device', async ({
+  page,
+}) => {
+  await koy(page, yolculuk(['danisman', 'konu'], { 'kur.yontem': 'deney' }));
+  await page.goto('/kazu/yol#oneri/yontem', HAZIR);
+  await expect(
+    page.getByText('İnsanla yapılan deney ve uygulama için "Sayısal veriyle" seçin.'),
+  ).toBeVisible();
+  await page.locator('summary', { hasText: 'Yönteminizin soruları' }).click();
+  const uygulama = page.getByRole('heading', { name: 'İnsanla deney ya da uygulama yapıyorsanız' });
+  await expect(uygulama).toHaveCount(0);
+  await page.getByLabel(YONTEM).selectOption('nicel');
+  await expect(uygulama).toBeVisible();
+  await expect(page.getByText(/grupların denk olduğunu nasıl göstereceksiniz/)).toBeVisible();
+  await expect(page.getByText(/uygulayan kişiden mi geldiğini/)).toBeVisible();
+  // Mixed methods lose no question of either side.
+  await page.getByLabel(YONTEM).selectOption('karma');
+  await expect(page.locator('.kural-kapali li')).toHaveCount(14);
+  // Kept under its old name, it is known by its source.
+  await page.getByLabel(YONTEM).selectOption('deney');
+  await page.goto('/kazu/yol#izinler/kaynak', HAZIR);
+  await page.getByRole('checkbox', { name: /İnsandan/ }).check();
+  await page.goto('/kazu/yol#veri/cozum', HAZIR);
+  await expect(page.getByLabel(/^Grupları hangi ölçümle karşılaştıracak/)).toBeVisible();
+  await page.goto('/kazu/yol#oneri/arac', HAZIR);
+  await expect(page.getByLabel(/ölçmek istediğiniz şeyi ölçtüğünü/)).toBeVisible();
+});
+
+test('each small question gets its data, instrument and analysis, an empty cell stays open, Word has them all', async ({
+  page,
+}) => {
+  await koy(
+    page,
+    yolculuk(['danisman'], { 'konu.alt': 'Ne değişti?\nKim etkilendi?', 'oneri.yontem': 'Var.' }),
+  );
+  await page.goto('/kazu/yol#oneri/yontem', HAZIR);
+  const kart = page.locator('summary', { hasText: 'Her soru için veri, araç, çözümleme' });
+  await kart.click();
+  await page.getByRole('button', { name: 'Alt sorularımı buraya al' }).click();
+  await expect(page.getByLabel(/^Alt soru/)).toHaveCount(2);
+  await expect(page.locator('#kazu-esleme-1-veri')).toBeFocused();
+  await expect(kart).toContainText('6 boş yer');
+  await page.locator('#kazu-esleme-1-veri').fill('Okul kayıtları');
+  await page.locator('#kazu-esleme-1-arac').fill('gerekmiyor');
+  await expect(kart).toContainText('4 boş yer');
+  // Emptied by hand, a row stays under the hand.
+  await page.getByRole('button', { name: 'Soru ekle' }).click();
+  const ucuncu = page.locator('#kazu-esleme-3-soru');
+  await expect(ucuncu).toBeFocused();
+  await ucuncu.fill('x');
+  await ucuncu.fill('');
+  await expect(ucuncu).toBeFocused();
+  await page.getByRole('button', { name: '3. soruyu çıkar' }).click();
+  await expect(ucuncu).toHaveCount(0);
+  await expect(page.locator('li[aria-current=step]')).toContainText('açık');
+  await page.reload(HAZIR);
+  await expect(kart).toContainText('4 boş yer');
+
+  // A new load: right after the reload the page may not listen to a changed address yet.
+  await page.goto('about:blank');
+  await page.goto('/kazu/yol#oneri/ver', HAZIR);
+  const indirme = page.waitForEvent('download');
+  await page.getByRole('button', { name: /Word/ }).click();
+  const value = parcalar(await readFile(await (await indirme).path())).get('word/document.xml') ?? '';
+  expect(value).toContain('1. Ne değişti?');
+  expect(value).toContain('Hangi veri ya da kaynak? Okul kayıtları');
+  expect(value).toContain('Nasıl çözümlenecek? boş');
+
+  await page.goto('/kazu/yol#oneri/yontem', HAZIR);
+  await kart.click();
+  page.once('dialog', (d) => void d.accept());
+  await page.getByRole('button', { name: '1. soruyu çıkar' }).click();
+  await expect(page.getByLabel(/^Alt soru/)).toHaveValue('Kim etkilendi?');
+  expect(await kayit(page)).not.toContain('Okul kayıtları');
+});
+
+test('a changed research question asks once to look through what was written for it', async ({ page }) => {
+  const uyari = page.locator('.yol-soru-degisti');
+  await koy(
+    page,
+    yolculuk(['danisman'], {
+      'konu.soru': 'Kira ne zaman uyarlanır?',
+      'oneri.plan': 'Mart.',
+      'izinler.basvuru': '2026-11-02',
+    }),
+  );
+  await page.goto('/kazu/yol#konu/soru', HAZIR);
+  const alan = page.getByLabel('Araştırma sorunuz');
+  await expect(alan).toHaveValue('Kira ne zaman uyarlanır?');
+  expect(await kayit(page)).not.toContain('konu.dayanak');
+  await alan.fill('kira ne zaman uyarlanir');
+  await haritaya(page);
+  await expect(uyari).toHaveCount(0);
+  await page.goto('/kazu/yol#konu/soru', HAZIR);
+  await alan.fill('Kira neden uyarlanmaz?');
+  await expect(uyari).toHaveCount(0);
+  await haritaya(page);
+  await expect(uyari).toContainText('Kira ne zaman uyarlanır?');
+  await expect(uyari).toContainText('kurula sorun');
+  await uyari.getByRole('button', { name: 'Gözden geçirdim' }).click();
+  await expect(uyari).toHaveCount(0);
+  await expect(page.locator('#kazu-baslik')).toBeFocused();
+  await page.reload(HAZIR);
+  await expect(simdi(page)).toBeVisible();
+  await expect(uyari).toHaveCount(0);
+  expect(await kayit(page)).toContain('Mart.');
+});
+
+test('the first look at the data asks for what it says apart from what the student thinks', async ({
+  page,
+}) => {
+  await koy(page, yolculuk(ONCE, { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' }));
+  await page.goto('/kazu/yol#veri/ulasilan', HAZIR);
+  await expect(page.getByText(/veri ne söylüyor, siz ne düşünüyorsunuz/)).toBeVisible();
+  const kart = page.locator('summary', { hasText: 'Verinin söylediği ve sizin yorumunuz' });
+  await kart.click();
+  await page.getByLabel('İlk parçada veri ne söylüyor?').fill('Yirmi kaydın on ikisi.');
+  await page.getByLabel('Siz bunu nasıl yorumluyorsunuz?').fill('Yük artmış olabilir.');
+  await page.reload(HAZIR);
+  await expect(kart).toContainText('yazılı');
+  await kart.click();
+  await expect(page.getByLabel('Siz bunu nasıl yorumluyorsunuz?')).toHaveValue('Yük artmış olabilir.');
+});
+
 test('a student who works with published texts collects sources, without consent or raw data', async ({
   page,
 }) => {
@@ -97,6 +223,10 @@ test('a student who works with published texts collects sources, without consent
   await page.goto('/kazu/yol', HAZIR);
   await simdikiAsama(page);
   await page.getByRole('checkbox', { name: /Yalnız yayımlanmış/ }).check();
+  // The method is another one now, and the page says so instead of changing it behind the student.
+  const degisti = detay(page).getByText('Yönteminiz "Sayısal veriyle" idi.');
+  await expect(degisti).toContainText('şimdi "Metin ve kaynak çözümlemesiyle" sayılıyor');
+  await expect(degisti).toContainText('eski seçiminiz kayıtta durur');
   await haritaya(page);
   await expect(simdi(page)).toContainText(KAYNAK);
   await expect(simdi(page)).toContainText('Hangi kaynağı alacak, hangisini eleyeceksiniz?');
@@ -146,11 +276,22 @@ test('nothing of the stage and no method is previewed, sent to the model or, wit
   };
   const gizli = {
     ...Object.fromEntries(
-      ['deneme', 'cozum', 'ulasilan', 'saklama', 'sapma'].map((k) => [`veri.${k}`, `${GIZLI} ${k}`]),
+      ['deneme', 'cozum', 'ulasilan', 'saklama', 'sapma', 'bulgu', 'yorum'].map((k) => [
+        `veri.${k}`,
+        `${GIZLI} ${k}`,
+      ]),
     ),
     'kur.yontem': 'nitel',
     // The new questions of the method and the small questions stay on the device too.
-    ...Object.fromEntries(['konu.alt', 'oneri.arac', 'oneri.yaklasim'].map((k) => [k, `${GIZLI} ${k}`])),
+    ...Object.fromEntries(
+      [
+        'konu.alt',
+        'konu.dayanak',
+        'oneri.arac',
+        'oneri.yaklasim',
+        ...['soru', 'veri', 'arac', 'cozum'].map((h) => `oneri.esleme.1.${h}`),
+      ].map((k) => [k, `${GIZLI} ${k}`]),
+    ),
   };
   /** What the model gets from the topic, the proposal and the desk. */
   const sor = async (alanlar: Record<string, string>) => {

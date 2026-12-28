@@ -17,6 +17,26 @@
 - Denendi, alınmadı: sahne motorunu sonradan yüklemek ve gökyüzünü küçültmek (kazanç ölçülemedi), gökyüzünü stile gömmek
   (LCP oynak, ilk boya 150 ms geç), Next `inlineCss` (ilk boya 150 ms erken, LCP 2780, HTML üç kat).
 
+## 28 Aralık 2026, tez-danismani: alt soru eşlemesi, değişen soru, bulgu ve yorum (tez-danismani/esleme, D2)
+
+- Eşleme `oneri.esleme.<no>.{soru,veri,arac,cozum}` alanlarındadır. Satır numarası hiç kaymaz; `konu.alt` değişince satırlar değişmez.
+  Boş yer `cevaplandi` içinde yöntem ekranını açık tutar (`eslemeBosu`).
+- Araştırma sorusunu yazan her yol `alanYaz`'dan geçmelidir: önceki soruyu `konu.dayanak`'a ilk değişiklikte o koyar. Kaydı açmak bir
+  şey yazmaz. "Gözden geçirdim" anahtarı siler.
+- `YALNIZ_CIHAZDA` artık ön ektir (`oneri.esleme`). Çerez metni ve envanter güncellendi.
+- Testlerdeki "en geç" süre kalıbı sözcük başından aranır; "gözden geçirin" süre sayılmaz.
+
+## 28 Aralık 2026, tez-danismani: yöntem sorularının kalanı (tez-danismani/yontem-2, D1)
+
+- İnsanla deney: `insanlaDeney` ("deney" ile "İnsandan" birlikte) ve `uygulamaSorulur` `yolculuk.ts`'tedir. Metni `yontem.uygulama`.
+  Veri kaynağı öneriden sonra işaretlendiği için asıl yönlendirme yöntem seçeneğinin açıklamasındadır.
+- Yöntem alanının ipucu yönteme göre değişir (`yontem.oneri`), etiket değişmez: etiket modele gider, ipucu gitmez.
+- Kaynak "yalnız yayımlanmış metin" olunca değişen yöntem ekranda yazar (`yontemDegisti`); kayıt değişmez.
+- Bakanlık yönergesinin maddeleri 28 Aralık'ta birincil metinden yeniden okundu. Süre yazan her madde `yolculuk.test.ts` listesindedir.
+- Veri kaynağı sorusunun notu 375 px'te en uzun ekranlardandır; uzatmadan önce `KAZU_OLCUM=1` ile `kazu-soru.spec.ts` çalıştırın.
+- Açık: `istem.ts` konu görevi "evet ya da hayır ile bitiyor mu?" ölçütünü taşıyor; değiştirmek `eval/danisman` ölçümü ister. Tez
+  iskeleti için `docs/istekler/tez-danismani-tez-iskeleti.md`.
+
 ## 28 Aralık 2026, orkestra: eleştiri turunun belgeleri (belge/ikinci-tur)
 
 - Güncel iş sırası `docs/yol-haritasi.md` bölüm 5, "Eleştiri turu"; Tarık'ın işleri aynı dosyanın 6. bölümünde, değişmedi.

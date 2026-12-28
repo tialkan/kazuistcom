@@ -14,6 +14,7 @@ yedeğe girer. Hesapta saklama kapalıyken sunucuya gitmez; açılırsa yolculuk
 | `veri.cozum` | Çözümleme adımları | Serbest metin |
 | `veri.ulasilan` | Ulaşılan kayıt sayısı ve hedef | Serbest metin; ekranda "Katılımcı adı ya da cevabı yazmayın" yazar |
 | `veri.saklama` | Ham verinin yeri, kimin eriştiği, ne zaman silineceği | Serbest metin; ekranda "Parola ve katılımcı listesi yazmayın" yazar |
+| `veri.bulgu`, `veri.yorum` | İlk parçada verinin söylediği; öğrencinin yorumu (28 Aralık 2026) | Serbest metin; ekranda "Katılımcı adı ya da cevabı yazmayın" yazar |
 | `veri.sapma` | Plandan ayrılınan yer, tarih ve neden | Serbest metin |
 | `isler['veri.*']`, `tamam.veri`, `isler['kur.veri']` | İş ve aşama işaretleri; `kur.veri`, izinlerin bu aşama varken bitirildiğini söyler | İşaret |
 

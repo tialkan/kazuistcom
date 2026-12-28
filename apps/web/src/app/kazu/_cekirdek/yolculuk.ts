@@ -145,6 +145,10 @@ export const asamalar = (d: Duzey): readonly Asama[] => ASAMALAR[d];
  * the document from the keys it knows and would drop a new one, also from the account copy.
  */
 export function alanYaz(y: Yolculuk, anahtar: string, deger: string): Yolculuk {
+  const eski = y.alanlar[anahtar] ?? '';
+  // The first touch keeps the question that the method, the plan or a permission was written for (soru-degisti.ts).
+  if (anahtar === SORU && eski.trim() && eski !== deger && !y.alanlar[SORU_DAYANAGI] && soruyaBagli(y))
+    return alanYaz(alanYaz(y, SORU_DAYANAGI, eski), anahtar, deger);
   const kalan = Object.entries(y.alanlar).filter(([k]) => k !== anahtar);
   return { ...y, alanlar: Object.fromEntries(deger ? [...kalan, [anahtar, deger]] : kalan) };
 }
@@ -154,6 +158,19 @@ export function sayilmayan(y: Yolculuk): number {
   const ham = y.alanlar['kur.sayilmayan'] ?? '';
   return /^\d$/.test(ham) ? Math.min(Number(ham), EN_COK_SAYILMAYAN, Math.max(0, y.yariyil - 1)) : 0;
 }
+
+const SORU = 'konu.soru';
+/** The research question as it was before a change that the student has not looked through yet. */
+export const SORU_DAYANAGI = 'konu.dayanak';
+const BAGLI = /^(?:kur\.yontem|oneri\.(?:yontem|plan|arac|yaklasim|esleme\..+)|veri\.(?:olcut|cozum))$/;
+const IZIN_YAZISI = /^izinler\.(?:kim|kurul|basvuru|onayTarihi|onaySayisi)$/;
+const yaziliVar = (y: Yolculuk, k: RegExp) =>
+  Object.entries(y.alanlar).some(([a, v]) => k.test(a) && v.trim());
+/** An application or a permission stands in the journey, as a text or as a mark. */
+export const izinYazili = (y: Yolculuk): boolean =>
+  yaziliVar(y, IZIN_YAZISI) || !!y.isler['izinler.3'] || !!y.isler[HEPSI];
+/** Something was written that rests on the research question. */
+export const soruyaBagli = (y: Yolculuk): boolean => yaziliVar(y, BAGLI) || izinYazili(y);
 
 export const disiplini = (y: Yolculuk): Disiplin | null => disiplinCoz(y.alanlar['kur.disiplin']);
 
@@ -319,6 +336,19 @@ export function yontemi(y: Yolculuk): Yontem | null {
   const secilen = YONTEMLER.find((v) => v === y.alanlar[YONTEM]) ?? null;
   return yayinaDayali(y) ? (YAYIN_YONTEMLERI.find((v) => v === secilen) ?? 'metin') : secilen;
 }
+
+/** The answer that waits unused because only published texts are read now, so that the page can say it. */
+export function yontemDegisti(y: Yolculuk): { eski: Yontem; yeni: Yontem } | null {
+  const eski = YONTEMLER.find((v) => v === y.alanlar[YONTEM]);
+  const yeni = yontemi(y);
+  return eski && yeni && eski !== yeni ? { eski, yeni } : null;
+}
+/** "Experiment" stands for a laboratory; with people in it the questions are those of an intervention. */
+export const insanlaDeney = (y: Yolculuk): boolean =>
+  yontemi(y) === 'deney' && veriKaynaklari(y).includes('insan');
+/** Groups, practitioner and loss are asked about where an intervention with people is possible. */
+export const uygulamaSorulur = (y: Yolculuk): boolean =>
+  yontemi(y) === 'nicel' || yontemi(y) === 'karma' || insanlaDeney(y);
 
 /** A permission is needed and the student has not said that all of them came; finishing the stage does not change that. */
 export const izinEksik = (y: Yolculuk): boolean => izinGerekir(y) && !y.isler[HEPSI];
@@ -550,13 +580,22 @@ export function enstituAdresi(y: Yolculuk): string | null {
   }
 }
 
+/** Ticked in an earlier semester, the course is not asked for again; in this one the tick stays in sight. */
+const yontemDersiSirada = (y: Yolculuk) =>
+  y.duzey === 'yl' &&
+  !y.tamam.dersler &&
+  !y.isler['dersler.3'] &&
+  !Object.keys(y.isler).some((k) => k.endsWith('.yontemDersi') && k !== donemAnahtari(y, 'yontemDersi'));
+
 /** Jobs of every semester; the semester is in the key, so a new one starts with empty boxes. */
-export type DonemIsi = 'izleme' | 'kayit' | 'gorusme' | 'ozet';
+export type DonemIsi = 'yontemDersi' | 'izleme' | 'kayit' | 'gorusme' | 'ozet';
 /**
  * The monitoring stage never becomes the next job (`YANINDA`), so its report is a job of the semester: from the accepted
- * proposal until the thesis is handed in (21/4).
+ * proposal until the thesis is handed in (21/4). A master's proposal comes before the courses, so the course on method is
+ * one too until it is taken.
  */
 export const donemIsleri = (y: Yolculuk): readonly DonemIsi[] => [
+  ...(yontemDersiSirada(y) ? (['yontemDersi'] as const) : []),
   ...(y.duzey !== 'yl' && y.tamam.oneri && !y.tamam.izleme && !y.tamam.teslim ? (['izleme'] as const) : []),
   'kayit',
   'gorusme',
