@@ -91,7 +91,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | T | tez-danismani (tez-danismani/konu-bulma) | `/kazu/konu`: konusu olmayan öğrenci için yapay zekâsız yedi soru, üç aday, danışmana götürülecek Word sayfası, yol haritasına aktarma (A3) | #183 | Vitest ve yerel üretim derlemesinde Chromium e2e ve axe; gerçek öğrenci, telefon ve Safari denenmedi |
 | T | on-yuz (on-yuz/giris-duzeni) | A4: ana sayfa klavye ve yakınlaştırma, menüde yol haritası, dönen öğrenci, anahtarsız ilk yayın sözü, kısa fiyat ve anahtar sayfası | #186 | Vitest ve yerel üretim derlemesinde Chromium e2e, axe; LCP yüklü makinede ölçüldü. Gerçek telefon, Safari ve ekran okuyucu denenmedi |
 | T | tez-danismani (tez-danismani/kisa-yol) | Yol haritasında tek iş ve ekranda tek soru; "Düzeltme aldım" her aşamada; yeni yöntem soruları; yayımlanmış sonuçları birleştirene yöntem (B, ADR-0048) | #188 | Vitest, yerel üretim derlemesinde Chromium e2e, yol haritası akışlarında WebKit e2e, axe ve LCP; gerçek öğrenci, telefon, Safari ve ekran okuyucu denenmedi |
-| T | tez-danismani (tez-danismani/ikinci-tur) | İzin işareti ve "İzni bekliyorum", konu bulmanın girişleri, cevapların yol haritasına aktarılması, danışman listesinin kopyası ve Word'ü (C) | PR açık | Vitest, yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Safari ve öğrenci denemesi yok |
+| T | tez-danismani (tez-danismani/ikinci-tur) | İzin işareti ve "İzni bekliyorum", konu bulmanın girişleri, cevapların yol haritasına aktarılması, danışman listesinin kopyası ve Word'ü (C) | #191 | Vitest, yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Safari ve öğrenci denemesi yok |
 
 ## 27 Ekim 2026: Ürün modeli önerisi
 
