@@ -221,7 +221,8 @@ export const KONU_STILI = `
     margin-bottom: 12px;
   }
   .konu-ic .konu-yanyana .konu-kisalt,
-  .konu-ic .konu-adaylar .konu-kisalt {
+  .konu-ic .konu-adaylar .konu-kisalt,
+  .konu-ic .konu-adaylar .secili .konu-kisalt {
     -webkit-line-clamp: 5;
   }
   .konu-adaylar {

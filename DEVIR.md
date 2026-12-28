@@ -10,8 +10,11 @@
 - `/kazu/konu` adresi yalnız soru numarası taşır (`#1`..`#8`); aday kimliği `history.state`'tedir.
 - Word sayfası yazıcısı ortaktır: `_cekirdek/sayfa-docx.ts`.
 - Ana sayfada üst çubuk DOM'da metinden önce gelir; Tab sırası logo, yol haritası, masa, konu bağlantısıdır.
-- Playwright WebKit'te `/kazu/konu` yenilenince `load` olayı bazen hiç gelmiyor. Bekleyen istek yok ve sayfa çalışıyor; başka bir
-  sayfadan gelip yenilemek yetiyor. Nedeni bulunmadı, gerçek Safari'de bakılmadı.
+- Playwright WebKit'te `/kazu`, `/kazu/yol` ve `/kazu/konu`, başka bir sayfadan gelip yenilenince `load` olayını çoğu kez
+  vermiyor. `/kazu/konu`'da bekleyen istek görülmedi ve soru ekranı geliyor; geçmişe yazma kapatılınca da sürüyor. Nedeni
+  bulunmadı, gerçek Safari'de bakılmadı.
+- Açık: uzun yazılmış bir aday yol haritasında önerilirken LCP 3748 ms (bütçe 2500). Tarayıcıda çizilen her şey bu anda gelir;
+  öbür durumlarda en büyük öğe sunucudan gelen giriş yazısı olduğu için ölçüm 600 ms'nin altındadır.
 
 ## 28 Aralık 2026, tez-danismani: yol haritasında tek iş, ekranda tek soru (tez-danismani/kisa-yol, B)
 
