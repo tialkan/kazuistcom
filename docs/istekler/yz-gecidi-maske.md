@@ -4,7 +4,9 @@ Durum: **işlendi** (28 Aralık 2026, orkestra). Metinler taslaktır, onayı Tar
 
 1. İsteyen: yz-gecidi, dal `yz-gecidi/maske-2`, 28 Aralık 2026.
 2. Gerekçe: "Kazu'ya sor" artık daha çok bilgiyi maskeliyor ve karar veremediği sözcükleri öğrenciye soruyor. Aşağıdaki cümleler
-   eksik kaldı. Dal bu dosyalara dokunmadı. `/ara` maskesi değişmedi; ortak cümleler iki akışı ayırmalıdır.
+   eksik kaldı. Dal bu dosyalara dokunmadı. Bu satırlar yalnız Kazu maskesini anlatır; ortak cümleler iki akışı
+   ayırmalıdır. (Düzeltme, 28 Aralık 2026: `/ara` maskesi de aynı gün, ayrı bir değişiklikle genişledi; ayrıntı
+   `docs/kazu/danismanlik-ilkeleri.md`.)
 3. Sözleşme: `packages/contracts` ve `packages/db` değişmez.
 4. Aciliyet: bugünkü cümleler korumayı olduğundan az gösterir; dal bunlar olmadan birleşebilir.
 
