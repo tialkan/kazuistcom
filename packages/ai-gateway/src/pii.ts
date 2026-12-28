@@ -10,9 +10,12 @@ export interface NameSpan {
   label?: string;
 }
 
-/** Pluggable person name recogniser (NER). Implementations must not log the text. */
+/**
+ * Pluggable person name recogniser (NER). Implementations must not log the text. `parts` are all texts of the request,
+ * cleaned like `text`, for a recogniser that looks for a name of one part in the others. Spans may overlap.
+ */
 export interface NameRecognizer {
-  find(text: string): Promise<NameSpan[]> | NameSpan[];
+  find(text: string, parts?: readonly string[]): Promise<NameSpan[]> | NameSpan[];
 }
 
 export interface ScrubResult {
@@ -281,6 +284,42 @@ const surroundings = (all: string, at: number, end: number): [string, string] =>
   all.slice(end, end + AROUND).split(LINE_EDGE)[0] ?? '',
 ];
 
+/** Runs a rule's check on a match with what stands around it. */
+const holds = (rule: Rule, m: string, at: number, all: string): boolean =>
+  !rule.check || rule.check(m, ...surroundings(all, at, at + m.length));
+
+/**
+ * Overlapping spans as one, in reading order: when two recognisers, or the student's own choice, cut the same words
+ * differently, leaving either out would send its rest. The longest one names the label. A structural identifier that a
+ * name reaches into goes along, since masking a piece of an e-mail address would hide the address from its own rule.
+ */
+function mergeSpans(text: string, names: readonly NameSpan[]): NameSpan[] {
+  if (!names.length) return [];
+  const all = names.map((s) => ({ ...s, name: true }));
+  for (const rule of RULES)
+    for (const m of text.matchAll(rule.re))
+      if (holds(rule, m[0], m.index, text))
+        all.push({ start: m.index, end: m.index + m[0].length, label: rule.label, name: false });
+  all.sort((a, b) => a.start - b.start || b.end - a.end);
+  const out: { span: NameSpan; longest: number; name: boolean }[] = [];
+  for (const { name, ...s } of all) {
+    const last = out.at(-1);
+    if (!last || s.start >= last.span.end) {
+      out.push({ span: s, longest: s.end - s.start, name });
+      continue;
+    }
+    const { start } = last.span;
+    const end = Math.max(last.span.end, s.end);
+    if (s.end - s.start > last.longest) {
+      last.longest = s.end - s.start;
+      last.span = { ...s, start, end };
+    } else last.span = { ...last.span, end };
+    last.name ||= name;
+  }
+  // An identifier that no name touches waits for its rule.
+  return out.filter((x) => x.name).map((x) => x.span);
+}
+
 /**
  * Drops invisible characters, then masks structural identifiers and person names. Repeated values reuse the same label, so
  * [KİŞİ-1] always means the same person within one request.
@@ -304,30 +343,21 @@ export async function scrub(text: string, ner?: NameRecognizer): Promise<ScrubRe
 
   let out = stripInvisible(text);
   if (ner) {
-    const spans = [...(await ner.find(out))]
-      .filter((s) => s.start >= 0 && s.end <= out.length && s.end > s.start)
-      .sort((a, b) => b.start - a.start);
-    // Assign numbers in reading order, replace from the end.
-    const ordered = [...spans].sort((a, b) => a.start - b.start);
-    const tags = new Map<NameSpan, string>();
-    for (const s of ordered) {
+    const found = (await ner.find(out, [out])).filter(
+      (s) => s.start >= 0 && s.end <= out.length && s.end > s.start,
+    );
+    let masked = '';
+    let at = 0;
+    for (const s of mergeSpans(out, found)) {
       const [label, kind] = s.label ? [s.label, 'diger'] : ['KİŞİ', 'kisi'];
-      tags.set(s, labelFor(label, kind, out.slice(s.start, s.end)));
+      masked += out.slice(at, s.start) + labelFor(label, kind, out.slice(s.start, s.end));
+      at = s.end;
     }
-    let last = Number.POSITIVE_INFINITY;
-    for (const s of spans) {
-      if (s.end > last) continue;
-      out = out.slice(0, s.start) + (tags.get(s) ?? '') + out.slice(s.end);
-      last = s.start;
-    }
+    out = masked + out.slice(at);
   }
   for (const rule of RULES) {
     out = out.replace(rule.re, (m: string, at: number, all: string) => {
-      if (rule.check) {
-        const [before, after] = surroundings(all, at, at + m.length);
-        if (!rule.check(m, before, after)) return m;
-      }
-      return labelFor(rule.label, rule.kind, m);
+      return holds(rule, m, at, all) ? labelFor(rule.label, rule.kind, m) : m;
     });
   }
   return { text: out, mapping, counts };
@@ -350,13 +380,14 @@ export interface ScrubPartsResult {
  * longer shift the passages (review.md P8.5). Names are recognised per part, never across a boundary.
  */
 export async function scrubParts(parts: readonly string[], ner?: NameRecognizer): Promise<ScrubPartsResult> {
+  if (!parts.length) return { parts: [], mapping: new Map(), counts: {} };
   const clean = parts.map((p) => stripInvisible(p).replace(CONTROL, ''));
   let perPart: NameRecognizer | undefined;
   if (ner) {
     const spans: NameSpan[] = [];
     let offset = 0;
     for (const p of clean) {
-      for (const s of await ner.find(p))
+      for (const s of await ner.find(p, clean))
         if (s.start >= 0 && s.end <= p.length && s.end > s.start)
           spans.push({ ...s, start: s.start + offset, end: s.end + offset });
       offset += p.length + PART_SEP.length;
