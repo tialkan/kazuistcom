@@ -386,7 +386,7 @@ test('the declaration opens for a student who never used Kazu, and other tools s
   page,
 }) => {
   await konuAsamasi(page);
-  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
   await expect(page.getByText('Bu tarayıcıda kayıt bulunamadı.')).toBeVisible();
   const beyan = page.getByRole('textbox', { name: 'Beyan taslağı' });
   await expect(beyan).toHaveCount(0);
@@ -398,7 +398,7 @@ test('the declaration opens for a student who never used Kazu, and other tools s
   );
   await expect(page.getByRole('checkbox', { name: 'Bana soru ve eleştiri iletildi.' })).toHaveCount(0);
   await page.reload();
-  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
   await expect(diger).toHaveValue(/DeepL/);
 });
 
@@ -425,9 +425,9 @@ test('broken days in the stored record, rule and answers do not take the page do
     );
   });
   await page.goto('/kazu/yol');
-  await page.getByRole('button', { name: /Tez konusu ve araştırma sorusu/ }).click();
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await expect(page.getByText('Koşulu yazın.')).toBeVisible();
-  await page.getByRole('button', { name: /Teslim ve benzerlik raporu/ }).click();
+  await asamaAc(page, /Teslim ve benzerlik raporu/);
   await expect(page.getByRole('textbox', { name: 'Beyan taslağı' })).toHaveValue(
     /Kullanım tarihi: \[tarihi yazın\]\.[\s\S]*Model: \[modeli yazın\]/,
   );
