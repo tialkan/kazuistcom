@@ -82,6 +82,16 @@
     "yerTutucu": "Yazmaya buradan başlayın.",
     "etiket": "Metin"
   },
+  "iskeletVeri": {
+    "1": "Özet",
+    "2": "Giriş",
+    "3": "Kuramsal çerçeve",
+    "4": "Yöntem",
+    "5": "Bulgular",
+    "6": "Tartışma",
+    "7": "Sonuç",
+    "8": "Kaynakça"
+  },
   "iskelet": {
     "makale": {
       "1": "Özet",
@@ -167,7 +177,8 @@
       "kelime": "kelime",
       "not": "açık not",
       "adsiz": "Başlıksız açılış",
-      "veriyle": "Veri toplayan tezlerde bölümler çoğu kez Yöntem, Bulgular ve Tartışma adını alır. \"Birinci bölüm\" gibi başlıkları bunlarla değiştirebilirsiniz; enstitünüzün kılavuzuna bakın."
+      "veriyle": "Veri toplayan tezlerde bölümler çoğu kez Yöntem, Bulgular ve Tartışma adını alır. \"Birinci bölüm\" gibi başlıkları bunlarla değiştirebilirsiniz; enstitünüzün kılavuzuna bakın.",
+      "adlar": "Bölümlerin adını ve sırasını değiştirebilirsiniz; enstitünüzün kılavuzuna bakın."
     },
     "taslak": {
       "baslik": "Sıfırıncı taslak",

@@ -233,7 +233,18 @@ export function KazuPanel({
         {acik === '2' ? kazu('iddia', iddiaAlanlari(calisma)) : null}
         {acik === '3' ? <OradaAc /> : null}
         {acik === '3' ? <Kaynaklar c={calisma} guncelle={guncelle} hukuk={hukuk} /> : null}
-        {acik === '4' ? <Yapi govde={govde} veriyle={tur === 'tez' && baskaAlan} /> : null}
+        {acik === '4' ? (
+          <Yapi
+            govde={govde}
+            not={
+              tur !== 'tez' || !baskaAlan
+                ? null
+                : isler?.some((i) => i.is === 'baslik')
+                  ? P.yapi.veriyle
+                  : P.yapi.adlar
+            }
+          />
+        ) : null}
         {acik === '4' ? kazu('yapi', [...iddiaAlanlari(calisma), ...yapiAlani(govde)]) : null}
         {acik === '5' ? <SifirinciTaslak govde={govde} /> : null}
         {acik === '6' ? (
@@ -489,13 +500,13 @@ function Kaynaklar({ c, guncelle, hukuk }: AlanliBolge) {
 }
 
 /** `veriyle`: a thesis outside law, whose parts are often method, findings and discussion. */
-function Yapi({ govde, veriyle }: { govde: PmDugum | null; veriyle: boolean }) {
+function Yapi({ govde, not }: { govde: PmDugum | null; not: string | null }) {
   const b = bolumler(govde);
   return (
     <section className="kazu-kart">
       <h3>{P.yapi.baslik}</h3>
       <p className="kazu-soluk">{P.yapi.aciklama}</p>
-      {veriyle ? <p className="kazu-soluk">{P.yapi.veriyle}</p> : null}
+      {not ? <p className="kazu-soluk">{not}</p> : null}
       {b.length ? (
         <ol className="kazu-anahat">
           {b.map((x, i) => (

@@ -11,7 +11,7 @@ import {
   type Belge,
   type Icerik,
 } from '../_cekirdek/hesap.ts';
-import { coz as yolculukCoz } from '../_cekirdek/yolculuk.ts';
+import { coz as yolculukCoz, disiplini, YAYIN_YONTEMLERI, yontemi } from '../_cekirdek/yolculuk.ts';
 import { kayitlariBirlestir } from '../_cekirdek/yz-kayit.ts';
 import { taninmayanIcerik } from '../_editor/icerik.ts';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
@@ -87,11 +87,21 @@ async function ezmeOnayi(yerel: TaslakKaydi, mesaj: (m: string) => void): Promis
   return window.confirm(tr.giris.ezmeOnay.replace('{ad}', () => ad));
 }
 
+/**
+ * A thesis that collects data opens with the headings of its method, as the journey of this browser tells it. Law and the
+ * reading of texts are written by topic. Only the first headings: the student changes them, and no draft is changed.
+ */
+function veriyleMi(): boolean {
+  const y = yolculukCoz(yolHam());
+  const v = y && yontemi(y);
+  return !!v && disiplini(y) !== 'hukuk' && !YAYIN_YONTEMLERI.some((x) => x === v);
+}
+
 /** Skeleton document: one heading per section of the chosen type, each followed by an empty paragraph. */
 function iskelet(tur: Tur) {
   return {
     type: 'doc',
-    content: Object.values(tr.iskelet[tur]).flatMap((b) => [
+    content: Object.values(tur === 'tez' && veriyleMi() ? tr.iskeletVeri : tr.iskelet[tur]).flatMap((b) => [
       { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: b }] },
       { type: 'paragraph' },
     ]),

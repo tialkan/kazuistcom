@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Belge } from '../_cekirdek/hesap.ts';
+import { yeniYolculuk } from '../_cekirdek/yolculuk.ts';
 import { ESKI_ANAHTAR, yerelDeposu } from '../_editor/depo.ts';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
 import { taslakKaydi } from '../_editor/taslak-kaydi.ts';
 import { yedekOlustur } from '../_editor/yedek.ts';
 import { acilis } from './acilis.ts';
 import type { Taslak } from './taslak.ts';
+import { YOL_ANAHTARI } from './yol-anahtari.ts';
 
 /** A record cut in the middle: JSON.parse refuses it, so the reader finds nothing. */
 const YARIM = '{"tur":"tez","baslik":"Yarım kalan","govde":{"type":"doc","content":[{"type":"para';
@@ -99,5 +101,49 @@ describe('a stored draft that cannot be read', () => {
     await m.a.baslat('tez', '');
     expect(onay).not.toHaveBeenCalled();
     expect(basliklar(m.acilan[0])).toContain('Birinci bölüm');
+  });
+});
+
+describe('the headings a new thesis starts with', () => {
+  const KONUYA = ['Birinci bölüm', 'İkinci bölüm', 'Üçüncü bölüm'];
+  const VERIYLE = ['Kuramsal çerçeve', 'Yöntem', 'Bulgular', 'Tartışma'];
+  const baslat = async (alanlar: Record<string, string> | null, tur: Taslak['tur'] = 'tez') => {
+    if (alanlar) k.setItem(YOL_ANAHTARI, JSON.stringify({ ...yeniYolculuk('yl', 2), alanlar }));
+    const m = masa();
+    await m.a.baslat(tur, '');
+    return basliklar(m.acilan[0]);
+  };
+  const tam = (orta: string[]) => ['Özet', 'Giriş', ...orta, 'Sonuç', 'Kaynakça'];
+
+  it.each(['nicel', 'nitel', 'karma', 'deney'])(
+    'follow the method where data are collected: %s',
+    async (v) => {
+      expect(await baslat({ 'kur.yontem': v, 'kur.disiplin': 'egitim' })).toEqual(tam(VERIYLE));
+      expect(await baslat({ 'kur.yontem': v })).toEqual(tam(VERIYLE));
+    },
+  );
+  it.each([
+    ['law', { 'kur.yontem': 'nicel', 'kur.disiplin': 'hukuk' }],
+    ['a close reading of texts', { 'kur.yontem': 'metin' }],
+    ['a review', { 'kur.yontem': 'derleme' }],
+    ['published texts after another answer', { 'kur.yontem': 'nicel', 'izinler.veri': 'yayin' }],
+    ['no answer yet', {}],
+    ['no journey', null],
+  ])('stay by topic for %s', async (_, alanlar) => {
+    expect(await baslat(alanlar as Record<string, string> | null)).toEqual(tam(KONUYA));
+  });
+  it('are those of the other kinds of work whatever the thesis is', async () => {
+    expect(await baslat({ 'kur.yontem': 'nicel' }, 'makale')).toContain('Ana argüman');
+  });
+  it('leave the headings of a stored draft alone', async () => {
+    k.setItem(YOL_ANAHTARI, JSON.stringify({ ...yeniYolculuk('yl', 2), alanlar: { 'kur.yontem': 'nicel' } }));
+    const eski = { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'Birinci bölüm' }] };
+    k.setItem(
+      ESKI_ANAHTAR,
+      JSON.stringify({ tur: 'tez', baslik: '', govde: { type: 'doc', content: [eski] } }),
+    );
+    const m = masa();
+    await m.a.devam(null);
+    expect(basliklar(m.acilan[0])).toEqual(['Birinci bölüm']);
   });
 });
