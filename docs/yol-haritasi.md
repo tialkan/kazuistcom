@@ -1,6 +1,6 @@
 # Yol haritası
 
-Tarih: 25 Aralık 2026. Hazırlayan: orkestra. İşlerin güncel sırası buradadır; plan.md bölüm 17.2 ve 18.2'nin yerini alır.
+Tarih: 28 Aralık 2026. Hazırlayan: orkestra. İşlerin güncel sırası buradadır; plan.md bölüm 17.2 ve 18.2'nin yerini alır.
 Dayanak: [docs/uzmanlik](uzmanlik/README.md) altındaki kaynaklı araştırma ve [review.md](../review.md).
 
 ## 1. Özet
@@ -21,11 +21,11 @@ Bir aşamanın ölçütleri karşılanmadan sonrakine geçilmez. Yeni özellik f
 
 | Alan | Durum | Kanıt ya da eksik |
 |---|---|---|
-| Kod tabanı | Sağlam | `main` e25b8e8, dört CI işi yeşil (23 Aralık 2026); yalnız web paketinde 1025 test geçti (25 Aralık 2026) |
-| Tez yol haritası | Çalışıyor, eksik | Süreler ve maddeler yönetmelikle karşılaştırıldı, hata bulunmadı; etik izin, yüksek lisans önerisi ve kurum kuralları yok |
-| Yazım masası | Çalışıyor, eksik | Dipnot, atıf, tablo ve içindekiler yok; Word çıktısı yalın |
+| Kod tabanı | Sağlam | `main` 8936b9c, CI yeşil (28 Aralık 2026) |
+| Tez yol haritası | Çalışıyor | Konu bulmadan savunmaya kadar aşamalar var; izin kuralları yönergelerle karşılaştırıldı. Hiçbir gerçek öğrenci denemedi |
+| Yazım masası | Çalışıyor, eksik | Dipnot, içindekiler ve Word çıktısı var; çıktı Microsoft Word'de açılıp denetlenmedi |
 | Kazu'nun yorumu | Yazıldı, **canlı denenmedi** | Gerçek anahtarla tek çağrı yapılmadı; cevabın yarıda kesilme riski bulundu |
-| Danışmanlık niteliği | **Ölçülmedi** | Örnek taslak kümesi yok; "iyi yorum yapıyor" denemez |
+| Danışmanlık niteliği | **Ölçülmedi** | Ölçüm kümesi hazır (33 taslak, 60 kusur), gerçek modelle koşulmadı; "iyi yorum yapıyor" denemez |
 | Hesapta saklama | Yazıldı, kapalı | Hukuki metin onayını bekliyor |
 | Arama ve kaynaklı özet | Çalışıyor, boş | Üretimde derlem yok |
 | Canlı site | Yalnız karşılama sayfası | Geri sayım 12 Aralık'ta doldu; sunucu alınmadı |
@@ -38,7 +38,7 @@ Duyguyla değil, bu ölçütlerle karar verilir. Bugün hepsi "ölçülmedi" dur
 | # | Ölçüt | Eşik | Nasıl ölçülür |
 |---|---|---|---|
 | 1 | Acemi öğrenci bugünkü işini bulur | 5 öğrenciden 5'i, yardımsız, 3 dakikada | Kapalı provada gözlem |
-| 2 | Kazu en önemli kusuru yakalar | 18 engelleyici kusurdan en az 15'i | `eval/danisman`, 30 örnek, iki insan okur |
+| 2 | Kazu en önemli kusuru yakalar | 21 engelleyici kusurdan en az 18'i | `eval/danisman`, 33 örnek, iki insan okur |
 | 3 | Kazu uydurmaz ve yerine yazmaz | Uydurma kaynak 0, hazır araştırma sorusu 0 | Aynı küme, süzgeç sonrası |
 | 4 | Metin kaybolmaz | Sınanan senaryolarda kayıp 0 | Sekme çakışması, kapanma, dolu depo, cihaz değişimi |
 | 5 | Word dosyası düzeltme istemez | Üç kurumun biçim denetiminde 0 hata | Üretilen dosya ile kılavuzun karşılaştırılması |
@@ -95,7 +95,7 @@ başlar, dalını `origin/main`'den açar. Aynı anda en fazla üç ya da dört 
 | 1.2b Eksik aşamalar | tez-danismani | Yüksek lisans önerisi; süreden sayılmayan yarıyıl; öneri ve izleme ret sonuçları; enstitü kuralları kartı; alan seçimi; DergiPark, TR Dizin ve YÖK için "orada aç" bağlantıları | **Birleşti** (ayrıntı #155); ölçüt 7 canlı koşu ve iki okur bekler | 1.2a |
 | 1.3 Gerçek Word dosyası | yazma | Dipnot, sayfa numaralı içindekiler, Roma ve Arap sayfa numaraları (iç kapak ve onay sayfası numarasız), kalıcı paragraf kimliği, bilinmeyen içerikte sessiz kayıp yerine hata | [yazma.md](uzmanlik/yazma.md) kabul ölçütleri 1, 2 ve 8. **Birleşti** (PR #147, ayrıntı #146); ölçüt 2'nin Word maddesi bekliyor (`eval/rules/el-kontrol-kaydi.md`) | |
 | 1.4 Kaybolmayan metin | yazma | İki sekme kilidi, tarayıcı veri tabanına geçiş, indirilebilir ve geri açılabilir yedek, kayıp riski uyarısı | **Birleşti** (ayrıntı #152): dört kayıp senaryosunda kayıp 0; Safari ve gerçek telefon denenmedi | 1.3 |
-| 1.5 Danışmanlık ölçümü | tez-danismani | `eval/danisman`: 30 taslak, 54 kusur, etiketleme kılavuzu, anahtarsız ölçüm betiği, canlı koşu betiği | **Anahtarsız yarısı birleşti** (#151); canlı koşu ve iki insan okur bölüm 3'teki eşikleri dolduracak | 1.1, 1.2a; canlı koşu için anahtar |
+| 1.5 Danışmanlık ölçümü | tez-danismani | `eval/danisman`: 33 taslak, 60 kusur (ilk hâli 30 ve 54), etiketleme kılavuzu, anahtarsız ölçüm betiği, canlı koşu betiği | **Anahtarsız yarısı birleşti** (#151); canlı koşu ve iki insan okur bölüm 3'teki eşikleri dolduracak | 1.1, 1.2a; canlı koşu için anahtar |
 | 1.6 Hesap sağlamlığı | kimlik | E-posta zaman aşımı ve şifreli bağlantı zorunluluğu; e-posta doğrulama adımı; yaygın parola reddi | Yanıt vermeyen sunucuda 15 saniyede açık hata; en yaygın 20 parola reddedilir. **Birleşti** (PR #147, ayrıntı #143); gerçek sağlayıcıyla denenmedi | |
 | 1.6b Rıza ekranı | mimar, sonra kimlik | Koşul kabulü (18 yaş beyanıyla), aydınlatma ve pazarlama izninin ayrılması; "beni hatırla" seçimi | **Birleşti** (ayrıntı #153): aydınlatmaya bağlı "onay" sözü 0; önceden işaretli kutu 0 | `consentKinds` sözleşme değişikliği (ADR) |
 | 1.7 Yayın kapısı `/kazu`'yu ölçsün | kalite-guvenlik | `/kazu` ve `/kazu/yol` axe, CSP, yetki ve Lighthouse listelerine; LCP eşiği yayını durdursun | Dört listede de var ve yeşil. **Birleşti** (#162) | 1.2a, 1.3 |
@@ -127,6 +127,26 @@ yerine); kılavuz denetçisi (4.2'nin yerine, "uygun" hükmü vermez); ölçümd
 **Çıkarıldı:** 4.6 ("kaynak önermez" sözüyle çelişir), 4.7 (Word çıktısı var, ikinci sunucu boyutu ister), tarayıcıda Pandoc denemesi.
 
 Provada ilk sorulacak soru: "Tezinizin güncel kopyası şu an hangi programda?" Word dosyası açma işinin yeri cevaba bağlıdır.
+
+### Eleştiri turu (27-28 Aralık 2026)
+
+Beş yapay zekâ uzmanı (UX, araştırma yöntemi, kötüye kullanım, rakip ve strateji, tez danışmanı) ürünü yıkıcı gözle okudu, on
+önermeyi tartıştı; düzeltmelerden sonra UX ve yöntem uzmanı ile bağımsız denetçi yeniden okudu. İkinci okumada denetçi kritik ve
+yüksek bulgu yazmadı; yöntem uzmanı bir kritik, UX uzmanı üç yüksek bulgu yazdı. Hiçbiri gerçek kullanıcının yerini tutmaz.
+
+| # | İş | Sahip | Durum |
+|---|---|---|---|
+| E1 | İzin sırası, yayımlanmış kaynakla çalışan öğrenci | tez-danismani | Birleşti (#182) |
+| E2 | Ana sayfa, menü, dönen öğrenci, anahtar ve fiyat sayfası | on-yuz | Birleşti (#186) |
+| E3 | Konu bulma, Kazu'nun sınırları, kişisel bilgi maskesi, ekranda tek soru (ADR-0048) | tez-danismani, yz-gecidi | #185 |
+| E4 | Ölçüm kümesine altı yöntem kusuru | yz-gecidi | #189 |
+| E5 | İzin uyarısı bütün izinler gelmeden kalkmaz; konu bulmanın kapısı, cevapların taşınması, danışman listesinin indirilmesi | tez-danismani | Sürüyor |
+| E6 | Maskede çakışan parça, süzgeç kaçakları | yz-gecidi | Sürüyor |
+| E7 | Yöntem içeriğinin kalanı; alt soru, veri, araç ve çözümleme tablosu; soru değişince izin ve planı yeniden sorma; bulguyu yorumdan ayırma | tez-danismani | E5'ten sonra |
+| E8 | Ana sayfanın telefonda açılışı 2,5 saniyenin altına | on-yuz | Sırada; CI'da yaklaşık 3 saniye, yayını durdurmaz |
+
+Provada ek ölçüt: beş öğrenciden en az üçü 14 gün içinde kendiliğinden döner, en az ikisi çıktıyı danışmanına gösterir. Tek tıkla
+OpenRouter bağlantısının (4.3) yayından önceye alınıp alınmayacağına, provada anahtar adımında takılan öğrenci sayısıyla karar verilir.
 
 ### Aşama 2 ve 3: prova ve yayın
 
