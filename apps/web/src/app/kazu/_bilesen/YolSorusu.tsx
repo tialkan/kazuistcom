@@ -49,7 +49,9 @@ import {
 import { Beyan } from './Beyan.tsx';
 import { DisiplinSec, DisiplinSorulari } from './Disiplin.tsx';
 import { kutu } from './taslak.ts';
+import { Esleme, eslemeMetni } from './Esleme.tsx';
 import { OradaAc } from './OradaAc.tsx';
+import { SoruDegisti } from './SoruDegisti.tsx';
 import { WordIndir } from './WordIndir.tsx';
 import {
   EnstituOzeti,
@@ -188,6 +190,9 @@ export function YolSorusu({
         <p role="status" className="yol-bildirim yol-kaldi">
           {mesaj}
         </p>
+        {a.id === 'konu' && soru.id !== 'soru' ? (
+          <SoruDegisti y={y} guncelle={guncelle} git={git} odak={BASLIK} kisa />
+        ) : null}
         <Icerik a={a.id} soru={soru} y={y} guncelle={guncelle} {...yollar} />
         <div role="alert">
           {kaynaksiz && kaynakYok ? <p className="yol-secim__hata">{Y.izin.ilkIs}</p> : null}
@@ -420,12 +425,21 @@ function Icerik({
       {son && !karar && m.alan && a !== 'izinler' && a !== 'sonrasi' && a !== 'danisman' && a !== 'konu' ? (
         <WordIndir
           ad={m.ad}
-          alanlar={Object.entries(m.alan).map(([k, f]) => [f.etiket, y.alanlar[`${a}.${k}`] ?? ''])}
+          alanlar={[
+            ...Object.entries(m.alan).map(([k, f]): [string, string] => [
+              f.etiket,
+              y.alanlar[`${a}.${k}`] ?? '',
+            ]),
+            ...(a === 'oneri' ? eslemeMetni(y) : []),
+          ]}
         />
       ) : null}
 
       {soru.istege.length ? (
-        <Kapali baslik={S.istege} acik={soru.istege.some((k) => !!y.alanlar[`${a}.${k}`]?.trim())}>
+        <Kapali
+          baslik={S.istege[a === 'konu' ? 'konu/soru' : 'veri/ulasilan']}
+          acik={soru.istege.some((k) => !!y.alanlar[`${a}.${k}`]?.trim())}
+        >
           <Alanlar a={a} alanlar={alanlari(soru.istege)} y={y} guncelle={guncelle} acikIpucu />
         </Kapali>
       ) : null}
@@ -443,6 +457,7 @@ function Icerik({
           <OradaAc />
         </Kapali>
       ) : null}
+      {yer === 'oneri/yontem' ? <Esleme y={y} guncelle={guncelle} /> : null}
       {yer === 'oneri/yontem' ? (
         <Kapali baslik={S.yontem}>
           <YontemSorulari y={y} />

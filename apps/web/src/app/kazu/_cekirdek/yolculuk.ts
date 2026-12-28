@@ -145,6 +145,10 @@ export const asamalar = (d: Duzey): readonly Asama[] => ASAMALAR[d];
  * the document from the keys it knows and would drop a new one, also from the account copy.
  */
 export function alanYaz(y: Yolculuk, anahtar: string, deger: string): Yolculuk {
+  const eski = y.alanlar[anahtar] ?? '';
+  // The first touch keeps the question that the method, the plan or a permission was written for (soru-degisti.ts).
+  if (anahtar === SORU && eski.trim() && eski !== deger && !y.alanlar[SORU_DAYANAGI] && soruyaBagli(y))
+    return alanYaz(alanYaz(y, SORU_DAYANAGI, eski), anahtar, deger);
   const kalan = Object.entries(y.alanlar).filter(([k]) => k !== anahtar);
   return { ...y, alanlar: Object.fromEntries(deger ? [...kalan, [anahtar, deger]] : kalan) };
 }
@@ -154,6 +158,19 @@ export function sayilmayan(y: Yolculuk): number {
   const ham = y.alanlar['kur.sayilmayan'] ?? '';
   return /^\d$/.test(ham) ? Math.min(Number(ham), EN_COK_SAYILMAYAN, Math.max(0, y.yariyil - 1)) : 0;
 }
+
+const SORU = 'konu.soru';
+/** The research question as it was before a change that the student has not looked through yet. */
+export const SORU_DAYANAGI = 'konu.dayanak';
+const BAGLI = /^(?:kur\.yontem|oneri\.(?:yontem|plan|arac|yaklasim|esleme\..+)|veri\.(?:olcut|cozum))$/;
+const IZIN_YAZISI = /^izinler\.(?:kim|kurul|basvuru|onayTarihi|onaySayisi)$/;
+const yaziliVar = (y: Yolculuk, k: RegExp) =>
+  Object.entries(y.alanlar).some(([a, v]) => k.test(a) && v.trim());
+/** An application or a permission stands in the journey, as a text or as a mark. */
+export const izinYazili = (y: Yolculuk): boolean =>
+  yaziliVar(y, IZIN_YAZISI) || !!y.isler['izinler.3'] || !!y.isler[HEPSI];
+/** Something was written that rests on the research question. */
+export const soruyaBagli = (y: Yolculuk): boolean => yaziliVar(y, BAGLI) || izinYazili(y);
 
 export const disiplini = (y: Yolculuk): Disiplin | null => disiplinCoz(y.alanlar['kur.disiplin']);
 

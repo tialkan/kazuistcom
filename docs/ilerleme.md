@@ -92,7 +92,8 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | T | on-yuz (on-yuz/giris-duzeni) | A4: ana sayfa klavye ve yakınlaştırma, menüde yol haritası, dönen öğrenci, anahtarsız ilk yayın sözü, kısa fiyat ve anahtar sayfası | #186 | Vitest ve yerel üretim derlemesinde Chromium e2e, axe; LCP yüklü makinede ölçüldü. Gerçek telefon, Safari ve ekran okuyucu denenmedi |
 | T | tez-danismani (tez-danismani/kisa-yol) | Yol haritasında tek iş ve ekranda tek soru; "Düzeltme aldım" her aşamada; yeni yöntem soruları; yayımlanmış sonuçları birleştirene yöntem (B, ADR-0048) | #188 | Vitest, yerel üretim derlemesinde Chromium e2e, yol haritası akışlarında WebKit e2e, axe ve LCP; gerçek öğrenci, telefon, Safari ve ekran okuyucu denenmedi |
 | T | tez-danismani (tez-danismani/ikinci-tur) | İzin işareti ve "İzni bekliyorum", konu bulmanın girişleri, cevapların yol haritasına aktarılması, danışman listesinin kopyası ve Word'ü (C) | #191 | Vitest, yerel üretim derlemesinde Chromium ve WebKit e2e, axe ve LCP; gerçek Safari ve öğrenci denemesi yok |
-| T | tez-danismani (tez-danismani/yontem-2) | İnsanla deney yapana yöntem soruları, Bakanlık izninin eksik maddeleri, yöntem değişince bildirim, yönteme göre ipuçları (D1) | PR açık | Vitest, yerel üretim derlemesinde Chromium e2e ve axe; öğrenci ve danışman denemesi yok |
+| T | tez-danismani (tez-danismani/yontem-2) | İnsanla deney yapana yöntem soruları, Bakanlık izninin eksik maddeleri, yöntem değişince bildirim, yönteme göre ipuçları (D1) | #192 | Vitest, yerel üretim derlemesinde Chromium e2e ve axe; öğrenci ve danışman denemesi yok |
+| T | tez-danismani (tez-danismani/esleme) | Her alt soru için veri, araç ve çözümleme; araştırma sorusu değişince bir kez gözden geçirme uyarısı; bulguyu yorumdan ayırma (D2) | PR açık | Vitest, yerel üretim derlemesinde Chromium e2e ve axe; öğrenci ve danışman denemesi yok |
 
 ## 27 Ekim 2026: Ürün modeli önerisi
 

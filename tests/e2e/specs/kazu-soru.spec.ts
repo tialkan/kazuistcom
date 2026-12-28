@@ -55,6 +55,20 @@ for (const [ad, duzey, alanlar, yeterlikTarihi = ''] of [
     'yl',
     { 'izinler.veri': 'yayin', 'izinler.kaynaklar': 'yayin', 'kur.yontem': 'nicel' },
   ],
+  // The research question has changed after everything was written for it, and two rows are half full.
+  [
+    'a survey whose question has changed',
+    'yl',
+    {
+      ...INSAN,
+      'kur.yontem': 'nicel',
+      'konu.dayanak': 'Lise öğretmenlerinin iş yükü 2019 ile 2025 arasında tükenmişliği nasıl etkiliyor?',
+      'konu.soru': 'İlkokul öğretmenleri iş yükünü nasıl anlatıyor?',
+      'izinler.basvuru': '2026-11-02',
+      'oneri.esleme.1.soru': 'Ne değişti?',
+      'oneri.esleme.2.veri': 'Kayıtlar',
+    },
+  ],
   // The tallest screens: every source ticked, and the committee's refusal with all that follows from it.
   [
     'a refused proposal with data from everywhere',

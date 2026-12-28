@@ -1,3 +1,12 @@
+## 28 Aralık 2026, tez-danismani: alt soru eşlemesi, değişen soru, bulgu ve yorum (tez-danismani/esleme, D2)
+
+- Eşleme `oneri.esleme.<no>.{soru,veri,arac,cozum}` alanlarındadır. Satır numarası hiç kaymaz; `konu.alt` değişince satırlar değişmez.
+  Boş yer `cevaplandi` içinde yöntem ekranını açık tutar (`eslemeBosu`).
+- Araştırma sorusunu yazan her yol `alanYaz`'dan geçmelidir: önceki soruyu `konu.dayanak`'a ilk değişiklikte o koyar. Kaydı açmak bir
+  şey yazmaz. "Gözden geçirdim" anahtarı siler.
+- `YALNIZ_CIHAZDA` artık ön ektir (`oneri.esleme`). Çerez metni ve envanter güncellendi.
+- Testlerdeki "en geç" süre kalıbı sözcük başından aranır; "gözden geçirin" süre sayılmaz.
+
 ## 28 Aralık 2026, tez-danismani: yöntem sorularının kalanı (tez-danismani/yontem-2, D1)
 
 - İnsanla deney: `insanlaDeney` ("deney" ile "İnsandan" birlikte) ve `uygulamaSorulur` `yolculuk.ts`'tedir. Metni `yontem.uygulama`.
