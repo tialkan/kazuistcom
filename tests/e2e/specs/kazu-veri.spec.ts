@@ -206,10 +206,13 @@ test('the first look at the data asks for what it says apart from what the stude
   await koy(page, yolculuk(ONCE, { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' }));
   await page.goto('/kazu/yol#veri/ulasilan', HAZIR);
   await expect(page.getByText(/veri ne söylüyor, siz ne düşünüyorsunuz/)).toBeVisible();
-  await page.locator('summary', { hasText: 'Verinin söylediği ve sizin yorumunuz' }).click();
+  const kart = page.locator('summary', { hasText: 'Verinin söylediği ve sizin yorumunuz' });
+  await kart.click();
   await page.getByLabel('İlk parçada veri ne söylüyor?').fill('Yirmi kaydın on ikisi.');
   await page.getByLabel('Siz bunu nasıl yorumluyorsunuz?').fill('Yük artmış olabilir.');
   await page.reload(HAZIR);
+  await expect(kart).toContainText('yazılı');
+  await kart.click();
   await expect(page.getByLabel('Siz bunu nasıl yorumluyorsunuz?')).toHaveValue('Yük artmış olabilir.');
 });
 

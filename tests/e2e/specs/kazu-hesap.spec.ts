@@ -121,11 +121,33 @@ test('the thesis journey follows the student to another device', async ({ page, 
   await expect
     .poll(async () => JSON.stringify(await belge(page)), { timeout: 15_000 })
     .toContain('"danisman.1":true');
+  // The rows of the mapping, the earlier question and the first finding are fields like any other.
+  await page.goto('/kazu/yol#oneri/yontem');
+  await page.locator('summary', { hasText: 'Her soru için veri' }).click();
+  await page.getByRole('button', { name: 'Soru ekle' }).click();
+  await page.locator('#kazu-esleme-1-soru').fill('Ne değişti?');
+  await page.goto('/kazu/yol#konu/soru');
+  await page.getByLabel('Araştırma sorunuz').fill('Eski soru ne?');
+  await page.getByLabel('Araştırma sorunuz').fill('Bambaşka ne var?');
+  await page.goto('/kazu/yol#izinler/kaynak');
+  await page.getByRole('checkbox', { name: /İnsandan/ }).check();
+  await page.goto('/kazu/yol#veri/ulasilan');
+  await page.locator('summary', { hasText: 'Verinin söylediği' }).click();
+  await page.getByLabel('İlk parçada veri ne söylüyor?').fill('Yirmi kayıt.');
+  const yeniler = [
+    '"oneri.esleme.1.soru":"Ne değişti?"',
+    '"konu.dayanak":"Eski soru ne?"',
+    '"veri.bulgu":"Yirmi kayıt."',
+  ];
+  for (const x of yeniler)
+    await expect.poll(async () => JSON.stringify(await belge(page)), { timeout: 15_000 }).toContain(x);
 
   const iki = await ikinciCihaz(browser, email, baseURL);
   await iki.goto('/kazu/yol');
   await iki.getByRole('button', { name: 'Hesabımdaki çalışmayı aç' }).click();
   await simdikiAsama(iki);
+  const kayit = await iki.evaluate(() => localStorage.getItem('kazu.yol.v1') ?? '');
+  for (const x of yeniler) expect(kayit).toContain(x);
   await expect(iki.getByRole('checkbox').first()).toBeChecked();
   await expect(kaydedildi(iki)).toBeVisible();
   await ihlalYok(iki);

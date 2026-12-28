@@ -28,6 +28,7 @@ import {
   oneriKarari,
   oneriSonGun,
   veriKaynaklari,
+  yayinaDayali,
   yontemi,
   type Asama,
   type AsamaId,
@@ -330,6 +331,7 @@ function Icerik({
     l.flatMap((k) => (m.alan?.[k] ? [[k, m.alan[k]] as [string, (typeof m.alan)[string]]] : []));
   const is = (n: string) => [n, n === IZIN_SORULDU ? S.izinSoruldu : (m.is[n] ?? '')] as const;
   const son = sorular(a, y).at(-1)?.id === soru.id;
+  const istegeYazili = soru.istege.some((k) => !!y.alanlar[`${a}.${k}`]?.trim());
   return (
     <>
       {/* The first question decides whether a permission is needed at all; its own note says so. */}
@@ -437,8 +439,11 @@ function Icerik({
 
       {soru.istege.length ? (
         <Kapali
-          baslik={S.istege[a === 'konu' ? 'konu/soru' : 'veri/ulasilan']}
-          acik={soru.istege.some((k) => !!y.alanlar[`${a}.${k}`]?.trim())}
+          baslik={
+            S.istege[a === 'konu' ? 'konu/soru' : yayinaDayali(y) ? 'veriYayin/ulasilan' : 'veri/ulasilan']
+          }
+          // Two more fields would make the screen of the data too long; closed, it says that something is inside.
+          {...(!istegeYazili ? {} : a === 'konu' ? { acik: true } : { sayac: S.istegeYazili })}
         >
           <Alanlar a={a} alanlar={alanlari(soru.istege)} y={y} guncelle={guncelle} acikIpucu />
         </Kapali>
