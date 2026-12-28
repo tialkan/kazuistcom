@@ -1,3 +1,12 @@
+## 28 Aralık 2026, on-yuz: ana sayfanın dağı AVIF (on-yuz/ana-sayfa-hizi)
+
+- Dağ `dag.avif`'tir (34 kB); `dag.webp` (75 kB) AVIF açmayan tarayıcıya kalır. AVIF'te en alttaki 128 satır yoktur, ekranın altında
+  kalıyordu. `.kzw-dag` kutusu bu kesite göredir; dağ değişirse iki dosya birlikte üretilir (`docs/tasarim/kolaj/README.md`).
+- LCP bütçesi hâlâ TUTMUYOR (ortanca 2639, önce 2921), Lighthouse kuralı bu yüzden uyarıda kaldı. Benzetimde son inen dağ değil
+  `react-dom` betiğidir (75 kB): altı bağlantı stil, yazı tipi ve görsellerle doluyken sıra bekler. Dağ 22 kB'a inse de sayı değişmez.
+- Denendi, alınmadı: sahne motorunu sonradan yüklemek ve gökyüzünü küçültmek (kazanç ölçülemedi), gökyüzünü stile gömmek
+  (LCP oynak, ilk boya 150 ms geç), Next `inlineCss` (ilk boya 150 ms erken, LCP 2780, HTML üç kat).
+
 ## 28 Aralık 2026, orkestra: eleştiri turunun belgeleri (belge/ikinci-tur)
 
 - Güncel iş sırası `docs/yol-haritasi.md` bölüm 5, "Eleştiri turu"; Tarık'ın işleri aynı dosyanın 6. bölümünde, değişmedi.
