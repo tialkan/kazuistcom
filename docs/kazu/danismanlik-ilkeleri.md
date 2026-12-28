@@ -254,7 +254,11 @@ kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de 
 
 - Veri insandan ya da kapalı bir kaynaktan geliyorsa izin, veri toplamadan önce yazılı alınır (YÖK Bilimsel Araştırma ve
   Yayın Etiği Yönergesi m. 4/2-ı). Yol haritasında "İzinler" aşaması bu yüzden yazımdan önce gelir.
-- Onay tarihi ve sayısı yazılmadan uyarı kalkmaz; aşamayı "tamamladım" diye işaretlemek de kaldırmaz.
+- Uyarı yalnız öğrenci "Gereken bütün izinler yazılı geldi" işini işaretleyince kalkar (`izinler.hepsi`). Birden çok izin
+  gerekebildiği için bir izne ait tarih ve sayı uyarıyı kaldırmaz; ikisi istenir, ama bulamayan öğrenciyi durdurmaz.
+- İşaret yoksa İzinler "tamamlandı" olmaz, "İzni bekliyorum" olur (`izin.bekliyor`). Bu arada sıradaki iş okuma ve kuramsal
+  bölümdür; veri toplama açılmaz. İşaretsiz tamamlanmış eski kayıtta soru haritada bir kez sorulur, kayıt cevaptan önce değişmez.
+- Uyarı ilk izin ekranında ve verinin toplandığı, denendiği, saklandığı ekranlarda tamdır; öbürlerinde tek satırdır.
 - Veri kaynağı beş seçenektir, birden çoğu işaretlenir ve her birinin notu görünür: insan, kapalı kaynak, kendi ürettiği veri,
   herkese açık veri seti, yalnız yayımlanmış metin. Son seçenek öbürleriyle birlikte işaretlenmez ve aşamayı tek işaretle bitirir.
 - Kalıcı izin uyarısı yalnız insan ve kapalı kaynakta çıkar. Kendi verisini üreten ve açık veri kullanan öğrenciye izin
@@ -262,25 +266,43 @@ kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de 
 - İlk iş ölçme aracının son hâlidir: onaylanan araç izinsiz değiştirilmez. Deneme uygulaması için izin gerekip gerekmediği
   denemeden önce kurula sorulur. Başvurusunu yapmış öğrenci bu işe geri çağrılmaz.
 - Başvurulacak kurul üniversiteye ve alana göre değişir (Yönerge m. 6/1 ve 6/2); ürün kurul adı vermez, enstitüye sordurur.
-- Katılımcı varsa onam metni işi, başvurudan önce çıkar (Yönerge m. 4/2-g). Reşit olmayan için veli onamı, kayıt için ayrı onay
+- Katılımcı varsa onam metni işi, başvurudan önce çıkar. Yönerge m. 4/2-g yalnız anket ve tutum araştırmasını ve verinin
+  yayımlanmasını anar; görüşme, gözlem ve test için dayanak gösterilmez, neyin istendiği kurula sordurulur. Reşit olmayan için veli onamı, kayıt için ayrı onay
   istenir.
 - Millî Eğitim Bakanlığı kuralları Araştırma Uygulama İzinleri Yönergesi'ndendir (26.06.2025,
-  https://mevzuat.meb.gov.tr/dosyalar/2275.pdf; metin ve ekleri 27 Aralık 2026'da okundu): m. 5/1, 6/2, 7/1, 13/1, 14/5, 14/7, 15/5,
-  18/1, Ek-1, Ek-2 ve Ek-3. **2024/41 sayılı Genelge yürürlükten kalktı** (m. 20/1); üniversite sitelerinde kopyası durur, dayanak
+  https://mevzuat.meb.gov.tr/dosyalar/2275.pdf; metin ve ekleri 27 Aralık 2026'da okundu, 28 Aralık'ta yeniden): m. 5/1, 6/2, 7/1, 9/1-c, 12/1, 12/2, 13/1,
+  14/1, 14/2, 14/5, 14/7, 15/1, 15/5, 16/1, 16/2, 18/1, Ek-1, Ek-2 ve Ek-3. **2024/41 sayılı Genelge yürürlükten kalktı** (m. 20/1); üniversite sitelerinde kopyası durur, dayanak
   gösterilmez. Genelgedeki 90 gün kuralı Yönerge'de yoktur; yazılmaz.
 - Kayıt: `izinler.kaynaklar` bütün seçimi, `izinler.veri` en sıkı olanı tutar (üretilen ve açık veride boştur); eski sürüm yalnız ikincisini okur. İkisi
   uyuşmazsa eski sürümün yazdığı geçerlidir. `veriKaynaklari` "Veri toplama ve çözümleme" aşamasının da girdisidir.
 
 ### Veri toplama ve çözümleme
 
+- İzin gereken çalışmada soru sırası: çözümleme planı, saklama ve onam, ilk uygulama, ulaşılan, sapma. Plan ve onam veriden önce
+  gelir; izin gerekmeyende sıra değişmez.
 - Aşama, veri kaynağı seçilince izinlerden sonra çıkar. Yalnız yayımlanmış metinle çalışanda adı "Kaynak toplama ve
   çözümleme"dir: üç iş, seçim ve eleme ölçütü; onam, izin ve ham veri işi yoktur. Yöntem sorusu
   yalnız kaynakları okuyup yorumlamayı ya da sayarak veya birleştirerek çözümlemeyi seçtirir (`derleme`, 28 Aralık 2026). Bu aşamadan önceki sürümde
   izinleri geçmiş ya da yazımı bitirmiş yolculuk geri çağrılmaz (`kur.kaynak`).
+- İnsanla deney ve uygulama yapan öğrenci "Sayısal veriyle"yi seçer; seçenek bunu söyler. "Deney"i seçip kaynağı "İnsandan"
+  işaretlerse de ölçme aracı, grup denkliği, uygulayıcı ve kayıp sorulur (`insanlaDeney`, `uygulamaSorulur`).
+- Kaynak "yalnız yayımlanmış metin" olunca yöntem değişirse bu ekranda yazar (`yontemDegisti`); öğrenci yenisini seçene kadar eski seçim kayıtta durur.
+- Karma yöntemde iki tarafın bütün soruları görünür. Öneride yöntem alanının ipucu yönteme göre değişir; etiket değişmez, çünkü
+  modele etiket gider.
+- Yüksek lisansta öneri derslerden önce geldiği için yöntem dersi, alınana kadar dönem işlerinin başındadır.
+- Hukuk dışında: masada nitel çalışmanın sağlamlık ipucu ayrıdır (uymayan örnek, ikinci göz); veri toplayan teze Yöntem, Bulgular,
+  Tartışma başlıkları hatırlatılır.
+- **Alt soru eşlemesi** (`_cekirdek/esleme.ts`): öneride her alt soru için veri, araç ve çözümleme. İsteğe bağlıdır; başlanmış
+  satırda boş kalan yer sayılır ve yöntem sorusunu açık tutar. Ürün hücre doldurmaz, öneri yazmaz; "Alt sorularımı buraya al"
+  yalnız öğrencinin kendi satırlarını aynen kopyalar. Word dosyasında boş yer "boş" diye yazar.
+- **Değişen araştırma sorusu** (`_cekirdek/soru-degisti.ts`): yöntem, plan ya da izin yazıldıktan sonra soru değişirse bir kez
+  "yeniden gözden geçirin" denir, izin varsa kurula sordurulur. Harf, noktalama, sıra ve tek harflik yazım düzeltmesi sayılmaz.
+  Uyarı sorunun yazıldığı ekranda çıkmaz. Sıra değişip anlam değişirse uyarı çıkmaz; bilinen sınırdır.
+- **Bulgu ve yorum**: ilk küçük parçaya bakarken verinin söylediği ile öğrencinin yorumu iki ayrı alanda, isteğe bağlı sorulur.
 - İzin gereken çalışmada ilk iş "deneyin, değiştirin" demez: aksayan not edilir, değişiklik önce izni verene sorulur.
 - Kazu veri çözümlemez, sonuç yorumlamaz. Bu aşamada "Kazu'ya sor" yoktur; alanlar ve yöntem seçimi modele gitmez.
 - Yönetmelik bu aşamayı saymaz; ekran bunu söyler ve süre vermez. Saklama süresi enstitüye ve izni veren kurula sorulur.
-- Onam işi yalnız katılımcı varsa çıkar (Yönerge m. 4/2-g). Bakanlık okullarında yalnız onaylanan araç kullanılır
+- Onam işi yalnız katılımcı varsa çıkar. Bakanlık okullarında yalnız onaylanan araç kullanılır
   (Araştırma Uygulama İzinleri Yönergesi m. 14/5); araçta değişiklik için "izni veren birime sorun" denir, çünkü madde bunun yolunu
   düzenlemez.
 
@@ -294,6 +316,7 @@ hiçbir alan danışmanına okutulmadı.
 | Veri toplamayı neye göre bitireceksiniz | Ö: Braun ve Clarke |
 | Yineleme, değişkenlik, ayar seçimi, kullanım koşulu | Ö: NeurIPS denetim listesi; öbür alanlara taşınması mesleki yargı |
 | Yöntemin adını ve adımlarını yazma | K: Hutchinson 2015, yalnız hukuk için |
+| Grup denkliği, uygulayıcı etkisi, ölçme aracı, kayıp | Mesleki yargı |
 | Kurul ya da kurum izni, çekinmeden reddetme | K: Yönerge m. 4/2-g ve 4/2-ı; sorunun kendisi mesleki yargı |
 
 ### Tez izleme raporu
@@ -301,6 +324,13 @@ hiçbir alan danışmanına okutulmadı.
 Doktorada izleme aşaması yazımla yan yana yürür ve sıradaki iş olmaz. Bu yüzden rapor, öneri kabul edildikten teslime kadar
 dönem kartının ilk işidir (m. 21/4) ve işaretlenmemişse sayfanın başında, kapalı kartın dışında söylenir. Teslim aşaması, izleme tamamlanmadıysa üç rapor
 koşulunu (m. 22/3) hatırlatır.
+
+### Danışmana sorulacaklar ve konu bulma
+
+- Aşamanın bütün açık soruları danışman listesindeyse sıradaki iş görüşmedir. Liste kopyalanır ya da Word olarak iner; düzeltme
+  listesinin "soracağım" satırları da içindedir.
+- Konu bulmadaki cevaplar yol haritasının yalnız boş alanlarına, önce gösterilip öğrenci "Bunları yaz" deyince yazılır. Karşılığı
+  olmayan cevap (kimin sorunu, süre) aktarılmaz.
 
 ### Düzeltme listesi
 

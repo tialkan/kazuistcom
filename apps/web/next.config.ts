@@ -15,7 +15,17 @@ const config: NextConfig = {
   transpilePackages: ['@kazuist/contracts', '@kazuist/i18n', '@kazuist/ui'],
   // plan 5.6/1: static security headers on every path, API included; the CSP comes from src/proxy.ts.
   async headers() {
-    return [{ source: '/:path*', headers: staticSecurityHeaders() }];
+    return [
+      { source: '/:path*', headers: staticSecurityHeaders() },
+      // `v` is taken from the content of the font (font-surumu.test.ts), so an address never changes what it holds. Asked for
+      // again on a reload and answered with 304, a preloaded font left the load of the page unfinished in WebKit
+      // (tests/e2e/specs/yenileme.spec.ts).
+      {
+        source: '/fonts/:path*',
+        has: [{ type: 'query', key: 'v' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
   },
   async redirects() {
     return [

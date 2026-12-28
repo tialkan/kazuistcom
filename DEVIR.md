@@ -1,3 +1,42 @@
+## 28 Aralık 2026, tez-danismani: WebKit'te bitmeyen yenileme ve aday önerisi (tez-danismani/webkit-yenileme)
+
+- Yenilenen sayfada `load` gelmemesi WebKit motorunun kusurudur, ama tetikleyen bizdik: önden yüklenen yazı tipi yeniden sorulup 304
+  alınınca oluyordu. Yalnız Playwright'ta değil, macOS'un kendi WebKit'inde de görüldü. Yazı tipleri artık bir yıl önbellekte
+  kalır ve yeniden sorulmaz.
+- Yazı tipi adresi `?v=<sha256'nın ilk 8 hanesi>` taşır (`fonts.css`, `karsilama.css`, `layout.tsx`). Dosya değişirse sürüm de
+  değişmelidir; `font-surumu.test.ts` yakalar. `v` olmadan istenen yazı tipi uzun süre saklanmaz.
+- `yenileme.spec.ts` yeniden yükleme testini yalnız WebKit'te koşar; CI'da WebKit yoktur, orada yalnız önbellek başlığına bakılır.
+- Yol haritasındaki aday önerisi kapalı gelir ("Yazılacakları göster") ve kodu haritayla birlikte iner; LCP 3748 ms'den 608 ms'ye indi.
+
+## 28 Aralık 2026, on-yuz: ana sayfanın dağı AVIF (on-yuz/ana-sayfa-hizi)
+
+- Dağ `dag.avif`'tir (34 kB); `dag.webp` (75 kB) AVIF açmayan tarayıcıya kalır. AVIF'te en alttaki 128 satır yoktur, ekranın altında
+  kalıyordu. `.kzw-dag` kutusu bu kesite göredir; dağ değişirse iki dosya birlikte üretilir (`docs/tasarim/kolaj/README.md`).
+- LCP bütçesi hâlâ TUTMUYOR (ortanca 2639, önce 2921), Lighthouse kuralı bu yüzden uyarıda kaldı. Benzetimde son inen dağ değil
+  `react-dom` betiğidir (75 kB): altı bağlantı stil, yazı tipi ve görsellerle doluyken sıra bekler. Dağ 22 kB'a inse de sayı değişmez.
+- Denendi, alınmadı: sahne motorunu sonradan yüklemek ve gökyüzünü küçültmek (kazanç ölçülemedi), gökyüzünü stile gömmek
+  (LCP oynak, ilk boya 150 ms geç), Next `inlineCss` (ilk boya 150 ms erken, LCP 2780, HTML üç kat).
+
+## 28 Aralık 2026, tez-danismani: alt soru eşlemesi, değişen soru, bulgu ve yorum (tez-danismani/esleme, D2)
+
+- Eşleme `oneri.esleme.<no>.{soru,veri,arac,cozum}` alanlarındadır. Satır numarası hiç kaymaz; `konu.alt` değişince satırlar değişmez.
+  Boş yer `cevaplandi` içinde yöntem ekranını açık tutar (`eslemeBosu`).
+- Araştırma sorusunu yazan her yol `alanYaz`'dan geçmelidir: önceki soruyu `konu.dayanak`'a ilk değişiklikte o koyar. Kaydı açmak bir
+  şey yazmaz. "Gözden geçirdim" anahtarı siler.
+- `YALNIZ_CIHAZDA` artık ön ektir (`oneri.esleme`). Çerez metni ve envanter güncellendi.
+- Testlerdeki "en geç" süre kalıbı sözcük başından aranır; "gözden geçirin" süre sayılmaz.
+
+## 28 Aralık 2026, tez-danismani: yöntem sorularının kalanı (tez-danismani/yontem-2, D1)
+
+- İnsanla deney: `insanlaDeney` ("deney" ile "İnsandan" birlikte) ve `uygulamaSorulur` `yolculuk.ts`'tedir. Metni `yontem.uygulama`.
+  Veri kaynağı öneriden sonra işaretlendiği için asıl yönlendirme yöntem seçeneğinin açıklamasındadır.
+- Yöntem alanının ipucu yönteme göre değişir (`yontem.oneri`), etiket değişmez: etiket modele gider, ipucu gitmez.
+- Kaynak "yalnız yayımlanmış metin" olunca değişen yöntem ekranda yazar (`yontemDegisti`); kayıt değişmez.
+- Bakanlık yönergesinin maddeleri 28 Aralık'ta birincil metinden yeniden okundu. Süre yazan her madde `yolculuk.test.ts` listesindedir.
+- Veri kaynağı sorusunun notu 375 px'te en uzun ekranlardandır; uzatmadan önce `KAZU_OLCUM=1` ile `kazu-soru.spec.ts` çalıştırın.
+- Açık: `istem.ts` konu görevi "evet ya da hayır ile bitiyor mu?" ölçütünü taşıyor; değiştirmek `eval/danisman` ölçümü ister. Tez
+  iskeleti için `docs/istekler/tez-danismani-tez-iskeleti.md`.
+
 ## 28 Aralık 2026, orkestra: eleştiri turunun belgeleri (belge/ikinci-tur)
 
 - Güncel iş sırası `docs/yol-haritasi.md` bölüm 5, "Eleştiri turu"; Tarık'ın işleri aynı dosyanın 6. bölümünde, değişmedi.
@@ -30,6 +69,19 @@
 - Denetleyen de yazan da Claude'dur. Etiketler, bir insan kör okuyana kadar geçicidir (`docs/kazu/olcum-okur-yonergesi.md`, birinci iş).
 - `docs/uzmanlik/yz-gecidi.md` ve `docs/yol-haritasi.md` hâlâ 30/54/18 yazar; ikisi orkestranındır.
 
+## 28 Aralık 2026, tez-danismani: izin işareti, konu bulmanın kapısı ve danışman listesi (tez-danismani/ikinci-tur, C)
+
+- İzin uyarısını yalnız `izinler.hepsi` işi kaldırır; tarih ve sayı kaldırmaz. `izin.bekliyor` işareti "İzni bekliyorum" durumudur.
+  İzin eksikken `simdiki` veri aşamasını vermez. İşaretsiz tamamlanmış eski kayıtta `izinSorulur` doğrudur ve haritada bir kez
+  sorulur; kayıt cevaba kadar değişmez.
+- Tam uyarının çıktığı ekranlar `YolSorusu.tsx` `TAM_UYARI`'dadır; öbürlerinde tek satır çıkar. Yeni veri ekranı eklenirse oraya bakın.
+- `kazu.konu.v1` kaydına `secilen` eklendi: yol haritası yokken seçilen aday, kurulunca `YolTeklifi.tsx` ile önerilir. Aktarma
+  yalnız boş alanlara yazar; eşleme `konu-yola.ts` `KARSILIK`'tadır.
+- Yeni anahtar `kazu.taslak.tarih.v1` (son açılış günü) çerez metninde ve envanterdedir. Eski taslakta gün görünmez.
+- `/kazu/konu` adresi yalnız soru numarası taşır (`#1`..`#8`); aday kimliği `history.state`'tedir.
+- Word sayfası yazıcısı ortaktır: `_cekirdek/sayfa-docx.ts`.
+- Ana sayfada üst çubuk DOM'da metinden önce gelir; Tab sırası logo, yol haritası, masa, konu bağlantısıdır.
+
 ## 28 Aralık 2026, tez-danismani: yol haritasında tek iş, ekranda tek soru (tez-danismani/kisa-yol, B)
 
 - `/kazu/yol` artık tek işle açılır; aşamalar, dönem işleri, enstitü kuralları ve yedek altında kapalıdır. Aşama en çok beş soru
@@ -58,6 +110,7 @@
 - `veri` aşaması artık yalnız yayımlanmış metinle çalışana da çıkar (metni `yol.asamaYayin`). `kur.kaynak` işareti olmayan eski
   yolculuk geri çağrılmaz.
 - e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
+
 
 ## 28 Aralık 2026, on-yuz: girişin düzeni (on-yuz/giris-duzeni, A4)
 

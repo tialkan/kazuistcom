@@ -22,7 +22,7 @@ başlayan öğrenci o an ne yapacağını bu yığından kendisi bulmak zorunday
 4. "Düzeltme aldım" her aşamada görünür ve doğrudan listeye götürür. Bekleyen düzeltme varsa sıradaki iş odur.
 5. Ekranların adresi `#asama/soru` biçimindedir. Yer yolculuk kaydına yazılmaz: sekmeler arası uyarıyı ve hesap kopyasını
    tetiklemez. Kayıt anahtarı ve biçimi değişmez; "danışmanıma soracağım" işareti `isler` içinde `sor.` önekiyle durur.
-6. Yeni üç alan (`konu.alt`, `oneri.arac`, `oneri.yaklasim`) yapay zekâya gönderilmez ve ekranda böyle yazar. Yönerge bir
+6. Yeni üç alan (`konu.alt`, `oneri.arac`, `oneri.yaklasim`; sonradan eklenenlerin listesi `YALNIZ_CIHAZDA`) yapay zekâya gönderilmez ve ekranda böyle yazar. Yönerge bir
    metindeki birden çok soruyu kusur sayar; alt sorular eklenince cevabın bozulup bozulmadığı `eval/danisman` ile ölçülmedi.
 
 ## Sonuçlar

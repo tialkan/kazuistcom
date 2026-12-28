@@ -34,7 +34,7 @@ import { icerikten, taslakIcerigi, turAdi, type Uygula } from './acilis.ts';
 import { HesapCubugu, useHesap } from './Hesap.tsx';
 import { usePanelBoyu } from './panel-boyu.ts';
 import { KazuPanel } from './KazuPanel.tsx';
-import { oku, type MasaOlaylari, type Taslak } from './taslak.ts';
+import { oku, tarihYaz, type MasaOlaylari, type Taslak } from './taslak.ts';
 
 /** Id of the line that tells how to leave the text by keyboard. */
 const IPUCU = 'kazu-klavye-ipucu';
@@ -264,6 +264,7 @@ export function Masa({
         const g = editor.getJSON();
         setGovde(g as PmDugum); // the panel reads the same version that is saved
         const oldu = await yerel.yaz({ tur: ilk.tur, ...son.current, govde: g });
+        if (oldu) tarihYaz();
         hesapIslem.current?.degisti();
         return oldu;
       },

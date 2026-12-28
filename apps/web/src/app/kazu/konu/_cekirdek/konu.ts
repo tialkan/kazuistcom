@@ -13,7 +13,7 @@ export type Soru = (typeof SORULAR)[number];
 export const ALANLAR = ['sasirtan', 'kim', 'tartisma', 'yakin1', 'yakin2', 'kaynak', 'sure', 'soru'] as const;
 export type Alan = (typeof ALANLAR)[number];
 export const soruAlanlari = (s: Soru): readonly Alan[] => (s === 'yakin' ? ['yakin1', 'yakin2'] : [s]);
-export const DENETIMLER = ['1', '2', '3', '4', '5'] as const;
+export const DENETIMLER = ['1', '2', '3', '4', '5', '6', '7'] as const;
 export type Denetim = (typeof DENETIMLER)[number];
 export const EN_COK_ADAY = 3;
 /**
@@ -53,6 +53,8 @@ export interface KonuKaydi {
   kalanlar: readonly Kalan[];
   /** Where the student was, for coming back. Each open tab keeps its own place. */
   konum: Konum | null;
+  /** The candidate the student wanted in the road map before there was one; offered there once. */
+  secilen?: string;
 }
 
 export const yeniNo = (): string => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
@@ -85,6 +87,12 @@ export const denetle = (k: KonuKaydi, id: string, d: Denetim, evet: boolean): Ko
       ...(evet ? { [d]: true as const } : {}),
     },
   }));
+/** Null: written to the road map, or not wanted there. */
+export const adaySec = (k: KonuKaydi, id: string | null): KonuKaydi => {
+  const { secilen, ...kalan } = k;
+  return id === (secilen ?? null) ? k : id ? { ...kalan, secilen: id } : kalan;
+};
+export const secilenAday = (k: KonuKaydi): Aday | null => k.adaylar.find((a) => a.id === k.secilen) ?? null;
 export const adaySil = (k: KonuKaydi, id: string): KonuKaydi => ({
   ...k,
   adaylar: k.adaylar.filter((a) => a.id !== id),
@@ -146,8 +154,10 @@ export function konuCoz(v: unknown): KonuKaydi | null {
   if (adaylar.includes(null) || kalanlar.includes(null)) return null;
   const konum = nesne(o.konum);
   const adim = konum?.adim;
+  const { secilen, ...kalan } = o;
   return {
-    ...o,
+    ...kalan,
+    ...(typeof secilen === 'string' ? { secilen } : {}),
     surum: SURUM,
     adaylar: adaylar.filter((a) => a !== null),
     kalanlar: kalanlar.filter((x) => x !== null),
@@ -212,7 +222,8 @@ export function birlestir(taban: KonuKaydi, burada: KonuKaydi, orada: KonuKaydi)
   const kalanlar = [
     ...new Map([...orada.kalanlar, ...burada.kalanlar].map((x) => [x.id, x])).values(),
   ].filter((x) => !eski.has(x.id) || (bNo?.has(x.id) && oNo?.has(x.id)));
-  return { ...orada, ...burada, adaylar, kalanlar: [...kalanlar, ...ayri] };
+  const secilen = burada.secilen !== taban.secilen ? burada.secilen : orada.secilen;
+  return adaySec({ ...orada, ...burada, adaylar, kalanlar: [...kalanlar, ...ayri] }, secilen ?? null);
 }
 
 /** `okunamadi`: a record this version cannot read lies there. `yazilamadi`: the newest words are only on this page. */

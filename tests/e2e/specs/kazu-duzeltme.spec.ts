@@ -130,11 +130,16 @@ test('every job that says to write leads to a field', async ({ context }) => {
   ];
   for (const [asama, is, duzey, alan] of isler) {
     // All jobs before this one are ticked, so it is the next one.
-    const once = ['arac', 'y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
+    // With a permission the plan, the storage and the consent come before the first use of the instrument.
+    const once =
+      asama === 'veri'
+        ? ['2', '3', 'onam', '1', '4', '5']
+        : ['arac', 'y1', 'y2', '1', '2', 'onam', '3', '4', '5', '6', '7'];
     const y = yolculuk(duzey, asama, {
       isler: {
         ...Object.fromEntries(once.slice(0, once.indexOf(is)).map((n) => [`${asama}.${n}`, true])),
         'kur.veri': true,
+        ...(asama === 'izinler' ? {} : { 'izinler.hepsi': true }),
       },
       // The last stage asks about the decision of the jury first.
       alanlar: {

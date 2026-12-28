@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import tr from '@kazuist/i18n/tr/kazu-konu.json';
 import {
   ADAYLAR,
+  adaySec,
   adaySil,
   cevabi,
   denetle,
@@ -17,7 +18,8 @@ import {
   type KonuKaydi,
   type Konum,
 } from '../_cekirdek/konu.ts';
-import type { YolSonucu } from '../_cekirdek/konu-yola.ts';
+import type { Aktarim, YolSonucu } from '../_cekirdek/konu-yola.ts';
+import { AktarimListesi } from './Aktarim.tsx';
 import type { Degistir } from './KonuBulma.tsx';
 
 const A = tr.adaylar;
@@ -35,7 +37,8 @@ export function Adaylar({
   secili: string;
   baslik: RefObject<HTMLHeadingElement | null>;
   degistir: Degistir;
-  git: (k: Konum) => void;
+  /** `yerine`: no step back to what was here. */
+  git: (k: Konum, yerine?: boolean) => void;
 }) {
   const [sec, setSec] = useState(secili);
   const aday = kayit.adaylar.find((a) => a.id === sec) ?? kayit.adaylar[0] ?? null;
@@ -75,7 +78,7 @@ export function Adaylar({
               onClick={() => {
                 if (!window.confirm(A.silOnay)) return;
                 degistir((k) => adaySil(k, aday.id));
-                git({ aday: kayit.adaylar.find((a) => a !== aday)?.id ?? yeniNo(), adim: ADAYLAR });
+                git({ aday: kayit.adaylar.find((a) => a !== aday)?.id ?? yeniNo(), adim: ADAYLAR }, true);
               }}
             >
               {A.sil}
@@ -159,6 +162,9 @@ function Word({ aday, digerleri }: { aday: Aday; digerleri: readonly Aday[] }) {
 /** Hands the question over only when asked to, and asks again where the road map holds another one. */
 function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
   const [sonuc, setSonuc] = useState<YolSonucu | { t: 'hata' } | null>(null);
+  /** The other answers with an empty place in the road map, shown before they are written. */
+  const [oburleri, setOburleri] = useState<readonly Aktarim[]>([]);
+  const [aktarildi, setAktarildi] = useState<'yazildi' | 'yazilamadi' | null>(null);
   const kutu = useRef<HTMLDivElement>(null);
   const dugme = useRef<HTMLButtonElement>(null);
   const soru = cevabi(aday, 'soru');
@@ -168,15 +174,25 @@ function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
   }, [dolu]);
   const yaz = async (gorulen: string | null) => {
     try {
-      const { yolaYaz } = await import('../_cekirdek/konu-yola.ts');
+      const { bosaGidecek, yolaYaz } = await import('../_cekirdek/konu-yola.ts');
       const s = yolaYaz(soru, gorulen);
       if (s.t === 'yazildi' && s.eski)
         degistir((k) => kalanEkle(k, { neden: 'yol', aday: aday.id, alan: 'soru', metin: s.eski }));
+      // Without a road map the choice is kept, and offered there once it is set up.
+      degistir((k) => adaySec(k, s.t === 'yok' ? aday.id : null));
+      setOburleri(s.t === 'yazildi' || s.t === 'ayni' ? bosaGidecek(aday) : []);
+      setAktarildi(null);
       setSonuc(s);
     } catch {
       setSonuc({ t: 'hata' });
     }
     if (gorulen !== null) dugme.current?.focus();
+  };
+  const oburleriniYaz = async () => {
+    const { cevaplariYaz } = await import('../_cekirdek/konu-yola.ts');
+    setAktarildi(cevaplariYaz(oburleri) ? 'yazildi' : 'yazilamadi');
+    setOburleri([]);
+    dugme.current?.focus();
   };
   if (!soru) return <p className="kazu-soluk">{Y.sorusuz}</p>;
   return (
@@ -191,7 +207,19 @@ function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
         ) : sonuc?.t === 'yazildi' || sonuc?.t === 'ayni' ? (
           <a href="/kazu/yol">{Y.ac}</a>
         ) : null}
+        {aktarildi ? <p>{aktarildi === 'yazildi' ? Y.aktar.yazildi : Y.yazilamadi}</p> : null}
       </div>
+      {oburleri.length ? (
+        <AktarimListesi
+          baslik={Y.aktar.baslik}
+          liste={oburleri}
+          onYaz={() => void oburleriniYaz()}
+          onBirak={() => {
+            setOburleri([]);
+            dugme.current?.focus();
+          }}
+        />
+      ) : null}
       {dolu !== null ? (
         <div ref={kutu} tabIndex={-1} role="group" aria-labelledby="konu-dolu" className="konu-is">
           <p id="konu-dolu">

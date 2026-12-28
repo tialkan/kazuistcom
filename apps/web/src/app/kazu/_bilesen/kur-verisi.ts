@@ -25,6 +25,7 @@ export interface KurVerisi {
     | 'soru'
     | 'alt'
     | 'kayitli'
+    | 'konu'
     | 'duzey'
     | 'duzeyIpucu'
     | 'yariyil'

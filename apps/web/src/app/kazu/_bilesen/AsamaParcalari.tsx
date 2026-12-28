@@ -19,6 +19,7 @@ import {
 } from '../_cekirdek/yolculuk.ts';
 import { doldur, gun, maddeli, metin, type AlanMetni } from './asama-metni.ts';
 import { KazuyaSor } from './KazuyaSor.tsx';
+import { YontemDegisti } from './Yontem.tsx';
 
 const Y = tr.yol;
 const ETIK_YONERGE = 'https://www.yok.gov.tr/documents/documents/68fb63b8b2511.pdf';
@@ -182,9 +183,33 @@ export function Dayanak({ a }: { a: Asama }) {
   );
 }
 
-/** No data before the written permission: said in the stages where it could be forgotten, finished or not. */
-export function IzinUyarisi({ a, y, onIzinler }: { a: AsamaId; y: Yolculuk; onIzinler: () => void }) {
+/**
+ * No data before the written permission: said in the stages where it could be forgotten, finished or not. `kisa`: the full
+ * text stood on a screen before this one, so one line keeps saying it, with the way to the permissions.
+ */
+export function IzinUyarisi({
+  a,
+  y,
+  onIzinler,
+  kisa = false,
+}: {
+  a: AsamaId;
+  y: Yolculuk;
+  onIzinler: () => void;
+  kisa?: boolean;
+}) {
   if (!izinEksik(y) || (a !== 'izinler' && a !== 'veri' && a !== 'yazim')) return null;
+  if (kisa)
+    return (
+      <p className="yol-izin-kisa" role="note">
+        <strong>{Y.izin.kisa}</strong>{' '}
+        {a === 'izinler' ? null : (
+          <button type="button" className="kazu-metin-dugme" onClick={onIzinler}>
+            {Y.izin.git}
+          </button>
+        )}
+      </p>
+    );
   return (
     <div className="yol-uyari" role="note">
       <p>{Y.izin.eksik}</p>
@@ -242,6 +267,9 @@ export function VeriKaynagi({
       ) : (
         <div role="status">{notlar}</div>
       )}
+      <div role="status">
+        <YontemDegisti y={y} />
+      </div>
       {onSonraki && secili.includes('yayin') && y.tamam.izinler ? (
         <button type="button" className="kazu-birincil" onClick={onSonraki}>
           {Y.sonraki}

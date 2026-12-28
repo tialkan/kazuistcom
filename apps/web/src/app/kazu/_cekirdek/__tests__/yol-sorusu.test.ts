@@ -6,6 +6,7 @@ import {
   DUZEYLER,
   geriDon,
   isSirasi,
+  izinCevapla,
   savunmaKarariYaz,
   VERI_KAYNAKLARI,
   veriKaynagiIsaretle,
@@ -20,14 +21,15 @@ import {
 } from '../yolculuk.ts';
 import {
   acikEkranlar,
-  bosMu,
   cevaplandi,
   danismanaSorulacak,
   danismanaSor,
+  ekrandakiIsler,
   ekranKaydet,
   EN_COK_SORU,
   gorunenAlanlar,
   gonderilir,
+  gorusmeSirasi,
   siradakiEkran,
   sorular,
   YALNIZ_CIHAZDA,
@@ -139,19 +141,58 @@ describe('the next question', () => {
     const eski = { ...y0, isler: { 'konu.1': true as const } };
     expect(ekranKaydet(eski, 'konu', e).isler).toEqual({ 'konu.1': true });
     expect(cevaplandi('konu', e, eski)).toBe(true);
-    expect(bosMu('konu', e, y0)).toBe(true);
   });
 
-  it('needs both the date and the number of the permission', () => {
-    const y = alanYaz(veriKaynagiIsaretle(y0, 'insan', true), 'izinler.onayTarihi', '2026-12-01');
+  it('answers the last question about permissions with the mark that all came, date or not', () => {
+    const y = alanYaz(
+      alanYaz(veriKaynagiIsaretle(y0, 'insan', true), 'izinler.onayTarihi', '2026-12-01'),
+      'izinler.onaySayisi',
+      'E-1',
+    );
     const e = ekran('izinler', 'onay', y);
-    expect(ekranKaydet(y, 'izinler', e).isler).toEqual({});
-    const tam = alanYaz(y, 'izinler.onaySayisi', 'E-1');
-    expect(ekranKaydet(tam, 'izinler', e).isler).toEqual({ 'izinler.5': true });
-    // The approval is there: nobody is sent back to finish the instrument.
-    expect(
-      cevaplandi('izinler', ekran('izinler', 'kim', tam), alanYaz(tam, 'izinler.kim', 'Öğretmenler')),
-    ).toBe(true);
+    // The date finishes the job of writing it down, not the question.
+    expect(ekranKaydet(y, 'izinler', e).isler).toEqual({ 'izinler.5': true });
+    expect(cevaplandi('izinler', e, y)).toBe(false);
+    expect(cevaplandi('izinler', e, izinCevapla(veriKaynagiIsaretle(y0, 'insan', true), true))).toBe(true);
+    // An approval is there: nobody is sent back to finish the instrument.
+    expect(cevaplandi('izinler', ekran('izinler', 'kim', y), alanYaz(y, 'izinler.kim', 'Öğretmenler'))).toBe(
+      true,
+    );
+  });
+
+  it('asks for the plan, the storage and the consent before the first use of an approved instrument', () => {
+    const sira = (v: 'insan' | 'kapali' | 'uretim' | 'acik') =>
+      sorular('veri', veriKaynagiIsaretle(y0, v, true)).map((e) => e.id);
+    for (const v of ['insan', 'kapali'] as const)
+      expect(sira(v)).toEqual(['cozum', 'saklama', 'deneme', 'ulasilan', 'sapma']);
+    for (const v of ['uretim', 'acik'] as const)
+      expect(sira(v)).toEqual(['deneme', 'cozum', 'saklama', 'ulasilan', 'sapma']);
+  });
+
+  it('shows on the screen the text of a job that is done by writing', () => {
+    const goster = (id: AsamaId, ad: string, y: Yolculuk) => ekrandakiIsler(id, ekran(id, ad, y));
+    const insan = veriKaynagiIsaretle(y0, 'insan', true);
+    expect(goster('izinler', 'kurul', insan)).toEqual(['2']);
+    expect(goster('izinler', 'onay', insan)).toEqual(['5']);
+    for (const [ad, n] of [
+      ['deneme', '1'],
+      ['cozum', '2'],
+      ['saklama', '3'],
+    ] as const)
+      expect(goster('veri', ad, insan)).toEqual([n]);
+    expect(goster('veri', 'olcut', veriKaynagiIsaretle(y0, 'yayin', true))).toEqual(['y1']);
+    // Said by the question and the field already.
+    expect(goster('konu', 'soru', y0)).toEqual([]);
+  });
+
+  it('leads to the meeting when every open question of the stage is for the advisor', () => {
+    let y = y0;
+    expect(gorusmeSirasi('konu', y)).toBe(false);
+    for (const e of sorular('konu', y0)) y = danismanaSor(y, 'konu', e.id, true);
+    expect(gorusmeSirasi('konu', y)).toBe(true);
+    expect(gorusmeSirasi('konu', danismanaSor(y, 'konu', 'soru', false))).toBe(false);
+    const biten = alanYaz(y, 'konu.gozlem', 'x');
+    expect(gorusmeSirasi('konu', ekranKaydet(biten, 'konu', ekran('konu', 'gozlem', biten)))).toBe(true);
   });
 
   it('leaves a question for the advisor open, passes it and keeps it on the list', () => {
@@ -212,6 +253,12 @@ describe('questions about the method', () => {
     }
   });
 
+  it('asks for the instrument in an experiment with people too', () => {
+    const y = veriKaynagiIsaretle(yontemle('deney'), 'insan', true);
+    expect(alanlari(y)).toContain('arac');
+    expect(sorular('oneri', y).length).toBeLessThanOrEqual(EN_COK_SORU);
+  });
+
   it('keeps an answer in sight after the method has changed', () => {
     const y = alanYaz(alanYaz(yontemle('nicel'), 'oneri.arac', 'Ölçek.'), YONTEM, 'nitel');
     expect(alanlari(y)).toEqual(expect.arrayContaining(['arac', 'yaklasim']));
@@ -233,6 +280,8 @@ describe('questions about the method', () => {
       tr.yol.asama.oneri.alan.arac,
       tr.yol.asama.oneri.alan.yaklasim,
       tr.yol.soru,
+      tr.yol.esleme,
+      tr.yol.asama.veri.alan.bulgu,
     ]);
     expect(metin).not.toMatch(
       /t testi|anova|ki-kare|regresyon|en az \d+ (?:kişi|katılımcı|görüşme)|p\s*[<=]/iu,
@@ -242,7 +291,15 @@ describe('questions about the method', () => {
 
 describe('fields that stay on the device', () => {
   it('are the new ones, and every other field goes as before', () => {
-    expect([...YALNIZ_CIHAZDA]).toEqual(['konu.alt', 'oneri.arac', 'oneri.yaklasim']);
+    expect([...YALNIZ_CIHAZDA]).toEqual([
+      'konu.alt',
+      'konu.dayanak',
+      'oneri.arac',
+      'oneri.yaklasim',
+      'oneri.esleme',
+      'veri.bulgu',
+      'veri.yorum',
+    ]);
     const giden = (id: 'konu' | 'oneri') =>
       Object.keys(tr.yol.asama[id].alan).filter((k) => gonderilir(id, k));
     expect(giden('konu')).toEqual(['gozlem', 'soru', 'yakin', 'fark', 'kaynak', 'sinir']);

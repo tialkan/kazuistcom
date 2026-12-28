@@ -179,8 +179,12 @@ export const KONU_STILI = `
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-.konu-ic .secili .konu-kisalt {
-  -webkit-line-clamp: 4;
+/* with seven checks under them, the others are only told apart; the chosen one is read */
+.konu-ic .konu-adaylar .konu-kisalt {
+  -webkit-line-clamp: 1;
+}
+.konu-ic .konu-adaylar .secili .konu-kisalt {
+  -webkit-line-clamp: 3;
 }
 .konu-adaylar .secili {
   border-color: var(--kz-color-focus);
@@ -217,7 +221,8 @@ export const KONU_STILI = `
     margin-bottom: 12px;
   }
   .konu-ic .konu-yanyana .konu-kisalt,
-  .konu-ic .konu-adaylar .konu-kisalt {
+  .konu-ic .konu-adaylar .konu-kisalt,
+  .konu-ic .konu-adaylar .secili .konu-kisalt {
     -webkit-line-clamp: 5;
   }
   .konu-adaylar {

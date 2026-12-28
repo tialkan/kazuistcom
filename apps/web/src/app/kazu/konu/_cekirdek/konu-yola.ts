@@ -1,7 +1,8 @@
-/** Writes the chosen question in the road map of this browser, only when the student asks for it. */
+/** Writes a candidate in the road map of this browser, only when the student asks for it. */
 import { tarayiciDeposu, yerelKopya } from '../../_cekirdek/hesap.ts';
-import { alanYaz, coz } from '../../_cekirdek/yolculuk.ts';
+import { alanYaz, coz, type Yolculuk } from '../../_cekirdek/yolculuk.ts';
 import { YOL_ANAHTARI } from '../../_bilesen/yol-anahtari.ts';
+import { cevabi, type Aday, type Alan } from './konu.ts';
 
 const SORU = 'konu.soru';
 
@@ -28,4 +29,52 @@ export function yolaYaz(soru: string, gorulen: string | null, depo = tarayiciDep
   if (duran === soru.trim()) return { t: 'ayni' };
   if (duran && duran !== gorulen) return { t: 'dolu', soru: duran };
   return kopya.yaz(alanYaz(y, SORU, soru.trim())) ? { t: 'yazildi', eski: duran } : { t: 'yazilamadi' };
+}
+
+/**
+ * The fields of the road map that ask the same as an answer here. Whose problem it is and how much time there is are asked
+ * nowhere there, so those two answers stay on this page.
+ */
+export const KARSILIK = {
+  gozlem: ['sasirtan', 'tartisma'],
+  yakin: ['yakin1', 'yakin2'],
+  kaynak: ['kaynak'],
+} as const satisfies Record<string, readonly Alan[]>;
+export type YolAlani = keyof typeof KARSILIK;
+export interface Aktarim {
+  alan: YolAlani | 'soru';
+  metin: string;
+}
+
+/** What would be written: the student's own words, one line each, and only where the road map is empty. */
+export function aktarilacak(a: Aday, y: Yolculuk): Aktarim[] {
+  const hepsi: Aktarim[] = [
+    { alan: 'soru', metin: cevabi(a, 'soru') },
+    ...(Object.keys(KARSILIK) as YolAlani[]).map((alan) => ({
+      alan,
+      metin: KARSILIK[alan]
+        .map((x) => cevabi(a, x))
+        .filter(Boolean)
+        .join('\n'),
+    })),
+  ];
+  return hepsi.filter(({ alan, metin }) => metin && !(y.alanlar[`konu.${alan}`] ?? '').trim());
+}
+/** Writes what was shown. A field filled meanwhile keeps its text. */
+export const aktar = (y: Yolculuk, l: readonly Aktarim[]): Yolculuk =>
+  l.reduce(
+    (o, { alan, metin }) =>
+      (o.alanlar[`konu.${alan}`] ?? '').trim() ? o : alanYaz(o, `konu.${alan}`, metin),
+    y,
+  );
+
+/** The other answers that still find an empty place in the stored road map. */
+export function bosaGidecek(a: Aday, depo = tarayiciDeposu()): Aktarim[] {
+  const y = coz(JSON.stringify(yerelKopya(YOL_ANAHTARI, depo).oku()));
+  return y ? aktarilacak(a, y).filter((x) => x.alan !== 'soru') : [];
+}
+export function cevaplariYaz(l: readonly Aktarim[], depo = tarayiciDeposu()): boolean {
+  const kopya = yerelKopya(YOL_ANAHTARI, depo);
+  const y = coz(JSON.stringify(kopya.oku()));
+  return !!y && kopya.yaz(aktar(y, l));
 }

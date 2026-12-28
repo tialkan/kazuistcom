@@ -34,7 +34,8 @@ async function ac(page: Page, y: object, adres = '/kazu/yol') {
 }
 const simdi = (page: Page) => page.getByRole('region', { name: 'Şimdi' });
 const baslik = (page: Page, ad: RegExp) => page.getByRole('heading', { level: 2, name: ad });
-const kaydet = (page: Page) => page.getByRole('button', { name: 'Kaydet, sıradaki soru' });
+/** The button on, whether or not a job on the screen stays open. */
+const kaydet = (page: Page) => page.getByRole('button', { name: /sıradaki soru$/ });
 const kayit = (page: Page) => page.evaluate((k) => localStorage.getItem(k) ?? '', YOL);
 const INSAN = { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' };
 
@@ -46,6 +47,29 @@ for (const [ad, duzey, alanlar, yeterlikTarihi = ''] of [
     'a review of published results',
     'yl',
     { 'izinler.veri': 'yayin', 'izinler.kaynaklar': 'yayin', 'kur.yontem': 'derleme' },
+  ],
+  ['an experiment with people', 'yl', { ...INSAN, 'kur.yontem': 'deney' }],
+  // Published texts have changed the method.
+  [
+    'published texts after a survey',
+    'yl',
+    { 'izinler.veri': 'yayin', 'izinler.kaynaklar': 'yayin', 'kur.yontem': 'nicel' },
+  ],
+  // The research question has changed after everything was written for it, and two rows are half full.
+  [
+    'a survey whose question has changed',
+    'yl',
+    {
+      ...INSAN,
+      'kur.yontem': 'nicel',
+      'konu.dayanak': 'Lise öğretmenlerinin iş yükü 2019 ile 2025 arasında tükenmişliği nasıl etkiliyor?',
+      'konu.soru': 'İlkokul öğretmenleri iş yükünü nasıl anlatıyor?',
+      'izinler.basvuru': '2026-11-02',
+      'oneri.esleme.1.soru': 'Ne değişti?',
+      'oneri.esleme.2.veri': 'Kayıtlar',
+      'veri.bulgu': 'Yirmi kayıt.',
+      'veri.yorum': 'Yük artmış olabilir.',
+    },
   ],
   // The tallest screens: every source ticked, and the committee's refusal with all that follows from it.
   [

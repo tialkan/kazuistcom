@@ -1,7 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { geriGelecek } from './_kazu-depo.ts';
-import { asamaAc, asamalariAc, haritaya, listeyeGec, simdikiAsama, soruAc, tamamla } from './_kazu-yol.ts';
+import {
+  asamaAc,
+  asamalariAc,
+  haritaya,
+  izinGeldi,
+  listeyeGec,
+  simdikiAsama,
+  soruAc,
+  tamamla,
+} from './_kazu-yol.ts';
 
 /** /kazu/yol: a beginner must always see the stage they are in, the next job and the regulation's limit. */
 
@@ -128,21 +137,34 @@ test('a student who collects data from people is stopped at the permissions befo
   );
   const uyari = page.getByRole('note').filter({ hasText: 'veri toplamaya başlamayın' });
   await expect(uyari).toBeVisible();
+  // The first of several permissions has a date and a number too; they do not end the warning.
   await page.getByLabel('Onay tarihi').fill('2026-12-01');
+  await page.getByLabel('Onay sayısı').fill('E-1');
   await expect(uyari).toBeVisible();
-  // Marking the stage as finished does not silence it, and the data and writing stages repeat it.
-  await tamamla(page);
-  await expect(page.getByRole('heading', { level: 2, name: 'Veri toplama ve çözümleme' })).toBeVisible();
-  await expect(uyari).toBeVisible();
-  await tamamla(page);
-  await expect(page.getByRole('heading', { level: 2, name: 'Araştırma ve yazım' })).toBeVisible();
+  // The stage cannot be finished without the permission: the student waits, and gets work that needs no data.
+  await page.getByRole('button', { name: 'İzni bekliyorum' }).click();
+  await page.getByRole('group').getByRole('button', { name: 'İzni bekliyorum' }).click();
+  await expect(page.getByText('İzni beklediğiniz kaydedildi.')).toBeVisible();
+  await expect(simdi(page)).toContainText('İzni beklerken okuyun ve kuramsal bölümü yazın.');
+  await expect(simdi(page)).not.toContainText('Veri toplama');
   await expect(uyari).toBeVisible();
   await asamalariAc(page);
-  await expect(asamalar(page)).toContainText('Onay tarihi ve sayısı eksik');
-  await asamaAc(page, 'Araştırma ve yazım');
+  await expect(asamalar(page)).toContainText('Yazılı izin bekleniyor');
+  for (const ad of ['Veri toplama ve çözümleme', 'Araştırma ve yazım']) {
+    await asamaAc(page, ad);
+    await expect(uyari).toBeVisible();
+  }
   await page.getByRole('button', { name: 'İzinler aşamasını aç' }).click();
-  await page.getByLabel('Onay sayısı').fill('E-1');
+  await page.getByLabel('Onay tarihi').fill('');
+  await izinGeldi(page).check();
   await expect(uyari).toHaveCount(0);
+  await tamamla(page);
+  await expect(page.getByRole('heading', { level: 2, name: 'Veri toplama ve çözümleme' })).toBeVisible();
+  // Without the date the student went on; the list reminds of it.
+  await asamalariAc(page);
+  await expect(asamalar(page)).toContainText('Onay tarihi ve sayısı eksik');
+  await asamaAc(page, 'İzinler');
+  await page.getByLabel('Onay tarihi').fill('2026-12-01');
   await asamalariAc(page);
   await expect(asamalar(page)).not.toContainText('Onay tarihi ve sayısı eksik');
 });
@@ -222,7 +244,7 @@ test('a survey with company data shows both notes, and a laboratory brings no la
   const kaynak = (ad: RegExp) => page.getByRole('checkbox', { name: ad });
   await kaynak(/İnsandan/).check();
   await kaynak(/Kapalı bir kaynaktan/).check();
-  await expect(page.getByText('Başvurulacak kurul üniversiteye ve alana göre değişir.')).toBeVisible();
+  await expect(page.getByText('Başvurulacak kurul üniversiteye ve alana göre değişir')).toBeVisible();
   await expect(page.getByText('Veriyi elinde tutan kurumdan yazılı izin alın.')).toBeVisible();
   await page.reload();
   await expect(kaynak(/İnsandan/)).toBeChecked();
@@ -255,7 +277,7 @@ test('an answer about the data saved before there were five sources opens as it 
   await expect(page.getByRole('checkbox', { name: /Kapalı bir kaynaktan/ })).toBeChecked();
   await expect(page.getByLabel(/hangi araçla veri alacaksınız/)).toHaveValue('Şirket kayıtları');
   await asamalariAc(page);
-  await expect(asamalar(page)).toContainText('Onay tarihi ve sayısı eksik');
+  await expect(asamalar(page)).toContainText('Yazılı izin bekleniyor');
 });
 
 test('the monitoring report is a job of the semester, and the hand-in asks for three', async ({ page }) => {
@@ -477,11 +499,11 @@ for (const w of WIDTHS)
     await simdi(page).screenshot({ path: info.outputPath(`simdi-${w}.png`) });
     await simdikiAsama(page);
     await page.getByRole('checkbox', { name: /İnsandan/ }).check();
-    await page.getByRole('button', { name: 'Bu aşamayı tamamladım' }).click();
+    await page.getByRole('button', { name: 'İzni bekliyorum' }).click();
     await expect(page.getByRole('group', { name: /işaretlemediğiniz işler/ })).toBeFocused();
-    for (const ad of ['İşlere dön', 'Yine de tamamladım']) await enAz(ad);
+    for (const ad of ['İşlere dön', 'İzni bekliyorum']) await enAz(ad);
     // The question and both answers fit on one screen of a phone.
-    await expect(page.getByRole('button', { name: 'Yine de tamamladım' })).toBeInViewport();
+    await expect(page.getByRole('button', { name: 'İzni bekliyorum' })).toBeInViewport();
     await bak('izinler');
     await page.locator('.yol-meb').screenshot({ path: info.outputPath(`meb-${w}.png`) });
     await page.getByRole('checkbox', { name: /İnsandan/ }).uncheck();
