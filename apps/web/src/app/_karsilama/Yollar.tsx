@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { kayitliVarMi, type Kayitli } from './kayitli.ts';
+import { girisler, kayitliVarMi, type Kayitli } from './kayitli.ts';
 
 /** One button with every wording it may have; only the one that holds is shown and read. */
 function Yol({
@@ -28,12 +28,12 @@ function Yol({
 }
 
 /**
- * The two ways in: the journey first, then the desk. A student who left a journey or a draft in this browser goes on
- * where they were; with both, the journey leads, since it holds the next job. Looked up after the first paint and
+ * The two ways in: the journey first, then the desk. A student who left something in this browser goes on where they were
+ * (kayitli.ts, `girisler`). Looked up after the first paint and
  * never sent anywhere (kayitli.ts).
  */
 export function Yollar({ metin }: { metin: { yollar: string; yol: string; basla: string; devam: string } }) {
-  const [k, setK] = useState<Kayitli>({ yol: false, taslak: false });
+  const [k, setK] = useState<Kayitli>({ yol: false, taslak: false, konu: false });
   useEffect(() => {
     let acik = true;
     const bak = () => void kayitliVarMi().then((v) => acik && setK(v));
@@ -46,20 +46,15 @@ export function Yollar({ metin }: { metin: { yollar: string; yol: string; basla:
       window.removeEventListener('pageshow', donus);
     };
   }, []);
-  const yalnizTaslak = k.taslak && !k.yol;
+  const [ilk, ikinci] = girisler(k);
   return (
     <nav className="kzw-yollar" aria-label={metin.yollar}>
-      <Yol
-        sinif="kzw-yol"
-        href={yalnizTaslak ? '/kazu#devam' : '/kazu/yol'}
-        yazilar={[metin.yol, metin.devam]}
-        secili={k.yol || k.taslak ? metin.devam : metin.yol}
-      />
+      <Yol sinif="kzw-yol" href={ilk.href} yazilar={[metin.yol, metin.devam]} secili={metin[ilk.yazi]} />
       <Yol
         sinif="kzw-basla"
-        href={yalnizTaslak ? '/kazu/yol' : '/kazu'}
+        href={ikinci.href}
         yazilar={[metin.basla, metin.yol]}
-        secili={yalnizTaslak ? metin.yol : metin.basla}
+        secili={metin[ikinci.yazi]}
       />
     </nav>
   );

@@ -157,6 +157,7 @@ test('the question goes to the road map when asked, and never over another one w
   const yaz = page.getByRole('button', { name: 'Bu soruyu yol haritama yaz' });
   await yaz.click();
   await expect(page.getByText('Bu tarayıcıda yol haritanız yok.')).toBeVisible();
+  expect(await kayit(page)).toContain('"secilen":"a"');
   await expect(page.getByRole('link', { name: 'Yol haritamı kur' })).toHaveAttribute('href', '/kazu/yol');
   expect(await kayit(page, YOL)).toBe('');
 
@@ -173,6 +174,15 @@ test('the question goes to the road map when asked, and never over another one w
   await yaz.click();
   await sor.getByRole('button', { name: 'Yerine bunu yaz' }).click();
   await expect(page.getByText('Soru yol haritanıza yazıldı.')).toBeVisible();
+  // The other answers are shown first; saying no writes nothing.
+  const obur = page.getByRole('group', {
+    name: 'Öbür cevaplarınız da yol haritanızdaki boş yerlere yazılsın mı?',
+  });
+  await expect(obur).toContainText('sasirtan sözü?');
+  await expect(obur).not.toContainText('kim sözü?');
+  await obur.getByRole('button', { name: 'Yazma' }).click();
+  await expect(obur).toHaveCount(0);
+  await expect(yaz).toBeFocused();
   await page.locator('summary', { hasText: 'Ayrı kalan yazılar: 1' }).click();
   await expect(page.getByText('Eski soru?')).toBeVisible();
 
@@ -330,3 +340,72 @@ for (const width of WIDTHS)
     await expect(baslik(page)).toContainText('Soru 1 / 7');
     await expect(kutu(page)).toHaveValue('');
   });
+
+test('the other answers fill the empty places of the road map after they were shown, and no full one', async ({
+  page,
+}) => {
+  await page.goto('/kazu/konu', HAZIR);
+  await koy(page, KONU, konuKaydi([aday('a', (x) => `${x} sözü?`)], 7));
+  const y = yolculuk();
+  await koy(page, YOL, { ...y, alanlar: { ...y.alanlar, 'konu.kaynak': 'Kendi kaynağım' } });
+  await page.reload(HAZIR);
+  await page.getByRole('button', { name: 'Bu soruyu yol haritama yaz' }).click();
+  const obur = page.getByRole('group', { name: /Öbür cevaplarınız/ });
+  await expect(obur.locator('dt')).toHaveCount(2);
+  expect(await kayit(page, YOL)).not.toContain('sasirtan sözü?');
+  await obur.getByRole('button', { name: 'Bunları yaz' }).click();
+  await expect(page.getByText('Cevaplarınız yol haritanıza yazıldı.')).toBeVisible();
+  const { alanlar } = JSON.parse(await kayit(page, YOL)) as { alanlar: Record<string, string> };
+  expect(alanlar).toEqual({
+    'konu.sinir': 'Yalnız bir okul',
+    'konu.kaynak': 'Kendi kaynağım',
+    'konu.soru': 'soru sözü?',
+    'konu.gozlem': 'sasirtan sözü?\ntartisma sözü?',
+    'konu.yakin': 'yakin1 sözü?\nyakin2 sözü?',
+  });
+});
+
+test('a candidate chosen before there was a road map is offered there once', async ({ page }) => {
+  await page.goto('/kazu/konu', HAZIR);
+  await koy(page, KONU, { ...konuKaydi([aday('a', (x) => `${x} sözü?`)], 7), secilen: 'a' });
+  await page.goto('/kazu/yol', HAZIR);
+  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
+  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  const teklif = page.getByRole('group', { name: /Konu bulmada seçtiğiniz aday/ });
+  await expect(teklif.locator('dd').first()).toHaveText('soru sözü?');
+  expect(await kayit(page, YOL)).not.toContain('soru sözü?');
+  await teklif.getByRole('button', { name: 'Bunları yaz' }).click();
+  await expect(teklif).toHaveCount(0);
+  await expect.poll(() => kayit(page, YOL)).toContain('soru sözü?');
+  await page.reload(HAZIR);
+  await expect(page.getByRole('region', { name: 'Şimdi' })).toBeVisible();
+  await expect(teklif).toHaveCount(0);
+});
+
+test('the back button goes to the question before, and the address holds only a number', async ({ page }) => {
+  await page.goto('/kazu', HAZIR);
+  await page.goto('/kazu/konu', HAZIR);
+  await expect(ileri(page)).toBeEnabled();
+  const adresler: string[] = [];
+  for (let i = 0; i < 3; i++) {
+    await kutu(page).fill(`Gizli cevap ${i}`);
+    await ileri(page).click();
+    await expect(baslik(page)).toContainText(`Soru ${i + 2} / 7`);
+    adresler.push(new URL(page.url()).hash);
+  }
+  expect(adresler).toEqual(['#2', '#3', '#4']);
+  await page.goBack();
+  await expect(baslik(page)).toContainText('Soru 3 / 7');
+  await expect(baslik(page)).toBeFocused();
+  await expect(kutu(page)).toHaveValue('Gizli cevap 2');
+  await page.reload(HAZIR);
+  await expect(baslik(page)).toContainText('Soru 3 / 7');
+  await page.goBack();
+  await page.goBack();
+  await expect(baslik(page)).toContainText('Soru 1 / 7');
+  await page.goForward();
+  await expect(baslik(page)).toContainText('Soru 2 / 7');
+  await page.goBack();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/kazu$/);
+});

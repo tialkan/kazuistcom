@@ -51,6 +51,11 @@ export default function Home() {
         <h1>{t.soz.baslik}</h1>
         <p>{t.soz.metin}</p>
         <p>{o.anahtarsiz}</p>
+        <p>
+          <Link href="/kazu/konu" prefetch={false} className="kzw-konu">
+            {t.konu}
+          </Link>
+        </p>
       </div>
     </Sahne>
   );

@@ -456,3 +456,22 @@ a.yol-konu-bul {
 #kazu-sorulacaklar:focus {
   outline: none;
 }
+/* the answers of /kazu/konu, word for word, before they are written here */
+.yol-govde .yol-aktar {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--kz-color-border);
+  border-radius: var(--kz-radius-sm);
+}
+.yol-aktar dl {
+  margin: 8px 0;
+}
+.yol-aktar dt {
+  color: var(--kz-color-text-muted);
+  font-size: 0.9rem;
+}
+.yol-aktar dd {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

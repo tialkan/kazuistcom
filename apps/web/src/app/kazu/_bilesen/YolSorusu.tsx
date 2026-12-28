@@ -48,6 +48,7 @@ import {
 } from './AsamaParcalari.tsx';
 import { Beyan } from './Beyan.tsx';
 import { DisiplinSec, DisiplinSorulari } from './Disiplin.tsx';
+import { kutu } from './taslak.ts';
 import { OradaAc } from './OradaAc.tsx';
 import { WordIndir } from './WordIndir.tsx';
 import {
@@ -476,12 +477,23 @@ function Icerik({
   );
 }
 
+/** Candidates for a topic are stored in this browser; only whether they are is looked at. */
+export const konuKaydiVar = (): boolean => {
+  try {
+    return kutu()?.getItem('kazu.konu.v1') != null;
+  } catch {
+    return false;
+  }
+};
+
 /** A student without a topic is led to the questions that find one. */
 export function KonuBul() {
+  // Rendered in the browser only (Yol.tsx), so the record may be looked for at once.
+  const [kayitVar] = useState(konuKaydiVar);
   return (
     <p>
       <Link href="/kazu/konu" className="yol-konu-bul">
-        {S.konuBul}
+        {kayitVar ? S.konuBulVar : S.konuBul}
       </Link>
     </p>
   );

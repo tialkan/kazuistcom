@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { Disiplin } from '../_cekirdek/disiplin.ts';
 import type { AsamaId, Duzey } from '../_cekirdek/yolculuk.ts';
@@ -71,6 +72,13 @@ export function Kur({
           {M.alt}
           {ilk ? null : ` ${M.kayitli}`}
         </p>
+        {ilk ? null : (
+          <p>
+            <Link href="/kazu/konu" prefetch={false} className="yol-konu-bul">
+              {M.konu}
+            </Link>
+          </p>
+        )}
         <fieldset
           className="kazu-giris__form"
           disabled={kapali}

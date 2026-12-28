@@ -7,7 +7,10 @@ import { yeniYolculuk } from '../../../_cekirdek/yolculuk.ts';
 import {
   ADAYLAR,
   adayi,
+  adaySec,
   adaySil,
+  birlestir,
+  bosAday,
   bosKayit,
   cevabi,
   cevapYaz,
@@ -18,10 +21,14 @@ import {
   konuCoz,
   konuDeposu,
   KONU_ANAHTARI,
+  secilenAday,
   SORULAR,
+  type Aday,
   type KonuKaydi,
 } from '../konu.ts';
-import { yolaYaz } from '../konu-yola.ts';
+import { aktar, aktarilacak, bosaGidecek, cevaplariYaz, KARSILIK, yolaYaz } from '../konu-yola.ts';
+import { adimAdresi, adimOku, konumOku } from '../../_bilesen/konu-adresi.ts';
+import kazu from '@kazuist/i18n/tr/kazu.json';
 
 const YOL = 'kazu.yol.v1';
 function sahteDepo(ilk: Record<string, string> = {}) {
@@ -204,6 +211,93 @@ describe('the question goes to the road map only when asked', () => {
   });
 });
 
+describe('the other answers go to the road map', () => {
+  const aday: Aday = {
+    ...bosAday('a'),
+    cevap: {
+      sasirtan: 'Şaşırtan.',
+      tartisma: ' Anlaşılamayan. ',
+      yakin2: 'B (2098).',
+      kaynak: 'Arşiv.',
+      kim: 'Öğretmenin.',
+      sure: 'Altı ay.',
+      soru: 'Soru?',
+    },
+  };
+  const y = (alanlar: Record<string, string> = {}) => ({ ...yeniYolculuk('yl', 1), alanlar });
+
+  it('shows the words of the student for the places that ask the same, and only the empty ones', () => {
+    expect(aktarilacak(aday, y())).toEqual([
+      { alan: 'soru', metin: 'Soru?' },
+      { alan: 'gozlem', metin: 'Şaşırtan.\nAnlaşılamayan.' },
+      { alan: 'yakin', metin: 'B (2098).' },
+      { alan: 'kaynak', metin: 'Arşiv.' },
+    ]);
+    // Whose problem it is and the time have no place there.
+    expect(JSON.stringify(aktarilacak(aday, y()))).not.toMatch(/Öğretmenin|Altı ay/);
+    const dolu = y({ 'konu.gozlem': 'Benim cümlem.', 'konu.yakin': '  ' });
+    expect(aktarilacak(aday, dolu).map((x) => x.alan)).toEqual(['soru', 'yakin', 'kaynak']);
+  });
+  it('writes what was shown, and never over a field that was filled meanwhile', () => {
+    const l = aktarilacak(aday, y());
+    const sonra = aktar(y({ 'konu.kaynak': 'Yeni yazdım.' }), l);
+    expect(sonra.alanlar).toEqual({
+      'konu.soru': 'Soru?',
+      'konu.gozlem': 'Şaşırtan.\nAnlaşılamayan.',
+      'konu.yakin': 'B (2098).',
+      'konu.kaynak': 'Yeni yazdım.',
+    });
+    const d = sahteDepo({ [YOL]: JSON.stringify(y({ 'konu.soru': 'Eski?' })) });
+    const oburleri = bosaGidecek(aday, d);
+    expect(oburleri.map((x) => x.alan)).toEqual(['gozlem', 'yakin', 'kaynak']);
+    expect(cevaplariYaz(oburleri, d)).toBe(true);
+    expect(d.getItem(YOL)).toContain('Eski?');
+    expect(bosaGidecek(aday, d)).toEqual([]);
+    expect(bosaGidecek(aday, sahteDepo())).toEqual([]);
+  });
+  it('names the places as the road map does', () => {
+    const { alan } = tr.yol.aktar;
+    for (const k of ['soru', ...Object.keys(KARSILIK)] as const)
+      expect(alan[k as keyof typeof alan]).toBe(kazu.yol.asama.konu.alan[k as keyof typeof alan].etiket);
+  });
+  it('keeps the choice of a student without a road map until it is taken or refused', () => {
+    const d = sahteDepo();
+    const s = konuDeposu(d);
+    s.degistir((k) => cevapYaz(k, 'a', 'soru', 'Soru?'));
+    s.degistir((k) => adaySec(k, 'a'));
+    expect(secilenAday(konuDeposu(d).al().kayit)?.id).toBe('a');
+    s.degistir((k) => adaySec(k, null));
+    expect(kayitli(d)).not.toHaveProperty('secilen');
+    // Another tab's change does not bring a refused choice back.
+    const k = adaySec(cevapYaz(bosKayit(), 'a', 'soru', 'x'), 'a');
+    expect(birlestir(k, adaySec(k, null), k)).not.toHaveProperty('secilen');
+    expect(birlestir(k, k, adaySec(k, null))).not.toHaveProperty('secilen');
+  });
+});
+
+describe('the address of a question', () => {
+  it('holds its number and nothing else', () => {
+    for (let i = 0; i <= ADAYLAR; i++) {
+      expect(adimAdresi(i)).toMatch(/^#[1-8]$/);
+      expect(adimOku(adimAdresi(i))).toBe(i);
+    }
+    for (const x of ['', '#', '#0', '#9', '#12', '#soru', '#1/a']) expect(adimOku(x)).toBeNull();
+    expect(konumOku('#3', { konuAday: 'a' })).toEqual({ aday: 'a', adim: 2 });
+    for (const durum of [null, undefined, {}, { konuAday: 1 }]) expect(konumOku('#3', durum)).toBeNull();
+  });
+});
+
+describe('the examples', () => {
+  it('name no school, estate or greenhouse, and every question says when', () => {
+    for (const s of SORULAR)
+      expect(JSON.stringify(tr.sira[s].iyi)).not.toMatch(
+        /Örnekköy|Uydurma Sitesi|Hayalî Sera|(?:Ortaokul|Lise)/,
+      );
+    for (const v of Object.values(tr.sira.soru.iyi)) expect(v).toMatch(/\d{4}|kasım ile mart/);
+    expect(tr.ornek.not).toMatch(/uydurma/);
+  });
+});
+
 describe('the texts and the files', () => {
   it('asks at most seven questions, each with a job and examples of three fields', () => {
     expect(SORULAR.length).toBeLessThanOrEqual(7);
@@ -234,10 +328,9 @@ describe('the texts and the files', () => {
       '../../_bilesen/yol-anahtari.ts',
       '../../_cekirdek/docx-aktar.ts',
       '../../_cekirdek/hesap.ts',
-      '../../_cekirdek/xml-metni.ts',
+      '../../_cekirdek/sayfa-docx.ts',
       '../../_cekirdek/yolculuk.ts',
       '@kazuist/i18n/tr/kazu-konu.json',
-      'docx',
       'next',
       'next/link',
       'react',

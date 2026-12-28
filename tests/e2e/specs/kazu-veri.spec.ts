@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
-import { asamaAc, asamalariAc, haritaya, simdikiAsama, tamamla } from './_kazu-yol.ts';
+import { asamaAc, asamalariAc, haritaya, izinGeldi, simdikiAsama, tamamla } from './_kazu-yol.ts';
 
 /**
  * The stage "collecting and analysing data" and the question about the method: who sees them, that nothing of them
@@ -21,7 +21,8 @@ const yolculuk = (tamam: string[], alanlar: Record<string, string>, isler: strin
   yariyil: 4,
   durumSoruldu: true,
   tamam: isaretli(tamam),
-  isler: isaretli(isler),
+  // The permissions these journeys finished are all here; the ones without them are in kazu-izin.spec.ts.
+  isler: isaretli([...isler, 'izinler.hepsi']),
   alanlar,
   yeterlikTarihi: '',
   duzeltmeTarihi: '',
@@ -54,6 +55,7 @@ test('a student who collects data gets the stage after the permissions, in the w
   await page.getByRole('checkbox', { name: /İnsandan/ }).check();
   await page.getByLabel('Onay tarihi').fill('2026-12-01');
   await page.getByLabel('Onay sayısı').fill('E-1');
+  await izinGeldi(page).check();
   await tamamla(page);
   await expect(page.getByRole('heading', { level: 2, name: VERI })).toBeFocused();
 
@@ -304,6 +306,7 @@ for (const w of WIDTHS)
     const sonra = await kutu.boundingBox();
     expect(Math.abs((sonra?.y ?? 0) - (once?.y ?? 0))).toBeLessThan(4);
 
+    await izinGeldi(page).check();
     await tamamla(page);
     await page.getByLabel(YONTEM).selectOption('karma');
     expect((await page.getByLabel(YONTEM).boundingBox())?.height).toBeGreaterThanOrEqual(44);

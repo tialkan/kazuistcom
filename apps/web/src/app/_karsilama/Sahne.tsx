@@ -162,13 +162,14 @@ export function Sahne({
         <img className="kzw-kalem" data-src="/karsilama/kalem.webp" alt="" aria-hidden="true" />
       ) : null}
       <div className="kzw-grain" aria-hidden="true" />
-      {children}
       <div className="kzw-ust">
         <a href="/">
           <Logo ad={logoAlt} />
         </a>
         {ust}
       </div>
+      {/* After the bar, as on the screen: the two ways in are the first stops of the Tab key. */}
+      {children}
       {alt}
     </div>
   );
