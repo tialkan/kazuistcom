@@ -1,3 +1,11 @@
+## 28 Aralık 2026, orkestra: eleştiri turunun kapanışı (#194, #196)
+
+- Yayından önce kod tarafında bilinen kritik, yüksek ya da orta bulgu yok. Sıradaki iş gerçek modelle ölçümdür (1.5, H10); anahtar bekler.
+- WebKit'te `kazu-kayip`'in altı, `kazu-konu`'nun bir testi 6d95b9f'te de düşer: CDP yalnız Chromium'da var (2), Playwright WebKit'te
+  `close({ runBeforeUnload: true })` sekmeyi kapatmıyor (2), yerelde posta kutusu yok (1), Safari'ye özel cümle çıkıyor (1), Tab düğmeyi
+  atlıyor (1). Son sözcüklerin korunması ayrı betikle denendi: kapatma, sayfadan çıkma ve yenilemede WebKit'te de kayıp yok.
+- Squash ile birleşen bir dalın üstüne kurulu dal, `main` ağacı eski uçla aynıysa `-s ours` ile bağlanır; düz birleştirme sahte çakışma verir.
+
 ## 28 Aralık 2026, tez-danismani: kapanış denetiminin düşük bulguları (tez-danismani/kapanis)
 
 - Üzerine yazmadan önce ayır, ayrıldığını doğrula: açılamayan taslak `TaslakKaydi.okunamayan()` ile görülür ve `ayir` ile kopyalanır
