@@ -276,6 +276,13 @@ kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de 
 - Yüksek lisansta öneri derslerden önce geldiği için yöntem dersi, alınana kadar dönem işlerinin başındadır.
 - Hukuk dışında: masada nitel çalışmanın sağlamlık ipucu ayrıdır (uymayan örnek, ikinci göz); veri toplayan teze Yöntem, Bulgular,
   Tartışma başlıkları hatırlatılır.
+- **Alt soru eşlemesi** (`_cekirdek/esleme.ts`): öneride her alt soru için veri, araç ve çözümleme. İsteğe bağlıdır; başlanmış
+  satırda boş kalan yer sayılır ve yöntem sorusunu açık tutar. Ürün hücre doldurmaz, öneri yazmaz; "Alt sorularımı buraya al"
+  yalnız öğrencinin kendi satırlarını aynen kopyalar. Word dosyasında boş yer "boş" diye yazar.
+- **Değişen araştırma sorusu** (`_cekirdek/soru-degisti.ts`): yöntem, plan ya da izin yazıldıktan sonra soru değişirse bir kez
+  "yeniden gözden geçirin" denir, izin varsa kurula sordurulur. Harf, noktalama, sıra ve tek harflik yazım düzeltmesi sayılmaz.
+  Uyarı sorunun yazıldığı ekranda çıkmaz. Sıra değişip anlam değişirse uyarı çıkmaz; bilinen sınırdır.
+- **Bulgu ve yorum**: ilk küçük parçaya bakarken verinin söylediği ile öğrencinin yorumu iki ayrı alanda, isteğe bağlı sorulur.
 - İzin gereken çalışmada ilk iş "deneyin, değiştirin" demez: aksayan not edilir, değişiklik önce izni verene sorulur.
 - Kazu veri çözümlemez, sonuç yorumlamaz. Bu aşamada "Kazu'ya sor" yoktur; alanlar ve yöntem seçimi modele gitmez.
 - Yönetmelik bu aşamayı saymaz; ekran bunu söyler ve süre vermez. Saklama süresi enstitüye ve izni veren kurula sorulur.

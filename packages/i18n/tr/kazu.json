@@ -480,7 +480,10 @@
       "izinSoruldu": "Danışmanıma ve enstitüme sordum, cevabını aldım.",
       "ara": "Tez ve makale arayın",
       "beyan": "Beyan taslağınız",
-      "istege": "Alt sorularınız ve beklentiniz (isteğe bağlı)",
+      "istege": {
+        "konu/soru": "Alt sorularınız ve beklentiniz (isteğe bağlı)",
+        "veri/ulasilan": "Verinin söylediği ve sizin yorumunuz (isteğe bağlı)"
+      },
       "gitmez": "Bu cevap yapay zekâya gönderilmez, Kazu'nun yorumuna girmez.",
       "konuBul": "Konunuz yoksa yedi soruyla bulun",
       "duzeltmeAldim": "Düzeltme aldım",
@@ -1316,7 +1319,7 @@
           "1": "Aracınızı ya da işlem adımlarınızı küçük bir örnekte deneyin, neyi değiştirdiğinizi yazın.",
           "2": "Çözümleme adımlarınızı veriye bakmadan önce yazın, danışmanınıza gösterin.",
           "3": "Ham verinin nerede duracağını ve kimin erişeceğini belirleyin, ikinci bir kopya alın. Verinin ne kadar saklanacağını enstitünüze, izin aldıysanız izni veren kurula da sorun.",
-          "4": "İlk küçük parçayı çözümleyip danışmanınızla birlikte bakın, sonra devam edin.",
+          "4": "İlk küçük parçayı çözümleyip danışmanınızla birlikte bakın: veri ne söylüyor, siz ne düşünüyorsunuz? Sonra devam edin.",
           "5": "Plandan ayrıldığınız her yeri tarihiyle ve nedeniyle yazın.",
           "onam": "Her katılımcıyı bilgilendirin ve açık rızasını alın; kurula sunduğunuz metni kullanın. Veli onamı ve kayıt izni gibi kurulun istediği onaylar gelmeden başlamayın."
         },
@@ -1340,6 +1343,14 @@
           "sapma": {
             "etiket": "Plandan nerede, ne zaman, neden ayrıldınız?",
             "ipucu": "Yöntem bölümünüzde buna yer vereceksiniz."
+          },
+          "bulgu": {
+            "etiket": "İlk parçada veri ne söylüyor?",
+            "ipucu": "Yalnız gördüğünüzü yazın: sayı, sıklık, yinelenen örüntü. Nedenini yazmayın. Katılımcı adı ya da cevabı yazmayın."
+          },
+          "yorum": {
+            "etiket": "Siz bunu nasıl yorumluyorsunuz?",
+            "ipucu": "Bu, verinin değil sizin sözünüz. Aynı veri başka nasıl yorumlanabilir?"
           }
         }
       },
@@ -1470,6 +1481,14 @@
           "ulasilan": {
             "etiket": "Nerede ve ne zaman taradınız, kaç kaynak buldunuz, kaçını neden elediniz?",
             "ipucu": "Veri tabanı ya da arşiv, arama sözcükleri, tarih ve sayı."
+          },
+          "bulgu": {
+            "etiket": "İlk okuduklarınızda kaynaklar ne söylüyor?",
+            "ipucu": "Yalnız kaynağın söylediğini, yeriyle yazın."
+          },
+          "yorum": {
+            "etiket": "Siz bunu nasıl yorumluyorsunuz?",
+            "ipucu": "Bunu kaynak değil, siz söylüyorsunuz. Aynı kaynak başka nasıl okunabilir?"
           }
         }
       }
@@ -1536,6 +1555,34 @@
       "yerYok": "Açılamayan kayıt ayrı saklanamadı, bu yüzden yeni yol haritası kurulmadı. Tarayıcıda yer açıp yeniden deneyin.",
       "adsiz": "Araştırma sorusu yazılmamış yol haritası",
       "silOnay": "Bu kopya silinsin mi?"
+    },
+    "esleme": {
+      "baslik": "Her soru için veri, araç, çözümleme (isteğe bağlı)",
+      "bos": "{n} boş yer",
+      "ne": "Her alt soruyu neyle cevaplayacağınızı yazın. Boş kalan yer yapılacak iştir. Gerekmeyen yere \"gerekmiyor\" yazın.",
+      "al": "Alt sorularımı buraya al",
+      "ekle": "Soru ekle",
+      "cikar": "{n}. soruyu çıkar",
+      "cikarOnay": "{n}. soru ve yanına yazdıklarınız silinsin mi? Geri alınamaz.",
+      "satir": "{n}. soru",
+      "hucre": {
+        "soru": "Alt soru",
+        "veri": "Hangi veri ya da kaynak?",
+        "arac": "Hangi araç?",
+        "cozum": "Nasıl çözümlenecek?"
+      },
+      "hucreBos": "boş",
+      "word": "Her soru için veri, araç, çözümleme"
+    },
+    "soruDegisti": {
+      "baslik": "Araştırma sorunuz değişti",
+      "eski": "Önceki sorunuz:",
+      "ne": "Yönteminizi ve planınızı önceki soruya göre yazdınız. Yeni soruya da uyuyorlar mı, yeniden gözden geçirin.",
+      "neIzin": "Yazdıklarınızı ve izin başvurunuzu önceki soruya göre hazırladınız. Yeni soruya da uyuyorlar mı, yeniden gözden geçirin. İzniniz ya da başvurunuz varsa yeni soruyu kapsayıp kapsamadığını kurula sorun.",
+      "yontem": "Yönteme git",
+      "izin": "İzinlere git",
+      "tamam": "Gözden geçirdim",
+      "bak": "Neyi gözden geçireceğinize bakın"
     }
   },
   "sor": {

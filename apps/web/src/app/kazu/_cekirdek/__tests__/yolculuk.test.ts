@@ -745,7 +745,7 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
       ? [[yol, v]]
       : Object.entries(v as object).flatMap(([k, x]) => metinler(x, yol ? `${yol}.${k}` : k));
   const SURE =
-    /(?:\d+|\{\w+\}\.?|bir|iki|üç|dört|beş|altı|sonraki|bu)\s+(?:gün|ay|hafta|yarıyıl|yıl)(?!lar)\p{L}*|(?:birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı|yedinci)\s+(?:yarıyıl|ay|yıl)|en geç|ek süre|kayıt dondurma|yılda en az|en az üç rapor|\{tarih\} tarihine kadar|dönemler de sayılır/iu;
+    /(?:\d+|\{\w+\}\.?|bir|iki|üç|dört|beş|altı|sonraki|bu)\s+(?:gün|ay|hafta|yarıyıl|yıl)(?!lar)\p{L}*|(?:birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı|yedinci)\s+(?:yarıyıl|ay|yıl)|(?<!\p{L})en geç|ek süre|kayıt dondurma|yılda en az|en az üç rapor|\{tarih\} tarihine kadar|dönemler de sayılır/iu;
   const KAYNAK = /m\. (?:\d+\/\d+|\{\w+\})|(?:enstitü|üniversite)nüzün (?:kuralı|yönetmeliği)/iu;
 
   it('puts the article next to every limit of the journey', () => {

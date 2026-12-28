@@ -68,6 +68,8 @@ import { Kur, type KurCevabi } from './Kur.tsx';
 import { KuralIsi } from './Kural.tsx';
 import { OradaAc } from './OradaAc.tsx';
 import { SorulacakListe, type Sorulacak } from './SorulacakListe.tsx';
+import { Esleme, eslemeMetni } from './Esleme.tsx';
+import { SoruDegisti } from './SoruDegisti.tsx';
 import { WordIndir } from './WordIndir.tsx';
 import {
   DonemKarti,
@@ -645,6 +647,7 @@ function Harita({
           ) : null}
         </p>
       </section>
+      <SoruDegisti y={y} guncelle={guncelle} git={git} odak={BASLIK} />
       <KonuTeklifi y={y} guncelle={guncelle} />
       {y.durumSoruldu ? null : (
         <div className="yol-durum">
@@ -920,11 +923,15 @@ function AsamaAyrinti({
           <h3>{Y.calisma}</h3>
           <p className="kazu-soluk">{Y.calismaAlt}</p>
           <Alanlar a={a.id} alanlar={alanlar} y={y} guncelle={guncelle} />
+          {a.id === 'oneri' ? <Esleme y={y} guncelle={guncelle} /> : null}
           <AsamaKazu a={a.id} y={y} guncelle={guncelle} />
           {a.id === 'izinler' ? null : (
             <WordIndir
               ad={m.ad}
-              alanlar={alanlar.map(([k, f]) => [f.etiket, y.alanlar[`${a.id}.${k}`] ?? ''])}
+              alanlar={[
+                ...alanlar.map(([k, f]): [string, string] => [f.etiket, y.alanlar[`${a.id}.${k}`] ?? '']),
+                ...(a.id === 'oneri' ? eslemeMetni(y) : []),
+              ]}
             />
           )}
         </>
