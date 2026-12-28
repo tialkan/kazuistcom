@@ -580,6 +580,13 @@ export function enstituAdresi(y: Yolculuk): string | null {
   }
 }
 
+/** Ticked in an earlier semester, the course is not asked for again; in this one the tick stays in sight. */
+const yontemDersiSirada = (y: Yolculuk) =>
+  y.duzey === 'yl' &&
+  !y.tamam.dersler &&
+  !y.isler['dersler.3'] &&
+  !Object.keys(y.isler).some((k) => k.endsWith('.yontemDersi') && k !== donemAnahtari(y, 'yontemDersi'));
+
 /** Jobs of every semester; the semester is in the key, so a new one starts with empty boxes. */
 export type DonemIsi = 'yontemDersi' | 'izleme' | 'kayit' | 'gorusme' | 'ozet';
 /**
@@ -588,7 +595,7 @@ export type DonemIsi = 'yontemDersi' | 'izleme' | 'kayit' | 'gorusme' | 'ozet';
  * one too until it is taken.
  */
 export const donemIsleri = (y: Yolculuk): readonly DonemIsi[] => [
-  ...(y.duzey === 'yl' && !y.tamam.dersler && !y.isler['dersler.3'] ? (['yontemDersi'] as const) : []),
+  ...(yontemDersiSirada(y) ? (['yontemDersi'] as const) : []),
   ...(y.duzey !== 'yl' && y.tamam.oneri && !y.tamam.izleme && !y.tamam.teslim ? (['izleme'] as const) : []),
   'kayit',
   'gorusme',

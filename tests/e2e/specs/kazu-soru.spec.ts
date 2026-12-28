@@ -67,6 +67,8 @@ for (const [ad, duzey, alanlar, yeterlikTarihi = ''] of [
       'izinler.basvuru': '2026-11-02',
       'oneri.esleme.1.soru': 'Ne değişti?',
       'oneri.esleme.2.veri': 'Kayıtlar',
+      'veri.bulgu': 'Yirmi kayıt.',
+      'veri.yorum': 'Yük artmış olabilir.',
     },
   ],
   // The tallest screens: every source ticked, and the committee's refusal with all that follows from it.

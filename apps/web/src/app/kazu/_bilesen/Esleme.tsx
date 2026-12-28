@@ -46,7 +46,10 @@ export function Esleme({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }) {
     ekleRef.current?.focus();
   };
   return (
-    <Kapali baslik={E.baslik} {...(bos ? { sayac: doldur(E.bos, { n: bos }) } : {})}>
+    <Kapali
+      baslik={E.baslik}
+      {...(nolar.length ? { sayac: doldur(bos ? E.bos : E.dolu, { n: bos || nolar.length }) } : {})}
+    >
       <p className="kazu-soluk">
         {E.ne} {tr.yol.soru.gitmez}
       </p>

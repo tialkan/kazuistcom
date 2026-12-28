@@ -482,7 +482,8 @@
       "beyan": "Beyan taslağınız",
       "istege": {
         "konu/soru": "Alt sorularınız ve beklentiniz (isteğe bağlı)",
-        "veri/ulasilan": "Verinin söylediği ve sizin yorumunuz (isteğe bağlı)"
+        "veri/ulasilan": "Verinin söylediği ve sizin yorumunuz (isteğe bağlı)",
+        "veriYayin/ulasilan": "Kaynağın söylediği ve sizin yorumunuz (isteğe bağlı)"
       },
       "gitmez": "Bu cevap yapay zekâya gönderilmez, Kazu'nun yorumuna girmez.",
       "konuBul": "Konunuz yoksa yedi soruyla bulun",
@@ -788,7 +789,8 @@
       "isKaldi": "Önceki sorudaki işi işaretlemediniz, açık kaldı. Dilediğinizde dönersiniz.",
       "gorusme": "Danışmanınıza {n} soru götürün.",
       "gorusmeAc": "Listeyi aç",
-      "konuBulVar": "Konu bulmada bıraktığınız adaylara dönün"
+      "konuBulVar": "Konu bulmada bıraktığınız adaylara dönün",
+      "istegeYazili": "yazılı"
     },
     "isler": "Yapılacaklar",
     "calisma": "Çalışma alanı",
@@ -1572,7 +1574,8 @@
         "cozum": "Nasıl çözümlenecek?"
       },
       "hucreBos": "boş",
-      "word": "Her soru için veri, araç, çözümleme"
+      "word": "Her soru için veri, araç, çözümleme",
+      "dolu": "{n} soru"
     },
     "soruDegisti": {
       "baslik": "Araştırma sorunuz değişti",

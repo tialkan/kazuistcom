@@ -664,6 +664,9 @@ describe('the course on method in a master’s', () => {
     const y = yeniYolculuk('yl', 1);
     expect(donemIsleri(y)[0]).toBe('yontemDersi');
     expect(donemIsleri({ ...y, isler: { 'dersler.3': true } })).not.toContain('yontemDersi');
+    const secti = { ...y, isler: { 'donem.1.yontemDersi': true as const } };
+    expect(donemIsleri(secti)).toContain('yontemDersi');
+    expect(donemIsleri({ ...secti, yariyil: 2 })).not.toContain('yontemDersi');
     expect(donemIsleri({ ...y, tamam: { dersler: true } })).not.toContain('yontemDersi');
     expect(donemIsleri(yeniYolculuk('dr', 1))).not.toContain('yontemDersi');
   });
