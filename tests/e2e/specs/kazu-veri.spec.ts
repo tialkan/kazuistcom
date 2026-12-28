@@ -128,7 +128,7 @@ test('a student who works with published texts collects sources, without consent
   // The method is another one now, and the page says so instead of changing it behind the student.
   const degisti = detay(page).getByText('Yönteminiz "Sayısal veriyle" idi.');
   await expect(degisti).toContainText('şimdi "Metin ve kaynak çözümlemesiyle" sayılıyor');
-  await expect(degisti).toContainText('Eski seçiminiz silinmedi');
+  await expect(degisti).toContainText('eski seçiminiz kayıtta durur');
   await haritaya(page);
   await expect(simdi(page)).toContainText(KAYNAK);
   await expect(simdi(page)).toContainText('Hangi kaynağı alacak, hangisini eleyeceksiniz?');
