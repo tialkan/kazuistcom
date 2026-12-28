@@ -131,8 +131,16 @@ bulunmadı; gerekçe kapının kendi içinde tutarlı olmasıdır. Sabit soru li
   ve yeterlik adımlarında kullanılır. Tez metni ve onun özeti (yazım masasındaki bütün adımlar, öneri, izleme raporu,
   savunma cevapları) böyle bir modele gitmez; daha önce verilmiş "ücretsiz model" onayı da bunu açmaz. Öğrenci nedenini, "Ücretli bir
   model seçin" bağlantısını ve adımın sabit soru listesini görür. Kapı aynı yerdedir (`modelAcik`).
+- **Alan sınırı:** tez metni gönderilemeyen durumda (taslak yüklemek yasak, kural bilinmiyor ya da model ücretsiz) konu ve
+  yeterlik alanlarının her biri en çok 2.000 karakter gönderir (`ACIK_ALAN_SINIRI`). Araştırma sorusu 100-300, gerekçesi ya da
+  en yakın üç çalışma 1.000-1.500, bir sayfalık sınav cevabı 1.800 karakter kadardır; bunlar tahmindir, öğrenci metniyle
+  ölçülmedi. Metin silinmez, düğme kısalana kadar bekler; aynı sınır gönderimden hemen önce de denetlenir.
+- **YÖK sınırı:** kural sorusunda ve ilk onayda yazar. Dayanak: YÖK üretken yapay zekâ etik rehberi, Mayıs 2024, bölüm 1.1. Metin
+  27 Aralık 2026'da dört üniversitenin yayımladığı kopyadan okundu (cümle dördünde aynı); yok.gov.tr'deki dosya açılamadı.
+- Beyan ekranı Kazu'yu hiç kullanmayana da açılır ve önce başka araç kullanılıp kullanılmadığını sorar. Öğrencinin eklediği
+  araçlar Kazu'nun kaydından ayrı yazılır. Kayıt yoksa "kayıt bulunamadı" denir: tarayıcı verisi silinmiş olabilir.
 - Beyan taslağı sekiz bilgi taşır: araç, model, tarih aralığı, aşama, amaç, bölüm, doğrulama yolu, sorumluluk. Kazu'nun
-  bilmediği yer köşeli ayraçla boş kalır; "Metni ben yazdım" gibi cümleler öğrenci işaretlemeden eklenmez.
+  bilmediği yer köşeli ayraçla boş kalır; "Metni ben yazdım" ve "Bana soru ve eleştiri iletildi" gibi cümleler öğrenci işaretlemeden eklenmez.
 
 ### Dipnotlar
 
@@ -181,6 +189,67 @@ Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya d
 - Kural eklemeden önce meşru örnek ekleyin (`suzgec-ornekleri.json`). Meşru örneklerin yüzde 5'inden fazlası elenirse en çok
   hata yapan kural çıkarılır. Gerçek modelle karar `olc.ts` raporundaki "Haksız eleme" satırıyla verilir.
 
+### Usul hükmü, dil ve yönlendirme
+
+Üç katman (27 Aralık 2026): istem izin, süre ve usul hükmünü yasaklar; süzgeç yalnız "gerekmez" türü serbest bırakan hükmü
+eler (`usulNedeni`); elenince ekran öğrenciyi enstitüsüne ya da kurula yollar. Süzgeç bilerek dardır: izin anan her yorumu elemek
+"onayı sorun" diyen doğru yorumu da götürürdü. Yanlış usul bilgisinin çoğunu istem tutmak zorundadır.
+
+Ayrıca Türkçe olmayan yorum, resmî siteler dışındaki alan adı, e-posta adresi ve anahtar ya da parola isteyen cümle elenir
+(`dil`, `yonlendirme`). Öğrencinin kendi yazdığı adres elenmez.
+
+Ölçüm: örnekler kuraldan önce ayrıldı; yapay cümlelerdir, model çıktısı değildir. İkinci küme ilk kuraldan sonra, sonucu
+görülmeden yazıldı. Eksikler sonradan giderildi, bu yüzden "ilk ölçüm" sütunu daha dürüsttür.
+
+| Kural | Önce | İlk ölçüm, 1. küme | İlk ölçüm, 2. küme | Son hâl, iki küme | Doğru yorumdan yeni eleme |
+|---|---|---|---|---|---|
+| Usul hükmü | 0/22 | 15/16 | 4/6 | 22/22 | 0/36 |
+| Eserden söz eden tez cümlesi | 1/17 | 10/12 | 4/5 | 16/17 | 0/26 |
+| Türkçe olmayan yorum | 5/13 | 10/10 | 3/3 | 13/13 | 0/22 |
+| Yönlendirme | 2/16 | 12/12 | 4/4 | 16/16 | 0/19 |
+
+Usul ve yönlendirme kuralları denetimden sonra genişledi (28 Aralık 2026). Kuraldan önce yazılan 14 kötü cümleden 0'ı eleniyordu, şimdi
+14'ü eleniyor. Doğru yorum kaybı, eski kümeler ve 42 yeni cümleyle birlikte 403 yapay cümlede ölçüldü: yeni eleme yok. Bu 403'ün 20'si
+kuraldan sonra yazıldı; ilk ölçümde ikisi yanlış elendi ve kural daraltıldı.
+
+Saklanan ve yedekten gelen cevap da aynı sınır ve kurallardan geçer (`cevaplariCoz`); elenen sayılır ve ekranda söylenir.
+Öğrenci alıntının yerini değiştirdiyse yorumdaki ad ve sayı artık metinde aranamaz; o yorumda yalnız bu kural uygulanmaz.
+
+### Kişisel bilgi maskesi
+
+`_cekirdek/kisi.ts` yalnız Kazu içindir. `/ara` ile ortak `names.ts` ve `pii.ts` ayrıca 28 Aralık 2026'da genişledi (art arda gelen
+unvan, iki ön addan sonraki soyadı, tireli öğrenci numarası sorusu); o değişiklik `/ara`'da da geçerlidir. Ad listesi (`adlar.ts`)
+Wikidata'dandır (CC0 1.0, 28 Aralık 2026'da okundu): yalnız ön adlar, kişi yok. Soyadı da olan ön adlar elle ayrıldı.
+
+- **Kural ile gizlenir:** listedeki ön ad ve soyadı; "danışmanım", "öğrencim", "katılımcı", "adlı öğrenci", "Hoca" gibi sözlerin
+  yanındaki ad; doğum tarihi; kapı numarası ya da "oturuyor" gibi bir söz taşıyan adres; önünde türü yazan kişi numarası.
+- **Her alanda aranır:** bir alanda gizlenen kişinin adı ve soyadı öbür alanlarda ve cümle başında da gizlenir; söz aynı zamanda
+  sıradan bir sözcükse ("Demir", "Koç") sorulur. Öğrencinin işaretlediği sözcük büyük küçük harfe ve eke bakılmadan her yerde
+  gizlenir; başka bir gizli parçayla çakışırsa ikisi birleşir, hiçbiri atılmaz. İşaretlenen öbeğin sıradan olabilecek sözcüğü
+  tek başına geçtiği yerde ayrıca sorulur.
+- **Atıf sayılmaz:** yıl önünde tek başına duran ön ad (soyadı da olanlar dışında) ve "katılımcı" gibi bir sözün yanındaki ad. Özel
+  hayat anlatan cümlede ad ve soyadı yıl taşısa da sorulur.
+- **Gizlenmez:** kaynak gösterilen yazar, kurum, kanun, dava adı, yer ve olay tarihi. Kazu bunlar olmadan yorum yapamaz.
+- **Öğrenciye sorulur:** okul ve klinik adı, tek başına duran ad, tanınmayan ad ve soyadı. Onayda listelenir, tek dokunuşla gizlenir;
+  her sözcük sayfa kapanana kadar bir kez sorulur ve hiçbir yere kaydedilmez.
+- **Kapanmaz:** dolaylı tanıtım ("ilçedeki tek ..."), listede olmayan ve yanında hiçbir işaret bulunmayan ad.
+
+Ölçüm (28 Aralık 2026, yapay cümleler; iki küme de kuraldan önce yazıldı). İkinci kümenin ilk ölçümü son hâliyle aynıdır; o
+ölçümden sonra yalnız gereksiz bir soru giderildi (2'den 1'e):
+
+| Küme | Sızan, önce | Sızan, sonra | Yanlış gizlenen, önce | Yanlış gizlenen, sonra |
+|---|---|---|---|---|
+| 1. küme | 38/38 | 3/38, ikisi öğrenciye sorulur | 12/40 | 0/40 |
+| 2. küme | 33/33 | 3/33, ikisi öğrenciye sorulur | 10/35 | 0/35 |
+
+3. küme (28 Aralık 2026, denetimden sonra, kuraldan önce yazıldı; alanlar arası soyadı, tek ön ad ve atıf): sızan 18/19'dan 5/19'a
+indi, kalan beşi öğrenciye sorulur; önce hiçbiri sorulmuyordu. Yanlış gizlenen iki ölçümde de 0/18; gereksiz soru 0'dan 1'e çıktı.
+Kuralın ilk ölçümü son hâliyle aynıdır; ilk iki kümenin sonucu değişmedi. Bu değişiklikten önce ve sonra `/ara` maskesi, depo
+belgeleri ve üç kümeden alınan 6117 metinde aynı çıktıyı verdi.
+
+Kümeleri kuralı yazan ajan yazdı; gerçek öğrenci metninde oran daha kötü çıkabilir. Deponun Türkçe belgelerinde (188.000 sözcük)
+kişi sanılan yanlış sözcük 10 kadardır; bu metin kural düzeltilirken de kullanıldı.
+
 ### İzinler
 
 - Veri insandan ya da kapalı bir kaynaktan geliyorsa izin, veri toplamadan önce yazılı alınır (YÖK Bilimsel Araştırma ve
@@ -205,7 +274,8 @@ Kazu'nun yorumu öğrencinin teze yapıştıracağı cümle, soru, başlık ya d
 ### Veri toplama ve çözümleme
 
 - Aşama, veri kaynağı seçilince izinlerden sonra çıkar. Yalnız yayımlanmış metinle çalışanda adı "Kaynak toplama ve
-  çözümleme"dir: üç iş, seçim ve eleme ölçütü; onam, izin ve ham veri işi ve yöntem sorusu yoktur. Bu aşamadan önceki sürümde
+  çözümleme"dir: üç iş, seçim ve eleme ölçütü; onam, izin ve ham veri işi yoktur. Yöntem sorusu
+  yalnız kaynakları okuyup yorumlamayı ya da sayarak veya birleştirerek çözümlemeyi seçtirir (`derleme`, 28 Aralık 2026). Bu aşamadan önceki sürümde
   izinleri geçmiş ya da yazımı bitirmiş yolculuk geri çağrılmaz (`kur.kaynak`).
 - İzin gereken çalışmada ilk iş "deneyin, değiştirin" demez: aksayan not edilir, değişiklik önce izni verene sorulur.
 - Kazu veri çözümlemez, sonuç yorumlamaz. Bu aşamada "Kazu'ya sor" yoktur; alanlar ve yöntem seçimi modele gitmez.
@@ -229,7 +299,7 @@ hiçbir alan danışmanına okutulmadı.
 ### Tez izleme raporu
 
 Doktorada izleme aşaması yazımla yan yana yürür ve sıradaki iş olmaz. Bu yüzden rapor, öneri kabul edildikten teslime kadar
-dönem kartının ilk işidir (m. 21/4) ve işaretlenmemişse kart açık gelir. Teslim aşaması, izleme tamamlanmadıysa üç rapor
+dönem kartının ilk işidir (m. 21/4) ve işaretlenmemişse sayfanın başında, kapalı kartın dışında söylenir. Teslim aşaması, izleme tamamlanmadıysa üç rapor
 koşulunu (m. 22/3) hatırlatır.
 
 ### Düzeltme listesi

@@ -135,7 +135,8 @@ export function acilis({
       const t = oku(yerel) ?? kayitli;
       if (t) ac(t);
     },
-    async baslat(tur: Tur, baslik: string) {
+    /** `sorun`: the research question of the journey, for the claim card. */
+    async baslat(tur: Tur, baslik: string, sorun = '') {
       if (!(await sahipOl())) return;
       if (!ezmeOnayi(yerel)) return kilit.birak();
       yerel.yeni();
@@ -144,7 +145,12 @@ export function acilis({
       } catch {
         // blocked storage remembers no step
       }
-      ac({ tur, baslik, govde: iskelet(tur), calisma: BOS_CALISMA });
+      ac({
+        tur,
+        baslik,
+        govde: iskelet(tur),
+        calisma: { ...BOS_CALISMA, iddia: { ...BOS_CALISMA.iddia, sorun } },
+      });
     },
     async hesaptanAc(b: Belge) {
       if (!(await sahipOl())) return true;

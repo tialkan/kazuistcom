@@ -1,3 +1,20 @@
+## 28 Aralık 2026, orkestra: eleştiri turunun belgeleri (belge/ikinci-tur)
+
+- Güncel iş sırası `docs/yol-haritasi.md` bölüm 5, "Eleştiri turu"; Tarık'ın işleri aynı dosyanın 6. bölümünde, değişmedi.
+- K-21'e yalnız yol haritasının yeri eklendi (ADR-0048); Tarık'ın kararının özü aynıdır.
+- `eval/danisman/etiket/` git'e girmez: kör okuma anahtarı oradadır.
+
+## 28 Aralık 2026, yz-gecidi: gizlenen ad her alanda gizli (yz-gecidi/maske-3)
+
+- `scrub` çakışan parçaları birleştirir (`mergeSpans`); eskiden biri atılıyordu. `NameRecognizer.find` ikinci değişken olarak isteğin
+  bütün alanlarını alır. `/ara` parçaları çakışmadığı için çıktısı aynıdır.
+- `kisileriBul(alanlar, secilen)` maskeyi bütün alanlara birlikte uygular; `kisiler(t)` tek alanlık kısayoldur, `secilenler` kalktı.
+  Ada benzeyen ama sıradan sözcük de olabilen söz `adaBenzeyen` ile sorulur; onay ekranı bu yüzden biraz daha sık açılabilir.
+- Soyadı da olan ön adlar `adlar.ts` `SOYADI`'dadır ve elle seçilmiştir. Yıl önünde tek başına atıf sayılmaları buna bağlıdır.
+- `maske-secim.test.ts` tohumlu özellik testidir: düşerse iletideki tohumla yeniden üretilir. Birleştirmeyi yalnız ikinci özellik sınar.
+- Aşağıdaki A2 ve maske-2 kayıtlarında `/ara` için "değişmedi" diyen söz eskidir: `names.ts` ve `pii.ts` A2 ile genişledi.
+- Ölçüm ve kalan açıklar `docs/kazu/danismanlik-ilkeleri.md` "Kişisel bilgi maskesi" bölümünde.
+
 ## 28 Aralık 2026, yz-gecidi: ölçüm setine yöntem kusurları (yz-gecidi/olcum-seti-yontem)
 
 - `eval/danisman` seti 30-4: 33 taslak, 60 kusur, 21 engelleyici. Sayılar `ortak.ts` `SET_BOYU`'dadır; `olc.ts` paydayı oradan alır.
@@ -13,6 +30,35 @@
 - Denetleyen de yazan da Claude'dur. Etiketler, bir insan kör okuyana kadar geçicidir (`docs/kazu/olcum-okur-yonergesi.md`, birinci iş).
 - `docs/uzmanlik/yz-gecidi.md` ve `docs/yol-haritasi.md` hâlâ 30/54/18 yazar; ikisi orkestranındır.
 
+## 28 Aralık 2026, tez-danismani: yol haritasında tek iş, ekranda tek soru (tez-danismani/kisa-yol, B)
+
+- `/kazu/yol` artık tek işle açılır; aşamalar, dönem işleri, enstitü kuralları ve yedek altında kapalıdır. Aşama en çok beş soru
+  ekranıdır; "Bütün aşamayı tek listede göster" eski görünümü açar (ADR-0048).
+- Yeni soru, alan ya da iş `_cekirdek/yol-sorusu.ts`'e yazılır. `yol-sorusu.test.ts` ekrana konmamış alanı ve işi, eksik metni ve
+  altıncı ekranı yakalar. `isAlani` kalktı.
+- Ekranın yeri adrestedir (`#asama/soru`, `yol-gorunumu.ts`), yolculuk kaydında değil. Kayda yazılırsa her geçiş öbür sekmeyi uyarır.
+- "Danışmanıma soracağım" işareti `isler["sor.<asama>.<ekran>"]`. Yeni alanlar `konu.alt`, `oneri.arac`, `oneri.yaklasim` yapay
+  zekâya gitmez (`gonderilir`); göndermeden önce `eval/danisman` ile ölçülmeli.
+- Yöntem soruları Konu'dan Öneri'ye geçti. Yalnız yayımlanmış kaynakla çalışan, sayarak ya da birleştirerek çözümlemeyi seçebilir
+  (`derleme`); seçmezse eskisi gibi `metin`.
+- e2e: aşamaya `_kazu-yol.ts` ile gidilir (`asamaAc`, `soruAc`, `simdikiAsama`, `haritaya`, `yedegiAc`).
+- `BEKLEYEN` boş: `kazu.konu.v1` satırı çerez metnine ve envantere girdi, metinler hâlâ taslak.
+- `docs/uzmanlik/tez-danismani.md` [K22] artık yürürlükteki Yönerge'yi gösterir; aşağıdaki A1 notu bu açıdan eskidi.
+- Haritadan masaya geçen, taslağı olmayan öğrenci doğrudan yazmaya başlar (`YazimMasasi.tsx`, `yoldan`). Yalnız `#devam` ile
+  gelene görünür. Araştırma sorusu iddia kartına yolculuktan geçer.
+- WebKit'te `kazu-konu` klavye testi araç farkından düşer: Safari'nin öntanımında Tab bağlantı ve düğmeleri atlar, Option+Tab
+  gezer. Bizim kodumuz olmayan boş sayfada da aynıdır.
+
+## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
+
+- 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve
+  bağlantı `docs/kazu/danismanlik-ilkeleri.md` "İzinler" bölümünde. `docs/uzmanlik/tez-danismani.md` [K22] hâlâ genelgeyi gösterir.
+- Yeni işler sayı olmayan anahtarla eklendi (`izinler.arac`, `veri.y1`-`y3`), eski işaretler kaymaz. Sırayı `isSirasi`, açık işi
+  `acikIsler` verir; "sıradaki iş" ve "tamamladım" sorusu aynı listeyi kullanır.
+- `veri` aşaması artık yalnız yayımlanmış metinle çalışana da çıkar (metni `yol.asamaYayin`). `kur.kaynak` işareti olmayan eski
+  yolculuk geri çağrılmaz.
+- e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
+
 ## 28 Aralık 2026, on-yuz: girişin düzeni (on-yuz/giris-duzeni, A4)
 
 - Ana sayfada kabuk `/kazu`'daki gibi `display: none` ile kapanır (`karsilama.css`); yasal bağlantılar, künye, Rehberler ve Fiyatlar
@@ -25,15 +71,39 @@
 - Anahtar sayfasındaki OpenRouter ücretleri 28 Aralık 2026'da okundu (`byok.json` `maliyet`). Önerilen model değişirse testi düşer;
   fiyat değişirse düşmez, yayından önce yeniden okunmalıdır.
 
-## 27 Aralık 2026, tez-danismani: izin sırası, kaynak toplama aşaması ve açık iş sorusu (tez-danismani/izin-guvenligi, A1)
+## 28 Aralık 2026, yz-gecidi: kişisel bilgi maskesi (yz-gecidi/maske-2; #185 üstüne)
 
-- 2024/41 sayılı MEB Genelgesi 26.06.2025'te yürürlükten kalktı. Yol haritası artık yerine geçen Yönerge'ye dayanır; maddeler ve
-  bağlantı `docs/kazu/danismanlik-ilkeleri.md` "İzinler" bölümünde. `docs/uzmanlik/tez-danismani.md` [K22] hâlâ genelgeyi gösterir.
-- Yeni işler sayı olmayan anahtarla eklendi (`izinler.arac`, `veri.y1`-`y3`), eski işaretler kaymaz. Sırayı `isSirasi`, açık işi
-  `acikIsler` verir; "sıradaki iş" ve "tamamladım" sorusu aynı listeyi kullanır.
-- `veri` aşaması artık yalnız yayımlanmış metinle çalışana da çıkar (metni `yol.asamaYayin`). `kur.kaynak` işareti olmayan eski
-  yolculuk geri çağrılmaz.
-- e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
+- `_cekirdek/kisi.ts` ve `adlar.ts` yalnız Kazu'nun maskesidir; `/ara` `names.ts` ile çalışmayı sürdürür ve değişmedi.
+- `hazirla` beşinci parametrede öğrencinin gizlediği sözcükleri alır; `Hazir.adaBenzeyen` onayda sorulan sözcüklerdir. İkisi de yalnız
+  bellekte durur.
+- Kaynak gösterilen yazarın adı artık gizlenmeden gider; Kazu'nun yorumu o adı anabilir.
+- Hukuki taslaklardaki cümleler güncellendi (`docs/istekler/yz-gecidi-maske.md`). Ölçüm: `docs/kazu/danismanlik-ilkeleri.md`.
+
+## 27 Aralık 2026, yz-gecidi: Kazu'nun sınırları ve beyan taslağı (yz-gecidi/kazu-sinirlari, A2; #182 üstüne)
+
+- Yeni eleme nedenleri `usul`, `dil`, `yonlendirme`; `Cevap.usul` ekrana "enstitünüze sorun" satırını koydurur. Ölçüm ve gerekçe
+  `docs/kazu/danismanlik-ilkeleri.md` "Usul hükmü, dil ve yönlendirme" bölümünde.
+- `cevaplariCoz(v, kaynak)` saklı cevabı da süzer; `kaynak` öğrencinin yazdığıdır. Yeni çağıran onu vermezse öğrencinin kendi adı ve
+  sayısı geçen yorum elenir.
+- Kullanım kaydında bu tarayıcının satırı hiç atılmaz; dışarıdan gelen liste 1.000 satıra kadar yer doldurur. Bozuk tarih ve model
+  boş okunur, beyanda köşeli ayraçla görünür.
+- Beyan bilgisine `alindi` eklendi. Eski `diger` metni durur; her satırı bir araç sayılır.
+- Ad maskesi `/ara` ile ortaktır: unvan zinciri ve ikinci ön ad artık soyadıyla birlikte gizlenir. Tireli öğrenci numarası gizlenmez,
+  uzun sayı gibi sorulur.
+- Yazım masasında anahtarsız öğrencinin sabit listesi #182 ile zaten geliyordu; yalnız e2e testi eklendi.
+
+## 27 Aralık 2026, tez-danismani: konusu olmayana konu bulma akışı (tez-danismani/konu-bulma, A3)
+
+- `/kazu/konu`: yedi soru, en çok üç aday, yapay zekâ ve sunucu isteği yok. Dosyalar `apps/web/src/app/kazu/konu/`, metin
+  `packages/i18n/tr/kazu-konu.json`. Ürün konu, başlık ya da soru önermez, hüküm vermez; örnekler bilerek uydurmadır.
+- Sıra: en yakın iki çalışma, kaynak ve süreden önce sorulur. Öğrenci verinin nereden geldiğini o çalışmaların yönteminden öğrenir.
+- Kayıt `kazu.konu.v1`, `yerelKopya` korumasıyla. Yazma reddedilirse kayıt alan alan birleştirilir; aynı cevap iki sekmede
+  değiştiyse öbürü "Ayrı kalan yazılar"a gider. Okunamayan kaydın üstüne yazılmaz.
+- Adaylar yedeğe ve hesaba girmez, ekranda yazar. Yalnız soru, öğrenci isteyince `konu.soru`'ya geçer; dolu alan sorulur.
+- Çerez metni satırı ve yol haritasından bağlantı kisa-yol paketiyle geldi.
+- **Denenmedi:** gerçek öğrenci, telefon, Safari ve ekran okuyucu; Word sayfasının tek sayfa olduğu LibreOffice ile elle ölçüldü
+  (cevap başına 300 karakter), testi yoktur; Word ile açılmadı.
+
 
 ## 26 Aralık 2026, orkestra: kapanış denetiminin küçük bulguları (dalga-3/son-kucukler, N1-N6)
 

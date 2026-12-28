@@ -291,13 +291,18 @@ export const yayinaDayali = (y: Yolculuk): boolean => veriKaynaklari(y).includes
  * How the student answers the question of the thesis. It changes only what the page asks: it is not sent to the model,
  * neither as a field nor in the context (yolculuk.test.ts, kazu-veri.spec.ts).
  */
-export const YONTEMLER = ['nicel', 'nitel', 'karma', 'deney', 'metin'] as const;
+export const YONTEMLER = ['nicel', 'nitel', 'karma', 'deney', 'metin', 'derleme'] as const;
 export type Yontem = (typeof YONTEMLER)[number];
 export const YONTEM = 'kur.yontem';
-/** Published texts leave one family, so the student is not asked and an earlier answer waits unused. */
+/**
+ * What is left when nobody is asked and nothing is measured: published texts are read closely, or counted and their
+ * numbers combined (meta-analysis, quantitative content analysis).
+ */
+export const YAYIN_YONTEMLERI = ['metin', 'derleme'] as const satisfies readonly Yontem[];
+/** With published texts any other answer waits unused, as it did before `derleme` could be chosen. */
 export function yontemi(y: Yolculuk): Yontem | null {
-  if (yayinaDayali(y)) return 'metin';
-  return YONTEMLER.find((v) => v === y.alanlar[YONTEM]) ?? null;
+  const secilen = YONTEMLER.find((v) => v === y.alanlar[YONTEM]) ?? null;
+  return yayinaDayali(y) ? (YAYIN_YONTEMLERI.find((v) => v === secilen) ?? 'metin') : secilen;
 }
 
 /** A permission is needed and its date or number is missing; ticking the stage as finished does not change that. */
@@ -338,16 +343,20 @@ export function isSirasi(id: AsamaId, isler: readonly string[], y: Yolculuk): st
 /** The instrument is finished before the application: what the board approved may not be changed afterwards. */
 const ARAC = 'arac';
 /**
- * The visible jobs of a stage without a tick. A student who has applied, or holds the approval, is not sent back to
- * finish the instrument; the job came later than the first journeys.
+ * A job without a tick. A student who has applied, or holds the approval, is not sent back to finish the instrument; the
+ * job came later than the first journeys.
  */
-export function acikIsler(id: AsamaId, isler: readonly string[], y: Yolculuk): string[] {
-  const basvurdu =
-    !!y.isler['izinler.3'] || !!y.alanlar['izinler.basvuru'] || (izinGerekir(y) && !izinEksik(y));
-  return isSirasi(id, isler, y).filter(
-    (n) => !y.isler[`${id}.${n}`] && !(id === 'izinler' && n === ARAC && basvurdu),
+export function isAcik(id: AsamaId, is: string, y: Yolculuk): boolean {
+  if (y.isler[`${id}.${is}`]) return false;
+  return !(
+    id === 'izinler' &&
+    is === ARAC &&
+    (y.isler['izinler.3'] || y.alanlar['izinler.basvuru'] || (izinGerekir(y) && !izinEksik(y)))
   );
 }
+/** The visible jobs of a stage that are still open, in order. */
+export const acikIsler = (id: AsamaId, isler: readonly string[], y: Yolculuk): string[] =>
+  isSirasi(id, isler, y).filter((n) => isAcik(id, n, y));
 
 /** The declaration answers live with the other fields and marks, so an older version of the page keeps them. */
 export const beyanBilgisi = (y: Yolculuk): BeyanBilgisi => ({
@@ -356,6 +365,7 @@ export const beyanBilgisi = (y: Yolculuk): BeyanBilgisi => ({
   diger: y.alanlar['beyan.diger'] ?? '',
   metin: !!y.isler['beyan.metin'],
   kaynak: !!y.isler['beyan.kaynak'],
+  alindi: !!y.isler['beyan.alindi'],
 });
 export function beyanYaz(y: Yolculuk, p: Partial<BeyanBilgisi>): Yolculuk {
   const alanlar = { ...y.alanlar };
@@ -370,45 +380,6 @@ export function beyanYaz(y: Yolculuk, p: Partial<BeyanBilgisi>): Yolculuk {
   }
   return { ...y, alanlar, isler: Object.fromEntries(isler) };
 }
-
-/**
- * The field a job is done in, so "the next job" can lead there. `masa` is the link to the writing desk. A job without
- * a field here (a visit, a petition) leads to its own checkbox.
- */
-const IS_ALANI: Record<string, string> = {
-  'danisman.1': 'ilgi',
-  'konu.1': 'gozlem',
-  'konu.2': 'soru',
-  'konu.3': 'yakin',
-  'konu.4': 'fark',
-  'konu.5': 'sinir',
-  'yeterlik.3': 'cevap',
-  'oneri.1': 'amac',
-  'oneri.y1': 'sonTarih',
-  'oneri.y2': 'amac',
-  'izinler.1': 'kim',
-  'izinler.2': 'kurul',
-  'izinler.3': 'basvuru',
-  'izinler.4': 'b',
-  'izinler.5': 'onayTarihi',
-  'veri.1': 'deneme',
-  'veri.2': 'cozum',
-  'veri.3': 'saklama',
-  'veri.5': 'sapma',
-  'veri.y1': 'olcut',
-  'veri.y2': 'cozum',
-  'veri.y3': 'ulasilan',
-  'izleme.2': 'yapilan',
-  'izleme.3': 'duzeltme',
-  'yazim.1': 'masa',
-  'yazim.4': 'duzeltme',
-  'yazim.5': 'masa',
-  'teslim.1': 'masa',
-  'savunma.1': 'katki',
-  'sonrasi.1': 'duzeltme',
-  'sonrasi.3': 'makale',
-};
-export const isAlani = (id: AsamaId, is: string): string | null => IS_ALANI[`${id}.${is}`] ?? null;
 
 /** `sorulmadi`: the semester limit is behind, but nobody asked yet whether the stage is finished. */
 export type SureDurumu = { tur: 'gecti' | 'bu' | 'sorulmadi' } | { tur: 'kalan'; yariyil: number };
@@ -604,6 +575,6 @@ export function coz(ham: string | null): Yolculuk | null {
     alanlar: metinler(o.alanlar),
     yeterlikTarihi: typeof o.yeterlikTarihi === 'string' ? o.yeterlikTarihi : '',
     duzeltmeTarihi: typeof o.duzeltmeTarihi === 'string' ? o.duzeltmeTarihi : '',
-    yorumlar: cevaplariCoz(o.yorumlar),
+    yorumlar: cevaplariCoz(o.yorumlar, o.alanlar),
   };
 }

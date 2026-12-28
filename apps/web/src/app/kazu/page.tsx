@@ -37,6 +37,7 @@ const metin: GirisMetni = {
   baslikEtiket: G.baslikEtiket,
   baslikIpucu: G.baslikIpucu,
   basla: G.basla,
+  yoldan: G.yoldan,
   aciliyor: G.aciliyor,
   acilamadi: G.acilamadi,
   hesap: tr.hesap.ac,

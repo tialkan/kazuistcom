@@ -39,7 +39,8 @@ etkinleştirilmeden önce bu tablo yeni sürümle güncellenir ve 3. bölümdeki
 
 Bazı özellikler, istediğiniz hizmeti sunmak için tarayıcınızın oturum deposunu (sessionStorage), yerel
 deposunu (localStorage) veya veri tabanını (IndexedDB) kullanır. Aşağıdaki kayıtlar cihazınızda
-kalır, sunucumuza gönderilmez. Hepsini tarayıcı ayarlarınızdan silebilirsiniz.
+kalır, sunucumuza gönderilmez. Hepsini tarayıcı ayarlarınızdan silebilirsiniz. Ana sayfa, sizi kaldığınız yere götürmek için bu
+tarayıcıda yol haritası ya da taslak kaydı olup olmadığına bakar; kaydın içeriğini okumaz.
 
 | Anahtar | Ne işe yarar | Nerede ve ne kadar kalır |
 |---|---|---|
@@ -50,6 +51,7 @@ kalır, sunucumuza gönderilmez. Hepsini tarayıcı ayarlarınızdan silebilirsi
 | kazu.taslak.ayrilan.v1 | Şimdiki çalışmanızın ya da tez yol haritanızın üstüne yazılmayan kopyalar (başka sekmede kalan, yedekten ya da hesaptan açınca yerinden çıkan, açılamayan yol haritası kaydı); yol haritası kopyası, yol haritanızdaki bilgilerin tamamını içerir | Veri tabanı (IndexedDB) açılamıyorsa localStorage, açılıyorsa veri tabanı; siz "Sil" diyene veya tarayıcı verilerini silene kadar |
 | kazu.yedek.tarih.v1 | Son yedek dosyasını indirdiğiniz gün; "Son yedek: N gün önce" yazabilmek için | localStorage; siz tarayıcı verilerini silene kadar |
 | kazu.yol.v1 | Tez yol haritanız: programınız, yarıyılınız, süreden sayılmayan yarıyıl sayısı (nedeni sorulmaz), çalışma alanınız, yönteminiz, bitirdiğiniz aşamalar, öneri kararı, jürinin kararı, enstitünüzün kuralları, işaretledikleriniz, girdiğiniz tarihler, yazdığınız yanıtlar ve Kazu'nun yorumları. Verinizin kaynağı, etik kurul ya da kurum izninizin yeri, tarihi ve sayısı, veri toplama ve çözümleme notlarınız (veriyi nerede sakladığınız dahil) ile kullanım beyanınız için yazdıklarınız da buradadır | localStorage; siz tarayıcı verilerini silene kadar |
+| kazu.konu.v1 | Konu bulma sayfasındaki aday konularınız: yedi soruya yazdığınız yanıtlar (sizi şaşırtan şey, kimin sorunu olduğu, anlaşılamayan yanı, en yakın iki çalışma, ulaşabildiğiniz kaynak, süreniz ve bilginiz, araştırma sorunuz), sonraya bıraktığınız işler, işaretledikleriniz, en son kaldığınız soru ve yerinden çıkan yazılar (iki sekmede ayrı yazılan yanıtlar, yol haritanızdaki eski soru). Hesabınıza kaydedilmez, yapay zekâ sağlayıcısına gönderilmez ve yedek dosyasına girmez. Yalnız siz isterseniz araştırma sorunuz yol haritanıza yazılır; oradaki kopya yol haritanızın kurallarına uyar | localStorage; siz adayları ya da tarayıcı verilerini silene kadar |
 | kazu.duzeltme.v1 | Düzeltme listeniz: danışmanınızın, tez izleme komitesinin, jürinin ya da enstitünün sizden istediği değişiklikler. Her satırda isteyenin görevi (adı sorulmaz), tarih, metindeki yeri, isteğin kendisi, türü, durumu ve sizin yanıtınız bulunur; en çok 300 satır. Liste hesabınıza kaydedilmez ve yapay zekâ sağlayıcısına gönderilmez; indirdiğiniz yedek dosyasına girer | localStorage; siz satırları ya da tarayıcı verilerini silene kadar |
 | kazu.masa.adim.v1 | Kazu panelinde en son açtığınız adımın numarası; masayı açınca oradan sürdürmek için | localStorage; yeni bir çalışmaya başlayana ya da siz tarayıcı verilerini silene kadar |
 | kazu.yz.kayit.v1 | Yapay zekâ kullanım kaydınız: Kazu'ya metin gönderdiğiniz tarih, adım, model adı, cevabın gelip gelmediği ve rastgele bir numara; en çok 1.000 satır. Yazdığınız metin bu kayıtta yer almaz. Kullanım beyanı taslağınız bundan çıkar | localStorage; siz tarayıcı verilerini silene kadar |

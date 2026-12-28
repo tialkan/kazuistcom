@@ -15,10 +15,13 @@ import {
   type ByokSettings,
   type FetchLike,
 } from '@kazuist/ai-gateway/browser';
+import tr from '@kazuist/i18n/tr/kazu.json' with { type: 'json' };
 import { nameSpans, normalize } from '@kazuist/casuist/validator';
 import { dipnotIsaretli, isaretsiz } from './analiz.ts';
-import { sistemMetni, type Dal, type GorevId } from './istem.ts';
-import { YAZMA_KURALLARI, yazmaNedeni } from './suzgec.ts';
+import { kisileriBul, type Bulunan } from './kisi.ts';
+import { GOREVLER, sistemMetni, type Dal, type GorevId } from './istem.ts';
+import { usulNedeni, YAZMA_KURALLARI, sonuncu, yazmaNedeni, type Yer } from './suzgec.ts';
+import { gunMu, modelMi } from './yz-kayit.ts';
 
 export const TURLER = ['soru', 'eksik', 'belirsiz', 'celiski'] as const;
 export type YorumTuru = (typeof TURLER)[number];
@@ -42,6 +45,8 @@ export interface Cevap {
   elenen: number;
   /** A next job came, and the rules dropped it; without this the screen would say that Kazu saw no problem. */
   isElendi?: true;
+  /** A comment or the next job said that a permission or a petition is not needed; the screen says whom to ask. */
+  usul?: true;
 }
 
 /** One thing the student wrote: a form field or a section of the draft. */
@@ -64,6 +69,8 @@ export interface Hazir {
   etiketler: ReadonlyMap<string, string>;
   /** Long numbers that go out unmasked; one of them may be a student number, so the student is asked first. */
   uzunSayilar: string[];
+  /** Words that may name a person: the ones that go out, and the ones the student chose to hide. */
+  adaBenzeyen: string[];
 }
 
 /** plan 8.6: 6.000 tokens in. About three characters a token; the instructions take a quarter of it. */
@@ -108,13 +115,28 @@ export async function hazirla(
   alanlar: readonly Alan[],
   baglam: string,
   dal?: Dal,
+  /** Words the student chose to hide; masked like a name. */
+  secilen: readonly string[] = [],
 ): Promise<Hazir> {
   const dolu = alanlar.filter((a) => a.metin.trim());
   // A heading written by the student may be a label (draft sections), so labels are masked with the texts.
-  const m = await scrubParts(
-    dolu.flatMap((a) => [a.etiket, a.metin.trim()]),
-    { find: nameSpans },
-  );
+  const parcalar = dolu.flatMap((a) => [a.etiket, a.metin.trim()]);
+  const aday = new Set<string>();
+  // Looked for in all fields at once: a name masked in one field must not stand open in the next.
+  let bulunan: ReadonlyMap<string, Bulunan> | undefined;
+  const m = await scrubParts(parcalar, {
+    find: (t, hepsi = [t]) => {
+      if (!bulunan) {
+        const b = kisileriBul(hepsi, secilen);
+        bulunan = new Map(hepsi.map((p, i) => [p, b[i] as Bulunan]));
+      }
+      const b = bulunan.get(t);
+      // Nothing leaves unread: a text that was not looked at with the others stops the request.
+      if (!b) throw new Error('Masking: a field was not checked.');
+      for (const s of b.soru) aday.add(s);
+      return b.gizle;
+    },
+  });
   let kalan = KARAKTER_SINIRI;
   let kesildi = false;
   const gonderilen: Alan[] = [];
@@ -137,6 +159,7 @@ export async function hazirla(
     istem: `<baglam>${neutralize(baglam)}</baglam>\n<calisma>\n${govde.join('\n')}\n</calisma>`,
     kesildi,
     etiketler: m.mapping,
+    adaBenzeyen: [...aday],
     uzunSayilar: longNumbers(gonderilen.map((a) => `${a.etiket}\n${a.metin}`).join('\n')),
   };
 }
@@ -187,19 +210,26 @@ const kok = (w: string) =>
     .replace(/[^\p{L}\p{N}]/gu, '')
     .toLocaleLowerCase('tr-TR');
 
+const BAGLANTI = /https?:|www\.|\bdoi\b|\bisbn\b/iu;
+
+const duzOgrenci = sonuncu((s) => normalize(s));
+const ogrenciSayilari = sonuncu((s) => new Set(s.match(/\d+(?:[/.]\d+)*/gu) ?? []));
+const ogrenciKokleri = sonuncu((s) => new Set(kelimeler(s).map(kok)));
+
 /** True when the text brings in a source, a number or a proper name that the student did not write. */
 export function disBilgi(metin: string, ogrenci: string): boolean {
-  if (/https?:|www\.|\bdoi\b|\bisbn\b/iu.test(metin)) return true;
-  const o = normalize(ogrenci);
+  if (BAGLANTI.test(metin)) return true;
+  const o = duzOgrenci(ogrenci);
   // Counting on one's fingers is advice ("iki koşul yazın"); any larger number is a fact and must be the student's.
-  const sayilar = new Set(ogrenci.match(/\d+(?:[/.]\d+)*/gu) ?? []);
+  const sayilar = ogrenciSayilari(ogrenci);
   for (const n of metin.replace(ETIKET, ' ').match(/\d+(?:[/.]\d+)*/gu) ?? [])
     if (!sayilar.has(n) && !(Number(n) <= 10)) return true;
   for (const n of metin.match(YUZDE) ?? []) if (!o.includes(normalize(n))) return true;
   for (const [m] of metin.matchAll(/(?:\bmadde|\bmd?\.)\s*\d+|\d+\.?\s*madde/giu))
     if (!o.includes(normalize(m))) return true;
-  if (nameSpans(metin).length) return true;
-  const yazdigi = new Set(kelimeler(ogrenci).map(kok));
+  // An author whose name went out unmasked may be named; a masked person cannot stand in the text that was sent.
+  if (nameSpans(metin).some((s) => !ogrenci.includes(metin.slice(s.start, s.end)))) return true;
+  const yazdigi = ogrenciKokleri(ogrenci);
   // Suffixes follow without an apostrophe on common words ("Yöntemin"), so a shared beginning is enough.
   const bilinen = (k: string) =>
     !k ||
@@ -220,7 +250,7 @@ export function disBilgi(metin: string, ogrenci: string): boolean {
 
 /** True when the text offers a sentence that is not the student's: Kazu does not write the thesis. */
 export function hazirMetin(metin: string, ogrenci: string): boolean {
-  const o = normalize(ogrenci);
+  const o = duzOgrenci(ogrenci);
   const yabanci = (ic: string) => kelimeler(ic).length >= 6 && !o.includes(normalize(ic));
   const tirnakli = [...metin.matchAll(TIRNAK)].map((m) => ({ yer: m.index, ic: m[1] ?? m[2] ?? '' }));
   if (tirnakli.some((t) => yabanci(t.ic))) return true;
@@ -251,6 +281,7 @@ export function onayHukmu(metin: string): boolean {
   });
 }
 
+const GOREV_ADLARI = Object.keys(GOREVLER) as GorevId[];
 const ilkHarf = (s: string) => s.slice(0, 1).toLocaleUpperCase('tr-TR') + s.slice(1);
 const metinMi = (v: unknown, en: number): v is string =>
   typeof v === 'string' && v.trim().length > 0 && v.length <= en;
@@ -289,6 +320,16 @@ export const ELEME_NEDENLERI = [
   ...YAZMA_KURALLARI,
 ] as const;
 export type ElemeNedeni = (typeof ELEME_NEDENLERI)[number];
+
+/** Every rule about what a comment says, for an answer of the model and for one that was stored. */
+function kuralNedeni(m: string, ogrenci: string, yer: Yer): ElemeNedeni | null {
+  const usul = usulNedeni(m);
+  if (usul) return usul;
+  if (disBilgi(m, ogrenci)) return 'dis_bilgi';
+  if (hazirMetin(m, ogrenci)) return 'hazir_metin';
+  if (onayHukmu(m)) return 'onay';
+  return yazmaNedeni(m, ogrenci, yer);
+}
 type Denetlenen =
   | { t: 'son' }
   | { t: 'is'; neden: ElemeNedeni | null; metin: string }
@@ -305,13 +346,8 @@ function* denetle(ham: string, h: Pick<Hazir, 'gorev' | 'gonderilen' | 'etiketle
       /\b(dipnot) (\d+)/giu,
       (t, d: string, n: string) => (dipnotNo.has(n) ? d : t),
     );
-  const kural = (s: string, alan?: string): ElemeNedeni | null => {
-    const m = simgeli(dipnotAdi(s));
-    if (disBilgi(m, hepsi)) return 'dis_bilgi';
-    if (hazirMetin(m, hepsi)) return 'hazir_metin';
-    if (onayHukmu(m)) return 'onay';
-    return yazmaNedeni(m, hepsi, { gorev: h.gorev, ...(alan ? { alan } : {}) });
-  };
+  const kural = (s: string, alan?: string) =>
+    kuralNedeni(simgeli(dipnotAdi(s)), hepsi, { gorev: h.gorev, ...(alan ? { alan } : {}) });
   const goster = (s: string) => restore(s.trim(), h.etiketler);
   // The student never sees the field numbers of the prompt, so a number that slips into the text becomes the name. A
   // long heading named many times would make a short text endless.
@@ -382,6 +418,7 @@ export function suz(ham: string, h: Parameters<typeof denetle>[1]): Omit<Cevap, 
     is,
     elenen: yorumlar.filter((s) => s.neden).length,
     ...(!is && isler.length ? { isElendi: true as const } : {}),
+    ...([...yorumlar, ...isler].some((s) => s.neden === 'usul') ? { usul: true as const } : {}),
   };
 }
 
@@ -454,29 +491,138 @@ export async function sor(
   return { tarih: opt.bugun ?? bugun(), model: settings.model, ...s };
 }
 
-/** Reads stored answers; anything malformed is left out instead of breaking the page. */
-export function cevaplariCoz(v: unknown): Record<string, Cevap> {
+/** Every text in a stored journey or draft except Kazu's answers and the footnotes: what the student wrote. */
+function yazilan(v: unknown): string {
+  if (typeof v === 'string') return `${v}\n`;
+  if (!v || typeof v !== 'object') return '';
+  if (Array.isArray(v)) return v.map(yazilan).join('');
+  const o = v as Record<string, unknown>;
+  // Text nodes of one paragraph are pieces of one sentence.
+  if (o.type === 'text') return typeof o.text === 'string' ? o.text : '';
+  if (o.type === 'dipnot') return '';
+  const ic = Object.entries(o).flatMap(([k, x]) => (k === 'yorumlar' ? [] : [yazilan(x)]));
+  return `${ic.join('')}\n`;
+}
+/** Names of the fields on the page; a comment names its field with them. */
+const etiketleri = (v: unknown): string[] =>
+  !v || typeof v !== 'object'
+    ? []
+    : Object.entries(v).flatMap(([k, x]) =>
+        typeof x === 'string' ? (k === 'etiket' || k === 'ad' ? [x] : []) : etiketleri(x),
+      );
+const ALAN_ADLARI = [
+  ...etiketleri(tr.yol.asama),
+  ...Object.values(tr.panel.iddia.soru),
+  ...Object.values(tr.panel.rakip.soru),
+  ...Object.values(tr.panel.vaka.turler),
+  ...(['mevcut', 'oneri', 'fark', 'kabul', 'itiraz', 'cevap'] as const).map((k) => tr.panel.vaka[k]),
+  tr.panel.rakip.cevap,
+  ...Object.values(tr.sor.alan),
+].join('\n');
+
+/** Names that the student wrote are masked in what the model sees; here they stand open again. */
+const adsiz = (metin: string, ogrenci: string) =>
+  nameSpans(metin)
+    .reverse()
+    .reduce(
+      (s, a) =>
+        ogrenci.includes(s.slice(a.start, a.end)) ? `${s.slice(0, a.start)}[KİŞİ-1]${s.slice(a.end)}` : s,
+      metin,
+    );
+/** The step an answer belongs to: `bolum2:Yöntem`, `rakip`, `konu`. */
+const gorevi = (k: string): GorevId => {
+  const g = k === 'rakip' ? 'vaka' : k.split(':')[0];
+  return GOREV_ADLARI.find((x) => x === g) ?? 'bolum1';
+};
+/** The limit holds for what the model wrote; the name of a field put in for "A1" may make it longer. */
+const sigar = (s: string, en: number) =>
+  s.length <= 4 * en && s.replace(/"[^"]*"/gu, 'A1').length <= en + 100;
+
+/** The quotes of every stored comment, none longer than a comment may hold. */
+const alintilari = (v: object): string[] =>
+  Object.values(v as Record<string, { yorumlar?: unknown } | null>).flatMap((c) =>
+    Array.isArray(c?.yorumlar)
+      ? (c.yorumlar as (Partial<Yorum> | null)[])
+          .slice(0, EN_COK_YORUM)
+          .map((y) => y?.alinti)
+          .filter((a): a is string => typeof a === 'string' && a.length <= 2 * EN_UZUN.alinti)
+      : [],
+  );
+
+/**
+ * Reads stored answers; anything malformed is left out instead of breaking the page. A stored answer may come from a
+ * backup file that somebody else wrote, so it has to pass the limits and the rules that an answer of the model passes.
+ * What is dropped here is counted like there, and so is said on the screen. `kaynak` is the journey or the draft the
+ * answers were stored with. Once the student has changed the quoted place, a name or a number in the comment can no
+ * longer be looked up; only that rule is then left out, and the screen says that the comment is about the old text.
+ */
+export function cevaplariCoz(v: unknown, kaynak?: unknown): Record<string, Cevap> {
   if (!v || typeof v !== 'object') return {};
   const out: Record<string, Cevap> = {};
+  // One text for every answer, so that its derived forms are built once; a quote is the student's words as well.
+  let metinler: { duzYazi: string; hepsi: string; yazdigi: string } | undefined;
   for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
     const c = x as Partial<Cevap> | null;
     if (!c || typeof c !== 'object' || !Array.isArray(c.yorumlar)) continue;
-    out[k] = {
-      tarih: typeof c.tarih === 'string' ? c.tarih : '',
-      model: typeof c.model === 'string' ? c.model : '',
-      is: typeof c.is === 'string' ? c.is : '',
-      elenen: typeof c.elenen === 'number' ? c.elenen : 0,
-      ...(c.isElendi === true ? { isElendi: true as const } : {}),
-      yorumlar: (c.yorumlar as unknown[]).filter((y): y is Yorum => {
-        const o = y as Partial<Yorum> | null;
-        return (
-          !!o &&
-          typeof o.alan === 'string' &&
-          typeof o.alinti === 'string' &&
-          typeof o.metin === 'string' &&
-          TURLER.some((t) => t === o.tur)
+    const yorumlar = (c.yorumlar as unknown[]).filter((y): y is Yorum => {
+      const o = y as Partial<Yorum> | null;
+      return (
+        !!o &&
+        typeof o.alan === 'string' &&
+        typeof o.alinti === 'string' &&
+        typeof o.metin === 'string' &&
+        TURLER.some((t) => t === o.tur)
+      );
+    });
+    let is = typeof c.is === 'string' ? c.is : '';
+    let usul = c.usul === true;
+    let kalan: Yorum[] = [];
+    let isDustu = false;
+    if (yorumlar.length || is) {
+      if (!metinler) {
+        const yazdigi = simgeli(yazilan(kaynak));
+        const ek = [ALAN_ADLARI, ...Object.keys(v), ...alintilari(v)].join('\n');
+        metinler = { yazdigi, duzYazi: esle(yazdigi), hepsi: `${yazdigi}\n${simgeli(ek)}` };
+      }
+      const { duzYazi, hepsi: o, yazdigi } = metinler;
+      const durur = (y: Yorum) => duzYazi.includes(esle(y.alinti));
+      const gorev = gorevi(k);
+      const gecer = (s: string, eski: boolean, alan?: string) => {
+        const m = simgeli(s);
+        // A quote and a step name come from the file too, so an address in them is nobody's.
+        const yer = { gorev, adresler: yazdigi, ...(alan ? { alan } : {}) };
+        const n = eski
+          ? BAGLANTI.test(m)
+            ? 'dis_bilgi'
+            : (usulNedeni(m) ??
+              (hazirMetin(m, o) ? 'hazir_metin' : onayHukmu(m) ? 'onay' : yazmaNedeni(m, o, yer)))
+          : kuralNedeni(adsiz(m, o), o, yer);
+        if (n === 'usul') usul = true;
+        return !n;
+      };
+      const eskidi = !yorumlar.every(durur);
+      kalan = yorumlar
+        .slice(0, EN_COK_YORUM)
+        .filter(
+          (y) =>
+            y.alinti.length <= 2 * EN_UZUN.alinti &&
+            sigar(y.metin, EN_UZUN.metin) &&
+            gecer(y.metin, !durur(y), y.alan),
         );
-      }),
+      if (is && !(sigar(is, EN_UZUN.is) && gecer(is, eskidi))) {
+        is = '';
+        isDustu = true;
+      }
+    }
+    const elenen = typeof c.elenen === 'number' && c.elenen > 0 ? Math.min(Math.trunc(c.elenen), 99) : 0;
+    out[k] = {
+      tarih: gunMu(c.tarih) ? c.tarih : '',
+      model: modelMi(c.model) ? c.model : '',
+      is,
+      elenen: elenen + yorumlar.length - kalan.length,
+      ...(c.isElendi === true || isDustu ? { isElendi: true as const } : {}),
+      ...(usul ? { usul: true as const } : {}),
+      yorumlar: kalan,
     };
   }
   return out;

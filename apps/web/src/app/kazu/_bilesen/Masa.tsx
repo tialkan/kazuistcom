@@ -86,7 +86,7 @@ export function Masa({
     ...BOS_CALISMA,
     ...ilk.calisma,
     iddia: ilk.calisma?.iddia ?? ilk.iddia ?? BOS_CALISMA.iddia,
-    yorumlar: cevaplariCoz(ilk.calisma?.yorumlar),
+    yorumlar: cevaplariCoz(ilk.calisma?.yorumlar, [ilk.baslik, ilk.iddia, ilk.calisma, ilk.govde]),
   });
   // Blocks written before they had ids get them now.
   const [icerik] = useState(() => (ilk.govde ? kimliklendir(ilk.govde as PmDugum) : null));

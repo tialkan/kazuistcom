@@ -1,0 +1,215 @@
+{
+  "baslik": "Konu bulma",
+  "aciklama": "Tez konunuz yoksa buradan başlayın. Yedi kısa soruyla merak ettiğiniz şeyden tek bir soruya inersiniz. Konuyu siz bulursunuz; danışmanınızla kesinleşir.",
+  "yolHaritam": "Yol haritam",
+  "ilerleme": "Soru {n} / {t}",
+  "acilis": {
+    "hata": "Sorular açılamadı. İnternet bağlantınıza bakıp yeniden deneyin. Daha önce yazdıklarınız bu tarayıcıda duruyor.",
+    "yeniden": "Yeniden dene"
+  },
+  "sira": {
+    "sasirtan": {
+      "soru": "Sizi ne şaşırttı?",
+      "aciklama": "Derste, işte ya da okurken \"bu neden böyle?\" dediğiniz bir şey yazın. Konu olması gerekmez.",
+      "kisa": "Beni şaşırtan",
+      "is": "Bölümünüzde yazılmış son on tezin adına bakın. En çok merak ettiğinizi seçin, neden merak ettiğinizi bir cümleyle yazın.",
+      "iyi": {
+        "egitim": "Örnekköy Ortaokulu'nda ödevini hiç yapmayan öğrenciler, grup ödevinde en çok çalışanlar oluyor.",
+        "hukuk": "Uydurma Sitesi'nde iki komşu aynı gürültü için dava açmış; biri kazanmış, öbürü kaybetmiş.",
+        "fen": "Hayalî Sera'daki nem ölçer her sabah yanlış değer gösteriyor, öğlene doğru düzeliyor."
+      },
+      "zayif": "Eğitimde motivasyon ilgimi çekiyor.",
+      "neden": "Bu bir alan adı. Neyi görüp şaşırdığınız yazmıyor."
+    },
+    "kim": {
+      "soru": "Bu kimin sorunu?",
+      "aciklama": "Cevabı bilse işi, kararı ya da düşüncesi değişecek kişiyi yazın. Araştırmacılar da olabilir. Ad yazmayın, görevini yazın.",
+      "kisa": "Kimin sorunu",
+      "is": "Bu işi yapan ya da bu sorunu yaşayan bir kişiye \"Bunda sizi en çok ne zorluyor?\" diye sorun. Cevabını, adını yazmadan not edin.",
+      "iyi": {
+        "egitim": "Ödevi kime, nasıl vereceğine karar veren öğretmenin.",
+        "hukuk": "Davasının nasıl biteceğini kestiremeyen komşunun ve ona yol gösteren avukatın.",
+        "fen": "Sulamayı sabah ölçümüne göre yapan sera sahibinin."
+      },
+      "zayif": "Bütün toplumun.",
+      "neden": "Kimin hangi kararı değişecek, belli değil."
+    },
+    "tartisma": {
+      "soru": "Bunun nesi anlaşılamıyor?",
+      "aciklama": "İki görüş ya da iki bulgu çelişiyor olabilir. Herkesin doğru saydığı bir şey size yanlış geliyor olabilir. \"Az çalışılmış\" yetmez.",
+      "kisa": "Anlaşılamayan",
+      "is": "Konuya yakın bir makalenin girişini ve sonucunu okuyun. Yazarın \"bilinmiyor\" ya da \"tartışmalı\" dediği yeri kendi sözünüzle yazın.",
+      "iyi": {
+        "egitim": "Grup ödevinin çalışmayanı sakladığı söylenir. Örnekköy'de tersi oluyor, nedeni bilinmiyor.",
+        "hukuk": "İki karar da aynı kurala dayanıyor, ama gürültünün ne zaman katlanılmaz sayıldığını açıklamıyor.",
+        "fen": "Üretici sorunu pile bağlıyor. Pil değişince de sabah sapması sürüyor."
+      },
+      "zayif": "Bu konu az çalışılmış.",
+      "neden": "Az çalışılmış olması, cevap bekleyen bir soru olduğunu göstermez."
+    },
+    "yakin": {
+      "soru": "En yakın iki çalışma",
+      "aciklama": "Tez ya da makale olabilir. Her biri için yazarı, yılı, cevapladığı soruyu ve sorgulamadan kabul ettiği şeyi yazın.",
+      "kisa": "En yakın iki çalışma",
+      "is": "Yazdıklarınızdan iki kavramı aşağıdaki sitelerden birinde arayın. Adı sizinkine en yakın iki sonucun özetini okuyun.",
+      "iyi": {
+        "egitim": "A. Uydurma (2099): Grup ödevi notu yükseltiyor mu? Herkesin eşit çalıştığını baştan kabul etmiş.",
+        "hukuk": "B. Hayalî (2098): Komşular en çok hangi gürültüden şikâyet ediyor? Kararların gerekçesine bakmamış.",
+        "fen": "C. Örnek (2097): Nem ölçer ne kadar şaşıyor? Bütün ölçümleri öğlen yapmış."
+      },
+      "zayif": "Bu konuda çok tez var.",
+      "neden": "Hangi tezin hangi soruyu cevapladığı yazmıyor."
+    },
+    "kaynak": {
+      "soru": "Hangi kaynağa ya da veriye ulaşabilirsiniz?",
+      "aciklama": "Kişi, belge, arşiv, veri seti ya da cihaz olabilir. Bugün elinizde olanı ve isteyeceğinizi ayrı yazın. Kişi adı yazmayın.",
+      "kisa": "Ulaşabildiğim kaynak",
+      "is": "En yakın iki çalışmanın yöntem bölümüne bakın: veriyi nereden almışlar? Siz oraya nasıl ulaşırsınız, bir cümleyle yazın.",
+      "iyi": {
+        "egitim": "Örnekköy'de iki öğretmene ulaşabiliyorum. Öğrencilerle görüşmek için kimden izin alacağımı bilmiyorum.",
+        "hukuk": "Uydurma Sitesi'nin iki kararı bende var. Benzerlerini nasıl bulacağımı kütüphaneye soracağım.",
+        "fen": "Hayalî Sera'nın bir yıllık ölçüm kaydı bende var. İkinci bir ölçeri ödünç isteyeceğim."
+      },
+      "zayif": "İnternetten araştırırım.",
+      "neden": "Hangi kaynak, nerede ve size açık mı, yazmıyor."
+    },
+    "sure": {
+      "soru": "Süreniz ve bilginiz yeter mi?",
+      "aciklama": "Kaç ayınız var, haftada kaç saat ayırabilirsiniz? Hangi yöntemi, programı ya da dili öğrenmeniz gerekir?",
+      "kisa": "Sürem ve bilgim",
+      "is": "Takviminize bakın, geçen hafta teze kaç saat ayırabildiğinizi yazın. Bilmediğiniz yöntem ya da dil varsa adını ekleyin.",
+      "iyi": {
+        "egitim": "Sekiz ayım, haftada on saatim var. Görüşme yapmayı bilmiyorum, dersini alacağım.",
+        "hukuk": "On ayım var. Karar okumayı biliyorum, kararları sınıflandırmayı öğrenmem gerekiyor.",
+        "fen": "Altı ayım var. Ölçüm almayı biliyorum, istatistikte yardım isteyeceğim."
+      },
+      "zayif": "Yetiştiririm.",
+      "neden": "Kaç ay, haftada kaç saat ve neyi öğrenmeniz gerektiği yazmıyor."
+    },
+    "soru": {
+      "soru": "Şimdi tek soruya indirin",
+      "aciklama": "Yazdıklarınıza bakın, merak ettiğinizi soru işaretiyle biten tek bir cümleyle yazın. Kesin olması gerekmez.",
+      "kisa": "Araştırma sorum",
+      "is": "Şu üçünü ayrı ayrı yazın: kim ya da ne, nerede, hangi dönem. Sonra üçünü tek bir soru cümlesinde birleştirin.",
+      "iyi": {
+        "egitim": "Örnekköy Ortaokulu'nda ödev yapmayan yedinci sınıf öğrencileri, grup ödevinde neden çalıştıklarını nasıl anlatıyor?",
+        "hukuk": "Uydurma Sitesi'nin gürültü davalarında mahkeme \"katlanılmaz\" sözünü hangi olgulara dayandırmış?",
+        "fen": "Hayalî Sera'daki nem ölçerin sabah sapması, üstündeki çiyle birlikte nasıl değişiyor?"
+      },
+      "zayif": "Grup ödevinin eğitimdeki yeri ve önemi",
+      "neden": "Bu bir başlık. Soru sormuyor; kimi ve nereyi söylemiyor."
+    }
+  },
+  "alan": {
+    "sasirtan": "Bir ya da iki cümle yeter",
+    "kim": "Bir ya da iki cümle yeter",
+    "tartisma": "Bir ya da iki cümle yeter",
+    "yakin1": "Birinci çalışma",
+    "yakin2": "İkinci çalışma",
+    "kaynak": "Bir ya da iki cümle yeter",
+    "sure": "Bir ya da iki cümle yeter",
+    "soru": "Araştırma sorunuz"
+  },
+  "uzun": "{n} karakter yazdınız. {t} karakteri geçince danışman sayfası bir sayfaya sığmayabilir; yazınız kesilmez.",
+  "dugme": {
+    "sirada": "Kaydet, sıradaki soru",
+    "bitir": "Kaydet, adaylarıma bak",
+    "gelmiyor": "Aklıma bir şey gelmiyor",
+    "onceki": "Önceki soru"
+  },
+  "kucukIs": {
+    "baslik": "O zaman küçük bir iş",
+    "bos": "Henüz bir şey yazmadınız. Yazacak bir şey yoksa şu küçük işi yapın.",
+    "sonra": "Bu işi sonra yapacağım, geç",
+    "not": "Geçerseniz bu iş danışman sayfanıza yazılır."
+  },
+  "ornek": {
+    "ac": "İyi ve zayıf örnek",
+    "not": "Kişiler, yerler ve çalışmalar uydurmadır; konu olarak almayın.",
+    "iyi": "İyi",
+    "zayif": "Zayıf",
+    "alan": {
+      "egitim": "Eğitim",
+      "hukuk": "Hukuk",
+      "fen": "Mühendislik"
+    }
+  },
+  "yazdiklarim": "Yazdıklarım: {n} / {t}",
+  "yazdiklariniz": "Yazdıklarınız",
+  "yazilmadi": "Yazılmadı",
+  "yapilacak": "Yapılacak iş",
+  "duzelt": "Düzelt",
+  "arama": {
+    "baslik": "Nerede arayacaksınız?",
+    "aciliyor": "Bağlantılar açılıyor.",
+    "hata": "Bağlantılar açılamadı. İnternet bağlantınıza bakıp yeniden deneyin.",
+    "yeniden": "Yeniden dene"
+  },
+  "denetim": {
+    "baslik": "Kendiniz bakın",
+    "ne": "Yalnız \"evet\" dediklerinizi işaretleyin. Kalanlar danışmanınıza götüreceğiniz sayfaya yazılır.",
+    "soru": {
+      "1": "Soruyu okuyan kimi, nereyi ve hangi dönemi incelediğinizi anlıyor mu?",
+      "2": "Bu soruya iki farklı cevap verecek iki kişi düşünebiliyor musunuz?",
+      "3": "Beklediğiniz cevap çıkmazsa da yazacak bir şeyiniz olur mu?",
+      "4": "Ulaşabildiğiniz kaynak bu soruyu cevaplamaya yeter mi?",
+      "5": "Kişilerden ya da bir kurumdan veri alacaksanız kimden izin gerektiğini biliyor musunuz?"
+    }
+  },
+  "adaylar": {
+    "baslik": "Aday konularınız",
+    "ne": "En çok üç aday tutabilirsiniz. Hangisinin yürüyeceğini danışmanınızla konuşun; Kazuist bu konuda hüküm vermez.",
+    "sec": "Hangi adayla devam edeceksiniz?",
+    "sorusuz": "Soru henüz yazılmadı",
+    "dolu": "{n} / {t} soru cevaplandı",
+    "yok": "Henüz aday yok.",
+    "duzenle": "Bu adayı düzenle",
+    "sil": "Bu adayı sil",
+    "silOnay": "Bu adayın bütün cevapları silinsin mi? Geri alınamaz.",
+    "ekle": "Başka bir aday ekle",
+    "tamam": "Üç adayınız var. Yenisini eklemek için birini silin.",
+    "nerede": "Adaylar yalnız bu tarayıcıda durur. Hesabınıza ve indirdiğiniz yedek dosyasına girmez; saklamak için sayfayı Word olarak indirin."
+  },
+  "word": {
+    "indir": "Danışmana götüreceğim sayfayı indir",
+    "hazirlaniyor": "Hazırlanıyor",
+    "indi": "Word dosyası indirildi.",
+    "hata": "Dosya hazırlanamadı. Yeniden deneyin.",
+    "baslik": "Danışman görüşmesi: konu adayım",
+    "yapacagim": "Yapacağım işler",
+    "soracagim": "Kendime sordum, \"evet\" diyemedim",
+    "digerleri": "Öbür adaylarım",
+    "notlar": "Danışmanımın notu",
+    "dip": "Başlıklar, işler ve denetim soruları Kazuist'in sabit metinleridir. Cevaplar öğrencinin yazdığı gibi basıldı; Kazuist bu sayfada yapay zekâ kullanmaz."
+  },
+  "yol": {
+    "yaz": "Bu soruyu yol haritama yaz",
+    "sorusuz": "Yol haritanıza yazmak için önce yedinci soruyu cevaplayın.",
+    "yazildi": "Soru yol haritanıza yazıldı. Oradaki soru, yol haritanızın yedeğine ve hesapta saklıyorsanız hesabınıza da girer.",
+    "ayni": "Bu soru yol haritanızda zaten yazılı.",
+    "yok": "Bu tarayıcıda yol haritanız yok. Adaylarınız burada durur; yol haritanızı kurup bu sayfaya dönünce yazabilirsiniz.",
+    "kur": "Yol haritamı kur",
+    "ac": "Yol haritamı aç",
+    "okunamadi": "Yol haritanızın kaydı açılamadı, bu yüzden hiçbir şey yazılmadı.",
+    "yazilamadi": "Yol haritanıza yazılamadı. Tarayıcıda yer kalmamış olabilir. Oradaki kayıt değişmedi.",
+    "dolu": "Yol haritanızda başka bir soru yazılı:",
+    "doluSoru": "Yerine bu aday yazılsın mı? Eski soru bu sayfada \"Ayrı kalan yazılar\" altında durur.",
+    "degistir": "Yerine bunu yaz",
+    "birak": "Eskisi kalsın"
+  },
+  "kalan": {
+    "baslik": "Ayrı kalan yazılar: {n}",
+    "sekme": "başka sekmede yazılan",
+    "yol": "yol haritanızdaki eski soru",
+    "kullan": "Bunu kullan",
+    "sil": "Sil",
+    "bildirim": "Bu cevap başka bir sekmede de değişti. Oradaki yazı silinmedi; \"Ayrı kalan yazılar\" altında duruyor."
+  },
+  "sorun": {
+    "okunamadi": "Bu tarayıcıda, bu sayfada açılamayan bir konu kaydı var. Üzerine yazılmadı.",
+    "yazilmiyor": "Bu kayıt durdukça yazdıklarınız kaydedilmez.",
+    "indirBasla": "Kaydı dosya olarak indir ve yeniden başla",
+    "yazilamadi": "Yazdığınız kaydedilemedi. Tarayıcıda yer kalmamış ya da kayıt kapalı olabilir. Sayfayı kapatmadan Word dosyasını indirin."
+  },
+  "not": "Yapay zekâ kullanılmaz. Yazdıklarınız bu tarayıcıda kalır, her harfte kaydedilir."
+}
