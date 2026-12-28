@@ -1,3 +1,9 @@
+## 28 Aralık 2026, orkestra: eleştiri turunun belgeleri (belge/ikinci-tur)
+
+- Güncel iş sırası `docs/yol-haritasi.md` bölüm 5, "Eleştiri turu"; Tarık'ın işleri aynı dosyanın 6. bölümünde, değişmedi.
+- K-21'e yalnız yol haritasının yeri eklendi (ADR-0048); Tarık'ın kararının özü aynıdır.
+- `eval/danisman/etiket/` git'e girmez: kör okuma anahtarı oradadır.
+
 ## 28 Aralık 2026, yz-gecidi: gizlenen ad her alanda gizli (yz-gecidi/maske-3)
 
 - `scrub` çakışan parçaları birleştirir (`mergeSpans`); eskiden biri atılıyordu. `NameRecognizer.find` ikinci değişken olarak isteğin

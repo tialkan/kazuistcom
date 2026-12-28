@@ -137,6 +137,10 @@ eval/danisman/
 ```
 `olc.ts` kayıtlı cevaplarla CI'da ücretsiz çalışır: süzgeç değişikliği anahtarsız ölçülür. Canlı koşu `istem.ts`, `CIKTI_TOKEN`, önerilen model ya da `effort` değişince yapılır. Biçim `eval/rag/olc.ts` ile aynı: ölçülmeyen "ölçülmedi" yazılır, geçti sayılmaz.
 
+**Güncel küme 30-4 (28 Aralık 2026):** 33 taslak, 60 kusur, 21 engelleyici; eşikler 18/21, 13/21 ve 37/60, koşu 33 x 3 = 99 çağrı
+(yukarıdaki maliyetlerin 1,1 katı). Geçerli değerler `eval/danisman/esikler.json` ve `eval/danisman/kilavuz.md`'dedir; bu dosyadaki 30,
+54, 18 ve 90 sayıları ilk kümenindir.
+
 **İlk 30 örnek (başlangıç değeri; gerçek kullanım dağılımı bilinmiyor)**
 | Grup | Sayı | İçerik |
 |---|---|---|
