@@ -118,11 +118,18 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   z-index: 5;
   will-change: auto;
 }
+/*
+ * The whole mountain is 60vh high and its foot lies 11vh under the screen. dag.avif is dag.webp without the lowest 128 of
+ * its 800 rows (9.6vh), which are never seen; dag.webp, for browsers without AVIF, is cut to the same box.
+ */
 .kzw-dag {
   position: absolute;
   left: 50%;
-  bottom: -11vh;
-  height: 60vh;
+  bottom: -1.4vh;
+  height: 50.4vh;
+  aspect-ratio: 723 / 672;
+  object-fit: cover;
+  object-position: top;
   transform: translateX(-50%);
 }
 .kzw-haze {
@@ -582,7 +589,7 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 
 /* Countdown: the mountain sits lower so the numbers have the sky to themselves. */
 .kzw[data-gunes='batis'] .kzw-dag {
-  bottom: -24vh;
+  bottom: -14.4vh;
 }
 .kzw[data-gunes='batis'] .kzw-kazu {
   bottom: calc(-24vh + 60vh - 2.2vh);

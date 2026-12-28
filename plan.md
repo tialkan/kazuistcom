@@ -102,7 +102,7 @@ Ana kararlar:
 | K-18 | Yayın kapıları: webtools robotları ve RAG, anonimleştirme, ödeme, güvenlik ölçütleri. | Eski projelerin dersleri. |
 | K-19 | IP: kod Kulular'ın GitHub organizasyonunda özel depoda. ADR ve commit geçmişi tarihli arka plan IP kaydıdır. | Eurostars brifingi: arka plan IP taraflarda kalır, çekirdek yazılım Kulular'dadır. |
 | K-20 | Ajan düzeni: önce sözleşme (Dalga 0), sonra yol sahipliğiyle paralel dalgalar; worktree izolasyonu; işi üretmemiş bağımsız denetçi. | Hız ve çakışmasız birleşme. |
-| K-21 | Ana amaç: lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlık. Merkez `/kazu`; arama, özet, rehber ve şablonlar ona hizmet eder. Kazu metni yazmaz, sorgular; resmî danışmanın yerine geçtiği söylenmez (ADR-0041). | Tarık'ın 23 Aralık 2026 kararı. K-01 değişmez, bu amaç onun üstüne kurulur. |
+| K-21 | Ana amaç: lisansüstü öğrenciye konu seçiminden savunmaya sanal danışmanlık. Merkez `/kazu`, içinde yol haritası (`/kazu/yol`, ADR-0048); arama, özet, rehber ve şablonlar ona hizmet eder. Kazu metni yazmaz, sorgular; resmî danışmanın yerine geçtiği söylenmez (ADR-0041). | Tarık'ın 23 Aralık 2026 kararı. K-01 değişmez, bu amaç onun üstüne kurulur. |
 
 ---
 
@@ -857,7 +857,7 @@ webtasarim.md'nin tamamı bağlayıcıdır. Kazuist'e özgü kararlar (parantez 
 | /atif-agi | Atıf ağı |
 | /rehberler/... | Makale rehberi, tez rehberi, Zotero ve EndNote, kontrol listesi |
 | /yazma, /yazma/sablon, /yazma/dergiler/[slug], /kalemcik | Yazma zamanı |
-| /kazu, /kazu/yol | Yazım masası ve tez yol haritası (ADR-0040, ADR-0041) |
+| /kazu, /kazu/yol, /kazu/konu | Yazım masası, tez yol haritası ve konu bulma (ADR-0040, ADR-0041, ADR-0048) |
 | /pratik, /pratik/hmgs | Oyunlar ve HMGS |
 | /tespit | Yazım kuralları istemi ve tarayıcı içi iz denetleyicisi (ADR-0031) |
 | /kaydettiklerim | Kaydedilenler |
