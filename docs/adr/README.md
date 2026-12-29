@@ -53,5 +53,6 @@ ADR-0001..0020 plan.md bölüm 1'deki K-01..K-20 kararlarından türetildi ve "K
 | [0047](0047-dar-yayin.md) | Dar yayın: Ara, Yazma, `/tespit` ve Kaydettiklerim kapalı | Kabul edildi (orkestra kararı, 26 Aralık 2026). İlk yayında `/kazu`, `/kazu/yol` ve Rehberler açık. ADR-0038 madde 8'in Ara'yı çekirdek sayan ve uçları açık bırakan kısmını değiştirir; hesabın kendi kaydını okuması, indirmesi ve silmesi açık kalır. |
 | [0048](0048-merkez-yol-haritasi.md) | Tez öğrencisinin merkezi yol haritasıdır, ekranda tek soru durur | Kabul edildi (orkestra kararı, 28 Aralık 2026), geri alınabilir. ADR-0041'in "merkez `/kazu`" sözünü tez öğrencisi için değiştirir; yazım masası bir aşamanın aracı olur, tez olmayan metin masayı doğrudan açar. |
 | [0049](0049-hesapsiz-ilk-yayin.md) | İlk yayında hesap ve sunucuda saklanan kişisel veri yoktur | Kabul (yetki devriyle orkestra kararı, 30 Aralık 2026). ADR-0033 ön koşul 1, saklanan veri için sürer; hesapsız yayında geçici işlenen IP istisna edilir. |
+| [0050](0050-universite-kurallari.md) | Üniversite kuralları kaynaklı, alıntılı ve iki kez okunmuş veri kümesidir | Kabul (Tarık'ın isteği, uygulama orkestra kararı, 30 Aralık 2026). |
 
 Yeni ADR: sıradaki numarayla, aynı bölüm düzeniyle; sözleşme değişikliği isteyen her istek (docs/istekler/) bir ADR ile sonuçlanır.
