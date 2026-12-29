@@ -6,13 +6,14 @@ import { kunye } from './kunye.ts';
 import { ModulGezinmesi } from './ModulGezinmesi.tsx';
 import type { KabukOturumu } from './oturum.ts';
 import { hukukiBelgeler } from './rotalar.ts';
-import { gorunenModuller, modulGorunur } from './yayin.ts';
+import { gorunenModuller, hesapAcik, modulGorunur } from './yayin.ts';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 import './kabuk.css';
 
 /**
  * Product shell: skip link, top bar, Hedefim slot, module tabs, footer with company particulars. `oturum` is
- * optional: undefined lets the Hedefim slot read the session itself, null renders the guest state.
+ * optional: undefined lets the Hedefim slot read the session itself, null renders the guest state. Without accounts
+ * (ADR-0049) there is no slot.
  */
 export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: KabukOturumu | null }) {
   const t = ortak();
@@ -37,7 +38,7 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
             <Link href="/fiyatlar">{t.gezinme.fiyatlar}</Link>
             <Link href="/tr">{t.gezinme.arge}</Link>
           </nav>
-          <Hedefim oturum={oturum} />
+          {hesapAcik() ? <Hedefim oturum={oturum} /> : null}
         </div>
         <ModulGezinmesi etiket={t.gezinme.moduller} sekmeler={sekmeler} />
       </header>

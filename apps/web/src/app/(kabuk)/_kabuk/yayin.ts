@@ -65,10 +65,20 @@ export function gizliModuller(env: Env = process.env): ReadonlySet<Modul> {
 export const modulGorunur = (modul: Modul, env: Env = process.env) => !gizliModuller(env).has(modul);
 
 /**
- * Storing /kazu documents in the account (ADR-0042 item 9) stays hidden in production until the privacy notice, the
- * processing inventory and the PostgreSQL log setting are done; then set KAZUIST_KAZU_HESAP=1.
+ * Accounts (ADR-0049). Only KAZUIST_HESAP=1 opens them in production; empty counts as open in development and test alone,
+ * and any other value closes them everywhere. While closed the server has no database, Valkey or mail: account and
+ * payment pages and every endpoint but health and version answer 404 (server/hesap-kapisi.ts), no page reads a session,
+ * and nothing in the site offers to sign in.
  */
-export const kazuHesabiAcik = (env: Env = process.env) => !uretimMi(env) || env.KAZUIST_KAZU_HESAP === '1';
+export const hesapAcik = (env: Env = process.env) =>
+  env.KAZUIST_HESAP === '1' || (!env.KAZUIST_HESAP && !uretimMi(env));
+
+/**
+ * Storing /kazu documents in the account (ADR-0042 item 9) stays hidden in production until the privacy notice, the
+ * processing inventory and the PostgreSQL log setting are done; then set KAZUIST_KAZU_HESAP=1. Needs accounts.
+ */
+export const kazuHesabiAcik = (env: Env = process.env) =>
+  hesapAcik(env) && (!uretimMi(env) || env.KAZUIST_KAZU_HESAP === '1');
 
 /** URL root of each deferred module. */
 export const ertelenenKokler: Record<ErtelenenModul, string> = {

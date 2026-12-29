@@ -4,6 +4,7 @@ import { gecerliOnaylar } from '../_alan/kart.ts';
 import { onayKuyrugu } from '../_alan/onay.ts';
 import { tumDesteler } from '../_veri/desteler.ts';
 import { doldur, oyunMetni, tarihTr, tr } from '../_bilesen/metin.ts';
+import { hesapAcik } from '../../(kabuk)/_kabuk/yayin.ts';
 import styles from '../pratik.module.css';
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 
 /** Editors and administrators only. A missing session, a missing role or any failure reads as "no access". */
 async function editorMu(): Promise<boolean> {
+  if (!hesapAcik()) return false;
   try {
     const { getAuthContext } = await import('@/server/auth/context.ts');
     const { resolvePrincipal } = await import('@/server/auth/guard.ts');
