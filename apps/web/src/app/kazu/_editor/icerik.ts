@@ -55,3 +55,31 @@ export function kelimeler(doc: PmNode): { metin: number; dipnot: number } {
   });
   return { metin, dipnot };
 }
+
+/** The section an empty line stands in: its heading, and whether nothing is written in it yet. Null before a heading. */
+export function bolumYeri(doc: PmNode, yer: number): { baslik: string; bos: boolean } | null {
+  let baslik: string | null = null;
+  let bos = true;
+  let bitti = false;
+  doc.forEach((d, p) => {
+    if (bitti) return;
+    if (d.type.name === 'heading') {
+      if (p > yer) {
+        bitti = true;
+        return;
+      }
+      baslik = d.textContent;
+      bos = true;
+    } else if (d.textContent.trim()) bos = false;
+  });
+  return baslik === null ? null : { baslik, bos };
+}
+
+/** Something stands on the page besides the headings it opened with. */
+export function yaziVar(doc: PmNode): boolean {
+  let v = false;
+  doc.forEach((d) => {
+    if (d.type.name !== 'heading' && d.textContent.trim()) v = true;
+  });
+  return v;
+}

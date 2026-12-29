@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { kurHazir } from './_kazu-yol.ts';
 
 /**
  * WCAG 2.4.11 (AA): what has the keyboard focus is not entirely covered. /kazu and /kazu/yol are a fixed layer over
@@ -46,7 +47,7 @@ for (const width of [375, 1440]) {
 
     test('/kazu/yol', async ({ page }) => {
       await page.goto('/kazu/yol');
-      await expect(page.getByRole('button', { name: 'Yol haritamı çıkar' })).toBeEnabled();
+      await kurHazir(page);
       expect(await hiddenStops(page)).toEqual([]);
     });
 

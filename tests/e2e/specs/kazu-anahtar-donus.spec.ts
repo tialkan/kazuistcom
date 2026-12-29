@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { asamaAc } from './_kazu-yol.ts';
+import { asamaAc, kurulum } from './_kazu-yol.ts';
 
 /** From Kazu to the key page and back to the same work (council finding B8). */
 const ANAHTAR = 'sk-or-v1-test-0000000000000000000000000000000000';
@@ -39,8 +39,7 @@ test('the desk: the saved draft opens again with one click and Kazu can be asked
 test('the journey: back to the journey', async ({ page }) => {
   await kuralIzin(page);
   await page.goto('/kazu/yol');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page);
   await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await page.getByRole('link', { name: 'Anahtarınızı ekleyin' }).first().click();
   await anahtarKaydet(page);

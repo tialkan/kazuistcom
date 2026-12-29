@@ -78,7 +78,7 @@ test('a footnote can be added from the toolbar, and Tab leaves the note', async 
   await startWriting(page, info);
   await page.keyboard.type('Cümle.');
   // The toolbar is one tab stop: Shift+Tab goes into it, the arrows go to the tool.
-  await moveTo(page, button(page, 'Başlık 1'), info, 'Shift+Tab');
+  await moveTo(page, button(page, 'Bölüm başlığı, Başlık 1'), info, 'Shift+Tab');
   await moveTo(page, button(page, 'Dipnot ekle'), info, 'ArrowRight');
   await page.keyboard.press('Enter');
   await expect(note(page)).toBeFocused();
@@ -86,7 +86,7 @@ test('a footnote can be added from the toolbar, and Tab leaves the note', async 
   await moveTo(page, button(page, 'Metne dön'), info);
   await page.keyboard.press('Enter');
   await expect(editor(page)).toBeFocused();
-  await expect(editor(page).locator('p').first()).toContainText('Cümle.');
+  await expect(editor(page).locator('p', { hasText: 'Cümle.' })).toHaveCount(1);
 });
 
 /**
@@ -110,21 +110,21 @@ test('the toolbar is one tab stop; arrows, Home and End move inside it and it ke
 }, info) => {
   await startWriting(page, info);
   await expect(toolbar(page).locator('button[tabindex="0"]')).toHaveCount(1);
-  await moveTo(page, button(page, 'Başlık 1'), info, 'Shift+Tab');
+  await moveTo(page, button(page, 'Bölüm başlığı, Başlık 1'), info, 'Shift+Tab');
   await page.keyboard.press('End');
   await expect(button(page, 'Yinele')).toBeFocused();
   await page.keyboard.press('ArrowRight');
-  await expect(button(page, 'Başlık 1')).toBeFocused();
+  await expect(button(page, 'Bölüm başlığı, Başlık 1')).toBeFocused();
   await page.keyboard.press('ArrowLeft');
   await expect(button(page, 'Yinele')).toBeFocused();
   await page.keyboard.press('Home');
   await page.keyboard.press('ArrowRight');
-  await expect(button(page, 'Başlık 2')).toBeFocused();
+  await expect(button(page, 'Alt başlık, Başlık 2')).toBeFocused();
   // One more press leaves the toolbar, and coming back leads to the tool used last.
   await page.keyboard.press('Shift+Tab');
   await expect(toolbar(page).locator(':focus')).toHaveCount(0);
   await page.keyboard.press('Tab');
-  await expect(button(page, 'Başlık 2')).toBeFocused();
+  await expect(button(page, 'Alt başlık, Başlık 2')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(toolbar(page).locator(':focus')).toHaveCount(0);
 });
@@ -137,11 +137,11 @@ test('Alt+F10 goes from the text to the toolbar and Escape back to the same plac
   await expect(editor(page)).toHaveAccessibleDescription(/Alt\+F10/);
   await page.keyboard.type('Bir iki.');
   await page.keyboard.press('Alt+F10');
-  await expect(button(page, 'Başlık 1')).toBeFocused();
+  await expect(button(page, 'Bölüm başlığı, Başlık 1')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(editor(page)).toBeFocused();
   await page.keyboard.type(' Üç.');
-  await expect(editor(page).locator('p').first()).toHaveText('Bir iki. Üç.');
+  await expect(editor(page).locator('p', { hasText: 'Bir iki. Üç.' })).toHaveCount(1);
 });
 
 test('Escape and then Tab leave a list without changing it, and the page says what Tab does there', async ({

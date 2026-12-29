@@ -263,11 +263,6 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   height: 34px;
   width: auto;
 }
-.kzw-yollar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .kzw-basla,
 .kzw-yol {
   display: inline-grid;
@@ -289,29 +284,40 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 .kzw-yol > [aria-hidden='true'] {
   visibility: hidden;
 }
-/* The first thing to do: the way through the thesis. */
+.kzw a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+/* The way in stands on the slip, under what it is for: one button, and the desk as a link. */
+.kzw-yollar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 12px 0 6px;
+}
 .kzw-yol {
   padding: 10px 20px;
   background: #fcd322;
   color: #1d1d1d;
-  font-size: 16px;
+  font-size: 17px;
 }
 .kzw-yol:hover {
   background: #ffe066;
 }
 .kzw-basla {
-  padding: 10px 16px;
-  /* a ground of its own: on a phone the text lies over the turning sun */
-  background: #1d1d1d;
-  color: #fff;
-  font-size: 14px;
+  color: var(--kz-color-text);
+  font-family: var(--kz-font-body);
+  font-size: 15px;
+  font-weight: 600;
 }
-.kzw-basla:hover {
-  background: #3a3a3a;
+.kzw-soz .kzw-basla {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.kzw a:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
+.kzw .kzw-soz a:focus-visible {
+  outline-color: var(--kz-color-text);
+  outline-offset: 2px;
 }
 /* The legal texts and the other pages, on the sand: the shell's footer is not seen here. */
 .kzw:has(.kzw-alt) {
@@ -385,18 +391,6 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 .kzw .kzw-soz p + p {
   margin-top: 6px;
 }
-.kzw-soz .kzw-konu {
-  display: inline-block;
-  padding: 4px 0;
-  color: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.kzw-soz .kzw-konu:focus-visible {
-  outline: 3px solid var(--kz-color-text);
-  outline-offset: 2px;
-}
 /* No free sky beside the sun: the slip lies on the foot of the mountain, above the letters. */
 @media (max-width: 1000px), (max-height: 560px) {
   .kzw-soz {
@@ -420,17 +414,6 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   }
   .kzw-logo {
     height: 24px;
-  }
-  .kzw-yollar {
-    gap: 6px;
-  }
-  .kzw-yol {
-    padding: 4px 12px;
-    font-size: 14px;
-  }
-  .kzw-basla {
-    padding: 4px 10px;
-    font-size: 13px;
   }
   .kzw:has(.kzw-alt) {
     --kzw-alt: 88px;
@@ -462,13 +445,18 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
     margin-top: 3px;
   }
 }
-@media (max-height: 560px) {
-  .kzw .kzw-soz p:nth-last-child(-n + 2) {
-    display: inline;
+/* Too low for everything: what is said again on the next page goes. */
+@media (max-height: 560px), (max-width: 360px) {
+  .kzw .kzw-soz .kzw-anahtarsiz {
+    display: none;
   }
-  .kzw-soz .kzw-konu {
-    margin-left: 6px;
-    padding: 2px 0;
+  .kzw-yollar {
+    row-gap: 0;
+    margin: 6px 0 0;
+  }
+  .kzw-yol {
+    padding: 4px 12px;
+    font-size: 16px;
   }
 }
 

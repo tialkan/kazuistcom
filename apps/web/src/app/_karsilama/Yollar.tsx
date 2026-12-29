@@ -28,7 +28,7 @@ function Yol({
 }
 
 /**
- * The two ways in: the journey first, then the desk. A student who left something in this browser goes on where they were
+ * The way in, on the slip that says what it leads to: the journey, and the desk as a plain link after it. A student who left something in this browser goes on where they were
  * (kayitli.ts, `girisler`). Looked up after the first paint and
  * never sent anywhere (kayitli.ts).
  */

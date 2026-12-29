@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 /** The width under which the panel sits below the text instead of beside it; the same number is in kazu.css. */
-const DAR = '(max-width: 900px)';
+export const DAR = '(max-width: 900px)';
 /** A toolbar of the browser takes less than this, an on-screen keyboard more. */
 const KLAVYE = 150;
 export const darEkran = () => window.matchMedia(DAR).matches;

@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
-import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
+import { EditorContent, useEditor, useEditorState, type Editor } from '@tiptap/react';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
-import { BOS_CALISMA, type Calisma, type PmDugum } from '../_cekirdek/analiz.ts';
+import { BOS_CALISMA, calismaBos, type Calisma, type PmDugum } from '../_cekirdek/analiz.ts';
 import { imza, type Icerik } from '../_cekirdek/hesap.ts';
 import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
+import { sonYazilan } from '../_cekirdek/masa-isi.ts';
 import { atlananCevap, cevaplariCoz } from '../_cekirdek/yorum.ts';
 import { AracCubugu, type Arac, type AracOdagi } from '../_editor/AracCubugu.tsx';
 import { BASLIKLAR, seviye } from '../_editor/baslik.ts';
@@ -22,7 +23,7 @@ import {
 import { DipnotCubugu } from '../_editor/DipnotCubugu.tsx';
 import { eklentiler } from '../_editor/eklentiler.ts';
 import { darEkran, useGorunenAlan } from '../_editor/gorunen-alan.ts';
-import { kelimeler } from '../_editor/icerik.ts';
+import { bolumYeri, kelimeler, yaziVar } from '../_editor/icerik.ts';
 import { kimliklendir } from '../_editor/kimlik.ts';
 import { DoluUyarisi, SekmeUyarisi, YedekSatiri, type Devir } from '../_editor/Koruma.tsx';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
@@ -38,6 +39,12 @@ import { oku, tarihYaz, type MasaOlaylari, type Taslak } from './taslak.ts';
 
 /** Id of the line that tells how to leave the text by keyboard. */
 const IPUCU = 'kazu-klavye-ipucu';
+/** What an empty section says: the ones that are written last tell so, the line being written invites. */
+const bolumIpucu = ({ editor, pos, hasAnchor }: { editor: Editor; pos: number; hasAnchor: boolean }) => {
+  const yer = bolumYeri(editor.state.doc, pos);
+  const son = yer?.bos ? sonYazilan(yer.baslik) : null;
+  return son ? tr.yazi[son] : hasAnchor ? tr.yazi.yerTutucu : '';
+};
 /** Room left under the line being written when the on-screen keyboard opens, about one line. */
 const SATIR = 24;
 /** How long a handover waits for the account copy before letting go of the draft. */
@@ -150,7 +157,7 @@ export function Masa({
   };
   const editor = useEditor({
     immediatelyRender: false,
-    extensions: eklentiler(tr.yazi.yerTutucu),
+    extensions: eklentiler(bolumIpucu),
     content: icerik,
     editable: kilit.sahip(),
     editorProps: {
@@ -187,6 +194,7 @@ export function Masa({
             q: e.isActive('blockquote'),
             madde: e.isActive('listItem'),
             kelime: kelimeler(e.state.doc),
+            yaziVar: yaziVar(e.state.doc),
             dipnotEklenir: dipnotEklenebilir(e.state),
             notlar: dipnotlar(e.state.doc).map(({ id, sira, node }) => ({
               id,
@@ -197,18 +205,19 @@ export function Masa({
           }
         : null,
   });
-  // The text takes the focus as soon as it opens (WCAG 2.4.3): the first empty paragraph, or the end of a full text. A
-  // tab that only reads puts it on the page, which can then be scrolled.
+  // The text takes the focus as soon as it opens (WCAG 2.4.3): the first empty paragraph of a section that
+  // is not written last, or the end of a full text. A tab that only reads puts it on the page, which can then be scrolled.
   const sayfa = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!editor) return;
     if (!editor.isEditable) return sayfa.current?.focus();
-    let yer: number | null = null;
-    editor.state.doc.descendants((d, p) => {
-      if (yer === null && d.type.name === 'paragraph' && !d.content.size) yer = p + 1;
-      return yer === null;
+    const { doc } = editor.state;
+    const boslar: number[] = [];
+    doc.descendants((d, p) => {
+      if (d.type.name === 'paragraph' && !d.content.size) boslar.push(p);
     });
-    editor.commands.focus(yer ?? 'end');
+    const yer = boslar.find((p) => !sonYazilan(bolumYeri(doc, p)?.baslik ?? '')) ?? boslar[0];
+    editor.commands.focus(yer === undefined ? 'end' : yer + 1);
   }, [editor]);
   // The on-screen keyboard and the panel do not fit on a phone together: while the text is written it gets the room.
   useGorunenAlan(
@@ -431,11 +440,13 @@ export function Masa({
   );
   const kapali = !yazabilir;
   const basliklar: Arac[] = BASLIKLAR.map((n) => {
-    const ad = yazim.baslik.duzey.replace('{n}', String(n));
+    // The first two carry the name of what they make; the level is the one of Word.
+    const duzey = yazim.baslik.duzey.replace('{n}', String(n));
+    const yazi = n === 1 ? yazim.baslik.bolum : n === 2 ? yazim.baslik.alt : null;
     return {
-      ad,
-      yazi: String(n),
-      ...(n === 1 ? { grup: yazim.baslik.etiket } : {}),
+      ad: yazi ? `${yazi}, ${duzey}` : duzey,
+      ...(yazi ? { yazi } : {}),
+      ...(n > 2 ? { ek: true } : {}),
       ipucu: yazim.baslik.kisayol.replaceAll('{n}', String(n)),
       kisayol: `Control+Alt+${n} Meta+Alt+${n}`,
       basili: durum?.baslik === n,
@@ -448,19 +459,27 @@ export function Masa({
   });
   const araclar: Arac[] = [
     ...basliklar,
-    ...bicimler.map(([k, ad, yap], i) => ({ ad, yap, basili: !!durum?.[k], kapali, ayrac: i === 0 })),
+    ...bicimler.map(([k, ad, yap], i) => ({
+      ad,
+      yap,
+      basili: !!durum?.[k],
+      kapali,
+      ayrac: i === 0,
+      ek: i > 0,
+    })),
     {
       ad: yazim.dipnot.ekle,
       ipucu: yazim.dipnot.kisayol,
       kisayol: 'Control+Alt+F Meta+Alt+F',
+      ek: true,
       kapali: kapali || !durum?.dipnotEklenir,
       yap: () => {
         const id = editor ? dipnotEkle(editor) : null;
         if (id !== null) dipnot.yazmayaAc(id);
       },
     },
-    { ad: tr.arac.geri, yap: () => zincir()?.undo().run(), kapali, ayrac: true },
-    { ad: tr.arac.ileri, yap: () => zincir()?.redo().run(), kapali },
+    { ad: tr.arac.geri, yap: () => zincir()?.undo().run(), kapali, ayrac: true, ek: true },
+    { ad: tr.arac.ileri, yap: () => zincir()?.redo().run(), kapali, ek: true },
   ];
 
   return (
@@ -558,6 +577,7 @@ export function Masa({
         ref={arac}
         etiket={tr.arac.etiket}
         araclar={araclar}
+        fazla={{ ac: tr.arac.fazla, kapat: tr.arac.az }}
         onCik={() => editor?.commands.focus()}
       />
       {editor && yazabilir && dipnot.acik && acikNot ? (
@@ -581,7 +601,8 @@ export function Masa({
       <div className="kazu-govde">
         {/* Read only, nothing inside takes the keyboard: the page itself must, so it can be scrolled. */}
         <div className="kazu-sayfa" ref={sayfa} tabIndex={yazabilir ? undefined : 0}>
-          {kaydeder && !dolu ? (
+          {/* An empty desk has nothing to back up. */}
+          {kaydeder && !dolu && (durum?.yaziVar || !calismaBos(calisma)) ? (
             <YedekSatiri hesapta={hesap.durum?.t === 'kaydedildi'} taslak={taslak} />
           ) : null}
           <EditorContent editor={editor} />

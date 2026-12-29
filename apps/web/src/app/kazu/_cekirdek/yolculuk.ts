@@ -226,6 +226,23 @@ function veriGecildi(y: Yolculuk): boolean {
   return sonra.length > 0 || (!!y.tamam.izinler && !y.isler[yayinaDayali(y) ? KAYNAK_SORULDU : VERI_SORULDU]);
 }
 
+/**
+ * Somebody can have asked for a correction: there is an advisor, or a stage behind the student that needs one. Before
+ * that "I got corrections" is a word a beginner cannot place.
+ */
+export const duzeltmeGelir = (y: Yolculuk): boolean =>
+  !y.durumSoruldu || Object.keys(y.tamam).some((id) => id !== 'dersler' && id !== 'yeterlik');
+
+/** Where the student is on the whole way, and the stages that come next; null when nothing is left to do. */
+export function yolSeridi(y: Yolculuk): { yer: number; toplam: number; duraklar: readonly Asama[] } | null {
+  const s = simdiki(y);
+  if (!s) return null;
+  const liste = gorunenAsamalar(y);
+  const yer = liste.findIndex((a) => a.id === s.id);
+  const sonra = liste.filter((a, i) => i > yer && !y.tamam[a.id]).slice(0, 2);
+  return { yer: yer + 1, toplam: liste.length, duraklar: [s, ...sonra] };
+}
+
 /** The stages this student sees: what is collected and analysed is asked once its source is known. */
 export const gorunenAsamalar = (y: Yolculuk): readonly Asama[] =>
   ASAMALAR[y.duzey].filter((a) => a.id !== 'veri' || veriKaynaklari(y).length > 0);
@@ -269,19 +286,33 @@ const veriBitti = (y: Yolculuk) => !!y.tamam.veri || veriGecildi(y);
 export const sorulanAsamalar = (d: Duzey): AsamaId[] =>
   ASAMALAR[d].map((a) => a.id).filter((id) => id !== 'izinler' && id !== 'veri' && id !== 'sonrasi');
 
+/** Set by the setup when there is no topic yet or the student is not sure of it. */
+const KONUSUZ = 'kur.konusuz';
+/** The first job is to find a topic: nothing was written about one, and the student has not said that there is one. */
+export const konuAranir = (y: Yolculuk): boolean =>
+  !!y.isler[KONUSUZ] && !y.tamam.konu && !(y.alanlar[SORU] ?? '').trim();
+/** The answer as the setup shows it again: true without a topic, null when a journey was never asked. */
+export const konuDurumu = (y: Yolculuk): boolean | null =>
+  konuAranir(y) ? true : y.isler[KONUSUZ] || y.tamam.konu || (y.alanlar[SORU] ?? '').trim() ? false : null;
+export function konusuzYaz(y: Yolculuk, konusuz: boolean): Yolculuk {
+  const isler = Object.fromEntries(Object.entries(y.isler).filter(([k]) => k !== KONUSUZ));
+  return { ...y, isler: konusuz ? { ...isler, [KONUSUZ]: true } : isler };
+}
+
 /** Setup or change of programme, semester and finished stages; everything else the student wrote stays. */
 export function kur(
   y: Yolculuk | null,
   duzey: Duzey,
   yariyil: number,
   bitenler: readonly AsamaId[],
-  ek: { sayilmayan?: number; disiplin?: Disiplin | null } = {},
+  ek: { sayilmayan?: number; disiplin?: Disiplin | null; konusuz?: boolean | null } = {},
 ): Yolculuk {
   const eski = y ?? yeniYolculuk(duzey, yariyil);
   const sorulan = new Set(sorulanAsamalar(duzey));
   let yeni = eski;
   if (ek.sayilmayan !== undefined)
     yeni = alanYaz(yeni, 'kur.sayilmayan', ek.sayilmayan ? String(ek.sayilmayan) : '');
+  if (typeof ek.konusuz === 'boolean') yeni = konusuzYaz(yeni, ek.konusuz);
   if (ek.disiplin !== undefined) yeni = alanYaz(yeni, 'kur.disiplin', ek.disiplin ?? '');
   return {
     ...yeni,
@@ -625,7 +656,8 @@ export const donemIsleri = (y: Yolculuk): readonly DonemIsi[] => [
   ...(yontemDersiSirada(y) ? (['yontemDersi'] as const) : []),
   ...(y.duzey !== 'yl' && y.tamam.oneri && !y.tamam.izleme && !y.tamam.teslim ? (['izleme'] as const) : []),
   'kayit',
-  'gorusme',
+  // Without an advisor there is nobody to meet every month.
+  ...(y.durumSoruldu && !y.tamam.danisman ? [] : (['gorusme'] as const)),
   'ozet',
 ];
 export const donemAnahtari = (y: Yolculuk, is: DonemIsi) => `donem.${y.yariyil}.${is}`;

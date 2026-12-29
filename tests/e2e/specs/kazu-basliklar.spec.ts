@@ -7,13 +7,19 @@ import { basliklar, kayitliBelge } from './_pano.ts';
 /** Five heading levels on the /kazu desk: toolbar, keyboard, outline and the Word file. */
 const metin = (page: Page) => page.getByRole('textbox', { name: 'Metin', exact: true });
 const dugme = (page: Page, n: number) =>
-  page.getByRole('toolbar').getByRole('button', { name: `Başlık ${n}`, exact: true });
+  page.getByRole('toolbar').getByRole('button', { name: new RegExp(`Başlık ${n}$`) });
 
 async function yeni(page: Page) {
   await page.goto('/kazu');
   await page.getByRole('radio', { name: 'Tez' }).click();
   await page.getByRole('button', { name: 'Yazmaya başla' }).click();
   await page.locator('.kazu-metin h2:has-text("Giriş") + p').click();
+}
+
+/** On a narrow screen the deeper levels stand behind "more". */
+async function hepsi(page: Page) {
+  const fazla = page.getByRole('toolbar').getByRole('button', { name: 'Daha fazla' });
+  if (await fazla.isVisible()) await fazla.click();
 }
 
 async function bes(page: Page, yol: 'dugme' | 'tus') {
@@ -83,6 +89,12 @@ for (const width of WIDTHS)
   test(`the toolbar with five levels fits at ${width} px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 800 });
     await yeni(page);
+    // Nothing hides beside the screen, and the label says what the button makes.
+    await expect(dugme(page, 1)).toHaveText('Bölüm başlığı');
+    for (const b of await page.getByRole('toolbar').getByRole('button').all())
+      await expect(b).toBeInViewport({ ratio: 1 });
+    await hepsi(page);
+    await page.locator('.kazu-metin h2:has-text("Giriş") + p').click();
     await bes(page, 'tus');
     await axeGate(page, info, `desk with five levels at ${width}`);
     await info.attach(`levels ${width}.png`, { body: await page.screenshot(), contentType: 'image/png' });

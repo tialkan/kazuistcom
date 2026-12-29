@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { asamaAc } from './_kazu-yol.ts';
+import { asamaAc, kurulum } from './_kazu-yol.ts';
 import { kayitliMetin } from './_kazu-depo.ts';
 
 /**
@@ -49,8 +49,7 @@ async function kur(
 
 async function konuAsamasi(page: Page) {
   await page.goto('/kazu/yol');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page);
   await asamaAc(page, /Tez konusu ve araştırma sorusu/);
 }
 

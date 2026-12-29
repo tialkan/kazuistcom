@@ -70,7 +70,9 @@
     "kazuAc": "Kazu'yu aç",
     "kazuKapat": "Kazu'yu kapat",
     "word": "Word olarak indir",
-    "hazirlaniyor": "Hazırlanıyor"
+    "hazirlaniyor": "Hazırlanıyor",
+    "fazla": "Daha fazla",
+    "az": "Daha az"
   },
   "durum": {
     "bekliyor": "Kaydediliyor",
@@ -80,7 +82,11 @@
   },
   "yazi": {
     "yerTutucu": "Yazmaya buradan başlayın.",
-    "etiket": "Metin"
+    "etiket": "Metin",
+    "ozet": "Özet en son yazılır.",
+    "giris": "Giriş bölümlerden sonra yazılır.",
+    "sonuc": "Sonuç bölümlerden sonra yazılır.",
+    "kaynakca": "Kaynakça en sonda düzenlenir."
   },
   "iskeletVeri": {
     "1": "Özet",
@@ -301,8 +307,13 @@
         "itiraz": "İddianıza en güçlü itirazı yazın",
         "itirazCevap": "En güçlü itiraza cevabınızı yazın",
         "tur": "{ad}. düzeltme turunu yapın",
-        "kontrol": "Teslim öncesi kontrolü bitirin"
-      }
+        "kontrol": "Teslim öncesi kontrolü bitirin",
+        "sorunYoldan": "Yol haritanızdaki soruyu iddia kartına alın"
+      },
+      "yolda": "Yol haritanızda şimdi",
+      "masada": "Masada sıradaki iş",
+      "yer": "Bu masa, yol haritanızdaki \"{ad}\" aşamasının aracıdır (aşama {n} / {t}). Aşağıdaki sekiz adım o aşamanın içindedir.",
+      "once": "Yol haritanızda önce başka bir iş var. Masada hazırlık yapabilirsiniz."
     },
     "isTuru": {
       "baslik": "Ne yazıyoruz?",
@@ -314,6 +325,16 @@
       },
       "adsiz": "Geçici başlığınız yok. Yukarıdaki başlık alanına bir cümle yazın; sonra değiştirirsiniz.",
       "ad": "Geçici başlığınız: {ad}"
+    },
+    "ne": {
+      "1": "Metnin türü ve geçici başlığı",
+      "2": "Araştırma sorunuz ve bir cümlelik cevabınız",
+      "3": "Kim ne demiş, siz hangisine dayanıyorsunuz",
+      "4": "Bölümlerin sırası",
+      "5": "Eksikleri not ederek yazılan ilk kaba metin",
+      "6": "İddianızı en zor yerinden deneme",
+      "7": "Önce iddia, en son yazım yanlışları",
+      "8": "Eksik ve tutarsız kalanlar"
     }
   },
   "disiplin": {
@@ -406,18 +427,81 @@
       }
     },
     "kur": {
-      "soru": "Tezinizde neredesiniz?",
-      "alt": "Programınız, yarıyılınız ve bitirdikleriniz yeterli. Alanınızı da seçerseniz Kazu soruları ona göre sorar.",
-      "kayitli": "Bu cihazda kayıtlı yol haritanız varsa bu form yerine o açılır.",
-      "duzey": "Programınız",
-      "duzeyIpucu": "Tezsiz yüksek lisans, sanatta yeterlik ve uzmanlık eğitimi (tıp, diş hekimliği, eczacılık) için yol haritası henüz yok; buradaki aşamalar ve süreler onlara uymaz.",
-      "yariyil": "Kaçıncı yarıyıldasınız?",
-      "yariyilIpucu": "Derslerin başladığı dönemden itibaren, süreden sayılmayanlarla birlikte sayın. Kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz (Yönetmelik m. {program}).",
-      "sayilmayan": "Bunların kaçı süreden sayılmıyor?",
-      "sayilmayanYok": "Hiçbiri",
-      "sayilmayanIpucu": "Yalnız enstitünün karar verdiği yarıyılları yazın: doğum sonrası ek süre (Yönetmelik m. 35/9), afet ya da salgında ek süre (m. 35/8), enstitünüzün kuralı süreden saymıyorsa kayıt dondurma. Kendiliğinizden kayıt yaptırmadığınız yarıyıl bunlara girmez. Nedenini sormuyoruz.",
-      "bitenler": "Hangilerini bitirdiniz?",
-      "bitenlerIpucu": "Bitirdiğinizden emin olduklarınızı işaretleyin. Hiçbirini bitirmediyseniz \"Hiçbiri\" seçeneğini işaretleyin. Sonra değiştirebilirsiniz.",
+      "ilerleme": "Soru {n}",
+      "giris": "Birkaç kısa soruyla size göre bir yol çıkarıyoruz. Cevaplarınızı sonra değiştirebilirsiniz.",
+      "kayitli": "Bu cihazda kayıtlı yol haritanız varsa bu sorular yerine o açılır.",
+      "onceki": "Önceki soru",
+      "devam": "Devam et",
+      "gec": "Şimdi geç",
+      "kurumHata": "Adını yazın ya da bu soruyu geçin.",
+      "konu": {
+        "soru": "Tez konunuz belli mi?",
+        "ipucu": "Belli değilse yolunuz konu bulmakla başlar.",
+        "var": "Evet, konum belli",
+        "yok": "Hayır, yok ya da emin değilim"
+      },
+      "duzey": {
+        "soru": "Hangi programdasınız?",
+        "ipucu": "Aşamalar ve en uzun süreler programa göre değişir.",
+        "aciklama": {
+          "yl": "Dersler ve bir tez",
+          "dr": "Yüksek lisansı bitirip doktoraya girdim",
+          "drl": "Lisanstan sonra doğrudan doktoraya girdim"
+        },
+        "baska": "Başka bir program",
+        "baskaMetin": "Tezsiz yüksek lisans, sanatta yeterlik ve uzmanlık eğitimi (tıp, diş hekimliği, eczacılık) için yol haritası henüz yok. Buradaki aşamalar ve süreler onlara uymaz. Yazım masasını yine de kullanabilirsiniz.",
+        "baskaMasa": "Yazım masasını aç"
+      },
+      "yariyil": {
+        "soru": "Kaçıncı yarıyıldasınız?",
+        "ipucu": "Derslerin başladığı dönemden itibaren, süreden sayılmayanlarla birlikte sayın. Kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz (Yönetmelik m. {program}).",
+        "sec": "{n}. yarıyıl",
+        "emin": "Emin değilim, birlikte sayalım",
+        "yil": "Derslere hangi öğretim yılında başladınız?",
+        "donem": "Hangi dönemde?",
+        "secin": "Seçin",
+        "guz": "Güz",
+        "bahar": "Bahar",
+        "sonuc": "Buna göre {n}. yarıyıldasınız.",
+        "varsayim": "Güz dönemini eylülde, bahar dönemini şubatta başlamış sayıyoruz. Bilimsel hazırlıkta geçen dönemleri çıkarın.",
+        "al": "Evet, {n}. yarıyıl",
+        "olmaz": "Bu başlangıçla yarıyıl sayılamıyor. Yılı ve dönemi denetleyin ya da yukarıdan seçin."
+      },
+      "sayilmayan": {
+        "soru": "Süreden sayılmayan yarıyılınız var mı?",
+        "ipucu": "Yalnız enstitünün karar verdiği yarıyılları sayın: doğum sonrası ek süre (Yönetmelik m. 35/9), afet ya da salgında ek süre (m. 35/8), enstitünüzün kuralı süreden saymıyorsa kayıt dondurma. Kendiliğinizden kayıt yaptırmadığınız yarıyıl bunlara girmez. Nedenini sormuyoruz.",
+        "yok": "Hayır, yok",
+        "bilmiyorum": "Bilmiyorum",
+        "var": "{n} yarıyıl",
+        "bilinmiyor": "Bilmiyorsunuz, hiçbiri düşülmedi. Enstitünüze sorun."
+      },
+      "alan": {
+        "soru": "Alanınız hangisine yakın?",
+        "ipucu": "Kazu'nun soruları ve yazım adımları alana göre değişir."
+      },
+      "universite": {
+        "soru": "Hangi üniversitedesiniz?",
+        "ipucu": "Üniversitenizin süreleri ve koşulları farklı olabilir. Seçiminiz bu tarayıcıda kalır.",
+        "etiket": "Üniversitenizin adı",
+        "hata": "Listeden bir üniversite seçin ya da bu soruyu geçin."
+      },
+      "enstitu": {
+        "soru": "Hangi enstitüdesiniz?",
+        "ipucu": "Teslim, yayın ve benzerlik kuralını çoğu kez enstitü belirler.",
+        "etiket": "Enstitünüzün adı"
+      },
+      "anabilimDali": {
+        "soru": "Hangi anabilim dalındasınız?",
+        "ipucu": "Bazı anabilim dallarının ayrı kuralı vardır.",
+        "etiket": "Anabilim dalınızın adı"
+      },
+      "bitenler": {
+        "soru": "Hangilerini bitirdiniz?",
+        "ipucu": "Bitirdiğinizden emin olduklarınızı işaretleyin.",
+        "yaDa": "ya da",
+        "hicbiri": "Hiçbiri",
+        "secin": "Bitirdiklerinizi işaretleyin. Hiçbirini bitirmediyseniz \"Hiçbiri\" seçeneğini işaretleyin."
+      },
       "biten": {
         "danisman": "Danışmanım atandı",
         "konu": "Tez konum enstitüde kesinleşti",
@@ -432,11 +516,38 @@
       "bitenYl": {
         "oneri": "Tez önerim ya da konu formum onaylandı"
       },
-      "yaDa": "ya da",
-      "hicbiri": "Hiçbiri",
-      "secin": "Bitirdiklerinizi işaretleyin. Hiçbirini bitirmediyseniz \"Hiçbiri\" seçeneğini işaretleyin.",
-      "basla": "Yol haritamı çıkar",
-      "konu": "Tez konunuz yoksa buradan başlayın"
+      "bitenNe": {
+        "yeterlik": "Derslerden sonra girilen yazılı ve sözlü doktora sınavı",
+        "izleme": "Tez izleme komitesine (TİK) yılda en az iki kez verilen raporlar (Yönetmelik m. 21/4)"
+      },
+      "ozet": {
+        "soru": "Size göre çıkardığımız",
+        "ipucu": "Yanlış olanı değiştirin.",
+        "satir": {
+          "konu": "Tez konusu",
+          "duzey": "Program",
+          "yariyil": "Yarıyıl",
+          "sayilmayan": "Süreden sayılmayan",
+          "alan": "Alan",
+          "universite": "Üniversite",
+          "enstitu": "Enstitü",
+          "anabilimDali": "Anabilim dalı",
+          "bitenler": "Bitirdikleriniz"
+        },
+        "konuVar": "Belli",
+        "konuYok": "Henüz kesin değil",
+        "sorulmadi": "Sorulmadı",
+        "secilmedi": "Seçilmedi",
+        "yariyil": "{n}. yarıyıl",
+        "yok": "Yok",
+        "hicbiri": "Henüz hiçbiri",
+        "degistir": "Değiştir",
+        "kalan": "Yönetmelikteki en uzun süre {son}. yarıyılın sonunda doluyor; bu yarıyıldan sonra {kalan} yarıyılınız var (m. {madde}).",
+        "bu": "Yönetmelikteki en uzun süre bu yarıyılın sonunda doluyor (m. {madde}).",
+        "gecti": "Yönetmelikteki en uzun süre geçmiş görünüyor (m. {madde}). Durumunuzu enstitünüze sorun.",
+        "kurum": "Üniversiteniz daha kısa süre koyabilir. Son söz enstitünüzündür."
+      },
+      "basla": "Yol haritamı çıkar"
     },
     "yukleme": {
       "aciliyor": "Yol haritanız açılıyor.",
@@ -534,267 +645,327 @@
         "danisman": {
           "ilgi": {
             "soru": "Neyi merak ediyorsunuz?",
-            "neden": "Görüşmeye hazırlıksız giderseniz konu size önerilir, siz seçmemiş olursunuz."
+            "neden": "Görüşmeye hazırlıksız giderseniz konu size önerilir, siz seçmemiş olursunuz.",
+            "bitis": "Üç alanı birer cümleyle yazdığınızda biter."
           },
           "hocalar": {
             "soru": "Bölümünüzde kim, ne çalışıyor?",
-            "neden": "Konunuza yakın tez yönetmiş bir danışman size daha çok yardım eder."
+            "neden": "Konunuza yakın tez yönetmiş bir danışman size daha çok yardım eder.",
+            "bitis": "Çalışma alanı size yakın adları belirlediğinizde biter."
           },
           "gorusme": {
             "soru": "Hangi iki öğretim üyesiyle görüşeceksiniz?",
-            "neden": "Çalışma düzenini baştan sorarsanız sonra şaşırmazsınız."
+            "neden": "Çalışma düzenini baştan sorarsanız sonra şaşırmazsınız.",
+            "bitis": "İki öğretim üyesiyle konuştuğunuzda biter."
           },
           "tercih": {
             "soru": "Tercihinizi yazılı bildirdiniz mi?",
-            "neden": "Görüşmek yetmez, danışman resmî kararla atanır."
+            "neden": "Görüşmek yetmez, danışman resmî kararla atanır.",
+            "bitis": "Atama kararı elinize geçtiğinde biter."
           }
         },
         "konu": {
           "gozlem": {
             "soru": "Konunuz hangi sorundan çıkıyor?",
-            "neden": "Tez, bir konu adından değil, açıklanamayan bir durumdan başlar."
+            "neden": "Tez, bir konu adından değil, açıklanamayan bir durumdan başlar.",
+            "bitis": "Sizi şaşırtan durumu birkaç cümleyle yazdığınızda biter."
           },
           "soru": {
             "soru": "Tek cümleyle neyi soruyorsunuz?",
-            "neden": "Sonraki bütün aşamalar bu soruya bakar. Cevabı bugün belli olmamalı."
+            "neden": "Sonraki bütün aşamalar bu soruya bakar. Cevabı bugün belli olmamalı.",
+            "bitis": "Soru işaretiyle biten tek bir cümle yazdığınızda biter."
           },
           "yakin": {
             "soru": "Bu soruya sizden önce kim yaklaştı?",
-            "neden": "Aynı soruyu soran bir tez varsa bunu savunmada değil, şimdi öğrenin."
+            "neden": "Aynı soruyu soran bir tez varsa bunu savunmada değil, şimdi öğrenin.",
+            "bitis": "En yakın üç çalışmayı ve sizin farkınızı yazdığınızda biter."
           },
           "kaynak": {
             "soru": "Elinizde hangi kaynak var, neyi dışarıda bırakıyorsunuz?",
-            "neden": "Ulaşamayacağınız kaynağa dayanan konu yürümez."
+            "neden": "Ulaşamayacağınız kaynağa dayanan konu yürümez.",
+            "bitis": "Ulaşabildiğiniz kaynağı ve dışarıda bıraktığınızı yazdığınızda biter."
           },
           "onay": {
             "soru": "Konunuz kesinleşti mi?",
-            "neden": "Öneriyi ve izinleri bu konunun üzerine kuracaksınız."
+            "neden": "Öneriyi ve izinleri bu konunun üzerine kuracaksınız.",
+            "bitis": "Danışmanınız uygun görüp konu enstitüye bildirildiğinde biter."
           }
         },
         "dersler": {
           "odev": {
             "soru": "Ders ödevleriniz tezinize yarıyor mu?",
-            "neden": "Ödevi sorunuza yaklaştırırsanız tezin ilk okumaları da biter."
+            "neden": "Ödevi sorunuza yaklaştırırsanız tezin ilk okumaları da biter.",
+            "bitis": "Her dersin ödev konusunu sorunuza yaklaştırdığınızda biter."
           },
           "not": {
             "soru": "Okuduklarınızı nasıl kaydediyorsunuz?",
-            "neden": "Sayfası yazılmamış bir notu tezde kullanamazsınız."
+            "neden": "Sayfası yazılmamış bir notu tezde kullanamazsınız.",
+            "bitis": "Her kaynak için künye, sayfa ve tek cümle not tutmaya başladığınızda biter."
           },
           "yontem": {
             "soru": "Yöntem dersini aldınız mı?",
-            "neden": "Yönteminizi danışmanınız değil, siz açıklayacaksınız."
+            "neden": "Yönteminizi danışmanınız değil, siz açıklayacaksınız.",
+            "bitis": "Dersi aldığınızda biter."
           },
           "kredi": {
             "soru": "Eksik krediniz var mı?",
-            "neden": "Eksik ders, bitmiş tezi bekletir."
+            "neden": "Eksik ders, bitmiş tezi bekletir.",
+            "bitis": "Kredi ve seminer durumunuzu enstitüden öğrendiğinizde biter."
           }
         },
         "yeterlik": {
           "hazirlik": {
             "soru": "Neye, hangi sırayla çalışacaksınız?",
-            "neden": "Konu listesi, neyi çalışmayacağınızı da gösterir."
+            "neden": "Konu listesi, neyi çalışmayacağınızı da gösterir.",
+            "bitis": "Konu listesini haftalara böldüğünüzde biter."
           },
           "cevap": {
             "soru": "Kitaba bakmadan cevaplayabiliyor musunuz?",
-            "neden": "Sınavda bilgiyi süre içinde yazmanız da gerekir."
+            "neden": "Sınavda bilgiyi süre içinde yazmanız da gerekir.",
+            "bitis": "Bir soruyu süre tutarak yazılı cevapladığınızda biter."
           },
           "emin": {
             "soru": "Cevabınızın neresinden emin değilsiniz?",
-            "neden": "Önce bu yerleri çalışırsanız vaktiniz boşa gitmez."
+            "neden": "Önce bu yerleri çalışırsanız vaktiniz boşa gitmez.",
+            "bitis": "Kaynaktan denetleyeceğiniz yerleri yazdığınızda biter."
           },
           "hazir": {
             "soru": "Tez sorunuzu sözlü anlatabilir misiniz?",
-            "neden": "Kendi sorunuzu anlatmak, sözlü cevap vermenin ilk provasıdır."
+            "neden": "Kendi sorunuzu anlatmak, sözlü cevap vermenin ilk provasıdır.",
+            "bitis": "Tez sorunuzu birkaç dakikada anlatabildiğinizde biter."
           }
         },
         "oneri": {
           "amac": {
             "soru": "Ne yapmak istiyorsunuz, bu neden gerekli?",
-            "neden": "Öneriyi okuyan önce bu iki cevabı arar."
+            "neden": "Öneriyi okuyan önce bu iki cevabı arar.",
+            "bitis": "Amacı ve alandaki yerini birer paragrafla yazdığınızda biter."
           },
           "yontem": {
             "soru": "Nasıl bir yol izleyeceksiniz?",
-            "neden": "Yöntem, sorunuzun istediği kanıta göre seçilir."
+            "neden": "Yöntem, sorunuzun istediği kanıta göre seçilir.",
+            "bitis": "Kaynağı, seçme ölçütünü ve inceleme yolunu yazdığınızda biter."
           },
           "arac": {
             "soru": "Neyle ölçeceksiniz?",
-            "neden": "Jüri sonuçtan önce ölçünüze bakar."
+            "neden": "Jüri sonuçtan önce ölçünüze bakar.",
+            "bitis": "Ölçme aracınızın dayanağını yazdığınızda biter."
           },
           "yaklasim": {
             "soru": "Hangi nitel yaklaşımla çalışacaksınız?",
-            "neden": "Kimi seçeceğiniz, ne zaman duracağınız ve nasıl çözümleyeceğiniz buna bağlıdır."
+            "neden": "Kimi seçeceğiniz, ne zaman duracağınız ve nasıl çözümleyeceğiniz buna bağlıdır.",
+            "bitis": "Yaklaşımınızın adını ve nedenini yazdığınızda biter."
           },
           "karma": {
             "soru": "Neyle ölçecek, neyi nasıl yorumlayacaksınız?",
-            "neden": "Karma çalışmada iki tarafın da dayanağı sorulur."
+            "neden": "Karma çalışmada iki tarafın da dayanağı sorulur.",
+            "bitis": "İki tarafın da dayanağını yazdığınızda biter."
           },
           "plan": {
             "soru": "Ne zaman ne bitecek, ne aksayabilir?",
-            "neden": "Payı olmayan plan ilk gecikmede bozulur."
+            "neden": "Payı olmayan plan ilk gecikmede bozulur.",
+            "bitis": "Her bölümün bitiş tarihini ve yedek yolunuzu yazdığınızda biter."
           },
           "ver": {
             "soru": "Öneriniz verilmeye hazır mı?",
-            "neden": "Eksiği siz görürseniz öneriniz geri dönmez."
+            "neden": "Eksiği siz görürseniz öneriniz geri dönmez.",
+            "bitis": "Öneri verilip kabul edildiğinde biter."
           }
         },
         "izinler": {
           "kaynak": {
             "soru": "Tezinizin verisi nereden gelecek?",
-            "neden": "Hangi iznin gerektiği buna bağlıdır."
+            "neden": "Hangi iznin gerektiği buna bağlıdır.",
+            "bitis": "Veri kaynağınızı seçtiğinizde biter."
           },
           "sor": {
             "soru": "Bu veri için izin gerekiyor mu?",
-            "neden": "Bunu danışmanınız ve enstitünüz bilir."
+            "neden": "Bunu danışmanınız ve enstitünüz bilir.",
+            "bitis": "Cevabı aldığınızda biter."
           },
           "kim": {
             "soru": "Kimden, neyle veri alacaksınız?",
-            "neden": "Onaydan sonra aracı kendiliğinizden değiştiremezsiniz."
+            "neden": "Onaydan sonra aracı kendiliğinizden değiştiremezsiniz.",
+            "bitis": "Kimden, hangi araçla veri alacağınızı yazdığınızda biter."
           },
           "kurul": {
             "soru": "Hangi kurula başvuracaksınız?",
-            "neden": "Yetkili kurul üniversiteye ve alana göre değişir."
+            "neden": "Yetkili kurul üniversiteye ve alana göre değişir.",
+            "bitis": "Başvurulacak yerin tam adını yazdığınızda biter."
           },
           "basvuru": {
             "soru": "Başvurunuzu yaptınız mı?",
-            "neden": "İzin gecikirse boş beklememek için ikinci bir yolunuz olsun."
+            "neden": "İzin gecikirse boş beklememek için ikinci bir yolunuz olsun.",
+            "bitis": "Başvuru tarihini ve yedek yolunuzu yazdığınızda biter."
           },
           "onay": {
             "soru": "Yazılı izin geldi mi?",
-            "neden": "Yazılı izin gelmeden veri toplanmaz."
+            "neden": "Yazılı izin gelmeden veri toplanmaz.",
+            "bitis": "Gereken bütün izinler yazılı geldiğinde biter."
           }
         },
         "veri": {
           "deneme": {
             "soru": "İlk denemede ne oldu?",
-            "neden": "Aksayan yeri küçük örnekte görürseniz bütün veriyi yeniden toplamazsınız."
+            "neden": "Aksayan yeri küçük örnekte görürseniz bütün veriyi yeniden toplamazsınız.",
+            "bitis": "Küçük bir denemede aksayanı yazdığınızda biter."
           },
           "cozum": {
             "soru": "Veriyi nasıl çözümleyeceksiniz?",
-            "neden": "Planı veriden önce yazarsanız sonuca göre yol değiştirmezsiniz."
+            "neden": "Planı veriden önce yazarsanız sonuca göre yol değiştirmezsiniz.",
+            "bitis": "İlk üç çözümleme adımını yazdığınızda biter."
           },
           "saklama": {
             "soru": "Veriyi toplamaya hazır mısınız?",
-            "neden": "Kaybolan ya da başkasının eline geçen veri geri alınamaz."
+            "neden": "Kaybolan ya da başkasının eline geçen veri geri alınamaz.",
+            "bitis": "Verinin yerini ve kimin erişeceğini yazdığınızda biter."
           },
           "ulasilan": {
             "soru": "Kaç kayda ulaştınız?",
-            "neden": "İlk parçaya danışmanınızla bakarsanız hata büyümeden görünür."
+            "neden": "İlk parçaya danışmanınızla bakarsanız hata büyümeden görünür.",
+            "bitis": "Sayıyı yazıp ilk parçaya danışmanınızla baktığınızda biter."
           },
           "sapma": {
             "soru": "Planınızdan nerede ayrıldınız?",
-            "neden": "Bu değişiklikleri yöntem bölümünde açıklayacaksınız."
+            "neden": "Bu değişiklikleri yöntem bölümünde açıklayacaksınız.",
+            "bitis": "Plandan ayrıldığınız yerleri nedeniyle yazdığınızda biter."
           }
         },
         "veriYayin": {
           "olcut": {
             "soru": "Hangi kaynağı alacak, hangisini eleyeceksiniz?",
-            "neden": "Başkası aynı ölçütle aynı kaynaklara ulaşabilmelidir."
+            "neden": "Başkası aynı ölçütle aynı kaynaklara ulaşabilmelidir.",
+            "bitis": "Ölçütü yazıp beş kaynakta denediğinizde biter."
           },
           "cozum": {
             "soru": "Kaynaklarda neyi arayacaksınız?",
-            "neden": "Her kaynağa aynı soruları sorarsanız cevapları karşılaştırabilirsiniz."
+            "neden": "Her kaynağa aynı soruları sorarsanız cevapları karşılaştırabilirsiniz.",
+            "bitis": "Her kaynakta arayacaklarınızı sıraladığınızda biter."
           },
           "ulasilan": {
             "soru": "Nerede aradınız, neyi elediniz?",
-            "neden": "Elediğiniz kaynaklar da yönteminizin parçasıdır."
+            "neden": "Elediğiniz kaynaklar da yönteminizin parçasıdır.",
+            "bitis": "Nerede aradığınızı ve elediklerinizi yazdığınızda biter."
           }
         },
         "izleme": {
           "yapilan": {
             "soru": "Bu dönemde ne yaptınız?",
-            "neden": "Komite sayı ve tarih görmek ister."
+            "neden": "Komite sayı ve tarih görmek ister.",
+            "bitis": "Dönemin işini sayı ve tarihle yazdığınızda biter."
           },
           "sapma": {
             "soru": "Plandan ne saptı?",
-            "neden": "Sapmayı siz yazarsanız komitenin sorusunu önceden cevaplarsınız."
+            "neden": "Sapmayı siz yazarsanız komitenin sorusunu önceden cevaplarsınız.",
+            "bitis": "Değişeni ve nedenini yazdığınızda biter."
           },
           "gelecek": {
             "soru": "Gelecek dönemde ne bitecek?",
-            "neden": "Sonraki raporda bu plana bakılır."
+            "neden": "Sonraki raporda bu plana bakılır.",
+            "bitis": "Bitecek bölümleri tarihiyle yazdığınızda biter."
           },
           "ver": {
             "soru": "Raporunuz toplantıya hazır mı?",
-            "neden": "Komite raporu önceden okur, toplantıda sorar."
+            "neden": "Komite raporu önceden okur, toplantıda sorar.",
+            "bitis": "Raporu verip komitenin uyarılarını listeye yazdığınızda biter."
           }
         },
         "yazim": {
           "iddia": {
             "soru": "İddianızı yazdınız mı?",
-            "neden": "Yazım masasında ilk iş iddia kartıdır; bölümler ondan çıkar."
+            "neden": "Yazım masasında ilk iş iddia kartıdır; bölümler ondan çıkar.",
+            "bitis": "Masadaki iddia kartının dört satırı dolduğunda biter."
           },
           "taslak": {
             "soru": "Bölümlerinizin taslağı bitti mi?",
-            "neden": "Önce bitirip sonra düzeltirseniz bütünü görürsünüz."
+            "neden": "Önce bitirip sonra düzeltirseniz bütünü görürsünüz.",
+            "bitis": "Her bölümün kaba bir taslağı olduğunda biter."
           },
           "danisman": {
             "soru": "Biten bölümü danışmanınıza gönderdiniz mi?",
-            "neden": "Somut soru sorarsanız somut cevap alırsınız."
+            "neden": "Somut soru sorarsanız somut cevap alırsınız.",
+            "bitis": "Bölümü iki somut soruyla gönderdiğinizde biter."
           },
           "son": {
             "soru": "Girişi ve sonucu birlikte yazdınız mı?",
-            "neden": "Sonuç, girişte sorduğunuz soruyu cevaplamalıdır."
+            "neden": "Sonuç, girişte sorduğunuz soruyu cevaplamalıdır.",
+            "bitis": "Giriş ile sonuç aynı soruya baktığında biter."
           }
         },
         "teslim": {
           "kontrol": {
             "soru": "Teslim öncesi kontrol bitti mi?",
-            "neden": "Eksikleri jüriden önce siz görün."
+            "neden": "Eksikleri jüriden önce siz görün.",
+            "bitis": "Masadaki kontrol listesinde eksik kalmadığında biter."
           },
           "bicim": {
             "soru": "Teziniz enstitünüzün kurallarına uyuyor mu?",
-            "neden": "Biçim ve benzerlik kuralı enstitüden enstitüye değişir."
+            "neden": "Biçim ve benzerlik kuralı enstitüden enstitüye değişir.",
+            "bitis": "Tezi kılavuzla madde madde karşılaştırdığınızda biter."
           },
           "kaynakca": {
             "soru": "Atıflarınız ile kaynakçanız tutuyor mu?",
-            "neden": "Karşılığı olmayan atıfı okuyan denetleyemez."
+            "neden": "Karşılığı olmayan atıfı okuyan denetleyemez.",
+            "bitis": "Her atıfın kaynakçada karşılığını bulduğunuzda biter."
           },
           "beyan": {
             "soru": "Yapay zekâ kullandınız mı?",
-            "neden": "Beyan gerekip gerekmediğini üniversitenizin kuralı belirler."
+            "neden": "Beyan gerekip gerekmediğini üniversitenizin kuralı belirler.",
+            "bitis": "Kurumunuzun istediği beyanı yazdığınızda biter."
           },
           "sunum": {
             "soru": "Tezi danışmanınıza sundunuz mu?",
-            "neden": "Tezi enstitüye, savunulabilirlik görüşüyle danışmanınız verir."
+            "neden": "Tezi enstitüye, savunulabilirlik görüşüyle danışmanınız verir.",
+            "bitis": "Danışmanınız savunulabilirlik görüşünü verdiğinde biter."
           }
         },
         "savunma": {
           "katki": {
             "soru": "Teziniz alana ne ekledi?",
-            "neden": "Yazdığınız cevabı savunmada kendi sözünüzle söylersiniz."
+            "neden": "Yazdığınız cevabı savunmada kendi sözünüzle söylersiniz.",
+            "bitis": "İki cevabı birkaç cümleyle yazdığınızda biter."
           },
           "yontem": {
             "soru": "Yönteminizi savunabilir misiniz?",
-            "neden": "Neyi neden elediğinizi de söyleyebilmelisiniz."
+            "neden": "Neyi neden elediğinizi de söyleyebilmelisiniz.",
+            "bitis": "Seçtiğiniz ve elediğiniz yolu yazdığınızda biter."
           },
           "itiraz": {
             "soru": "Size nasıl itiraz edilebilir?",
-            "neden": "En güçlü itirazı ilk kez savunmada duymayın."
+            "neden": "En güçlü itirazı ilk kez savunmada duymayın.",
+            "bitis": "En güçlü itirazı ve cevabınızı yazdığınızda biter."
           },
           "sonra": {
             "soru": "Neyi farklı yapardınız, sırada ne var?",
-            "neden": "Eksiğini bilen araştırmacı daha rahat savunur."
+            "neden": "Eksiğini bilen araştırmacı daha rahat savunur.",
+            "bitis": "Tezin eksiğini ve sıradaki soruyu yazdığınızda biter."
           },
           "prova": {
             "soru": "Savunmaya hazır mısınız?",
-            "neden": "Prova, sürenin yetip yetmediğini gösterir."
+            "neden": "Prova, sürenin yetip yetmediğini gösterir.",
+            "bitis": "Bir kez süre tutarak prova yaptığınızda biter."
           }
         },
         "sonrasi": {
           "karar": {
             "soru": "Jüri ne karar verdi?",
-            "neden": "Kalan işler bu karara göre değişir."
+            "neden": "Kalan işler bu karara göre değişir.",
+            "bitis": "Jürinin kararını seçtiğinizde biter."
           },
           "duzeltme": {
             "soru": "Jürinin istediklerini listeye yazdınız mı?",
-            "neden": "Her isteğin karşısında yaptığınız değişiklik görünmelidir."
+            "neden": "Her isteğin karşısında yaptığınız değişiklik görünmelidir.",
+            "bitis": "Her isteğin karşısına yaptığınızı yazdığınızda biter."
           },
           "cilt": {
             "soru": "Ciltli kopyaları verdiniz mi?",
-            "neden": "Kabul edilen tez ciltlenip enstitüye verilir."
+            "neden": "Kabul edilen tez ciltlenip enstitüye verilir.",
+            "bitis": "Ciltli kopyaları enstitüye verdiğinizde biter."
           },
           "makale": {
             "soru": "Tezinizden hangi makale çıkar?",
-            "neden": "Bir makaleye tezin tek bölümü ve tek sorusu yeter."
+            "neden": "Bir makaleye tezin tek bölümü ve tek sorusu yeter.",
+            "bitis": "Makalenin tek sorusunu yazdığınızda biter."
           }
         }
       },
@@ -1224,7 +1395,7 @@
       },
       "yeterlik": {
         "ad": "Yeterlik sınavı",
-        "ne": "Alanınızın temel konularına hâkimiyetiniz yazılı ve sözlü ölçülür. Başarısız olunan bölüme bir sonraki yarıyılda yeniden girilir; ikinci başarısızlıkta ilişik kesilir (Yönetmelik m. 19/5).",
+        "ne": "Derslerden sonra alanınızın temel konularına hâkimiyetiniz yazılı ve sözlü sınavla ölçülür. Başarısız olunan bölüme bir sonraki yarıyılda yeniden girilir; ikinci başarısızlıkta ilişik kesilir (Yönetmelik m. 19/5).",
         "is": {
           "1": "Yeterlik komitesinin konu listesini ve önceki yılların sorularını isteyin.",
           "2": "Konuları haftalara bölün, her konu için bir sayfalık özet çıkarın.",
@@ -1249,7 +1420,7 @@
       },
       "oneri": {
         "ad": "Tez önerisi savunması",
-        "ne": "Araştırmanın amacını, yöntemini ve çalışma planını tez izleme komitesi önünde savunursunuz. Yazılı raporu savunmadan en az on beş gün önce üyelere vermeniz gerekir (Yönetmelik m. 21/1).",
+        "ne": "Araştırmanın amacını, yöntemini ve çalışma planını tez izleme komitesi (TİK) önünde savunursunuz. TİK, tezinizi öneriden savunmaya kadar izleyen öğretim üyelerinden oluşur. Yazılı raporu savunmadan en az on beş gün önce üyelere vermeniz gerekir (Yönetmelik m. 21/1).",
         "is": {
           "1": "Bu aşamanın alanlarını doldurup rapor taslağını çıkarın.",
           "2": "Raporu enstitünüzün öneri formuna aktarın.",
@@ -1371,7 +1542,7 @@
       },
       "izleme": {
         "ad": "Tez izleme raporları",
-        "ne": "Komite yılda en az iki kez toplanır: biri Ocak ile Haziran, biri Temmuz ile Aralık arasında (Yönetmelik m. 21/4). Tezin sonuçlanması için en az üç rapor gerekir (m. 22/3). Bu aşama yazımla birlikte yürür.",
+        "ne": "Tez izleme komitesi (TİK), tezinizin ilerleyişini raporunuz üzerinden görüşür. Komite yılda en az iki kez toplanır: biri Ocak ile Haziran, biri Temmuz ile Aralık arasında (Yönetmelik m. 21/4). Tezin sonuçlanması için en az üç rapor gerekir (m. 22/3). Bu aşama yazımla birlikte yürür.",
         "is": {
           "1": "Toplantı tarihlerini takviminize yazın.",
           "2": "Raporu toplantıdan en az bir ay önce üyelere verin (m. 21/4).",
@@ -1395,7 +1566,7 @@
       },
       "yazim": {
         "ad": "Araştırma ve yazım",
-        "ne": "Asıl iş burada. Yazım masasında iddia kartından teslim kontrolüne kadar Kazu ile ilerlersiniz. Giriş bölümünü en son yeniden yazın.",
+        "ne": "Bölümleri yazım masasında yazarsınız. Masadaki sekiz adım bu aşamanın içindedir ve iddia kartıyla başlar: iddia kartı, araştırma sorunuzu ve bir cümlelik cevabınızı yazdığınız kısa formdur. Girişi en son yeniden yazın.",
         "is": {
           "1": "Yazım masasında iddia kartını doldurun.",
           "2": "Alt başlıkları sırayla okuyun; iddia adım adım ilerliyor mu bakın.",
@@ -1406,7 +1577,7 @@
       },
       "teslim": {
         "ad": "Teslim ve benzerlik raporu",
-        "ne": "Bitmiş tezi danışmanınıza sunarsınız. Danışman, savunulabilir olduğuna ilişkin görüşüyle tezi enstitüye verir; enstitü intihal programı raporunu alır.",
+        "ne": "Bitmiş tezi danışmanınıza sunarsınız. Danışman, savunulabilir olduğuna ilişkin görüşüyle tezi enstitüye verir; enstitü intihal programı raporunu, yani metninizin başka metinlerle benzerliğini gösteren dökümü alır.",
         "is": {
           "1": "Yazım masasındaki teslim öncesi kontrolü bitirin.",
           "2": "Tezi üniversitenizin yazım kılavuzuna göre biçimlendirin.",
@@ -1599,6 +1770,105 @@
       "izin": "İzinlere git",
       "tamam": "Gözden geçirdim",
       "bak": "Neyi gözden geçireceğinize bakın"
+    },
+    "serit": {
+      "baslik": "Yolunuz",
+      "yer": "Aşama {n} / {t}",
+      "simdi": "şimdi",
+      "sonra": "sonra"
+    },
+    "konuAra": {
+      "baslik": "Size uygun bir tez konusu bulun.",
+      "ne": "Yedi kısa soru, merakınızdan aday konular çıkarır. Bir aday seçtiğinizde biter; onu danışman görüşmesine götürürsünüz.",
+      "git": "Konu bulmaya başla",
+      "don": "Adaylarınıza dönün",
+      "belli": "Konum belli, bunu geç"
+    },
+    "kim": {
+      "siz": "Bu adımı kimseyi beklemeden yapabilirsiniz.",
+      "hoca": "Bu adım için öğretim üyeleriyle görüşmeniz gerekir.",
+      "danisman": "Bu adım için danışmanınız gerekir.",
+      "enstitu": "Bu adım için enstitünüzün cevabı gerekir.",
+      "ikisi": "Bu adım için danışmanınızın ve enstitünüzün onayı gerekir.",
+      "atama": "Danışmanınızı enstitü resmî kararla atar.",
+      "komite": "Bu adımda kararı tez izleme komitesi (TİK) verir.",
+      "kurul": "İzni yetkili kurul ya da kurum verir.",
+      "juri": "Kararı jüri verir.",
+      "beklerken": "Beklerken yapabileceğiniz iş:"
+    },
+    "takildim": {
+      "baslik": "Takıldım",
+      "baska": "Bu işi bırakıp şuna geçin:",
+      "sor": "Hâlâ takılıyorsanız soruyu \"Danışmanıma soracağım\" listesine ekleyin ve sıradaki işe geçin.",
+      "sorHoca": "Hâlâ takılıyorsanız \"Şimdilik geç\" deyin, soru açık kalır.",
+      "asama": {
+        "danisman": {
+          "1": "Alan bulamıyorsanız derslerde en çok merak ettiğiniz konuyu yazın. Eksiksiz olması gerekmez.",
+          "2": "Öğretim üyesi cevap vermediyse kısa ve tek sorulu bir ileti daha gönderin, bu arada ikinci adla görüşün.",
+          "3": "Atama gecikirse anabilim dalı başkanlığına sorun. Konu aramak için beklemeniz gerekmez."
+        },
+        "konu": {
+          "1": "Soru çıkmıyorsa önce konu adını yazın, yanına \"burada neyi bilmiyoruz?\" sorusunun cevabını ekleyin.",
+          "2": "Konu çok genişse bir dönem, bir yer ya da bir kaynak türü seçip daraltın.",
+          "3": "Aynı soruyu soran bir tez bulduysanız vazgeçmeden önce onun cevapsız bıraktığı yeri yazın."
+        },
+        "dersler": {
+          "1": "Ödev konusunu değiştiremiyorsanız ödevin tek bir kaynağını tezinize göre seçin.",
+          "2": "Eski notlarınız dağınıksa bugünden başlayın, eskileri tezde kullanacağınız zaman tamamlayın."
+        },
+        "yeterlik": {
+          "1": "Konu listesi verilmiyorsa önceki yıllarda sınava giren bir öğrenciye sorun, listeyi komiteye onaylatın.",
+          "2": "Yetişmiyorsa her konunun tanımını ve temel tartışmasını çalışın, ayrıntıyı sona bırakın."
+        },
+        "oneri": {
+          "1": "Yazamıyorsanız cümle kurmadan madde madde yazın, sonra maddeleri birleştirin.",
+          "2": "Yöntemde kararsızsanız sorunuza en yakın tezin yöntem bölümünü okuyun, sizde neyin farklı olacağını yazın.",
+          "3": "Enstitünüzün formu farklı başlıklar istiyorsa buradaki cevaplarınızı o başlıklara dağıtın."
+        },
+        "izinler": {
+          "1": "Hangi kurula başvuracağınızı bilmiyorsanız enstitünüze sorun. Çalışmanızı iki cümleyle anlatmanız yeter.",
+          "2": "İzin gecikiyorsa veri toplamayın. Kuramsal bölümü ve yöntemi yazmaya geçin."
+        },
+        "veri": {
+          "1": "Deneme kötü gittiyse bunu yazın ve danışmanınıza gösterin. Denemenin işi budur.",
+          "2": "Hedeflediğiniz sayıya ulaşamıyorsanız neden ulaşamadığınızı yazın, kapsamı daraltmayı danışmanınızla konuşun."
+        },
+        "izleme": {
+          "1": "Az ilerlediyseniz biteni olduğu gibi yazın, gecikmenin nedenini ve yeni tarihi ekleyin.",
+          "2": "Komitenin uyarısını anlamadıysanız düzeltme listesine yazın, toplantıdan sonra danışmanınıza sorun."
+        },
+        "yazim": {
+          "1": "Yazamıyorsanız girişten değil, en iyi bildiğiniz bölümden başlayın.",
+          "2": "Dayanağını bulamadığınız yere \"buraya dayanak eklenecek\" yazıp devam edin.",
+          "3": "Bölüm dağıldıysa her paragrafın ne söylediğini birer satırla yazın, sırayı o satırlarda düzeltin."
+        },
+        "teslim": {
+          "1": "Kılavuzdaki bir kuralı anlamadıysanız enstitünüzde kabul edilmiş yeni bir teze bakın, sonra enstitüye sorun.",
+          "2": "Danışmanınız düzeltme istediyse her isteği düzeltme listesine yazın, tezi listeyle birlikte yeniden sunun."
+        },
+        "savunma": {
+          "1": "Cevabı bulamıyorsanız soruyu tezinizin sınırı olarak yazın. Sınırını bilmek de bir cevaptır.",
+          "2": "Heyecanlanıyorsanız ilk dakikada söyleyeceklerinizi yazın ve yalnız onu prova edin."
+        },
+        "sonrasi": {
+          "1": "Jürinin isteğini anlamadıysanız tutanağı danışmanınızla birlikte okuyun.",
+          "2": "Bir isteğe katılmıyorsanız \"yapmadım\" deyip gerekçesini yazın, sonra danışmanınızla konuşun."
+        }
+      }
+    },
+    "asamaSonu": {
+      "danisman": "Bu aşamanın sonunda resmen atanmış bir danışmanınız olur. Sırada tez konusu vardır.",
+      "konu": "Bu aşamanın sonunda tek cümlelik bir araştırma sorunuz olur. Öneri, izinler ve yazım bu sorunun üzerine kurulur.",
+      "dersler": "Bu aşamanın sonunda ders yükünüz biter ve tezde kullanacağınız okuma notlarınız olur.",
+      "yeterlik": "Sınavı geçince tez önerinizi savunma süresi işlemeye başlar.",
+      "oneri": "Bu aşamanın sonunda kabul edilmiş bir çalışma planınız olur. Sırada, veriniz gerektiriyorsa, izinler vardır.",
+      "izinler": "Bu aşamanın sonunda veri toplamaya başlayabilirsiniz.",
+      "veri": "Bu aşamanın sonunda çözümlenmiş veriniz ve yöntem bölümünün malzemesi hazır olur.",
+      "izleme": "Her rapordan sonra komitenin uyarılarını listeye yazar, yazıma dönersiniz.",
+      "yazim": "Bu aşamanın sonunda bütün bölümleri yazılmış bir tez taslağınız olur. Sırada teslim vardır.",
+      "teslim": "Bu aşamanın sonunda tez jüriye gider ve savunma tarihi belirlenir.",
+      "savunma": "Savunmanın sonunda jüri kabul, düzeltme ya da ret kararı verir.",
+      "sonrasi": "Bu aşamanın sonunda teziniz teslim edilmiş, yolunuz bitmiş olur."
     }
   },
   "sor": {

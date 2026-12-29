@@ -17,8 +17,10 @@ import { hukukDisi, type Disiplin } from '../_cekirdek/disiplin.ts';
 import type { GorevId } from '../_cekirdek/istem.ts';
 import { bekleyenler } from '../_cekirdek/duzeltme.ts';
 import { masaIsleri, type MasaAdimi, type MasaIsAdi } from '../_cekirdek/masa-isi.ts';
-import { coz, disiplini, yontemi } from '../_cekirdek/yolculuk.ts';
+import { siradakiEkran } from '../_cekirdek/yol-sorusu.ts';
+import { coz, disiplini, konuAranir, yolSeridi, yontemi, type Yolculuk } from '../_cekirdek/yolculuk.ts';
 import type { Alan as KazuAlani } from '../_cekirdek/yorum.ts';
+import { doldur, metin } from './asama-metni.ts';
 import { Beyan } from './Beyan.tsx';
 import { DisiplinSec } from './Disiplin.tsx';
 import { DuzeltmeListesi, duzeltmeSayaci, useDuzeltmeler } from './DuzeltmeListesi.tsx';
@@ -36,8 +38,21 @@ interface Yoldan {
   soru: string;
   /** Changes hints only; it is not sent with a question to Kazu. */
   nitel: boolean;
+  /** Where the student is on the road map: the stage of the desk, or an earlier one with its question. */
+  yer: { ad: string; n: number; t: number } | { is: string } | null;
 }
-const YOLDAN_YOK: Yoldan = { disiplin: null, soru: '', nitel: false };
+const YOLDAN_YOK: Yoldan = { disiplin: null, soru: '', nitel: false, yer: null };
+/** The stages the desk is a tool of. */
+const MASADA: ReadonlySet<string> = new Set(['yazim', 'teslim']);
+function yoldakiYer(y: Yolculuk): Yoldan['yer'] {
+  const s = yolSeridi(y);
+  const a = s?.duraklar[0];
+  if (!s || !a) return null;
+  if (MASADA.has(a.id)) return { ad: metin(a.id, y).ad, n: s.yer, t: s.toplam };
+  const e = siradakiEkran(a.id, y);
+  const ekran = tr.yol.soru.ekran as Record<string, Record<string, { soru: string }>>;
+  return { is: konuAranir(y) ? tr.yol.konuAra.baslik : (ekran[e.metin]?.[e.id]?.soru ?? metin(a.id, y).ad) };
+}
 /**
  * The field and the research question of the journey in the same browser, so a thesis student is not asked twice. Read,
  * never written.
@@ -50,6 +65,7 @@ function yoldan(): Yoldan {
           disiplin: disiplini(y),
           soru: (y.alanlar['konu.soru'] ?? '').trim(),
           nitel: yontemi(y) === 'nitel',
+          yer: yoldakiYer(y),
         }
       : YOLDAN_YOK;
   } catch {
@@ -123,6 +139,7 @@ export function KazuPanel({
         geciciler: [birinci, ikinci, ucuncu],
         elle: Object.keys(P.kontrol.el),
         bekleyen: bekleyenler(duzeltme.satirlar).length,
+        soruYolda: !!yol.soru,
       })
     : null;
   const siradaki = isler?.[0];
@@ -154,9 +171,21 @@ export function KazuPanel({
     <aside className="kazu-panel" aria-label={P.baslik}>
       <h2>{P.baslik}</h2>
       <div className="yol-masa">
+        {yol.yer ? (
+          'is' in yol.yer ? (
+            <>
+              <p>
+                <strong>{P.is.yolda}:</strong> <a href="/kazu/yol">{yol.yer.is}</a>
+              </p>
+              <p className="kazu-soluk">{P.is.once}</p>
+            </>
+          ) : (
+            <p className="kazu-soluk">{doldur(P.is.yer, yol.yer)}</p>
+          )
+        ) : null}
         {isler ? (
           <p>
-            <strong>{P.is.baslik}:</strong>
+            <strong>{yol.yer ? P.is.masada : P.is.baslik}:</strong>
             {siradaki ? (
               <button
                 type="button"
@@ -166,7 +195,9 @@ export function KazuPanel({
                   // The step opens below the list; on a phone it is out of sight.
                   requestAnimationFrame(() => {
                     const e =
-                      document.getElementById(masaAlani(siradaki.is)) ?? document.getElementById(icerik);
+                      document.getElementById(
+                        masaAlani(siradaki.is === 'sorunYoldan' ? 'sorun' : siradaki.is),
+                      ) ?? document.getElementById(icerik);
                     e?.focus({ preventScroll: true });
                     e?.scrollIntoView({ block: 'start' });
                   });
@@ -199,7 +230,7 @@ export function KazuPanel({
         onDegis={disiplinSec}
         {...(!calisma.disiplin && yol.disiplin ? { not: tr.disiplin.yoldan } : {})}
       />
-      <ol className="kazu-asamalar" aria-label={P.asamalar}>
+      <ol className="kazu-asamalar yol-adimlar" aria-label={P.asamalar}>
         {(Object.entries(P.asama) as [Adim, string][]).map(([n, ad]) => (
           <li key={n}>
             <button
@@ -209,7 +240,10 @@ export function KazuPanel({
               onClick={() => setAcik(n)}
             >
               <span className="kazu-no">{n}</span>
-              {n !== '6' ? ad : baskaAlan ? P.rakip.adim : alansiz ? P.alansiz.adim : ad}
+              <span>
+                {n !== '6' ? ad : baskaAlan ? P.rakip.adim : alansiz ? P.alansiz.adim : ad}
+                <small className="kazu-soluk">{P.ne[n]}</small>
+              </span>
               {bitti(n) ? <span className="kazu-gizli">, {tr.yol.tamam}</span> : null}
             </button>
           </li>

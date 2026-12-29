@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page, type Route } from '@playwright/test';
-import { asamaAc, yedegiAc } from './_kazu-yol.ts';
+import { asamaAc, kurulum, yedegiAc } from './_kazu-yol.ts';
 import { axeGate, WIDTHS } from './_axe.ts';
 
 /**
@@ -370,8 +370,7 @@ test('a candidate chosen before there was a road map is offered there once', asy
   await page.goto('/kazu/konu', HAZIR);
   await koy(page, KONU, { ...konuKaydi([aday('a', (x) => `${x} sözü?`)], 7), secilen: 'a' });
   await page.goto('/kazu/yol', HAZIR);
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page);
   const teklif = page.getByRole('group', { name: /Konu bulmada seçtiğiniz aday/ });
   // Closed at first; what would be written is seen before the button that writes it.
   await expect(teklif.getByRole('button', { name: 'Bunları yaz' })).toHaveCount(0);

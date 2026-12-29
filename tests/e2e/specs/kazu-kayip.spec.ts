@@ -455,6 +455,9 @@ for (const safari of [true, false])
     const page = await context.newPage();
     await yeni(page);
     const satir = page.locator('.kazu-yedek');
+    // An empty page has nothing to back up.
+    await expect(satir).toHaveCount(0);
+    await page.keyboard.type('Bir cümle.');
     await expect(satir).toContainText('Henüz yedek indirmediniz.');
     await (safari ? expect(satir).toContainText(YEDI_GUN) : expect(satir).not.toContainText('Safari'));
     await page.evaluate(() =>

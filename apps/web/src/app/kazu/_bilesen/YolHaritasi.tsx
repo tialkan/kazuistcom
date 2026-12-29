@@ -4,9 +4,11 @@ import { useEffect, useRef, useState, type ComponentType } from 'react';
 import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
+  beklerkenYap,
   danismanaSor,
   danismanaSorulacak,
   gorusmeSirasi,
+  kimGerekir,
   siradakiEkran,
   sorular,
 } from '../_cekirdek/yol-sorusu.ts';
@@ -24,6 +26,10 @@ import {
   enstituKurali,
   geriDonus,
   gorunenAsamalar,
+  duzeltmeGelir,
+  konuAranir,
+  konuDurumu,
+  konusuzYaz,
   IZIN_HEPSI,
   izinBekliyor,
   izinCevapla,
@@ -36,6 +42,7 @@ import {
   savunmaKarari,
   sayilmayan,
   simdiki,
+  yolSeridi,
   veriKaynaklari,
   type Asama,
   type AsamaId,
@@ -88,7 +95,9 @@ import {
 import {
   BASLIK,
   KonuBul,
+  konuKaydiVar,
   MASA,
+  metni,
   soruBasligi,
   UstSatir,
   YeterlikTarihi,
@@ -363,6 +372,7 @@ export function YolHaritasi({
                 disiplin: disiplini(y),
                 bitenler: Object.keys(y.tamam) as AsamaId[],
                 soruldu: !!y.durumSoruldu,
+                konusuz: konuDurumu(y),
               }}
               onKur={(c) => {
                 guncelle(kur(son.current, c.duzey, c.yariyil, c.bitenler, c));
@@ -459,8 +469,10 @@ function Harita({
   const [sorAcik, setSorAcik] = useState(false);
   const a = g.t === 'soru' || g.t === 'liste' ? liste.find((x) => x.id === g.asama) : undefined;
   const kimden = KIMDEN_GELIR[(a ?? simdi)?.id ?? 'sonrasi'] ?? 'danisman';
+  const duzeltmeOlur = duzeltmeGelir(y) || doluSatirlar(duzeltme.satirlar).length > 0;
   const yollar: Yollar = {
     git,
+    duzeltmeOlur,
     duzeltmeye: (yeni) => git({ t: 'duzeltme' }, yeni ? { yaz: { kimden } } : {}),
     enstituye: () => {
       setEnstituAcik(true);
@@ -552,6 +564,10 @@ function Harita({
   const gorusme = !!simdi && gorusmeSirasi(simdi.id, y);
   /** Finished in an earlier version, or waited for: the permission is said on the first screen until it has come. */
   const izinAcik = izinSorulur(y) || (izinBekliyor(y) && !y.tamam.teslim);
+  /** The first job of a student without a topic is to find one; the advisor is met with what comes out of it. */
+  const konuBul = (simdi?.id === 'danisman' || simdi?.id === 'konu') && konuAranir(y);
+  const kim = simdi && is ? kimGerekir(simdi.id, is, y) : 'siz';
+  const beklerken = simdi && is && kim !== 'siz' ? beklerkenYap(y, simdi.id, is.id) : null;
   return (
     <>
       <p role="status" className="yol-bildirim">
@@ -583,6 +599,17 @@ function Harita({
               </p>
             ) : null}
           </>
+        ) : simdi && konuBul ? (
+          <>
+            <p className="kazu-soluk">{metin(simdi.id, y).ad}</p>
+            <p id="kazu-siradaki" className="kazu-yol__buyuk">
+              {Y.konuAra.baslik}
+            </p>
+            <p>{Y.konuAra.ne}</p>
+            <Link href="/kazu/konu" className="kazu-birincil yol-ise-git" aria-describedby="kazu-siradaki">
+              {konuKaydiVar() ? Y.konuAra.don : Y.konuAra.git}
+            </Link>
+          </>
         ) : simdi && is ? (
           <>
             <p className="kazu-soluk">{metin(simdi.id, y).ad}</p>
@@ -595,6 +622,11 @@ function Harita({
                     : Y.soru.yaz
                   : soruBasligi(is)}
             </p>
+            {gorusme || masada ? null : (
+              <p className="yol-neden">
+                {metni(is).neden} {metni(is).bitis}
+              </p>
+            )}
             {gorusme ? (
               <button
                 type="button"
@@ -621,6 +653,24 @@ function Harita({
                 {Y.iseGit}
               </button>
             )}
+            {gorusme || masada ? null : (
+              <p className="yol-kim">
+                {Y.kim[kim]}
+                {beklerken ? (
+                  <>
+                    {' '}
+                    {Y.kim.beklerken}{' '}
+                    <button
+                      type="button"
+                      className="kazu-metin-dugme"
+                      onClick={() => git({ t: 'soru', asama: beklerken.asama, soru: beklerken.ekran.id })}
+                    >
+                      {soruBasligi(beklerken.ekran)}
+                    </button>
+                  </>
+                ) : null}
+              </p>
+            )}
           </>
         ) : (
           <Son y={y} onKarar={() => git({ t: 'soru', asama: 'sonrasi', soru: 'karar' })} />
@@ -638,7 +688,7 @@ function Harita({
         ) : null}
         {sureler.map((s) => (
           <p key={s.id} className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>
-            {s.id === simdi?.id ? null : `${metin(s.id, y).ad}: `}
+            {s.id === simdi?.id && !konuBul ? null : `${metin(s.id, y).ad}: `}
             {s.metin}
           </p>
         ))}
@@ -656,9 +706,23 @@ function Harita({
               {Y.soru.yazSorular}
             </button>
           ) : null}
-          <button type="button" className="kazu-metin-dugme" onClick={() => duzeltmeye(true)}>
-            {Y.soru.duzeltmeAldim}
-          </button>
+          {konuBul && !bekleyen ? (
+            <button
+              type="button"
+              className="kazu-metin-dugme"
+              onClick={() => {
+                guncelle((s) => konusuzYaz(s, false));
+                document.getElementById(BASLIK)?.focus();
+              }}
+            >
+              {Y.konuAra.belli}
+            </button>
+          ) : null}
+          {duzeltmeOlur ? (
+            <button type="button" className="kazu-metin-dugme" onClick={() => duzeltmeye(true)}>
+              {Y.soru.duzeltmeAldim}
+            </button>
+          ) : null}
           {!bekleyen && doluSatirlar(duzeltme.satirlar).length ? (
             <button type="button" className="kazu-metin-dugme" onClick={() => duzeltmeye(false)}>
               {tr.duzeltme.ac}
@@ -666,6 +730,7 @@ function Harita({
           ) : null}
         </p>
       </section>
+      <Serit y={y} />
       <SoruDegisti y={y} guncelle={guncelle} git={git} odak={BASLIK} />
       {Teklif ? <Teklif y={y} guncelle={guncelle} odak={BASLIK} /> : null}
       {y.durumSoruldu ? null : (
@@ -745,12 +810,44 @@ function Harita({
         <EnstituKarti y={y} guncelle={guncelle} acik={enstituAcik} onAcik={setEnstituAcik} />
       </div>
       <KuralIsi />
-      <p className="kazu-soluk">{Y.sinir}</p>
     </>
   );
 }
 
 const SOR_KARTI = 'kazu-sorulacaklar';
+
+/** The whole way at a glance: how far, this stage and the next two. The list of all stages stands closed under it. */
+function Serit({ y }: { y: Yolculuk }) {
+  const s = yolSeridi(y);
+  const biten = new Set(Object.keys(y.tamam));
+  return (
+    <section className="yol-serit" aria-label={Y.serit.baslik}>
+      {s ? (
+        <>
+          <p>
+            <strong>{Y.serit.baslik}</strong> {doldur(Y.serit.yer, { n: s.yer, t: s.toplam })}
+          </p>
+          <div className="yol-serit__cizgi" aria-hidden="true">
+            {gorunenAsamalar(y).map((a) => (
+              <span
+                key={a.id}
+                className={a.id === s.duraklar[0]?.id ? 'simdi' : biten.has(a.id) ? 'tamam' : ''}
+              />
+            ))}
+          </div>
+          <ol>
+            {s.duraklar.map((a, i) => (
+              <li key={a.id}>
+                <span className="kazu-soluk">{i ? Y.serit.sonra : Y.serit.simdi}:</span> {metin(a.id, y).ad}
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : null}
+      <p className="kazu-soluk">{Y.sinir}</p>
+    </section>
+  );
+}
 
 /** The permission is not here: asked once of a journey that says otherwise, then one line and the way to the mark. */
 function IzinDurumu({
@@ -857,7 +954,9 @@ function AsamaAyrinti({
           {Y.soru.tekTek}
         </button>
       </p>
-      <p>{maddeli(m.ne, y.duzey)}</p>
+      <p>
+        {maddeli(m.ne, y.duzey)} {Y.asamaSonu[a.id]}
+      </p>
       {a.id === 'danisman' || a.id === 'konu' ? <KonuBul /> : null}
       {s ? <p className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>{s.metin}</p> : null}
       {!yl && (a.id === 'yeterlik' || a.id === 'oneri') ? <YeterlikTarihi y={y} guncelle={guncelle} /> : null}

@@ -172,7 +172,7 @@ export function Sahne({
         </a>
         {ust}
       </div>
-      {/* After the bar, as on the screen: the two ways in are the first stops of the Tab key. */}
+      {/* After the bar, as on the screen: the way in is the first stop of the Tab key after the logo. */}
       {children}
       {alt}
     </div>
