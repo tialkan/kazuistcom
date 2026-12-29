@@ -1,0 +1,810 @@
+{
+  "dersSuresi": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonunda başarıyla tamamlamış olmalısınız; yoksa üniversiteyle ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "22/2",
+        "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarı ile tamamlayamayan",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamalısınız; yoksa üniversiteyle ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "31/2",
+        "alinti": "azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamalısınız; yoksa üniversiteyle ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "31/2",
+        "alinti": "azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "normalSure": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Programınızın süresi, bilimsel hazırlık hariç, en az dört yarıyıldır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "22/1",
+        "alinti": "en az dört yarıyıl olup, program en çok altı yarıyılda tamamlanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Programınızın süresi, bilimsel hazırlık hariç, sekiz yarıyıldır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "31/1",
+        "alinti": "sekiz yarıyıl olup, azami tamamlama süresi on iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 10,
+        "kod": null,
+        "ozet": "Programınızın süresi, bilimsel hazırlık hariç, on yarıyıldır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "31/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup, azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "azamiSure": {
+    "yl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Programınızı, bilimsel hazırlık hariç ve kayıt yaptırmadığınız dönemler de sayılarak, en çok altı yarıyılda tamamlamalısınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "22/1",
+        "alinti": "en az dört yarıyıl olup, program en çok altı yarıyılda tamamlanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Programınızı, bilimsel hazırlık hariç ve kayıt yaptırmadığınız dönemler de sayılarak, en çok on iki yarıyılda tamamlamalısınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "31/1",
+        "alinti": "sekiz yarıyıl olup, azami tamamlama süresi on iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Programınızı, bilimsel hazırlık hariç ve kayıt yaptırmadığınız dönemler de sayılarak, en çok on dört yarıyılda tamamlamalısınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "31/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup, azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "danismanAtama": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Tez danışmanınız en geç birinci yarıyılın sonunda enstitüye önerilir ve enstitü yönetim kurulu onayıyla atanır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "23/1",
+        "alinti": "en geç birinci yarıyılın sonunda her öğrenci için bir tez danışmanını ilgili enstitüye önerir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez danışmanınız enstitü yönetim kurulu kararıyla en geç ikinci yarıyılın sonuna kadar atanır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "32/1",
+        "alinti": "tez danışmanı, Enstitü Yönetim Kurulu kararı ile en geç ikinci yarıyılın sonuna kadar atanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez danışmanınız enstitü yönetim kurulu kararıyla en geç ikinci yarıyılın sonuna kadar atanır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "32/1",
+        "alinti": "tez danışmanı, Enstitü Yönetim Kurulu kararı ile en geç ikinci yarıyılın sonuna kadar atanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezKonusu": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Danışmanınız, birlikte hazırladığınız tez konusunu teze yazıldığınız yarıyılın başında anabilim dalı kuruluna sunar.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "23/1",
+        "alinti": "öğrenci ile hazırlamış olduğu tez konusunu teze yazıldığı yarıyılın başında anabilim dalı kuruluna sunar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "tezOnerisi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunursunuz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "35/1",
+        "alinti": "en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunursunuz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "35/1",
+        "alinti": "en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "seminer": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Bir seminer dersi zorunludur; dört yarıyıl sonunda tamamlanmış olmalıdır. Ayrıca en az dört seminer sunumuna dinleyici olarak katılırsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "21/1",
+        "alinti": "en az yedi ders, bir seminer ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "En az iki seminer zorunludur; en az biri ders aşamasında seçilir. Ayrıca en az dört seminer sunumuna dinleyici olarak katılırsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "30/2",
+        "alinti": "en az yedi ders, en az iki seminer, yeterlik sınavı, tez önerisi ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "İki seminer zorunludur; en az biri ders aşamasında seçilir. Ayrıca en az dört seminer sunumuna dinleyici olarak katılırsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "30/3",
+        "alinti": "on dört ders, iki seminer, yeterlik sınavı, tez önerisi ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "kredi": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "dersSayisi": {
+    "yl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Seminer ile Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi dışında en az yedi ders almalısınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "21/1",
+        "alinti": "Yayın Etiği dersi hariç en az yedi ders, bir seminer ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Seminer ile Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi dışında en az yedi ders almalısınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "30/2",
+        "alinti": "Yayın Etiği dersi hariç en az yedi ders, en az iki seminer",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Uzmanlık alan dersi ve seminerler dışında on dört ders almalısınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "30/3",
+        "alinti": "uzmanlık alan dersi hariç, on dört ders, iki seminer",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "akts": {
+    "yl": [
+      {
+        "sayi": 120,
+        "kod": null,
+        "ozet": "Programınız toplam en az 120 AKTS kredisinden oluşur.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "21/1",
+        "alinti": "toplam en az 120 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 240,
+        "kod": null,
+        "ozet": "Programınız toplam en az 240 AKTS kredisinden oluşur.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "30/2",
+        "alinti": "en az 240 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 300,
+        "kod": null,
+        "ozet": "Programınız toplam en az 300 AKTS kredisinden oluşur.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "30/3",
+        "alinti": "en az 300 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yeterlikSuresi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmek zorundasınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "33/2",
+        "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenciler en geç beşinci, lisans derecesi ile kabul edilen öğrenciler en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmek zorundasınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "33/2",
+        "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenciler en geç beşinci, lisans derecesi ile kabul edilen öğrenciler en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzleme": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz güz ve bahar yarıyıllarında olmak üzere yılda iki kez toplanır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "35/4",
+        "alinti": "tez izleme komitesi, güz ve bahar yarıyıllarında olmak üzere yılda iki kez toplanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz güz ve bahar yarıyıllarında olmak üzere yılda iki kez toplanır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "35/4",
+        "alinti": "tez izleme komitesi, güz ve bahar yarıyıllarında olmak üzere yılda iki kez toplanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzlemeRaporu": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulmalıdır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/1",
+        "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulması gerekir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulmalıdır.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/1",
+        "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulması gerekir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yayinSarti": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Teslim ve savunma için ilk yazar olduğunuz, danışmanınızın da yer aldığı en az biri gerekir: hakemli dergide DOI almış makale, sunulmuş bildiri veya tescilli patent.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "24/3",
+        "alinti": "hakemli dergilerde yayımlanmış veya yayına kabul edilerek DOI numarası almış ilgili alanda en az bir makale veya sunulmuş bir bildiri veya tescil edilmiş bir patent gerekir",
+        "uygulanir": "18.9.2023 tarihinde ve sonrasında kayıt olanlar",
+        "uygulanirAlinti": "Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "İlk yazar olduğunuz bir SCI-Expanded/SSCI/AHCI makalesi; ayrıca ESCI/TR Dizin makalesi, tam metin bildiri, patent veya projede bir yıl görevden biri gerekir. İki SCI/SSCI/AHCI yayını yeterlidir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/3-a",
+        "alinti": "SCI-Expanded, SSCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi gerekir.",
+        "uygulanir": "Fen ve mühendislik bilimlerinde, 18.9.2023 tarihinde ve sonrasında kayıt olanlar",
+        "uygulanirAlinti": "Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır.",
+        "uygulanirMadde": "GM1/3"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Teslim ve savunma için sayılan koşullar: indeksli makale, ESCI/SCI-Expanded dergisine başvurulmuş makale, SCI dışı hakemli dergide çalışma, yayımlanmış bildiri.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/4",
+        "alinti": "SCI-Expanded, ESCI, SSCI veya AHCI indekslerinde taranan dergilerde, yayımlanmış veya yayına kabul edilmiş, en az bir araştırma makalesi",
+        "uygulanir": "Sağlık bilimlerinde, 18.9.2023 tarihinde ve sonrasında kayıt olanlar",
+        "uygulanirAlinti": "Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır.",
+        "uygulanirMadde": "GM1/3"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "İkisi birden gerekir: ilk yazar olduğunuz SSCI/ESCI/AHCI makalesi ve sözlü sunulmuş tam metin bildiri. Bu indekslerde birden fazla yayınınız varsa bildiri aranmaz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/5-a",
+        "alinti": "SSCI, ESCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi",
+        "uygulanir": "Sosyal bilimlerde (anasanat dalları hariç), 18.9.2023 tarihinde ve sonrasında kayıt olanlar",
+        "uygulanirAlinti": "Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "İlk yazar olduğunuz bir SCI-Expanded/SSCI/AHCI makalesi; ayrıca ESCI/TR Dizin makalesi, tam metin bildiri, patent veya projede bir yıl görevden biri gerekir. İki SCI/SSCI/AHCI yayını yeterlidir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/3-a",
+        "alinti": "SCI-Expanded, SSCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi gerekir.",
+        "uygulanir": "Fen ve mühendislik bilimlerinde, 18.9.2023 tarihinde ve sonrasında kayıt olanlar",
+        "uygulanirAlinti": "Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır.",
+        "uygulanirMadde": "GM1/3"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Teslim ve savunma için sayılan koşullar: indeksli makale, ESCI/SCI-Expanded dergisine başvurulmuş makale, SCI dışı hakemli dergide çalışma, yayımlanmış bildiri.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/4",
+        "alinti": "SCI-Expanded, ESCI, SSCI veya AHCI indekslerinde taranan dergilerde, yayımlanmış veya yayına kabul edilmiş, en az bir araştırma makalesi",
+        "uygulanir": "Sağlık bilimlerinde, 18.9.2023 tarihinde ve sonrasında kayıt olanlar",
+        "uygulanirAlinti": "Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır.",
+        "uygulanirMadde": "GM1/3"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "İkisi birden gerekir: ilk yazar olduğunuz SSCI/ESCI/AHCI makalesi ve sözlü sunulmuş tam metin bildiri. Bu indekslerde birden fazla yayınınız varsa bildiri aranmaz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/5-a",
+        "alinti": "SSCI, ESCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi",
+        "uygulanir": "Sosyal bilimlerde (anasanat dalları hariç), 18.9.2023 tarihinde ve sonrasında kayıt olanlar",
+        "uygulanirAlinti": "Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ]
+  },
+  "benzerlik": {
+    "yl": "devredildi: enstitü (24/1-b)",
+    "dr": "devredildi: enstitü (36/1-b)",
+    "drl": "devredildi: enstitü (36/1-b)"
+  },
+  "teslimSavunma": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Teziniz jüri üyelerine teslim edildikten sonra en geç bir ay içinde savunma sınavına alınırsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "24/5",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren beş iş gününden erken olmamak koşuluyla, en geç bir ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      },
+      {
+        "sayi": 5,
+        "kod": "en-erken",
+        "ozet": "Savunmanız, tezin jüri üyelerine tesliminden itibaren beş iş gününden erken yapılamaz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "24/5",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren beş iş gününden erken olmamak koşuluyla",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Teziniz jüri üyelerine teslim edildikten sonra en geç bir ay içinde savunma sınavına alınırsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/7",
+        "alinti": "jüri üyelerine tezin teslim edildiği andan itibaren en geç bir ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      },
+      {
+        "sayi": 5,
+        "kod": "en-erken",
+        "ozet": "Jüri kararı anabilim dalına bildirildikten sonra savunmanız beş iş gününden erken yapılamaz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/7",
+        "alinti": "kararı anabilim/anasanat dalına bildirildikten sonra, beş iş gününden erken olmamak koşuluyla",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Teziniz jüri üyelerine teslim edildikten sonra en geç bir ay içinde savunma sınavına alınırsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/7",
+        "alinti": "jüri üyelerine tezin teslim edildiği andan itibaren en geç bir ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      },
+      {
+        "sayi": 5,
+        "kod": "en-erken",
+        "ozet": "Jüri kararı anabilim dalına bildirildikten sonra savunmanız beş iş gününden erken yapılamaz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/7",
+        "alinti": "kararı anabilim/anasanat dalına bildirildikten sonra, beş iş gününden erken olmamak koşuluyla",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ]
+  },
+  "juri": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Jüriniz danışmanınız dahil en az üç asıl üyeden oluşur, biri kurum dışındandır; ikinci danışmanınız jüride yer alırsa en az beş asıl üye gerekir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "24/4",
+        "alinti": "danışman dâhil en az üç asıl ve birisi Üniversite içerisinden diğeri ise başka bir üniversiteden olmak üzere iki yedek öğretim üyesinden oluşur. İkinci danışman jüri üyesi olması durumunda tez savunma sınav jürisi yukarıda belirtilen hususlar dikkate alınarak en az beş asıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [3, 5]
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi kurum dışındandır ve üçü tez izleme komitenizdendir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/6",
+        "alinti": "beş kişiden oluşur. Danışmanın oy hakkı olup olmadığı hususunda Enstitü Yönetim Kurulu karar verir. Danışmanın oy hakkı olamaması durumunda jüri altı öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [5, 6]
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi kurum dışındandır ve üçü tez izleme komitenizdendir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/6",
+        "alinti": "beş kişiden oluşur. Danışmanın oy hakkı olup olmadığı hususunda Enstitü Yönetim Kurulu karar verir. Danışmanın oy hakkı olamaması durumunda jüri altı öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [5, 6]
+      }
+    ]
+  },
+  "duzeltme": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse tezinizi ilk savunma tarihinden itibaren en geç üç ay içinde aynı jüri önünde yeniden savunursunuz; yoksa ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "24/9",
+        "alinti": "ilk savunma sınavı tarihinden itibaren en geç üç ay içerisinde tezini aynı jüri üyeleri önünde yeniden savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse tezinizi ilk savunma tarihinden itibaren en geç altı ay içinde aynı jüri önünde yeniden savunursunuz; yoksa ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/11",
+        "alinti": "ilk savunma sınavı tarihinden itibaren en geç altı ay içerisinde tezini aynı jüri üyeleri önünde yeniden savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse tezinizi ilk savunma tarihinden itibaren en geç altı ay içinde aynı jüri önünde yeniden savunursunuz; yoksa ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "36/11",
+        "alinti": "ilk savunma sınavı tarihinden itibaren en geç altı ay içerisinde tezini aynı jüri üyeleri önünde yeniden savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "savunmaSonrasi": {
+    "yl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tezinizi, danışmanınızın kabul yazısıyla, sınava girişinizden itibaren en geç iki ay içinde enstitüye teslim edersiniz; etmezseniz ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "25/1",
+        "alinti": "tez sınavına giriş tarihinden itibaren en geç iki ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tezinizi, danışmanınızın kabul yazısıyla, sınava girişinizden itibaren en geç iki ay içinde enstitüye teslim edersiniz; etmezseniz ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "37/1",
+        "alinti": "tez sınavına giriş tarihinden itibaren iki ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tezinizi, danışmanınızın kabul yazısıyla, sınava girişinizden itibaren en geç iki ay içinde enstitüye teslim edersiniz; etmezseniz ilişiğiniz kesilir.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "37/1",
+        "alinti": "tez sınavına giriş tarihinden itibaren iki ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezDili": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "secenekli",
+        "ozet": "Tezinizi enstitünüzün yazım kurallarına uygun biçimde Türkçe ya da İngilizce yazarsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "21/4",
+        "alinti": "tez yazım kurallarına uygun biçimde Türkçe ya da İngilizce olarak yazılır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "secenekli",
+        "ozet": "Tezinizi enstitünüzün yazım kurallarına uygun biçimde Türkçe ya da İngilizce yazarsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "30/9",
+        "alinti": "tez yazım kurallarına uygun biçimde Türkçe ya da İngilizce olarak yazılır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "secenekli",
+        "ozet": "Tezinizi enstitünüzün yazım kurallarına uygun biçimde Türkçe ya da İngilizce yazarsınız.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "30/9",
+        "alinti": "tez yazım kurallarına uygun biçimde Türkçe ya da İngilizce olarak yazılır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yapayZeka": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "kayitDondurma": {
+    "yl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Sağlık raporuyla ya da eğitim, araştırma, yurt dışı gibi nedenlerle en çok iki yarıyıl, askerlikte askerlik süresi kadar izin alabilirsiniz; normal öğretim süresinden sayılmaz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "49/3-b",
+        "alinti": "eğitim, öğretim, araştırma, görevlendirme, yurt dışına çıkma ve/veya benzeri nedenlerle, en çok iki yarıyıla kadar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Sağlık raporuyla ya da eğitim, araştırma, yurt dışı gibi nedenlerle en çok iki yarıyıl, askerlikte askerlik süresi kadar izin alabilirsiniz; normal öğretim süresinden sayılmaz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "49/3-b",
+        "alinti": "eğitim, öğretim, araştırma, görevlendirme, yurt dışına çıkma ve/veya benzeri nedenlerle, en çok iki yarıyıla kadar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Sağlık raporuyla ya da eğitim, araştırma, yurt dışı gibi nedenlerle en çok iki yarıyıl, askerlikte askerlik süresi kadar izin alabilirsiniz; normal öğretim süresinden sayılmaz.",
+        "kaynak": "kocaeli-yonetmelik",
+        "madde": "49/3-b",
+        "alinti": "eğitim, öğretim, araştırma, görevlendirme, yurt dışına çıkma ve/veya benzeri nedenlerle, en çok iki yarıyıla kadar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  }
+}

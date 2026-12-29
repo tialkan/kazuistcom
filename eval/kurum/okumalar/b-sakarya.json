@@ -1,0 +1,773 @@
+{
+  "dersSuresi": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi ve seminer dersinizi en geç dört yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "24/2",
+        "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi en geç dört yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "41/2",
+        "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Kredili derslerinizi en geç altı yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "41/2",
+        "alinti": "lisans derecesi ile kabul edilenler için altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "normalSure": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç dört yarıyıldır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "24/1",
+        "alinti": "kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç sekiz yarıyıldır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "41/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için sekiz yarıyıl olup azami tamamlama süresi on iki; lisans derecesi ile kabul edilenler için on yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 10,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç on yarıyıldır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "41/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "azamiSure": {
+    "yl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok altı yarıyılda tamamlamanız gerekir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "24/1",
+        "alinti": "kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Azami süreniz altı yarıyıldır ve 2016-2017 eğitim-öğretim yılı başından itibaren sayılır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "24/1",
+        "alinti": "kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda",
+        "uygulanir": "2016-2017 eğitim-öğretim yılı başından önce kayıt yaptıranlar",
+        "uygulanirAlinti": "2016-2017 eğitim-öğretim yılı başından önce kayıt yaptıran lisansüstü öğrencileri için azami süreler, 2016-2017 eğitim-öğretim yılı başından itibaren başlar.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok on iki yarıyılda tamamlamanız gerekir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "41/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için sekiz yarıyıl olup azami tamamlama süresi on iki; lisans derecesi ile kabul edilenler için on yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Azami süreniz on iki yarıyıldır ve 2016-2017 eğitim-öğretim yılı başından itibaren sayılır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "41/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için sekiz yarıyıl olup azami tamamlama süresi on iki; lisans derecesi ile kabul edilenler için on yarıyıl",
+        "uygulanir": "2016-2017 eğitim-öğretim yılı başından önce kayıt yaptıranlar",
+        "uygulanirAlinti": "2016-2017 eğitim-öğretim yılı başından önce kayıt yaptıran lisansüstü öğrencileri için azami süreler, 2016-2017 eğitim-öğretim yılı başından itibaren başlar.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok on dört yarıyılda tamamlamanız gerekir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "41/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Azami süreniz on dört yarıyıldır ve 2016-2017 eğitim-öğretim yılı başından itibaren sayılır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "41/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": "2016-2017 eğitim-öğretim yılı başından önce kayıt yaptıranlar",
+        "uygulanirAlinti": "2016-2017 eğitim-öğretim yılı başından önce kayıt yaptıran lisansüstü öğrencileri için azami süreler, 2016-2017 eğitim-öğretim yılı başından itibaren başlar.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ]
+  },
+  "danismanAtama": {
+    "yl": "devredildi: Senato (15/1)",
+    "dr": "devredildi: Senato (15/1)",
+    "drl": "devredildi: Senato (15/1)"
+  },
+  "tezKonusu": {
+    "yl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Danışmanınızla belirlediğiniz tez konusunu tez öneri formuyla en geç ikinci yarıyıl sonuna kadar anabilim dalı başkanlığına teslim edersiniz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "25/1",
+        "alinti": "Öğrencinin en geç ikinci yarıyıl sonuna kadar danışman ile belirlediği tez konusunu tez öneri formuna yazarak EABD/EASD başkanlığına teslim etmesi gerekir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "tezOnerisi": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tez öneri formunuzu en geç ikinci yarıyıl sonuna kadar teslim edersiniz; öneriniz enstitü yönetim kurulu kararıyla kesinleşir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "25/1",
+        "alinti": "Öğrencinin en geç ikinci yarıyıl sonuna kadar danışman ile belirlediği tez konusunu tez öneri formuna yazarak EABD/EASD başkanlığına teslim etmesi gerekir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavınızın tarihinden sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "44/1",
+        "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, sınav tarihini takip eden en geç altı ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavınızın tarihinden sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "44/1",
+        "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, sınav tarihini takip eden en geç altı ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "seminer": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; dört yarıyıl içinde başarmanız gerekir ve ortalamaya katılmaz.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "22/1",
+        "alinti": "en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; yeterlik sınavından önce tamamlamanız gerekir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "39/1",
+        "alinti": "en az sekiz ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; yeterlik sınavından önce tamamlamanız gerekir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "39/2",
+        "alinti": "en az on altı ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "kredi": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "dersSayisi": {
+    "yl": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Seminer ve uzmanlık alan dersi dışında en az sekiz ders almanız gerekir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "22/1",
+        "alinti": "zorunlu ve seçimlik en az sekiz ders ile seminer dersi",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Seminer ve uzmanlık alan dersi dışında en az sekiz ders almanız gerekir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "39/1",
+        "alinti": "zorunlu ve seçimlik en az sekiz ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 16,
+        "kod": null,
+        "ozet": "Seminer ve uzmanlık alan dersi dışında en az on altı ders almanız gerekir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "39/2",
+        "alinti": "en az on altı ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "akts": {
+    "yl": [
+      {
+        "sayi": 120,
+        "kod": null,
+        "ozet": "Programı bitirmek için en az 120 AKTS tamamlamanız gerekir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "22/1",
+        "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 240,
+        "kod": null,
+        "ozet": "Programı bitirmek için en az 240 AKTS tamamlamanız gerekir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "39/1",
+        "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için 240 AKTS kredisinden az olmamak koşuluyla",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 300,
+        "kod": null,
+        "ozet": "Programı bitirmek için en az 300 AKTS tamamlamanız gerekir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "39/2",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için 300 AKTS kredisinden az olmamak koşuluyla",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yeterlikSuresi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur; girmezseniz ilişiğiniz kesilir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "42/3",
+        "alinti": "Tezli yüksek lisans derecesi ile kabul edilen öğrenciler en geç beşinci yarıyılın; lisans derecesi ile kabul edilen öğrenciler en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur; girmezseniz ilişiğiniz kesilir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "42/3",
+        "alinti": "lisans derecesi ile kabul edilen öğrenciler en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzleme": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz yılda iki kez toplanır: biri Ocak-Haziran, biri Temmuz-Aralık arasında; iki sınav arasında en az dört ay olmalıdır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "45/1",
+        "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi yılda iki kez toplanır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz yılda iki kez toplanır: biri Ocak-Haziran, biri Temmuz-Aralık arasında; iki sınav arasında en az dört ay olmalıdır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "45/1",
+        "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi yılda iki kez toplanır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzlemeRaporu": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanması için en az üç başarılı tez izleme komitesi raporu gerekir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "46/1-c",
+        "alinti": "En az üç başarılı tez izleme komitesi raporu sunulması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanması için en az üç başarılı tez izleme komitesi raporu gerekir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "46/1-c",
+        "alinti": "En az üç başarılı tez izleme komitesi raporu sunulması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yayinSarti": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezinizin sonuçlanması için Senatonun belirlediği yüksek lisans yayın ve/veya proje koşullarını sağlamanız gerekir; içeriği bu metinde yazmıyor.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "26/1-c",
+        "alinti": "Senato tarafından belirlenen yüksek lisans yayın ve/veya proje koşullarını sağlaması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezinizin sonuçlanması için Senatonun belirlediği doktora yayın ve/veya proje koşullarını sağlamanız gerekir; içeriği bu metinde yazmıyor.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "46/1-ç",
+        "alinti": "Senato tarafından belirlenen doktora yayın ve/veya proje koşullarını sağlaması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezinizin sonuçlanması için Senatonun belirlediği doktora yayın ve/veya proje koşullarını sağlamanız gerekir; içeriği bu metinde yazmıyor.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "46/1-ç",
+        "alinti": "Senato tarafından belirlenen doktora yayın ve/veya proje koşullarını sağlaması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "benzerlik": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için intihal programı raporu alınıp danışmanınıza ve jüriye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "28/1-a",
+        "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için intihal programı raporu alınıp danışmanınıza ve jüriye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "48/1-a",
+        "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için intihal programı raporu alınıp danışmanınıza ve jüriye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "48/1-a",
+        "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "teslimSavunma": {
+    "yl": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç otuz gün içinde sizi savunmaya alır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "28/1-c",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren yedi günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      },
+      {
+        "sayi": 7,
+        "kod": "en-erken",
+        "ozet": "Savunmanız, tezin jüriye tesliminden sonra yedi günden erken yapılamaz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "28/1-c",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren yedi günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç otuz gün içinde sizi savunmaya alır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "48/1-c",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren on beş günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      },
+      {
+        "sayi": 15,
+        "kod": "en-erken",
+        "ozet": "Savunmanız, tezin jüriye tesliminden sonra on beş günden erken yapılamaz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "48/1-c",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren on beş günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç otuz gün içinde sizi savunmaya alır.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "48/1-c",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren on beş günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      },
+      {
+        "sayi": 15,
+        "kod": "en-erken",
+        "ozet": "Savunmanız, tezin jüriye tesliminden sonra on beş günden erken yapılamaz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "48/1-c",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren on beş günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ]
+  },
+  "juri": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Jüriniz, biri danışmanınız ve en az biri Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "27/1-a",
+        "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [3, 5]
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz, üçü tez izleme komitenizden, ikisi başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "47/1-a",
+        "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve ikisi başka bir yükseköğretim kurumunun öğretim üyesi olmak üzere beş kişiden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz, üçü tez izleme komitenizden, ikisi başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "47/1-a",
+        "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve ikisi başka bir yükseköğretim kurumunun öğretim üyesi olmak üzere beş kişiden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "duzeltme": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Düzeltme için en fazla üç ay süreniz vardır; tezi sınavdan en geç yedi gün önce jüriye verip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "28/1-ğ",
+        "alinti": "Düzeltme kararının verilmesi halinde, tezin düzeltilmesi için öğrenciye en fazla üç ay süre tanınır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme için en fazla altı ay süreniz vardır; tezi sınavdan en geç on beş gün önce jüriye verip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "48/1-g",
+        "alinti": "Düzeltme kararının verilmesi halinde, tezin düzeltilmesi için öğrenciye en fazla altı ay süre tanınır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme için en fazla altı ay süreniz vardır; tezi sınavdan en geç on beş gün önce jüriye verip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "48/1-g",
+        "alinti": "Düzeltme kararının verilmesi halinde, tezin düzeltilmesi için öğrenciye en fazla altı ay süre tanınır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "savunmaSonrasi": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Tezinizin dört ciltli ve elektronik kopyasını savunma tarihinden sonra bir ay içinde enstitüye teslim edersiniz; talebinizle en fazla bir ay uzatılabilir.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "29/1",
+        "alinti": "tez savunma sınav tarihini takip eden bir ay içerisinde, tezinin dört adet ciltlenmiş ve elektronik ortamda kaydedilmiş kopyasını",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Tezinizin dört ciltli ve elektronik kopyasını savunma tarihinden sonra bir ay içinde enstitüye teslim edersiniz; talebinizle en fazla bir ay uzatılabilir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "49/1",
+        "alinti": "tez savunma sınav tarihini takip eden bir ay içerisinde, tezinin dört adet ciltlenmiş ve elektronik ortamda kaydedilmiş kopyasını",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Tezinizin dört ciltli ve elektronik kopyasını savunma tarihinden sonra bir ay içinde enstitüye teslim edersiniz; talebinizle en fazla bir ay uzatılabilir.",
+        "kaynak": "sakarya-degisiklik-2019-05-31",
+        "madde": "49/1",
+        "alinti": "tez savunma sınav tarihini takip eden bir ay içerisinde, tezinin dört adet ciltlenmiş ve elektronik ortamda kaydedilmiş kopyasını",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezDili": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "secenekli",
+        "ozet": "Teziniz farklı dillerde yazılabilir; Türkçe dışındaki dillerde Senatonun belirlediği esaslara uyarsınız.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "16/1",
+        "alinti": "Tezler farklı dillerde yazılabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "secenekli",
+        "ozet": "Teziniz farklı dillerde yazılabilir; Türkçe dışındaki dillerde Senatonun belirlediği esaslara uyarsınız.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "16/1",
+        "alinti": "Tezler farklı dillerde yazılabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "secenekli",
+        "ozet": "Teziniz farklı dillerde yazılabilir; Türkçe dışındaki dillerde Senatonun belirlediği esaslara uyarsınız.",
+        "kaynak": "sakarya-yonetmelik",
+        "madde": "16/1",
+        "alinti": "Tezler farklı dillerde yazılabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yapayZeka": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "kayitDondurma": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  }
+}

@@ -1,3 +1,12 @@
+## 30 Aralık 2026, universite-yonetmelikleri: toplam yirmi üniversite (kurum/veri-2)
+
+- On dört üniversite eklendi: Yıldız Teknik, Atatürk, Marmara, Sakarya, Gazi, ODTÜ, Hacettepe, Kocaeli, Selçuk, Bursa Uludağ, Ege, Necmettin
+  Erbakan, Dokuz Eylül, Anadolu. Yirmi üniversite doktora öğrencilerinin %47,7'sini, bütün lisansüstünün (tezsiz dahil) %35,1'ini kapsar.
+- Hacettepe ve Dokuz Eylül'de iki yönetmelik yan yana yürürlükte; her değerin `uygulanir` alanı dolu, bugün çoğunluğa uygulanan metin önce
+  gelir. ODTÜ, Atatürk, Sakarya için `duzeyNotlari` ekranda gösterilmelidir.
+- Yeni kod: ders sayısında `seminer-dahil` (Gazi). Sayı YÖK ile kıyaslanmaz.
+- `node eval/kurum/tazelik.ts` değişen kaynağı listeler; elle çalışır, CI'a konmaz. 1.530 alıntının 182'si yalnız yerelde denetlenebilir.
+
 ## 30 Aralık 2026, universite-yonetmelikleri: ilk altı üniversitenin kuralları (kurum/veri-1)
 
 - `content/kurum/`: 223 yükseköğretim kurumunun listesi ve altı üniversitenin kuralları (Ankara, İstanbul, İTÜ, ASBÜ, Bahçeşehir, Erciyes).

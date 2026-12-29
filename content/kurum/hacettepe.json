@@ -1,0 +1,2197 @@
+{
+  "surum": 1,
+  "id": "hacettepe",
+  "ad": "HACETTEPE ÜNİVERSİTESİ",
+  "resmiSayfa": "https://www.hacettepe.edu.tr/duyurular/yonetmelik",
+  "tezKilavuzu": null,
+  "duzeyNotlari": {
+    "yl": "Bugün 26.11.2016 tarihli yönetmelik uygulanır; 2026-2027 bahar yarıyılı başında 25.10.2026 tarihli yeni yönetmelik yürürlüğe girer. Hangi satırın hangi döneme ait olduğuna bakın.",
+    "dr": "Bugün 26.11.2016 tarihli yönetmelik uygulanır; 2026-2027 bahar yarıyılı başında 25.10.2026 tarihli yeni yönetmelik yürürlüğe girer. Hangi satırın hangi döneme ait olduğuna bakın.",
+    "drl": "Bugün 26.11.2016 tarihli yönetmelik uygulanır; 2026-2027 bahar yarıyılı başında 25.10.2026 tarihli yeni yönetmelik yürürlüğe girer. Hangi satırın hangi döneme ait olduğuna bakın."
+  },
+  "kaynaklar": [
+    {
+      "id": "hacettepe-yonetmelik",
+      "ad": "Hacettepe Üniversitesi Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği (yeni)",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261025-2.htm",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2026-10-25",
+      "sonDegisiklik": null,
+      "guncellik": "yayim-metni",
+      "guncellikNotu": "2026-2027 bahar yarıyılı başında yürürlüğe girer.",
+      "hamSha256": "0040cea279c78f3e0e017299ea39bdfbbcba02cadf86dd0474d4a657c1495df3",
+      "metinSha256": "32a2787ead5c8fea8fae37340e40fbe04a056c737d1a5862217e9885e5478668",
+      "metinDepoda": true
+    },
+    {
+      "id": "hacettepe-eski-yonetmelik",
+      "ad": "Hacettepe Üniversitesi Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği (2016, birleşik metin)",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://ait.hacettepe.edu.tr/egitim/LisansustuEgitimOgretimveSinavYonetmeligi.pdf",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2016-11-26",
+      "sonDegisiklik": "2017-04-25",
+      "guncellik": "arama",
+      "guncellikNotu": "2026-2027 bahar yarıyılı başına kadar yürürlüktedir. 25.4.2017 sonrası değişiklik arandı, bulunmadı.",
+      "hamSha256": "f7afeee20a3708b0233fb51614c908d448262ca69c3e377f343d25b90e6df278",
+      "metinSha256": "ac4e8dd3eeef31489cd114a4762455e8260410b9c9c62c694d52bb9b512307e6",
+      "metinDepoda": true
+    }
+  ],
+  "okumaTarihi": "2026-12-30",
+  "alanlar": {
+    "dersSuresi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonunda tamamlamazsanız ilişiğiniz kesilir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "24/2",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan, genel not ortalaması 4 üzerinden en az 2,50 olmayan, azami süreler içerisinde ise tez/sanat çalışmasında başarısız olan veya savunma sınavına girmeyen öğrencinin ilişiği kesilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonunda tamamlamazsanız ilişiğiniz kesilir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "29/2",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda bitirmeniz gerekir; Yeterlik Sınavına Hazırlık dersi bu süreye girmez.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "37/2",
+            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile bütünleşik doktora programına kabul edilenler için altı yarıyıldır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda bitirmeniz gerekir; Yeterlik Sınavına Hazırlık dersi bu süreye girmez.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "41/2",
+            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli ulusal kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile doktora programına kabul edilenler için altı yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi en çok altı yarıyılda bitirmeniz gerekir; Yeterlik Sınavına Hazırlık dersi bu süreye girmez.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "37/2",
+            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile bütünleşik doktora programına kabul edilenler için altı yarıyıldır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi en çok altı yarıyılda bitirmeniz gerekir; Yeterlik Sınavına Hazırlık dersi bu süreye girmez.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "41/2",
+            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli ulusal kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile doktora programına kabul edilenler için altı yarıyıldır."
+          }
+        ]
+      }
+    },
+    "normalSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "24/1",
+            "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "29/1",
+            "alinti": "her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın dört yarıyıl olup program en çok altı yarıyılda tamamlanır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 8,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "37/1",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 8,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "41/1",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır.",
+            "sayi": 10,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "37/1",
+            "alinti": "lisans derecesi ile bütünleşik doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır.",
+            "sayi": 10,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "41/1",
+            "alinti": "lisans derecesi ile doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+          }
+        ]
+      }
+    },
+    "azamiSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok altı yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "24/1",
+            "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok altı yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "29/1",
+            "alinti": "her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın dört yarıyıl olup program en çok altı yarıyılda tamamlanır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on iki yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 12,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "37/1",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on iki yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 12,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "41/1",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on dört yarıyılda tamamlamanız gerekir.",
+            "sayi": 14,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "37/1",
+            "alinti": "lisans derecesi ile bütünleşik doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on dört yarıyılda tamamlamanız gerekir.",
+            "sayi": 14,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "41/1",
+            "alinti": "lisans derecesi ile doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+          }
+        ]
+      }
+    },
+    "danismanAtama": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "25/1",
+            "alinti": "Tezli yüksek lisans programı öğrencilerine, programa kabulleri ile birlikte, en geç birinci yarıyılın sonuna kadar danışman atanır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız, programa kayıttan akademik takvimdeki ekle-sil haftasının başlangıcına kadar atanır.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "30/1",
+            "alinti": "Tezli yüksek lisans programındaki öğrencilere, programa kayıt olma tarihinden akademik takvimde belirlenen ekle-sil haftasının başlangıç tarihine kadar danışman ataması yapılır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "38/1",
+            "alinti": "Doktora öğrencilerine, öğrencinin programa kabulü ile birlikte en geç birinci yarıyılın sonuna kadar danışman atanır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız, kaydınızla birlikte akademik takvimdeki ekle-sil haftası sonuna kadar atanır.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "42/1",
+            "alinti": "Doktora öğrencilerine, programa kayıtları ile birlikte, akademik takvimde belirlenen ekle-sil haftası sonuna kadar danışman ataması yapılır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "38/1",
+            "alinti": "Doktora öğrencilerine, öğrencinin programa kabulü ile birlikte en geç birinci yarıyılın sonuna kadar danışman atanır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız, kaydınızla birlikte akademik takvimdeki ekle-sil haftası sonuna kadar atanır.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "42/1",
+            "alinti": "Doktora öğrencilerine, programa kayıtları ile birlikte, akademik takvimde belirlenen ekle-sil haftası sonuna kadar danışman ataması yapılır."
+          }
+        ]
+      }
+    },
+    "tezKonusu": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez önerinizi en geç ikinci yarıyılın sonuna kadar vermeniz zorunludur; konu değişikliği de aynı süreçten geçer.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "26/1",
+            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Konunuzu da içeren tez önerinizi en geç ikinci yarıyılın sonuna kadar vermeniz zorunludur.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "31/1",
+            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      }
+    },
+    "tezOnerisi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez önerinizi en geç ikinci yarıyılın sonuna kadar vermezseniz özel konular dersini programınıza alamazsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "26/1",
+            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur. Tez önerisini vermeyen öğrenciler özel konular dersini programına alamaz."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez önerinizi en geç ikinci yarıyılın sonuna kadar vermezseniz özel konular dersini programınıza alamazsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "31/1",
+            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur. Tez önerisini vermeyen öğrenciler özel konular dersi çalışmasını programına alamaz."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "41/1",
+            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "45/1",
+            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini, yaygın etkisini, özgünlüğünü ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "41/1",
+            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "45/1",
+            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini, yaygın etkisini, özgünlüğünü ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "seminer": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınızda en az yedi dersin yanında bir seminer dersi bulunur.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "23/3",
+            "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; dönem sonunda geçti veya kaldı olarak değerlendirilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "28/3",
+            "alinti": "Öğrenciler kredisiz nitelikteki seminer dersi ile tezle ilgili araştırma çalışmaları derslerini ayrıca alırlar"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınızda en az yedi dersin yanında bir seminer dersi bulunur.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "35/3",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; dönem sonunda geçti veya kaldı olarak değerlendirilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "39/3",
+            "alinti": "Öğrenciler kredisiz nitelikteki seminer dersi ile tezle ilgili araştırma çalışmaları derslerini ayrıca alırlar"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; dönem sonunda geçti veya kaldı olarak değerlendirilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "39/4",
+            "alinti": "Öğrenciler kredisiz nitelikteki seminer dersi ile tezle ilgili araştırma çalışmaları derslerini ayrıca alırlar"
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "2026-2027 bahar yarıyılı başlayana kadar bütünleşik doktora öğrencileri",
+            "neden": "Eski yönetmelik (35/3) lisans derecesiyle kabul edilenler için semineri açıkça yazmaz."
+          }
+        ]
+      }
+    },
+    "kredi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "23/3",
+            "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "28/3",
+            "alinti": "Tezli yüksek lisans programı; toplam 21 ulusal kredi ve 120 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ve yayın etiği konularını içeren ders dahil en az yedi dersten oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "35/3",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "39/3",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az yedi dersten oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizden toplam en az 42 ulusal kredi almanız gerekir.",
+            "sayi": 42,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "35/3",
+            "alinti": "Lisans derecesi ile bütünleşik doktora programına kabul edilmiş öğrenciler için Seminer ve Yeterlilik Sınavına Hazırlık dersleri hariç, 42 ulusal krediden az olmamak koşuluyla en az on dört ders"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizden toplam en az 42 ulusal kredi almanız gerekir.",
+            "sayi": 42,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "39/4",
+            "alinti": "Lisans derecesi ile doktora programına kabul edilmiş öğrenciler için doktora programı, 42 ulusal kredi ve 150 AKTS kredisinden az olmamak koşuluyla bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az on dört dersten oluşur."
+          }
+        ]
+      }
+    },
+    "dersSayisi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "23/3",
+            "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "28/3",
+            "alinti": "Tezli yüksek lisans programı; toplam 21 ulusal kredi ve 120 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ve yayın etiği konularını içeren ders dahil en az yedi dersten oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "35/3",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "39/3",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az yedi dersten oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dışında en az on dört ders almanız gerekir.",
+            "sayi": 14,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "35/3",
+            "alinti": "Lisans derecesi ile bütünleşik doktora programına kabul edilmiş öğrenciler için Seminer ve Yeterlilik Sınavına Hazırlık dersleri hariç, 42 ulusal krediden az olmamak koşuluyla en az on dört ders"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dışında en az on dört ders almanız gerekir.",
+            "sayi": 14,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "39/4",
+            "alinti": "Lisans derecesi ile doktora programına kabul edilmiş öğrenciler için doktora programı, 42 ulusal kredi ve 150 AKTS kredisinden az olmamak koşuluyla bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az on dört dersten oluşur."
+          }
+        ]
+      }
+    },
+    "akts": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Program, dersler ve tez çalışmasıyla birlikte toplam 120 AKTS kredisidir.",
+            "sayi": 120,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "23/3",
+            "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Program, dersler ve tez çalışmasıyla birlikte toplam 120 AKTS kredisidir.",
+            "sayi": 120,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "28/3",
+            "alinti": "Tezli yüksek lisans programı bir ders dönemi 60 AKTS kredisinden az olmamak koşuluyla seminer dersi hariç en az yedi ders ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı tamamlamak için en az 240 AKTS kredisi gerekir.",
+            "sayi": 240,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "35/3",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı tamamlamak için en az 240 AKTS kredisi gerekir.",
+            "sayi": 240,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "39/3",
+            "alinti": "Öğrencilerin 30 AKTS kredisi yeterlik sınavı ve 120 AKTS kredisi tez çalışması olmak üzere en az 240 AKTS kredisi ile mezuniyeti gerçekleşir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı tamamlamak için en az 300 AKTS kredisi gerekir.",
+            "sayi": 300,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "35/3",
+            "alinti": "Lisans derecesi ile bütünleşik doktora programına kabul edilmiş öğrenciler için Seminer ve Yeterlilik Sınavına Hazırlık dersleri hariç, 42 ulusal krediden az olmamak koşuluyla en az on dört ders, tez önerisi ve tez çalışması olmak üzere en az 300 AKTS kredisinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı tamamlamak için en az 300 AKTS kredisi gerekir.",
+            "sayi": 300,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "39/4",
+            "alinti": "Öğrencilerin 30 AKTS kredisi yeterlik sınavı ve 120 AKTS kredisi tez çalışması olmak üzere en az 300 AKTS kredisi ile mezuniyeti gerçekleşir."
+          }
+        ]
+      }
+    },
+    "yeterlikSuresi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur.",
+            "sayi": 5,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "39/2",
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile bütünleşik doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur.",
+            "sayi": 5,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "43/2",
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur.",
+            "sayi": 7,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "39/2",
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile bütünleşik doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur.",
+            "sayi": 7,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "43/2",
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+          }
+        ]
+      }
+    },
+    "tezIzleme": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez izleme komiteniz yılda iki kez, genel sınav döneminin sonuna kadar toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "40/3",
+            "alinti": "Tez izleme komitesi, yılda iki kez olmak üzere genel sınav döneminin sonuna kadar toplanır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez izleme komiteniz yılda iki defa, genel sınav döneminin sonuna kadar toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "44/5",
+            "alinti": "Öğrencinin tez çalışması devam ettiği sürece tez izleme komitesi, yılda iki defa olmak üzere akademik takvimde belirtilen genel sınav döneminin sonuna kadar toplanır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez izleme komiteniz yılda iki kez, genel sınav döneminin sonuna kadar toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "40/3",
+            "alinti": "Tez izleme komitesi, yılda iki kez olmak üzere genel sınav döneminin sonuna kadar toplanır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez izleme komiteniz yılda iki defa, genel sınav döneminin sonuna kadar toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "44/5",
+            "alinti": "Öğrencinin tez çalışması devam ettiği sürece tez izleme komitesi, yılda iki defa olmak üzere akademik takvimde belirtilen genel sınav döneminin sonuna kadar toplanır."
+          }
+        ]
+      }
+    },
+    "tezIzlemeRaporu": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "41/5",
+            "alinti": "Öğrencinin tez savunma sınavına girebilmesi için önerinin kabul edildiği toplantı dahil olmak üzere en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç komite toplantısının yapılıp tutanağa bağlanmış olması gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "44/5",
+            "alinti": "Öğrencinin tez savunma sınavına girebilmesi için önerinin kabul edildiği toplantı dâhil olmak üzere en az üç tez izleme komitesi toplantısının yapılmış ve tutanakla kayıt altına alınmış olması gerekir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "41/5",
+            "alinti": "Öğrencinin tez savunma sınavına girebilmesi için önerinin kabul edildiği toplantı dahil olmak üzere en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç komite toplantısının yapılıp tutanağa bağlanmış olması gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "44/5",
+            "alinti": "Öğrencinin tez savunma sınavına girebilmesi için önerinin kabul edildiği toplantı dâhil olmak üzere en az üç tez izleme komitesi toplantısının yapılmış ve tutanakla kayıt altına alınmış olması gerekir."
+          }
+        ]
+      }
+    },
+    "yayinSarti": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunma için SCI, SCI-Expanded, SSCI veya AHCI dergisinde, tezle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul almış en az bir araştırma makalesi gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 baharı başlayana kadar; 2016-2017 güz yarıyılından önce doktoraya kayıt olanlar hariç; sağlık, fen ve mühendislik bilimleri",
+              "madde": "GM1/1",
+              "alinti": "Bu Yönetmeliğin 43 üncü maddesinin dördüncü ve beşinci fıkralarında belirtilen koşullar 2016-2017 eğitim-öğretim yılı güz yarıyılından önce doktora programına kayıt olan öğrencilere uygulanmaz."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/4",
+            "alinti": "SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde; tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunma için SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin dergisinde, tezle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul almış en az bir araştırma makalesi gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 baharı başlayana kadar; 2016-2017 güz yarıyılından önce doktoraya kayıt olanlar hariç; sosyal ve beşeri bilimler, güzel sanatlar, müzik ve sahne sanatları",
+              "madde": "GM1/1",
+              "alinti": "Bu Yönetmeliğin 43 üncü maddesinin dördüncü ve beşinci fıkralarında belirtilen koşullar 2016-2017 eğitim-öğretim yılı güz yarıyılından önce doktora programına kayıt olan öğrencilere uygulanmaz."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/5",
+            "alinti": "SSCI, SCI, SCI-Expanded ya da AHCI kapsamındaki dergilerde veya ULAKBİM TR dizin dergi listesinde bulunan dergilerde, tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunma için ilk isim olduğunuz, tezle ilişkili Q1/Q2 (WoS, SCOPUS) bir araştırma makalesi gerekir; makale Q3/Q4 ise ikincisi de aranır. Kabul belgesi yeterlidir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlangıcı itibarıyla doktora/sanatta yeterlik sınavına girmemiş öğrenciler; sağlık, fen, mimarlık ve mühendislik alanları",
+              "madde": "GM1/1",
+              "alinti": "47 nci maddenin üçüncü fıkrası ve 58 inci maddenin üçüncü fıkrasında belirtilen koşullar, 2026-2027 eğitim-öğretim bahar yarıyılı başlangıcı itibarıyla doktora/sanatta yeterlik sınavına girmemiş öğrencilere uygulanır."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "47/3-a",
+            "alinti": "Web of Science (SCIE, SSCI, AHCI) Q1, Q2 veya SCOPUS Q1, Q2 kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu, basılmış veya kabul belgesi almış en az bir araştırma makalesinin olması"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunma için ilk isim olduğunuz, tezle ilişkili WoS veya SCOPUS dergisinde bir araştırma makalesi gerekir; makale TR Dizin ise ikincisi de aranır. Kabul belgesi yeterlidir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlangıcı itibarıyla doktora/sanatta yeterlik sınavına girmemiş öğrenciler; hukuk, sosyal ve beşeri bilimler ile güzel sanatlar ve konservatuvarın doktora alanları",
+              "madde": "GM1/1",
+              "alinti": "47 nci maddenin üçüncü fıkrası ve 58 inci maddenin üçüncü fıkrasında belirtilen koşullar, 2026-2027 eğitim-öğretim bahar yarıyılı başlangıcı itibarıyla doktora/sanatta yeterlik sınavına girmemiş öğrencilere uygulanır."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "47/3-b",
+            "alinti": "Web of Science (SCIE, SSCI, AHCI) veya SCOPUS kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi"
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "2026-2027 bahar yarıyılı başında “doktora sınavına” girmiş olanlar",
+            "neden": "Yeni şart yalnız bu sınava girmemiş olanlara uygulanır (GM1/1); metin sınavın yeterlik mi savunma mı olduğunu ve girmiş olanların şartını yazmaz."
+          },
+          {
+            "kime": "2016-2017 güz yarıyılından önce doktoraya kaydolanlar",
+            "neden": "Eski yönetmelikteki yayın şartı size uygulanmaz (eski GM1/1); size uygulanan başka bir şart okunan metinlerde yok; enstitünüze sorun."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunma için SCI, SCI-Expanded, SSCI veya AHCI dergisinde, tezle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul almış en az bir araştırma makalesi gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 baharı başlayana kadar; 2016-2017 güz yarıyılından önce doktoraya kayıt olanlar hariç; sağlık, fen ve mühendislik bilimleri",
+              "madde": "GM1/1",
+              "alinti": "Bu Yönetmeliğin 43 üncü maddesinin dördüncü ve beşinci fıkralarında belirtilen koşullar 2016-2017 eğitim-öğretim yılı güz yarıyılından önce doktora programına kayıt olan öğrencilere uygulanmaz."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/4",
+            "alinti": "SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde; tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunma için SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin dergisinde, tezle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul almış en az bir araştırma makalesi gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 baharı başlayana kadar; 2016-2017 güz yarıyılından önce doktoraya kayıt olanlar hariç; sosyal ve beşeri bilimler, güzel sanatlar, müzik ve sahne sanatları",
+              "madde": "GM1/1",
+              "alinti": "Bu Yönetmeliğin 43 üncü maddesinin dördüncü ve beşinci fıkralarında belirtilen koşullar 2016-2017 eğitim-öğretim yılı güz yarıyılından önce doktora programına kayıt olan öğrencilere uygulanmaz."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/5",
+            "alinti": "SSCI, SCI, SCI-Expanded ya da AHCI kapsamındaki dergilerde veya ULAKBİM TR dizin dergi listesinde bulunan dergilerde, tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunma için ilk isim olduğunuz, tezle ilişkili Q1/Q2 (WoS, SCOPUS) bir araştırma makalesi gerekir; makale Q3/Q4 ise ikincisi de aranır. Kabul belgesi yeterlidir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlangıcı itibarıyla doktora/sanatta yeterlik sınavına girmemiş öğrenciler; sağlık, fen, mimarlık ve mühendislik alanları",
+              "madde": "GM1/1",
+              "alinti": "47 nci maddenin üçüncü fıkrası ve 58 inci maddenin üçüncü fıkrasında belirtilen koşullar, 2026-2027 eğitim-öğretim bahar yarıyılı başlangıcı itibarıyla doktora/sanatta yeterlik sınavına girmemiş öğrencilere uygulanır."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "47/3-a",
+            "alinti": "Web of Science (SCIE, SSCI, AHCI) Q1, Q2 veya SCOPUS Q1, Q2 kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu, basılmış veya kabul belgesi almış en az bir araştırma makalesinin olması"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Savunma için ilk isim olduğunuz, tezle ilişkili WoS veya SCOPUS dergisinde bir araştırma makalesi gerekir; makale TR Dizin ise ikincisi de aranır. Kabul belgesi yeterlidir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlangıcı itibarıyla doktora/sanatta yeterlik sınavına girmemiş öğrenciler; hukuk, sosyal ve beşeri bilimler ile güzel sanatlar ve konservatuvarın doktora alanları",
+              "madde": "GM1/1",
+              "alinti": "47 nci maddenin üçüncü fıkrası ve 58 inci maddenin üçüncü fıkrasında belirtilen koşullar, 2026-2027 eğitim-öğretim bahar yarıyılı başlangıcı itibarıyla doktora/sanatta yeterlik sınavına girmemiş öğrencilere uygulanır."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "47/3-b",
+            "alinti": "Web of Science (SCIE, SSCI, AHCI) veya SCOPUS kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi"
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "2026-2027 bahar yarıyılı başında “doktora sınavına” girmiş olanlar",
+            "neden": "Yeni şart yalnız bu sınava girmemiş olanlara uygulanır (GM1/1); metin sınavın yeterlik mi savunma mı olduğunu ve girmiş olanların şartını yazmaz."
+          },
+          {
+            "kime": "2016-2017 güz yarıyılından önce doktoraya kaydolanlar",
+            "neden": "Eski yönetmelikteki yayın şartı size uygulanmaz (eski GM1/1); size uygulanan başka bir şart okunan metinlerde yok; enstitünüze sorun."
+          }
+        ]
+      }
+    },
+    "benzerlik": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      }
+    },
+    "teslimSavunma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin ve danışman onaylı intihal raporunun ana bilim dalı başkanlığına tesliminden itibaren en geç bir ay içinde sizi savunmaya alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "27/3",
+            "alinti": "Tez/sanat çalışması raporunun ve danışman onaylı intihal raporunun, jüri üyelerine sunulmak üzere anabilim/anasanat dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez/sanat çalışması savunma sınavına alır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanıp sizi sınava alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "32/4",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin ana bilim dalı başkanlığına tesliminden itibaren en geç bir ay içinde toplanıp sizi savunmaya alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/3",
+            "alinti": "Tez çalışması, jüri üyelerine sunulmak üzere anabilim dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez savunma sınavına alır."
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
+            "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48)."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin ana bilim dalı başkanlığına tesliminden itibaren en geç bir ay içinde toplanıp sizi savunmaya alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/3",
+            "alinti": "Tez çalışması, jüri üyelerine sunulmak üzere anabilim dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez savunma sınavına alır."
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
+            "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48)."
+          }
+        ]
+      }
+    },
+    "juri": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri danışmanınız dahil üç veya beş asıl üyeden oluşur; en az biri Üniversite dışındandır.",
+            "sayi": 3,
+            "sayilar": [3, 5],
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "27/2",
+            "alinti": "Jüri, en az biri Üniversite dışından olmak üzere, danışman dahil üç asıl veya beş asıl, en az biri Üniversite dışından olmak üzere iki yedek öğretim üyesinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri üç veya beş üyeden oluşur; biri danışmanınız, biri Üniversite dışındandır.",
+            "sayi": 3,
+            "sayilar": [3, 5],
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "32/3",
+            "alinti": "Jüri, biri danışman ve biri de Üniversite dışından olmak üzere tez konusu ile ilgili alanından üç asıl veya beş jüri üyesinden oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri danışman dahil beş asıl üyeden oluşur; üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/2",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dahil beş asıl, biri Üniversite dışından olmak üzere iki yedek öğretim üyesinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri danışman dahil beş üyeden oluşur, en az ikisi kurum dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "47/2",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri danışman dahil beş asıl üyeden oluşur; üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/2",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dahil beş asıl, biri Üniversite dışından olmak üzere iki yedek öğretim üyesinden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri danışman dahil beş üyeden oluşur, en az ikisi kurum dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "47/2",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur."
+          }
+        ]
+      }
+    },
+    "duzeltme": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 3,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "28/5",
+            "alinti": "Tezi/sanat çalışması hakkında jüri tarafından düzeltme kararı verilen öğrenci en geç üç ay içinde gerekli düzenlemeleri yaparak tezini/sanat çalışmasını aynı sınav jürisi önünde, birinci ve ikinci fıkrada belirtilen hususlar doğrultusunda yeniden sunar ve savunur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 3,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "33/5",
+            "alinti": "Tez/sanat çalışması hakkında jüri tarafından düzeltme kararı verilen öğrenci en geç üç ay içinde gerekli düzenlemeleri yaparak tezini/sanat çalışmasını aynı sınav jürisi önünde, birinci ve ikinci fıkralarda belirtilen hususlar doğrultusunda yeniden sunar ve savunur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse bir kez en çok altı ay ek süre alır, tezinizi aynı jüriye yeniden sunar ve/veya savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "44/5",
+            "alinti": "Tezi hakkında jüri tarafından düzeltme kararı verilen öğrenciye bir kez en çok altı aylık ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak tezini aynı sınav jürisi önünde yeniden sunar ve/veya savunur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "48/4",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse bir kez en çok altı ay ek süre alır, tezinizi aynı jüriye yeniden sunar ve/veya savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "44/5",
+            "alinti": "Tezi hakkında jüri tarafından düzeltme kararı verilen öğrenciye bir kez en çok altı aylık ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak tezini aynı sınav jürisi önünde yeniden sunar ve/veya savunur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "48/4",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+          }
+        ]
+      }
+    },
+    "savunmaSonrasi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu en fazla bir ay uzatabilir. Teslim etmezseniz sürenin dolmasıyla ilişiğiniz kesilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "28/3",
+            "alinti": "jüri üyelerinin de önerileriyle son haline getirilmiş tezini/sanat çalışması raporunu, enstitü tez yazım kurallarına uygun şekilde hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "33/3",
+            "alinti": "jüri üyelerinin de önerileriyle son hâline getirilmiş tezini/sanat çalışması raporunu, enstitü tez yazım kurallarına uygun şekilde hazırlayıp ciltlenmiş olarak üç kopyasını, en geç bir ay içinde enstitüye teslim eder."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu en fazla bir ay uzatabilir. Teslim etmezseniz sürenin dolmasıyla ilişiğiniz kesilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "44/4",
+            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son haline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "49/2",
+            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son hâline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu en fazla bir ay uzatabilir. Teslim etmezseniz sürenin dolmasıyla ilişiğiniz kesilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "44/4",
+            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son haline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "49/2",
+            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son hâline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+          }
+        ]
+      }
+    },
+    "tezDili": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      }
+    },
+    "yapayZeka": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["hacettepe-yonetmelik", "hacettepe-eski-yonetmelik"]
+      }
+    },
+    "kayitDondurma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "50/1",
+            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; hastalık ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "10/1",
+            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "50/1",
+            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; hastalık ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "10/1",
+            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler (bugün yürürlükte)",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "50/1",
+            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; hastalık ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2026-2027 bahar yarıyılı başından itibaren tüm öğrenciler",
+              "madde": "63/1",
+              "alinti": "Bu Yönetmelik 2026-2027 eğitim-öğretim bahar yarıyılı başında yürürlüğe girer."
+            },
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "10/1",
+            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler."
+          }
+        ]
+      }
+    }
+  }
+}

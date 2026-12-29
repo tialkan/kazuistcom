@@ -1,0 +1,1139 @@
+{
+  "surum": 1,
+  "id": "odtu",
+  "ad": "ORTA DOĞU TEKNİK ÜNİVERSİTESİ",
+  "resmiSayfa": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-5.htm",
+  "tezKilavuzu": null,
+  "duzeyNotlari": {
+    "yl": "Yönetmelik 28.12.2026 tarihinde yürürlüğe girdi ve 21.9.2016 tarihli yönetmeliği kaldırdı. Geçiş hükmü yoktur; daha önce kaydolduysanız intibakınızı enstitünüze sorun.",
+    "dr": "Yönetmelik 28.12.2026 tarihinde yürürlüğe girdi ve 21.9.2016 tarihli yönetmeliği kaldırdı. Geçiş hükmü yoktur; daha önce kaydolduysanız intibakınızı enstitünüze sorun.",
+    "drl": "Yönetmelik 28.12.2026 tarihinde yürürlüğe girdi ve 21.9.2016 tarihli yönetmeliği kaldırdı. Geçiş hükmü yoktur; daha önce kaydolduysanız intibakınızı enstitünüze sorun."
+  },
+  "kaynaklar": [
+    {
+      "id": "odtu-yonetmelik",
+      "ad": "Orta Doğu Teknik Üniversitesi Lisansüstü Eğitim-Öğretim Yönetmeliği",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-5.htm",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2026-12-28",
+      "sonDegisiklik": null,
+      "guncellik": "yayim-metni",
+      "guncellikNotu": "Okuma tarihinden iki gün önce yayımlandı ve aynı gün yürürlüğe girdi.",
+      "hamSha256": "4e749aee9e4f4c134ebf481d270a6cee3a8d7fcdcd7dbbc908ad5e4adbb12020",
+      "metinSha256": "d8075fd81494c4f467f285ed1a86953c4b9509899b31f8f518387be80b841f23",
+      "metinDepoda": true
+    }
+  ],
+  "okumaTarihi": "2026-12-30",
+  "alanlar": {
+    "dersSuresi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi, etik ve seminer derslerini en çok dört yarıyılda tamamlamanız gerekir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "31/2",
+            "alinti": "Tezli yüksek lisans programlarında kredili derslerin, etik ve seminer derslerinin tamamlanması için azami süre dört yarıyıldır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi, etik ve seminer derslerini en çok dört yarıyılda tamamlamanız gerekir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "39/2",
+            "alinti": "Doktora programlarında kredili derslerin, etik ve seminer derslerinin tamamlanması için azami süre dört yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi, etik ve seminer derslerini en çok altı yarıyılda tamamlamanız gerekir.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "39/3",
+            "alinti": "Lisans sonrası doktora programlarında kredili derslerin, etik ve seminer derslerinin tamamlanması için azami süre altı yarıyıldır."
+          }
+        ]
+      }
+    },
+    "normalSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınızın süresi, bilimsel hazırlık hariç dört yarıyıldır.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "31/1",
+            "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç dört yarıyıldır. Programın azami süresi altı yarıyıldır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır.",
+            "sayi": 8,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Doktora programının süresi bilimsel hazırlıkta geçen süre hariç, sekiz yarıyıldır. Programın azami süresi on iki yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınızın süresi on yarıyıldır.",
+            "sayi": 10,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Lisans sonrası doktora programının süresi on yarıyıl olup azami süresi on dört yarıyıldır."
+          }
+        ]
+      }
+    },
+    "azamiSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınızı en çok altı yarıyılda bitirmeniz gerekir; kayıtsız geçirdiğiniz yarıyıllar da süreye dâhildir.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "31/1",
+            "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç dört yarıyıldır. Programın azami süresi altı yarıyıldır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınızı en çok on iki yarıyılda bitirmeniz gerekir; kayıtsız geçirdiğiniz yarıyıllar da süreye dâhildir.",
+            "sayi": 12,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Doktora programının süresi bilimsel hazırlıkta geçen süre hariç, sekiz yarıyıldır. Programın azami süresi on iki yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınızı en çok on dört yarıyılda bitirmeniz gerekir; kayıtsız geçirdiğiniz yarıyıllar da süreye dâhildir.",
+            "sayi": 14,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Lisans sonrası doktora programının süresi on yarıyıl olup azami süresi on dört yarıyıldır."
+          }
+        ]
+      }
+    },
+    "danismanAtama": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar enstitüye önerilir.",
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "33/1",
+            "alinti": "EABDB her öğrenci için bir tez danışmanını ve öğrencinin danışmanı ile belirlediği tez konusunu en geç birinci yarıyılın sonuna kadar enstitüye önerir"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "41/1",
+            "alinti": "Tez danışmanı, en geç ikinci yarıyılın sonuna kadar ilgili EABDB’nin önerisi ve ilgili yönetim kurulu kararıyla atanır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "41/1",
+            "alinti": "Tez danışmanı, en geç ikinci yarıyılın sonuna kadar ilgili EABDB’nin önerisi ve ilgili yönetim kurulu kararıyla atanır."
+          }
+        ]
+      }
+    },
+    "tezKonusu": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınızla belirlediğiniz tez konusu en geç birinci yarıyılın sonuna kadar enstitüye önerilir.",
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "33/1",
+            "alinti": "EABDB her öğrenci için bir tez danışmanını ve öğrencinin danışmanı ile belirlediği tez konusunu en geç birinci yarıyılın sonuna kadar enstitüye önerir"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["odtu-yonetmelik"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["odtu-yonetmelik"]
+      }
+    },
+    "tezOnerisi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["odtu-yonetmelik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü ve İngilizce olarak savunmanız gerekir.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "44/1",
+            "alinti": "DYS’yi başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü ve İngilizce olarak savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü ve İngilizce olarak savunmanız gerekir.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "44/1",
+            "alinti": "DYS’yi başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü ve İngilizce olarak savunur."
+          }
+        ]
+      }
+    },
+    "seminer": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi zorunludur; en çok dört yarıyılda tamamlamanız gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "31/2",
+            "alinti": "Tezli yüksek lisans programlarında kredili derslerin, etik ve seminer derslerinin tamamlanması için azami süre dört yarıyıldır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi zorunludur; en çok dört yarıyılda tamamlamanız gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "39/2",
+            "alinti": "Doktora programlarında kredili derslerin, etik ve seminer derslerinin tamamlanması için azami süre dört yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi zorunludur; en çok altı yarıyılda tamamlamanız gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "39/3",
+            "alinti": "Lisans sonrası doktora programlarında kredili derslerin, etik ve seminer derslerinin tamamlanması için azami süre altı yarıyıldır."
+          }
+        ]
+      }
+    },
+    "kredi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "32/1",
+            "alinti": "toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet kredili ders"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "40/1",
+            "alinti": "toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet kredili ders"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "En az kırk iki kredilik ders almanız gerekir.",
+            "sayi": 42,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "40/2",
+            "alinti": "toplam kırk iki krediden az olmamak koşuluyla en az on dört adet kredili ders"
+          }
+        ]
+      }
+    },
+    "dersSayisi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Etik ve seminer dersleri dışında en az yedi kredili ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "32/1",
+            "alinti": "toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet kredili ders"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Etik ve seminer dersleri dışında en az yedi kredili ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "40/1",
+            "alinti": "toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet kredili ders"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Etik ve seminer dersleri dışında en az on dört kredili ders almanız gerekir.",
+            "sayi": 14,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "40/2",
+            "alinti": "toplam kırk iki krediden az olmamak koşuluyla en az on dört adet kredili ders"
+          }
+        ]
+      }
+    },
+    "akts": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınız en az 120 AKTS kredisinden oluşur.",
+            "sayi": 120,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "32/1",
+            "alinti": "tezin jüri önünde savunulması aşamalarından ve en az 120 AKTS kredisinden oluşur"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınız en az 240 AKTS kredisinden oluşur.",
+            "sayi": 240,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "40/1",
+            "alinti": "tezin jüri önünde savunulması aşamalarından ve en az 240 AKTS kredisinden oluşur"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programınız en az 300 AKTS kredisinden oluşur.",
+            "sayi": 300,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "40/2",
+            "alinti": "tezin jüri önünde savunulması aşamalarından ve en az 300 AKTS kredisinden oluşur"
+          }
+        ]
+      }
+    },
+    "yeterlikSuresi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["odtu-yonetmelik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur.",
+            "sayi": 5,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "42/5",
+            "alinti": "Doktora programı öğrencileri en geç beşinci yarıyılın, lisans sonrası doktora programı öğrencileri ise en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur.",
+            "sayi": 7,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "42/5",
+            "alinti": "lisans sonrası doktora programı öğrencileri ise en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır"
+          }
+        ]
+      }
+    },
+    "tezIzleme": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["odtu-yonetmelik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez öneriniz kabul edildikten sonra tez izleme komiteniz ocak-haziran ve temmuz-aralık aralarında birer kez, yılda en az iki kez toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "44/4",
+            "alinti": "TİK, ocak-haziran ve temmuz-aralık ayları arasında birer defa olmak üzere yılda en az iki kez toplanır"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez öneriniz kabul edildikten sonra tez izleme komiteniz ocak-haziran ve temmuz-aralık aralarında birer kez, yılda en az iki kez toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "44/4",
+            "alinti": "TİK, ocak-haziran ve temmuz-aralık ayları arasında birer defa olmak üzere yılda en az iki kez toplanır"
+          }
+        ]
+      }
+    },
+    "tezIzlemeRaporu": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["odtu-yonetmelik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Mezun olabilmek için tez önerisi savunması hariç, başarılı değerlendirilen en az üç tez izleme raporu sunmanız gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "44/6",
+            "alinti": "Doktora programından mezun olabilmek için tez önerisi savunması hariç başarılı olarak değerlendirilen en az üç TİK raporu sunulması gerekir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Mezun olabilmek için tez önerisi savunması hariç, başarılı değerlendirilen en az üç tez izleme raporu sunmanız gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "44/6",
+            "alinti": "Doktora programından mezun olabilmek için tez önerisi savunması hariç başarılı olarak değerlendirilen en az üç TİK raporu sunulması gerekir."
+          }
+        ]
+      }
+    },
+    "yayinSarti": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["odtu-yonetmelik"]
+      },
+      "dr": {
+        "durum": "okunmadi",
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (45/3). O karar okunmadı; enstitünüze sorun."
+      },
+      "drl": {
+        "durum": "okunmadi",
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (45/3). O karar okunmadı; enstitünüze sorun."
+      }
+    },
+    "benzerlik": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği azami oranı aşamaz; aşarsa tezinizi savunamazsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "29/1-b",
+            "alinti": "Raporda belirtilen benzerlik oranının, ilgili enstitü yönetim kurulu tarafından belirlenen azami benzerlik oranını aşmaması"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği azami oranı aşamaz; aşarsa tezinizi savunamazsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "29/1-b",
+            "alinti": "Raporda belirtilen benzerlik oranının, ilgili enstitü yönetim kurulu tarafından belirlenen azami benzerlik oranını aşmaması"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği azami oranı aşamaz; aşarsa tezinizi savunamazsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "29/1-b",
+            "alinti": "Raporda belirtilen benzerlik oranının, ilgili enstitü yönetim kurulu tarafından belirlenen azami benzerlik oranını aşmaması"
+          }
+        ]
+      }
+    },
+    "teslimSavunma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde toplanarak sizi tez savunmasına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "34/4-ç",
+            "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde toplanarak sizi tez savunmasına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/3-ç",
+            "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde toplanarak sizi tez savunmasına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/3-ç",
+            "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+          }
+        ]
+      }
+    },
+    "juri": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+            "sayi": 3,
+            "sayilar": [3, 5],
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "34/4-c",
+            "alinti": "Jüri; biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi üniversite dışından olmak üzere beş öğretim üyesinden oluşur.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/3-c",
+            "alinti": "Jüri üçü tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere beş öğretim üyesinden oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi üniversite dışından olmak üzere beş öğretim üyesinden oluşur.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/3-c",
+            "alinti": "Jüri üçü tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere beş öğretim üyesinden oluşur."
+          }
+        ]
+      }
+    },
+    "duzeltme": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse jüri en fazla üç ay süre verebilir; bu süre içinde tezinizi aynı jüri önünde yeniden savunursunuz ve süre uzatılamaz.",
+            "sayi": 3,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "34/6",
+            "alinti": "düzeltme kararı verilen öğrenciye jüri tarafından en fazla üç ay düzeltme süresi verilebilir"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse jüri en fazla altı ay süre verir; bu süre içinde tezinizi aynı jüri önünde yeniden savunursunuz ve süre uzatılamaz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/5",
+            "alinti": "düzeltme kararı verilen öğrenciye jüri tarafından en fazla altı ay düzeltme süresi verilir"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse jüri en fazla altı ay süre verir; bu süre içinde tezinizi aynı jüri önünde yeniden savunursunuz ve süre uzatılamaz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/5",
+            "alinti": "düzeltme kararı verilen öğrenciye jüri tarafından en fazla altı ay düzeltme süresi verilir"
+          }
+        ]
+      }
+    },
+    "savunmaSonrasi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin onaylanmış kopyasını sınavdan itibaren bir ay içinde teslim etmeniz zorunludur; süre bitmeden isterseniz en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "34/7",
+            "alinti": "tez sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim etmek zorundadır"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin onaylanmış kopyasını sınavdan itibaren bir ay içinde teslim etmeniz zorunludur; süre bitmeden isterseniz en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/6",
+            "alinti": "tez sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim etmek zorundadır"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin onaylanmış kopyasını sınavdan itibaren bir ay içinde teslim etmeniz zorunludur; süre bitmeden isterseniz en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/6",
+            "alinti": "tez sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim etmek zorundadır"
+          }
+        ]
+      }
+    },
+    "tezDili": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yüksek lisans tezinizi İngilizce yazmanız zorunludur; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "program-dili",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "34/4",
+            "alinti": "elde ettiği sonuçları Üniversitenin belirlediği esaslara uygun biçimde İngilizce olarak yazmak zorundadır"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Doktora tezinizi İngilizce yazmanız zorunludur; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "program-dili",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/3",
+            "alinti": "ilgili enstitü tez yazım kılavuzunda belirtilen esaslara uygun biçimde İngilizce olarak yazmak zorundadır"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Doktora tezinizi İngilizce yazmanız zorunludur; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "program-dili",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/3",
+            "alinti": "ilgili enstitü tez yazım kılavuzunda belirtilen esaslara uygun biçimde İngilizce olarak yazmak zorundadır"
+          }
+        ]
+      }
+    },
+    "yapayZeka": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, etik kurallara uygun kullandığınıza dair öğrenci beyan formu eklemelisiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "beyan-zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "34/4-a",
+            "alinti": "Tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi gerekir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, etik kurallara uygun kullandığınıza dair öğrenci beyan formu eklemelisiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "beyan-zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/3-a",
+            "alinti": "Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, bu araçların akademik etik kurallara uygun olarak kullanıldığına ilişkin öğrenci beyan formunun da eklenmesi gerekir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, etik kurallara uygun kullandığınıza dair öğrenci beyan formu eklemelisiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "beyan-zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "45/3-a",
+            "alinti": "Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, bu araçların akademik etik kurallara uygun olarak kullanıldığına ilişkin öğrenci beyan formunun da eklenmesi gerekir."
+          }
+        ]
+      }
+    },
+    "kayitDondurma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde uzatılabilir. İzinli yarıyıllar program süresine ve azami süreye dâhil değildir (6/3).",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "48/1",
+            "alinti": "ilgili enstitü yönetim kurulu kararıyla en fazla dört yarıyıllık bir süre için izinli sayılabilirler"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde uzatılabilir. İzinli yarıyıllar program süresine ve azami süreye dâhil değildir (6/3).",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "48/1",
+            "alinti": "ilgili enstitü yönetim kurulu kararıyla en fazla dört yarıyıllık bir süre için izinli sayılabilirler"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde uzatılabilir. İzinli yarıyıllar program süresine ve azami süreye dâhil değildir (6/3).",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "odtu-yonetmelik",
+            "madde": "48/1",
+            "alinti": "ilgili enstitü yönetim kurulu kararıyla en fazla dört yarıyıllık bir süre için izinli sayılabilirler"
+          }
+        ]
+      }
+    }
+  }
+}

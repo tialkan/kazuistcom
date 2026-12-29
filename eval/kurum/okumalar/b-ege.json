@@ -1,0 +1,996 @@
+{
+  "dersSuresi": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonunda tamamlamış olmanız gerekir; aksi halde ilişiğiniz kesilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "6/3",
+        "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan öğrencinin programdan ilişiği kesilir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi en çok 4 yarıyılda tamamlamanız gerekir; aksi halde ilişiğiniz kesilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "17/2",
+        "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için 4 yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Kredili derslerinizi en çok 6 yarıyılda tamamlamanız gerekir; aksi halde ilişiğiniz kesilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "17/2",
+        "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için 4 yarıyıl, lisans derecesi ile kabul edilenler için 6 yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "normalSure": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Programın süresi, bilimsel hazırlık hariç 4 yarıyıldır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "6/1",
+        "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın 4 yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Programın süresi, bilimsel hazırlık hariç 8 yarıyıldır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "17/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın 8 yarıyıl olup azami tamamlama süresi 12 yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 10,
+        "kod": null,
+        "ozet": "Programın süresi, bilimsel hazırlık hariç 10 yarıyıldır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "17/1",
+        "alinti": "lisans derecesi ile kabul edilenler için 10 yarıyıl olup azami tamamlama süresi 14 yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "azamiSure": {
+    "yl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Programı en çok 6 yarıyılda tamamlamanız gerekir; bu sürede savunmaya girmezseniz ilişiğiniz kesilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "6/4",
+        "alinti": "Tezli yüksek lisans programının azami süresi 6 yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Programı en çok 12 yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "17/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın 8 yarıyıl olup azami tamamlama süresi 12 yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Programı en çok 14 yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "17/1",
+        "alinti": "lisans derecesi ile kabul edilenler için 10 yarıyıl olup azami tamamlama süresi 14 yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "danismanAtama": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Danışmanınız kesin kaydınızı takip eden 15 gün içinde enstitüye önerilir ve enstitü yönetim kurulu onayıyla kesinleşir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "7/1",
+        "alinti": "öğrencinin kesin kaydını takip eden 15 gün içinde danışman olarak enstitü müdürlüğüne önerir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Danışmanınız kesin kaydınızı takip eden 15 gün içinde önerilir; birinci yarıyılın ilk ayı içinde atanması zorunludur.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "18/1",
+        "alinti": "öğrencinin kesin kaydını takip eden 15 gün içinde danışman olarak enstitü müdürlüğüne önerir. Danışman, enstitü yönetim kurulu onayı ile kesinleşir. Birinci yarıyılın ilk ayı içerisinde danışman atanması zorunludur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Danışmanınız kesin kaydınızı takip eden 15 gün içinde önerilir; birinci yarıyılın ilk ayı içinde atanması zorunludur.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "18/1",
+        "alinti": "öğrencinin kesin kaydını takip eden 15 gün içinde danışman olarak enstitü müdürlüğüne önerir. Danışman, enstitü yönetim kurulu onayı ile kesinleşir. Birinci yarıyılın ilk ayı içerisinde danışman atanması zorunludur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezKonusu": {
+    "yl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez öneriniz, danışmanınız tarafından en geç ikinci yarıyıl sonuna kadar enstitüye gönderilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "7/3",
+        "alinti": "danışmanı olduğu öğrencinin tez önerisini en geç ikinci yarıyıl sonuna kadar anabilim/anasanat dalı başkanlığı aracılığıyla enstitü müdürlüğüne gönderir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Yeterlik öncesi konu önerisi alınıp alınmayacağına enstitü yönetim kurulu karar verir; alınacaksa öneri üçüncü yarıyılın başında teklif edilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "18/3",
+        "alinti": "Yeterlilik öncesi tez başlığı ve konusu önerisinin alınması/alınmaması hususu ilgili enstitü yönetim kurulu kararı ile belirlenir. Alınacak olması halinde danışman, öğrencisi ile birlikte belirleyeceği tez başlığı ve konusu önerisini üçüncü yarıyılın başında ilgili enstitüye teklif eder",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Yeterlik öncesi konu önerisi alınıp alınmayacağına enstitü yönetim kurulu karar verir; alınacaksa öneri üçüncü yarıyılın başında teklif edilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "18/3",
+        "alinti": "Yeterlilik öncesi tez başlığı ve konusu önerisinin alınması/alınmaması hususu ilgili enstitü yönetim kurulu kararı ile belirlenir. Alınacak olması halinde danışman, öğrencisi ile birlikte belirleyeceği tez başlığı ve konusu önerisini üçüncü yarıyılın başında ilgili enstitüye teklif eder",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezOnerisi": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tez önerisi için ay olarak süre yoktur; öneriniz en geç ikinci yarıyıl sonuna kadar enstitüye gönderilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "7/3",
+        "alinti": "danışmanı olduğu öğrencinin tez önerisini en geç ikinci yarıyıl sonuna kadar anabilim/anasanat dalı başkanlığı aracılığıyla enstitü müdürlüğüne gönderir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "21/1",
+        "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan bir öğrenci; en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisi hazırlar ve tez izleme komitesi önünde sözlü olarak savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "21/1",
+        "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan bir öğrenci; en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisi hazırlar ve tez izleme komitesi önünde sözlü olarak savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "seminer": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "6/3",
+        "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan öğrencinin programdan ilişiği kesilir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer, programın zorunlu bileşenlerindendir; yeterlik sınavından önce tamamlanır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 21 krediden ve bir eğitim-öğretim dönemi 60 AKTS’den az olmamak koşuluyla en az 7 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer, programın zorunlu bileşenlerindendir; yeterlik sınavından önce tamamlanır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az 42 kredilik 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "kredi": {
+    "yl": [
+      {
+        "sayi": 21,
+        "kod": null,
+        "ozet": "En az 21 kredilik ders almanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "4/1",
+        "alinti": "Bu program toplamda 60 AKTS ve 21 krediden az olmamak koşuluyla en az 7 adet ders, seminer dersi, uzmanlık alan dersi ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 21,
+        "kod": null,
+        "ozet": "En az 21 kredilik ders almanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 21 krediden ve bir eğitim-öğretim dönemi 60 AKTS’den az olmamak koşuluyla en az 7 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 42,
+        "kod": null,
+        "ozet": "En az 42 kredilik ders almanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az 42 kredilik 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "dersSayisi": {
+    "yl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Seminer dışında en az 7 ders almanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "4/1",
+        "alinti": "Bu program toplamda 60 AKTS ve 21 krediden az olmamak koşuluyla en az 7 adet ders, seminer dersi, uzmanlık alan dersi ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Seminer dışında en az 7 ders almanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 21 krediden ve bir eğitim-öğretim dönemi 60 AKTS’den az olmamak koşuluyla en az 7 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Seminer dışında en az 14 ders almanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az 42 kredilik 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "akts": {
+    "yl": [
+      {
+        "sayi": 120,
+        "kod": null,
+        "ozet": "Programı tamamlamak için en az 120 AKTS gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "4/1",
+        "alinti": "Bu program toplamda 60 AKTS ve 21 krediden az olmamak koşuluyla en az 7 adet ders, seminer dersi, uzmanlık alan dersi ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 240,
+        "kod": null,
+        "ozet": "Programı tamamlamak için en az 240 AKTS gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 21 krediden ve bir eğitim-öğretim dönemi 60 AKTS’den az olmamak koşuluyla en az 7 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 300,
+        "kod": null,
+        "ozet": "Programı tamamlamak için en az 300 AKTS gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az 42 kredilik 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yeterlikSuresi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz gerekir; girmezseniz birinci sınavdan başarısız sayılırsınız.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "19/2",
+        "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz gerekir; girmezseniz birinci sınavdan başarısız sayılırsınız.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "19/2",
+        "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzleme": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz ocak-haziran ve temmuz-aralık arasında birer kez olmak üzere yılda iki kez toplanır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "21/4",
+        "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, ocak-haziran ve temmuz-aralık ayları arasında birer kez olmak üzere yılda iki kez toplanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz ocak-haziran ve temmuz-aralık arasında birer kez olmak üzere yılda iki kez toplanır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "21/4",
+        "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, ocak-haziran ve temmuz-aralık ayları arasında birer kez olmak üzere yılda iki kez toplanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzlemeRaporu": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanabilmesi için en az 3 başarılı tez izleme komitesi raporu sunmanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/1",
+        "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az 3 başarılı tez izleme komitesi raporu sunulması gerekir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanabilmesi için en az 3 başarılı tez izleme komitesi raporu sunmanız gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/1",
+        "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az 3 başarılı tez izleme komitesi raporu sunulması gerekir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yayinSarti": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezin ilk teslimiyle, tez konunuzda Üniversite adresli, başlıca yazarı olduğunuz bir hakemli dergi makalesi veya ilk yazarı olduğunuz bir bildiri gerekir; yoksa savunmaya alınmazsınız.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "9/4",
+        "alinti": "bir makalesinin yayımlanmış veya yayına kabul edilmiş olması veya hakemli ulusal veya uluslararası bilimsel toplantılarda sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında tam metinli veya özeti yayınlanmış öğrencinin ilk yazar olduğu bildirisinin olması zorunludur",
+        "uygulanir": "5/7/2021 ve sonrasında kayıt olanlar",
+        "uygulanirAlinti": "9 uncu maddenin dördüncü fıkrası ile 23 üncü maddenin yedinci fıkrası hükümleri 5/7/2021 tarihinden önce kayıtlı olan öğrenciler için uygulanmaz",
+        "uygulanirMadde": "GM1/1"
+      },
+      {
+        "sayi": null,
+        "kod": "yok",
+        "ozet": "Maddedeki yayın şartı size uygulanmaz; Senatonun enstitünüz için belirlediği diğer mezuniyet koşulları ayrıca aranır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "GM1/1",
+        "alinti": "9 uncu maddenin dördüncü fıkrası ile 23 üncü maddenin yedinci fıkrası hükümleri 5/7/2021 tarihinden önce kayıtlı olan öğrenciler için uygulanmaz",
+        "uygulanir": "5/7/2021 tarihinden önce kayıtlı olanlar",
+        "uygulanirAlinti": "9 uncu maddenin dördüncü fıkrası ile 23 üncü maddenin yedinci fıkrası hükümleri 5/7/2021 tarihinden önce kayıtlı olan öğrenciler için uygulanmaz",
+        "uygulanirMadde": "GM1/1"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezin ilk teslimiyle biri gerekir: maddede sayılan dizinlerde makale; araştırma kitabı veya bölümü; WoS/Scopus tam metin bildiri; tezle ilişkili patent veya faydalı model başvurusu.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/8",
+        "alinti": "Eğitim Bilimleri Enstitüsünde öğrenim gören doktora program öğrencilerinin; SCI-E, SSCI, AHCI, ESCI, Scopus, diğer uluslararası indekslerde taranan dergiler veya TR Dizin kapsamındaki dergilerde yayımlanmış/yayımlanmak üzere kabul edilmiş bir makaleye dair kanıtlayıcı bir belgeyi",
+        "uygulanir": "Eğitim Bilimleri Enstitüsüne 18.10.2026 ve sonrasında kayıt yaptıran doktora öğrencileri",
+        "uygulanirAlinti": "c) 23 üncü maddeye eklenen sekizinci, dokuzuncu ve onuncu fıkra hükümleri, Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitüleri bünyesindeki doktora programlarına maddenin yayımlandığı tarihten önce, kayıt yaptırmış öğrencilere uygulanmaz.",
+        "uygulanirMadde": "GM2/1-c"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezin ilk teslimiyle biri gerekir: maddede sayılan dizinlerde makale; araştırma kitabı veya bölümü; WoS/Scopus tam metin bildiri; tezle ilişkili patent veya faydalı model başvurusu.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/9",
+        "alinti": "Sosyal Bilimler Enstitüsünde öğrenim gören doktora programı öğrencilerinin; AHCI, SCI-E, SSCI, Scopus, ESCI, diğer uluslararası hakemli dergiler veya TR Dizin dergilerde yayımlanmış/yayımlanmak üzere kabul edilmiş bir makaleye dair kanıtlayıcı bir belgeyi",
+        "uygulanir": "Sosyal Bilimler Enstitüsüne 18.10.2026 ve sonrasında kayıt yaptıran doktora öğrencileri",
+        "uygulanirAlinti": "c) 23 üncü maddeye eklenen sekizinci, dokuzuncu ve onuncu fıkra hükümleri, Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitüleri bünyesindeki doktora programlarına maddenin yayımlandığı tarihten önce, kayıt yaptırmış öğrencilere uygulanmaz.",
+        "uygulanirMadde": "GM2/1-c"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Ya Q1 dergide bir araştırma makalesi ya da SCI, SCI-E veya SSCI dergisinde bir makale ile birlikte (b) listesinden (makale, tam metin bildiri, patent) en az bir çalışma gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/10",
+        "alinti": "SCI, SCI-E veya SSCI indekslerinin Q1 çeyreğinde taranan dergilerde yayımlanmış veya yayımlanmak üzere kabul edilmiş bir araştırma makalesinin olması veya aşağıda belirtilen yayın şartlarına uygunluk sağlamaları ve bunlara ilişkin kanıtlayıcı belgeleri enstitüye ibraz etmeleri gerekir",
+        "uygulanir": "Fen Bilimleri Enstitüsüne 18.10.2026 ve sonrasında kayıt yaptıran doktora öğrencileri",
+        "uygulanirAlinti": "c) 23 üncü maddeye eklenen sekizinci, dokuzuncu ve onuncu fıkra hükümleri, Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitüleri bünyesindeki doktora programlarına maddenin yayımlandığı tarihten önce, kayıt yaptırmış öğrencilere uygulanmaz.",
+        "uygulanirMadde": "GM2/1-c"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezle ilişkili, en az ikisi araştırma makalesi olan üç yayın gerekir. İlk isim olduğunuz makale Q1 dergideyse tek başına, Q2 dergideyse ikinci bir yayınla şart sağlanır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/11",
+        "alinti": "en az iki tanesi araştırma makalesi olmak üzere toplam üç adet yayın koşulunu sağlamış olması gerekmektedir",
+        "uygulanir": "Sağlık Bilimleri Enstitüsüne 2023-2024 eğitim-öğretim yılı güz yarıyılı ve sonrasında kayıt yaptıran doktora öğrencileri",
+        "uygulanirAlinti": "b) 23 üncü maddeye eklenen on birinci fıkra hükümleri, Sağlık Bilimleri Enstitüsü bünyesindeki doktora programlarına 2023-2024 eğitim-öğretim yılı güz yarıyılından önce",
+        "uygulanirMadde": "GM2/1-b"
+      },
+      {
+        "sayi": null,
+        "kod": "yok",
+        "ozet": "Maddedeki yayın şartı size uygulanmaz; Senatonun enstitünüz için belirlediği diğer mezuniyet koşulları ayrıca aranır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "GM1/1",
+        "alinti": "9 uncu maddenin dördüncü fıkrası ile 23 üncü maddenin yedinci fıkrası hükümleri 5/7/2021 tarihinden önce kayıtlı olan öğrenciler için uygulanmaz",
+        "uygulanir": "5/7/2021 tarihinden önce kayıtlı olanlar",
+        "uygulanirAlinti": "9 uncu maddenin dördüncü fıkrası ile 23 üncü maddenin yedinci fıkrası hükümleri 5/7/2021 tarihinden önce kayıtlı olan öğrenciler için uygulanmaz",
+        "uygulanirMadde": "GM1/1"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tez savunmasına girebilmek için tez konunuzla ilgili, ilk yazarı olduğunuz bir makale, tam metin bildiri veya patent/faydalı model başvurusundan en az birini belgelemeniz gerekir.",
+        "kaynak": "ege-onceki-yonetmelik",
+        "madde": "23/7",
+        "alinti": "en az bir tam makale ya da Web of Science veya Scopus veri tabanları tarafından indekslenen veya ÜAK’ın doçentlik kriterleri kapsamında olan uluslararası kongre, konferans ve sempozyum kitabında öğrencinin ilk yazar olduğu yayımlanmış/yayıma kabul edilmiş tam metin bildiriye",
+        "uygulanir": "5.11.2023 ile 18.10.2026 arasında (18.10.2026 hariç) doktoraya kayıt yaptıran, Sağlık Bilimleri Enstitüsü dışındaki öğrenciler",
+        "uygulanirAlinti": "23 üncü maddenin yedinci fıkrasında yapılan değişiklikler, maddenin yayımlandığı tarihten önce",
+        "uygulanirMadde": "GM2/1-a"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezin ilk teslimiyle biri gerekir: maddede sayılan dizinlerde makale; araştırma kitabı veya bölümü; WoS/Scopus tam metin bildiri; tezle ilişkili patent veya faydalı model başvurusu.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/8",
+        "alinti": "Eğitim Bilimleri Enstitüsünde öğrenim gören doktora program öğrencilerinin; SCI-E, SSCI, AHCI, ESCI, Scopus, diğer uluslararası indekslerde taranan dergiler veya TR Dizin kapsamındaki dergilerde yayımlanmış/yayımlanmak üzere kabul edilmiş bir makaleye dair kanıtlayıcı bir belgeyi",
+        "uygulanir": "Eğitim Bilimleri Enstitüsüne 18.10.2026 ve sonrasında kayıt yaptıran doktora öğrencileri",
+        "uygulanirAlinti": "c) 23 üncü maddeye eklenen sekizinci, dokuzuncu ve onuncu fıkra hükümleri, Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitüleri bünyesindeki doktora programlarına maddenin yayımlandığı tarihten önce, kayıt yaptırmış öğrencilere uygulanmaz.",
+        "uygulanirMadde": "GM2/1-c"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezin ilk teslimiyle biri gerekir: maddede sayılan dizinlerde makale; araştırma kitabı veya bölümü; WoS/Scopus tam metin bildiri; tezle ilişkili patent veya faydalı model başvurusu.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/9",
+        "alinti": "Sosyal Bilimler Enstitüsünde öğrenim gören doktora programı öğrencilerinin; AHCI, SCI-E, SSCI, Scopus, ESCI, diğer uluslararası hakemli dergiler veya TR Dizin dergilerde yayımlanmış/yayımlanmak üzere kabul edilmiş bir makaleye dair kanıtlayıcı bir belgeyi",
+        "uygulanir": "Sosyal Bilimler Enstitüsüne 18.10.2026 ve sonrasında kayıt yaptıran doktora öğrencileri",
+        "uygulanirAlinti": "c) 23 üncü maddeye eklenen sekizinci, dokuzuncu ve onuncu fıkra hükümleri, Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitüleri bünyesindeki doktora programlarına maddenin yayımlandığı tarihten önce, kayıt yaptırmış öğrencilere uygulanmaz.",
+        "uygulanirMadde": "GM2/1-c"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Ya Q1 dergide bir araştırma makalesi ya da SCI, SCI-E veya SSCI dergisinde bir makale ile birlikte (b) listesinden (makale, tam metin bildiri, patent) en az bir çalışma gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/10",
+        "alinti": "SCI, SCI-E veya SSCI indekslerinin Q1 çeyreğinde taranan dergilerde yayımlanmış veya yayımlanmak üzere kabul edilmiş bir araştırma makalesinin olması veya aşağıda belirtilen yayın şartlarına uygunluk sağlamaları ve bunlara ilişkin kanıtlayıcı belgeleri enstitüye ibraz etmeleri gerekir",
+        "uygulanir": "Fen Bilimleri Enstitüsüne 18.10.2026 ve sonrasında kayıt yaptıran doktora öğrencileri",
+        "uygulanirAlinti": "c) 23 üncü maddeye eklenen sekizinci, dokuzuncu ve onuncu fıkra hükümleri, Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitüleri bünyesindeki doktora programlarına maddenin yayımlandığı tarihten önce, kayıt yaptırmış öğrencilere uygulanmaz.",
+        "uygulanirMadde": "GM2/1-c"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tezle ilişkili, en az ikisi araştırma makalesi olan üç yayın gerekir. İlk isim olduğunuz makale Q1 dergideyse tek başına, Q2 dergideyse ikinci bir yayınla şart sağlanır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/11",
+        "alinti": "en az iki tanesi araştırma makalesi olmak üzere toplam üç adet yayın koşulunu sağlamış olması gerekmektedir",
+        "uygulanir": "Sağlık Bilimleri Enstitüsüne 2023-2024 eğitim-öğretim yılı güz yarıyılı ve sonrasında kayıt yaptıran doktora öğrencileri",
+        "uygulanirAlinti": "b) 23 üncü maddeye eklenen on birinci fıkra hükümleri, Sağlık Bilimleri Enstitüsü bünyesindeki doktora programlarına 2023-2024 eğitim-öğretim yılı güz yarıyılından önce",
+        "uygulanirMadde": "GM2/1-b"
+      },
+      {
+        "sayi": null,
+        "kod": "yok",
+        "ozet": "Maddedeki yayın şartı size uygulanmaz; Senatonun enstitünüz için belirlediği diğer mezuniyet koşulları ayrıca aranır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "GM1/1",
+        "alinti": "9 uncu maddenin dördüncü fıkrası ile 23 üncü maddenin yedinci fıkrası hükümleri 5/7/2021 tarihinden önce kayıtlı olan öğrenciler için uygulanmaz",
+        "uygulanir": "5/7/2021 tarihinden önce kayıtlı olanlar",
+        "uygulanirAlinti": "9 uncu maddenin dördüncü fıkrası ile 23 üncü maddenin yedinci fıkrası hükümleri 5/7/2021 tarihinden önce kayıtlı olan öğrenciler için uygulanmaz",
+        "uygulanirMadde": "GM1/1"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Tez savunmasına girebilmek için tez konunuzla ilgili, ilk yazarı olduğunuz bir makale, tam metin bildiri veya patent/faydalı model başvurusundan en az birini belgelemeniz gerekir.",
+        "kaynak": "ege-onceki-yonetmelik",
+        "madde": "23/7",
+        "alinti": "en az bir tam makale ya da Web of Science veya Scopus veri tabanları tarafından indekslenen veya ÜAK’ın doçentlik kriterleri kapsamında olan uluslararası kongre, konferans ve sempozyum kitabında öğrencinin ilk yazar olduğu yayımlanmış/yayıma kabul edilmiş tam metin bildiriye",
+        "uygulanir": "5.11.2023 ile 18.10.2026 arasında (18.10.2026 hariç) doktoraya kayıt yaptıran, Sağlık Bilimleri Enstitüsü dışındaki öğrenciler",
+        "uygulanirAlinti": "23 üncü maddenin yedinci fıkrasında yapılan değişiklikler, maddenin yayımlandığı tarihten önce",
+        "uygulanirMadde": "GM2/1-a"
+      }
+    ]
+  },
+  "benzerlik": {
+    "yl": [
+      {
+        "sayi": 15,
+        "kod": null,
+        "ozet": "Özgeçmiş, ekler, kaynakça ve alıntılar hariç en fazla %15 veya bunlar dahil en fazla %20 benzerliğe izin verilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "8/4",
+        "alinti": "özgeçmiş, ekler, kaynakça ve alıntılar hariç en fazla %15 veya özgeçmiş, ekler, kaynakça ve alıntılar dahil en fazla %20 benzerlik oranına izin verilir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [15, 20]
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 15,
+        "kod": null,
+        "ozet": "Özgeçmiş, ekler, kaynakça ve alıntılar hariç en fazla %15 veya bunlar dahil en fazla %20 benzerliğe izin verilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/3",
+        "alinti": "özgeçmiş, ekler, kaynakça ve alıntılar hariç en fazla %15 veya özgeçmiş, ekler, kaynakça ve alıntılar dahil en fazla %20 benzerlik oranına izin verilir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [15, 20]
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 15,
+        "kod": null,
+        "ozet": "Özgeçmiş, ekler, kaynakça ve alıntılar hariç en fazla %15 veya bunlar dahil en fazla %20 benzerliğe izin verilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/3",
+        "alinti": "özgeçmiş, ekler, kaynakça ve alıntılar hariç en fazla %15 veya özgeçmiş, ekler, kaynakça ve alıntılar dahil en fazla %20 benzerlik oranına izin verilir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [15, 20]
+      }
+    ]
+  },
+  "teslimSavunma": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Savunma, enstitü yönetim kurulunun karar tarihinden itibaren en geç bir ay içinde yapılır; süre tezin jüriye tesliminden başlamaz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "8/3",
+        "alinti": "Tez savunma sınavı enstitü yönetim kurulu karar tarihinden itibaren en geç bir ay içinde yapılmak zorundadır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      },
+      {
+        "sayi": null,
+        "kod": "en-erken",
+        "ozet": "Danışmanınızın tezi, sınav tarihinden en az dört hafta önce enstitüye teslim etmesi gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "8/4",
+        "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi, anabilim dalı başkanlığı aracılığıyla sınav tarihinden en az dört hafta önce enstitüye teslim eder",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Savunma, enstitü yönetim kurulunun karar tarihinden itibaren en geç bir ay içinde yapılır; süre tezin jüriye tesliminden başlamaz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/6",
+        "alinti": "Tez savunma sınavı, enstitü yönetim kurulu karar tarihinden itibaren en geç bir ay içinde yapılmak zorundadır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      },
+      {
+        "sayi": null,
+        "kod": "en-erken",
+        "ozet": "Danışmanınızın tezi, sınav tarihinden en az dört hafta önce enstitüye teslim etmesi gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/3",
+        "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi, anabilim dalı başkanlığı aracılığıyla sınav tarihinden en az dört hafta önce enstitüye teslim eder",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Savunma, enstitü yönetim kurulunun karar tarihinden itibaren en geç bir ay içinde yapılır; süre tezin jüriye tesliminden başlamaz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/6",
+        "alinti": "Tez savunma sınavı, enstitü yönetim kurulu karar tarihinden itibaren en geç bir ay içinde yapılmak zorundadır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      },
+      {
+        "sayi": null,
+        "kod": "en-erken",
+        "ozet": "Danışmanınızın tezi, sınav tarihinden en az dört hafta önce enstitüye teslim etmesi gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/3",
+        "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi, anabilim dalı başkanlığı aracılığıyla sınav tarihinden en az dört hafta önce enstitüye teslim eder",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "juri": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Jüri 3 veya 5 öğretim üyesinden oluşur; biri danışmanınızdır, en az biri Üniversite dışındandır.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "8/2",
+        "alinti": "Jüri, biri öğrencinin danışmanı, en az biri de Üniversite dışından olmak üzere 3 veya 5 öğretim üyesinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [3, 5]
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüri danışman dahil 5 üyedir: üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır. Danışmanın oy hakkı olmazsa jüri 6 üyedir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/5",
+        "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere, danışman dâhil, 5 öğretim üyesinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüri danışman dahil 5 üyedir: üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır. Danışmanın oy hakkı olmazsa jüri 6 üyedir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/5",
+        "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere, danışman dâhil, 5 öğretim üyesinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "duzeltme": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse en geç üç ay içinde düzelttiğiniz tezi aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "8/8",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse en geç altı ay içinde düzelttiğiniz tezi aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/8",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse en geç altı ay içinde düzelttiğiniz tezi aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/8",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "savunmaSonrasi": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Ciltli ve elektronik kopyaları savunma sınavı tarihinden itibaren bir ay içinde teslim etmeniz gerekir; talebinizle süre en fazla bir ay uzatılabilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "9/1",
+        "alinti": "yüksek lisans tezinin ciltlenmiş bir kopyası ile elektronik kayıtlı (USB bellek, CD, DVD) iki kopyasını tez danışmanının kabul yazısı ile birlikte tez savunma sınavı tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Ciltli ve elektronik kopyaları savunma sınavı tarihinden itibaren bir ay içinde teslim etmeniz gerekir; talebinizle süre en fazla bir ay uzatılabilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/2",
+        "alinti": "tezinin ciltlenmiş bir kopyası ile elektronik kayıtlı (USB bellek, CD, DVD) iki kopyasını tez danışmanının kabul yazısı ile birlikte tez savunma sınavı tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Ciltli ve elektronik kopyaları savunma sınavı tarihinden itibaren bir ay içinde teslim etmeniz gerekir; talebinizle süre en fazla bir ay uzatılabilir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "23/2",
+        "alinti": "tezinin ciltlenmiş bir kopyası ile elektronik kayıtlı (USB bellek, CD, DVD) iki kopyasını tez danışmanının kabul yazısı ile birlikte tez savunma sınavı tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      }
+    ]
+  },
+  "tezDili": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "yapayZeka": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "beyan-zorunlu",
+        "ozet": "YÖK’ün üretken yapay zekâ etik rehberi geçerlidir; tezinizi teslim ederken üretken yapay zekâ kullanımınızın durumunu beyan etmeniz gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "8/4",
+        "alinti": "Öğrencilerin tezlerinde üretken yapay zeka kullanımında YÖK tarafından yayımlanan konu ile ilgili etik rehber kuralları geçerlidir. Öğrencilerin tez teslimi sırasında tezlerindeki üretken yapay zeka kullanımlarının durumuna dair beyanda bulunmaları gereklidir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "beyan-zorunlu",
+        "ozet": "YÖK’ün üretken yapay zekâ etik rehberi geçerlidir; tezinizi teslim ederken üretken yapay zekâ kullanımınızın durumunu beyan etmeniz gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/3",
+        "alinti": "Öğrencilerin tezlerinde üretken yapay zeka kullanımında YÖK tarafından yayımlanan konu ile ilgili etik rehber kuralları geçerlidir. Öğrencilerin tez teslimi sırasında tezlerindeki üretken yapay zeka kullanımlarının durumuna dair beyanda bulunmaları gereklidir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "beyan-zorunlu",
+        "ozet": "YÖK’ün üretken yapay zekâ etik rehberi geçerlidir; tezinizi teslim ederken üretken yapay zekâ kullanımınızın durumunu beyan etmeniz gerekir.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "22/3",
+        "alinti": "Öğrencilerin tezlerinde üretken yapay zeka kullanımında YÖK tarafından yayımlanan konu ile ilgili etik rehber kuralları geçerlidir. Öğrencilerin tez teslimi sırasında tezlerindeki üretken yapay zeka kullanımlarının durumuna dair beyanda bulunmaları gereklidir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "kayitDondurma": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Haklı ve geçerli mazeretle bir defada en çok iki, öğrenim boyunca en çok dört yarıyıl kayıt dondurabilirsiniz; bu süre azami öğrenim süresinden sayılmaz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "42/1",
+        "alinti": "Öğrenciler haklı ve geçerli bir mazerete dayanarak ilgili enstitü yönetim kurulu kararı ile bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en çok dört yarıyıl kayıt dondurabilir. Kayıt dondurulan süre azami öğrenim süresinden sayılmaz",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Haklı ve geçerli mazeretle bir defada en çok iki, öğrenim boyunca en çok dört yarıyıl kayıt dondurabilirsiniz; bu süre azami öğrenim süresinden sayılmaz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "42/1",
+        "alinti": "Öğrenciler haklı ve geçerli bir mazerete dayanarak ilgili enstitü yönetim kurulu kararı ile bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en çok dört yarıyıl kayıt dondurabilir. Kayıt dondurulan süre azami öğrenim süresinden sayılmaz",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Haklı ve geçerli mazeretle bir defada en çok iki, öğrenim boyunca en çok dört yarıyıl kayıt dondurabilirsiniz; bu süre azami öğrenim süresinden sayılmaz.",
+        "kaynak": "ege-yonetmelik",
+        "madde": "42/1",
+        "alinti": "Öğrenciler haklı ve geçerli bir mazerete dayanarak ilgili enstitü yönetim kurulu kararı ile bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en çok dört yarıyıl kayıt dondurabilir. Kayıt dondurulan süre azami öğrenim süresinden sayılmaz",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  }
+}

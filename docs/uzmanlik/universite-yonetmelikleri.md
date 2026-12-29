@@ -3,24 +3,24 @@
 Okuma tarihi 30.12.2026. Veri `content/kurum/`, doğrulama `eval/kurum/` altındadır (ADR-0050). Madde numaraları, aksi yazmadıkça, adı geçen
 üniversitenin yönetmeliğinindir. Son söz enstitünündür.
 
-## 1. İlk altı üniversite ve gerekçesi
+## 1. Yirmi üniversite ve kapsadığı öğrenci
 
-| Üniversite | Neden | Lisansüstü öğrenci (2025-2026) |
-|---|---|---|
-| İstanbul Ü. | En kalabalık; yönetmeliği en yeni (RG 18.10.2026/33404) | 11.416 |
-| İTÜ | Teknik; kuralların çoğu ayrı bir senato esasında | 10.787 |
-| Ankara Ü. | Büyük devlet; kayıt yılına göre değişen yayın şartı | 8.883 |
-| Erciyes Ü. | Anadolu'da bölge üniversitesi; YÖK'ten sıkı sayılar | 6.656 |
-| Bahçeşehir Ü. | Vakıf; yönetmeliği 2025 tarihli | 2.926 |
-| ASBÜ | Sosyal bilim ağırlıklı; kural Ağustos 2026'da değişti | 1.398 |
+İlk altı: Ankara, İstanbul, İTÜ, ASBÜ, Bahçeşehir, Erciyes (büyüklük, tür ve metnin tazeliği gözetilerek seçildi). Sonraki on dört, öğrenci
+sayısına göre: Yıldız Teknik, Atatürk, Marmara, Sakarya, Gazi, ODTÜ, Hacettepe, Kocaeli, Selçuk, Bursa Uludağ, Ege, Necmettin Erbakan,
+Dokuz Eylül, Anadolu.
 
-Rakamlar YÖK istatistik sayfasından (https://istatistik.yok.gov.tr/, Öğrenci İstatistikleri, Öğrenci Sayıları, Üniversite Bazında), tezsiz
-yüksek lisans dahil. Altısı toplam 420.129 öğrencinin 42.066'sı, yüzde 10'u. Atatürk Üniversitesi (9.753) seçilmedi: birleşik metni
-24.10.2018'de duruyor, sonraki değişikliklerin eksiksiz olduğu gösterilemedi.
+| 2025-2026 | Yirmi üniversite | Türkiye | Pay |
+|---|---|---|---|
+| Yüksek lisans (tezsiz dahil) | 104.895 | 330.464 | %31,7 |
+| Doktora | 42.755 | 89.665 | %47,7 |
+| Toplam | 147.650 | 420.129 | %35,1 |
+
+Kaynak YÖK istatistik sayfası (https://istatistik.yok.gov.tr/, Öğrenci İstatistikleri, Öğrenci Sayıları, Üniversite Bazında). Bu sayfa tezli ve
+tezsiz yüksek lisansı ayırmaz; tezli yüksek lisans öğrencilerinin payı bu yüzden hesaplanamadı. Kesin olan yalnız doktora payıdır.
 
 ## 2. Öğrencinin en çok takıldığı farklar
 
-Süre üst sınırları (ders, azami, yeterlik, düzeltme) altı üniversitede okunabilen her yerde YÖK ile aynıdır. Fark başka yerdedir:
+Ders, azami, yeterlik ve düzeltme süreleri yirmi üniversitede okunabilen her yerde YÖK ile aynıdır. Fark başka yerdedir. İlk altı:
 
 | Konu | Ankara | İstanbul | İTÜ | ASBÜ | Bahçeşehir | Erciyes |
 |---|---|---|---|---|---|---|
@@ -35,7 +35,38 @@ Süre üst sınırları (ders, azami, yeterlik, düzeltme) altı üniversitede o
 
 "Metinde yok", okunan belgelerde yok demektir; kılavuz ya da kurul kararı ayrıca kural koyabilir. Tez dili altı yönetmelikte de bulunamadı.
 
+Sonraki on dört, YÖK'ten ya da birbirinden ayrılan yerler:
+
+| Üniversite | Dikkat |
+|---|---|
+| Yıldız Teknik | Yüksek lisansta tezden yayın, bildiri ya da patent; doktorada bildiri ve makale birlikte (Esaslar 41). Tez konusu doktorada da 2. yarıyıl |
+| Atatürk | Doktorada tez konusu destekli bir projede olmalı, projede en az altı ay görev alınmalı (Esaslar 23/5). Yüksek lisans konusu 5. yarıyıl sonuna kadar kabul edilmezse ilişik kesilir (9/2) |
+| Marmara | Doktora yayını enstitüye göre değişir (29/1, 29/2); üç izleme toplantısında başarı ve "savunulabilir" kararı aranır (31/2) |
+| Sakarya | Ders sayısı 8 / 8 / 16; yayının içeriği Senato kararında |
+| Gazi | Ders sayısı 9 / 9 / 15, seminer ve tez hazırlık dersi bu sayının içinde (2020 değişikliği). "Kredi" AKTS demektir (3/1-o) |
+| ODTÜ | Yüksek lisans tez konusu 1. yarıyıl sonuna kadar (33/1); yapay zekâ kullanan beyan formu ekler |
+| Hacettepe | Danışman 1. yarıyıl sonuna kadar (eski metin). Yeni metin doktorada savunma süresi yazmaz |
+| Kocaeli | Tez teslimi iki ay yazıyor (25/1, 37/1); YÖK bir ay ve başvuruyla bir ay der. Değer yazılmadı |
+| Selçuk | Tez önerisi dört yarıyılda verilmezse ilişik kesilir (27/2); YÖK konuyu 2. yarıyılda ister. Değer yazılmadı |
+| Bursa Uludağ | Ders sayısı 8 / 8 / 14; yayının içeriği Senato kararında |
+| Ege | Benzerlik alıntılar hariç %15, dahil %20 (8/4, 22/3); yapay zekâ beyanı zorunlu |
+| Necmettin Erbakan | Ders 8 / 8 / 16, kredi 24 / 24 / 48; jüri, düzeltme ve teslim süreleri Senato kararında |
+| Dokuz Eylül | Yeni metinde yayın üniversite genelinde şart (11/11, 25/7); eskisinde yüksek lisans için enstitü karar verir |
+| Anadolu | Doktora tez önerisi altı ay değil, izleyen yarıyıl sınavlarının sonu (36/1) |
+
 ## 3. Tuzaklar
+
+**Bugün (30.12.2026) hangi metin kime uygulanıyor.** Aynı yıl değişen üniversitelerde:
+
+| Üniversite | Uygulanan metin | Dayanak |
+|---|---|---|
+| Hacettepe | 2026-2027 bahar yarıyılı başlayana kadar herkese 2016 yönetmeliği; o tarihten sonra herkese 25.10.2026 yönetmeliği. Yeni yayın şartı yalnız o gün "doktora sınavına" girmemiş olana; metin hangi sınav olduğunu açık yazmaz | yeni 63/1, GM1/1 |
+| ODTÜ | 28.12.2026'dan beri yeni yönetmelik; geçiş hükmü yok, eski öğrencinin intibakı enstitüye sorulmalı | 55, 56 |
+| Dokuz Eylül | 7.10.2026 öncesi kayıtlılara kaldırılan 2016 yönetmeliği, sonrakilere yeni yönetmelik | GM1/1 |
+| Ege | Doktora yayın şartı: 5.7.2021 öncesine 23/7 uygulanmaz; 5.11.2023 ile 18.10.2026 arası kayıtlıya eski 23/7; sonrasına enstitüye göre 23/8-10; Sağlık'ta 2023-2024 güzünden itibaren 23/11 | GM1, GM2 |
+| Selçuk | 2020-2021 öncesi kayıtlıya doktora yayın şartının 2018 hâli | GM1/5 |
+| Yıldız Teknik, Marmara, Kocaeli | Yayın şartında kaydolunan dönemin metni; eski metinler okunmadı, `eksikler`'de yazar | GM1/3; 29/4; GM1/3 |
+| Atatürk | 2016-2017 öncesi kayıtlıya kaldırılan yönetmelik | GM1/1 |
 
 **Yönetmelik değişince kime uygulanır.** Kural kural değişir; "yeni yönetmelik herkese" ya da "eskiler eskiye tabi" varsayımı yanlıştır.
 - Ankara: yeni yayın şartı 2025-2026 ve sonrasına (GM2/1); 2024-2025 öncesi doktora öğrencisine hafif şart (GM1/2). Aradaki 2024-2025
@@ -72,42 +103,33 @@ ilişik keser (YÖK 21, İstanbul 53/14).
 ## 4. Yenileme yöntemi
 
 Her yarıyıl başında (Eylül ve Şubat) ve bir kaynağın 180 günü dolunca:
-1. Kaynağı aynı adresten indir; sha256 aynıysa yalnız `okumaTarihi` yenilenir. Resmî Gazete'de yeni değişiklik ara.
+1. `node eval/kurum/tazelik.ts` değişen kaynakları listeler; sha256 aynıysa yalnız `okumaTarihi` yenilenir. Resmî Gazete'de yeni değişiklik
+   ayrıca aranır: değişiklik yeni adreste yayımlanır, betik onu göremez.
 2. Birleşik metin son değişiklikten eskiyse, değişen madde dışındakiler ancak bütün değişiklikler görüldüyse kalır; yoksa `okunmadi`.
 3. Değişen metni iki ayrı okuyucu `eval/kurum/sablon.md` ile, birbirinin çıktısını görmeden okur; `node eval/kurum/birlestir.ts` karşılaştırır.
 4. `node eval/kurum/dogrula.ts --yerel <metin dizini>` 0 hata vermelidir.
 
-mevzuat.gov.tr otomatik istemciye cevap vermediği için kullanılmaz. `guncellik: "arama"` yazan kaynakta (İstanbul, ASBÜ, Bahçeşehir) sonraki
+mevzuat.gov.tr otomatik istemciye cevap vermediği için kullanılmaz. `guncellik: "arama"` yazan kaynakta sonraki
 değişiklik aranıp bulunmamıştır; bu, eksiksizliği kanıtlamaz.
 
 ## 5. Ölçülen emek
 
 - İki okuma: altı üniversitede toplam 42 dakika ajan süresi ve 1,3 milyon belirteç; üniversite başına 7 dakika ve yaklaşık 217 bin belirteç.
 - Adres bulma: 40 üniversite için 12 dakika ajan süresi ve 394 bin belirteç; üniversite başına yaklaşık 10 bin belirteç.
+- İkinci tur, on dört üniversite: 79 dakika ajan süresi ve 2,7 milyon belirteç; üniversite başına 6 dakika ve yaklaşık 190 bin belirteç.
+  Okumalar 924 hücrenin 55'inde ayrıştı; çoğu aynı kuralın bir ya da iki kayıtta yazılmasıydı, süre sınırlarında ayrışma yoktu.
+- Tazelik betiği ilk çalışmada bir hata yakaladı: Atatürk'ün uygulama esaslarının 2022 sürümü okunmuştu, 2025 sürümünde doktoraya proje şartı
+  eklenmiş ve danışman süresi değişmişti. Üniversite baştan iki kez okundu.
 - Ölçülmeyen: ayrışan hücrelerin kararı ve değişiklik zincirinin çıkarılması. Altı üniversitede 51 ayrışma satırı çıktı; çoğu bir okumanın
   fazladan yazdığı ek kayıttır. İşin yavaş kısmı burasıdır, özellikle birleşik metni olmayan üniversitelerde.
 
-## 6. Sıradaki 40 üniversite
+## 6. Sıradaki 26 üniversite
 
-Sıra YÖK 2025-2026 yüksek lisans (tezsiz dahil) ve doktora toplamına göredir. Kırkının toplamı 204.929; ilk altıyla birlikte öğrencilerin
-yüzde 59'u. Adreslerin hepsi açıldı, kurallar okunmadı. "Aramada görülmedi" kesin değildir. Makine okuru için `eval/kurum/sirada.json`.
+Sıra YÖK 2025-2026 yüksek lisans (tezsiz dahil) ve doktora toplamına göredir. Yirmi altısının toplamı 99.345; yirmi üniversiteyle birlikte
+öğrencilerin yüzde 59'u. Adreslerin hepsi açıldı, kurallar okunmadı. "Aramada görülmedi" kesin değildir. Makine okuru için `eval/kurum/sirada.json`.
 
 | Sıra | Üniversite | Öğrenci | Kaynak | Not |
 |---|---|---|---|---|
-| 1 | YILDIZ TEKNİK ÜNİVERSİTESİ | 10742 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2024/09/20240902-3.htm) | Aramada sonraki değişiklik görülmedi. |
-| 2 | ATATÜRK ÜNİVERSİTESİ | 9753 | [birleşik](https://eski.atauni.edu.tr/yuklemeler/bdadc46c9f4a1aead8ada708b4dd7d76.pdf) | Eksik: RG 24.7.2022 (20220724-1.htm) ve 11.4.2026/33221 (20260411-2.htm) işlenmemiş. |
-| 3 | MARMARA ÜNİVERSİTESİ | 9724 | [birleşik](https://ebe.marmara.edu.tr/dosya/ebe/28.02.2026.pdf) | Enstitü sitesindeki kopya; son RG değişikliği işlenmiş. |
-| 4 | SAKARYA ÜNİVERSİTESİ | 8931 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2017/03/20170305-3.htm) | Ayrı değişiklik: RG 31.5.2019/30790 (20190531-3.htm). |
-| 5 | GAZİ ÜNİVERSİTESİ | 8441 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2019/06/20190611-1.htm) | Ayrı değişiklik: RG 29.9.2020/31259 (20200929-2.htm). ogris sayfa 73628 eski 2013 metnidir. |
-| 6 | ORTA DOĞU TEKNİK ÜNİVERSİTESİ | 8146 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-5.htm) | Yeni yönetmelik; 21.9.2016/29834 tarihli olanı kaldırdı. |
-| 7 | HACETTEPE ÜNİVERSİTESİ | 7536 | [birleşik](https://ait.hacettepe.edu.tr/egitim/LisansustuEgitimOgretimveSinavYonetmeligi.pdf) | Yenisi RG 25.10.2026/33411 (20261025-2.htm), 2026-2027 bahar başında yürürlüğe girer. |
-| 8 | KOCAELİ ÜNİVERSİTESİ | 7054 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2023/09/20230918-1.htm) | Ayrı değişiklik: RG 28.7.2024/32615 (20240728-4.htm). |
-| 9 | SELÇUK ÜNİVERSİTESİ | 6191 | [birleşik](https://webadmin.selcuk.edu.tr/uploads//contents/egitim_bilimleri_enstitusu-enstitu/icerik/50582/Sel%C3%A7uk%20%C3%9Cniversitesi%20Lisans%C3%BCst%C3%BC%20E%C4%9Fitim%20ve%20%C3%96%C4%9Fretim%20Y%C3%B6netmeli%C4%9Fi_638941321975636237.pdf) | 2024 sonrası değişiklik aramada görülmedi. |
-| 10 | BURSA ULUDAĞ ÜNİVERSİTESİ | 6113 | [RG yayım](https://resmigazete.gov.tr/eskiler/2020/06/20200628-21.htm) | Birleşik metin bulunamadı; aramada sonraki değişiklik görülmedi. |
-| 11 | EGE ÜNİVERSİTESİ | 5974 | [birleşik](https://oidb.ege.edu.tr/files/oidb/icerik/lisansustu_yonetmelik_20261018.pdf) | Son RG değişikliği (33404) işlenmiş. |
-| 12 | NECMETTİN ERBAKAN ÜNİVERSİTESİ | 5785 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2023/06/20230625-1.htm) | Üniversite sitesi robots 403. Son görülen değişiklik RG 11.7.2026/33307; 2024-2025 değişiklikleri de var. |
-| 13 | DOKUZ EYLÜL ÜNİVERSİTESİ | 5740 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2026/10/20261007-2.htm) | Yeni yönetmelik; 15.8.2016/29802 kalktı. Aynı metin ogrenci.deu.edu.tr sitesinde de var. |
-| 14 | ANADOLU ÜNİVERSİTESİ | 5454 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2023/11/20231126-1.htm) | Aramada sonraki değişiklik görülmedi. |
 | 15 | İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA | 5327 | [birleşik](https://cdn.iuc.edu.tr/FileHandler2.ashx?f=generatepdf.pdf) | Eksik: RG 16.5.2023/32192 (20230516-1.htm) işlenmemiş. |
 | 16 | GAZİANTEP ÜNİVERSİTESİ | 5042 | [RG yayım](https://www.resmigazete.gov.tr/eskiler/2023/08/20230806-1.htm) | Aramada sonraki değişiklik görülmedi. |
 | 17 | ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ | 4976 | [birleşik](https://hacibayram.edu.tr/api/files/1/Hac%C4%B1bayram%20AHBV/le%28tr-TR%29/Mevzuat/Lisansustu%20Egitim%20Ogretim%20Yonetmeligi%2012.09.2023.pdf) | Dosya adı 12.09.2023; metinde değişiklik tarihi yok. Eksik: RG 1.8.2026/33327 (20260801-2.htm). |

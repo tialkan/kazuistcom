@@ -7,6 +7,7 @@ import { ALAN_ADLARI, DUZEYLER, duz, sayiAlintida, sayiDeseni, YOK, yokla } from
 import { birlestir } from './birlestir.ts';
 import { denetle, dosyadan, icerik, kuralDosyalari } from './dogrula.ts';
 import { listeSemasi } from './sema.ts';
+import { denetle as tazelikDenetle, karsilastir, robotsIzin } from './tazelik.ts';
 
 const metin = dosyadan();
 const ornek = () => structuredClone(icerik('bau.json')) as Universite;
@@ -24,12 +25,26 @@ const hatasi = (degistir: (u: Universite) => void): string => {
 
 /** Quotes from texts that are not stored here (README, "Telif"); only `--yerel` checks them. */
 const BAKILAMAYAN: Record<string, number> = {
+  'anadolu.json': 0,
   'ankara.json': 9,
   'asbu.json': 2,
+  'ataturk.json': 49,
   'bau.json': 0,
+  'deu.json': 0,
+  'ege.json': 0,
   'erciyes.json': 9,
+  'gazi.json': 0,
+  'hacettepe.json': 0,
   'istanbul.json': 3,
   'itu.json': 71,
+  'kocaeli.json': 0,
+  'marmara.json': 0,
+  'neu.json': 0,
+  'odtu.json': 0,
+  'sakarya.json': 0,
+  'selcuk.json': 0,
+  'uludag.json': 6,
+  'ytu.json': 33,
 };
 
 test('every rule file passes, and the number of quotes not checked here is known', () => {
@@ -163,4 +178,58 @@ test('a student sees the rules of the university and of the chosen institute onl
   assert.deepEqual(sayilar(null), [null]);
   assert.ok(KURALLAR.erciyes);
   assert.equal(kural(KURALLAR.erciyes, 'benzerlik', 'yl', null).durum, 'okunmadi');
+});
+
+test('a text that binds only some students is never shown as if it bound everyone', () => {
+  for (const id of ['deu', 'hacettepe']) {
+    const u = KURALLAR[id];
+    assert.ok(u);
+    const degerler = Object.values(u.alanlar)
+      .flatMap((a) => Object.values(a))
+      .flatMap((h) => (h.durum === 'var' ? h.degerler : []));
+    assert.ok(degerler.some((d) => d.kaynak.includes('-eski-')));
+    for (const d of degerler) assert.ok(d.uygulanir, `${id} ${d.kaynak} ${d.madde}`);
+  }
+});
+
+test('a matter left to the Senate is not reported as absent from the text', () => {
+  const h = KURALLAR.neu?.alanlar.juri.dr;
+  assert.equal(h?.durum, 'okunmadi');
+  assert.match(h.neden, /Senato \(31\/4\)/);
+});
+
+test('a course count that includes the seminar is not compared with the national one', () => {
+  const u = KURALLAR.gazi;
+  assert.ok(u);
+  const d = ilk(u.alanlar.dersSayisi.yl);
+  assert.deepEqual([d.sayi, d.kod, d.yok], [9, 'seminer-dahil', null]);
+});
+
+test('robots.txt is read as its longest matching rule for our group or for every client', () => {
+  const r =
+    'User-agent: *\nDisallow: /ozel\nAllow: /ozel/acik\nDisallow: /*.zip$\n\nUser-agent: baska\nDisallow: /';
+  assert.ok(robotsIzin(r, '/metin.pdf') && robotsIzin(r, '/ozel/acik/a.pdf') && robotsIzin('', '/a'));
+  assert.ok(!robotsIzin(r, '/ozel/b.pdf') && !robotsIzin(r, '/a/b.zip'));
+  assert.ok(!robotsIzin('User-agent: *\nAllow: /\nUser-agent: regulation-reader\nDisallow: /', '/a'));
+});
+
+test('the freshness check tells a changed file from a page, a refusal and a failure', async () => {
+  const govde = new TextEncoder().encode('metin');
+  const hamSha256 = '82d4bfb1fbf1f2d5a2b6d2a1f3f4a3c3a0c0b0d0e0f0a1b1c1d1e1f1a2b2c2d2';
+  assert.deepEqual(karsilastir({ hamSha256, guncellik: 'arama' }, { status: 200, govde }), ['degisti']);
+  assert.equal(karsilastir({ hamSha256, guncellik: 'sayfa' }, { status: 200, govde })[0], 'sayfa');
+  assert.equal(karsilastir({ hamSha256, guncellik: 'arama' }, { status: 302, govde })[0], 'acilmadi');
+  const u = KURALLAR.sakarya;
+  assert.ok(u);
+  const istenen: string[] = [];
+  const kapali = await tazelikDenetle(
+    [u],
+    (url) => {
+      istenen.push(url);
+      return Promise.resolve({ status: 403, govde });
+    },
+    () => Promise.resolve(),
+  );
+  assert.deepEqual(istenen, ['https://www.resmigazete.gov.tr/robots.txt']);
+  assert.ok(kapali.length === u.kaynaklar.length && kapali.every((s) => s.durum === 'izin-yok'));
 });

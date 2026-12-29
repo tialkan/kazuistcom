@@ -54,3 +54,19 @@ Alanlar (sayının birimi köşeli parantezde):
 - tezDili: tezin yazılabileceği dil. kod: "program-dili" | "turkce" | "secenekli".
 - yapayZeka: üretken yapay zekâ kuralı. kod: "beyan-zorunlu" | "yasak" | "sinirli".
 - kayitDondurma [yarıyıl]: izin/kayıt dondurma toplam en çok kaç yarıyıl; azami süreden sayılıp sayılmadığı özette.
+
+# İkinci tur ekleri (yukarıdakiyle çelişirse bu geçerli)
+
+- Bugün 30.12.2026. Yürürlük önemlidir: aynı üniversitenin eski ve yeni yönetmeliği birlikte verildiyse, yürürlük ve geçici maddelere bakıp
+  hangi öğrenciye bugün hangisinin uygulandığını `uygulanir` alanına yaz; iki rejim için ayrı Kayit yaz. Aynı sayı iki rejimde de varsa
+  yine iki Kayit yaz.
+- Değişiklik metni (…-degisiklik-…) eski maddeyi değiştiriyorsa alıntı ve kaynak değişiklik metninden olur; kaldırılmış hüküm yazılmaz.
+- Kısaltma: bir düzey başka düzeyle AYNI madde ve AYNI sayıyı taşıyorsa o düzeye liste yerine "=dr" (ya da "=yl") yaz.
+- Konu metinde Senatoya, enstitüye ya da başka karara bırakılıyorsa "metinde-yok" değil "devredildi: <kime> (<madde>)" yaz; bir
+  kısım kural metinde, bir kısım kararda ise listeyi yaz ve son mesajında belirt.
+- En kısa yeterli alıntıyı seç (kural + sayı), en çok 300 karakter. Kural bir listeyse ("aşağıdakilerden biri") tek Kayit yaz, `ozet` listeyi
+  özetlesin. Alıntı sözcüklerini yan yana hâliyle al; asla iki parçayı birleştirme.
+- Yalnız başvuru/kabul, tezsiz ve sanatta yeterlik maddelerini hızlı geç; geri kalanı dikkatle oku. Metni bir kez baştan sona oku.
+- Bir öğrenci kümesine uygulanan kural metinde yok ama var olduğu anlaşılıyorsa (eski hüküm gibi) son mesajında "EKSİK:" satırıyla yaz.
+- Sıkça atlanan ek kayıtlar yazılmasın: yalnız alanın kendisini cevaplayan hüküm Kayit olur; doğum/afet ek süresi gibi istisnalar yazılmaz
+  (bunlar ayrıca ele alınıyor). Farklı kayıt yılı ya da enstitü için farklı kural yazılır.
