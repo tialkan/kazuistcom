@@ -322,7 +322,25 @@ const CHECKS = {
         });
         await step('/kazu/yol açılmadı', async () => {
           await page.goto(new URL('/kazu/yol', base).href);
-          await page.getByRole('button', { name: 'Yol haritamı çıkar' }).waitFor();
+          await page.getByRole('button', { name: 'Evet, konum belli' }).click();
+        });
+        await step('yol haritası çıkmadı', async () => {
+          // One question per screen; "Şimdi geç" skips the optional ones, however many there are.
+          await page.getByRole('button', { name: /^Tezli yüksek lisans/ }).click();
+          await page.getByRole('button', { name: '1. yarıyıl', exact: true }).click();
+          const none = page.getByRole('checkbox', { name: 'Hiçbiri' });
+          const skip = page.getByRole('button', { name: 'Şimdi geç' });
+          const last = page.getByRole('button', { name: 'Yol haritamı çıkar' });
+          for (let i = 0; i < 10; i++) {
+            await none.or(skip).or(last).first().waitFor();
+            if (await last.isVisible()) break;
+            if (await none.isVisible()) {
+              await none.check();
+              await page.getByRole('button', { name: 'Devam et' }).click();
+            } else await skip.click();
+          }
+          await last.click();
+          await last.waitFor({ state: 'hidden' });
         });
         return [];
       } catch (e) {
