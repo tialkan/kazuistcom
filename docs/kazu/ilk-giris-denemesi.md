@@ -10,7 +10,7 @@ aşağıdaki "ilk 60 saniye" sütunu **ekranda ne durduğunu** söyler, bir insa
 
 | Öğrenci | Ana sayfadan haritaya basış | Kart ve yol şeridi | İlk iş | Bitiş ölçütü | Klavyeyle |
 |---|---|---|---|---|---|
-| Yüksek lisans, 1. yarıyıl, konusu yok | 8 | 93 kelime | Size uygun bir tez konusu bulun | Bir aday seçmek | Konu bulma sayfasına ulaştı |
+| Yüksek lisans, 1. yarıyıl, konusu yok | 8 | 93 kelime | Size uygun bir tez konusu bulun | Adayın sorusunu yol haritasına yazmak | Konu bulma sayfasına ulaştı |
 | Yüksek lisans, 5. yarıyıl, gecikiyor | 11 | 77 kelime | Ne yapmak istiyorsunuz, bu neden gerekli? | Amaç ve alandaki yer, birer paragraf | İlk soruya ulaştı |
 | Doktora, 4. yarıyıl, yeterlik öncesi | 10 | 86 kelime | Neye, hangi sırayla çalışacaksınız? | Konu listesini haftalara bölmek | İlk soruya ulaştı |
 | Doktora, 8. yarıyıl, savunma tarihi alınmış | 16 | 69 kelime | Teziniz alana ne ekledi? | İki cevabı birkaç cümleyle yazmak | İlk soruya ulaştı |
@@ -24,7 +24,8 @@ sayıyı büyütür. Dördünde de işin düğmesi kaydırmadan görünür (alt 
 
 - **Görür:** aşama 1 / 9; konu bulma işi, nedeni ve ne zaman bittiği; danışman atanması için sürenin bu yarıyılın sonu olduğu
   (m. 8/1). "Düzeltme aldım" ve aylık görüşme görünmez: henüz kimse düzeltme isteyemez.
-- **Danışmansız:** konu bulmanın yedi sorusunu, çalışma alanını ve hoca adaylarını tek başına yapar.
+- **Danışmansız:** konu bulmanın yedi sorusunu cevapladı, adayını yol haritasına yazdı ve haritaya döndü; kart kendiliğinden
+  danışman aşamasının ilk sorusuna geçti. Karttan danışman sorusuna konu bitmeden de gidilir.
 - **Durur:** öğretim üyeleriyle görüşme ve enstitünün ataması. Ekran bunu yazar, o arada yapabileceği işi gösterir.
 
 ### 2. Geciken yüksek lisans öğrencisi (5. yarıyıl)
@@ -56,6 +57,7 @@ sayıyı büyütür. Dördünde de işin düğmesi kaydırmadan görünür (alt 
 
 ## Açık kalan
 
+- Üniversite sorularının ekranı veriyle hiç çizilmedi; yalnız sırası ve kaydı birim testindedir.
 - Üniversite, enstitü ve anabilim dalı soruları verisi gelene kadar görünmez; süreler ulusal yönetmeliğindir.
 - Öğrenci "Yine de tamamladım" diyerek onay beklenen bir aşamayı geçebilir. Bu bilinçlidir (öğrenci onayı aldığı hâlde
   işaretlememiş olabilir), ama acemi için yanlış ilerleme yoludur. İzinler bunun dışındadır: izin gelmeden veri aşaması açılmaz.

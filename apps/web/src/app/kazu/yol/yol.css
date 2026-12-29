@@ -555,9 +555,12 @@ a.yol-konu-bul {
   padding: 0;
   text-align: center;
 }
-.kur-secenekler button:hover,
-.kur-sayilar button:hover {
-  background: var(--kz-color-surface-muted);
+/* On a touch screen the hover stays under the finger and would look like an answer of the next question. */
+@media (hover: hover) {
+  .kur-secenekler button:hover,
+  .kur-sayilar button:hover {
+    border-color: var(--kz-color-text);
+  }
 }
 .kur-secenekler button[aria-pressed='true'],
 .kur-sayilar button[aria-pressed='true'] {

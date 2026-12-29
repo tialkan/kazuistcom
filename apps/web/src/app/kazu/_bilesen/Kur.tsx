@@ -232,8 +232,9 @@ export function Kur({
               veri={veri.kurum}
               kurum={c.kurum}
               onSec={(ad) => {
-                const kalan = { ...c.kurum };
-                delete kalan[adim];
+                const kalan = Object.fromEntries(
+                  Object.entries(c.kurum).filter(([k]) => k !== adim),
+                ) as Kurum;
                 // An institute belongs to its university, and a department to its institute.
                 const kurum =
                   ad === c.kurum[adim]

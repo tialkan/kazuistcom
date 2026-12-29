@@ -300,6 +300,11 @@ const KONUSUZ = 'kur.konusuz';
 /** The first job is to find a topic: nothing was written about one, and the student has not said that there is one. */
 export const konuAranir = (y: Yolculuk): boolean =>
   !!y.isler[KONUSUZ] && !y.tamam.konu && !(y.alanlar[SORU] ?? '').trim();
+/** Finding a topic is the job the map shows now; the desk names the same one. */
+export const konuBulunur = (y: Yolculuk): boolean => {
+  const id = simdiki(y)?.id;
+  return (id === 'danisman' || id === 'konu') && konuAranir(y);
+};
 /** The answer as the setup shows it again: true without a topic, null when a journey was never asked. */
 export const konuDurumu = (y: Yolculuk): boolean | null =>
   konuAranir(y) ? true : y.isler[KONUSUZ] || y.tamam.konu || (y.alanlar[SORU] ?? '').trim() ? false : null;

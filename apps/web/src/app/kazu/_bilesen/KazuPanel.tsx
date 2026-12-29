@@ -18,7 +18,7 @@ import type { GorevId } from '../_cekirdek/istem.ts';
 import { bekleyenler } from '../_cekirdek/duzeltme.ts';
 import { masaIsleri, type MasaAdimi, type MasaIsAdi } from '../_cekirdek/masa-isi.ts';
 import { siradakiEkran } from '../_cekirdek/yol-sorusu.ts';
-import { coz, disiplini, konuAranir, yolSeridi, yontemi, type Yolculuk } from '../_cekirdek/yolculuk.ts';
+import { coz, disiplini, konuBulunur, yolSeridi, yontemi, type Yolculuk } from '../_cekirdek/yolculuk.ts';
 import type { Alan as KazuAlani } from '../_cekirdek/yorum.ts';
 import { doldur, metin } from './asama-metni.ts';
 import { Beyan } from './Beyan.tsx';
@@ -51,7 +51,7 @@ function yoldakiYer(y: Yolculuk): Yoldan['yer'] {
   if (MASADA.has(a.id)) return { ad: metin(a.id, y).ad, n: s.yer, t: s.toplam };
   const e = siradakiEkran(a.id, y);
   const ekran = tr.yol.soru.ekran as Record<string, Record<string, { soru: string }>>;
-  return { is: konuAranir(y) ? tr.yol.konuAra.baslik : (ekran[e.metin]?.[e.id]?.soru ?? metin(a.id, y).ad) };
+  return { is: konuBulunur(y) ? tr.yol.konuAra.baslik : (ekran[e.metin]?.[e.id]?.soru ?? metin(a.id, y).ad) };
 }
 /**
  * The field and the research question of the journey in the same browser, so a thesis student is not asked twice. Read,

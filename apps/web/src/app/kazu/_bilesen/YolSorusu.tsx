@@ -188,6 +188,8 @@ export function YolSorusu({
   };
   const bitenler = liste.length - hepsiAcik.length;
   const kim = kimGerekir(a.id, soru, y);
+  /** The job under the heading asks the advisor and the institute in its own words. */
+  const kendiSoyler = a.id === 'izinler' && soru.id === 'kurul';
   // The committee has decided: nothing is waited for.
   const kararli = a.id === 'oneri' && soru.id === 'ver' && !!oneriKarari(y);
   return (
@@ -202,7 +204,7 @@ export function YolSorusu({
         </h2>
         <p>
           {t.neden} {kararli ? null : t.bitis}{' '}
-          {kim === 'siz' || kararli ? null : <strong>{Y.kim[kim]}</strong>}
+          {kim === 'siz' || kararli || kendiSoyler ? null : <strong>{Y.kim[kim]}</strong>}
         </p>
         <p role="status" className="yol-bildirim yol-kaldi">
           {mesaj}

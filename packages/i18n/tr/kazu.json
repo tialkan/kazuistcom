@@ -731,8 +731,8 @@
           },
           "hazir": {
             "soru": "Tez sorunuzu sözlü anlatabilir misiniz?",
-            "neden": "Kendi sorunuzu anlatmak, sözlü cevap vermenin ilk provasıdır.",
-            "bitis": "Tez sorunuzu birkaç dakikada anlatabildiğinizde biter."
+            "neden": "Sözlü cevabın ilk provasıdır. Tez sorunuz yoksa çalıştığınız bir konuyu anlatın.",
+            "bitis": "Birkaç dakikada, kâğıda bakmadan anlatabildiğinizde biter."
           }
         },
         "oneri": {
@@ -1462,7 +1462,7 @@
       },
       "izinler": {
         "ad": "İzinler",
-        "ne": "Veri toplamadan önce gereken izinleri alırsınız. İnsandan veri toplanacaksa (anket, görüşme, gözlem, test) etik kurul onayı gerekir. Etik kurul, araştırmanın katılımcı haklarına uygunluğunu inceleyip onay veren üniversite kuruludur.",
+        "ne": "Veri toplamadan önce gereken izinleri alırsınız. İnsandan veri toplanacaksa (anket, görüşme, gözlem, test) etik kurul onayı gerekir. Etik kurul, araştırmanın katılımcı haklarına uygunluğunu inceleyip onay veren kuruldur.",
         "is": {
           "arac": "Veri toplama aracınızın (anket, test, görüşme soruları, kayıt formu) son hâli hazır mı? Uzman görüşünü ve düzeltmeleri başvurudan önce bitirin; onaydan sonra aracı kendiliğinizden değiştiremezsiniz. Deneme uygulaması yapacaksanız bunun için de izin gerekip gerekmediğini denemeden önce kurula sorun.",
           "1": "Kimden ya da nereden, hangi araçla veri alacağınızı yazın.",
@@ -1779,10 +1779,11 @@
     },
     "konuAra": {
       "baslik": "Size uygun bir tez konusu bulun.",
-      "ne": "Yedi kısa soru, merakınızdan aday konular çıkarır. Bir aday seçtiğinizde biter; onu danışman görüşmesine götürürsünüz.",
+      "ne": "Yedi kısa soru, merakınızdan aday konular çıkarır. Seçtiğiniz adayın sorusunu yol haritanıza yazdığınızda biter.",
       "git": "Konu bulmaya başla",
       "don": "Adaylarınıza dönün",
-      "belli": "Konum belli, bunu geç"
+      "belli": "Konum belli, bunu geç",
+      "danisman": "Danışman aramak için konunun bitmesini beklemeyin:"
     },
     "kim": {
       "siz": "Bu adımı kimseyi beklemeden yapabilirsiniz.",
@@ -1817,8 +1818,9 @@
           "2": "Eski notlarınız dağınıksa bugünden başlayın, eskileri tezde kullanacağınız zaman tamamlayın."
         },
         "yeterlik": {
-          "1": "Konu listesi verilmiyorsa önceki yıllarda sınava giren bir öğrenciye sorun, listeyi komiteye onaylatın.",
-          "2": "Yetişmiyorsa her konunun tanımını ve temel tartışmasını çalışın, ayrıntıyı sona bırakın."
+          "1": "Konu listesi verilmiyorsa yeterlik komitesine yazılı sorun, bu arada önceki yılların sorularını çalışın.",
+          "2": "Yetişmiyorsa her konunun tanımını ve temel tartışmasını çalışın, ayrıntıyı sona bırakın.",
+          "3": "Tez sorunuz henüz yoksa sözlü provayı çalıştığınız bir konuyla yapın. Tez sorusunu sınavdan sonra da kurabilirsiniz."
         },
         "oneri": {
           "1": "Yazamıyorsanız cümle kurmadan madde madde yazın, sonra maddeleri birleştirin.",

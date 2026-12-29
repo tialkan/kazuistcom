@@ -64,6 +64,39 @@ for (const [ad, k, is, yer] of TIPLER)
     await expect(page.getByRole('button', { name: 'Düzeltme aldım' })).toHaveCount(k.bitenler ? 1 : 0);
   });
 
+test('a student without a topic comes back from the seven questions with one, and may see the advisor meanwhile', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kazu/yol');
+  await kurulum(page, { konu: false });
+  // The advisor has a limit of its own this semester, so the way there is open without a topic.
+  await simdi(page).getByRole('button', { name: 'Neyi merak ediyorsunuz?' }).click();
+  await expect(page.getByRole('heading', { level: 2 })).toContainText('Neyi merak ediyorsunuz?');
+  await page.getByRole('button', { name: 'Yol haritam', exact: true }).click();
+  await simdi(page).getByRole('link', { name: 'Konu bulmaya başla' }).click();
+  const ileri = page.getByRole('button', { name: /^Kaydet, / });
+  for (let n = 1; n <= 7; n++) {
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(`Soru ${n} / 7`);
+    await expect(ileri).toBeEnabled();
+    for (const k of await page.locator('.konu-ic textarea').all())
+      await k.fill(n === 7 ? 'Öğretmenler grup ödevini nasıl değerlendiriyor?' : `Cevap ${n}`);
+    await ileri.click();
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aday konularınız');
+  // Half way: the map still says what is left, now as going back to the candidates.
+  await page.goto('/kazu/yol');
+  await simdi(page).getByRole('link', { name: 'Adaylarınıza dönün' }).click();
+  await page.getByRole('button', { name: 'Bu soruyu yol haritama yaz' }).click();
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('kazu.yol.v1')))
+    .toContain('Öğretmenler grup ödevini');
+  await page.goto('/kazu/yol');
+  await expect(simdi(page)).toContainText('Neyi merak ediyorsunuz?');
+  await expect(simdi(page)).not.toContainText('tez konusu bulun');
+});
+
 test('no answer is ready, the browser goes back one question, and an answer can be put right at the end', async ({
   page,
 }) => {

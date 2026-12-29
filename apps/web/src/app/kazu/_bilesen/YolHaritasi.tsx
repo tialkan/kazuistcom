@@ -27,7 +27,7 @@ import {
   geriDonus,
   gorunenAsamalar,
   duzeltmeGelir,
-  konuAranir,
+  konuBulunur,
   konuDurumu,
   konusuzYaz,
   IZIN_HEPSI,
@@ -565,7 +565,7 @@ function Harita({
   /** Finished in an earlier version, or waited for: the permission is said on the first screen until it has come. */
   const izinAcik = izinSorulur(y) || (izinBekliyor(y) && !y.tamam.teslim);
   /** The first job of a student without a topic is to find one; the advisor is met with what comes out of it. */
-  const konuBul = (simdi?.id === 'danisman' || simdi?.id === 'konu') && konuAranir(y);
+  const konuBul = konuBulunur(y);
   const kim = simdi && is ? kimGerekir(simdi.id, is, y) : 'siz';
   const beklerken = simdi && is && kim !== 'siz' ? beklerkenYap(y, simdi.id, is.id) : null;
   return (
@@ -609,6 +609,18 @@ function Harita({
             <Link href="/kazu/konu" className="kazu-birincil yol-ise-git" aria-describedby="kazu-siradaki">
               {konuKaydiVar() ? Y.konuAra.don : Y.konuAra.git}
             </Link>
+            {is && simdi.id === 'danisman' ? (
+              <p className="yol-kim">
+                {Y.konuAra.danisman}{' '}
+                <button
+                  type="button"
+                  className="kazu-metin-dugme"
+                  onClick={() => git({ t: 'soru', asama: 'danisman', soru: is.id })}
+                >
+                  {soruBasligi(is)}
+                </button>
+              </p>
+            ) : null}
           </>
         ) : simdi && is ? (
           <>

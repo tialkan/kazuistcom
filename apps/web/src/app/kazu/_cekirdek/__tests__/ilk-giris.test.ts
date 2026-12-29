@@ -12,6 +12,7 @@ import {
   duzeltmeGelir,
   gorunenAsamalar,
   konuAranir,
+  konuBulunur,
   konuDurumu,
   konusuzYaz,
   kur,
@@ -34,6 +35,13 @@ describe('a student without a topic', () => {
   it('a journey of before the question is not taken for one', () => {
     expect(konuAranir(yeniYolculuk('yl', 1))).toBe(false);
     expect(konuDurumu(yeniYolculuk('yl', 1))).toBeNull();
+  });
+  it('is sent to look for one only when that is the job of now, so the map and the desk say the same', () => {
+    expect(konuBulunur(YL)).toBe(true);
+    const dr = kur(null, 'dr', 4, ['danisman', 'dersler'], { konusuz: true });
+    expect(konuAranir(dr)).toBe(true);
+    expect(konuBulunur(dr)).toBe(false);
+    expect(konuBulunur(asamaIsaretle(dr, 'yeterlik', true))).toBe(true);
   });
   it('the mark survives a reload and adds no key to the document', () => {
     expect(coz(JSON.stringify(YL))).toEqual(YL);
