@@ -4,35 +4,41 @@ slug: basvuru
 route: /hukuki/basvuru
 lang: tr
 binding: true
-version: 2026-11-12.1
-date: 2026-11-12
+version: 2026-12-30.1
+date: 2026-12-30
 status: taslak
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 12 Kasım 2026. Hesapsız başvuru için sitede ayrı bir form olmadığı
-> yazıldı; alanlar e-posta veya yazılı başvuruda kullanılır. Açık yer tutucu: KEP.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre yazıldı (ADR-0049): hesaptan başvuru
+> yolu çıktı. Hesaplı düzenin metni: content/hukuki/README.md, "Kapalı özellikler", C sürümü.
+> Açık yer tutucu: KEP. KEP adresi yoksa onun maddesi silinir.
 
 Dayanak: KVKK m.11 ve m.13; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ (RG 10/3/2018, 30356), başvuru usulü
-Tebliğ m.5. Hesabınız varsa aynı başvuruyu /hesap/kvkk adresinden yapabilirsiniz.
+Tebliğ m.5.
 
 ## Başvuru yolları
 
-- Hesabınız varsa: /hesap/kvkk (kimliğiniz oturumla doğrulanır).
-- Hesabınız yoksa (Tebliğ m.5/1): aşağıdaki alanları içeren başvurunuzu, daha önce bize bildirdiğiniz ve sistemimizde kayıtlı e-posta adresinizden
-  teknoloji@kulular.com adresine, güvenli elektronik imza veya mobil imzayla, KEP adresimize ({{KEP}}) ya da
-  yazılı olarak Kızılırmak Mah. 1450 Sk. Hayat Plaza No: 16 Çankaya / Ankara adresine.
+Sitede başvuru formu yoktur. Aşağıdaki bilgileri içeren başvurunuzu şu yollardan biriyle gönderin (Tebliğ m.5/1):
 
-## Form alanları
+- İmzalı mektupla: Kızılırmak Mah. 1450 Sk. Hayat Plaza No: 16 Çankaya / Ankara.
+- Güvenli elektronik imza ya da mobil imzayla imzalanmış olarak: teknoloji@kulular.com.
+- Daha önce bize bildirdiğiniz ve kaydımızda bulunan bir e-posta adresiniz varsa o adresten: teknoloji@kulular.com.
+- KEP ile: {{KEP}}
+
+Sitede hesap olmadığı için e-posta adresiniz büyük olasılıkla kaydımızda yoktur; o durumda öteki yolları kullanın. Kimlik
+numaranızı sıradan e-postayla göndermeyin.
+
+## Başvuruda bulunması gerekenler
 
 | Alan | Zorunlu | Not |
 |---|---|---|
 | Ad soyad; yazılı başvuruda imza | Evet (Tebliğ m.5/2) | |
-| T.C. kimlik numarası, yabancılar için uyruk ve pasaport numarası veya varsa kimlik numarası | Evet (Tebliğ m.5/2) | Yalnız kimlik doğrulaması için; saklama süresi imha politikasıyla belirlenir |
+| T.C. kimlik numarası, yabancılar için uyruk ve pasaport numarası veya varsa kimlik numarası | Evet (Tebliğ m.5/2) | Yalnız kimlik doğrulaması için; başvuru sonuçlanınca silinir ya da okunmaz hâle getirilir |
 | Tebligata esas yerleşim yeri veya iş yeri adresi | Evet | |
 | E-posta, telefon | Varsa | Cevap tercihi |
-| Kazuist ile ilişkiniz | Evet | Kullanıcı, eski kullanıcı, karar metninde adı geçen kişi, diğer |
+| Kazuist ile ilişkiniz | Evet | Site ziyaretçisi, bize yazmış kişi, bir sayfada adı geçen kişi, diğer |
 | Talep türü | Evet | Aşağıdaki liste |
-| Talep konusu ve açıklama | Evet | En fazla 4.000 karakter |
+| Talep konusu ve açıklama | Evet | |
 | Ek belge | Hayır | |
 | Cevabın iletilme yolu | Evet | E-posta veya posta |
 
@@ -49,6 +55,8 @@ Tebliğ m.5. Hesabınız varsa aynı başvuruyu /hesap/kvkk adresinden yapabilir
 9. Kanuna aykırı işleme nedeniyle uğradığım zararın giderilmesini talep etmek.
 
 ## Sonuç
+
+Başvurunuzu ve cevabımızı sonuçtan sonra üç yıl saklarız ([gizlilik politikası](/hukuki/gizlilik), 3. bölüm).
 
 Başvurunuz talebin niteliğine göre en kısa sürede ve en geç otuz gün içinde ücretsiz sonuçlandırılır;
 işlem ayrıca bir maliyet gerektirirse Kurul tarifesindeki ücret alınabilir (KVKK m.13/2). Ret, cevabın

@@ -4,14 +4,14 @@ slug: yapay-zeka
 route: /hukuki/yapay-zeka
 lang: tr
 binding: true
-version: 2026-12-26.1
-date: 2026-12-26
+version: 2026-12-30.1
+date: 2026-12-30
 status: taslak
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 26 Aralık 2026. Bu sürüm yalnız ilk yayında açık olan "Kazu'ya sor"u
-> anlatır (ADR-0047); kaynaklı özet çıkarıldı (content/hukuki/README.md, "Kapalı özellikler"). Hazır cümle, maskeleme ve
-> kullanım kaydı sözleri koda göre düzeltildi, savunma adımının kapandığı yazıldı. Her sözün kanıtı:
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre gözden geçirildi (ADR-0049). Yalnız
+> "Kazu'ya sor"u anlatır; kaynaklı özet çıkarıldı (content/hukuki/README.md, "Kapalı özellikler"). İlk yayın Kazu kapalı
+> yapılırsa (ADR-0049 madde 8) bu metin ve onu anlatan öteki bölümler yeniden yazılır. Her sözün kanıtı:
 > docs/istekler/hukuk-uyum-soz-kanit.md.
 
 ## 1. Kazuist'te yapay zekânın rolü
@@ -68,7 +68,7 @@ biçimde yazılmış bir numara ya da adres de gözden kaçabilir. Bir kişi ad�
 
 "Kazu'ya sor" bunlara ek olarak doğum tarihini, kapı numarasıyla yazılmış adresi ve önünde ne olduğu yazan öğrenci, hasta,
 protokol ya da sicil numarasını maskelemeye çalışır. Kaynak gösterdiğiniz yazarların adı, kurum adları ve dosya numarası
-maskelenmez. Öbür yapay zekâ özelliklerinde adres, doğum tarihi, öğrenci numarası ve dosya numarası maskelenmez.
+maskelenmez.
 
 Bu yüzden "Kazu'ya sor" demeden önce:
 

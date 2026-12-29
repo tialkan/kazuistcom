@@ -338,25 +338,71 @@ büyütmeden, yoksa sonra küçülmez) ve prova yinelenir. Sonuç satırı tesli
 
 ## 7. Kapalı prova (KAZUIST_ENV=staging)
 
-ADR-0033 madde 1 (durumu: önerildi, Tarık onayı bekliyor): site herkese açık değildir, gerçek kişi verisi yoktur
-(sentetik hesaplar, ödemesiz kip), prova bitince sentetik hesaplar silinir. Bu prova kurulumu ve bellek ölçümünü sınar.
+İlk yayın hesapsızdır (ADR-0049). Prova, hesapsız imajı gerçek sunucuda dener ve hukuki metinlerdeki sözleri ölçer. Bu
+sırada site herkese açık değildir.
 
-- **Gerçek öğrenci bu provaya alınmaz.** `docs/yol-haritasi.md` 2.4 aynı adımda beş gerçek öğrenci ister; bu iki kural
-  birlikte uygulanamaz. Öğrencilerle deneme ayrı bir adımdır ve şunlar tamamlanmadan başlamaz: ADR-0033 ön koşul 1
-  (barındırma için standart sözleşmenin imzası ve Kurum'a bildirimi), onaylanmış hukuki metinler, 443'ün kime açılacağına
-  ve öğrencilere ne söyleneceğine dair Tarık'ın yazılı kararı. Hesap açmadan kullanmak da bu koşulları kaldırmaz: sunucu
-  yine IP adresini işler.
-- Hesaplar uydurma adla ve ekibin okuyabildiği, `prova-` ile başlayan adreslerle açılır (örnek `prova-1@<ekibin alan adı>`).
-  Silme komutu başka adresi reddeder. Açılan her hesabın adresi provanın listesine yazılır; listede olmayan hesap açılmaz.
+- **Hesap açılmaz.** `KAZUIST_HESAP` boştur ya da `0`'dır. Veri tabanı, Valkey, işçi ve e-posta ayarı yoktur; sentetik hesap da
+  gerekmez.
+- **Gerçek öğrenci bu provaya alınmaz.** Metinler henüz taslaktır ve sunucu ziyaretçinin IP adresini işler. Gönüllü
+  öğrencilerle 14 günlük deneme, aşağıdaki listenin tamamı geçtikten, metinler onaylandıktan ve Tarık herkese açmaya ayrıca
+  onay verdikten sonra, arama motorlarına kapalı sitede başlar.
 - Erişim: sağlayıcı güvenlik duvarında 443 yalnız yönetici IP'leri. Adres Tarık'ın onayladığı geçici alt alandır
-  (`dns-yedek.md`, "Kapalı prova kaydı"); DNS değişikliği onayla ve önceki kayıtlar yedeklendikten sonra.
+  (`dns-yedek.md`, "Kapalı prova kaydı"); DNS değişikliği onayla ve önceki kayıtlar yedeklendikten sonra. Cloudflare vekili
+  kapalıdır.
 - `noindex`: `KAZUIST_ENV=staging` iken uygulama her sayfada `noindex` verir ve robots kapalıdır
-  (`apps/web/src/app/(seo)/_seo/ortam.ts`). Doğrulama: `curl -s https://<prova>/robots.txt` ve sayfa başlığında
-  `noindex`.
+  (`apps/web/src/app/(seo)/_seo/ortam.ts`). Doğrulama: `curl -s https://<prova>/robots.txt` ve sayfa başlığında `noindex`.
+- Art arda iki hesapsız sürüm dağıtılır ve öncekine dönülür; eski taslak yeni ve önceki sürümde açılmalıdır (ADR-0049).
 - Kabul testleri: plan 14.9 ve siteyarat.md 20 (`dagitim.md`, "Dış kabul testleri"), yönetici IP'sinden.
-- Provadan sonra kısa bir ikinci bağımsız denetim yapılır (yol haritası H9); yayın günü ondan sonradır.
+- Provadan sonra `bagimsiz-denetci` raporu alınır; yayın günü ondan sonradır.
+
+### Yayın kontrol listesi
+
+Her satırın sonucu, tarihi ve ölçen kişi yazılır. Alınamayan ölçüm geçmedi sayılır. Bir satır kalırsa metinler `yayinda`
+yapılmaz.
+
+| # | Ne | Nasıl | Geçer |
+|---|---|---|---|
+| 1 | "IP adresinizi kaydetmeyiz, erişim kaydı tutmayız" | Aşağıdaki 1. ölçüm; ayrıca "Erişim günlüğü" bölümündeki komut | Hiçbir kapta ve vekil günlüğünde yönetici IP'si yok; erişim günlüğü kapalı |
+| 2 | "Çerez kullanmaz" | 2. ölçüm; tarayıcıda dokuz hukuki sayfa, `/`, `/kazu`, `/kazu/yol`, `/kazu/konu`, `/rehberler`, `/hesap/yz-anahtari` gezilir, geliştirici araçlarında Storage, Cookies | Çerez 0 |
+| 3 | Yalnız düğmeyle dış istek | Aynı gezintide geliştirici araçları, Network | Kendi alan adı dışına istek 0; "Anahtarı dene" ya da "Kazu'ya sor" sonrası yalnız `openrouter.ai` |
+| 4 | "Sitede hesap ve form yoktur" | 3. ölçüm | Hepsi 404 |
+| 5 | Sunucuda veri yok | `docker ps --format '{{.Names}}'` ve `docker volume ls` | Kazuist'e ait veri tabanı, Valkey, işçi ve veri birimi yok |
+| 6 | Ülke ve sağlayıcı | Hetzner panelinde sunucunun konumu; yanıtta `server: cloudflare` ve `cf-ray` aranır | Nürnberg; Cloudflare başlığı yok |
+| 7 | Metinler | `grep -n -e '{{' -e DOĞRULANACAK content/hukuki/tr/{uyari,aydinlatma,gizlilik,cerezler,kosullar,yapay-zeka,basvuru,kaldirma,erisilebilirlik}.md` | Çıktı boş. Vergi ve KEP bilgisi yoksa satırları silinmiş |
+| 8 | Konu bulma yedeği | `tez-danismani/konu-yedegi` birleşti mi; `/kazu/konu`'ya yazılır, yedek indirilir, başka tarayıcıda açılır | Yanıtlar geri gelir. Birleşmediyse cerezler 2'deki `kazu.konu.v1` satırı düzeltilir |
+| 9 | Dokuz metin görünür, beş metin görünmez | `docs/istekler/hukuk-uyum-hesapsiz-kip.md`, "Kabul" | Dokuz sayfa 200, beş sayfa 404; site haritasında dokuz adres |
+| 10 | Kazu açık mı kapalı mı | ADR-0049 madde 8 kararı | Kapalıysa yapay-zeka, aydinlatma 4, gizlilik 1 ve 3, kosullar 3 ve 5 yeniden yazılmış |
+| 11 | Posta kutusu | Deneme iletisi gönderilir; kaydın yeri ve okuyan kişi bellidir (`basvurular.md`) | İleti aynı gün görülür; süreler tutulabilir |
+
+```bash
+S=https://<prova>
+# 1. Yönetici IP'sinden birkaç sayfa açın, olmayan bir sayfa da isteyin; sonra SUNUCUDA, kendi IP'nizi yazarak:
+read -r -p "Yönetici IP'si: " ip
+for c in $(docker ps -q); do docker logs "$c" 2>&1 | grep -cF "$ip" | sed "s/^/$(docker inspect -f '{{.Name}}' "$c") /"; done   # hepsi 0
+
+# 2. Kendi bilgisayarınızda: çerez yazan yanıt var mı (satır çıkmamalı)
+for y in / /kazu /kazu/yol /kazu/konu /rehberler /hesap/yz-anahtari /hukuki/uyari /hukuki/cerezler; do
+  h=$(curl -fsS -D - -o /dev/null "$S$y") || { echo "ALINAMADI $y"; continue; }
+  grep -qi '^set-cookie:' <<<"$h" && echo "ÇEREZ $y"
+done
+
+# 3. Kapalı sayfa ve uçlar (hepsi 404)
+for y in /kayit /giris /parola-sifirla /hesap /hesap/kvkk /api/v1/me /api/auth/get-session; do
+  printf '%s ' "$y"; curl -s -o /dev/null -w '%{http_code}\n' "$S$y"
+done
+for y in /api/v1/kvkk-requests/guest /api/v1/takedown-requests; do
+  printf '%s ' "$y"; curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'content-type: application/json' -d '{}' "$S$y"
+done
+```
+
+SSH ve güvenlik duvarının kendi günlükleri yönetici girişlerini yazar; site ziyaretçisini yazmadığı ayrıca görülür
+(`journalctl --since today | grep -c "$ip"` yalnız SSH satırları göstermeli). Güvenlik duvarı ziyaretçi IP'si yazıyorsa 1. satır
+geçmez.
 
 ### Sentetik hesapları silme
+
+Yalnız hesap açılınca gerekir (`KAZUIST_HESAP=1` ile yapılan prova). O provada hesaplar uydurma adla ve ekibin okuyabildiği,
+`prova-` ile başlayan adreslerle açılır (örnek `prova-1@<ekibin alan adı>`); her adres provanın listesine yazılır.
 
 Silme geri alınamaz ve Tarık'ın onayını ister. Komut worker-node kabında çalışır
 (`apps/worker-node/src/account/rehearsal-accounts.ts`), yalnız verilen listedeki adreslere bakar ve adres yazdırmaz; satır

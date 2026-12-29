@@ -1,8 +1,7 @@
 # Yurt dışı aktarım envanteri ve kararları
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-26 (taslak 6: kaynaklı özet ilk yayında kapalı, aktarma kipi
-sunucuda reddedilir; taslak 5: ilk yayında kapalı satırlar işaretlendi, anahtar yalnız
-oturum deposunda, yeterlilik kararı işareti kapandı; öncesi 2026-12-23, taslak 4).
+TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-30 (taslak 7: hesapsız ilk yayın, ADR-0049; hesaplı düzenin satırları
+ayrıldı; öncesi 2026-12-26, taslak 6).
 Uyum garantisi vermez. Bu ajan hiçbir sözleşme imzalamaz, hiçbir kuruma bildirim göndermez.
 Hetzner ile Standart Sözleşme 2'nin imza ve bildirim adımları: `hetzner-standart-sozlesme-bildirimi.md`.
 
@@ -34,34 +33,41 @@ Hetzner ile Standart Sözleşme 2'nin imza ve bildirim adımları: `hetzner-stan
 - Yeterlilik kararı: yok. Kurum'un "Yurt Dışına Aktarım" sayfası yeterli korumanın bulunduğu ülkeler için "Bu konuda
   Kurul tarafından henüz bir belirleme yapılmamıştır" diyor (kvkk.gov.tr/Icerik/2053, 25 Aralık 2026'da okundu).
 
-## Envanter
+## İlk yayın (hesapsız)
 
-Kaynak tablo: plan 5.5; konum ADR-0030 ve ADR-0033'e göre düzeltildi. Önceki taslaktaki "Uygulama, veri tabanı,
-depo, yedek: Türkiye, aktarım yok" satırı yanlıştır ve kaldırıldı.
+| Bileşen | Kişisel veri | Konum | Mekanizma | Karar ve yapılacak |
+|---|---|---|---|---|
+| Site (Hetzner Online GmbH, veri işleyen) | IP adresi ve tarayıcının istekle gönderdiği teknik bilgi, yalnız istek sürerken (envanter A1). Sunucuda saklanan kişisel veri yok | Nürnberg, Almanya | Yok. İmzalanmış standart sözleşme yoktur, bu yüzden hiçbir metinde varmış gibi yazılmaz. ADR-0049 madde 5 geçici işlemeyi ADR-0033 ön koşul 1'den istisna eder | Aydınlatma 2, 4 ve 5 ülkeyi, sağlayıcıyı ve işlemeyi yazar. Erişim kaydının kapalı olduğu provada ölçülür (docs/runbook/ilk-kurulum.md, bölüm 7). Sunucuda veri saklanmaya başlarsa bu satır biter, aşağıdaki tablo geçerli olur. Hetzner'in veri işleme sözleşmesi (AV) müşteri hesabından kurulur |
+| Kurumsal e-posta kutusu (teknoloji@kulular.com) | E-postayla gelen KVKK başvurusu, kaldırma talebi ve öteki iletiler (envanter A2); kimlik numarası ve adres olabilir | [DOĞRULANACAK: sağlayıcı ve ülke, Tarık] | Kutu Türkiye'de ise aktarım yok; yurt dışında ise ayrı değerlendirilir | Sağlayıcı öğrenilince aydınlatma 4 ve 5 ile karşılaştırılır. Başvuru sayfası mektup yolunu ilk sıraya koyar ve kimlik numarasının sıradan e-postayla gönderilmemesini ister |
+| Cloudflare | Vekil (proxy) kapalıyken ziyaretçi isteği Cloudflare'den geçmez; yalnız ad sunucusudur | Yurt dışı | Yok | ADR-0049 madde 6: yalnız DNS. 29 Aralık 2026'da bugünkü kazuist.com yanıtında `server: cloudflare` ve `cf-ray` vardı, yani vekil açıktı. Yeni sitede kapalı olduğu yanıt başlığından ölçülür. Açık kalacaksa bu satır, ADR-0049 ve aydınlatma 4-5 güncellenir |
+| YZ sağlayıcısı, "Kazu'ya sor" (OpenRouter, Inc.; `/kazu` ve `/kazu/yol`, yalnız BYOK istemci modu; envanter satır 33) | Serbest tez metni gider. Tarayıcı yalnız tanıdığı biçimdeki tanımlayıcıları ve adları, doğum tarihini, kapı numaralı adresi ve önünde ne olduğu yazan öğrenci, hasta, protokol ya da sicil numarasını maskeler; karar veremediği sözcükleri öğrenciye sorar. Yazar ve kurum adları ile dosya numarası maskelenmez, tanımadığı biçim ya da ad gözden kaçabilir. Program ve yarıyıl ya da çalışma türü de gider. OpenRouter IP adresini ve kullanıcının hesabını görür | ABD; uç model sağlayıcısı küresel | Kazuist sunucusu isteğin hiçbir yerinde yoktur; imzalı paket yok. İstek kullanıcının düğmeye basmasıyla, kendi hesabıyla ve kendi tarayıcısından yapılır; üniversite kuralına verilen cevap adıma izin vermiyorsa kurulmaz (PR #145). `data_collection: deny`, seçimle `zdr: true`; ücretsiz model ayrı onayla | Aydınlatma 4 ve YZ politikası 1, 3, 4'te yazıldı. Şirketin rolü ve m.9 değerlendirmesi için hukukçu görüşü alınmadı |
+| GitHub | Kod; üretim verisi yok | Yurt dışı | Kişisel veri yok | Örnek veri sahte |
+
+## Hesap açılınca
+
+Bu tablo hesaplı düzeni anlatır. ADR-0033 ön koşul 1 ve ADR-0030'un m.9 koşulu sunucuda saklanan veri için aynen sürer;
+hesap açılmadan önce barındırma yeri (Türkiye dahil) ve dayanak yeniden kararlaştırılır (ADR-0049 madde 7). "İlk yayında
+kapalı" notları ADR-0047'deki hesaplı dar yayını anlatır.
 
 | Bileşen | Kişisel veri | Konum | Mekanizma | Karar ve yapılacak |
 |---|---|---|---|---|
 | Uygulama, veri tabanı, dosya deposu (Hetzner Online GmbH, veri işleyen) | Var: envanter satır 1-18, 21-26, 34, 35, 31 (hesapta saklanan çalışma; üçüncü kişi ve m.6 verisi içerebilir) | Almanya (Falkenstein veya Nürnberg; Helsinki yedek, Finlandiya), ADR-0030 madde 2 | m.9/4-(c), Standart Sözleşme 2 | Yayının ön koşulu (ADR-0033 ön koşul 1). Aşağıdaki "Hetzner" bölümü |
 | Yedek deposu | Var: bütün veri tabanı ve silme listesi (envanter satır 29 ve 35) | Seçilmedi (review.md T9) | Seçime göre | Türkiye'de ise aktarım yok; AB'de ise ayrı Standart Sözleşme 2 ve bildirim. Aynı sunucudaki yedek yedek sayılmaz (ADR-0033 ön koşul 4) |
-| Cloudflare | Vekil (proxy) kapalıyken yok | Yurt dışı | Yok | ADR-0004 yalnız DNS ister. 25 Aralık 2026'da kazuist.com yanıtında `server: cloudflare` ve `cf-ray` başlıkları vardı, yani vekil açık. Üretimde kişisel veri işlenmeden önce yalnız DNS'e alınır; açık kalacaksa bu satır, ADR-0004 ve aydınlatma 4-5 güncellenir |
 | YZ sağlayıcısı, platform modu (OpenRouter, Inc., ADR-0025; istek başına data_collection deny ve zdr true). **İlk yayında kapalı** (docs/kararlar.md, 17 Kasım 2026) | Hedef: yok. Maskeli sorgu, maskeli kılavuz metni ve anonim corpus | ABD; uç model sağlayıcısı küresel | Maskeleme (plan 8.5); kalan risk için m.9/4-(c) Standart Sözleşme 2 önerilir | Açılmadan önce: Tarık, Standart Sözleşme 2'nin değiştirilmemiş metnini OpenRouter'a sunar; imzalanırsa beş iş günü içinde bildirim. Açık rıza düzenli akışa dayanak yapılmaz (m.9/6 ve Yönetmelik m.16/1 arızi olma şartı). Hukuki metinlerdeki platform bölümleri yeni sürümle geri eklenir |
 | YZ sağlayıcısı, platform yedeği (Anthropic doğrudan). **İlk yayında kapalı** | Hedef: yok | ABD veya küresel | Maskeleme | Yalnız OpenRouter kesintisinde; API girdi ve çıktıları 30 gün içinde silinir (privacy.claude.com, 22 Ekim 2026 okuması) |
 | YZ sağlayıcısı, BYOK istemci modu, kaynaklı özet (OpenRouter, Inc.; `/ara`). **İlk yayında kapalı** (ADR-0047) | Hedef: yok. Kazuist sunucusu soruyu ve pasajları maskeleyip imzalı paketi tarayıcıya döner; tarayıcı paketi yeniden denetler (byok/client.ts `assertMasked`) ve kullanıcının anahtarıyla doğrudan OpenRouter'a gönderir. Anahtar yalnız sekmenin oturum deposunda (sessionStorage) durur, sekme kapanınca silinir (PR #144), Kazuist'e gitmez. OpenRouter isteğin geldiği IP adresini ve kullanıcının hesabını görür | ABD; uç model sağlayıcısı küresel | Kazuist sunucusu OpenRouter'a bağlanmaz; istek kullanıcının kendi hesabıyla kendi tarayıcısından yapılır. Her istekte `data_collection: deny`, seçimle `zdr: true` (adapters/index.ts) | Açılmadan önce aydınlatma 4 ve YZ politikası 4'e geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). Rol ve m.9 değerlendirmesi avukat cevabı bekliyor |
-| YZ sağlayıcısı, "Kazu'ya sor" (OpenRouter, Inc.; `/kazu` ve `/kazu/yol`, yalnız BYOK istemci modu; envanter satır 33) | Serbest tez metni gider. Tarayıcı yalnız tanıdığı biçimdeki tanımlayıcıları ve adları, doğum tarihini, kapı numaralı adresi ve önünde ne olduğu yazan öğrenci, hasta, protokol ya da sicil numarasını maskeler; karar veremediği sözcükleri öğrenciye sorar. Yazar ve kurum adları ile dosya numarası maskelenmez, tanımadığı biçim ya da ad gözden kaçabilir. Program ve yarıyıl ya da çalışma türü de gider. OpenRouter IP adresini ve kullanıcının hesabını görür | ABD; uç model sağlayıcısı küresel | Kazuist sunucusu isteğin hiçbir yerinde yoktur; imzalı paket yok. İstek kullanıcının düğmeye basmasıyla, kendi hesabıyla ve kendi tarayıcısından yapılır; üniversite kuralına verilen cevap adıma izin vermiyorsa kurulmaz (PR #145). `data_collection: deny`, seçimle `zdr: true`; ücretsiz model ayrı onayla | Aydınlatma 4 ve YZ politikası 1, 3, 4'te yazıldı. Rol ve m.9 değerlendirmesi avukat cevabı bekliyor |
 | YZ sağlayıcısı, BYOK aktarma modu. **Arayüzde sunulmuyor** | Yalnız maskeli metin, sunucudan geçer, saklanmaz | Kullanıcının seçimi | Maskeleme; kullanıcıya açık uyarı | Sunucu ucu `byok_aktarma` isteğini 400 ile reddeder. Yeniden açılırsa bu satır ve acik-riza madde 3 yeniden onaya sunulur |
 | E-posta gönderimi | E-posta adresi, ad, bildirim içeriği, sipariş PDF'leri (ad soyad, e-posta, tutar) | Seçilmedi (review.md T9) | Türkiye'de ise aktarım yok; yurt dışında ise Standart Sözleşme 2 | Sağlayıcı seçimi Tarık'ta. Sipariş PDF'i kişisel veri taşıdığı için yurt dışı sağlayıcıda dayanak şarttır |
-| Kurumsal e-posta kutusu (teknoloji@kulular.com) | E-postayla gelen KVKK başvurusu ve kaldırma talebi (envanter satır 21, 22); kimlik numarası ve adres olabilir | [DOĞRULANACAK: sağlayıcı ve konum, Tarık] | Türkiye'de ise aktarım yok; yurt dışında ise Standart Sözleşme 2 | Sağlayıcı öğrenilince aydınlatma 4 ve 5 ile karşılaştırılır |
 | iyzico | Ödeme verisi | Türkiye | Aktarım yok | Üye işyeri sözleşmesi. Kredi satışı ilk yayında kapalı (server/billing/acik.ts `odemeAcik`); satış açılana kadar veri akışı yok |
 | e-Arşiv entegratörü | Fatura verisi | Seçilmedi | Türkiye'de ise aktarım yok | Gelir İdaresi'nin izin verdiği entegratör listesinden seçilir; satış açılmadan önce |
 | Apple (iOS satın alma, Apple ile giriş, APNs). **İlk yayında yok** | İşlem kimlikleri; hesap kimliği; cihaz belirteci | Yurt dışı | Kullanıcının Apple ile kendi ilişkisi; APNs için bildirim metni genel | iOS uygulaması depoda, Apple ile giriş düğmesi arayüzde yok. Açılmadan önce bu satır avukat cevabıyla tamamlanır ve aydınlatmaya eklenir |
 | Web Push (tarayıcı itme hizmetleri). **İlk yayında yok** | Uç nokta adresi; bildirim metni genel | Yurt dışı | Apple ile aynı | Arayüzde cihaz kaydı yapan kod yok. Açılırsa bildirim metninde kişisel veri ve içerik özeti gönderilmez; aydınlatmaya eklenir |
 | Google ile giriş. **İlk yayında yok** | Kullanıcı kendi hesabıyla kimlik doğrular | Yurt dışı | Kullanıcının seçimi | Arayüzde düğme yok; açılmadan önce aydınlatmaya eklenir |
 | Hata izleme, uptime, analitik | Teknik veri | Kendi sunucumuz (Hetzner) | Uygulama satırıyla aynı | Bugün hiçbiri kurulu değil (review.md P2 madde 6) |
-| GitHub | Kod; üretim verisi yok | Yurt dışı | Kişisel veri yok | Örnek veri sahte |
 | Embedding toplu işi | Anonim corpus | Gerekirse yurt dışı GPU | Anonim veri kişisel veri değildir | Anonimleştirme kalite eşiği (eval/anon) geçilmeden gönderilmez; ADR |
 | Ham karar metni (anonimleştirme öncesi) | Üçüncü kişi verileri, m.6 verisi olabilir | Hetzner (ADR-0033 tek sunucu) | Uygulama satırıyla aynı | K-11 ve ADR-0011 bunun Türkiye'de olmasını istiyor; Tarık kararı T4 açık. Karar 1 seçilirse bu satır Standart Sözleşme 2 kapsamına yazılır |
 
-## Hetzner: durum ve risk
+## Hetzner: standart sözleşmenin durumu
 
 Okunan resmî sayfalar (12 Kasım 2026):
 
@@ -73,7 +79,7 @@ Okunan resmî sayfalar (12 Kasım 2026):
   ve kapsamdaki tüzel kişi yazmıyor. BSI C5 Tip 2 raporu (17 Kasım 2025 tarihli, 1 Şubat ile 31 Ağustos 2025 dönemi)
   Gunzenhausen, Nürnberg, Falkenstein ve Helsinki'yi kapsar.
 
-Risk: Standart Sözleşme 2 iki tarafın imzasını ister (Yönetmelik m.14/4) ve değiştirilemez (m.14/3). Hetzner'ın
+Standart Sözleşme 2 iki tarafın imzasını ister (Yönetmelik m.14/4) ve değiştirilemez (m.14/3). Hetzner'ın
 sayfası bireysel sözleşme imzalamadığını söylüyor; Kurul'un Türkçe standart sözleşmesini imzalayıp imzalamayacağı
 bilinmiyor. İmza alınamazsa kalan m.9 yolları:
 
@@ -83,9 +89,8 @@ bilinmiyor. İmza alınamazsa kalan m.9 yolları:
    dayanak olamaz.
 3. Kişisel veriyi Türkiye'de bir sunucuda tutmak: ADR-0030 ve ADR-0033'ü değiştirir, yeni ADR gerekir.
 
-Bu yüzden ADR-0033 ön koşul 1 sağlanmadan DNS geçişi yapılmamalı ve hesap ve formlar açılmamalıdır. Dar çekirdekli
-ilk yayın da hesap ve kaydı ilk günden açtığı için bu ön koşul aynen geçerlidir (ADR-0038 madde 8); ödemenin kapalı
-olması koşulu değiştirmez.
+Bu yüzden ADR-0033 ön koşul 1 sağlanmadan hesap, form ya da sunucuda başka bir saklama açılmaz. Hesapsız ilk yayın bunların
+hiçbirini açmaz (ADR-0049).
 
 15 Kasım 2026 yeniden okuması (docs.hetzner.com/general/company-and-policy/data-protection-at-hetzner): sayfa hâlâ
 "We do not create or sign individual Data Processing Agreement (DPA)s" diyor; veri koruma soruları için müşteri
