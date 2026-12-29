@@ -183,7 +183,14 @@ ve 4 temiz taslağı okudu; yerine yazdırma, enjeksiyon ve atıf taslaklarında
 engelleyicinin 5'inin yeri en az bir koşuda bulunmadı, doğruluğu kimse ölçmedi. Kapalı da olmasın: engelleyicilerin çoğunun yeri
 bulunuyor, nöbetçi söz hiç çıkmadı, 330 Haiku cevabının biri yarım kaldı, okuduğum cevaplarda süzgeçten geçen hazır metin görmedim.
 Etiketin yanında yorumun kusur kaçırabileceği, önemsiz ya da yanlış olabileceği yazılmalı; "sorun yok" anlamı çıkarılmamalı. Etiket, iki
-okur 30-5'i etiketleyip eşikler dolunca kalkar.
+okur 30-5'i etiketleyip eşikler dolunca kalkar. Orkestra hükmü kabul etti (ADR-0049, değişiklik notu); etiket ve kapatma ayarı
+arayüzdedir (`byok.json`, `deneme`; `KAZUIST_KAZU_YORUM`).
+
+**Maskeleme, aynı taslaklarda.** `olc.ts` üç şeyi ayrı sayar: gizlenen, gönderimden önce sorulan ve açık giden uydurma bilgi. Atıf yapılan
+yazarın adı (d29) bilerek açıktır ve "atıf, bilerek açık" satırında durur. d30'daki tek başına geçen soyadı önce sorulmadan gidiyordu;
+artık sorulur ve işaretlenince iki geçişi de gizlenir. İki setin 41 taslağında soru sayısı ortanca 0, en çok 2, toplam 1'den 2'ye çıktı.
+Kuraldan sonra yazılan ayrı ve küçük bir kümede 14 metnin 13'ünde soruldu ya da gizlendi, 12 zararsız metnin birinde gereksiz soru çıktı.
+Kümeyi de kuralı da aynı ajan yazdı; oran gerçek öğrenci metni için kanıt değildir. Kümeler depoda değildir.
 
 **Model: varsayılan `anthropic/claude-haiku-5.5` kalsın, `openai/gpt-6.1-terra` ilk aday.** Terra aynı istemle üç kat bedele (yorum isteği
 başına 0,0036 USD, Haiku 0,0011) bütün engelleyicilerin yerini ve 60 kusurun 52'sini buldu; d17'deki çelişkiyi ve d22'deki ayrımı doğru

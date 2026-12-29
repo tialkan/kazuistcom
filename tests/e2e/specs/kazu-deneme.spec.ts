@@ -160,6 +160,24 @@ test.describe('closed', () => {
       .toMatch(/Koşulu yazın\.[\s\S]*Kamu kurumları\.|Kamu kurumları\.[\s\S]*Koşulu yazın\./);
   });
 
+  test('the revision round of the desk asks for no section to read', async ({ page }) => {
+    await page.addInitScript(() => {
+      const p = { type: 'paragraph', content: [{ type: 'text', text: 'Kararlar elle seçildi.' }] };
+      const h = { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'Yöntem' }] };
+      const calisma = { iddia: { sorun: '', cevap: '', yakin: '', katki: '' } };
+      localStorage.setItem(
+        'kazu.taslak.v1',
+        JSON.stringify({ tur: 'tez', baslik: 'Kararlar', govde: { type: 'doc', content: [h, p] }, calisma }),
+      );
+    });
+    await page.goto('/kazu');
+    await page.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
+    await page.getByRole('button', { name: /Düzeltme turları/ }).click();
+    await expect(page.getByRole('heading', { name: 'Kendinize sorun' })).toBeVisible();
+    await expect(page.getByLabel('Okunacak bölüm')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: "Kazu'nun yorumu" })).toHaveCount(0);
+  });
+
   test('the key page is gone and no page leads to it', async ({ page, request }) => {
     const r = await request.get(ANAHTAR);
     expect(r.status()).toBe(404);

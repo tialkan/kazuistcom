@@ -24,6 +24,7 @@ import { DisiplinSec } from './Disiplin.tsx';
 import { DuzeltmeListesi, duzeltmeSayaci, useDuzeltmeler } from './DuzeltmeListesi.tsx';
 import { KazuyaSor } from './KazuyaSor.tsx';
 import { KuralIsi } from './Kural.tsx';
+import { useYorumAcik } from './yorum-acik.tsx';
 import { MASA_ADIMI } from './masa-adimi.ts';
 import { OradaAc } from './OradaAc.tsx';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
@@ -340,10 +341,13 @@ function BolumSor({
   kazu: (g: GorevId, a: KazuAlani[], anahtar?: string) => ReactNode;
 }) {
   const [secili, setSecili] = useState(0);
+  const acik = useYorumAcik();
+  const gorev = `bolum${Math.min(4, Math.max(1, c.tur))}` as GorevId;
+  // Kazu reads nothing, so there is no section to pick; the fixed questions of the round are left.
+  if (!acik) return kazu(gorev, []);
   const dolu = bolumler(govde).flatMap((b, i) => (b.toplam ? [{ ...b, i }] : []));
   const b = dolu.find((x) => x.i === secili) ?? dolu[0];
   if (!b) return <p className="kazu-soluk">{tr.sor.bolumYok}</p>;
-  const gorev = `bolum${Math.min(4, Math.max(1, c.tur))}` as GorevId;
   const ad = b.baslik || P.yapi.adsiz;
   return (
     <>

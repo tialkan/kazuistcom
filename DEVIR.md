@@ -1,7 +1,13 @@
 ## 30 Aralık 2026, yz-gecidi: ilk gerçek model ölçümü (yz-gecidi/ilk-olcum)
 
 - Hüküm: Kazu yorumu ilk yayında "deneme" etiketiyle açılsın; varsayılan Haiku 5.5 kalsın, GPT-6.1 Terra ilk aday. Sayılar, nedenler ve
-  denenip bırakılan istemler: `docs/uzmanlik/yz-gecidi.md`, "İlk gerçek ölçüm". Etiketi arayüze koymak tez-danismani'nin işidir, bu dalda yok.
+  denenip bırakılan istemler: `docs/uzmanlik/yz-gecidi.md`, "İlk gerçek ölçüm".
+- "Deneme" etiketi arayüzde: yorum istenen bölümün başında ve her yorum kümesinin üstünde, kapatılamaz. Yorumu kapatan tek ayar
+  `KAZUIST_KAZU_YORUM=0` (yanlış yazılmış değer de kapatır): bölüm ve saklı yorumlar görünmez, sabit sorular kalır, hesapsız yayında
+  `/hesap/yz-anahtari` 404 verir. Yol haritasındaki soru ekranında "Kazu'ya sor" adlı kapalı kutu ve birkaç sabit cümle kalıyor:
+  `docs/istekler/yz-gecidi-yorum-kapali.md`. Nasıl kapatılır: `docs/runbook/ilk-kurulum.md`, "Kazu yorumunu kapatma".
+- Listede olmayan, tek başına geçen olası soyadı artık gönderimden önce sorulur (`kisi.ts`, `tekSoyadlari`). Kural yakalamayı garanti
+  etmez; soru yükü testte sınırlıdır (iki setin taslaklarında ortanca en çok 2, bugün 0).
 - Tanıma, doğruluk, haksız eleme ve enjeksiyona uyma ölçülmedi: sıradaki iş iki insan okurun `eval/danisman/yanitlar/` dosyalarını etiketlemesi.
 - `istem.ts`, `CIKTI_TOKEN`, önerilen model ya da modele giden bir alan etiketi değişirse canlı koşu yenilenir (Haiku, 99 istek, 0,11 USD; harcamayı sağlayıcının sayacından izleyin).
   İsteme "önemsizi yazma" demek Haiku'da engelleyiciyi de susturdu; yeniden denemeden önce tabloya bakın.
