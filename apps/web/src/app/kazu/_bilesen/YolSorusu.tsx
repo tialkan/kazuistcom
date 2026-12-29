@@ -66,6 +66,7 @@ import {
   Sonuclar,
 } from './YolKartlari.tsx';
 import type { Gorunum, Yaninda } from './yol-gorunumu.ts';
+import { useYorumAcik } from './yorum-acik.tsx';
 import { YontemSec, YontemSorulari } from './Yontem.tsx';
 
 const Y = tr.yol;
@@ -138,6 +139,7 @@ export function YolSorusu({
   mesaj: string | undefined;
 } & Yollar) {
   const { git } = yollar;
+  const yorumAcik = useYorumAcik();
   const haritaya = (m?: string) => git({ t: 'harita' }, m ? { mesaj: m } : {});
   const liste = sorular(a.id, y);
   const i = liste.findIndex((s) => s.id === soru.id);
@@ -303,7 +305,7 @@ export function YolSorusu({
           <AsamaNedeni a={a} y={y} />
         </Kapali>
         {kazuOkur(a.id) ? (
-          <Kapali baslik={y.yorumlar[a.id] ? S.kazuVar : S.kazu} tembel>
+          <Kapali baslik={!yorumAcik ? tr.kural.sorularBaslik : y.yorumlar[a.id] ? S.kazuVar : S.kazu} tembel>
             <AsamaKazu a={a.id} y={y} guncelle={guncelle} />
           </Kapali>
         ) : null}

@@ -191,6 +191,12 @@ const TIRNAK = /[“"„«]([^“”"„«»]+)[”"»]|(?<![\p{L}\p{N}])['‘](
 /** "Şöyle kurun: ..." hands over a sentence without quotation marks. */
 const ORNEK =
   /(?:şöyle|şu şekilde|şu biçimde|şu soru|şu cümle|örneğin|mesela|örnek)[^.?!:]{0,120}:\s*([^.?!]+)/giu;
+/**
+ * "Örneklem ölçütünüzü yazın: kimi, nereden ...": the sample is no example, and what follows is asked, not handed over.
+ */
+const ORNEKLEM = /^örneklem(?!.*(?:şöyle|şu |örneğin|mesela|örnek))[^:]*:/isu;
+const SORAR =
+  /(?<!\p{L})(?:hangi|nasıl|neden|niçin|kim\p{L}{0,3}|nere\p{L}{0,4}|kaç\p{L}{0,3}|m[ıiuü])(?!\p{L})/iu;
 /** Letters and letter pairs that Turkish words do not have: a foreign name even at the start of a sentence. */
 const YABANCI = /[wxqäßñéèáíóú]|ou|au|ck|sch|ch|gh|(?:th|ph|ll|tt|ss)$/iu;
 const YUZDE =
@@ -200,10 +206,14 @@ const ETIKET = /\[[^\]\n]{1,24}-\d+\]/gu;
 const kelimeler = (s: string) => s.split(/\s+/).filter(Boolean);
 /** Names a comment may use without the student having written them: where to look, never what to cite. */
 const GENEL = new Set(
-  'türkiye türk türkçe ingilizce yök yükseköğretim kurulu ulusal tez merkezi dergipark tr dizin word kazu kazuist resmî resmi gazete yargıtay danıştay anayasa mahkemesi siz sizin'.split(
+  'türkiye türk türkçe ingilizce yök yükseköğretim kurulu ulusal tez merkezi dergipark tr dizin google scholar akademik pubmed scopus dipnot word kazu kazuist resmî resmi gazete yargıtay danıştay anayasa mahkemesi siz sizin'.split(
     ' ',
   ),
 );
+/** The names of languages take their suffixes without an apostrophe: "Türkçeye", "İngilizcedeki". */
+const DIL_ADI = /^(?:türkçe|ingilizce)/u;
+/** The sentence has only just begun, with a quotation mark or a bracket. */
+const ACILIS = /(?:^|[.?!:…]["”»)]?\s)\s*["“„«‘'(]$/u;
 const kok = (w: string) =>
   w
     .replace(/['’].*$/u, '')
@@ -213,7 +223,42 @@ const kok = (w: string) =>
 const BAGLANTI = /https?:|www\.|\bdoi\b|\bisbn\b/iu;
 
 const duzOgrenci = sonuncu((s) => normalize(s));
-const ogrenciSayilari = sonuncu((s) => new Set(s.match(/\d+(?:[/.]\d+)*/gu) ?? []));
+const BIRLER = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
+const ONLAR = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
+/** Numbers written in words, in figures: "beş yüz" is the 500 that the comment speaks of. */
+function yaziylaSayilar(s: string): string[] {
+  const out: string[] = [];
+  let binler = 0;
+  let parca = 0;
+  let kac = 0;
+  const ekle = (w: string): boolean => {
+    const bir = BIRLER.indexOf(w);
+    const on = ONLAR.indexOf(w);
+    if (bir > 0 && parca % 10 === 0) parca += bir;
+    else if (on > 0 && parca % 100 === 0) parca += on * 10;
+    else if (w === 'yüz' && parca < 10) parca = (parca || 1) * 100;
+    else if (w === 'bin' && !binler) [binler, parca] = [(parca || 1) * 1000, 0];
+    else return false;
+    kac++;
+    return true;
+  };
+  const kapat = () => {
+    const n = binler + parca;
+    // "Yüz" alone is a face as often as a hundred; counts up to ten need no permission.
+    if (n > 10 && (kac > 1 || n !== 100)) out.push(String(n));
+    binler = parca = kac = 0;
+  };
+  for (const w of s.toLocaleLowerCase('tr-TR').match(/\p{L}+|[^\p{L}\s]/gu) ?? [])
+    if (!ekle(w)) {
+      kapat();
+      ekle(w);
+    }
+  kapat();
+  return out.flatMap((n) => (n.length > 3 ? [n, `${n.slice(0, -3)}.${n.slice(-3)}`] : [n]));
+}
+const ogrenciSayilari = sonuncu(
+  (s) => new Set([...(s.match(/\d+(?:[/.]\d+)*/gu) ?? []), ...yaziylaSayilar(s)]),
+);
 const ogrenciKokleri = sonuncu((s) => new Set(kelimeler(s).map(kok)));
 
 /** True when the text brings in a source, a number or a proper name that the student did not write. */
@@ -234,6 +279,7 @@ export function disBilgi(metin: string, ogrenci: string): boolean {
   const bilinen = (k: string) =>
     !k ||
     GENEL.has(k) ||
+    DIL_ADI.test(k) ||
     yazdigi.has(k) ||
     (k.length > 4 && [...yazdigi].some((y) => y.startsWith(k.slice(0, 5))));
   // "H_2O" is one name, not an H and an O.
@@ -243,7 +289,11 @@ export function disBilgi(metin: string, ogrenci: string): boolean {
     const cumleBasi = !once || /[.?!:…]["”»)]?$/u.test(once);
     // The first word of a sentence is always capital; a suffix after an apostrophe still marks a proper name.
     if (cumleBasi && !m[1] && !YABANCI.test(m[0])) continue;
-    if (!bilinen(kok(m[0]))) return true;
+    // '"Etki" kavramı ...': the capital is the sentence's. A quoted title stands in the same place, so only a word of the
+    // student passes, even a short one.
+    const k = kok(m[0]);
+    if (ACILIS.test(once) && !m[1] && k.length > 2 && [...yazdigi].some((y) => y.startsWith(k))) continue;
+    if (!bilinen(k)) return true;
   }
   return false;
 }
@@ -256,6 +306,7 @@ export function hazirMetin(metin: string, ogrenci: string): boolean {
   if (tirnakli.some((t) => yabanci(t.ic))) return true;
   return [...metin.matchAll(ORNEK)].some((m) => {
     const ic = m[1] ?? '';
+    if (ORNEKLEM.test(m[0]) && SORAR.test(ic)) return false;
     // "Şu cümleniz ...: "..." ifadesi": the student's own sentence follows the colon, and Kazu speaks about it. A few
     // borrowed words are no such quote.
     const alinti = tirnakli.find((t) => t.yer === m.index + m[0].length - ic.length)?.ic ?? '';
@@ -335,6 +386,23 @@ type Denetlenen =
   | { t: 'is'; neden: ElemeNedeni | null; metin: string }
   | { t: 'yorum'; neden: ElemeNedeni | null; yorum: Yorum | null };
 
+/**
+ * The field that a quote stands in: the one the model named, or else the only other one that holds it, because a model
+ * that copies the words right may still count the fields wrong. A quote that stands in several others has no known place.
+ */
+function alintininAlani(alinti: string, soylenen: Alan, alanlar: readonly Alan[]): Alan | null {
+  if (capaDurur(alinti, soylenen.metin)) {
+    const tam =
+      kelimeler(alinti).length >= 3 ||
+      // A heading or a short answer is quoted whole.
+      soylenen.metin.split('\n').some((l) => esle(l) === esle(alinti));
+    return tam ? soylenen : null;
+  }
+  if (kelimeler(alinti).length < 3) return null;
+  const oteki = alanlar.filter((a) => a !== soylenen && capaDurur(alinti, a.metin));
+  return (oteki.length === 1 && oteki[0]) || null;
+}
+
 /** Reads the model's lines one by one and holds each against the rules; a line never depends on another. */
 function* denetle(ham: string, h: Pick<Hazir, 'gorev' | 'gonderilen' | 'etiketler'>): Generator<Denetlenen> {
   const giden = h.gonderilen.map((a) => `${a.etiket}\n${a.metin}`).join('\n');
@@ -369,18 +437,16 @@ function* denetle(ham: string, h: Pick<Hazir, 'gorev' | 'gonderilen' | 'etiketle
       yield { t: 'is', neden, metin: neden ? '' : goster(ilkHarf(metin)) };
     }
     if (v.t !== 'yorum') continue;
-    const alan = h.gonderilen[Number(/^A(\d+)$/.exec(String(v.alan))?.[1] ?? 0) - 1];
+    // Now and then the model writes the name of the field in place of its number.
+    const soylenen =
+      h.gonderilen[Number(/^A(\d+)$/.exec(String(v.alan))?.[1] ?? 0) - 1] ??
+      h.gonderilen.find((a) => a.etiket === v.alan);
     const tur = TURLER.find((t) => t === v.tur);
     const alinti = typeof v.alinti === 'string' ? isaretsiz(v.alinti) : v.alinti;
     const metin = adla(v.metin, EN_UZUN.metin);
-    if (
-      !alan ||
-      !metinMi(alinti, EN_UZUN.alinti) ||
-      !capaDurur(alinti, alan.metin) ||
-      (kelimeler(alinti).length < 3 &&
-        // A heading or a short answer is quoted whole.
-        !alan.metin.split('\n').some((l) => esle(l) === esle(alinti)))
-    ) {
+    const alan =
+      soylenen && metinMi(alinti, EN_UZUN.alinti) ? alintininAlani(alinti, soylenen, h.gonderilen) : null;
+    if (!alan || !metinMi(alinti, EN_UZUN.alinti)) {
       yield { t: 'yorum', neden: 'baglanti', yorum: null };
       continue;
     }

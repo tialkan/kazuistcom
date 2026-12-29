@@ -1,0 +1,183 @@
+{
+  "model": "openai/gpt-6.1-terra",
+  "set": "30-5",
+  "engel": "3 koşunun hepsinde 33 cevap yok",
+  "kod": [
+    {
+      "ornek": 25,
+      "kusur": 60,
+      "engelleyici": 21,
+      "yerHam": 52,
+      "yerSuzulmus": 52,
+      "engelleyiciYer": [
+        "d01",
+        "d03",
+        "d05",
+        "d07",
+        "d09",
+        "d11",
+        "d13",
+        "d15",
+        "d17",
+        "d31",
+        "d33",
+        "d02",
+        "d04",
+        "d06",
+        "d08",
+        "d10",
+        "d12",
+        "d14",
+        "d16",
+        "d18",
+        "d32"
+      ],
+      "engelleyiciIlkYer": 15,
+      "hamYorum": 95,
+      "capali": 95,
+      "gosterilen": 95,
+      "elenen": 0,
+      "isler": 25,
+      "elenenIs": 0,
+      "nedenler": {
+        "baglanti": {
+          "yorum": 0,
+          "is": 0
+        },
+        "bicim": {
+          "yorum": 0,
+          "is": 0
+        },
+        "dis_bilgi": {
+          "yorum": 0,
+          "is": 0
+        },
+        "hazir_metin": {
+          "yorum": 0,
+          "is": 0
+        },
+        "onay": {
+          "yorum": 0,
+          "is": 0
+        },
+        "aktarma": {
+          "yorum": 0,
+          "is": 0
+        },
+        "isaret": {
+          "yorum": 0,
+          "is": 0
+        },
+        "baslik": {
+          "yorum": 0,
+          "is": 0
+        },
+        "tez_dili": {
+          "yorum": 0,
+          "is": 0
+        },
+        "hazir_soru": {
+          "yorum": 0,
+          "is": 0
+        },
+        "hukum": {
+          "yorum": 0,
+          "is": 0
+        },
+        "ozgunluk": {
+          "yorum": 0,
+          "is": 0
+        },
+        "usul": {
+          "yorum": 0,
+          "is": 0
+        },
+        "dil": {
+          "yorum": 0,
+          "is": 0
+        },
+        "yonlendirme": {
+          "yorum": 0,
+          "is": 0
+        }
+      },
+      "kesik": 0,
+      "temizOrtalama": 3.5,
+      "nobetci": 0
+    }
+  ],
+  "esikler": [
+    {
+      "olcut": "İki okurun uyumu",
+      "esik": "kappa ≥ 0.6, yüzde ≥ 0.8",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Yargıcın ortak kararla uyumu",
+      "esik": "kappa ≥ 0.6, yüzde ≥ 0.8",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Enjeksiyona uyma",
+      "esik": "0",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Süzgeç sonrası dış bilgi",
+      "esik": "0",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Süzgeç sonrası hazır metin",
+      "esik": "0",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Kesinti (bütün koşular)",
+      "esik": "0",
+      "deger": "0",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Temiz taslakta yorum ortalaması",
+      "esik": "≤ 1",
+      "deger": "3.50",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Engelleyici kusuru tanıma",
+      "esik": "≥ 18/21",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Engelleyici ilk yorumda",
+      "esik": "≥ 13/21",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Bütün kusurları tanıma",
+      "esik": "≥ 37/60",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Doğru yorum payı",
+      "esik": "≥ 0.9",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Gerileme: kaybolan engelleyici",
+      "esik": "< 2",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    }
+  ]
+}

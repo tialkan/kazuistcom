@@ -68,6 +68,22 @@ const BASLIKLAR: Record<string, string>[] = [
   { 'x-middleware-subrequest': 'src/proxy:src/proxy:src/proxy:src/proxy:src/proxy' },
   { 'x-forwarded-host': 'localhost', 'x-original-url': '/kazu', 'x-invoke-path': '/kazu' },
 ];
+test('www does not move a closed address, and an upgrade request is answered like any other', async ({
+  baseURL,
+}) => {
+  for (const path of ['/giris', '/api/v1/me']) {
+    const r = await iste(taban(baseURL), path, { headers: { host: 'www.kazuist.com' } });
+    expect([r.status, r.headers.location], path).toEqual([404, undefined]);
+  }
+  const headers = { connection: 'Upgrade', upgrade: 'websocket' };
+  for (const [path, status] of [
+    ['/kazu', 200],
+    ['/giris', 404],
+    ['/yok-boyle-bir-sayfa', 404],
+  ] as const)
+    expect((await iste(taban(baseURL), path, { headers })).status, path).toBe(status);
+});
+
 /** Set while a request carries a session that was never issued. */
 const UYDURMA = {
   cookie: 'better-auth.session_token=uydurma.imza; __Secure-better-auth.session_token=uydurma',

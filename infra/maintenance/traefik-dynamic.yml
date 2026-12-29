@@ -2,10 +2,11 @@
 # Coolify: Servers -> <server> -> Proxy -> Dynamic Configurations -> add this file (name: kazuist-maintenance.yaml).
 # Replace HOST below with the web domain: the closed rehearsal subdomain, then kazuist.com (ADR-0033).
 #
+# Add it before the first Deploy: web carries the label coolify.traefik.middlewares=kazuist-maintenance@file, and Traefik
+# leaves out a router whose middleware does not exist. On launch day HOST changes together with the domain of web.
+#
 # 1. "kazuist-maintenance" middleware: when web answers 502/503/504 (or a dependency is down during deploy),
-#    Traefik serves the static page instead of its raw error page. Attach it to the web router with the
-#    Coolify container label:
-#      traefik.http.routers.<web-router>.middlewares=kazuist-maintenance@file
+#    Traefik serves the static page instead of its raw error page.
 # 2. "kazuist-maintenance-fallback" router: lowest priority catch-all for HOST. When no healthy web container
 #    is registered (Traefik drops unhealthy containers), requests fall through to the page with 503.
 http:
@@ -31,6 +32,7 @@ http:
     kazuist-maintenance:
       loadBalancer:
         servers:
-          # container_name of the maintenance service in infra/docker-compose.prod.yml; Traefik shares the stack
-          # network with it because web has a domain. Check: docker exec coolify-proxy wget -qO- http://kazuist-maintenance:8080/healthz
-          - url: http://kazuist-maintenance:8080
+          # The service name in the compose file. Docker answers to it on the network of the stack, which Coolify joins its
+          # proxy to; the container name changes on every deployment. Check after Deploy:
+          #   docker exec coolify-proxy wget -qO- http://maintenance:8080/healthz
+          - url: http://maintenance:8080

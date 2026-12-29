@@ -106,6 +106,7 @@ bu denetimde maddesi maddesine yeniden doğrulanmadı. "Kısmen" satırında kal
 | on-yuz-hukuki-meta-aciklama | Açık | `description` yok |
 | pratik-sozlesme | Açık | `Card` şeması eski |
 | yz-gecidi-platform-tavan-uyarisi | Açık | personel bildirimi yok |
+| yz-gecidi-yorum-kapali | Açık | Kazu yorumu kapatılınca başka ajanların dosyalarında kalan söz ve kutu |
 | altyapi-embed-model-birimi | Kısmen | reconcile zamanlayıcısı ve hedef sunucu ölçümü yok |
 | altyapi-env-example-tek-sunucu | Kısmen | `KAZUIST_RAW_DIR` ve `POSTGRES_PASSWORD` açıklamaları |
 | altyapi-worker-py-bos-degisken | Kısmen | `KAZUIST_HEALTH_PORT` boş dizede düşer |

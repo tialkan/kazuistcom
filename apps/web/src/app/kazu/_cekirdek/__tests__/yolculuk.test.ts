@@ -748,13 +748,13 @@ describe('advice that does not mislead', () => {
     expect(tr.yol.asamaYl.savunma.ipucu.katki).toContain('Yeni bir buluş beklenmez');
   });
 
-  it('leaves the labels as they were: they go to the model, the hints do not', () => {
+  it('changes no label without a new measurement: they go to the model, the hints do not', () => {
     const s = tr.yol.asama.savunma.alan;
     expect(Object.values(s).map((f) => f.etiket)).toEqual([
       'Teziniz olmasaydı alan neyi bilmeyecekti?',
       'Neden bu soruyu seçtiniz?',
       'Neden bu yöntem, neden başkası değil?',
-      'Örnekleminiz neyi temsil ediyor, neyi etmiyor?',
+      'Örnekleminiz ya da kaynaklarınız neyi gösterir, neyi göstermez?',
       'Size yöneltilebilecek en güçlü itiraz ne, cevabınız ne?',
       'Sonucunuzla çelişen kaynak hangisi, onu nasıl açıklıyorsunuz?',
       'Bugün yeniden başlasanız neyi farklı yapardınız?',

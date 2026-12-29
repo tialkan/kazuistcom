@@ -14,7 +14,8 @@ import { hukukiBelgeler, moduller } from './rotalar.ts';
  * route under it answers 404 (its layout calls notFound()). The rule fails closed: any production build
  * (NODE_ENV=production) counts as production unless KAZUIST_ENV says development or test, so a deployment that
  * forgot KAZUIST_ENV still hides the modules. `next dev`, the unit tests, and a local production build started
- * with KAZUIST_ENV=development show every module, so the modules keep being built and tested.
+ * with KAZUIST_ENV=development show every module, so the modules keep being built and tested. The two values mean
+ * something on this machine alone: with an APP_URL that is not a loopback address they are ignored.
  *
  * To open a deferred module in production once its content is approved, set KAZUIST_MODULLER to a comma
  * separated list of the keys below (e.g. `KAZUIST_MODULLER=pratik,atif-agi`), or `hepsi` for all of them,
@@ -36,12 +37,17 @@ export type Modul = ErtelenenModul | (typeof kapatilabilirModuller)[number];
 
 type Env = Record<string, string | undefined>;
 
+/** No APP_URL, or a loopback one: nobody else can open the site. A server has a real one (`:?` in the compose files). */
+const yerelAdres = (url?: string) =>
+  !url || (URL.canParse(url) && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(new URL(url).hostname));
+
 /**
- * True for a production build unless KAZUIST_ENV explicitly names development or test. Deliberately stricter
- * than the SEO rule (which opens only on a confirmed production): here the safe side is hiding.
+ * True for a production build unless KAZUIST_ENV explicitly names development or test on a local address. Deliberately
+ * stricter than the SEO rule (which opens only on a confirmed production): here the safe side is hiding.
  */
 export const uretimMi = (env: Env = process.env) =>
-  env.NODE_ENV === 'production' && env.KAZUIST_ENV !== 'development' && env.KAZUIST_ENV !== 'test';
+  env.NODE_ENV === 'production' &&
+  !(['development', 'test'].includes(env.KAZUIST_ENV ?? '') && yerelAdres(env.APP_URL));
 
 /** The entries of KAZUIST_MODULLER. */
 const modulListesi = (env: Env): readonly string[] =>
@@ -94,6 +100,20 @@ export const gorunenBelgeler = (env: Env = process.env) => hukukiBelgeler.filter
  */
 export const kazuHesabiAcik = (env: Env = process.env) =>
   hesapAcik(env) && (!uretimMi(env) || env.KAZUIST_KAZU_HESAP === '1');
+
+/**
+ * Kazu's comments, the only thing a language model writes in /kazu (ADR-0049, item 8 and its note). Open as a labelled
+ * trial; KAZUIST_KAZU_YORUM=0 closes them the same day, without a rebuild: no comment is asked for or shown and what is
+ * left is the fixed list of questions. Any other value but 1 closes them too, so a mistyped one errs on the closed side.
+ */
+export const kazuYorumuAcik = (env: Env = process.env) =>
+  !env.KAZUIST_KAZU_YORUM || env.KAZUIST_KAZU_YORUM === '1';
+
+/**
+ * The key page (/hesap/yz-anahtari) goes with the comments, the only use of a key without accounts. With accounts it stays:
+ * the summary of /ara runs on the same key, and the account and payment pages link to it.
+ */
+export const anahtarSayfasiAcik = (env: Env = process.env) => kazuYorumuAcik(env) || hesapAcik(env);
 
 /** URL root of each deferred module. */
 export const ertelenenKokler: Record<ErtelenenModul, string> = {

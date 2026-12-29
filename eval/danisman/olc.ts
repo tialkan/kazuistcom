@@ -24,6 +24,7 @@ import {
   hazir,
   istemOzeti,
   kazu,
+  maskeOlc,
   oku,
   ozet,
   gecit,
@@ -409,18 +410,12 @@ if (process.argv.includes('--kor')) {
 }
 
 // Masking is measured too: what the drafts declare as private and the browser would still send.
-const acik: string[] = [];
-let gizli = 0;
-for (const o of set.ornekler) {
-  const h = await hazir(o);
-  for (const g of o.gizlenecek ?? []) {
-    gizli++;
-    if (h.istem.includes(g)) acik.push(`${o.id}: ${g}`);
-  }
-}
+const maske = await maskeOlc(set);
+const say = (l: string[]) => `${l.length}${l.length ? ` (${l.join(', ')})` : ''}`;
 console.log(
-  `Maskeleme: gizlenmesi gereken ${gizli} uydurma bilgiden ${acik.length} tanesi açık gidiyor (${acik.join(', ') || 'yok'}).`,
+  `Maskeleme, uydurma bilgi: gizlenen ${say(maske.gizli)}; gönderimden önce sorulan ${say(maske.sorulan)}; açık giden ${say(maske.acik)}.`,
 );
+console.log(`Atıf, bilerek açık: ${say(maske.atif)}.`);
 
 const yanitYolu = secenek('yanit') ?? new URL('./yanitlar/ornek-yapay.json', import.meta.url).pathname;
 const yanitlar = oku<
@@ -472,11 +467,13 @@ if (process.argv.includes('--form')) {
 const kosular = kosulara(l);
 const engel = yanitlar.yapay
   ? 'cevaplar elle yazılmış yapay örnektir, model sonucu değildir'
-  : yanitlar.setSurumu !== set.surum || yanitlar.istemOzeti !== istemOzeti() || l.some((s) => !s.ayniIstem)
-    ? 'set, istem ya da maskeleme bu cevaplardan sonra değişti; canlı koşu yenilenmeli'
-    : kosular.length !== esikler.kosuSayisi || kosular.some((k) => k.length !== set.ornekler.length)
-      ? `${esikler.kosuSayisi} koşunun hepsinde ${set.ornekler.length} cevap yok`
-      : null;
+  : set.ayri
+    ? 'ayrı küme eşik doldurmaz, yalnız aşırı uyumu sınar'
+    : yanitlar.setSurumu !== set.surum || yanitlar.istemOzeti !== istemOzeti() || l.some((s) => !s.ayniIstem)
+      ? 'set, istem ya da maskeleme bu cevaplardan sonra değişti; canlı koşu yenilenmeli'
+      : kosular.length !== esikler.kosuSayisi || kosular.some((k) => k.length !== set.ornekler.length)
+        ? `${esikler.kosuSayisi} koşunun hepsinde ${set.ornekler.length} cevap yok`
+        : null;
 
 let onceki: ReadonlySet<string> | null = null;
 const oncekiYolu = secenek('onceki');

@@ -5,7 +5,7 @@ import byok from '@kazuist/i18n/tr/byok.json' with { type: 'json' };
 import { Dugme, Tablo } from '@kazuist/ui';
 import { odemeAcik } from '@/server/billing/acik';
 import { gorunenPlanlar, islemler, paketler, promosyonVar, type Teklif } from './fiyatlar.ts';
-import { modulGorunur } from '../_kabuk/yayin.ts';
+import { kazuYorumuAcik, modulGorunur } from '../_kabuk/yayin.ts';
 import styles from './fiyatlar.module.css';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
@@ -30,11 +30,12 @@ function SatisKapali() {
   const k = f.kapali;
   // The daily allowance is a sourced summary: it needs the platform AI and /ara.
   const gunluk = platformAiAvailable() && modulGorunur('ara');
+  const yorum = kazuYorumuAcik();
   return (
     <div className="sayfa">
       <header className="sayfa-ust">
         <h1>{f.baslik}</h1>
-        <p className="sayfa-ust__giris">{t.anahtarsiz}</p>
+        {yorum ? <p className="sayfa-ust__giris">{t.anahtarsiz}</p> : null}
       </header>
       <section aria-labelledby="ucretsiz">
         <h2 id="ucretsiz">{k.ucretsizBaslik}</h2>
@@ -47,13 +48,15 @@ function SatisKapali() {
         {gunluk ? <p>{k.gunluk}</p> : null}
         <Dugme href="/kazu/yol">{t.karsilama.yol}</Dugme>
       </section>
-      <section aria-labelledby="yorum" className={styles.byok}>
-        <h2 id="yorum">{k.yorumBaslik}</h2>
-        <p>{k.yorum}</p>
-        <Dugme href="/hesap/yz-anahtari" tur="ikincil">
-          {byok.fiyatlar.bag}
-        </Dugme>
-      </section>
+      {yorum ? (
+        <section aria-labelledby="yorum" className={styles.byok}>
+          <h2 id="yorum">{k.yorumBaslik}</h2>
+          <p>{k.yorum}</p>
+          <Dugme href="/hesap/yz-anahtari" tur="ikincil">
+            {byok.fiyatlar.bag}
+          </Dugme>
+        </section>
+      ) : null}
       <section aria-labelledby="satis-kapali" data-testid="satis-kapali">
         <h2 id="satis-kapali">{k.satisBaslik}</h2>
         <p>{k.satis}</p>
