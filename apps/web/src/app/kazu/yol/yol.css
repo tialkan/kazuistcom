@@ -389,7 +389,8 @@ small.yol-uyari {
 }
 .yol-soru h2:focus,
 .yol-dar > h2:focus,
-.kazu-yol__simdi h2:focus {
+.kazu-yol__simdi h2:focus,
+.kazu-yol__kur h2:focus {
   outline: none;
 }
 .yol-soru > p {

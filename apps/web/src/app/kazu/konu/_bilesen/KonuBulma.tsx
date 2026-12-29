@@ -89,6 +89,8 @@ export function KonuBulma() {
     window.addEventListener('popstate', geri);
     return () => window.removeEventListener('popstate', geri);
   }, []);
+  const [ayrilamadi, setAyrilamadi] = useState(false);
+  const basligaOdak = () => baslik.current?.focus();
   const adim = konum.adim;
   const soru = SORULAR[adim];
   const aday = adayi(kayit, konum.aday);
@@ -100,9 +102,20 @@ export function KonuBulma() {
             <p>
               {tr.sorun.okunamadi} {tr.sorun.yazilmiyor}
             </p>
-            <button type="button" className="kazu-ikincil" onClick={indirVeBasla}>
+            <button
+              type="button"
+              className="kazu-ikincil"
+              onClick={() => {
+                indir(konular().ham() ?? '');
+                const oldu = konular().yenidenBasla();
+                setAyrilamadi(!oldu);
+                // The button goes away with the message.
+                if (oldu) basligaOdak();
+              }}
+            >
               {tr.sorun.indirBasla}
             </button>
+            {ayrilamadi ? <p>{tr.sorun.ayrilamadi}</p> : null}
           </div>
         ) : sorun === 'yazilamadi' ? (
           <p className="konu-uyari">{tr.sorun.yazilamadi}</p>
@@ -123,22 +136,50 @@ export function KonuBulma() {
       ) : (
         <Adaylar kayit={kayit} secili={konum.aday} baslik={baslik} degistir={degistir} git={git} />
       )}
-      <AyriKalanlar kayit={kayit} degistir={degistir} />
+      <AyriKalanlar kayit={kayit} degistir={degistir} odakla={basligaOdak} />
+      {/* On the first question only: the list of candidates fills two screens of a phone already. */}
+      {adim || sorun === 'okunamadi' ? null : <AcilamayanKopya odakla={basligaOdak} />}
       {/* The list says where the words are kept, and what does not hold them, in its own line. */}
       {soru ? <p className="kazu-soluk konu-not">{tr.not}</p> : null}
     </>
   );
 }
 
-function indirVeBasla() {
-  const d = konular();
-  const url = URL.createObjectURL(new Blob([d.ham() ?? ''], { type: 'application/json' }));
+/** The copy of a record that could not be read; only its student can say that it is not needed any more. */
+function AcilamayanKopya({ odakla }: { odakla: () => void }) {
+  const [kopyalar, setKopyalar] = useState(() => konular().ayrilanlar());
+  if (!kopyalar.length) return null;
+  return (
+    <div className="kazu-soluk">
+      <p>{tr.sorun.ayrildi}</p>
+      <p className="konu-yollar">
+        <button type="button" className="kazu-metin-dugme" onClick={() => indir(kopyalar.join('\n'))}>
+          {tr.sorun.ayrildiIndir}
+        </button>
+        <button
+          type="button"
+          className="kazu-metin-dugme"
+          onClick={() => {
+            if (!window.confirm(tr.sorun.ayrildiOnay)) return;
+            konular().ayrilanlariSil();
+            setKopyalar(konular().ayrilanlar());
+            odakla();
+          }}
+        >
+          {tr.sorun.ayrildiSil}
+        </button>
+      </p>
+    </div>
+  );
+}
+
+function indir(metin: string) {
+  const url = URL.createObjectURL(new Blob([metin], { type: 'application/json' }));
   const a = document.createElement('a');
   a.href = url;
   a.download = 'kazuist-konu-kaydi.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
-  d.yenidenBasla();
 }
 
 function SoruEkrani({

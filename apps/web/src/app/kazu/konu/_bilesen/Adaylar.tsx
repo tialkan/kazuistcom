@@ -11,7 +11,7 @@ import {
   DENETIMLER,
   EN_COK_ADAY,
   kacCevap,
-  kalanEkle,
+  konular,
   SORULAR,
   yeniNo,
   type Aday,
@@ -19,7 +19,7 @@ import {
   type Konum,
 } from '../_cekirdek/konu.ts';
 import type { Aktarim, YolSonucu } from '../_cekirdek/konu-yola.ts';
-import { AktarimListesi } from './Aktarim.tsx';
+import { AktarimListesi, Degismeyen } from './Aktarim.tsx';
 import type { Degistir } from './KonuBulma.tsx';
 
 const A = tr.adaylar;
@@ -164,6 +164,7 @@ function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
   const [sonuc, setSonuc] = useState<YolSonucu | { t: 'hata' } | null>(null);
   /** The other answers with an empty place in the road map, shown before they are written. */
   const [oburleri, setOburleri] = useState<readonly Aktarim[]>([]);
+  const [kalan, setKalan] = useState<readonly Aktarim['alan'][]>([]);
   const [aktarildi, setAktarildi] = useState<'yazildi' | 'yazilamadi' | null>(null);
   const kutu = useRef<HTMLDivElement>(null);
   const dugme = useRef<HTMLButtonElement>(null);
@@ -174,13 +175,12 @@ function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
   }, [dolu]);
   const yaz = async (gorulen: string | null) => {
     try {
-      const { bosaGidecek, yolaYaz } = await import('../_cekirdek/konu-yola.ts');
-      const s = yolaYaz(soru, gorulen);
-      if (s.t === 'yazildi' && s.eski)
-        degistir((k) => kalanEkle(k, { neden: 'yol', aday: aday.id, alan: 'soru', metin: s.eski }));
+      const { bosaGidecek, doluKalan, soruyuYaz } = await import('../_cekirdek/konu-yola.ts');
+      const s = soruyuYaz(aday, gorulen, konular(), degistir);
       // Without a road map the choice is kept, and offered there once it is set up.
       degistir((k) => adaySec(k, s.t === 'yok' ? aday.id : null));
       setOburleri(s.t === 'yazildi' || s.t === 'ayni' ? bosaGidecek(aday) : []);
+      setKalan(s.t === 'yazildi' || s.t === 'ayni' ? doluKalan(aday) : []);
       setAktarildi(null);
       setSonuc(s);
     } catch {
@@ -208,11 +208,13 @@ function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
           <a href="/kazu/yol">{Y.ac}</a>
         ) : null}
         {aktarildi ? <p>{aktarildi === 'yazildi' ? Y.aktar.yazildi : Y.yazilamadi}</p> : null}
+        {oburleri.length ? null : <Degismeyen alanlar={kalan} />}
       </div>
       {oburleri.length ? (
         <AktarimListesi
           baslik={Y.aktar.baslik}
           liste={oburleri}
+          kalan={kalan}
           onYaz={() => void oburleriniYaz()}
           onBirak={() => {
             setOburleri([]);

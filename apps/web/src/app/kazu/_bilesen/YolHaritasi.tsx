@@ -67,6 +67,7 @@ import { KazuYuzu } from './KazuYuzu.tsx';
 import { Kur, type KurCevabi } from './Kur.tsx';
 import { KuralIsi } from './Kural.tsx';
 import { OradaAc } from './OradaAc.tsx';
+import { atlananCevap } from '../_cekirdek/yorum.ts';
 import { SorulacakListe, type Sorulacak } from './SorulacakListe.tsx';
 import { Esleme, eslemeMetni } from './Esleme.tsx';
 import { SoruDegisti } from './SoruDegisti.tsx';
@@ -148,7 +149,13 @@ export async function hesaptanYaz(b: Belge): Promise<boolean> {
   return kopya.yaz(y, bagi(b));
 }
 
-type TeklifBileseni = ComponentType<{ y: Yolculuk; guncelle: Guncelle }>;
+/** Said while the entry still holds them: the next save writes only the answers that were read. */
+const atlananMetni = (kayit: unknown): string | null => {
+  const n = atlananCevap((kayit as { yorumlar?: unknown } | null)?.yorumlar);
+  return n ? doldur(tr.sor.atlanan, { n }) : null;
+};
+
+type TeklifBileseni = ComponentType<{ y: Yolculuk; guncelle: Guncelle; odak: string }>;
 
 /**
  * The journey itself, from what this browser holds or from the answers just given (`kurulum`). It is loaded by Yol.tsx,
@@ -189,7 +196,8 @@ export function YolHaritasi({
    */
   const [geride, setGeride] = useState<'ayriliyor' | 'saklandi' | 'saklanamadi' | null>(null);
   const [taslaksiz, setTaslaksiz] = useState(false);
-  const [bildirim, setBildirim] = useState(ilkBildirim);
+  // Not read for a new journey: `oku` takes what is stored as seen, and another tab may just have written there.
+  const [bildirim, setBildirim] = useState(() => ilkBildirim ?? (kurulum ? null : atlananMetni(yerel.oku())));
   const [kopyalar, setKopyalar] = useState<Ayrilan[]>([]);
   const kopyalariOku = () => void yolKopyalari().then(setKopyalar);
   useEffect(kopyalariOku, []);
@@ -301,7 +309,7 @@ export function YolHaritasi({
     setSurum((n) => n + 1);
     setGeride(null);
     setKayitHatasi(false);
-    setBildirim(null);
+    setBildirim(atlananMetni(kopya.oku()));
   };
   /** The backup of a page that fell behind: what is on the page, and the draft of the desk like any other backup. */
   const geridekiniIndir = async () => {
@@ -346,6 +354,7 @@ export function YolHaritasi({
             <UstSatir git={gorunum.git} />
             <Kur
               key={kurNo}
+              baslikNo={BASLIK}
               veri={veri}
               ilk={{
                 duzey: y.duzey,
@@ -619,7 +628,11 @@ function Harita({
         {izinAcik ? (
           <IzinDurumu
             y={y}
-            onCevap={(geldi) => guncelle((s) => izinCevapla(s, geldi))}
+            onCevap={(geldi) => {
+              guncelle((s) => izinCevapla(s, geldi));
+              // The question goes away with the button that answered it.
+              document.getElementById(BASLIK)?.focus();
+            }}
             onIzinler={() => git({ t: 'soru', asama: 'izinler', soru: 'onay' })}
           />
         ) : null}
@@ -654,7 +667,7 @@ function Harita({
         </p>
       </section>
       <SoruDegisti y={y} guncelle={guncelle} git={git} odak={BASLIK} />
-      {Teklif ? <Teklif y={y} guncelle={guncelle} /> : null}
+      {Teklif ? <Teklif y={y} guncelle={guncelle} odak={BASLIK} /> : null}
       {y.durumSoruldu ? null : (
         <div className="yol-durum">
           <p>{Y.durumYok}</p>
@@ -717,7 +730,7 @@ function Harita({
               acik={sorAcik}
               onAcik={setSorAcik}
             >
-              <SorulacakListe liste={sorulacak} />
+              <SorulacakListe liste={sorulacak} odak={BASLIK} />
             </Kart>
           </div>
         ) : null}

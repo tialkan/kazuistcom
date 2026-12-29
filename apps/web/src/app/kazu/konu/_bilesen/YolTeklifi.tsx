@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import tr from '@kazuist/i18n/tr/kazu-konu.json';
 import type { Yolculuk } from '../../_cekirdek/yolculuk.ts';
 import { adaySec, konular, secilenAday } from '../_cekirdek/konu.ts';
-import { aktar, aktarilacak } from '../_cekirdek/konu-yola.ts';
+import { aktar, aktarilacak, degismeyen } from '../_cekirdek/konu-yola.ts';
 import { AktarimListesi } from './Aktarim.tsx';
 
 /**
@@ -14,9 +14,11 @@ import { AktarimListesi } from './Aktarim.tsx';
 export function YolTeklifi({
   y,
   guncelle,
+  odak,
 }: {
   y: Yolculuk;
   guncelle: (f: (o: Yolculuk) => Yolculuk) => void;
+  odak: string;
 }) {
   const { kayit } = useSyncExternalStore(
     (f) => konular().abone(f),
@@ -30,7 +32,11 @@ export function YolTeklifi({
   const aday = secilenAday(kayit);
   const liste = aday ? aktarilacak(aday, y) : [];
   if (!liste.length) return null;
-  const bitir = () => konular().degistir((k) => adaySec(k, null));
+  /** The box goes away with its buttons: the heading of the map takes the focus. */
+  const bitir = () => {
+    konular().degistir((k) => adaySec(k, null));
+    document.getElementById(odak)?.focus();
+  };
   if (!acik)
     return (
       <div role="group" aria-labelledby="konu-aktar" className="konu-is yol-aktar">
@@ -52,6 +58,7 @@ export function YolTeklifi({
       kutu={kutu}
       baslik={tr.yol.aktar.teklif}
       liste={liste}
+      kalan={aday ? degismeyen(aday, y) : []}
       onYaz={() => {
         guncelle((o) => aktar(o, liste));
         bitir();

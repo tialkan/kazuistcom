@@ -8,7 +8,7 @@ import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 import { BOS_CALISMA, type Calisma, type PmDugum } from '../_cekirdek/analiz.ts';
 import { imza, type Icerik } from '../_cekirdek/hesap.ts';
 import { kayitci, type KayitDurumu } from '../_cekirdek/kayitci.ts';
-import { cevaplariCoz } from '../_cekirdek/yorum.ts';
+import { atlananCevap, cevaplariCoz } from '../_cekirdek/yorum.ts';
 import { AracCubugu, type Arac, type AracOdagi } from '../_editor/AracCubugu.tsx';
 import { BASLIKLAR, seviye } from '../_editor/baslik.ts';
 import {
@@ -94,8 +94,11 @@ export function Masa({
   // Beside the text on a wide screen, below it on a narrow one (kazu.css).
   const [panel, setPanel] = useState(true);
   const panelGenis = usePanelBoyu();
-  /** What the last download or paste left to say: why there is no file, what to check, what was left out. */
-  const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(null);
+  /** What the opening, the last download or paste left to say: why there is no file, what to check, what was left out. */
+  const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(() => {
+    const n = atlananCevap(ilk.calisma?.yorumlar);
+    return n ? { hata: false, metin: [tr.sor.atlanan.replace('{n}', String(n))] } : null;
+  });
   /** What the last rewrite of a clipboard found; read right after by the paste or the drop it belongs to. */
   const pano = useRef<PanoRaporu | null>(null);
   /** Say what a paste could not bring or changed. Always false: the paste itself goes on. */

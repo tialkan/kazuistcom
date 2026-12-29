@@ -6,7 +6,9 @@ import {
   bitti,
   bugun,
   capaDurur,
+  atlananCevap,
   cevaplariCoz,
+  EN_COK_BOLUM,
   disBilgi,
   EN_COK_YORUM,
   hazirla,
@@ -488,14 +490,16 @@ it('the day is the student’s, not the UTC day', () => {
 
 it('stored answers survive a damaged entry', () => {
   const iyi = { tarih: '2026-12-23', model: 'm', yorumlar: [], is: 'x', elenen: 0 };
-  expect(cevaplariCoz({ a: iyi, b: 3, c: { yorumlar: 'x' }, d: { yorumlar: [{ alan: 1 }] } })).toEqual({
-    a: iyi,
-    d: { tarih: '', model: '', yorumlar: [], is: '', elenen: 0 },
+  expect(
+    cevaplariCoz({ konu: iyi, oneri: 3, vaka: { yorumlar: 'x' }, yapi: { yorumlar: [{ alan: 1 }] } }),
+  ).toEqual({
+    konu: iyi,
+    yapi: { tarih: '', model: '', yorumlar: [], is: '', elenen: 0 },
   });
   expect(cevaplariCoz(null)).toEqual({});
   // The answer that had its next job dropped says so after a reload too.
-  expect(cevaplariCoz({ a: { ...iyi, is: '', isElendi: true } })).toEqual({
-    a: { ...iyi, is: '', isElendi: true },
+  expect(cevaplariCoz({ konu: { ...iyi, is: '', isElendi: true } })).toEqual({
+    konu: { ...iyi, is: '', isElendi: true },
   });
 });
 
@@ -592,9 +596,26 @@ describe('answers read from a file or the browser', () => {
       yorumlar: Array(EN_COK_YORUM).fill(y),
     };
     const t = performance.now();
-    const c = cevaplariCoz({ konu: cevap, bolum2: cevap, iddia: cevap, butunluk: cevap }, { govde });
-    expect(c['butunluk']?.yorumlar).toHaveLength(EN_COK_YORUM);
+    const c = cevaplariCoz({ konu: cevap, bolum2: cevap, iddia: cevap, yapi: cevap }, { govde });
+    expect(c['yapi']?.yorumlar).toHaveLength(EN_COK_YORUM);
     expect(performance.now() - t).toBeLessThan(1_500);
+  });
+
+  it('are read only for the steps of the product, and for no more sections than a thesis has', () => {
+    const cevap = (tarih: string) => ({ tarih, model: '', is: 'Ölçütü yazın.', elenen: 0, yorumlar: [y] });
+    const cok = Object.fromEntries(
+      Array.from({ length: 2_000 }, (_, i) => [i % 2 ? `x${i}` : `bolum2:Başlık ${i}`, cevap('2026-12-01')]),
+    );
+    // The newest section answers are the ones in use, wherever they stand in the file.
+    const v = { ...cok, 'bolum3:Son yazılan': cevap('2026-12-27'), rakip: cevap(''), konu: cevap(''), z: 3 };
+    const t = performance.now();
+    const c = cevaplariCoz(v, kaynak);
+    expect(performance.now() - t).toBeLessThan(1_500);
+    expect(Object.keys(c)).toHaveLength(EN_COK_BOLUM + 2);
+    for (const k of ['konu', 'rakip', 'bolum3:Son yazılan']) expect(c[k]?.is, k).toBe('Ölçütü yazın.');
+    expect(Object.keys(c).filter((k) => k.startsWith('x'))).toEqual([]);
+    expect(atlananCevap(v)).toBe(2_000 + 1 - EN_COK_BOLUM);
+    expect([atlananCevap({ konu: cevap(''), z: 3 }), atlananCevap(undefined)]).toEqual([0, 0]);
   });
 
   it('show no broken day and no text in place of a model', () => {

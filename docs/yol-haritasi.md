@@ -140,10 +140,12 @@ yüksek bulgu yazmadı; yöntem uzmanı bir kritik, UX uzmanı üç yüksek bulg
 | E2 | Ana sayfa, menü, dönen öğrenci, anahtar ve fiyat sayfası | on-yuz | Birleşti (#186) |
 | E3 | Konu bulma, Kazu'nun sınırları, kişisel bilgi maskesi, ekranda tek soru (ADR-0048) | tez-danismani, yz-gecidi | Birleşti (#185) |
 | E4 | Ölçüm kümesine altı yöntem kusuru | yz-gecidi | Birleşti (#189) |
-| E5 | İzin uyarısı bütün izinler gelmeden kalkmaz; konu bulmanın kapısı, cevapların taşınması, danışman listesinin indirilmesi | tez-danismani | #191 |
+| E5 | İzin uyarısı bütün izinler gelmeden kalkmaz; konu bulmanın kapısı, cevapların taşınması, danışman listesinin indirilmesi | tez-danismani | Birleşti (#194) |
 | E6 | Maskede çakışan parça, süzgeç kaçakları | yz-gecidi | Birleşti (#185, ayrıntı #190) |
-| E7 | Yöntem içeriğinin kalanı; alt soru, veri, araç ve çözümleme tablosu; soru değişince izin ve planı yeniden sorma; bulguyu yorumdan ayırma | tez-danismani | E5'ten sonra |
-| E8 | Ana sayfanın telefonda açılışı 2,5 saniyenin altına | on-yuz | #191 ile (ayrıntı #193): yerel ölçümde 2,92'den 2,64 saniyeye indi, hedef tutmadı; kalan pay ortak betiklerde, yayını durdurmaz |
+| E7 | Yöntem içeriğinin kalanı; alt soru, veri, araç ve çözümleme tablosu; soru değişince izin ve planı yeniden sorma; bulguyu yorumdan ayırma | tez-danismani | Birleşti (#194); "evet ya da hayır" ölçütü ile nitel örneklem etiketi modele gittiği için 1.5 ölçümünü bekler |
+| E8 | Ana sayfanın telefonda açılışı 2,5 saniyenin altına | on-yuz | Birleşti (#194, ayrıntı #193): yerel ölçümde 2,92'den 2,64 saniyeye indi, hedef tutmadı; kalan pay ortak betiklerde, yayını durdurmaz |
+| E9 | WebKit'te bitmeyen yenileme | tez-danismani | Birleşti (#194, ayrıntı #195); Safari uygulamasında ve iPhone'da denenmedi |
+| E10 | Kapanış denetimi ve düşük bulgular | bagimsiz-denetci, tez-danismani | Kritik, yüksek ve orta 0; düşük bulguların düzeltmesi #196 |
 
 Provada ek ölçüt: beş öğrenciden en az üçü 14 gün içinde kendiliğinden döner, en az ikisi çıktıyı danışmanına gösterir. Tek tıkla
 OpenRouter bağlantısının (4.3) yayından önceye alınıp alınmayacağına, provada anahtar adımında takılan öğrenci sayısıyla karar verilir.

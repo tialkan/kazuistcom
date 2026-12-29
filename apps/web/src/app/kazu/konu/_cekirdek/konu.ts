@@ -8,6 +8,8 @@
 import { tarayiciDeposu, yerelKopya } from '../../_cekirdek/hesap.ts';
 
 export const KONU_ANAHTARI = 'kazu.konu.v1';
+/** Records that could not be read, as they lay there: a list of texts. */
+export const AYRI_ANAHTARI = 'kazu.konu.ayrilan.v1';
 export const SORULAR = ['sasirtan', 'kim', 'tartisma', 'yakin', 'kaynak', 'sure', 'soru'] as const;
 export type Soru = (typeof SORULAR)[number];
 export const ALANLAR = ['sasirtan', 'kim', 'tartisma', 'yakin1', 'yakin2', 'kaynak', 'sure', 'soru'] as const;
@@ -239,8 +241,11 @@ export interface KonuDeposu {
   baskaYazdi(once: string | null, simdi: string | null): void;
   /** The record that could not be read, as it is stored. */
   ham(): string | null;
-  /** The student has the unreadable record as a file and starts over it. */
-  yenidenBasla(): void;
+  /** Starts over the unreadable record once a copy of it was read back; false when there is no room for the copy. */
+  yenidenBasla(): boolean;
+  /** The copies of such records. */
+  ayrilanlar(): string[];
+  ayrilanlariSil(): void;
 }
 
 /** The record of this browser, behind the tab protection of `yerelKopya`: written on every change, merged when refused. */
@@ -256,6 +261,27 @@ export function konuDeposu(depo = tarayiciDeposu()): KonuDeposu {
   const oku = (): KonuKaydi | null => {
     const v = kopya.oku();
     return v ? konuCoz(v) : ham() === null ? bosKayit() : null;
+  };
+  const ayrilanlar = (): string[] => {
+    let v: string | null = null;
+    try {
+      v = depo?.getItem(AYRI_ANAHTARI) ?? null;
+      const l: unknown = JSON.parse(v ?? '[]');
+      if (Array.isArray(l) && l.every((x) => typeof x === 'string')) return l;
+    } catch {
+      // Not a list: kept as one more copy.
+    }
+    return v === null ? [] : [v];
+  };
+  const ayir = (metin: string): boolean => {
+    const l = ayrilanlar();
+    if (l.includes(metin)) return true;
+    try {
+      depo?.setItem(AYRI_ANAHTARI, JSON.stringify([...l, metin]));
+    } catch {
+      return false;
+    }
+    return ayrilanlar().includes(metin);
   };
   const ilk = oku();
   /** What this page last saw stored. */
@@ -312,10 +338,22 @@ export function konuDeposu(depo = tarayiciDeposu()): KonuDeposu {
       koy(temiz, null);
     },
     yenidenBasla() {
-      if (durum.sorun !== 'okunamadi') return;
-      kopya.oku();
-      taban = bosKayit();
-      sakla(durum.kayit);
+      if (durum.sorun !== 'okunamadi') return true;
+      // Another tab may have started over meanwhile; its words are joined, not written over.
+      const orada = oku();
+      const metin = ham();
+      if (!orada && metin !== null && !ayir(metin)) return false;
+      taban = orada ?? bosKayit();
+      sakla(orada ? birlestir(bosKayit(), durum.kayit, orada) : durum.kayit);
+      return true;
+    },
+    ayrilanlar,
+    ayrilanlariSil() {
+      try {
+        depo?.setItem(AYRI_ANAHTARI, '[]');
+      } catch {
+        // stays; the page goes on showing it
+      }
     },
   };
 }

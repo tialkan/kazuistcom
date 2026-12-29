@@ -9,6 +9,8 @@
     "basla": "Yazmaya başla",
     "devam": "Kaldığınız yerden devam edin",
     "adsiz": "adsız taslak",
+    "okunamadiOnay": "Bu cihazda, bu sayfada açılamayan bir taslak kaydı var. Devam ederseniz o kayıt silinmez; başlangıç ekranında ayrı kopya olarak durur, dosya olarak indirebilirsiniz. Devam edilsin mi?",
+    "okunamadiKaldi": "Açılamayan taslak kaydı ayrı kopya olarak saklanamadı, bu yüzden üzerine hiçbir şey yazılmadı. Tarayıcıda yer açıp yeniden deneyin.",
     "ezmeOnay": "Bu cihazda kayıtlı bir taslağınız var: {ad}. Yeni çalışmaya başlarsanız bu taslak silinir ve geri getirilemez. Devam edilsin mi?",
     "tur": {
       "makale": "Makale",
@@ -79,6 +81,16 @@
   "yazi": {
     "yerTutucu": "Yazmaya buradan başlayın.",
     "etiket": "Metin"
+  },
+  "iskeletVeri": {
+    "1": "Özet",
+    "2": "Giriş",
+    "3": "Kuramsal çerçeve",
+    "4": "Yöntem",
+    "5": "Bulgular",
+    "6": "Tartışma",
+    "7": "Sonuç",
+    "8": "Kaynakça"
   },
   "iskelet": {
     "makale": {
@@ -165,7 +177,8 @@
       "kelime": "kelime",
       "not": "açık not",
       "adsiz": "Başlıksız açılış",
-      "veriyle": "Veri toplayan tezlerde bölümler çoğu kez Yöntem, Bulgular ve Tartışma adını alır. \"Birinci bölüm\" gibi başlıkları bunlarla değiştirebilirsiniz; enstitünüzün kılavuzuna bakın."
+      "veriyle": "Veri toplayan tezlerde bölümler çoğu kez Yöntem, Bulgular ve Tartışma adını alır. \"Birinci bölüm\" gibi başlıkları bunlarla değiştirebilirsiniz; enstitünüzün kılavuzuna bakın.",
+      "adlar": "Bölümlerin adını ve sırasını değiştirebilirsiniz; enstitünüzün kılavuzuna bakın."
     },
     "taslak": {
       "baslik": "Sıfırıncı taslak",
@@ -1632,6 +1645,7 @@
     "yorumYok": "Kazu bu metinde işi durduran bir sorun görmedi. Bu, metnin yeterli olduğu anlamına gelmez; danışmanınıza da okutun.",
     "hepsiElendi": "Kazu {n} yorum yazdı, ama gösterilebilecek olan çıkmadı. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan, çalışmanızı yeterli sayan, bir iznin gerekmediğini söyleyen, sizi başka bir siteye yönlendiren ya da Türkçe olmayan yorumları eler. Bu, metninizde sorun olmadığı anlamına gelmez. Yeniden sorarsanız ücreti OpenRouter hesabınızdan yeniden düşer.",
     "is": "Sıradaki iş:",
+    "atlanan": "Bu kayıtta, sayfanın tanımadığı ya da sayısı çok fazla olan {n} Kazu cevabı var. Sayfa açılabilsin diye okunmadılar; sonraki kayıtta silinirler. Kendi yazdıklarınız duruyor.",
     "elenen": "{n} yorum gösterilmedi. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan, çalışmanızı yeterli sayan, bir iznin gerekmediğini söyleyen, sizi başka bir siteye yönlendiren ya da Türkçe olmayan yorumları eler; bu eleme de yanılabilir.",
     "isElendi": "Kazu'nun sıradaki iş önerisi gösterilmedi. Kazu kaynak uydurma riski taşıyan, sizin yerinize yazan, çalışmanızı yeterli sayan, bir iznin gerekmediğini söyleyen, sizi başka bir siteye yönlendiren ya da Türkçe olmayan önerileri eler.",
     "sinir": "Kazu yanılabilir. Yorumu kabul etmek zorunda değilsiniz; kararı siz ve danışmanınız verirsiniz.",

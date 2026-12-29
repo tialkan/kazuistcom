@@ -1,3 +1,24 @@
+## 28 Aralık 2026, orkestra: eleştiri turunun kapanışı (#194, #196)
+
+- Yayından önce kod tarafında bilinen kritik, yüksek ya da orta bulgu yok. Sıradaki iş gerçek modelle ölçümdür (1.5, H10); anahtar bekler.
+- WebKit'te `kazu-kayip`'in altı, `kazu-konu`'nun bir testi 6d95b9f'te de düşer: CDP yalnız Chromium'da var (2), Playwright WebKit'te
+  `close({ runBeforeUnload: true })` sekmeyi kapatmıyor (2), yerelde posta kutusu yok (1), Safari'ye özel cümle çıkıyor (1), Tab düğmeyi
+  atlıyor (1). Son sözcüklerin korunması ayrı betikle denendi: kapatma, sayfadan çıkma ve yenilemede WebKit'te de kayıp yok.
+- Squash ile birleşen bir dalın üstüne kurulu dal, `main` ağacı eski uçla aynıysa `-s ours` ile bağlanır; düz birleştirme sahte çakışma verir.
+
+## 28 Aralık 2026, tez-danismani: kapanış denetiminin düşük bulguları (tez-danismani/kapanis)
+
+- Üzerine yazmadan önce ayır, ayrıldığını doğrula: açılamayan taslak `TaslakKaydi.okunamayan()` ile görülür ve `ayir` ile kopyalanır
+  (`acilis.ts`: yeni çalışma, hesaptan ve yedekten açma). Konu bulmada açılamayan kayıt `kazu.konu.ayrilan.v1`'e, yerinden çıkan
+  soru önce `kalanlar`'a yazılır (`soruyuYaz`). Kopya sığmazsa hiçbir şey değişmez.
+- "Bütün izinler geldi" işaretinin yanında hangi kaynaklar için verildiği durur (`izin.kaynak.<kaynak>`). İş kutusunu okuyan ve yazan
+  her yer `isIsaretli` ve `isIsaretle` kullanmalıdır; `isler['izinler.hepsi']` tek başına yetmez. Listesiz eski işaret geçerlidir.
+- `cevaplariCoz` yalnız bilinen adımları ve en yeni 200 bölüm cevabını okur; kalanı `atlananCevap` sayar, ekran söyler, sonraki kayıtta
+  silinir. 2.000 cevaplı dosyada açılış (Chrome, ortanca): tanınmayan adımlarla masa 17,4 saniyeden 0,15'e, yol haritası 4,5'ten 0,19'a;
+  hepsi bölüm cevabıysa masa 21,3 saniyeden 0,5'e, yol haritası 4,5'ten 0,3'e. İkincisini 200 sınırı tutar.
+- Basılan düğme ekrandan gidiyorsa odağı işlemi yapan taşır; hedef `odak` ya da `odakla` ile verilir (`kazu-kapanis.spec.ts`).
+- Veri toplayan tezin ilk başlıkları `tr.iskeletVeri`'dedir; `tr.iskelet`'e eklenmez, oradaki her anahtar bir çalışma türüdür.
+
 ## 28 Aralık 2026, tez-danismani: WebKit'te bitmeyen yenileme ve aday önerisi (tez-danismani/webkit-yenileme)
 
 - Yenilenen sayfada `load` gelmemesi WebKit motorunun kusurudur, ama tetikleyen bizdik: önden yüklenen yazı tipi yeniden sorulup 304

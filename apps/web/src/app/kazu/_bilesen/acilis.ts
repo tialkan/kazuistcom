@@ -11,7 +11,7 @@ import {
   type Belge,
   type Icerik,
 } from '../_cekirdek/hesap.ts';
-import { coz as yolculukCoz } from '../_cekirdek/yolculuk.ts';
+import { coz as yolculukCoz, disiplini, YAYIN_YONTEMLERI, yontemi } from '../_cekirdek/yolculuk.ts';
 import { kayitlariBirlestir } from '../_cekirdek/yz-kayit.ts';
 import { taninmayanIcerik } from '../_editor/icerik.ts';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
@@ -63,22 +63,45 @@ export function icerikten({ title, body }: Icerik): Taslak | null {
 }
 
 /**
+ * A record that cannot be read is not "no record": it is kept apart as it lies there before anything is written over it.
+ * True when nothing stands in the way.
+ */
+async function okunamayaniAyir(yerel: TaslakKaydi, mesaj: (m: string) => void): Promise<boolean> {
+  const ham = yerel.okunamayan();
+  if (ham === null) return true;
+  if (!window.confirm(tr.giris.okunamadiOnay)) return false;
+  if (await yerel.ayir(ham, 'okunamadi')) return true;
+  mesaj(tr.giris.okunamadiKaldi);
+  return false;
+}
+
+/**
  * Another draft replaces the only one saved here, so ask first, unless the account holds the same text. The record is
  * read again before this (`sahipOl`): another tab may have saved since.
  */
-function ezmeOnayi(yerel: TaslakKaydi): boolean {
+async function ezmeOnayi(yerel: TaslakKaydi, mesaj: (m: string) => void): Promise<boolean> {
   const eski = oku(yerel);
-  if (!eski) return true;
+  if (!eski) return okunamayaniAyir(yerel, mesaj);
   if (yerel.bag && yerel.bag.imza === imza(taslakIcerigi(eski))) return true;
   const ad = eski.baslik?.trim() || tr.giris.adsiz;
   return window.confirm(tr.giris.ezmeOnay.replace('{ad}', () => ad));
+}
+
+/**
+ * A thesis that collects data opens with the headings of its method, as the journey of this browser tells it. Law and the
+ * reading of texts are written by topic. Only the first headings: the student changes them, and no draft is changed.
+ */
+function veriyleMi(): boolean {
+  const y = yolculukCoz(yolHam());
+  const v = y && yontemi(y);
+  return !!v && disiplini(y) !== 'hukuk' && !YAYIN_YONTEMLERI.some((x) => x === v);
 }
 
 /** Skeleton document: one heading per section of the chosen type, each followed by an empty paragraph. */
 function iskelet(tur: Tur) {
   return {
     type: 'doc',
-    content: Object.values(tr.iskelet[tur]).flatMap((b) => [
+    content: Object.values(tur === 'tez' && veriyleMi() ? tr.iskeletVeri : tr.iskelet[tur]).flatMap((b) => [
       { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: b }] },
       { type: 'paragraph' },
     ]),
@@ -138,7 +161,7 @@ export function acilis({
     /** `sorun`: the research question of the journey, for the claim card. */
     async baslat(tur: Tur, baslik: string, sorun = '') {
       if (!(await sahipOl())) return;
-      if (!ezmeOnayi(yerel)) return kilit.birak();
+      if (!(await ezmeOnayi(yerel, mesaj))) return kilit.birak();
       yerel.yeni();
       try {
         window.localStorage.removeItem(MASA_ADIMI);
@@ -154,7 +177,7 @@ export function acilis({
     },
     async hesaptanAc(b: Belge) {
       if (!(await sahipOl())) return true;
-      if (!ezmeOnayi(yerel)) {
+      if (!(await ezmeOnayi(yerel, mesaj))) {
         kilit.birak();
         return true;
       }
@@ -202,6 +225,7 @@ export function acilis({
       let acilacak: Taslak | null = null;
       if (gelen) {
         if (!(await sahipOl())) return;
+        if (!(await okunamayaniAyir(yerel, mesaj))) return kilit.birak();
         const eski = oku(yerel);
         const fark = eski && imza(taslakIcerigi(eski)) !== imza(taslakIcerigi(gelen));
         const onay =

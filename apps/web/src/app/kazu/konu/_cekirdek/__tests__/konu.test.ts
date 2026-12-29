@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import tr from '@kazuist/i18n/tr/kazu-konu.json';
 import { yeniYolculuk } from '../../../_cekirdek/yolculuk.ts';
 import {
+  AYRI_ANAHTARI,
   ADAYLAR,
   adayi,
   adaySec,
@@ -26,7 +27,17 @@ import {
   type Aday,
   type KonuKaydi,
 } from '../konu.ts';
-import { aktar, aktarilacak, bosaGidecek, cevaplariYaz, KARSILIK, yolaYaz } from '../konu-yola.ts';
+import {
+  aktar,
+  aktarilacak,
+  bosaGidecek,
+  cevaplariYaz,
+  degismeyen,
+  doluKalan,
+  KARSILIK,
+  soruyuYaz,
+  yolaYaz,
+} from '../konu-yola.ts';
 import { adimAdresi, adimOku, konumOku } from '../../_bilesen/konu-adresi.ts';
 import kazu from '@kazuist/i18n/tr/kazu.json';
 
@@ -35,9 +46,11 @@ function sahteDepo(ilk: Record<string, string> = {}) {
   const m = new Map(Object.entries(ilk));
   const d = {
     dolu: false,
+    /** Entries longer than this find no room; the shorter ones still do. */
+    enUzun: Infinity,
     getItem: (k: string) => m.get(k) ?? null,
     setItem: (k: string, v: string) => {
-      if (d.dolu) throw new Error('quota');
+      if (d.dolu || v.length > d.enUzun) throw new Error('quota');
       m.set(k, v);
     },
   };
@@ -211,6 +224,77 @@ describe('the question goes to the road map only when asked', () => {
   });
 });
 
+describe('the question it replaces', () => {
+  const eski = 'Eski soru, öğrencinin haftalarca üzerinde çalıştığı cümle?';
+  const kur = () => {
+    const konu = JSON.stringify(cevapYaz(bosKayit(), 'a', 'soru', 'Yeni soru?'));
+    const y = { ...yeniYolculuk('yl', 2), alanlar: { 'konu.soru': eski } };
+    const d = sahteDepo({ [YOL]: JSON.stringify(y), [KONU_ANAHTARI]: konu });
+    return { d, s: konuDeposu(d), yol: () => JSON.parse(d.getItem(YOL) ?? '') as typeof y };
+  };
+  const yaz = ({ d, s }: ReturnType<typeof kur>, gorulen: string | null) =>
+    soruyuYaz(adayi(s.al().kayit, 'a'), gorulen, s, (f) => s.degistir(f), d);
+
+  it('is set aside, then the new one is written', () => {
+    const k = kur();
+    expect(yaz(k, eski)).toEqual({ t: 'yazildi', eski });
+    expect(k.yol().alanlar['konu.soru']).toBe('Yeni soru?');
+    expect(kayitli(k.d).kalanlar).toMatchObject([{ neden: 'yol', aday: 'a', alan: 'soru', metin: eski }]);
+  });
+  it('stays in the road map when there is no room to set it aside', () => {
+    const k = kur();
+    // The road map shrinks with the shorter question and would fit; the record of this page would grow and does not.
+    k.d.enUzun = (k.d.getItem(YOL) ?? '').length + 60;
+    k.s.degistir((o) => cevapYaz(o, 'a', 'sasirtan', 'x'.repeat(k.d.enUzun - 180)));
+    expect(k.s.al().sorun).toBeNull();
+    expect(yaz(k, eski).t).toBe('ayrilamadi');
+    expect(k.yol().alanlar['konu.soru']).toBe(eski);
+    expect(k.s.al()).toMatchObject({ sorun: null, kayit: { kalanlar: [] } });
+  });
+  it('is not listed as set aside when it was not replaced', () => {
+    const k = kur();
+    expect(yaz(k, 'Başka bir soru?').t).toBe('dolu');
+    expect(kayitli(k.d).kalanlar).toEqual([]);
+    expect(yaz(k, null).t).toBe('dolu');
+  });
+});
+
+describe('a record that cannot be read', () => {
+  const bozuk = '{"surum":9,"adaylar":"başka';
+  it('is copied before the page starts over it', () => {
+    const d = sahteDepo({ [KONU_ANAHTARI]: bozuk });
+    const s = konuDeposu(d);
+    s.degistir((k) => cevapYaz(k, 'a', 'soru', 'Yeni?'));
+    expect(s.yenidenBasla()).toBe(true);
+    expect(s.ayrilanlar()).toEqual([bozuk]);
+    expect(kayitli(d).adaylar).toHaveLength(1);
+  });
+  it('is not written over when the copy finds no room', () => {
+    const d = sahteDepo({ [KONU_ANAHTARI]: bozuk });
+    const s = konuDeposu(d);
+    d.dolu = true;
+    expect(s.yenidenBasla()).toBe(false);
+    d.dolu = false;
+    expect(d.getItem(KONU_ANAHTARI)).toBe(bozuk);
+    expect(s.al().sorun).toBe('okunamadi');
+  });
+  it('stands beside an earlier copy, once, until the student deletes them', () => {
+    const d = sahteDepo({ [KONU_ANAHTARI]: bozuk, [AYRI_ANAHTARI]: JSON.stringify(['daha eski']) });
+    const s = konuDeposu(d);
+    s.yenidenBasla();
+    expect(s.ayrilanlar()).toEqual(['daha eski', bozuk]);
+    s.ayrilanlariSil();
+    expect(s.ayrilanlar()).toEqual([]);
+    expect(d.getItem(AYRI_ANAHTARI)).toBe('[]');
+  });
+  it('is kept even where the list of copies itself cannot be read', () => {
+    const d = sahteDepo({ [KONU_ANAHTARI]: bozuk, [AYRI_ANAHTARI]: 'yarım[' });
+    const s = konuDeposu(d);
+    s.yenidenBasla();
+    expect(s.ayrilanlar()).toEqual(['yarım[', bozuk]);
+  });
+});
+
 describe('the other answers go to the road map', () => {
   const aday: Aday = {
     ...bosAday('a'),
@@ -237,6 +321,20 @@ describe('the other answers go to the road map', () => {
     expect(JSON.stringify(aktarilacak(aday, y()))).not.toMatch(/Öğretmenin|Altı ay/);
     const dolu = y({ 'konu.gozlem': 'Benim cümlem.', 'konu.yakin': '  ' });
     expect(aktarilacak(aday, dolu).map((x) => x.alan)).toEqual(['soru', 'yakin', 'kaynak']);
+  });
+  it('names the places that keep an older text, and only those', () => {
+    const a = {
+      ...bosAday('a'),
+      cevap: { soru: 'Yeni soru?', sasirtan: 'Yeni gözlem', kaynak: 'Aynı kaynak', sure: 'Bir yıl' },
+    };
+    const y = {
+      ...yeniYolculuk('yl', 2),
+      alanlar: { 'konu.soru': 'Yeni soru?', 'konu.gozlem': 'Eski gözlem', 'konu.kaynak': ' Aynı kaynak' },
+    };
+    expect(degismeyen(a, y)).toEqual(['gozlem']);
+    expect(degismeyen(a, yeniYolculuk('yl', 2))).toEqual([]);
+    expect(doluKalan(a, sahteDepo({ [YOL]: JSON.stringify(y) }))).toEqual(['gozlem']);
+    expect(doluKalan(a, sahteDepo())).toEqual([]);
   });
   it('writes what was shown, and never over a field that was filled meanwhile', () => {
     const l = aktarilacak(aday, y());
@@ -295,6 +393,21 @@ describe('the examples', () => {
       );
     for (const v of Object.values(tr.sira.soru.iyi)) expect(v).toMatch(/\d{4}|kasım ile mart/);
     expect(tr.ornek.not).toMatch(/uydurma/);
+  });
+  it('stand in every named field, with the invented studies marked as such and the source fitting the question', () => {
+    const alanlar = Object.keys(tr.ornek.alan);
+    expect(alanlar).toEqual(expect.arrayContaining(['egitim', 'hukuk', 'fen', 'saglik', 'sosyal']));
+    for (const s of SORULAR) expect(Object.keys(tr.sira[s].iyi).sort(), s).toEqual([...alanlar].sort());
+    const { soru, yakin, kaynak } = tr.sira;
+    for (const v of Object.values(yakin.iyi))
+      expect(v).toMatch(/^\p{L}\. (?:Uydurma|Hayalî|Örnek) \(209\d\): .+\? /u);
+    // One question, not one that ends in yes or no.
+    for (const v of Object.values(soru.iyi)) expect(v).toMatch(/^[^?]*(?:nasıl|neden|hangi)[^?]*\?$/);
+    // Whoever is asked about in the question is reached in the source.
+    expect([soru.iyi.saglik, kaynak.iyi.saglik].every((v) => v.includes('hasta'))).toBe(true);
+    expect([soru.iyi.sosyal, kaynak.iyi.sosyal].every((v) => v.includes('park'))).toBe(true);
+    for (const v of [kaynak.iyi.saglik, kaynak.iyi.sosyal])
+      expect(v).toMatch(/izinler gerektiğini danışmanıma/);
   });
 });
 
