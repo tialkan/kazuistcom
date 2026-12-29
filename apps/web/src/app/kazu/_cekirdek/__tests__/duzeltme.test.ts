@@ -190,6 +190,7 @@ describe('the list stays on the device', () => {
       '_cekirdek/duzeltme-docx.ts',
       '_cekirdek/duzeltme.ts',
       '_editor/Koruma.tsx',
+      '_editor/YedekSatiri.tsx',
       '_editor/yedek.ts',
     ]);
   });

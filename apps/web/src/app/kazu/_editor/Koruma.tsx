@@ -1,16 +1,17 @@
 'use client';
 
 /** What the student sees of the protections of a draft: who is writing, where the copies are, how to keep one. */
-import { useEffect, useState } from 'react';
+import type { ComponentProps } from 'react';
 import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 import { duzeltmeler } from '../_cekirdek/duzeltme.ts';
 import { yerelKopya } from '../_cekirdek/hesap.ts';
 import { kayitlar } from '../_cekirdek/yz-kayit.ts';
 import type { Ayrilan } from './depo.ts';
 import { YOL_ANAHTARI } from '../_bilesen/yol-anahtari.ts';
+import { konuYedegi } from '../konu/_cekirdek/konu-yedegi.ts';
 import { yedekAdi, yedekOlustur } from './yedek.ts';
+import { IndirDugmesi, YedekSatiri as Satir, YEDEK_TARIHI } from './YedekSatiri.tsx';
 
-const YEDEK_TARIHI = 'kazu.yedek.tarih.v1';
 const Y = yazim.yedek;
 
 function indir(metin: string) {
@@ -24,17 +25,9 @@ function indir(metin: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-const tarihOku = (): number | null => {
-  try {
-    const t = Date.parse(window.localStorage.getItem(YEDEK_TARIHI) ?? '');
-    return Number.isNaN(t) ? null : t;
-  } catch {
-    return null;
-  }
-};
-
 /**
- * The draft given, with the thesis journey, the correction list and the AI use list of this browser, as one file.
+ * The draft given, with the thesis journey, the topic candidates, the correction list and the AI use list of this
+ * browser, as one file.
  * `tam` is false when the draft of the desk could not be read: such a file does not count as the last backup.
  */
 export function yedekIndir(taslak: object | null, yolculuk?: object, tam = true) {
@@ -45,6 +38,7 @@ export function yedekIndir(taslak: object | null, yolculuk?: object, tam = true)
       yolculuk: (yolculuk as Record<string, unknown> | undefined) ?? yerelKopya(YOL_ANAHTARI).oku(),
       yz: kayitlar(),
       duzeltme: duzeltmeler().al().satirlar,
+      ...konuYedegi(),
     }),
   );
   if (!tam) return;
@@ -55,39 +49,6 @@ export function yedekIndir(taslak: object | null, yolculuk?: object, tam = true)
   }
 }
 
-type TaslakYaniti = object | null | Promise<object | null>;
-
-function IndirDugmesi({
-  className,
-  taslak,
-  yolculuk,
-  sonra,
-}: {
-  className: string;
-  taslak: () => TaslakYaniti;
-  yolculuk?: (() => object) | undefined;
-  sonra?: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      className={className}
-      onClick={() => {
-        const t = taslak();
-        const bitir = (v: object | null) => {
-          yedekIndir(v, yolculuk?.());
-          sonra?.();
-        };
-        // The road map has to look the draft up first; a refusal is told there.
-        if (t instanceof Promise) t.then(bitir, () => {});
-        else bitir(t);
-      }}
-    >
-      {Y.indir}
-    </button>
-  );
-}
-
 /** Storage refused the newest text. Stays at the top of the desk until a save succeeds. */
 export function DoluUyarisi({ dolu, taslak }: { dolu: boolean; taslak: () => object }) {
   return (
@@ -95,49 +56,17 @@ export function DoluUyarisi({ dolu, taslak }: { dolu: boolean; taslak: () => obj
       {dolu ? (
         <div className="kazu-yedek kazu-yedek--dolu">
           <p>{Y.dolu}</p>
-          <IndirDugmesi className="kazu-ikincil" taslak={taslak} />
+          <IndirDugmesi className="kazu-ikincil" taslak={taslak} indir={yedekIndir} />
         </div>
       ) : null}
     </div>
   );
 }
 
-/**
- * The quiet line about losing text: the age of the last backup, and nothing to worry about when the account holds a
- * copy. It scrolls with the page, so it costs the text no room on a phone.
- */
-export function YedekSatiri({
-  hesapta,
-  taslak,
-  yolculuk,
-}: {
-  hesapta: boolean;
-  taslak: () => TaslakYaniti;
-  yolculuk?: () => object;
-}) {
-  const [bilgi, setBilgi] = useState<string | null>(null);
-  const [indirildi, setIndirildi] = useState(0);
-  const listeVar = duzeltmeler().al().satirlar.length > 0;
-  useEffect(() => {
-    const t = tarihOku();
-    const gun = t === null ? null : Math.floor((Date.now() - t) / 86_400_000);
-    const yas = gun === null ? Y.hic : gun < 1 ? Y.bugun : Y.gun.replace('{n}', String(gun));
-    const safari = /^((?!chrome|chromium|crios|fxios|android|edg).)*safari/i.test(navigator.userAgent);
-    setBilgi(safari && (gun === null || gun >= 1) ? `${yas} ${Y.safari}` : yas);
-  }, [indirildi]);
-  return (
-    <p className="kazu-yedek">
-      {/* The correction list never goes to the account, so with one the age of the backup still counts. */}
-      {hesapta && !listeVar ? null : <span className="kazu-soluk">{bilgi} </span>}
-      <IndirDugmesi
-        className="kazu-metin-dugme"
-        taslak={taslak}
-        yolculuk={yolculuk}
-        sonra={() => setIndirildi((n) => n + 1)}
-      />
-    </p>
-  );
-}
+/** The line about backups for pages that have the editor loaded (YedekSatiri.tsx). */
+export const YedekSatiri = (p: Omit<ComponentProps<typeof Satir>, 'indir'>) => (
+  <Satir {...p} indir={yedekIndir} />
+);
 
 /** A kept copy as a backup file, so it can be opened again anywhere. */
 export function ayrilaniIndir(a: Ayrilan) {

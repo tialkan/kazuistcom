@@ -186,7 +186,7 @@
     "silOnay": "Bu adayın bütün cevapları silinsin mi? Geri alınamaz.",
     "ekle": "Başka bir aday ekle",
     "tamam": "Üç adayınız var. Yenisini eklemek için birini silin.",
-    "nerede": "Adaylar yalnız bu tarayıcıda durur, hesabınıza ve yedeğinize girmez. Saklamak için sayfayı Word olarak indirin."
+    "nerede": "Adaylar yalnız bu tarayıcıda durur, hesabınıza girmez. Yedek dosyası onları başka cihaza taşır."
   },
   "word": {
     "indir": "Danışmana götüreceğim sayfayı indir",
@@ -238,7 +238,8 @@
     "yol": "yol haritanızdaki eski soru",
     "kullan": "Bunu kullan",
     "sil": "Sil",
-    "bildirim": "Bu cevap başka bir sekmede de değişti. Oradaki yazı silinmedi; \"Ayrı kalan yazılar\" altında duruyor."
+    "bildirim": "Bu cevap başka bir sekmede de değişti. Oradaki yazı silinmedi; \"Ayrı kalan yazılar\" altında duruyor.",
+    "yedek": "yedekten gelen"
   },
   "sorun": {
     "okunamadi": "Bu tarayıcıda, bu sayfada açılamayan bir konu kaydı var. Üzerine yazılmadı.",
@@ -251,5 +252,10 @@
     "ayrildiOnay": "Açılamayan kaydın bu tarayıcıdaki kopyası silinsin mi? Geri alınamaz.",
     "yazilamadi": "Yazdığınız kaydedilemedi. Tarayıcıda yer kalmamış ya da kayıt kapalı olabilir. Sayfayı kapatmadan Word dosyasını indirin."
   },
-  "not": "Yapay zekâ kullanılmaz. Yazdıklarınız bu tarayıcıda kalır, her harfte kaydedilir."
+  "not": "Yapay zekâ kullanılmaz. Yazdıklarınız bu tarayıcıda kalır, her harfte kaydedilir.",
+  "yedek": {
+    "taslaksiz": "Yedek indirildi, ama yazım masanızdaki taslak okunamadığı için dosyada yok.",
+    "indirilemedi": "Yedek indirilemedi. İnternet bağlantınıza bakıp yeniden deneyin.",
+    "acilamadi": "Yedek açılamadı. Hiçbir şeyi silmedik; yeniden deneyin."
+  }
 }

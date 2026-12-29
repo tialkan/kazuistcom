@@ -1,3 +1,15 @@
+## 30 Aralık 2026, tez-danismani: konu bulma kaydı yedekte (tez-danismani/konu-yedegi)
+
+- Yedek biçimi aynı (`surum` 1), iki isteğe bağlı alan eklendi: `konu` ve `konuAyri` (açılamayan kayıtların metni). Eski sürüm yeni
+  dosyanın kalanını açar, konuyu almaz. Okunamayan `konu` bütün dosyayı reddeder; hiçbir şey değişmez.
+- Geri açma ekler, yerine koymaz (`yedektenEkle`): aday varsa sorulur, farklı cevap `kalanlar`'a `yedek` nedeniyle gider, buradaki
+  işaretler kalır. Konu, taslaktan önce ve ondan bağımsız alınır; taslak başka sekmede açıksa da gelir.
+- `YedekSatiri.tsx` dosya biçimini bilmez, çünkü `yedek.ts` editörü getirir. Konu sayfası o kodu düğmeye basılınca indirir;
+  `Koruma.tsx`'i oradan durağan içe aktarmayın.
+- Konu sayfasında satır "En yakın iki çalışma" sorusunda görünmez: o ekran telefonda iki ekran boyunu zaten dolduruyor.
+- `cerezler.md` hâlâ "yedek dosyasına girmez" diyor: `docs/istekler/tez-danismani-konu-yedegi.md`. Yayından önce değişmeli.
+- **Denenmedi:** gerçek Safari, telefon, gerçek öğrenci.
+
 ## 28 Aralık 2026, orkestra: eleştiri turunun kapanışı (#194, #196)
 
 - Yayından önce kod tarafında bilinen kritik, yüksek ya da orta bulgu yok. Sıradaki iş gerçek modelle ölçümdür (1.5, H10); anahtar bekler.

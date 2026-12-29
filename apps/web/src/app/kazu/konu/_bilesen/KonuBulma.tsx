@@ -5,6 +5,7 @@ import tr from '@kazuist/i18n/tr/kazu-konu.json';
 import {
   ADAYLAR,
   adayi,
+  bosMu,
   cevabi,
   cevaplandi,
   cevapYaz,
@@ -25,6 +26,7 @@ import { Adaylar } from './Adaylar.tsx';
 import { adresYaz, konumOku } from './konu-adresi.ts';
 import { Arama } from './Arama.tsx';
 import { AyriKalanlar } from './AyriKalanlar.tsx';
+import { KonuYedegi } from './KonuYedegi.tsx';
 import { Ornek } from './Ornek.tsx';
 
 const T = String(SORULAR.length);
@@ -89,6 +91,15 @@ export function KonuBulma() {
     window.addEventListener('popstate', geri);
     return () => window.removeEventListener('popstate', geri);
   }, []);
+  /** After a backup: where that student was on the other device, or the list when there were candidates here. */
+  const [acilis, setAcilis] = useState(0);
+  const yedekAcildi = () => {
+    const k = konular().al().kayit;
+    const ilkAday = k.adaylar[0];
+    if (!ilkAday) return;
+    const yer = !dolu && k.adaylar.some((a) => a.id === k.konum?.aday) ? k.konum : null;
+    git(yer ?? { aday: ilkAday.id, adim: ADAYLAR }, true);
+  };
   const [ayrilamadi, setAyrilamadi] = useState(false);
   const basligaOdak = () => baslik.current?.focus();
   const adim = konum.adim;
@@ -138,9 +149,16 @@ export function KonuBulma() {
       )}
       <AyriKalanlar kayit={kayit} degistir={degistir} odakla={basligaOdak} />
       {/* On the first question only: the list of candidates fills two screens of a phone already. */}
-      {adim || sorun === 'okunamadi' ? null : <AcilamayanKopya odakla={basligaOdak} />}
+      {adim || sorun === 'okunamadi' ? null : <AcilamayanKopya key={acilis} odakla={basligaOdak} />}
       {/* The list says where the words are kept, and what does not hold them, in its own line. */}
       {soru ? <p className="kazu-soluk konu-not">{tr.not}</p> : null}
+      {/* The question with the search links fills two screens of a phone already. */}
+      <KonuYedegi
+        yalnizMesaj={soru === 'yakin'}
+        dolu={sorun === 'okunamadi' || !bosMu(kayit)}
+        onAcildi={yedekAcildi}
+        onBitti={() => setAcilis((n) => n + 1)}
+      />
     </>
   );
 }
