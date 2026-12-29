@@ -561,7 +561,7 @@ Hesapsız yayın için, sırayla. Parola, token ve e-posta sağlayıcısı gerek
    - Security > SSH Keys > Add SSH key: yönetici makinesinin ed25519 açık anahtarı.
    - Firewalls > Create Firewall, Name `kazuist-uretim`; Inbound kuralları bölüm 0 adım 3'teki tablo.
    - Servers > Add Server: Location Nuremberg; Image Ubuntu 24.04; Type CX33, satışta değilse CPX22; SSH keys ve Firewalls
-     yukarıdakiler; Backups kapalı; Name `kazuist-uretim-01`; Create & Buy now.
+     yukarıdakiler; Backups kapalı; Name `kazuist-uretim-01`; satın alma düğmesi.
    - IPv4 adresi `~/Desktop/kazuist-uretim.txt` dosyasına: `SUNUCU_IP=...` ve `SSH_USER=root`. Sohbete yazmayın.
 2. **Coolify yöneticisi.** Kurulumdan sonra tünelle açılan `http://localhost:8000` adresinde ilk hesabı siz açın; Settings >
    Two-factor ile iki adımlı doğrulamayı açın.

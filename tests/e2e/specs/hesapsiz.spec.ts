@@ -101,6 +101,8 @@ test('no other spelling of a closed address opens it', async ({ baseURL }) => {
       `/%${y.charCodeAt(1).toString(16)}${y.slice(2)}`,
       `/%25${y.charCodeAt(1).toString(16)}${y.slice(2)}`,
       `${y}%2F`,
+      `${y}.rsc`,
+      `${y}.segments/_tree.segment.rsc`,
       `/%2F${y.slice(1)}`,
       `/\\${y.slice(1)}`,
       `http://localhost${y}`,

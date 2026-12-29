@@ -1,11 +1,12 @@
 ## 30 Aralık 2026, altyapi: hesapsız kip (altyapi/hesapsiz)
 
-- `KAZUIST_HESAP` üretim derlemesinde yalnız `1` iken hesapları açar (`yayin.ts` `hesapAcik`); `staging` de boşken kapalıdır. Yerelde ve
-  testte boşken açıktır, `0` kapatır.
+- `KAZUIST_HESAP` üretim derlemesinde yalnız `1` iken hesapları açar (`yayin.ts` `hesapAcik`); `staging` de boşken kapalıdır. `pnpm dev` ve
+  vitest'te boşken açıktır, `0` kapatır. **Yerelde üretim derlemesini hesapla sınamak için artık `KAZUIST_HESAP=1` gerekir.**
 - Kapalıyken kapı iki kattır: istek Next.js'e girmeden adresine bakılır (`server/hesap-kapisi.ts`), ardından `(hesap)` ve `(odeme)`
   layout'ları ile `withAuth`, `withPublic` ve `authHandler` kendileri 404 verir. Yeni uç kapalı doğar. Yeni sayfa `hesap-kapisi.test.ts`
   içindeki açık listeye bilerek eklenir.
 - **Tuzak:** `/api`'yi `src/proxy.ts` eşleştiricisine eklemeyin; hesap açıkken 64 KB üstü gövde kesilir. Kapı bu yüzden ayrı dosyadadır.
+- Kapı Node.js'in istek başlangıcı olayında adresi değiştirir; Node ya da Next.js yükseltmesinde `hesapsiz.spec.ts` yeniden koşulur.
 - `/hesap/yz-anahtari` artık `app/(anahtar)` grubundadır; `(hesap)` altındaki her sayfa hesapla birlikte kapanır.
 - Hesaplı metin tarihleri `sign-up-gate.ts` `accountTextsSince` içine yazılmadan üretimde kayıt açılmaz. Taslak hukuki sayfada artık eski
   Casuist metni değil "hazırlanıyor" çıkar.
