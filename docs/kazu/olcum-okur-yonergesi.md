@@ -62,8 +62,8 @@ alanındandır. İkisi de taslakların yazımına katılmamış olmalı. Etiketl
 3. Komutun sonunda yazdığı `olc.ts` satırı çalıştırılır. Kesinti, temiz taslakta yorum sayısı ve yer bulma hemen görünür.
 
 İlk koşular 30 Aralık 2026'da yapıldı (`docs/uzmanlik/yz-gecidi.md`, "İlk gerçek ölçüm"). Etiketlenecek dosyalar `eval/danisman/yanitlar/`
-altında, set 30-5 ve istem özeti 4109b7ed7856 taşıyanlardır. Haiku dosyasında 33 taslağın 31'i vardır: uydurma da olsa kişi bilgisi
-taşıyan iki taslağın (d29, d30) cevapları depoya konmadı; ikisinde yerleştirilmiş kusur yoktur.
+altında, set 30-5 ve istem özeti 4109b7ed7856 taşıyanlardır. Haiku dosyasında 33 taslağın 31'i vardır; d29 ve d30'un
+cevapları depoda değildir, ikisinde yerleştirilmiş kusur yoktur. Bu dosyayla `--yaz` kullanılırsa rapor 31 taslağa göre yeniden yazılır.
 
 ## Üçüncü iş: etiketleme (iki okur)
 

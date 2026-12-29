@@ -3,7 +3,7 @@
 - Hüküm: Kazu yorumu ilk yayında "deneme" etiketiyle açılsın; varsayılan Haiku 5.5 kalsın, GPT-6.1 Terra ilk aday. Sayılar, nedenler ve
   denenip bırakılan istemler: `docs/uzmanlik/yz-gecidi.md`, "İlk gerçek ölçüm". Etiketi arayüze koymak tez-danismani'nin işidir, bu dalda yok.
 - Tanıma, doğruluk, haksız eleme ve enjeksiyona uyma ölçülmedi: sıradaki iş iki insan okurun `eval/danisman/yanitlar/` dosyalarını etiketlemesi.
-- `istem.ts`, `CIKTI_TOKEN`, önerilen model ya da modele giden bir alan etiketi değişirse canlı koşu yenilenir (Haiku, 99 istek, 0,11 USD).
+- `istem.ts`, `CIKTI_TOKEN`, önerilen model ya da modele giden bir alan etiketi değişirse canlı koşu yenilenir (Haiku, 99 istek, 0,11 USD; harcamayı sağlayıcının sayacından izleyin).
   İsteme "önemsizi yazma" demek Haiku'da engelleyiciyi de susturdu; yeniden denemeden önce tabloya bakın.
 - Yorum metnin birebir bir parçasını yanlış alana bağlarsa `yorum.ts` onu tek geçtiği alana taşır; eskiden eleniyordu.
 
