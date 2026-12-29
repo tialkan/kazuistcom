@@ -4,9 +4,14 @@ import { geriGelecek } from './_kazu-depo.ts';
 import {
   asamaAc,
   asamalariAc,
+  bitenlereDek,
+  bitenleriSec,
   haritaya,
+  haritayiCikar,
   izinGeldi,
+  kurulum,
   listeyeGec,
+  ozetteDegistir,
   simdikiAsama,
   soruAc,
   tamamla,
@@ -18,26 +23,24 @@ const asamalar = (page: Page) => page.getByRole('navigation', { name: 'Aşamalar
 const simdi = (page: Page) => page.getByRole('region', { name: 'Şimdi' });
 async function kur(page: Page, bitenler: string[], yariyil = '1') {
   await page.goto('/kazu/yol');
-  await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption(yariyil);
-  for (const ad of bitenler) await page.getByRole('checkbox', { name: ad }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page, { yariyil: Number(yariyil), bitenler });
 }
 
 test('a new master’s student is led from the first stage to the topic', async ({ page }) => {
   await page.goto('/kazu');
   await page.getByRole('link', { name: 'Tez yol haritamı aç' }).click();
-  await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('2');
+  await bitenlereDek(page, { yariyil: 2 });
   // Without an answer about the finished stages there is no road map, and no false alarm.
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await page.getByRole('button', { name: 'Devam et' }).click();
   const hata = page.getByRole('alert').filter({ hasText: 'Bitirdiklerinizi işaretleyin' });
   await expect(hata).toBeInViewport();
-  const gonder = page.getByRole('button', { name: 'Yol haritamı çıkar' });
+  const gonder = page.getByRole('button', { name: 'Devam et' });
   await expect(gonder).toBeFocused();
   const [h, g] = [await hata.boundingBox(), await gonder.boundingBox()];
   expect(Math.abs((g?.y ?? 0) - (h?.y ?? 1e6) - (h?.height ?? 0))).toBeLessThan(40);
   await expect(page.getByText(/boş bırakın/)).toHaveCount(0);
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await bitenleriSec(page);
+  await haritayiCikar(page);
   await expect(simdi(page)).toContainText('Danışman ve çalışma alanı');
   // Second semester and the student says there is no advisor yet: the limit of article 8/1 is behind.
   await expect(simdi(page)).toContainText('1. yarıyılın sonuydu (m. 8/1)');
@@ -91,9 +94,10 @@ test('a journey saved before the setup asked about finished stages opens without
   await expect(asamalar(page)).toContainText('Bunu tamamladınız mı?');
   await expect(asamalar(page)).not.toContainText('sonuydu');
   await page.getByRole('button', { name: 'Bitirdiklerimi işaretle' }).click();
-  await expect(page.getByLabel('Kaçıncı yarıyıldasınız?')).toHaveValue('3');
-  await page.getByRole('checkbox', { name: 'Danışmanım atandı' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  // Only what was never asked is asked; the answers of that time stand in the summary.
+  await bitenleriSec(page, ['Danışmanım atandı']);
+  await expect(page.getByText('3. yarıyıl', { exact: true })).toBeVisible();
+  await haritayiCikar(page);
   await asamalariAc(page);
   await expect(asamalar(page)).not.toContainText('Bunu tamamladınız mı?');
   await asamaAc(page, /Tez konusu ve araştırma sorusu/);
@@ -183,7 +187,7 @@ test('a student who uses only published sources passes the permissions with one 
 });
 
 test('finishing a stage with open jobs is asked about once, and allowed', async ({ page }) => {
-  await kur(page, ['Hiçbiri']);
+  await kur(page, []);
   await simdikiAsama(page);
   const bitir = page.getByRole('button', { name: 'Bu aşamayı tamamladım' });
   const soru = page.getByRole('group', { name: 'Bu aşamada işaretlemediğiniz işler: 3 / 4' });
@@ -209,7 +213,7 @@ test('finishing a stage with open jobs is asked about once, and allowed', async 
 });
 
 test('waiting corrections are counted beside the next job, one tap from the list', async ({ page }) => {
-  await kur(page, ['Hiçbiri']);
+  await kur(page, []);
   await expect(simdi(page)).not.toContainText('Düzeltme listenizde');
   await page.evaluate(() => {
     const satir = (id: string, durum: string) => ({
@@ -282,17 +286,17 @@ test('an answer about the data saved before there were five sources opens as it 
 
 test('the monitoring report is a job of the semester, and the hand-in asks for three', async ({ page }) => {
   await page.goto('/kazu/yol');
-  await page.getByLabel('Programınız').selectOption('dr');
-  await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('6');
-  for (const ad of [
-    'Danışmanım atandı',
-    'Tez konum enstitüde kesinleşti',
-    'Derslerimi ve seminerimi',
-    'Yeterlik sınavını geçtim',
-    'Tez önerim kabul edildi',
-  ])
-    await page.getByRole('checkbox', { name: ad }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page, {
+    program: 'dr',
+    yariyil: 6,
+    bitenler: [
+      'Danışmanım atandı',
+      'Tez konum enstitüde kesinleşti',
+      'Derslerimi ve seminerimi',
+      'Yeterlik sınavını geçtim',
+      'Tez önerim kabul edildi',
+    ],
+  });
   // Said without a tap while the report is not ticked.
   await expect(simdi(page)).toContainText('Tez izleme raporunuz henüz işaretlenmedi');
   await page.getByRole('button', { name: 'Tez izleme raporlarını aç' }).click();
@@ -311,9 +315,7 @@ test('the monitoring report is a job of the semester, and the hand-in asks for t
 
 test('a doctoral student gets the proposal date and a Word file of the proposal', async ({ page }) => {
   await page.goto('/kazu/yol');
-  await page.getByLabel('Programınız').selectOption('dr');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page, { program: 'dr' });
   await asamaAc(page, /Yeterlik sınavı/);
   await page.getByLabel('Kitaba bakmadan yazdığınız cevap').fill('Güvenirlik ölçmenin tutarlılığıdır.');
   await asamaAc(page, /Tez önerisi savunması/);
@@ -347,17 +349,21 @@ test('semesters that do not count are taken off before a limit is called passed'
   await asamalariAc(page);
   await expect(asamalar(page)).toContainText('6. yarıyılın sonuydu (m. 7/1)');
   await page.getByRole('button', { name: 'Program, yarıyıl ve bitenleri değiştir' }).click();
-  await page.getByLabel('Bunların kaçı süreden sayılmıyor?').selectOption('2');
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await ozetteDegistir(page, 'Süreden sayılmayan');
+  await page.getByRole('button', { name: '2 yarıyıl', exact: true }).click();
+  await haritayiCikar(page);
   await asamalariAc(page);
   await expect(asamalar(page)).not.toContainText('sonuydu');
   await expect(asamalar(page)).toContainText('En geç 8. yarıyılın sonu, 1 yarıyıl var');
   // The regulation leaves these semesters out of the longest duration only, so an earlier limit says so.
   await expect(asamalar(page)).not.toContainText('yalnız azami süre için');
   await page.getByRole('button', { name: 'Program, yarıyıl ve bitenleri değiştir' }).click();
-  await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('6');
+  await ozetteDegistir(page, 'Yarıyıl');
+  await page.getByRole('button', { name: '6. yarıyıl', exact: true }).click();
+  await ozetteDegistir(page, 'Bitirdikleriniz');
   await page.getByRole('checkbox', { name: 'Derslerimi ve seminerimi' }).uncheck();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await page.getByRole('button', { name: 'Devam et' }).click();
+  await haritayiCikar(page);
   await asamalariAc(page);
   await expect(asamalar(page)).toContainText('yalnız azami süre için');
 });
@@ -387,9 +393,7 @@ test('the institute’s rules are asked once and stand again before the thesis i
 
 test('the field changes the first questions, and the search opens at the source', async ({ page }) => {
   await page.goto('/kazu/yol');
-  await page.getByLabel('Alanınız').selectOption('Sağlık bilimleri');
-  await page.getByRole('checkbox', { name: 'Danışmanım atandı' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page, { alan: 'Sağlık bilimleri', bitenler: ['Danışmanım atandı'] });
   await simdikiAsama(page);
   const konu = page.getByRole('region', { name: 'Tez konusu ve araştırma sorusu' });
   await expect(konu).toContainText('En çok hangi sonuca bakacaksınız');
@@ -409,9 +413,7 @@ test('the field changes the first questions, and the search opens at the source'
 
 test('a rejected doctoral proposal gets the date of the second defence', async ({ page }) => {
   await page.goto('/kazu/yol');
-  await page.getByLabel('Programınız').selectOption('dr');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page, { program: 'dr' });
   await asamaAc(page, /Tez önerisi savunması/);
   await page.getByLabel('Komitenin kararı').selectOption('ret_ayni');
   await page.getByLabel('Kararın tarihi').fill('2026-12-23');
@@ -488,11 +490,12 @@ for (const w of WIDTHS)
       ),
     );
     await page.goto('/kazu/yol');
-    await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('4');
-    await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+    await bitenlereDek(page, { yariyil: 4 });
+    await page.getByRole('button', { name: 'Devam et' }).click();
     await bak('kurulum');
-    for (const ad of YAZIMDAN_ONCE) await page.getByRole('checkbox', { name: ad }).check();
-    await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+    await bitenleriSec(page, YAZIMDAN_ONCE);
+    await bak('ozet');
+    await haritayiCikar(page);
     const enAz = async (ad: string) =>
       expect((await page.getByRole('button', { name: ad }).boundingBox())?.height).toBeGreaterThanOrEqual(44);
     for (const ad of ['Düzeltme listesini aç', 'Düzeltme aldım']) await enAz(ad);

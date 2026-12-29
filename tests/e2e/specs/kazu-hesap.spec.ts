@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { simdikiAsama } from './_kazu-yol.ts';
+import { kurulum, simdikiAsama } from './_kazu-yol.ts';
 import { adresiDogrula } from './_eposta.ts';
 
 /**
@@ -112,9 +112,7 @@ test('the thesis journey follows the student to another device', async ({ page, 
   const email = adres();
   await oturum(page, 'sign-up', email, baseURL);
   await page.goto('/kazu/yol');
-  await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('2');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page, { yariyil: 2 });
   await sakla(page);
   await simdikiAsama(page);
   await page.getByRole('checkbox').first().check();

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { HesaptanAcici } from './HesaptanAcici.tsx';
-import { Kur, type KurCevabi } from './Kur.tsx';
+import { Kur, kurGecmisiniSil, type KurCevabi } from './Kur.tsx';
 import type { KurVerisi } from './kur-verisi.ts';
 import { kutu } from './taslak.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
@@ -33,7 +33,7 @@ const teklifModulu = async (): Promise<Teklif | null> => {
 };
 
 /**
- * The first screen of /kazu/yol. The server prints the setup form; a first visit loads only this file and the form.
+ * The first screen of /kazu/yol. The server prints the first question; a first visit loads only this file and the questions.
  * The journey (YolHaritasi.tsx) is downloaded at once for a browser that holds one, and otherwise when the student
  * turns to the form.
  */
@@ -99,6 +99,7 @@ export function Yol({
       else if (await m.okunamayaniAyir()) setKurulum(c);
       else return setMesaj(m.KAYIT_METNI.yerYok);
       setDurum('acik');
+      kurGecmisiniSil();
     } catch {
       setMesaj(metin.acilamadi);
     } finally {
@@ -143,6 +144,7 @@ export function Yol({
         veri={veri}
         kapali={durum === 'bakiliyor'}
         tanitim={tanitim}
+        mesaj={mesaj}
         onKur={(c) => void kur(c)}
         onIlgi={() => void haritaModulu().catch(() => {})}
         altinda={
@@ -175,9 +177,6 @@ export function Yol({
                 />
               ) : null}
             </label>
-            <p className="kazu-giris__mesaj" role="status">
-              {mesaj}
-            </p>
           </>
         }
       />

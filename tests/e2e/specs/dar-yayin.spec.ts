@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { asamaAc } from './_kazu-yol.ts';
+import { asamaAc, kurulum } from './_kazu-yol.ts';
 
 /**
  * Narrow launch (ADR-0047). Two things are checked on the running server:
@@ -170,8 +170,7 @@ test('the desk and the journey in use link to no 404', async ({ page }) => {
     toplanan.push(...(await adresler(page)).map((a): [string, string] => [a, 'desk']));
   }
   await page.goto('/kazu/yol');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page);
   await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   for (const a of await page.locator('.kazu button[aria-expanded="false"]').all())
     if (await a.isVisible()) await a.click();

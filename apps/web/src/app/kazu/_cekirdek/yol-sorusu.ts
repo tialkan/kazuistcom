@@ -273,6 +273,61 @@ export function ekranKaydet(y: Yolculuk, id: AsamaId, s: Soru): Yolculuk {
   return sorulacak(yeni, id, s) && cevaplandi(id, s, yeni) ? danismanaSor(yeni, id, s.id, false) : yeni;
 }
 
+/**
+ * Whose word a question waits for; everything else the student can do alone. Only where the text of the job names that
+ * person or board. It says who is needed and changes nothing about what may be answered or sent.
+ */
+export type Kim = 'siz' | 'hoca' | 'danisman' | 'enstitu' | 'ikisi' | 'atama' | 'komite' | 'kurul' | 'juri';
+const KIM: Readonly<Record<string, Exclude<Kim, 'siz'>>> = {
+  'danisman/gorusme': 'hoca',
+  'danisman/tercih': 'atama',
+  'konu/onay': 'ikisi',
+  'dersler/kredi': 'enstitu',
+  'oneri/ver': 'komite',
+  'izinler/sor': 'ikisi',
+  'izinler/kurul': 'enstitu',
+  'izinler/onay': 'kurul',
+  'veri/ulasilan': 'danisman',
+  'izleme/ver': 'komite',
+  'yazim/danisman': 'danisman',
+  'teslim/sunum': 'danisman',
+  'sonrasi/karar': 'juri',
+};
+export function kimGerekir(id: AsamaId, s: Soru, y: Yolculuk): Kim {
+  if (id === 'oneri' && s.id === 'ver' && y.duzey === 'yl') return 'ikisi';
+  if (id === 'veri' && yayinaDayali(y)) return 'siz';
+  return KIM[`${id}/${s.id}`] ?? 'siz';
+}
+
+/** Work of the end is no way to fill the time before an answer comes. */
+const BEKLERKEN_DISI: ReadonlySet<AsamaId> = new Set(['izleme', 'teslim', 'savunma', 'sonrasi']);
+/**
+ * An open question the student can answer alone while another one waits: in this stage first, then in the next ones.
+ * Nothing about data while a permission is missing.
+ */
+export function beklerkenYap(
+  y: Yolculuk,
+  id: AsamaId,
+  bekleyen: string,
+): { asama: AsamaId; ekran: Soru } | null {
+  const liste = gorunenAsamalar(y).map((a) => a.id);
+  const sonra = liste.slice(liste.indexOf(id) + 1);
+  for (const asama of [id, ...sonra]) {
+    if (asama !== id && (y.tamam[asama] || BEKLERKEN_DISI.has(asama))) continue;
+    if (asama === 'veri' && izinEksik(y)) continue;
+    const ekran = acikEkranlar(asama, y).find(
+      (s) =>
+        !(asama === id && s.id === bekleyen) &&
+        // What the jury asked for and the bound copies come out of its decision.
+        !(bekleyen === 'karar' && (s.id === 'duzeltme' || s.id === 'cilt')) &&
+        !sorulacak(y, asama, s) &&
+        kimGerekir(asama, s, y) === 'siz',
+    );
+    if (ekran) return { asama, ekran };
+  }
+  return null;
+}
+
 export const acikEkranlar = (id: AsamaId, y: Yolculuk): Soru[] =>
   sorular(id, y).filter((s) => !cevaplandi(id, s, y));
 /** Every open question of the stage is one for the advisor: the next job is the meeting. */

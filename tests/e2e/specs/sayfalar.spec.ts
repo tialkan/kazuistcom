@@ -49,7 +49,7 @@ test.describe('product shell', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     const yollar = page.getByRole('navigation', { name: "Kazuist'e giriş" }).getByRole('link');
     await expect(yollar.nth(0)).toHaveAccessibleName('Yol haritanızı görün');
-    await expect(yollar.nth(1)).toHaveAccessibleName('Yazmaya başlayın');
+    await expect(yollar.nth(1)).toHaveAccessibleName('Yazım masasını açın');
     await expect(yollar.nth(0)).toHaveAttribute('href', '/kazu/yol');
     await expect(yollar.nth(1)).toHaveAttribute('href', '/kazu');
     await expect(page.locator('.kzw-harf')).toHaveCount(7);

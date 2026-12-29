@@ -763,7 +763,7 @@ describe('advice that does not mislead', () => {
   });
 
   it('names the programmes it is not for', () => {
-    expect(tr.yol.kur.duzeyIpucu).toMatch(/tezsiz.*sanatta yeterlik.*uzmanlık/i);
+    expect(tr.yol.kur.duzey.baskaMetin).toMatch(/tezsiz.*sanatta yeterlik.*uzmanlık/i);
   });
 });
 
@@ -778,8 +778,8 @@ describe('open jobs of a stage', () => {
 
 describe('the setup form', () => {
   it('does not ask for an empty form that it then refuses', () => {
-    expect(tr.yol.kur.bitenlerIpucu).not.toMatch(/boş bırak/);
-    expect(tr.yol.kur.bitenlerIpucu).toContain('"Hiçbiri"');
+    expect(tr.yol.kur.bitenler.secin).not.toMatch(/boş bırak/);
+    expect(tr.yol.kur.bitenler.secin).toContain('"Hiçbiri"');
   });
 });
 
@@ -793,10 +793,15 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
   const KAYNAK = /m\. (?:\d+\/\d+|\{\w+\})|(?:enstitü|üniversite)nüzün (?:kuralı|yönetmeliği)/iu;
 
   it('puts the article next to every limit of the journey', () => {
-    const sureli = metinler(tr.yol).filter(([, s]) => SURE.test(s));
+    // How the student counts the semesters, not how many there may be.
+    const SAYI = /^kur\.(?:yariyil\.(?:sec|sonuc|al)|sayilmayan\.var|ozet\.yariyil)$/;
+    const sureli = metinler(tr.yol).filter(([yol, s]) => SURE.test(s) && !SAYI.test(yol));
     expect(sureli.map(([yol]) => yol)).toEqual([
-      'kur.yariyilIpucu',
-      'kur.sayilmayanIpucu',
+      'kur.yariyil.ipucu',
+      'kur.sayilmayan.ipucu',
+      'kur.bitenNe.izleme',
+      'kur.ozet.kalan',
+      'kur.ozet.bu',
       'sure.kalan',
       'sure.bu',
       'sure.gecti',

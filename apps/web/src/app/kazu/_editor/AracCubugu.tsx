@@ -1,14 +1,23 @@
 'use client';
 
-import { Fragment, useImperativeHandle, useRef, useState, type KeyboardEvent, type Ref } from 'react';
+import {
+  Fragment,
+  useImperativeHandle,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+  type Ref,
+} from 'react';
 import { durak, sonraki } from './arac.ts';
+import { DAR, darEkran } from './gorunen-alan.ts';
 
 export interface Arac {
   ad: string;
   /** Shown in place of the name, which stays the accessible one and must hold this text (WCAG 2.5.3). */
   yazi?: string;
-  /** A visible label for the group this tool starts. */
-  grup?: string;
+  /** On a narrow screen behind "more", so that the tools of a beginner are in sight without scrolling sideways. */
+  ek?: boolean;
   yap: () => void;
   /** Only for tools that switch something on and off. */
   basili?: boolean;
@@ -17,26 +26,52 @@ export interface Arac {
   kisayol?: string;
   /** Starts a new group. */
   ayrac?: boolean;
+  /** The tool opens or closes a part of the bar. */
+  acik?: boolean;
 }
+
+const daralinca = (cb: () => void) => {
+  const m = window.matchMedia(DAR);
+  m.addEventListener('change', cb);
+  return () => m.removeEventListener('change', cb);
+};
 
 export interface AracOdagi {
   /** Focus on the tool used last. */
   odakla(): void;
 }
 
-/** The formatting toolbar. On a narrow screen it is one row that scrolls sideways (kazu.css). */
+/** The formatting toolbar. On a narrow screen it is one short row, and the rest opens under it. */
 export function AracCubugu({
   etiket,
-  araclar,
+  araclar: hepsi,
+  fazla,
   onCik,
   ref,
 }: {
   etiket: string;
   araclar: readonly Arac[];
+  /** The two wordings of the button that shows the rest on a narrow screen. */
+  fazla: { ac: string; kapat: string };
   /** Escape: back to the text. */
   onCik: () => void;
   ref?: Ref<AracOdagi>;
 }) {
+  const dar = useSyncExternalStore(daralinca, darEkran, () => false);
+  const [acik, setAcik] = useState(false);
+  const araclar: readonly Arac[] = dar
+    ? [
+        ...hepsi.filter((a) => !a.ek),
+        {
+          ad: acik ? fazla.kapat : fazla.ac,
+          acik,
+          // Nothing to open while every tool is off.
+          kapali: hepsi.every((a) => a.kapali),
+          yap: () => setAcik(!acik),
+        },
+        ...(acik ? hepsi.filter((a) => a.ek) : []),
+      ]
+    : hepsi;
   const dugmeler = useRef<(HTMLButtonElement | null)[]>([]);
   const [son, setSon] = useState(0);
   const kapali = araclar.map((a) => !!a.kapali);
@@ -55,13 +90,8 @@ export function AracCubugu({
   return (
     <div className="kazu-arac" role="toolbar" aria-label={etiket} onKeyDown={tus}>
       {araclar.map((a, i) => (
-        <Fragment key={a.ad}>
+        <Fragment key={a.acik === undefined ? a.ad : 'fazla'}>
           {a.ayrac ? <span className="kazu-ayrac" /> : null}
-          {a.grup ? (
-            <span className="kazu-arac__grup" aria-hidden="true">
-              {a.grup}
-            </span>
-          ) : null}
           <button
             ref={(b) => {
               dugmeler.current[i] = b;
@@ -69,6 +99,7 @@ export function AracCubugu({
             type="button"
             tabIndex={i === sekme ? 0 : -1}
             aria-pressed={a.basili}
+            aria-expanded={a.acik}
             aria-keyshortcuts={a.kisayol}
             title={a.ipucu ?? a.ad}
             aria-label={a.yazi ? a.ad : undefined}

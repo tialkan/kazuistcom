@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { asamalariAc, listeyeGec } from './_kazu-yol.ts';
+import { asamalariAc, kurulum, listeyeGec } from './_kazu-yol.ts';
 import { outsideRequests } from './_ag.ts';
 import { axeGate, WIDTHS } from './_axe.ts';
 
@@ -85,10 +85,7 @@ for (const width of WIDTHS) {
       const csp = cspViolations(page);
       await readyToAsk(page);
       await page.goto('/kazu/yol');
-      await page.getByLabel('Programınız').selectOption('dr');
-      await page.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('2');
-      await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-      await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+      await kurulum(page, { program: 'dr', yariyil: 2 });
       const stages = (await asamalariAc(page)).getByRole('button');
       await axeGate(page, info, '/kazu/yol the next job and the stages');
       const n = await stages.count();

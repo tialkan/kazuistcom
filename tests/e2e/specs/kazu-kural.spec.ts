@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { asamaAc, haritaya } from './_kazu-yol.ts';
+import { asamaAc, haritaya, kurulum } from './_kazu-yol.ts';
 
 /**
  * The university's AI rule in front of "Kazu'ya sor". A student whose university forbids it must not send anything by
@@ -59,8 +59,7 @@ async function hazirla(
 
 async function yolda(page: Page) {
   await page.goto('/kazu/yol');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page);
   await asamaAc(page, /Tez konusu ve araştırma sorusu/);
   await page.getByLabel('Araştırma sorunuz').fill('Kamera özel hayatı hangi koşulda ihlal eder?');
 }

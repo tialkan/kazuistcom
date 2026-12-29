@@ -73,6 +73,16 @@ export const BOS_CALISMA: Calisma = {
   isaret: {},
 };
 
+/** Nothing was typed in the panel yet; a field that was only chosen is no work to lose. */
+export const calismaBos = (c: Calisma): boolean =>
+  !Object.values(c.iddia).some((v) => v.trim()) &&
+  !c.kaynaklar.length &&
+  !c.vakalar.length &&
+  !c.itiraz.trim() &&
+  !c.cevap.trim() &&
+  !Object.values(c.rakip ?? {}).some((v) => v?.trim()) &&
+  !Object.keys(c.beyan ?? {}).length;
+
 /** Notes the writer leaves for later ("buraya dayanak eklenecek", "kaynak aranacak"), matched loosely. */
 const NOT = /dayanak eklenecek|kaynak aranacak|\[\[[^\]]*\]\]/giu;
 

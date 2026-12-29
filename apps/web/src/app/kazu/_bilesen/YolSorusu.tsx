@@ -5,12 +5,14 @@ import Link from 'next/link';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   acikEkranlar,
+  beklerkenYap,
   cevaplandi,
   danismanaSor,
   danismanaSorulacak,
   ekrandakiIsler,
   ekranKaydet,
   IZIN_SORULDU,
+  kimGerekir,
   sorular,
   type Soru,
 } from '../_cekirdek/yol-sorusu.ts';
@@ -72,10 +74,12 @@ export const YONETMELIK = 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&Me
 /** The saved draft opens at once; without one the start screen of the desk does. */
 export const MASA = '/kazu#devam';
 
-const metni = (s: Soru): { soru: string; neden: string } =>
-  (S.ekran as Record<string, Record<string, { soru: string; neden: string }>>)[s.metin]?.[s.id] ?? {
+type EkranMetni = { soru: string; neden: string; bitis: string };
+export const metni = (s: Soru): EkranMetni =>
+  (S.ekran as Record<string, Record<string, EkranMetni>>)[s.metin]?.[s.id] ?? {
     soru: '',
     neden: '',
+    bitis: '',
   };
 export const soruBasligi = (s: Soru) => metni(s).soru;
 
@@ -84,6 +88,8 @@ export interface Yollar {
   /** Opens the correction list; `yeni` on a line to write on. */
   duzeltmeye: (yeni: boolean) => void;
   enstituye: () => void;
+  /** Somebody can have asked for a correction by now. */
+  duzeltmeOlur: boolean;
 }
 
 /**
@@ -96,13 +102,17 @@ const TAM_UYARI = new Set(['izinler/kim', 'veri/saklama', 'veri/deneme', 'veri/u
 export const BASLIK = 'kazu-baslik';
 
 /** Over every view but the first: the way back, and the correction list, which no stage stands in the way of. */
-export function UstSatir({ git, duzeltmeye }: Pick<Yollar, 'git'> & Partial<Pick<Yollar, 'duzeltmeye'>>) {
+export function UstSatir({
+  git,
+  duzeltmeye,
+  duzeltmeOlur,
+}: Pick<Yollar, 'git'> & Partial<Pick<Yollar, 'duzeltmeye' | 'duzeltmeOlur'>>) {
   return (
     <p className="yol-ust">
       <button type="button" className="kazu-metin-dugme" onClick={() => git({ t: 'harita' })}>
         {S.harita}
       </button>
-      {duzeltmeye ? (
+      {duzeltmeye && duzeltmeOlur ? (
         <button type="button" className="kazu-metin-dugme" onClick={() => duzeltmeye(true)}>
           {S.duzeltmeAldim}
         </button>
@@ -177,6 +187,11 @@ export function YolSorusu({
     else haritaya(bildirim);
   };
   const bitenler = liste.length - hepsiAcik.length;
+  const kim = kimGerekir(a.id, soru, y);
+  /** The job under the heading asks the advisor and the institute in its own words. */
+  const kendiSoyler = a.id === 'izinler' && soru.id === 'kurul';
+  // The committee has decided: nothing is waited for.
+  const kararli = a.id === 'oneri' && soru.id === 'ver' && !!oneriKarari(y);
   return (
     <>
       <UstSatir {...yollar} />
@@ -187,7 +202,10 @@ export function YolSorusu({
           </span>{' '}
           {t.soru}
         </h2>
-        <p>{t.neden}</p>
+        <p>
+          {t.neden} {kararli ? null : t.bitis}{' '}
+          {kim === 'siz' || kararli || kendiSoyler ? null : <strong>{Y.kim[kim]}</strong>}
+        </p>
         <p role="status" className="yol-bildirim yol-kaldi">
           {mesaj}
         </p>
@@ -259,6 +277,7 @@ export function YolSorusu({
             </button>
           ) : null}
         </p>
+        <Takildim a={a.id} soru={soru} y={y} git={git} danismansiz={danismansiz} />
         <Kapali baslik={doldur(S.sorulari, { n: bitenler, t: liste.length })}>
           <ol className="yol-sorular">
             {liste.map((s) => (
@@ -293,11 +312,46 @@ export function YolSorusu({
   );
 }
 
+/** A way on without artificial intelligence and without waiting: what others do here, and another job meanwhile. */
+function Takildim({
+  a,
+  soru,
+  y,
+  git,
+  danismansiz,
+}: { a: AsamaId; soru: Soru; y: Yolculuk; danismansiz: boolean } & Pick<Yollar, 'git'>) {
+  const T = Y.takildim;
+  const baska = beklerkenYap(y, a, soru.id);
+  return (
+    <Kapali baslik={T.baslik}>
+      <ul className="yol-takildim">
+        {Object.entries(T.asama[a]).map(([n, x]) => (
+          <li key={n}>{x}</li>
+        ))}
+      </ul>
+      <p>{danismansiz ? T.sorHoca : T.sor}</p>
+      {baska ? (
+        <p>
+          {T.baska}{' '}
+          <button
+            type="button"
+            className="kazu-metin-dugme"
+            onClick={() => git({ t: 'soru', asama: baska.asama, soru: baska.ekran.id })}
+          >
+            {soruBasligi(baska.ekran)}
+          </button>
+        </p>
+      ) : null}
+    </Kapali>
+  );
+}
+
 function AsamaNedeni({ a, y }: { a: Asama; y: Yolculuk }) {
   const sure = sureMetni(a, y);
   return (
     <>
       <p>{maddeli(metin(a.id, y).ne, y.duzey)}</p>
+      <p>{Y.asamaSonu[a.id]}</p>
       {sure ? <p className={sure.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>{sure.metin}</p> : null}
       <Sonuclar y={y} asama={a.id} />
       <Dayanak a={a} />
@@ -499,7 +553,7 @@ function Icerik({
 }
 
 /** Candidates for a topic are stored in this browser; only whether they are is looked at. */
-const konuKaydiVar = (): boolean => {
+export const konuKaydiVar = (): boolean => {
   try {
     return kutu()?.getItem('kazu.konu.v1') != null;
   } catch {
