@@ -1,0 +1,1220 @@
+{
+  "surum": 1,
+  "id": "istanbul",
+  "ad": "İSTANBUL ÜNİVERSİTESİ",
+  "resmiSayfa": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261018-5.htm",
+  "tezKilavuzu": null,
+  "duzeyNotlari": {},
+  "kaynaklar": [
+    {
+      "id": "istanbul-yonetmelik",
+      "ad": "İstanbul Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği (RG 18.10.2026/33404)",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261018-5.htm",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2026-10-18",
+      "sonDegisiklik": null,
+      "guncellik": "arama",
+      "guncellikNotu": "Yayım metni okundu; sonraki değişiklik arandı, bulunmadı.",
+      "hamSha256": "f49d1021f1607859cca71dc347bfbe098b353984b98f6a370da3fc1a305e4b9a",
+      "metinSha256": "627caab8893d5deb479f697eb982b579ebfaedf3330e86dabc81b9f8ec46fadd",
+      "metinDepoda": true
+    },
+    {
+      "id": "istanbul-sbe-benzerlik",
+      "ad": "Tezlerin Benzerlik Kontrolünden Geçirilmesi Hakkında duyuru",
+      "katman": "enstitu",
+      "birimler": ["Sosyal Bilimler Enstitüsü"],
+      "url": "https://sosyalbilimler.istanbul.edu.tr/tr/duyuru/tezlerin-benzerlik-kontrolunden-gecirilmesi-hakkinda-760052004400700073003000690047004C007300480039007900700046006200610041004F003200370077003200",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2025-09-08",
+      "sonDegisiklik": null,
+      "guncellik": "sayfa",
+      "guncellikNotu": "Sayfa yalnız tarayıcıda açıldı; ham dosyanın özeti yok. Duyuru 18.10.2026 tarihli yönetmelikten öncedir.",
+      "hamSha256": null,
+      "metinSha256": "736906799ba74d1ec25a2a3b5bac17fd7dfa47f95ce617a77da0c6b037b0b3ef",
+      "metinDepoda": false
+    }
+  ],
+  "okumaTarihi": "2026-12-30",
+  "alanlar": {
+    "dersSuresi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminer dersini en çok dört yarıyılda başarıyla tamamlamanız gerekir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "41/4",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içinde ise tez çalışmasında başarısız olan veya tez savunma sınavına girmeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminer dersini en çok dört yarıyılda başarıyla tamamlamanız gerekir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "48/4",
+            "alinti": "Tezli yüksek lisans derecesi ile kabul edilen öğrenciler için dört yarıyıl sonunda, lisans derecesi ile kabul edilen öğrenciler için altı yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminer dersini en çok altı yarıyılda başarıyla tamamlamanız gerekir.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "48/4",
+            "alinti": "Tezli yüksek lisans derecesi ile kabul edilen öğrenciler için dört yarıyıl sonunda, lisans derecesi ile kabul edilen öğrenciler için altı yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+          }
+        ]
+      }
+    },
+    "normalSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, en az iki yarıyılı tez aşaması olmak üzere dört yarıyıldır; bilimsel hazırlık bu süreye girmez.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "41/1",
+            "alinti": "Tezli yüksek lisans programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç, kayıtlı olunan lisansüstü programın ders döneminden başlamak üzere, her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın en az iki yarıyılı tez aşaması olmak kaydıyla dört yarıyıl olup program azami altı yarıyılda tamamlanır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi sekiz yarıyıldır; bilimsel hazırlıkta geçen süre buna girmez.",
+            "sayi": 8,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "48/1",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıtlı olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın sekiz yarıyıl, azami on iki yarıyıl;"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi on yarıyıldır; bilimsel hazırlıkta geçen süre buna girmez.",
+            "sayi": 10,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "48/1",
+            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl, azami on dört yarıyıldır."
+          }
+        ]
+      }
+    },
+    "azamiSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok altı yarıyılda tamamlarsınız; kayıt yaptırmadığınız yarıyıllar da sayılır, bilimsel hazırlık sayılmaz.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "41/1",
+            "alinti": "Tezli yüksek lisans programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç, kayıtlı olunan lisansüstü programın ders döneminden başlamak üzere, her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın en az iki yarıyılı tez aşaması olmak kaydıyla dört yarıyıl olup program azami altı yarıyılda tamamlanır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on iki yarıyılda tamamlarsınız; kayıt yaptırmadığınız yarıyıllar da sayılır, bilimsel hazırlık sayılmaz.",
+            "sayi": 12,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "48/1",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıtlı olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın sekiz yarıyıl, azami on iki yarıyıl;"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on dört yarıyılda tamamlarsınız; kayıt yaptırmadığınız yarıyıllar da sayılır, bilimsel hazırlık sayılmaz.",
+            "sayi": 14,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "48/1",
+            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl, azami on dört yarıyıldır."
+          }
+        ]
+      }
+    },
+    "danismanAtama": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar belirlenir.",
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "26/3",
+            "alinti": "Tezsiz yüksek lisans programlarında dönem projesi danışmanı ile tezli yüksek lisans programlarında tez danışmanı en geç birinci yarıyılın sonuna kadar belirlenir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar belirlenir.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "26/3",
+            "alinti": "Doktora/sanatta yeterlik programlarında ise tez danışmanı en geç ikinci yarıyılın sonuna kadar birinci fıkradaki usul ile belirlenir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar belirlenir.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "26/3",
+            "alinti": "Doktora/sanatta yeterlik programlarında ise tez danışmanı en geç ikinci yarıyılın sonuna kadar birinci fıkradaki usul ile belirlenir."
+          }
+        ]
+      }
+    },
+    "tezKonusu": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez başlığınız ve konunuz en geç ikinci yarıyılın sonuna kadar enstitü yönetim kurulu kararıyla belirlenir.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "44/1",
+            "alinti": "Tez başlığı ve tez konusu, en geç ikinci yarıyılın sonuna kadar danışmanın teklifi, ana bilim/ana sanat dalı/program başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla belirlenir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez başlığınız ve konunuz, doktora yeterlik sınavını başarmanızın ardından bir ay içinde belirlenir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "53/1",
+            "alinti": "Doktora yeterlik sınavında başarılı bulunan öğrenci tez başlığı ve tez konusunun belirlenmesi için danışmanı ile irtibat kurar. Danışmanın teklifi, ana bilim dalı başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla tez başlığı, tez konusu ve tez izleme komitesi bir ay içinde belirlenir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez başlığınız ve konunuz, doktora yeterlik sınavını başarmanızın ardından bir ay içinde belirlenir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "53/1",
+            "alinti": "Doktora yeterlik sınavında başarılı bulunan öğrenci tez başlığı ve tez konusunun belirlenmesi için danışmanı ile irtibat kurar. Danışmanın teklifi, ana bilim dalı başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla tez başlığı, tez konusu ve tez izleme komitesi bir ay içinde belirlenir."
+          }
+        ]
+      }
+    },
+    "tezOnerisi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "53/7",
+            "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi toplantısında savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "53/7",
+            "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi toplantısında savunur."
+          }
+        ]
+      }
+    },
+    "seminer": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi zorunludur; ders aşamasında alınır ve başarılı ya da başarısız olarak değerlendirilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "25/14",
+            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi zorunludur; ders aşamasında alınır ve başarılı ya da başarısız olarak değerlendirilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "25/14",
+            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi zorunludur; ders aşamasında alınır ve başarılı ya da başarısız olarak değerlendirilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "25/14",
+            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur."
+          }
+        ]
+      }
+    },
+    "kredi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Ders yükünüz en az 21, en çok 30 kredidir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "43/1",
+            "alinti": "Tezli yüksek lisans programında ders yükü, yirmi bir krediden az otuz krediden çok olmamak koşuluyla en az yedi ders, seminer dersi, varsa tamamlayıcı faaliyetlerden/uygulamalardan ve tez çalışmasından oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizin toplamı en az 24 kredi olmalıdır.",
+            "sayi": 24,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "50/1",
+            "alinti": "Doktora programında ders yükü, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi dört krediden ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla en az sekiz ders, seminer dersi, varsa tamamlayıcı faaliyetler ve uygulamalar, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 240 AKTS kredisinden oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizin toplamı en az 42 kredi olmalıdır.",
+            "sayi": 42,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "50/1",
+            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki kredilik on dört ders, seminer dersi, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
+          }
+        ]
+      }
+    },
+    "dersSayisi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "43/1",
+            "alinti": "Tezli yüksek lisans programında ders yükü, yirmi bir krediden az otuz krediden çok olmamak koşuluyla en az yedi ders, seminer dersi, varsa tamamlayıcı faaliyetlerden/uygulamalardan ve tez çalışmasından oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi dışında en az sekiz ders almanız gerekir.",
+            "sayi": 8,
+            "birim": "ders",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "50/1",
+            "alinti": "Doktora programında ders yükü, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi dört krediden ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla en az sekiz ders, seminer dersi, varsa tamamlayıcı faaliyetler ve uygulamalar, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 240 AKTS kredisinden oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi dışında en az on dört ders almanız gerekir.",
+            "sayi": 14,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "50/1",
+            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki kredilik on dört ders, seminer dersi, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
+          }
+        ]
+      }
+    },
+    "akts": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Program en az 120 AKTS'dir: en az 60 AKTS ders (seminer dâhil) ve 60 AKTS tez çalışması.",
+            "sayi": 120,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "43/2",
+            "alinti": "Tezli yüksek lisans programı bir eğitim-öğretim yılı seminer dersi dâhil tüm derslerden en az 60 AKTS kredisi ders ile 60 AKTS kredisi tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Program toplam en az 240 AKTS'dir.",
+            "sayi": 240,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "50/1",
+            "alinti": "Doktora programında ders yükü, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi dört krediden ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla en az sekiz ders, seminer dersi, varsa tamamlayıcı faaliyetler ve uygulamalar, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 240 AKTS kredisinden oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Program toplam en az 300 AKTS'dir.",
+            "sayi": 300,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "50/1",
+            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki kredilik on dört ders, seminer dersi, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
+          }
+        ]
+      }
+    },
+    "yeterlikSuresi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en erken üçüncü, en geç beşinci yarıyılın sonunda girmek üzere başvurmanız zorunludur.",
+            "sayi": 5,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "51/2",
+            "alinti": "Derslerini, seminer dersini, kredisini ve AKTS kredisini başarıyla tamamlamak şartıyla yüksek lisans derecesi ile kabul edilen öğrenciler en erken üçüncü, en geç beşinci yarıyılın sonunda; lisans derecesi ile kabul edilen öğrenciler ise en erken beşinci, en geç yedinci yarıyılın sonunda doktora yeterlik sınavına girmek üzere başvurmak zorundadır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en erken beşinci, en geç yedinci yarıyılın sonunda girmek üzere başvurmanız zorunludur.",
+            "sayi": 7,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "51/2",
+            "alinti": "Derslerini, seminer dersini, kredisini ve AKTS kredisini başarıyla tamamlamak şartıyla yüksek lisans derecesi ile kabul edilen öğrenciler en erken üçüncü, en geç beşinci yarıyılın sonunda; lisans derecesi ile kabul edilen öğrenciler ise en erken beşinci, en geç yedinci yarıyılın sonunda doktora yeterlik sınavına girmek üzere başvurmak zorundadır."
+          }
+        ]
+      }
+    },
+    "tezIzleme": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez öneriniz kesinleştikten altı ay sonra ilk, ardından her altı ayın sonunda bir sonraki tez izleme raporunuzu sunup savunursunuz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "53/10",
+            "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla tez önerisinin kesinleşmesinden itibaren altı ay sonra birinci tez izleme raporunu; takip eden her altı ayın sonunda ise izleyen tez izleme raporlarını, toplantı tarihinden bir ay önce tez izleme komitesi üyelerine yazılı olarak sunar ve sözlü olarak savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez öneriniz kesinleştikten altı ay sonra ilk, ardından her altı ayın sonunda bir sonraki tez izleme raporunuzu sunup savunursunuz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "53/10",
+            "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla tez önerisinin kesinleşmesinden itibaren altı ay sonra birinci tez izleme raporunu; takip eden her altı ayın sonunda ise izleyen tez izleme raporlarını, toplantı tarihinden bir ay önce tez izleme komitesi üyelerine yazılı olarak sunar ve sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "tezIzlemeRaporu": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizi teslim etmeden önce en az üç tez izleme raporunu başarıyla tamamlamanız gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/1",
+            "alinti": "Öğrencinin, tezini teslim etmeden önce kayıtlı olduğu doktora programının derslerini, seminer dersini, kredisi ile AKTS kredisini varsa tamamlayıcı faaliyetleri/uygulamalarını, doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizi teslim etmeden önce en az üç tez izleme raporunu başarıyla tamamlamanız gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/1",
+            "alinti": "Öğrencinin, tezini teslim etmeden önce kayıtlı olduğu doktora programının derslerini, seminer dersini, kredisi ile AKTS kredisini varsa tamamlayıcı faaliyetleri/uygulamalarını, doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir."
+          }
+        ]
+      }
+    },
+    "yayinSarti": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez tesliminden önce en az biri gerekir: ilk yazarı olduğunuz, dizinlerde taranan dergide makale (yayımlanmış ya da kabul edilmiş) veya ölçütlere uyan yayımlanmış kitap bölümü.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2025-2026 eğitim-öğretim yılı bahar yarıyılından itibaren doktora programına kayıt yaptıranlar",
+              "madde": "GM1/2",
+              "alinti": "53 üncü maddenin on altıncı fıkrası ile 60 ıncı maddenin dördüncü fıkrası, 2025-2026 eğitim-öğretim yılı bahar yarıyılından itibaren doktora ve sanatta yeterlik programlarına kayıt yaptıran öğrenciler için uygulanır."
+            },
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "53/16",
+            "alinti": "Öğrencinin tezini ilgili enstitüye teslim edebilmesi için, tez öneri raporunun kabul edilmiş olması, en az üç tez izleme raporunun başarılı bulunmuş olması ve aşağıdaki yayın şartlarından en az birini yerine getirmesi gerekir:"
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "2025-2026 bahar yarıyılından önce kaydolan doktora öğrencileri",
+            "neden": "53/16 size uygulanmaz (GM1/2); 54/1 yine de yayın şartını sayar. Enstitünüze yazılı sorun."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez tesliminden önce en az biri gerekir: ilk yazarı olduğunuz, dizinlerde taranan dergide makale (yayımlanmış ya da kabul edilmiş) veya ölçütlere uyan yayımlanmış kitap bölümü.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2025-2026 eğitim-öğretim yılı bahar yarıyılından itibaren doktora programına kayıt yaptıranlar",
+              "madde": "GM1/2",
+              "alinti": "53 üncü maddenin on altıncı fıkrası ile 60 ıncı maddenin dördüncü fıkrası, 2025-2026 eğitim-öğretim yılı bahar yarıyılından itibaren doktora ve sanatta yeterlik programlarına kayıt yaptıran öğrenciler için uygulanır."
+            },
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "53/16",
+            "alinti": "Öğrencinin tezini ilgili enstitüye teslim edebilmesi için, tez öneri raporunun kabul edilmiş olması, en az üç tez izleme raporunun başarılı bulunmuş olması ve aşağıdaki yayın şartlarından en az birini yerine getirmesi gerekir:"
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "2025-2026 bahar yarıyılından önce kaydolan doktora öğrencileri",
+            "neden": "53/16 size uygulanmaz (GM1/2); 54/1 yine de yayın şartını sayar. Enstitünüze yazılı sorun."
+          }
+        ]
+      }
+    },
+    "benzerlik": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "enstitu",
+            "birimler": ["Sosyal Bilimler Enstitüsü"],
+            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-sbe-benzerlik",
+            "madde": "",
+            "alinti": "Benzerlik raporlarında herhangi bir yüzde sınırı belirlenmemesine karar verilmiştir. Bu yaklaşımın temel gerekçesi, benzerlik oranının yalnızca sayısal bir gösterge olması ve doğrudan intihal veya akademik etik ihlali anlamına gelmemesidir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "45/4",
+            "alinti": "Enstitüler, enstitü kurulu kararı ile azami benzerlik oranı belirleyebilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "enstitu",
+            "birimler": ["Sosyal Bilimler Enstitüsü"],
+            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-sbe-benzerlik",
+            "madde": "",
+            "alinti": "Benzerlik raporlarında herhangi bir yüzde sınırı belirlenmemesine karar verilmiştir. Bu yaklaşımın temel gerekçesi, benzerlik oranının yalnızca sayısal bir gösterge olması ve doğrudan intihal veya akademik etik ihlali anlamına gelmemesidir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/4",
+            "alinti": "Enstitüler, enstitü kurulu kararı ile azami tez benzerlik oranı belirleyebilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "enstitu",
+            "birimler": ["Sosyal Bilimler Enstitüsü"],
+            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-sbe-benzerlik",
+            "madde": "",
+            "alinti": "Benzerlik raporlarında herhangi bir yüzde sınırı belirlenmemesine karar verilmiştir. Bu yaklaşımın temel gerekçesi, benzerlik oranının yalnızca sayısal bir gösterge olması ve doğrudan intihal veya akademik etik ihlali anlamına gelmemesidir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/4",
+            "alinti": "Enstitüler, enstitü kurulu kararı ile azami tez benzerlik oranı belirleyebilir."
+          }
+        ]
+      }
+    },
+    "teslimSavunma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır.",
+            "sayi": 30,
+            "birim": "gun",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "45/9",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
+            "sayi": 10,
+            "birim": "gun",
+            "kod": "en-erken",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "45/9",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır.",
+            "sayi": 30,
+            "birim": "gun",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/9",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
+            "sayi": 10,
+            "birim": "gun",
+            "kod": "en-erken",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/9",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır.",
+            "sayi": 30,
+            "birim": "gun",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/9",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
+            "sayi": 10,
+            "birim": "gun",
+            "kod": "en-erken",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/9",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+          }
+        ]
+      }
+    },
+    "juri": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz üç veya beş asıl üyeden oluşur; biri danışmanınızdır, en az biri Üniversite dışındandır.",
+            "sayi": 3,
+            "sayilar": [3, 5],
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "45/7",
+            "alinti": "Tez jürisi, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere, üç veya beş asıl öğretim üyesinden oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz danışman dâhil beş asıl üyeden oluşur; en az ikisi Üniversite dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/7",
+            "alinti": "Tez jürisi, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş asıl öğretim üyesinden oluşur. Ayrıca biri Üniversite dışından olmak üzere iki de yedek üye belirlenir. Danışmanın oy hakkı konusunda ilgili enstitü yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz danışman dâhil beş asıl üyeden oluşur; en az ikisi Üniversite dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/7",
+            "alinti": "Tez jürisi, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş asıl öğretim üyesinden oluşur. Ayrıca biri Üniversite dışından olmak üzere iki de yedek üye belirlenir. Danışmanın oy hakkı konusunda ilgili enstitü yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+          }
+        ]
+      }
+    },
+    "duzeltme": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en geç üç ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 3,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "45/14",
+            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en geç üç ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en fazla altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/14",
+            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en fazla altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en fazla altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "54/14",
+            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en fazla altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+          }
+        ]
+      }
+    },
+    "savunmaSonrasi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız; talebinizle en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "46/1",
+            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız; talebinizle en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "55/1",
+            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız; talebinizle en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "55/1",
+            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir."
+          }
+        ]
+      }
+    },
+    "tezDili": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      }
+    },
+    "yapayZeka": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["istanbul-yonetmelik", "istanbul-sbe-benzerlik"]
+      }
+    },
+    "kayitDondurma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlıkta bu süre aşılabilir; dondurulan süre azami süreden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "22/8",
+            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlıkta bu süre aşılabilir; dondurulan süre azami süreden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "22/8",
+            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlıkta bu süre aşılabilir; dondurulan süre azami süreden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "istanbul-yonetmelik",
+            "madde": "22/8",
+            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir."
+          }
+        ]
+      }
+    }
+  }
+}

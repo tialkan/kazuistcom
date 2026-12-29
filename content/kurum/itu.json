@@ -1,0 +1,1551 @@
+{
+  "surum": 1,
+  "id": "itu",
+  "ad": "İSTANBUL TEKNİK ÜNİVERSİTESİ",
+  "resmiSayfa": "https://www.sis.itu.edu.tr/TR/mevzuat/lisansustu-yonetmelik.php",
+  "tezKilavuzu": {
+    "url": "https://lee.itu.edu.tr/docs/librariesprovider66/ogrenci-belgeleri/tez-yazim-belgeleri/itu-lisansustu-tez-yazim-kilavuzu.pdf?sfvrsn=bb3fa4e6_37",
+    "not": "Eski biçim 2026-2027 güz yarıyılının sonuna kadar kabul edilir."
+  },
+  "duzeyNotlari": {},
+  "kaynaklar": [
+    {
+      "id": "itu-yonetmelik",
+      "ad": "İTÜ Lisansüstü Eğitim ve Öğretim Yönetmeliği (birleşik metin)",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://www.sis.itu.edu.tr/TR/mevzuat/lisansustu-yonetmelik.php",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2017-02-25",
+      "sonDegisiklik": "2026-05-12",
+      "guncellik": "birlesik-metin",
+      "hamSha256": "56bc62df7d9cc447e8f967340f2ca854f1f5af8a7fa2f509d352ffdaadf45a6f",
+      "metinSha256": "d18f8c27449ea9759f6f48a709634c1d5b3c46f83bf1512526da2ec6789293fc",
+      "metinDepoda": true
+    },
+    {
+      "id": "itu-senato-esaslari",
+      "ad": "İTÜ Lisansüstü Eğitim ve Öğretim Yönetmeliği Senato Esasları (birleşik metin)",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://www.sis.itu.edu.tr/TR/mevzuat/lisansustu-esaslar.php",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2017-01-05",
+      "sonDegisiklik": "2026-11-19",
+      "guncellik": "birlesik-metin",
+      "hamSha256": "bbbb0cfa5c308288ff9c85c771c340a54c0d3e56a5fcc92988bbd732ee443e3d",
+      "metinSha256": "509db6296d8efaba0c01dbcc04fdd663f96aa4063231f180dbb82dfcb2e99685",
+      "metinDepoda": false
+    },
+    {
+      "id": "itu-yz-beyani",
+      "ad": "Tezlerde Üretici Yapay Zekâ Beyanı",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://lee.itu.edu.tr/egitim/tezlerde-uretici-yapay-zeka-beyani",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": null,
+      "sonDegisiklik": null,
+      "guncellik": "sayfa",
+      "hamSha256": "e3688eb2bccc5d598cd801a8a91908a6d2f6f43a707d4e4bc535612dd30fef73",
+      "metinSha256": "1d264187d9fcea93e2e20e908b1393c403d96aded98040c7ed6917d0829692ca",
+      "metinDepoda": false
+    }
+  ],
+  "okumaTarihi": "2026-12-30",
+  "alanlar": {
+    "dersSuresi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminer dersini en geç dört yarıyılın sonunda başarıyla tamamlamanız gerekir; yoksa ilişiğiniz kesilir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "7/2",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde programın öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yüksek lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok dört yarıyılda tamamlamanız gerekir; yoksa ilişiğiniz kesilir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "17/2",
+            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır. Gerekli kredili dersleri azami süre içinde tamamlamayan öğrencilerin Üniversite ile ilişiği kesilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok altı yarıyılda tamamlamanız gerekir; yoksa ilişiğiniz kesilir.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "17/2",
+            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır. Gerekli kredili dersleri azami süre içinde tamamlamayan öğrencilerin Üniversite ile ilişiği kesilir."
+          }
+        ]
+      }
+    },
+    "normalSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, kayıt yaptırıp yaptırmadığınıza bakılmaksızın dört yarıyıldır. Bilimsel hazırlık bu süreye girmez.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "7/1",
+            "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, kayıt yaptırıp yaptırmadığınıza bakılmaksızın sekiz yarıyıldır. Bilimsel hazırlık bu süreye girmez.",
+            "sayi": 8,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "17/1",
+            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi, kayıt yaptırıp yaptırmadığınıza bakılmaksızın on yarıyıldır. Bilimsel hazırlık bu süreye girmez.",
+            "sayi": 10,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "17/1",
+            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+          }
+        ]
+      }
+    },
+    "azamiSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok altı yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönem de sayılır. Bilimsel hazırlık bu süreye girmez.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "7/1",
+            "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on iki yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönem de sayılır. Bilimsel hazırlık bu süreye girmez.",
+            "sayi": 12,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "17/1",
+            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on dört yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönem de sayılır. Bilimsel hazırlık bu süreye girmez.",
+            "sayi": 14,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "17/1",
+            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+          }
+        ]
+      }
+    },
+    "danismanAtama": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar belirlenir.",
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "8/2",
+            "alinti": "Danışmanlık yapacak öğretim üyesi en geç birinci yarıyılın sonuna kadar belirlenir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınızın atanması, birinci yarıyılın dördüncü haftası sonunda enstitü yönetim kurulunun onayıyla kesinleşir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "4-a",
+            "alinti": "Danışman atanması, birinci yarıyılın dördüncü haftası sonunda ilgili enstitü yönetim kurulunun onayı ile kesinleşir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınızın atanması ders kayıt süresinin başlangıç tarihine kadar tamamlanmalıdır.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "12-a",
+            "alinti": "a) Danışman atanmasının, ders kayıt süresinin başlangıç tarihine kadar tamamlanması gerekir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız belirlenmemişse ikinci yarıyıldan itibaren ders kaydı yapamazsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "12-d",
+            "alinti": "d) Danışmanı belirlenmemiş öğrencilerin, ikinci yarıyıldan itibaren ders kayıtları yapılamaz."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınızın atanması ders kayıt süresinin başlangıç tarihine kadar tamamlanmalıdır.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "12-a",
+            "alinti": "a) Danışman atanmasının, ders kayıt süresinin başlangıç tarihine kadar tamamlanması gerekir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız belirlenmemişse ikinci yarıyıldan itibaren ders kaydı yapamazsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "12-d",
+            "alinti": "d) Danışmanı belirlenmemiş öğrencilerin, ikinci yarıyıldan itibaren ders kayıtları yapılamaz."
+          }
+        ]
+      }
+    },
+    "tezKonusu": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      }
+    },
+    "tezOnerisi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başarıyla tamamladıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmanız gerekir.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "21/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini enstitüye ve tez izleme komitesine sunar ve tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başarıyla tamamladıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmanız gerekir.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "21/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini enstitüye ve tez izleme komitesine sunar ve tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "seminer": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi zorunludur; dört yarıyıl sonunda başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "7/2",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde programın öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bilimsel Araştırma, Etik ve Seminer dersine en erken ikinci yarıyılınızda kayıt yaptırabilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "54-d",
+            "alinti": "Öğrenciler Bilimsel Araştırma Etik ve Seminer dersine en erken, öğrenimlerinin ikinci yarıyılında kayıt yaptırabilirler."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredisiz Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmanız zorunludur.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "54-c",
+            "alinti": "Her öğrenci Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmalıdır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bilimsel Araştırma, Etik ve Seminer dersine en erken ikinci yarıyılınızda kayıt yaptırabilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "54-d",
+            "alinti": "Öğrenciler Bilimsel Araştırma Etik ve Seminer dersine en erken, öğrenimlerinin ikinci yarıyılında kayıt yaptırabilirler."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredisiz Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmanız zorunludur.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "54-c",
+            "alinti": "Her öğrenci Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmalıdır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bilimsel Araştırma, Etik ve Seminer dersine en erken ikinci yarıyılınızda kayıt yaptırabilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "54-d",
+            "alinti": "Öğrenciler Bilimsel Araştırma Etik ve Seminer dersine en erken, öğrenimlerinin ikinci yarıyılında kayıt yaptırabilirler."
+          }
+        ]
+      }
+    },
+    "kredi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "6/1",
+            "alinti": "Bu program; yedi adet dersten az olmamak kaydıyla en az yirmi bir kredilik dersler ile kredisiz dersler, bir seminer dersi ve tez çalışmasından oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezli yüksek lisans derecesiyle doktorada en az yirmi bir kredilik ders almanız gerekir.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "16/2",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi olan öğrenciler için toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından, lisans derecesi ile kabul edilmiş olan öğrenciler için ise toplam kırk iki krediden az olmamak koşuluyla on dört adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Lisans derecesiyle doktorada en az kırk iki kredilik ders almanız gerekir.",
+            "sayi": 42,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "16/2",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi olan öğrenciler için toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından, lisans derecesi ile kabul edilmiş olan öğrenciler için ise toplam kırk iki krediden az olmamak koşuluyla on dört adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından oluşur."
+          }
+        ]
+      }
+    },
+    "dersSayisi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "6/1",
+            "alinti": "Bu program; yedi adet dersten az olmamak kaydıyla en az yirmi bir kredilik dersler ile kredisiz dersler, bir seminer dersi ve tez çalışmasından oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezli yüksek lisans derecesiyle doktorada seminer dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "16/2",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi olan öğrenciler için toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından, lisans derecesi ile kabul edilmiş olan öğrenciler için ise toplam kırk iki krediden az olmamak koşuluyla on dört adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Lisans derecesiyle doktorada seminer dışında on dört ders almanız gerekir.",
+            "sayi": 14,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "16/2",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi olan öğrenciler için toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından, lisans derecesi ile kabul edilmiş olan öğrenciler için ise toplam kırk iki krediden az olmamak koşuluyla on dört adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından oluşur."
+          }
+        ]
+      }
+    },
+    "akts": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezli yüksek lisans için en az 120 AKTS gerekir.",
+            "sayi": 120,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "48-b",
+            "alinti": "Tezli yüksek lisans çalışmaları için en az 120 AKTS kredisi gereklidir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yüksek lisans derecesiyle başladığınız doktora için en az 240 AKTS gerekir.",
+            "sayi": 240,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "48-d",
+            "alinti": "Yüksek lisans derecesi ile doktora öğrenimine başlayanlar için en az 240 AKTS kredisi gereklidir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Lisans derecesiyle başladığınız doktora için en az 300 AKTS gerekir.",
+            "sayi": 300,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "48-e",
+            "alinti": "e) Lisans derecesi ile doktora öğrenimine başlayanlar için en az 300 AKTS kredisi gereklidir."
+          }
+        ]
+      }
+    },
+    "yeterlikSuresi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz gerekir; girmezseniz başarısız sayılırsınız. Not ortalamanız en az 3,00 olmalıdır.",
+            "sayi": 5,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "19/2",
+            "alinti": "Kredilerini tamamlayan, ağırlıklı genel not ortalaması en az 3,00 olan yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır. Girmediği takdirde başarısız sayılır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz gerekir; girmezseniz başarısız sayılırsınız.",
+            "sayi": 7,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "19/2",
+            "alinti": "Kredilerini tamamlayan, ağırlıklı genel not ortalaması en az 3,00 olan yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır. Girmediği takdirde başarısız sayılır."
+          }
+        ]
+      }
+    },
+    "tezIzleme": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yılda iki kez (Ocak-Haziran ve Temmuz-Aralık arasında birer) rapor sunar, raporu izleyen bir ay içinde tez izleme komitesi önünde savunursunuz.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "17-a",
+            "alinti": "Öğrenci, enstitüye Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez, tez çalışmasının gelişmesi ile ilgili yazılı bir rapor sunar ve bu raporu takip eden bir ay içerisinde tez izleme komitesi önünde savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yılda iki kez (Ocak-Haziran ve Temmuz-Aralık arasında birer) rapor sunar, raporu izleyen bir ay içinde tez izleme komitesi önünde savunursunuz.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "17-a",
+            "alinti": "Öğrenci, enstitüye Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez, tez çalışmasının gelişmesi ile ilgili yazılı bir rapor sunar ve bu raporu takip eden bir ay içerisinde tez izleme komitesi önünde savunur."
+          }
+        ]
+      }
+    },
+    "tezIzlemeRaporu": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Doktora tezinizi teslim edebilmek için en az üç tez izleme raporunu başarıyla sunmuş olmanız gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "17-f",
+            "alinti": "Doktora tezinin teslim edilebilmesi için, en az üç tez izleme raporunun başarıyla sunulmuş olması gerekir"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Doktora tezinizi teslim edebilmek için en az üç tez izleme raporunu başarıyla sunmuş olmanız gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "17-f",
+            "alinti": "Doktora tezinin teslim edilebilmesi için, en az üç tez izleme raporunun başarıyla sunulmuş olması gerekir"
+          }
+        ]
+      }
+    },
+    "yayinSarti": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizi teslim etmek için ulusal ya da uluslararası bir konferanstan, tezden üretilmiş ve İTÜ adresli bir bildiri veya makale kabulü almış olmanız gerekir; biri yeterlidir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayanlar",
+              "madde": "GM1",
+              "alinti": "koşulu, öğrenime 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler için uygulanır."
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "6-a",
+            "alinti": "Öğrencinin yüksek lisans tezini teslim edebilmesi için ulusal veya uluslararası bir konferanstan tezden üretilen ve öğrencinin bağlı olduğu kurum ve kurumlar arasında İTÜ adresinin yazıldığı bir bildiri veya makale kabulü almış olması şartı aranır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizden, A1 kategorisindeki bir dergide yayımlanmış ya da kesin kabul almış İTÜ adresli bir uluslararası makale ile uluslararası konferansta sunulmuş bildirinin ikisi de gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler",
+              "madde": "GM3",
+              "alinti": "Bu Esasların 18inci maddesinin a fıkrası, 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler için uygulanır."
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "18-a",
+            "alinti": "İTÜ Akademik Yükseltme ve Atama Kriterlerinde A1 kategorisinde verilen uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kesin kabul edilmiş olması ve uluslararası bir konferansta teziyle ilgili bildiri sunmuş olması şartı aranır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sosyal Bilimler Enstitüsü dallarında, İTÜ Atama Kriterlerinde tanımlı uluslararası indeksli ve hakemli dergilerde yayımlanmış ya da yayına kabul almış olma şartı aranır.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Sosyal Bilimler Enstitüsüne bağlı anabilim dallarında, 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler",
+              "madde": "GM3",
+              "alinti": "Bu Esasların 18inci maddesinin a fıkrası, 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler için uygulanır."
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "18-a",
+            "alinti": "Sosyal Bilimler Enstitüsüne bağlı anabilim dalları için İTÜ Akademik Yükseltme ve Atama Kriterlerinde tanımlanmış uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kabul almış olma şartı aranır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizden bir uluslararası makalenin Scopus Q1-Q3 ya da SCI, SCI-EXP, SSCI, AHCI dergisinde yayımlanmış veya kesin kabul almış olması gerekir; Sosyal Bilimler Enstitüsünde liste dala göre değişir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2019-2020 Eğitim ve Öğretim Yılı Bahar Yarıyılı öncesinde başlayan öğrenciler (2018-2019 Güz yarıyılından önce başlayanlar için GM5/1 ayrı kural koyar)",
+              "madde": "GM4",
+              "alinti": "öğrenime, 2019-2020 Eğitim ve Öğretim Yılı Bahar Yarıyılı öncesinde başlayan öğrencilerin, doktora tezini teslim edebilmesi için"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "GM4",
+            "alinti": "tezden üretilmiş bir adet uluslararası bilimsel makalenin, Scopusta taranan, Q1, Q2 ve Q3 sınıfı dergilerde veya SCI, SCI-EXP, SSCI ve AHCI indekslerinde taranan dergilerde"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yayın koşulunuz, öğreniminize başladığınız yarıyılda geçerli olan İTÜ yönetmeliği ve Senato Esaslarına göre belirlenir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Öğrenimine 2018-2019 Eğitim ve Öğretim yılı Güz yarıyılından önce başlayan öğrenciler",
+              "madde": "GM5/1",
+              "alinti": "Öğrenimine 2018-2019 Eğitim ve Öğretim yılı Güz yarıyılından önce başlayan öğrencilerin"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "GM5/1",
+            "alinti": "Öğrenimine 2018-2019 Eğitim ve Öğretim yılı Güz yarıyılından önce başlayan öğrencilerin doktora tezlerini teslim edebilmesi için sağlamaları gereken asgari yayın koşullarının, öğrenime başladıkları yarıyıl itibariyle geçerli olan"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Af kanunuyla döndüyseniz yayın koşulunuz, intibakınızın yapıldığı ilk yarıyılda geçerli olan İTÜ yönetmeliği ve Senato Esaslarına göre belirlenir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Af kanunlarıyla öğrenimine geri dönen öğrenciler",
+              "madde": "GM5/2",
+              "alinti": "Af kanunlarıyla öğrenimine geri dönen öğrencilerin"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "GM5/2",
+            "alinti": "Af kanunlarıyla öğrenimine geri dönen öğrencilerin, doktora tezlerini teslim edebilmesi için asgari yayın koşullarının ilgili kanun doğrultusunda intibaklarının yapıldığı ilk yarıyılda geçerli olan"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizden, A1 kategorisindeki bir dergide yayımlanmış ya da kesin kabul almış İTÜ adresli bir uluslararası makale ile uluslararası konferansta sunulmuş bildirinin ikisi de gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler",
+              "madde": "GM3",
+              "alinti": "Bu Esasların 18inci maddesinin a fıkrası, 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler için uygulanır."
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "18-a",
+            "alinti": "İTÜ Akademik Yükseltme ve Atama Kriterlerinde A1 kategorisinde verilen uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kesin kabul edilmiş olması ve uluslararası bir konferansta teziyle ilgili bildiri sunmuş olması şartı aranır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sosyal Bilimler Enstitüsü dallarında, İTÜ Atama Kriterlerinde tanımlı uluslararası indeksli ve hakemli dergilerde yayımlanmış ya da yayına kabul almış olma şartı aranır.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Sosyal Bilimler Enstitüsüne bağlı anabilim dallarında, 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler",
+              "madde": "GM3",
+              "alinti": "Bu Esasların 18inci maddesinin a fıkrası, 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler için uygulanır."
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "18-a",
+            "alinti": "Sosyal Bilimler Enstitüsüne bağlı anabilim dalları için İTÜ Akademik Yükseltme ve Atama Kriterlerinde tanımlanmış uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kabul almış olma şartı aranır."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizden bir uluslararası makalenin Scopus Q1-Q3 ya da SCI, SCI-EXP, SSCI, AHCI dergisinde yayımlanmış veya kesin kabul almış olması gerekir; Sosyal Bilimler Enstitüsünde liste dala göre değişir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "2019-2020 Eğitim ve Öğretim Yılı Bahar Yarıyılı öncesinde başlayan öğrenciler (2018-2019 Güz yarıyılından önce başlayanlar için GM5/1 ayrı kural koyar)",
+              "madde": "GM4",
+              "alinti": "öğrenime, 2019-2020 Eğitim ve Öğretim Yılı Bahar Yarıyılı öncesinde başlayan öğrencilerin, doktora tezini teslim edebilmesi için"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "GM4",
+            "alinti": "tezden üretilmiş bir adet uluslararası bilimsel makalenin, Scopusta taranan, Q1, Q2 ve Q3 sınıfı dergilerde veya SCI, SCI-EXP, SSCI ve AHCI indekslerinde taranan dergilerde"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yayın koşulunuz, öğreniminize başladığınız yarıyılda geçerli olan İTÜ yönetmeliği ve Senato Esaslarına göre belirlenir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Öğrenimine 2018-2019 Eğitim ve Öğretim yılı Güz yarıyılından önce başlayan öğrenciler",
+              "madde": "GM5/1",
+              "alinti": "Öğrenimine 2018-2019 Eğitim ve Öğretim yılı Güz yarıyılından önce başlayan öğrencilerin"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "GM5/1",
+            "alinti": "Öğrenimine 2018-2019 Eğitim ve Öğretim yılı Güz yarıyılından önce başlayan öğrencilerin doktora tezlerini teslim edebilmesi için sağlamaları gereken asgari yayın koşullarının, öğrenime başladıkları yarıyıl itibariyle geçerli olan"
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Af kanunuyla döndüyseniz yayın koşulunuz, intibakınızın yapıldığı ilk yarıyılda geçerli olan İTÜ yönetmeliği ve Senato Esaslarına göre belirlenir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Af kanunlarıyla öğrenimine geri dönen öğrenciler",
+              "madde": "GM5/2",
+              "alinti": "Af kanunlarıyla öğrenimine geri dönen öğrencilerin"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "GM5/2",
+            "alinti": "Af kanunlarıyla öğrenimine geri dönen öğrencilerin, doktora tezlerini teslim edebilmesi için asgari yayın koşullarının ilgili kanun doğrultusunda intibaklarının yapıldığı ilk yarıyılda geçerli olan"
+          }
+        ]
+      }
+    },
+    "benzerlik": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Benzerlik tek kaynaktan %10 ve toplamda (tezden üretilen yayınlar ve kaynakça hariç) %20 ve üzerindeyse tezin teslim edilip edilemeyeceğine enstitü yönetim kurulu karar verir.",
+            "sayi": 20,
+            "birim": "yuzde",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "6-a",
+            "alinti": "İntihal yazılım programı raporuna göre benzerlik oranı, tek bir kaynaktan sadece %10 ve toplamda (bu tezden üretilmiş yayınlar ve tezin kaynakçası hariç) %20 ve üzerinde olan tezlerin teslim edilip edilemeyeceğine, oran konusunda danışman ve öğrencinin gerekçeleri de göz önünde bulundurularak Enstitü Yönetim Kurulu tarafından karar verilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Benzerlik tek kaynaktan %10 ve toplamda (tezden üretilen yayınlar ve kaynakça hariç) %20 ve üzerindeyse tezin teslim edilip edilemeyeceğine enstitü yönetim kurulu karar verir.",
+            "sayi": 20,
+            "birim": "yuzde",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayanlar",
+              "madde": "GM3",
+              "alinti": "Bu Esasların 18inci maddesinin a fıkrası, 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler için uygulanır."
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "18-a",
+            "alinti": "İntihal yazılım programı raporuna göre benzerlik oranı, tek bir kaynaktan sadece %10 ve toplamda (bu tezden üretilmiş yayınlar ve tezin kaynakçası hariç) %20 ve üzerinde olan tezlerin teslim edilip edilemeyeceğine, oran konusunda danışman ve öğrencinin gerekçeleri de göz önünde bulundurularak Enstitü Yönetim Kurulu tarafından karar verilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Benzerlik tek kaynaktan %10 ve toplamda (tezden üretilen yayınlar ve kaynakça hariç) %20 ve üzerindeyse tezin teslim edilip edilemeyeceğine enstitü yönetim kurulu karar verir.",
+            "sayi": 20,
+            "birim": "yuzde",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayanlar",
+              "madde": "GM3",
+              "alinti": "Bu Esasların 18inci maddesinin a fıkrası, 2019-2020 Eğitim ve Öğretim Yılı bahar yarıyılı ve sonrasında öğrenime başlayan öğrenciler için uygulanır."
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "18-a",
+            "alinti": "İntihal yazılım programı raporuna göre benzerlik oranı, tek bir kaynaktan sadece %10 ve toplamda (bu tezden üretilmiş yayınlar ve tezin kaynakçası hariç) %20 ve üzerinde olan tezlerin teslim edilip edilemeyeceğine, oran konusunda danışman ve öğrencinin gerekçeleri de göz önünde bulundurularak Enstitü Yönetim Kurulu tarafından karar verilir."
+          }
+        ]
+      }
+    },
+    "teslimSavunma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez sınavına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "9/4",
+            "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez sınavına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "23/8",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez sınavına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "23/8",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır."
+          }
+        ]
+      }
+    },
+    "juri": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, biri danışmanınız ve en az biri başka bir yükseköğretim kurumundan olmak üzere üç kişiden oluşur.",
+            "sayi": 3,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "9/3",
+            "alinti": "Jüri, biri öğrencinin danışmanı ve en az biri başka bir yükseköğretim kurumundan olmak üzere üç kişiden oluşur."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Eş danışmanınız varsa jüri, en az ikisi başka bir anabilim dalından ya da başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "Eş danışmanı olan öğrenciler",
+              "madde": "9/3",
+              "alinti": "Eş danışman olması durumunda"
+            },
+            "kaynak": "itu-yonetmelik",
+            "madde": "9/3",
+            "alinti": "Eş danışman olması durumunda jüri, en az ikisi Üniversite içindeki başka bir anabilim/anasanat dalından veya başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, en az ikisi Üniversite dışından olmak üzere danışman dahil beş üyeden oluşur; danışmanın oy hakkı yoksa altı üyeden oluşur.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "23/3",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, en az ikisi Üniversite dışından olmak üzere danışman dahil beş üyeden oluşur; danışmanın oy hakkı yoksa altı üyeden oluşur.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "23/3",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+          }
+        ]
+      }
+    },
+    "duzeltme": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararında en fazla üç ayınız vardır; mazeretiniz enstitü yönetim kurulunca kabul edilirse en fazla iki ay daha verilebilir. Tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 3,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "6-c",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenciye en fazla üç ay süre verilir. Üç aylık süre sonunda tezinde gerekli düzeltmeleri yapamayan öğrenciye mazeretinin enstitü yönetim kurulunda kabul edilmesi durumunda en fazla iki ay daha ek süre verilebilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararında en fazla altı ayınız vardır; mazeretiniz enstitü yönetim kurulunca kabul edilirse en fazla iki ay daha verilebilir. Tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "18-c",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenciye en fazla altı ay süre verilir. Altı aylık süre sonunda tezinde gerekli düzeltmeleri yapamayan öğrenciye mazeretinin enstitü yönetim kurulunda kabul edilmesi durumunda en fazla iki ay daha ek süre verilebilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararında en fazla altı ayınız vardır; mazeretiniz enstitü yönetim kurulunca kabul edilirse en fazla iki ay daha verilebilir. Tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "18-c",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenciye en fazla altı ay süre verilir. Altı aylık süre sonunda tezinde gerekli düzeltmeleri yapamayan öğrenciye mazeretinin enstitü yönetim kurulunda kabul edilmesi durumunda en fazla iki ay daha ek süre verilebilir."
+          }
+        ]
+      }
+    },
+    "savunmaSonrasi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin son halini, tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim etmeniz gerekir; talep ederseniz süre en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "10/1",
+            "alinti": "ciltlenmiş bir kopya yüksek lisans tezini ve tezin iki elektronik kopyasını tez danışmanının kabul yazısıyla birlikte tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eder. Enstitü yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin son halini, tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim etmeniz gerekir; talep ederseniz süre en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "24/1",
+            "alinti": "ciltlenmiş bir kopya doktora tezini ve tezin iki elektronik kopyasını tez danışmanının kabul yazısıyla birlikte tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eder. Enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin son halini, tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim etmeniz gerekir; talep ederseniz süre en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "24/1",
+            "alinti": "ciltlenmiş bir kopya doktora tezini ve tezin iki elektronik kopyasını tez danışmanının kabul yazısıyla birlikte tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eder. Enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir."
+          }
+        ]
+      }
+    },
+    "tezDili": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+      }
+    },
+    "yapayZeka": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Üretici yapay zekâ kullanımını beyaz cilt tesliminde formla beyan etmeniz zorunludur; kullanmadıysanız da formu verirsiniz. Beyan etmemek etik ihlali sayılır.",
+            "sayi": null,
+            "birim": null,
+            "kod": "beyan-zorunlu",
+            "yok": null,
+            "uygulanir": {
+              "kime": "1 Şubat 2027 tarihinden itibaren",
+              "alinti": "Yüksek lisans ve doktora tezlerinde üretici yapay zekâ kullanımının beyan edilmesi 1 Şubat 2027 tarihinden itibaren zorunludur."
+            },
+            "kaynak": "itu-yz-beyani",
+            "madde": "",
+            "alinti": "Yüksek lisans: Beyaz cilt tesliminde Doktora: Tez önerisi, beyaz cilt ve siyah cilt teslimlerinin her birinde Üretici yapay zekâ kullanmayan öğrenciler de formu teslim eder ve bu durumu formda beyan eder."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Üretici yapay zekâ kullanımını tez önerisi, beyaz cilt ve siyah cilt teslimlerinde formla beyan etmeniz zorunludur; kullanmadıysanız da formu verirsiniz. Beyan etmemek etik ihlali sayılır.",
+            "sayi": null,
+            "birim": null,
+            "kod": "beyan-zorunlu",
+            "yok": null,
+            "uygulanir": {
+              "kime": "1 Şubat 2027 tarihinden itibaren",
+              "alinti": "Yüksek lisans ve doktora tezlerinde üretici yapay zekâ kullanımının beyan edilmesi 1 Şubat 2027 tarihinden itibaren zorunludur."
+            },
+            "kaynak": "itu-yz-beyani",
+            "madde": "",
+            "alinti": "Yüksek lisans: Beyaz cilt tesliminde Doktora: Tez önerisi, beyaz cilt ve siyah cilt teslimlerinin her birinde Üretici yapay zekâ kullanmayan öğrenciler de formu teslim eder ve bu durumu formda beyan eder."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Üretici yapay zekâ kullanımını tez önerisi, beyaz cilt ve siyah cilt teslimlerinde formla beyan etmeniz zorunludur; kullanmadıysanız da formu verirsiniz. Beyan etmemek etik ihlali sayılır.",
+            "sayi": null,
+            "birim": null,
+            "kod": "beyan-zorunlu",
+            "yok": null,
+            "uygulanir": {
+              "kime": "1 Şubat 2027 tarihinden itibaren",
+              "alinti": "Yüksek lisans ve doktora tezlerinde üretici yapay zekâ kullanımının beyan edilmesi 1 Şubat 2027 tarihinden itibaren zorunludur."
+            },
+            "kaynak": "itu-yz-beyani",
+            "madde": "",
+            "alinti": "Yüksek lisans: Beyaz cilt tesliminde Doktora: Tez önerisi, beyaz cilt ve siyah cilt teslimlerinin her birinde Üretici yapay zekâ kullanmayan öğrenciler de formu teslim eder ve bu durumu formda beyan eder."
+          }
+        ]
+      }
+    },
+    "kayitDondurma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir defada en çok iki, toplamda en çok dört yarıyıl izin alabilirsiniz. İzinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "49",
+            "alinti": "öğrenciye bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl süre ile izin verilebilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Mazeretiniz enstitü yönetim kurulunca değerlendirilerek, azami süreden sayılmadan dört yarıyıldan fazla izin verilebilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "Rahatsızlığı ve tedavisi süren öğrenciler ile hükümlü öğrenciler",
+              "madde": "49",
+              "alinti": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izin talebinde bulunan öğrenciler ile hükümlü öğrenciler"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "49",
+            "alinti": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izin talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti Enstitü Yönetim Kurulu tarafından değerlendirilerek azami öğretim süresinden sayılmadan dört yarıyıldan fazla izin verilebilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Haklı ve geçerli nedenlerle verilen izinler, kararda belirtilmek şartıyla öğretim sürenizden sayılmaz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "51",
+            "alinti": "Enstitü Yönetim Kurulu ve Yükseköğretim Kurulunca belirtilen haklı ve geçerli nedenlere dayalı olarak verilen izinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "50/d kadrosunda araştırma görevlisiyseniz, 50. maddede sayılan haller dışındaki bir sebeple aldığınız izin öğretim süresinden sayılır.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2547 sayılı Kanunun 50/d maddesine göre araştırma görevlisi kadrosundaki lisansüstü öğrenciler",
+              "madde": "51",
+              "alinti": "2547 Sayılı Yükseköğretim Kanununun 50/d maddesine göre Araştırma Görevlisi kadrosunda bulunan lisansüstü öğrencilerine"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "51",
+            "alinti": "2547 Sayılı Yükseköğretim Kanununun 50/d maddesine göre Araştırma Görevlisi kadrosunda bulunan lisansüstü öğrencilerine bu esasların 50. maddesinde belirtilen haller dışındaki bir sebeple verilen izinler öğretim süresinden sayılır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir defada en çok iki, toplamda en çok dört yarıyıl izin alabilirsiniz. İzinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "49",
+            "alinti": "öğrenciye bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl süre ile izin verilebilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Mazeretiniz enstitü yönetim kurulunca değerlendirilerek, azami süreden sayılmadan dört yarıyıldan fazla izin verilebilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "Rahatsızlığı ve tedavisi süren öğrenciler ile hükümlü öğrenciler",
+              "madde": "49",
+              "alinti": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izin talebinde bulunan öğrenciler ile hükümlü öğrenciler"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "49",
+            "alinti": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izin talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti Enstitü Yönetim Kurulu tarafından değerlendirilerek azami öğretim süresinden sayılmadan dört yarıyıldan fazla izin verilebilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Haklı ve geçerli nedenlerle verilen izinler, kararda belirtilmek şartıyla öğretim sürenizden sayılmaz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "51",
+            "alinti": "Enstitü Yönetim Kurulu ve Yükseköğretim Kurulunca belirtilen haklı ve geçerli nedenlere dayalı olarak verilen izinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "50/d kadrosunda araştırma görevlisiyseniz, 50. maddede sayılan haller dışındaki bir sebeple aldığınız izin öğretim süresinden sayılır.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2547 sayılı Kanunun 50/d maddesine göre araştırma görevlisi kadrosundaki lisansüstü öğrenciler",
+              "madde": "51",
+              "alinti": "2547 Sayılı Yükseköğretim Kanununun 50/d maddesine göre Araştırma Görevlisi kadrosunda bulunan lisansüstü öğrencilerine"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "51",
+            "alinti": "2547 Sayılı Yükseköğretim Kanununun 50/d maddesine göre Araştırma Görevlisi kadrosunda bulunan lisansüstü öğrencilerine bu esasların 50. maddesinde belirtilen haller dışındaki bir sebeple verilen izinler öğretim süresinden sayılır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir defada en çok iki, toplamda en çok dört yarıyıl izin alabilirsiniz. İzinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "49",
+            "alinti": "öğrenciye bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl süre ile izin verilebilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Mazeretiniz enstitü yönetim kurulunca değerlendirilerek, azami süreden sayılmadan dört yarıyıldan fazla izin verilebilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "Rahatsızlığı ve tedavisi süren öğrenciler ile hükümlü öğrenciler",
+              "madde": "49",
+              "alinti": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izin talebinde bulunan öğrenciler ile hükümlü öğrenciler"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "49",
+            "alinti": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izin talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti Enstitü Yönetim Kurulu tarafından değerlendirilerek azami öğretim süresinden sayılmadan dört yarıyıldan fazla izin verilebilir."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Haklı ve geçerli nedenlerle verilen izinler, kararda belirtilmek şartıyla öğretim sürenizden sayılmaz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "itu-senato-esaslari",
+            "madde": "51",
+            "alinti": "Enstitü Yönetim Kurulu ve Yükseköğretim Kurulunca belirtilen haklı ve geçerli nedenlere dayalı olarak verilen izinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "50/d kadrosunda araştırma görevlisiyseniz, 50. maddede sayılan haller dışındaki bir sebeple aldığınız izin öğretim süresinden sayılır.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": {
+              "kime": "2547 sayılı Kanunun 50/d maddesine göre araştırma görevlisi kadrosundaki lisansüstü öğrenciler",
+              "madde": "51",
+              "alinti": "2547 Sayılı Yükseköğretim Kanununun 50/d maddesine göre Araştırma Görevlisi kadrosunda bulunan lisansüstü öğrencilerine"
+            },
+            "kaynak": "itu-senato-esaslari",
+            "madde": "51",
+            "alinti": "2547 Sayılı Yükseköğretim Kanununun 50/d maddesine göre Araştırma Görevlisi kadrosunda bulunan lisansüstü öğrencilerine bu esasların 50. maddesinde belirtilen haller dışındaki bir sebeple verilen izinler öğretim süresinden sayılır."
+          }
+        ]
+      }
+    }
+  }
+}

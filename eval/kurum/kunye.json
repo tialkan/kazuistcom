@@ -1,0 +1,327 @@
+[
+  {
+    "id": "ankara",
+    "ad": "ANKARA ÜNİVERSİTESİ",
+    "resmiSayfa": "https://sosbilens.ankara.edu.tr/yonetmelik/",
+    "tezKilavuzu": {
+      "url": "https://sosbilens.ankara.edu.tr/tez-yazim-kilavuzu/",
+      "not": "Sosyal Bilimler Enstitüsünün sayfası; başka enstitüdeyseniz kendi enstitünüzün kılavuzuna bakın."
+    },
+    "duzeyNotlari": {},
+    "kaynaklar": [
+      {
+        "id": "ankara-yonetmelik",
+        "ad": "Ankara Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği (birleşik metin)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://sosbilens.ankara.edu.tr/wp-content/uploads/sites/271/2026/12/L.ustu-Yonetmelik-Son-Hali.pdf",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2024-06-13",
+        "sonDegisiklik": "2026-04-24",
+        "guncellik": "birlesik-metin",
+        "guncellikNotu": "Enstitü sayfasına 10.12.2026 tarihinde konan metin.",
+        "hamSha256": "3e35992369345ccbfc545cfa0794d6b9a88a38ae03d1b1a128deebbff6daf242",
+        "metinSha256": "91f1acea3c1e5a5fcdcff0430fca3791bfe8d3c445ad6be9001919427676ddf7",
+        "metinDepoda": true
+      },
+      {
+        "id": "ankara-yz-yonergesi",
+        "ad": "Ankara Üniversitesinde Yürütülen Lisansüstü Çalışmalarda Üretken Yapay Zekâ Araçlarının Kullanımının Usul ve Esaslarına İlişkin Yönerge",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://sosbilens.ankara.edu.tr/wp-content/uploads/sites/271/2026/08/ANKARA-UNIVERSITESINDE-YURUTULEN-LISANSUSTU-CALISMALARDA-URETKEN-YAPAY-ZEKA-ARACLARININ-KULLANIMININ-USUL-VE-ESASLARINA-ILISKIN-YONERGE.pdf",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2026-08-20",
+        "sonDegisiklik": null,
+        "guncellik": "yayim-metni",
+        "hamSha256": "7665aa52dd97585452d5b8722b70f08cb3e6c71325e87f258e5a8388d4d43487",
+        "metinSha256": "38306ad59ff1112968db4eb3cc3f7d0493ec6fba8945c5bcc0a38b70016a2830",
+        "metinDepoda": false
+      },
+      {
+        "id": "ankara-sbe-tez-teslimi",
+        "ad": "Tez savunması öncesi tezin enstitüye teslimi süreci (01.04.2019 tarihli Senato kararını aktaran sayfa)",
+        "katman": "enstitu",
+        "birimler": ["Sosyal Bilimler Enstitüsü"],
+        "url": "https://sosbilens.ankara.edu.tr/2018/04/06/tezli-yuksek-lisans-ve-doktora-programi-ogrencileri-icin-tez-savunmasi-oncesi-tezin-enstituye-teslimi-sureci/",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2019-04-01",
+        "sonDegisiklik": null,
+        "guncellik": "sayfa",
+        "guncellikNotu": "Senato kararının kendisi okunmadı, Sosyal Bilimler Enstitüsü sayfasındaki aktarımı okundu; öteki enstitüler için doğrulanmadı.",
+        "hamSha256": "63dcb50783a1a83a741f7ee3756ba33efc241f702a1d4937bfb0d128d0b5412c",
+        "metinSha256": "ab970c0b04c1d5d983b08934cabfd8b5d68cdbdaa50ab3920b2b055a794ff746",
+        "metinDepoda": false
+      },
+      {
+        "id": "ankara-sbe-benzerlik",
+        "ad": "Lisansüstü tezlerde benzerlik oranının %10’u aşması durumu hakkında duyuru",
+        "katman": "enstitu",
+        "birimler": ["Sosyal Bilimler Enstitüsü"],
+        "url": "https://sosbilens.ankara.edu.tr/2019/05/09/lisansustu-tezlerde-benzerlik-oraninin-%10u-asmasi-durumu-hakkinda/",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2019-04-17",
+        "sonDegisiklik": null,
+        "guncellik": "sayfa",
+        "hamSha256": "65ed6b4fbdb080c8b91ffe320a209ce4b48b384754014260ab5452c1c3dd1a00",
+        "metinSha256": "28ce97fa7d419fd0ccf4ed13dfbd5fff4782901251e2eb99812d1910284fcab2",
+        "metinDepoda": false
+      }
+    ]
+  },
+  {
+    "id": "istanbul",
+    "ad": "İSTANBUL ÜNİVERSİTESİ",
+    "resmiSayfa": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261018-5.htm",
+    "tezKilavuzu": null,
+    "duzeyNotlari": {},
+    "kaynaklar": [
+      {
+        "id": "istanbul-yonetmelik",
+        "ad": "İstanbul Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği (RG 18.10.2026/33404)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261018-5.htm",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2026-10-18",
+        "sonDegisiklik": null,
+        "guncellik": "arama",
+        "guncellikNotu": "Yayım metni okundu; sonraki değişiklik arandı, bulunmadı.",
+        "hamSha256": "f49d1021f1607859cca71dc347bfbe098b353984b98f6a370da3fc1a305e4b9a",
+        "metinSha256": "627caab8893d5deb479f697eb982b579ebfaedf3330e86dabc81b9f8ec46fadd",
+        "metinDepoda": true
+      },
+      {
+        "id": "istanbul-sbe-benzerlik",
+        "ad": "Tezlerin Benzerlik Kontrolünden Geçirilmesi Hakkında duyuru",
+        "katman": "enstitu",
+        "birimler": ["Sosyal Bilimler Enstitüsü"],
+        "url": "https://sosyalbilimler.istanbul.edu.tr/tr/duyuru/tezlerin-benzerlik-kontrolunden-gecirilmesi-hakkinda-760052004400700073003000690047004C007300480039007900700046006200610041004F003200370077003200",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2025-09-08",
+        "sonDegisiklik": null,
+        "guncellik": "sayfa",
+        "guncellikNotu": "Sayfa yalnız tarayıcıda açıldı; ham dosyanın özeti yok. Duyuru 18.10.2026 tarihli yönetmelikten öncedir.",
+        "hamSha256": null,
+        "metinSha256": "736906799ba74d1ec25a2a3b5bac17fd7dfa47f95ce617a77da0c6b037b0b3ef",
+        "metinDepoda": false
+      }
+    ]
+  },
+  {
+    "id": "itu",
+    "ad": "İSTANBUL TEKNİK ÜNİVERSİTESİ",
+    "resmiSayfa": "https://www.sis.itu.edu.tr/TR/mevzuat/lisansustu-yonetmelik.php",
+    "tezKilavuzu": {
+      "url": "https://lee.itu.edu.tr/docs/librariesprovider66/ogrenci-belgeleri/tez-yazim-belgeleri/itu-lisansustu-tez-yazim-kilavuzu.pdf?sfvrsn=bb3fa4e6_37",
+      "not": "Eski biçim 2026-2027 güz yarıyılının sonuna kadar kabul edilir."
+    },
+    "duzeyNotlari": {},
+    "kaynaklar": [
+      {
+        "id": "itu-yonetmelik",
+        "ad": "İTÜ Lisansüstü Eğitim ve Öğretim Yönetmeliği (birleşik metin)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.sis.itu.edu.tr/TR/mevzuat/lisansustu-yonetmelik.php",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2017-02-25",
+        "sonDegisiklik": "2026-05-12",
+        "guncellik": "birlesik-metin",
+        "hamSha256": "56bc62df7d9cc447e8f967340f2ca854f1f5af8a7fa2f509d352ffdaadf45a6f",
+        "metinSha256": "d18f8c27449ea9759f6f48a709634c1d5b3c46f83bf1512526da2ec6789293fc",
+        "metinDepoda": true
+      },
+      {
+        "id": "itu-senato-esaslari",
+        "ad": "İTÜ Lisansüstü Eğitim ve Öğretim Yönetmeliği Senato Esasları (birleşik metin)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.sis.itu.edu.tr/TR/mevzuat/lisansustu-esaslar.php",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2017-01-05",
+        "sonDegisiklik": "2026-11-19",
+        "guncellik": "birlesik-metin",
+        "hamSha256": "bbbb0cfa5c308288ff9c85c771c340a54c0d3e56a5fcc92988bbd732ee443e3d",
+        "metinSha256": "509db6296d8efaba0c01dbcc04fdd663f96aa4063231f180dbb82dfcb2e99685",
+        "metinDepoda": false
+      },
+      {
+        "id": "itu-yz-beyani",
+        "ad": "Tezlerde Üretici Yapay Zekâ Beyanı",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://lee.itu.edu.tr/egitim/tezlerde-uretici-yapay-zeka-beyani",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": null,
+        "sonDegisiklik": null,
+        "guncellik": "sayfa",
+        "hamSha256": "e3688eb2bccc5d598cd801a8a91908a6d2f6f43a707d4e4bc535612dd30fef73",
+        "metinSha256": "1d264187d9fcea93e2e20e908b1393c403d96aded98040c7ed6917d0829692ca",
+        "metinDepoda": false
+      }
+    ]
+  },
+  {
+    "id": "asbu",
+    "ad": "ANKARA SOSYAL BİLİMLER ÜNİVERSİTESİ",
+    "resmiSayfa": "https://sbe.asbu.edu.tr/tr/mevzuat",
+    "tezKilavuzu": {
+      "url": "https://sbe.asbu.edu.tr/tr/mevzuat",
+      "not": "Sosyal Bilimler Enstitüsünün mevzuat sayfası."
+    },
+    "duzeyNotlari": {
+      "drl": "Okunan yönetmelik (6/1) doktoraya başvuru için tezli yüksek lisans diploması arar; lisans derecesiyle doktora için kural koymaz."
+    },
+    "kaynaklar": [
+      {
+        "id": "asbu-yonetmelik",
+        "ad": "ASBÜ Lisansüstü Eğitim-Öğretim Yönetmeliği (19.3.2023’e kadar birleşik metin)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://gs.asbu.edu.tr/sites/idari_birimler/gs.asbu.edu.tr/files/2023-03/Lisans%C3%BCst%C3%BC%20E%C4%9Fitim-%C3%96%C4%9Fretim%20Y%C3%B6netmeli%C4%9Fi.pdf",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2019-01-06",
+        "sonDegisiklik": "2023-03-19",
+        "guncellik": "arama",
+        "guncellikNotu": "19.3.2023 ile 1.8.2026 arasında başka değişiklik arandı, bulunmadı; arama eksiksizliği kanıtlamaz.",
+        "hamSha256": "e00914f882dccca3c070ae579a12066ba03dac4a09670a3d4239fa140274a503",
+        "metinSha256": "dca9c3095ecaa32b732ca1aec5a3193951c3eaf5d18b3f9e5f1baff771a2dc71",
+        "metinDepoda": true
+      },
+      {
+        "id": "asbu-degisiklik-2026-08-01",
+        "ad": "ASBÜ Lisansüstü Eğitim-Öğretim Yönetmeliğinde Değişiklik (RG 1.8.2026/33327)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260801-3.htm",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2026-08-01",
+        "sonDegisiklik": null,
+        "guncellik": "yayim-metni",
+        "hamSha256": "8046fd512111e47504c3c240bd0b4f56d595df0d204397e23f336be8857c78c8",
+        "metinSha256": "135065810fe5f10cc1f1bba9c38f128a7ac89146c358fd714c12bfeb61203f10",
+        "metinDepoda": true
+      },
+      {
+        "id": "asbu-sbe-orijinallik",
+        "ad": "SBE Tez Çalışması ve Dönem Projesi Orijinallik Raporu Uygulama Esasları",
+        "katman": "enstitu",
+        "birimler": ["Sosyal Bilimler Enstitüsü"],
+        "url": "https://sbe.asbu.edu.tr/sites/enstituler/sbe.asbu.edu.tr/files/inline-files/SBE%20Tez%20%C3%87al%C4%B1%C5%9Fmas%C4%B1%20Ve%20D%C3%B6nem%20Projesi%20Orijinallik%20Raporu%20Uygulama%20Esaslar%C4%B1%20-%2016.06.2026%20tarih%20ve%202026%2060-74%20say%C4%B1l%C4%B1%20Senato%20karar%C4%B1_0.pdf",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2026-06-16",
+        "sonDegisiklik": null,
+        "guncellik": "yayim-metni",
+        "guncellikNotu": "Senato kabulünün tarihi dosya adından alındı.",
+        "hamSha256": "478df3220fdc7df8cd1415f61d8510d1893739d142c69937ac57d805ef0c4653",
+        "metinSha256": "4e9580b2acd000bc31c6af599973d000fcf8f87caf08439e8b4bf23b7316feed",
+        "metinDepoda": false
+      }
+    ]
+  },
+  {
+    "id": "bau",
+    "ad": "BAHÇEŞEHİR ÜNİVERSİTESİ",
+    "resmiSayfa": "https://bau.edu.tr/icerik/2711-proje-tez-duyurusu",
+    "tezKilavuzu": {
+      "url": "https://bau.edu.tr/icerik/2711-proje-tez-duyurusu",
+      "not": "Tez duyurusu sayfası; kılavuzun kendisi okunamadı."
+    },
+    "duzeyNotlari": {
+      "drl": "Okunan yönetmelik lisans derecesiyle doktora için ayrı süre yazmaz; süreleri enstitünüze sorun."
+    },
+    "kaynaklar": [
+      {
+        "id": "bau-yonetmelik",
+        "ad": "Bahçeşehir Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği (RG 2.3.2025/32829)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.resmigazete.gov.tr/eskiler/2025/03/20250302-1.htm",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2025-03-02",
+        "sonDegisiklik": null,
+        "guncellik": "arama",
+        "guncellikNotu": "RG 14.5.2025/32900 dışında değişiklik arandı, bulunmadı; arama eksiksizliği kanıtlamaz.",
+        "hamSha256": "b98ebe47f06a9c211ff106054f8e5e33d5d5d44e513eb59de837a50bc7181e04",
+        "metinSha256": "eda4a8f251fb22924aedd794b42f4a865b123dc59929f64d6eb307e9dc3c2bbb",
+        "metinDepoda": true
+      },
+      {
+        "id": "bau-degisiklik-2025-05-14",
+        "ad": "Bahçeşehir Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinde Değişiklik (RG 14.5.2025/32900)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.resmigazete.gov.tr/eskiler/2025/05/20250514-4.htm",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2025-05-14",
+        "sonDegisiklik": null,
+        "guncellik": "yayim-metni",
+        "guncellikNotu": "35 ve 48 inci maddeleri değiştirir; buradaki değerlerin hiçbirini etkilemez.",
+        "hamSha256": "9d9d49e4625af00b6a62239ac2c11176072a481ebd40b23fce332c8b9dedcbb6",
+        "metinSha256": "b82ea04ae66ae70aee1ff98252c49eee18f1c1d32907013e3482a9f6450f788b",
+        "metinDepoda": true
+      }
+    ]
+  },
+  {
+    "id": "erciyes",
+    "ad": "ERCİYES ÜNİVERSİTESİ",
+    "resmiSayfa": "https://sbe.erciyes.edu.tr/tr/yonetmeliklerodmm0i95w2n",
+    "tezKilavuzu": {
+      "url": "https://sbe.erciyes.edu.tr/EditorUpload/Files/cc8aa012-c679-454e-8b44-2ad1062c7372.pdf",
+      "not": "Sosyal Bilimler Enstitüsünün kılavuzu, Temmuz 2023."
+    },
+    "duzeyNotlari": {},
+    "kaynaklar": [
+      {
+        "id": "erciyes-yonetmelik",
+        "ad": "Erciyes Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği (birleşik metin)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://sbe.erciyes.edu.tr/Dosya/MainContent/eru-lisansustu-yonetmelik-guncel.pdf",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2017-02-16",
+        "sonDegisiklik": "2025-08-24",
+        "guncellik": "birlesik-metin",
+        "guncellikNotu": "Enstitü sayfasına 6.1.2026 tarihinde konan metin.",
+        "hamSha256": "2b8a94a2848d24f90b6afca8cf01c09bc48ecd502162d533e3a1779eca745959",
+        "metinSha256": "d33318e4b5ad503cb62124c043b80630fcae9c009aeb3e4b58418f3668ec1379",
+        "metinDepoda": true
+      },
+      {
+        "id": "erciyes-tez-cikti-2024",
+        "ad": "Tez Çıktı Koşulları (27.06.2024 tarihli Senato kararı)",
+        "katman": "enstitu",
+        "birimler": [
+          "Atatürk İlkeleri ve İnkılâp Tarihi Enstitüsü",
+          "Eğitim Bilimleri Enstitüsü",
+          "Güzel Sanatlar Enstitüsü",
+          "Sosyal Bilimler Enstitüsü"
+        ],
+        "url": "https://sbe.erciyes.edu.tr/Dosya/MainContent/00d0a2de-4968-4743-8ba4-ac3e7451ba3d2024.pdf",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2024-06-27",
+        "sonDegisiklik": null,
+        "guncellik": "sayfa",
+        "hamSha256": "fb1835e239c7ef8d368aa89ed1f4863b3bfd47c265059202ad8d9622ca17b6a5",
+        "metinSha256": "8a16bda7c10f71d19030cf800c369edf6fb05610847d554a3e5c64e7396b4945",
+        "metinDepoda": false
+      },
+      {
+        "id": "erciyes-sbe-kilavuz",
+        "ad": "Sosyal Bilimler Enstitüsü tez kılavuzu (Temmuz 2023)",
+        "katman": "enstitu",
+        "birimler": ["Sosyal Bilimler Enstitüsü"],
+        "url": "https://sbe.erciyes.edu.tr/EditorUpload/Files/cc8aa012-c679-454e-8b44-2ad1062c7372.pdf",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2023-07",
+        "sonDegisiklik": null,
+        "guncellik": "sayfa",
+        "hamSha256": "8fe6d452a0ed5183b45d407588ede8d3958af87fe3ac9116a3bf5c68e6a53e30",
+        "metinSha256": "35f1337c2f8b4a46e6fe218c585aefb1e157f49573927d3a8bc660e4b503aa67",
+        "metinDepoda": false
+      }
+    ]
+  }
+]
