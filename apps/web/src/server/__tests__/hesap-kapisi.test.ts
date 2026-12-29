@@ -19,8 +19,8 @@ const adres = (d: string) =>
 const uclar = dosyalar.filter((d) => /(^|\/)route\.tsx?$/.test(d));
 const sayfalar = dosyalar.filter((d) => /(^|\/)page\.tsx?$/.test(d));
 
-/** Endpoints outside /api: a text file of a module with its own switch. */
-const API_DISI = ['/tespit/yazim-kurallari.md'];
+/** Endpoints outside /api: a text file of a module with its own switch, and the 404 the gate leads to. */
+const API_DISI = ['/tespit/yazim-kurallari.md', KAPALI_UC];
 /**
  * First segment of every page that stays without accounts: none of them reads a session or a database. A new page
  * belongs here, or under one of the closed roots of hesap-kapisi.ts.

@@ -18,8 +18,11 @@ export const ACIK_UCLAR: readonly string[] = ['/api/health', '/api/version'];
 export const ACIK_HESAP_SAYFASI = '/hesap/yz-anahtari';
 const KAPALI_KOKLER: ReadonlySet<string> = new Set(['giris', 'kayit', 'parola-sifirla', 'hesap', 'odeme']);
 
-/** Where a closed address is sent: a route that answers 404, and an address without a page. */
-export const KAPALI_UC = '/api/kapali';
+/**
+ * Where a closed address is sent: a route that answers 404 as the API does (outside /api, whose routes are the contract),
+ * and an address without a page.
+ */
+export const KAPALI_UC = '/kapali/uc';
 export const KAPALI_SAYFA = '/kapali';
 
 /** One spelling for all: decoded until nothing changes, `\` as `/`, no empty or dot segments, lower case. */
