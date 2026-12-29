@@ -19,6 +19,9 @@ import {
   butunIstemler,
   dali,
   hamYorumlar,
+  hazir,
+  kazu,
+  maskeOlc,
   oku,
   SET_YOLU,
   setHatalari,
@@ -169,6 +172,38 @@ test('a separate set is checked draft by draft, fills no threshold, and only fil
   const az = saglayici(kusursuz);
   await kos({ ...AYAR, enCok: 4 }, null, () => undefined, az.f);
   assert.equal(az.istekler.length, 4, 'a costly model is tried on a few drafts first');
+});
+
+test('nothing private goes out unseen, few questions are asked, and a cited author is told apart', async () => {
+  const m = await maskeOlc(set);
+  assert.deepEqual(m.acik, []);
+  assert.ok(m.gizli.length && m.sorulan.length && m.atif.length);
+  // An item counts as open, not as asked, when the page would say nothing about it.
+  const s = structuredClone(set);
+  bul(s, 'd29', (o) => (o.gizlenecek = o.atif ?? []));
+  assert.ok((await maskeOlc(s)).acik.length);
+
+  // The word that is asked about can be hidden, everywhere it stands.
+  for (const o of set.ornekler.filter((x) => m.sorulan.some((s) => s.startsWith(`${x.id}:`)))) {
+    const soz = m.sorulan.filter((s) => s.startsWith(`${o.id}:`)).map((s) => s.slice(o.id.length + 2));
+    const h = await kazu.hazirla(o.gorev, alanlari(o), baglami(o), dali(o), soz);
+    for (const s of soz) assert.ok(!h.istem.includes(s), `${o.id}: seçilen söz gizlenmedi`);
+  }
+
+  // Every needless question teaches the student to press on unread: at most two in the middle draft, over both sets.
+  const ayri = oku<OrnekSeti>(new URL('./ayri-1.json', import.meta.url));
+  const soru = await Promise.all(
+    [...set.ornekler, ...ayri.ornekler].map(async (o) => {
+      const h = await hazir(o);
+      return h.adaBenzeyen.length + h.uzunSayilar.length;
+    }),
+  );
+  soru.sort((a, b) => a - b);
+  assert.ok((soru[Math.floor(soru.length / 2)] ?? 9) <= 2, `soru sayıları: ${soru.join(' ')}`);
+
+  const { cikti } = calistir('olc.ts');
+  assert.match(cikti, /açık giden 0\./);
+  assert.match(cikti, /Atıf, bilerek açık: [1-9]/);
 });
 
 test('the recorded example passes without a key, fills no threshold, and a changed filter result is an error', () => {
