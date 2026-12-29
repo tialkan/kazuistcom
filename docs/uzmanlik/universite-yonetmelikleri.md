@@ -26,7 +26,7 @@ Süre üst sınırları (ders, azami, yeterlik, düzeltme) altı üniversitede o
 |---|---|---|---|---|---|---|
 | Yüksek lisansta savunma ya da teslim için yayın | tezden taslak makale, danışmana (16/2) | metinde yok | bildiri ya da makale kabulü (Esaslar 6-a) | bildiri, makale, çeviri vb. biri (28/4) | metinde yok | Senato listesinden biri (41/1) |
 | Doktorada yayın | alana göre WoS, Scopus, TR Dizin (27/2) | makale ya da kitap bölümü (53/16) | A1 dergide makale ve bildiri, ikisi de (Esaslar 18-a) | makale ya da kitap, kitap bölümü (39/1) | metinde yok | Senato listesinden biri (49/1) |
-| Benzerlik | %10 (Senato 2019) | enstitü koyabilir; SBE sınır koymadı | %20 ve üstünde enstitü yönetim kurulu karar verir | SBE %15, alıntılar dahil | okunmadı | SBE %30 |
+| Benzerlik | SBE %10 (sayfa 2019 Senato kararına dayanır; öteki enstitüler okunmadı) | enstitü koyabilir; SBE sınır koymadı | %20 ve üstünde enstitü yönetim kurulu karar verir | SBE %15, alıntılar dahil | okunmadı | SBE %30 |
 | Tez izleme raporu | 3 | 3 | 3 | 3 | 3 | 4 (49/1) |
 | Doktorada ders sayısı | 7 | 8 | 7 | 7 | 7 | 8 |
 | Doktorada danışman | 1. yarıyıl sonu | 2. yarıyıl sonu | yarıyıl yazmıyor | 1. yarıyıl sonu | metinde yok | kayıt döneminin başından |

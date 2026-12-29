@@ -41,14 +41,14 @@
     {
       "id": "ankara-sbe-tez-teslimi",
       "ad": "Tez savunması öncesi tezin enstitüye teslimi süreci (01.04.2019 tarihli Senato kararını aktaran sayfa)",
-      "katman": "universite",
-      "birimler": null,
+      "katman": "enstitu",
+      "birimler": ["Sosyal Bilimler Enstitüsü"],
       "url": "https://sosbilens.ankara.edu.tr/2018/04/06/tezli-yuksek-lisans-ve-doktora-programi-ogrencileri-icin-tez-savunmasi-oncesi-tezin-enstituye-teslimi-sureci/",
       "okumaTarihi": "2026-12-30",
       "ilkTarih": "2019-04-01",
       "sonDegisiklik": null,
       "guncellik": "sayfa",
-      "guncellikNotu": "Senato kararının kendisi okunmadı, enstitü sayfasındaki aktarımı okundu.",
+      "guncellikNotu": "Senato kararının kendisi okunmadı, Sosyal Bilimler Enstitüsü sayfasındaki aktarımı okundu; öteki enstitüler için doğrulanmadı.",
       "hamSha256": "63dcb50783a1a83a741f7ee3756ba33efc241f702a1d4937bfb0d128d0b5412c",
       "metinSha256": "ab970c0b04c1d5d983b08934cabfd8b5d68cdbdaa50ab3920b2b055a794ff746",
       "metinDepoda": false
@@ -952,8 +952,8 @@
         "durum": "var",
         "degerler": [
           {
-            "katman": "universite",
-            "birimler": null,
+            "katman": "enstitu",
+            "birimler": ["Sosyal Bilimler Enstitüsü"],
             "ozet": "Senato kararına göre tezinizin intihal tespit (Turnitin) oranı %10’u geçemez.",
             "sayi": 10,
             "birim": "yuzde",
@@ -970,8 +970,8 @@
         "durum": "var",
         "degerler": [
           {
-            "katman": "universite",
-            "birimler": null,
+            "katman": "enstitu",
+            "birimler": ["Sosyal Bilimler Enstitüsü"],
             "ozet": "Senato kararına göre tezinizin intihal tespit (Turnitin) oranı %10’u geçemez.",
             "sayi": 10,
             "birim": "yuzde",
@@ -988,8 +988,8 @@
         "durum": "var",
         "degerler": [
           {
-            "katman": "universite",
-            "birimler": null,
+            "katman": "enstitu",
+            "birimler": ["Sosyal Bilimler Enstitüsü"],
             "ozet": "Senato kararına göre tezinizin intihal tespit (Turnitin) oranı %10’u geçemez.",
             "sayi": 10,
             "birim": "yuzde",
