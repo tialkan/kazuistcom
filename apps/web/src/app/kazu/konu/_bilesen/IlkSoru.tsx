@@ -1,4 +1,5 @@
 import tr from '@kazuist/i18n/tr/kazu-konu.json';
+import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 import { Ornek } from './Ornek.tsx';
 
 const SIRA = Object.values(tr.sira);
@@ -47,6 +48,10 @@ export function IlkSoru() {
       </details>
       <p className="konu-tanitim">{tr.aciklama}</p>
       <p className="kazu-soluk konu-not">{tr.not}</p>
+      {/* No field in it: a file chosen before the page can open it would be lost. */}
+      <div className="konu-yedek">
+        <span className="kazu-metin-dugme kazu-yedekten">{yazim.yedek.ac}</span>
+      </div>
     </>
   );
 }

@@ -4,18 +4,17 @@ slug: aydinlatma
 route: /hukuki/aydinlatma
 lang: tr
 binding: true
-version: 2026-12-26.1
-date: 2026-12-26
+version: 2026-12-30.1
+date: 2026-12-30
 status: taslak
 consent_kind: aydinlatma
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 26 Aralık 2026. Bu sürüm yalnız ilk yayında gerçekten yapılan işlemeleri
-> anlatır (ADR-0047). Arama, kaynaklı özet, Kaydettiklerim, yazma araçları ve yargı kararları bölümü bu sürümde çıkarıldı;
-> kapalı bir özellik açılmadan önce satırı geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). İşlem sınırı
-> sayacına e-posta özeti yazıldı. Haklar bölümü ve onay sözleri Kurul'un 18 Şubat 2026 tarihli ve 2026/347 sayılı ilke
-> kararına göredir (RG 24/3/2026, 33203). Yurt dışı aktarım dayanağı (docs/kvkk/hetzner-standart-sozlesme-bildirimi.md)
-> tamamlanmadan bu metin yayımlanamaz; aşağıdaki işaretler bu yüzden açıktır.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre yazıldı (ADR-0049): yalnız sayfayı
+> göndermek için işlenen teknik bilgi ve bize gönderilen iletiler anlatılır. Hesaplı düzenin metni: content/hukuki/README.md, "Kapalı özellikler", C sürümü.
+> Haklar bölümü Kurul'un 18 Şubat 2026 tarihli ve 2026/347 sayılı ilke kararına göredir (RG 24/3/2026, 33203). Açık yer
+> tutucular: posta kutusunun sağlayıcısı ve KEP. KEP adresi yoksa onun satırı silinir. "Kaydetmeyiz" sözü provada
+> ölçülmeden yayımlanmaz (docs/runbook/ilk-kurulum.md, bölüm 7).
 
 Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi ve Aydınlatma
 Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ (RG 10/3/2018, 30356)
@@ -24,27 +23,25 @@ uyarınca hazırlanmıştır. Amacı sizi bilgilendirmektir; bu metni kabul etme
 ## 1. Veri sorumlusu
 
 Kulular Bilişim Teknolojileri Ltd. Şti. ("Kazuist"). MERSİS: 0591095454600001. Adres: Kızılırmak Mah. 1450 Sk. Hayat
-Plaza No: 16 Çankaya / Ankara. Telefon: +90 505 781 48 46. E-posta: teknoloji@kulular.com. KEP: {{KEP}}.
+Plaza No: 16 Çankaya / Ankara. Telefon: +90 505 781 48 46. E-posta: teknoloji@kulular.com.
+
+KEP: {{KEP}}
 
 ## 2. Hangi verileri, hangi amaçla ve hangi hukuki sebeple işliyoruz
 
+Sitede hesap yoktur. Yazdıklarınız sunucumuza gelmez.
+
 | Veri | Amaç | Hukuki sebep (KVKK m.5) |
 |---|---|---|
-| E-posta adresi, ad soyad | Hesap açma, adresin size ait olduğunu doğrulama, giriş, hizmet bildirimleri | Sözleşmenin kurulması ve ifası (m.5/2-c) |
-| Giriş bilgileri: parola özeti, geçiş anahtarı (passkey) açık anahtarı, iki adımlı doğrulama anahtarı (şifreli), e-postanıza gönderilen doğrulama kodu | Hesap güvenliği | m.5/2-c |
-| Oturum bilgisi: IP adresi, tarayıcı bilgisi, giriş yöntemi | Oturum yönetimi, kötüye kullanımın önlenmesi | Meşru menfaat (m.5/2-f) ve hukuki yükümlülük (m.5/2-ç) |
-| İşlem sınırı sayacı: IP adresi (IPv6'da adresin ilk 64 biti), hesap numarası ya da e-posta adresinin gizli anahtarla alınmış özeti. Özet, giriş, kod veya parola sıfırlama istenen adres için, o adresle hesap olmasa da tutulur | Kısa sürede çok sayıda istek gönderilmesini, bir adrese çok sayıda kod iletisi gitmesini ve parola denemelerini önlemek; sayaç en çok bir gün tutulur | m.5/2-f |
-| edu.tr e-posta adresi ve doğrulama kaydı | Öğrenci olduğunuzun doğrulanması | m.5/2-c |
-| Hedef meslek, görünüm, hitap ve bildirim tercihleri | Kişiselleştirme | m.5/2-c |
-| Kabul ettiğiniz kullanım koşullarının ve size sunulan aydınlatma metninin sürümü ve tarihi; 18 yaş beyanınız; verdiğiniz veya geri aldığınız izinler | Sözleşmenin, bilgilendirmenin ve izinlerin ispatı | m.5/2-ç ve m.5/2-e |
-| Silme listesi: silinmesi istenen hesabın numarası, isteğin ve silmenin tarihi (ad ve e-posta yok) | Yedekten geri dönülürse hesabı yeniden silmek; süresi [gizlilik politikasının](/hukuki/gizlilik) 3. bölümünde | m.5/2-ç |
-| KVKK başvurusu (kimlik numarası şifreli saklanır), kaldırma talebi | Taleplerin sonuçlandırılması | m.5/2-ç ve m.5/2-e |
+| IP adresiniz ve tarayıcınızın sayfayı isterken gönderdiği teknik bilgi (istenen adres, tarayıcı türü gibi) | Sayfayı size göndermek ve sitenin çalışmasını sağlamak. Bu bilgi yalnız istek sürerken işlenir; IP adresinizi kaydetmeyiz, erişim kaydı tutmayız | Meşru menfaat (m.5/2-f) |
+| KVKK başvurunuzda, kaldırma talebinizde ya da bize yazdığınız başka bir iletide bulunan bilgiler: adınız, iletişim bilgileriniz, varsa kimlik numaranız ve yazdıklarınız | Talebinizi cevaplamak ve cevapladığımızı gösterebilmek. Süresi [gizlilik politikasının](/hukuki/gizlilik) 3. bölümünde | Hukuki yükümlülük (m.5/2-ç) ve bir hakkın kurulması, kullanılması ya da korunması (m.5/2-e) |
 
 ### Yalnız cihazınızda kalanlar
 
 Aşağıdakiler tarayıcınızda durur ve bize gönderilmez. "Kazu'ya sor" dediğinizde metninizin nereye gittiği 4. bölümdedir.
 
-- yazım masasındaki (/kazu) taslağınız, tez yol haritanız (/kazu/yol) ve düzeltme listeniz,
+- yazım masasındaki (/kazu) taslağınız, tez yol haritanız (/kazu/yol), konu bulma sayfasına (/kazu/konu) yazdıklarınız ve
+  düzeltme listeniz,
 - yapay zekâ kullanım kaydınız ve üniversitenizin yapay zekâ kuralı için verdiğiniz cevap,
 - rehberlerdeki işaretleriniz,
 - kendi yapay zekâ anahtarınız.
@@ -56,15 +53,15 @@ bu kişileri tanıtan bilgileri çıkarın ya da kod adıyla değiştirin.
 
 ## 3. Toplama yöntemi
 
-Veriler; kayıt, giriş ve hesap formlarından, ürün içindeki işlemlerinizden, çerezlerden ve bize gönderdiğiniz
-e-postalardan elektronik ortamda toplanır.
+Teknik bilgi, sayfayı açtığınızda tarayıcınızdan otomatik olarak gelir. Öteki bilgiler sizin gönderdiğiniz e-postadan,
+mektuptan ya da KEP iletisinden alınır. Sitede form yoktur, çerez kullanılmaz.
 
 ## 4. Kimlere aktarılır
 
-- Barındırma: Hetzner Online GmbH (Almanya). Kazuist'in uygulaması, veri tabanı ve dosya deposu Almanya'daki bir
-  Hetzner veri merkezinde çalışır; bu bir yurt dışı aktarımdır (5. bölüm).
-- Yedekleme: {{YEDEK_SAGLAYICI_VE_KONUMU}}.
-- E-posta gönderim sağlayıcısı {{EPOSTA_SAGLAYICI_VE_KONUMU}}.
+- Barındırma: Hetzner Online GmbH (Almanya). Site, bu şirketin Nürnberg'deki veri merkezinde kiraladığımız sunucuda
+  çalışır. IP adresini kaydetmediğimiz sözü bu sunucu içindir; Hetzner'in kendi ağında ne tuttuğunu biz belirlemeyiz.
+- E-posta: teknoloji@kulular.com kutusunu barındıran sağlayıcı {{EPOSTA_KUTUSU_SAGLAYICISI_VE_ULKESI}}. Yalnız bize
+  e-posta gönderirseniz iletiniz bu sağlayıcıya ulaşır.
 - Kanunen yetkili kamu kurumları.
 
 ### Kendi yapay zekâ anahtarınızı kullanırsanız
@@ -84,24 +81,22 @@ Ayrıntı: [Yapay zekâ politikası](/hukuki/yapay-zeka).
 
 ## 5. Yurt dışına aktarım
 
-Barındırma hizmeti nedeniyle 2. bölümdeki tabloda yazan veriler Almanya'daki veri merkezinde işlenir. Bu
-aktarım KVKK m.9/4-(c) uyarınca Kişisel Verileri Koruma Kurulu'nun ilan ettiği standart sözleşmeyle (veri
-sorumlusundan veri işleyene, Standart Sözleşme 2) yapılır; sözleşme imzaların tamamlanmasından itibaren beş iş günü
-içinde Kurum'a bildirilir (KVKK m.9/5). Kazuist, bu sözleşme imzalanıp Kurum'a bildirilmeden hizmette kişisel veri
-işlemez [DOĞRULANACAK: Hetzner ile Standart Sözleşme 2'nin imzalandığı ve Kurum'a bildirildiği; imza alınamazsa bu
-bölüm başka bir m.9 yoluna göre yeniden yazılır].
+Site Almanya'daki bir sunucuda çalışır. Bu yüzden bir sayfayı açtığınızda IP adresiniz ve tarayıcınızın gönderdiği
+teknik bilgi Almanya'ya ulaşır ve orada işlenir. Bu bilgiyi alan, sunucuyu işleten Hetzner Online GmbH'dir. Kişisel
+Verileri Koruma Kurulu yeterli korumanın bulunduğu ülkeleri henüz belirlememiştir; bu, Almanya için de geçerlidir.
 
-E-posta sağlayıcısı ve yedek deposu için kullanılan yol, sağlayıcı seçilince bu bölüme yazılır [DOĞRULANACAK:
-docs/kvkk/aktarim.md tablosundaki açık satırlar].
+Bize e-posta gönderirseniz iletiniz 4. bölümde yazan e-posta sağlayıcısının sunucularında işlenir. E-posta kullanmak
+istemezseniz başvurunuzu mektupla gönderebilirsiniz.
+
+"Kazu'ya sor" dediğinizde metniniz tarayıcınızdan ABD'ye gider; ayrıntısı 4. bölümdedir.
 
 ## 6. Haklarınız ve başvuru
 
-Kanun'un 11. maddesi kapsamındaki haklarınız için bize başvurabilirsiniz. Başvurunuzu [başvuru formu](/hukuki/basvuru)
-ile, hesabınızdan (/hesap/kvkk) veya sistemimizde kayıtlı e-posta adresinizden teknoloji@kulular.com adresine
-iletebilirsiniz. Yazılı başvuru adresimiz 1. bölümdedir.
+Kanun'un 11. maddesi kapsamındaki haklarınız için bize başvurabilirsiniz. Başvuru yolları ve yazmanız gereken bilgiler
+[başvuru sayfasındadır](/hukuki/basvuru). Yazılı başvuru adresimiz 1. bölümdedir.
 
 Başvurular talebin niteliğine göre en kısa sürede ve en geç otuz gün içinde ücretsiz sonuçlandırılır (KVKK m.13/2).
 Başvurunuz reddedilir, cevap yetersiz bulunur veya süresinde cevap verilmezse Kişisel Verileri Koruma Kurulu'na
 şikâyette bulunabilirsiniz (KVKK m.14).
 
-Güncelleme tarihi: 26 Aralık 2026.
+Güncelleme tarihi: 30 Aralık 2026.

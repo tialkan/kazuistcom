@@ -5,6 +5,9 @@ imza tarihi eklendi; öncesi 2026-12-23, taslak 2). Uyum garantisi vermez; hukuk
 Bu ajan hiçbir sözleşme imzalamaz, Hetzner'a yazmaz ve Kurum'a bildirim göndermez; aşağıdaki her gönderim ve imza
 Tarık'ındır.
 
+**30 Aralık 2026:** ilk yayın hesapsızdır (ADR-0049). Bu liste ilk yayının ön koşulu değildir; hesap ya da sunucuda başka bir
+saklama açılmadan önce yapılır.
+
 Neden: ADR-0030 "Sonuçlar ve koşullar" madde 1 ve ADR-0033 ön koşul 1; ADR-0038 madde 8 dar çekirdekli yayında da
 hesap açıldığı için koşulun aynen geçerli olduğunu yazar. Bu adım tamamlanmadan üretimde kişisel veri işlenmez, DNS
 geçişi yapılmaz. Ayrıntılı değerlendirme: `aktarim.md`.
@@ -15,7 +18,7 @@ geçişi yapılmaz. Ayrıntılı değerlendirme: `aktarim.md`.
 |---|---|---|
 | 6698 sayılı Kanun m.9/4-(c) | Yeterlilik kararı yoksa, Kurul'un ilan ettiği standart sözleşme uygun güvencedir (m.5 veya m.6 şartından biri ve ilgili kişinin aktarılan ülkede hak arama imkânı ile birlikte) | mevzuat.gov.tr, MevzuatMetin/1.5.6698.pdf |
 | 6698 m.9/5 | "Standart sözleşme, imzalanmasından itibaren beş iş günü içinde veri sorumlusu veya veri işleyen tarafından Kuruma bildirilir." | Aynı PDF |
-| 6698 m.18/1-(d) ve m.18/2 | m.9/5 bildirimini yapmayan veri sorumlusu veya veri işleyene 50.000 TL'den 1.000.000 TL'ye kadar idari para cezası (7499 sayılı Kanunla eklendi, 2/3/2024) | Aynı PDF. Tutarlar kanun metnindekidir. 2026 tutarı 90.308 TL ile 1.806.177 TL (Kurum'un ceza tablosu, 25 Aralık 2026'da okundu: kvkk.gov.tr/SharedFolderServer/CMSFiles/MTY5NTUyNTRkNDkxNGY.pdf); 2027 tablosu Ocak 2027'de yayımlanır |
+| 6698 m.18/1-(d) ve m.18/2 | m.9/5 bildirimini yapmayan veri sorumlusu veya veri işleyene idari para cezası (7499 sayılı Kanunla eklendi, 2/3/2024) | Aynı PDF |
 | Yönetmelik (RG 10/7/2024, 32598) m.14/3 | Standart sözleşme hiçbir değişiklik yapılmadan kullanılır; yabancı dilde de akdedilirse Türkçe metin esas alınır | resmigazete.gov.tr/eskiler/2024/07/20240710-2.htm |
 | Yönetmelik m.14/4 | Taraflarca veya temsile ve imzaya yetkili kişilerce imzalanması zorunlu | Aynı |
 | Yönetmelik m.14/5 | İmzaların tamamlanmasından itibaren beş iş günü içinde fiziken, KEP adresiyle ya da Kurul'un belirlediği diğer yöntemlerle bildirilir; bildirimi kimin yapacağı belirlenmemişse veri aktaran bildirir | Aynı |

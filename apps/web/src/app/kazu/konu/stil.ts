@@ -8,7 +8,7 @@ export const KONU_STILI = `
 .konu-ic {
   max-width: 640px;
   margin: 0 auto;
-  padding: 16px 16px 40px;
+  padding: 16px;
 }
 .kazu-konu h1 {
   margin: 0 0 8px;
@@ -103,6 +103,26 @@ export const KONU_STILI = `
 }
 .konu-ic .konu-not {
   margin-top: 12px;
+}
+.konu-yedek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  /* the age and both buttons on one line of a narrow phone */
+  font-size: 0.875rem;
+}
+.konu-ic .konu-yedek .kazu-yedek,
+.konu-yedek .kazu-metin-dugme {
+  font-size: inherit;
+}
+.konu-ic .konu-yedek .kazu-yedek,
+.konu-yedek .kazu-yedekten {
+  margin: 0;
+}
+.konu-ic .konu-yedek [role='status'] {
+  flex-basis: 100%;
+  margin: 0;
 }
 .konu-ornek {
   margin: 0;
@@ -206,7 +226,7 @@ export const KONU_STILI = `
 @media (min-width: 48rem) {
   .konu-ic {
     max-width: 760px;
-    padding-top: 32px;
+    padding: 32px 16px 40px;
   }
   .kazu-konu h1 {
     font-size: var(--kz-text-3xl);

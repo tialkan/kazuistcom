@@ -4,14 +4,14 @@ slug: kaldirma
 route: /hukuki/kaldirma
 lang: tr
 binding: true
-version: 2026-12-26.1
-date: 2026-12-26
+version: 2026-12-30.1
+date: 2026-12-30
 status: taslak
 ---
 
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 26 Aralık 2026. İlk yayında yargı kararı ve makale gösterilmediği için
-> (ADR-0047) karar ve resmî kaynak maddeleri çıkarıldı; karar yayımlanmadan önce geri eklenir (content/hukuki/README.md,
-> "Kapalı özellikler"). Sitede talep formu yoktur, başvuru yolu e-postadır.
+> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre gözden geçirildi (ADR-0049). Karar ve
+> resmî kaynak maddeleri karar yayımlanmadan önce geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). 72 saatlik söz,
+> kutuyu her gün okuyan kişi belli olmadan yayımlanmaz.
 
 Dayanak: 5846 sayılı Fikir ve Sanat Eserleri Kanunu; KVKK m.11 ve m.13 (başvuru en geç otuz gün içinde
 ücretsiz sonuçlandırılır, m.13/2).
@@ -28,7 +28,7 @@ göremeyiz ve kaldıramayız.
 
 teknoloji@kulular.com adresine e-posta gönderin. Talepte: ilgili sayfanın bağlantısı, gerekçe, iletişim
 e-postası; telif talebinde hak sahipliğinize ilişkin bilgi. Kişisel veriye ilişkin talepleri
-[KVKK başvuru formu](/hukuki/basvuru) yoluyla da iletebilirsiniz.
+[KVKK başvuru sayfasındaki](/hukuki/basvuru) yollarla da iletebilirsiniz.
 
 ## 3. Süreç ve süreler
 
@@ -38,4 +38,4 @@ e-postası; telif talebinde hak sahipliğinize ilişkin bilgi. Kişisel veriye i
    gerekçe yazılı olarak veya elektronik ortamda bildirilir.
 4. Sonuç: kalıcı kaldırma, düzeltme veya gerekçeli ret. Kişisel veriye ilişkin retten sonra Kişisel Verileri Koruma
    Kurulu'na şikâyet hakkınız saklıdır (KVKK m.14).
-5. Kararı ve gerekçesini kaydederiz.
+5. Talebi, kararı ve gerekçesini kaydeder, sonuçtan sonra üç yıl saklarız.

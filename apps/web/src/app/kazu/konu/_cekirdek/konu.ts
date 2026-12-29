@@ -39,7 +39,7 @@ export interface Aday {
 /** A sentence that lost its place: the same answer was changed in two tabs, or a question left the road map. */
 export interface Kalan {
   id: string;
-  neden: 'sekme' | 'yol';
+  neden: 'sekme' | 'yol' | 'yedek';
   aday: string;
   alan: Alan;
   metin: string;
@@ -141,7 +141,7 @@ function kalanCoz(v: unknown): Kalan | null {
   if (!x || !alan || typeof x.id !== 'string' || typeof x.metin !== 'string') return null;
   return {
     id: x.id,
-    neden: x.neden === 'yol' ? 'yol' : 'sekme',
+    neden: x.neden === 'yol' || x.neden === 'yedek' ? x.neden : 'sekme',
     aday: typeof x.aday === 'string' ? x.aday : '',
     alan,
     metin: x.metin,
@@ -228,6 +228,40 @@ export function birlestir(taban: KonuKaydi, burada: KonuKaydi, orada: KonuKaydi)
   return adaySec({ ...orada, ...burada, adaylar, kalanlar: [...kalanlar, ...ayri] }, secilen ?? null);
 }
 
+/** Nothing of the student's own is in it. */
+export const bosMu = (k: KonuKaydi): boolean =>
+  !k.kalanlar.length &&
+  k.adaylar.every((a) => !kacCevap(a) && !Object.keys(a.is).length && !Object.keys(a.denetim).length);
+
+/**
+ * The candidates of a backup beside the ones here. Nothing here is replaced: an answer that reads differently in the file is
+ * set aside, and the marks of a candidate that is here already stay as they are, since the file may be the older one.
+ * Returns `burada` itself when the file brings nothing new.
+ */
+export function yedektenEkle(burada: KonuKaydi, gelen: KonuKaydi): KonuKaydi {
+  if (bosMu(burada)) return bosMu(gelen) ? burada : gelen;
+  const m = birlestir(bosKayit(), burada, gelen);
+  const buradaki = new Map(burada.adaylar.map((a) => [a.id, a]));
+  const adaylar = [
+    ...burada.adaylar.map((a) => ({ ...a, cevap: m.adaylar.find((x) => x.id === a.id)?.cevap ?? a.cevap })),
+    ...m.adaylar.filter((a) => !buradaki.has(a.id)),
+  ];
+  const bilinen = new Set([...burada.kalanlar, ...gelen.kalanlar].map((x) => x.id));
+  const yeri = (x: Kalan) => JSON.stringify([x.aday, x.alan, x.metin]);
+  const duran = new Set(burada.kalanlar.map(yeri));
+  const kalanlar = [
+    ...burada.kalanlar,
+    ...m.kalanlar
+      .filter((x) => !burada.kalanlar.some((y) => y.id === x.id) && !duran.has(yeri(x)))
+      .map((x) => (bilinen.has(x.id) ? x : { ...x, neden: 'yedek' as const })),
+  ];
+  const yeni =
+    adaylar.length > burada.adaylar.length ||
+    kalanlar.length > burada.kalanlar.length ||
+    adaylar.some((a) => ALANLAR.some((x) => cevabi(a, x) !== cevabi(adayi(burada, a.id), x)));
+  return yeni ? { ...burada, adaylar, kalanlar } : burada;
+}
+
 /** `okunamadi`: a record this version cannot read lies there. `yazilamadi`: the newest words are only on this page. */
 export interface KonuDurumu {
   kayit: KonuKaydi;
@@ -245,6 +279,8 @@ export interface KonuDeposu {
   yenidenBasla(): boolean;
   /** The copies of such records. */
   ayrilanlar(): string[];
+  /** Keeps one more copy; false when it could not be read back. */
+  ayir(metin: string): boolean;
   ayrilanlariSil(): void;
 }
 
@@ -348,6 +384,7 @@ export function konuDeposu(depo = tarayiciDeposu()): KonuDeposu {
       return true;
     },
     ayrilanlar,
+    ayir,
     ayrilanlariSil() {
       try {
         depo?.setItem(AYRI_ANAHTARI, '[]');

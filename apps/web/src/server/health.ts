@@ -1,6 +1,6 @@
 import type { Health } from '@kazuist/contracts';
 import { logEvent } from '@kazuist/log';
-import { uretimMi } from '../app/(kabuk)/_kabuk/yayin.ts';
+import { hesapAcik, uretimMi } from '../app/(kabuk)/_kabuk/yayin.ts';
 import { missingEnv, staffNoticeEmail } from './env.ts';
 
 /** A dependency probe resolves when reachable and rejects otherwise. */
@@ -14,6 +14,7 @@ export type Ping = () => Promise<void>;
  * (docs/runbook/izleme.md). A missing MAIL_SMTP_URL is a configuration error and stays 503 (server/env.ts).
  * In production "ok" also needs STAFF_NOTICE_EMAIL: without it nobody hears that a KVKK application or a takedown
  * request with a legal deadline has arrived, while every page works.
+ * The release without accounts (ADR-0049) has none of them: a process that answers is healthy, and nothing is probed.
  */
 export interface HealthDeps {
   database: Ping;
@@ -71,6 +72,7 @@ export async function checkHealth(
   env: Record<string, string | undefined> = process.env,
   d: HealthDeps = currentHealthDeps(),
 ): Promise<{ status: number; body: Health }> {
+  if (!hesapAcik(env)) return { status: 200, body: { status: 'ok' } };
   const missing = missingEnv(env);
   if (missing.length > 0) {
     warnMissing(missing);

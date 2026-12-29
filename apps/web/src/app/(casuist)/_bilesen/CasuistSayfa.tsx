@@ -15,22 +15,13 @@ export function casuistMetadata(anahtar: CasuistAnahtari, ek: Partial<Metadata> 
  * Protected Casuist page (Ek H): the archived text verbatim inside the new design system,
  * with the original section navigation. Only company particulars and legal links are updated.
  */
-export function CasuistSayfa({
-  anahtar,
-  ust,
-  gezinmesiz = false,
-}: {
-  anahtar: CasuistAnahtari;
-  ust?: ReactNode;
-  /** Hide the Casuist section navigation (product legal pages reuse the archived text). */
-  gezinmesiz?: boolean;
-}) {
+export function CasuistSayfa({ anahtar, ust }: { anahtar: CasuistAnahtari; ust?: ReactNode }) {
   const s = casuistSayfalari[anahtar];
   const t = ortak();
   const metin = { yerTutucu: t.casuist.gorselYerTutucu, gorselAlt: t.casuist.gorselAlt };
   return (
     <div className="casuist">
-      {s.nav.length > 0 && !gezinmesiz ? (
+      {s.nav.length > 0 ? (
         <div className="casuist-ust">
           <div className="casuist-ust__ic">
             <Link href="/tr" className="casuist-marka">

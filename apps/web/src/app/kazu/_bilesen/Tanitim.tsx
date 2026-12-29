@@ -1,3 +1,6 @@
+import Link from 'next/link';
+import { ortak } from '@kazuist/i18n';
+
 /**
  * What Kazu is and is not, in the server's HTML: the first page a beginner reads says it before any script runs. It
  * has no state, so the pages pass it to the client components as a node.
@@ -14,6 +17,12 @@ export function Tanitim({ metin }: { metin: { etiket: string } & Record<string, 
           <p>{b.metin}</p>
         </div>
       ))}
+      {/* Who publishes the site: this layer covers the footer that carries the link on the other pages. */}
+      <p>
+        <Link href="/hukuki/uyari" prefetch={false}>
+          {ortak().hukuki.belge.uyari}
+        </Link>
+      </p>
     </section>
   );
 }

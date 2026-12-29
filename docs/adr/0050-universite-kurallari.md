@@ -1,0 +1,32 @@
+# ADR-0050: Üniversite kuralları kaynaklı ve sürümlü bir veri kümesidir
+
+- Tarih: 2026-12-30
+- Durum: Kabul. Tarık 30 Aralık 2026'da öğrencinin üniversitesini ve bölümünü seçince kurallarını görmesini istedi; uygulama biçimi
+  orkestranın kararıdır, geri alınabilir.
+- İlgili: ADR-0041, ADR-0048, ADR-0049; `docs/yol-haritasi.md` bölüm 7 madde 5'in yerine geçer
+
+## Bağlam
+
+Yol haritası bugün yalnız YÖK'ün çerçeve yönetmeliğindeki üst sınırları bilir. Üniversite daha kısa süre, yayın şartı, benzerlik sınırı ya
+da farklı bir teslim sırası koyabilir. Yanlış bir süre öğrencinin ilişiğinin kesilmesine yol açabilir; bu yüzden eksik kural, yanlış
+kuraldan iyidir.
+
+## Karar
+
+1. Kurallar `content/kurum/` altında, üniversite başına bir dosyada durur. Her değerin yanında kaynak adresi, madde ya da sayfa, metinden
+   birebir alıntı ve okuma tarihi vardır. Alıntısı kaynak metinde bulunamayan değer yayına girmez; bunu test denetler.
+2. Her değer iki kez, birbirinden bağımsız okunur. İki okuma ayrılırsa değer yazılmaz, "enstitünüze sorun" denir.
+3. Katmanlar: YÖK yönetmeliği, üniversite yönetmeliği, enstitü yönergesi ve tez kılavuzu, varsa anabilim dalı kuralı. Dar olan geçerlidir.
+   Hangi katmanın okunduğu ekranda yazar; bölüm düzeyinde kural bulunamadıysa bu da söylenir.
+4. Kapsam adım adım büyür. Bütün üniversiteler listede çıkar. Yönetmeliği okunmamış üniversitede YÖK'ün sınırları, resmî sayfanın
+   bağlantısı ve öğrencinin kendi kuralını yazabileceği alan gösterilir. Okunmamış kural varmış gibi gösterilmez.
+5. Veri 180 günden eskiyse ekranda uyarı çıkar. Son söz her zaman enstitünündür ve bu cümle süre gösterilen her yerde durur.
+6. Seçim yalnız tarayıcıda saklanır. Hangi üniversitenin seçildiği sunucudan istenen dosya adından anlaşılmamalıdır; kural paketi tek parça
+   yüklenir. Seçim, öğrenci ayrıca istemedikçe yapay zekâya gönderilmez.
+7. Yönetmelikler resmî yayın organından ve üniversitenin kendi sitesinden okunur. Kimlik gizleyerek ya da engel aşarak veri alınmaz.
+   Kural değerini yapay zekâ üretmez; ajan okuması alıntıyla ve ikinci okumayla doğrulanır.
+
+## Sonuçlar
+
+- Sözleşme ve veri tabanı değişmez; veri derlemeye girer, hesapsız yayınla uyumludur.
+- Bakım işi doğar: her yarıyıl başında kaynaklar yeniden okunur.

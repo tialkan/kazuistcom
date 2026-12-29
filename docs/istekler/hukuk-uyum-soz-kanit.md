@@ -1,8 +1,8 @@
 # Hukuki metinlerdeki sözler ve kanıtları
 
-hukuk-uyum, 26 Aralık 2026 (yol haritası H8). Metin sürümü 2026-12-26.1, taslak. Kod `hukuk-uyum/tek-surum` dalında okundu;
-birim testleri 26 Aralık 2026'da birleşik dalda geçti, e2e testleri CI koşar; kanıt sütunu sözü hangi testin tuttuğunu gösterir. Metin ya da kod değişince satır
-aynı değişiklikte güncellenir. `content/hukuki/README.md`'deki eski tablonun yerine geçer.
+hukuk-uyum, 30 Aralık 2026. Metin sürümü 2026-12-30.1, taslak (hesapsız ilk yayın, ADR-0049). 26 Aralık'taki satırların dosya ve
+satır numaraları yeniden okunmadı. Yeni satırların kanıtı `altyapi/hesapsiz` ve `tez-danismani/konu-yedegi` birleşince yazılır.
+Metin ya da kod değişince satır aynı değişiklikte güncellenir. `content/hukuki/README.md`'deki eski tablonun yerine geçer.
 
 Yol kısaltmaları: `K/` = `apps/web/src/app/kazu/_cekirdek/`, `B/` = `apps/web/src/app/kazu/_bilesen/`, `A/` =
 `apps/web/src/server/auth/`, `G/` = `packages/ai-gateway/`, `E/` = `tests/e2e/specs/`.
@@ -10,6 +10,21 @@ Yol kısaltmaları: `K/` = `apps/web/src/app/kazu/_cekirdek/`, `B/` = `apps/web/
 Durum: **test** (bir test düşer), **kod** (kod okumasıyla doğrulandı, onu tutan test gösterilmedi), **kurulumda** (sunucu
 kurulunca denetlenir), **elle** (ekibin yapacağı iş; kodda karşılığı yok), **kanıt yok** (yayından önce karar ister). "Elle" ve "kurulumda" satırlarının da bugün kanıtı yoktur: ilki
 ekibin taahhüdü, ikincisi kurulumda denetlenecek ayardır.
+
+## Hesapsız ilk yayın (30 Aralık 2026)
+
+| Söz | Metin | Kanıt | Durum |
+|---|---|---|---|
+| Hesap yok; kayıt, giriş ve uçlar kapalı | aydinlatma 2, gizlilik 1, kosullar 4 | ADR-0049 madde 1; `altyapi/hesapsiz` | kanıt yok; kod birleşince test |
+| IP adresini kaydetmeyiz, erişim kaydı tutmayız | aydinlatma 2, gizlilik 1 | `docs/runbook/ilk-kurulum.md`, "Erişim günlüğü" ve bölüm 7 | kurulumda; provada ölçülmeden yayımlanmaz |
+| Hata kaydında IP ve yazılanlar yok | gizlilik 2 | `packages/log/src/index.ts` `logRequestError` | kod; provada kaydın kendisine bakılır |
+| Sunucuda kullanıcı veri tabanı yok | gizlilik 1 ve 3 | ADR-0049 madde 3 | kurulumda |
+| Çerez yok | aydinlatma 3, cerezler 1 | Provada tarayıcıda ölçülür | kurulumda |
+| Site Nürnberg'de, Hetzner'de çalışır | uyari, aydinlatma 4 ve 5, gizlilik 1 | ADR-0049 madde 4 | kurulumda; sunucu başka yerde açılırsa üç metin değişir |
+| Posta kutusunun sağlayıcısı | aydinlatma 4 | Bilinmiyor | kanıt yok; yer tutucu yayını durdurur |
+| Konu bulma yanıtları yedek dosyasına girer | cerezler 2 | `tez-danismani/konu-yedegi` | kanıt yok; o iş birleşmeden metin yayımlanmaz |
+| Başvuru kaydı üç yıl; kimlik numarası sonuçta silinir | gizlilik 3, basvuru, kaldirma 3 | `docs/kvkk/envanter.md` A2 | elle; süre onayı bekliyor |
+| Değişiklik sitede duyurulur | gizlilik 7, kosullar 9 | Duyuru alanı yok | elle |
 
 ## Kazu'ya sor
 
@@ -35,7 +50,7 @@ ekibin taahhüdü, ikincisi kurulumda denetlenecek ayardır.
 | Tanıdığı biçimdeki kimlik no, telefon, e-posta, IBAN, kart no ve plaka etiketlenir | yapay-zeka 3 | `G/src/pii.ts` `RULES`; `G/test/pii-variants.test.ts`, `G/test/telefon-uzun-sayi.test.ts`, `G/test/plaka-kunye.test.ts` | test |
 | Gönderimden önce ikinci denetim; tanıdığı tanımlayıcı kalmışsa istek gitmez | yapay-zeka 4, aydinlatma 4 | `G/src/byok/client.ts:138`, `G/src/byok/client.ts:277`; `G/test/browser.test.ts:403` | test |
 | Adlar unvanla ya da bilinen ön adla tanınır; gerisi kaçabilir | yapay-zeka 3 | `packages/casuist/src/answer/names.ts` | kod |
-| Adres, doğum tarihi, öğrenci no ve dosya no maskelenmez | yapay-zeka 3 | `G/src/pii.ts` (kural yok); `packages/i18n/tr/kazu.json:933` ekranda da söyler | kod |
+| Dosya no maskelenmez; adres, doğum tarihi ve öğrenci no yalnız tanınan biçimde maskelenir | yapay-zeka 3 | `G/src/pii.ts` (kural yok); `packages/i18n/tr/kazu.json:933` ekranda da söyler | kod |
 | Etiketlerin karşılığı yalnız tarayıcı belleğinde | yapay-zeka 3 | `K/yorum.ts:139` (dönen nesnede; depoya yazan kod yok) | kod |
 | Masada yalnız seçilen bölüm ve iddia gider | yapay-zeka 4 | `E/kazu-sor.spec.ts:137` | test |
 | Dipnot metni gitmez | yapay-zeka 4 | `K/__tests__/yorum.test.ts:501`; `E/kazu-sor.spec.ts:304` | test |
@@ -60,18 +75,17 @@ ekibin taahhüdü, ikincisi kurulumda denetlenecek ayardır.
 | Son açılan adım yeni çalışmada silinir | cerezler 2 | `E/kazu-duzeltme.spec.ts:214` | test |
 | Yedek masadan ya da yol haritasından indirilir | gizlilik 4 | `E/kazu-kayip.spec.ts:299`; `E/kazu-duzeltme.spec.ts:193` | test |
 | Yol haritası kaydının öteki alanları (program, yarıyıl, kararlar, izin bilgileri, yanıtlar) | cerezler 2 | `K/yolculuk.ts`; `E/kazu-yol.spec.ts:223`, `E/kazu-yol.spec.ts:240` | kod; iki alan test |
-| Analitik paneli metni | cerezler 3 ve 4 | Panel yok; metin analitik açılırsa uygulanır diye yazıyor | uygulanmıyor |
 | Tablodaki anahtarlar koddakilerle aynıdır | cerezler 2 | `apps/web/test/cerez-anahtarlari.test.ts:44` | test |
 | Taslak, yol haritası, rehber işaretleri cihazda kalır | gizlilik 1 ve 3, aydinlatma 2, kosullar 7 | `infra/docker-compose.launch.yml:183`; `apps/web/src/app/rehberler/_alan/ilerleme.ts` | kod |
 | Düzeltme listesi: en çok 300 satır, sağlayıcıya ve hesaba gitmez, yedeğe girer | cerezler 2, gizlilik 1 | `K/__tests__/duzeltme.test.ts:52`; `E/kazu-duzeltme.spec.ts:137`, `E/kazu-duzeltme.spec.ts:321` | test |
 | Kullanım kaydı en çok 1.000 satır | cerezler 2 | `K/yz-kayit.ts:10` | kod |
 | `kazu.yol.v1`: yönteminiz, veri toplama ve çözümleme notlarınız | cerezler 2 | `K/yolculuk.ts` `YONTEM`, `VERI`; kaydın yazıldığı: `E/kazu-veri.spec.ts:43`; sağlayıcıya ve sunucuya gitmediği: `E/kazu-veri.spec.ts:99` | test |
-| Çıkış ve hesap silme bu kayıtları kaldırmaz | cerezler 2, gizlilik 3 | `kazu.` anahtarlarını temizleyen kod yok | kod |
-| Dört giriş çerezi, süreleri; "Beni hatırla" boşsa oturum en geç bir günde biter | cerezler 1 | `A/auth.ts:202`; `A/__tests__/beni-hatirla.test.ts:277` (kutu boş), `A/__tests__/beni-hatirla.test.ts:286` (kutu işaretli); `E/hesap.spec.ts:378` | test |
-| Çerezler HttpOnly, Secure, SameSite=Lax | cerezler 1, gizlilik 2 | `A/auth.ts:204`; `E/hesap.spec.ts:24` | test; Secure yalnız üretimde |
+| Kayıtlar yalnız tarayıcı verileri silinince gider | cerezler 2, gizlilik 3 | `kazu.` anahtarlarını temizleyen kod yok | kod |
 | Reklam, izleme ve analitik yok | cerezler 1, gizlilik 1 | `apps/web/src` içinde böyle bir betik yok; `apps/web/src/server/security-headers.ts:25` | kod |
 
-## Hesap, silme, sayaçlar
+## Hesap, silme, sayaçlar (hesap açılınca)
+
+Bu bölümdeki sözler 2026-12-26.1 sürümündedir (C sürümü, `content/hukuki/README.md`); hesapsız metinlerde yoktur.
 
 | Söz | Metin | Kanıt | Durum |
 |---|---|---|---|
@@ -99,18 +113,19 @@ ekibin taahhüdü, ikincisi kurulumda denetlenecek ayardır.
 
 | Söz | Metin | Kanıt | Durum |
 |---|---|---|---|
-| Yalnız yazım masası, yol haritası ve rehberler sunulur | kosullar 2 | `infra/docker-compose.launch.yml:181`; `E/dar-yayin.spec.ts:52`, `E/dar-yayin.spec.ts:109` | test |
+| Yalnız yazım masası, yol haritası, konu bulma ve rehberler sunulur | kosullar 2 | `infra/docker-compose.launch.yml:181`; `E/dar-yayin.spec.ts:52`, `E/dar-yayin.spec.ts:109` | test |
 | Yargı kararı ve makale yayımlanmaz | gizlilik 5, kaldirma 1 | `/ara` ve uçları 404: `E/dar-yayin.spec.ts:57` | test |
 | Hiçbir şey satılmaz | kosullar 1, gizlilik 3 | `apps/web/src/server/billing/acik.ts` `odemeAcik` | kod; iyzico anahtarı girilirse değişir |
 | Kullanıcılar arası paylaşım yok | kosullar 2 | ADR-0031; böyle bir sayfa yok | kod |
 | Süreler yönetmelikteki en uzun sürelerdir | kosullar 3 | `K/yolculuk.ts:6` (yönetmelik adresi) | kod |
-| Talep formu yok, yol e-posta | kaldirma 2, basvuru | Sitede form ve bağlantı yok; `/hesap/kvkk` oturum ister | kod |
+| Talep formu yok, yol e-posta | kaldirma 2, basvuru | Sitede form ve bağlantı yok | kod |
 
 ## Sunucu, yedek ve ekibin sözleri
 
+Veri tabanı, yedek, silme listesi, yönetici kaydı ve standart sözleşme satırları hesaplı düzenindir (C sürümü).
+
 | Söz | Metin | Kanıt | Durum |
 |---|---|---|---|
-| Sunucular Almanya'da, Hetzner | uyari, gizlilik 1, aydinlatma 4-5 | ADR-0030, ADR-0033 | kurulumda |
 | Standart sözleşme imzalanmadan kişisel veri işlenmez | aydinlatma 5 | `docs/kvkk/hetzner-standart-sozlesme-bildirimi.md` | elle; metindeki işaret yayını durdurur |
 | Bağlantılar TLS ile şifrelenir | gizlilik 2 | `apps/web/src/server/security-headers.ts:55` (HSTS); sertifika | kurulumda |
 | Veri tabanı internete kapalı | gizlilik 2 | `infra/docker-compose.launch.yml` içinde `ports:` yok; `docs/runbook/dagitim.md`, "Dış kabul testleri" | kurulumda |
@@ -124,9 +139,8 @@ ekibin taahhüdü, ikincisi kurulumda denetlenecek ayardır.
 | Geri dönüş kullanıcılara duyurulur | gizlilik 3 | `docs/runbook/yedek.md` | elle |
 | İhlal 72 saatte Kurul'a bildirilir | gizlilik 2 | `docs/runbook/ihlal.md` | elle |
 | KVKK başvurusu 30 günde cevaplanır | aydinlatma 6, basvuru | `apps/worker-node/src/notify/__tests__/staff-notices.test.ts:81`; `docs/runbook/basvurular.md` | hatırlatma test, cevap elle; e-postayla gelene hatırlatma yok |
-| Başvuru formunun alanları | basvuru | Hesaplı form `/hesap/kvkk`; hesapsız başvuru e-posta ya da yazılı, alanları başvuran doldurur | elle |
+| Başvuru formunun alanları | basvuru | Başvuru mektup, imzalı e-posta ya da KEP ile gelir; alanları başvuran doldurur | elle |
 | Kaldırma: alındı bildirimi, 72 saatte gizleme, kararın kaydı | kaldirma 3 | `docs/runbook/basvurular.md`, "E-postayla ya da postayla gelen başvuru" | elle |
-| Esaslı değişiklik e-postayla, koşullarda 30 gün önce bildirilir | gizlilik 7, kosullar 10 | Toplu ileti gönderen kod yok | kanıt yok; süre ve yol kararı bekliyor |
 | Erişilebilirlik bildirimine 10 iş gününde dönülür | erisilebilirlik | Kodda karşılığı yok | elle; süre kararı bekliyor |
 | Klavye, başlık yapısı, karşıtlık, hareket azaltma | erisilebilirlik | `E/erisilebilirlik.spec.ts`, `E/kazu-klavye.spec.ts`, `E/kazu-kapi.spec.ts` | test; gerçek ekran okuyucuyla denenmedi |
 | Künye | uyari | Unvan, MERSİS, sicil, adres: docs/kararlar.md, 20 Ekim 2026 | açık yer tutucular yayını durdurur |
@@ -136,6 +150,9 @@ ekibin taahhüdü, ikincisi kurulumda denetlenecek ayardır.
 
 | Eski söz | Neden |
 |---|---|
+| Hesap, oturum, çerez tablosu, yedek süreleri, veri indirme, istek sayısı sınırı | İlk yayında yok (ADR-0049) |
+| Esaslı değişiklik e-postayla bildirilir | Elimizde adres yok |
+| Standart sözleşme imzalanmadan kişisel veri işlenmez | Geçici işlenen IP için doğru değil |
 | "Hazır cümle vermez, kaynak önermez" (kesin söz) | Süzgeç hepsini yakalamaz |
 | "Bir tanımlayıcı kalmışsa istek gönderilmez" (koşulsuz) | Denetim yalnız tanıdığı biçimleri görür |
 | edu.tr doğrulaması yılda bir yenilenir | Yenileme işi çalışmıyor |

@@ -23,6 +23,7 @@ import {
 } from '@kazuist/contracts';
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { z } from 'zod';
+import { hesapAcik } from '@/app/(kabuk)/_kabuk/yayin.ts';
 import {
   deleteMe,
   exportFile,
@@ -341,6 +342,7 @@ export const adminReportsGet = notWired(null);
  * is probed, so both cases fail together and take about the same time.
  */
 export async function authHandler(incoming: Request): Promise<Response> {
+  if (!hesapAcik()) return apiError('not_found');
   let req = incoming;
   try {
     const ctx = await getAuthContext();

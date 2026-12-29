@@ -24,8 +24,9 @@ export const corpusYollari = ['/mevzuat/', '/karar/', '/kurum-karari/', '/makale
 export const ozelYollar = ['/api/', '/yonetim', '/odeme'] as const;
 
 export function robotsKurallari(env: SeoEnv = process.env): MetadataRoute.Robots {
-  // Closed by default: staging, development and any unconfirmed environment (review.md P6/1).
-  if (!indekslenebilir(env)) return { rules: { userAgent: '*', disallow: '/' } };
+  // While the site is closed to search engines every page says noindex, and a bot has to be let in to read that: an address
+  // it may not fetch can still be listed by the links to it.
+  if (!indekslenebilir(env)) return { rules: { userAgent: '*', allow: '/' } };
   // A bot with its own group ignores the `*` group, so each group repeats the private paths.
   return {
     rules: [
@@ -38,10 +39,11 @@ export function robotsKurallari(env: SeoEnv = process.env): MetadataRoute.Robots
 }
 
 /**
- * The sitemap lists the public pages; robots.txt decides who may read it. Only the modules production does not
- * show yet (yayin.ts) make it differ between environments.
+ * The public pages, without the modules production does not show yet (yayin.ts); empty while the site is closed to search
+ * engines, because every page then says noindex.
  */
 export function siteHaritasi(env: SeoEnv = process.env): MetadataRoute.Sitemap {
+  if (!indekslenebilir(env)) return [];
   const koku = siteKoku(env);
   return siteHaritasiAdresleri(env).map(({ yol, lastModified }) => ({
     url: yol === '/' ? koku : `${koku}${yol}`,

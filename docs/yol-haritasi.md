@@ -180,33 +180,34 @@ dosyasında yazılıdır. Beklerken yalnız hata düzeltmesi yapılır.
 
 ## 6. Yalnız Tarık'ın yapabileceği işler
 
-Tek liste budur; başka belgedeki "Tarık'tan gerekenler" bölümleri buraya bağlanır. Sıra bağımlılık sırasıdır: 1 hiçbir şeyi
-beklemez, 2'nin cevabı 3 ile 4'ü belirler, 9'dan önce 1 ile 8 bitmiş olmalıdır.
+Tek liste budur; başka belgedeki "Tarık'tan gerekenler" bölümleri buraya bağlanır. İlk yayın hesapsızdır
+([ADR-0049](adr/0049-hesapsiz-ilk-yayin.md)); numaralar eskisiyle aynıdır.
 
-### A. Hemen yapılabilir, birbirini beklemez
-
-| # | İş | Nerede | Neyi açar |
-|---|---|---|---|
-| 1 | OpenRouter anahtarı oluşturmak, harcama sınırını 2 USD yapmak, değeri `~/Desktop/kazuist-openrouter-test.txt` dosyasına koymak (sohbete yazmadan) | https://openrouter.ai/settings/keys, "Create Key", "Credit limit" | Kazu'nun gerçek modelle ilk ölçümü (1.5, bölüm 3) |
-| 2 | Hetzner'e KVKK Standart Sözleşme 2'yi imzalayıp imzalamadığını sormak | Hazır metin: `docs/kvkk/hetzner-standart-sozlesme-bildirimi.md` | 5. iş. İmza yoksa Almanya'da sunucu alınmaz, Türkiye'de barındırma seçilir |
-| 3 | Aynı soruyu e-posta ve yedek sağlayıcısı adaylarına sormak; yedek sağlayıcısının silinen dosyayı en çok 7 gün tuttuğunu yazılı almak | Aday: https://lettermint.co; Türkiye'de işletilen sağlayıcı bu soruyu gerektirmez. Yedek: `docs/runbook/yedek.md` | 5 ve 6. iş |
-| 4 | Avukat dosyasını iletmek (iki soru listesi) | `~/Desktop/kazuist-avukat-dosyasi.md`, "Avukata sorular" ve "Ek sorular" | 7. iş |
-
-### B. Cevaplar gelince
+### A. İlk yayın için
 
 | # | İş | Nerede | Neyi açar |
 |---|---|---|---|
-| 5 | Sunucu ve yedek deposu satın almak; IP'yi `~/Desktop/kazuist-uretim.txt` dosyasına yazmak | https://console.hetzner.com, "Servers" ve "Storage Boxes"; ayrıntı `docs/runbook/ilk-kurulum.md` adım 0 ve `yedek.md` | Kapalı prova |
-| 6 | E-posta hesabını açmak; `STAFF_NOTICE_EMAIL` için her gün okunan kurumsal kutuyu ve onu kimin okuyacağını belirlemek; `teknoloji@kulular.com` kutusunun sağlayıcısını söylemek | Değerler Coolify, kaynak, "Environment Variables"; `docs/runbook/basvurular.md` | Hesap, kod, başvuruların insana ulaşması |
-| 7 | İlk yayında görünen sekiz hukuki metni ve künye bilgisini (sorumlu kişi, vergi dairesi, vergi numarası, KEP) onaylamak; başvuruya 30 gün, kaldırma talebine 10 iş günü sözünün tutulacağını kabul etmek | `content/hukuki/tr/`: kosullar, aydinlatma, gizlilik, cerezler, yapay-zeka, basvuru, kaldirma, uyari | Yayın. Kullanım koşulları ve aydınlatma metni `yayinda` olmadan üretimde hesap açılmaz |
-| 8 | DNS değişikliğine onay: prova alt alanı, e-posta kayıtları, yayın günü `kazuist.com` ve `www` | https://dash.cloudflare.com, kazuist.com, DNS, Records; `docs/runbook/dns-yedek.md` | E-posta ve yayın |
+| 1 | Yapıldı: OpenRouter anahtarı `~/Desktop/kazuist-openrouter-test.txt` dosyasında | | Kazu'nun gerçek modelle ölçümü (1.5, bölüm 3) |
+| 4 | Açık kalan dört soruya hukukçudan evet ya da hayır cevabı almak | `~/Desktop/kazuist-avukata-kisa-sorular.md` | 7. iş |
+| 5 | Sunucu satın almak (Hetzner Cloud, Nürnberg); IP'yi `~/Desktop/kazuist-uretim.txt` dosyasına yazmak. Yedek deposu gerekmez | https://console.hetzner.com, "Servers"; ayrıntı `docs/runbook/ilk-kurulum.md` adım 0 | Kapalı prova |
+| 6 | `teknoloji@kulular.com` kutusunun sağlayıcısını ve ülkesini, kutuyu her gün kimin okuyacağını ve başvuru kaydının nerede duracağını söylemek | Yer: `content/hukuki/tr/aydinlatma.md` bölüm 4; `docs/runbook/basvurular.md` | 7. iş |
+| 7 | Dokuz hukuki metni ve künyeyi onaylamak. Künyede sorumlu kişinin adı soyadı zorunludur; vergi ve KEP bilgisi yoksa satırları silinir. Onay şu sözleri de kapsar: başvuruya 30 gün, kaldırma talebinde 72 saat, erişilebilirlik bildirimine 10 iş günü, başvuru kaydına üç yıl | `content/hukuki/tr/`: uyari, aydinlatma, gizlilik, cerezler, kosullar, yapay-zeka, basvuru, kaldirma, erisilebilirlik | Yayın |
+| 8 | DNS değişikliğine onay: prova alt alanı; yayın günü `kazuist.com` ve `www`, Cloudflare vekili kapalı | https://dash.cloudflare.com, kazuist.com, DNS, Records; `docs/runbook/dns-yedek.md` | Prova ve yayın |
+
+### B. Hesaplı yayına ertelendi
+
+| # | İş | Nerede |
+|---|---|---|
+| 2 | Hetzner'e KVKK Standart Sözleşme 2'yi imzalayıp imzalamadığını sormak; barındırma yerini yeniden kararlaştırmak | `docs/kvkk/hetzner-standart-sozlesme-bildirimi.md`; ADR-0049 madde 7 |
+| 3 | Aynı soruyu e-posta ve yedek sağlayıcısı adaylarına sormak | `docs/runbook/yedek.md` |
+| 6 | E-posta gönderim sağlayıcısını seçmek; `STAFF_NOTICE_EMAIL` | `docs/runbook/basvurular.md` |
 
 ### C. Yayın kararı
 
 | # | İş | Nerede | Neyi açar |
 |---|---|---|---|
-| 9 | Beş lisansüstü öğrencisi ve iki okur danışman bulmak; ne zaman ve hangi koşulla deneneceğine karar vermek | Koşullar: `docs/runbook/ilk-kurulum.md` bölüm 7 | Bölüm 3'teki 1, 2 ve 3. ölçüt |
-| 10 | Yayın günü: prova hesaplarının silinmesine, DNS geçişine ve sitenin arama motorlarına açılmasına açık onay; ilk yönetici hesabını açmak | `docs/runbook/ilk-kurulum.md` bölüm 8; `docs/runbook/basvurular.md`, "İlk yönetici" | Yayın |
+| 9 | Beş lisansüstü öğrencisi ve iki okur danışman bulmak | Koşullar: `docs/runbook/ilk-kurulum.md` bölüm 7 | Bölüm 3'teki 1, 2 ve 3. ölçüt |
+| 10 | Yayın günü: DNS geçişine ve sitenin herkese, sonra arama motorlarına açılmasına ayrı ayrı onay | `docs/runbook/ilk-kurulum.md` bölüm 8 | Yayın |
 
 ### D. Kısa kararlar ve elle denemeler
 

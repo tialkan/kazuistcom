@@ -1,6 +1,7 @@
 import tr from '@kazuist/i18n/tr/hesap.json' with { type: 'json' };
 import { logRequestError } from '@kazuist/log';
 import { eq } from 'drizzle-orm';
+import { hesapAcik } from '@/app/(kabuk)/_kabuk/yayin.ts';
 import { BodyTooLarge } from '../body.ts';
 import { getAuthContext, type AuthContext } from './context.ts';
 import { schema } from './db.ts';
@@ -97,9 +98,10 @@ export async function resolvePrincipal(req: Request, ctx: AuthContext): Promise<
   };
 }
 
-/** Server side authorization wrapper for every account route. */
+/** Server side authorization wrapper for every account route; 404 while accounts are closed (server/hesap-kapisi.ts). */
 export function withAuth(opts: GuardOptions, handler: Handler) {
   return async (req: Request, route?: RouteCtx): Promise<Response> => {
+    if (!hesapAcik()) return apiError('not_found');
     // Session lookup, limiter and admin checks are inside the catch too: an unhandled error would reach the
     // framework log with its raw message (Drizzle includes query parameters).
     try {
@@ -138,9 +140,10 @@ export function internalError(req: Request, err: unknown): Response {
 export const checkIp = (ctx: AuthContext, req: Request, rule: RateRule) =>
   checkClient(ctx.limiter, ctx.config.trustedProxies, req.headers, rule);
 
-/** Public routes: rate limited by client IP. */
+/** Public routes: rate limited by client IP. Closed with the accounts, because the limiter needs Valkey. */
 export function withPublic(rate: RateRule, handler: (req: Request, ctx: AuthContext) => Promise<Response>) {
   return async (req: Request, _route?: RouteCtx): Promise<Response> => {
+    if (!hesapAcik()) return apiError('not_found');
     try {
       const ctx = await getAuthContext();
       const d = await checkIp(ctx, req, rate);
