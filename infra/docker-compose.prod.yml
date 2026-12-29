@@ -161,6 +161,9 @@ services:
     restart: unless-stopped
     labels:
       kazuist.service: web
+      # Coolify adds it to the router it makes for web. The middleware must exist before the first Deploy: Traefik leaves out
+      # a router whose middleware is missing (infra/maintenance/traefik-dynamic.yml).
+      coolify.traefik.middlewares: kazuist-maintenance@file
     # Coolify: Domains > web > https://<host>:3000 (the proxy routes to container port 3000).
     expose:
       - '3000'
@@ -394,12 +397,11 @@ services:
         max-size: 10m
         max-file: '5'
 
-  # Static maintenance page (FR-105). Traefik reaches it by container name from the dynamic configuration
+  # Static maintenance page (FR-105). Traefik reaches it by service name from the dynamic configuration
   # infra/maintenance/traefik-dynamic.yml; it never gets a domain of its own.
   maintenance:
     image: ${KAZUIST_IMAGE_PREFIX:-ghcr.io/tialkan/kazuist}-maintenance:${KAZUIST_IMAGE_TAG:-main}
     pull_policy: ${KAZUIST_PULL_POLICY:-always}
-    container_name: kazuist-maintenance
     restart: unless-stopped
     labels:
       kazuist.service: maintenance

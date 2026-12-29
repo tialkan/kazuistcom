@@ -236,6 +236,14 @@ jobs:
           code=$(curl -s -o page.html -w '%{http_code}' http://127.0.0.1:8080/herhangi)
           test "$code" = "503"
           grep -q 'bakımda' page.html
+          # It writes nothing about a visitor: a page, a header that is too large, a broken request line.
+          docker logs maint > maint-once.log 2>&1
+          xff='X-Forwarded-For: 203.0.113.7'
+          curl -s -o /dev/null -H "$xff" 'http://127.0.0.1:8080/kazu/yol?x=1'
+          curl -s -o /dev/null -H "$xff" -H "Uzun: $(printf 'a%.0s' {1..40000})" http://127.0.0.1:8080/
+          printf 'BOZUK\r\n\r\n' | nc -w 2 127.0.0.1 8080 > /dev/null || true
+          docker logs maint > maint-sonra.log 2>&1
+          diff maint-once.log maint-sonra.log
           docker rm -f maint
       - name: Images run as non-root
         run: |
@@ -453,7 +461,7 @@ jobs:
           printf 'services:\n  web:\n    ports: ["127.0.0.1:3104:3000"]\n' > hesapsiz-ci.yml
           docker compose -f infra/docker-compose.hesapsiz.yml --env-file hesapsiz.env config --format json > hesapsiz.json
           python3 infra/scripts/compose-env-check.py --hesapsiz hesapsiz.json
-          trap '$H logs --tail 60; $H down -v' EXIT
+          trap 'docker rm -f traefik-ci; $H logs --tail 60; $H down -v' EXIT
           $H up -d --wait --wait-timeout 120
           KAZUIST_E2E_HESAPSIZ=1 KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=http://localhost:3104 \
             pnpm --dir tests/e2e exec playwright test specs/hesapsiz.spec specs/dar-yayin.spec
@@ -465,6 +473,39 @@ jobs:
           if grep -viE '^ *(▲ Next\.js|- (Local|Network):|✓ (Starting|Ready|Running next\.config)|$)' hesapsiz.log; then
             echo "web wrote to its log"; exit 1
           fi
+          # Broken requests make errors: each is one line of method, path, random number and class, nothing from the request.
+          curl -s -o /dev/null -X POST -H 'Next-Action: gizli' -H 'Content-Type: text/plain' -d gizli 'http://localhost:3104/kazu?q=gizli'
+          curl -s -o /dev/null --request-target '*' http://localhost:3104/
+          $H logs --no-log-prefix web | tail -n "+$(($(wc -l < hesapsiz.log) + 1))" > hata.log
+          cat hata.log
+          test -s hata.log
+          jq -es 'all(.[]; keys - ["at", "level", "method", "path", "requestId", "error"] == [])' hata.log
+          if grep gizli hata.log; then echo "an error line carries the request"; exit 1; fi
+          # The maintenance page through Traefik and its own file, as on the server: web answers, stops, then has no router.
+          mkdir traefik-ci
+          sed 's/HOST`/localhost`/' infra/maintenance/traefik-dynamic.yml > traefik-ci/bakim.yaml
+          {
+            echo 'http:'
+            echo '  routers:'
+            echo '    web: {rule: "Host(`localhost`) && PathPrefix(`/`)", entryPoints: [https], service: web, tls: {}, middlewares: [kazuist-maintenance@file]}'
+            echo '  services:'
+            echo '    web: {loadBalancer: {servers: [{url: "http://web:3000"}]}}'
+          } > traefik-ci/web.yaml
+          docker run -d --name traefik-ci --network kazuist-hesapsiz_default -p 127.0.0.1:3105:443 \
+            -v "$PWD/traefik-ci:/dyn:ro" traefik:v3.8 \
+            --entrypoints.https.address=:443 --providers.file.directory=/dyn --log.level=ERROR
+          for i in $(seq 1 20); do curl -fsk -o /dev/null https://localhost:3105/api/health && break; sleep 1; done
+          curl -fsk https://localhost:3105/api/health
+          $H stop web
+          $H logs --no-log-prefix maintenance > bakim-once.log
+          curl -sk 'https://localhost:3105/kazu/gizli?x=1' | grep -q 'bakımda'
+          rm traefik-ci/web.yaml
+          sleep 3
+          test "$(curl -sk -o bakim.html -w '%{http_code}' 'https://localhost:3105/kazu/gizli?x=1')" = 503
+          grep -q 'bakımda' bakim.html
+          $H logs --no-log-prefix maintenance > bakim-sonra.log
+          diff bakim-once.log bakim-sonra.log
+          if docker logs traefik-ci 2>&1 | grep gizli; then echo "Traefik wrote an address down"; exit 1; fi
       - name: Lighthouse CI budgets (mobile; performance 90 and 70 on /, accessibility 95, SEO 90; LCP 2.5 s on /kazu)
         if: success() || failure()
         env:

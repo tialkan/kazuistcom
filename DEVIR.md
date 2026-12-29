@@ -1,3 +1,14 @@
+## 30 Aralık 2026, altyapi: bakım sayfası, hata kaydı ve denetim betiği (altyapi/denetim-duzeltme)
+
+- Bakım kabı günlük yazmaz. Traefik ona hizmet adıyla ulaşır; web'i ona compose dosyasındaki etiket bağlar. **Tuzak:** dinamik
+  yapılandırma ilk Deploy'dan önce eklenmezse web'in yönlendiricisi hiç kurulmaz.
+- Üretimde her hata tek satırdır (`server/hata-kaydi.ts`): yöntem, sorgusuz yol, rastgele numara, hata türü. Ayrıntıyı görmek için hata
+  yerelde `KAZUIST_ENV=development` ile üretilir. Next.js yükseltmesinde CI'nın hesapsız adımındaki hata denemesine bakılır.
+- `KAZUIST_ENV` `development` ve `test` değerleri yalnız yerel `APP_URL` ile geçerlidir; gerçek adresi olan üretim derlemesi kapalı kalır.
+  Telefonla yerel ağdan denerken modülleri `KAZUIST_MODULLER=hepsi` açar.
+- `yayin-denetimi.mjs` hukuki metinleri `--surum` ile verilen commit'ten okur ve ölçemediğine "geçti" demez.
+- Kesin sonraki adım: sunucu kurulunca `docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum" baştan sona sırayla uygulanır.
+
 ## 30 Aralık 2026, universite-yonetmelikleri: toplam yirmi üniversite (kurum/veri-2)
 
 - On dört üniversite eklendi: Yıldız Teknik, Atatürk, Marmara, Sakarya, Gazi, ODTÜ, Hacettepe, Kocaeli, Selçuk, Bursa Uludağ, Ege, Necmettin
