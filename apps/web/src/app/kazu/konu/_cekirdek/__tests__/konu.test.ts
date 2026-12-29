@@ -446,3 +446,14 @@ describe('the texts and the files', () => {
       '../../_cekirdek/yolculuk.ts',
       '../../_editor/Koruma.tsx',
       '../../_editor/YedekSatiri.tsx',
+      '@kazuist/i18n',
+      '@kazuist/i18n/tr/kazu-konu.json',
+      '@kazuist/i18n/tr/kazu-yazim.json',
+      'next',
+      'next/link',
+      'react',
+    ]);
+    for (const k of kod)
+      expect(k).not.toMatch(/\bfetch\b|XMLHttpRequest|sendBeacon|WebSocket|EventSource|saklayici|hesaptan/);
+  });
+});

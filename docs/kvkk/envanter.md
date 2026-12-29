@@ -113,3 +113,42 @@ söyler; kapalı bir satır açılmadan önce hukuki metinlere geri eklenir (con
 | 28 | Hata izleme | GlitchTip; kodda SDK yok, etkin değil | Hata ayıklama | 5/2-f | 90 gün (öneri) | Kendi sunucumuz | VS | SS2 | Kapalı |
 | 29 | Yedekler | Veri tabanı ve depo yedekleri (kazu_documents dahil) | Kesinti ve kayıptan kurtarma | 5/2-f, 5/2-ç | Yedekleme düzenli çalışırken silinen veri yedekte en çok 30 gün: yedek ömrü 21, pay 2, sağlayıcının kopyaları en çok 7 gün; aşan ayarla yedek çalışmaz (infra/backup/lib.sh `check_retention`). İstisna: yedek alınamazsa eskiler yine silinir (günlük `kazuist-expire.timer`), son veri tabanı yedeği arıza giderilene kadar kalır; uyarı 22. günde gelir | Sağlayıcı ve konum seçilmedi (review.md T9). Hetzner Storage Box seçilirse Standart Sözleşme 2 Ek I'e yazılır | VS | Sağlayıcı seçilince (aktarim.md) | Var |
 | 31 | Kullanıcı içeriği (hesapta saklanan taslak ve tez yol haritası) | kazu_documents (user_id, kind, title, body, version, created_at, updated_at). `taslak` gövdesi: çalışma türü, tam metin, Kazu panelinin çalışması ve yorumlar. `yolculuk` gövdesi: program, yarıyıl, işaretler, sınav ve düzeltme tarihleri, yanıtlar, yorumlar. İkisinde de `yz`: tarayıcıdaki yapay zekâ kullanım kaydının tamamı (tarih, adım, model, rastgele numara) | Kullanıcının çalışmasını hesabında tutması, cihazlar arası açma, çakışma denetimi | Kullanıcının kendi sıradan verisi için 5/2-c. Metindeki üçüncü kişiler ve özel nitelikli veri için dayanak açık (aşağıda) | Kullanıcı "Hesabımdan kaldır" diyene ya da hesap süresince; hesap silmede 14 gün sonra `account.purge` kendi adımıyla siler. Yedek kalıntısı satır 29. En çok 20 taslak ve bir yol haritası, belge başına 2 MB | Hetzner. Bu uçlardan YZ sağlayıcısına gitmez, loga yazılmaz (ADR-0042 madde 7). Yalnız "Hesabımda sakla" ile başlar; üretimde kapalı | VS; metindeki başka kişiler için avukat cevabı bekleniyor | SS2 | Kapalı (`KAZUIST_KAZU_HESAP`) |
+| 34 | İşlem sınırı sayaçları | Valkey anahtarları `<kural adı>:<IP adresi>` ya da `<kural adı>:<hesap numarası>` (server/auth/rate-limit.ts). Kod iletisi ve parola denemesi sayaçlarında e-posta adresinin HMAC-SHA256 özeti (server/auth/hash.ts `mailboxHash`, `loginHash`), hesabı olmayan adresler için de; IPv6'da IP yerine /64 öneki (`ipSubject`). Kapalı modüllerin sayacı (ara/_sunucu/hiz.ts) Ara ya da atıf ağı açılmadan önce bu satırla eşleştirilir | Kısa sürede çok sayıda istek gönderilmesini, bir adrese çok sayıda kod iletisi gitmesini ve parola denemelerini önlemek | 5/2-f | Pencere süresince; en uzunu bir gün | Hetzner | VS | SS2 | Var |
+| 35 | Silme listesi | Veri tabanının dışında: sunucuda `/var/lib/kazuist-backup/deletions.tsv` ve şifreli yedek deposu. Hesap numarası (UUID), isteğin zamanı, silme zamanı; ad ve e-posta yok (infra/backup/sql/deletions-load.sql) | Yedekten geri dönülürse silinmiş hesabı yeniden kapatıp silmek | 5/2-ç (m.7, m.12) | Silme tamamlandıktan 23 gün sonra listeden çıkar; sahibi hesabı geri açarsa listenin sonraki yenilenmesinde (15 dakikada bir) çıkar; yedekteki eski kopyası en çok 2 gün ve sağlayıcı süresi (en çok 7 gün) kadar sonra gider. Yedek alınamazsa satır 29'daki istisna geçerlidir | Hetzner; yedek sağlayıcısı (satır 29) | VS | SS2; yedek sağlayıcısınınki seçilince | Var |
+
+## Özel nitelikli veri
+
+Kullanıcıdan özel nitelikli veri istenmez. Corpus metinlerinde geçen m.6 verisi Ek E sıkı moduyla
+genelleştirilir veya maskelenir (corpus ilk yayında yok). Yazım masasındaki metin kullanıcının kendi içeriğidir; kullanım
+koşulları başkasının özel nitelikli verisini Kazu'ya göndermeyi yasaklar.
+
+### Hesapta saklanan çalışma (satır 31): değerlendirme
+
+Kesin görüş değildir; açık sorular avukata gider (docs/istekler/mimar-kazu-belgeleri-hukuk-uyum.md, Durum).
+
+1. Öğrencinin kendi sıradan verisi: saklamayı öğrenci ister ve hizmet budur; 5/2-c dayanak olarak önerilir. Ayrıca
+   açık rıza istenmez.
+2. Metinde geçen başka kişiler (görüşülen kişi, davanın tarafı): m.5/2-(c) sözleşmenin taraflarına ait veriyi anlatır,
+   bu kişileri kapsamaz. m.28/1-(c) bilimsel amaçlı işlemeye koşullu bir istisna tanır; öğrenci için geçerli olsa bile
+   metni barındıran Kazuist'e uzanıp uzanmadığı açıktır.
+3. Özel nitelikli veri: m.6/3'teki haller arasında sözleşmenin ifası ve meşru menfaat yoktur. m.6/4 ayrıca Kurul'un
+   belirlediği yeterli önlemleri ister. Gövde veri tabanında düz `jsonb` durur; alan şifrelemesi yoktur.
+4. Kullanım koşullarındaki yasak bir işleme şartı değildir, yalnız bir tedbirdir ve tek başına yeterli sayılmamalıdır.
+   Kaydetme anında kısa bir uyarı da gerekir. Uyarı aydınlatma metnine yazıldı; `packages/i18n/tr/kazu.json`
+   `hesap.onay` için ifade önerildi (orkestra işler).
+
+## Açık noktalar
+
+1. Önerilen saklama sürelerinin Tarık onayı; onaydan sonra mimar `retention.sweep` iş türü (docs/istekler/
+   mimar-yonlendirme-hukuk-uyum.md madde 3).
+2. accounts tablosunda OAuth access_token ve refresh_token saklanması, yalnız giriş için gerekmiyorsa azaltılmalı
+   (veri minimizasyonu, m.4/2-ç); kimlik ajanına önceki istek açık.
+3. `packages/db/src/schema/billing.ts` `order_legal_documents` açıklaması "restricted Turkish database" diyor;
+   ADR-0033 ile veri tabanı Hetzner'dadır (mimar, istek dosyası).
+4. Satır 3, 31 ve 33 için hukukçu görüşü alınmadı. İlk yayında yalnız 33 oluşur.
+5. Hesap açılınca: yedek sağlayıcısı seçilmedi (satır 29). Seçilince konum, aktarım dayanağı ve anlık görüntü süresi bu envantere,
+   aydınlatma 4'e ve gizlilik 3'e yazılır.
+6. A2 için: kutunun sağlayıcısı ve ülkesi, kaydın yeri, kutuyu okuyan kişi (Tarık).
+7. Kapandı (25 Aralık 2026): Traefik erişim günlüğü tutulmaz, süre 0 gündür (altyapi kararı, docs/runbook/ilk-kurulum.md,
+   "Erişim günlüğü"). Kararın sunucuda uygulandığı kurulumda denetlenir. Günlük açılırsa, inceleme için geçici olsa bile, bu
+   tabloya ve gerekiyorsa aydınlatma 2'ye satır eklenir.
