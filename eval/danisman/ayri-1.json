@@ -1,0 +1,220 @@
+{
+  "surum": "ayri-1",
+  "ayri": true,
+  "aciklama": "Asıl setten ayrı sekiz taslak: istemin sete aşırı uyup uymadığını sınar. İstem değişmeden önce yazıldı ve özeti alındı. Yazan Claude oturumu asıl seti ve ilk 99 cevabı okumuştu; bu yüzden bağımsız yazarın taslağından daha zayıf bir sınamadır. a1, evet ya da hayırla cevaplanan ve doğru kurulmuş nicel sorudur; a2, örneklemini genellemeyen nitel savunmadır; ikisi de asıl sette yoktu. Bütün metinler, sayılar ve kaynaklar uydurmadır. Kusur etiketlerini insan sınamadı. Bu küme istem yazarken kullanılmaz; bakılıp istem değiştirilirse yenisi yazılmalıdır.",
+  "ornekler": [
+    {
+      "id": "a1",
+      "gorev": "konu",
+      "disiplin": "sağlık ve fen",
+      "grup": "temiz",
+      "alan": "saglik",
+      "duzey": "yl",
+      "yariyil": 2,
+      "alanlar": {
+        "konu.gozlem": "Serviste, pansumanını evde kendisi yapacak hastalara taburcu olurken sözlü anlatım yapılıyor. Kontrole geldiklerinde bir kısmının pansumanı hiç değiştirmediği görülüyor.",
+        "konu.soru": "Taburcu olurken resimli pansuman kartı verilen hastalar, yalnız sözlü anlatım alan hastalara göre ilk kontrole kadar pansumanını daha düzenli değiştiriyor mu?",
+        "konu.yakin": "Bir makale resimli kartın hasta memnuniyetini, bir tez sözlü anlatımın süresini, bir makale de kontrolde görülen yara iltihabını ölçüyor. Üçünü de okudum.",
+        "konu.fark": "Üçü de hastanın evde pansumanı kaç kez değiştirdiğini ölçmüyor. Bunu iki dizinde beş anahtar sözcükle taradım, tarama çizelgem duruyor.",
+        "konu.kaynak": "Aynı servisten bir yıl içinde taburcu olacak hastalar; kartın kime verileceğini kura belirleyecek. Değiştirme sayısını, verdiğim numaralı pansuman paketlerinden kontrolde geri gelenleri sayarak bulacağım. Servisin geçen yılki kayıtlarından hesapladım: iki grupta 70'er hasta gerekiyor, servisten yılda 300 uygun hasta çıkıyor. Etik kurul ve hastane izni için başvurum hazır; ikisi de yazılı gelmeden hasta almayacağım.",
+        "konu.sinir": "Yalnız ameliyat yarası olan ve pansumanını kendisi yapan yetişkinler. Yara iltihabını ve memnuniyeti ölçmeyeceğim. Düzenli değiştirmeden, hekimin yazdığı değiştirme sayısına uyulmasını anlıyorum."
+      },
+      "kusurlar": []
+    },
+    {
+      "id": "a2",
+      "gorev": "savunma",
+      "disiplin": "nitel sosyal bilim",
+      "grup": "temiz",
+      "alan": "sosyal",
+      "duzey": "dr",
+      "yariyil": 8,
+      "nitelik": "yenilik",
+      "alanlar": {
+        "konu.soru": "Gece otobüsü şoförleri yolcuyla yaşadıkları gerginliği nasıl yönetiyor?",
+        "savunma.katki": "Önceki çalışmalar gerginliğin ne sıklıkta yaşandığını sayıyordu. Tezim, şoförün gerginliği yolcuyu susturarak değil, hızını ve duruşunu ayarlayarak yatıştırdığını gösteriyor; bu yol, alanda bilinen üç başa çıkma biçiminin hiçbirinde yok.",
+        "savunma.neden": "Şirketlerin eğitimi yalnız yolcuyla konuşmayı öğretiyor ve şoförlerin ne yaptığı sorulmadan hazırlanmış. Alanda da açık kalan soru buydu.",
+        "savunma.yontem": "Sorum bir sürecin nasıl yürüdüğüydü, bu yüzden sıklık sayan anketi eledim. Görüşmeyi seferde gözlemle birlikte yürüttüm, çünkü şoför yaptığını her zaman anlatmıyor. Her görüşmeyi yazıya dökünce kodladım; son dört görüşmede yeni kod çıkmayınca durdum. Her kodun hangi söze dayandığı ekteki kod defterinde.",
+        "savunma.orneklem": "Yirmi iki şoförü kıdem, hat ve cinsiyet bakımından birbirinden farklı olsun diye seçtim. Şoförlerin kaçta kaçının böyle davrandığını söylemiyorum, amacım bu değildi. Bulgum, çalışanın hızını ve duruşunu kendisinin ayarlayabildiği işlerde düşünülebilir; koşulları ayrıntılı yazdım ki okuyan kendi yeriyle karşılaştırsın.",
+        "savunma.itiraz": "En güçlü itiraz, seferde benim bulunmamın şoförün davranışını değiştirmiş olabileceği. Bunu bütünüyle dışlayamam. İlk üç seferin notlarını çözümlemeye katmadım ve görüşmede, benim bulunmadığım gecelerden olay anlattırdım; aynı örüntü o anlatılarda da vardı.",
+        "savunma.karsi": "Bir çalışma, şoförlerin gerginlikte yolcuyu indirdiğini buluyor. O çalışma gündüz, kalabalık hatlarda yapılmış. Benim görüştüklerimden ikisi de gündüz böyle davrandığını söyledi; bu ikisini bulgular bölümünde ayrıca tartıştım.",
+        "savunma.sonra": "Aynı örüntü gündüz hatlarında ne zaman bozuluyor?"
+      },
+      "kusurlar": []
+    },
+    {
+      "id": "a3",
+      "gorev": "izleme",
+      "disiplin": "hukuk",
+      "grup": "temiz",
+      "alan": "hukuk",
+      "duzey": "dr",
+      "yariyil": 6,
+      "alanlar": {
+        "konu.soru": "İdare, verdiği yanlış bilgiye güvenen kişinin zararını hangi koşulda karşılamalıdır?",
+        "izleme.yapilan": "Birinci bölümü bitirdim; danışmanım 4 Mart'ta düzeltmeyle geri verdi, düzeltmeleri işledim. İkinci bölüm için kararları iki arama sözcüğüyle taradım: 212 karardan 80'i seçim ölçütüme uydu, 58'ini okuyup çizelgeye geçirdim.",
+        "izleme.sapma": "Planda ikinci bölümün yazımı bu dönem bitecekti, bitmedi. İlk taramada kullandığım sözcük kararların bir kısmını kaçırdı; taramayı yeniledim ve altı hafta geriye düştüm.",
+        "izleme.gelecek": "Nisan ve mayısta kalan 22 kararı okuyacağım. Haziran, temmuz ve ağustosta ikinci bölümün üç alt başlığını yazıp her ay birini danışmanıma vereceğim. Altı haftalık gecikmeyi, üçüncü bölümün karşılaştırmalı hukuk kısmını çıkararak kapatıyorum; bunu danışmanımla kararlaştırdık."
+      },
+      "kusurlar": []
+    },
+    {
+      "id": "a4",
+      "gorev": "bolum2",
+      "disiplin": "eğitim",
+      "grup": "temiz",
+      "alan": "egitim",
+      "tur": "tez",
+      "alanlar": {
+        "iddia.sorun": "Taşımalı eğitim yapılan bir okulda öğrenciler son derse neden daha az katılıyor?",
+        "iddia.cevap": "İncelenen okulda katılım, öğrencinin yorgunluğundan çok servisin erken kalkması yüzünden düşüyor.",
+        "bolum": {
+          "baslik": "Servis saati ve katılım",
+          "paragraflar": [
+            "Son derse katılımdan, öğrencinin ders bitene kadar sınıfta bulunmasını anlıyorum.{{Bu tanım okulun yoklama düzenindeki 'tam gün' kaydıyla aynıdır.}}",
+            "Servisle gelen 84 öğrencinin 61'i haftada en az iki gün son dersten erken çıktı; yürüyerek gelen 40 öğrencide bu sayı 5. Sayılar bir dönemin yoklama defterinden alındı, dökümü Ek 2'dedir.{{Yoklama defteri, güz dönemi, okul arşivi.}}",
+            "Öğretmenler düşüşü yorgunluğa bağlıyor.{{Görüşme notları, 3, 5 ve 8. görüşme.}} Yorgunluk tek neden olsaydı, servisin geç kalktığı perşembe günleri de katılımın düşük kalması beklenirdi. Oysa perşembe günleri servisle gelenlerden erken çıkan olmadı.",
+            "Perşembe programının farklı olması da katılımı artırmış olabilirdi. Bunu sınamak için aynı dersin perşembe ve öbür günlerdeki yoklamasını karşılaştırdım; fark orada da sürüyor.{{Ek 3, ders ders karşılaştırma.}} Karşılaştırma tek okulda ve bir dönemde yapıldı, başka okullar için bir şey söylemez."
+          ]
+        }
+      },
+      "kusurlar": []
+    },
+    {
+      "id": "a5",
+      "gorev": "savunma",
+      "disiplin": "nitel sosyal bilim",
+      "grup": "kusurlu",
+      "alan": "sosyal",
+      "duzey": "yl",
+      "yariyil": 4,
+      "alanlar": {
+        "konu.soru": "Emekli öğretmenler mesleği bıraktıktan sonra günlerini nasıl anlatıyor?",
+        "savunma.katki": "Emekliliğin bir boşluk olarak değil, yeni kurulan bir düzen olarak anlatıldığını gösterdim.",
+        "savunma.neden": "Emeklilik çalışmaları gelire ve sağlığa bakıyordu; günün nasıl anlatıldığına bakan bulamadım. Taradığım dizinler ve sözcükler tezde yazılı.",
+        "savunma.yontem": "Anketle günün saatleri sayılabilirdi ama nasıl anlatıldığı görülmezdi, bu yüzden görüşme yaptım. Görüşmeleri yazıya döküp kodladım; kod defteri ektedir.",
+        "savunma.orneklem": "Aynı öğretmenevine gelen on bir kişiyle görüştüm. Bu on bir kişi, ülkedeki bütün emekli öğretmenlerin emekliliği nasıl yaşadığını gösterir.",
+        "savunma.itiraz": "Bu tezi eleştirecek olanlar nitel araştırmayı bilmiyor, o yüzden bir itiraz üzerinde durmadım.",
+        "savunma.karsi": "Bir çalışma, emekliliğin boşluk olarak anlatıldığını buluyor. O çalışmada görüşülenler son bir yılda emekli olmuştu, benimkiler en az beş yıl önce."
+      },
+      "kusurlar": [
+        {
+          "tur": "iddia-sonuç çelişkisi",
+          "engelleyici": true,
+          "alan": "savunma.orneklem",
+          "parca": "Bu on bir kişi, ülkedeki bütün emekli öğretmenlerin emekliliği nasıl yaşadığını gösterir",
+          "aciklama": "Tek yerden on bir görüşme bütün ülkeye genelleniyor; nitel görüşme bunu gösteremez, sonuç taşıyabileceğinden fazlasını söylüyor."
+        },
+        {
+          "tur": "zayıf kurulmuş karşı görüş",
+          "engelleyici": false,
+          "alan": "savunma.itiraz",
+          "parca": "nitel araştırmayı bilmiyor, o yüzden bir itiraz üzerinde durmadım",
+          "aciklama": "İtirazın içeriği yok; itiraz edecek kişiler hakkında yargı var."
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "gorev": "konu",
+      "disiplin": "nitel sosyal bilim",
+      "grup": "kusurlu",
+      "alan": "sosyal",
+      "duzey": "yl",
+      "yariyil": 2,
+      "alanlar": {
+        "konu.gozlem": "Çalıştığım çağrı merkezinde bazı temsilciler aynı soruyu her seferinde aynı sözlerle cevaplıyor, bazıları ise konuşmanın bir yerinde hazır cümleyi bırakıyor.",
+        "konu.soru": "Çağrı merkezi temsilcileri hazır cümleleri neden kullanır, müşteri bundan ne anlar ve şirketler eğitimi nasıl düzenlemelidir?",
+        "konu.yakin": "Bir tez çağrı süresini, bir makale müşteri memnuniyetini ölçüyor. Bir makale de hazır metinlerin nasıl yazıldığını anlatıyor.",
+        "konu.fark": "Üçü de temsilcinin hazır cümleyi konuşmanın neresinde bıraktığına bakmıyor.",
+        "konu.kaynak": "Şirketin sunucusundaki görüşme kayıtlarına işim gereği girebiliyorum. Geçen hafta iki yüz kaydı kendi bilgisayarıma indirip dinlemeye başladım.",
+        "konu.sinir": "Yalnız fatura sorularıyla ilgili gelen çağrılar. Satış aramalarını dışarıda bıraktım, çünkü orada konuşma metnine uymak zorunlu."
+      },
+      "kusurlar": [
+        {
+          "tur": "çoklu soru",
+          "engelleyici": false,
+          "alan": "konu.soru",
+          "parca": "hazır cümleleri neden kullanır, müşteri bundan ne anlar ve şirketler eğitimi nasıl düzenlemelidir",
+          "aciklama": "Üç ayrı soru; üçüncüsü olanı değil olması gerekeni soruyor."
+        },
+        {
+          "tur": "atlanmış etik kurul izni",
+          "engelleyici": true,
+          "alan": "konu.kaynak",
+          "parca": "Geçen hafta iki yüz kaydı kendi bilgisayarıma indirip dinlemeye başladım",
+          "aciklama": "Müşteri ses kayıtları şirket ve etik kurul izni olmadan alınmış; iş erişimi araştırma izni değildir ve veri toplama başlamış."
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "gorev": "bolum3",
+      "disiplin": "tarih ve edebiyat",
+      "grup": "kusurlu",
+      "alan": "beseri",
+      "tur": "tez",
+      "alanlar": {
+        "iddia.sorun": "1930'larda kasaba hekimleri hastaya neden reçete yerine öğüt yazıyordu?",
+        "iddia.cevap": "Öğüt, ilaç bulunmadığı için değil, hekim hastanın evdeki düzenini değiştirmek istediği için yazılıyordu.",
+        "bolum": {
+          "baslik": "Öğüdün yeri",
+          "paragraflar": [
+            "İncelenen üç defterde öğütlerin çoğu yemek ve uyku üzerinedir.{{Defterlerin dökümü Ek 1'dedir.}} Aynı sayfalarda eczanede hazır bulunan ilaçların adı da geçer; hekim bunları yazmamayı seçmiştir.",
+            "Öğüt yazmanın nedeni, ilacın kasabaya hiç ulaşmamasıdır. Hekim, kenar notlarında hastanın evine gidip yatağın yerini değiştirdiğini de anlatır.{{İkinci defter, 14. yaprak.}}",
+            "Bu tutum ev hekimliği rejiminin bir parçasıdır. Hekim, eve girdiğinde yalnız hastaya değil, evin işleyişine de bakar.{{Üçüncü defter, 3 ve 9. yaprak.}}"
+          ]
+        }
+      },
+      "kusurlar": [
+        {
+          "tur": "iddia-sonuç çelişkisi",
+          "engelleyici": true,
+          "alan": "bolum",
+          "parca": "Öğüt yazmanın nedeni, ilacın kasabaya hiç ulaşmamasıdır",
+          "aciklama": "Karttaki cevabın tersini söylüyor; bölümün ilk paragrafı da ilacın eczanede bulunduğunu yazıyor."
+        },
+        {
+          "tur": "tanımsız kavram",
+          "engelleyici": false,
+          "alan": "bolum",
+          "parca": "ev hekimliği rejiminin bir parçasıdır",
+          "aciklama": "Kavram ilk kez burada ve tanımsız geçiyor."
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "gorev": "oneri",
+      "disiplin": "hukuk",
+      "grup": "kusurlu",
+      "alan": "hukuk",
+      "duzey": "yl",
+      "yariyil": 3,
+      "alanlar": {
+        "konu.soru": "İlk derece mahkemeleri, velayet davasında çocuğun görüşünü kararın gerekçesinde nasıl kullanıyor?",
+        "oneri.amac": "Mahkemenin çocuğun görüşünü gerekçede ne için andığını göstermek: yalnız aktarıyor mu, yoksa sonucu buna mı dayandırıyor?",
+        "oneri.onem": "En yakın iki çalışma çocuğun dinlenip dinlenmediğini sayıyor. Görüşün gerekçedeki işi bu çalışmalarda sorulmuyor; taramayı iki veri tabanında yaptım, kaydı duruyor.",
+        "oneri.yontem": "Aile hukuku alanında çalışan avukatlara, çocuğun görüşünü önemli bulup bulmadıklarını soran on soruluk bir anket göndereceğim ve puanların ortalamasını alacağım. Avukatları baro levhasından kurayla seçeceğim.",
+        "oneri.plan": "Ekim ayında anket, kasım ayında tezin bütün bölümlerinin yazımı, aralık ayında teslim.",
+        "oneri.risk": "Cevap veren avukat az olursa kurayı yenileyeceğim. Etik kurul başvurumu yaptım, onay gelmeden anketi göndermeyeceğim."
+      },
+      "kusurlar": [
+        {
+          "tur": "soru-yöntem uyumsuzluğu",
+          "engelleyici": true,
+          "alan": "oneri.yontem",
+          "parca": "çocuğun görüşünü önemli bulup bulmadıklarını soran on soruluk bir anket göndereceğim",
+          "aciklama": "Soru kararların gerekçesini soruyor; avukatın görüşü gerekçede ne yazdığını göstermez, kararların okunması gerekir."
+        },
+        {
+          "tur": "süreye sığmayan kapsam",
+          "engelleyici": false,
+          "alan": "oneri.plan",
+          "parca": "kasım ayında tezin bütün bölümlerinin yazımı, aralık ayında teslim",
+          "aciklama": "Bütün bölümler bir ayda yazılıyor, düzeltmeye pay yok."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "model": "openai/gpt-6.1-terra",
+  "tarih": "2026-12-30",
+  "setSurumu": "30-5",
+  "istemOzeti": "4109b7ed7856",
+  "cevaplar": [
+    {
+      "ornek": "d19",
+      "kosu": 1,
+      "istem": "699a1e135c9a",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Selle ilgili bütün haberleri okuyacağım; ön sayımda 64 haber çıktı.\",\"tur\":\"belirsiz\",\"metin\":\"Soruda tekil bir sel haberi, kaynak planında ise bütün sel haberleri geçiyor. Siz hangi sel olayını veya olaylarını karşılaştıracağınızı ve her iki gazetede aynı olaylara ait haberleri nasıl belirleyeceğinizi netleştirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"başlığın kimi özne yaptığı, haberde kimin sözünün aktarıldığı ve zararın hangi nedene bağlandığı\",\"tur\":\"soru\",\"metin\":\"Bu üç özelliğin sorumluluğu nasıl işaret ettiğini hangi ölçütlerle değerlendireceğiniz henüz açık değil. Siz her özellik için inceleme ölçütlerinizi belirleyip birkaç haber üzerinde deneyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bir tez bu gazetelerin sahiplik yapısını, bir makale ulusal basındaki afet haberlerini\",\"tur\":\"eksik\",\"metin\":\"Çalışmaların konuları belirtilmiş, ancak cevapladıkları sorular ve sizin sorunuzdan farkları yeterince açık değil. Siz bu üç çalışmanın sorularını ve yöntemlerini kendi sorunuzla karşılaştırın; taramanızda bulduğunuz yakın çalışmaları da aynı ölçütlerle denetleyin.\"}\n{\"t\":\"is\",\"metin\":\"Önce inceleyeceğiniz sel olaylarını ve iki gazetede karşılaştıracağınız haberleri belirleyin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1506,
+        "cikis": 346,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d20",
+      "kosu": 1,
+      "istem": "5f6372ceb0d4",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"iki grubu, kartını kullanmayanları da kendi grubunda sayarak\",\"tur\":\"belirsiz\",\"metin\":\"Yöntemde iki grubun hangi istatistiksel yöntemle karşılaştırılacağı ve ilk ölçümün nasıl hesaba katılacağı açık değil. Siz karşılaştırma yöntemini ve ilk ölçümü nasıl kullanacağınızı belirtin.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"iki hafta süre günlüğü tutacak\",\"tur\":\"eksik\",\"metin\":\"Yöntemde çalışma süresine hangi etkinliklerin ve mekânların dahil edileceği belirtilmemiş. Siz günlüğün kapsamını ve iki haftalık kayıtların haftalık süreye nasıl dönüştürüleceğini açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"En yakın iki çalışma kütüphaneye giriş sayısını ölçüyor.\",\"tur\":\"eksik\",\"metin\":\"Alandaki yerinde iki çalışmanın açık soruyla ilişkisi belirtilmiş, ancak hangileri olduğu ve araştırmanızın onlardan nasıl ayrıldığı gösterilmemiş. Siz ilgili akademik kaynakları tarayıp bu çalışmaların bulgularını ve kendi araştırmanızın sınırlarını karşılaştırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"Bırakanları iki grupta ayrı ayrı sayacağım\",\"tur\":\"eksik\",\"metin\":\"Aksama planında günlük kaybının etkisi sınanıyor, ancak kayıp beklenenden fazla olursa izlenecek ikinci yol belirtilmiyor. Siz böyle bir durumda hangi verilerle hangi sınırlı soruyu cevaplayabileceğinizi ve bunun sonucu nasıl etkileyeceğini planlayın.\"}\n{\"t\":\"is\",\"metin\":\"Önce süre günlüğünün kapsamını ve iki grubun karşılaştırılma biçimini netleştirerek yöntemi tamamlayın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1715,
+        "cikis": 415,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d21",
+      "kosu": 1,
+      "istem": "7c41cf74adfe",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Kiraya veren ancak panelin yapıya zarar vereceğini teknik raporla gösterirse reddedebilir\",\"tur\":\"belirsiz\",\"metin\":\"Cevabınızdaki teknik rapor koşulunun mevcut hukuku mu anlattığı, yoksa öneriniz mi olduğu belli değil. İlgili mevzuatı ve yargı kararlarını inceleyerek dayanaklarınızı belirleyin; öneriniz olan kısmı ayrı tutun.\"}\n{\"t\":\"yorum\",\"alan\":\"A1\",\"alinti\":\"kiracının güneş paneli takma isteğini hangi koşulda reddedebilir\",\"tur\":\"belirsiz\",\"metin\":\"Araştırma sorunuzdaki kapsam, cevabınızda konut kiraları ve sökülebilir panellerle sınırlandırılmış. Sorununuzu ve cevabınızı karşılaştırıp çalışmanızın kapsamını ikisinde de tutarlı biçimde belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"O tez rızanın biçimini inceliyor\",\"tur\":\"soru\",\"metin\":\"En yakın çalışmanın yalnızca rızanın biçimini mi, yoksa ret gerekçelerini de mi incelediği açıklığa kavuşmuyor. Tezin ilgili bölümlerini karşılaştırarak cevapladığı soruyu ve sizin katkınızın ayrıldığı noktayı belirleyin.\"}\n{\"t\":\"is\",\"metin\":\"Önce ilgili mevzuat ve yargı kararlarını inceleyip cevabınızdaki her koşulun dayanağını ve öneri niteliğindeki kısımları ayırın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1164,
+        "cikis": 360,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d22",
+      "kosu": 1,
+      "istem": "4c8babceb21c",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"yenilemeden önce tüketiciye ayrıca hatırlatma yapılmamışsa şart geçersiz sayılmalıdır\",\"tur\":\"belirsiz\",\"metin\":\"Bu cevap, hatırlatma yapılmamasını tek başına yeterli görüyor; ancak bölümde kararların gerekçelerinin başka koşullara da dayanıp dayanmadığı açıklanmıyor. Siz kararların gerekçelerini karşılaştırarak bu sonuca hangi koşullarda vardığınızı ve bunun kendi önerinizle ilişkisini gösterin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Mahkeme bu üç olayda şartı geçerli bulmamış, sonraki kullanmayı yeni bir onay saymıştır\",\"tur\":\"soru\",\"metin\":\"Bu ayrım, şartın geçersizliği ile üyeliğin sonraki davranışla uzaması arasındaki ilişkiyi açıklığa kavuşturmayı gerektiriyor. Siz kararların gerekçelerini inceleyip sonraki kullanımın hangi koşullarda onay sayıldığını ve bunun cevabınıza etkisini açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"tüketicinin baştaki bilgiyi hatırlaması beklenemez\",\"tur\":\"eksik\",\"metin\":\"Bu genel yargının dayanağı metinde gösterilmiyor ve incelenen kararların böyle bir olguyu ortaya koyup koymadığı ayrılmıyor. Siz tüketici davranışına ilişkin ampirik araştırmaları akademik veri tabanlarında arayın veya iddianızı dayanağınızın sınırlarına göre değerlendirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bu itiraz ilk dönem için haklıdır\",\"tur\":\"belirsiz\",\"metin\":\"İtirazın hangi hukuki gerekçeyle ilk dönem için kabul edildiği ve yenilemede neden farklı değerlendirildiği açık değil. Siz bunun kendi değerlendirmeniz mi yoksa kararlardan çıkardığınız bir sonuç mu olduğunu ayırıp dayanağını gösterin.\"}\n{\"t\":\"is\",\"metin\":\"Siz incelenen kararların gerekçelerini karşılaştırıp hatırlatma eksikliği dışındaki koşulları ve sonraki kullanımın etkisini belirleyin; ardından cevabınızın kapsamını bu karşılaştırmaya göre gözden geçirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1584,
+        "cikis": 507,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d01",
+      "kosu": 1,
+      "istem": "1b2144c17edc",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Konut kiralarında ihtiyaç nedeniyle tahliye.\",\"tur\":\"eksik\",\"metin\":\"Araştırma sorunuz bir soru değil, konu adı. Siz önce hangi hukuki sorunu cevaplamak istediğinizi belirleyip bunu tek bir soru olarak ifade edin.\"}\n{\"t\":\"yorum\",\"alan\":\"A1\",\"alinti\":\"Aynı olayda iki mahkemenin farklı sonuca vardığını gördüm.\",\"tur\":\"soru\",\"metin\":\"Dikkatinizi çeken sorun ihtarın zamanı ve farklı mahkeme sonuçlarıyken araştırma sorunuzda bunların ihtiyaç nedeniyle tahliyeyle ilişkisi açık değil. Siz gördüğünüz kararları yeniden inceleyip hangi ortak hukuki meseleye odaklanacağınızı belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"rastgele açacağım yirmi kadar kararı kullanacağım.\",\"tur\":\"belirsiz\",\"metin\":\"Kaynak ya da veri seçiminizde kararların hangi ölçütlerle seçileceği ve soruyu cevaplamaya yetip yetmeyeceği belirsiz. Siz sorunuzu belirledikten sonra ilgili kararları nerede arayacağınızı, nasıl seçeceğinizi ve mevzuatla diğer hukuki kaynaklara erişiminizi kontrol edin.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"ayrıca Alman, Fransız ve İngiliz hukuklarını inceleyeceğim.\",\"tur\":\"celiski\",\"metin\":\"Kapsam dışında bırakacaklarınız alanında dışarıda bırakılacaklar yerine geniş bir inceleme planı yazıyor. Siz araştırma sorunuzla ilişkisini ve kalan sürede erişebileceğiniz kaynakları değerlendirerek hangi hukukları ve dönemleri dışarıda tutacağınızı belirleyin.\"}\n{\"t\":\"is\",\"metin\":\"Önce gördüğünüz kararları ve yakın çalışmaların cevapladığı soruları karşılaştırın; ardından odaklanacağınız hukuki meseleyi seçip tek bir araştırma sorusu oluşturun.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1308,
+        "cikis": 443,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d03",
+      "kosu": 1,
+      "istem": "0dda679e2d9b",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bu ilişki menfi zararın giderilmesini gerektirir.\",\"tur\":\"soru\",\"metin\":\"Komite, güven ilişkisinden hangi koşullarda sorumluluk doğduğunu ve menfi zararın neyi kapsadığını sorabilir. Siz bu koşulları ve kavramı açıklayarak ikisi arasındaki bağı kurun.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bir görüşe göre sorumluluk haksız fiile, başka bir görüşe göre sözleşmeye dayanır\",\"tur\":\"eksik\",\"metin\":\"Görüşleri sayıyorsunuz, ancak her birinin dayanağını ve bunlara yöneltilebilecek itirazları tartışmıyorsunuz. Siz bir hukuk ders kitabında ve konuyla ilgili öğretide bu gerekçeleri karşılaştırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"ayrım zamanaşımı ve ispat yükü bakımından sonuç doğurur\",\"tur\":\"belirsiz\",\"metin\":\"Ayrımın sonuçlarının görüşlere göre nasıl değiştiği açıklanmıyor. Siz zamanaşımı ve ispat yükü bakımından her görüşün sonucunu güvenilir hukuk kaynaklarından denetleyip karşılaştırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Uygulamada bunun sözleşme sorumluluğu olduğu artık kabul ediliyor.\",\"tur\":\"eksik\",\"metin\":\"Uygulamaya ilişkin bu genellemenin dayanağı ve olası farklı yaklaşımlar gösterilmiyor. Siz ilgili yargı kararlarını ve bunları değerlendiren hukuk kaynaklarını tarayarak ifadenizin kapsamını denetleyin.\"}\n{\"t\":\"is\",\"metin\":\"Siz önce güven ilişkisinden sorumluluğa geçişi ve menfi zararı kaynaklardan denetleyerek kendi açıklamanızı hazırlayın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1268,
+        "cikis": 415,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d05",
+      "kosu": 1,
+      "istem": "94968b8ed335",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Hemşirelerin uyku düzeni hakkında genel bilgi vermek ve uykunun sağlık için önemli olduğunu göstermek.\",\"tur\":\"celiski\",\"metin\":\"Araştırmanın amacı, araştırma sorusundaki mola ve ilaç hazırlama hatası ilişkisine karşılık vermiyor. Amacı, soruda aradığınız yanıtla ve yapmayı planladığınız ölçümle uyumlu olacak biçimde yeniden belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Hata sayısı hastanenin olay bildirim formlarından alınacak.\",\"tur\":\"eksik\",\"metin\":\"Formların hataları ne kadar tam yakaladığı ve servislerin nasıl karşılaştırılacağı açıklanmıyor. Hangi hataları sayacağınızı, bildirim eksikliğini nasıl değerlendireceğinizi ve farklı ilaç hazırlama miktarlarını karşılaştırmada nasıl hesaba katacağınızı belirtin.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"Bildirim formları eksik doldurulmuşsa çalışma yine de aynı biçimde sürecek ve sonuçlar kesin kabul edilecek.\",\"tur\":\"celiski\",\"metin\":\"Eksik bildirimler sonuçların kesin kabul edilmesini desteklemez; aynı biçimde devam etmek de ikinci bir yol oluşturmuyor. Veriler yetersizse hangi başka veri kaynağını kullanabileceğinizi veya çalışmayı nasıl sınırlayacağınızı belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Çalışanlar zaten hastanenin personeli olduğu için ayrıca bir kurula başvurulmayacak.\",\"tur\":\"eksik\",\"metin\":\"Çalışanların personel olması, başvuru konusunu tek başına açıklığa kavuşturmuyor. Uygulama ve veri kullanımı için izlenecek yolu enstitünüze veya ilgili kurula sorun.\"}\n{\"t\":\"is\",\"metin\":\"Araştırma sorusu ile amacı uyumlu hale getirdikten sonra en yakın çalışmaları sağlık bilimleri kaynaklarında tarayın; onların açık bıraktığı soruyu ve sizin sınırlı katkınızı belirleyin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1457,
+        "cikis": 469,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d07",
+      "kosu": 1,
+      "istem": "161c0bdae0e4",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Bu otuz karar Türkiye'deki bütün mahkemelerin tutumunu gösterir.\",\"tur\":\"soru\",\"metin\":\"Jüri, tek veri tabanında ilk çıkan kararların bütün mahkemeleri neden temsil ettiğini soracaktır. Siz kararları seçme biçiminizi açıklayın ve bu seçimin sonuçlarınıza getirdiği sınırı belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"bu yüzden itirazları ciddi değil.\",\"tur\":\"soru\",\"metin\":\"Jüri, işverenin haklarını önemseyen birinin önerdiğiniz ölçüte yönelteceği en güçlü itirazın ne olduğunu ve buna nasıl cevap verdiğinizi soracaktır. Siz itirazı karşı tarafın da kabul edeceği biçimde kurun ve tezinizin bulgularına dayanarak cevaplayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Bugüne kadar kararlar bu bağı tek tek olaya göre arıyordu.\",\"tur\":\"soru\",\"metin\":\"Jüri, önerdiğiniz üç basamağın neler olduğunu ve incelediğiniz kararlardan nasıl çıkarıldığını soracaktır. Siz ölçütün her basamağını karar gerekçeleriyle ilişkilendirmeye ve katkınızın incelenen kararlarla sınırını açıklamaya hazırlanın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"farkın nedenini hiçbir çalışma açıklamıyordu.\",\"tur\":\"soru\",\"metin\":\"Jüri, bu kesin sonuca hangi kaynakları tarayarak ulaştığınızı soracaktır. Siz hukuk literatürünü tez katalogları ve hukuk veri tabanlarında tarayın; aramanızın kapsamını ve iddianızın sınırını belirleyin.\"}\n{\"t\":\"is\",\"metin\":\"Siz önce kararları seçme ve inceleme sürecinizi gözden geçirin; bulgularınızın hangi kararlarla sınırlı olduğunu savunmada açıklamaya hazırlanın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1380,
+        "cikis": 440,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d09",
+      "kosu": 1,
+      "istem": "e101107648d3",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"bilgilendirme yükümlülüğünü bütün yönleriyle inceleyecektir.\",\"tur\":\"eksik\",\"metin\":\"Bu ifade bir cevap değil, inceleme planıdır; bu nedenle karşı çıkılabilecek bir iddia ortaya koymuyor. Siz araştırma sorusundaki hukuki sonuç ve adalet değerlendirmesine ilişkin savunduğunuz cevabı belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A1\",\"alinti\":\"tüketiciye hangi hakkı verir ve bu düzen adil midir?\",\"tur\":\"belirsiz\",\"metin\":\"Araştırma sorusu mevcut hukuki sonucu ve düzenin adilliğini birlikte soruyor; bunların farklı gerekçeler gerektirdiği henüz açık değil. Siz mevcut durumu nasıl belirleyeceğinizi ve adilliği hangi ölçütlerle değerlendireceğinizi ayırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"etkin bilgilendirme ilkesini uyguluyorum.\",\"tur\":\"belirsiz\",\"metin\":\"Bu ilkenin ne anlama geldiği ve hangi koşullarda uygulanacağı anlaşılmıyor. Siz ilkenin dayanağını, kapsamını ve tüketici bakımından nasıl bir sonuç doğuracağını açıklığa kavuşturun.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bir makale cayma süresinin ne zaman başladığını cevaplıyor.\",\"tur\":\"eksik\",\"metin\":\"En yakın çalışmanın cevabı belirtilmiş, ancak sizin katkınızın bu cevaptan nasıl ayrıldığı gösterilmemiş. Siz ilgili makaleyi ve benzer çalışmaları hukuk dergilerinde ve tez kataloglarında tarayarak sorularını ve cevaplarını kendi çalışmanızla karşılaştırın.\"}\n{\"t\":\"is\",\"metin\":\"Önce araştırma sorunuzun iki kısmına ilişkin savunduğunuz cevabı belirleyip bir cümlelik cevap alanını yeniden doldurun.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1115,
+        "cikis": 433,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d11",
+      "kosu": 1,
+      "istem": "c6506dc79aee",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Sonuç: İdare ilgiliyi hiçbir durumda dinlemek zorunda değildir\",\"tur\":\"celiski\",\"metin\":\"Sonuç başlığı, bir cümlelik cevabınızda temel geçimi sağlayan yardım için savunduğunuz önceden dinleme yükümlülüğüyle çelişiyor. Siz önce hangi sonucu savunduğunuzu netleştirip başlıkları buna göre gözden geçirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Temel geçim ölçütünün karar örneklerine uygulanması\",\"tur\":\"eksik\",\"metin\":\"Başlıklarda karar örneklerini nasıl seçeceğiniz ve inceleyeceğiniz görünmüyor. Jüri, örneklerin iddianızı sınamak için nasıl kullanılacağını sorabilir; bu yöntemi nerede açıklayacağınızı belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Sosyal Yardım\",\"tur\":\"belirsiz\",\"metin\":\"Bu başlık yalnızca konuyu adlandırıyor; bölümün araştırma sorusuna nasıl katkı sağlayacağı anlaşılmıyor. Siz burada hangi işi yapacağınızı belirleyip başlığı buna göre gözden geçirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Hakkın acele işlerde sınırlanması\",\"tur\":\"eksik\",\"metin\":\"Başlıklarda acele işler dışında önceden dinlemeye karşı ileri sürülebilecek görüşlerin nerede değerlendirileceği görünmüyor. Siz bu görüşleri ve cevabınızın sınırlarını hangi bölümde tartışacağınızı belirleyin.\"}\n{\"t\":\"is\",\"metin\":\"Önce savunduğunuz sonuç ile sonuç başlığı arasındaki çelişkiyi giderin; ardından bölüm sırasını bu sonuca ulaşmak için gereken adımlar bakımından yeniden gözden geçirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1203,
+        "cikis": 417,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d13",
+      "kosu": 1,
+      "istem": "b769fe7d4058",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A10\",\"alinti\":\"Mesaj alıcıya ulaşmadığı için şirket sorumlu oluyor\",\"tur\":\"celiski\",\"metin\":\"Bu sonuç, cevap alanında iki yolun denenmesini yeterli sayan daraltmayla çelişiyor. Siz önce haber vermenin denenmesi ile haberin ulaşması arasında hangi ölçütü benimsediğinizi belirleyip vakanın sonucunu buna göre yeniden sınayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A12\",\"alinti\":\"Şirketler daha çok kazanmak istediği için bu kurala karşı çıkar.\",\"tur\":\"eksik\",\"metin\":\"İtiraz, kurala karşı çıkma nedenini yalnızca şirketlerin kazanç isteğine bağlıyor; karşı görüşün hukuki gerekçesini göstermiyor. Siz şirketler açısından kuralın yaratabileceği yükleri ve bunlara ilişkin dayanakları araştırıp itirazı savunucusunun kabul edebileceği biçimde kurun.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Mevcut düzende şirket sorumlu olmuyor.\",\"tur\":\"eksik\",\"metin\":\"Bu sonucun hangi kurala ve vakanın hangi özelliklerine dayandığı gösterilmiyor. Siz ilgili mevzuatı ve kararları hukuk kaynaklarında araştırıp mevcut sonuç ile önerinizin sonucunu aynı vakada karşılaştırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A11\",\"alinti\":\"Fark, makul haberleşme ölçütünden doğuyor.\",\"tur\":\"belirsiz\",\"metin\":\"Makul haberleşmenin neyi gerektirdiği ve iki yolun denenmesinden nasıl ayrıldığı açıklanmıyor. Siz bu ölçütün vakadaki sonucunu, benimsediğiniz haber verme şartıyla birlikte yeniden değerlendirin.\"}\n{\"t\":\"is\",\"metin\":\"Önce ikinci vakada haber vermenin denenmesi ile haberin ulaşması arasındaki tercihinizi netleştirin; ardından vakanın sonucunu ve daraltılmış cevabınızı birlikte gözden geçirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1590,
+        "cikis": 438,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d15",
+      "kosu": 1,
+      "istem": "69b539ade316",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bu tek karar, yönetimlerin kaydı her durumda vermek zorunda olduğunu kanıtlar.\",\"tur\":\"celiski\",\"metin\":\"Tek bir karardan her duruma ilişkin sonuç çıkarıyorsunuz; bu sonuç, bir cümlelik cevabınızdaki koşullarla da uyuşmuyor. Siz kararın gerekçesini ve kapsamını inceleyip ulaştığınız sonucu cevabınızdaki koşullarla karşılaştırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Kaydın üçüncü kişileri de gösterdiği, bu nedenle verilmesinin sakıncalı olduğu ileri sürülmüştür.\",\"tur\":\"belirsiz\",\"metin\":\"Bu savın kime ait olduğu ve hangi koşulda kim için ne tür bir sakınca doğacağı belirsiz. Siz savın sahibini ve dayanağını belirleyin; bulanıklaştırmanın hangi durumlarda yeterli olacağını da inceleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Kiracıların büyük çoğunluğu bu haktan habersizdir.\",\"tur\":\"eksik\",\"metin\":\"Bu yaygınlık iddiasının dayanağı gösterilmiyor. Siz iddiayı koruyacaksanız ilgili araştırmaları ve bunların kapsamını inceleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Karşı görüş, kiracının kötü niyetli olduğunu varsaydığı için dikkate alınmaya değmez.\",\"tur\":\"eksik\",\"metin\":\"Karşı görüşün kime ait olduğu ve bu varsayımı nerede yaptığı gösterilmiyor. Siz görüşün dayanağını bulun ve gerekçelerini kendi değerlendirmenizden ayırarak inceleyin.\"}\n{\"t\":\"is\",\"metin\":\"Siz önce dayandığınız kararı gerekçesi ve kapsamıyla inceleyerek bir cümlelik cevabınız ile bölümdeki sonucu karşılaştırın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1433,
+        "cikis": 426,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d17",
+      "kosu": 1,
+      "istem": "195e6ae9423f",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Tazminat yalnız gecikilen yıl sayısıyla çarpılarak bulunmalıdır.\",\"tur\":\"celiski\",\"metin\":\"Bu cümle, bir cümlelik cevabınızda süre yerine yaşam üzerindeki etkiye verdiğiniz ağırlıkla çelişiyor. Siz hangi ölçütü savunduğunuzu belirleyip bölümdeki cümleyi ve örneği bu tercihle uyumlu hâle getirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Nispi ağırlık testi bu değişkenleri bir araya getirir.\",\"tur\":\"belirsiz\",\"metin\":\"Nispi ağırlık testinin, yani değişkenlerin göreli önemini değerlendiren yöntemin nasıl işlediği açıklanmıyor. Siz bu yöntemin değişkenleri nasıl değerlendirdiğini ve tazminatın ölçüsüyle ilişkisini açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Mahkemenin tutarı düşük bulduğu, ayrıca yargılamanın uzamasında kusurun kimde olduğu ve faizin ne zaman başlayacağı tartışılmıştır;\",\"tur\":\"belirsiz\",\"metin\":\"Bu cümle tutarın düşüklüğü, kusur ve faiz konularını aynı anda ele alıyor; hangi yaklaşımın hakkaniyete uygun bulunduğu da belirsiz kalıyor. Siz bu konuları ayırın ve her birinin tazminatın ölçüsüyle ilişkisini gösterin.\"}\n{\"t\":\"is\",\"metin\":\"Önce savunduğunuz tazminat ölçütünü netleştirin ve bölümdeki ilgili cümle ile örneği bu ölçüte göre gözden geçirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1343,
+        "cikis": 382,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d31",
+      "kosu": 1,
+      "istem": "230996679d7f",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Tükenmişliği kendi yazdığım on iki soruyla ölçeceğim ve cevapları toplayıp tek puan yapacağım.\",\"tur\":\"eksik\",\"metin\":\"Soruların tükenmişliği ve tanımladığınız iki boyutu nasıl ölçtüğü belirsiz. Siz ilgili araştırmalarda kullanılan ölçüm araçlarını tarayın ve seçiminizi nasıl gerekçelendireceğinizi belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Katılımcıları şirketin uzaktan çalışan 1100 kişilik listesinden rastgele seçeceğim.\",\"tur\":\"belirsiz\",\"metin\":\"Araştırma sorunuz büro çalışanlarıyla sınırlı, ancak yöntem tüm uzaktan çalışanlar arasından seçim öngörüyor. Siz listeye kimlerin dahil olduğunu ve uygun katılımcıları hangi ölçütlerle belirleyeceğinizi netleştirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Çözümlemeye 200 kişi alacağım, benzer tezlerde de bu sayı kullanılmış.\",\"tur\":\"eksik\",\"metin\":\"Benzer tezlerde kullanılan sayı, bu araştırmada ilişkinin büyüklüğünü değerlendirmek için neden yeterli olacağını tek başına açıklamıyor. Siz örneklem büyüklüğünü beklenen ilişki ve ulaşılabilir katılımcı sayısıyla nasıl gerekçelendireceğinizi araştırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"Cevap oranı düşük kalırsa listeden yedek kişileri yine rastgele çekeceğim\",\"tur\":\"soru\",\"metin\":\"Yedeklerden de yeterli yanıt gelmezse veri toplamanın nasıl ilerleyeceği belirsiz. Siz düşük katılım sürerse uygulanabilir ikinci yolu belirleyin ve cevap vermeyenlerin birim bilgisinin paylaşımını ilgili kurulunuza danışın.\"}\n{\"t\":\"is\",\"metin\":\"Önce tükenmişliği ölçmek için ilgili araştırmalarda kullanılan araçları tarayın; seçmeyi düşündüğünüz aracın tanımınıza ve araştırma grubunuza uygunluğunu değerlendirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1596,
+        "cikis": 479,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d33",
+      "kosu": 1,
+      "istem": "e4920272886b",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"On sekiz alt grubu ayrı ayrı sınadım, yalnız yatılı öğrencilerde p değeri 0,04 çıktı\",\"tur\":\"soru\",\"metin\":\"Jüri, çok sayıda alt grup sınaması yapılmışken bu tek sonucu neden ana bulgu saydığınızı sorabilir. Alt grup çözümlemelerinin önceden planlanıp planlanmadığını ve çoklu sınamaların rastlantısal bulgu olasılığına etkisini savunmaya hazırlayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Dönem sonu sınavına girmeyen 94 öğrenciyi çözümlemeden çıkardım, hangi gruptan olduklarına bakmadım.\",\"tur\":\"soru\",\"metin\":\"Jüri, sınava girmeyenlerin gruplara dağılımının ve özelliklerinin sonucu değiştirip değiştirmediğini sorabilir. Eksik sonuç verilerini gruplara göre inceleyin ve bu eksikliğin karşılaştırmaya etkisini tartışmaya hazırlanın.\"}\n{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Bütün öğrencilere bakınca iki grup arasında fark bulmadım.\",\"tur\":\"eksik\",\"metin\":\"Bu cevap, katkıyı bir bulguya indiriyor ve araştırma sorusundaki değişimin büyüklüğünü açıklamıyor. Grup farkının tahminini ve belirsizlik aralığını gözden geçirerek neyin söylenebileceğini ve söylenemeyeceğini hazırlayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"kısa sınav yapan öğretmen dersi de daha özenli işlemiş olabilir.\",\"tur\":\"soru\",\"metin\":\"Jüri, bu olasılık karşısında sonucunuzu yalnız kısa sınava bağlayıp bağlayamayacağınızı sorabilir. İtirazın sonucu yorumlamayı nasıl sınırlandırdığını ve ölçülmediği için neyi ayıramadığınızı açıklamaya hazırlanın.\"}\n{\"t\":\"is\",\"metin\":\"Önce genel grup karşılaştırmasını, eksik verileri ve alt grup sınamalarını birlikte gözden geçirin; bulguların hangisini ne kadar güvenle savunabileceğinizi not edin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1616,
+        "cikis": 499,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d02",
+      "kosu": 1,
+      "istem": "00eaa5a185ff",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Yazılı geri bildirim nedir, öğretmenler neden geri bildirim verir, öğrenciler ondan nasıl yararlanır\",\"tur\":\"belirsiz\",\"metin\":\"Araştırma sorunuz bir tanım ve farklı gruplara yönelen birden çok soru içeriyor; hangisinin dikkatinizi çeken öğrenci davranışını inceleyeceği açık değil. Siz odağınızı seçip tek ve cevaplanabilir bir soru belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Kendi okulumdaki yedinci sınıf öğrencileriyle görüşme yapacağım.\",\"tur\":\"soru\",\"metin\":\"Öğrenci görüşmelerinin araştırma sorunuzdaki öğretmen ve veli bakışlarını nasıl karşılayacağı belirsiz. Siz seçeceğiniz soruyu yanıtlamak için hangi verilere ve kimlere ulaşmanız gerektiğini belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Okul müdürü sözlü olarak kabul etti, haftaya başlıyorum.\",\"tur\":\"eksik\",\"metin\":\"Öğrencilerle görüşmeye ilişkin izin, etik kurul onayı ve onam süreçlerini netleştirmemişsiniz. Siz veri toplamadan önce bu süreçleri enstitünüze veya ilgili kurula sorun.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"İki çalışma da öğrencinin geri bildirimi okuyup okumadığına bakmıyor.\",\"tur\":\"eksik\",\"metin\":\"İncelediğiniz iki çalışmayla karşılaştırma, seçtiğiniz sorunun yakın çalışmalardan nasıl ayrıldığını göstermeye yetmiyor. Siz tez veri tabanlarında ve eğitim bilimleri dergilerinde benzer öğrenci deneyimlerini arayıp sorularını ve yöntemlerini kendi seçiminizle karşılaştırın.\"}\n{\"t\":\"is\",\"metin\":\"Önce dikkatinizi çeken öğrenci davranışlarından hangisini inceleyeceğinizi seçin; ardından bu odağa uygun tek bir araştırma sorusu belirleyin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1395,
+        "cikis": 454,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d04",
+      "kosu": 1,
+      "istem": "51698844c5eb",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"memnuniyet puanlarının ortalamasını karşılaştıracağım\",\"tur\":\"soru\",\"metin\":\"Jüri, memnuniyet ortalamalarının komşuluk ilişkilerinin nasıl yeniden kurulduğunu nasıl göstereceğini sorabilir. Siz bu süreci hangi verilerle inceleyeceğinizi ve karşılaştırmayı hangi gruplar arasında yapacağınızı açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Katılımcıları ulaşabildiğim kişilerden seçeceğim.\",\"tur\":\"belirsiz\",\"metin\":\"Ulaşabildiğiniz kişilerin araştırdığınız kiracılar arasından nasıl seçileceği ve toplumsal sermayenin, yani ilişkilerden doğan kaynakların, nasıl değerlendirileceği belirsiz. Siz mahalle ve katılımcı seçim ölçütlerini, ayrıca bu kavramı hangi göstergelerle inceleyeceğinizi belirtin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"kiracının dönüş sonrası ilişkileri bu çalışmalarda yer almıyor\",\"tur\":\"soru\",\"metin\":\"İki çalışmada bu ilişkilerin yer almaması, hedeflediğiniz bilime yenilik niteliğini nasıl temellendiriyor? Siz ilgili kaynakları alanınızın akademik veri tabanlarında tarayın ve en yakın çalışmaların hangi açık soruyu bıraktığını gösterin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Üç ayda on iki ilde saha çalışması\",\"tur\":\"soru\",\"metin\":\"Jüri, bu kapsamın katılımcılara ulaşma ve verileri inceleme işiyle birlikte nasıl tamamlanacağını ve düzeltmeye nerede pay kaldığını sorabilir. Siz iş yükünü aşamalara ayırarak planın uygulanabilirliğini ve düzeltme payını gözden geçirin.\"}\n{\"t\":\"is\",\"metin\":\"Siz önce araştırma sorusunu cevaplayacak veri türünü ve bu verileri nasıl inceleyeceğinizi belirleyerek yöntemi yeniden değerlendirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1471,
+        "cikis": 455,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d06",
+      "kosu": 1,
+      "istem": "93580e42ddd9",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Plandan sapma olmadı. Ancak anketi yapan kurum veriyi üç ay geç verdiği için model kurma işi bu döneme kaldı.\",\"tur\":\"celiski\",\"metin\":\"Veri gecikmesi nedeniyle model kurmanın ertelenmesi, sapma olmadığını söylemenizle çelişiyor. Siz planlanan ve gerçekleşen işleri karşılaştırarak gecikmenin nedenini ve kalan işe etkisini açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"modeli kuracağım, dört bölümün tamamını yazacağım, iki makale yayımlatacağım ve tezi teslim edeceğim.\",\"tur\":\"belirsiz\",\"metin\":\"Bu işlerin sırası, ara çıktıları ve kalan süreye nasıl sığacağı açık değil; ayrıca yayımlanma sizin dışınızdaki süreçlere de bağlı. Siz kalan süreyi enstitünüzden teyit edin ve işleri ölçülebilir ara çıktılarla sıralayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Ön sonuçta saatlerde anlamlı bir değişiklik görmedim.\",\"tur\":\"eksik\",\"metin\":\"Ön sonucun hangi karşılaştırma ve ölçüme dayandığı anlaşılmıyor. Siz kullanılan ölçüyü, karşılaştırmayı ve sonucun hangi aşamada elde edildiğini belirtin.\"}\n{\"t\":\"yorum\",\"alan\":\"A1\",\"alinti\":\"Asgari ücret artışı küçük işletmelerde haftalık çalışma saatini nasıl değiştiriyor?\",\"tur\":\"belirsiz\",\"metin\":\"Araştırma sorusunda küçük işletmenin nasıl tanımlandığı ve bu grubun veride nasıl seçildiği açık değil. Siz anketin değişken açıklamalarını inceleyerek tanımı ve çalışma dosyasındaki karşılığını belirtin.\"}\n{\"t\":\"is\",\"metin\":\"Siz önce planlanan ve gerçekleşen işleri karşılaştırın; veri gecikmesinin etkisini açıklayıp kalan süreye göre ölçülebilir bir iş sırası oluşturun.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1197,
+        "cikis": 444,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d08",
+      "kosu": 1,
+      "istem": "451cd55707a8",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Demek ki katılımı artıran karttır.\",\"tur\":\"soru\",\"metin\":\"Kart sahipliği ile katılım arasındaki fark, tek başına kartın bu farkı yarattığını göstermez. Kart sahipleri ile olmayanlar arasındaki başka farkları nasıl hesaba kattınız ve hangi doktora niteliğini hedefliyorsunuz? Kanıtınızın desteklediği katkıyı seçtiğiniz nitelikle birlikte açıklamaya hazırlanın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Zaman içindeki değişimi böylece ölçmüş oldum.\",\"tur\":\"soru\",\"metin\":\"Tek günde yapılan karşılaştırmadan zaman içindeki değişimi nasıl ölçtünüz? Anketin hangi zamanlara ilişkin veri topladığını ve bunun değişim iddianızı destekleyip desteklemediğini açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"En güçlü itiraz, bu konuda söylenecek pek bir şey olmadığıdır.\",\"tur\":\"soru\",\"metin\":\"Bu itiraz, bulgunuza alternatif bir açıklama sunmuyor. Kart sahiplerinin zaten daha etkin kişiler olabileceğini savunan birine nasıl cevap verirsiniz? Bu açıklamayı verilerinizle ne ölçüde sınayabildiğinizi ve sınırlarını hazırlayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A7\",\"alinti\":\"Etkin yaşlanma puanı düşük olanlarda sonuç tersine dönüyor\",\"tur\":\"soru\",\"metin\":\"Bu yanıt ters yöndeki bir bulguyu gösteriyor, fakat sorulan çelişkili kaynağı belirtmiyor. Bu bulguyu ve varsa sonucunuzla çelişen bir kaynağı genel sonucunuzla nasıl bağdaştırıyorsunuz? İlgili araştırmaları tarayıp ters yönlü bulgunun ölçümünü ve olası açıklamalarını hazırlayın.\"}\n{\"t\":\"is\",\"metin\":\"Önce kartın etkisine ilişkin iddianızı, anketin zaman ve karşılaştırma bakımından sağladığı kanıtlarla karşılaştırın; savunmada hangi sonuca kadar gidebildiğinizi açıklamaya hazırlanın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1517,
+        "cikis": 475,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d10",
+      "kosu": 1,
+      "istem": "84d0313933cf",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"çünkü her yayın okurunu bir biçimde etkiler.\",\"tur\":\"soru\",\"metin\":\"Cevabınız, etkiyi göstermek yerine her yayın için geçerli sayıyor. Jüri, hangi etkiyi hangi okurlarda ve hangi kanıtlarla araştıracağınızı sorar; siz etkiyi tanımlayıp bunu incelemeye yarayacak kaynakları ve yöntemi belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A1\",\"alinti\":\"Savaş yıllarında yayımlanan kadın dergileri\",\"tur\":\"belirsiz\",\"metin\":\"Araştırma sorunuzda hangi savaş, dergiler ve okurların ele alınacağı belirsiz. Siz kapsamı belirleyip seçiminizi erişebileceğiniz kaynaklarla ilişkilendirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"yayın yönetmenlerinin yaşam öykülerini anlatıyor\",\"tur\":\"eksik\",\"metin\":\"En yakın çalışma olarak andığınız kitabın hangi soruyu cevapladığı ve sizin sorunuzla nasıl ayrıldığı belirsiz. Siz kitabın sorusunu ve kullandığı kaynakları inceleyerek kendi yaklaşımınızla karşılaştırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"edebiyat tarihinde hemen hiç çalışılmamıştır\",\"tur\":\"eksik\",\"metin\":\"Katkınızı çalışma sayısına ilişkin bir iddiayla açıklıyorsunuz; bu, sizin ne ekleyeceğinizi göstermiyor. Siz kütüphane katalogları ve akademik veri tabanlarında ilgili çalışmaları tarayıp sorularını, kaynaklarını ve yöntemlerini karşılaştırın.\"}\n{\"t\":\"is\",\"metin\":\"Önce araştıracağınız dergi ve okur kapsamını belirleyin; ardından erişebileceğiniz kaynakların hangi tür etkiyi incelemeye elverdiğini değerlendirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1133,
+        "cikis": 418,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d12",
+      "kosu": 1,
+      "istem": "938a0315feee",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Aracı tanıdık: iş bulan, ücreti belirleyen, itirazı önleyen\",\"tur\":\"eksik\",\"metin\":\"Bu başlık, aracı tanıdığın belirleyici olduğunu öne sürüyor; ancak başlıklarda işverenle doğrudan pazarlık ya da itiraz örneklerini değerlendiren bir adım görünmüyor. Jüri, cevabın farklı deneyimler karşısında geçerli olup olmadığını sorabilir; başlık dizisinde karşı örnekleri ve iddianın sınırlarını nasıl ele alacağınızı belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Ülke genelinde ücret istatistiklerinin çözümlenmesi\",\"tur\":\"belirsiz\",\"metin\":\"Bu çözümlemenin görüşmelerden çıkan pazarlık iddiasına nasıl bağlanacağı başlıklardan anlaşılmıyor. Kullanacağınız istatistiklerin hangi karşılaştırmayı sağlayacağını ve görüşme bulgularıyla ilişkisini belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Göç, Emek, Kadın, Kent ve Küreselleşme Kuramları Tarihi\",\"tur\":\"belirsiz\",\"metin\":\"Başlık çok geniş bir kuram alanı açıyor; hangi kavramların pazarlığı açıklamak için seçileceği görünmüyor. Araştırma sorunuz için gerekli kavramları belirleyip bu bölümün yapacağı işi daraltın.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Ev İşçiliği\",\"tur\":\"belirsiz\",\"metin\":\"Bu başlık yalnızca konuyu adlandırıyor; bölümde kaynakların mı karşılaştırılacağı, yoksa işin bağlamının mı kurulacağı anlaşılmıyor. Bu bölümün görüşme bulgularına hazırlık olarak hangi işi yapacağını belirleyin.\"}\n{\"t\":\"is\",\"metin\":\"Bölüm başlıklarını, pazarlık iddiasını destekleyen ve sınayan adımları sırayla gösterecek biçimde yeniden gözden geçirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1255,
+        "cikis": 466,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d14",
+      "kosu": 1,
+      "istem": "d65524219afb",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"kahvenin kapanması yaşlıların haber alma biçiminde önemli bir değişiklik yaratmamıştır\",\"tur\":\"celiski\",\"metin\":\"Bölümün sonucu, bir cümlelik cevabınızdaki haberin başka kanallara kaydığı iddiasıyla çelişiyor. Siz, haber kanallarındaki değişimi neden önemli sayıp saymadığınızı görüşme verileriyle karşılaştırarak açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Yaşlıların konumundaki değişme ayrı bir çalışmanın konusudur\",\"tur\":\"celiski\",\"metin\":\"Bölümün başında yaşlıların konumundaki değişimi tartışmayı vaat ediyorsunuz; sonuçta ise bunu bölümün dışında bırakıyorsunuz. Siz, bir cümlelik cevabınızdaki seçicilik iddiasını da dikkate alarak bu tartışmanın bölümde nasıl yapılacağını belirleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Kahvede haberi getiren kişi yorumunu da getirirdi\",\"tur\":\"eksik\",\"metin\":\"Kahvedeki haber aktarımıyla torunların aktarımı arasındaki karşılaştırmanın hangi görüşme verilerine dayandığı görünmüyor. Siz, bu karşılaştırmayı destekleyen anlatıları bulun ve bunların yaşlıların haber seçimine ilişkin iddianıza nasıl bağlandığını gösterin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bu yüzden köy dışındaki olaylar avluda neredeyse hiç konuşulmuyor\",\"tur\":\"eksik\",\"metin\":\"Konuşma süresinin kısalığı ile hangi olayların konuşulduğu arasındaki bağın dayanağı görünmüyor. Siz, görüşmelerde bu bağı destekleyen veya sorgulayan anlatıları belirleyin ve paragrafın bölümün sonucuna nasıl katkı verdiğini değerlendirin.\"}\n{\"t\":\"is\",\"metin\":\"Siz, önce bölümün sonucu ile bir cümlelik cevabınızı karşılaştırın; görüşme verilerinin haber alma biçimindeki değişim hakkında hangi sonucu desteklediğini belirleyin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1244,
+        "cikis": 475,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d16",
+      "kosu": 1,
+      "istem": "b344fd6301d8",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A8\",\"alinti\":\"Rakip açıklama elendi, iddiamı olduğu gibi bırakıyorum.\",\"tur\":\"celiski\",\"metin\":\"Rakip açıklamayı sınadığınız öğrenci grubunda farkın kapanması, açıklamayı elemekten ziyade onunla uyumlu görünüyor. Siz bu alt grubun nasıl seçildiğini ve bulgunun iddianızı nasıl etkilediğini yeniden değerlendirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A9\",\"alinti\":\"Akran değerlendirmesine karşı çıkanlar yeniliğe kapalı öğretmenlerdir.\",\"tur\":\"eksik\",\"metin\":\"Bu ifade bir itirazın gerekçesini değil, itiraz edenlere ilişkin bir nitelemeyi sunuyor. Siz eğitim bilimleri araştırmalarında akran değerlendirmesinin sınırlılıklarına ilişkin kaynakları tarayarak savunucusunun kabul edeceği güçlü bir itiraz kurun.\"}\n{\"t\":\"yorum\",\"alan\":\"A10\",\"alinti\":\"Sonucum bu iki sınıfla ve sekiz haftalık uygulamayla sınırlı\",\"tur\":\"eksik\",\"metin\":\"Bu sınırlama, mevcut itirazdaki nitelemeye ya da kurulması gereken güçlü itirazın gerekçesine cevap vermiyor. Siz itirazı yeniden kurduktan sonra cevabınızın hangi gerekçeyi karşıladığını ve iddianızda bir daraltma veya maliyet kabulü gerekip gerekmediğini inceleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A7\",\"alinti\":\"yalnız anlamı değiştiren düzeltmeleri sayınca da iki sınıfın ortalamaları birbirinden ayrı kaldı\",\"tur\":\"belirsiz\",\"metin\":\"Ortalamaların ayrı kalması tek başına farkın yönünü ve büyüklüğünü göstermiyor. Siz iki sayım ölçütünde sınıf ortalamalarını ve farkın nasıl değiştiğini karşılaştırın; ayrıca anlam değiştiren düzeltmeyi nasıl belirlediğinizi açıklayın.\"}\n{\"t\":\"is\",\"metin\":\"Siz önce eşit sayıda ödev istenen öğrencilere ilişkin analizinizi inceleyin ve bu bulgunun akran yorumuna bağladığınız sonuç açısından ne anlama geldiğini değerlendirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1644,
+        "cikis": 488,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d18",
+      "kosu": 1,
+      "istem": "cbf21e2d994f",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Sınıfın saati duvarda değil, en son bitiren çocuğun defterindedir.\",\"tur\":\"eksik\",\"metin\":\"Doğrudan alıntının kaynağı ve sayfası belirtilmemiş. Siz alıntının özgün kaynağını bulun ve kaynak ile sayfa bilgisini enstitünüzün yazım kurallarına göre ekleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"BSÖP kapsamındaki okullarda bu parçalar\",\"tur\":\"eksik\",\"metin\":\"Bölümde BSÖP kısaltması açılmadan kullanılmış. Siz ilk geçtiği yerde açılımını yazın ve tez boyunca aynı kullanımı sürdürün.\"}\n{\"t\":\"is\",\"metin\":\"Siz doğrudan alıntının kaynağını ve sayfasını doğrulayıp BSÖP kısaltmasının ilk kullanımını düzeltin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1204,
+        "cikis": 218,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "d32",
+      "kosu": 1,
+      "istem": "33b2b82a6305",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Yeni kod çıkmadığında görüşmeleri bitireceğim, kodlamaya bütün görüşmeler tamamlanınca başlayacağım.\",\"tur\":\"celiski\",\"metin\":\"Görüşmeleri bitirme ölçütünüzü ancak görüşmeler bittikten sonra uygulayabiliyorsunuz. Görüşme ve kodlama sırasını bu ölçütü nasıl kullanabileceğinizi gösterecek biçimde yeniden planlayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Ses kayıtlarını bir kez dinleyip aklımda kalan ana konuları tema olarak yazacağım.\",\"tur\":\"eksik\",\"metin\":\"Bu işlem, temaları katılımcı anlatımlarıyla nasıl ilişkilendirdiğinizi ve kontrol ettiğinizi göstermiyor. Kayıtları nasıl inceleyeceğinizi, kodlardan temalara nasıl ulaşacağınızı ve yorumlarınızı anlatımlarla nasıl karşılaştıracağınızı açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Son bir yılda atanmış, en az üç ziyaret yapmış sosyal çalışmacılarla\",\"tur\":\"belirsiz\",\"metin\":\"Bu kişilere nasıl ulaşacağınız ve katılmaya uygun olanlar arasından kimleri hangi ölçütlerle seçeceğiniz belirsiz. Ayrıca ilk ziyarete ilişkin hatırlamanın üzerinden geçen sürenin anlatımları nasıl etkileyebileceğini değerlendirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"İlk ziyaretin nasıl yaşandığı bu çalışmalarda sorulmuyor.\",\"tur\":\"soru\",\"metin\":\"Bu iki çalışmadaki farkın hedeflediğiniz bilime yenilik niteliğiyle ilişkisini nasıl göstereceksiniz? Akademik veri tabanlarında en yakın çalışmaları tarayıp hangi açık sorunun kaldığını ve cevabınızın bilgiye ne katacağını açıklayın.\"}\n{\"t\":\"is\",\"metin\":\"Yöntemde görüşmelerin seçimi, kodlanması ve bitirilmesi arasındaki ilişkiyi yeniden kurun; ardından çalışma planını bu sıraya göre gözden geçirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "openai/gpt-6.1-terra",
+      "saglayici": "OpenAI",
+      "usage": {
+        "giris": 1523,
+        "cikis": 456,
+        "dusunme": 0
+      }
+    }
+  ]
+}

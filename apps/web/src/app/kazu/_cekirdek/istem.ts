@@ -33,7 +33,7 @@ Kurallar:
 export const GOREVLER = {
   konu: `Öğrenci tez konusunu seçiyor. Şunlara bak:
 - Yazdığı gerçekten tek bir araştırma sorusu mu, yoksa konu adı ya da birden çok soru mu?
-- Cevabı baştan belli mi, yalnız tanım mı istiyor, evet ya da hayır ile bitiyor mu?
+- Cevabı baştan belli mi, yalnız tanım mı istiyor?
 - Dikkatini çeken sorun ile sorduğu soru aynı şeye mi bakıyor?
 - Yakın çalışmaların cevapladığı soru ile kendi sorusu ayrılıyor mu? "Az çalışılmış" demek fark değildir.
 - Elindeki kaynak ya da veri bu soruyu cevaplamaya yeter mi, izin ya da etik kurul onayı gerekir mi?
@@ -105,7 +105,7 @@ export type GorevId = keyof typeof GOREVLER;
  * without this a sourced sentence would be called unsourced. The model gets the place and the state, never the text.
  */
 export const DIPNOT_KURALI = `Dipnotlar: Metindeki [dipnot 1] gibi bir işaret, öğrencinin oraya dipnot koyduğunu gösterir. Dipnotun metni sana verilmez.
-- Dipnotu olan cümleye "kaynağı yok" deme. Dipnotta ne yazdığını tahmin etme; oradaki kaynak hakkında hüküm verme.
+- Dipnotu olan cümleye "kaynağı yok" deme. Böyle bir dipnotun kaynağı vardır: boş olduğunu söyleme, doldurulmasını isteme. Dipnotta ne yazdığını tahmin etme; oradaki kaynak hakkında hüküm verme.
 - [dipnot 1: boş] dipnotun boş kaldığını, [dipnot 1: kaynak aranacak] öğrencinin kaynağı sonra arayacağını gösterir. Cümle önemliyse bunu eksik olarak söyleyebilirsin.
 - "alinti" içine dipnot işaretini yazma.`;
 

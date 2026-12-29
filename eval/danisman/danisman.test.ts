@@ -135,6 +135,42 @@ test('the set is the one the thresholds were written for, and a changed set is r
   }
 });
 
+test('a separate set is checked draft by draft, fills no threshold, and only files of this folder can be sent', async () => {
+  const yol = new URL('./ayri-1.json', import.meta.url);
+  const ayri = oku<OrnekSeti>(yol);
+  assert.deepEqual(setHatalari(ayri), []);
+  assert.deepEqual(
+    ayri.ornekler.filter((o) => set.ornekler.some((x) => x.id === o.id)),
+    [],
+  );
+  const bozuk = structuredClone(ayri);
+  bul(bozuk, 'a7', (o) => o.kusurlar.forEach((k) => (k.parca = 'metinde olmayan')));
+  assert.match(setHatalari(bozuk).join(), /a7 "metinde olmayan" geçişi: 0/);
+  assert.match(
+    setHatalari({ ...set, surum: 'x', ornekler: set.ornekler.slice(1) }).join(),
+    /örnek: 32, beklenen 33/,
+    'the main set cannot shrink by leaving the mark out',
+  );
+
+  const s = saglayici(() => '{"t":"is","metin":"Danışmanınıza gösterin."}\n{"t":"son"}');
+  const y = await kos({ ...AYAR, set: ayri }, null, () => undefined, s.f);
+  assert.equal(y.setSurumu, ayri.surum);
+  assert.equal(s.istekler.length, ayri.ornekler.length * 3);
+  const { cikti } = calistir('./olc.ts', '--set', fileURLToPath(yol), '--yanit', yaz('ayri.json', y));
+  assert.match(cikti, /ayrı küme eşik doldurmaz/);
+  assert.match(cikti, new RegExp(`\\| 1 \\| ${ayri.ornekler.length} \\| 0/`));
+  assert.doesNotMatch(cikti, /\| (?:geçti|geçmedi) \|/);
+
+  assert.match(calistir('./cagir.ts', '--model', 'a/b', '--set', 'ayri-1').cikti, /= 24 istek/);
+  const disarida = yaz('ogrenci.json', ayri);
+  for (const ad of [disarida, '../danisman/ayri-1', 'esikler', 'yok'])
+    assert.equal(calistir('./cagir.ts', '--model', 'a/b', '--set', ad).kod, 2, ad);
+
+  const az = saglayici(kusursuz);
+  await kos({ ...AYAR, enCok: 4 }, null, () => undefined, az.f);
+  assert.equal(az.istekler.length, 4, 'a costly model is tried on a few drafts first');
+});
+
 test('the recorded example passes without a key, fills no threshold, and a changed filter result is an error', () => {
   const r = calistir('./olc.ts');
   assert.equal(r.kod, 0, r.cikti);

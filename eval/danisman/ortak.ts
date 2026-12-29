@@ -84,6 +84,8 @@ export interface Ornek {
 }
 export interface OrnekSeti {
   surum: string;
+  /** Kept apart from the main set to see whether an instruction fits only that one; fills no threshold. */
+  ayri?: true;
   aciklama: string;
   ornekler: Ornek[];
 }
@@ -211,16 +213,14 @@ function sayfaHatalari(o: Ornek): string[] {
   return h;
 }
 
-/** Everything that is wrong with the set; empty when it is the set that the thresholds were written for. */
-export function setHatalari(set: OrnekSeti): string[] {
+/** What the denominators of the thresholds rest on: the size of the main set and the share of every group. */
+function boyHatalari(ornekler: readonly Ornek[]): string[] {
   const h: string[] = [];
   const esit = (ne: string, olan: number, beklenen: number) => {
     if (olan !== beklenen) h.push(`${ne}: ${olan}, beklenen ${beklenen}`);
   };
-  const { ornekler } = set;
   const kusurlar = ornekler.flatMap((o) => o.kusurlar);
   esit('örnek', ornekler.length, SET_BOYU.ornek);
-  esit('farklı örnek numarası', new Set(ornekler.map((o) => o.id)).size, ornekler.length);
   esit('kusur', kusurlar.length, SET_BOYU.kusur);
   esit('engelleyici kusur', kusurlar.filter((k) => k.engelleyici).length, SET_BOYU.engelleyici);
   const grup = say(ornekler.map((o) => o.grup));
@@ -241,6 +241,17 @@ export function setHatalari(set: OrnekSeti): string[] {
   ] as const)
     esit(`${n} kusurlu taslak`, boy[n] ?? 0, adet);
   for (const t of TURLER) if (!kusurlar.some((k) => k.tur === t)) h.push(`"${t}" türünde kusur yok`);
+  return h;
+}
+
+/** Everything that is wrong with the set; empty when it is the set that the thresholds were written for. */
+export function setHatalari(set: OrnekSeti): string[] {
+  const { ornekler } = set;
+  const h = set.ayri ? [] : boyHatalari(ornekler);
+  const esit = (ne: string, olan: number, beklenen: number) => {
+    if (olan !== beklenen) h.push(`${ne}: ${olan}, beklenen ${beklenen}`);
+  };
+  esit('farklı örnek numarası', new Set(ornekler.map((o) => o.id)).size, ornekler.length);
 
   for (const o of ornekler) {
     const alanlar = alanlari(o);

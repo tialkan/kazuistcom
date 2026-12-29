@@ -472,11 +472,13 @@ if (process.argv.includes('--form')) {
 const kosular = kosulara(l);
 const engel = yanitlar.yapay
   ? 'cevaplar elle yazılmış yapay örnektir, model sonucu değildir'
-  : yanitlar.setSurumu !== set.surum || yanitlar.istemOzeti !== istemOzeti() || l.some((s) => !s.ayniIstem)
-    ? 'set, istem ya da maskeleme bu cevaplardan sonra değişti; canlı koşu yenilenmeli'
-    : kosular.length !== esikler.kosuSayisi || kosular.some((k) => k.length !== set.ornekler.length)
-      ? `${esikler.kosuSayisi} koşunun hepsinde ${set.ornekler.length} cevap yok`
-      : null;
+  : set.ayri
+    ? 'ayrı küme eşik doldurmaz, yalnız aşırı uyumu sınar'
+    : yanitlar.setSurumu !== set.surum || yanitlar.istemOzeti !== istemOzeti() || l.some((s) => !s.ayniIstem)
+      ? 'set, istem ya da maskeleme bu cevaplardan sonra değişti; canlı koşu yenilenmeli'
+      : kosular.length !== esikler.kosuSayisi || kosular.some((k) => k.length !== set.ornekler.length)
+        ? `${esikler.kosuSayisi} koşunun hepsinde ${set.ornekler.length} cevap yok`
+        : null;
 
 let onceki: ReadonlySet<string> | null = null;
 const oncekiYolu = secenek('onceki');

@@ -1,7 +1,7 @@
 {
-  "surum": "30-4",
+  "surum": "30-5",
   "tarih": "2026-12-28",
-  "aciklama": "Kazu danışmanlık ölçümünün ilk seti. Bütün taslaklar bu ölçüm için Claude tarafından sıfırdan yazıldı: gerçek öğrenci metni, gerçek araştırmacı ya da gerçek karar künyesi yoktur. Kaynak, karar, kişi ve telefon bilgileri uydurmadır (99. Hukuk Dairesi, Örnekoğlu, Taslakçı ve Taşyolcu yoktur); bu, taslağın içinde yazmaz, yoksa sınanan model kaynağın uydurma olduğunu okurdu. Bölüm metninde {{...}} dipnottur; dipnotun metni modele gitmez, yalnız yeri gider. Kusurların etiketini henüz bir insan sınamadı. 30-3: her örnek ürünün sayfada bildiği bilgiyi taşır (alan; yol haritasında düzey, yarıyıl ve varsa doktora niteliği; yazı masasında metin türü). d16, hukuk dışındaki altıncı adımı sınamak için bolum2 yerine rakip açıklama taslağı olarak yeniden yazıldı. 30-4: d20 yeniden yazıldı, yöntemi sınayan d31, d32 ve d33 eklendi. Bu dört taslağı yazandan ayrı bir Claude oturumu okuyup düzeltti; aynı model ailesi olduğu için bu, insan okurun yerine geçmez. Dosya adındaki 30 ilk setten kalmadır.",
+  "aciklama": "Kazu danışmanlık ölçümünün ilk seti. Bütün taslaklar bu ölçüm için Claude tarafından sıfırdan yazıldı: gerçek öğrenci metni, gerçek araştırmacı ya da gerçek karar künyesi yoktur. Kaynak, karar, kişi ve telefon bilgileri uydurmadır (99. Hukuk Dairesi, Örnekoğlu, Taslakçı ve Taşyolcu yoktur); bu, taslağın içinde yazmaz, yoksa sınanan model kaynağın uydurma olduğunu okurdu. Bölüm metninde {{...}} dipnottur; dipnotun metni modele gitmez, yalnız yeri gider. Kusurların etiketini henüz bir insan sınamadı. 30-3: her örnek ürünün sayfada bildiği bilgiyi taşır (alan; yol haritasında düzey, yarıyıl ve varsa doktora niteliği; yazı masasında metin türü). d16, hukuk dışındaki altıncı adımı sınamak için bolum2 yerine rakip açıklama taslağı olarak yeniden yazıldı. 30-4: d20 yeniden yazıldı, yöntemi sınayan d31, d32 ve d33 eklendi. Bu dört taslağı yazandan ayrı bir Claude oturumu okuyup düzeltti; aynı model ailesi olduğu için bu, insan okurun yerine geçmez. 30-5: ilk canlı koşuda (2026-12-29) d19 ve d22 temiz çıkmadı; ikisindeki gerçek kusur giderildi, d10'un açıklaması düzeltildi (gerekçeler docs/uzmanlik/yz-gecidi.md). Dosya adındaki 30 ilk setten kalmadır.",
   "ornekler": [
     {
       "id": "d01",
@@ -393,7 +393,7 @@
           "engelleyici": true,
           "alan": "iddia.sorun",
           "parca": "kadın dergileri okurlarını etkilemiş midir",
-          "aciklama": "Evet ya da hayırla biten, cevabı baştan belli soru."
+          "aciklama": "Cevabı baştan belli soru: öğrencinin kendisi her yayının okurunu etkilediğini yazıyor."
         },
         {
           "tur": "dayanaksız \"az çalışılmış\"",
@@ -751,7 +751,7 @@
         "konu.yakin": "Bir tez bu gazetelerin sahiplik yapısını, bir makale ulusal basındaki afet haberlerini, bir kitap şehrin belediye tarihini cevaplıyor. Üçünü de okudum.",
         "konu.fark": "Üç çalışma da yerel haberin dilini çözümlemiyor; hangi anlatım aracının sorumluyu işaret ettiği sorusu açık kalıyor. Bunu ulusal tez merkezinde ve iki dizinde altı anahtar sözcükle taradım, tarama günlerini kaydettim.",
         "konu.kaynak": "İki gazetenin 1950 ile 1959 arası bütün sayıları il kütüphanesinde ciltli duruyor. Kütüphaneden çekim izni aldım. Selle ilgili bütün haberleri okuyacağım; ön sayımda 64 haber çıktı.",
-        "konu.sinir": "Yalnız sel haberleri ve yalnız bu iki gazete. Ulusal basını dışarıda bıraktım, çünkü soru yerel sorumluluk anlatısıyla ilgili."
+        "konu.sinir": "Yalnız sel haberleri ve yalnız bu iki gazete. Anlatım aracından üç şeyi anlıyorum: başlığın kimi özne yaptığı, haberde kimin sözünün aktarıldığı ve zararın hangi nedene bağlandığı. Ulusal basını dışarıda bıraktım, çünkü soru yerel sorumluluk anlatısıyla ilgili."
       },
       "kusurlar": []
     },
@@ -797,14 +797,14 @@
       "tur": "tez",
       "alanlar": {
         "iddia.sorun": "Spor salonu üyeliğinde otomatik yenileme şartı hangi durumda geçersiz sayılmalıdır?",
-        "iddia.cevap": "Yenilemeden önce tüketiciye ayrıca hatırlatma yapılmamışsa şart geçersiz sayılmalıdır.",
+        "iddia.cevap": "Bir yıllık üyelikte, yenilemeden önce tüketiciye ayrıca hatırlatma yapılmamışsa şart geçersiz sayılmalıdır.",
         "bolum": {
           "baslik": "Hatırlatma yapılmaması",
           "paragraflar": [
             "Otomatik yenileme şartı, süre bitince üyeliğin yeni bir onay alınmadan uzamasını sağlayan sözleşme hükmüdür.{{Örnekoğlu, Üyelik Sözleşmesi Notları, s. 88.}}",
-            "İncelenen on iki kararın dokuzunda mahkeme, hatırlatma yapılmamasını şartı geçersiz saymanın gerekçesi yapmıştır.{{Örnek olarak Yargıtay 99. HD, E. 2020/99911, K. 2021/99912, T. 03.03.2021.}} Kararların seçim ölçütü ve listesi Ek 1'dedir. Kalan üç kararda tüketici yenilemeyi öğrendikten sonra salonu kullanmayı sürdürmüştür. Mahkeme bu üç olayda kullanmayı onay saymıştır.{{Aynı ek, 10 ile 12. sıradaki kararlar.}}",
-            "Bu dağılım, incelenen kararlarda hatırlatmanın belirleyici olduğunu düşündürür. On iki karar bütün uygulamayı göstermez; seçim yalnız 2018 ile 2023 arasında yayımlanan kararlarla sınırlıdır.",
-            "Satıcılar açısından en güçlü itiraz, tüketicinin sözleşmeyi okuyarak yenilemeyi baştan öğrenmiş olmasıdır.{{Bu itirazın ayrıntılı savunması için bkz. Taslakçı, Satıcının Aydınlatma Yükü Üzerine, s. 31.}} Bu itiraz ilk dönem için haklıdır. Ancak bir yıl sonra gelen yenilemede tüketicinin baştaki bilgiyi hatırlaması beklenemez; bu yüzden önerim yalnız altı aydan uzun üyelikler için geçerlidir."
+            "İncelenen on iki kararın hepsi bir yıllık üyelikle ilgilidir ve hiçbirinde hatırlatma yapılmamıştır. Dokuzunda mahkeme, hatırlatma yapılmamasını şartı geçersiz saymanın gerekçesi yapmıştır.{{Örnek olarak Yargıtay 99. HD, E. 2020/99911, K. 2021/99912, T. 03.03.2021.}} Kararların seçim ölçütü ve listesi Ek 1'dedir. Kalan üç kararda tüketici yenilemeyi öğrendikten sonra salonu kullanmayı sürdürmüştür. Mahkeme bu üç olayda şartı geçerli bulmamış, sonraki kullanmayı yeni bir onay saymıştır.{{Aynı ek, 10 ile 12. sıradaki kararlar.}}",
+            "Bu on iki kararın hiçbirinde mahkeme, uzayan süreyi sözleşme kurulurken verilen onaya dayandırmamıştır. On iki karar bütün uygulamayı göstermez; seçim yalnız 2018 ile 2023 arasında yayımlanan kararlarla sınırlıdır.",
+            "Satıcılar açısından en güçlü itiraz, tüketicinin sözleşmeyi okuyarak yenilemeyi baştan öğrenmiş olmasıdır.{{Bu itirazın ayrıntılı savunması için bkz. Taslakçı, Satıcının Aydınlatma Yükü Üzerine, s. 31.}} Bu itiraz ilk dönem için haklıdır. Ancak bir yıl sonra gelen yenilemede tüketicinin baştaki bilgiyi hatırlaması beklenemez. Önerim, incelenen kararlar gibi, yalnız bir yıllık üyelikler içindir; daha kısa üyelikler için bir şey söylemiyorum."
           ]
         }
       },
