@@ -4,7 +4,9 @@
   Erbakan, Dokuz Eylül, Anadolu. Yirmi üniversite doktora öğrencilerinin %47,7'sini, bütün lisansüstünün (tezsiz dahil) %35,1'ini kapsar.
 - Hacettepe ve Dokuz Eylül'de iki yönetmelik yan yana yürürlükte; her değerin `uygulanir` alanı dolu, bugün çoğunluğa uygulanan metin önce
   gelir. ODTÜ, Atatürk, Sakarya için `duzeyNotlari` ekranda gösterilmelidir.
-- Yeni kod: ders sayısında `seminer-dahil` (Gazi). Sayı YÖK ile kıyaslanmaz.
+- **2026-2027 bahar yarıyılı başlayınca** Hacettepe'nin `-eski-` kayıtları çıkarılıp paket yeniden üretilmelidir; o güne kadar iki metin
+  birlikte durur ve eskisi önde gelir.
+- Yeni kod: ders sayısında `seminer-dahil` (Gazi, yl ve dr). Sayı YÖK ile kıyaslanmaz.
 - `node eval/kurum/tazelik.ts` değişen kaynağı listeler; elle çalışır, CI'a konmaz. 1.530 alıntının 182'si yalnız yerelde denetlenebilir.
 
 ## 30 Aralık 2026, universite-yonetmelikleri: ilk altı üniversitenin kuralları (kurum/veri-1)
@@ -13,7 +15,7 @@
   Arayüz `content/kurum/index.ts`'ten `LISTE`, `KURALLAR`, `kural()` ve `enstituler()` okur; paket tek parça yüklenir.
 - JSON'lar elle düzenlenmez, `eval/kurum/birlestir.ts` iki bağımsız okumadan üretir. Ayrışanlar `eval/kurum/ayrismalar.json`'dadır.
 - `metinde-yok` "kural yok" demek değildir. `uygulanir` ve `eksikler` değerin yanında gösterilmelidir: kural kayıt yılına göre değişir.
-- `eval/kurum` testi henüz CI'da koşmuyor (`docs/istekler/universite-yonetmelikleri-ci-ve-sahiplik.md`). 389 alıntının 94'ü yalnız yerelde
+- `eval/kurum` testi henüz CI'da koşmuyor. 389 alıntının 94'ü yalnız yerelde
   denetlenebilir. Yöntem, tuzaklar ve sonraki 40 üniversite: `docs/uzmanlik/universite-yonetmelikleri.md`.
 
 ## 28 Aralık 2026, orkestra: eleştiri turunun kapanışı (#194, #196)

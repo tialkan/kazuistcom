@@ -192,6 +192,16 @@ test('a text that binds only some students is never shown as if it bound everyon
   }
 });
 
+test('where two regulations stand side by side, a cell has both or says who is missing', () => {
+  for (const id of ['deu', 'hacettepe'])
+    for (const [a, duzeyler] of Object.entries(KURALLAR[id]?.alanlar ?? {}))
+      for (const [d, h] of Object.entries(duzeyler)) {
+        if (h.durum !== 'var') continue;
+        const eski = h.degerler.filter((x) => x.kaynak.includes('-eski-')).length;
+        assert.ok((eski > 0 && eski < h.degerler.length) || h.eksikler, `${id} ${a}.${d}`);
+      }
+});
+
 test('a matter left to the Senate is not reported as absent from the text', () => {
   const h = KURALLAR.neu?.alanlar.juri.dr;
   assert.equal(h?.durum, 'okunmadi');

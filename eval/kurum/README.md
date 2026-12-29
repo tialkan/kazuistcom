@@ -5,7 +5,7 @@
 | `kunye.json` | Üniversitelerin kaynakları: adres, tarih, güncelliğin nasıl denetlendiği, sha256 |
 | `kaynak/*.txt` | Yönetmeliklerin düz metni. Uzun çizgi kısa çizgiye çevrildi, sayfa numaraları atıldı |
 | `sablon.md` | İki okuyucuya verilen talimat |
-| `okumalar/{a,b}-*.json` | Birbirinden bağımsız iki okuma, olduğu gibi |
+| `okumalar/{a,b}-*.json` | Birbirinden bağımsız iki okuma. Elle yalnız biçim düzeltildi: satır sonu tiresi, “öteki düzeyle aynı” kısaltmasının açılması, Sakarya 41/1 alıntısının birimi kapsayacak kadar uzatılması, Hacettepe kayıtlarından “bugün” sözü |
 | `kararlar.json` | Ayrışan ya da çelişkili hücre için yazılı karar ve okunamayan öğrenci kümeleri |
 | `birlestir.ts` | İki okumada da olan değeri `content/kurum/<id>.json`'a, kalanını `ayrismalar.json`'a yazar |
 | `alanlar.ts`, `sema.ts`, `dogrula.ts` | Alanlar ve YÖK sınırları, zod şeması, alıntı ve sayı denetimi |

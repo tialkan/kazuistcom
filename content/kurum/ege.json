@@ -18,7 +18,8 @@
       "guncellik": "birlesik-metin",
       "hamSha256": "a0a0664fca405f36e0381ff16d589c2c58697e473796d0ad0f3e0f0476537397",
       "metinSha256": "5e09f660883529c91b94c750d7658515f6a249088fcc9a7efac8f4c39c5bc66f",
-      "metinDepoda": true
+      "metinDepoda": true,
+      "guncellikNotu": "Birleşik metin GM2’nin ikinci fıkrasını (eski kayıtlılara kayıt tarihindeki hükümler) içermez; bu fıkra RG 18.10.2026/33404 metninden okundu."
     },
     {
       "id": "ege-onceki-yonetmelik",
@@ -855,19 +856,19 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunmaya girebilmek için tezinizle ilgili biri gerekir: ilk yazar olduğunuz dizinli dergi makalesi, ilk yazar olduğunuz tam metin bildiri ya da patent/faydalı model başvurusu.",
+            "ozet": "Savunmaya girmek için tez konunuzla ilgili, Üniversite adresli, ilk yazar olduğunuz bir makale ya da tam metin bildiri veya tezinizle ilişkili patent/faydalı model başvurusundan biri gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
             "yok": null,
             "uygulanir": {
-              "kime": "5.11.2023 ile 18.10.2026 arasında (18.10.2026 hariç) doktoraya kaydolan, Sağlık Bilimleri Enstitüsü dışındaki öğrenciler",
-              "madde": "GM2/1-a",
-              "alinti": "23 üncü maddenin yedinci fıkrasında yapılan değişiklikler, maddenin yayımlandığı tarihten önce"
+              "kime": "5.11.2023 ile 18.10.2026 arasında (18.10.2026 hariç) Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitülerinin doktora programlarına kayıt yaptıranlar",
+              "madde": "GM2/1-c",
+              "alinti": "c) 23 üncü maddeye eklenen sekizinci, dokuzuncu ve onuncu fıkra hükümleri, Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitüleri bünyesindeki doktora programlarına maddenin yayımlandığı tarihten önce, kayıt yaptırmış öğrencilere uygulanmaz."
             },
             "kaynak": "ege-onceki-yonetmelik",
             "madde": "23/7",
-            "alinti": "en az bir tam makale ya da Web of Science veya Scopus veri tabanları tarafından indekslenen veya ÜAK’ın doçentlik kriterleri kapsamında olan uluslararası kongre, konferans ve sempozyum kitabında öğrencinin ilk yazar olduğu yayımlanmış/yayıma kabul edilmiş tam metin bildiriye ilişkin bir belgeyi veya teziyle ilişkili ulusal/uluslararası patent/faydalı model tescili için başvuru belgesini enstitüye ibraz etmeleri gerekir"
+            "alinti": "yazar olduğu en az bir tam makale ya da Web of Science veya Scopus veri tabanları tarafından indekslenen veya ÜAK’ın doçentlik kriterleri kapsamında olan uluslararası kongre, konferans ve sempozyum kitabında öğrencinin ilk yazar olduğu yayımlanmış/yayıma kabul edilmiş tam metin bildiriye"
           }
         ],
         "eksikler": [
@@ -878,6 +879,10 @@
           {
             "kime": "Sağlık Bilimleri Enstitüsüne 5.7.2021 ile 2023-2024 güz yarıyılı arasında kaydolanlar",
             "neden": "23/11 size uygulanmaz (GM2/1-b); kaydolduğunuz tarihteki hüküm okunmadı."
+          },
+          {
+            "kime": "Eğitim, Fen, Sosyal ve Sağlık Bilimleri dışındaki enstitülerin doktora öğrencileri",
+            "neden": "23/8-11 yalnız bu dört enstitüyü sayar; sizin için geçerli şartı enstitünüze sorun."
           }
         ]
       },
@@ -972,19 +977,19 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunmaya girebilmek için tezinizle ilgili biri gerekir: ilk yazar olduğunuz dizinli dergi makalesi, ilk yazar olduğunuz tam metin bildiri ya da patent/faydalı model başvurusu.",
+            "ozet": "Savunmaya girmek için tez konunuzla ilgili, Üniversite adresli, ilk yazar olduğunuz bir makale ya da tam metin bildiri veya tezinizle ilişkili patent/faydalı model başvurusundan biri gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
             "yok": null,
             "uygulanir": {
-              "kime": "5.11.2023 ile 18.10.2026 arasında (18.10.2026 hariç) doktoraya kaydolan, Sağlık Bilimleri Enstitüsü dışındaki öğrenciler",
-              "madde": "GM2/1-a",
-              "alinti": "23 üncü maddenin yedinci fıkrasında yapılan değişiklikler, maddenin yayımlandığı tarihten önce"
+              "kime": "5.11.2023 ile 18.10.2026 arasında (18.10.2026 hariç) Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitülerinin doktora programlarına kayıt yaptıranlar",
+              "madde": "GM2/1-c",
+              "alinti": "c) 23 üncü maddeye eklenen sekizinci, dokuzuncu ve onuncu fıkra hükümleri, Eğitim Bilimleri, Fen Bilimleri ve Sosyal Bilimler Enstitüleri bünyesindeki doktora programlarına maddenin yayımlandığı tarihten önce, kayıt yaptırmış öğrencilere uygulanmaz."
             },
             "kaynak": "ege-onceki-yonetmelik",
             "madde": "23/7",
-            "alinti": "en az bir tam makale ya da Web of Science veya Scopus veri tabanları tarafından indekslenen veya ÜAK’ın doçentlik kriterleri kapsamında olan uluslararası kongre, konferans ve sempozyum kitabında öğrencinin ilk yazar olduğu yayımlanmış/yayıma kabul edilmiş tam metin bildiriye ilişkin bir belgeyi veya teziyle ilişkili ulusal/uluslararası patent/faydalı model tescili için başvuru belgesini enstitüye ibraz etmeleri gerekir"
+            "alinti": "yazar olduğu en az bir tam makale ya da Web of Science veya Scopus veri tabanları tarafından indekslenen veya ÜAK’ın doçentlik kriterleri kapsamında olan uluslararası kongre, konferans ve sempozyum kitabında öğrencinin ilk yazar olduğu yayımlanmış/yayıma kabul edilmiş tam metin bildiriye"
           }
         ],
         "eksikler": [
@@ -995,6 +1000,10 @@
           {
             "kime": "Sağlık Bilimleri Enstitüsüne 5.7.2021 ile 2023-2024 güz yarıyılı arasında kaydolanlar",
             "neden": "23/11 size uygulanmaz (GM2/1-b); kaydolduğunuz tarihteki hüküm okunmadı."
+          },
+          {
+            "kime": "Eğitim, Fen, Sosyal ve Sağlık Bilimleri dışındaki enstitülerin doktora öğrencileri",
+            "neden": "23/8-11 yalnız bu dört enstitüyü sayar; sizin için geçerli şartı enstitünüze sorun."
           }
         ]
       }

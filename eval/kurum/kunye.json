@@ -586,9 +586,9 @@
     "resmiSayfa": "https://www.hacettepe.edu.tr/duyurular/yonetmelik",
     "tezKilavuzu": null,
     "duzeyNotlari": {
-      "yl": "Bugün 26.11.2016 tarihli yönetmelik uygulanır; 2026-2027 bahar yarıyılı başında 25.10.2026 tarihli yeni yönetmelik yürürlüğe girer. Hangi satırın hangi döneme ait olduğuna bakın.",
-      "dr": "Bugün 26.11.2016 tarihli yönetmelik uygulanır; 2026-2027 bahar yarıyılı başında 25.10.2026 tarihli yeni yönetmelik yürürlüğe girer. Hangi satırın hangi döneme ait olduğuna bakın.",
-      "drl": "Bugün 26.11.2016 tarihli yönetmelik uygulanır; 2026-2027 bahar yarıyılı başında 25.10.2026 tarihli yeni yönetmelik yürürlüğe girer. Hangi satırın hangi döneme ait olduğuna bakın."
+      "yl": "2026-2027 bahar yarıyılı başlayana kadar 26.11.2016 tarihli yönetmelik, o tarihten sonra 25.10.2026 tarihli yönetmelik uygulanır. Hangi satırın hangi döneme ait olduğuna bakın.",
+      "dr": "2026-2027 bahar yarıyılı başlayana kadar 26.11.2016 tarihli yönetmelik, o tarihten sonra 25.10.2026 tarihli yönetmelik uygulanır. Hangi satırın hangi döneme ait olduğuna bakın.",
+      "drl": "2026-2027 bahar yarıyılı başlayana kadar 26.11.2016 tarihli yönetmelik, o tarihten sonra 25.10.2026 tarihli yönetmelik uygulanır. Hangi satırın hangi döneme ait olduğuna bakın."
     },
     "kaynaklar": [
       {
@@ -744,7 +744,8 @@
         "guncellik": "birlesik-metin",
         "hamSha256": "a0a0664fca405f36e0381ff16d589c2c58697e473796d0ad0f3e0f0476537397",
         "metinSha256": "5e09f660883529c91b94c750d7658515f6a249088fcc9a7efac8f4c39c5bc66f",
-        "metinDepoda": true
+        "metinDepoda": true,
+        "guncellikNotu": "Birleşik metin GM2’nin ikinci fıkrasını (eski kayıtlılara kayıt tarihindeki hükümler) içermez; bu fıkra RG 18.10.2026/33404 metninden okundu."
       },
       {
         "id": "ege-onceki-yonetmelik",
@@ -865,7 +866,7 @@
         "ilkTarih": "2016-08-15",
         "sonDegisiklik": null,
         "guncellik": "arama",
-        "guncellikNotu": "7.10.2026 öncesi kayıtlılara uygulanır. On bir değişikliğin hepsi açıldı; bu alanlara dokunanlar ayrı kaynaktır. 27.11.2017, 30.11.2019, 14.6.2020, 26.3.2022, 17.4.2023 ve 6.11.2023 değişiklikleri bu alanları etkilemez. Sonraki değişiklik arandı, bulunmadı; arama eksiksizliği kanıtlamaz.",
+        "guncellikNotu": "7.10.2026 öncesi kayıtlılara uygulanır. On iki değişikliğin hepsi açıldı; bu alanlara dokunanlar ayrı kaynaktır. 27.11.2017, 30.11.2019, 14.6.2020, 26.3.2022, 17.4.2023 ve 6.11.2023 değişiklikleri bu alanları etkilemez. Sonraki değişiklik arandı, bulunmadı; arama eksiksizliği kanıtlamaz.",
         "hamSha256": "b0832bae4cb86ab9278fa6cdbe6b4ff9e17b1520f2bfc8dd8793ec5138eb3962",
         "metinSha256": "bd8059ada35a79138f2e43bce33cfdfbdf5a7adf5c793221d763fa4038a06d2f",
         "metinDepoda": true

@@ -64,7 +64,10 @@ const anahtar = (a: Alan, k: Kayit) =>
 /** Both readers write this when the text leaves the matter to the Senate or the institute. */
 const DEVIR = 'devredildi:';
 /** Course counts that include the seminar and thesis preparation; the national seven does not. */
-const SEMINER_DAHIL = ['dersSayisi gazi-yonetmelik', 'dersSayisi gazi-degisiklik-2020-09-29'];
+const SEMINER_DAHIL = [
+  'dersSayisi.yl gazi-degisiklik-2020-09-29',
+  'dersSayisi.dr gazi-degisiklik-2020-09-29',
+];
 const ENSTITU_BIRIM: Record<string, string[]> = {
   'ankara-yonetmelik 19/4': ['Nükleer Bilimler Enstitüsü', 'Adli Bilimler Enstitüsü'],
   'marmara-yonetmelik 29/1': ['Fen Bilimleri Enstitüsü', 'Sağlık Bilimleri Enstitüsü'],
@@ -89,7 +92,7 @@ function deger(a: Alan, d: Duzey, k: Kayit, kaynaklar: Kaynak[], ozet?: string):
   const birimler = ENSTITU_BIRIM[`${k.kaynak} ${k.madde}`] ?? kaynak.birimler;
   const sayisal = ALANLAR[a].birim !== null && k.sayi !== null;
   const birim = sayisal ? alanBirimi(a, k) : null;
-  const kod = SEMINER_DAHIL.includes(`${a} ${k.kaynak}`) ? 'seminer-dahil' : (k.kod ?? null);
+  const kod = SEMINER_DAHIL.includes(`${a}.${d} ${k.kaynak}`) ? 'seminer-dahil' : (k.kod ?? null);
   const yalnizBirim = !!birimler && /^Sosyal Bilimler Enstitüsü öğrencileri/.test(k.uygulanir ?? '');
   return {
     katman: birimler ? 'enstitu' : 'universite',
