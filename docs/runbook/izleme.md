@@ -35,6 +35,10 @@ sözleşmesi aktarım envanterine yazılır (hukuk-uyum; teknik veri olsa da kay
 | KVKK başvurusu ve kaldırma talebi | worker-node, `STAFF_NOTICE_EMAIL` kutusuna ileti (`basvurular.md`) | açılınca; son günden 10 gün, gizleme kararından 24 saat önce |
 | YZ harcaması | ai-gateway sayaçları | günlük tavanın %80'i |
 
+Üretimde web hatası tek satırdır: yöntem, sorgusuz yol, rastgele numara ve hatanın türü (`"at":"next"`,
+`apps/web/src/server/hata-kaydi.ts`). İleti ve yığın yazılmaz; hata yerelde, aynı commit'le ve `KAZUIST_ENV=development` ile yeniden
+üretilerek incelenir.
+
 `/api/health` yanıtları: 200 `{"status":"ok"}` her şey hazır; 200 `{"status":"degraded"}` PostgreSQL ve Valkey
 hazır ama SMTP sağlayıcısına ulaşılamıyor (giriş ve doğrulama kodları gitmez; sonuç 5 dakika, hata 1 dakika önbellekte)
 ya da `STAFF_NOTICE_EMAIL` boş veya hatalı (KVKK başvurusunu kimse duymaz; web logunda `"at":"health"`);

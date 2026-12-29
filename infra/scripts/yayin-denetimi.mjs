@@ -11,11 +11,12 @@
  *   --yayin       launch day: a legal text that is still a draft is a failure
  *   --dizin-acik  the site is meant to be open to search engines (KAZUIST_DIZIN=1); without it, closed
  *
- * Exit code 0 only when every check that was asked for passed: what could not be measured has not passed.
+ * Exit code 0 only when every check that was asked for passed: what could not be measured has not passed, and neither has
+ * a run that measured nothing.
  */
 /* global AbortSignal, fetch */
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -46,6 +47,11 @@ const CLOSED = [
   ...['/api/v1/me', '/api/auth/get-session', '/api/v1/prices'].map((p) => ['GET', p]),
   ...['/api/auth/sign-up/email', '/api/v1/kvkk-requests/guest', '/api/v1/takedown-requests'].map((p) => [
     'POST',
+    p,
+  ]),
+  // Modules that stay out of this release (ADR-0047, ADR-0038).
+  ...['/ara', '/yazma', '/tespit', '/kaydettiklerim', '/pratik', '/kalemcik', '/atif-agi'].map((p) => [
+    'GET',
     p,
   ]),
 ];
@@ -102,13 +108,14 @@ const metaRobots = (html) => /<meta name="robots" content="([^"]*)"/.exec(html)?
 const CHECKS = {
   compose: {
     ad: 'Compose dosyası: web ve bakım, gizli değer yok',
-    run() {
+    run({ opts }) {
+      const source = opts.compose ?? COMPOSE;
       const dir = mkdtempSync(join(tmpdir(), 'yayin-denetimi-'));
       try {
-        let file = COMPOSE;
+        let file = source;
         try {
           const env = { ...process.env, KAZUIST_ENV: 'production', APP_URL: 'https://kazuist.com' };
-          const args = ['compose', '-f', COMPOSE, 'config', '--format', 'json'];
+          const args = ['compose', '-f', source, 'config', '--format', 'json'];
           const json = execFileSync('docker', args, { env, stdio: ['ignore', 'pipe', 'pipe'] });
           file = join(dir, 'compose.json');
           writeFileSync(file, json);
@@ -121,25 +128,28 @@ const CHECKS = {
             throw new NotMeasured('Docker ya da PyYAML gerekir');
           }
         }
-        try {
-          execFileSync('python3', [join(ROOT, 'infra/scripts/compose-env-check.py'), '--hesapsiz', file], {
-            stdio: ['ignore', 'pipe', 'pipe'],
-          });
-          return [];
-        } catch (e) {
-          return String(e.stdout).trim().split('\n').slice(0, -1);
-        }
+        // A check that crashed or never started exits like one that found something; only its last line tells them apart.
+        const check = [join(ROOT, 'infra/scripts/compose-env-check.py'), '--hesapsiz', file];
+        const { stdout } = spawnSync('python3', check, { encoding: 'utf8' });
+        const lines = (stdout ?? '').trim().split('\n');
+        if (lines.pop() !== `hesapsiz: ${lines.length} problems`)
+          throw new NotMeasured('compose-env-check.py sonuç vermedi (python3 kurulu mu?)');
+        return lines;
       } finally {
         rmSync(dir, { recursive: true });
       }
     },
   },
   metin: {
-    ad: 'Dokuz hukuki metinde açık yer tutucu yok (yerel depo)',
-    run: () =>
+    ad: 'Dokuz hukuki metinde açık yer tutucu yok (beklenen commit)',
+    run: ({ opts }) =>
       LEGAL.flatMap((slug) => {
-        const text = readFileSync(join(ROOT, `content/hukuki/tr/${slug}.md`), 'utf8');
-        const open = new Set(text.match(/\{\{[^}]*\}\}|\[DOĞRULANACAK/g));
+        // The commit that is served, not the files here: a correction that was not deployed is not on the site.
+        const file = `${opts.surum}:content/hukuki/tr/${slug}.md`;
+        const { status, stdout } = spawnSync('git', ['-C', ROOT, 'show', file], { encoding: 'utf8' });
+        if (status !== 0)
+          throw new NotMeasured('--surum ile verilen commit bu depoda okunamadı (git fetch origin)');
+        const open = new Set(stdout.match(/\{\{[^}]*\}\}|\[DOĞRULANACAK/g));
         return open.size ? [`${slug}: ${[...open].join(', ')}`] : [];
       }),
   },
@@ -195,7 +205,7 @@ const CHECKS = {
     },
   },
   kapali: {
-    ad: 'Hesap, ödeme ve form uçları 404',
+    ad: 'Hesap, ödeme, form uçları ve kapalı modüller 404',
     async run({ http }) {
       const out = [];
       for (const [method, path] of CLOSED) {
@@ -323,7 +333,7 @@ export const NAMES = Object.keys(CHECKS);
 
 /** Rows of the checklist that no visitor can see. */
 const BY_HAND = [
-  '1: günlüklerde yönetici IP\'si ve "Erişim günlüğü" komutu',
+  '1: günlüklerde yönetici IP\'si, web durdurulmuşken de; "Erişim günlüğü" komutu',
   '3: anahtar denenince isteğin yalnız openrouter.ai adresine gitmesi',
   '5: sunucudaki kaplar ve birimler',
   '6: sunucunun konumu',
@@ -421,7 +431,7 @@ async function main() {
   console.log(`\nElle bakılacak satırlar (bölüm 7):\n${BY_HAND.map((r) => `  ${r}`).join('\n')}`);
   const count = (s) => rows.filter((r) => r.sonuc === s).length;
   console.log(`\n${count('geçti')} geçti, ${count('geçmedi')} geçmedi, ${count('ölçülemedi')} ölçülemedi`);
-  return count('geçti') === rows.length ? 0 : 1;
+  return rows.length && count('geçti') === rows.length ? 0 : 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

@@ -1,10 +1,13 @@
 /** node --test, after the Playwright install of tests/e2e: the audit can fail. A site that does everything wrong fails every row, and silence is never a pass. */
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { delimiter, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { audit } from './yayin-denetimi.mjs';
+import { audit, NAMES } from './yayin-denetimi.mjs';
 
 const HTTP = ['surum', 'saglik', 'baslik', 'kapali', 'hukuki', 'dizin', 'cerez'];
 const results = async (address, opts, names = HTTP) =>
@@ -76,6 +79,72 @@ test('a missing expected version is not measured, and an open index is judged by
     },
   ));
 
+test('a module that is open fails the closed row', () =>
+  site(
+    (req, res) => {
+      res.statusCode = req.url === '/ara' ? 200 : 404;
+      res.end();
+    },
+    async (address) => {
+      const [row] = await audit(address, {}, ['kapali']);
+      assert.deepEqual([row.sonuc, row.note], ['geçmedi', ['GET /ara 200']]);
+    },
+  ));
+
+test('the compose row: a fault fails, and a check that did not run is not measured', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'yayin-denetimi-test-'));
+  const path = process.env.PATH;
+  // `docker compose config` as this machine would answer it.
+  const compose = async (file, searched = `${dir}${delimiter}${path}`) => {
+    writeFileSync(join(dir, 'docker'), `#!/bin/sh\necho '${JSON.stringify(file)}'\n`, { mode: 0o755 });
+    process.env.PATH = searched;
+    const [row] = await audit('http://127.0.0.1:9', {}, ['compose']);
+    return row;
+  };
+  const service = (more) => ({
+    image: 'x',
+    environment: {},
+    mem_limit: '1',
+    memswap_limit: '1',
+    cap_drop: ['ALL'],
+    security_opt: ['no-new-privileges:true'],
+    command: null,
+    networks: { default: null },
+    ...more,
+  });
+  const web = (more) => service({ environment: { KAZUIST_HESAP: '0' }, ...more });
+  const good = { services: { web: web(), maintenance: service() } };
+  try {
+    assert.equal((await compose(good)).sonuc, 'geçti');
+    for (const more of [
+      { environment: { KAZUIST_HESAP: '1' } },
+      { privileged: true },
+      { network_mode: 'host', networks: null },
+      { networks: { coolify: null } },
+      { entrypoint: ['sh'] },
+      { cap_add: ['NET_ADMIN'] },
+      { cap_drop: [] },
+    ]) {
+      const row = await compose({ services: { ...good.services, web: web(more) } });
+      assert.equal(row.sonuc, 'geçmedi', JSON.stringify(more));
+      assert.equal(row.note.length, 1, row.note.join());
+    }
+    assert.equal((await compose({ volumes: {} })).sonuc, 'ölçülemedi');
+    assert.equal((await compose({ services: { web: web({ privileged: true }) } }, dir)).sonuc, 'ölçülemedi');
+  } finally {
+    process.env.PATH = path;
+    rmSync(dir, { recursive: true });
+  }
+});
+
+test('the legal texts are read from the expected commit', async () => {
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', cwd: import.meta.dirname });
+  const metin = (surum) => results('http://127.0.0.1:9', { surum }, ['metin']);
+  assert.notDeepEqual(await metin(head.trim()), { metin: 'ölçülemedi' });
+  assert.deepEqual(await metin(undefined), { metin: 'ölçülemedi' });
+  assert.deepEqual(await metin('0'.repeat(40)), { metin: 'ölçülemedi' });
+});
+
 test('the command exits with 1 unless everything asked for passed, and 2 on a wrong argument', async () => {
   const run = (...a) =>
     new Promise((ok) =>
@@ -84,6 +153,7 @@ test('the command exits with 1 unless everything asked for passed, and 2 on a wr
       ),
     );
   assert.equal(await run('http://127.0.0.1:9', '--yalniz', 'saglik'), 1);
+  assert.equal(await run('http://127.0.0.1:9', '--atla', NAMES.join(',')), 1);
   assert.equal(await run('http://127.0.0.1:9', '--yalniz', 'yok'), 2);
   assert.equal(await run('ftp://x'), 2);
   await site(

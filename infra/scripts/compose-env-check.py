@@ -140,6 +140,13 @@ def launch_problems(full: dict, launch: dict) -> list[str]:
 # name here, so it cannot slip in.
 HESAPSIZ_ENV = {"NODE_ENV", "NODE_OPTIONS", "KAZUIST_ENV", "KAZUIST_HESAP", "KAZUIST_MODULLER", "KAZUIST_DIZIN", "APP_URL"}
 
+# Every key a service may have. Anything else (ports, volumes, privileged, network_mode, command ...) is a problem, so a
+# key nobody thought of is one too. `docker compose config` writes command, entrypoint and networks by itself.
+HESAPSIZ_KEYS = {
+    "image", "pull_policy", "restart", "labels", "expose", "environment", "mem_limit", "memswap_limit",
+    "cap_drop", "security_opt", "healthcheck", "logging",
+}  # fmt: skip
+
 
 def hesapsiz_problems(compose: dict) -> list[str]:
     services = compose["services"]
@@ -147,7 +154,11 @@ def hesapsiz_problems(compose: dict) -> list[str]:
     if compose.get("volumes"):
         out.append("a volume: there is nothing to keep")
     for name, s in services.items():
-        out += [f"{name}: {k} is not allowed" for k in ("ports", "volumes", "depends_on", "env_file") if s.get(k)]
+        if set(s.get("networks") or {}) == {"default"}:
+            s = {k: v for k, v in s.items() if k != "networks"}
+        out += [f"{name}: {k} is not allowed" for k in sorted(s) if s[k] is not None and k not in HESAPSIZ_KEYS]
+        if s.get("cap_drop") != ["ALL"] or s.get("security_opt") != ["no-new-privileges:true"]:
+            out.append(f"{name}: must drop every capability and forbid new privileges")
         if not s.get("mem_limit") or s.get("mem_limit") != s.get("memswap_limit"):
             out.append(f"{name}: no memory limit that includes swap")
         out += [f"{name}: {k} is not on the list" for k in sorted(passed(compose, name) - HESAPSIZ_ENV)]

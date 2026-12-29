@@ -101,6 +101,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 | Yayın | hukuk-uyum (hukuk-uyum/hesapsiz-metinler) | Dokuz hukuki metin, envanter, aktarım tablosu, yayın kontrol listesi hesapsız yayına göre (ADR-0049) | PR açık | Metinler taslak; sözler provada ölçülecek |
 | Yayın | altyapi (altyapi/hesapsiz) | ADR-0049: `KAZUIST_HESAP`, hesapsız kapı, `infra/docker-compose.hesapsiz.yml`, hukuki sayfa istekleri, runbook "Hesapsız kurulum" | kapı bekliyor | Kapalıyken hesap ve ödeme sayfaları ile `health` ve `version` dışındaki uçlar 404; veri tabanı ve gizli değer yok; CI imajı bu dosyayla açıp `hesapsiz.spec.ts` ile sınar. Sunucu ve DNS bekliyor |
 | Yayın | altyapi (altyapi/dizin-ve-gozlem) | `KAZUIST_DIZIN`, zamanlanmış `canli-deneme`, `infra/scripts/yayin-denetimi.mjs`, kısalan runbook | kapı bekliyor | Arama motorlarına öntanımla kapalı; canlı deneme `CANLI_ADRES` girilene dek çalışmaz; denetim prova sunucusunda henüz koşulmadı |
+| Yayın | altyapi (altyapi/denetim-duzeltme) | Bağımsız denetimin düzeltmeleri: günlük yazmayan bakım sayfası, tek satırlık hata kaydı, denetim betiği, sırayla uygulanan runbook | kapı bekliyor | Bakım sayfası ve hata kaydı yerelde ölçüldü; Coolify'daki ad çözümü ve CI adımı henüz koşmadı |
 
 ## 27 Ekim 2026: Ürün modeli önerisi
 

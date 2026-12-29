@@ -51,6 +51,11 @@ describe('launch module set (yayin.ts)', () => {
       { NODE_ENV: 'production' },
       { NODE_ENV: 'production', KAZUIST_ENV: 'staging' },
       { NODE_ENV: 'production', KAZUIST_ENV: 'Production' },
+      // Development and test are for this machine: a site with a real address stays closed.
+      { NODE_ENV: 'production', KAZUIST_ENV: 'development', APP_URL: 'https://prova.kazuist.com' },
+      { NODE_ENV: 'production', KAZUIST_ENV: 'test', APP_URL: 'https://localhost.kazuist.com' },
+      { NODE_ENV: 'production', KAZUIST_ENV: 'development', APP_URL: 'http://192.0.2.1:3000' },
+      { NODE_ENV: 'production', KAZUIST_ENV: 'development', APP_URL: 'adres degil' },
     ]) {
       expect(uretimMi(env)).toBe(true);
       expect(gizliModuller(env).size).toBe(3);
@@ -64,6 +69,8 @@ describe('launch module set (yayin.ts)', () => {
       { NODE_ENV: 'test', KAZUIST_ENV: 'production' },
       { NODE_ENV: 'production', KAZUIST_ENV: 'development' },
       { NODE_ENV: 'production', KAZUIST_ENV: 'test' },
+      { NODE_ENV: 'production', KAZUIST_ENV: 'development', APP_URL: 'http://localhost:3000' },
+      { NODE_ENV: 'production', KAZUIST_ENV: 'test', APP_URL: 'http://127.0.0.1:3104' },
     ]) {
       expect(uretimMi(env)).toBe(false);
       expect(gizliModuller(env).size).toBe(0);

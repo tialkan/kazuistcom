@@ -25,3 +25,6 @@ Kabul: kapalı kipte bu dokuz sayfa 200 döner, beş sayfa 404 döner; site hari
 - hukuk-uyum'dan istenen: `content/hukuki/README.md` "Hesap" satırındaki "Dikkat" cümlesi bu yeni adımı söylesin; basvuru metninin
   başlığı "KVKK başvurusu", uyari metninin başlığı alt bağlantıyla aynı olsun.
 - Dokuz adresin site haritasında görünmesi metinlerin `yayinda` olmasına bağlıdır; bugün hepsi taslak olduğu için hiçbiri listelenmez.
+- hukuk-uyum'dan istenen (30 Aralık 2026, `altyapi/denetim-duzeltme`): `docs/kvkk/envanter.md` A1 satırındaki dayanak
+  `apps/web/src/server/hata-kaydi.ts` olsun. Üretimde yakalanmayan her hata orada yöntem, sorgusuz yol, rastgele numara ve hata türüne
+  indirilir; gizlilik metni değişmez.

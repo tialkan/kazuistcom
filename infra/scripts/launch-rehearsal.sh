@@ -12,7 +12,7 @@
 #    the deleted accounts again. The account that asked for nothing stays.
 #
 # Everything belongs to the Compose project "kazuist-launch" and one temporary folder; both are removed at the end.
-# The other stack must be down: the maintenance container has a fixed name and the backup expects one database.
+# The other stack must be down: the backup expects one database.
 
 set -Eeuo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
