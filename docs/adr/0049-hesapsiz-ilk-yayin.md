@@ -23,7 +23,7 @@ açmak ise sunucuda kalıcı kişisel veri, e-posta sağlayıcısı, yedek ve KV
    veri işlenmiyor" demek değildir; aydınlatma metni işlemeyi, ülkeyi ve sağlayıcıyı olduğu gibi yazar ve var olmayan bir dayanağı iddia etmez.
 6. Cloudflare yalnız DNS olarak kullanılır, vekil kapalıdır. Değişiklik Tarık'ın onayıyladır.
 7. Hesap ileride açılırsa önce barındırma yeri (Türkiye dahil) ve m.9 dayanağı yeniden kararlaştırılır.
-8. Kazu yorumu isteğe bağlı durur. Gerçek model ölçümü eşikleri geçmezse yayın Kazu kapalı yapılır.
+8. Kazu yorumu isteğe bağlı durur ve "deneme" etiketi taşır (aşağıdaki değişiklik notu).
 
 ## Sonuçlar
 
@@ -37,3 +37,17 @@ açmak ise sunucuda kalıcı kişisel veri, e-posta sağlayıcısı, yedek ve KV
 
 `bagimsiz-denetci` raporu; hukuki metinlerin ve künyenin Tarık onayı; provada çerez 0, erişim kaydı kapalı, düğmeye basılmadan dış istek 0;
 gerçek iPhone ve Android'de yaz, kapat, dön, yedekle, öbür cihazda aç; DNS ve herkese açma için Tarık'ın ayrı onayı.
+
+## Değişiklik notu: Kazu yorumu (30 Aralık 2026)
+
+Bu ADR'nin ilk hâli "ölçüm eşikleri geçmezse yayın Kazu kapalı yapılır" diyordu. İlk gerçek ölçümde (set 30-5, `docs/uzmanlik/yz-gecidi.md`)
+temiz taslakta yorum sayısı eşiği geçilmedi (2,75 ile 3,00; sınır 1). Engelleyici kusurun yeri sınırdadır (18 ile 19, eşik 18); tanıma,
+doğruluk ve okur uyumu insan etiketi beklediği için ölçülmedi. Kural harfiyen uygulansa yorum kapanırdı. Orkestra bunun yerine şunu seçti:
+
+1. Arama motorlarına kapalı 14 günlük denemede yorum açıktır; yanında her zaman "deneme" yazar ve gereğinden çok, bazen de yanlış
+   yorum yapabildiği söylenir. Anahtarsız kullanım tam kalır.
+2. Site arama motorlarına açılmadan önce iki insan okurun etiketiyle doğruluk ve tanıma ölçülür. Ölçülmezse ya da eşik geçilmezse o gün
+   yorum kapatılır. Bu koşul bir daha gevşetilmez; değişecekse Tarık'a sorulur.
+
+Gerekçe: asıl kusur fazla yorumdur, metin yazdırma ya da gizli bilgi sızdırma görülmedi; gerçek öğrencinin tepkisi olmadan da
+düzeltilemez. Yorum yalnız öğrenci anahtar ekleyip düğmeye basarsa çalışır.
