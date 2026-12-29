@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Alan, Deger, Duzey, Eksik, Hucre, Kaynak, Universite } from '../../content/kurum/tipler.ts';
-import { ALAN_ADLARI, ALANLAR, DUZEYLER, yokla } from './alanlar.ts';
+import { ALAN_ADLARI, ALANLAR, DUZEYLER, KIYASSIZ, yokla } from './alanlar.ts';
 
 export interface Kayit {
   sayi: number | null;
@@ -32,6 +32,8 @@ type Kunye = Omit<Universite, 'surum' | 'okumaTarihi' | 'alanlar'>;
 interface Karar {
   /** Take the sentence and the quote from the second reading. */
   ikinci?: string;
+  /** Take every record of the first reading; the text says why the readings do not really disagree. */
+  birinci?: string;
   /** Do not write a value although the readings agree. */
   hucre?: Exclude<Hucre, { durum: 'var' | 'metinde-yok' }>;
   eksikler?: Eksik[];
@@ -41,6 +43,8 @@ interface Karar {
 const yol = (s: string) => fileURLToPath(new URL(s, import.meta.url));
 const oku = <T>(s: string) => JSON.parse(readFileSync(yol(s), 'utf8')) as T;
 
+/** The repealed text that still binds some students; the same number there is a different record. */
+const ESKI = /-eski-/;
 const alanBirimi = (a: Alan, k: Kayit) => (k.birim ?? ALANLAR[a].birim) as Deger['birim'];
 const anahtar = (a: Alan, k: Kayit) =>
   JSON.stringify([
@@ -53,11 +57,33 @@ const anahtar = (a: Alan, k: Kayit) =>
       : [k.sayi, k.sayilar ?? null, k.sayi === null ? null : alanBirimi(a, k)],
     k.kod ?? null,
     !!k.uygulanir,
+    ESKI.test(k.kaynak),
     a === 'seminer' || (ALANLAR[a].birim && k.sayi !== null) ? null : k.kaynak,
   ]);
 
+/** Both readers write this when the text leaves the matter to the Senate or the institute. */
+const DEVIR = 'devredildi:';
+/** Course counts that include the seminar and thesis preparation; the national seven does not. */
+const SEMINER_DAHIL = [
+  'dersSayisi.yl gazi-degisiklik-2020-09-29',
+  'dersSayisi.dr gazi-degisiklik-2020-09-29',
+];
 const ENSTITU_BIRIM: Record<string, string[]> = {
   'ankara-yonetmelik 19/4': ['Nükleer Bilimler Enstitüsü', 'Adli Bilimler Enstitüsü'],
+  'marmara-yonetmelik 29/1': ['Fen Bilimleri Enstitüsü', 'Sağlık Bilimleri Enstitüsü'],
+  'marmara-yonetmelik 29/2': [
+    'Sosyal Bilimler Enstitüsü',
+    'Eğitim Bilimleri Enstitüsü',
+    'Avrupa Araştırmaları Enstitüsü',
+    'İslam Ekonomisi ve Finansı Enstitüsü',
+    'Bankacılık ve Sigortacılık Enstitüsü',
+    'Orta Doğu ve İslam Ülkeleri Araştırmaları Enstitüsü',
+    'Türkiyat Araştırmaları Enstitüsü',
+  ],
+  'ege-yonetmelik 23/8': ['Eğitim Bilimleri Enstitüsü'],
+  'ege-yonetmelik 23/9': ['Sosyal Bilimler Enstitüsü'],
+  'ege-yonetmelik 23/10': ['Fen Bilimleri Enstitüsü'],
+  'ege-yonetmelik 23/11': ['Sağlık Bilimleri Enstitüsü'],
 };
 
 function deger(a: Alan, d: Duzey, k: Kayit, kaynaklar: Kaynak[], ozet?: string): Deger {
@@ -66,6 +92,7 @@ function deger(a: Alan, d: Duzey, k: Kayit, kaynaklar: Kaynak[], ozet?: string):
   const birimler = ENSTITU_BIRIM[`${k.kaynak} ${k.madde}`] ?? kaynak.birimler;
   const sayisal = ALANLAR[a].birim !== null && k.sayi !== null;
   const birim = sayisal ? alanBirimi(a, k) : null;
+  const kod = SEMINER_DAHIL.includes(`${a}.${d} ${k.kaynak}`) ? 'seminer-dahil' : (k.kod ?? null);
   const yalnizBirim = !!birimler && /^Sosyal Bilimler Enstitüsü öğrencileri/.test(k.uygulanir ?? '');
   return {
     katman: birimler ? 'enstitu' : 'universite',
@@ -74,8 +101,8 @@ function deger(a: Alan, d: Duzey, k: Kayit, kaynaklar: Kaynak[], ozet?: string):
     sayi: sayisal ? k.sayi : null,
     ...(sayisal && k.sayilar ? { sayilar: k.sayilar } : {}),
     birim,
-    kod: k.kod ?? null,
-    yok: sayisal && k.kod !== 'en-erken' ? yokla(a, d, k.sayi ?? 0, birim) : null,
+    kod,
+    yok: sayisal && !KIYASSIZ.includes(kod) ? yokla(a, d, k.sayi ?? 0, birim) : null,
     uygulanir:
       k.uygulanir && !yalnizBirim
         ? {
@@ -109,25 +136,37 @@ export function birlestir(): { universiteler: Universite[]; ayrismalar: Ayrisma[
       }
       if (typeof x === 'string' && x === y && x === 'metinde-yok')
         return { durum: 'metinde-yok', bakilan: u.kaynaklar.map((k) => k.id) };
-      if (typeof x === 'string' || typeof y === 'string')
+      if (typeof x === 'string' && typeof y === 'string' && [x, y].every((s) => s.startsWith(DEVIR)))
+        return {
+          durum: 'okunmadi',
+          neden: `Metin bu konuyu başka bir karara bırakıyor: ${x.slice(DEVIR.length).trim()}. O karar okunmadı; enstitünüze sorun.`,
+        };
+      const secim = karar?.ikinci ? y : karar?.birinci ? x : null;
+      if (secim === null && (typeof x === 'string' || typeof y === 'string'))
         throw new Error(`${u.id} ${a}.${d}: the readings disagree; add a decision to kararlar.json`);
-      const [esas, diger] = karar?.ikinci ? [y, x] : [x, y];
+      if (typeof secim === 'string') throw new Error(`${u.id} ${a}.${d}: the chosen reading has no record`);
+      const esas = secim ?? (x as Kayit[]);
+      const oteki = karar?.ikinci ? x : y;
+      const diger = typeof oteki === 'string' ? [] : oteki;
+      const gerekce = karar?.ikinci ?? karar?.birinci;
       const kalan = diger.map((k) => anahtar(a, k));
       const degerler: Deger[] = [];
       for (const k of esas) {
         const i = kalan.indexOf(anahtar(a, k));
-        if (i < 0 && !karar?.ikinci) yaz('a', `${k.kaynak} ${k.madde}: ${k.ozet}`);
+        if (i < 0 && !gerekce) yaz('a', `${k.kaynak} ${k.madde}: ${k.ozet}`);
         else {
           if (i >= 0) kalan[i] = '';
           degerler.push(deger(a, d, k, u.kaynaklar, karar?.ozetler?.[k.madde]));
         }
       }
-      if (karar?.ikinci) yaz('ikisi', karar.ikinci);
+      if (gerekce) yaz('ikisi', gerekce);
       else
         diger.forEach((k, i) => {
           if (kalan[i]) yaz('b', `${k.kaynak} ${k.madde}: ${k.ozet}`);
         });
       if (degerler.length === 0) throw new Error(`${u.id} ${a}.${d}: nothing in common; add a decision`);
+      // The text in force for most students today comes first.
+      degerler.sort((p, q) => Number(ESKI.test(q.kaynak)) - Number(ESKI.test(p.kaynak)));
       return { durum: 'var', degerler, ...(karar?.eksikler ? { eksikler: karar.eksikler } : {}) };
     };
     return {

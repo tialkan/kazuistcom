@@ -185,5 +185,432 @@
     "akts.drl": {
       "ikinci": "Geçici 1/1 birinci okumada ana kayda, ikincide ayrı kayda yazılmış; içerik aynı."
     }
+  },
+  "ytu": {
+    "seminer": {
+      "birinci": "İki okuma aynı kuralı farklı maddelerden aldı; yönetmelik (8/2, 20/1) semineri herkes için sayar.",
+      "eksikler": [
+        {
+          "kime": "2016-2017 bahar yarıyılından önce kaydolanlar",
+          "neden": "Seminer ayrıntısında kaydolduğunuz dönemin esasları uygulanır (esaslar GM1/2); o metin okunmadı."
+        }
+      ]
+    },
+    "yayinSarti.yl": {
+      "eksikler": [
+        {
+          "kime": "09.07.2024 tarihinden önce kaydolanlar",
+          "neden": "Yayın şartında kaydolduğunuz dönemin Senato esasları uygulanır (GM1/3); o metin okunmadı."
+        }
+      ]
+    },
+    "yayinSarti.dr": {
+      "ikinci": "Aynı fıkra; ikinci okuma iki koşulu her temel alan için tek kayıtta topladı.",
+      "eksikler": [
+        {
+          "kime": "11.12.2025 tarihinden önce kaydolan doktora öğrencileri",
+          "neden": "Yayın şartında kaydolduğunuz dönemin Senato esasları uygulanır (GM1/3); o metin okunmadı."
+        }
+      ]
+    },
+    "yayinSarti.drl": {
+      "ikinci": "Aynı fıkra; ikinci okuma iki koşulu her temel alan için tek kayıtta topladı.",
+      "eksikler": [
+        {
+          "kime": "11.12.2025 tarihinden önce kaydolan doktora öğrencileri",
+          "neden": "Yayın şartında kaydolduğunuz dönemin Senato esasları uygulanır (GM1/3); o metin okunmadı."
+        }
+      ]
+    }
+  },
+  "ataturk": {
+    "benzerlik.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (uygulama esasları 10/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "benzerlik.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (uygulama esasları 23/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "benzerlik.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (uygulama esasları 23/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "tezKonusu.yl": {
+      "ikinci": "Aynı fıkra; birinci okuma ilişik kesme sınırını ayrı kayıt yaptı."
+    },
+    "yayinSarti.dr": {
+      "ikinci": "Aynı iki kayıt; ikinci okuma 1.1.2025 başlangıcını da yazdı.",
+      "ozetler": {
+        "23/5": "Tez jürinizin atanması için tez konunuz sizin ya da danışmanınızın yürüttüğü destekli bir araştırma projesinde olmalı; savunmadan önce projede en az 6 ay görev almanız şarttır."
+      },
+      "eksikler": [
+        {
+          "kime": "Bütün doktora öğrencileri",
+          "neden": "Senatonun 24.10.2024 tarihli ve 24/115 sayılı kararı okunmadı. Proje şartının (22/6, 23/5) 25.2.2025 öncesi kayıtlılara uygulanıp uygulanmadığını metin yazmaz; enstitünüze sorun."
+        }
+      ]
+    },
+    "yayinSarti.drl": {
+      "ikinci": "Aynı iki kayıt; ikinci okuma 1.1.2025 başlangıcını da yazdı.",
+      "ozetler": {
+        "23/5": "Tez jürinizin atanması için tez konunuz sizin ya da danışmanınızın yürüttüğü destekli bir araştırma projesinde olmalı; savunmadan önce projede en az 6 ay görev almanız şarttır."
+      },
+      "eksikler": [
+        {
+          "kime": "Bütün doktora öğrencileri",
+          "neden": "Senatonun 24.10.2024 tarihli ve 24/115 sayılı kararı okunmadı. Proje şartının (22/6, 23/5) 25.2.2025 öncesi kayıtlılara uygulanıp uygulanmadığını metin yazmaz; enstitünüze sorun."
+        }
+      ]
+    }
+  },
+  "marmara": {
+    "seminer.yl": {
+      "ikinci": "Aynı kural; birinci okuma süreyi ayrı kayıt yaptı."
+    },
+    "yayinSarti": {
+      "eksikler": [
+        {
+          "kime": "12.8.2024 tarihinden önce kaydolanlar",
+          "neden": "29/4 size önceki hükümlerin uygulandığını yazar; o hükümler okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    }
+  },
+  "sakarya": {
+    "tezOnerisi.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın."
+      }
+    },
+    "benzerlik.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (28/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "benzerlik.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "benzerlik.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    }
+  },
+  "gazi": {
+    "seminer.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "28/2 lisans derecesiyle kabul edilenler için en az on beş ders sayar, semineri ayrıca anmaz; 9/3 seminerden söz eder ama zorunlu olup olmadığını yazmaz."
+      }
+    },
+    "benzerlik.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (21/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "benzerlik.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (34/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "benzerlik.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için intihal raporu istenir (34/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "yayinSarti": {
+      "eksikler": [
+        {
+          "kime": "2013-2014 eğitim-öğretim yılından önce kaydolanlar",
+          "neden": "Bu yayın şartı size uygulanmaz (GM1/3); sizin için başka bir şart olup olmadığı okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    },
+    "dersSayisi": {
+      "eksikler": [
+        {
+          "kime": "2015-2016 eğitim-öğretim yılından önce kaydolanlar",
+          "neden": "18/2 ve 28/2 size uygulanmaz (GM1/3); size uygulanan kural okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    },
+    "seminer.yl": {
+      "eksikler": [
+        {
+          "kime": "2015-2016 eğitim-öğretim yılından önce kaydolanlar",
+          "neden": "18/2 ve 28/2 size uygulanmaz (GM1/3); size uygulanan kural okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    },
+    "seminer.dr": {
+      "eksikler": [
+        {
+          "kime": "2015-2016 eğitim-öğretim yılından önce kaydolanlar",
+          "neden": "18/2 ve 28/2 size uygulanmaz (GM1/3); size uygulanan kural okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    }
+  },
+  "odtu": {
+    "benzerlik": {
+      "ikinci": "İki okuma da oranı enstitü yönetim kurulunun belirlediğini yazdı; ikincisi hükmü alıntıladı."
+    },
+    "yapayZeka": {
+      "ikinci": "Aynı beyan şartı iki maddede geçiyor; düzeye özgü madde alındı."
+    }
+  },
+  "hacettepe": {
+    "juri.dr": {
+      "birinci": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+    },
+    "juri.drl": {
+      "birinci": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+    },
+    "teslimSavunma.dr": {
+      "eksikler": [
+        {
+          "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
+          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48)."
+        }
+      ]
+    },
+    "teslimSavunma.drl": {
+      "eksikler": [
+        {
+          "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
+          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48)."
+        }
+      ]
+    },
+    "seminer.drl": {
+      "eksikler": [
+        {
+          "kime": "2026-2027 bahar yarıyılı başlayana kadar bütünleşik doktora öğrencileri",
+          "neden": "Eski yönetmelik (35/3) lisans derecesiyle kabul edilenler için semineri açıkça yazmaz."
+        }
+      ]
+    },
+    "yayinSarti.dr": {
+      "eksikler": [
+        {
+          "kime": "2026-2027 bahar yarıyılı başında “doktora sınavına” girmiş olanlar",
+          "neden": "Yeni şart yalnız bu sınava girmemiş olanlara uygulanır (GM1/1); metin sınavın yeterlik mi savunma mı olduğunu ve girmiş olanların şartını yazmaz."
+        },
+        {
+          "kime": "2016-2017 güz yarıyılından önce doktoraya kaydolanlar",
+          "neden": "Eski yönetmelikteki yayın şartı size uygulanmaz (eski GM1/1); size uygulanan başka bir şart okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    },
+    "yayinSarti.drl": {
+      "eksikler": [
+        {
+          "kime": "2026-2027 bahar yarıyılı başında “doktora sınavına” girmiş olanlar",
+          "neden": "Yeni şart yalnız bu sınava girmemiş olanlara uygulanır (GM1/1); metin sınavın yeterlik mi savunma mı olduğunu ve girmiş olanların şartını yazmaz."
+        },
+        {
+          "kime": "2016-2017 güz yarıyılından önce doktoraya kaydolanlar",
+          "neden": "Eski yönetmelikteki yayın şartı size uygulanmaz (eski GM1/1); size uygulanan başka bir şart okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    }
+  },
+  "kocaeli": {
+    "yayinSarti.yl": {
+      "eksikler": [
+        {
+          "kime": "18.9.2023 tarihinden önce kaydolanlar",
+          "neden": "Kaldırılan yönetmeliğin 24/2 fıkrası uygulanır (GM1/3); o metin okunmadı."
+        }
+      ]
+    },
+    "yayinSarti.dr": {
+      "birinci": "Aynı fıkralar; okumalar bent numarasını farklı yazdı.",
+      "eksikler": [
+        {
+          "kime": "18.9.2023 tarihinden önce kaydolanlar",
+          "neden": "Kaldırılan yönetmeliğin 36/2, 36/3 ve 36/4 fıkraları uygulanır (GM1/3); o metin okunmadı."
+        }
+      ]
+    },
+    "yayinSarti.drl": {
+      "birinci": "Aynı fıkralar; okumalar bent numarasını farklı yazdı.",
+      "eksikler": [
+        {
+          "kime": "18.9.2023 tarihinden önce kaydolanlar",
+          "neden": "Kaldırılan yönetmeliğin 36/2, 36/3 ve 36/4 fıkraları uygulanır (GM1/3); o metin okunmadı."
+        }
+      ]
+    },
+    "juri": {
+      "ikinci": "Aynı hüküm; ikinci okuma ikinci seçenekteki üye sayısını da sayı olarak yazdı."
+    },
+    "savunmaSonrasi": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Üniversite metni iki ay yazar (25/1, 37/1), YÖK yönetmeliği ise bir ay ve başvuruyla en çok bir ay uzatma verir (10/1, 23/2). Teslim edilmezse ilişik kesilir: bir ay içinde teslim edin ya da enstitünüze yazılı sorun."
+      }
+    }
+  },
+  "selcuk": {
+    "azamiSure": {
+      "birinci": "Sayı ve madde aynı; birinci okuma 20.4.2016 öncesi ve sonrası kayıtlıları ayrı yazdı (GM1/2)."
+    },
+    "tezDili": {
+      "ikinci": "Aynı bent; ikinci okuma seçenekleri tek kayıtta topladı."
+    },
+    "dersSayisi": {
+      "eksikler": [
+        {
+          "kime": "2018-2019 güz yarıyılından önce kaydolanlar",
+          "neden": "En az yedi ders hükmü size uygulanmaz (GM1/3); size uygulanan sayı okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    },
+    "tezKonusu.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Üniversite metni (27/2) tez önerisi için dört yarıyılı ilişik kesme sınırı olarak yazar; YÖK yönetmeliği (8/1) tez konusunu ikinci yarıyılın sonuna kadar ister. İkinci yarıyılı esas alın, enstitünüze sorun."
+      }
+    }
+  },
+  "uludag": {
+    "normalSure.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "26/1 dersler için en çok dört, program için en çok altı yarıyıl der; olağan süreyi ayrıca yazmaz."
+      }
+    },
+    "yayinSarti": {
+      "eksikler": [
+        {
+          "kime": "Fen Bilimleri dışındaki enstitülerin öğrencileri",
+          "neden": "Yayın şartı Senato kararındadır; o karar okunmadı."
+        },
+        {
+          "kime": "Fen Bilimleri Enstitüsüne 2025-2026 güz yarıyılından önce kaydolanlar",
+          "neden": "Size önceki Senato kararları uygulanır; onlar okunmadı."
+        }
+      ]
+    }
+  },
+  "ege": {
+    "yayinSarti.yl": {
+      "birinci": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir."
+    },
+    "yayinSarti.dr": {
+      "birinci": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir.",
+      "ozetler": {
+        "23/10": "Q1 dergide bir araştırma makalesi yeter. Yoksa (a) ve (b) bentlerinden en az iki yayın şartı gerekir; biri SCI, SCI-E veya SSCI makalesi olmalıdır."
+      },
+      "eksikler": [
+        {
+          "kime": "5.7.2021 ile 5.11.2023 arasında doktoraya kaydolanlar",
+          "neden": "Size kaydolduğunuz tarihte yürürlükte olan hüküm uygulanır (RG 18.10.2026/33404, GM2/2); o yönetmelik okunmadı."
+        },
+        {
+          "kime": "Sağlık Bilimleri Enstitüsüne 5.7.2021 ile 2023-2024 güz yarıyılı arasında kaydolanlar",
+          "neden": "23/11 size uygulanmaz (GM2/1-b); kaydolduğunuz tarihteki hüküm okunmadı."
+        },
+        {
+          "kime": "Eğitim, Fen, Sosyal ve Sağlık Bilimleri dışındaki enstitülerin doktora öğrencileri",
+          "neden": "23/8-11 yalnız bu dört enstitüyü sayar; sizin için geçerli şartı enstitünüze sorun."
+        }
+      ]
+    },
+    "yayinSarti.drl": {
+      "birinci": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir.",
+      "ozetler": {
+        "23/10": "Q1 dergide bir araştırma makalesi yeter. Yoksa (a) ve (b) bentlerinden en az iki yayın şartı gerekir; biri SCI, SCI-E veya SSCI makalesi olmalıdır."
+      },
+      "eksikler": [
+        {
+          "kime": "5.7.2021 ile 5.11.2023 arasında doktoraya kaydolanlar",
+          "neden": "Size kaydolduğunuz tarihte yürürlükte olan hüküm uygulanır (RG 18.10.2026/33404, GM2/2); o yönetmelik okunmadı."
+        },
+        {
+          "kime": "Sağlık Bilimleri Enstitüsüne 5.7.2021 ile 2023-2024 güz yarıyılı arasında kaydolanlar",
+          "neden": "23/11 size uygulanmaz (GM2/1-b); kaydolduğunuz tarihteki hüküm okunmadı."
+        },
+        {
+          "kime": "Eğitim, Fen, Sosyal ve Sağlık Bilimleri dışındaki enstitülerin doktora öğrencileri",
+          "neden": "23/8-11 yalnız bu dört enstitüyü sayar; sizin için geçerli şartı enstitünüze sorun."
+        }
+      ]
+    }
+  },
+  "neu": {
+    "tezOnerisi.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez konusu önerisinin ikinci yarıyıl sonunda enstitüye sunulmasını ister (18/2). Süre için tez konusu satırına bakın."
+      }
+    },
+    "benzerlik.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için benzerlik raporu istenir (19/1); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "benzerlik.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için benzerlik raporu istenir (31/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "benzerlik.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz için benzerlik raporu istenir (31/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    }
+  },
+  "deu": {
+    "juri.dr": {
+      "birinci": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+    },
+    "juri.drl": {
+      "birinci": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+    },
+    "tezKonusu.dr": {
+      "eksikler": [
+        {
+          "kime": "7.10.2026 tarihinden önce kaydolanlar",
+          "neden": "2016 yönetmeliği (19/1) tez konusu için süre yazmaz."
+        }
+      ]
+    },
+    "tezKonusu.drl": {
+      "eksikler": [
+        {
+          "kime": "7.10.2026 tarihinden önce kaydolanlar",
+          "neden": "2016 yönetmeliği (19/1) tez konusu için süre yazmaz."
+        }
+      ]
+    }
+  },
+  "anadolu": {
+    "yayinSarti.dr": {
+      "birinci": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı."
+    },
+    "yayinSarti.drl": {
+      "birinci": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı."
+    }
   }
 }

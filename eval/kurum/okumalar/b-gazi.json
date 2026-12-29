@@ -1,0 +1,713 @@
+{
+  "dersSuresi": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Zorunlu ve seçmeli derslerinizi en geç dört yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "22/1-b",
+        "alinti": "Öğrencinin dört yarıyıl sonunda öğretim planında yer alan zorunlu ve seçmeli derslerini başarıyla tamamlayamaması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Zorunlu ve seçmeli derslerinizi en geç dört yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "29/1",
+        "alinti": "zorunlu ve seçmeli dersleri başarıyla tamamlamanın azami süresi yüksek lisans derecesi ile kabul edilenler için dört yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Zorunlu ve seçmeli derslerinizi en geç altı yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "29/1",
+        "alinti": "lisans derecesi ile kabul edilenler için altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "normalSure": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç dört yarıyıldır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "19/1",
+        "alinti": "kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç sekiz yarıyıldır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "29/1",
+        "alinti": "yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 10,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç on yarıyıldır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "29/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "azamiSure": {
+    "yl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok altı yarıyılda tamamlamanız gerekir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "19/1",
+        "alinti": "kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok on iki yarıyılda tamamlamanız gerekir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "29/1",
+        "alinti": "yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok on dört yarıyılda tamamlamanız gerekir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "29/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "danismanAtama": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Talebiniz üzerine tez danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "20/1",
+        "alinti": "enstitü yönetim kurulu tarafından her öğrenciye en geç birinci yarıyılın sonuna kadar Üniversite kadrosundan tam zamanlı bir öğretim üyesi tez danışmanı olarak atanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Talebiniz üzerine danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "30/1",
+        "alinti": "enstitü yönetim kurulu tarafından her öğrenciye en geç ikinci yarıyılın sonuna kadar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Talebiniz üzerine danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "30/1",
+        "alinti": "enstitü yönetim kurulu tarafından her öğrenciye en geç ikinci yarıyılın sonuna kadar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezKonusu": {
+    "yl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Danışmanınızla belirlediğiniz tez konusunu en geç ikinci yarıyılın sonuna kadar enstitüye önerirsiniz.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "20/1",
+        "alinti": "Öğrenci, danışmanıyla beraber belirlediği tez konusunu, ana bilim/bilim dalı başkanlığının uygun görüşü ile en geç ikinci yarıyılın sonuna kadar enstitüye önerir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Danışmanınızla belirlediğiniz tez konusunu en geç ikinci yarıyılın sonuna kadar enstitüye önerirsiniz.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "30/1",
+        "alinti": "Öğrenci, danışmanıyla beraber belirlediği tez konusunu, ana bilim/bilim dalı başkanlığının uygun görüşü ile en geç ikinci yarıyılın sonuna kadar enstitüye önerir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Danışmanınızla belirlediğiniz tez konusunu en geç ikinci yarıyılın sonuna kadar enstitüye önerirsiniz.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "30/1",
+        "alinti": "Öğrenci, danışmanıyla beraber belirlediği tez konusunu, ana bilim/bilim dalı başkanlığının uygun görüşü ile en geç ikinci yarıyılın sonuna kadar enstitüye önerir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezOnerisi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde savunursunuz; savunmazsanız öneriniz reddedilmiş sayılır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "33/1",
+        "alinti": "Yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde savunursunuz; savunmazsanız öneriniz reddedilmiş sayılır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "33/1",
+        "alinti": "Yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "seminer": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi programınızın zorunlu parçasıdır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "18/2",
+        "alinti": "bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders ve seminer dersi",
+        "uygulanir": "2015-2016 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "18 inci maddesinin ikinci fıkrası ve 28 inci maddesinin ikinci fıkrası 2015-2016 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında; 9 uncu maddesinin beşinci fıkrası 2016-2017 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında uygulanmaz.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi programınızın zorunlu parçasıdır; yeterlik sınavından önce tüm derslerinizi başarmanız gerekir.",
+        "kaynak": "gazi-degisiklik-2020-09-29",
+        "madde": "28/2",
+        "alinti": "seminer dersi, tez hazırlık dersi dâhil en az dokuz ders, yeterlik sınavı",
+        "uygulanir": "2015-2016 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "18 inci maddesinin ikinci fıkrası ve 28 inci maddesinin ikinci fıkrası 2015-2016 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında; 9 uncu maddesinin beşinci fıkrası 2016-2017 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında uygulanmaz.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "drl": "belirsiz: 28/2 lisans dereceli doktora için \"en az on beş ders\" sayıyor, semineri ayrıca anmıyor; 9/3 seminerden söz ediyor ama zorunlu olup olmadığını yazmıyor"
+  },
+  "kredi": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "dersSayisi": {
+    "yl": [
+      {
+        "sayi": 9,
+        "kod": null,
+        "ozet": "En az dokuz ders almanız gerekir; bu sayıya seminer ve tez hazırlık dersi dâhildir.",
+        "kaynak": "gazi-degisiklik-2020-09-29",
+        "madde": "18/2",
+        "alinti": "tez hazırlık dersi dâhil en az dokuz ders",
+        "uygulanir": "2015-2016 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "18 inci maddesinin ikinci fıkrası ve 28 inci maddesinin ikinci fıkrası 2015-2016 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında; 9 uncu maddesinin beşinci fıkrası 2016-2017 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında uygulanmaz.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 9,
+        "kod": null,
+        "ozet": "En az dokuz ders almanız gerekir; bu sayıya seminer ve tez hazırlık dersi dâhildir.",
+        "kaynak": "gazi-degisiklik-2020-09-29",
+        "madde": "28/2",
+        "alinti": "seminer dersi, tez hazırlık dersi dâhil en az dokuz ders, yeterlik sınavı",
+        "uygulanir": "2015-2016 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "18 inci maddesinin ikinci fıkrası ve 28 inci maddesinin ikinci fıkrası 2015-2016 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında; 9 uncu maddesinin beşinci fıkrası 2016-2017 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında uygulanmaz.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 15,
+        "kod": null,
+        "ozet": "En az on beş ders almanız gerekir; tez hazırlık dersi bu sayıdan ayrı yazılmıştır, seminer ayrıca anılmamıştır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "28/2",
+        "alinti": "lisans derecesi ile kabul edilmiş öğrenciler için en az on beş ders, yeterlik sınavı, tez hazırlık dersi ve tez çalışması olmak üzere",
+        "uygulanir": "2015-2016 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "18 inci maddesinin ikinci fıkrası ve 28 inci maddesinin ikinci fıkrası 2015-2016 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında; 9 uncu maddesinin beşinci fıkrası 2016-2017 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında uygulanmaz.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ]
+  },
+  "akts": {
+    "yl": [
+      {
+        "sayi": 120,
+        "kod": null,
+        "ozet": "Programı bitirmek için en az 120 AKTS kredisi tamamlamanız gerekir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "18/2",
+        "alinti": "tez çalışması dersleri ile birlikte en az 120 krediden oluşur",
+        "uygulanir": "2015-2016 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "18 inci maddesinin ikinci fıkrası ve 28 inci maddesinin ikinci fıkrası 2015-2016 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında; 9 uncu maddesinin beşinci fıkrası 2016-2017 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında uygulanmaz.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 240,
+        "kod": null,
+        "ozet": "Programı bitirmek için en az 240 AKTS kredisi tamamlamanız gerekir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "28/2",
+        "alinti": "tez çalışması olmak üzere en az 240 krediden",
+        "uygulanir": "2015-2016 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "18 inci maddesinin ikinci fıkrası ve 28 inci maddesinin ikinci fıkrası 2015-2016 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında; 9 uncu maddesinin beşinci fıkrası 2016-2017 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında uygulanmaz.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 300,
+        "kod": null,
+        "ozet": "Programı bitirmek için en az 300 AKTS kredisi tamamlamanız gerekir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "28/2",
+        "alinti": "lisans derecesi ile kabul edilmiş öğrenciler için en az on beş ders, yeterlik sınavı, tez hazırlık dersi ve tez çalışması olmak üzere en az 300 krediden oluşur",
+        "uygulanir": "2015-2016 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "18 inci maddesinin ikinci fıkrası ve 28 inci maddesinin ikinci fıkrası 2015-2016 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında; 9 uncu maddesinin beşinci fıkrası 2016-2017 eğitim-öğretim yılından önce kayıt yaptıran öğrenciler hakkında uygulanmaz.",
+        "uygulanirMadde": "GM1/3"
+      }
+    ]
+  },
+  "yeterlikSuresi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "31/3",
+        "alinti": "Doktora programına kayıtlı öğrenciler en geç beşinci yarıyılın, lisans sonrası doktora programına kayıtlı öğrenciler ise en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "31/3",
+        "alinti": "lisans sonrası doktora programına kayıtlı öğrenciler ise en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzleme": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık arasında birer kez, yılda en az iki kez toplanır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "33/5",
+        "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez toplanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık arasında birer kez, yılda en az iki kez toplanır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "33/5",
+        "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez toplanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzlemeRaporu": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/9",
+        "alinti": "Tezin sonuçlanabilmesi için enstitüye en az üç başarılı tez izleme komitesi raporunun sunulmuş olması gerekir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/9",
+        "alinti": "Tezin sonuçlanabilmesi için enstitüye en az üç başarılı tez izleme komitesi raporunun sunulmuş olması gerekir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yayinSarti": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Jüri kurulması için tez konunuzla ilgili, danışmanınızla hazırladığınız şunlardan en az biri gerekir: sunulmuş bildiri, kabul edilmiş/yayımlanmış hakemli makale, patent veya faydalı model.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "21/2",
+        "alinti": "poster ya da sözlü olarak sunulmuş en az bir bildiri veya ulusal ya da uluslararası hakemli bir dergide yayıma kabul edilmiş/yayımlanmış bir bilimsel makale, patent ya da faydalı model hazırlama şartlarından birini yerine getirdiğini belgeleyerek",
+        "uygulanir": "2013-2014 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Jüri kurulması için tez konunuzla ilgili, danışmanınızla hazırladığınız şunlardan en az biri gerekir: kabul edilmiş/yayımlanmış hakemli makale, patent veya faydalı model.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/2",
+        "alinti": "en az bir ulusal ya da uluslararası hakemli bir dergide yayıma kabul edilmiş/yayımlanmış bir bilimsel makale, patent ya da faydalı model hazırlama şartlarından birini yerine getirdiğini belgeleyerek",
+        "uygulanir": "2013-2014 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında",
+        "uygulanirMadde": "GM1/3"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Jüri kurulması için tez konunuzla ilgili, danışmanınızla hazırladığınız şunlardan en az biri gerekir: kabul edilmiş/yayımlanmış hakemli makale, patent veya faydalı model.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/2",
+        "alinti": "en az bir ulusal ya da uluslararası hakemli bir dergide yayıma kabul edilmiş/yayımlanmış bir bilimsel makale, patent ya da faydalı model hazırlama şartlarından birini yerine getirdiğini belgeleyerek",
+        "uygulanir": "2013-2014 eğitim-öğretim yılı ve sonrasında kayıt yaptıranlar",
+        "uygulanirAlinti": "21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında",
+        "uygulanirMadde": "GM1/3"
+      }
+    ]
+  },
+  "benzerlik": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için intihal programı raporu alınıp danışmanınıza ve jüriye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "21/3",
+        "alinti": "İlgili enstitü teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için intihal programı raporu alınıp danışmanınıza ve jüriye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/3",
+        "alinti": "İlgili enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için intihal programı raporu alınıp danışmanınıza ve jüriye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/3",
+        "alinti": "İlgili enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "teslimSavunma": {
+    "yl": "devredildi: Senato (21/5)",
+    "dr": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/6",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/6",
+        "alinti": "tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      }
+    ]
+  },
+  "juri": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Jüriniz, biri danışmanınız ve en az biri Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "21/4",
+        "alinti": "Jüri, biri öğrencinin danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [3, 5]
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz, tez izleme komiteniz ile birlikte en az ikisi başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/4",
+        "alinti": "Doktora jürisi, tez izleme komitesi ile birlikte en az ikisi başka bir yükseköğretim kurumunun öğretim üyesi olmak üzere beş kişiden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "İkinci danışmanınız varsa jüriniz, ikinci danışmanınızın da üye olduğu yedi öğretim üyesinden oluşur.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/5",
+        "alinti": "İkinci danışmanı olan doktora tezleri için ikinci danışmanın da üye olduğu jüri yedi öğretim üyesinden oluşur.",
+        "uygulanir": "İkinci danışmanı olan doktora öğrencileri",
+        "uygulanirAlinti": "İkinci danışmanı olan doktora tezleri için",
+        "uygulanirMadde": "34/5"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz, tez izleme komiteniz ile birlikte en az ikisi başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/4",
+        "alinti": "Doktora jürisi, tez izleme komitesi ile birlikte en az ikisi başka bir yükseköğretim kurumunun öğretim üyesi olmak üzere beş kişiden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "İkinci danışmanınız varsa jüriniz, ikinci danışmanınızın da üye olduğu yedi öğretim üyesinden oluşur.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/5",
+        "alinti": "İkinci danışmanı olan doktora tezleri için ikinci danışmanın da üye olduğu jüri yedi öğretim üyesinden oluşur.",
+        "uygulanir": "İkinci danışmanı olan doktora öğrencileri",
+        "uygulanirAlinti": "İkinci danışmanı olan doktora tezleri için",
+        "uygulanirMadde": "34/5"
+      }
+    ]
+  },
+  "duzeltme": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse en geç üç ay içinde tezinizi düzeltip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "21/5",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci, en geç üç ay içinde gerekli düzeltmeleri yaparak aynı jüri önünde tezini yeniden savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse en geç altı ay içinde tezinizi düzeltip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/8",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci, en geç altı ay içinde gerekli düzeltmeleri yaparak aynı jüri önünde tezini yeniden savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse en geç altı ay içinde tezinizi düzeltip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "34/8",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci, en geç altı ay içinde gerekli düzeltmeleri yaparak aynı jüri önünde tezini yeniden savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "savunmaSonrasi": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Ay olarak süre yazmıyor; başarılı savunmadan sonra tezinizi programın azami süresi içinde enstitüye teslim etmezseniz ilişiğiniz kesilir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "22/1-d",
+        "alinti": "Tez savunmasında başarılı olan öğrencinin, tezinin bir kopyasını programın azami süresi içerisinde enstitüye teslim etmemesi.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Ay olarak süre yazmıyor; başarılı savunmadan sonra tezinizi programın azami süresi içinde enstitüye teslim etmezseniz ilişiğiniz kesilir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "35/1-f",
+        "alinti": "Tez savunmasında başarılı olan öğrencinin, tezinin bir örneğini programın azami süresi içerisinde enstitüye teslim etmemesi.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Ay olarak süre yazmıyor; başarılı savunmadan sonra tezinizi programın azami süresi içinde enstitüye teslim etmezseniz ilişiğiniz kesilir.",
+        "kaynak": "gazi-yonetmelik",
+        "madde": "35/1-f",
+        "alinti": "Tez savunmasında başarılı olan öğrencinin, tezinin bir örneğini programın azami süresi içerisinde enstitüye teslim etmemesi.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezDili": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "yapayZeka": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "kayitDondurma": {
+    "yl": "devredildi: Senato (17/1)",
+    "dr": "devredildi: Senato (17/1)",
+    "drl": "devredildi: Senato (17/1)"
+  }
+}

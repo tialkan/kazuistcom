@@ -1,3 +1,14 @@
+## 30 Aralık 2026, universite-yonetmelikleri: toplam yirmi üniversite (kurum/veri-2)
+
+- On dört üniversite eklendi: Yıldız Teknik, Atatürk, Marmara, Sakarya, Gazi, ODTÜ, Hacettepe, Kocaeli, Selçuk, Bursa Uludağ, Ege, Necmettin
+  Erbakan, Dokuz Eylül, Anadolu. Yirmi üniversite doktora öğrencilerinin %47,7'sini, bütün lisansüstünün (tezsiz dahil) %35,1'ini kapsar.
+- Hacettepe ve Dokuz Eylül'de iki yönetmelik yan yana yürürlükte; her değerin `uygulanir` alanı dolu, bugün çoğunluğa uygulanan metin önce
+  gelir. ODTÜ, Atatürk, Sakarya için `duzeyNotlari` ekranda gösterilmelidir.
+- **2026-2027 bahar yarıyılı başlayınca** Hacettepe'nin `-eski-` kayıtları çıkarılıp paket yeniden üretilmelidir; o güne kadar iki metin
+  birlikte durur ve eskisi önde gelir.
+- Yeni kod: ders sayısında `seminer-dahil` (Gazi, yl ve dr). Sayı YÖK ile kıyaslanmaz.
+- `node eval/kurum/tazelik.ts` değişen kaynağı listeler; elle çalışır, CI'a konmaz. 1.530 alıntının 182'si yalnız yerelde denetlenebilir.
+
 ## 30 Aralık 2026, tez-danismani: ilk giren öğrenci (tez-danismani/ilk-giris)
 
 - Kurulum ekran başına tek soru sorar (`Kur.tsx`, saf sıra `kur-adimlari.ts`). Hiçbir cevap hazır gelmez. Ekran sayısı adres

@@ -1,0 +1,1117 @@
+{
+  "surum": 1,
+  "id": "uludag",
+  "ad": "BURSA ULUDAĞ ÜNİVERSİTESİ",
+  "resmiSayfa": "https://www.resmigazete.gov.tr/eskiler/2020/06/20200628-21.htm",
+  "tezKilavuzu": null,
+  "duzeyNotlari": {},
+  "kaynaklar": [
+    {
+      "id": "uludag-yonetmelik",
+      "ad": "Bursa Uludağ Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2020/06/20200628-21.htm",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2020-06-28",
+      "sonDegisiklik": null,
+      "guncellik": "arama",
+      "guncellikNotu": "Sonraki değişiklik arandı, bulunmadı; arama eksiksizliği kanıtlamaz.",
+      "hamSha256": "2277b484f3a2981a5d5e6e15a14dc026153297da2d26c10257a8c45cfc31d5c3",
+      "metinSha256": "39bad39f13363678ce6fd8d7c12b3e8eaf1eedc04881b951edfdf77ca0517d32",
+      "metinDepoda": true
+    },
+    {
+      "id": "uludag-fbe-yayin-sarti",
+      "ad": "Fen Bilimleri Enstitüsünün yayın şartı sayfası",
+      "katman": "enstitu",
+      "birimler": ["Fen Bilimleri Enstitüsü"],
+      "url": "https://uludag.edu.tr/fenbilimleri/yayin-sarti-41767",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2025-07-03",
+      "sonDegisiklik": null,
+      "guncellik": "sayfa",
+      "guncellikNotu": "Senatonun 29.05.2025 tarihli kararının kendisi okunmadı; sayfa yalnız madde harflerini verir.",
+      "hamSha256": "0f8da7c67d5ea9d255a3b933205ae21e32c2103c95f6246ef90123155143868f",
+      "metinSha256": "9a23e2f3c17c781f0939259156420c6e78782b3a0aa3b4eda3e0a79836f48d1d",
+      "metinDepoda": false
+    }
+  ],
+  "okumaTarihi": "2026-12-30",
+  "alanlar": {
+    "dersSuresi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda tamamlamanız gerekir; aksi halde ilişiğiniz kesilir (madde 26/2).",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "26/1",
+            "alinti": "her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına bakılmaksızın dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda başarıyla tamamlamanız gerekir; aksi halde ilişiğiniz kesilir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "35/2",
+            "alinti": "Kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bütünleşik doktorada kredili derslerinizi ve seminerinizi en çok altı yarıyılda başarıyla tamamlamanız gerekir; aksi halde ilişiğiniz kesilir.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "35/2",
+            "alinti": "Kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır"
+          }
+        ]
+      }
+    },
+    "normalSure": {
+      "yl": {
+        "durum": "belirsiz",
+        "neden": "26/1 dersler için en çok dört, program için en çok altı yarıyıl der; olağan süreyi ayrıca yazmaz."
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz programın süresi, bilimsel hazırlık hariç, sekiz yarıyıldır.",
+            "sayi": 8,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "35/1",
+            "alinti": "sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bütünleşik doktora programının süresi, bilimsel hazırlık hariç, on yarıyıldır.",
+            "sayi": 10,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "35/1",
+            "alinti": "bütünleşik doktora için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır"
+          }
+        ]
+      }
+    },
+    "azamiSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok altı yarıyılda tamamlamanız gerekir; bilimsel hazırlık hariçtir, kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "26/1",
+            "alinti": "her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına bakılmaksızın dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on iki yarıyılda tamamlamanız gerekir; bilimsel hazırlık hariçtir, kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 12,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "35/1",
+            "alinti": "sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on dört yarıyılda tamamlamanız gerekir; bilimsel hazırlık hariçtir, kayıt yaptırmadığınız dönemler de sayılır.",
+            "sayi": 14,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "35/1",
+            "alinti": "bütünleşik doktora için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır"
+          }
+        ]
+      }
+    },
+    "danismanAtama": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye teklif edilir ve enstitü yönetim kurulu kararıyla kesinleşir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "27/1",
+            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye teklif edilir ve enstitü yönetim kurulu kararıyla kesinleşir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "36/1",
+            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye teklif edilir ve enstitü yönetim kurulu kararıyla kesinleşir.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "36/1",
+            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde"
+          }
+        ]
+      }
+    },
+    "tezKonusu": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınızla belirlediğiniz tez konusu önerisi en geç ikinci yarıyılın sonuna kadar enstitüye teklif edilir.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "28/1",
+            "alinti": "Öğrencinin danışmanıyla beraber belirleyeceği tez konusu önerisi en geç ikinci yarıyılın sonuna kadar"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      }
+    },
+    "tezOnerisi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmanız gerekir.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmanız gerekir.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur"
+          }
+        ]
+      }
+    },
+    "seminer": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi zorunludur; dört yarıyıl sonuna kadar başarmanız gerekir (madde 26/2).",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "25/2",
+            "alinti": "enstitü anabilim/anasanat dalı başkanlığının öngördüğü zorunlu ve seçmeli en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Ders aşamasında seminer zorunludur; en çok dört yarıyılda başarmanız gerekir (madde 35/2). Ders aşamasından sonra da seminer öngörülür.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "34/1-a",
+            "alinti": "ders aşamasında en az sekiz ders ve seminerden oluşması"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer mezuniyet koşuludur; en çok altı yarıyılda başarmanız gerekir (madde 35/2).",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "34/1-b",
+            "alinti": "en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur"
+          }
+        ]
+      }
+    },
+    "kredi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      }
+    },
+    "dersSayisi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dışında en az sekiz ders almanız gerekir.",
+            "sayi": 8,
+            "birim": "ders",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "25/2",
+            "alinti": "enstitü anabilim/anasanat dalı başkanlığının öngördüğü zorunlu ve seçmeli en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Ders aşamasında seminer dışında en az sekiz ders almanız gerekir.",
+            "sayi": 8,
+            "birim": "ders",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "34/1-a",
+            "alinti": "ders aşamasında en az sekiz ders ve seminerden oluşması"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bütünleşik doktorada seminer dışında en az on dört ders almanız gerekir.",
+            "sayi": 14,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "34/1-b",
+            "alinti": "en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur"
+          }
+        ]
+      }
+    },
+    "akts": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Program en az 120 AKTS kredisinden oluşur.",
+            "sayi": 120,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "25/2",
+            "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Mezun olabilmek için en az 240 AKTS’den başarılı olmanız gerekir.",
+            "sayi": 240,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "34/1-a",
+            "alinti": "Doktora programına, tezli yüksek lisans derecesi ile kabul edilmiş öğrencilerin mezun olabilmeleri için en az 240 AKTS’den başarılı olmaları gerekir"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bütünleşik doktorada mezuniyet için toplam en az 300 AKTS kredisi gerekir.",
+            "sayi": 300,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "34/1-b",
+            "alinti": "en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur"
+          }
+        ]
+      }
+    },
+    "yeterlikSuresi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "En geç beşinci yarıyılın sonuna kadar yeterlik sınavına girmeniz gerekir; altıncı yarıyılın sonuna kadar başaramazsanız ilişiğiniz kesilir (madde 37/3).",
+            "sayi": 5,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "37/2",
+            "alinti": "yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "En geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmeniz gerekir; sekizinci yarıyılın sonuna kadar başaramazsanız ilişiğiniz kesilir (madde 37/3).",
+            "sayi": 7,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "37/2",
+            "alinti": "yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır"
+          }
+        ]
+      }
+    },
+    "tezIzleme": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez izleme komiteniz Mayıs-Haziran ve Kasım-Aralık aylarında birer defa olmak üzere yılda en az iki kez toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/3",
+            "alinti": "Mayıs-Haziran ve Kasım-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez olmak üzere tez dönemi devam ettiği süre boyunca toplanır"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez izleme komiteniz Mayıs-Haziran ve Kasım-Aralık aylarında birer defa olmak üzere yılda en az iki kez toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/3",
+            "alinti": "Mayıs-Haziran ve Kasım-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez olmak üzere tez dönemi devam ettiği süre boyunca toplanır"
+          }
+        ]
+      }
+    },
+    "tezIzlemeRaporu": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarıyla geçirmeniz gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/2",
+            "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarıyla geçirmeniz gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/2",
+            "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir"
+          }
+        ]
+      }
+    },
+    "yayinSarti": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "enstitu",
+            "birimler": ["Fen Bilimleri Enstitüsü"],
+            "ozet": "Senatonun 29.05.2025 tarihli kararındaki a, b, c veya g maddelerinden en az birini sağlamanız gerekir; maddelerin içeriği bu sayfada yazmıyor.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Fen Bilimleri Enstitüsünde 2025-2026 eğitim ve öğretim yılı güz yarıyılından itibaren yeni kayıt yaptıranlar",
+              "alinti": "2025-2026 eğitim ve öğretim yılı güz yarıyılından başlamak üzere yeni kayıt yaptıracak öğrencilerden itibaren"
+            },
+            "kaynak": "uludag-fbe-yayin-sarti",
+            "madde": "",
+            "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin"
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "Fen Bilimleri dışındaki enstitülerin öğrencileri",
+            "neden": "Yayın şartı Senato kararındadır; o karar okunmadı."
+          },
+          {
+            "kime": "Fen Bilimleri Enstitüsüne 2025-2026 güz yarıyılından önce kaydolanlar",
+            "neden": "Size önceki Senato kararları uygulanır; onlar okunmadı."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Mezun olabilmek için Senato kararıyla belirlenen yayın veya bilimsel faaliyet şartını yerine getirmeniz zorunludur; şartın içeriği yönetmelikte yazmıyor.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "34/1-c",
+            "alinti": "Öğrencinin mezun olabilmesi için ayrıca Senato kararı ile belirlenen yayın veya bilimsel faaliyet şartını yerine getirmesi zorunludur"
+          },
+          {
+            "katman": "enstitu",
+            "birimler": ["Fen Bilimleri Enstitüsü"],
+            "ozet": "Senatonun 29.05.2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamanız gerekir; maddelerin içeriği bu sayfada yazmıyor.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Fen Bilimleri Enstitüsünde 2025-2026 eğitim ve öğretim yılı güz yarıyılından itibaren yeni kayıt yaptıranlar",
+              "alinti": "2025-2026 eğitim ve öğretim yılı güz yarıyılından başlamak üzere yeni kayıt yaptıracak öğrencilerden itibaren"
+            },
+            "kaynak": "uludag-fbe-yayin-sarti",
+            "madde": "",
+            "alinti": "doktora programı için de a veya b maddelerinden en az birinin"
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "Fen Bilimleri dışındaki enstitülerin öğrencileri",
+            "neden": "Yayın şartı Senato kararındadır; o karar okunmadı."
+          },
+          {
+            "kime": "Fen Bilimleri Enstitüsüne 2025-2026 güz yarıyılından önce kaydolanlar",
+            "neden": "Size önceki Senato kararları uygulanır; onlar okunmadı."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Mezun olabilmek için Senato kararıyla belirlenen yayın veya bilimsel faaliyet şartını yerine getirmeniz zorunludur; şartın içeriği yönetmelikte yazmıyor.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "34/1-c",
+            "alinti": "Öğrencinin mezun olabilmesi için ayrıca Senato kararı ile belirlenen yayın veya bilimsel faaliyet şartını yerine getirmesi zorunludur"
+          },
+          {
+            "katman": "enstitu",
+            "birimler": ["Fen Bilimleri Enstitüsü"],
+            "ozet": "Senatonun 29.05.2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamanız gerekir; maddelerin içeriği bu sayfada yazmıyor.",
+            "sayi": null,
+            "birim": null,
+            "kod": "var",
+            "yok": null,
+            "uygulanir": {
+              "kime": "Fen Bilimleri Enstitüsünde 2025-2026 eğitim ve öğretim yılı güz yarıyılından itibaren yeni kayıt yaptıranlar",
+              "alinti": "2025-2026 eğitim ve öğretim yılı güz yarıyılından başlamak üzere yeni kayıt yaptıracak öğrencilerden itibaren"
+            },
+            "kaynak": "uludag-fbe-yayin-sarti",
+            "madde": "",
+            "alinti": "doktora programı için de a veya b maddelerinden en az birinin"
+          }
+        ],
+        "eksikler": [
+          {
+            "kime": "Fen Bilimleri dışındaki enstitülerin öğrencileri",
+            "neden": "Yayın şartı Senato kararındadır; o karar okunmadı."
+          },
+          {
+            "kime": "Fen Bilimleri Enstitüsüne 2025-2026 güz yarıyılından önce kaydolanlar",
+            "neden": "Size önceki Senato kararları uygulanır; onlar okunmadı."
+          }
+        ]
+      }
+    },
+    "benzerlik": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "dr": {
+        "durum": "okunmadi",
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (40/10). O karar okunmadı; enstitünüze sorun."
+      },
+      "drl": {
+        "durum": "okunmadi",
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (40/10). O karar okunmadı; enstitünüze sorun."
+      }
+    },
+    "teslimSavunma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi savunma sınavına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "29/5",
+            "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi savunma sınavına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/5",
+            "alinti": "Jüri üyeleri, söz konusu tezin/sanatta yeterlik çalışmasının kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez/sanatta yeterlik çalışması sınavına alır"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi savunma sınavına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/5",
+            "alinti": "Jüri üyeleri, söz konusu tezin/sanatta yeterlik çalışmasının kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez/sanatta yeterlik çalışması sınavına alır"
+          }
+        ]
+      }
+    },
+    "juri": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+            "sayi": 3,
+            "sayilar": [3, 5],
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "29/3",
+            "alinti": "Jüri, biri öğrencinin danışmanı, en az biri de kendi yükseköğretim kurumu dışından olmak üzere üç veya beş öğretim üyesinden oluşur"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez jüriniz beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanın oy hakkı yoksa altı kişi olabilir.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/3",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez jüriniz beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanın oy hakkı yoksa altı kişi olabilir.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/3",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur"
+          }
+        ]
+      }
+    },
+    "duzeltme": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse düzelttiğiniz tezi en geç üç ay içinde aynı jüri önünde yeniden savunmanız gerekir; aksi halde ilişiğiniz kesilir.",
+            "sayi": 3,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "29/9",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse düzelttiğiniz tezi en geç altı ay içinde aynı jüri önünde yeniden savunmanız gerekir; aksi halde ilişiğiniz kesilir.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/9",
+            "alinti": "Tezi/sanatta yeterlik çalışması hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde düzeltmeleri yapılan tezini/sanatta yeterlik çalışmasını aynı jüri önünde yeniden savunur"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse düzelttiğiniz tezi en geç altı ay içinde aynı jüri önünde yeniden savunmanız gerekir; aksi halde ilişiğiniz kesilir.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/9",
+            "alinti": "Tezi/sanatta yeterlik çalışması hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde düzeltmeleri yapılan tezini/sanatta yeterlik çalışmasını aynı jüri önünde yeniden savunur"
+          }
+        ]
+      }
+    },
+    "savunmaSonrasi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin ciltlenmiş bir kopyasını savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim etmeniz gerekir; süre en fazla bir ay uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "48/1",
+            "alinti": "tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin ciltlenmiş bir kopyasını savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim etmeniz gerekir; süre en fazla bir ay uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "48/1",
+            "alinti": "tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin ciltlenmiş bir kopyasını savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim etmeniz gerekir; süre en fazla bir ay uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "48/1",
+            "alinti": "tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden"
+          }
+        ]
+      }
+    },
+    "tezDili": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin dili programınızın dilidir; Senato kararıyla farklı bir dilde de yazılabilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "program-dili",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "6/1",
+            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin dili programınızın dilidir; Senato kararıyla farklı bir dilde de yazılabilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "program-dili",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "6/1",
+            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin dili programınızın dilidir; Senato kararıyla farklı bir dilde de yazılabilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "program-dili",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "6/1",
+            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir"
+          }
+        ]
+      }
+    },
+    "yapayZeka": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+      }
+    },
+    "kayitDondurma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Haklı nedeniniz varsa kaydınız bir defada en çok iki yarıyıl dondurulabilir; toplam üst sınır ve azami süreye etkisi bu maddede yazmıyor.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "22/1",
+            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir"
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Haklı nedeniniz varsa kaydınız bir defada en çok iki yarıyıl dondurulabilir; toplam üst sınır ve azami süreye etkisi bu maddede yazmıyor.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "22/1",
+            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir"
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Haklı nedeniniz varsa kaydınız bir defada en çok iki yarıyıl dondurulabilir; toplam üst sınır ve azami süreye etkisi bu maddede yazmıyor.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "uludag-yonetmelik",
+            "madde": "22/1",
+            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -19,7 +19,7 @@ export const ALANLAR: Record<Alan, AlanTanimi> = {
   tezOnerisi: { birim: 'ay', sinir: 'en-cok', kesin: true },
   seminer: { birim: null, kodlar: ['zorunlu', 'istege-bagli'] },
   kredi: { birim: 'kredi', sinir: 'en-az', kesin: true },
-  dersSayisi: { birim: 'ders', sinir: 'en-az', kesin: true },
+  dersSayisi: { birim: 'ders', sinir: 'en-az', kesin: true, kodlar: ['seminer-dahil'] },
   akts: { birim: 'akts', sinir: 'en-az', kesin: true },
   yeterlikSuresi: { birim: 'yariyil', sinir: 'en-cok', kesin: true },
   tezIzleme: { birim: 'yilda-kez', sinir: 'en-az', kesin: true },
@@ -85,18 +85,21 @@ const BIRIM_SOZU: Record<Birim, string> = {
   gun: 'gün',
   kredi: 'kredi',
   ders: 'ders|adet',
-  akts: 'AKTS',
+  akts: 'AKTS|kredi',
   'yilda-kez': 'kez|defa|kere',
-  rapor: 'rapor|adet',
+  rapor: 'rapor|adet|toplantı',
   yuzde: '%',
-  uye: 'kişi|üye|öğretim',
+  uye: 'kişi|üye|öğretim|asıl',
 };
 
 /** True when the quote has the number next to its unit, so that a stray number in it does not count. */
 export function sayiAlintida(alinti: string, sayi: number, birim: Birim): boolean {
   if (birim === 'yuzde') return new RegExp(`(?:%|yüzde)\\s?${sayi}(?!\\d)`, 'u').test(alinti);
-  return new RegExp(`${sayiDeseni(sayi)}[^.;]{0,45}?(?:${BIRIM_SOZU[birim]})`, 'iu').test(alinti);
+  return new RegExp(`${sayiDeseni(sayi)}[^.]{0,75}?(?:${BIRIM_SOZU[birim]})`, 'iu').test(alinti);
 }
+
+/** Records whose number does not measure what the national number measures. */
+export const KIYASSIZ: readonly (string | null)[] = ['en-erken', 'seminer-dahil'];
 
 export type YokSonucu = 'ayni' | 'daha-siki' | 'daha-genis';
 export function yokla(alan: Alan, duzey: Duzey, sayi: number, birim: Birim | null): YokSonucu | null {
