@@ -6,9 +6,13 @@ import { ortak } from '@kazuist/i18n';
 import { siteHaritasiAdresleri } from '../../(seo)/_seo/adresler.ts';
 import Home from '../../page.tsx';
 import { GET as yazimKurallari } from '../../tespit/yazim-kurallari.md/route.ts';
+import { hukukiMetinler } from '../_hukuki/yukle.ts';
+import HukukiBelge from '../hukuki/[belge]/page.tsx';
+import HukukiDizin from '../hukuki/page.tsx';
 import { Bulunamadi } from './Bulunamadi.tsx';
 import { Kabuk } from './Kabuk.tsx';
 import {
+  belgeGizli,
   ertelenenModuller,
   gizliModuller,
   gorunenModuller,
@@ -16,14 +20,18 @@ import {
   yolGizli,
 } from './yayin.ts';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
-vi.mock('./Hedefim.tsx', () => ({ Hedefim: () => null }));
+vi.mock('next/navigation', async (original) => ({
+  ...(await original<typeof import('next/navigation')>()),
+  usePathname: () => '/',
+}));
+vi.mock('./Hedefim.tsx', () => ({ Hedefim: () => 'hedefim-yuvasi' }));
 afterEach(() => vi.unstubAllEnvs());
 
 const uretim = { NODE_ENV: 'production', KAZUIST_ENV: 'production' };
 const ac = (moduller: string) => {
   vi.stubEnv('NODE_ENV', 'production');
   vi.stubEnv('KAZUIST_ENV', 'production');
+  vi.stubEnv('KAZUIST_HESAP', '1');
   vi.stubEnv('KAZUIST_MODULLER', moduller);
 };
 const t = ortak();
@@ -48,6 +56,34 @@ const yayinDegeri =
   )?.[1] ?? '';
 /** /kaydettiklerim is a signed in page and never in the sitemap. */
 const haritaliMi = (m: string) => m !== 'kaydettiklerim';
+
+describe('a release without accounts (ADR-0049)', () => {
+  it('offers no account, asks for no session and lists nine legal texts', () => {
+    ac(yayinDegeri);
+    expect(yuzeyler()).toContain('hedefim-yuvasi');
+    vi.stubEnv('KAZUIST_HESAP', '');
+    const html = yuzeyler() + renderToStaticMarkup(<HukukiDizin />);
+    expect(html).not.toContain('hedefim-yuvasi');
+    expect(html).not.toMatch(/href="\/(?:hesap(?!\/yz-anahtari")|giris|kayit|odeme|parola-sifirla|api)/);
+    expect(new Set([...html.matchAll(/href="\/hukuki\/([^"]+)"/g)].map((m) => m[1])).size).toBe(9);
+    expect(html).not.toContain('iade-ve-kredi');
+    expect(renderToStaticMarkup(<Kabuk>x</Kabuk>)).toContain('href="/hukuki/uyari">Künye ve iletişim<');
+  });
+
+  it('answers 404 for the five texts about accounts and sales, and never shows a Casuist text for a draft', async () => {
+    ac('');
+    const sayfa = async (belge: string) =>
+      renderToStaticMarkup(await HukukiBelge({ params: Promise.resolve({ belge }) }));
+    vi.stubEnv('KAZUIST_HESAP', '');
+    for (const belge of ['acik-riza', 'iade-ve-kredi', 'on-bilgilendirme', 'mesafeli-satis', 'abonelik'])
+      await expect(sayfa(belge), belge).rejects.toThrow(/404/);
+    for (const m of hukukiMetinler())
+      if (m.fm.status === 'taslak' && !belgeGizli(m.fm.slug))
+        expect(await sayfa(m.fm.slug), m.fm.slug).toContain(t.hukuki.hazirlaniyorAciklama);
+    vi.stubEnv('KAZUIST_HESAP', '1');
+    expect(await sayfa('iade-ve-kredi')).toContain(t.hukuki.hazirlaniyorAciklama);
+  });
+});
 
 describe('a launch can leave /ara, /yazma, /tespit and /kaydettiklerim out', () => {
   it('shows all four by default, also when the deferred modules are opened', () => {

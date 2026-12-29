@@ -186,7 +186,7 @@
     "silOnay": "Bu adayın bütün cevapları silinsin mi? Geri alınamaz.",
     "ekle": "Başka bir aday ekle",
     "tamam": "Üç adayınız var. Yenisini eklemek için birini silin.",
-    "nerede": "Adaylar yalnız bu tarayıcıda durur, hesabınıza ve yedeğinize girmez. Saklamak için sayfayı Word olarak indirin."
+    "nerede": "Adaylar yalnız bu tarayıcıda durur, yedeğinize girmez. Saklamak için sayfayı Word olarak indirin."
   },
   "word": {
     "indir": "Danışmana götüreceğim sayfayı indir",
@@ -203,7 +203,7 @@
   "yol": {
     "yaz": "Bu soruyu yol haritama yaz",
     "sorusuz": "Yol haritanıza yazmak için önce yedinci soruyu cevaplayın.",
-    "yazildi": "Soru yol haritanıza yazıldı. Oradaki soru, yol haritanızın yedeğine ve hesapta saklıyorsanız hesabınıza da girer.",
+    "yazildi": "Soru yol haritanıza yazıldı. Oradaki soru yol haritanızla birlikte saklanır ve onun yedeğine de girer.",
     "ayni": "Bu soru yol haritanızda zaten yazılı.",
     "yok": "Bu tarayıcıda yol haritanız yok. Seçiminiz burada duruyor; yol haritanızı kurunca orada size önerilir.",
     "kur": "Yol haritamı kur",
@@ -224,7 +224,7 @@
         "yakin": "Size en yakın üç çalışma ve cevapladıkları soru",
         "kaynak": "Hangi kaynağa ya da veriye ulaşabiliyorsunuz?"
       },
-      "not": "Dolu yerlere dokunulmaz. Yol haritasına yazılanlar onun yedeğine ve hesapta saklıyorsanız hesabınıza girer; yalnız siz Kazu'ya sorarsanız yapay zekâ sağlayıcısına gider.",
+      "not": "Dolu yerlere dokunulmaz. Yol haritasına yazılanlar onunla birlikte saklanır ve yedeğine girer; yalnız siz Kazu'ya sorarsanız yapay zekâ sağlayıcısına gider.",
       "degismeyen": "Dolu olduğu için değişmeyen:",
       "goster": "Yazılacakları göster",
       "yaz": "Bunları yaz",

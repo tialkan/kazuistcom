@@ -85,6 +85,7 @@ describe('endpoints and the module flag', () => {
   it('answers 404 for a closed module before the session, the body and the database', async () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('KAZUIST_ENV', 'production');
+    vi.stubEnv('KAZUIST_HESAP', '1');
     vi.stubEnv('DATABASE_URL', '');
     vi.stubEnv('KAZUIST_MODULLER', kapatilabilirModuller.map((m) => `-${m}`).join(','));
     const hepsi = await uclar();
@@ -100,6 +101,7 @@ describe('endpoints and the module flag', () => {
   it('opens with the module: the same handlers answer something else', async () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('KAZUIST_ENV', 'production');
+    vi.stubEnv('KAZUIST_HESAP', '1');
     vi.stubEnv('KAZUIST_MODULLER', ertelenenModuller.join(','));
     const kapi = await import('./modul-ucu.ts');
     const uc = kapi.modulUcu(['yazma', 'kalemcik'], () => new Response(null, { status: 204 }));

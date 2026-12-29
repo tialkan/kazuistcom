@@ -104,7 +104,7 @@ Yöntem sınırı: sonuçlar ABD konumlu bir arama aracından alındı, Türkiye
 3. Ana sayfadan `/kazu`'ya en çok 1 tıklama.
 4. JSON-LD içinde FAQPage, HowTo, SearchAction ve AggregateRating sayısı 0.
 5. Üç yeni sayfanın her birinde imza, tarih ve en az 2 birincil kaynak vardır.
-6. robots.txt testinde tablodaki arama botları 0 genel sayfada engellidir; staging bütünüyle kapalıdır.
+6. robots.txt testinde tablodaki arama botları 0 genel sayfada engellidir. `KAZUIST_DIZIN` kapalıyken her sayfa `noindex` verir, site haritası boştur ve robots.txt taramayı engellemez.
 7. Yayından 14 gün sonra Search Console'da üç yeni sayfanın dizin durumu rapora yazılır; veri yoksa "ölçülemedi" denir.
 
 ## Doğrulanamadı

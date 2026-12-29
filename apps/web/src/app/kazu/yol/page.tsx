@@ -14,7 +14,6 @@ const Y = tr.yol;
 export const metadata: Metadata = {
   title: Y.baslik,
   description: Y.aciklama,
-  robots: { index: false, follow: false },
 };
 
 /** /kazu/yol: the thesis journey, from choosing an advisor to the defence (ADR-0041). */

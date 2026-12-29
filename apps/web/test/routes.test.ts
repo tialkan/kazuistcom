@@ -31,7 +31,7 @@ describe('/api/health', () => {
     const lines: string[] = [];
     const warn = vi.spyOn(console, 'warn').mockImplementation((l: unknown) => void lines.push(String(l)));
     const deps = { database: up, valkey: up, mail: up };
-    const production = { ...allEnv, NODE_ENV: 'production' };
+    const production = { ...allEnv, NODE_ENV: 'production', KAZUIST_HESAP: '1' };
     for (const STAFF_NOTICE_EMAIL of [undefined, '', 'yok']) {
       const r = await checkHealth({ ...production, STAFF_NOTICE_EMAIL }, deps);
       expect(r).toEqual({ status: 200, body: { status: 'degraded' } });

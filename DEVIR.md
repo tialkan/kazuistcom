@@ -1,3 +1,31 @@
+<<<<<<< HEAD
+=======
+## 30 Aralık 2026, altyapi: arama motoru ayarı, canlı deneme, yayın denetimi (altyapi/dizin-ve-gozlem)
+
+- `KAZUIST_DIZIN` yalnız `1` iken ve yalnız üretimde `https://kazuist.com` üzerinde siteyi arama motorlarına açar. Kapalıyken her sayfa
+  başlıkta ve etikette `noindex` verir, site haritası boştur, `robots.txt` taramayı engellemez (engellerse `noindex` okunamaz).
+- `/kazu`, `/kazu/yol` ve `/kazu/konu` artık kendi `noindex`'ini taşımaz; açık kipte site haritasındadır. `/hesap/yz-anahtari` taşır.
+- `infra/scripts/yayin-denetimi.mjs <adres>` yayın listesinin ölçülebilir satırlarını koşar; ölçülemeyen satır da başarısız sayılır.
+  Metni değişen düğmeyi ("Yazmaya başla", "Kaldığınız yerden devam edin", "Yol haritamı çıkar") burada da değiştirin; CI yakalar.
+- `canli-deneme` işi saatte bir çalışır, ama yalnız depo değişkeni `CANLI_ADRES` doluysa. Yayın gününe kadar boş kalır.
+- Kesin sonraki adım: sunucu kurulunca denetim prova adresine karşı koşulur (`docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum").
+
+## 30 Aralık 2026, altyapi: hesapsız kip (altyapi/hesapsiz)
+
+- `KAZUIST_HESAP` üretim derlemesinde yalnız `1` iken hesapları açar (`yayin.ts` `hesapAcik`); `staging` de boşken kapalıdır. `pnpm dev` ve
+  vitest'te boşken açıktır, `0` kapatır. **Yerelde üretim derlemesini hesapla sınamak için artık `KAZUIST_HESAP=1` gerekir.**
+- Kapalıyken kapı iki kattır: istek Next.js'e girmeden adresine bakılır (`server/hesap-kapisi.ts`), ardından `(hesap)` ve `(odeme)`
+  layout'ları ile `withAuth`, `withPublic` ve `authHandler` kendileri 404 verir. Yeni uç kapalı doğar. Yeni sayfa `hesap-kapisi.test.ts`
+  içindeki açık listeye bilerek eklenir.
+- **Tuzak:** `/api`'yi `src/proxy.ts` eşleştiricisine eklemeyin; hesap açıkken 64 KB üstü gövde kesilir. Kapı bu yüzden ayrı dosyadadır.
+- Kapı Node.js'in istek başlangıcı olayında adresi değiştirir; Node ya da Next.js yükseltmesinde `hesapsiz.spec.ts` yeniden koşulur.
+- `/hesap/yz-anahtari` artık `app/(anahtar)` grubundadır; `(hesap)` altındaki her sayfa hesapla birlikte kapanır.
+- Hesaplı metin tarihleri `sign-up-gate.ts` `accountTextsSince` içine yazılmadan üretimde kayıt açılmaz. Taslak hukuki sayfada artık eski
+  Casuist metni değil "hazırlanıyor" çıkar.
+- Sunucuda çalışan dosya `infra/docker-compose.hesapsiz.yml`'dir; CI onu veri tabanı olmadan açıp `hesapsiz.spec.ts` ile sınar.
+- Kesin sonraki adım: sunucu alınınca `docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum".
+
+>>>>>>> origin/altyapi/dizin-ve-gozlem
 ## 30 Aralık 2026, hukuk-uyum: hesapsız yayının hukuki metinleri (hukuk-uyum/hesapsiz-metinler)
 
 - Dokuz metin hesapsız düzeni anlatır (sürüm 2026-12-30.1, hepsi `taslak`). Hesaplı metin `git show b543afc:content/hukuki/tr/<dosya>`

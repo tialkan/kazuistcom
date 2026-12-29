@@ -1,6 +1,7 @@
 import { logError } from '@kazuist/log';
 import { headers } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { hesapAcik } from '@/app/(kabuk)/_kabuk/yayin';
 import { getAuthContext, type AuthContext } from './context.ts';
 import { resolvePrincipal, type Principal } from './guard.ts';
 
@@ -24,9 +25,10 @@ export function safeNext(raw: string | string[] | null | undefined, fallback = '
 /**
  * Session of the current request for server pages, resolved with the same rules as the API guard
  * (deleted accounts read as signed out). Requests without a session cookie or bearer token skip the
- * database. A failure (no auth configuration, database down) is logged by class and reads as signed out.
+ * database, and so does every request while accounts are closed (ADR-0049). A failure (no auth configuration, database down) is logged by class and reads as signed out.
  */
 export async function pageSession(): Promise<PageSession | null> {
+  if (!hesapAcik()) return null;
   const h = await headers();
   if (!/session_token/.test(h.get('cookie') ?? '') && !h.get('authorization')) return null;
   try {
@@ -41,6 +43,7 @@ export async function pageSession(): Promise<PageSession | null> {
 
 /** Server side gate for /hesap/**: without a session the page redirects to /giris and comes back after. */
 export async function requirePageSession(path: string): Promise<PageSession> {
+  if (!hesapAcik()) notFound();
   const s = await pageSession();
   if (!s) redirect(`/giris?sonra=${encodeURIComponent(safeNext(path))}`);
   return s;

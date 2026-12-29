@@ -1,0 +1,9 @@
+{
+  "tarih": "2026-12-30",
+  "sunucu": "yerel üretim derlemesi, hesapsız kip, veri tabanı yok",
+  "test": "tests/e2e/specs/hesapsiz.spec.ts",
+  "genislikler": [375, 768, 1440],
+  "sayfalar": ["/", "/kazu", "/hesap/yz-anahtari", "/fiyatlar", "/hukuki", "/giris (404)"],
+  "axe_kritik_ve_ciddi_ihlal": 0,
+  "yatay_tasma": 0
+}
