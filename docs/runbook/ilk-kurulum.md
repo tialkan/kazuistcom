@@ -37,7 +37,8 @@ veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz 
    | Domains > web | provada `https://prova.kazuist.com:3000`, yayında `https://kazuist.com:3000` |
 
    Environment Variables, üçü de gizli değildir: `KAZUIST_IMAGE_TAG` (main'de `publish` işi yeşil commit'in tam sha'sı),
-   `KAZUIST_ENV` (provada `staging`, yayında `production`), `APP_URL` (seçilen adres, sonunda eğik çizgi yok). GHCR imajları
+   `KAZUIST_ENV` (provada `staging`, yayında `production`), `APP_URL` (seçilen adres, sonunda eğik çizgi yok). `KAZUIST_DIZIN`
+   boş bırakılır: site arama motorlarına kapalıdır, yalnız `1` açar. GHCR imajları
    herkese açık okunur (30 Aralık 2026'da `web` ve `maintenance` girişsiz okundu), token gerekmez.
 4. **Bakım sayfası:** bölüm 4, "Bakım sayfası".
 5. **Deploy**, sonra sunucuda:
@@ -48,16 +49,15 @@ veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz 
    docker logs "$(docker ps -q --filter label=kazuist.service=web)" 2>&1 | tail  # yalnız Next.js açılış satırları
    ```
 
-6. **Dışarıdan doğrulama**, izinli IP'den. CI'ın hesapsız testleri prova adresine de koşulur; yalnız okur, hesap açmaz:
+6. **Dışarıdan doğrulama**, izinli IP'den, deponun kopyasında tek komut. Çerez, dış istek, başlıklar, kapalı uçlar, sürüm,
+   arama motorlarına kapalılık, TLS, hukuki sayfalar ve taslağın geri gelmesi denenir; hesap açmaz, sitede iz bırakmaz:
 
    ```bash
-   curl -fsS https://<prova>/api/version         # commit = KAZUIST_IMAGE_TAG
-   curl -fsS https://<prova>/api/health          # {"status":"ok"}
-   KAZUIST_E2E_HESAPSIZ=1 KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=https://<prova> \
-     pnpm --dir tests/e2e exec playwright test specs/hesapsiz.spec specs/dar-yayin.spec
+   node infra/scripts/yayin-denetimi.mjs https://<prova> --surum <KAZUIST_IMAGE_TAG>
    ```
 
-   Hesapsız kipte `/api/health` yalnız sürecin yaşadığını söyler: yoklanacak bir bağımlılık yoktur.
+   Her satır geçti, geçmedi ya da ölçülemedi yazar; yalnız hepsi geçince çıkış kodu 0'dır. Tarayıcı satırları için bir kez:
+   `pnpm --dir tests/e2e install --ignore-workspace && pnpm --dir tests/e2e exec playwright install chromium`.
 7. Bölüm 7: kapalı prova ve yayın kontrol listesi.
 
 ### Geri dönüş
@@ -84,9 +84,11 @@ Aracın yeri ve seçimi `izleme.md`'dedir. Hesapsız yayında yedek, silme liste
 | TLS süresi | Dış servis | 14 gün |
 | Disk | Coolify > Servers > localhost > Advanced > Notification threshold | %80 |
 | Dağıtım ve sunucu bildirimi | Coolify > Notifications > Email > Deployments ve Server | her başarısızlık |
-| Tarayıcıda yaz, yenile, geri gelsin | Bugün elle, her dağıtımdan sonra; zamanlanmış iş yoktur | her başarısızlık |
+| Tarayıcıda yaz, yenile, geri gelsin; çerez ve dış istek 0 | GitHub Actions `canli-deneme`, saatte bir | her başarısızlık |
 
-Son satır önemlidir: ürün tarayıcıda çalışır, `/kazu` bozulsa da sağlık ucu yeşil kalır.
+Son satır önemlidir: ürün tarayıcıda çalışır, `/kazu` bozulsa da sağlık ucu yeşil kalır. Zamanlanmış iş, depo değişkeni
+`CANLI_ADRES` doluysa çalışır; değişken 443 herkese açıldıktan sonra girilir ve site kapanırsa silinir. Elle: Actions > canli-deneme >
+Run workflow. GitHub, 60 gün commit almayan depoda zamanlanmış işleri durdurur.
 
 ## Ne çalışır, ne kapalı (hesaplı yığın)
 
@@ -427,8 +429,8 @@ sırada site herkese açık değildir.
 - Erişim: sağlayıcı güvenlik duvarında 443 yalnız yönetici IP'leri. Adres Tarık'ın onayladığı geçici alt alandır
   (`dns-yedek.md`, "Kapalı prova kaydı"); DNS değişikliği onayla ve önceki kayıtlar yedeklendikten sonra. Cloudflare vekili
   kapalıdır.
-- `noindex`: `KAZUIST_ENV=staging` iken uygulama her sayfada `noindex` verir ve robots kapalıdır
-  (`apps/web/src/app/(seo)/_seo/ortam.ts`). Doğrulama: `curl -s https://<prova>/robots.txt` ve sayfa başlığında `noindex`.
+- Arama motorları: `KAZUIST_DIZIN` boşken her sayfa `noindex` verir ve site haritası boştur. `robots.txt` taramayı engellemez, yoksa
+  `noindex` okunamaz.
 - Art arda iki hesapsız sürüm dağıtılır ve öncekine dönülür; eski taslak yeni ve önceki sürümde açılmalıdır (ADR-0049).
 - Kabul testleri: plan 14.9 ve siteyarat.md 20 (`dagitim.md`, "Dış kabul testleri"), yönetici IP'sinden.
 - Provadan sonra `bagimsiz-denetci` raporu alınır; yayın günü ondan sonradır.
@@ -438,39 +440,26 @@ sırada site herkese açık değildir.
 Her satırın sonucu, tarihi ve ölçen kişi yazılır. Alınamayan ölçüm geçmedi sayılır. Bir satır kalırsa metinler `yayinda`
 yapılmaz.
 
-| # | Ne | Nasıl | Geçer |
+2, 3, 4, 6, 7 ve 9. satırları `infra/scripts/yayin-denetimi.mjs` ölçer (komut: "Hesapsız kurulum" adım 6). Elle kalan kısım tabloda yazılıdır.
+
+| # | Ne | Elle ne yapılır | Geçer |
 |---|---|---|---|
-| 1 | "IP adresinizi kaydetmeyiz, erişim kaydı tutmayız" | Aşağıdaki 1. ölçüm; ayrıca "Erişim günlüğü" bölümündeki komut | Hiçbir kapta ve vekil günlüğünde yönetici IP'si yok; erişim günlüğü kapalı |
-| 2 | "Çerez kullanmaz" | 2. ölçüm; tarayıcıda dokuz hukuki sayfa, `/`, `/kazu`, `/kazu/yol`, `/kazu/konu`, `/rehberler`, `/hesap/yz-anahtari` gezilir, geliştirici araçlarında Storage, Cookies | Çerez 0 |
-| 3 | Yalnız düğmeyle dış istek | Aynı gezintide geliştirici araçları, Network | Kendi alan adı dışına istek 0; "Anahtarı dene" ya da "Kazu'ya sor" sonrası yalnız `openrouter.ai` |
-| 4 | "Sitede hesap ve form yoktur" | 3. ölçüm | Hepsi 404 |
+| 1 | "IP adresinizi kaydetmeyiz, erişim kaydı tutmayız" | Aşağıdaki ölçüm; ayrıca "Erişim günlüğü" bölümündeki komut | Hiçbir kapta ve vekil günlüğünde yönetici IP'si yok; erişim günlüğü kapalı |
+| 2 | "Çerez kullanmaz" | Betik (`cerez`, `gezinti`) | Çerez 0 |
+| 3 | Yalnız düğmeyle dış istek | Betik (`gezinti`). "Anahtarı dene" ve "Kazu'ya sor" elle basılır, geliştirici araçlarında Network'e bakılır | Düğmeden önce 0; sonra yalnız `openrouter.ai` |
+| 4 | "Sitede hesap ve form yoktur" | Betik (`kapali`) | Hepsi 404 |
 | 5 | Sunucuda veri yok | `docker ps --format '{{.Names}}'` ve `docker volume ls` | Kazuist'e ait veri tabanı, Valkey, işçi ve veri birimi yok |
-| 6 | Ülke ve sağlayıcı | Hetzner panelinde sunucunun konumu; yanıtta `server: cloudflare` ve `cf-ray` aranır | Nürnberg; Cloudflare başlığı yok |
-| 7 | Metinler | `grep -n -e '{{' -e DOĞRULANACAK content/hukuki/tr/{uyari,aydinlatma,gizlilik,cerezler,kosullar,yapay-zeka,basvuru,kaldirma,erisilebilirlik}.md` | Çıktı boş. Vergi ve KEP bilgisi yoksa satırları silinmiş |
+| 6 | Ülke ve sağlayıcı | Betik Cloudflare başlığına bakar (`baslik`). Hetzner panelinde sunucunun konumu | Nürnberg; Cloudflare başlığı yok |
+| 7 | Metinler | Betik (`metin`, yerel depoda) | Açık yer tutucu yok. Vergi ve KEP bilgisi yoksa satırları silinmiş |
 | 8 | Konu bulma yedeği | `tez-danismani/konu-yedegi` birleşti mi; `/kazu/konu`'ya yazılır, yedek indirilir, başka tarayıcıda açılır | Yanıtlar geri gelir. Birleşmediyse cerezler 2'deki `kazu.konu.v1` satırı düzeltilir |
-| 9 | Dokuz metin görünür, beş metin görünmez | `docs/istekler/hukuk-uyum-hesapsiz-kip.md`, "Kabul" | Dokuz sayfa 200, beş sayfa 404; site haritasında dokuz adres |
+| 9 | Dokuz metin görünür, beş metin görünmez | Betik (`hukuki`) | Dokuz sayfa 200, beş sayfa 404. Dokuz adres site haritasına arama motorlarına açılınca girer |
 | 10 | Kazu açık mı kapalı mı | ADR-0049 madde 8 kararı | Kapalıysa yapay-zeka, aydinlatma 4, gizlilik 1 ve 3, kosullar 3 ve 5 yeniden yazılmış |
 | 11 | Posta kutusu | Deneme iletisi gönderilir; kaydın yeri ve okuyan kişi bellidir (`basvurular.md`) | İleti aynı gün görülür; süreler tutulabilir |
 
 ```bash
-S=https://<prova>
-# 1. Yönetici IP'sinden birkaç sayfa açın, olmayan bir sayfa da isteyin; sonra SUNUCUDA, kendi IP'nizi yazarak:
+# 1. satır: yönetici IP'sinden birkaç sayfa açın, olmayan bir sayfa da isteyin; sonra SUNUCUDA, kendi IP'nizi yazarak:
 read -r -p "Yönetici IP'si: " ip
 for c in $(docker ps -q); do docker logs "$c" 2>&1 | grep -cF "$ip" | sed "s/^/$(docker inspect -f '{{.Name}}' "$c") /"; done   # hepsi 0
-
-# 2. Kendi bilgisayarınızda: çerez yazan yanıt var mı (satır çıkmamalı)
-for y in / /kazu /kazu/yol /kazu/konu /rehberler /hesap/yz-anahtari /hukuki/uyari /hukuki/cerezler; do
-  h=$(curl -fsS -D - -o /dev/null "$S$y") || { echo "ALINAMADI $y"; continue; }
-  grep -qi '^set-cookie:' <<<"$h" && echo "ÇEREZ $y"
-done
-
-# 3. Kapalı sayfa ve uçlar (hepsi 404)
-for y in /kayit /giris /parola-sifirla /hesap /hesap/kvkk /api/v1/me /api/auth/get-session; do
-  printf '%s ' "$y"; curl -s -o /dev/null -w '%{http_code}\n' "$S$y"
-done
-for y in /api/v1/kvkk-requests/guest /api/v1/takedown-requests; do
-  printf '%s ' "$y"; curl -s -o /dev/null -w '%{http_code}\n' -X POST -H 'content-type: application/json' -d '{}' "$S$y"
-done
 ```
 
 SSH ve güvenlik duvarının kendi günlükleri yönetici girişlerini yazar; site ziyaretçisini yazmadığı ayrıca görülür
@@ -515,8 +504,7 @@ sitenin herkese açılması için Tarık'tan ayrı ayrı onay alınır.
 
 1. Kod ve metin, sunucuya dokunmadan önce (her biri yayımlanacak imajda olmalı):
    - Dokuz hukuki metin `yayinda`. Taslak kalan metnin sayfasında üretimde "hazırlanıyor" yazar.
-   - Site arama motorlarına kapalı açılır (ADR-0049). `KAZUIST_ENV=production` bugün siteyi dizine açar ve kapalı tutacak ayar henüz
-     yoktur; o ayar gelmeden bu adım geçilmez.
+   - Site arama motorlarına kapalı açılır (ADR-0049): `KAZUIST_DIZIN` boştur.
    - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6).
    - Art arda iki hesapsız sürüm provada dağıtılmış ve geri dönüş denenmiştir.
 2. DNS: `dns-yedek.md`, yedek alınır, Tarık onayıyla `kazuist.com` A kaydı sunucu IP'sine (DNS only). **Kesinti buradan
@@ -525,25 +513,19 @@ sitenin herkese açılması için Tarık'tan ayrı ayrı onay alınır.
    uyarı gösterir ve HSTS yüzünden uyarı geçilemez. 3. ve 4. adım hazır bekletilir, araya başka iş girmez; süre ölçülmedi.
 3. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
    `KAZUIST_IMAGE_TAG` provadan geçen sha; Deploy.
-4. Yönetici IP'sinden: sertifika geçerli, `/api/version` o sha, `/api/health` `ok`. Sonra sağlayıcı güvenlik duvarında 443
-   herkese açılır.
-5. Metinler ve kapılar, bu kez dışarıdan:
+4. Yönetici IP'sinden, sonra 443 sağlayıcı güvenlik duvarında herkese açılınca başka bir ağdan bir kez daha:
 
    ```bash
-   # Sayfa alınamazsa da KALDI yazar.
-   S=https://kazuist.com
-   for b in uyari aydinlatma gizlilik cerezler kosullar yapay-zeka basvuru kaldirma erisilebilirlik; do
-     printf '%s ' "$b"; g=$(curl -fsS "$S/hukuki/$b") && ! grep -qE '(metin|metni) hazırlanıyor|TASLAK' <<<"$g" && echo tamam || echo KALDI
-   done
-   for y in giris kayit hesap odeme api/v1/me hukuki/abonelik; do
-     printf '%s ' "$y"; [ "$(curl -s -o /dev/null -w '%{http_code}' "$S/$y")" = 404 ] && echo tamam || echo KALDI
-   done
-   KAZUIST_E2E_HESAPSIZ=1 KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=$S pnpm --dir tests/e2e exec playwright test specs/hesapsiz.spec specs/dar-yayin.spec
+   node infra/scripts/yayin-denetimi.mjs https://kazuist.com --surum <sha> --yayin
    ```
 
+   İlk koşuda her satır geçmeden 443 açılmaz.
+5. Zamanlanmış deneme açılır: https://github.com/tialkan/kazuistcom/settings/variables/actions > New repository variable, Name
+   `CANLI_ADRES`, Value `https://kazuist.com`. Sonra Actions > canli-deneme > Run workflow bir kez elle.
 6. Dış monitörler açılır ("İzleme"); dış kabul testleri (`dagitim.md`) ve teslim raporu (siteyarat.md 23).
-7. Arama motorlarına açma 14 günlük denemeden sonra, Tarık'ın ayrı onayıyla: `/kazu`, `/kazu/yol` ve `/kazu/konu`
-   sayfalarındaki sabit `noindex` kalkar ve üçü site haritasına girer (yol haritası 2.6).
+7. Arama motorlarına açma 14 günlük denemeden sonra, Tarık'ın ayrı onayıyla: Coolify'da `KAZUIST_DIZIN=1`, Deploy. `/kazu`, `/kazu/yol`
+   ve `/kazu/konu` da açılır ve site haritasına girer; `/hesap/yz-anahtari` kapalı kalır. Doğrulama: aynı komut `--dizin-acik` ile.
+   Geri almak: değeri silin, Deploy.
 
 ### Hesap açılınca
 
@@ -570,7 +552,7 @@ Hesapsız yayın için, sırayla. Parola, token ve e-posta sağlayıcısı gerek
 4. **Hukuki metinler ve künye:** `docs/yol-haritasi.md` bölüm 6, iş 4, 6 ve 7.
 5. **Dış izleme servisi:** `izleme.md`'deki koşullara göre bir servis seçin; bildirimin gideceği adresi oraya siz girin.
 6. **Yayın günü:** aynı DNS ekranında `kazuist.com` A kaydına ve 443'ün herkese açılmasına (Hetzner > Firewalls >
-   `kazuist-uretim` > Inbound) ayrı ayrı onay.
+   `kazuist-uretim` > Inbound) ayrı ayrı onay. Arama motorlarına açma üçüncü, ayrı bir onaydır ve denemeden sonradır.
 
 Hesap açılırsa ayrıca: e-posta sağlayıcısı, `STAFF_NOTICE_EMAIL` için her gün okunan bir kutu, yedek hedefi ve yedek parolası
 (`yedek.md`), barındırıcıyla KVKK standart sözleşmesi (`docs/yol-haritasi.md` bölüm 6, B).

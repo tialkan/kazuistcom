@@ -11,7 +11,6 @@ import { KONU_STILI } from './stil.ts';
 export const metadata: Metadata = {
   title: tr.baslik,
   description: tr.aciklama,
-  robots: { index: false, follow: false },
 };
 
 /** /kazu/konu: from "I have no topic" to one question in the student's own words. No AI, nothing leaves the browser. */

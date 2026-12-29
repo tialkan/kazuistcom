@@ -7,12 +7,8 @@ import { trSayfalari } from '../../(casuist)/_bilesen/veri.ts';
 /** One sitemap entry; `lastModified` is set only when a real change date is known (wt.111). */
 export type Adres = { yol: string; lastModified?: Date };
 
-/**
- * Modules whose root page stays out of the sitemap: /kaydettiklerim is a signed-in, per user page (noindex), and
- * /kazu is noindex until launch (roadmap package 2.6 adds it). Every other module root is listed, so the sitemap
- * follows rotalar.ts.
- */
-export const siteHaritasiDisiModuller: ReadonlySet<string> = new Set(['/kaydettiklerim', '/kazu']);
+/** Modules whose root page stays out of the sitemap: /kaydettiklerim is a signed-in, per user page (noindex). */
+export const siteHaritasiDisiModuller: ReadonlySet<string> = new Set(['/kaydettiklerim']);
 
 /**
  * Public sub pages of the modules in rotalar.ts (hidden ones are filtered out in siteHaritasiAdresleri). Personal or interactive pages (pratik/bugun, pratik/editor,
@@ -20,6 +16,8 @@ export const siteHaritasiDisiModuller: ReadonlySet<string> = new Set(['/kaydetti
  * sitemaps of Dalga 2.
  */
 const modulAltSayfalari: readonly { modul: string; yol: string }[] = [
+  { modul: '/kazu', yol: '/kazu/yol' },
+  { modul: '/kazu', yol: '/kazu/konu' },
   { modul: '/rehberler', yol: '/rehberler/makale' },
   { modul: '/rehberler', yol: '/rehberler/tez' },
   { modul: '/rehberler', yol: '/rehberler/zotero-endnote' },

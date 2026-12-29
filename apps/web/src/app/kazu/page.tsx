@@ -13,7 +13,6 @@ import './kazu.css';
 export const metadata: Metadata = {
   title: tr.baslik,
   description: tr.aciklama,
-  robots: { index: false, follow: false },
 };
 
 /** The on-screen keyboard shrinks the page instead of covering it; older iOS is handled in _editor/gorunen-alan.ts. */

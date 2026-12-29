@@ -1,10 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { NextRequest } from 'next/server';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { moduller } from '../src/app/(kabuk)/_kabuk/rotalar.ts';
 import { gorunenModuller, kapatilabilirModuller, yolGizli } from '../src/app/(kabuk)/_kabuk/yayin.ts';
 import { hukukiMetinler } from '../src/app/(kabuk)/_hukuki/yukle.ts';
-import { hukukiAdresler, sayfaDosyasi, siteHaritasiDisiModuller } from '../src/app/(seo)/_seo/adresler.ts';
+import {
+  hukukiAdresler,
+  sayfaDosyasi,
+  siteHaritasiAdresleri,
+  siteHaritasiDisiModuller,
+} from '../src/app/(seo)/_seo/adresler.ts';
 import {
   aramaBotlari,
   corpusYollari,
@@ -15,8 +21,16 @@ import {
 } from '../src/app/(seo)/_seo/kurallar.ts';
 import { temelMetadata } from '../src/app/(seo)/_seo/metadata.ts';
 import { indekslenebilir, robotsYonergesi, siteKoku } from '../src/app/(seo)/_seo/ortam.ts';
+import { proxy } from '../src/proxy.ts';
 
-const uretim = { NODE_ENV: 'production', KAZUIST_ENV: 'production', APP_URL: 'https://kazuist.com' };
+const uretim = {
+  NODE_ENV: 'production',
+  KAZUIST_ENV: 'production',
+  APP_URL: 'https://kazuist.com',
+  KAZUIST_DIZIN: '1',
+};
+/** Launch day: production, but not yet open to search engines (ADR-0049). */
+const kapaliUretim = { ...uretim, KAZUIST_DIZIN: '' };
 const appKok = fileURLToPath(new URL('../src/app', import.meta.url));
 const dosya = (yol: string) => readFileSync(fileURLToPath(new URL(yol, import.meta.url)), 'utf8');
 
@@ -59,14 +73,17 @@ describe('noindex is the default', () => {
       { NODE_ENV: 'test', KAZUIST_ENV: 'production', APP_URL: 'https://kazuist.com' },
       { NODE_ENV: 'production', KAZUIST_ENV: 'Production', APP_URL: 'https://kazuist.com' },
     ];
-    for (const env of kapali) {
+    for (const env of [
+      ...kapali.map((e) => ({ ...e, KAZUIST_DIZIN: '1' })),
+      ...[undefined, '', '0', 'true', ' 1'].map((KAZUIST_DIZIN) => ({ ...uretim, KAZUIST_DIZIN })),
+    ]) {
       expect(indekslenebilir(env), JSON.stringify(env)).toBe(false);
       expect(robotsYonergesi(env)).toEqual({ index: false, follow: false });
       expect(temelMetadata(env).robots).toEqual({ index: false, follow: false });
     }
   });
 
-  it('opens only when NODE_ENV, KAZUIST_ENV and the production host agree', () => {
+  it('opens only when KAZUIST_DIZIN, NODE_ENV, KAZUIST_ENV and the production host agree', () => {
     expect(indekslenebilir(uretim)).toBe(true);
     expect(robotsYonergesi(uretim)).toEqual({ index: true, follow: true });
     expect(temelMetadata(uretim).robots).toEqual({ index: true, follow: true });
@@ -111,15 +128,30 @@ describe('site metadata', () => {
   });
 });
 
+describe('the X-Robots-Tag header (src/proxy.ts)', () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const baslik = (env: Record<string, string>) => {
+    for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
+    return proxy(new NextRequest('https://kazuist.com/kazu')).headers.get('x-robots-tag');
+  };
+  it('says noindex on every page while closed, and nothing once open', () => {
+    expect(baslik({})).toBe('noindex, nofollow');
+    expect(baslik(kapaliUretim)).toBe('noindex, nofollow');
+    expect(baslik(uretim)).toBeNull();
+  });
+});
+
 describe('robots.txt policy', () => {
-  it('disallows everything and lists no sitemap outside production', () => {
+  it('lets every bot in to read the noindex while closed, and lists no sitemap', () => {
     for (const env of [
       {},
+      kapaliUretim,
       { NODE_ENV: 'production', KAZUIST_ENV: 'staging', APP_URL: 'https://s.kazuist.com' },
     ]) {
       const r = robotsKurallari(env);
-      expect(r.rules).toEqual({ userAgent: '*', disallow: '/' });
+      expect(r.rules).toEqual({ userAgent: '*', allow: '/' });
       expect(r.sitemap).toBeUndefined();
+      expect(siteHaritasi(env)).toEqual([]);
     }
   });
 
@@ -233,7 +265,7 @@ describe('sitemap', () => {
   });
 
   it('lists every module outside production and the ones KAZUIST_MODULLER opens in production', () => {
-    const gelistirme = siteHaritasi({ APP_URL: 'https://kazuist.com' }).map((e) => new URL(e.url).pathname);
+    const gelistirme = siteHaritasiAdresleri({ APP_URL: 'https://kazuist.com' }).map((a) => a.yol);
     for (const { href } of moduller) {
       if (!siteHaritasiDisiModuller.has(href)) expect(gelistirme, href).toContain(href);
     }
@@ -249,6 +281,14 @@ describe('sitemap', () => {
     expect(sayfaDosyasi('/problem', appKok)).toBeNull();
     expect(sayfaDosyasi('/en', appKok)).toBeNull();
     expect(sayfaDosyasi('/legal/notice', appKok)).toBeNull();
+  });
+
+  it('lists the three pages of the product, and no page on the list says noindex by itself', () => {
+    for (const yol of ['/kazu', '/kazu/yol', '/kazu/konu']) expect(yollar).toContain(yol);
+    for (const yol of yollar.filter((y) => !y.startsWith('/hukuki/')))
+      expect(readFileSync(sayfaDosyasi(yol, appKok) ?? '', 'utf8'), yol).not.toMatch(/index:\s*false/);
+    const anahtar = readFileSync(sayfaDosyasi('/hesap/yz-anahtari', appKok) ?? '', 'utf8');
+    expect(anahtar).toMatch(/index:\s*false/);
   });
 
   it('lists no account, payment, admin or draft-only legal page', () => {
@@ -295,10 +335,8 @@ describe('sitemap', () => {
     expect(harita.find((e) => e.url === 'https://kazuist.com/ara')?.lastModified).toBeUndefined();
   });
 
-  it('builds the same list for another origin', () => {
-    const baska = siteHaritasi({ ...uretim, APP_URL: 'https://staging.kazuist.com' });
-    expect(baska.map((e) => new URL(e.url).pathname)).toEqual(yollar);
-    expect(baska.every((e) => e.url.startsWith('https://staging.kazuist.com'))).toBe(true);
+  it('is empty on another origin, which is never open to search engines', () => {
+    expect(siteHaritasi({ ...uretim, APP_URL: 'https://staging.kazuist.com' })).toEqual([]);
   });
 });
 

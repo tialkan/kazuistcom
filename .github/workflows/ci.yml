@@ -457,6 +457,9 @@ jobs:
           $H up -d --wait --wait-timeout 120
           KAZUIST_E2E_HESAPSIZ=1 KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=http://localhost:3104 \
             pnpm --dir tests/e2e exec playwright test specs/hesapsiz.spec specs/dar-yayin.spec
+          # The release audit itself: it can fail, and this server passes it. Plain HTTP and unapproved texts are left out.
+          node --test infra/scripts/yayin-denetimi.test.mjs
+          node infra/scripts/yayin-denetimi.mjs http://localhost:3104 --surum "$GITHUB_SHA" --atla tls,metin
           # Forged sessions, closed endpoints and a whole crawl later: nothing failed and nothing was written down.
           $H logs --no-log-prefix web > hesapsiz.log
           if grep -viE '^ *(▲ Next\.js|- (Local|Network):|✓ (Starting|Ready|Running next\.config)|$)' hesapsiz.log; then

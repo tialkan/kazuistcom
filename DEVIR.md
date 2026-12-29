@@ -1,3 +1,13 @@
+## 30 Aralık 2026, altyapi: arama motoru ayarı, canlı deneme, yayın denetimi (altyapi/dizin-ve-gozlem)
+
+- `KAZUIST_DIZIN` yalnız `1` iken ve yalnız üretimde `https://kazuist.com` üzerinde siteyi arama motorlarına açar. Kapalıyken her sayfa
+  başlıkta ve etikette `noindex` verir, site haritası boştur, `robots.txt` taramayı engellemez (engellerse `noindex` okunamaz).
+- `/kazu`, `/kazu/yol` ve `/kazu/konu` artık kendi `noindex`'ini taşımaz; açık kipte site haritasındadır. `/hesap/yz-anahtari` taşır.
+- `infra/scripts/yayin-denetimi.mjs <adres>` yayın listesinin ölçülebilir satırlarını koşar; ölçülemeyen satır da başarısız sayılır.
+  Metni değişen düğmeyi ("Yazmaya başla", "Kaldığınız yerden devam edin", "Yol haritamı çıkar") burada da değiştirin; CI yakalar.
+- `canli-deneme` işi saatte bir çalışır, ama yalnız depo değişkeni `CANLI_ADRES` doluysa. Yayın gününe kadar boş kalır.
+- Kesin sonraki adım: sunucu kurulunca denetim prova adresine karşı koşulur (`docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum").
+
 ## 30 Aralık 2026, altyapi: hesapsız kip (altyapi/hesapsiz)
 
 - `KAZUIST_HESAP` üretim derlemesinde yalnız `1` iken hesapları açar (`yayin.ts` `hesapAcik`); `staging` de boşken kapalıdır. `pnpm dev` ve
@@ -11,7 +21,7 @@
 - Hesaplı metin tarihleri `sign-up-gate.ts` `accountTextsSince` içine yazılmadan üretimde kayıt açılmaz. Taslak hukuki sayfada artık eski
   Casuist metni değil "hazırlanıyor" çıkar.
 - Sunucuda çalışan dosya `infra/docker-compose.hesapsiz.yml`'dir; CI onu veri tabanı olmadan açıp `hesapsiz.spec.ts` ile sınar.
-- Kesin sonraki adım: sunucu alınınca `docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum". Arama motorlarına kapalı açılış ayarı yazılmadı.
+- Kesin sonraki adım: sunucu alınınca `docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum".
 
 ## 30 Aralık 2026, hukuk-uyum: hesapsız yayının hukuki metinleri (hukuk-uyum/hesapsiz-metinler)
 

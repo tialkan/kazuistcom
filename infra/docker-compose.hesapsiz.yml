@@ -6,7 +6,7 @@
 # (docker-compose.launch.yml), not a variable of this one.
 #
 # Panel values, none of them secret: KAZUIST_IMAGE_TAG (the full commit sha), KAZUIST_ENV (staging in the rehearsal,
-# production from launch day), APP_URL. No port is published; Coolify's Traefik reaches web over the network of the stack.
+# production from launch day), APP_URL, and later KAZUIST_DIZIN. No port is published; Coolify's Traefik reaches web over the network of the stack.
 # Access logs belong to Traefik, not to this file: they are off by default and stay off (runbook, "Erişim günlüğü").
 # infra/scripts/compose-env-check.py --hesapsiz keeps the file this small; CI runs it and the accountless e2e tests.
 services:
@@ -27,6 +27,8 @@ services:
       KAZUIST_HESAP: '0'
       # Fixed as well: these modules need the endpoints that are closed here (ADR-0047).
       KAZUIST_MODULLER: '-ara,-yazma,-tespit,-kaydettiklerim'
+      # Only 1 opens the site to search engines, by a decision of its own after launch ((seo)/_seo/ortam.ts).
+      KAZUIST_DIZIN: ${KAZUIST_DIZIN:-}
       APP_URL: ${APP_URL:?}
     mem_limit: 1g
     memswap_limit: 1g
