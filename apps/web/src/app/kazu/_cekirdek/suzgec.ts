@@ -172,6 +172,8 @@ const devredilen = (once: readonly Soz[], c: readonly Soz[], yeni: Yeni) =>
   c[0]?.w === 'bu' &&
   /^(?:cümleyi|tanımı|paragrafı|ifadeyi|başlığı|soruyu)$/u.test(c[1]?.w ?? '') &&
   icerir(c, DEVRET) &&
+  // A question hands over no definition: "... mı, ... mı? Bu tanımı netleştirmeden ... yazın."
+  !(c[1]?.w === 'tanımı' && /\?/u.test(once.at(-1)?.n ?? '')) &&
   cekimli(once.at(-1)?.w ?? '') &&
   !sizli(once) &&
   !icerir(once, METIN) &&
@@ -249,8 +251,21 @@ function eserBasi(c: readonly Soz[]): number {
   while (i < 3 && ESER_TURU.test(c[i]?.w ?? '')) i++;
   return ESER.test(c[i]?.w ?? '') && !KUSUR.test(c.at(-1)?.w ?? '') ? i + 1 : 0;
 }
+/** "... anlatılıyor; bu bir plan sapmasıdır": what the text says, then a few words that give the fault its name. */
+const METINDE = /^(?:anlatıl|yazıl|söylen|belirtil|anıl)[ıi]?(?:yor|m[ıi]ş)$/u;
+const EN_UZUN_AD = 5;
 function tezDili(c: readonly Soz[], yeni: Yeni): boolean {
-  if (!c.some((x, i) => BILDIRME.test(x.w) && !ISIM.has(x.w) && (!!x.n || i === c.length - 1))) return false;
+  const ilk = c.findIndex((x, i) => BILDIRME.test(x.w) && !ISIM.has(x.w) && (!!x.n || i === c.length - 1));
+  if (ilk < 0) return false;
+  const ara = c.findLastIndex((x, i) => i < c.length - 1 && x.n.includes(';'));
+  const son = c.slice(ara + 1);
+  if (
+    ilk === c.length - 1 &&
+    METINDE.test(c[ara]?.w ?? '') &&
+    son.length <= EN_UZUN_AD &&
+    /^bu bir /u.test(duz(son))
+  )
+    return false;
   const bas = eserBasi(c);
   if (!bas && GOSTEREN.test(c[0]?.w ?? '') && !BAGLAC.test(c[1]?.w ?? '')) return false;
   // "Bu tezin" names the work here, not a part of the text that Kazu comments on.
@@ -274,6 +289,8 @@ const hazirSoru = (c: readonly Soz[], yer: Yer, yeni: Yeni) =>
   yer.gorev !== 'yeterlik' &&
   yer.gorev !== 'savunma' &&
   !/^ne olur$/u.test(duz(c.slice(-2))) &&
+  // "\"Artış\" tanımlanmamış: hangi dönem, ne kadarlık bir artış?" asks what the student meant.
+  !c.some((x) => /^(?:tanımlanmamış|tanımsız|belirsiz)$/u.test(x.w) && x.n.includes(':')) &&
   !sizli(c) &&
   !icerir(c, GOSTEREN) &&
   !icerir(c, METIN) &&

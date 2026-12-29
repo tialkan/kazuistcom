@@ -138,7 +138,7 @@ def launch_problems(full: dict, launch: dict) -> list[str]:
 
 # infra/docker-compose.hesapsiz.yml (ADR-0049): everything it may set. A secret or an address of another service has no
 # name here, so it cannot slip in.
-HESAPSIZ_ENV = {"NODE_ENV", "NODE_OPTIONS", "KAZUIST_ENV", "KAZUIST_HESAP", "KAZUIST_MODULLER", "KAZUIST_DIZIN", "APP_URL"}
+HESAPSIZ_ENV = {"NODE_ENV", "NODE_OPTIONS", "KAZUIST_ENV", "KAZUIST_HESAP", "KAZUIST_KAZU_YORUM", "KAZUIST_MODULLER", "KAZUIST_DIZIN", "APP_URL"}
 
 # Every key a service may have. Anything else (ports, volumes, privileged, network_mode, command ...) is a problem, so a
 # key nobody thought of is one too. `docker compose config` writes command, entrypoint and networks by itself.

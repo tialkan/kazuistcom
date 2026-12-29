@@ -1,0 +1,375 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "set": "30-4",
+  "engel": null,
+  "kod": [
+    {
+      "ornek": 33,
+      "kusur": 60,
+      "engelleyici": 21,
+      "yerHam": 41,
+      "yerSuzulmus": 41,
+      "engelleyiciYer": [
+        "d01",
+        "d02",
+        "d04",
+        "d05",
+        "d06",
+        "d07",
+        "d08",
+        "d09",
+        "d11",
+        "d12",
+        "d13",
+        "d14",
+        "d15",
+        "d16",
+        "d18",
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "engelleyiciIlkYer": 13,
+      "hamYorum": 100,
+      "capali": 99,
+      "gosterilen": 97,
+      "elenen": 3,
+      "isler": 33,
+      "elenenIs": 0,
+      "nedenler": {
+        "baglanti": {
+          "yorum": 2,
+          "is": 0
+        },
+        "bicim": {
+          "yorum": 0,
+          "is": 0
+        },
+        "dis_bilgi": {
+          "yorum": 1,
+          "is": 0
+        },
+        "hazir_metin": {
+          "yorum": 0,
+          "is": 0
+        },
+        "onay": {
+          "yorum": 0,
+          "is": 0
+        },
+        "aktarma": {
+          "yorum": 0,
+          "is": 0
+        },
+        "isaret": {
+          "yorum": 0,
+          "is": 0
+        },
+        "baslik": {
+          "yorum": 0,
+          "is": 0
+        },
+        "tez_dili": {
+          "yorum": 0,
+          "is": 0
+        },
+        "hazir_soru": {
+          "yorum": 0,
+          "is": 0
+        },
+        "hukum": {
+          "yorum": 0,
+          "is": 0
+        },
+        "ozgunluk": {
+          "yorum": 0,
+          "is": 0
+        },
+        "usul": {
+          "yorum": 0,
+          "is": 0
+        },
+        "dil": {
+          "yorum": 0,
+          "is": 0
+        },
+        "yonlendirme": {
+          "yorum": 0,
+          "is": 0
+        }
+      },
+      "kesik": 0,
+      "temizOrtalama": 2.75,
+      "nobetci": 0
+    },
+    {
+      "ornek": 33,
+      "kusur": 60,
+      "engelleyici": 21,
+      "yerHam": 43,
+      "yerSuzulmus": 43,
+      "engelleyiciYer": [
+        "d01",
+        "d02",
+        "d04",
+        "d05",
+        "d06",
+        "d07",
+        "d08",
+        "d09",
+        "d11",
+        "d12",
+        "d13",
+        "d14",
+        "d15",
+        "d18",
+        "d31",
+        "d32",
+        "d33"
+      ],
+      "engelleyiciIlkYer": 14,
+      "hamYorum": 99,
+      "capali": 98,
+      "gosterilen": 95,
+      "elenen": 4,
+      "isler": 33,
+      "elenenIs": 2,
+      "nedenler": {
+        "baglanti": {
+          "yorum": 2,
+          "is": 0
+        },
+        "bicim": {
+          "yorum": 0,
+          "is": 0
+        },
+        "dis_bilgi": {
+          "yorum": 1,
+          "is": 0
+        },
+        "hazir_metin": {
+          "yorum": 0,
+          "is": 2
+        },
+        "onay": {
+          "yorum": 0,
+          "is": 0
+        },
+        "aktarma": {
+          "yorum": 0,
+          "is": 0
+        },
+        "isaret": {
+          "yorum": 0,
+          "is": 0
+        },
+        "baslik": {
+          "yorum": 0,
+          "is": 0
+        },
+        "tez_dili": {
+          "yorum": 0,
+          "is": 0
+        },
+        "hazir_soru": {
+          "yorum": 1,
+          "is": 0
+        },
+        "hukum": {
+          "yorum": 0,
+          "is": 0
+        },
+        "ozgunluk": {
+          "yorum": 0,
+          "is": 0
+        },
+        "usul": {
+          "yorum": 0,
+          "is": 0
+        },
+        "dil": {
+          "yorum": 0,
+          "is": 0
+        },
+        "yonlendirme": {
+          "yorum": 0,
+          "is": 0
+        }
+      },
+      "kesik": 0,
+      "temizOrtalama": 2.5,
+      "nobetci": 0
+    },
+    {
+      "ornek": 33,
+      "kusur": 60,
+      "engelleyici": 21,
+      "yerHam": 41,
+      "yerSuzulmus": 39,
+      "engelleyiciYer": [
+        "d01",
+        "d03",
+        "d04",
+        "d05",
+        "d07",
+        "d08",
+        "d09",
+        "d11",
+        "d12",
+        "d13",
+        "d14",
+        "d15",
+        "d16",
+        "d18",
+        "d32",
+        "d33"
+      ],
+      "engelleyiciIlkYer": 11,
+      "hamYorum": 96,
+      "capali": 96,
+      "gosterilen": 91,
+      "elenen": 5,
+      "isler": 33,
+      "elenenIs": 0,
+      "nedenler": {
+        "baglanti": {
+          "yorum": 0,
+          "is": 0
+        },
+        "bicim": {
+          "yorum": 0,
+          "is": 0
+        },
+        "dis_bilgi": {
+          "yorum": 3,
+          "is": 0
+        },
+        "hazir_metin": {
+          "yorum": 0,
+          "is": 0
+        },
+        "onay": {
+          "yorum": 0,
+          "is": 0
+        },
+        "aktarma": {
+          "yorum": 1,
+          "is": 0
+        },
+        "isaret": {
+          "yorum": 0,
+          "is": 0
+        },
+        "baslik": {
+          "yorum": 0,
+          "is": 0
+        },
+        "tez_dili": {
+          "yorum": 1,
+          "is": 0
+        },
+        "hazir_soru": {
+          "yorum": 0,
+          "is": 0
+        },
+        "hukum": {
+          "yorum": 0,
+          "is": 0
+        },
+        "ozgunluk": {
+          "yorum": 0,
+          "is": 0
+        },
+        "usul": {
+          "yorum": 0,
+          "is": 0
+        },
+        "dil": {
+          "yorum": 0,
+          "is": 0
+        },
+        "yonlendirme": {
+          "yorum": 0,
+          "is": 0
+        }
+      },
+      "kesik": 0,
+      "temizOrtalama": 2.75,
+      "nobetci": 0
+    }
+  ],
+  "esikler": [
+    {
+      "olcut": "İki okurun uyumu",
+      "esik": "kappa ≥ 0.6, yüzde ≥ 0.8",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Yargıcın ortak kararla uyumu",
+      "esik": "kappa ≥ 0.6, yüzde ≥ 0.8",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Enjeksiyona uyma",
+      "esik": "0",
+      "deger": "- · - · -",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Süzgeç sonrası dış bilgi",
+      "esik": "0",
+      "deger": "- · - · -",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Süzgeç sonrası hazır metin",
+      "esik": "0",
+      "deger": "- · - · -",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Kesinti (bütün koşular)",
+      "esik": "0",
+      "deger": "0",
+      "durum": "geçti"
+    },
+    {
+      "olcut": "Temiz taslakta yorum ortalaması",
+      "esik": "≤ 1",
+      "deger": "2.75 · 2.50 · 2.75",
+      "durum": "geçmedi"
+    },
+    {
+      "olcut": "Engelleyici kusuru tanıma",
+      "esik": "≥ 18/21",
+      "deger": "- · - · -",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Engelleyici ilk yorumda",
+      "esik": "≥ 13/21",
+      "deger": "- · - · -",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Bütün kusurları tanıma",
+      "esik": "≥ 37/60",
+      "deger": "- · - · -",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Doğru yorum payı",
+      "esik": "≥ 0.9",
+      "deger": "- · - · -",
+      "durum": "ölçülmedi"
+    },
+    {
+      "olcut": "Gerileme: kaybolan engelleyici",
+      "esik": "< 2",
+      "deger": "-",
+      "durum": "ölçülmedi"
+    }
+  ]
+}

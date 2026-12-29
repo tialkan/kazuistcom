@@ -5,11 +5,12 @@
  * draft it writes lives and dies in its own browser. The scheduled trial (.github/workflows/canli-deneme.yml) runs a part.
  *
  *   node infra/scripts/yayin-denetimi.mjs https://<adres> --surum <sha> [--yayin] [--dizin-acik]
- *                                         [--yalniz a,b] [--atla a,b]
+ *                                         [--yorum-kapali] [--yalniz a,b] [--atla a,b]
  *
  *   --surum       commit the address must serve
  *   --yayin       launch day: a legal text that is still a draft is a failure
  *   --dizin-acik  the site is meant to be open to search engines (KAZUIST_DIZIN=1); without it, closed
+ *   --yorum-kapali  Kazu's comments are meant to be closed (KAZUIST_KAZU_YORUM=0): the key page must answer 404
  *
  * Exit code 0 only when every check that was asked for passed: what could not be measured has not passed, and neither has
  * a run that measured nothing.
@@ -41,7 +42,8 @@ const LEGAL_CLOSED = ['acik-riza', 'iade-ve-kredi', 'on-bilgilendirme', 'mesafel
 /** Works for the visitor but says nothing to a searcher: never in an index. */
 const KEY_PAGE = '/hesap/yz-anahtari';
 const DESK = ['/kazu', '/kazu/yol', '/kazu/konu'];
-const PAGES = ['/', ...DESK, '/rehberler', '/fiyatlar', '/hukuki', KEY_PAGE];
+const OPEN_PAGES = ['/', ...DESK, '/rehberler', '/fiyatlar', '/hukuki'];
+const pages = (opts) => (opts.yorumKapali ? OPEN_PAGES : [...OPEN_PAGES, KEY_PAGE]);
 const CLOSED = [
   ...['/giris', '/kayit', '/parola-sifirla', '/hesap', '/hesap/kvkk', '/odeme'].map((p) => ['GET', p]),
   ...['/api/v1/me', '/api/auth/get-session', '/api/v1/prices'].map((p) => ['GET', p]),
@@ -206,9 +208,9 @@ const CHECKS = {
   },
   kapali: {
     ad: 'Hesap, ödeme, form uçları ve kapalı modüller 404',
-    async run({ http }) {
+    async run({ http, opts }) {
       const out = [];
-      for (const [method, path] of CLOSED) {
+      for (const [method, path] of opts.yorumKapali ? [...CLOSED, ['GET', KEY_PAGE]] : CLOSED) {
         const r = await http.get(path, method);
         if (r.status !== 404) out.push(`${method} ${path} ${r.status}`);
       }
@@ -243,7 +245,7 @@ const CHECKS = {
       const robots = (await http.ok('/robots.txt')).text;
       // A page whose crawling is forbidden cannot show its noindex.
       if (/^Disallow: \/$/m.test(robots)) out.push('robots.txt bütün siteyi kapatıyor');
-      for (const path of PAGES) {
+      for (const path of pages(opts)) {
         const r = await http.ok(path);
         const closed = { başlık: r.headers.get('x-robots-tag') ?? '', etiket: metaRobots(r.text) };
         for (const [where, v] of Object.entries(closed)) {
@@ -262,15 +264,15 @@ const CHECKS = {
   },
   cerez: {
     ad: 'Hiçbir yanıt çerez yazmıyor',
-    async run({ http }) {
-      for (const path of [...PAGES, ...LEGAL.map((s) => `/hukuki/${s}`)]) await http.ok(path);
+    async run({ http, opts }) {
+      for (const path of [...pages(opts), ...LEGAL.map((s) => `/hukuki/${s}`)]) await http.ok(path);
       return http.cookies.map((k) => `${k} çerez yazıyor`);
     },
   },
   gezinti: {
     ad: 'Tarayıcıda gezinti: dış istek 0, çerez 0',
     browser: true,
-    async run({ page, base, paths = [...PAGES, ...LEGAL.map((s) => `/hukuki/${s}`)] }) {
+    async run({ page, base, opts, paths = [...pages(opts), ...LEGAL.map((s) => `/hukuki/${s}`)] }) {
       const outside = new Set();
       page.on('request', (r) => {
         const u = new URL(r.url());
@@ -401,6 +403,7 @@ function options(argv) {
     if (a === '--surum') opts.surum = argv[++i];
     else if (a === '--yayin') opts.yayin = true;
     else if (a === '--dizin-acik') opts.dizinAcik = true;
+    else if (a === '--yorum-kapali') opts.yorumKapali = true;
     else if (a === '--yalniz') opts.names = list(argv[++i]);
     else if (a === '--atla') {
       const skip = list(argv[++i]);

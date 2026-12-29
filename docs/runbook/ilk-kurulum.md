@@ -71,6 +71,17 @@ veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz 
    `pnpm --dir tests/e2e install --ignore-workspace && pnpm --dir tests/e2e exec playwright install chromium`.
 8. Bölüm 7: kapalı prova ve yayın kontrol listesi. 1. satır bakım sayfasını da dener.
 
+### Kazu yorumunu kapatma
+
+Kazu yorumu "deneme" etiketiyle açıktır. ADR-0049'un değişiklik notundaki koşul gerçekleşirse aynı gün kapatılır: Coolify'da
+`KAZUIST_KAZU_YORUM=0`, Deploy; yeni imaj gerekmez. Yorum bölümü, saklı eski yorumlar ve `/hesap/yz-anahtari` görünmez; yerlerinde
+Kazuist'in sabit soruları kalır. Öğrencinin saklı yorumları silinmez, çalışmasında ve yedeğinde durur. Anahtar yalnız eklendiği sekmede
+durduğu için sekme kapanınca silinir. Boş değer ya da `1` açar; yanlış yazılmış değer kapatır.
+
+Doğrulama: yukarıdaki komut `--yorum-kapali` ile. `.github/workflows/canli-deneme.yml` içindeki komuta da aynı seçenek eklenir, yoksa günlük
+deneme kapalı anahtar sayfası yüzünden kırmızı olur. Yorumu anlatan sabit cümleler kendiliğinden gitmez; listesi ve sahipleri
+`docs/istekler/yz-gecidi-yorum-kapali.md`'dedir. O istekler kapatma gününden önce işlenir.
+
 ### Geri dönüş
 
 - **Hedef önceki hesapsız imajdır, durağan site değildir.** Yeni sürüm `/kazu` taslağını tarayıcıda yeni yere taşır; eski durağan
@@ -335,6 +346,7 @@ Küçük yığında on iki değer girilir: `KAZUIST_HESAP` (`1`), `KAZUIST_IMAGE
 | `KAZUIST_MODULLER` | hayır | ADR-0047. Küçük yığında öntanım `-ara,-yazma,-tespit,-kaydettiklerim` (dosyada yazılı; panelde boş bırakmak da bunu verir), tam yığında boş. Yazım yanlışı sessizce yok sayılır; dağıtımdan sonra `for p in ara yazma tespit kaydettiklerim; do curl -s -o /dev/null -w "$p %{http_code}\n" "$APP_URL/$p"; done` dört kez 404 vermelidir | web |
 | `KAZUIST_HESAP` | hesaplı yayında evet | yalnız `1` hesapları açar; boş ya da başka değerde hesap ve ödeme sayfaları ile `health` ve `version` dışındaki bütün uçlar 404 döner, veri tabanı kullanılmaz (ADR-0049). Önce o ADR'nin 5 ve 7. maddesi. Üretimde kayıt ayrıca hesaplı metinlerin tarihini ister: `apps/web/src/server/auth/sign-up-gate.ts`, `accountTextsSince` | web |
 | `KAZUIST_KAZU_HESAP` | hayır (öntanım boş) | orkestra, ADR-0042 madde 9; aydınlatma metni ve envanter güncellenmeden `1` yapılmaz (`/kazu` taslağının hesapta saklanması) | web |
+| `KAZUIST_KAZU_YORUM` | hayır (öntanım boş: açık) | `0` Kazu yorumunu kapatır; hesap kapalıyken anahtar sayfası da kapanır ("Kazu yorumunu kapatma") | web |
 | `APP_URL` | evet | `https://prova.kazuist.com` ya da `https://kazuist.com` (BETTER_AUTH_URL da bundan) | web, worker-node |
 | `POSTGRES_PASSWORD` | evet | `openssl rand -hex 32` (yalnız onaltılık; URL'ye kaçışsız girer) | postgres ve hepsinin DATABASE_URL'si |
 | `VALKEY_PASSWORD` | evet | `openssl rand -hex 32` | valkey, web |

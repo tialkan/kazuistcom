@@ -145,6 +145,19 @@ test('the legal texts are read from the expected commit', async () => {
   assert.deepEqual(await metin('0'.repeat(40)), { metin: 'ölçülemedi' });
 });
 
+test('with the comments closed the key page must be gone, and the other pages are still judged', () =>
+  site(
+    (req, res) => {
+      if (!/^\/($|kazu|rehberler|fiyatlar|hukuki)/.test(req.url)) res.statusCode = 404;
+      return res.end('ok');
+    },
+    async (address) => {
+      const names = ['kapali', 'cerez'];
+      assert.deepEqual(await results(address, { yorumKapali: true }, names), all(names, 'geçti'));
+      assert.deepEqual(await results(address, {}, names), { kapali: 'geçti', cerez: 'ölçülemedi' });
+    },
+  ));
+
 test('the command exits with 1 unless everything asked for passed, and 2 on a wrong argument', async () => {
   const run = (...a) =>
     new Promise((ok) =>

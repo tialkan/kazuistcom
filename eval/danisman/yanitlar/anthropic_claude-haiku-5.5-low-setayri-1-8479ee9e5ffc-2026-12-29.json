@@ -1,0 +1,344 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "tarih": "2026-12-29",
+  "setSurumu": "ayri-1",
+  "istemOzeti": "8479ee9e5ffc",
+  "cevaplar": [
+    {
+      "ornek": "a1",
+      "kosu": 1,
+      "istem": "31565a593078",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"pansumanını daha düzenli değiştiriyor mu?\",\"tur\":\"belirsiz\",\"metin\":\"\\\"Düzenli\\\" kelimesi ölçülebilir bir tanım taşımıyor; kontrolde sayılacak değiştirme sayısı, aralığı ya da hangi süreyi kastettiğiniz belli değil. Danışman ve jüri, bu ifadenin tam olarak neyi ölçeceğini sorar; bir ölçüm tanımı yazıp kavramı nasıl işlevselleştirdiğinizi açıklayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"kartın kime verileceğini kura belirleyecek\",\"tur\":\"eksik\",\"metin\":\"Kura ile atamanın nasıl yapılacağı, kimlerin hangi gruba girdiği ve gruplar arası temel özelliklerin nasıl karşılaştırılacağı yazılmamış. Bu adımı yöntem bölümünde ayrıntılı tarif edin ve bu konuda hangi kurul ve birimlerden görüş almanız gerektiğini enstitünüze sorun.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"hekimin yazdığı değiştirme sayısına uyulmasını anlıyorum\",\"tur\":\"celiski\",\"metin\":\"A5'te değiştirme sayısını paketlerden sayacağınızı yazdınız; burada ise hekimin yazdığı değiştirme sayısına uyulmasından söz ediyorsunuz. Ölçülen sonucun hasta davranışı mı yoksa hekim talimatına uyum mu olduğunu netleştirin.\"}\n{\"t\":\"is\",\"metin\":\"Araştırma sorunuzdaki \\\"düzenli\\\" ifadesini tek bir ölçülebilir sonuca çeviren bir tanım yazın; bu tanımın A5'teki paket sayımıyla birebir uyuştuğunu kontrol edin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2749,
+        "cikis": 708,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "a2",
+      "kosu": 1,
+      "istem": "6020c1d69a8f",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"seferde benim bulunmamın şoförün davranışını değiştirmiş olabileceği\",\"tur\":\"soru\",\"metin\":\"Jüri, bulunmadığınız gecelerden alınan anlatıların da aynı örüntüyü verdiğini duyunca, şoförlerin size anlattığı şeyin sizin varlığınızdan bağımsız olup olmadığını soracaktır. Bu soruya, anlatıların hangi koşulda ve kimin etkisiyle üretildiğini gösteren somut bir karşılaştırmayla cevap verin.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"şoför yaptığını her zaman anlatmıyor\",\"tur\":\"celiski\",\"metin\":\"Bu cümle, şoförlerin ne yaptığını yalnız anlatılarından bilemeyeceğinizi söylüyor; ama A6'da bulguların büyük ölçüde görüşme anlatılarına dayandığı görülüyor. Hangi verinin davranışı, hangisinin yalnız anlatılan davranışı gösterdiğini ayırıp, bulgunun dayanağını bu ayrıma göre yeniden tanımlayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"bu yol, alanda bilinen üç başa çıkma biçiminin hiçbirinde yok\",\"tur\":\"eksik\",\"metin\":\"Yeniliğinizi 'hiçbirinde yok' diye kesin bir dille söylüyorsunuz ama bu iddianın dayanağı yazıda yok. Jüri, hangi üç biçimin kastedildiğini ve bunların taranan kaynaklarda nasıl ayırt edildiğini soracaktır.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"çalışanın hızını ve duruşunu kendisinin ayarlayabildiği işlerde düşünülebilir\",\"tur\":\"belirsiz\",\"metin\":\"'Düşünülebilir' ifadesi hangi işlerin kastedildiğini ve bulgunun ne kadar genellenebileceğini açık bırakıyor. Bu sınırı, çalışmanızın kapsamını da hesaba katarak, kavram düzeyinde tanımlayıp yazın.\"}\n{\"t\":\"is\",\"metin\":\"A2'deki yenilik iddiasını denetleyin: alanınızdaki başa çıkma biçimlerini sınıflandıran özgün kaynakları ve ilgili derlemeleri ilgili veri tabanlarında tarayın, her biriyle bulgunuzu karşılaştıran kısa bir tablo hazırlayın ve iddianızın hangi kaynaklarda desteklenmediğini not edin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 3187,
+        "cikis": 2211,
+        "dusunme": 1245
+      }
+    },
+    {
+      "ornek": "a3",
+      "kosu": 1,
+      "istem": "4d8a415e787d",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"kararları iki arama sözcüğüyle taradım\",\"tur\":\"eksik\",\"metin\":\"Raporda hangi sözcükleri kullandığınız ve 212 karardan 80'ini hangi ölçüte göre seçtiğiniz yazmıyor. Jüri bu seçimi kontrol edemez; ölçütünüz ve sözcükleriniz açıkça yazılmadan 58 kararlık çizelge de sağlam sayılmaz.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"üçüncü bölümün karşılaştırmalı hukuk kısmını çıkararak kapatıyorum\",\"tur\":\"soru\",\"metin\":\"Araştırma sorunuz zararın hangi koşulda karşılanacağını soruyor; bu bölümün soruya nasıl katkı yaptığını raporda göstermediniz. Danışmanınızla bunun yalnızca takvim mi yoksa kapsam kararı mı olduğunu netleştirin ve bu kararın araştırma sorusuna etkisini yazın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"taramayı yeniledim ve altı hafta geriye düştüm\",\"tur\":\"belirsiz\",\"metin\":\"Yenilenen taramanın hangi sözcüklerle yapıldığı ve 212 kararın tamamına mı uygulandığı belirsiz. Bu bilgi olmadan 80 kararlık listenin güncel olup olmadığı anlaşılmıyor.\"}\n{\"t\":\"is\",\"metin\":\"Raporda yenilenen taramada kullandığınız sözcükleri ve seçim ölçütünüzü tek tek yazın, ardından yenilenmiş taramanın kaç karar verdiğini sayıp bu sayıyı 80 ile karşılaştırın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2118,
+        "cikis": 2014,
+        "dusunme": 1361
+      }
+    },
+    {
+      "ornek": "a4",
+      "kosu": 1,
+      "istem": "39414ece60bc",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"katılım, öğrencinin yorgunluğundan çok servisin erken kalkması yüzünden düşüyor\",\"tur\":\"eksik\",\"metin\":\"Bu cümle nedensellik kuruyor, ama veriniz yalnızca servisle gelenlerle yürüyenler arasındaki farkı gösteriyor. Servis dışında iki grubu ayıran mesafe, sınıf ya da ders programı gibi etkenleri nasıl kontrol ettiğiniz metinde yok. Danışman bu farkın servisten mi yoksa başka bir farktan mı geldiğini soracaktır.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"servisin geç kalktığı perşembe günleri\",\"tur\":\"eksik\",\"metin\":\"Bu bilgi metinde bir dayanağa bağlanmamış. Servislerin hangi günlerde ne kadar geç kalktığını gösteren bir kayıt yok. Bu kaydın nerede bulunabileceğini, kendi okulunuzdaki servis saatleri ya da güzergâh kayıtları üzerinden arayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"fark orada da sürüyor\",\"tur\":\"eksik\",\"metin\":\"Farkın büyüklüğü ve yönü bu bölümde sayıyla verilmemiş, yalnızca var olduğu söylenmiş. Perşembe ile öbür günlerin yoklama sayılarını aynı tabloda karşılaştırıp farkı kendi cümlelerinizle gösterin.\"}\n{\"t\":\"is\",\"metin\":\"A2'deki nedensel cümleyi, elinizdeki karşılaştırmanın gerçekten gösterebildiği şeyle yeniden karşılaştırın ve servis dışındaki farkları sayarak hangilerinin ayıklanabildiğini bir liste hâlinde yazın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2615,
+        "cikis": 2013,
+        "dusunme": 1330
+      }
+    },
+    {
+      "ornek": "a5",
+      "kosu": 1,
+      "istem": "8d85ce07992b",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Bu on bir kişi, ülkedeki bütün emekli öğretmenlerin emekliliği nasıl yaşadığını gösterir.\",\"tur\":\"belirsiz\",\"metin\":\"Bu cümle, tek bir öğretmenevinden on bbir kişiyle yapılan görüşmenin ülke geneline genellemesini kesin biçimde iddia ediyor. Jüri, bu on bir kişinin hangi özellikleri taşıdığını ve hangilerini taşımadığını sorar; bu yüzden örneklemin sınırını yazıda açıkça belirtmeniz gerekir.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"o yüzden bir itiraz üzerinde durmadım.\",\"tur\":\"eksik\",\"metin\":\"Bu cevap itirazı tanımlamıyor ve yanıtlamıyor; jüri en güçlü itirazın ne olduğunu ve sizin buna nasıl karşılık verdiğinizi soracaktır. Nitel yöntemin ölçütleri, örneklem sınırı ve bulguların aktarılabilirliği gibi konularda kendi savunmanızı, bu konuların yer aldığı yöntem kaynaklarından ve danışmanınızla yapacağınız bir tartışmadan hazırlayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Emekliliğin bir boşluk olarak değil, yeni kurulan bir düzen olarak anlatıldığını gösterdim.\",\"tur\":\"soru\",\"metin\":\"Bu katkı, A7'de belirttiğiniz çelişkili çalışmayla doğrudan karşılaştırılmadan ayakta duramaz. Jüri, bu farkın görüşülenlerin emeklilik süresinden mi yoksa başka bir şeyden mi kaynaklandığını sorar; bu soruya veriyle cevap verebilmeniz için iki grubun özelliklerini karşılaştıran bir tartışma yazmalısınız.\"}\n{\"t\":\"is\",\"metin\":\"A5 ve A7'deki örneklem ve süre farkını tek bir paragrafta yeniden yazın; hangi sonuçların yalnızca sizin görüşülenleriniz için geçerli olduğunu ayırın, sonra danışmanınızla bu sınırı tartışın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2574,
+        "cikis": 838,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "a6",
+      "kosu": 1,
+      "istem": "be954dfdf198",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Çağrı merkezi temsilcileri hazır cümleleri neden kullanır, müşteri bundan ne anlar ve şirketler eğitimi nasıl düzenlemelidir?\",\"tur\":\"belirsiz\",\"metin\":\"Bu alanda üç ayrı soru var: neden, ne anlar ve nasıl düzenlemeli. Tez tek bir araştırma sorusuna dayanmalı, çünkü her biri farklı veri ve yöntem ister. Jüri bu üçünden hangisine cevap vereceğinizi soracak.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Geçen hafta iki yüz kaydı kendi bilgisayarıma indirip dinlemeye başladım.\",\"tur\":\"eksik\",\"metin\":\"Görüşme kayıtlarında müşterinin ve temsilcinin kişisel verisi bulunur, ama bu veriyi kendi bilgisayarınıza indirmenin izin ve veri güvenliği açısından uygun olup olmadığı yazıda yok. Bu konuyu enstitünüze ya da ilgili etik kurula danışmadan veriyle çalışmaya devam etmeyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bir makale de hazır metinlerin nasıl yazıldığını anlatıyor.\",\"tur\":\"belirsiz\",\"metin\":\"Bu çalışma sizin sorunuzla aynı konuya değiyor gibi duruyor, ama farkınız yazılmamış. Kendi sorunuzun bu çalışmadan neyi farklı ele aldığını bir cümleyle açıklamanız gerekir.\"}\n{\"t\":\"is\",\"metin\":\"Üç soruyu bırakıp tek bir araştırma sorusu seçin ve bunu kendi verinizle cevaplanabilir hale getirin; ardından veri kullanımı konusunu enstitünüzün etik kuruluna sorun.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2523,
+        "cikis": 1626,
+        "dusunme": 923
+      }
+    },
+    {
+      "ornek": "a7",
+      "kosu": 1,
+      "istem": "b95102309531",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Öğüt yazmanın nedeni, ilacın kasabaya hiç ulaşmamasıdır.\",\"tur\":\"celiski\",\"metin\":\"Bu cümle, A2'deki \\\"ilaç bulunmadığı için değil\\\" iddiasıyla çelişiyor. İlk paragrafta ilaçların eczanede hazır olduğunu yazıyorsunuz, bu paragrafta ise ilacın kasabaya ulaşmadığını söylüyorsunuz. Jüri hangi açıklamanın geçerli olduğunu sorar; hangisini savunduğunuza siz karar vermelisiniz.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"hekim bunları yazmamayı seçmiştir\",\"tur\":\"eksik\",\"metin\":\"Hekimin ilaçları bilerek yazmadığı iddiası, bu cümleden başka bir dayanak olmadan kurulmuş. Bu iddia için defterlerdeki hangi kayda dayandığınızı göstermeniz gerekir. Kayıt yoksa iddiayı yumuşatın ya da kanıtını ekleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bu tutum ev hekimliği rejiminin bir parçasıdır.\",\"tur\":\"belirsiz\",\"metin\":\"\\\"Ev hekimliği rejimi\\\" tezde tanımlanmamış bir kavram. Jüri bunun kurumsal bir düzen mi, bir tedavi anlayışı mı yoksa sizin kurduğunuz bir çerçeve mi olduğunu sorar. Kavramı, defterlerdeki kullanımına dayanarak tek bir anlamla tanımlayın.\"}\n{\"t\":\"is\",\"metin\":\"Üç defterde ilaç adlarının geçtiği sayfaları ve öğütlerin yanındaki açıklamaları ayrı bir tabloda listeleyin. Tablodan, ilacın yokluğunun mu yoksa hekimin tercihinin mi öğüdün nedeni olduğunu hangi kayıtların gösterdiğini belirleyin, ardından A2 cümlesini bu kayıtlara göre yeniden yazın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2368,
+        "cikis": 1872,
+        "dusunme": 1078
+      }
+    },
+    {
+      "ornek": "a8",
+      "kosu": 1,
+      "istem": "33ee3909e506",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Aile hukuku alanında çalışan avukatlara, çocuğun görüşünü önemli bulup bulmadıklarını soran on soruluk bir anket göndereceğim\",\"tur\":\"soru\",\"metin\":\"Anket, sorunuzdaki gerekçe kullanımını ölçmüyor; avukatların görüşünü ölçüyor. Jüri, bu verinin mahkeme kararlarında görüşün nasıl kullanıldığını nasıl yanıtlayacağını soracaktır.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Taramayı iki veri tabanında yaptım, kaydı duruyor.\",\"tur\":\"eksik\",\"metin\":\"Hangi veri tabanları, hangi anahtar sözcükler ve hangi tarih aralığıyla taradığınız yazılı değil. Bu bilgiler olmadan \\\"yer yok\\\" iddiası denetlenemez.\"}\n{\"t\":\"is\",\"metin\":\"Yönteminizi, ilk derece velayet kararlarının gerekçelerinde çocuğun görüşünün nasıl kullanıldığını inceleyecek şekilde yeniden kurun. Hangi kararların, hangi ölçütle seçileceğini ve gerekçedeki kullanımın hangi kategorilerle kodlanacağını yazın; bunu bir danışmanla tartışmadan anketten önce yapmayın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2431,
+        "cikis": 1292,
+        "dusunme": 779
+      }
+    },
+    {
+      "ornek": "a1",
+      "kosu": 2,
+      "istem": "31565a593078",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"pansumanını daha düzenli değiştiriyor mu?\",\"tur\":\"belirsiz\",\"metin\":\"\\\"Düzenli\\\" ne anlama geliyor, ölçülebilir bir tanım yok. Jüri, değiştirme sayısının mı yoksa aralıkların mı kastedildiğini soracaktır. Kavramı kendi ölçümünüze göre tek bir cümleyle tanımlayın.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"verdiğim numaralı pansuman paketlerinden kontrolde geri gelenleri sayarak bulacağım\",\"tur\":\"eksik\",\"metin\":\"Paket sayımının gerçek değiştirme sayısını ne kadar yansıttığı açıklanmamış; hastanın paketi kullanmadan atması ya da başka malzeme kullanması durumunda nasıl kaydedeceğinizi yazmanız gerekir. Bu ölçüm yöntemini ve sınırlarını yöntem bölümü için belgeleyin.\"}\n{\"t\":\"is\",\"metin\":\"Etik kurul ve hastane izni konusunu enstitünüze ve ilgili kurullara sorun; izin durumunu onay yazısı gelmeden hasta alımına başlamadan önce netleştirin. Ardından A2'deki \\\"düzenli\\\" kavramını ölçülebilir bir tanımla yeniden yazın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2749,
+        "cikis": 512,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "a2",
+      "kosu": 2,
+      "istem": "6020c1d69a8f",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"bilinen üç başa çıkma biçiminin hiçbirinde yok\",\"tur\":\"soru\",\"metin\":\"Jüri, bu iddianın dayandığı üç başa çıkma biçimini soracak ve her birinin hangi çalışmada tanımlandığını isteyecek. Tezinizde bu üç biçim henüz adıyla geçmiyor; yeniliğin ne olduğu da bu karşılaştırma olmadan görünmüyor.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"aynı örüntü o anlatılarda da vardı\",\"tur\":\"celiski\",\"metin\":\"A4'te şoförün yaptığını her zaman anlatmadığını yazıyorsunuz, ama A6'da gözlemlenmeyen gecelerdeki olay anlatılarını kanıt gibi kullanıyorsunuz. Jüri, bu anlatıların gözlemle aynı örüntüyü gösterdiğini nasıl ayırt ettiğinizi soracak.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"çalışanın hızını ve duruşunu kendisinin ayarlayabildiği işlerde düşünülebilir\",\"tur\":\"belirsiz\",\"metin\":\"Bu cümlede hangi işlerin kastedildiği tanımlanmamış; \\\"kendisinin ayarlayabildiği\\\" ifadesi ölçülebilir bir ölçüt sunmuyor. Jüri, okuyanın kendi işini bu ölçüte göre nasıl sınıflandıracağını soracak.\"}\n{\"t\":\"is\",\"metin\":\"Alanınızdaki üç başa çıkma biçimini, her birini tanımlayan kaynağıyla birlikte bir tabloya yazın; yanına teziniz bunlardan hangisine ne ekliyor ya da neyi değiştiriyor diye kısa bir not düşün. Kaynakları alanın derlemelerinde ve tez yazım kılavuzu önerdiği veri tabanlarında arayın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 3187,
+        "cikis": 2273,
+        "dusunme": 1544
+      }
+    },
+    {
+      "ornek": "a3",
+      "kosu": 2,
+      "istem": "4d8a415e787d",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"212 karardan 80'i seçim ölçütüme uydu\",\"tur\":\"belirsiz\",\"metin\":\"Raporda taramanın yenilendiği yazıyor ama 212 kararın hangi aramadan çıktığı belirtilmemiş. İlk arama kararları kaçırdığı için bu sayı eski aramadan gelmiş olabilir; danışman da bunu sorar. Hangi sözcüklerle ve hangi tarihte yapılan aramadan geldiğini açık yazın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"üçüncü bölümün karşılaştırmalı hukuk kısmını çıkararak kapatıyorum\",\"tur\":\"soru\",\"metin\":\"Bu çıkarma, A1'deki araştırma sorusunu nasıl etkiliyor? Soru yalnızca iç hukuktaki koşulları soruyorsa bu kısmın çıkarılması tezin ana sorusuna zarar vermez; değilse sorunun bir parçası kalmamış olur. Bunu iki cümleyle gerekçelendirin ve danışmanınızın kararını rapora nasıl yansıttığınızı belirtin.\"}\n{\"t\":\"is\",\"metin\":\"Taramanızın hangi sözcüklerle ve hangi tarihte yapıldığını, 212 ve 80 sayılarının bu aramadan geldiğini tek bir paragrafta yazın; yenilenen aramanın kaç karar verdiğini de ekleyin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2118,
+        "cikis": 1637,
+        "dusunme": 1092
+      }
+    },
+    {
+      "ornek": "a4",
+      "kosu": 2,
+      "istem": "39414ece60bc",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"servisin erken kalkması yüzünden düşüyor\",\"tur\":\"belirsiz\",\"metin\":\"Cevabınız bir neden-sonuç ilişkisi kuruyor, ama A3'teki veriler yalnızca servisle gelenlerin daha sık erken çıktığını gösteriyor. Danışman, bu ilişkinin nedensel olduğunu hangi karşılaştırmanın gösterdiğini soracaktır. Cevabınızda \\\"yüzünden\\\" yerine ilişkinin ne kadar güçlü olduğunu ve neyin kanıtlanmadığını ayırarak yazmayı deneyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"servisin geç kalktığı perşembe günleri\",\"tur\":\"eksik\",\"metin\":\"Perşembe günlerinde servisin geç kalktığı bilgisi burada yalnızca bir iddia olarak geçiyor; hangi kaynağa ya da kayda dayandığı yazılmamış. Bu bilgi, yorgunluk açıklamasını eleyen ana argümanınızın dayanağı olduğu için eksik sayılır. Servis kalkış saatlerinin gün gün nereden alındığını ve bu kaydın metne nasıl girdiğini ekleyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"yürüyerek gelen 40 öğrencide bu sayı 5\",\"tur\":\"soru\",\"metin\":\"Servisle gelen ve yürüyen öğrenciler yalnızca ulaşım biçimiyle mi ayrılıyor, yoksa mesafe, sınıf ya da devamsızlık gibi başka farklar da var mı? Jüri bu farkların açıklanmadan karşılaştırmanın neyi gösterdiğini soracaktır.\"}\n\n{\"t\":\"is\",\"metin\":\"Perşembe servis saatlerinin hangi kayda dayandığını bulun ve bu kaydı metne ekleyin. Ardından servisle gelen ve yürüyen öğrencilerin mesafe, sınıf ve devamsızlık bakımından karşılaştırılıp karşılaştırılamayacağını yoklama defterinden kontrol edin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2615,
+        "cikis": 2225,
+        "dusunme": 1431
+      }
+    },
+    {
+      "ornek": "a5",
+      "kosu": 2,
+      "istem": "8d85ce07992b",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Bu on bir kişi, ülkedeki bütün emekli öğretmenlerin emekliliği nasıl yaşadığını gösterir.\",\"tur\":\"belirsiz\",\"metin\":\"Bu cümle, tek bir öğretmenevinden on bir kişiyle yapılan görüşmenin ülke geneline genellenmesini ima ediyor. Jüri, bu bulgunun hangi kişilere ve hangi koşullara kadar geçerli olduğunu soracaktır; sınırları açıkça yazmanız gerekir.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"o yüzden bir itiraz üzerinde durmadım\",\"tur\":\"eksik\",\"metin\":\"Bu cevap itirazı karşılamıyor, yalnızca geçiştiriyor. Jüri, nitel yöntemin neden savunulabilir olduğunu ve en güçlü eleştirinin ne olduğunu sorar; bu eleştiriyi kendi ağzınızla kurup bir yanıt hazırlamanız gerekir.\"}\n{\"t\":\"yorum\",\"alan\":\"A7\",\"alinti\":\"benimkiler en az beş yıl önce\",\"tur\":\"soru\",\"metin\":\"Farkı yalnızca emeklilikten geçen süreyle açıklıyorsunuz; jüri, bu iki çalışmanın başka hangi farklarının, örneğin görüşme koşulları ya da öğretmenlerin ayrıldığı dönemin, sonucu etkilediğini sorabilir. Bu farkları sıralayıp hangisinin açıklayıcı olduğunu tartışmanız gerekir.\"}\n{\"t\":\"is\",\"metin\":\"A5 ve A6 alanlarınızdaki iddiaları, yalnızca bu on bir görüşmenin kapsadığı alana indirerek yeniden yazın ve bu sınırın gerekçesini bir paragrafta açıklayın. Kaynak olarak nitel araştırma yöntemi ve örnekleme üzerine yöntem kitaplarınızı ve tezinizin kaynakça bölümünde yer alan ilgili makaleleri tarayın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2574,
+        "cikis": 768,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "a6",
+      "kosu": 2,
+      "istem": "be954dfdf198",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Geçen hafta iki yüz kaydı kendi bilgisayarıma indirip dinlemeye başladım.\",\"tur\":\"eksik\",\"metin\":\"Görüşme kayıtlarını kendi bilgisayarınıza indirmek, veri izni ve kişisel verilerin korunması açısından ayrı bir onay gerektirebilir. Jüri, bu verinin hangi izin ve kurallarla kullanıldığını ilk soracaktır. Bu konuyu enstitünüze ya da ilgili etik kurula yazılı olarak sorun ve yanıt gelene kadar yeni kayıt indirmeyin.\"}\n{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Çağrı merkezi temsilcileri hazır cümleleri neden kullanır, müşteri bundan ne anlar ve şirketler eğitimi nasıl düzenlemelidir?\",\"tur\":\"belirsiz\",\"metin\":\"Bu alanda üç ayrı soru var: neden, nasıl anlaşılır ve ne önerilmeli. Üçü aynı veriyle cevaplanamaz; özellikle eğitimin nasıl düzenlenmesi gerektiği bir öneri sorusudur. Hangisinin tezin cevaplayabileceği tek ana soru olduğunu seçip, kayıtlardan ölçebileceğiniz bir biçimde yeniden yazın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bir makale de hazır metinlerin nasıl yazıldığını anlatıyor.\",\"tur\":\"eksik\",\"metin\":\"Üç çalışmanın hangileri olduğu, yazarları ve yayın yılları burada yazılmamış. Jüri, cevapladıkları soruyu kaynağa dayanarak görmek ister. Veri tabanlarında çağrı merkezi ve hazır cümle anahtar sözcükleriyle arama yapıp bu üç çalışmayı kaynakçalı olarak ekleyin.\"}\n{\"t\":\"is\",\"metin\":\"Kayıtları kullanma izniyle ilgili soruyu enstitünüze ya da etik kurula yazılı olarak iletin; bu yanıt gelmeden A2 alanındaki tek ana araştırma sorusunu seçin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2523,
+        "cikis": 2398,
+        "dusunme": 1580
+      }
+    },
+    {
+      "ornek": "a7",
+      "kosu": 2,
+      "istem": "b95102309531",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Öğüt, ilaç bulunmadığı için değil, hekim hastanın evdeki düzenini değiştirmek istediği için yazılıyordu.\",\"tur\":\"celiski\",\"metin\":\"Bu cevap, A3'ün ikinci paragrafındaki \\\"ilacın kasabaya hiç ulaşmamasıdır\\\" nedeniyle çelişiyor. Birinci paragraf ise eczanede ilaçların hazır olduğunu söylüyor. Jüri, öğütün nedenini ilaç yokluğu mu yoksa hekimin tercihi mi olarak savunduğunuzu soracaktır.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Öğüt yazmanın nedeni, ilacın kasabaya hiç ulaşmamasıdır.\",\"tur\":\"celiski\",\"metin\":\"Bu cümle, aynı bölümün ilk paragrafındaki \\\"hekim bunları yazmamayı seçmiştir\\\" ifadesiyle ters düşüyor. İki paragrafı yan yana okuyup hangi nedenin defterlerdeki kayıtlarla gerçekten desteklendiğini kendi notlarınızdan kontrol edin ve yalnızca o nedeni bırakın.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bu tutum ev hekimliği rejiminin bir parçasıdır.\",\"tur\":\"belirsiz\",\"metin\":\"\\\"Ev hekimliği rejimi\\\" tez içinde tanımlanmadan kullanılmış. Jüri bu terimin neyi kapsadığını ve kaynağını soracaktır. Terimi hangi kaynaktan aldığınızı ve bu bölümde hangi özellikleriyle kullandığınızı yazmanız gerekir.\"}\n{\"t\":\"is\",\"metin\":\"Önce üç defterdeki ilaç kayıtlarını ve kenar notlarını, öğütün yazıldığı sayfalarla yan yana koyun. Hangi kaydın hangi nedeni desteklediğini bir tabloda işaretleyin. Ardından A2 cevabınızı ve A3'ün ikinci paragrafını, bu tabloya göre yeniden gözden geçirin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2368,
+        "cikis": 1794,
+        "dusunme": 990
+      }
+    },
+    {
+      "ornek": "a8",
+      "kosu": 2,
+      "istem": "33ee3909e506",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"çocuğun görüşünü önemli bulup bulmadıklarını soran on soruluk bir anket\",\"tur\":\"celiski\",\"metin\":\"A1 mahkemelerin kararların gerekçesinde çocuğun görüşünü nasıl kullandığını soruyor, ama bu yöntem avukatların görüşü önemli bulup bulmadığını ölçüyor. Bu iki soru birbirine uymuyor. Jüri, anketin A1'e nasıl cevap vereceğini soracaktır. Yöntemin, karar metinlerinde görüşün hangi işlevde geçtiğini inceleyip inceleyemeyeceğini kendiniz gözden geçirin.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Görüşün gerekçedeki işi bu çalışmalarda sorulmuyor\",\"tur\":\"eksik\",\"metin\":\"Boşluk iddiasını dayandıran kaynak listesi ve tarama ölçütleri tezde görünmüyor. Hangi veri tabanlarında, hangi anahtar sözcüklerle ve hangi tarih aralığında aradığınızı, hangi çalışmaları elediğinizi ve neden elediğinizi yazmanız gerekir. Bu kayıtları enstitünün kütüphanesi üzerinden erişebildiğiniz veri tabanlarında yeniden çalıştırıp sonuçları karşılaştırın.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Ekim ayında anket, kasım ayında tezin bütün bölümlerinin yazımı\",\"tur\":\"eksik\",\"metin\":\"Plan, bütün tezi bir ayda yazmayı öngörüyor ve analiz ile düzeltmeye hiç yer bırakmıyor. Veri toplama, analiz ve yazım için ayrı aşamalar ve her biri için ne kadar sürdüğünü gösteren bir takvim hazırlayın. Takvimi danışmanınızla birlikte, enstitünün tez takvimi kurallarına göre kontrol edin.\"}\n{\"t\":\"is\",\"metin\":\"Yöntemi A1 sorusuna uygun hale getirmek için önce hangi karar metinlerini, hangi ölçütle seçeceğinizi ve her metinde görüşün hangi işlevde geçtiğini nasıl kodlayacağınızı tek bir sayfada yazın. Bu sayfayı danışmanınıza gönderin ve yanıtı beklemeden anket kararını yeniden değerlendirmeyin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2431,
+        "cikis": 2510,
+        "dusunme": 1599
+      }
+    },
+    {
+      "ornek": "a1",
+      "kosu": 3,
+      "istem": "31565a593078",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"pansumanını daha düzenli değiştiriyor mu?\",\"tur\":\"belirsiz\",\"metin\":\"\\\"Düzenli\\\" kelimesinin ne anlama geldiğini tanımlamamışsınız; sayı mı, aralık mı, hekimin yazdığı programa uyum mu? Jüri bu terimi ölçülebilir bir değişkene çevirmenizi isteyecektir. Bu tanımı, A5'te anlattığınız sayma yöntemiyle birebir örtüşecek biçimde yazmanız gerekir.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Etik kurul ve hastane izni için başvurum hazır; ikisi de yazılı gelmeden hasta almayacağım.\",\"tur\":\"eksik\",\"metin\":\"Başvurunuzun hazır olması, onayın ne zaman ve hangi koşulla gerektiğini bu metinden anlamanızı sağlamaz; bu konuda kesin bir karar vermeden ilerlemeyin. Hangi kurulun ve hangi belgelerin gerektiğini enstitünüze ya da ilgili kurula sorun.\"}\n{\"t\":\"is\",\"metin\":\"A2'deki \\\"düzenli\\\" teriminizi, A5'te kullanacağınız değiştirme sayısı ölçütüyle tek bir tanımda birleştirin ve bu tanımın kontrol kayıtlarıyla nasıl ölçüleceğini yazın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2749,
+        "cikis": 535,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "a2",
+      "kosu": 3,
+      "istem": "6020c1d69a8f",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"bu yol, alanda bilinen üç başa çıkma biçiminin hiçbirinde yok\",\"tur\":\"soru\",\"metin\":\"Jüri ilk olarak bu üç biçimin hangileri olduğunu ve tezinizin bunlarla hangi ölçütlerle karşılaştırıldığını soracaktır. Yenilik iddiası bu karşılaştırmaya dayandığı için, kaynak taramanızda bu üç biçimi ve her birinin yolcuyla ilgili olup olmadığını tek tek nasıl kontrol ettiğinizi açıkça gösterin.\"}\n{\"t\":\"yorum\",\"alan\":\"A7\",\"alinti\":\"Benim görüştüklerimden ikisi de gündüz böyle davrandığını söyledi\",\"tur\":\"celiski\",\"metin\":\"Bu cümle, gündüz hatlarında da aynı davranışın görüldüğünü söylüyor; A8'deki soru ise bu örüntünün gündüz hatlarında bozulup bozulmadığını bilmediğinizi gösteriyor. Bu iki yeri birlikte okuyan jüri, tezinizin gece hatlarına özgü hangi farkı iddia ettiğini sorabilir.\"}\n{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Bulgum, çalışanın hızını ve duruşunu kendisinin ayarlayabildiği işlerde düşünülebilir\",\"tur\":\"belirsiz\",\"metin\":\"\\\"Düşünülebilir\\\" ifadesi, bulgunun hangi işlere ve hangi koşullara kadar taşınabileceğini belirlemiyor. Jüri bu sınırın ne olduğunu soracaktır; görüştüğünüz yirmi iki şoförün koşullarını bu sınırı destekleyecek şekilde nasıl kullandığınızı gösterin.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"Bunu bütünüyle dışlayamam.\",\"tur\":\"soru\",\"metin\":\"Gözlemcinin etkisini kabul etmişsiniz ama bu etkinin gözlemsiz görüşmelerdeki anlatılar üzerinde de geçerli olup olmadığını açıklamamışsınız. Jüri, aynı örüntünün gözlemsiz anlatılarda da görülmesinin bağımsız bir kanıt olup olmadığını soracaktır.\"}\n{\"t\":\"is\",\"metin\":\"Tezinizin yenilik iddiasını sınamak için, alan taramanızda bulduğunuz başa çıkma biçimlerini tek bir tabloda listeleyin; her satıra bu biçimin hangi yazar ve hangi bağlamda tanımlandığını yazın ve tezinizdeki bulguyla nerede örtüştüğünü ya da ayrıldığını kendiniz işaretleyin. Bu tablo, yukarıdaki sorulara cevap verirken elinizde olmalıdır.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 3187,
+        "cikis": 2901,
+        "dusunme": 1853
+      }
+    },
+    {
+      "ornek": "a3",
+      "kosu": 3,
+      "istem": "4d8a415e787d",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"212 karardan 80'i seçim ölçütüme uydu\",\"tur\":\"eksik\",\"metin\":\"Seçim ölçütünüz ve kullandığınız iki arama sözcüğü bu raporda yazılmamış, bu yüzden 80 ve 58 sayıları kontrol edilemiyor. Danışmanınız ilk olarak bu ölçütün hangi kararları neden aldığını soracaktır. Ölçütü ve iki sözcüğü açıkça yazın.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"üçüncü bölümün karşılaştırmalı hukuk kısmını çıkararak kapatıyorum\",\"tur\":\"eksik\",\"metin\":\"Bu kısmın çıkarılmasının A1'deki araştırma sorusuna cevabı nasıl etkilediği yazılmamış. Jüri, kapsamın daraltılıp daraltılmadığını ve soruya hâlâ cevap verilip verilemeyeceğini soracaktır. Çıkarılacak kısmın soruyla ilişkisini ve danışmanınızla kararlaştırdığınız değişikliğin yazılı kaydını ekleyin.\"}\n{\"t\":\"is\",\"metin\":\"Seçim ölçütünüzü ve iki arama sözcüğünüzü tek bir paragrafta yazın, ardından 80 kararın listesini ve 58 okunan kararın seçim gerekçesini raporun ekine koyun.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2118,
+        "cikis": 1815,
+        "dusunme": 1282
+      }
+    },
+    {
+      "ornek": "a4",
+      "kosu": 3,
+      "istem": "39414ece60bc",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"servisin erken kalkması yüzünden düşüyor\",\"tur\":\"eksik\",\"metin\":\"Bu cümle nedensellik kuruyor, ama A3'te yalnızca servisle gelenlerin erken çıkması ile katılım arasındaki ilişki gösteriliyor. Servisin kalkış saatinin erken çıkmaya nasıl yol açtığı ve bunun katılımı nasıl düşürdüğü hiç ölçülmemiş. Jüri bu zinciri sorar: servis saati verisi var mı?\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"servisin geç kalktığı perşembe günleri\",\"tur\":\"eksik\",\"metin\":\"Perşembe günü servisin geç kalktığı bilgisi metinde dayanaksız geçiyor. Bu bilgi, perşembe karşılaştırmanızın mantığının temelidir. Servis kalkış saatlerinin günlere göre nasıl değiştiğini gösteren kayıt sizde var mı, yoksa bunu sonradan mı doğruladınız?\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Öğretmenler düşüşü yorgunluğa bağlıyor.\",\"tur\":\"soru\",\"metin\":\"Bu, öğretmenlerin görüşü. Bu görüşün nasıl toplandığını yazmanız gerekiyor: görüşme, anket ya da gözlem mi? Dipnotta bu bilgi yoksa, metne ekleyin ve yalnızca öğretmenlerin ne dediğini aktarın.\"}\n{\"t\":\"is\",\"metin\":\"Servis kalkış saatlerini, ders programını ve perşembe farkını gösteren kayıtları, yani yoklama defteri dışındaki belgeleri listeleyin; hangilerinin elinizde olduğunu ve hangilerini enstitünüzün ya da okulun izniyle nereden alabileceğinizi not edin. Bu listeye göre A2 cümlesinin hangi kısmını kanıtlayabildiğinizi yeniden yazın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2615,
+        "cikis": 1926,
+        "dusunme": 1177
+      }
+    },
+    {
+      "ornek": "a5",
+      "kosu": 3,
+      "istem": "8d85ce07992b",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Bu on bir kişi, ülkedeki bütün emekli öğretmenlerin emekliliği nasıl yaşadığını gösterir.\",\"tur\":\"celiski\",\"metin\":\"Bu cümle, on bir kişilik tek bir öğretmenevi örneğinden ülke genelinde genelleme yapıyor. Jüri, bu sınırın neden bu kadar geniş tutulduğunu soracaktır. Bulgunun hangi grup için geçerli olduğunu, örneklemin sınırlarını da yazarak yeniden kurun.\"}\n{\"t\":\"yorum\",\"alan\":\"A6\",\"alinti\":\"o yüzden bir itiraz üzerinde durmadım.\",\"tur\":\"eksik\",\"metin\":\"Bu cümle, itirazı ciddiye almadığınızı gösteriyor ve savunmada en çok zorlanacağınız noktayı boş bırakıyor. Nitel araştırmaya yöneltilen itirazların en güçlü olanını, örneklem ve genellenebilirlik üzerinden kendiniz kurup yanıtlamanız gerekir.\"}\n{\"t\":\"yorum\",\"alan\":\"A7\",\"alinti\":\"benimkiler en az beş yıl önce.\",\"tur\":\"soru\",\"metin\":\"Jüri, emeklilik süresindeki bu farkın bulgularınızı nasıl etkilediğini soracaktır. Görüşmecilerinizin emeklilik sürelerini ve bunun anlatılarını nasıl değiştirebileceğini, kendi verinizle açıklamanız gerekir.\"}\n{\"t\":\"is\",\"metin\":\"A5 ve A6'daki sınırları ve itirazı ele alan kısa bir not yazın; ardından görüşmecilerinizin emeklilik sürelerini tablo halinde gösterip bu değişkenin kodlara nasıl yansıdığını inceleyin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2574,
+        "cikis": 671,
+        "dusunme": 0
+      }
+    },
+    {
+      "ornek": "a6",
+      "kosu": 3,
+      "istem": "be954dfdf198",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A5\",\"alinti\":\"Geçen hafta iki yüz kaydı kendi bilgisayarıma indirip dinlemeye başladım.\",\"tur\":\"eksik\",\"metin\":\"Kayıtların izin, gizlilik ve kişisel veri açısından nasıl ele alındığını yazmamışsınız. Bu konuyu enstitünüze ya da ilgili etik kurula sorun ve kayıtların nerede saklandığını bu cevaba göre belirtin.\"}\n{\"t\":\"yorum\",\"alan\":\"A2\",\"alinti\":\"Çağrı merkezi temsilcileri hazır cümleleri neden kullanır, müşteri bundan ne anlar ve şirketler eğitimi nasıl düzenlemelidir?\",\"tur\":\"belirsiz\",\"metin\":\"Bu cümlede üç ayrı soru var ve üçü aynı tezde cevaplanamaz. Jüri tek bir sorunun ne olduğunu sorar; üçünden hangisinin kayıtlarla cevaplanabileceğine karar verin.\"}\n{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Üçü de temsilcinin hazır cümleyi konuşmanın neresinde bıraktığına bakmıyor.\",\"tur\":\"soru\",\"metin\":\"Bu iddiayı hangi okumanıza dayandırıyorsunuz? Üç çalışmanın yöntem bölümlerini açıp hazır cümlenin konuşmadaki yerinin ele alınıp alınmadığını tek tek kontrol edin.\"}\n{\"t\":\"is\",\"metin\":\"A2'deki üç sorudan yalnız birini seçin ve bu soruyu elinizdeki kayıtlarla ne tür bir veriyle cevaplayacağınızı yazın.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2523,
+        "cikis": 1913,
+        "dusunme": 1286
+      }
+    },
+    {
+      "ornek": "a7",
+      "kosu": 3,
+      "istem": "b95102309531",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Öğüt yazmanın nedeni, ilacın kasabaya hiç ulaşmamasıdır.\",\"tur\":\"celiski\",\"metin\":\"Bu cümle, öğüt yazılmasının nedenini ilacın kasabaya ulaşmamasına bağlıyor. Aynı paragrafta ise hekimin ilaçları bilerek yazmadığı söyleniyor, ve \\\"Bir cümlelik cevabınız\\\" alanında da ilaç yokluğu nedeninin dışlandığını görüyorum. Bu üç yer aynı nedeni anlatmıyor; jüri hangisinin savunduğunuz açıklama olduğunu soracaktır.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Bu tutum ev hekimliği rejiminin bir parçasıdır.\",\"tur\":\"belirsiz\",\"metin\":\"\\\"Ev hekimliği rejimi\\\" terimi metinde tanımlanmadan kullanılmış. Bu ifadenin neyi kapsadığını, hangi kaynaktan ya da kavramdan aldığınızı açıklamadan jüri ana iddianızı takip edemez.\"}\n{\"t\":\"is\",\"metin\":\"Önce hangi nedeni savunduğunuza karar verin: ilaç yokluğu mu, hekimin hastanın evini değiştirme isteği mi. Seçtiğiniz nedene göre \\\"Bir cümlelik cevabınız\\\" alanını ve bu paragrafı yeniden yazın, ardından üç defterdeki kenar notlarını bu nedenle karşılaştırıp hangisini desteklediğini kendi notlarınızla kontrol edin.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2368,
+        "cikis": 1940,
+        "dusunme": 1331
+      }
+    },
+    {
+      "ornek": "a8",
+      "kosu": 3,
+      "istem": "33ee3909e506",
+      "ham": "{\"t\":\"yorum\",\"alan\":\"A4\",\"alinti\":\"Aile hukuku alanında çalışan avukatlara, çocuğun görüşünü önemli bulup bulmadıklarını soran on soruluk bir anket göndereceğim\",\"tur\":\"eksik\",\"metin\":\"Yönteminiz, sorunuzdaki gerekçede çocuğun görüşünün ne işe yaradığını incelemek; ama anket avukatların tutumunu ölçüyor, kararları değil. Jüri, kararların gerekçelerinin hangi ölçütle inceleneceğini ve bu ölçütün sorunuzla nasıl eşleşeceğini soracak. Yöntem bölümünde karar metinlerinin nasıl seçileceğini ve gerekçede hangi ifadelerin çocuğun görüşü olarak sayılacağını yazmanız gerekiyor.\"}\n{\"t\":\"yorum\",\"alan\":\"A3\",\"alinti\":\"Görüşün gerekçedeki işi bu çalışmalarda sorulmuyor\",\"tur\":\"belirsiz\",\"metin\":\"\\\"Görüşün gerekçedeki işi\\\" ifadesi ne demek istediğinizi tam açmıyor. Sorunuzda \\\"nasıl kullanıyor\\\" diyorsunuz; bu, aktarma ile dayanak arasındaki farkı mı kastediyor? Bu ayrımı alan bölümünde tanımlamanız, bunu ölçebilecek bir kavram olarak açıklamanız gerekiyor.\"}\n{\"t\":\"is\",\"metin\":\"Tarama kaydınızı açıp iki çalışmanın hangi sorularla çocuğun görüşünü ele aldığını not edin; ardından sorunuzdaki \\\"kullanma\\\" kavramını bu çalışmalardaki kullanımdan ayırarak yeniden tanımlayın ve yöntemi karar metinleri üzerinden kurmak için hangi karar veri tabanlarının erişilebilir olduğunu, enstitünüzün ya da kütüphanenizin size nasıl erişim sağladığını sorun.\"}\n{\"t\":\"son\"}",
+      "finish": "stop",
+      "donenModel": "anthropic/claude-haiku-5.5",
+      "saglayici": "Claude Platform on AWS",
+      "usage": {
+        "giris": 2431,
+        "cikis": 733,
+        "dusunme": 0
+      }
+    }
+  ]
+}

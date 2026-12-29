@@ -179,6 +179,8 @@ services:
       KAZUIST_MODULLER: ${KAZUIST_MODULLER:-}
       # 1 lets students keep /kazu drafts in their account; stays empty until the legal texts are ready (ADR-0042).
       KAZUIST_KAZU_HESAP: ${KAZUIST_KAZU_HESAP:-}
+      # 0 closes Kazu's comments, a labelled trial (ADR-0049); empty is open.
+      KAZUIST_KAZU_YORUM: ${KAZUIST_KAZU_YORUM:-}
       # Accounts (ADR-0049): only 1 opens them; empty answers 404 on sign in, account and payment pages and on every
       # endpoint but health and version. The release without accounts has its own file, docker-compose.hesapsiz.yml.
       KAZUIST_HESAP: ${KAZUIST_HESAP:-}

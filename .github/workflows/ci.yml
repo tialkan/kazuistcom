@@ -506,6 +506,12 @@ jobs:
           $H logs --no-log-prefix maintenance > bakim-sonra.log
           diff bakim-once.log bakim-sonra.log
           if docker logs traefik-ci 2>&1 | grep gizli; then echo "Traefik wrote an address down"; exit 1; fi
+          # The lever for the day Kazu's comments have to close (ADR-0049): the same image, one value.
+          echo "KAZUIST_KAZU_YORUM=0" >> hesapsiz.env
+          $H up -d --wait --wait-timeout 120
+          KAZUIST_E2E_YORUM_KAPALI=1 KAZUIST_E2E_BASE_URL=http://localhost:3104 \
+            pnpm --dir tests/e2e exec playwright test specs/kazu-deneme.spec
+          node infra/scripts/yayin-denetimi.mjs http://localhost:3104 --surum "$GITHUB_SHA" --yorum-kapali --yalniz kapali,cerez
       - name: Lighthouse CI budgets (mobile; performance 90 and 70 on /, accessibility 95, SEO 90; LCP 2.5 s on /kazu)
         if: success() || failure()
         env:

@@ -5,6 +5,7 @@ import tr from '@kazuist/i18n/tr/kazu.json';
 import type { GorevId } from '../_cekirdek/istem.ts';
 import { bugun } from '../_cekirdek/yorum.ts';
 import { KURAL_CEVAPLARI, kuralOku, kuralYaz, type Kural, type KuralCevabi } from '../_cekirdek/yz-kayit.ts';
+import { useYorumAcik } from './yorum-acik.tsx';
 
 const K = tr.kural;
 /** Tells the other parts of the page; other tabs hear of it through the `storage` event. */
@@ -134,6 +135,7 @@ export function SabitSorular({
 
 /** The open job of a student who does not know the rule: what to ask, two rules we have read, and the answer. */
 export function KuralIsi() {
+  const yorumAcik = useYorumAcik();
   const { kural, cevapla } = useKural();
   const [ogrenildi, setOgrenildi] = useState(false);
   const sonuc = useRef<HTMLParagraphElement>(null);
@@ -147,7 +149,7 @@ export function KuralIsi() {
         {durumMetni(kural)}
       </p>
     );
-  if (kural?.cevap !== 'bilinmiyor') return null;
+  if (!yorumAcik || kural?.cevap !== 'bilinmiyor') return null;
   return (
     <details className="kural-is">
       <summary>{K.is.baslik}</summary>
