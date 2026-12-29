@@ -87,3 +87,9 @@ yeni karar içermez.
 | 2026-12-28 | Ölçüm eşikleri | 33 taslağa göre 18/21, 13/21 ve 37/60; oran aynı kaldı (orkestra kararı, başlangıç değeri) | `eval/danisman/esikler.json` |
 
 Onay bekleyen ADR'ler: 0033, 0038, 0039.
+
+## 2026-12-30: hesapsız ilk yayın ve yetki devri
+
+Tarık Hetzner ve yurt dışı barındırma sorusunu orkestraya bıraktı, yurt dışını kabul etti ve avukat dosyası için "onayladı" dedi. Karar ADR-0049'dadır.
+Avukatın soru soru yazılı cevabı elimizde değildir; bu söz bir sorunun cevabı ya da hukuki metinlerin yayın onayı sayılmaz. Hetzner'e
+standart sözleşme sorusu hesaplı yayına kadar ertelendi.
