@@ -35,6 +35,7 @@ import {
 } from '../_cekirdek/kural.ts';
 import { KazuYuzu } from './KazuYuzu.tsx';
 import { KuralDurumu, KuralSorusu, SabitSorular, useKural } from './Kural.tsx';
+import { useYorumAcik } from './yorum-acik.tsx';
 import { izinOku, izinYaz, kayitEkle, type Izin, type YzKaydi } from '../_cekirdek/yz-kayit.ts';
 
 const S = tr.sor;
@@ -69,19 +70,7 @@ const DURUM_METNI: Record<Durum, string> = {
   vazgecildi: S.vazgecildi,
 };
 
-/**
- * "Kazu'ya sor" (ADR-0041, FR-112): masks the given fields in the browser, shows what will be sent, and calls
- * OpenRouter with the student's key only on a click. Nothing here talks to Kazuist's server. The university's rule is
- * asked first, before the key: a student who may not use it should not be sent to buy one.
- */
-export function KazuyaSor({
-  gorev,
-  alanlar,
-  baglam,
-  dal,
-  cevap,
-  onCevap,
-}: {
+interface Girdi {
   gorev: GorevId;
   alanlar: Alan[];
   baglam: string;
@@ -90,7 +79,37 @@ export function KazuyaSor({
   cevap: Cevap | undefined;
   /** Runs when the answer arrives, maybe after this step was closed: the owner must merge it into its latest state. */
   onCevap: (c: Cevap) => void;
-}) {
+}
+
+/**
+ * Closed (KAZUIST_KAZU_YORUM=0): no rule question, key, button or earlier comment, only Kazuist's own fixed questions. The
+ * earlier comments stay in the student's work and backup.
+ */
+export function KazuyaSor(g: Girdi) {
+  if (useYorumAcik()) return <YorumBolumu {...g} />;
+  return (
+    <section className="kazu-sor" aria-label={tr.kural.sorularBaslik}>
+      <SabitSorular gorev={g.gorev} hukukDisi={!!g.dal?.hukukDisi} />
+    </section>
+  );
+}
+
+/** ADR-0049: a trial says so wherever a comment is asked for or shown. Nothing on the page can take it away. */
+function Deneme({ metin }: { metin: string }) {
+  return (
+    <p className="kazu-deneme" role="note">
+      <strong>{byok.deneme.etiket}</strong>
+      <span className="kazu-gizli">:</span> {metin}
+    </p>
+  );
+}
+
+/**
+ * "Kazu'ya sor" (ADR-0041, FR-112): masks the given fields in the browser, shows what will be sent, and calls
+ * OpenRouter with the student's key only on a click. Nothing here talks to Kazuist's server. The university's rule is
+ * asked first, before the key: a student who may not use it should not be sent to buy one.
+ */
+function YorumBolumu({ gorev, alanlar, baglam, dal, cevap, onCevap }: Girdi) {
   const kimlik = useId();
   const [ayar, setAyar] = useState<ByokSettings | null>(null);
   const [izin, setIzin] = useState<Izin | null>(null);
@@ -221,6 +240,7 @@ export function KazuyaSor({
       <h3 id={`${kimlik}-b`} ref={baslikRef} tabIndex={-1}>
         <KazuYuzu className="kazu-yuz" /> {S.baslik}
       </h3>
+      <Deneme metin={byok.deneme.istek} />
       {kural && !kuralDegisiyor ? (
         <KuralDurumu kural={kural} onDegistir={() => setKuralDegisiyor(true)} />
       ) : (
@@ -457,6 +477,7 @@ function Yorumlar({
   const alan = (ad: string) => alanlar.find((a) => a.ad === ad);
   return (
     <div className="kazu-yorumlar">
+      <Deneme metin={byok.deneme.yorumlar} />
       {c.yorumlar.length ? (
         <ol>
           {c.yorumlar.map((y, i) => {
@@ -491,10 +512,7 @@ function Yorumlar({
       ) : null}
       {c.isElendi ? <p className="kazu-soluk">{S.isElendi}</p> : null}
       {c.usul ? <p>{tr.kural.usul}</p> : null}
-      <p className="kazu-soluk">
-        {c.tarih ? `${gun(c.tarih)}, ${modelAdi(c.model)}. ` : ''}
-        {S.sinir}
-      </p>
+      {c.tarih ? <p className="kazu-soluk">{`${gun(c.tarih)}, ${modelAdi(c.model)}.`}</p> : null}
     </div>
   );
 }

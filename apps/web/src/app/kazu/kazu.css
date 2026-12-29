@@ -883,6 +883,14 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 .kazu-sor p {
   margin: 6px 0;
 }
+.kazu-deneme strong {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--kz-color-text);
+  border-radius: 999px;
+  font-size: 0.88em;
+}
 .kazu-sor__eylem {
   display: flex;
   flex-wrap: wrap;

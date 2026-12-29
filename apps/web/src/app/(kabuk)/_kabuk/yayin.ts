@@ -95,6 +95,20 @@ export const gorunenBelgeler = (env: Env = process.env) => hukukiBelgeler.filter
 export const kazuHesabiAcik = (env: Env = process.env) =>
   hesapAcik(env) && (!uretimMi(env) || env.KAZUIST_KAZU_HESAP === '1');
 
+/**
+ * Kazu's comments, the only thing a language model writes in /kazu (ADR-0049, item 8 and its note). Open as a labelled
+ * trial; KAZUIST_KAZU_YORUM=0 closes them the same day, without a rebuild: no comment is asked for or shown and what is
+ * left is the fixed list of questions. Any other value but 1 closes them too, so a mistyped one errs on the closed side.
+ */
+export const kazuYorumuAcik = (env: Env = process.env) =>
+  !env.KAZUIST_KAZU_YORUM || env.KAZUIST_KAZU_YORUM === '1';
+
+/**
+ * The key page (/hesap/yz-anahtari) goes with the comments, the only use of a key without accounts. With accounts it stays:
+ * the summary of /ara runs on the same key, and the account and payment pages link to it.
+ */
+export const anahtarSayfasiAcik = (env: Env = process.env) => kazuYorumuAcik(env) || hesapAcik(env);
+
 /** URL root of each deferred module. */
 export const ertelenenKokler: Record<ErtelenenModul, string> = {
   pratik: '/pratik',

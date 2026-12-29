@@ -76,6 +76,19 @@ test('a missing expected version is not measured, and an open index is judged by
     },
   ));
 
+test('with the comments closed the key page must be gone, and the other pages are still judged', () =>
+  site(
+    (req, res) => {
+      if (/^\/(hesap|giris|kayit|parola-sifirla|odeme|api)/.test(req.url)) res.statusCode = 404;
+      return res.end('ok');
+    },
+    async (address) => {
+      const names = ['kapali', 'cerez'];
+      assert.deepEqual(await results(address, { yorumKapali: true }, names), all(names, 'geçti'));
+      assert.deepEqual(await results(address, {}, names), { kapali: 'geçti', cerez: 'ölçülemedi' });
+    },
+  ));
+
 test('the command exits with 1 unless everything asked for passed, and 2 on a wrong argument', async () => {
   const run = (...a) =>
     new Promise((ok) =>

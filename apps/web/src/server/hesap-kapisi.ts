@@ -1,5 +1,6 @@
 import { subscribe } from 'node:diagnostics_channel';
 import type { IncomingMessage } from 'node:http';
+import { kazuYorumuAcik } from '../app/(kabuk)/_kabuk/yayin.ts';
 
 /**
  * The gate of the release without accounts (ADR-0049). While accounts are closed (`hesapAcik`, yayin.ts) every endpoint
@@ -14,7 +15,7 @@ import type { IncomingMessage } from 'node:http';
  * withPublic and authHandler (auth/).
  */
 export const ACIK_UCLAR: readonly string[] = ['/api/health', '/api/version'];
-/** Its key stays in the browser and it reads no session. */
+/** Its key stays in the browser and it reads no session. Closed with Kazu's comments, which are all it is for here. */
 export const ACIK_HESAP_SAYFASI = '/hesap/yz-anahtari';
 const KAPALI_KOKLER: ReadonlySet<string> = new Set(['giris', 'kayit', 'parola-sifirla', 'hesap', 'odeme']);
 
@@ -50,7 +51,8 @@ function bolumler(yol: string): string[] {
 export function kapaliHedef(url: string): string | null {
   const ham = url.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/?#]*/i, '').replace(/[?#].*$/s, '');
   // Only the plain spelling is open; Next.js takes a trailing slash off the page itself.
-  if (ACIK_UCLAR.includes(ham) || ham.replace(/\/$/, '') === ACIK_HESAP_SAYFASI) return null;
+  if (ACIK_UCLAR.includes(ham)) return null;
+  if (ham.replace(/\/$/, '') === ACIK_HESAP_SAYFASI && kazuYorumuAcik()) return null;
   const [kok = ''] = bolumler(ham);
   if (kok === 'api') return KAPALI_UC;
   return KAPALI_KOKLER.has(kok) ? KAPALI_SAYFA : null;
