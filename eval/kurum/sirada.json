@@ -1,0 +1,567 @@
+{
+  "istatistikKaynagi": "https://istatistik.yok.gov.tr/",
+  "istatistik": "Öğrenci İstatistikleri, Öğrenci Sayıları, Üniversite Bazında, 2025-2026; yüksek lisans tezsizi de içerir",
+  "okumaTarihi": "2026-12-30",
+  "universiteler": [
+    {
+      "sira": 1,
+      "ad": "YILDIZ TEKNİK ÜNİVERSİTESİ",
+      "yuksekLisans": 8076,
+      "doktora": 2666,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2024/09/20240902-3.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "2.9.2024/32650",
+        "sonDegisiklik": null,
+        "not": "Aramada sonraki değişiklik görülmedi."
+      }
+    },
+    {
+      "sira": 2,
+      "ad": "ATATÜRK ÜNİVERSİTESİ",
+      "yuksekLisans": 7738,
+      "doktora": 2015,
+      "kaynak": {
+        "url": "https://eski.atauni.edu.tr/yuklemeler/bdadc46c9f4a1aead8ada708b4dd7d76.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "17.7.2016/29773",
+        "sonDegisiklik": "24.10.2018",
+        "not": "Eksik: RG 24.7.2022 (20220724-1.htm) ve 11.4.2026/33221 (20260411-2.htm) işlenmemiş."
+      }
+    },
+    {
+      "sira": 3,
+      "ad": "MARMARA ÜNİVERSİTESİ",
+      "yuksekLisans": 6798,
+      "doktora": 2926,
+      "kaynak": {
+        "url": "https://ebe.marmara.edu.tr/dosya/ebe/28.02.2026.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "12.8.2024/32630",
+        "sonDegisiklik": "22.4.2026",
+        "not": "Enstitü sitesindeki kopya; son RG değişikliği işlenmiş."
+      }
+    },
+    {
+      "sira": 4,
+      "ad": "SAKARYA ÜNİVERSİTESİ",
+      "yuksekLisans": 7445,
+      "doktora": 1486,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2017/03/20170305-3.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "5.3.2017/29998",
+        "sonDegisiklik": null,
+        "not": "Ayrı değişiklik: RG 31.5.2019/30790 (20190531-3.htm)."
+      }
+    },
+    {
+      "sira": 5,
+      "ad": "GAZİ ÜNİVERSİTESİ",
+      "yuksekLisans": 5667,
+      "doktora": 2774,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2019/06/20190611-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "11.6.2019/30798",
+        "sonDegisiklik": null,
+        "not": "Ayrı değişiklik: RG 29.9.2020/31259 (20200929-2.htm). ogris sayfa 73628 eski 2013 metnidir."
+      }
+    },
+    {
+      "sira": 6,
+      "ad": "ORTA DOĞU TEKNİK ÜNİVERSİTESİ",
+      "yuksekLisans": 5445,
+      "doktora": 2701,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-5.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "28.12.2026/33474",
+        "sonDegisiklik": null,
+        "not": "Yeni yönetmelik; 21.9.2016/29834 tarihli olanı kaldırdı."
+      }
+    },
+    {
+      "sira": 7,
+      "ad": "HACETTEPE ÜNİVERSİTESİ",
+      "yuksekLisans": 4279,
+      "doktora": 3257,
+      "kaynak": {
+        "url": "https://ait.hacettepe.edu.tr/egitim/LisansustuEgitimOgretimveSinavYonetmeligi.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "26.11.2016/29900",
+        "sonDegisiklik": "25.4.2017",
+        "not": "Yenisi RG 25.10.2026/33411 (20261025-2.htm), 2026-2027 bahar başında yürürlüğe girer."
+      }
+    },
+    {
+      "sira": 8,
+      "ad": "KOCAELİ ÜNİVERSİTESİ",
+      "yuksekLisans": 5921,
+      "doktora": 1133,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/09/20230918-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "18.9.2023/32313",
+        "sonDegisiklik": null,
+        "not": "Ayrı değişiklik: RG 28.7.2024/32615 (20240728-4.htm)."
+      }
+    },
+    {
+      "sira": 9,
+      "ad": "SELÇUK ÜNİVERSİTESİ",
+      "yuksekLisans": 4847,
+      "doktora": 1344,
+      "kaynak": {
+        "url": "https://webadmin.selcuk.edu.tr/uploads//contents/egitim_bilimleri_enstitusu-enstitu/icerik/50582/Sel%C3%A7uk%20%C3%9Cniversitesi%20Lisans%C3%BCst%C3%BC%20E%C4%9Fitim%20ve%20%C3%96%C4%9Fretim%20Y%C3%B6netmeli%C4%9Fi_638941321975636237.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "21.9.2018/30542",
+        "sonDegisiklik": "11.1.2024",
+        "not": "2024 sonrası değişiklik aramada görülmedi."
+      }
+    },
+    {
+      "sira": 10,
+      "ad": "BURSA ULUDAĞ ÜNİVERSİTESİ",
+      "yuksekLisans": 4354,
+      "doktora": 1759,
+      "kaynak": {
+        "url": "https://resmigazete.gov.tr/eskiler/2020/06/20200628-21.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "28.6.2020/31169",
+        "sonDegisiklik": null,
+        "not": "Birleşik metin bulunamadı; aramada sonraki değişiklik görülmedi."
+      }
+    },
+    {
+      "sira": 11,
+      "ad": "EGE ÜNİVERSİTESİ",
+      "yuksekLisans": 3980,
+      "doktora": 1994,
+      "kaynak": {
+        "url": "https://oidb.ege.edu.tr/files/oidb/icerik/lisansustu_yonetmelik_20261018.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "5.11.2023/32360",
+        "sonDegisiklik": "18.10.2026",
+        "not": "Son RG değişikliği (33404) işlenmiş."
+      }
+    },
+    {
+      "sira": 12,
+      "ad": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
+      "yuksekLisans": 4707,
+      "doktora": 1078,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/06/20230625-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "25.6.2023/32232",
+        "sonDegisiklik": null,
+        "not": "Üniversite sitesi robots 403. Son görülen değişiklik RG 11.7.2026/33307; 2024-2025 değişiklikleri de var."
+      }
+    },
+    {
+      "sira": 13,
+      "ad": "DOKUZ EYLÜL ÜNİVERSİTESİ",
+      "yuksekLisans": 3927,
+      "doktora": 1813,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261007-2.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "7.10.2026/33393",
+        "sonDegisiklik": null,
+        "not": "Yeni yönetmelik; 15.8.2016/29802 kalktı. Aynı metin ogrenci.deu.edu.tr sitesinde de var."
+      }
+    },
+    {
+      "sira": 14,
+      "ad": "ANADOLU ÜNİVERSİTESİ",
+      "yuksekLisans": 4447,
+      "doktora": 1007,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231126-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "26.11.2023/32381",
+        "sonDegisiklik": null,
+        "not": "Aramada sonraki değişiklik görülmedi."
+      }
+    },
+    {
+      "sira": 15,
+      "ad": "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA",
+      "yuksekLisans": 3479,
+      "doktora": 1848,
+      "kaynak": {
+        "url": "https://cdn.iuc.edu.tr/FileHandler2.ashx?f=generatepdf.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "29.8.2018/30520",
+        "sonDegisiklik": "2.7.2020",
+        "not": "Eksik: RG 16.5.2023/32192 (20230516-1.htm) işlenmemiş."
+      }
+    },
+    {
+      "sira": 16,
+      "ad": "GAZİANTEP ÜNİVERSİTESİ",
+      "yuksekLisans": 4317,
+      "doktora": 725,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/08/20230806-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "6.8.2023/32271",
+        "sonDegisiklik": null,
+        "not": "Aramada sonraki değişiklik görülmedi."
+      }
+    },
+    {
+      "sira": 17,
+      "ad": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
+      "yuksekLisans": 3333,
+      "doktora": 1643,
+      "kaynak": {
+        "url": "https://hacibayram.edu.tr/api/files/1/Hac%C4%B1bayram%20AHBV/le(tr-TR)/Mevzuat/Lisansustu%20Egitim%20Ogretim%20Yonetmeligi%2012.09.2023.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "27.7.2022/31905",
+        "sonDegisiklik": null,
+        "not": "Dosya adı 12.09.2023; metinde değişiklik tarihi yok. Eksik: RG 1.8.2026/33327 (20260801-2.htm)."
+      }
+    },
+    {
+      "sira": 18,
+      "ad": "FIRAT ÜNİVERSİTESİ",
+      "yuksekLisans": 4066,
+      "doktora": 850,
+      "kaynak": {
+        "url": "https://www.firat.edu.tr/documents/general-documents/firat-universitesi-lisansustu-egitim-ogretim-ve-sinav-yonetmeligi.pdf",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "8.10.2017/30204",
+        "sonDegisiklik": null,
+        "not": "Ayrı değişiklik: RG 14.4.2025/32870 (firat.edu.tr/documents/1762844587.pdf)."
+      }
+    },
+    {
+      "sira": 19,
+      "ad": "ONDOKUZ MAYIS ÜNİVERSİTESİ",
+      "yuksekLisans": 3793,
+      "doktora": 1058,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/04/20260412-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "12.4.2026/33222",
+        "sonDegisiklik": null,
+        "not": "Yeni yönetmelik; 14.6.2021/31511 tarihli olanı kaldırdı."
+      }
+    },
+    {
+      "sira": 20,
+      "ad": "ÇUKUROVA ÜNİVERSİTESİ",
+      "yuksekLisans": 3241,
+      "doktora": 1278,
+      "kaynak": {
+        "url": "https://genelsekreterlik.cu.edu.tr/storage/Lisans%C3%BCst%C3%BCY%C3%B6netmelik.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "17.11.2021/31662",
+        "sonDegisiklik": "21.8.2022",
+        "not": "pdftotext bazı i harflerini düşürüyor; temiz metin RG 20211117-2.htm."
+      }
+    },
+    {
+      "sira": 21,
+      "ad": "AKDENİZ ÜNİVERSİTESİ",
+      "yuksekLisans": 3228,
+      "doktora": 1126,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/04/20260413-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "13.4.2026/33223",
+        "sonDegisiklik": null,
+        "not": "Yeni yönetmelik; 2016 tarihli (29819) metni kaldırdı."
+      }
+    },
+    {
+      "sira": 22,
+      "ad": "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ",
+      "yuksekLisans": 3435,
+      "doktora": 710,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2020/12/20201206-2.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "6.12.2020/31326",
+        "sonDegisiklik": null,
+        "not": "14.8.2021/31568 değişikliği işlenmemiş; comu.edu.tr bot denetimi yüzünden açılmadı."
+      }
+    },
+    {
+      "sira": 23,
+      "ad": "ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ",
+      "yuksekLisans": 3048,
+      "doktora": 1032,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2025/11/20251123-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "23.11.2025/33086",
+        "sonDegisiklik": null,
+        "not": "Yeni yönetmelik; aybu.edu.tr'deki PDF kaldırılan 2017 metnidir."
+      }
+    },
+    {
+      "sira": 24,
+      "ad": "VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ",
+      "yuksekLisans": 3454,
+      "doktora": 563,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/07/20230730-2.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "30.7.2023/32264",
+        "sonDegisiklik": null,
+        "not": "4.12.2024/32742 değişikliği (20241204-6.htm) işlenmemiş."
+      }
+    },
+    {
+      "sira": 25,
+      "ad": "KARABÜK ÜNİVERSİTESİ",
+      "yuksekLisans": 2995,
+      "doktora": 994,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240727-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "27.7.2024/32614",
+        "sonDegisiklik": null,
+        "not": "2020 metnini kaldırdı; üniversite kopyası: karabuk.edu.tr/belgeler/yonergeler/lisansustu.pdf"
+      }
+    },
+    {
+      "sira": 26,
+      "ad": "SİVAS CUMHURİYET ÜNİVERSİTESİ",
+      "yuksekLisans": 3392,
+      "doktora": 462,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/05/20260518-7.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "18.5.2026/33257",
+        "sonDegisiklik": null,
+        "not": "Yeni yönetmelik; 2019 tarihli (30910) metni kaldırdı."
+      }
+    },
+    {
+      "sira": 27,
+      "ad": "TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ",
+      "yuksekLisans": 3481,
+      "doktora": 277,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2022/06/20220613-3.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "13.6.2022/31865",
+        "sonDegisiklik": null,
+        "not": "Üniversitenin kalite PDF'i ilk yayım için 10.6.2020/31151 diyor; RG metniyle çelişkili."
+      }
+    },
+    {
+      "sira": 28,
+      "ad": "KARADENİZ TEKNİK ÜNİVERSİTESİ",
+      "yuksekLisans": 2871,
+      "doktora": 865,
+      "kaynak": {
+        "url": "https://www.ktu.edu.tr/dosyalar/sabe_mUGQu.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "25.8.2025/32997",
+        "sonDegisiklik": "20.4.2026",
+        "not": "16.11.2026/33432 değişikliği (20261116-3.htm) işlenmemiş."
+      }
+    },
+    {
+      "sira": 29,
+      "ad": "MANİSA CELÂL BAYAR ÜNİVERSİTESİ",
+      "yuksekLisans": 3113,
+      "doktora": 451,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2020/06/20200614-6.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "14.6.2020/31155",
+        "sonDegisiklik": null,
+        "not": "Aramada sonraki değişiklik bulunmadı; birleşik metne rastlanmadı."
+      }
+    },
+    {
+      "sira": 30,
+      "ad": "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ",
+      "yuksekLisans": 3084,
+      "doktora": 339,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2020/07/20200701-9.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "1.7.2020/31172",
+        "sonDegisiklik": null,
+        "not": "18.6.2023/32225 ve 1.7.2024/32589 değişiklikleri işlenmemiş."
+      }
+    },
+    {
+      "sira": 31,
+      "ad": "MERSİN ÜNİVERSİTESİ",
+      "yuksekLisans": 2829,
+      "doktora": 560,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260628-3.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "28.6.2026/33294",
+        "sonDegisiklik": null,
+        "not": "Yeni yönetmelik; 14.12.2025 tarihli (33107) metni kaldırdı."
+      }
+    },
+    {
+      "sira": 32,
+      "ad": "İNÖNÜ ÜNİVERSİTESİ",
+      "yuksekLisans": 2252,
+      "doktora": 938,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2022/10/20221017-1.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "17.10.2022/31986",
+        "sonDegisiklik": null,
+        "not": "Aramada sonraki değişiklik bulunmadı; birleşik metne rastlanmadı."
+      }
+    },
+    {
+      "sira": 33,
+      "ad": "ÜSKÜDAR ÜNİVERSİTESİ",
+      "yuksekLisans": 2857,
+      "doktora": 326,
+      "kaynak": {
+        "url": "https://uskudar.edu.tr/assets/uploads/sayfa/17/file/lisansustu-egitim-ogretim-ve-sinav-yonetmeligi-13-11-2023.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "29.3.2017/30022",
+        "sonDegisiklik": "28.8.2026",
+        "not": "Dosya adı 2023 diyor ama değişiklik tablosu 28.8.2026/33354'e kadar gidiyor."
+      }
+    },
+    {
+      "sira": 34,
+      "ad": "DİCLE ÜNİVERSİTESİ",
+      "yuksekLisans": 2388,
+      "doktora": 764,
+      "kaynak": {
+        "url": "https://services.dicle.edu.tr/dss/Documents/5d482faa-897b-48f3-bff4-99fd96c971c2.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "4.6.2017/30086",
+        "sonDegisiklik": "22.4.2026",
+        "not": "Son değişiklik sayısı 33232."
+      }
+    },
+    {
+      "sira": 35,
+      "ad": "AYDIN ADNAN MENDERES ÜNİVERSİTESİ",
+      "yuksekLisans": 2597,
+      "doktora": 525,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260720-2.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "20.7.2026/33315",
+        "sonDegisiklik": null,
+        "not": "Yeni yönetmelik; 28.7.2024 tarihli (32615) metni kaldırdı."
+      }
+    },
+    {
+      "sira": 36,
+      "ad": "ESKİŞEHİR OSMANGAZİ ÜNİVERSİTESİ",
+      "yuksekLisans": 2323,
+      "doktora": 747,
+      "kaynak": {
+        "url": "https://fbe.ogu.edu.tr/Storage/FenBilimleriEnstitusu/Uploads/ESOG%C3%9C_Y%C3%B6netmelik_21.07.2025de%C4%9Fi%C5%9Fiklikli.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "20.5.2019/30779",
+        "sonDegisiklik": "21.7.2025",
+        "not": "8.12.2026/33454 değişikliği (20261208-1.htm) işlenmemiş."
+      }
+    },
+    {
+      "sira": 37,
+      "ad": "KIRIKKALE ÜNİVERSİTESİ",
+      "yuksekLisans": 2649,
+      "doktora": 358,
+      "kaynak": {
+        "url": "https://panel.kku.edu.tr/Content/sbe/y%C3%B6netmelik%20(2020).pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "22.9.2019/30896",
+        "sonDegisiklik": "20.7.2020",
+        "not": "Aramada 2020 sonrası değişiklik bulunmadı."
+      }
+    },
+    {
+      "sira": 38,
+      "ad": "PAMUKKALE ÜNİVERSİTESİ",
+      "yuksekLisans": 2414,
+      "doktora": 548,
+      "kaynak": {
+        "url": "https://cdn.pau.edu.tr/APP/SYBS/152/3/Lisans%C3%BCst%C3%BC%20E%C4%9Fitim%20ve%20%C3%96%C4%9Fretim%20Y%C3%B6netmeli%C4%9Fi.pdf",
+        "tur": "birlesik",
+        "acildi": true,
+        "ilkRG": "26.10.2016/29869",
+        "sonDegisiklik": "14.10.2024",
+        "not": "Aramada 2024 sonrası değişiklik bulunmadı."
+      }
+    },
+    {
+      "sira": 39,
+      "ad": "BURSA TEKNİK ÜNİVERSİTESİ",
+      "yuksekLisans": 2549,
+      "doktora": 330,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2016/11/20161109-8.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "9.11.2016/29883",
+        "sonDegisiklik": null,
+        "not": "9.7.2026/33305 değişikliği işlenmemiş; ara değişiklikler doğrulanmadı."
+      }
+    },
+    {
+      "sira": 40,
+      "ad": "İZMİR KATİP ÇELEBİ ÜNİVERSİTESİ",
+      "yuksekLisans": 2356,
+      "doktora": 484,
+      "kaynak": {
+        "url": "https://www.resmigazete.gov.tr/eskiler/2016/09/20160927-9.htm",
+        "tur": "yayim",
+        "acildi": true,
+        "ilkRG": "27.9.2016/29840",
+        "sonDegisiklik": null,
+        "not": "6.6.2017/30088, 14.3.2020/31068, 7.7.2026/33303 değişiklikleri işlenmemiş; başka da olabilir."
+      }
+    }
+  ]
+}

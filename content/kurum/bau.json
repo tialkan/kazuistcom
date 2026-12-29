@@ -1,0 +1,889 @@
+{
+  "surum": 1,
+  "id": "bau",
+  "ad": "BAHÇEŞEHİR ÜNİVERSİTESİ",
+  "resmiSayfa": "https://bau.edu.tr/icerik/2711-proje-tez-duyurusu",
+  "tezKilavuzu": {
+    "url": "https://bau.edu.tr/icerik/2711-proje-tez-duyurusu",
+    "not": "Tez duyurusu sayfası; kılavuzun kendisi okunamadı."
+  },
+  "duzeyNotlari": {
+    "drl": "Okunan yönetmelik lisans derecesiyle doktora için ayrı süre yazmaz; süreleri enstitünüze sorun."
+  },
+  "kaynaklar": [
+    {
+      "id": "bau-yonetmelik",
+      "ad": "Bahçeşehir Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği (RG 2.3.2025/32829)",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/03/20250302-1.htm",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2025-03-02",
+      "sonDegisiklik": null,
+      "guncellik": "arama",
+      "guncellikNotu": "RG 14.5.2025/32900 dışında değişiklik arandı, bulunmadı; arama eksiksizliği kanıtlamaz.",
+      "hamSha256": "b98ebe47f06a9c211ff106054f8e5e33d5d5d44e513eb59de837a50bc7181e04",
+      "metinSha256": "eda4a8f251fb22924aedd794b42f4a865b123dc59929f64d6eb307e9dc3c2bbb",
+      "metinDepoda": true
+    },
+    {
+      "id": "bau-degisiklik-2025-05-14",
+      "ad": "Bahçeşehir Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinde Değişiklik (RG 14.5.2025/32900)",
+      "katman": "universite",
+      "birimler": null,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2025/05/20250514-4.htm",
+      "okumaTarihi": "2026-12-30",
+      "ilkTarih": "2025-05-14",
+      "sonDegisiklik": null,
+      "guncellik": "yayim-metni",
+      "guncellikNotu": "35 ve 48 inci maddeleri değiştirir; buradaki değerlerin hiçbirini etkilemez.",
+      "hamSha256": "9d9d49e4625af00b6a62239ac2c11176072a481ebd40b23fce332c8b9dedcbb6",
+      "metinSha256": "b82ea04ae66ae70aee1ff98252c49eee18f1c1d32907013e3482a9f6450f788b",
+      "metinDepoda": true
+    }
+  ],
+  "okumaTarihi": "2026-12-30",
+  "alanlar": {
+    "dersSuresi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda, en az 3,00 genel not ortalamasıyla tamamlamanız gerekir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "12/2",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini başarıyla tamamlayamayan ve genel not ortalaması 4,00 üzerinden 3,00’ten az olan veya bu süre içerisinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içerisinde ise tez çalışmasında başarılı olamayan öğrencinin Üniversite ile ilişiği kesilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda, en az 3,00 genel not ortalamasıyla tamamlamanız gerekir.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "22/2",
+            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi dört yarıyıldır. Bu süre içinde kredili derslerini başarıyla tamamlayamayan veya 4,00 üzerinden en az 3,00 genel not ortalamasını sağlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktora süresini giriş derecesine göre ayırmıyor; lisans derecesiyle girenlerin süresi açık değil."
+      }
+    },
+    "normalSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi dört yarıyıldır; bilimsel hazırlıkta geçen süre buna girmez.",
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "12/1",
+            "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kaydolduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programın süresi sekiz yarıyıldır; bilimsel hazırlıkta geçen süre buna girmez.",
+            "sayi": 8,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "22/1",
+            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç öğrencinin kaydolduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlanma süresi ise on iki yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktora süresini giriş derecesine göre ayırmıyor; lisans derecesiyle girenlerin süresi açık değil."
+      }
+    },
+    "azamiSure": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok altı yarıyılda tamamlarsınız; kayıt yaptırmadığınız yarıyıllar da sayılır, bilimsel hazırlık sayılmaz.",
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "12/1",
+            "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kaydolduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en çok on iki yarıyılda tamamlarsınız; kayıt yaptırmadığınız yarıyıllar da sayılır, bilimsel hazırlık sayılmaz.",
+            "sayi": 12,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "22/1",
+            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç öğrencinin kaydolduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlanma süresi ise on iki yarıyıldır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktora süresini giriş derecesine göre ayırmıyor; lisans derecesiyle girenlerin süresi açık değil."
+      }
+    },
+    "danismanAtama": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "11/3",
+            "alinti": "Tezli yüksek lisans programında, Enstitü anabilim/anasanat dalı koordinatörlüğü her öğrenci için Üniversite kadrosunda bulunan bir tez danışmanını en geç birinci yarıyılın sonuna kadar atar. Öğrenci, danışmanıyla beraber belirlediği tez konusunu da en geç ikinci yarıyılın sonuna kadar Enstitüye önerir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      }
+    },
+    "tezKonusu": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Danışmanınızla belirlediğiniz tez konusunu en geç ikinci yarıyılın sonuna kadar Enstitüye önerirsiniz.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "11/3",
+            "alinti": "Tezli yüksek lisans programında, Enstitü anabilim/anasanat dalı koordinatörlüğü her öğrenci için Üniversite kadrosunda bulunan bir tez danışmanını en geç birinci yarıyılın sonuna kadar atar. Öğrenci, danışmanıyla beraber belirlediği tez konusunu da en geç ikinci yarıyılın sonuna kadar Enstitüye önerir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      }
+    },
+    "tezOnerisi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "26/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "26/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "seminer": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programda bir seminer dersi zorunludur; kredisizdir, başarılı ya da başarısız olarak değerlendirilir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "11/2",
+            "alinti": "Tezli yüksek lisans programı, en az yedi ders, bir seminer dersi ve tez çalışması içerecek şekilde ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla toplam en az yirmi bir ulusal kredi ve 120 AKTS’den oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer zorunludur; yeterlik sınavına girmeden önce seminerinizi başarıyla tamamlamanız gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "24/1",
+            "alinti": "Yeterlik sınavı, kredili derslerini ağırlıklı not ortalaması en az 3,00 olacak şekilde ve seminerini başarıyla tamamlayan öğrencinin alanındaki temel konular ve kavramlar ile doktora çalışmasıyla ilgili bağımsız bir araştırmayı yürütebilme yeterliliğine sahip olup olmadığını ölçen bir sınavdır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer zorunludur; yeterlik sınavına girmeden önce seminerinizi başarıyla tamamlamanız gerekir.",
+            "sayi": null,
+            "birim": null,
+            "kod": "zorunlu",
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "24/1",
+            "alinti": "Yeterlik sınavı, kredili derslerini ağırlıklı not ortalaması en az 3,00 olacak şekilde ve seminerini başarıyla tamamlayan öğrencinin alanındaki temel konular ve kavramlar ile doktora çalışmasıyla ilgili bağımsız bir araştırmayı yürütebilme yeterliliğine sahip olup olmadığını ölçen bir sınavdır."
+          }
+        ]
+      }
+    },
+    "kredi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Programı en az 21 ulusal krediyle tamamlarsınız.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "11/2",
+            "alinti": "Tezli yüksek lisans programı, en az yedi ders, bir seminer dersi ve tez çalışması içerecek şekilde ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla toplam en az yirmi bir ulusal kredi ve 120 AKTS’den oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Derslerinizin toplamı en az 21 kredi olmalıdır.",
+            "sayi": 21,
+            "birim": "kredi",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/3",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi, güz ve bahar yarıyıllarını kapsayan iki dönem için 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS’den oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      }
+    },
+    "dersSayisi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dersi dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "11/2",
+            "alinti": "Tezli yüksek lisans programı, en az yedi ders, bir seminer dersi ve tez çalışması içerecek şekilde ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla toplam en az yirmi bir ulusal kredi ve 120 AKTS’den oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/3",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi, güz ve bahar yarıyıllarını kapsayan iki dönem için 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS’den oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      }
+    },
+    "akts": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Program toplam en az 120 AKTS'dir.",
+            "sayi": 120,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "11/2",
+            "alinti": "Tezli yüksek lisans programı, en az yedi ders, bir seminer dersi ve tez çalışması içerecek şekilde ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla toplam en az yirmi bir ulusal kredi ve 120 AKTS’den oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Program en az 240 AKTS'dir.",
+            "sayi": 240,
+            "birim": "akts",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/3",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi, güz ve bahar yarıyıllarını kapsayan iki dönem için 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS’den oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      }
+    },
+    "yeterlikSuresi": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur; yeterlik dersine de bu süre içinde kayıt yaptırmanız gerekir.",
+            "sayi": 5,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "24/2",
+            "alinti": "Ancak, öğrenci en geç beşinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır. Bu süreler içerisinde yeterlik dersine kayıt yaptırmayan öğrencinin ilişiği kesilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktora süresini giriş derecesine göre ayırmıyor; lisans derecesiyle girenlerin süresi açık değil."
+      }
+    },
+    "tezIzleme": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez izleme komiteniz, ocak-haziran ve temmuz-aralık arasında birer defa olmak üzere yılda en az iki kez toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "26/4",
+            "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez toplanır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tez izleme komiteniz, ocak-haziran ve temmuz-aralık arasında birer defa olmak üzere yılda en az iki kez toplanır.",
+            "sayi": 2,
+            "birim": "yilda-kez",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "26/4",
+            "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez toplanır."
+          }
+        ]
+      }
+    },
+    "tezIzlemeRaporu": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin sonuçlanması için en fazla altı ay aralıklarla en az üç başarılı tez izleme raporu gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "27/3",
+            "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en fazla altı ay aralıklarla en az her birinden başarılı üç tez izleme komitesi raporu sunulması gerekir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin sonuçlanması için en fazla altı ay aralıklarla en az üç başarılı tez izleme raporu gerekir.",
+            "sayi": 3,
+            "birim": "rapor",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "27/3",
+            "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en fazla altı ay aralıklarla en az her birinden başarılı üç tez izleme komitesi raporu sunulması gerekir."
+          }
+        ]
+      }
+    },
+    "yayinSarti": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      }
+    },
+    "benzerlik": {
+      "yl": {
+        "durum": "okunmadi",
+        "neden": "Yönetmelikte oran yok; oranı koyabilecek öğrenci el kitabı ve tez kılavuzu okunamadı."
+      },
+      "dr": {
+        "durum": "okunmadi",
+        "neden": "Yönetmelikte oran yok; oranı koyabilecek öğrenci el kitabı ve tez kılavuzu okunamadı."
+      },
+      "drl": {
+        "durum": "okunmadi",
+        "neden": "Yönetmelikte oran yok; oranı koyabilecek öğrenci el kitabı ve tez kılavuzu okunamadı."
+      }
+    },
+    "teslimSavunma": {
+      "yl": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik (14/5) savunma için akademik takvimdeki tarih aralığına gönderir, süre yazmaz."
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanıp sizi tez savunmasına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "27/5",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanıp sizi tez savunmasına alır.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "27/5",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+          }
+        ]
+      }
+    },
+    "juri": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz üç veya beş üyeden oluşur; biri danışmanınızdır, en az biri Üniversite dışındandır.",
+            "sayi": 3,
+            "sayilar": [3, 5],
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "14/3",
+            "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz danışman dâhil beş üyeden oluşur; en az ikisi Üniversite dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "27/4",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Danışmanın oy hakkı olup olmadığı hususunda Enstitü Yönetim Kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Jüriniz danışman dâhil beş üyeden oluşur; en az ikisi Üniversite dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
+            "sayi": 5,
+            "birim": "uye",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "27/4",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Danışmanın oy hakkı olup olmadığı hususunda Enstitü Yönetim Kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+          }
+        ]
+      }
+    },
+    "duzeltme": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse en geç üç ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 3,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "14/9",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse en geç altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "27/6",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Düzeltme kararı verilirse en geç altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
+            "sayi": 6,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "27/6",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+          }
+        ]
+      }
+    },
+    "savunmaSonrasi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin ciltli ve elektronik kopyalarını sınav tarihinden itibaren bir ay içinde teslim edersiniz; talebinizle Enstitü Yönetim Kurulu süreyi uzatabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "15/1",
+            "alinti": "şekil yönünden uygun bulunan yüksek lisans tezinin ciltlenmiş en az üç kopyasını, iki kopya elektronik formunu, tez tutanak ve onay formlarını tez sınavına giriş tarihinden itibaren bir ay içinde Enstitüye teslim etmiş olması kaydıyla tezli yüksek lisans diploması verilir. Enstitü Yönetim Kurulu öğrenci talebi halinde bu süreyi uzatabilir."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin ciltli ve dijital kopyalarını sınav tarihinden itibaren bir ay içinde teslim edersiniz; başvurunuzla en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "28/2",
+            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını ve tezin dijital ortamdaki iki kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde Enstitüye teslim eden ve tezi şekil yönünden uygun bulunan öğrenci doktora diploması almaya hak kazanır. Enstitü Yönetim Kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Tezinizin ciltli ve dijital kopyalarını sınav tarihinden itibaren bir ay içinde teslim edersiniz; başvurunuzla en fazla bir ay daha uzatılabilir.",
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "28/2",
+            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını ve tezin dijital ortamdaki iki kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde Enstitüye teslim eden ve tezi şekil yönünden uygun bulunan öğrenci doktora diploması almaya hak kazanır. Enstitü Yönetim Kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir."
+          }
+        ]
+      }
+    },
+    "tezDili": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      }
+    },
+    "yapayZeka": {
+      "yl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "dr": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      },
+      "drl": {
+        "durum": "metinde-yok",
+        "bakilan": ["bau-yonetmelik", "bau-degisiklik-2025-05-14"]
+      }
+    },
+    "kayitDondurma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Geçerli bir sebeple en fazla iki yarıyıl kayıt dondurabilirsiniz; zorunlu hallerde uzatılabilir; dondurulan süre azami süreden sayılmaz.",
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "43/2-a",
+            "alinti": "Geçerli sebepler nedeniyle tezsiz yüksek lisans öğrencileri öğrenim süresince en fazla bir yarıyıl, tezli yüksek lisans öğrencileri en fazla iki yarıyıl ve doktora öğrencileri en fazla üç yarıyıl kayıt dondurabilirler. Zorunlu hallerde Üniversite Yönetim Kurulu kararı ile bu süreler uzatılabilir. Kayıt dondurularak geçirilen süreler azami öğrenim süresinden sayılmaz."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Geçerli bir sebeple en fazla üç yarıyıl kayıt dondurabilirsiniz; zorunlu hallerde uzatılabilir; dondurulan süre azami süreden sayılmaz.",
+            "sayi": 3,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "43/2-a",
+            "alinti": "Geçerli sebepler nedeniyle tezsiz yüksek lisans öğrencileri öğrenim süresince en fazla bir yarıyıl, tezli yüksek lisans öğrencileri en fazla iki yarıyıl ve doktora öğrencileri en fazla üç yarıyıl kayıt dondurabilirler. Zorunlu hallerde Üniversite Yönetim Kurulu kararı ile bu süreler uzatılabilir. Kayıt dondurularak geçirilen süreler azami öğrenim süresinden sayılmaz."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Geçerli bir sebeple en fazla üç yarıyıl kayıt dondurabilirsiniz; zorunlu hallerde uzatılabilir; dondurulan süre azami süreden sayılmaz.",
+            "sayi": 3,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "bau-yonetmelik",
+            "madde": "43/2-a",
+            "alinti": "Geçerli sebepler nedeniyle tezsiz yüksek lisans öğrencileri öğrenim süresince en fazla bir yarıyıl, tezli yüksek lisans öğrencileri en fazla iki yarıyıl ve doktora öğrencileri en fazla üç yarıyıl kayıt dondurabilirler. Zorunlu hallerde Üniversite Yönetim Kurulu kararı ile bu süreler uzatılabilir. Kayıt dondurularak geçirilen süreler azami öğrenim süresinden sayılmaz."
+          }
+        ]
+      }
+    }
+  }
+}

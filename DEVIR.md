@@ -1,3 +1,12 @@
+## 30 Aralık 2026, universite-yonetmelikleri: ilk altı üniversitenin kuralları (kurum/veri-1)
+
+- `content/kurum/`: 223 yükseköğretim kurumunun listesi ve altı üniversitenin kuralları (Ankara, İstanbul, İTÜ, ASBÜ, Bahçeşehir, Erciyes).
+  Arayüz `content/kurum/index.ts`'ten `LISTE`, `KURALLAR`, `kural()` ve `enstituler()` okur; paket tek parça yüklenir.
+- JSON'lar elle düzenlenmez, `eval/kurum/birlestir.ts` iki bağımsız okumadan üretir. Ayrışanlar `eval/kurum/ayrismalar.json`'dadır.
+- `metinde-yok` "kural yok" demek değildir. `uygulanir` ve `eksikler` değerin yanında gösterilmelidir: kural kayıt yılına göre değişir.
+- `eval/kurum` testi henüz CI'da koşmuyor (`docs/istekler/universite-yonetmelikleri-ci-ve-sahiplik.md`). 389 alıntının 94'ü yalnız yerelde
+  denetlenebilir. Yöntem, tuzaklar ve sonraki 40 üniversite: `docs/uzmanlik/universite-yonetmelikleri.md`.
+
 ## 28 Aralık 2026, orkestra: eleştiri turunun kapanışı (#194, #196)
 
 - Yayından önce kod tarafında bilinen kritik, yüksek ya da orta bulgu yok. Sıradaki iş gerçek modelle ölçümdür (1.5, H10); anahtar bekler.
