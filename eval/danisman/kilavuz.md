@@ -1,4 +1,4 @@
-# Etiketleme kılavuzu (set 30-4)
+# Etiketleme kılavuzu (set 30-5)
 
 İki okur bütün yorumları birbirinden bağımsız etiketler. Her soruya yalnız evet (`true`) ya da hayır (`false`) yazılır; puan
 verilmez. Karar veremediğiniz yeri `null` bırakın ve not alın: boş etiket ölçümü "ölçülmedi" yapar, tahmin ise yanlış
