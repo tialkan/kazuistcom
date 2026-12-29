@@ -4,20 +4,30 @@ import { acilis } from './acilis.ts';
 import { kayitYeriniAc } from './kayit-yeri.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
 
-const ham = () => {
+const ham = (anahtar: string) => {
   try {
-    return window.localStorage.getItem(YOL_ANAHTARI);
+    return window.localStorage.getItem(anahtar);
   } catch {
     return null;
   }
 };
 
 /**
- * Opens a backup file from the road map with the rules of the desk (acilis.ts). True when the journey stored here is
- * another one now. A draft in the file is stored too, and the student is told where it is.
+ * Opens a backup file from the road map or the topic page with the rules of the desk (acilis.ts). True when the record of
+ * `anahtar`, the journey unless said otherwise, is another one now. A draft in the file is stored too, and the student is
+ * told where it is. One file may bring several things: every sentence about them is kept.
  */
-export async function yoldanYedekAc(dosya: File, mesaj: (m: string) => void): Promise<boolean> {
-  const once = ham();
+export async function yoldanYedekAc(
+  dosya: File,
+  soyle: (m: string) => void,
+  anahtar = YOL_ANAHTARI,
+): Promise<boolean> {
+  const once = ham(anahtar);
+  const soylenen: string[] = [];
+  const mesaj = (m: string) => {
+    soylenen.push(m);
+    soyle(soylenen.join(' '));
+  };
   let taslak = false;
   const { yerel, kilit } = await kayitYeriniAc(() => null);
   try {
@@ -27,7 +37,7 @@ export async function yoldanYedekAc(dosya: File, mesaj: (m: string) => void): Pr
     kilit.kapat();
   }
   if (taslak) mesaj(tr.yol.yedek.taslakAcildi);
-  return ham() !== once;
+  return ham(anahtar) !== once;
 }
 
 /**

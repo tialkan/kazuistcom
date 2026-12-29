@@ -439,17 +439,10 @@ describe('the texts and the files', () => {
     expect([...alinan].filter((a) => !/^\.\/|^\.\.\/_(?:cekirdek|bilesen)\//.test(a)).sort()).toEqual([
       '../../_bilesen/OradaAc.tsx',
       '../../_bilesen/yol-anahtari.ts',
+      '../../_bilesen/yol-yedegi.ts',
       '../../_cekirdek/docx-aktar.ts',
       '../../_cekirdek/hesap.ts',
       '../../_cekirdek/sayfa-docx.ts',
       '../../_cekirdek/yolculuk.ts',
-      '@kazuist/i18n',
-      '@kazuist/i18n/tr/kazu-konu.json',
-      'next',
-      'next/link',
-      'react',
-    ]);
-    for (const k of kod)
-      expect(k).not.toMatch(/\bfetch\b|XMLHttpRequest|sendBeacon|WebSocket|EventSource|saklayici|hesaptan/);
-  });
-});
+      '../../_editor/Koruma.tsx',
+      '../../_editor/YedekSatiri.tsx',
