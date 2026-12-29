@@ -76,7 +76,13 @@
       "tanimaz": "Yedekte bu sayfanın tanımadığı içerik var: {turler}. Hiçbir şey değiştirilmedi.",
       "yazilamadi": "Yedek bu tarayıcıya yazılamadı. Tarayıcıda yer açıp yeniden deneyin."
     },
-    "yolDegisti": "Yol haritanız bu sırada başka bir sekmede değişti, yedekteki açılmadı. Yeniden deneyin."
+    "yolDegisti": "Yol haritanız bu sırada başka bir sekmede değişti, yedekteki açılmadı. Yeniden deneyin.",
+    "konuOnay": "Bu tarayıcıda aday konularınız var. Yedektekiler ({tarih}) onlara eklensin mi? Buradaki hiçbir cevap silinmez; yedekte başka türlü yazılmış cevaplar konu bulma sayfasında \"Ayrı kalan yazılar\" altında durur.",
+    "konu": {
+      "eklendi": "Yedekteki aday konularınız bu tarayıcıya alındı; konu bulma sayfasında duruyor.",
+      "kopya": "Açılamayan bir konu kaydınızın kopyası da bu tarayıcıya alındı; konu bulma sayfasının ilk sorusunda indirebilirsiniz.",
+      "ayni": "Yedekteki aday konularınız bu tarayıcıda zaten var."
+    }
   },
   "ayrilan": {
     "baslik": "Ayrı kalan kopyalar",

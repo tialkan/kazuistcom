@@ -33,7 +33,8 @@ export default defineConfig({
       ? [
           {
             name: 'webkit',
-            testMatch: /kazu-(yapistirma|basliklar|duzeltme|veri|yol-sekme)\.spec\.ts|yenileme\.spec\.ts/,
+            testMatch:
+              /kazu-(yapistirma|basliklar|duzeltme|veri|yol-sekme|konu-yedegi)\.spec\.ts|yenileme\.spec\.ts/,
             use: { ...devices['Desktop Safari'] },
           },
         ]

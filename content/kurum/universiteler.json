@@ -1,0 +1,1588 @@
+{
+  "kaynaklar": [
+    {
+      "tur": "devlet",
+      "url": "https://www.yok.gov.tr/tr/university?type=1",
+      "sayi": 129
+    },
+    {
+      "tur": "vakif",
+      "url": "https://www.yok.gov.tr/tr/university?type=2",
+      "sayi": 74
+    },
+    {
+      "tur": "kktc",
+      "url": "https://www.yok.gov.tr/tr/university?type=6",
+      "sayi": 16
+    },
+    {
+      "tur": "vakif-myo",
+      "url": "https://www.yok.gov.tr/tr/university?type=3",
+      "sayi": 4
+    }
+  ],
+  "okumaTarihi": "2026-12-30",
+  "universiteler": [
+    {
+      "ad": "ABDULLAH GÜL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KAYSERİ",
+      "site": "https://www.agu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ADANA ALPARSLAN TÜRKEŞ BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ADANA",
+      "site": "https://www.atu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ADIYAMAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ADIYAMAN",
+      "site": "https://www.adiyaman.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "AFYON KOCATEPE ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "AFYONKARAHİSAR",
+      "site": "https://www.aku.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "AFYONKARAHİSAR",
+      "site": "https://www.afsu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "AKDENİZ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANTALYA",
+      "site": "https://www.akdeniz.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "AKSARAY ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "AKSARAY",
+      "site": "https://www.aksaray.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ALANYA ALAADDİN KEYKUBAT ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANTALYA",
+      "site": "https://www.alanya.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "AMASYA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "AMASYA",
+      "site": "https://www.amasya.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ANADOLU ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ESKİŞEHİR",
+      "site": "https://www.anadolu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://hacibayram.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ANKARA MÜZİK VE GÜZEL SANATLAR ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://www.mgu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ANKARA SOSYAL BİLİMLER ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://www.asbu.edu.tr/",
+      "kural": "asbu"
+    },
+    {
+      "ad": "ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://www.aybu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ANKARA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://www.ankara.edu.tr",
+      "kural": "ankara"
+    },
+    {
+      "ad": "ARDAHAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ARDAHAN",
+      "site": "https://www.ardahan.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ARTVİN ÇORUH ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ARTVİN",
+      "site": "https://www.artvin.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ATATÜRK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ERZURUM",
+      "site": "https://www.atauni.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "AYDIN ADNAN MENDERES ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "AYDIN",
+      "site": "https://www.adu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "AĞRI",
+      "site": "https://www.agri.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BALIKESİR ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BALIKESİR",
+      "site": "https://www.balikesir.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BALIKESİR",
+      "site": "https://www.bandirma.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BARTIN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BARTIN",
+      "site": "https://www.bartin.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "BATMAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BATMAN",
+      "site": "https://www.batman.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BAYBURT ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BAYBURT",
+      "site": "https://bayburt.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BOLU ABANT İZZET BAYSAL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BOLU",
+      "site": "https://www.ibu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "BOĞAZİÇİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.bogazici.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BURDUR",
+      "site": "https://www.mehmetakif.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BURSA TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BURSA",
+      "site": "https://btu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "BURSA ULUDAĞ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BURSA",
+      "site": "https://www.uludag.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BİLECİK",
+      "site": "https://www.bilecik.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "BİNGÖL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BİNGÖL",
+      "site": "https://www.bingol.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BİTLİS EREN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "BİTLİS",
+      "site": "https://www.beu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "DOKUZ EYLÜL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İZMİR",
+      "site": "https://www.deu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "DÜZCE ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "DÜZCE",
+      "site": "https://www.duzce.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "DİCLE ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "DİYARBAKIR",
+      "site": "https://www.dicle.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "EGE ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İZMİR",
+      "site": "https://www.ege.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ERCİYES ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KAYSERİ",
+      "site": "https://www.erciyes.edu.tr",
+      "kural": "erciyes"
+    },
+    {
+      "ad": "ERZURUM TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ERZURUM",
+      "site": "https://www.erzurum.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ERZİNCAN BİNALİ YILDIRIM ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ERZİNCAN",
+      "site": "https://www.ebyu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ESKİŞEHİR OSMANGAZİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ESKİŞEHİR",
+      "site": "https://www.ogu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ESKİŞEHİR",
+      "site": "https://www.eskisehir.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "FIRAT ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ELAZIĞ",
+      "site": "https://www.firat.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "GALATASARAY ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.gsu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "GAZİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://gazi.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "GAZİANTEP ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "GAZİANTEP",
+      "site": "https://www.gantep.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "GAZİANTEP",
+      "site": "https://www.gibtu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "GEBZE TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KOCAELİ",
+      "site": "https://www.gtu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "GÜMÜŞHANE ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "GÜMÜŞHANE",
+      "site": "https://www.gumushane.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "GİRESUN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "GİRESUN",
+      "site": "https://www.giresun.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "HACETTEPE ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://hacettepe.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "HAKKARİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "HAKKARİ",
+      "site": "https://www.hakkari.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "HARRAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ŞANLIURFA",
+      "site": "https://www.harran.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "HATAY MUSTAFA KEMAL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "HATAY",
+      "site": "https://www.mku.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "HİTİT ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ÇORUM",
+      "site": "https://www.hitit.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ISPARTA UYGULAMALI BİLİMLER ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ISPARTA",
+      "site": "https://isparta.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "IĞDIR ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "IĞDIR",
+      "site": "https://www.igdir.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KAFKAS ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KARS",
+      "site": "https://www.kafkas.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KAHRAMANMARAŞ",
+      "site": "https://www.ksu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KARABÜK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KARABÜK",
+      "site": "https://www.karabuk.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "KARADENİZ TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "TRABZON",
+      "site": "https://www.ktu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KARAMAN",
+      "site": "https://www.kmu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KASTAMONU ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KASTAMONU",
+      "site": "https://www.kastamonu.edu.tr/index.php/tr/",
+      "kural": null
+    },
+    {
+      "ad": "KAYSERİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KAYSERİ",
+      "site": "https://www.kayseri.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KIRIKKALE ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KIRIKKALE",
+      "site": "https://kku.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KIRKLARELİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KIRKLARELİ",
+      "site": "https://www.klu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KIRŞEHİR",
+      "site": "https://www.ahievran.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KOCAELİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KOCAELİ",
+      "site": "https://www.kocaeli.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "KONYA TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KONYA",
+      "site": "https://www.ktun.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KÜTAHYA",
+      "site": "https://dpu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KÜTAHYA",
+      "site": "https://www.ksbu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "KİLİS 7 ARALIK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KİLİS",
+      "site": "https://www.kilis.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "MALATYA",
+      "site": "https://www.ozal.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "MANİSA CELAL BAYAR ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "MANİSA",
+      "site": "https://www.cbu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "MARDİN ARTUKLU ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "MARDİN",
+      "site": "https://www.artuklu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "MARMARA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.marmara.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "MERSİN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "MERSİN",
+      "site": "https://www.mersin.edu.tr/idari/genel-sekreterlik",
+      "kural": null
+    },
+    {
+      "ad": "MUNZUR ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "TUNCELİ",
+      "site": "https://www.munzur.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "MUĞLA SITKI KOÇMAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "MUĞLA",
+      "site": "https://www.mu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "MUŞ ALPARSLAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "MUŞ",
+      "site": "https://www.alparslan.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "MİMAR SİNAN GÜZEL SANATLAR ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.msgsu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KONYA",
+      "site": "https://www.erbakan.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "NEVŞEHİR",
+      "site": "https://www.nevsehir.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "NİĞDE ÖMER HALİSDEMİR ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "NİĞDE",
+      "site": "https://www.ohu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ONDOKUZ MAYIS ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "SAMSUN",
+      "site": "https://www.omu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ORDU ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ORDU",
+      "site": "https://www.odu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ORTA DOĞU TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://www.metu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "OSMANİYE KORKUT ATA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "OSMANİYE",
+      "site": "https://www.osmaniye.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "PAMUKKALE ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "DENİZLİ",
+      "site": "https://www.pau.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "RECEP TAYYİP ERDOĞAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "RİZE",
+      "site": "https://erdogan.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "SAKARYA UYGULAMALI BİLİMLER ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "SAKARYA",
+      "site": "https://www.subu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "SAKARYA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "SAKARYA",
+      "site": "https://www.sakarya.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "SAMSUN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "SAMSUN",
+      "site": "https://www.samsun.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.sbu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "SELÇUK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KONYA",
+      "site": "https://www.selcuk.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "SÜLEYMAN DEMİREL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ISPARTA",
+      "site": "https://www.sdu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "SİNOP ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "SİNOP",
+      "site": "https://www.sinop.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "SİVAS BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "SİVAS",
+      "site": "https://www.sivas.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "SİVAS CUMHURİYET ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "SİVAS",
+      "site": "https://www.cumhuriyet.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "SİİRT ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "SİİRT",
+      "site": "https://siirt.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TARSUS ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "MERSİN",
+      "site": "https://www.tarsus.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TEKİRDAĞ NAMIK KEMAL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "TEKİRDAĞ",
+      "site": "https://www.nku.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "TOKAT",
+      "site": "https://www.gop.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TRABZON ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "TRABZON",
+      "site": "https://www.trabzon.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TRAKYA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "EDİRNE",
+      "site": "https://www.trakya.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "TÜRK-ALMAN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.tau.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "TÜRK-JAPON BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ANKARA",
+      "site": "https://tju.edu.tr/tr",
+      "kural": null
+    },
+    {
+      "ad": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.tibu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "UŞAK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "UŞAK",
+      "site": "https://www.usak.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "VAN",
+      "site": "https://www.yyu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "YALOVA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "YALOVA",
+      "site": "https://www.yalova.edu.tr/rektorluk",
+      "kural": null
+    },
+    {
+      "ad": "YILDIZ TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.yildiz.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "YOZGAT BOZOK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "YOZGAT",
+      "site": "https://www.bozok.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ZONGULDAK BÜLENT ECEVİT ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ZONGULDAK",
+      "site": "https://www.beun.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ÇANAKKALE",
+      "site": "https://www.comu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ÇANKIRI KARATEKİN ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ÇANKIRI",
+      "site": "https://www.karatekin.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ÇUKUROVA ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ADANA",
+      "site": "https://www.cu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İNÖNÜ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "MALATYA",
+      "site": "https://www.inonu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "İSKENDERUN TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "HATAY",
+      "site": "https://www.iste.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL MEDENİYET ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.medeniyet.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL TEKNİK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.itu.edu.tr",
+      "kural": "itu"
+    },
+    {
+      "ad": "İSTANBUL ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://www.istanbul.edu.tr",
+      "kural": "istanbul"
+    },
+    {
+      "ad": "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA",
+      "tur": "devlet",
+      "sehir": "İSTANBUL",
+      "site": "https://iuc.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTİKLAL BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "KAHRAMANMARAŞ",
+      "site": "https://www.istiklal.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İZMİR BAKIRÇAY ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İZMİR",
+      "site": "https://bakircay.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İZMİR DEMOKRASİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İZMİR",
+      "site": "https://www.idu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İZMİR KATİP ÇELEBİ ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "İZMİR",
+      "site": "https://www.ikc.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "İZMİR YÜKSEK TEKNOLOJİ ENSTİTÜSÜ",
+      "tur": "devlet",
+      "sehir": "İZMİR",
+      "site": "https://www.iyte.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ŞIRNAK ÜNİVERSİTESİ",
+      "tur": "devlet",
+      "sehir": "ŞIRNAK",
+      "site": "https://www.sirnak.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ACIBADEM MEHMET ALİ AYDINLAR ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.acibadem.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ALANYA ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANTALYA",
+      "site": "https://www.alanyauniversity.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ALTINBAŞ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.altinbas.edu.tr/tr",
+      "kural": null
+    },
+    {
+      "ad": "ANKARA BİLİM ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.ankarabilim.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ANKARA MEDİPOL ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.ankaramedipol.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ANTALYA BELEK ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANTALYA",
+      "site": "https://www.belek.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ANTALYA BİLİM ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANTALYA",
+      "site": "https://www.antalya.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ATILIM ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.atilim.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "AVRASYA ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "TRABZON",
+      "site": "https://www.avrasya.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BAHÇEŞEHİR ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.bahcesehir.edu.tr",
+      "kural": "bau"
+    },
+    {
+      "ad": "BAŞKENT ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.baskent.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BEYKOZ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.beykoz.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "BEZM-İ ÂLEM VAKIF ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.bezmialem.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "BİRUNİ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.biruni.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "DEMİROĞLU BİLİM ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.demiroglu.bilim.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "DOĞUŞ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.dogus.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "FATİH SULTAN MEHMET VAKIF ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.fsm.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "FENERBAHÇE ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.fbu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "HALİÇ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.halic.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "HASAN KALYONCU ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "GAZİANTEP",
+      "site": "https://www.hku.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "IŞIK ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.isikun.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "KADİR HAS ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.khas.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KAPADOKYA ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "NEVŞEHİR",
+      "site": "https://www.kapadokya.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KOCAELİ SAĞLIK VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "KOCAELİ",
+      "site": "https://www.kocaelisaglik.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KONYA GIDA VE TARIM ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "KONYA",
+      "site": "https://www.gidatarim.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "KOÇ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.ku.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KTO KARATAY ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "KONYA",
+      "site": "https://www.karatay.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "LOKMAN HEKİM ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.lokmanhekim.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "MALTEPE ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.maltepe.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "MEF ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.mef.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "MUDANYA ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "BURSA",
+      "site": "https://mudanya.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "NUH NACİ YAZGAN ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "KAYSERİ",
+      "site": "https://www.nny.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "OSTİM TEKNİK ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.ostimteknik.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "PİRİ REİS ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.pirireis.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "SABANCI ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.sabanciuniv.edu",
+      "kural": null
+    },
+    {
+      "ad": "SANKO ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "GAZİANTEP",
+      "site": "https://www.sanko.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TED ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.tedu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.etu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TOROS ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "MERSİN",
+      "site": "https://www.toros.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "TÜRK HAVA KURUMU ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.thk.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "UFUK ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.ufuk.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "YAŞAR ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İZMİR",
+      "site": "https://www.yasar.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "YEDİTEPE ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.yeditepe.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "YÜKSEK İHTİSAS ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.yuksekihtisasuniversitesi.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ÇANKAYA ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.cankaya.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ÇAĞ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "MERSİN",
+      "site": "https://www.cag.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ÖZYEĞİN ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.ozyegin.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ÜSKÜDAR ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.uskudar.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İBN HALDUN ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.ihu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İHSAN DOĞRAMACI BİLKENT ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "ANKARA",
+      "site": "https://www.bilkent.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL 29 MAYIS ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.29mayis.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL AREL ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.arel.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL ATLAS ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.atlas.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL AYDIN ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.aydin.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL BEYKENT ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.beykent.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL BİLGİ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.bilgi.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL ESENYURT ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.esenyurt.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL GALATA ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.galata.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL GEDİK ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.gedik.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL GELİŞİM ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.gelisim.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL KENT ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.kent.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL KÜLTÜR ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.iku.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL MEDİPOL ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.medipol.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL NİŞANTAŞI ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.nisantasi.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL OKAN ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.okan.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL RUMELİ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.rumeli.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL SABAHATTİN ZAİM ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.izu.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL SAĞLIK VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.istun.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL TOPKAPI ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.topkapi.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL TİCARET ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.ticaret.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL YENİ YÜZYIL ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.yeniyuzyil.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTİNYE ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İSTANBUL",
+      "site": "https://www.istinye.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İZMİR EKONOMİ ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İZMİR",
+      "site": "https://www.ieu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İZMİR TINAZTEPE ÜNİVERSİTESİ",
+      "tur": "vakif",
+      "sehir": "İZMİR",
+      "site": "https://www.tinaztepe.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ADA KENT ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.adakent.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "AKDENİZ KARPAZ ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.akun.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "ARKIN YARATICI SANATLAR VE TASARIM ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": null,
+      "kural": null
+    },
+    {
+      "ad": "BAHÇEŞEHİR KIBRIS ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.baucyprus.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "DOĞU AKDENİZ ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.emu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "GİRNE AMERİKAN ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": null,
+      "kural": null
+    },
+    {
+      "ad": "GİRNE ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.kyrenia.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KIBRIS AMERİKAN ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.auc.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KIBRIS AYDIN ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.csu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KIBRIS BATI ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.cwu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "KIBRIS SAĞLIK VE TOPLUM BİLİMLERİ ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.kstu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "LEFKE AVRUPA ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.eul.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "RAUF DENKTAŞ ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": null,
+      "kural": null
+    },
+    {
+      "ad": "ULUSLARARASI FİNAL ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.final.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ULUSLARARASI KIBRIS ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.ciu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "YAKIN DOĞU ÜNİVERSİTESİ",
+      "tur": "kktc",
+      "sehir": "KIBRIS",
+      "site": "https://www.neu.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "ATAŞEHİR ADIGÜZEL MESLEK YÜKSEKOKULU",
+      "tur": "vakif-myo",
+      "sehir": "İSTANBUL",
+      "site": "https://www.adiguzel.edu.tr/",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL SAĞLIK VE SOSYAL BİLİMLER MESLEK YÜKSEKOKULU",
+      "tur": "vakif-myo",
+      "sehir": "İSTANBUL",
+      "site": "https://www.issb.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İSTANBUL ŞİŞLİ MESLEK YÜKSEKOKULU",
+      "tur": "vakif-myo",
+      "sehir": "İSTANBUL",
+      "site": "https://www.sisli.edu.tr",
+      "kural": null
+    },
+    {
+      "ad": "İZMİR KONAK MESLEK YÜKSEKOKULU",
+      "tur": "vakif-myo",
+      "sehir": "İZMİR",
+      "site": "https://www.konak.edu.tr",
+      "kural": null
+    }
+  ]
+}

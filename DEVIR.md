@@ -9,6 +9,27 @@
 - `yayin-denetimi.mjs` hukuki metinleri `--surum` ile verilen commit'ten okur ve ölçemediğine "geçti" demez.
 - Kesin sonraki adım: sunucu kurulunca `docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum" baştan sona sırayla uygulanır.
 
+## 30 Aralık 2026, universite-yonetmelikleri: ilk altı üniversitenin kuralları (kurum/veri-1)
+
+- `content/kurum/`: 223 yükseköğretim kurumunun listesi ve altı üniversitenin kuralları (Ankara, İstanbul, İTÜ, ASBÜ, Bahçeşehir, Erciyes).
+  Arayüz `content/kurum/index.ts`'ten `LISTE`, `KURALLAR`, `kural()` ve `enstituler()` okur; paket tek parça yüklenir.
+- JSON'lar elle düzenlenmez, `eval/kurum/birlestir.ts` iki bağımsız okumadan üretir. Ayrışanlar `eval/kurum/ayrismalar.json`'dadır.
+- `metinde-yok` "kural yok" demek değildir. `uygulanir` ve `eksikler` değerin yanında gösterilmelidir: kural kayıt yılına göre değişir.
+- `eval/kurum` testi henüz CI'da koşmuyor (`docs/istekler/universite-yonetmelikleri-ci-ve-sahiplik.md`). 389 alıntının 94'ü yalnız yerelde
+  denetlenebilir. Yöntem, tuzaklar ve sonraki 40 üniversite: `docs/uzmanlik/universite-yonetmelikleri.md`.
+
+## 30 Aralık 2026, tez-danismani: konu bulma kaydı yedekte (tez-danismani/konu-yedegi)
+
+- Yedek biçimi aynı (`surum` 1), iki isteğe bağlı alan eklendi: `konu` ve `konuAyri` (açılamayan kayıtların metni). Eski sürüm yeni
+  dosyanın kalanını açar, konuyu almaz. Okunamayan `konu` bütün dosyayı reddeder; hiçbir şey değişmez.
+- Geri açma ekler, yerine koymaz (`yedektenEkle`): aday varsa sorulur, farklı cevap `kalanlar`'a `yedek` nedeniyle gider, buradaki
+  işaretler kalır. Konu, taslaktan önce ve ondan bağımsız alınır; taslak başka sekmede açıksa da gelir.
+- `YedekSatiri.tsx` dosya biçimini bilmez, çünkü `yedek.ts` editörü getirir. Konu sayfası o kodu düğmeye basılınca indirir;
+  `Koruma.tsx`'i oradan durağan içe aktarmayın.
+- Konu sayfasında satır "En yakın iki çalışma" sorusunda görünmez: o ekran telefonda iki ekran boyunu zaten dolduruyor.
+- `cerezler.md` hâlâ "yedek dosyasına girmez" diyor: `docs/istekler/tez-danismani-konu-yedegi.md`. Yayından önce değişmeli.
+- **Denenmedi:** gerçek Safari, telefon, gerçek öğrenci.
+
 ## 30 Aralık 2026, altyapi: arama motoru ayarı, canlı deneme, yayın denetimi (altyapi/dizin-ve-gozlem)
 
 - `KAZUIST_DIZIN` yalnız `1` iken ve yalnız üretimde `https://kazuist.com` üzerinde siteyi arama motorlarına açar. Kapalıyken her sayfa
@@ -179,7 +200,6 @@
   yolculuk geri çağrılmaz.
 - e2e'de aşama bitirmek için `_kazu-yol.ts` `tamamla(page)` kullanılır: açık iş varsa ara soruyu da geçer.
 
-
 ## 28 Aralık 2026, on-yuz: girişin düzeni (on-yuz/giris-duzeni, A4)
 
 - Ana sayfada kabuk `/kazu`'daki gibi `display: none` ile kapanır (`karsilama.css`); yasal bağlantılar, künye, Rehberler ve Fiyatlar
@@ -224,7 +244,6 @@
 - Çerez metni satırı ve yol haritasından bağlantı kisa-yol paketiyle geldi.
 - **Denenmedi:** gerçek öğrenci, telefon, Safari ve ekran okuyucu; Word sayfasının tek sayfa olduğu LibreOffice ile elle ölçüldü
   (cevap başına 300 karakter), testi yoktur; Word ile açılmadı.
-
 
 ## 26 Aralık 2026, orkestra: kapanış denetiminin küçük bulguları (dalga-3/son-kucukler, N1-N6)
 
@@ -483,7 +502,6 @@
   eski koşu sürdürülmez. Canlı koşu yapılmadı.
 - Açık: bağlam ve dal ifadeleri `Yol.tsx` ile `KazuPanel.tsx` içinden kopyalandı; sayfa değişirse ölçüm fark etmez.
 
-
 ## 25 Aralık 2026, eksik aşamalar (tez-danismani/eksik-asamalar, yol haritası 1.2b)
 
 - `/kazu/yol`: yüksek lisans önerisi (maddesiz, `kurum: true`), süreden sayılmayan yarıyıl, öneri kararından son gün, "Süreler ve
@@ -683,6 +701,7 @@
 - Maskeleme motoru anon-0.5.0; ölçüm raporları hâlâ 0.4.0 içindir, yeniden ölçülmeli (review.md E bölümü).
 - Canlı geçici site değişmedi. Güvenlik başlıkları Coolify'da Redeploy ister; geri sayım metni, `noindex` ve `localhost`
   adresleri için review.md O1.
+
 ## 28 Kasım 2026, /kazu: Kazu paneli adımları (feat/kazu-panel-adimlar)
 
 - Panel artık danışmanlık ilkelerindeki sekiz adımın hepsini taşır: iddia kartı, alan haritası ve kaynak notları (eser, yer, desteklediği iddia, asıl/ikincil), yapı (bölüm başına kelime ve açık not), sıfırıncı taslak (açık notlar), zor vaka ve karşı görüş provası, dört düzeltme turu, teslim öncesi kontrol (yedi otomatik denetim ve elle işaretlenen maddeler).
@@ -823,7 +842,6 @@ Bağımsız denetim bulgusu: `OPENROUTER_API_KEY` boşken /fiyatlar ve `byok.jso
   (hukuk-uyum); `yazma/_sunucu/yz.ts` `yzAcikMi` yalnız anahtara bakıyor, tavan yoksa gateway 503 verir (yazma);
   platform kapalı ve ödeme açık durumda kredi satılabilir ama harcanamaz (odeme kararı).
 
-
 ## 15 Kasım 2026, hukuk-uyum: hukuki metinler dar çekirdekli ilk yayına göre; Hetzner Standart Sözleşme 2 kontrol listesi
 
 ADR-0038 madde 8 (dar çekirdek), ADR-0030 (Hetzner, Almanya) ve yayındaki BYOK koduna göre. Sözleşme, şema ve kod
@@ -852,7 +870,6 @@ değişmedi; yalnız `content/hukuki/**` ve `docs/kvkk/**` (ve bu iki paylaşıl
   `pdf_fields` gövdede duruyor.
 - Açık: sunucu ucu `byok_aktarma`yı yz_aktarim onayıyla hâlâ kabul ediyor (casuist, yz-gecidi kararı); Hetzner'ın
   imzalayıp imzalamayacağı; yer tutucular (VKN, vergi dairesi, KEP, yedek ve e-posta sağlayıcısı).
-
 
 ## 15 Kasım 2026, mimar: sunucu logları tek temizleyiciden geçer, ADR-0039 (arch/shared-safe-error-log)
 
@@ -990,6 +1007,7 @@ migration ve bağımlılık değişmedi; `jobs.result` biçimi aynı. İstek: `d
 - Açık: kimlik tetikleyicisi ve casuist `index_text` kullanımı (istek); `duzelt` yaması uygulanmıyor; AİHM ve ABAD
   kurul biçimleri (İngilizce "composed of") tanınmıyor, bu kaynaklarda üyeler maskeli kalır (güvenli yön);
   `docs/kaynaklar/aym.md` notu veri-toplama'da.
+
 ## 15 Kasım 2026, kimlik: edu_claims okuması, 23505 eşlemesi, ek maskeleme sonrası yeniden gösterme (kimlik/edu-claims-yeniden-goster)
 
 Orkestra görevi: `docs/istekler/mimar-yonlendirme-4-sozlesme-v1-6.md` kimlik maddeleri 1 ve 2, DEVIR'deki açık iş
@@ -1024,6 +1042,7 @@ Orkestra görevi: `docs/istekler/mimar-yonlendirme-4-sozlesme-v1-6.md` kimlik ma
   409; personel olmayan 403; yayımlanınca onay kaydı gösterir, kalem kapanır, denetim satırı; iki maskeleme talebi;
   geçici gizlenen talebin `ret`'i; kalıcı kaldırma altında gizli kalma ve kalem `ret`'i; kalem `duzelt`'i.
 - Açık: yönetim panelinde takedowns kuyruğu ekranı yok (yalnız API); Kampüs hedefleri için yeniden maskeleme yok.
+
 ## 15 Kasım 2026, casuist ve yz-gecidi: sözleşme v1.6 sonrası süzgeç geçişi ve temizlik (casuist-contract-1-6-filters)
 
 `docs/istekler/mimar-yonlendirme-4-sozlesme-v1-6.md` casuist madde 1-3 ve yz-gecidi madde 1-2. Sözleşme, şema ve
@@ -1046,6 +1065,7 @@ bağımlılık değişmedi.
 - Açık: `byok.spec.ts`'in fikstür derlemli dalı (yerel koşu) başarısız, bu PR'dan bağımsız: taklit model alıntıyı
   pasajın ilk satırından (künye) alıyor, doğrulayıcı künyeden alıntıyı #101 kuralıyla (main'e #106 ile girdi) reddediyor. CI boş derlemle
   çekimser dalı koşar ve geçer. Dosya kalite-guvenlik'in; `modelReply` künye satırını atlamalı.
+
 ## 15 Kasım 2026, veri-toplama: sözleşme v1.6 sonrası işler (yönlendirme 4)
 
 - `core/sources.py`: `RECORD_PROTOCOL_STATUSES` `gerekli_yapilmadi` içerir (veri tabanı enum'uyla aynı küme, testle
@@ -1166,6 +1186,7 @@ Orkestra görevi (Tarık kararı): ilk yayın dar çekirdek; onaylı içeriği o
   taşma 0 (`docs/tasarim/ekran/dar-cekirdek/`).
 - İstekler: `docs/istekler/on-yuz-dar-cekirdek-yayin.md` (mimar ADR ve `.env.example`, altyapı web imajında
   `KAZUIST_ENV=production`).
+
 ## 15 Kasım 2026, veri-toplama: AYM, Yargıtay, Danıştay bağlayıcıları, keşif işleri ve zamanlayıcı (worktree-agent-ac159744b3b120907)
 
 Üç yeni kaynak (hepsi `tarik_onayi: bekliyor`, anahtar varsayılan kapalı), kuyruk tabanlı keşif ve zamanlayıcı. Sözleşme,
@@ -1190,6 +1211,7 @@ yeni kaynak işlerini tüketici "invalid payload" diye gömer, zamanlayıcı onl
   kvkk, rekabet ve README güncellendi. Kod alınmadı (yargi-mcp yalnız uç şekli için okundu), `NOTICE` değişmedi.
 - Doğrulama: `uv run pytest` 391 geçti, 15 atlandı (önce 328); `pnpm check:text` temiz. Gerçek canlı kontrol:
   aym, yargitay, danistay, kvkk, rekabet hata oranı 0,0; resmi-gazete ve mevzuat robots.txt okunamadı.
+
 ## 15 Kasım 2026, yz-gecidi: kaynaklı özet talimatı doğrulayıcının yeni kurallarıyla (yz-gecidi/ozet-talimati-dogrulayici)
 
 Orkestra görevi: #101'in doğrulayıcı kurallarını modele söylemek, Ek D'yi #102 sonrası plan metniyle hizalı
@@ -1341,6 +1363,7 @@ Orkestra isteği. Şema ve migration değişmedi; yeni bağımlılık yok. Canl�
 - Açık: `.claude/agents/icerik.md` hâlâ "beş ton" diyor (ajan tanımı; Tarık onayıyla düzeltilir).
   `docs/tasarim/gorsel-istemleri.md` 4.7'deki "açık soru" notu artık cevaplı (orkestra yolu). Yazma'nın kalan yerel
   şemaları (`IlerlemeGirdisi`, `HitapGirdisi`, şablon ve kısaltma gövdeleri) yönlendirme belgesindeki gibi açık.
+
 ## 15 Kasım 2026, yz-gecidi: platform TL tavanı her platform çağrısında, kullanıcıya bağlı BYOK doğrulaması, yazma geçitten (yz-gecidi/butce-byok-baglama)
 
 Orkestra görevi: PR #95 sonrası main'de kalan dört madde. `packages/contracts` ve `packages/db` değişmedi; yeni
@@ -1388,6 +1411,7 @@ için sahiplik dışı yollar da değişti: `apps/web/src/app/ara/_sunucu/{ozet,
   yetersiz ya da bütçe dolu durumu `model` koduyla düşüyor (ayrı kod ve metin yazma ajanının); plan 8.7/2
   metni; sözleşmede soru denetim karakteri kuralı (istek yazıldı); eval/rules canlı kipi Node tip ayıklamasıyla
   geçit dizinini yükleyemiyor (önceden de böyleydi).
+
 ## 15 Kasım 2026, anonimlestirme: üretimde NER zorunlu, Türkçe ek ayırıcı, worker-py model birimleri (anonimlestirme/ner-zorunlu-ek-ayirici)
 
 Orkestra görevi: main'de doğrulanan açık. `KAZUIST_NER_BACKEND` boşken `backend_from_env()` NullBackend döndürüyor,
@@ -1459,6 +1483,7 @@ sabit revizyonla indirildi.
 - Açık: 300 soruluk `eval/embed` seti; CAX21'de yeniden ölçüm; sorgu gömme HTTP servisi (web `KAZUIST_EMBED_URL`;
   tek model kopyası paylaşılmalı); parçaya kayıt başlığı ekleme kararı (ADR-0026 okuma kuralı); `.env.example`
   açıklaması (mimar); altyapi birimi.
+
 ## 15 Kasım 2026, kimlik: hesap silme tek işlemde, kaldırma kararında gizleme, doğrulanmış e-posta kapıları (kimlik/purge-takedown-verified-gates)
 
 Orkestra görevi: main üzerinde doğrulanmış üç hata. `packages/contracts` ve `packages/db` değişmedi; yeni bağımlılık yok.
@@ -1558,6 +1583,7 @@ Sözleşme, şema ve migration değişmedi; yeni bağımlılık yok. Canlı veri
   kayıt ağı sorgularının `NOT rejected` taşıması).
 - Açık: retde `rejected = true` yazacak editör ekranı kimliğin (yönlendirme kimlik madde 4); bu PR yalnız okuma ve
   yazma tarafını hazırlar. `packages/casuist/src/sql.ts` casuist ajanınındır, dokunulmadı.
+
 ## 14 Kasım 2026, casuist: reddedilen atıf kenarları sayılmaz (sözleşme v1.5, casuist/v1-5-reddedilen-kenarlar)
 
 `docs/istekler/mimar-yonlendirme-3-sozlesme-v1-5.md` casuist maddesi. Sözleşme, şema ve migration değişmedi; yeni
@@ -1579,6 +1605,7 @@ bağımlılık yok. Canlı veri tabanına hiçbir şey uygulanmadı.
   worker-node 113, tümü geçti), `pnpm build`.
 - Açık: `/v1/records/{id}/versions` `planlandi` (bu PR'da yazılmadı). Doktrin kayıtlarının önem puanı hâlâ
   `openalex_cited_by`'dan gelir; `work_citations` sayımı istenirse ayrı iş.
+
 ## 14 Kasım 2026, odeme: sözleşme v1.5 temizliği ve ön bilgilendirme alanları (odeme/v1-5-temizlik)
 
 `docs/istekler/mimar-yonlendirme-3-sozlesme-v1-5.md` odeme maddesi 1 ve `docs/istekler/hukuk-uyum-p5-tutarlilik.md`
@@ -1621,6 +1648,7 @@ docs/istekler/hukuk-uyum-p5-tutarlilik.md madde 1 ve 2.
   e2e 99/99; 16 sayfa 375/768/1440 axe 0, taşma 0 (`docs/tasarim/ekran/hukuki-*`, `ana-sayfa-*`, `axe-sonuc.json`).
 - Açık: odeme `DOC_FIELDS['on-bilgilendirme']` içinde `IOS_SURUM` (istek madde 4); `apps/web/test/seo.test.ts`
   taslak listesinde `topluluk` zararsız kaldı (orkestra).
+
 ## 13 Kasım 2026, kimlik: bildirim teslim kaydı ve step-up sözleşme şeması (sözleşme v1.5)
 
 `docs/istekler/mimar-yonlendirme-3-sozlesme-v1-5.md` kimlik madde 1 ve 2. Sözleşme, şema ve migration değişmedi;
@@ -1649,6 +1677,7 @@ yeni bağımlılık yok. Canlı veri tabanına hiçbir şey uygulanmadı.
   `pnpm build`.
 - Açık: yönlendirme madde 3 (`planlandi` uçlar: bildirim tercihleri, Web Push ve APNs kayıt uçları) ve madde 4
   (atıf kuyruğu editör ekranı) bu PR'da yapılmadı.
+
 ## 13 Kasım 2026, yazma: sözleşme v1.5 yazma maddeleri (yazma/v1-5-yazma-maddeleri)
 
 `docs/istekler/mimar-yonlendirme-3-sozlesme-v1-5.md` "yazma" bölümünün 1 ve 2. maddeleri; 3. madde (rota dosyalarında
@@ -1662,6 +1691,7 @@ sözleşme şemaları) ve 4. madde bu PR'da yapılmadı.
 - Kalemcik "nötr ton" sorusu cevaplandı: ayrı yüz gerekmez (`docs/istekler/yazma-kalemcik-notr-ton.md`); plan 12/8
   metninin düzeltilmesi mimar ve orkestraya bırakıldı.
 - Doğrulama: `pnpm typecheck`, `lint`, `test` (worker-node 103, web 628), `build` geçti.
+
 ## 13 Kasım 2026, seo: küçük işler (codex/seo-kucuk-isler)
 
 Yeni bağımlılık yok; contracts ve db değişmedi. `twitter.card` `summary_large_image` (OG görseli `app/opengraph-image.tsx`'ten gelir;
@@ -1702,6 +1732,7 @@ veri tabanına hiçbir şey uygulanmadı. Yeni bağımlılık yok.
   gömme ve kilit kaybı; `nlp/tests/test_pg.py` 4/4.
 - Açık: ADR-0035 onayı; ADR-0036 ve Tarık'ın yıkıcı migration onayı; `live.fetch` kapsam kararı; yönlendirme
   dosyasındaki sahip işleri (yazma `kalemcikTick`, kimlik teslim kaydı, atif-agi ve casuist `rejected`).
+
 ## 12 Kasım 2026, hukuk-uyum: P5 metinler, KVKK envanteri, protokoller, Midjourney değerlendirmesi
 
 review.md P5 ve ADR-0034 ek görevi. Yalnız `content/hukuki/**`, `docs/kvkk/**`, `docs/protokol/**`, `docs/ip/**`,
@@ -1733,6 +1764,7 @@ orkestranın verdiği `docs/hukuk/**` ve istek dosyası değişti; kod, sözleş
   itilmedi ve PR açılmadı. Ön bilgi alanları ve yer tutucu adları test beklentilerine göre elle denetlendi.
 - Kesin sonraki adım: orkestra testleri çalıştırıp dalı iter ve PR açar; ardından on-yuz madde 1, Tarık'ın Hetzner'a
   Standart Sözleşme 2 sorusu.
+
 ## 12 Kasım 2026, on-yuz: P4 görsel varlıklar (on-yuz/p4-gorsel-varliklar)
 
 review.md P4, ADR-0034 seçenek B. YZ görseli ürüne girmedi; Midjourney'e erişilmedi. Yeni bağımlılık yok
@@ -1758,6 +1790,7 @@ review.md P4, ADR-0034 seçenek B. YZ görseli ürüne girmedi; Midjourney'e eri
 - Sahiplik: `app/icon.svg`, `favicon.ico`, `apple-icon.png`, `manifest.ts`, `opengraph-image.tsx`, `public/icon-*`
   on-yuz satırında değil; orkestranın görevlendirmesiyle yazıldı. İstekler (seo `twitter.card`, hukuk-uyum IP kaydı ve
   işaret tescili, `public/avatar` sahibi, Kalemcik nötr yüzü): `docs/istekler/on-yuz-p4-gorsel-varliklar.md`.
+
 ## 12 Kasım 2026, on-yuz: kabukta oturum ve "yakında" düzeneğinin kaldırılması (codex/on-yuz-kabuk-oturum)
 
 İstek `docs/istekler/kimlik-p7-kabuk-oturum.md` karşılandı; ADR-0033 ve review.md T2 gereği kapalı modül kalmadı.
@@ -1821,6 +1854,7 @@ kalıyordu. Yeni bağımlılık yok (ONNX yolu mevcut `ner-runtime` ekstrasını
   çalıştırılmadı, ONNX yolu yalnız küçük yapay bir grafikle yerelde denendi.
 - Açık: `pyproject.toml` `testpaths` içine `nlp/tests` (orkestra); sorgu gömmesi HTTP servisi; eval/embed seti ve
   ölçümü; uzlaştırma zamanlayıcısı ve model birimi (altyapi); `.env.example` değişkenleri (mimar).
+
 ## 12 Kasım 2026, kimlik: hesap arayüzü ve bildirim düzeltmeleri (codex/p7-hesap-arayuzu)
 
 review.md P7 madde 1, 2, 3 ve 5. Yönetim paneli (madde 4) bu PR'da yok. Yeni bağımlılık yok (passkey için mevcut
@@ -1851,6 +1885,7 @@ review.md P7 madde 1, 2, 3 ve 5. Yönetim paneli (madde 4) bu PR'da yok. Yeni ba
   (donanım doğrulayıcı) ve gerçek SMTP ile kod teslimi denenmedi.
 - Kesin sonraki adım: kalite-guvenlik `hesap.spec.ts`'e kutu satırını ekler; on-yuz Kabuk oturum prop'unu bağlar;
   mimar teslim tablosunu karara bağlar; ardından P7 madde 4 (yönetim paneli).
+
 ## 12 Kasım 2026, seo: görünürlüğün ortama bağlanması, robots, site haritası, llms.txt (codex/p6-seo)
 
 Yeni bağımlılık yok; `packages/contracts` ve `packages/db` değişmedi. P6 madde 1 ve 2 kapandı; madde 3 ve 4 bu PR'da yok.
@@ -1880,6 +1915,7 @@ Yeni bağımlılık yok; `packages/contracts` ve `packages/db` değişmedi. P6 m
   `X-Robots-Tag` başlığı (next.config orkestranın; yalnız meta ve robots.txt var).
 - Kesin sonraki adım: sayfa sahipleri çift eki kaldırır; ardından P6 madde 3 (kayıt sayfası rotası, citation_*, Article/Legislation JSON-LD, Organization,
   WebSite ve SearchAction, BreadcrumbList) ve Search Console adım listesi.
+
 ## 12 Kasım 2026, mimar: P1 kararlarının yazımı ve sözleşme temizliği planı (codex/p1-mimar-kararlar)
 
 review.md P1 madde 1, 2, 3 ve 10 yapıldı; madde 4-9 yalnız plan olarak yazıldı. `packages/contracts` ve `packages/db`
@@ -1978,6 +2014,7 @@ bu yüzden `rehberler.json` için iki test kırar ve `en` kaldırılınca düzel
   (`apps/web/src/app/rehberler/_kanit/`; axe test tarayıcısında `bypassCSP` ile çalıştı, ekran okuyucuyla elle deneme yapılmadı).
 - Açık: FR-34 sunucu saklama, /ara filtre parametresi, seo (Article, canonical), kitap dayanaklarının asıl metinle
   doğrulanması, Word rehber belgesinin gelmesi, EndNote'ta İSNAD stili doğrulaması.
+
 ## 7 Kasım 2026, on-yuz: ADR-0032 yalnız Türkçe (codex/yalniz-turkce)
 
 Kullanıcı kararı (ADR-0032, PR #64) uygulandı; PR açık, birleştirilmedi. Yönlendirme eklenmedi.
@@ -2017,6 +2054,7 @@ Yeni sözleşme veya şema değişikliği yok; ihtiyaçlar docs/istekler/yazma-*
 - eval/rules: beş gerçek DergiPark kılavuzu, altın etiketler, ölçüm betiği. Plan 15.3/3: "3 kılavuzda hatasız .docx" geçti; "çekirdek %95" **geçmedi** (canlı model ölçümü yok, 5/10 kılavuz). Word ve Google Docs elle kontrol kaydı bekliyor (eval/rules/el-kontrol-kaydi.md).
 - Doğrulama: web 307 test, worker-node 77, i18n 15, python docxcheck 43; typecheck, lint, prettier, check:text, üretim derlemesi; 375/768/1440 axe 0 ihlal ve taşma 0 (eval/rules/ekran, gerçek PostgreSQL 18, gerçek docxcheck servisi, Brave).
 - Açık: orkestra kayıtları (kalemcik.daily, docxcheck bağlama, pyproject testpaths), YZ bütçe ve kredi girişi (yz-gecidi), 10 enstitü/dergi kılavuzu ve canlı ölçüm, DergiPark protokolü olmadan otomatik çekme yapılmadı, editör kuyruğuna düşen dergi taslakları için yönetim arayüzü kimlik/orkestra'da.
+
 ## 7 Kasım 2026, casuist: /ara, kaynaklı özet ve /kaydettiklerim (codex/dalga2-casuist)
 
 Dalga 2 casuist ilk teslimi; PR açık, birleştirilmedi. `packages/contracts` ve `packages/db` değişmedi.
@@ -2049,6 +2087,7 @@ Dalga 2 casuist ilk teslimi; PR açık, birleştirilmedi. `packages/contracts` v
 - Açık: kilit dosyası güncellemesi (orkestra), sözleşme önerileri ve komşu ajan işleri
   `docs/istekler/casuist-dalga2.md` ve `casuist-kaydettiklerim.md`; embedding servisi ve eval/embed, embed.chunks
   tüketicisi ve uzlaştırma işi, BYOK istemci arayüzü, zaman çizelgesi (FR-13), CSL biçimleri, gerçek corpus ölçümü.
+
 ## 7 Kasım 2026, pratik: FSRS, dört oyun, HMGS destesi ve deneme, onay akışı (codex/dalga2-pratik)
 
 Yeni bağımlılık yok; contracts ve db değişmedi (istekler `docs/istekler/pratik-*.md`). Menüde `/pratik` açıldı
@@ -2073,6 +2112,7 @@ Yeni bağımlılık yok; contracts ve db değişmedi (istekler `docs/istekler/pr
 - Açık: editör onayı (Tarık ve ikinci editör), diğer 13 alan için kaynak, veri tabanı eşlemesi ve sözleşme
   (pratik-sozlesme.md), akademisyen özel destesi (FR-61 1.1 derse atama; özel deste oluşturma yok, YZ taslağı
   geçidi ve kredi kaydı gerekir), konu piktogramları (FR-57) yok.
+
 ## 7 Kasım 2026, on-yuz: Turkuaz Kampüs arayüzden çıktı, /tespit bağlantısı
 
 Dal codex/on-yuz-kampus-cikar (ADR-0031). Yeni bağımlılık yok; contracts ve db değişmedi; `acikModuller` kümesine dokunulmadı.
@@ -2139,6 +2179,7 @@ kapısı 5/9 açık kalır (staging, gerçek sandbox akışı, bağlayıcıları
   Yamalı `match` doğru/yanlış örnekleri, contracts lint ve check:generated geçti. Yalnız geliştirme aracıdır.
 Doğrulama: tarama.sh status0 (pnpm audit0, pip-audit0, gitleaks temiz, lisans yasak yok); typecheck, lint,
 check:text, contracts:lint, build ve workspace testleri geçti. Kök kilit ve workspace dosyası orkestra yetkisiyle değişti.
+
 ## 2 Kasım 2026, orkestra: hukuki doğrulama işaretleri, iyzico yanıtı ve CI engeli
 
 Yedi `[DOĞRULANACAK]` işaretinden dördü birincil kaynakla kapatıldı; metinler taslak kalır, yayım onayı verilmedi.
@@ -2164,6 +2205,7 @@ contracts:lint, build geçti; test i18n12, contracts127, ui31, casuist1, db43, l
 ai-gateway67/2 skip, web114/1 skip; Python143/3 skip; enjeksiyon60. GitHub Actions run 40456390075 dahil
 27 Ekim'den 2 Kasım gecesine kadar bütün koşular dört işte sıfır adımla failure verdi (hesap ödeme/harcama
 kısıtı); kısıt 2 Kasım'da kalktı, birleştirme aşağıdaki orkestra bölümündedir.
+
 ## 27 Ekim 2026, on-yuz, ücretsiz kullanım ve fiyatlar (codex/ucretsiz-fiyatlar)
 
 ADR-0029 onayına göre fiyatlar sayfası Ücretsiz/BYOK/Platform kredisi seçeneklerine geçti.
@@ -2247,7 +2289,6 @@ OpenAPI lint ve check:text geçti. Audit TRUNCATE eklemesinden sonra DB43 yenide
 GitHub CI hesap/billing limiti orkestrada açık kapıdır; dört iş başarılı diye yazılmadı ve kör
 workflow yeniden başlatılmadı. Canlı migration, sandbox veya canlı para iadesi yapılmadı.
 
-
 ## Orkestra son aday ölçümü, 27 Ekim 2026
 
 Birleşik aday1a97d36 için izole kalite: JS569/Python143/enjeksiyon60 geçti, toplam6skip; tip/lint/biçim/metin/OpenAPI/build ve güvenlik taramaları temiz. Bağımsız76test ve gerçekPG18 SIGKILL kurtarma geçti. Ayrıntı docs/kalite/dalga-1.md üst bölümündedir. Kapı5/9 açık; staging/sandbox/bağlayıcı/hukuki hazırlık ve gerçekSMTP kabulü eksik. O9 yönetici iade işi ayrı dalda sürer, ADR28 öneridir. CI hesap engeli kalkmadı; hiçbir PR bu nedenle kapı atlanarak birleştirilmedi. Kullanıcının public sorusu görünürlük onayı sayılmadı; depo PRIVATE kalır. Ücretsiz özellik/BYOK ve isteğe bağlı platform kredisi modeli ayrı karar önerisinde hazırlanıyor.
@@ -2255,6 +2296,7 @@ Birleşik aday1a97d36 için izole kalite: JS569/Python143/enjeksiyon60 geçti, t
 ## Orkestra CI hesap engeli, 27 Ekim 2026
 
 GitHubActions run40405096283 sonHEAD50d0c15 için dört işi de2-3saniyede ve sıfır adımla failure yaptı. Jobannotation: recentaccountpaymentsfailed veya spendinglimit artırımı gerekiyor. Kullanıcıya https://github.com/settings/billing > Billing and licensing / Budgets and alerts > Actions hesabıadımı verildi; ödeme/kart/token değeri istenmedi. Kör tekrar veya kapıgevşetme yok. ADR27 onaylıdır, ancak43 sonHEAD dörtgreenolmadanbirleşmez. Yerel geliştirme/test ve O6/O9 işleri devameder.
+
 ## 27 Ekim 2026, kimlik: gerçek ödeme öncesi metin ve silinmiş hesapta sözleşme teslimi
 
 `codex/checkout-metin`, birleşik aday 50d0c15 üstünde ayrı inceleme değişikliğidir; PR42 değiştirilmedi.
@@ -2312,6 +2354,7 @@ visualizations/2026/10/25/01a1736a-3c34-7d40-ae4e-8f8808e87e0c/belge-teslim dizi
 
 Canlı gönderim yapılmadı. Hukuki taslak/yayım kapısı korunur; ADR-0027 ve hukuki yayım onayları hâlâ
 beklenir. Root katkısı: worker direct PDF bağımlılıkları, font build kopyası ve Docker font yolu.
+
 ## Dalga 1, ödeme, checkout snapshot ve silme tercihi entegrasyonu, 2026-10-26
 
 Durum: `codex/odeme-snapshot-deletion`; şema 0005/mimar `1b49422` ve snapshot helper/kimlik
@@ -2375,11 +2418,13 @@ Doğrulama: DB35/35, contracts121/121; tam Node616 geçti,3 ortam testi atlandı
 Build, tüm typecheck, lint, OpenAPI lint ve check:text geçti. Gerçek Docker/PostgreSQL ölçümü
 PR CI'da; dört iş yeşil olmadan birleşmez. Canlı migration ve hukuki yayın yapılmadı.
 ADR0027 onayı önceki beş ADR onayından ayrıdır.
+
 ## Orkestra, ADR onayları ve teknik açıklar, 26 Ekim 2026
 
 Kullanıcı ADR-0021/0022/0023/0024/0026 kararlarını ve runbook'taki iyzico aktivasyon taslağının gönderimini açıkça onayladı. ADR durumları ve plan 4.5 eşit bölüşüm/gönüllü bildirim atıfları güncellendi. Hukuki yayım onayı verilmedi; künye kullanıcı tarafından doldurulacak. İyzico taslağı kayıtlı hesaptan 26 Ekim 00:32 gönderildi ve Gönderilenler doğrulandı; yanıt bekleniyor. GLiNER yeni export20belge span eşliği1.0; CI37 tam tarama0. Kanıt kalite-bagimlilik isteğinde.
 
 PR #35 (8ee22e9) ve #37 (ef4479a), dörder tamamlanmış yeşil CI işiyle main'e alındı. PR #37 beş ADR kabulünü ve plan düzeltmesini de içerir. Teknik işler ayrı worktree'lerde sürüyor: mimarda kalıcı belge/fiyat sürümleme migration 0005 ve ADR-0027 önerisi, güvenlikte hata yutan tarama ve Python bağımlılık düzeltmeleri, kimlikte PDF/hesap silme entegrasyonu. Yeni ADR-0027 onaylanmış sayılmaz; üretim migration'ı uygulanmaz. Dalga 1 kapısı son ölçümde 5/9, sonraki dalga başlamadı. Biten PR'lar yalnız dört CI işi yeşil tamamlanınca birleştirilecek.
+
 ## Dalga 1, ödeme, süresi dolmuş rezervasyon property regresyonu, 2026-10-26
 
 Seed `944090688`: 2 promosyon kredisi, iki ayrı 1 kredilik rezervasyon, 5 dakika ilerleme,
@@ -2582,7 +2627,6 @@ yayın kapısı geçmedi sayılır (200 gerçek kararlık set yok).
 ADR-0022 onayıyla 200 gerçek kararlık setin etiketlenmesi; modellerin Türkiye sunucusuna kurulup gecikmenin
 orada `compare_ner.py --threads <n>` ile ölçülmesi; gerçek sette kaçak analizi (Dalga 3).
 
-
 ## Dalga 1, mimar, sözleşme istekleri (dalga-1/mimar/istekler), 2026-10-20
 
 Durum: PR #10 açık, birleştirilmedi. Sözleşme v1.1; ADR-0021, ADR-0022, ADR-0023 "Önerildi, Tarık onayı bekliyor".
@@ -2714,7 +2758,6 @@ NER adaylarını ölç, en iyisini `KAZUIST_NER_BACKEND` ile bağla, gerçek alt
 - Sonraki adım: canlı duman testi, gerçek Valkey sayaç ve nonce deposu bağlantısı (altyapı).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
 
 ## Dalga 0, mimar, denetim düzeltmeleri, 2026-10-19
 

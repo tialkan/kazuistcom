@@ -1,0 +1,189 @@
+{
+  "ankara": {
+    "tezKonusu.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik (15/1) tez konusunu ister, konu için ayrı bir süre yazmaz; iki okuma bunu farklı kaydetti."
+      }
+    },
+    "tezOnerisi.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik (15/1) tez önerisini enstitüye sunmanızı ister ama süre yazmaz."
+      }
+    },
+    "yayinSarti.yl": {
+      "eksikler": [
+        {
+          "kime": "2025-2026 eğitim-öğretim yılından önce kaydolan yüksek lisans öğrencileri",
+          "neden": "Taslak makale hükmü size uygulanmaz (GM2/1); önceki hüküm okunan metinde yok."
+        }
+      ]
+    },
+    "yayinSarti.dr": {
+      "ozetler": {
+        "27/2-a": "Biri yeter: WoS ya da Scopus dergisinde bir makale veya TR Dizin dergilerinde iki makale; yayımlanmış ya da DOI almış olmalı. Makale tezdense ilk isim siz olmalısınız.",
+        "27/2-b": "Biri yeter: SCI Expanded ya da SSCI dergilerinde tezden en az bir veya alanınızda en az iki makale; yayımlanmış ya da DOI almış olmalı. Makale tezdense ilk isim siz olmalısınız."
+      },
+      "eksikler": [
+        {
+          "kime": "2024-2025 eğitim-öğretim yılında kaydolan doktora öğrencileri",
+          "neden": "Yeni yayın şartı size uygulanmaz (GM2/1); size uygulanan önceki hüküm okunan metinde yok."
+        }
+      ]
+    },
+    "yayinSarti.drl": {
+      "ozetler": {
+        "27/2-a": "Biri yeter: WoS ya da Scopus dergisinde bir makale veya TR Dizin dergilerinde iki makale; yayımlanmış ya da DOI almış olmalı. Makale tezdense ilk isim siz olmalısınız.",
+        "27/2-b": "Biri yeter: SCI Expanded ya da SSCI dergilerinde tezden en az bir veya alanınızda en az iki makale; yayımlanmış ya da DOI almış olmalı. Makale tezdense ilk isim siz olmalısınız."
+      },
+      "eksikler": [
+        {
+          "kime": "2024-2025 eğitim-öğretim yılında kaydolan doktora öğrencileri",
+          "neden": "Yeni yayın şartı size uygulanmaz (GM2/1); size uygulanan önceki hüküm okunan metinde yok."
+        }
+      ]
+    }
+  },
+  "istanbul": {
+    "yayinSarti": {
+      "eksikler": [
+        {
+          "kime": "2025-2026 bahar yarıyılından önce kaydolan doktora öğrencileri",
+          "neden": "53/16 size uygulanmaz (GM1/2); 54/1 yine de yayın şartını sayar. Enstitünüze yazılı sorun."
+        }
+      ]
+    }
+  },
+  "itu": {
+    "yayinSarti.dr": {
+      "ikinci": "GM4 birinci okumada iki parça, ikincide tek kayıt; içerik aynı."
+    },
+    "yayinSarti.drl": {
+      "ikinci": "GM4 birinci okumada iki parça, ikincide tek kayıt; içerik aynı."
+    }
+  },
+  "asbu": {
+    "yapayZeka.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Sosyal Bilimler Enstitüsünde yönetim kurulu yapay zekâ beyanını zorunlu tutabilir (5/9); böyle bir karar alınıp alınmadığı okunan metinde yok."
+      }
+    },
+    "yapayZeka.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Sosyal Bilimler Enstitüsünde yönetim kurulu yapay zekâ beyanını zorunlu tutabilir (5/9); böyle bir karar alınıp alınmadığı okunan metinde yok."
+      }
+    }
+  },
+  "bau": {
+    "dersSuresi.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktora süresini giriş derecesine göre ayırmıyor; lisans derecesiyle girenlerin süresi açık değil."
+      }
+    },
+    "normalSure.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktora süresini giriş derecesine göre ayırmıyor; lisans derecesiyle girenlerin süresi açık değil."
+      }
+    },
+    "azamiSure.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktora süresini giriş derecesine göre ayırmıyor; lisans derecesiyle girenlerin süresi açık değil."
+      }
+    },
+    "yeterlikSuresi.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktora süresini giriş derecesine göre ayırmıyor; lisans derecesiyle girenlerin süresi açık değil."
+      }
+    },
+    "teslimSavunma.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik (14/5) savunma için akademik takvimdeki tarih aralığına gönderir, süre yazmaz."
+      }
+    },
+    "benzerlik": {
+      "hucre": {
+        "durum": "okunmadi",
+        "neden": "Yönetmelikte oran yok; oranı koyabilecek öğrenci el kitabı ve tez kılavuzu okunamadı."
+      }
+    }
+  },
+  "erciyes": {
+    "yeterlikSuresi.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Metin çelişkili: 46/4 yedinci yarıyıl, 2025 yılında değişen 30/8 düzey ayırmadan beşinci dönem diyor."
+      }
+    },
+    "dersSayisi.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Metin çelişkili: 44/3 ve 45/1 en az 16 ders, 44/7 en az 14 ders diyor."
+      }
+    },
+    "yayinSarti.yl": {
+      "ikinci": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı.",
+      "eksikler": [
+        {
+          "kime": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler dışındaki enstitülerin öğrencileri",
+          "neden": "Senato bu enstitüler için ayrı koşullar belirler; o karar okunmadı."
+        },
+        {
+          "kime": "2024 güz döneminden önce kaydolan öğrenciler",
+          "neden": "Size uygulanan önceki karar taranmış görüntü olduğu için okunamadı."
+        }
+      ]
+    },
+    "yayinSarti.dr": {
+      "ikinci": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı.",
+      "eksikler": [
+        {
+          "kime": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler dışındaki enstitülerin öğrencileri",
+          "neden": "Senato bu enstitüler için ayrı koşullar belirler; o karar okunmadı."
+        },
+        {
+          "kime": "2024 güz döneminden önce kaydolan öğrenciler",
+          "neden": "Size uygulanan önceki karar taranmış görüntü olduğu için okunamadı."
+        }
+      ]
+    },
+    "yayinSarti.drl": {
+      "ikinci": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı.",
+      "eksikler": [
+        {
+          "kime": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler dışındaki enstitülerin öğrencileri",
+          "neden": "Senato bu enstitüler için ayrı koşullar belirler; o karar okunmadı."
+        },
+        {
+          "kime": "2024 güz döneminden önce kaydolan öğrenciler",
+          "neden": "Size uygulanan önceki karar taranmış görüntü olduğu için okunamadı."
+        }
+      ]
+    },
+    "azamiSure.yl": {
+      "ikinci": "Geçici 1/2 kaydının alıntısı ikinci okumadan alındı; süre ve küme aynı."
+    },
+    "azamiSure.dr": {
+      "ikinci": "Geçici 1/2 kaydının alıntısı ikinci okumadan alındı; süre ve küme aynı."
+    },
+    "azamiSure.drl": {
+      "ikinci": "Geçici 1/2 kaydının alıntısı ikinci okumadan alındı; süre ve küme aynı."
+    },
+    "akts.yl": {
+      "ikinci": "Geçici 1/1 birinci okumada ana kayda, ikincide ayrı kayda yazılmış; içerik aynı."
+    },
+    "akts.dr": {
+      "ikinci": "Geçici 1/1 birinci okumada ana kayda, ikincide ayrı kayda yazılmış; içerik aynı."
+    },
+    "akts.drl": {
+      "ikinci": "Geçici 1/1 birinci okumada ana kayda, ikincide ayrı kayda yazılmış; içerik aynı."
+    }
+  }
+}

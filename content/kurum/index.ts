@@ -1,0 +1,45 @@
+/**
+ * All university rules in one package. Import it as a whole (one dynamic import is fine): a request per university
+ * would tell the server which one the student chose (ADR-0050, decision 6).
+ */
+import ankara from './ankara.json' with { type: 'json' };
+import asbu from './asbu.json' with { type: 'json' };
+import bau from './bau.json' with { type: 'json' };
+import erciyes from './erciyes.json' with { type: 'json' };
+import istanbul from './istanbul.json' with { type: 'json' };
+import itu from './itu.json' with { type: 'json' };
+import liste from './universiteler.json' with { type: 'json' };
+import type { Alan, Duzey, Hucre, Liste, Universite } from './tipler';
+
+export type * from './tipler';
+
+export const LISTE = liste as Liste;
+export const KURALLAR = { ankara, asbu, bau, erciyes, istanbul, itu } as unknown as Readonly<
+  Record<string, Universite>
+>;
+
+/**
+ * The rule cell as one student should see it. Rules of other institutes are left out. `enstitu` null means that the
+ * student has not chosen one, or that it is not among those we read: only university wide rules remain, and a cell
+ * that had nothing else comes back as `okunmadi`.
+ */
+export function kural(u: Universite, alan: Alan, duzey: Duzey, enstitu: string | null): Hucre {
+  const h = u.alanlar[alan][duzey];
+  if (h.durum !== 'var') return h;
+  const degerler = h.degerler.filter(
+    (d) => !d.birimler || (enstitu !== null && d.birimler.includes(enstitu)),
+  );
+  return degerler.length > 0
+    ? { ...h, degerler }
+    : { durum: 'okunmadi', neden: 'Bu kural yalnız bazı enstitüler için okundu; enstitünüze sorun.' };
+}
+
+/** Institutes named by at least one rule. Offer these and "another institute". */
+export const enstituler = (u: Universite): string[] =>
+  [
+    ...new Set(
+      Object.values(u.alanlar)
+        .flatMap((a) => Object.values(a))
+        .flatMap((h) => (h.durum === 'var' ? h.degerler.flatMap((d) => d.birimler ?? []) : [])),
+    ),
+  ].sort((a, b) => a.localeCompare(b, 'tr'));

@@ -190,7 +190,7 @@ test('the question goes to the road map when asked, and never over another one w
   await asamaAc(page, 'Tez konusu ve araştırma sorusu');
   await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('soru sözü?');
   await expect(page.getByLabel(/Neyi kapsam dışında/)).toHaveValue('Yalnız bir okul');
-  // The page says that the backup does not hold the candidates; it does not.
+  // The backup of the road map holds the candidates too.
   await yedegiAc(page);
   const inen = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Yedeği indir' }).click();
@@ -198,7 +198,7 @@ test('the question goes to the road map when asked, and never over another one w
   await (await inen).saveAs(dosya);
   const yedek = readFileSync(dosya, 'utf8');
   expect(yedek).toContain('soru sözü?');
-  expect(yedek).not.toContain('sasirtan sözü?');
+  expect(yedek).toContain('sasirtan sözü?');
 });
 
 test('an open road map takes the question over as another tab’s change', async ({ context }) => {
