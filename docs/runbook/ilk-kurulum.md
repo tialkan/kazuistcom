@@ -6,12 +6,89 @@ https://coolify.io/docs/get-started/installation, https://coolify.io/docs/knowle
 https://coolify.io/docs/knowledge-base/docker/compose, https://coolify.io/docs/knowledge-base/docker/registry.
 Kurulum günü bu sayfalar yeniden okunur; eski blog komutları kullanılmaz.
 
-Hedef: tek x86 sunucu, 4 vCPU, 8 GB RAM, 160 GB disk; üzerinde Coolify ve küçük yığın
+İlk yayın hesapsızdır ve "Hesapsız kurulum" bölümünden kurulur. Belgenin geri kalanı hesaplı düzenindir.
+
+Hesaplı hedef: tek x86 sunucu, 4 vCPU, 8 GB RAM, 160 GB disk; üzerinde Coolify ve küçük yığın
 (`infra/docker-compose.launch.yml`). Yayın ödemesiz ve yalnız kullanıcının kendi OpenRouter anahtarıyla (BYOK) açılır.
 Sunucu 25 Aralık 2026'da alınmadı. ADR-0030 Hetzner Cloud'u (AB) seçer; adımlar başka bir sağlayıcıda da aynıdır, yalnız
 panel adları değişir. Güncel plan ve fiyat: `docs/uzmanlik/altyapi.md`, "Sunucu".
 
-## Ne çalışır, ne kapalı
+## Hesapsız kurulum (ilk yayın, ADR-0049)
+
+İlk yayın bu yoldan kurulur. Aşağıdaki "Ne çalışır" ile 3, 4, 5 ve 6. bölümler hesaplı yığını (`docker-compose.launch.yml`)
+anlatır ve hesap açılınca geçerlidir; hesapsız kurulumda yalnız burada adı geçen parçaları kullanılır.
+
+Yığın: `infra/docker-compose.hesapsiz.yml`. İki kap: `web` (1 GB) ve `maintenance` (64 MB). Veri tabanı, Valkey, işçi, e-posta,
+veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz (`KAZUIST_HESAP: '0'` sabittir).
+
+1. **Sunucu:** bölüm 0, şu farklarla: Location Nuremberg, Type CX33; satışta değilse CPX22. "Backups" kapalı. 443 kuralının
+   kaynağı prova boyunca yalnız yönetici IP'leri. Satın alma Tarık'ındır.
+2. **Temel güvenlik ve Coolify:** bölüm 1 ve 2 aynen. "Erişim günlüğü: kapalı" denetimi `kapalı` yazmalı; bu denetim her Coolify
+   güncellemesinden sonra yinelenir.
+3. **Kaynak:** Projects > New: `kazuist`, ortam `production`. Add Resource > Public Repository:
+
+   | Alan | Değer |
+   |---|---|
+   | Repository URL | `https://github.com/tialkan/kazuistcom` |
+   | Branch | `main` |
+   | Build Pack | Docker Compose |
+   | Base Directory | `/` |
+   | Docker Compose Location | `/infra/docker-compose.hesapsiz.yml` |
+   | Domains > web | provada `https://prova.kazuist.com:3000`, yayında `https://kazuist.com:3000` |
+
+   Environment Variables, üçü de gizli değildir: `KAZUIST_IMAGE_TAG` (main'de `publish` işi yeşil commit'in tam sha'sı),
+   `KAZUIST_ENV` (provada `staging`, yayında `production`), `APP_URL` (seçilen adres, sonunda eğik çizgi yok). GHCR imajları
+   herkese açık okunur (30 Aralık 2026'da `web` ve `maintenance` girişsiz okundu), token gerekmez.
+4. **Bakım sayfası:** bölüm 4, "Bakım sayfası".
+5. **Deploy**, sonra sunucuda:
+
+   ```bash
+   docker ps --format '{{.Names}}\t{{.Status}}' | grep -E 'web|maintenance'      # ikisi healthy; başka Kazuist kabı yok
+   docker volume ls                                                            # Kazuist'e ait birim yok
+   docker logs "$(docker ps -q --filter label=kazuist.service=web)" 2>&1 | tail  # yalnız Next.js açılış satırları
+   ```
+
+6. **Dışarıdan doğrulama**, izinli IP'den. CI'ın hesapsız testleri prova adresine de koşulur; yalnız okur, hesap açmaz:
+
+   ```bash
+   curl -fsS https://<prova>/api/version         # commit = KAZUIST_IMAGE_TAG
+   curl -fsS https://<prova>/api/health          # {"status":"ok"}
+   KAZUIST_E2E_HESAPSIZ=1 KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=https://<prova> \
+     pnpm --dir tests/e2e exec playwright test specs/hesapsiz.spec specs/dar-yayin.spec
+   ```
+
+   Hesapsız kipte `/api/health` yalnız sürecin yaşadığını söyler: yoklanacak bir bağımlılık yoktur.
+7. Bölüm 7: kapalı prova ve yayın kontrol listesi.
+
+### Geri dönüş
+
+- **Hedef önceki hesapsız imajdır, durağan site değildir.** Yeni sürüm `/kazu` taslağını tarayıcıda yeni yere taşır; eski durağan
+  sayfa onu göremez ve öğrenci boş masa görür.
+- Yol: Environment Variables > `KAZUIST_IMAGE_TAG`: önceki sha > Save > Deploy. `/api/version` eski commit'i göstermeli. Migration
+  ve veri yoktur.
+- Yayından önce provada art arda iki hesapsız sürüm dağıtılır: ilki gerçek geri dönüş hedefi olur. İkisi arasında gidip gelinir ve süre
+  ölçülür. İki yön denenir: durağan sitede yazılmış taslak yeni sürümde, yeni sürümde yazılmış taslak önceki imajda açılır.
+- İkisi de bozuksa bakım sayfası ve ileri düzeltme. DNS'i durağan siteye çevirmek son çaredir; o site bunun için 7 gün tutulur.
+- Sunucu giderse: yeni sunucu ve bu bölüm baştan. Sunucuda geri yüklenecek bir şey yoktur; öğrencinin çalışması kendi
+  tarayıcısında ve indirdiği yedektedir. Boş sunucudan yayına süre provada ölçülür (hedef 1 saat; henüz ölçülmedi).
+
+### İzleme
+
+Aracın yeri ve seçimi `izleme.md`'dedir. Hesapsız yayında yedek, silme listesi, e-posta ve başvuru monitörleri yoktur;
+`infra/backup/disk-check.sh` kurulmaz, çünkü yedek yaşını da sorar.
+
+| Kontrol | Nerede | Eşik |
+|---|---|---|
+| `https://kazuist.com/api/health`, anahtar kelime `"ok"` | Dış servis, 60 sn | 2 ardışık başarısızlık |
+| `https://kazuist.com/kazu`, anahtar kelime `Yazmaya başla` | Dış servis, 60 sn | 2 ardışık başarısızlık |
+| TLS süresi | Dış servis | 14 gün |
+| Disk | Coolify > Servers > localhost > Advanced > Notification threshold | %80 |
+| Dağıtım ve sunucu bildirimi | Coolify > Notifications > Email > Deployments ve Server | her başarısızlık |
+| Tarayıcıda yaz, yenile, geri gelsin | Bugün elle, her dağıtımdan sonra; zamanlanmış iş yoktur | her başarısızlık |
+
+Son satır önemlidir: ürün tarayıcıda çalışır, `/kazu` bozulsa da sağlık ucu yeşil kalır.
+
+## Ne çalışır, ne kapalı (hesaplı yığın)
 
 | Hizmet | Bellek sınırı | İlk yayında |
 |---|---|---|
@@ -230,7 +307,7 @@ Değerler Coolify > kaynak > Environment Variables'a "Is Secret" işaretli giril
 işaretli değişken boşken Coolify dağıtmaz. Rastgele değerler sunucuda üretilip doğrudan panele yapıştırılır; hiçbir
 yere kaydedilmez, Kulular parola yöneticisine yazılır.
 
-Küçük yığında on bir değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_URL`, `POSTGRES_PASSWORD`, `VALKEY_PASSWORD`,
+Küçük yığında on iki değer girilir: `KAZUIST_HESAP` (`1`), `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `APP_URL`, `POSTGRES_PASSWORD`, `VALKEY_PASSWORD`,
 `BETTER_AUTH_SECRET`, `BYOK_SIGNING_SECRET`, `PII_ENCRYPTION_KEY`, `MAIL_SMTP_URL`, `MAIL_FROM`,
 `STAFF_NOTICE_EMAIL`. Öbürleri boş kalır.
 "Kullanan" sütununda yalnız worker-py yazan satırlar küçük yığında yoktur.
@@ -241,6 +318,7 @@ Küçük yığında on bir değer girilir: `KAZUIST_IMAGE_TAG`, `KAZUIST_ENV`, `
 | `KAZUIST_IMAGE_PREFIX` | hayır (öntanım `ghcr.io/tialkan/kazuist`) | değiştirilmez | hepsi |
 | `KAZUIST_ENV` | evet | kapalı provada `staging`, yayın günü `production`. Tek değişken üç hizmete de gider; worker-py imajının öntanımı `production` olduğu için provada `staging` açıkça girilmelidir (dosyada `:?`, boşken dağıtım olmaz) | web, worker-node, worker-py |
 | `KAZUIST_MODULLER` | hayır | ADR-0047. Küçük yığında öntanım `-ara,-yazma,-tespit,-kaydettiklerim` (dosyada yazılı; panelde boş bırakmak da bunu verir), tam yığında boş. Yazım yanlışı sessizce yok sayılır; dağıtımdan sonra `for p in ara yazma tespit kaydettiklerim; do curl -s -o /dev/null -w "$p %{http_code}\n" "$APP_URL/$p"; done` dört kez 404 vermelidir | web |
+| `KAZUIST_HESAP` | hesaplı yayında evet | yalnız `1` hesapları açar; boş ya da başka değerde hesap ve ödeme sayfaları ile `health` ve `version` dışındaki bütün uçlar 404 döner, veri tabanı kullanılmaz (ADR-0049). Önce o ADR'nin 5 ve 7. maddesi. Üretimde kayıt ayrıca hesaplı metinlerin tarihini ister: `apps/web/src/server/auth/sign-up-gate.ts`, `accountTextsSince` | web |
 | `KAZUIST_KAZU_HESAP` | hayır (öntanım boş) | orkestra, ADR-0042 madde 9; aydınlatma metni ve envanter güncellenmeden `1` yapılmaz (`/kazu` taslağının hesapta saklanması) | web |
 | `APP_URL` | evet | `https://prova.kazuist.com` ya da `https://kazuist.com` (BETTER_AUTH_URL da bundan) | web, worker-node |
 | `POSTGRES_PASSWORD` | evet | `openssl rand -hex 32` (yalnız onaltılık; URL'ye kaçışsız girer) | postgres ve hepsinin DATABASE_URL'si |
@@ -432,57 +510,67 @@ silinir. Veri tabanından elle satır silinmez: denetim kaydı ve onay kayıtlar
 
 ## 8. Yayın günü (production)
 
-Ön koşullar ADR-0033 "Yayının ön koşulları" bölümündedir (KVKK m.9, hukuki metin onayı, yayın kapıları, sunucu dışı
-yedek ve geri yükleme kanıtı, DNS onayı). Hepsi sağlanmadan aşağıdakiler yapılmaz.
+Ön koşullar: ADR-0049 "Yayın kapısı" ve 7. bölümdeki kontrol listesinin tamamı. Biri eksikse aşağıdakiler yapılmaz. DNS geçişi ve
+sitenin herkese açılması için Tarık'tan ayrı ayrı onay alınır.
 
 1. Kod ve metin, sunucuya dokunmadan önce (her biri yayımlanacak imajda olmalı):
-   - Hukuki metinlerin `status` alanı Tarık onayından sonra `yayinda`. Kullanım koşulları ya da aydınlatma metni taslakken
-     üretimde yeni hesap açılmaz (`apps/web/src/server/auth/sign-up-gate.ts`); prova adresi için ayrıcalık yoktur (kapalı prova `staging` ortamındadır, orada kayıt açıktır).
-   - `/kazu`, `/kazu/yol` ve `/kazu/konu` sayfalarındaki sabit `noindex` kaldırılır ve üçü site haritasına eklenir (kod değişikliği:
-     `apps/web/src/app/kazu/`, `apps/web/src/app/(seo)/_seo/adresler.ts`; yol haritası 2.6).
-   - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6): 12 Aralık'ı sayan sayfa kalkar, ana sayfaya yönlenir
-     ya da yenilenir. Ana sayfadaki bağlantısı kaldırıldı.
-2. Anlık yedek: `systemctl start kazuist-backup.service && journalctl -u kazuist-backup -n 5`.
-3. Sentetik prova hesapları 7. bölümdeki "Sentetik hesapları silme" yoluyla silinmiştir; listedeki her adresin
-   "hesap yok ya da silinmiş" olduğu görülür (silme Tarık onayıyla).
-4. DNS: `dns-yedek.md`, yedek alınır, Tarık onayıyla `kazuist.com` A kaydı sunucu IP'sine (DNS only). **Kesinti buradan
-   başlar:** eski site artık açılmaz, yenisi 6. adıma kadar yalnız yönetici IP'lerine açıktır. Sıra değişmez, çünkü
-   sertifika doğrulaması alan adının yeni sunucuyu göstermesini ister (80 portu açık olmalı). 5. ve 6. adım hazır
-   bekletilir, araya başka iş girmez; süre sunucuda ölçülmedi.
-5. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
-   `PRATIK_ONIZLEME` boş; `MAIL_CODE_DAILY_LIMIT` e-posta sağlayıcısının kotasına göre yükseltilir (boş = 100, yaklaşık 50
-   yeni hesap; dolunca kodla giriş, doğrulama ve sıfırlama o gün durur); Deploy.
-6. Yönetici IP'sinden: sertifika geçerli, `/api/health` `ok`. Sonra sağlayıcı güvenlik duvarında 443 herkese açılır.
-7. Metinler gerçekten görünüyor mu:
+   - Dokuz hukuki metin `yayinda`. Taslak kalan metnin sayfasında üretimde "hazırlanıyor" yazar.
+   - Site arama motorlarına kapalı açılır (ADR-0049). `KAZUIST_ENV=production` bugün siteyi dizine açar ve kapalı tutacak ayar henüz
+     yoktur; o ayar gelmeden bu adım geçilmez.
+   - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6).
+   - Art arda iki hesapsız sürüm provada dağıtılmış ve geri dönüş denenmiştir.
+2. DNS: `dns-yedek.md`, yedek alınır, Tarık onayıyla `kazuist.com` A kaydı sunucu IP'sine (DNS only). **Kesinti buradan
+   başlar:** eski site artık açılmaz, yenisi 4. adıma kadar yalnız yönetici IP'lerine açıktır. Sıra değişmez, çünkü
+   sertifika doğrulaması alan adının yeni sunucuyu göstermesini ister (80 portu açık olmalı). Sertifika gelene kadar tarayıcı
+   uyarı gösterir ve HSTS yüzünden uyarı geçilemez. 3. ve 4. adım hazır bekletilir, araya başka iş girmez; süre ölçülmedi.
+3. Coolify: `web` alanı `https://kazuist.com:3000`; `APP_URL=https://kazuist.com`; `KAZUIST_ENV=production`;
+   `KAZUIST_IMAGE_TAG` provadan geçen sha; Deploy.
+4. Yönetici IP'sinden: sertifika geçerli, `/api/version` o sha, `/api/health` `ok`. Sonra sağlayıcı güvenlik duvarında 443
+   herkese açılır.
+5. Metinler ve kapılar, bu kez dışarıdan:
 
    ```bash
    # Sayfa alınamazsa da KALDI yazar.
    S=https://kazuist.com
-   for b in kosullar aydinlatma gizlilik cerezler yapay-zeka basvuru kaldirma uyari; do
+   for b in uyari aydinlatma gizlilik cerezler kosullar yapay-zeka basvuru kaldirma erisilebilirlik; do
      printf '%s ' "$b"; g=$(curl -fsS "$S/hukuki/$b") && ! grep -qE '(metin|metni) hazırlanıyor|TASLAK' <<<"$g" && echo tamam || echo KALDI
    done
-   for y in kazu kazu/yol; do
-     printf '%s ' "$y"; g=$(curl -fsS "$S/$y") && ! grep -q noindex <<<"$g" && echo tamam || echo KALDI
+   for y in giris kayit hesap odeme api/v1/me hukuki/abonelik; do
+     printf '%s ' "$y"; [ "$(curl -s -o /dev/null -w '%{http_code}' "$S/$y")" = 404 ] && echo tamam || echo KALDI
    done
-   curl -fsS https://kazuist.com/robots.txt                   # site açık
+   KAZUIST_E2E_HESAPSIZ=1 KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=$S pnpm --dir tests/e2e exec playwright test specs/hesapsiz.spec specs/dar-yayin.spec
    ```
 
-   Sonra `/kayit`'ta "Şu anda yeni hesap açılmıyor" yazmadığı ve gerçek bir adresle hesap açılabildiği görülür.
-8. İlk yönetici yayın alan adında kurulur (`basvurular.md`, "İlk yönetici"); deneme KVKK başvurusu açılıp iletinin
-   `STAFF_NOTICE_EMAIL` kutusuna düştüğü görülür.
-9. Dış kabul testleri ve izleme yeniden; teslim raporu (siteyarat.md 23).
+6. Dış monitörler açılır ("İzleme"); dış kabul testleri (`dagitim.md`) ve teslim raporu (siteyarat.md 23).
+7. Arama motorlarına açma 14 günlük denemeden sonra, Tarık'ın ayrı onayıyla: `/kazu`, `/kazu/yol` ve `/kazu/konu`
+   sayfalarındaki sabit `noindex` kalkar ve üçü site haritasına girer (yol haritası 2.6).
+
+### Hesap açılınca
+
+Bu ayrı bir yayındır: `KAZUIST_HESAP=1` tek başına yetmez. Sıra: ADR-0049 madde 5 ve 7 (barındırma yeri, m.9 dayanağı); hesaplı
+metinler geri eklenir, `yayinda` yapılır ve tarihleri `sign-up-gate.ts` `accountTextsSince` içine yazılır (yazılmadan üretimde kayıt
+açılmaz); `/infra/docker-compose.launch.yml` ile 3, 4, 5 ve 6. bölümler; e-posta sağlayıcısı ve yedek (`yedek.md`);
+`MAIL_CODE_DAILY_LIMIT` sağlayıcının kotasına göre; sentetik hesaplar silinir (bölüm 7); ilk yönetici ve deneme KVKK başvurusu
+(`basvurular.md`); `/kayit`'ta gerçek bir adresle hesap açılabildiği görülür.
 
 ## Tarık'tan gerekenler
 
-Sırayla: önce barındırıcıyla KVKK standart sözleşmesi (`docs/yol-haritasi.md` bölüm 6, iş 2; imza yoksa sunucu alınmaz),
-sonra e-posta sağlayıcısı (yol haritası 2.2; `MAIL_SMTP_URL` boşken dağıtım olmaz), sonra aşağıdakiler.
+Hesapsız yayın için, sırayla. Parola, token ve e-posta sağlayıcısı gerekmez.
 
-- `STAFF_NOTICE_EMAIL` için her gün okunan bir kurumsal adres.
-- Sunucu siparişi (adım 0) ve IP'nin `~/Desktop/kazuist-uretim.txt` dosyasına yazılması.
-- GHCR okuma token'ı (imajlar özel kalırsa): https://github.com/settings/tokens > Generate new token > Generate new
-  token (classic); Note `kazuist sunucu ghcr okuma`; Expiration 90 days; yalnız `read:packages`; Generate token.
-  Token'ı yalnız Coolify > Servers > localhost > Registries > Log in ekranına yazın. Alternatif: paketleri herkese açık
-  yapmak (https://github.com/tialkan?tab=packages > paket > Package settings > Change visibility > Public); depo zaten
-  Apache-2.0 ile açık olduğundan imajlar gizli bilgi taşımaz, ama ADR-0033 madde 4 "özel kayıt" der; karar Tarık'ın.
-- Yedek hedefi ve yedek parolası: `yedek.md`, "Tarık'tan gerekenler".
-- Geçici prova alt alanı ve yayın günü DNS onayı: `dns-yedek.md`.
+1. **Sunucu.** https://console.hetzner.com > Projects > New project: `kazuist`. Projenin içinde:
+   - Security > SSH Keys > Add SSH key: yönetici makinesinin ed25519 açık anahtarı.
+   - Firewalls > Create Firewall, Name `kazuist-uretim`; Inbound kuralları bölüm 0 adım 3'teki tablo.
+   - Servers > Add Server: Location Nuremberg; Image Ubuntu 24.04; Type CX33, satışta değilse CPX22; SSH keys ve Firewalls
+     yukarıdakiler; Backups kapalı; Name `kazuist-uretim-01`; Create & Buy now.
+   - IPv4 adresi `~/Desktop/kazuist-uretim.txt` dosyasına: `SUNUCU_IP=...` ve `SSH_USER=root`. Sohbete yazmayın.
+2. **Coolify yöneticisi.** Kurulumdan sonra tünelle açılan `http://localhost:8000` adresinde ilk hesabı siz açın; Settings >
+   Two-factor ile iki adımlı doğrulamayı açın.
+3. **Prova adresi.** https://dash.cloudflare.com > kazuist.com > DNS > Records > Add record: Type `A`, Name `prova`, IPv4 address
+   sunucunun IP'si, Proxy status "DNS only", TTL Auto. Önce `dns-yedek.md` yedeği alınır.
+4. **Hukuki metinler ve künye:** `docs/yol-haritasi.md` bölüm 6, iş 4, 6 ve 7.
+5. **Dış izleme servisi:** `izleme.md`'deki koşullara göre bir servis seçin; bildirimin gideceği adresi oraya siz girin.
+6. **Yayın günü:** aynı DNS ekranında `kazuist.com` A kaydına ve 443'ün herkese açılmasına (Hetzner > Firewalls >
+   `kazuist-uretim` > Inbound) ayrı ayrı onay.
+
+Hesap açılırsa ayrıca: e-posta sağlayıcısı, `STAFF_NOTICE_EMAIL` için her gün okunan bir kutu, yedek hedefi ve yedek parolası
+(`yedek.md`), barındırıcıyla KVKK standart sözleşmesi (`docs/yol-haritasi.md` bölüm 6, B).

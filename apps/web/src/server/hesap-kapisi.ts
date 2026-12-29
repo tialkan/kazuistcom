@@ -7,7 +7,7 @@ import type { IncomingMessage } from 'node:http';
  * any spelling of the address answers 404.
  *
  * It acts on the request as it arrives, before Next.js routes it, and is installed only while accounts are closed
- * (src/instrumentation.ts). It cannot live in src/proxy.ts: its matcher is fixed at build time, and an endpoint behind
+ * (src/instrumentation.ts); a request that beats it at start-up meets the second layer. It cannot live in src/proxy.ts: its matcher is fixed at build time, and an endpoint behind
  * the proxy loses the part of its body over `proxyClientMaxBodySize` (next.config.ts) when accounts are open.
  * What is open is listed, not what is closed, so a new endpoint is born closed; hesap-kapisi.test.ts reads the route
  * files and asks for a decision on a new page. Second layer: the layouts of (hesap) and (odeme), and withAuth,
@@ -18,7 +18,7 @@ export const ACIK_UCLAR: readonly string[] = ['/api/health', '/api/version'];
 export const ACIK_HESAP_SAYFASI = '/hesap/yz-anahtari';
 const KAPALI_KOKLER: ReadonlySet<string> = new Set(['giris', 'kayit', 'parola-sifirla', 'hesap', 'odeme']);
 
-/** Where a closed address is sent: a route that answers 404 to every method, and an address without a page. */
+/** Where a closed address is sent: a route that answers 404, and an address without a page. */
 export const KAPALI_UC = '/api/kapali';
 export const KAPALI_SAYFA = '/kapali';
 
@@ -53,6 +53,9 @@ export function kapaliHedef(url: string): string | null {
   return KAPALI_KOKLER.has(kok) ? KAPALI_SAYFA : null;
 }
 
+/** All that is left of a request to a closed address: no session, no router or prefetch header. */
+const KALAN_BASLIKLAR = ['host', 'x-forwarded-proto', 'accept-encoding', 'user-agent'];
+
 const KURULU = Symbol.for('kazuist.server.hesapKapisi');
 
 /** Installs the gate once per process. Node.js publishes this event before the server sees the request. */
@@ -62,6 +65,14 @@ export function hesapKapisiniKur(): void {
   g[KURULU] = true;
   subscribe('http.server.request.start', (olay) => {
     const { request } = olay as { request: IncomingMessage };
-    request.url = kapaliHedef(request.url ?? '/') ?? request.url;
+    const hedef = kapaliHedef(request.url ?? '/');
+    if (hedef === null) return;
+    // Answered as a plain GET, so that neither the method nor a header can change the answer.
+    const basliklar = request.headers;
+    request.url = hedef;
+    if (request.method !== 'HEAD') request.method = 'GET';
+    request.headers = Object.fromEntries(
+      KALAN_BASLIKLAR.filter((k) => basliklar[k] !== undefined).map((k) => [k, basliklar[k]]),
+    );
   });
 }

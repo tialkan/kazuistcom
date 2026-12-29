@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ortak } from '@kazuist/i18n';
 import tr from '@kazuist/i18n/tr/kazu-konu.json';
 import { Betiksiz } from '../_bilesen/Betiksiz.tsx';
 import { IlkSoru } from './_bilesen/IlkSoru.tsx';
@@ -21,6 +22,10 @@ export default function KazuKonu() {
       <header className="kazu-ust">
         <Link href="/" className="kazu-marka">
           Kazuist
+        </Link>
+        {/* The site's footer is under this layer. In the bar: a candidate's page may be two phone screens tall, no more. */}
+        <Link href="/hukuki/uyari" className="kazu-ust__bag" prefetch={false}>
+          {ortak().hukuki.belge.uyari}
         </Link>
         <Link href="/kazu/yol" className="kazu-ust__bag">
           {tr.yolHaritam}

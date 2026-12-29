@@ -5,8 +5,7 @@ import { Hedefim } from './Hedefim.tsx';
 import { kunye } from './kunye.ts';
 import { ModulGezinmesi } from './ModulGezinmesi.tsx';
 import type { KabukOturumu } from './oturum.ts';
-import { hukukiBelgeler } from './rotalar.ts';
-import { gorunenModuller, hesapAcik, modulGorunur } from './yayin.ts';
+import { gorunenBelgeler, gorunenModuller, hesapAcik, modulGorunur } from './yayin.ts';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 import './kabuk.css';
 
@@ -75,7 +74,7 @@ export function Kabuk({ children, oturum }: { children: ReactNode; oturum?: Kabu
           <nav aria-label={t.altBilgi.hukuki}>
             <h2>{t.altBilgi.hukuki}</h2>
             <ul>
-              {hukukiBelgeler.map((b) => (
+              {gorunenBelgeler().map((b) => (
                 <li key={b}>
                   <Link href={`/hukuki/${b}`}>{t.hukuki.belge[b]}</Link>
                 </li>

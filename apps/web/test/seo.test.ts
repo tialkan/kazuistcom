@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { moduller } from '../src/app/(kabuk)/_kabuk/rotalar.ts';
 import { gorunenModuller, kapatilabilirModuller, yolGizli } from '../src/app/(kabuk)/_kabuk/yayin.ts';
-import { sayfaDosyasi, siteHaritasiDisiModuller } from '../src/app/(seo)/_seo/adresler.ts';
+import { hukukiMetinler } from '../src/app/(kabuk)/_hukuki/yukle.ts';
+import { hukukiAdresler, sayfaDosyasi, siteHaritasiDisiModuller } from '../src/app/(seo)/_seo/adresler.ts';
 import {
   aramaBotlari,
   corpusYollari,
@@ -174,7 +175,7 @@ describe('sitemap', () => {
   const yollar = harita.map((e) => new URL(e.url).pathname);
 
   it('lists absolute production URLs without duplicates, query strings or trailing slashes', () => {
-    expect(harita.length).toBeGreaterThan(20);
+    expect(harita.length).toBeGreaterThan(15);
     for (const e of harita) {
       const u = new URL(e.url);
       expect(u.origin).toBe('https://kazuist.com');
@@ -254,14 +255,37 @@ describe('sitemap', () => {
     for (const yol of yollar) {
       expect(yol).not.toMatch(/^\/(hesap|giris|kayit|odeme|yonetim|api|bakim)(\/|$)/);
     }
-    // Draft texts without a published Casuist version are not served in production, so not listed.
-    for (const taslak of ['aydinlatma', 'kosullar', 'iade-ve-kredi', 'topluluk', 'kaldirma', 'basvuru']) {
-      expect(yollar, taslak).not.toContain(`/hukuki/${taslak}`);
-    }
     expect(yollar).toContain('/hukuki');
-    for (const yayinda of ['uyari', 'gizlilik', 'cerezler', 'yapay-zeka', 'erisilebilirlik']) {
-      expect(yollar, yayinda).toContain(`/hukuki/${yayinda}`);
-    }
+    for (const m of hukukiMetinler())
+      if (m.fm.status === 'taslak') expect(yollar, m.fm.slug).not.toContain(m.fm.route);
+  });
+
+  it('lists the published legal texts: nine without accounts, the five about accounts and sales with them', () => {
+    const yayinda = hukukiMetinler().map((m) => ({
+      ...m,
+      ham: 'Metin.',
+      fm: { ...m.fm, status: 'yayinda' as const },
+    }));
+    const adresler = (env: Record<string, string>) => hukukiAdresler(env, yayinda).map((a) => a.yol);
+    const hesapsiz = adresler(uretim);
+    expect(hesapsiz).toEqual(
+      [
+        'aydinlatma',
+        'basvuru',
+        'cerezler',
+        'erisilebilirlik',
+        'gizlilik',
+        'kaldirma',
+        'kosullar',
+        'uyari',
+        'yapay-zeka',
+      ].map((s) => `/hukuki/${s}`),
+    );
+    expect(adresler({ ...uretim, KAZUIST_HESAP: '1' }).filter((y) => !hesapsiz.includes(y))).toEqual(
+      ['abonelik', 'acik-riza', 'iade-ve-kredi', 'mesafeli-satis', 'on-bilgilendirme'].map(
+        (s) => `/hukuki/${s}`,
+      ),
+    );
   });
 
   it('never invents a modification date', () => {

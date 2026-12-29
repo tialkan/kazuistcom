@@ -4,7 +4,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { hukukiMetin } from '@/app/(kabuk)/_hukuki/yukle';
 import { schema } from '../db.ts';
 import { authHandler } from '../handlers.ts';
-import { signUpOpen } from '../sign-up-gate.ts';
+import { accountTextsSince, signUpOpen } from '../sign-up-gate.ts';
 import { authReq, createHarness, freshIp, signUp, type Harness } from './harness.ts';
 
 /** No new account in production while the terms or the privacy notice are hidden drafts (ADR-0033, condition 2). */
@@ -13,7 +13,7 @@ vi.mock('@/app/(kabuk)/_hukuki/yukle', async (original) => {
   return { ...real, hukukiMetin: vi.fn(real.hukukiMetin) };
 });
 const text = (status: 'taslak' | 'yayinda') => (_lang: unknown, slug: string) =>
-  ({ fm: { status, slug }, ham: 'Metin.' }) as never;
+  ({ fm: { status, slug, date: '2027-03-01' }, ham: 'Metin.' }) as never;
 
 let h: Harness;
 beforeAll(async () => {
@@ -34,13 +34,19 @@ beforeAll(async () => {
 afterAll(async () => {
   await h.pg.close();
 });
+/** As if an account version of both texts were dated 1 March 2027. */
+const accountTexts = (since: string | null = '2027-03-01') =>
+  Object.assign(accountTextsSince, { kosullar: since, aydinlatma: since });
+const real = { ...accountTextsSince };
 afterEach(() => {
   vi.unstubAllEnvs();
+  Object.assign(accountTextsSince, real);
 });
 
 const production = (status: 'taslak' | 'yayinda' = 'taslak') => {
   vi.stubEnv('NODE_ENV', 'production');
   vi.stubEnv('KAZUIST_ENV', 'production');
+  vi.stubEnv('KAZUIST_HESAP', '1');
   vi.mocked(hukukiMetin).mockImplementation(text(status));
 };
 const password = 'parola-cok-gizli-1';
@@ -89,13 +95,27 @@ describe('sign up while the texts are drafts', () => {
     expect((await byCode('eski@kisi.example')).status).toBe(200);
   });
 
-  it('opens by itself with the published texts', async () => {
+  it('opens with the published account texts', async () => {
     production('yayinda');
+    accountTexts();
     expect((await byPassword('yayin@kisi.example')).status).toBe(200);
+  });
+
+  it('stays closed over published texts that say there is no account (ADR-0049)', async () => {
+    production('yayinda');
+    expect(accountTextsSince).toEqual({ kosullar: null, aydinlatma: null });
+    expect((await byPassword('yanlis-metin@kisi.example')).status).toBe(403);
+    accountTexts('2027-03-02');
+    expect(signUpOpen()).toBe(false);
+    accountTexts();
+    expect(signUpOpen()).toBe(true);
+    accountTextsSince.aydinlatma = null;
+    expect(signUpOpen()).toBe(false);
   });
 
   it('is closed by one hidden or missing text, and only in production', () => {
     production('yayinda');
+    accountTexts();
     expect(signUpOpen()).toBe(true);
     for (const missing of ['kosullar', 'aydinlatma']) {
       vi.mocked(hukukiMetin).mockImplementation((l, slug) =>

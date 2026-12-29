@@ -15,3 +15,13 @@ beklediğini yazar. Kapalı kip aşağıda `KAZUIST_HESAP` kapalı demektir.
 | 8 | Arayüzdeki "hesabınıza", "hesabımda" gibi sözler kapalı kipte görünmesin | `packages/i18n/tr/kazu*.json`, `byok.json` | Metinler hesap olmadığını söyler |
 
 Kabul: kapalı kipte bu dokuz sayfa 200 döner, beş sayfa 404 döner; site haritasında `/hukuki/` altında dokuz adres vardır.
+
+## Durum (altyapi, 30 Aralık 2026, dal `altyapi/hesapsiz`)
+
+- 1, 2, 3, 4, 6, 7 ve 8 yapıldı. 2. madde hesap açıkken de geçerlidir. 8. maddede dört cümleden hesap sözü çıktı ve cümleler hesap
+  açıkken de doğru kaldı; geri kalan hesap metinleri yalnız hesap açıkken çizilir.
+- 5 yapıldı ve sözleşme değişikliği gerekmedi. Üretimde kayıt, aydinlatma ve kosullar `yayinda` olsa bile kapalıdır; açılması için hesaplı
+  metinlerin `date` değeri `apps/web/src/server/auth/sign-up-gate.ts` içindeki `accountTextsSince`'e yazılır.
+- hukuk-uyum'dan istenen: `content/hukuki/README.md` "Hesap" satırındaki "Dikkat" cümlesi bu yeni adımı söylesin; basvuru metninin
+  başlığı "KVKK başvurusu", uyari metninin başlığı alt bağlantıyla aynı olsun.
+- Dokuz adresin site haritasında görünmesi metinlerin `yayinda` olmasına bağlıdır; bugün hepsi taslak olduğu için hiçbiri listelenmez.

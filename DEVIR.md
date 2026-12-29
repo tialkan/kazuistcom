@@ -1,3 +1,17 @@
+## 30 Aralık 2026, altyapi: hesapsız kip (altyapi/hesapsiz)
+
+- `KAZUIST_HESAP` üretim derlemesinde yalnız `1` iken hesapları açar (`yayin.ts` `hesapAcik`); `staging` de boşken kapalıdır. Yerelde ve
+  testte boşken açıktır, `0` kapatır.
+- Kapalıyken kapı iki kattır: istek Next.js'e girmeden adresine bakılır (`server/hesap-kapisi.ts`), ardından `(hesap)` ve `(odeme)`
+  layout'ları ile `withAuth`, `withPublic` ve `authHandler` kendileri 404 verir. Yeni uç kapalı doğar. Yeni sayfa `hesap-kapisi.test.ts`
+  içindeki açık listeye bilerek eklenir.
+- **Tuzak:** `/api`'yi `src/proxy.ts` eşleştiricisine eklemeyin; hesap açıkken 64 KB üstü gövde kesilir. Kapı bu yüzden ayrı dosyadadır.
+- `/hesap/yz-anahtari` artık `app/(anahtar)` grubundadır; `(hesap)` altındaki her sayfa hesapla birlikte kapanır.
+- Hesaplı metin tarihleri `sign-up-gate.ts` `accountTextsSince` içine yazılmadan üretimde kayıt açılmaz. Taslak hukuki sayfada artık eski
+  Casuist metni değil "hazırlanıyor" çıkar.
+- Sunucuda çalışan dosya `infra/docker-compose.hesapsiz.yml`'dir; CI onu veri tabanı olmadan açıp `hesapsiz.spec.ts` ile sınar.
+- Kesin sonraki adım: sunucu alınınca `docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum". Arama motorlarına kapalı açılış ayarı yazılmadı.
+
 ## 30 Aralık 2026, hukuk-uyum: hesapsız yayının hukuki metinleri (hukuk-uyum/hesapsiz-metinler)
 
 - Dokuz metin hesapsız düzeni anlatır (sürüm 2026-12-30.1, hepsi `taslak`). Hesaplı metin `git show b543afc:content/hukuki/tr/<dosya>`

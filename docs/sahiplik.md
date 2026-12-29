@@ -58,7 +58,7 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
   `services/worker-py/tests` altındaki bağlayıcı, çekirdek, keşif ve zamanlayıcı testleri, `conftest.py`, `helpers.py` ve
   `fixtures/**` veri-toplama'ya verildi (ilk ekleyen #7 ve #105); `test_jobs.py` ve `test_main.py` not 7 gereği mimarda,
   `test_v11.py` ve `test_api_docxcheck_mount.py` listede olmadığı için orkestrada kalır. Var olan satırların kapsadığı
-  yeni yollar teyit edildi: `apps/web/src/app/(hesap)/hesap/yz-anahtari/**` ve `(hesap)/_bilesen/ByokAyarlari.tsx`
+  yeni yollar teyit edildi: `apps/web/src/app/(anahtar)/hesap/yz-anahtari/**` ve `(hesap)/_bilesen/ByokAyarlari.tsx`
   kimlik (`(hesap)/**`; sayfa oturum istemez, anahtar yalnız tarayıcıda), `packages/ai-gateway/src/byok/**` yz-gecidi,
   `apps/web/src/app/ara/_bilesen/byok.ts` casuist, `apps/web/src/server/billing/acik.ts` odeme,
   `tests/e2e/specs/byok.spec.ts` kalite-guvenlik, `services/worker-py/connectors/{aym,yargitay,danistay,judicial}.py`

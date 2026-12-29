@@ -1,4 +1,4 @@
-import { moduller } from './rotalar.ts';
+import { hukukiBelgeler, moduller } from './rotalar.ts';
 
 /**
  * LAUNCH MODULE SET: the one place that decides which modules production shows.
@@ -72,6 +72,21 @@ export const modulGorunur = (modul: Modul, env: Env = process.env) => !gizliModu
  */
 export const hesapAcik = (env: Env = process.env) =>
   env.KAZUIST_HESAP === '1' || (!env.KAZUIST_HESAP && !uretimMi(env));
+
+/**
+ * Legal texts about what only an account can do: consents, orders, refunds. Without accounts they are not listed, linked
+ * or served (docs/istekler/hukuk-uyum-hesapsiz-kip.md, item 1).
+ */
+const hesapBelgeleri: ReadonlySet<string> = new Set([
+  'acik-riza',
+  'iade-ve-kredi',
+  'on-bilgilendirme',
+  'mesafeli-satis',
+  'abonelik',
+]);
+export const belgeGizli = (slug: string, env: Env = process.env) =>
+  !hesapAcik(env) && hesapBelgeleri.has(slug);
+export const gorunenBelgeler = (env: Env = process.env) => hukukiBelgeler.filter((b) => !belgeGizli(b, env));
 
 /**
  * Storing /kazu documents in the account (ADR-0042 item 9) stays hidden in production until the privacy notice, the

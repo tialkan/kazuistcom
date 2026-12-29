@@ -1,0 +1,12 @@
+# İstek: `.env.example` içine `KAZUIST_HESAP` (mimar)
+
+İsteyen: altyapi, 30 Aralık 2026. Dayanak: ADR-0049 madde 2.
+
+"Launch scope" başlığı altında, `KAZUIST_KAZU_HESAP` satırından önce şu dört satır eklensin:
+
+```
+# 1 opens accounts in production (ADR-0049). Empty or any other value answers 404 on sign in, account and payment pages
+# and on every endpoint but health and version, and no database, Valkey or mail is used. Empty is open in development and
+# test; 0 closes accounts there too. Read by apps/web/src/app/(kabuk)/_kabuk/yayin.ts.
+KAZUIST_HESAP=
+```

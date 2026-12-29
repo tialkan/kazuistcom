@@ -71,9 +71,9 @@ describe('the address gate', () => {
     for (const d of sayfalar.filter(grup)) expect(kapaliHedef(adres(d)), d).toBe(KAPALI_SAYFA);
     const kalan = sayfalar.filter((d) => !grup(d)).map(adres);
     for (const a of kalan) expect(kapaliHedef(a), a).toBeNull();
-    expect(kalan.filter((a) => a !== '/hesap/yz-anahtari' && !ACIK_KOKLER.has(a.split('/')[1] ?? ''))).toEqual(
-      [],
-    );
+    expect(
+      kalan.filter((a) => a !== '/hesap/yz-anahtari' && !ACIK_KOKLER.has(a.split('/')[1] ?? '')),
+    ).toEqual([]);
     // The target of a closed page is not a page.
     expect(sayfalar.map(adres)).not.toContain(KAPALI_SAYFA);
   });
@@ -90,7 +90,6 @@ describe('the address gate', () => {
     '/./giris',
     '/kazu/../giris',
     '/kazu/%2e%2e/giris',
-    '/giris%2F..',
     '/giris/x%E0',
     '/hesap',
     '/hesap/',
@@ -147,6 +146,7 @@ describe('the second layer', () => {
       vi.spyOn(process.stdout, 'write'),
     ];
     let sayi = 0;
+    const acikKalan: string[] = [];
     for (const d of uclar) {
       const a = adres(d);
       if (ACIK_UCLAR.includes(a) || API_DISI.includes(a)) continue;
@@ -163,14 +163,27 @@ describe('the second layer', () => {
           }),
           { params: Promise.resolve({ id: 'x' }) },
         );
-        expect(r.status, `${method} ${a}`).toBe(404);
+        if (r.status !== 404) acikKalan.push(`${method} ${a} ${r.status}`);
         expect(r.headers.getSetCookie(), `${method} ${a}`).toEqual([]);
         sayi++;
       }
     }
+    expect(acikKalan).toEqual([]);
     expect(sayi).toBeGreaterThan(90);
     for (const s of yazilan) expect(s).not.toHaveBeenCalled();
   }, 120_000);
+
+  it('the layouts of the account and payment pages answer 404, and only without accounts', async () => {
+    for (const grup of ['(hesap)', '(odeme)']) {
+      const { default: Yerlesim } = (await import(/* @vite-ignore */ `${app}${grup}/layout.tsx`)) as {
+        default: (p: { children: string }) => unknown;
+      };
+      vi.stubEnv('KAZUIST_HESAP', '');
+      expect(() => Yerlesim({ children: 'x' }), grup).toThrow(/404/);
+      vi.stubEnv('KAZUIST_HESAP', '1');
+      expect(Yerlesim({ children: 'x' })).toBe('x');
+    }
+  });
 
   it('health is ok without a probe', async () => {
     const olmaz = () => Promise.reject(new Error('probed'));

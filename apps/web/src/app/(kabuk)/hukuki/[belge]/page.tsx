@@ -3,11 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ortak } from '@kazuist/i18n';
 import { BosDurum } from '@kazuist/ui';
-import { CasuistSayfa } from '../../../(casuist)/_bilesen/CasuistSayfa.tsx';
-import { casuistSayfalari, type CasuistAnahtari } from '../../../(casuist)/_bilesen/veri.ts';
 import { HukukiGovde } from '../../_hukuki/HukukiGovde.tsx';
 import { gosterimKipi, hukukiMetin, hukukiMetinler } from '../../_hukuki/yukle.ts';
 import { hukukiBelgeler } from '../../_kabuk/rotalar.ts';
+import { belgeGizli } from '../../_kabuk/yayin.ts';
 
 const t = ortak();
 export const dynamicParams = false;
@@ -20,23 +19,21 @@ export const generateStaticParams = () => {
 };
 /**
  * The page is rendered on demand (the shell reads the session), so `dynamicParams = false` alone does not
- * stop an unknown or removed slug (for example the former /hukuki/topluluk, ADR-0031): it is a 404.
+ * stop an unknown or removed slug (for example the former /hukuki/topluluk, ADR-0031): it is a 404, and so is a text
+ * about accounts while there are none.
  */
-const bilinenMi = (belge: string) => generateStaticParams().some((p) => p.belge === belge);
+const bilinenMi = (belge: string) =>
+  !belgeGizli(belge) && generateStaticParams().some((p) => p.belge === belge);
 
-const arsivAnahtari = (b: string): CasuistAnahtari | null =>
-  `hukuki/${b}` in casuistSayfalari ? (`hukuki/${b}` as CasuistAnahtari) : null;
 const belgeAdi = (b: string) => (t.hukuki.belge as Record<string, string>)[b];
 
-type Gosterim =
-  | { tur: 'metin'; taslak: boolean; baslik: string }
-  | { tur: 'arsiv'; anahtar: CasuistAnahtari; baslik: string }
-  | { tur: 'hazirlaniyor'; baslik: string };
+type Gosterim = { tur: 'metin'; taslak: boolean; baslik: string } | { tur: 'hazirlaniyor'; baslik: string };
 
 /**
  * Decision per ADR-0023 (legalRenderMode): publishable text renders; in staging and development a draft
- * renders with the TASLAK band and noindex; in production a draft never renders. There the text Casuist
- * already published stays (ADR-0002, istek madde 5) or the noindex "in preparation" state is shown.
+ * renders with the TASLAK band and noindex; in production a draft never renders and the noindex "in preparation" state
+ * is shown. The text Casuist published before is no stand-in: it does not describe today's product
+ * (docs/istekler/hukuk-uyum-hesapsiz-kip.md, item 2).
  */
 function gosterim(belge: string): Gosterim {
   const m = hukukiMetin('tr', belge);
@@ -45,8 +42,7 @@ function gosterim(belge: string): Gosterim {
     const kip = gosterimKipi(m);
     if (kip !== 'gizli') return { tur: 'metin', taslak: kip === 'taslak_bandi', baslik };
   }
-  const arsiv = arsivAnahtari(belge);
-  return arsiv ? { tur: 'arsiv', anahtar: arsiv, baslik } : { tur: 'hazirlaniyor', baslik };
+  return { tur: 'hazirlaniyor', baslik };
 }
 
 export async function generateMetadata({
@@ -70,14 +66,6 @@ export default async function HukukiBelgeSayfasi({ params }: { params: Promise<{
   const g = gosterim(belge);
   const m = hukukiMetin('tr', belge);
   if (g.tur === 'metin' && m) return <HukukiGovde metin={m} taslak={g.taslak} />;
-  if (g.tur === 'arsiv')
-    return (
-      <CasuistSayfa
-        anahtar={g.anahtar}
-        gezinmesiz
-        ust={<p className="casuist-not">{t.hukuki.casuistSurumu}</p>}
-      />
-    );
   return (
     <div className="sayfa">
       <header className="sayfa-ust">

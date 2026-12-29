@@ -1,0 +1,73 @@
+# The first release, without accounts (ADR-0049): Coolify "Docker Compose" resource, Git source, Docker Compose Location
+# /infra/docker-compose.hesapsiz.yml. Runbook: docs/runbook/ilk-kurulum.md, "Hesapsız kurulum".
+#
+# Runs web and the maintenance page. No PostgreSQL, Valkey, worker or mail, no volume and no secret: a student's work stays
+# in the browser, and the server is rebuilt from this repository and the images. Opening accounts means another file
+# (docker-compose.launch.yml), not a variable of this one.
+#
+# Panel values, none of them secret: KAZUIST_IMAGE_TAG (the full commit sha), KAZUIST_ENV (staging in the rehearsal,
+# production from launch day), APP_URL. No port is published; Coolify's Traefik reaches web over the network of the stack.
+# Access logs belong to Traefik, not to this file: they are off by default and stay off (runbook, "Erişim günlüğü").
+# infra/scripts/compose-env-check.py --hesapsiz keeps the file this small; CI runs it and the accountless e2e tests.
+services:
+  web:
+    image: ${KAZUIST_IMAGE_PREFIX:-ghcr.io/tialkan/kazuist}-web:${KAZUIST_IMAGE_TAG:-main}
+    pull_policy: ${KAZUIST_PULL_POLICY:-always}
+    restart: unless-stopped
+    labels:
+      kazuist.service: web
+    # Coolify: Domains > web > https://<host>:3000 (the proxy routes to container port 3000).
+    expose:
+      - '3000'
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=512
+      KAZUIST_ENV: ${KAZUIST_ENV:?}
+      # Fixed on purpose: a panel variable cannot open accounts on a server that has no database.
+      KAZUIST_HESAP: '0'
+      # Fixed as well: these modules need the endpoints that are closed here (ADR-0047).
+      KAZUIST_MODULLER: '-ara,-yazma,-tespit,-kaydettiklerim'
+      APP_URL: ${APP_URL:?}
+    mem_limit: 1g
+    memswap_limit: 1g
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'
+
+  maintenance:
+    image: ${KAZUIST_IMAGE_PREFIX:-ghcr.io/tialkan/kazuist}-maintenance:${KAZUIST_IMAGE_TAG:-main}
+    pull_policy: ${KAZUIST_PULL_POLICY:-always}
+    container_name: kazuist-maintenance
+    restart: unless-stopped
+    labels:
+      kazuist.service: maintenance
+    expose:
+      - '8080'
+    mem_limit: 64m
+    memswap_limit: 64m
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/healthz']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'

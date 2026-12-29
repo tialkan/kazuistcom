@@ -9,6 +9,8 @@ import { asamaAc } from './_kazu-yol.ts';
  *    only the client draws are found too, then the account pages with a fresh account.
  */
 const DAR = process.env.KAZUIST_E2E_DAR === '1';
+/** The release without accounts (ADR-0049), hesapsiz.spec.ts: the account and payment pages and every endpoint are 404. */
+const HESAPSIZ = process.env.KAZUIST_E2E_HESAPSIZ === '1';
 
 const KAPALI_SAYFALAR = [
   '/ara',
@@ -66,9 +68,12 @@ test.describe('closed modules', () => {
     });
 
   for (const [method, yol] of ACIK_UCLAR)
-    test(`${method} ${yol} stays open for the owner`, async ({ request, baseURL }) => {
+    test(`${method} ${yol} ${HESAPSIZ ? 'is closed with the accounts' : 'stays open for the owner'}`, async ({
+      request,
+      baseURL,
+    }) => {
       const r = await request.fetch(yol, { method, headers: { origin: new URL(baseURL ?? '').origin } });
-      expect(r.status()).toBe(401);
+      expect(r.status()).toBe(HESAPSIZ ? 404 : 401);
     });
 });
 
@@ -140,7 +145,7 @@ test('no public page links to a 404', async ({ page, request }) => {
   const yitik = (await adresler(page)).map((a): [string, string] => [a, '404 page']);
   const { olu, gorulen, anilan } = await dolas(
     page,
-    ['/', '/kazu', '/kazu/yol', '/kazu/konu', '/hesap/yz-anahtari', '/odeme', '/eski'],
+    ['/', '/kazu', '/kazu/yol', '/kazu/konu', '/hesap/yz-anahtari', '/eski', ...(HESAPSIZ ? [] : ['/odeme'])],
     [...yitik, ...disaridan],
   );
   expect(olu).toEqual([]);
@@ -175,6 +180,7 @@ test('the desk and the journey in use link to no 404', async ({ page }) => {
 });
 
 test('the account pages link to no 404', async ({ page, baseURL }) => {
+  test.skip(HESAPSIZ, 'there are no accounts');
   test.setTimeout(120_000);
   const son = Math.random().toString(36).slice(2, 8);
   const up = await page.request.post('/api/auth/sign-up/email', {

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ortak } from '@kazuist/i18n';
-import { hukukiBelgeler } from '../_kabuk/rotalar.ts';
+import { gorunenBelgeler } from '../_kabuk/yayin.ts';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 
 const t = ortak();
@@ -16,7 +16,7 @@ export default function HukukiDizin() {
         <Kolaj ad="hukuki" />
       </header>
       <ul className="belge-listesi">
-        {hukukiBelgeler.map((b) => (
+        {gorunenBelgeler().map((b) => (
           <li key={b}>
             <Link href={`/hukuki/${b}`}>{t.hukuki.belge[b]}</Link>
           </li>

@@ -96,6 +96,7 @@ describe('launch module set (yayin.ts)', () => {
   it('leaves hidden modules out of the tabs and the footer of the shell in production', () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('KAZUIST_ENV', 'production');
+    vi.stubEnv('KAZUIST_HESAP', '1');
     const html = renderToStaticMarkup(<Kabuk oturum={null}>x</Kabuk>);
     for (const kok of Object.values(ertelenenKokler)) expect(html, kok).not.toContain(`href="${kok}"`);
     for (const kok of ['/ara', '/yazma', '/rehberler', '/kaydettiklerim', '/tespit'])
@@ -112,6 +113,7 @@ describe('launch module set (yayin.ts)', () => {
 it('storing /kazu work in the account stays off in production until it is switched on', () => {
   expect(kazuHesabiAcik({ NODE_ENV: 'production' })).toBe(false);
   expect(kazuHesabiAcik({ ...uretim, KAZUIST_KAZU_HESAP: '' })).toBe(false);
-  expect(kazuHesabiAcik({ ...uretim, KAZUIST_KAZU_HESAP: '1' })).toBe(true);
+  expect(kazuHesabiAcik({ ...uretim, KAZUIST_HESAP: '1', KAZUIST_KAZU_HESAP: '' })).toBe(false);
+  expect(kazuHesabiAcik({ ...uretim, KAZUIST_HESAP: '1', KAZUIST_KAZU_HESAP: '1' })).toBe(true);
   expect(kazuHesabiAcik({ NODE_ENV: 'development' })).toBe(true);
 });

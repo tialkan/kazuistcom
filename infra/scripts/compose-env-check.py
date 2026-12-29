@@ -3,6 +3,7 @@
 
 Usage (CI, after `docker compose ... config --format json > compose.json`):
     python3 infra/scripts/compose-env-check.py compose.json [launch.json]
+    python3 infra/scripts/compose-env-check.py --hesapsiz hesapsiz.json     # HESAPSIZ_ENV and hesapsiz_problems below
 
 With the rendered infra/docker-compose.launch.yml as the second file it also checks that the launch stack has not
 drifted from the full one: every shared service is equal except for LAUNCH_DIFF, every service has a memory limit that
@@ -135,7 +136,33 @@ def launch_problems(full: dict, launch: dict) -> list[str]:
     return out
 
 
+# infra/docker-compose.hesapsiz.yml (ADR-0049): everything it may set. A secret or an address of another service has no
+# name here, so it cannot slip in.
+HESAPSIZ_ENV = {"NODE_ENV", "NODE_OPTIONS", "KAZUIST_ENV", "KAZUIST_HESAP", "KAZUIST_MODULLER", "APP_URL"}
+
+
+def hesapsiz_problems(compose: dict) -> list[str]:
+    services = compose["services"]
+    out = [f"unexpected service {n}" for n in sorted(set(services) ^ {"web", "maintenance"})]
+    if compose.get("volumes"):
+        out.append("a volume: there is nothing to keep")
+    for name, s in services.items():
+        out += [f"{name}: {k} is not allowed" for k in ("ports", "volumes", "depends_on", "env_file") if s.get(k)]
+        if not s.get("mem_limit") or s.get("mem_limit") != s.get("memswap_limit"):
+            out.append(f"{name}: no memory limit that includes swap")
+        out += [f"{name}: {k} is not on the list" for k in sorted(passed(compose, name) - HESAPSIZ_ENV)]
+    if (services.get("web", {}).get("environment") or {}).get("KAZUIST_HESAP") != "0":
+        out.append("web: KAZUIST_HESAP must be the fixed value 0")
+    return out
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) == 3 and argv[1] == "--hesapsiz":
+        found = hesapsiz_problems(load(argv[2]))
+        for line in found:
+            print(f"hesapsiz: {line}")
+        print(f"hesapsiz: {len(found)} problems")
+        return 1 if found else 0
     if len(argv) not in (2, 3):
         print(__doc__)
         return 2
