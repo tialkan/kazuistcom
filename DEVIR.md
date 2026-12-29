@@ -1,3 +1,18 @@
+## 30 Aralık 2026, tez-danismani: ilk giren öğrenci (tez-danismani/ilk-giris)
+
+- Kurulum ekran başına tek soru sorar (`Kur.tsx`, saf sıra `kur-adimlari.ts`). Hiçbir cevap hazır gelmez. Ekran sayısı adres
+  parçasında durur (`#kur-N`), tarayıcının geri düğmesi önceki soruya döner. "Programı değiştir" özetle açılır.
+- Konusu olmayan öğrenci `isler['kur.konusuz']` ile bilinir (`konuAranir`); yeni kayıt alanı yoktur. Eski kayıt sorulmamış sayılır,
+  haritaya düşer ve açılışta yazılmaz.
+- Üniversite, enstitü, anabilim dalı: yer ve kayıt hazır (`kurum.ts`, `kazu.kurum.v1`), `kurumVerisi()` `null` döndükçe görünmez.
+  Veri gelince o işlev bağlanır, `cerezler.md` satırı girer, `BEKLEYEN` boşalır (`docs/istekler/tez-danismani-kurum-secimi.md`).
+- Yeni soru eklerken `yol.soru.ekran.*.bitis` zorunludur; başkasını bekliyorsa `KIM` tablosuna girer (`yol-sorusu.ts`). Yeni aşama
+  `asamaSonu` ve `takildim.asama` ister. `ilk-giris.test.ts` denetler.
+- Doktorada dersler bitmiş, yeterlik açıksa `simdiki` konuyu atlar. ADR-0048'e işlendi.
+- Masada imleç özet, giriş, sonuç ve kaynakça dışındaki ilk boş bölüme gelir; araç çubuğunda 900 px ve altında "Daha fazla" vardır.
+- Hesaplı e2e için sunucuya artık `KAZUIST_HESAP=1` de verilmelidir (#199).
+- **Denenmedi:** gerçek öğrenci, gerçek telefon, gerçek Safari, ekran okuyucu. Deneme kaydı `docs/kazu/ilk-giris-denemesi.md`.
+
 ## 30 Aralık 2026, tez-danismani: konu bulma kaydı yedekte (tez-danismani/konu-yedegi)
 
 - Yedek biçimi aynı (`surum` 1), iki isteğe bağlı alan eklendi: `konu` ve `konuAyri` (açılamayan kayıtların metni). Eski sürüm yeni

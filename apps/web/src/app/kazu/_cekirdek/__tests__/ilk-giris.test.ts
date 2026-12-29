@@ -71,6 +71,14 @@ it('the strip shows this stage and the next two that are open', () => {
   ).toBeNull();
 });
 
+it('after the courses of a doctorate the examination comes before the topic', () => {
+  const y = kur(null, 'dr', 4, ['danisman', 'dersler']);
+  expect(yolSeridi(y)?.duraklar.map((a) => a.id)).toEqual(['yeterlik', 'konu', 'oneri']);
+  expect(yolSeridi(asamaIsaretle(y, 'yeterlik', true))?.duraklar[0]?.id).toBe('konu');
+  expect(yolSeridi(kur(null, 'dr', 1, ['danisman']))?.duraklar[0]?.id).toBe('konu');
+  expect(yolSeridi(kur(null, 'yl', 4, ['danisman', 'dersler']))?.duraklar[0]?.id).toBe('konu');
+});
+
 describe('waiting for somebody else', () => {
   it('there is a way on that needs nobody', () => {
     const tercih = beklerkenYap(YL, 'danisman', 'tercih');
@@ -84,6 +92,15 @@ describe('waiting for somebody else', () => {
   it('does not offer a question that waits for the advisor itself', () => {
     const y = danismanaSor(YL, 'danisman', 'ilgi', true);
     expect(beklerkenYap(y, 'danisman', 'tercih')?.ekran.id).toBe('hocalar');
+  });
+  it('before the decision of the jury nothing that follows from it is offered', () => {
+    const y = kur(
+      null,
+      'yl',
+      6,
+      asamalar('yl').flatMap((a) => (a.id === 'sonrasi' ? [] : [a.id])),
+    );
+    expect(beklerkenYap(y, 'sonrasi', 'karar')?.ekran.id).toBe('makale');
   });
   it('a master’s proposal is no matter of the monitoring committee', () => {
     const ver = (d: 'yl' | 'dr') => {

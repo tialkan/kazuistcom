@@ -317,7 +317,11 @@ export function beklerkenYap(
     if (asama === 'veri' && izinEksik(y)) continue;
     const ekran = acikEkranlar(asama, y).find(
       (s) =>
-        !(asama === id && s.id === bekleyen) && !sorulacak(y, asama, s) && kimGerekir(asama, s, y) === 'siz',
+        !(asama === id && s.id === bekleyen) &&
+        // What the jury asked for and the bound copies come out of its decision.
+        !(bekleyen === 'karar' && (s.id === 'duzeltme' || s.id === 'cilt')) &&
+        !sorulacak(y, asama, s) &&
+        kimGerekir(asama, s, y) === 'siz',
     );
     if (ekran) return { asama, ekran };
   }

@@ -820,6 +820,9 @@ const SOR_KARTI = 'kazu-sorulacaklar';
 function Serit({ y }: { y: Yolculuk }) {
   const s = yolSeridi(y);
   const biten = new Set(Object.keys(y.tamam));
+  // The limit of the whole programme, before it is the turn of the stage it belongs to. One that has passed is in the card.
+  const son = gorunenAsamalar(y).find((a) => a.id === 'savunma');
+  const sure = son && s && s.duraklar[0]?.id !== son.id ? sureMetni(son, y) : null;
   return (
     <section className="yol-serit" aria-label={Y.serit.baslik}>
       {s ? (
@@ -842,6 +845,11 @@ function Serit({ y }: { y: Yolculuk }) {
               </li>
             ))}
           </ol>
+          {son && sure && !sure.gecti ? (
+            <p className="kazu-sure">
+              {metin(son.id, y).ad}: {sure.metin}
+            </p>
+          ) : null}
         </>
       ) : null}
       <p className="kazu-soluk">{Y.sinir}</p>

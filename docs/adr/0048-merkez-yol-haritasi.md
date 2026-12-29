@@ -25,6 +25,14 @@ başlayan öğrenci o an ne yapacağını bu yığından kendisi bulmak zorunday
 6. Yeni üç alan (`konu.alt`, `oneri.arac`, `oneri.yaklasim`; sonradan eklenenlerin listesi `YALNIZ_CIHAZDA`) yapay zekâya gönderilmez ve ekranda böyle yazar. Yönerge bir
    metindeki birden çok soruyu kusur sayar; alt sorular eklenince cevabın bozulup bozulmadığı `eval/danisman` ile ölçülmedi.
 
+### Değişiklik, 30 Aralık 2026 (tez-danismani, ilk giren öğrenci)
+
+- Madde 4 daraldı: "Düzeltme aldım", danışmanı olmayan ve listesi boş öğrencide görünmez, çünkü düzeltme isteyecek kimse yoktur.
+  Danışman atanınca ya da listeye bir satır girince görünür. Aşama durumu hiç sorulmamış eski kayıtta eskisi gibi hep görünür.
+- Madde 2'deki "tek satırlık neden" artık bitiş ölçütünü de söyler; başkasının cevabı gerekiyorsa kimin olduğu yazar. Her soruda
+  yapay zekâsız çalışan kapalı bir "Takıldım" kutusu vardır. Kurulum da aynı ilkeyle ekran başına tek soru sorar.
+- Doktorada dersler bitmiş, yeterlik açıksa sıradaki aşama konu değil yeterliktir. Kayıt değişmez, yalnız sıra değişir.
+
 ## Sonuçlar
 
 - Yeni soru `_cekirdek/yol-sorusu.ts`'e eklenir; `yol-sorusu.test.ts` her alanın ve işin bir ekranda olduğunu, beş ekran sınırını

@@ -239,7 +239,9 @@ export function yolSeridi(y: Yolculuk): { yer: number; toplam: number; duraklar:
   if (!s) return null;
   const liste = gorunenAsamalar(y);
   const yer = liste.findIndex((a) => a.id === s.id);
-  const sonra = liste.filter((a, i) => i > yer && !y.tamam[a.id]).slice(0, 2);
+  const sonra = liste
+    .filter((a, i) => (i > yer || (a.id === 'konu' && sinavOnde(y))) && !y.tamam[a.id])
+    .slice(0, 2);
   return { yer: yer + 1, toplam: liste.length, duraklar: [s, ...sonra] };
 }
 
@@ -263,6 +265,12 @@ export function asamaIsaretle(y: Yolculuk, id: AsamaId, bitti: boolean): Yolculu
 }
 
 /**
+ * With the courses of a doctorate behind, the examination is prepared before the topic: it has a limit of its own, and the
+ * time for the proposal, which needs the topic, runs only from the day it is passed.
+ */
+const sinavOnde = (y: Yolculuk): boolean => y.duzey !== 'yl' && !!y.tamam.dersler && !y.tamam.yeterlik;
+
+/**
  * The stage to work on now: the first one not finished. Null when only parallel stages or nothing is left. Once the
  * writing is finished the permissions are no longer the next job; the list still shows a missing approval. No data stage
  * without the permission. A student who waits for it writes meanwhile, and comes back to it when the writing is done.
@@ -272,6 +280,7 @@ export const simdiki = (y: Yolculuk): Asama | null =>
     (a) =>
       !y.tamam[a.id] &&
       !YANINDA.has(a.id) &&
+      !(a.id === 'konu' && sinavOnde(y)) &&
       !(a.id === 'izinler' && (izinBekliyor(y) ? !y.tamam.yazim || veriBitti(y) : y.tamam.yazim)) &&
       !(a.id === 'veri' && (izinEksik(y) || veriGecildi(y))) &&
       !(a.id === 'oneri' && oneriGecildi(y)),

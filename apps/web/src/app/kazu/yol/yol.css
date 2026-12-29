@@ -611,6 +611,13 @@ a.yol-konu-bul {
     gap: 6px;
     margin: 10px 0;
   }
+  .kazu-yol__ic.kazu-yol__ic {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+  .yol-soru .yol-kart {
+    margin-bottom: 4px;
+  }
 }
 /* the way at a glance under the next job, and whose word the job waits for */
 .yol-serit {
