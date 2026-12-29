@@ -1,7 +1,11 @@
 # content/hukuki
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-26 (ilk yayının dar hâli, ADR-0047; öncesi 2026-12-25, yalnız kendi
-anahtarla çalışan ilk yayın, docs/kararlar.md 17 Kasım 2026). Sahibi: hukuk-uyum ajanı (docs/sahiplik.md).
+TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-30 (hesapsız ilk yayın, ADR-0049; öncesi 2026-12-26, hesaplı dar yayın,
+ADR-0047). Sahibi: hukuk-uyum ajanı (docs/sahiplik.md).
+
+İlk yayında dokuz metin görünür: uyari, aydinlatma, gizlilik, cerezler, kosullar, yapay-zeka, basvuru, kaldirma,
+erisilebilirlik. acik-riza, iade-ve-kredi, on-bilgilendirme, mesafeli-satis ve abonelik hesapsız kipte gösterilmez ve hiçbir
+yerden bağlanmaz (docs/istekler/hukuk-uyum-hesapsiz-kip.md). Dokuz metin birlikte `yayinda` yapılır.
 
 Hiçbir metin Tarık onaylamadan yayımlanmaz (plan 11). Metinler uyum garantisi vermez.
 
@@ -23,10 +27,10 @@ consent_kind: aydinlatma    # varsa packages/db consent_kind değeri
 
 Gövdede `{{...}}` biçimindeki yer tutucular (unvan dışı künye bilgileri, iletişim adresi, fiyat) yayından
 önce doldurulur; dolmamış yer tutucu içeren sayfa yayımlanmamalıdır (istek: docs/istekler/hukuk-uyum-yayin-kapisi.md).
-`[DOĞRULANACAK: ...]` işaretleri onaydan önce kapatılır. Yurt dışı aktarım dayanağına bağlı işaretler
-(aydinlatma 5. bölüm) bilerek açık bırakıldı: dayanak tamamlanmadan metin yayımlanamasın diye (ADR-0033 ön koşul 1).
-Yedek süresindeki işaret (gizlilik 3. bölüm) sağlayıcı seçilince kapanır: süre, sağlayıcının silinen dosyayı en çok 7
-gün tutmasına dayanır.
+`[DOĞRULANACAK: ...]` işaretleri onaydan önce kapatılır. Hesapsız sürümde açık yer tutucular: `SORUMLU_KISI` (uyari),
+`EPOSTA_KUTUSU_SAGLAYICISI_VE_ULKESI` (aydinlatma 4), `VERGI_DAIRESI` ve `VKN` (uyari), `KEP` (uyari, aydinlatma 1, basvuru).
+İlk ikisi doldurulmadan yayın olmaz. Vergi ve KEP bilgisi yoksa o satırlar silinir. Erişilebilirlik beyanındaki iki işaret
+ölçümle kapanır. Yurt dışı aktarım için var olmayan bir sözleşme ya da dayanak yazılmaz.
 
 `version` kuralı: metin değişince sürüm o günün tarihi ve `.1` olur, aynı gün ikinci değişiklikte `.2`. `date` aynı
 gündür. Değişmeyen dosyanın sürümü değişmez, çünkü consents kayıtları bu değeri taşır.
@@ -65,14 +69,16 @@ Kazuist yalnız Türkçedir (ADR-0032). İngilizce bilgilendirme sürümleri ve 
 ## Kapalı özellikler
 
 Metinler yalnız yayındaki ürünün yaptığını anlatır. Kapalı bir özellik açılmadan önce ilgili bölümler yeni sürümle geri
-eklenir ve yeniden onaylanır. Eski ifadeler iki sürümdedir; "Eski metin" sütunu hangisine bakılacağını, bölüm numaraları o
+eklenir ve yeniden onaylanır. Eski ifadeler üç sürümdedir; "Eski metin" sütunu hangisine bakılacağını, bölüm numaraları o
 sürümdeki yeri söyler:
 
-- A: 2026-12-23.1, `git show 1379751:content/hukuki/tr/<dosya>`
-- B: 2026-12-25, `git show 691e5d5:content/hukuki/tr/<dosya>`
+- A: 2026-12-23.1, `git show 066d794:content/hukuki/tr/<dosya>`
+- B: 2026-12-25, `git show 0ebc271:content/hukuki/tr/<dosya>`
+- C: 2026-12-26.1, `git show b543afc:content/hukuki/tr/<dosya>`
 
 | Özellik | Onu açan | Eski metin | Geri eklenecek yer |
 |---|---|---|---|
+| Hesap (kayıt, giriş, hesap sayfaları) | `KAZUIST_HESAP=1`; önce ADR-0049 madde 5 ve 7 (barındırma yeri ve m.9 dayanağı) | C | aydinlatma 2, 3, 4, 5, 6; gizlilik 1, 2, 3, 4, 6, 7; cerezler 1 ve 2; kosullar 4, 5, 9, 10; basvuru. Tablodaki öteki özelliklerin çoğu hesap ister: önce bu satır uygulanır. **Dikkat:** kayıt kapısı (`sign-up-gate.ts`) yalnız metnin `yayinda` olmasına bakar; hesapsız metin yayındayken hesap açılırsa kayıt yanlış metinle başlar |
 | Ara ve kaynaklı özet | `KAZUIST_MODULLER` (`ara`) | B | aydinlatma 2 (arama, özet sorusu) ve 4; gizlilik 1; yapay-zeka 1, 2, 3, 4, 5, 6; kosullar 2, 3, 4, 5, 8; uyari. Önce bu modüllerin işlem sınırı sayacı aydinlatma 2'deki satırla eşleştirilir (docs/istekler/hukuk-uyum-prova-hesabi-ve-www.md) |
 | Yargı kararı ve makale gösterimi, atıf ağı | `KAZUIST_MODULLER` (`ara`, `atif-agi`) ve yüklenmiş derlem | B | aydinlatma 2 (yargı kararlarındaki kişiler); gizlilik 5; kaldirma 1, 3, 4; kosullar 6 ve 7 (resmî metinler, künye, CSL); uyari; erisilebilirlik (PDF belgeler) |
 | Kaydettiklerim | `KAZUIST_MODULLER` (`kaydettiklerim`) | B | aydinlatma 2; gizlilik 3 (yedekten dönen not) ve 4 (indirilen dosyanın kapsamı); kosullar 2 ve 4 |
@@ -85,7 +91,7 @@ sürümdeki yeri söyler:
 | Tarayıcı bildirimi | Arayüzde cihaz kaydı yapan kod yok | A | aydinlatma 2 ve 4 |
 | iOS uygulaması | Depoda yok | A | aydinlatma 2, 3 ve 4; kosullar 1; gizlilik 3 |
 | Kampanya izni | `kampanyaIzniAcik` (`KAZUIST_KAMPANYA_IZNI`); önce İYS bağlantısı ve doğrulanmış adres denetimi | A | aydinlatma 2 (kampanya satırı), acik-riza 2 ("şu anda kullanılmaz" notu çıkar) |
-| Analitik | Kodda yok | A | aydinlatma 2; cerezler 1 (cerezler 3 ve 4 metinleri hazır) |
+| Analitik | Kodda yok | A | aydinlatma 2; cerezler 1 (tercih paneli ve rıza cümlesi C sürümünde cerezler 3 ve 4) |
 | Pratik | `KAZUIST_MODULLER` (`pratik`) | A | aydinlatma 2, cerezler 2 (iki `kazuist.pratik` anahtarı) |
 
 ## Ürün davranışıyla tutarlılık
