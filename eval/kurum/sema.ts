@@ -98,6 +98,7 @@ export const listeSemasi = z.strictObject({
   okumaTarihi: tarih,
   universiteler: z.array(
     z.strictObject({
+      id: z.string().regex(/^[a-z0-9]+([.-][a-z0-9]+)*$/),
       ad: metin,
       tur,
       sehir: metin,

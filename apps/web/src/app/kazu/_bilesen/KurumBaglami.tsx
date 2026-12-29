@@ -1,0 +1,40 @@
+'use client';
+
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import type { KurumBilgisi, ListeUniversitesi } from '../_cekirdek/kurum-kurallari.ts';
+import { kuralDosyasi, kurumOku, kurumYaz, listede, type Kurum } from './kurum.ts';
+import { useKurumPaketi, type PaketDurumu } from './KurumSec.tsx';
+
+interface KurumDurumu extends PaketDurumu {
+  kurum: Kurum;
+  /** Null when no university was chosen: every limit is then the national one. */
+  bilgi: KurumBilgisi | null;
+  /** The entry of the list; null until the list is here, or when the university left it. */
+  kayit: ListeUniversitesi | null;
+  /** Whether the browser kept the choice. */
+  sec: (k: Kurum) => boolean;
+}
+const Baglam = createContext<KurumDurumu | null>(null);
+
+/** The chosen university for the views of the journey. It is no part of the journey, which leaves this browser. */
+export function KurumSaglayici({ secerken, children }: { secerken: boolean; children: ReactNode }) {
+  const [kurum, setKurum] = useState(kurumOku);
+  const durum = useKurumPaketi(secerken || !!kurum.universite);
+  const { paket } = durum;
+  const [kayit, bilgi] = useMemo((): [ListeUniversitesi | null, KurumBilgisi | null] => {
+    const l = paket && listede(paket, kurum);
+    const tur = l?.tur ?? kurum.tur;
+    if (!kurum.universite || !tur) return [null, null];
+    return [l, { tur, u: paket && kuralDosyasi(paket, l), enstitu: kurum.enstitu ?? null }];
+  }, [paket, kurum]);
+  const sec = (k: Kurum) => {
+    setKurum(k);
+    return kurumYaz(k);
+  };
+  return <Baglam.Provider value={{ ...durum, kurum, bilgi, kayit, sec }}>{children}</Baglam.Provider>;
+}
+export function useKurum(): KurumDurumu {
+  const d = useContext(Baglam);
+  if (!d) throw new Error('outside KurumSaglayici');
+  return d;
+}

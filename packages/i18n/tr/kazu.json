@@ -433,7 +433,6 @@
       "onceki": "Önceki soru",
       "devam": "Devam et",
       "gec": "Şimdi geç",
-      "kurumHata": "Adını yazın ya da bu soruyu geçin.",
       "konu": {
         "soru": "Tez konunuz belli mi?",
         "ipucu": "Belli değilse yolunuz konu bulmakla başlar.",
@@ -481,19 +480,13 @@
       },
       "universite": {
         "soru": "Hangi üniversitedesiniz?",
-        "ipucu": "Üniversitenizin süreleri ve koşulları farklı olabilir. Seçiminiz bu tarayıcıda kalır.",
-        "etiket": "Üniversitenizin adı",
-        "hata": "Listeden bir üniversite seçin ya da bu soruyu geçin."
+        "ipucu": "Üniversitenizin süreleri ve koşulları farklı olabilir. Seçiminiz yalnız bu tarayıcıda kalır.",
+        "etiket": "Üniversitenizin adını yazın",
+        "hata": "Aşağıdaki listeden üniversitenize dokunun ya da bu soruyu geçin."
       },
       "enstitu": {
         "soru": "Hangi enstitüdesiniz?",
-        "ipucu": "Teslim, yayın ve benzerlik kuralını çoğu kez enstitü belirler.",
-        "etiket": "Enstitünüzün adı"
-      },
-      "anabilimDali": {
-        "soru": "Hangi anabilim dalındasınız?",
-        "ipucu": "Bazı anabilim dallarının ayrı kuralı vardır.",
-        "etiket": "Anabilim dalınızın adı"
+        "ipucu": "Üniversitenizde bazı kurallar yalnız bu enstitülerin öğrencileri için yazılmış."
       },
       "bitenler": {
         "soru": "Hangilerini bitirdiniz?",
@@ -531,7 +524,6 @@
           "alan": "Alan",
           "universite": "Üniversite",
           "enstitu": "Enstitü",
-          "anabilimDali": "Anabilim dalı",
           "bitenler": "Bitirdikleriniz"
         },
         "konuVar": "Belli",
@@ -545,9 +537,23 @@
         "kalan": "Yönetmelikteki en uzun süre {son}. yarıyılın sonunda doluyor; bu yarıyıldan sonra {kalan} yarıyılınız var (m. {madde}).",
         "bu": "Yönetmelikteki en uzun süre bu yarıyılın sonunda doluyor (m. {madde}).",
         "gecti": "Yönetmelikteki en uzun süre geçmiş görünüyor (m. {madde}). Durumunuzu enstitünüze sorun.",
-        "kurum": "Üniversiteniz daha kısa süre koyabilir. Son söz enstitünüzündür."
+        "kurum": "Üniversiteniz daha kısa süre koyabilir. Son söz enstitünüzündür.",
+        "kurumBu": "Üniversitenizin metnindeki en uzun süre {son}. yarıyılın sonunda doluyor (m. {madde}). Bu tahminidir, enstitünüzden doğrulayın.",
+        "kurumMetin": "Yukarıdaki sınır ulusal yönetmeliğindir. Üniversitenizin metni bu konuda öğrencileri ayırıyor ya da başka türlü yazıyor; yol haritanızda göreceksiniz.",
+        "ulusalYok": "Seçtiğiniz kurumda Türkiye'deki lisansüstü yönetmeliğinin süreleri kendiliğinden uygulanmaz. Bu yüzden süre hesaplamadık; en uzun süreyi enstitünüze sorun."
       },
-      "basla": "Yol haritamı çıkar"
+      "basla": "Yol haritamı çıkar",
+      "enstituBaska": "Başka bir enstitü",
+      "kurumArama": {
+        "yukleniyor": "Üniversite listesi yükleniyor.",
+        "yuklenemedi": "Üniversite listesi yüklenemedi. Bağlantınızı denetleyin ya da bu soruyu geçin; üniversitenizi yol haritanızda da seçebilirsiniz.",
+        "yeniden": "Yeniden dene",
+        "ara": "Birkaç harf yazın, aşağıda çıkan adlardan sizinkine dokunun. Kısa adı da olur: itü, odtü.",
+        "sayi": "{n} üniversite bulundu.",
+        "cok": "{n} üniversite bulundu, ilk {ilk} tanesi görünüyor. Yazmayı sürdürün.",
+        "yok": "Bu adla üniversite bulamadık. Yazımı denetleyin ya da bu soruyu geçin.",
+        "bulunanlar": "Bulunan üniversiteler"
+      }
     },
     "yukleme": {
       "aciliyor": "Yol haritanız açılıyor.",
@@ -1081,7 +1087,7 @@
     "enstitu": {
       "baslik": "Enstitünüzün kuralları",
       "sayac": "{n} / {toplam} yazılı",
-      "ne": "Bu bilgiler enstitüden enstitüye değişir, bu yüzden Kazu hazır değer göstermez. İlk yarıyılda öğrenin: yayın koşulunu son yarıyılda karşılamaya vakit kalmayabilir.",
+      "ne": "Üniversitenizi seçtiyseniz okuduğumuz kural ilgili satırın altında görünür. Enstitünüzden öğrendiğinizi buraya yazın. İlk yarıyılda öğrenin: yayın koşulunu son yarıyılda karşılamaya vakit kalmayabilir.",
       "alan": {
         "oran": {
           "etiket": "Benzerlik oranı en çok ne olabilir?",
@@ -1871,6 +1877,201 @@
       "teslim": "Bu aşamanın sonunda tez jüriye gider ve savunma tarihi belirlenir.",
       "savunma": "Savunmanın sonunda jüri kabul, düzeltme ya da ret kararı verir.",
       "sonrasi": "Bu aşamanın sonunda teziniz teslim edilmiş, yolunuz bitmiş olur."
+    },
+    "kurum": {
+      "baslik": "Üniversitemin kuralları",
+      "secin": "Üniversitenizi seçin; kurallarını okuduysak ihtiyaç duyduğunuz adımda gösterelim, okumadıysak enstitünüze ne soracağınızı verelim.",
+      "sec": "Üniversitemi seç",
+      "degistir": "Üniversiteyi değiştir",
+      "sil": "Seçimi sil",
+      "silindi": "Seçiminiz silindi.",
+      "vazgec": "Vazgeç",
+      "gizli": "Seçiminiz yalnız bu tarayıcıda durur. Yapay zekâya gönderilmez, yedek dosyanıza ve hesabınıza girmez.",
+      "kaydedilemedi": "Tarayıcınız seçimi saklamadı. Sayfayı yeniden açınca üniversitenizi bir kez daha seçmeniz gerekir.",
+      "hepsi": "Bütün kuralları göster",
+      "yukleniyor": "Üniversitenizin kuralları yükleniyor.",
+      "yuklenemedi": "Üniversitenizin kuralları yüklenemedi. O zamana kadar ulusal yönetmeliğin sınırlarını görüyorsunuz.",
+      "bulunamadi": "Seçtiğiniz üniversiteyi listede bulamadık. Lütfen yeniden seçin.",
+      "enstituSoru": "Enstitünüz",
+      "enstituSecilmedi": "Seçilmedi",
+      "bolum": "Bölümünüzün ayrı kuralı olabilir; bölüm kurallarını henüz okumadık. Anabilim dalı başkanlığınıza sorun.",
+      "sonSoz": "Son söz her zaman enstitünüzündür.",
+      "tahmini": "Bu tarih tahminidir, enstitünüzden doğrulayın.",
+      "adimda": "Üniversitenizin kuralı",
+      "adimdaUlusal": "Bu adımın kuralı",
+      "erken": "Erkenden bakın: yayın şartı",
+      "erkenNe": "Bir yazının yayımlanması aylar, bazen bir yıldan uzun sürer. Bu yüzden şimdiden gösteriyoruz.",
+      "okunmus": "Kurallar {tarih} tarihinde okundu.",
+      "eski": "Bu kuralları {tarih} tarihinde okuduk, üzerinden altı aydan uzun zaman geçti. Değişmiş olabilir; karar vermeden önce bağlantıdaki güncel metne bakın.",
+      "okunmamis": "Bu üniversitenin kurallarını henüz okumadık. Aşağıda ulusal yönetmeliğin sınırları ve enstitünüze soracağınız sorular var. Üniversiteniz daha sıkı kural koyabilir.",
+      "ulusalYok": {
+        "kktc": "Bu üniversite Kuzey Kıbrıs Türk Cumhuriyeti'nde. Türkiye'deki lisansüstü yönetmeliğinin süreleri orada kendiliğinden uygulanmaz ve bu üniversitenin kurallarını henüz okumadık. Bu yüzden süre hesaplamıyoruz; aşağıdaki soruları enstitünüze sorun.",
+        "vakif-myo": "Bu kurum bir vakıf meslek yüksekokulu. Lisansüstü yönetmeliğin süreleri burada kendiliğinden uygulanmaz ve bu kurumun kurallarını okumadık. Bu yüzden süre hesaplamıyoruz; aşağıdaki soruları programı yürüten birime sorun."
+      },
+      "ulusalYokKisa": "Aşamaların açıklamasındaki maddeler Türkiye'deki lisansüstü yönetmeliğinindir; sizin kurumunuzda kendiliğinden uygulanmaz.",
+      "site": "Üniversitenin sitesi",
+      "resmiSayfa": "Üniversitenin kural sayfası",
+      "kilavuz": "Tez yazım kılavuzu",
+      "ulusalKaynak": "Ulusal yönetmeliğin metni",
+      "kime": "Kime uygulanır:",
+      "kimeHerkes": "Metin öğrenciler arasında ayrım yapmıyor.",
+      "yalniz": "Yalnız {birim} öğrencileri.",
+      "ayrim": "Metin öğrencileri ayırıyor. Kaydolduğunuz tarihe ve alanınıza göre hangisinin size uygulandığına bakın; emin değilseniz enstitünüze sorun.",
+      "kosullu": "Bu metin her öğrenciye uygulanmaz. Size uygulanıp uygulanmadığına bakın; emin değilseniz enstitünüze sorun.",
+      "yer": "{ad}, m. {madde}",
+      "okundu": "{tarih} tarihinde okundu.",
+      "dahaSiki": "Ulusal sınırdan daha sıkı.",
+      "sozu": "Metindeki sözü",
+      "eksik": "Bu kuralda yazmayanlar:",
+      "yok": {
+        "metinde-yok": "Okuduğumuz metinde bu konuda bir hüküm bulamadık. Bu, kural olmadığı anlamına gelmez; başka bir belgede ya da enstitü kararında olabilir.",
+        "belirsiz": "Okuduğumuz metin bu konuda açık değil.",
+        "okunmadi": "Bu konudaki kuralı okuyamadık.",
+        "baska-enstitu": "Bu konuda yalnız şu enstitülerin kuralını okuduk: {liste}.",
+        "okunmamis": "Bu üniversitenin bu konudaki kuralını henüz okumadık."
+      },
+      "ulusal": "Ulusal yönetmelik (m. {madde}):",
+      "sorulacak": "Enstitünüze sorun:",
+      "sayac": {
+        "var": "{n} metin",
+        "tek": "okundu",
+        "yok": "enstitünüze sorun"
+      },
+      "sorular": {
+        "baslik": "Enstitünüze soracaklarınız",
+        "ne": "Okuyamadığımız ya da açık olmayan kurallar için hazır sorular. Kopyalayıp enstitünüzün e-posta adresine yapıştırabilirsiniz.",
+        "giris": "Merhaba, {program} öğrencisiyim. Aşağıdaki konularda uyguladığınız kuralı ve dayandığı metni öğrenmek istiyorum.",
+        "kopyala": "Soruları kopyala",
+        "kopyalandi": "Sorular kopyalandı.",
+        "kopyalanamadi": "Kopyalanamadı. Soruları seçip elle kopyalayın."
+      },
+      "kaynaklar": "Okuduğumuz metinler",
+      "sonDegisiklik": "Son değişiklik: {tarih}.",
+      "ogrendim": "Enstitünüzden öğrendiğiniz kuralı yazın",
+      "gruplar": {
+        "sure": "Süreler",
+        "tez": "Danışman, konu ve öneri",
+        "ders": "Dersler",
+        "yeterlik": "Yeterlik ve tez izleme",
+        "teslim": "Yayın, teslim ve savunma"
+      },
+      "alan": {
+        "azamiSure": {
+          "ad": "En uzun süre",
+          "soru": "Programımı en geç kaçıncı yarıyılın sonunda bitirmem gerekiyor ve hangi yarıyıllar bu süreden sayılmıyor?",
+          "ulusal": "Program en çok {n} yarıyılda tamamlanır."
+        },
+        "dersSuresi": {
+          "ad": "Dersleri bitirme süresi",
+          "soru": "Kredili derslerimi en geç kaçıncı yarıyılın sonunda bitirmem gerekiyor?",
+          "ulusal": "Kredili dersler en çok {n} yarıyılda başarıyla tamamlanır; tamamlanmazsa öğrencinin ilişiği kesilir."
+        },
+        "normalSure": {
+          "ad": "Programın normal süresi",
+          "soru": "Programımın normal süresi kaç yarıyıl ve bu süre aşılınca ne değişiyor?",
+          "ulusal": "Programın süresi {n} yarıyıldır; kayıt yaptırılmayan dönemler de sayılır."
+        },
+        "kayitDondurma": {
+          "ad": "Kayıt dondurma",
+          "soru": "Kaydımı en çok kaç yarıyıl ve hangi gerekçelerle dondurabilirim? Bu süre azami süreden sayılır mı?"
+        },
+        "danismanAtama": {
+          "ad": "Danışmanın atanması",
+          "soru": "Tez danışmanım en geç ne zaman atanır ve bunun için benim ne yapmam gerekiyor?",
+          "ulusal": "Tez danışmanı en geç {n}. yarıyılın sonuna kadar belirlenir."
+        },
+        "tezKonusu": {
+          "ad": "Tez konusunun verilmesi",
+          "soru": "Tez konumu en geç ne zaman ve hangi formla vermem gerekiyor?",
+          "ulusal": "Tez konusu en geç {n}. yarıyılın sonuna kadar enstitüye önerilir."
+        },
+        "tezOnerisi": {
+          "ad": "Tez önerisi",
+          "soru": "Tez önerimi ne zaman, hangi biçimde ve kimin önünde sunmam gerekiyor?",
+          "ulusal": "Yeterlik sınavını geçen öğrenci tez önerisini en geç {n} ay içinde tez izleme komitesi önünde savunur."
+        },
+        "tezDili": {
+          "ad": "Tezin dili",
+          "soru": "Tezimi hangi dilde yazabilirim, başka dilde yazmak için izin gerekiyor mu?"
+        },
+        "kredi": {
+          "ad": "Kredi",
+          "soru": "Mezun olmak için en az kaç kredilik ders almam gerekiyor?",
+          "ulusal": "Derslerin toplamı en az {n} kredidir."
+        },
+        "dersSayisi": {
+          "ad": "Ders sayısı",
+          "soru": "En az kaç ders almam gerekiyor, seminer bu sayının içinde mi?",
+          "ulusal": "En az {n} ders alınır; seminer ayrıca alınır."
+        },
+        "akts": {
+          "ad": "AKTS",
+          "soru": "Mezun olmak için toplam kaç AKTS gerekiyor?",
+          "ulusal": "Program en az {n} AKTS kredisidir."
+        },
+        "seminer": {
+          "ad": "Seminer",
+          "soru": "Seminer dersi zorunlu mu, en geç hangi yarıyılda vermem gerekiyor?"
+        },
+        "yeterlikSuresi": {
+          "ad": "Yeterlik sınavı",
+          "soru": "Yeterlik sınavına en geç kaçıncı yarıyılın sonunda girmem gerekiyor, başvuru ne zaman?",
+          "ulusal": "Yeterlik sınavına en geç {n}. yarıyılın sonuna kadar girilir."
+        },
+        "tezIzleme": {
+          "ad": "Tez izleme toplantıları",
+          "soru": "Tez izleme komitem yılda kaç kez toplanıyor, raporumu ne kadar önce vermem gerekiyor?",
+          "ulusal": "Tez izleme komitesi yılda en az {n} kez toplanır."
+        },
+        "tezIzlemeRaporu": {
+          "ad": "Tez izleme raporu sayısı",
+          "soru": "Tezimi teslim etmeden önce kaç başarılı tez izleme raporum olmalı?",
+          "ulusal": "Tezin sonuçlanması için en az {n} tez izleme komitesi raporu sunulur."
+        },
+        "yayinSarti": {
+          "ad": "Yayın şartı",
+          "soru": "Savunmaya girmek ya da mezun olmak için yayın gerekiyor mu? Gerekiyorsa kaç yayın, hangi dergilerde ve kabul yazısı yeterli mi?"
+        },
+        "benzerlik": {
+          "ad": "Benzerlik oranı",
+          "soru": "Benzerlik raporunda en yüksek oran kaç, bu orana neler katılmıyor?"
+        },
+        "yapayZeka": {
+          "ad": "Yapay zekâ kullanımı",
+          "soru": "Tezimde yapay zekâ araçlarını kullanabilir miyim, kullandığımı nerede ve nasıl beyan etmeliyim?"
+        },
+        "teslimSavunma": {
+          "ad": "Teslimden savunmaya",
+          "soru": "Tezimi savunmadan ne kadar önce teslim etmem gerekiyor ve savunma en geç ne zaman yapılır?",
+          "ulusal": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç {n} ay içinde toplanıp öğrenciyi savunmaya alır."
+        },
+        "juri": {
+          "ad": "Savunma jürisi",
+          "soru": "Savunma jürim kaç kişiden oluşuyor, kaçı üniversite dışından geliyor?"
+        },
+        "duzeltme": {
+          "ad": "Düzeltme süresi",
+          "soru": "Jüri düzeltme isterse tezimi ne kadar süre içinde yeniden savunmam gerekiyor?",
+          "ulusal": "Düzeltme kararı verilen öğrenci tezini en geç {n} ay içinde aynı jüri önünde yeniden savunur."
+        },
+        "savunmaSonrasi": {
+          "ad": "Savunmadan sonra teslim",
+          "soru": "Savunmadan sonra tezimin son hâlini ne kadar süre içinde, hangi biçimde teslim etmem gerekiyor?",
+          "ulusal": "Ciltlenmiş tez, savunmaya girilen tarihten itibaren {n} ay içinde enstitüye teslim edilir."
+        }
+      },
+      "sure": {
+        "kalan": "En geç {n}. yarıyılın sonu, {kalan} yarıyıl var (üniversitenizin metni, m. {madde}). Tahminidir, enstitünüzden doğrulayın",
+        "bu": "Son süre bu yarıyılın sonu (üniversitenizin metni, m. {madde}). Tahminidir, enstitünüzden doğrulayın",
+        "gecti": "Üniversitenizin metnindeki süre {n}. yarıyılın sonuydu (m. {madde}). Siz {siz}. yarıyıldasınız. Süreden sayılmayan yarıyılınız varsa yukarıdan girin; yoksa durumunuzu enstitünüze sorun.",
+        "sorulmadi": "Bunu tamamladınız mı? Üniversitenizin metnindeki süre {n}. yarıyılın sonudur (m. {madde}).",
+        "metin": "Bu, ulusal yönetmeliğin sınırıdır. Üniversitenizin metni bu konuda öğrencileri ayırıyor ya da başka türlü yazıyor; kuralına bakın."
+      },
+      "tarih": {
+        "oneri": "Üniversitenizin metnine göre tez önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (m. {madde}).",
+        "duzeltme": "Üniversitenizin metnine göre düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (m. {madde}).",
+        "yok": "Bu tarihten son günü hesaplamıyoruz: ulusal yönetmelik kurumunuzda kendiliğinden uygulanmaz. Süreyi enstitünüze sorun."
+      }
     }
   },
   "sor": {

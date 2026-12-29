@@ -1,50 +1,93 @@
+import type { ListeUniversitesi, Universite } from '../../../../../../content/kurum/tipler.ts';
+
 /**
- * University, institute and department of the student. The names of the fields follow content/kurum/tipler.ts (ADR-0050):
- * `ad` and `kural` of `ListeUniversitesi`, the institutes of `enstituler(u)`, the layers `Katman`.
+ * University and institute of the student. Kept in an entry of its own and not in the journey: the choice stays in this
+ * browser (ADR-0050, decision 6), and the journey is copied to the account, to the backup and in part to Kazu.
  *
- * Kept in an entry of its own and not in the journey: the choice stays in this browser (ADR-0050, decision 6), and the
- * journey is copied to the account.
+ * The department is not asked for: no rule of a department was read, so an answer would change nothing on the page.
  */
 export const KURUM = 'kazu.kurum.v1';
 
 export interface Kurum {
-  /** Name as the Council of Higher Education writes it: only the universities whose rules were read have an id. */
+  /** `id` of the list, which never changes. */
   universite?: string;
+  /** Name and kind as they stood in the list: said while the list is not here, and a way back to the university. */
+  ad?: string;
+  tur?: ListeUniversitesi['tur'];
+  /** The name the rules use, or `BASKA_ENSTITU`. */
   enstitu?: string;
-  anabilimDali?: string;
 }
-const ALANLAR = ['universite', 'enstitu', 'anabilimDali'] as const satisfies readonly (keyof Kurum)[];
+const TURLER: readonly string[] = ['devlet', 'vakif', 'kktc', 'vakif-myo'] satisfies ListeUniversitesi['tur'][];
 
-/** What the setup needs of the rule data. */
-export interface KurumVerisi {
-  universiteler: readonly { ad: string; kural: string | null }[];
-  /** By the id in `kural`. */
-  enstituler: Readonly<Record<string, readonly string[]>>;
-}
-/** The data are not in the repository yet; until they are, the three questions are not asked. */
-export const kurumVerisi = (): KurumVerisi | null => null;
+export const kurumdan = (u: ListeUniversitesi, enstitu?: string): Kurum => ({
+  universite: u.id,
+  ad: u.ad,
+  tur: u.tur,
+  ...(enstitu ? { enstitu } : {}),
+});
 
-const kucuk = (s: string) => s.trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr-TR');
-/** The university the student means, in any case of letters. */
-export const universiteBul = (v: KurumVerisi, ad: string) =>
-  v.universiteler.find((u) => kucuk(u.ad) === kucuk(ad)) ?? null;
-
+/** An incomplete or foreign record is no choice. */
 export function kurumOku(): Kurum {
   try {
     const o = JSON.parse(localStorage.getItem(KURUM) ?? 'null') as Record<string, unknown> | null;
-    return Object.fromEntries(
-      ALANLAR.flatMap((k) => (typeof o?.[k] === 'string' && o[k] ? [[k, o[k]]] : [])),
-    ) as Kurum;
+    const metin = (k: string) => (typeof o?.[k] === 'string' && o[k] ? o[k] : undefined);
+    const [universite, ad, tur, enstitu] = [metin('universite'), metin('ad'), metin('tur'), metin('enstitu')];
+    if (!universite || !ad || !tur || !TURLER.includes(tur)) return {};
+    return { universite, ad, tur: tur as ListeUniversitesi['tur'], ...(enstitu ? { enstitu } : {}) };
   } catch {
     return {};
   }
 }
-export function kurumYaz(k: Kurum): void {
-  const dolu = Object.fromEntries(ALANLAR.flatMap((a) => (k[a]?.trim() ? [[a, k[a].trim()]] : [])));
+/** False when the browser refused: the choice then holds only for the open page. */
+export function kurumYaz(k: Kurum): boolean {
   try {
-    if (Object.keys(dolu).length) localStorage.setItem(KURUM, JSON.stringify(dolu));
+    if (k.universite) localStorage.setItem(KURUM, JSON.stringify(k));
     else localStorage.removeItem(KURUM);
+    return true;
   } catch {
-    // Without storage the national limits are shown, as for a student who passed the question by.
+    return false;
   }
+}
+
+export type KurumPaketi = typeof import('../../../../../../content/kurum/index.ts');
+/**
+ * The list and the rules of all universities in one piece. A request per university, or one made only for a university
+ * whose rules were read, would tell the server which one was chosen (ADR-0050, decision 6).
+ */
+export const kurumPaketi = (): Promise<KurumPaketi> => import('../../../../../../content/kurum/index.ts');
+
+export const listede = (p: KurumPaketi, k: Kurum): ListeUniversitesi | null =>
+  p.LISTE.universiteler.find((u) => u.id === k.universite) ??
+  p.LISTE.universiteler.find((u) => u.ad === k.ad) ??
+  null;
+export const kuralDosyasi = (p: KurumPaketi, u: ListeUniversitesi | null): Universite | null =>
+  (u?.kural && p.KURALLAR[u.kural]) || null;
+/** Institutes with a rule of their own; empty when the answer would change nothing. */
+export function enstituleri(p: KurumPaketi | null, k: Kurum): readonly string[] {
+  const u = p && kuralDosyasi(p, listede(p, k));
+  return p && u ? p.enstituler(u) : [];
+}
+
+const HARF: Record<string, string> = { ı: 'i', ç: 'c', ğ: 'g', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
+const sade = (s: string) =>
+  s.normalize('NFC').toLocaleLowerCase('tr-TR').replace(/[ıçğöşüâîû]/g, (h) => HARF[h] ?? h);
+/** Universities whose name, or the short name in their address (itu, odtu), holds every word that was typed. */
+export function universiteAra(liste: readonly ListeUniversitesi[], yazilan: string): ListeUniversitesi[] {
+  const sozler = sade(yazilan).split(/\s+/).filter(Boolean);
+  if (!sozler.length) return [];
+  const kisa = (u: ListeUniversitesi) => u.id.split('.')[0] ?? '';
+  const site = (u: ListeUniversitesi) => /^https?:\/\/(?:www\.)?([^./]+)/.exec(u.site ?? '')?.[1] ?? '';
+  const puan = (u: ListeUniversitesi) => {
+    const ad = sade(u.ad);
+    if (sozler.length === 1 && [kisa(u), site(u)].includes(sozler[0] ?? '')) return 0;
+    if (!sozler.every((s) => ad.includes(s))) return null;
+    return ad.startsWith(sozler.join(' ')) ? 1 : sozler.every((s) => ` ${ad}`.includes(` ${s}`)) ? 2 : 3;
+  };
+  return liste
+    .flatMap((u) => {
+      const p = puan(u);
+      return p === null ? [] : [{ u, p }];
+    })
+    .sort((a, b) => a.p - b.p)
+    .map((x) => x.u);
 }

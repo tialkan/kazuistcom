@@ -113,6 +113,11 @@ export interface Universite {
 }
 
 export interface ListeUniversitesi {
+  /**
+   * Written down in the browsers of students, so it never changes: neither when the site moves nor when the rules are
+   * read later (`kural` is set then). Given first as the id of the rule file, the host of the site, or the name in ASCII.
+   */
+  id: string;
   /** Name as the Council of Higher Education writes it. */
   ad: string;
   tur: 'devlet' | 'vakif' | 'kktc' | 'vakif-myo';

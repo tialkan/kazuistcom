@@ -2,6 +2,7 @@
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   acikIsler,
+  ayEkle,
   isSirasi,
   insanlaDeney,
   izinGerekir,
@@ -16,6 +17,7 @@ import {
   type Yolculuk,
   type Yontem,
 } from '../_cekirdek/yolculuk.ts';
+import { asamaSiniri, sinir, ULUSAL, type KurumBilgisi } from '../_cekirdek/kurum-kurallari.ts';
 import { gorunenAlanlar } from '../_cekirdek/yol-sorusu.ts';
 
 const Y = tr.yol;
@@ -116,24 +118,60 @@ export const maddeli = (s: string, d: Duzey) => doldur(s, metinMaddeleri(d));
 /** Enough to recognise a job by, where the full text stands on the same page; "m. 4" ends no sentence. */
 export const ilkCumle = (s: string) => /^.*?[.?](?=\s+\p{Lu}|$)/u.exec(s)?.[0] ?? s;
 
-export function sureMetni(a: Asama, y: Yolculuk): { gecti: boolean; metin: string } | null {
-  const s = sure(a, y);
+/** What limits the stage at this student's university, and how many semesters are left. */
+export function sureMetni(
+  a: Asama,
+  y: Yolculuk,
+  k: KurumBilgisi | null,
+): { gecti: boolean; metin: string } | null {
+  const sn = asamaSiniri(k, a.id, y.duzey);
+  if (sn.t === 'yok') return null;
+  const kendi = sn.t === 'universite';
+  const yariyil = kendi ? sn.n : a.yariyil;
+  if (yariyil === undefined) return null;
+  const s = sure({ ...a, yariyil }, y);
   if (!s) return null;
   const ek = sayilmayan(y);
-  const m = doldur(s.tur === 'gecti' && ek ? Y.sure.gectiSayilmayan : Y.sure[s.tur], {
+  const T = kendi ? Y.kurum.sure : Y.sure;
+  const m = doldur(!kendi && s.tur === 'gecti' && ek ? Y.sure.gectiSayilmayan : T[s.tur], {
     // The student counts every semester, so the limit is written on the same count.
-    n: (a.yariyil ?? 0) + ek,
-    madde: a.madde.split(',')[0] ?? a.madde,
+    n: yariyil + ek,
+    siz: y.yariyil,
+    madde: kendi ? sn.madde : (a.madde.split(',')[0] ?? a.madde),
     ...(s.tur === 'kalan' ? { kalan: s.yariyil } : {}),
   });
+  const ekler = [
+    ek && s.tur !== 'gecti'
+      ? doldur(a.id === 'savunma' ? Y.sure.eklendi : Y.sure.eklendiAra, { s: ek })
+      : '',
+    sn.t === 'metin' ? Y.kurum.sure.metin : '',
+  ].filter(Boolean);
   return {
     gecti: s.tur === 'gecti',
-    metin:
-      ek && s.tur !== 'gecti'
-        ? `${m}. ${doldur(a.id === 'savunma' ? Y.sure.eklendi : Y.sure.eklendiAra, { s: ek })}`.replace(
-            '..',
-            '.',
-          )
-        : m,
+    metin: ekler.length ? [m.endsWith('.') ? m : `${m}.`, ...ekler].join(' ') : m,
   };
+}
+
+/** The last day that follows from a date the student gave: from the number of the university where it has one of its own. */
+export function sonGunMetni(
+  alan: 'tezOnerisi' | 'duzeltme',
+  bas: string,
+  d: Duzey,
+  k: KurumBilgisi | null,
+): string | null {
+  const ulusal = ULUSAL[alan]?.[d];
+  const sn = sinir(k, alan, d, 'ay');
+  if (!ulusal || !ayEkle(bas, 0)) return null;
+  const T = Y.kurum.tarih;
+  if (sn.t === 'yok') return T.yok;
+  const son = ayEkle(bas, sn.t === 'universite' ? sn.n : ulusal[0]);
+  if (!son) return null;
+  const m =
+    sn.t === 'universite'
+      ? doldur(alan === 'duzeltme' ? T.duzeltme : T.oneri, { tarih: gun(son), madde: sn.madde })
+      : doldur(alan === 'duzeltme' ? Y.tarih.duzeltmeSon : Y.tarih.oneriSon, {
+          ...metinMaddeleri(d),
+          tarih: gun(son),
+        });
+  return [m, sn.t === 'metin' ? Y.kurum.sure.metin : '', Y.kurum.tahmini].filter(Boolean).join(' ');
 }

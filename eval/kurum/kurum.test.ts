@@ -159,6 +159,8 @@ test('the list has every university once, with the counts of the source pages', 
   const l = ham as Liste;
   assert.equal(l.universiteler.length, 223);
   assert.equal(new Set(l.universiteler.map((u) => u.ad)).size, 223);
+  // The browsers of students hold these ids: two universities with one id would show each other's rules.
+  assert.equal(new Set(l.universiteler.map((u) => u.id)).size, 223);
   for (const k of l.kaynaklar)
     assert.equal(l.universiteler.filter((u) => u.tur === k.tur).length, k.sayi, k.tur);
   const kurallar = l.universiteler.filter((u) => u.kural !== null);
