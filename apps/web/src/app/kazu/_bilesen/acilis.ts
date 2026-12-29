@@ -14,6 +14,7 @@ import {
 import { coz as yolculukCoz, disiplini, YAYIN_YONTEMLERI, yontemi } from '../_cekirdek/yolculuk.ts';
 import { kayitlariBirlestir } from '../_cekirdek/yz-kayit.ts';
 import { taninmayanIcerik } from '../_editor/icerik.ts';
+import { konuyuAl } from '../konu/_cekirdek/konu-yedegi.ts';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
 import type { TaslakKaydi } from '../_editor/taslak-kaydi.ts';
 import { YEDEK_EN_COK, yedekCoz } from '../_editor/yedek.ts';
@@ -202,6 +203,12 @@ export function acilis({
         return mesaj(H.tanimaz.replace('{turler}', () => turler));
       }
       const { yolculuk, yz, duzeltme } = sonuc.yedek;
+      const tarih = gun(sonuc.tarih);
+      const tarihli = (m: string) => m.replace(' ({tarih})', () => (tarih ? ` (${tarih})` : ''));
+      // First and on its own: a draft that is refused, or open in another tab, does not keep the candidates out.
+      const konu = konuyuAl(sonuc.yedek, () => window.confirm(tarihli(yazim.yedek.konuOnay)));
+      if (konu === 'yazilamadi') return mesaj(H.yazilamadi);
+      if (konu === 'eklendi' || konu === 'kopya' || konu === 'ayni') mesaj(yazim.yedek.konu[konu]);
       const gelen = sonuc.yedek.taslak as Taslak | null;
       // The record of AI use goes with the draft, or with the journey when the file holds no draft: a refused one leaves
       // nothing of itself here.
@@ -252,9 +259,7 @@ export function acilis({
         const ham = yolHam();
         const govde = (v: object) => imza({ title: '', body: v as Record<string, unknown> });
         const ayni = !!eski && govde(eski) === govde(yolculuk);
-        const tarih = gun(sonuc.tarih);
-        const onay = () =>
-          window.confirm(yazim.yedek.yolOnay.replace(' ({tarih})', () => (tarih ? ` (${tarih})` : '')));
+        const onay = () => window.confirm(tarihli(yazim.yedek.yolOnay));
         if (ham === null || (!ayni && (!okunur || onay()))) {
           if (ham !== null) {
             const [veri, neden] = okunur

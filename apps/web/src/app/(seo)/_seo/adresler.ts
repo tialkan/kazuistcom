@@ -1,19 +1,14 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { hukukiMetin, hukukiMetinler, gosterimKipi } from '../../(kabuk)/_hukuki/yukle.ts';
-import { hukukiBelgeler } from '../../(kabuk)/_kabuk/rotalar.ts';
-import { gorunenModuller, yolGizli } from '../../(kabuk)/_kabuk/yayin.ts';
-import { casuistSayfalari, trSayfalari } from '../../(casuist)/_bilesen/veri.ts';
+import { hukukiMetinler, gosterimKipi, type HukukiMetin } from '../../(kabuk)/_hukuki/yukle.ts';
+import { belgeGizli, gorunenModuller, yolGizli } from '../../(kabuk)/_kabuk/yayin.ts';
+import { trSayfalari } from '../../(casuist)/_bilesen/veri.ts';
 
 /** One sitemap entry; `lastModified` is set only when a real change date is known (wt.111). */
 export type Adres = { yol: string; lastModified?: Date };
 
-/**
- * Modules whose root page stays out of the sitemap: /kaydettiklerim is a signed-in, per user page (noindex), and
- * /kazu is noindex until launch (roadmap package 2.6 adds it). Every other module root is listed, so the sitemap
- * follows rotalar.ts.
- */
-export const siteHaritasiDisiModuller: ReadonlySet<string> = new Set(['/kaydettiklerim', '/kazu']);
+/** Modules whose root page stays out of the sitemap: /kaydettiklerim is a signed-in, per user page (noindex). */
+export const siteHaritasiDisiModuller: ReadonlySet<string> = new Set(['/kaydettiklerim']);
 
 /**
  * Public sub pages of the modules in rotalar.ts (hidden ones are filtered out in siteHaritasiAdresleri). Personal or interactive pages (pratik/bugun, pratik/editor,
@@ -21,6 +16,8 @@ export const siteHaritasiDisiModuller: ReadonlySet<string> = new Set(['/kaydetti
  * sitemaps of Dalga 2.
  */
 const modulAltSayfalari: readonly { modul: string; yol: string }[] = [
+  { modul: '/kazu', yol: '/kazu/yol' },
+  { modul: '/kazu', yol: '/kazu/konu' },
   { modul: '/rehberler', yol: '/rehberler/makale' },
   { modul: '/rehberler', yol: '/rehberler/tez' },
   { modul: '/rehberler', yol: '/rehberler/zotero-endnote' },
@@ -36,22 +33,17 @@ const genelSayfalar = ['/', '/fiyatlar', '/tespit', '/hukuki'] as const;
 
 /**
  * Legal texts as production serves them: a publishable text (status yayinda, no open marker) is
- * listed with its version date; a draft is never listed. Where no Kazuist text is publishable the
- * archived Casuist text keeps the page (ADR-0002) and the page is listed without a date.
+ * listed with its version date; a draft, or a text about accounts while there are none, is never listed.
  */
-export function hukukiAdresler(): Adres[] {
-  const icerik = hukukiMetinler('tr').filter((m) => m.fm.route.startsWith('/hukuki/'));
-  const slugs = [...new Set<string>([...hukukiBelgeler, ...icerik.map((m) => m.fm.slug)])].sort();
-  const sonuc: Adres[] = [];
-  for (const slug of slugs) {
-    const metin = hukukiMetin('tr', slug);
-    if (metin && gosterimKipi(metin, 'production') === 'yayin') {
-      sonuc.push({ yol: `/hukuki/${slug}`, lastModified: new Date(`${metin.fm.date}T00:00:00Z`) });
-    } else if (`hukuki/${slug}` in casuistSayfalari) {
-      sonuc.push({ yol: `/hukuki/${slug}` });
-    }
-  }
-  return sonuc;
+export function hukukiAdresler(
+  env: Record<string, string | undefined> = process.env,
+  metinler: HukukiMetin[] = hukukiMetinler('tr'),
+): Adres[] {
+  return metinler
+    .filter((m) => m.fm.route.startsWith('/hukuki/') && !belgeGizli(m.fm.slug, env))
+    .filter((m) => gosterimKipi(m, 'production') === 'yayin')
+    .map((m) => ({ yol: m.fm.route, lastModified: new Date(`${m.fm.date}T00:00:00Z`) }))
+    .sort((a, b) => (a.yol < b.yol ? -1 : 1));
 }
 
 /**
@@ -70,7 +62,7 @@ export function siteHaritasiAdresleri(env: Record<string, string | undefined> = 
   const yollar = [...genel, ...modulKokleri, ...modulAlt, ...casuist].map((yol): Adres => ({ yol }));
   // The legal documents follow their index page.
   const hukukiIndeks = yollar.findIndex((a) => a.yol === '/hukuki');
-  yollar.splice(hukukiIndeks + 1, 0, ...hukukiAdresler());
+  yollar.splice(hukukiIndeks + 1, 0, ...hukukiAdresler(env));
   return yollar;
 }
 

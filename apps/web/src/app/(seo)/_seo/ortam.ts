@@ -21,11 +21,13 @@ function appUrl(env: SeoEnv): URL | null {
 }
 
 /**
- * True only when NODE_ENV and KAZUIST_ENV say production (same rule as ADR-0023 for legal texts) and
- * APP_URL is the https production host. Anything else (staging, development, missing variable, a
+ * True only when KAZUIST_DIZIN is 1, NODE_ENV and KAZUIST_ENV say production (same rule as ADR-0023 for legal texts) and
+ * APP_URL is the https production host. The site opens to visitors first and to search engines later, by a separate
+ * decision (ADR-0049), so production alone is not enough. Anything else (staging, development, missing variable, a
  * staging host that copied the production KAZUIST_ENV by mistake) stays closed.
  */
 export function indekslenebilir(env: SeoEnv = process.env): boolean {
+  if (env.KAZUIST_DIZIN !== '1') return false;
   if (env.NODE_ENV !== 'production' || env.KAZUIST_ENV !== 'production') return false;
   const u = appUrl(env);
   return u !== null && u.protocol === 'https:' && u.hostname === uretimAlanAdi;
@@ -37,7 +39,7 @@ export function siteKoku(env: SeoEnv = process.env): string {
   return (u ?? new URL(yerelTaban)).origin;
 }
 
-/** Robots directive of the root layout: open in production, closed everywhere else. */
+/** Robots directive of the root layout; src/proxy.ts says the same in the X-Robots-Tag header while closed. */
 export function robotsYonergesi(env: SeoEnv = process.env): { index: boolean; follow: boolean } {
   const acik = indekslenebilir(env);
   return { index: acik, follow: acik };

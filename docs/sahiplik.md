@@ -29,6 +29,7 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
 | anonimlestirme | `services/worker-py/anonymizer/**`, `eval/anon/**` |
 | atif-agi | `services/worker-py/citations/**`, `apps/web/src/app/atif-agi/**`, `apps/web/src/app/api/v1/citation-network/**`, `apps/web/src/app/api/v1/records/[id]/network/**`, `eval/citations/**`, `packages/i18n/tr/atif-agi.json` |
 | tez-danismani | `apps/web/src/app/kazu/{yol,konu}/**`, `apps/web/src/app/kazu/_bilesen/{AsamaParcalari,Beyan,Disiplin,KazuPanel,KazuYuzu,KazuyaSor,OradaAc,WordIndir,Yol,YolHaritasi,YolKartlari,YolSorusu,Yontem}.tsx`, `apps/web/src/app/kazu/_bilesen/{asama-metni,yol-gorunumu}.ts`, `apps/web/src/app/kazu/_cekirdek/{analiz,disiplin,duzeltme,duzeltme-docx,istem,masa-isi,suzgec,yol-sorusu,yolculuk,yorum,yz-kayit}.ts` ve testleri, `packages/i18n/tr/{kazu,kazu-konu}.json`, `docs/kazu/**`, `eval/danisman/**` |
+| universite-yonetmelikleri | `content/kurum/**`, `eval/kurum/**`, `docs/uzmanlik/universite-yonetmelikleri.md` |
 | yazma | `apps/web/src/app/yazma/**`, `apps/web/src/app/kalemcik/**`, `apps/web/src/app/tespit/**`, `apps/web/src/app/api/v1/{templates,journals,writing-projects,abbreviations,jobs}/**`, `apps/worker-node/src/kalemcik/**`, `services/worker-py/docxcheck/**`, `eval/rules/**`, `docs/tespit/**`, `packages/i18n/tr/yazma.json`, `packages/i18n/tr/kalemcik.json`, `packages/i18n/tr/tespit.json`, `apps/web/src/app/kazu/{page.tsx,kazu.css}`, `apps/web/src/app/kazu/_bilesen/{Hesap,YazimMasasi}.tsx`, `apps/web/src/app/kazu/_cekirdek/{docx-aktar,hesap,kayitci}.ts` ve testleri, `apps/web/src/app/kazu/_editor/**`, `apps/web/src/app/api/v1/kazu-documents/**`, `apps/web/src/server/kazu/**`, `packages/i18n/tr/{kazu-belgeler,kazu-yazim}.json` |
 | pratik | `apps/web/src/app/pratik/**`, `apps/web/src/app/api/v1/decks/**`, `content/desteler/**`, `packages/i18n/tr/pratik.json` |
 | kampus | Pasif (ADR-0031): ajan çağrılmaz, yol verilmez. Eski yollar (`apps/web/src/app/kampus/**`, `apps/web/src/server/kampus/**`, `packages/i18n/tr/kampus.json`) oluşturulmaz. |
@@ -58,7 +59,7 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
   `services/worker-py/tests` altındaki bağlayıcı, çekirdek, keşif ve zamanlayıcı testleri, `conftest.py`, `helpers.py` ve
   `fixtures/**` veri-toplama'ya verildi (ilk ekleyen #7 ve #105); `test_jobs.py` ve `test_main.py` not 7 gereği mimarda,
   `test_v11.py` ve `test_api_docxcheck_mount.py` listede olmadığı için orkestrada kalır. Var olan satırların kapsadığı
-  yeni yollar teyit edildi: `apps/web/src/app/(hesap)/hesap/yz-anahtari/**` ve `(hesap)/_bilesen/ByokAyarlari.tsx`
+  yeni yollar teyit edildi: `apps/web/src/app/(anahtar)/hesap/yz-anahtari/**` ve `(hesap)/_bilesen/ByokAyarlari.tsx`
   kimlik (`(hesap)/**`; sayfa oturum istemez, anahtar yalnız tarayıcıda), `packages/ai-gateway/src/byok/**` yz-gecidi,
   `apps/web/src/app/ara/_bilesen/byok.ts` casuist, `apps/web/src/server/billing/acik.ts` odeme,
   `tests/e2e/specs/byok.spec.ts` kalite-guvenlik, `services/worker-py/connectors/{aym,yargitay,danistay,judicial}.py`

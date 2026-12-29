@@ -27,6 +27,7 @@ describe('/fiyatlar sales state', () => {
   it('without iyzico credentials says that nothing is sold, and shows no package, plan or term of the trade', () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('KAZUIST_ENV', 'production');
+    vi.stubEnv('KAZUIST_HESAP', '1');
     sales(false);
     for (const on of [true, false])
       for (const moduller of ['', '-ara,-yazma,-tespit,-kaydettiklerim']) {
@@ -92,6 +93,7 @@ describe('/fiyatlar platform AI state', () => {
   it('says who needs an account: nobody without /ara, otherwise what it is needed for', () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('KAZUIST_ENV', 'production');
+    vi.stubEnv('KAZUIST_HESAP', '1');
     sales(false);
     expect(html()).toContain(ortak().fiyatlar.kapali.hesapsiz);
     sales(true);

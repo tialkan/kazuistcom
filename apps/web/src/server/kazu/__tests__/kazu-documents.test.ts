@@ -223,6 +223,7 @@ describe('closed in production until KAZUIST_KAZU_HESAP=1', () => {
     const t = await created(a, draft());
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('KAZUIST_ENV', 'production');
+    vi.stubEnv('KAZUIST_HESAP', '1');
     vi.stubEnv('KAZUIST_KAZU_HESAP', '');
     for (const token of [a, null])
       for (const r of await every(token, t.id))

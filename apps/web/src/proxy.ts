@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { indekslenebilir } from './app/(seo)/_seo/ortam.ts';
 import { contentSecurityPolicy } from './server/security-headers.ts';
 
 /**
@@ -14,6 +15,8 @@ export function proxy(request: NextRequest) {
   requestHeaders.set('Content-Security-Policy', csp);
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set('Content-Security-Policy', csp);
+  // The meta tag of the pages (metadata.ts) says it too; the header also covers images, text files and the 404 page.
+  if (!indekslenebilir()) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
 }
 

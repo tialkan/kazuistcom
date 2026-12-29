@@ -616,6 +616,7 @@ describe('production configuration (review.md P8.5)', () => {
     const env = process.env as Record<string, string | undefined>;
     const before = env.NODE_ENV;
     env.NODE_ENV = 'production';
+    env.KAZUIST_HESAP = '1';
     delete env.VALKEY_URL;
     try {
       const res = await post(preparePost, '/v1/answers/prepare', {
@@ -626,6 +627,7 @@ describe('production configuration (review.md P8.5)', () => {
       expect(res.status).toBe(503);
     } finally {
       env.NODE_ENV = before;
+      delete env.KAZUIST_HESAP;
     }
   });
 });

@@ -1,0 +1,922 @@
+{
+  "dersSuresi": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "En az 60 AKTS'lik en az 8 dersi, seminer ve tez danışmanlığı dersleriyle birlikte dördüncü yarıyıl sonuna kadar başarıyla tamamlamalısınız; aksi halde kaydınız silinir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "39/1",
+        "alinti": "Öğrenci dördüncü yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla, en az 60 AKTS’den oluşan en az 8 ders ile birlikte seminer ve tez danışmanlığı derslerini başarı ile tamamlayamadığı takdirde kaydı silinir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "En az 60 AKTS'lik en az 8 dersi, seminer ve tez danışmanlığı dersleriyle birlikte dördüncü yarıyıl sonuna kadar başarıyla tamamlamalısınız; aksi halde kaydınız silinir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "Yüksek lisans dereceli doktora öğrencisi dördüncü yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi (daha önce lisansüstü programlarında almamışsa) şartıyla, 60 AKTS’den oluşan en az 8 ders ile bir seminer ve tez danışmanlığı dersinden başarılı olamadığı takdirde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "En az 120 AKTS'lik 16 dersi, seminer ve tez danışmanlığı dersleriyle birlikte altıncı yarıyıl sonuna kadar başarıyla tamamlamalısınız; aksi halde kaydınız silinir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "lisans dereceli doktora öğrencisi altıncı yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla, en az 120 AKTS’den oluşan 16 dersten ve bir seminer ile tez danışmanlığı derslerinden başarılı olamadığı takdirde kaydı silinir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "normalSure": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Tezli yüksek lisans programında asgari öğrenim süreniz dört yarıyıldır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "39/1",
+        "alinti": "Tezli yüksek lisans programında asgari öğrenim süresi 4 yarıyıl, azami öğrenim süresi ise 6 yarıyıldır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Programınızın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın sekiz yarıyıldır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 10,
+        "kod": null,
+        "ozet": "Programınızın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın on yarıyıldır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "azamiSure": {
+    "yl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Tezli yüksek lisans programında azami öğrenim süreniz altı yarıyıldır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "39/1",
+        "alinti": "Tezli yüksek lisans programında asgari öğrenim süresi 4 yarıyıl, azami öğrenim süresi ise 6 yarıyıldır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yönetmelik yayımlandığında öğrenciyseniz 6 yarıyıllık azami süreniz 2016-2017 güz yarıyılından başlar.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "39/1",
+        "alinti": "Tezli yüksek lisans programında asgari öğrenim süresi 4 yarıyıl, azami öğrenim süresi ise 6 yarıyıldır.",
+        "uygulanir": "Yönetmeliğin yayımı (16/02/2017) sırasında lisansüstü programlarda öğrenci olanlar",
+        "uygulanirAlinti": "Halen lisansüstü programlarda öğrenci olanlar için daha önce aldıkları süreler dikkate alınmadan Yönetmelikte belirlenen azami süre yeniden başlamış olup, öğrenciler için Yönetmelikte yer alan azami sürelerin başlangıç tarihi olarak 2016-2017 güz yarıyılı esas alınacaktır.",
+        "uygulanirMadde": "GM1/2"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Programı, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın en çok on iki yarıyılda tamamlamalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Yönetmelik yayımlandığında öğrenciyseniz 12 yarıyıllık azami süreniz 2016-2017 güz yarıyılından başlar.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+        "uygulanir": "Yönetmeliğin yayımı (16/02/2017) sırasında lisansüstü programlarda öğrenci olanlar",
+        "uygulanirAlinti": "Halen lisansüstü programlarda öğrenci olanlar için daha önce aldıkları süreler dikkate alınmadan Yönetmelikte belirlenen azami süre yeniden başlamış olup, öğrenciler için Yönetmelikte yer alan azami sürelerin başlangıç tarihi olarak 2016-2017 güz yarıyılı esas alınacaktır.",
+        "uygulanirMadde": "GM1/2"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Programı, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın en çok on dört yarıyılda tamamlamalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Yönetmelik yayımlandığında öğrenciyseniz 14 yarıyıllık azami süreniz 2016-2017 güz yarıyılından başlar.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+        "uygulanir": "Yönetmeliğin yayımı (16/02/2017) sırasında lisansüstü programlarda öğrenci olanlar",
+        "uygulanirAlinti": "Halen lisansüstü programlarda öğrenci olanlar için daha önce aldıkları süreler dikkate alınmadan Yönetmelikte belirlenen azami süre yeniden başlamış olup, öğrenciler için Yönetmelikte yer alan azami sürelerin başlangıç tarihi olarak 2016-2017 güz yarıyılı esas alınacaktır.",
+        "uygulanirMadde": "GM1/2"
+      }
+    ]
+  },
+  "danismanAtama": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tez danışmanınız, enstitüye kayıt olduğunuz dönemin başından itibaren atanır; metin son bir tarih belirtmez.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "21/2",
+        "alinti": "Yüksek lisans, doktora ve sanatta yeterlik öğrencilerine öğrencinin enstitüye kayıt olduğu dönemin başından itibaren tez danışmanı ataması yapılır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tez danışmanınız, enstitüye kayıt olduğunuz dönemin başından itibaren atanır; metin son bir tarih belirtmez.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "21/2",
+        "alinti": "Yüksek lisans, doktora ve sanatta yeterlik öğrencilerine öğrencinin enstitüye kayıt olduğu dönemin başından itibaren tez danışmanı ataması yapılır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tez danışmanınız, enstitüye kayıt olduğunuz dönemin başından itibaren atanır; metin son bir tarih belirtmez.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "21/2",
+        "alinti": "Yüksek lisans, doktora ve sanatta yeterlik öğrencilerine öğrencinin enstitüye kayıt olduğu dönemin başından itibaren tez danışmanı ataması yapılır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezKonusu": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tez konunuzu danışmanınız, ders dönemini izleyen yarıyılın ders kayıt tarihinden en az bir hafta önce anabilim dalı başkanlığına sunar.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "40/1",
+        "alinti": "Ders dönemini başarıyla tamamlayan öğrencinin tez konusu ve tez yazım kurallarına uygun şekilde hazırlanmış tez önerisi, ders dönemini izleyen yarıyılın ders kayıt tarihinden en az bir hafta önce tez danışmanı tarafından anabilim/anasanat dalı başkanlığına sunulur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "tezOnerisi": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tez önerinizi danışmanınız, ders dönemini izleyen yarıyılın ders kayıt tarihinden en az bir hafta önce anabilim dalı başkanlığına sunar.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "40/1",
+        "alinti": "Ders dönemini başarıyla tamamlayan öğrencinin tez konusu ve tez yazım kurallarına uygun şekilde hazırlanmış tez önerisi, ders dönemini izleyen yarıyılın ders kayıt tarihinden en az bir hafta önce tez danışmanı tarafından anabilim/anasanat dalı başkanlığına sunulur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi savunmalısınız; yazılı raporu savunmadan en az on beş gün önce komiteye sunmalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "48/2",
+        "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesinin önünde sözlü olarak savunur. Öğrenci, tez önerisiyle ilgili yazılı bir raporu sözlü savunma sınavı tarihinden en az on beş gün önce komite üyelerine sunar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi savunmalısınız; yazılı raporu savunmadan en az on beş gün önce komiteye sunmalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "48/2",
+        "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesinin önünde sözlü olarak savunur. Öğrenci, tez önerisiyle ilgili yazılı bir raporu sözlü savunma sınavı tarihinden en az on beş gün önce komite üyelerine sunar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "seminer": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; dördüncü yarıyıl sonuna kadar başarıyla tamamlamazsanız kaydınız silinir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "39/1",
+        "alinti": "Öğrenci dördüncü yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla, en az 60 AKTS’den oluşan en az 8 ders ile birlikte seminer ve tez danışmanlığı derslerini başarı ile tamamlayamadığı takdirde kaydı silinir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; dördüncü yarıyıl sonuna kadar başarıyla tamamlamazsanız kaydınız silinir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "Yüksek lisans dereceli doktora öğrencisi dördüncü yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi (daha önce lisansüstü programlarında almamışsa) şartıyla, 60 AKTS’den oluşan en az 8 ders ile bir seminer ve tez danışmanlığı dersinden başarılı olamadığı takdirde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; altıncı yarıyıl sonuna kadar başarıyla tamamlamazsanız kaydınız silinir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "lisans dereceli doktora öğrencisi altıncı yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla, en az 120 AKTS’den oluşan 16 dersten ve bir seminer ile tez danışmanlığı derslerinden başarılı olamadığı takdirde kaydı silinir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "kredi": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "dersSayisi": {
+    "yl": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "En az 8 ders almalısınız; seminer ve tez danışmanlığı dersleri bunun dışındadır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "39/1",
+        "alinti": "Öğrenci dördüncü yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla, en az 60 AKTS’den oluşan en az 8 ders ile birlikte seminer ve tez danışmanlığı derslerini başarı ile tamamlayamadığı takdirde kaydı silinir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "En az 8 ders almalısınız; seminer ve tez danışmanlığı dersleri bunun dışındadır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "Yüksek lisans dereceli doktora öğrencisi dördüncü yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi (daha önce lisansüstü programlarında almamışsa) şartıyla, 60 AKTS’den oluşan en az 8 ders ile bir seminer ve tez danışmanlığı dersinden başarılı olamadığı takdirde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 16,
+        "kod": null,
+        "ozet": "En az 120 AKTS'den oluşan 16 ders almalısınız; seminer ve tez danışmanlığı dersleri bunun dışındadır. Yönetmeliğin 44/7 fıkrasında ise en az 14 ders yazar.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "45/1",
+        "alinti": "lisans dereceli doktora öğrencisi altıncı yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla, en az 120 AKTS’den oluşan 16 dersten ve bir seminer ile tez danışmanlığı derslerinden başarılı olamadığı takdirde kaydı silinir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "akts": {
+    "yl": [
+      {
+        "sayi": 120,
+        "kod": null,
+        "ozet": "Mezuniyet için en az 120, en çok 180 AKTS almalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "38/1",
+        "alinti": "Öğrenci tezli yüksek lisans programında; mezuniyet için en az 120, en çok 180 AKTS olmak koşuluyla",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "2013-2014 eğitim öğretim yılından önce kayıtlıysanız Yönetmelikteki AKTS hükümleri size uygulanmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "GM1/1",
+        "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz.",
+        "uygulanir": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler",
+        "uygulanirAlinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz.",
+        "uygulanirMadde": "GM1/1"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 240,
+        "kod": null,
+        "ozet": "En az 240, en fazla 360 AKTS almalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "44/2",
+        "alinti": "30 AKTS doktora yeterlik, 30 AKTS tez önerisi ve en az 4 yarıyıl tez döneminde alınan 25 AKTS tez çalışması ile 5 AKTS uzmanlık alan dersi olmak üzere en az 240 AKTS (en fazla 360 AKTS) almak zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "2013-2014 eğitim öğretim yılından önce kayıtlıysanız Yönetmelikteki AKTS hükümleri size uygulanmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "GM1/1",
+        "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz.",
+        "uygulanir": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler",
+        "uygulanirAlinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz.",
+        "uygulanirMadde": "GM1/1"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 300,
+        "kod": null,
+        "ozet": "En az 300, en fazla 420 AKTS almalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "44/3",
+        "alinti": "30 AKTS doktora yeterlik, 30 AKTS tez önerisi ve en az 4 yarıyıl tez döneminde alınan 25 AKTS tez çalışması ile 5 AKTS uzmanlık alan dersi olmak üzere en az 300 AKTS (en fazla 420 AKTS) almak zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "2013-2014 eğitim öğretim yılından önce kayıtlıysanız Yönetmelikteki AKTS hükümleri size uygulanmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "GM1/1",
+        "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz.",
+        "uygulanir": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler",
+        "uygulanirAlinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz.",
+        "uygulanirMadde": "GM1/1"
+      }
+    ]
+  },
+  "yeterlikSuresi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonunda girmelisiniz; girmezseniz başarısız kabul edilirsiniz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "46/4",
+        "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci yeterlik sınavına en erken derslerinin bitimini takip eden yarıyıl sonu, en geç beşinci yarıyılın sonunda",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": "belirsiz: 46/4 lisans derecesiyle kabul edilenler için yedinci yarıyılın sonunu verir; 24/08/2025'te değişen 30/8 ise derece ayrımı yapmadan 'en geç beşinci dönemin sonuna kadar' der. Metin çelişkiyi çözmüyor."
+  },
+  "tezIzleme": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz, Haziran ve Aralık aylarında olmak üzere yılda iki kez toplanır; yazılı raporunuzu toplantıdan en az bir ay önce sunmalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "48/5",
+        "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Ocak-Haziran dönemini değerlendirmek üzere Haziran ayında ve Temmuz-Aralık dönemini değerlendirmek üzere Aralık ayında olmak üzere yılda iki kez toplanır. Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez izleme komiteniz, Haziran ve Aralık aylarında olmak üzere yılda iki kez toplanır; yazılı raporunuzu toplantıdan en az bir ay önce sunmalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "48/5",
+        "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Ocak-Haziran dönemini değerlendirmek üzere Haziran ayında ve Temmuz-Aralık dönemini değerlendirmek üzere Aralık ayında olmak üzere yılda iki kez toplanır. Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzlemeRaporu": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Tezinizi teslim etmek için en az dört yarıyıl kayıt yenilemiş ve en az dört başarılı tez izleme raporu sunmuş olmalısınız; yönetim kurulu rapor sayısını artırabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "49/1",
+        "alinti": "Tezini teslim edecek öğrencinin, içinde bulunduğu yarıyıl dâhil en az dört yarıyıl kayıt yenilemiş ve en az dört adet başarılı tez izleme kurulu (TİK) raporunu da enstitüye sunmuş olması gerekir. Tez izleme raporu sayısı ilgili yönetim kurulu kararıyla artırılabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Tezinizi teslim etmek için en az dört yarıyıl kayıt yenilemiş ve en az dört başarılı tez izleme raporu sunmuş olmalısınız; yönetim kurulu rapor sayısını artırabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "49/1",
+        "alinti": "Tezini teslim edecek öğrencinin, içinde bulunduğu yarıyıl dâhil en az dört yarıyıl kayıt yenilemiş ve en az dört adet başarılı tez izleme kurulu (TİK) raporunu da enstitüye sunmuş olması gerekir. Tez izleme raporu sayısı ilgili yönetim kurulu kararıyla artırılabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yayinSarti": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Savunma için en az biri yeterlidir: makale ya da kitap/bölüm (değerlendirme aşamasında da olabilir), yayımlanmış veya kabul almış bildiri, kurum dışı hakemli proje, patent/tasarım başvurusu.",
+        "kaynak": "erciyes-tez-cikti-2024",
+        "madde": "2024.015.148",
+        "alinti": "Bir öğrencinin, Yüksek Lisans tez savunma sınavına girebilmesi için aşağıdaki şartlardan en az birini sağlaması gerekir.",
+        "uygulanir": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler enstitülerinin öğrencileri (karar tarihi 27.06.2024; enstitü sayfasının başlığına göre 2024 yılı Güz Dönemi ve sonrası öğrenciler)",
+        "uygulanirAlinti": "Üniversitemiz Atatürk İlkeleri ve İnkılâp Tarihi Enstitüsü, Eğitim Bilimleri Enstitüsü, Güzel Sanatlar Enstitüsü ve Sosyal Bilimler Enstitüsü Lisansüstü program öğrencilerinin tez savunma sınavına girebilmeleri için yeniden düzenlenen",
+        "uygulanirMadde": "2024.015.148"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Yüksek lisans tez savunma sınavına girebilmek için Senatonun belirlediği tez çıktı koşullarını sağlamalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "41/1",
+        "alinti": "Öğrencinin yüksek lisans tez savunma sınavına girebilmesi için Senato tarafından belirlenen yüksek lisans tez çıktı koşullarını sağlaması gerekmektedir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Savunma için en az biri yeterlidir: indeksli dergide makale (uluslararası, TR Dizin ya da Senatonun alan indeksleri), BKCI'de kitap veya bölüm, kurum dışı hakemli proje, patent/tasarım başvurusu.",
+        "kaynak": "erciyes-tez-cikti-2024",
+        "madde": "2024.015.148",
+        "alinti": "Bir öğrencinin, doktora tez savunma sınavına girebilmesi için aşağıdaki şartlardan en az birini sağlaması gerekir.",
+        "uygulanir": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler enstitülerinin öğrencileri (karar tarihi 27.06.2024; enstitü sayfasının başlığına göre 2024 yılı Güz Dönemi ve sonrası öğrenciler)",
+        "uygulanirAlinti": "Üniversitemiz Atatürk İlkeleri ve İnkılâp Tarihi Enstitüsü, Eğitim Bilimleri Enstitüsü, Güzel Sanatlar Enstitüsü ve Sosyal Bilimler Enstitüsü Lisansüstü program öğrencilerinin tez savunma sınavına girebilmeleri için yeniden düzenlenen",
+        "uygulanirMadde": "2024.015.148"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Doktora tez savunma sınavına girebilmek için Senatonun belirlediği doktora tez çıktı koşullarını sağlamalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "49/1",
+        "alinti": "Öğrencinin doktora tez savunma sınavına girebilmesi için Senato tarafından belirlenen doktora tez çıktı koşullarını sağlaması gerekmektedir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Savunma için en az biri yeterlidir: indeksli dergide makale (uluslararası, TR Dizin ya da Senatonun alan indeksleri), BKCI'de kitap veya bölüm, kurum dışı hakemli proje, patent/tasarım başvurusu.",
+        "kaynak": "erciyes-tez-cikti-2024",
+        "madde": "2024.015.148",
+        "alinti": "Bir öğrencinin, doktora tez savunma sınavına girebilmesi için aşağıdaki şartlardan en az birini sağlaması gerekir.",
+        "uygulanir": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler enstitülerinin öğrencileri (karar tarihi 27.06.2024; enstitü sayfasının başlığına göre 2024 yılı Güz Dönemi ve sonrası öğrenciler)",
+        "uygulanirAlinti": "Üniversitemiz Atatürk İlkeleri ve İnkılâp Tarihi Enstitüsü, Eğitim Bilimleri Enstitüsü, Güzel Sanatlar Enstitüsü ve Sosyal Bilimler Enstitüsü Lisansüstü program öğrencilerinin tez savunma sınavına girebilmeleri için yeniden düzenlenen",
+        "uygulanirMadde": "2024.015.148"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Doktora tez savunma sınavına girebilmek için Senatonun belirlediği doktora tez çıktı koşullarını sağlamalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "49/1",
+        "alinti": "Öğrencinin doktora tez savunma sınavına girebilmesi için Senato tarafından belirlenen doktora tez çıktı koşullarını sağlaması gerekmektedir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "benzerlik": {
+    "yl": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Benzerlik oranınız en fazla %30 olabilir; özgünlük sayfası savunmadan önce ve savunma sonrası teslimde olmak üzere iki kez hazırlanır.",
+        "kaynak": "erciyes-sbe-kilavuz",
+        "madde": "2.1.5",
+        "alinti": "Tez özgünlük sayfası Enstitü tarafından belirlenen kriterler (Benzerlik oranı en fazla %30 olmak zorundadır) ve ilgili intihal programı kullanılarak hazırlanmalıdır.",
+        "uygulanir": "Sosyal Bilimler Enstitüsü öğrencileri (kılavuz: Temmuz 2023)",
+        "uygulanirAlinti": "ERCİYES ÜNİVERSİTESİ SOSYAL BİLİMLER ENSTİTÜSÜ YAZIM KILAVUZU Temmuz 2023, KAYSERİ",
+        "uygulanirMadde": ""
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Benzerlik oranınız en fazla %30 olabilir; özgünlük sayfası savunmadan önce ve savunma sonrası teslimde olmak üzere iki kez hazırlanır.",
+        "kaynak": "erciyes-sbe-kilavuz",
+        "madde": "2.1.5",
+        "alinti": "Tez özgünlük sayfası Enstitü tarafından belirlenen kriterler (Benzerlik oranı en fazla %30 olmak zorundadır) ve ilgili intihal programı kullanılarak hazırlanmalıdır.",
+        "uygulanir": "Sosyal Bilimler Enstitüsü öğrencileri (kılavuz: Temmuz 2023)",
+        "uygulanirAlinti": "ERCİYES ÜNİVERSİTESİ SOSYAL BİLİMLER ENSTİTÜSÜ YAZIM KILAVUZU Temmuz 2023, KAYSERİ",
+        "uygulanirMadde": ""
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Benzerlik oranınız en fazla %30 olabilir; özgünlük sayfası savunmadan önce ve savunma sonrası teslimde olmak üzere iki kez hazırlanır.",
+        "kaynak": "erciyes-sbe-kilavuz",
+        "madde": "2.1.5",
+        "alinti": "Tez özgünlük sayfası Enstitü tarafından belirlenen kriterler (Benzerlik oranı en fazla %30 olmak zorundadır) ve ilgili intihal programı kullanılarak hazırlanmalıdır.",
+        "uygulanir": "Sosyal Bilimler Enstitüsü öğrencileri (kılavuz: Temmuz 2023)",
+        "uygulanirAlinti": "ERCİYES ÜNİVERSİTESİ SOSYAL BİLİMLER ENSTİTÜSÜ YAZIM KILAVUZU Temmuz 2023, KAYSERİ",
+        "uygulanirMadde": ""
+      }
+    ]
+  },
+  "teslimSavunma": {
+    "yl": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç otuz gün içinde sizi savunma sınavına alır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "41/3",
+        "alinti": "Tez jürisi, tezin kendilerine teslim edildiği tarihten itibaren en erken on gün, en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      },
+      {
+        "sayi": 10,
+        "kod": "en-erken",
+        "ozet": "Savunma sınavınız, tezin jüriye teslim edildiği tarihten itibaren en erken on gün sonra yapılabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "41/3",
+        "alinti": "Tez jürisi, tezin kendilerine teslim edildiği tarihten itibaren en erken on gün, en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç otuz gün içinde sizi savunma sınavına alır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "50/2",
+        "alinti": "Tez jürisi, tezin kendilerine teslim edildiği tarihten itibaren en erken on gün, en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      },
+      {
+        "sayi": 10,
+        "kod": "en-erken",
+        "ozet": "Savunma sınavınız, tezin jüriye teslim edildiği tarihten itibaren en erken on gün sonra yapılabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "50/2",
+        "alinti": "Tez jürisi, tezin kendilerine teslim edildiği tarihten itibaren en erken on gün, en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç otuz gün içinde sizi savunma sınavına alır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "50/2",
+        "alinti": "Tez jürisi, tezin kendilerine teslim edildiği tarihten itibaren en erken on gün, en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      },
+      {
+        "sayi": 10,
+        "kod": "en-erken",
+        "ozet": "Savunma sınavınız, tezin jüriye teslim edildiği tarihten itibaren en erken on gün sonra yapılabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "50/2",
+        "alinti": "Tez jürisi, tezin kendilerine teslim edildiği tarihten itibaren en erken on gün, en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      }
+    ]
+  },
+  "juri": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Jüriniz üç veya beş öğretim üyesinden oluşur; biri danışmanınız, en az biri kurum dışındandır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "41/2",
+        "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de kendi yükseköğretim kurumu dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "sayilar": [3, 5]
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz danışmanınız dahil beş öğretim üyesinden oluşur; üçü tez izleme komitenizden, en az ikisi kurum dışındandır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "49/6",
+        "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz danışmanınız dahil beş öğretim üyesinden oluşur; üçü tez izleme komitenizden, en az ikisi kurum dışındandır.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "49/6",
+        "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "duzeltme": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Düzeltme kararında en çok üç ay ek süreniz vardır; bu süre içinde tezinizi aynı jüri önünde yeniden savunmalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "42/7",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenciye gerekli düzeltmeleri yapması için en çok üç ay ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak anabilim/anasanat dalı başkanlığınca enstitüye bildirilen tarih ve yerde tezini aynı jüri önünde yeniden savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararında en çok altı ay ek süreniz vardır; bu süre içinde tezinizi aynı jüri önünde yeniden savunmalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "50/6",
+        "alinti": "Teziyle ilgili düzeltme kararı verilen öğrenciye en çok altı ay ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak anabilim dalı başkanlığınca enstitüye bildirilen tarih ve yerde tezini aynı jüri önünde yeniden savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararında en çok altı ay ek süreniz vardır; bu süre içinde tezinizi aynı jüri önünde yeniden savunmalısınız.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "50/6",
+        "alinti": "Teziyle ilgili düzeltme kararı verilen öğrenciye en çok altı ay ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak anabilim dalı başkanlığınca enstitüye bildirilen tarih ve yerde tezini aynı jüri önünde yeniden savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "savunmaSonrasi": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Tezinizin ciltli son halini en geç bir ay içinde teslim etmelisiniz; yönetim kurulu talebiniz halinde süreyi en fazla bir ay uzatabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "42/5",
+        "alinti": "tezini ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder. Tezlerin bir ay içerisinde teslim edilmemesi durumunda mezuniyet işlemleri yapılmaz, yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Tezinizin ciltli son halini en geç otuz gün içinde teslim etmelisiniz; yönetim kurulu talebiniz halinde süreyi en fazla bir ay uzatabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "50/5",
+        "alinti": "tezini istenilen sayıda ciltlenmiş olarak, en geç otuz gün içerisinde enstitüye teslim eder. Tezini bu süre içinde enstitüye teslim etmeyen öğrencinin mezuniyet işlemleri yapılmaz; yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      },
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Ciltlenmiş en az üç kopyayı savunma sınavına giriş tarihinden itibaren bir ay içinde teslim etmelisiniz; süre başvurunuz üzerine en fazla bir ay uzatılabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "51/2",
+        "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan öğrenci doktora diploması almaya hak kazanır. Enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Tezinizin ciltli son halini en geç otuz gün içinde teslim etmelisiniz; yönetim kurulu talebiniz halinde süreyi en fazla bir ay uzatabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "50/5",
+        "alinti": "tezini istenilen sayıda ciltlenmiş olarak, en geç otuz gün içerisinde enstitüye teslim eder. Tezini bu süre içinde enstitüye teslim etmeyen öğrencinin mezuniyet işlemleri yapılmaz; yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "gun"
+      },
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Ciltlenmiş en az üç kopyayı savunma sınavına giriş tarihinden itibaren bir ay içinde teslim etmelisiniz; süre başvurunuz üzerine en fazla bir ay uzatılabilir.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "51/2",
+        "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan öğrenci doktora diploması almaya hak kazanır. Enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      }
+    ]
+  },
+  "tezDili": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "yapayZeka": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "kayitDondurma": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Belgeli haklı nedenle kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; bu süreler azami öğrenim süresinden sayılmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "56/1",
+        "alinti": "Öğrencilerin kayıtları, belgeleyecekleri önemli ve haklı sebeplerinin bulunması hâlinde, enstitü yönetim kurulu kararı ile bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en çok dört yarıyıl dondurulabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tedaviniz sürüyorsa ya da hükümlüyseniz kaydınız dört yarıyıldan fazla dondurulabilir; bu süreler azami öğrenim süresinden sayılmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "56/1",
+        "alinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrencilerin kayıtları, mazereti Üniversite tarafından belirlenen esaslar dahilinde enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla dondurulabilir. Bu süreler, azami öğrenim süresinden sayılmaz.",
+        "uygulanir": "Rahatsızlığı ve tedavi süreci devam eden öğrenciler ile hükümlü öğrenciler",
+        "uygulanirAlinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrencilerin kayıtları, mazereti Üniversite tarafından belirlenen esaslar dahilinde enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla dondurulabilir. Bu süreler, azami öğrenim süresinden sayılmaz.",
+        "uygulanirMadde": "56/1"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Belgeli haklı nedenle kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; bu süreler azami öğrenim süresinden sayılmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "56/1",
+        "alinti": "Öğrencilerin kayıtları, belgeleyecekleri önemli ve haklı sebeplerinin bulunması hâlinde, enstitü yönetim kurulu kararı ile bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en çok dört yarıyıl dondurulabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tedaviniz sürüyorsa ya da hükümlüyseniz kaydınız dört yarıyıldan fazla dondurulabilir; bu süreler azami öğrenim süresinden sayılmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "56/1",
+        "alinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrencilerin kayıtları, mazereti Üniversite tarafından belirlenen esaslar dahilinde enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla dondurulabilir. Bu süreler, azami öğrenim süresinden sayılmaz.",
+        "uygulanir": "Rahatsızlığı ve tedavi süreci devam eden öğrenciler ile hükümlü öğrenciler",
+        "uygulanirAlinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrencilerin kayıtları, mazereti Üniversite tarafından belirlenen esaslar dahilinde enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla dondurulabilir. Bu süreler, azami öğrenim süresinden sayılmaz.",
+        "uygulanirMadde": "56/1"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Belgeli haklı nedenle kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; bu süreler azami öğrenim süresinden sayılmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "56/1",
+        "alinti": "Öğrencilerin kayıtları, belgeleyecekleri önemli ve haklı sebeplerinin bulunması hâlinde, enstitü yönetim kurulu kararı ile bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en çok dört yarıyıl dondurulabilir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tedaviniz sürüyorsa ya da hükümlüyseniz kaydınız dört yarıyıldan fazla dondurulabilir; bu süreler azami öğrenim süresinden sayılmaz.",
+        "kaynak": "erciyes-yonetmelik",
+        "madde": "56/1",
+        "alinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrencilerin kayıtları, mazereti Üniversite tarafından belirlenen esaslar dahilinde enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla dondurulabilir. Bu süreler, azami öğrenim süresinden sayılmaz.",
+        "uygulanir": "Rahatsızlığı ve tedavi süreci devam eden öğrenciler ile hükümlü öğrenciler",
+        "uygulanirAlinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrencilerin kayıtları, mazereti Üniversite tarafından belirlenen esaslar dahilinde enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla dondurulabilir. Bu süreler, azami öğrenim süresinden sayılmaz.",
+        "uygulanirMadde": "56/1"
+      }
+    ]
+  }
+}

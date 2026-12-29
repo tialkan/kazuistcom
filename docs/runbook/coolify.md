@@ -51,7 +51,8 @@ geri alma bir değişkeni eski sha'ya çevirmektir (`geri-alma.md`).
 
 - Erişim: sağlayıcı güvenlik duvarında 443 yalnız yönetici IP'lerine açık (ADR-0033 madde 1, "yalnız izinli IP"); 80 herkese
   açık kalır (Let's Encrypt HTTP doğrulaması ve HTTPS yönlendirmesi).
-- `noindex`: `KAZUIST_ENV=staging` iken uygulama `noindex` ve kapalı robots üretir (seo).
+- `noindex`: üretim alan adında `KAZUIST_DIZIN=1` olmadıkça her sayfa `noindex` verir, site haritası boştur; robots.txt taramayı
+  engellemez ki `noindex` okunsun.
 - İstenirse ek olarak HTTP Basic Auth: Coolify'ın web için ürettiği yönlendirici adına Traefik `basicauth` ara
   katmanı etiketle eklenir; htpasswd değeri Coolify secret'ında durur, depoya girmez. Yönlendirici adı kurulum günü
   `docker inspect` ile okunur.

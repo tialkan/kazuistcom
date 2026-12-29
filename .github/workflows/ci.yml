@@ -279,6 +279,8 @@ jobs:
             echo "TRUSTED_PROXY_COUNT=0"
             # Off by default in production (ADR-0042 item 9); tests/e2e/specs/kazu-hesap.spec.ts needs it.
             echo "KAZUIST_KAZU_HESAP=1"
+            # Off by default too (ADR-0049); the release without accounts has its own step below.
+            echo "KAZUIST_HESAP=1"
             # Random placeholders against the iyzico sandbox so billing routes are configured; no real key.
             echo "IYZICO_BASE_URL=https://sandbox-api.iyzipay.com"
             echo "IYZICO_API_KEY=ci-$(openssl rand -hex 12)"
@@ -435,6 +437,34 @@ jobs:
           KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=http://localhost:3103 \
             pnpm --dir tests/e2e exec playwright test dar-yayin ana-sayfa kazu-anahtar-donus
           docker rm -f web-dar
+      - name: Release without accounts, its compose file and the same image, no database (ADR-0049)
+        if: success() || failure()
+        env:
+          H: docker compose -p kazuist-hesapsiz -f infra/docker-compose.hesapsiz.yml -f hesapsiz-ci.yml --env-file hesapsiz.env
+        run: |
+          {
+            echo "KAZUIST_IMAGE_PREFIX=kazuist"
+            echo "KAZUIST_IMAGE_TAG=ci"
+            echo "KAZUIST_PULL_POLICY=never"
+            echo "KAZUIST_ENV=production"
+            echo "APP_URL=http://localhost:3104"
+          } > hesapsiz.env
+          # The file publishes no port; Playwright runs on the host.
+          printf 'services:\n  web:\n    ports: ["127.0.0.1:3104:3000"]\n' > hesapsiz-ci.yml
+          docker compose -f infra/docker-compose.hesapsiz.yml --env-file hesapsiz.env config --format json > hesapsiz.json
+          python3 infra/scripts/compose-env-check.py --hesapsiz hesapsiz.json
+          trap '$H logs --tail 60; $H down -v' EXIT
+          $H up -d --wait --wait-timeout 120
+          KAZUIST_E2E_HESAPSIZ=1 KAZUIST_E2E_DAR=1 KAZUIST_E2E_BASE_URL=http://localhost:3104 \
+            pnpm --dir tests/e2e exec playwright test specs/hesapsiz.spec specs/dar-yayin.spec
+          # The release audit itself: it can fail, and this server passes it. Plain HTTP and unapproved texts are left out.
+          node --test infra/scripts/yayin-denetimi.test.mjs
+          node infra/scripts/yayin-denetimi.mjs http://localhost:3104 --surum "$GITHUB_SHA" --atla tls,metin
+          # Forged sessions, closed endpoints and a whole crawl later: nothing failed and nothing was written down.
+          $H logs --no-log-prefix web > hesapsiz.log
+          if grep -viE '^ *(▲ Next\.js|- (Local|Network):|✓ (Starting|Ready|Running next\.config)|$)' hesapsiz.log; then
+            echo "web wrote to its log"; exit 1
+          fi
       - name: Lighthouse CI budgets (mobile; performance 90 and 70 on /, accessibility 95, SEO 90; LCP 2.5 s on /kazu)
         if: success() || failure()
         env:
@@ -460,6 +490,7 @@ jobs:
             echo "KAZUIST_IMAGE_TAG=ci"
             echo "KAZUIST_PULL_POLICY=never"
             echo "KAZUIST_ENV=staging"
+            echo "KAZUIST_HESAP=1"
             echo "APP_URL=http://localhost:3000"
             echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
             echo "VALKEY_PASSWORD=$(openssl rand -hex 24)"
