@@ -443,6 +443,7 @@ describe('the texts and the files', () => {
       '../../_cekirdek/hesap.ts',
       '../../_cekirdek/sayfa-docx.ts',
       '../../_cekirdek/yolculuk.ts',
+      '@kazuist/i18n',
       '@kazuist/i18n/tr/kazu-konu.json',
       'next',
       'next/link',
