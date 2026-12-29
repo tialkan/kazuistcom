@@ -18,6 +18,17 @@
 - `eval/kurum` testi henüz CI'da koşmuyor. 389 alıntının 94'ü yalnız yerelde
   denetlenebilir. Yöntem, tuzaklar ve sonraki 40 üniversite: `docs/uzmanlik/universite-yonetmelikleri.md`.
 
+## 30 Aralık 2026, hukuk-uyum: hesapsız yayının hukuki metinleri (hukuk-uyum/hesapsiz-metinler)
+
+- Dokuz metin hesapsız düzeni anlatır (sürüm 2026-12-30.1, hepsi `taslak`). Hesaplı metin `git show b543afc:content/hukuki/tr/<dosya>`
+  ile okunur; hesap açılırken neyin geri geleceği `content/hukuki/README.md`, "Kapalı özellikler" ilk satırındadır.
+- **Tuzak:** kayıt kapısı yalnız metnin `yayinda` olmasına bakar. Hesapsız metinler yayındayken `KAZUIST_HESAP=1` yapılırsa kayıt
+  yanlış metinle açılır (`docs/istekler/hukuk-uyum-hesapsiz-kip.md` madde 5).
+- "Kaydetmeyiz", "çerez kullanmaz" ve konu bulmanın yedeğe girdiği henüz ölçülmedi; `docs/runbook/ilk-kurulum.md` bölüm 7'deki
+  liste geçmeden metinler yayımlanmaz.
+- README'deki eski sürüm komutları geçmişin yeniden yazılmasından sonra kopuktu; aynı içerikli commit'lere bağlandı.
+- Kesin sonraki adım: `altyapi/hesapsiz` istek dosyasını uygular; Tarık yol haritası bölüm 6'daki 6 ve 7. işi yapar.
+
 ## 28 Aralık 2026, orkestra: eleştiri turunun kapanışı (#194, #196)
 
 - Yayından önce kod tarafında bilinen kritik, yüksek ya da orta bulgu yok. Sıradaki iş gerçek modelle ölçümdür (1.5, H10); anahtar bekler.
