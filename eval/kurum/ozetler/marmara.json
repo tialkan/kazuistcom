@@ -655,7 +655,14 @@
       "ozet": "Jüriniz, biri danışmanınız ve en az biri üniversite kadrosu dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
     },
     "juri.dr marmara-yonetmelik 31/5": {
-      "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi kurum dışından, danışman dâhil beş öğretim üyesinden oluşur; danışmana oy hakkı tanınmazsa altı üye olur."
+      "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi kurum dışından, danışman dâhil beş öğretim üyesinden oluşur; danışmana oy hakkı tanınmazsa altı üye olur.",
+      "dayanaklar": [
+        {
+          "kaynak": "marmara-yonetmelik",
+          "madde": "31/5",
+          "alinti": "Danışmana oy hakkı tanınmaması hâlinde jüri, danışman dâhil altı üyeden oluşur"
+        }
+      ]
     },
     "juri.drl marmara-yonetmelik 31/5": "=juri.dr marmara-yonetmelik 31/5",
     "duzeltme.yl marmara-yonetmelik 16/9": {

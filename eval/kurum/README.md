@@ -29,7 +29,8 @@ Birleşik metin bir üniversitenin sitesindeki kopyadır; YÖK'ün kendi sitesin
 ## Denetim
 
 `node --test eval/kurum/kurum.test.ts` ve `node eval/kurum/dogrula.ts`. Alıntı metinde birebir aranır; yalnız boşluk, çizgi türü ve satır sonu
-tiresi eşitlenir. Sayı alıntıda biriminin yanında geçmelidir. YÖK sınırını aşan değer hata verir.
+tiresi eşitlenir. Sayı alıntıda biriminin yanında geçmelidir; `ozet` ve `kosullar`
+içindeki her tam sayı da aynı kaydın bir alıntısında olmalıdır. YÖK sınırını aşan değer hata verir.
 
 Birleştirme, okumalardan birinde ya da alıntıda bulunan ortalama, ilişik kesme, istisna, şart, muafiyet, sayı, yayın koşulu ya da kayıt yılı
 cümlede yoksa durur ve hiçbir şey yazmaz. Bilerek bırakılanın nedeni `gerekce` alanındadır; test hepsini listeler. Yalnız bir okumanın yazdığı
@@ -48,6 +49,6 @@ Resmî Gazete ayrıca aranır. İTÜ ve Selçuk sunucuları eksik sertifika zinc
 ## Telif
 
 Resmî Gazete'de yayımlanan yönetmelikler tam metin durur. Senato esası, yönerge, duyuru ve tez kılavuzu depoya girmez; yalnız kısa alıntı ve
-sha256 vardır (`metinDepoda: false`). 4.382 alıntının 582'si bu yüzden CI'da denetlenemez (184'ü İTÜ, 180'i Yıldız Teknik, 135'i Atatürk senato esasları). Metinleri indirip
-`node eval/kurum/dogrula.ts --yerel <dizin>` ile denetlenir; 30.12.2026'da 4.382/4.382 bulundu. İstanbul SBE duyurusu yalnız tarayıcıda açıldığı
+sha256 vardır (`metinDepoda: false`). 4.448 alıntının 602'si bu yüzden CI'da denetlenemez (191'i Yıldız Teknik, 187'si İTÜ, 138'i Atatürk senato esasları). Metinleri indirip
+`node eval/kurum/dogrula.ts --yerel <dizin>` ile denetlenir; 30.12.2026'da 4.448/4.448 bulundu. İstanbul SBE duyurusu yalnız tarayıcıda açıldığı
 için metni elle alındı ve ham dosya özeti yoktur.

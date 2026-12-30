@@ -444,7 +444,14 @@
             "kaynak": "ege-yonetmelik",
             "madde": "18/1",
             "ozet": "Danışmanınızın birinci yarıyılın ilk ayı içinde atanması zorunludur; öneri kesin kaydınızı takip eden 15 gün içinde yapılır.",
-            "alinti": "Birinci yarıyılın ilk ayı içerisinde danışman atanması zorunludur"
+            "alinti": "Birinci yarıyılın ilk ayı içerisinde danışman atanması zorunludur",
+            "dayanaklar": [
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "18/1",
+                "alinti": "öğrencinin kesin kaydını takip eden 15 gün içinde danışman olarak enstitü müdürlüğüne önerir"
+              }
+            ]
           }
         ]
       },
@@ -462,7 +469,14 @@
             "kaynak": "ege-yonetmelik",
             "madde": "18/1",
             "ozet": "Danışmanınızın birinci yarıyılın ilk ayı içinde atanması zorunludur; öneri kesin kaydınızı takip eden 15 gün içinde yapılır.",
-            "alinti": "Birinci yarıyılın ilk ayı içerisinde danışman atanması zorunludur"
+            "alinti": "Birinci yarıyılın ilk ayı içerisinde danışman atanması zorunludur",
+            "dayanaklar": [
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "18/1",
+                "alinti": "öğrencinin kesin kaydını takip eden 15 gün içinde danışman olarak enstitü müdürlüğüne önerir"
+              }
+            ]
           }
         ]
       }
@@ -2308,7 +2322,14 @@
             "kaynak": "ege-yonetmelik",
             "madde": "22/5",
             "ozet": "Tez jüriniz 5 öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi Üniversite dışından; danışmanın oy hakkı yoksa jüri 6 kişi olur.",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere, danışman dâhil, 5 öğretim üyesinden oluşur"
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere, danışman dâhil, 5 öğretim üyesinden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "22/5",
+                "alinti": "Danışmanın oy hakkı olmaması durumunda, jüri 6 öğretim üyesinden oluşur"
+              }
+            ]
           }
         ]
       },
@@ -2326,7 +2347,14 @@
             "kaynak": "ege-yonetmelik",
             "madde": "22/5",
             "ozet": "Tez jüriniz 5 öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi Üniversite dışından; danışmanın oy hakkı yoksa jüri 6 kişi olur.",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere, danışman dâhil, 5 öğretim üyesinden oluşur"
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere, danışman dâhil, 5 öğretim üyesinden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "22/5",
+                "alinti": "Danışmanın oy hakkı olmaması durumunda, jüri 6 öğretim üyesinden oluşur"
+              }
+            ]
           }
         ]
       }
@@ -2482,6 +2510,11 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "9/1",
                 "alinti": "Öğrenci onaylanan tezinin ciltli veya elektronik birer kopyasını, jüri üyelerine teslim ettiğine dair belgeyi enstitü müdürlüğüne vermekle yükümlüdür."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "9/1",
+                "alinti": "yüksek lisans tezinin ciltlenmiş bir kopyası ile elektronik kayıtlı (USB bellek, CD, DVD) iki kopyasını"
               }
             ]
           }
@@ -2536,6 +2569,11 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "23/2",
                 "alinti": "Öğrenci onaylanan tezinin ciltli ya da elektronik birer kopyasını, jüri üyelerine teslim ettiğine dair belgeyi enstitü müdürlüğüne vermekle yükümlüdür."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "23/2",
+                "alinti": "doktora tezinin ciltlenmiş bir kopyası ile elektronik kayıtlı (USB bellek, CD, DVD) iki kopyasını"
               }
             ]
           }
@@ -2590,6 +2628,11 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "23/2",
                 "alinti": "Öğrenci onaylanan tezinin ciltli ya da elektronik birer kopyasını, jüri üyelerine teslim ettiğine dair belgeyi enstitü müdürlüğüne vermekle yükümlüdür."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "23/2",
+                "alinti": "doktora tezinin ciltlenmiş bir kopyası ile elektronik kayıtlı (USB bellek, CD, DVD) iki kopyasını"
               }
             ]
           }

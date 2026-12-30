@@ -6,7 +6,7 @@ import { enstituler, kural, KURALLAR } from '../../content/kurum/index.ts';
 import { ALAN_ADLARI, DUZEYLER, duz, sayiAlintida, sayiDeseni, YOK, yokla } from './alanlar.ts';
 import { birlestir } from './birlestir.ts';
 import { denetle, dosyadan, icerik, kuralDosyalari } from './dogrula.ts';
-import { ozetDosyasi, taramaHatalari } from './kosullar.ts';
+import { degerHatalari, okunanSayilar, ozetDosyasi, taramaHatalari } from './kosullar.ts';
 import { listeSemasi } from './sema.ts';
 import { denetle as tazelikDenetle, karsilastir, robotsIzin } from './tazelik.ts';
 
@@ -29,7 +29,7 @@ const BAKILAMAYAN: Record<string, number> = {
   'anadolu.json': 0,
   'ankara.json': 36,
   'asbu.json': 6,
-  'ataturk.json': 135,
+  'ataturk.json': 138,
   'bau.json': 0,
   'deu.json': 0,
   'ege.json': 0,
@@ -37,15 +37,15 @@ const BAKILAMAYAN: Record<string, number> = {
   'gazi.json': 0,
   'hacettepe.json': 0,
   'istanbul.json': 3,
-  'itu.json': 184,
+  'itu.json': 187,
   'kocaeli.json': 0,
   'marmara.json': 0,
   'neu.json': 0,
   'odtu.json': 0,
   'sakarya.json': 0,
   'selcuk.json': 0,
-  'uludag.json': 6,
-  'ytu.json': 180,
+  'uludag.json': 9,
+  'ytu.json': 191,
 };
 
 test('every rule file passes, and the number of quotes not checked here is known', () => {
@@ -294,4 +294,15 @@ test('every source sentence about an average or a dismissal is in a cell or has 
 test('without an institute the student is told which institutes have a rule of their own', () => {
   const h = kural(KURALLAR.ankara as Universite, 'yayinSarti', 'dr', null);
   assert.ok(h.durum === 'var' && h.eksikler?.some((e) => e.neden.includes('enstitünüzü seçin')));
+});
+
+test('a number the student reads is in a quote of its record', () => {
+  const v = structuredClone(
+    (KURALLAR.marmara!.alanlar.juri.dr as Extract<Hucre, { durum: 'var' }>).degerler[0]!,
+  );
+  assert.deepEqual(degerHatalari(v), []);
+  v.kosullar = [...(v.kosullar ?? []), 'Bir dersten en az 85 puan almalısınız.'];
+  assert.match(degerHatalari(v).join(), /85 is in no quote/);
+  assert.deepEqual(okunanSayilar('İkinci savunmada da reddedilirse (22/5), 1.9.2026 günü'), []);
+  assert.deepEqual(okunanSayilar('en az 60 AKTS’lik on dört ders'), [60, 14]);
 });

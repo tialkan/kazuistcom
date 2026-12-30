@@ -57,7 +57,7 @@
             "kosullar": [
               "Ortalamaya yalnız başarılı dersleriniz girer; yükseltmek için bir dersi en fazla bir kez daha alabilirsiniz, son not geçerli olur.",
               "2016-2017 Bahar yarıyılından önce kaydolduysanız seminer ile araştırma yöntemleri dersinde kendi döneminizin esasları geçerlidir.",
-              "Bir dersten başarılı sayılmak için en az CB (100 üzerinden 60) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
+              "Bir dersten başarılı sayılmak için en az CB (60 puan) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
               "Derslerin en az %70'ine devam etmezseniz o dersten başarısız sayılırsınız."
             ],
             "sonuc": "ilisik-kesilir",
@@ -98,6 +98,16 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "25/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için başarı notunun; yüksek lisans programlarında en az CB (2.50), doktora/sanatta yeterlik programlarında ise en az BB (3.00) olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/1",
+                "alinti": "CB 60-69"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/7",
+                "alinti": "teorik ve uygulamalı derslerin en az %70’ine devam etmek zorundadır"
               }
             ]
           }
@@ -120,7 +130,7 @@
             "kosullar": [
               "Ortalamaya yalnız başarılı dersleriniz girer; yükseltmek için bir dersi en fazla bir kez daha alabilirsiniz, son not geçerli olur.",
               "2016-2017 Bahar yarıyılından önce kaydolduysanız seminer ile araştırma yöntemleri dersinde kendi döneminizin esasları geçerlidir.",
-              "Bir dersten başarılı sayılmak için en az BB (100 üzerinden 70) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
+              "Bir dersten başarılı sayılmak için en az BB (70 puan) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
               "Derslerin en az %70'ine devam etmezseniz o dersten başarısız sayılırsınız."
             ],
             "sonuc": "ilisik-kesilir",
@@ -161,6 +171,16 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "25/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için başarı notunun; yüksek lisans programlarında en az CB (2.50), doktora/sanatta yeterlik programlarında ise en az BB (3.00) olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/1",
+                "alinti": "BB 70-79"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/7",
+                "alinti": "teorik ve uygulamalı derslerin en az %70’ine devam etmek zorundadır"
               }
             ]
           }
@@ -183,7 +203,7 @@
             "kosullar": [
               "Ortalamaya yalnız başarılı dersleriniz girer; yükseltmek için bir dersi en fazla bir kez daha alabilirsiniz, son not geçerli olur.",
               "2016-2017 Bahar yarıyılından önce kaydolduysanız seminer ile araştırma yöntemleri dersinde kendi döneminizin esasları geçerlidir.",
-              "Bir dersten başarılı sayılmak için en az BB (100 üzerinden 70) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
+              "Bir dersten başarılı sayılmak için en az BB (70 puan) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
               "Derslerin en az %70'ine devam etmezseniz o dersten başarısız sayılırsınız."
             ],
             "sonuc": "ilisik-kesilir",
@@ -224,6 +244,16 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "25/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için başarı notunun; yüksek lisans programlarında en az CB (2.50), doktora/sanatta yeterlik programlarında ise en az BB (3.00) olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/1",
+                "alinti": "BB 70-79"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/7",
+                "alinti": "teorik ve uygulamalı derslerin en az %70’ine devam etmek zorundadır"
               }
             ]
           }
@@ -1328,6 +1358,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "17/3",
                 "alinti": "Bu dönem içerisinde öğrenci mezuniyet başvurusunda bulunamaz, tez izleme raporu veremez ve başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "33/4",
+                "alinti": "mazeretin oluştuğu tarihten itibaren en geç 15 (on beş gün) içinde"
               }
             ]
           }
@@ -1380,6 +1415,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "17/3",
                 "alinti": "Bu dönem içerisinde öğrenci mezuniyet başvurusunda bulunamaz, tez izleme raporu veremez ve başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "33/4",
+                "alinti": "mazeretin oluştuğu tarihten itibaren en geç 15 (on beş gün) içinde"
               }
             ]
           }
@@ -2470,6 +2510,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "42/7",
                 "alinti": "tarihten itibaren 15 (onbeş gün) içinde, belgeleriyle birlikte izinli sayılma talebini belirten bir"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "mazeretini oluşturan koşulun gerçekleştiği tarihten itibaren 15 (onbeş gün) içinde"
               }
             ]
           }
@@ -2509,6 +2554,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "42/7",
                 "alinti": "tarihten itibaren 15 (onbeş gün) içinde, belgeleriyle birlikte izinli sayılma talebini belirten bir"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "mazeretini oluşturan koşulun gerçekleştiği tarihten itibaren 15 (onbeş gün) içinde"
               }
             ]
           }
@@ -2548,6 +2598,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "42/7",
                 "alinti": "tarihten itibaren 15 (onbeş gün) içinde, belgeleriyle birlikte izinli sayılma talebini belirten bir"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "mazeretini oluşturan koşulun gerçekleştiği tarihten itibaren 15 (onbeş gün) içinde"
               }
             ]
           }

@@ -153,7 +153,7 @@ export function onemliCumleler(metin: string): Cumle[] {
       const bulunan = ortalamali || /not/u.test(t) ? sayilar(cumle, false) : [];
       // A longer row of numbers is the table of letter grades.
       const ortalama = bulunan.length < 5 ? bulunan : [];
-      const ilisik = liste || /ilişi(?:ğ|k(?:ler\p{L}*)? k)|kay(?:dı|ıtları) silin/u.test(t);
+      const ilisik = liste || /ilişki\p{L}* kes|ilişi(?:ğ|k(?:ler\p{L}*)? k)|kay(?:dı|ıtları) silin/u.test(t);
       if (/ilişi[ğk][^:]*:$/u.test(t)) liste = true;
       if (ortalama.length > 0 || ilisik) sonuc.set(ozu(cumle), { ozu: ozu(cumle), cumle, ortalama, ilisik });
     }
@@ -229,6 +229,22 @@ const yol = (s: string) => fileURLToPath(new URL(s, import.meta.url));
 export const ozetDosyasi = (id: string): OzetDosyasi =>
   JSON.parse(readFileSync(yol(`./ozetler/${id}.json`), 'utf8')) as OzetDosyasi;
 
+/** Whole numbers the student reads, as digits or words: not articles, not "the second defence", not parts of a longer one. */
+export function okunanSayilar(s: string): number[] {
+  let t = s
+    .replace(/\d{1,2}\/\d{1,2}(?:-\p{L}+)?(?=[\s,;)]|$)|\d{1,2}[./]\d{1,2}[./]\d{4}|\d{4}-\d{4}|\dXX/gu, ' ')
+    .replace(/\d+[.,]\d+/g, ' ')
+    .replace(/ikinci (?=kez|savunma|sınav|danışman|bir )|ikincide/giu, ' ');
+  const bulunan: number[] = [];
+  for (let n = 100; n > 1; n--) {
+    const d = new RegExp(sayiDeseni(n), 'giu');
+    if (!d.test(t)) continue;
+    bulunan.push(n);
+    t = t.replace(d, ' ');
+  }
+  return bulunan;
+}
+
 /** What the added fields say has to be in the sentence and in a quote. That the quotes exist is checked in dogrula.ts. */
 export function degerHatalari(v: Deger): string[] {
   const h: string[] = [];
@@ -250,5 +266,11 @@ export function degerHatalari(v: Deger): string[] {
   if (v.ortalama && !cumledeki.includes(ortalamaYaz(v.ortalama)))
     h.push('the average is not in the sentence');
   for (const n of ozetteki) if (!alintidaki.includes(n)) h.push(`${n} is in the sentence but in no quote`);
+  const metinler = [...alintilar, v.uygulanir?.alinti ?? '', v.uygulanir?.kime ?? '']
+    .join(' ')
+    .replace(/dördü(?=\s)/gu, 'dört');
+  for (const cumle of [v.ozet, ...(v.kosullar ?? [])])
+    for (const n of okunanSayilar(cumle))
+      if (!new RegExp(sayiDeseni(n), 'iu').test(duz(metinler))) h.push(`${n} is in no quote: ${cumle}`);
   return h;
 }

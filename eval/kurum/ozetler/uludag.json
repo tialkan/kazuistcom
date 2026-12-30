@@ -306,6 +306,11 @@
           "kaynak": "uludag-yonetmelik",
           "madde": "34/1-a",
           "alinti": "geri kalan yükün ders aşaması sonrası seminer, yeterlik sınavı ve tez çalışmasından sağlanması zorunludur"
+        },
+        {
+          "kaynak": "uludag-yonetmelik",
+          "madde": "35/2",
+          "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır"
         }
       ],
       "gerekce": {
@@ -321,6 +326,11 @@
           "kaynak": "uludag-yonetmelik",
           "madde": "35/2",
           "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "uludag-yonetmelik",
+          "madde": "35/2",
+          "alinti": "bütünleşik doktora için altı yarıyıldır"
         }
       ],
       "gerekce": {
@@ -472,7 +482,14 @@
     },
     "tezIzlemeRaporu.drl uludag-yonetmelik 40/2": "=tezIzlemeRaporu.dr uludag-yonetmelik 40/2",
     "yayinSarti.yl uludag-fbe-yayin-sarti": {
-      "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a, b, c veya g maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin."
+      "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a, b, c veya g maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
+      "dayanaklar": [
+        {
+          "kaynak": "uludag-fbe-yayin-sarti",
+          "madde": "",
+          "alinti": "29 Mayıs 2025 tarih"
+        }
+      ]
     },
     "yayinSarti.dr uludag-yonetmelik 34/1-c": {
       "ozet": "Mezun olmak ve savunmaya alınmak için Senatonun belirlediği yayın veya bilimsel faaliyet şartını yerine getirmeniz gerekir. Şartın içeriği yönetmelikte yazmıyor; enstitünüze sorun.",
@@ -485,7 +502,14 @@
       ]
     },
     "yayinSarti.dr uludag-fbe-yayin-sarti": {
-      "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin."
+      "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
+      "dayanaklar": [
+        {
+          "kaynak": "uludag-fbe-yayin-sarti",
+          "madde": "",
+          "alinti": "29 Mayıs 2025 tarih"
+        }
+      ]
     },
     "yayinSarti.drl uludag-yonetmelik 34/1-c": "=yayinSarti.dr uludag-yonetmelik 34/1-c",
     "yayinSarti.drl uludag-fbe-yayin-sarti": "=yayinSarti.dr uludag-fbe-yayin-sarti",
@@ -569,7 +593,14 @@
       "ozet": "Tez jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
     },
     "juri.dr uludag-yonetmelik 40/3": {
-      "ozet": "Tez jüriniz beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanın oy hakkı yoksa altı kişi olabilir."
+      "ozet": "Tez jüriniz beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanın oy hakkı yoksa altı kişi olabilir.",
+      "dayanaklar": [
+        {
+          "kaynak": "uludag-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşabilir"
+        }
+      ]
     },
     "juri.drl uludag-yonetmelik 40/3": "=juri.dr uludag-yonetmelik 40/3",
     "duzeltme.yl uludag-yonetmelik 29/9": {

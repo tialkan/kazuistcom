@@ -162,7 +162,7 @@
             "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonunda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
             "kosullar": [
               "Üniversitenin öngördüğü başarı koşullarını da bu sürede yerine getirmezseniz ilişiğiniz kesilir; yönetmelik bunları saymıyor, enstitünüze sorun.",
-              "Bir dersten başarılı sayılmak için en az CB (100 üzerinden 75) almalısınız.",
+              "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
               "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -182,6 +182,16 @@
                 "kaynak": "deu-eski-yonetmelik",
                 "madde": "43/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+              },
+              {
+                "kaynak": "deu-eski-yonetmelik",
+                "madde": "43/1",
+                "alinti": "75-79 CB"
+              },
+              {
+                "kaynak": "deu-eski-yonetmelik",
+                "madde": "42/1",
+                "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
               }
             ]
           },
@@ -202,7 +212,7 @@
             "ozet": "Kredili derslerinizi ve seminer dersini en çok dört yarıyılda başarıyla tamamlamalısınız. Kredili derslerinizi bu sürede tamamlayamazsanız teze geçemezsiniz ve ilişiğiniz kesilir.",
             "kosullar": [
               "Metin süreyi seminer için de koyuyor ama ilişik kesmeyi yalnız kredili dersler için yazıyor; seminer yetişmezse ne olacağını enstitünüze sorun.",
-              "Bir dersten başarılı sayılmak için en az CB (100 üzerinden 75) almalısınız.",
+              "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
               "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -212,6 +222,16 @@
                 "kaynak": "deu-yonetmelik",
                 "madde": "45/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+              },
+              {
+                "kaynak": "deu-yonetmelik",
+                "madde": "45/1",
+                "alinti": "75-79 CB"
+              },
+              {
+                "kaynak": "deu-yonetmelik",
+                "madde": "44/1",
+                "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
               }
             ]
           }
@@ -236,7 +256,7 @@
             "madde": "18/2",
             "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Bir dersten başarılı sayılmak için en az CB (100 üzerinden 75) almalısınız.",
+              "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
               "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -251,6 +271,16 @@
                 "kaynak": "deu-eski-yonetmelik",
                 "madde": "43/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+              },
+              {
+                "kaynak": "deu-eski-yonetmelik",
+                "madde": "43/1",
+                "alinti": "75-79 CB"
+              },
+              {
+                "kaynak": "deu-eski-yonetmelik",
+                "madde": "42/1",
+                "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
               }
             ]
           },
@@ -271,7 +301,7 @@
             "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir. Başka bir madde ise yedi dersi “en az ilk üç yarıyılda” tamamlamayı zorunlu tutuyor.",
             "kosullar": [
               "İki madde farklı süre veriyor: ilişik kesme dört yarıyıla bağlı, üç yarıyılın sonucu yazılmamış. Hangisinin uygulandığını enstitünüze sorun.",
-              "Bir dersten başarılı sayılmak için en az CB (100 üzerinden 75) almalısınız.",
+              "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
               "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -291,6 +321,16 @@
                 "kaynak": "deu-yonetmelik",
                 "madde": "45/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+              },
+              {
+                "kaynak": "deu-yonetmelik",
+                "madde": "45/1",
+                "alinti": "75-79 CB"
+              },
+              {
+                "kaynak": "deu-yonetmelik",
+                "madde": "44/1",
+                "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
               }
             ]
           }
@@ -316,7 +356,7 @@
             "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
             "kosullar": [
               "Tamamlayamaz ya da başarısız olursanız, tezsiz yüksek lisans şartlarını sağlamanız kaydıyla talebinizle tezsiz yüksek lisans diploması verilir.",
-              "Bir dersten başarılı sayılmak için en az CB (100 üzerinden 75) almalısınız.",
+              "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
               "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -336,6 +376,16 @@
                 "kaynak": "deu-eski-yonetmelik",
                 "madde": "43/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+              },
+              {
+                "kaynak": "deu-eski-yonetmelik",
+                "madde": "43/1",
+                "alinti": "75-79 CB"
+              },
+              {
+                "kaynak": "deu-eski-yonetmelik",
+                "madde": "42/1",
+                "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
               }
             ]
           },
@@ -357,7 +407,7 @@
             "kosullar": [
               "İki madde farklı süre veriyor: ilişik kesme altı yarıyıla bağlı, dört yarıyılın sonucu yazılmamış. Hangisinin uygulandığını enstitünüze sorun.",
               "Tamamlayamaz ya da başarısız olursanız, tezsiz yüksek lisans şartlarını sağlamanız kaydıyla ve o program aktifse talebinizle tezsiz diploması verilir.",
-              "Bir dersten başarılı sayılmak için en az CB (100 üzerinden 75) almalısınız.",
+              "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
               "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -382,6 +432,16 @@
                 "kaynak": "deu-yonetmelik",
                 "madde": "45/2",
                 "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+              },
+              {
+                "kaynak": "deu-yonetmelik",
+                "madde": "45/1",
+                "alinti": "75-79 CB"
+              },
+              {
+                "kaynak": "deu-yonetmelik",
+                "madde": "44/1",
+                "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
               }
             ]
           }
@@ -2798,7 +2858,7 @@
             },
             "kaynak": "deu-yonetmelik",
             "madde": "25/7",
-            "ozet": "Mezuniyet için iki koşul birlikte aranır: makale, patent, proje ya da ön baskıdan biri ve ayrıca bir sözlü bildiri veya sanat etkinliği. Sağlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
+            "ozet": "Mezuniyet için makale, patent, proje ya da ön baskıdan biri ve ayrıca bir sözlü bildiri veya sanat etkinliği birlikte aranır. Sağlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Makale ve bildiri tezinizle ilgili olmalı. Makale WOS/SCOPUS indeksli dergide yayımlanmış veya kesin kabul almış olmalı; hakeme gönderilmesi yetmez.",
               "Patent, Üniversitenin başvuru sahibi olduğu bir patent olmalı ve doktoranız tamamlanana kadar tescil edilmiş olmalı.",
@@ -2913,7 +2973,7 @@
             },
             "kaynak": "deu-yonetmelik",
             "madde": "25/7",
-            "ozet": "Mezuniyet için iki koşul birlikte aranır: makale, patent, proje ya da ön baskıdan biri ve ayrıca bir sözlü bildiri veya sanat etkinliği. Sağlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
+            "ozet": "Mezuniyet için makale, patent, proje ya da ön baskıdan biri ve ayrıca bir sözlü bildiri veya sanat etkinliği birlikte aranır. Sağlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Makale ve bildiri tezinizle ilgili olmalı. Makale WOS/SCOPUS indeksli dergide yayımlanmış veya kesin kabul almış olmalı; hakeme gönderilmesi yetmez.",
               "Patent, Üniversitenin başvuru sahibi olduğu bir patent olmalı ve doktoranız tamamlanana kadar tescil edilmiş olmalı.",

@@ -645,6 +645,11 @@
                 "kaynak": "uludag-yonetmelik",
                 "madde": "34/1-a",
                 "alinti": "geri kalan yükün ders aşaması sonrası seminer, yeterlik sınavı ve tez çalışmasından sağlanması zorunludur"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "35/2",
+                "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır"
               }
             ]
           }
@@ -671,6 +676,11 @@
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/2",
                 "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "35/2",
+                "alinti": "bütünleşik doktora için altı yarıyıldır"
               }
             ]
           }
@@ -1085,7 +1095,14 @@
             "kaynak": "uludag-fbe-yayin-sarti",
             "madde": "",
             "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a, b, c veya g maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
-            "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin"
+            "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "29 Mayıs 2025 tarih"
+              }
+            ]
           }
         ],
         "eksikler": [
@@ -1136,7 +1153,14 @@
             "kaynak": "uludag-fbe-yayin-sarti",
             "madde": "",
             "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
-            "alinti": "doktora programı için de a veya b maddelerinden en az birinin"
+            "alinti": "doktora programı için de a veya b maddelerinden en az birinin",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "29 Mayıs 2025 tarih"
+              }
+            ]
           }
         ],
         "eksikler": [
@@ -1187,7 +1211,14 @@
             "kaynak": "uludag-fbe-yayin-sarti",
             "madde": "",
             "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
-            "alinti": "doktora programı için de a veya b maddelerinden en az birinin"
+            "alinti": "doktora programı için de a veya b maddelerinden en az birinin",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "29 Mayıs 2025 tarih"
+              }
+            ]
           }
         ],
         "eksikler": [
@@ -1402,7 +1433,14 @@
             "kaynak": "uludag-yonetmelik",
             "madde": "40/3",
             "ozet": "Tez jüriniz beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanın oy hakkı yoksa altı kişi olabilir.",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur"
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/3",
+                "alinti": "Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşabilir"
+              }
+            ]
           }
         ]
       },
@@ -1420,7 +1458,14 @@
             "kaynak": "uludag-yonetmelik",
             "madde": "40/3",
             "ozet": "Tez jüriniz beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanın oy hakkı yoksa altı kişi olabilir.",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur"
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/3",
+                "alinti": "Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşabilir"
+              }
+            ]
           }
         ]
       }

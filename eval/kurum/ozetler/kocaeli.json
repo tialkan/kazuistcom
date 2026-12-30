@@ -13,7 +13,7 @@
       "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonunda başarıyla tamamlayamazsanız ya da üniversitenin öngördüğü başarı koşullarını yerine getiremezseniz ilişiğiniz kesilir.",
       "kosullar": [
         "Yönetmelik bu başarı koşullarının neler olduğunu yazmıyor; enstitünüze sorun.",
-        "Bir dersten başarılı sayılmak için en az CB (75/100) almanız gerekir."
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almanız gerekir."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -31,6 +31,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "16/11-a",
           "alinti": "Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/10",
+          "alinti": "75-79 CB"
         }
       ]
     },
@@ -38,7 +43,7 @@
       "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlayamazsanız ya da üniversitenin öngördüğü en az genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir.",
       "kosullar": [
         "Yönetmelik bu ortalamanın kaç olduğunu yazmıyor; enstitünüze sorun.",
-        "Bir dersten başarılı sayılmak için en az CB (75/100) almanız gerekir."
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almanız gerekir."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -51,6 +56,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "16/11-a",
           "alinti": "Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/10",
+          "alinti": "75-79 CB"
         }
       ]
     },
@@ -58,7 +68,7 @@
       "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlayamazsanız ya da üniversitenin öngördüğü en az genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir.",
       "kosullar": [
         "Yönetmelik bu ortalamanın kaç olduğunu yazmıyor; enstitünüze sorun.",
-        "Bir dersten başarılı sayılmak için en az CB (75/100) almanız gerekir."
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almanız gerekir."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -71,6 +81,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "16/11-a",
           "alinti": "Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/10",
+          "alinti": "75-79 CB"
         }
       ]
     },
@@ -391,7 +406,7 @@
       "kosullar": [
         "Sınava girmek için araştırma ve yayın etiği dersi dışında en az yedi dersi ve bir semineri başarıyla tamamlamış olmalısınız.",
         "Fen ve mühendislik ile sosyal bilimlerde en az 60, sağlık bilimlerinde en az 90 AKTS sağlamış olmalısınız.",
-        "Yazılı ve sözlü sınavın her birinden en az CB (75/100) almalısınız.",
+        "Yazılı ve sözlü sınavın her birinden en az CB (75 puan) almalısınız.",
         "Komite, sınavı başarsanız da ek ders isteyebilir; bu dersleri başarmak zorundasınız."
       ],
       "sonuc": "ilisik-kesilir",
@@ -428,7 +443,7 @@
       "kosullar": [
         "Sınava girmek için araştırma ve yayın etiği dersi dışında en az yedi dersi ve bir semineri başarıyla tamamlamış olmalısınız.",
         "Fen ve mühendislik ile sosyal bilimlerde en az 60, sağlık bilimlerinde en az 90 AKTS sağlamış olmalısınız.",
-        "Yazılı ve sözlü sınavın her birinden en az CB (75/100) almalısınız.",
+        "Yazılı ve sözlü sınavın her birinden en az CB (75 puan) almalısınız.",
         "Komite, sınavı başarsanız da ek ders isteyebilir; bu dersleri başarmak zorundasınız."
       ],
       "sonuc": "ilisik-kesilir",
@@ -1097,6 +1112,12 @@
       "ozu": "86d9d619b5ea",
       "bas": "(2) Üniversiteden çıkarılma cezası alan öğrenciler ile bir b",
       "disi": "disiplin cezasıyla çıkarılma ve öğrencinin kendi isteğiyle başka üniversiteye geçişi; hücrelerin konusu değil"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "be81ee624027",
+      "bas": "Bilimsel hazırlık programını tamamlayamayan adayların enstitü ile",
+      "hucre": ["azamiSure.yl", "azamiSure.dr", "azamiSure.drl"]
     }
   ],
   "ekler": {
@@ -1107,6 +1128,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "25/2",
           "alinti": "(2) Birinci fıkrada belirtilen süre içerisinde tezini teslim edemeyen öğrencinin enstitü ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "25/1",
+          "alinti": "tez sınavına giriş tarihinden itibaren en geç iki ay içinde"
         }
       ]
     },
@@ -1117,6 +1143,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "37/1",
           "alinti": "Belirtilen süre içerisinde tezini teslim edemeyen öğrencinin enstitü ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "37/1",
+          "alinti": "tez sınavına giriş tarihinden itibaren iki ay içinde"
         }
       ]
     },
@@ -1127,6 +1158,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "37/1",
           "alinti": "Belirtilen süre içerisinde tezini teslim edemeyen öğrencinin enstitü ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "37/1",
+          "alinti": "tez sınavına giriş tarihinden itibaren iki ay içinde"
         }
       ]
     }
