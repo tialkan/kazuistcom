@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { asamaAc, haritaya, haritayiCikar, izinGeldi, kurHazir, ozeteDek, tamamla } from './_kazu-yol.ts';
@@ -6,6 +7,35 @@ import { asamaAc, haritaya, haritayiCikar, izinGeldi, kurHazir, ozeteDek, tamaml
  * What the second walk of four students found (docs/kazu/ilk-giris-denemesi.md): the decision of the jury, the semester,
  * the duration, what the desk holds, and answers that were asked for twice.
  */
+const oku = (f: string): unknown =>
+  JSON.parse(readFileSync(new URL(`../../../content/kurum/${f}.json`, import.meta.url), 'utf8'));
+interface Universite {
+  id: string;
+  ad: string;
+  tur: string;
+  kural: string | null;
+}
+const { universiteler } = oku('universiteler') as { universiteler: Universite[] };
+const bul = (f: (u: Universite) => boolean) => {
+  const u = universiteler.find(f);
+  if (!u) throw new Error('not in the data');
+  return u;
+};
+const duzeltmeKurali = (u: Universite) =>
+  u.kural
+    ? (
+        oku(u.kural) as {
+          alanlar: Record<
+            string,
+            { yl: { degerler?: { madde: string; sonuc?: string; birimler: unknown }[] } }
+          >;
+        }
+      ).alanlar.duzeltme?.yl.degerler?.find((d) => d.sonuc && !d.birimler)
+    : undefined;
+/** Its own text says that the enrolment ends after a correction that fails. */
+const okunmus = bul((u) => !!duzeltmeKurali(u));
+const ilisik = duzeltmeKurali(okunmus) ?? { madde: '-' };
+const kktc = bul((u) => u.tur === 'kktc' && !u.kural);
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const YOL = 'kazu.yol.v1';
 const YARIYIL = 'kazu.yariyil.v1';
@@ -188,23 +218,64 @@ test.describe('the four decisions of the jury', () => {
     });
 });
 
+test('a decision at a university whose rules were read, and at one the national regulation does not bind', async ({
+  page,
+}) => {
+  const sec = async (u: { id: string; ad: string; tur: string }, k: string) => {
+    await page.evaluate(
+      ([y, u]) => {
+        localStorage.setItem('kazu.yol.v1', y);
+        localStorage.setItem('kazu.kurum.v1', u);
+      },
+      [
+        JSON.stringify(savundu('yl', { alanlar: { 'sonrasi.karar': k } })),
+        JSON.stringify({ universite: u.id, ad: u.ad, tur: u.tur }),
+      ] as const,
+    );
+    await page.goto('/kazu/yol#sonrasi/karar', HAZIR);
+    await page.reload(HAZIR);
+  };
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/hukuki/cerezler', HAZIR);
+  await sec(okunmus, 'ret');
+  const kural = page.locator('.yol-soru details').filter({ hasText: 'Üniversitenizin kuralı' }).first();
+  await expect(kural).toHaveAttribute('open', '');
+  await expect(kural).toContainText(/ilişi/i);
+  // The article of the university's own text stands beside the national one.
+  await expect(kural).toContainText(new RegExp(`m\\. ${ilisik.madde}`));
+  await expect(page.locator('.yol-ret')).toContainText('m. 9/7');
+  for (const k of ['kabul', 'duzeltme']) {
+    await sec(okunmus, k);
+    await expect(kural).toBeVisible();
+    if (process.env.KAZU_OLCUM)
+      console.log(k, await page.evaluate(() => document.querySelector('.kazu')?.scrollHeight));
+  }
+  await sec(kktc, 'ret');
+  const ret = page.locator('.yol-ret');
+  await expect(ret).toContainText('kurumunuzda kendiliğinden uygulanmaz');
+  await expect(ret).not.toContainText(/m\. \d/);
+});
+
 test('the semester is asked about once, kept on this device, and moves the durations', async ({ page }) => {
   await page.clock.install({ time: new Date('2027-03-01T10:00:00') });
   await ac(page, yolculuk('yl', ['danisman'], { yariyil: 2 }), '2026-12-20');
   const sor = page.getByRole('group', { name: /Hâlâ 2\. yarıyılda mısınız/ });
   await expect(sor).toBeVisible();
-  // Not twice on one day, answered or not.
-  await page.reload(HAZIR);
-  await expect(simdi(page)).toBeVisible();
-  await expect(sor).toHaveCount(0);
-  await page.clock.setFixedTime(new Date('2027-03-02T10:00:00'));
+  // Shown once: not again on that day, nor on the next one.
+  for (const gun of ['2027-03-01', '2027-03-02']) {
+    await page.clock.setFixedTime(new Date(`${gun}T12:00:00`));
+    await page.reload(HAZIR);
+    await expect(simdi(page)).toBeVisible();
+    await expect(sor).toHaveCount(0);
+  }
+  await page.clock.setFixedTime(new Date('2027-05-03T10:00:00'));
   await page.reload(HAZIR);
   await sor.getByRole('button', { name: '3. yarıyıla geçtim' }).click();
   await expect(page.getByText('Yarıyılınız 3 oldu.')).toBeVisible();
   await expect(simdi(page)).toContainText('Yönetmelikteki süre 2. yarıyılın sonuydu (m. 8/1).');
   expect((await kayit(page)).yariyil).toBe(3);
-  expect(JSON.stringify(await kayit(page))).not.toContain('2027-03');
-  expect(await page.evaluate((k) => localStorage.getItem(k), YARIYIL)).toContain('2027-03-02');
+  expect(JSON.stringify(await kayit(page))).not.toMatch(/2027-0[35]/);
+  expect(await page.evaluate((k) => localStorage.getItem(k), YARIYIL)).toContain('2027-05-03');
 });
 
 test('an older journey without a date is asked once', async ({ page }) => {
