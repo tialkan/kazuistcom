@@ -62,10 +62,14 @@ for (const [width, height] of [
 
       test('the panel takes the room while it is used and gives it back to the text', async ({ page }) => {
         await masa(page);
+        // Opened from its line the panel is in use at once; the text gets the room back when it is touched.
+        const metin = page.getByRole('textbox', { name: 'Metin', exact: true }).locator('p').first();
+        await metin.click();
+        await page.waitForTimeout(300);
         const once = await boy(page);
         await dokun(page, 4);
         await expect.poll(() => boy(page)).toBeGreaterThan(once + 40);
-        await page.getByRole('textbox', { name: 'Metin', exact: true }).locator('p').first().click();
+        await metin.click();
         await expect.poll(() => boy(page)).toBe(once);
       });
     });
@@ -73,6 +77,8 @@ for (const [width, height] of [
 test('by keyboard the panel grows as soon as the focus is in it', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await masa(page);
+  await page.getByRole('textbox', { name: 'Metin', exact: true }).locator('p').first().click();
+  await page.waitForTimeout(300);
   const once = await boy(page);
   for (let i = 0; i < 40; i++) {
     if (await panel(page).evaluate((e) => e.contains(document.activeElement))) break;

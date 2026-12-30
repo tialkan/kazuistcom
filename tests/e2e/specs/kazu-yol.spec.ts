@@ -67,6 +67,7 @@ test('a new master’s student is led from the first stage to the topic', async 
   await page.getByLabel('Hangi sorun dikkatinizi çekti?').fill('İki karar çelişiyor.');
   await page.reload();
   await expect(page.getByLabel('Hangi sorun dikkatinizi çekti?')).toHaveValue('İki karar çelişiyor.');
+  await page.getByRole('button', { name: 'Kaydet, sıradaki soru' }).click();
   await listeyeGec(page);
   await expect(page.getByRole('checkbox', { name: /Alanınızda birbiriyle çelişen/ })).toBeChecked();
 });

@@ -97,7 +97,8 @@ export function Kural({ g, u }: { g: KuralGorunumu; u: Universite | null }) {
             </p>
             {kaynak ? (
               <p className="kazu-soluk">
-                <Dis href={kaynak.url}>{doldur(K.yer, { ad: kaynak.ad, madde: d.madde })}</Dis>.{' '}
+                <Dis href={kaynak.url}>{doldur(K.yer, { ad: kaynak.ad, madde: d.madde })}</Dis>
+                <br />
                 {doldur(K.okundu, { tarih: tarih(kaynak.okumaTarihi) })}{' '}
                 {d.yok === 'daha-siki' ? K.dahaSiki : null}
               </p>
