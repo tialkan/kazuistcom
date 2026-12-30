@@ -634,7 +634,10 @@ test('Dokuz Eylül: the date of enrolment is asked once, holds for every rule an
   await sure.locator('summary').first().click();
   const baska = sure.locator('details').filter({ hasText: 'Size uygulanmayan metin (1)' });
   await expect(baska).not.toHaveAttribute('open', '');
-  await expect(sure).toContainText('7.10.2026 tarihinden önce kayıt olan öğrenciler.');
+  const once = '7.10.2026 tarihinden önce kayıt olan öğrenciler.';
+  await expect(sure.getByText(once)).toBeVisible();
+  await expect(baska).not.toContainText(once);
+  await expect(baska).toContainText('7.10.2026 tarihinde ve sonrasında kayıt olan öğrenciler.');
   // The courses are finished: the right that comes with the thesis is in sight.
   await expect(
     sure.locator('.kural > .kural__metin > .kural__ozet').getByText(/tezsiz diploması/),

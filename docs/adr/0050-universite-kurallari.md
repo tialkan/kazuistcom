@@ -64,4 +64,7 @@ kuraldan iyidir.
 - Kayıt tarihi yalnız sınırın iki yanında da metin varsa bir kez sorulur; cevap `kazu.kurum.v1` içindedir, yedeğe girmez,
   değiştirilebilir. Öbür metin silinmez, "Size uygulanmayan metin" altında kapalı durur. Son gün hesabı cevaba bakmaz.
 - Teslim için son gün ulusal ve üniversite süresinin kısa olanıdır, nedeni yanında yazar. Üniversitenin süresi sayı değilse ulusal süre durur.
+- Bir aşamanın kuralı yalnız bir soruda açıktır (kabulde ciltli kopyalar, düzeltmede karar), öbürlerinde tek satır bağlantıdır. O tek ekran
+  ADR-0048'in 1334 px sınırını aşar: Hacettepe'nin iki metniyle 375 px'te ciltli kopyalar 2891, düzeltme kararı 2652 px. Soru ve düğmesi
+  kuralın üstündedir.
 - Dersleri biten öğrencide teze ilişkin koşullar öne geçer; ilişik kestiren koşul açık kalır.

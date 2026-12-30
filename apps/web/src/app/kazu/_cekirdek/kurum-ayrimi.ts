@@ -74,7 +74,7 @@ export function kosulYerleri(l: readonly string[]): ('tez' | 'hazirlik' | null)[
 }
 
 const DERS =
-  /devam (?:et|zorunlu|koşul)|derse devam|%\s?\d|bir ders(?:i|ten)|dersin|dersi |sınav|not(?:u|lar|ta|unuz)|puan|ders (?:değiştir|ekle)|başarılı sayılmak/iu;
+  /devam (?:et|zorunlu|koşul)|derse devam|kaldığınız ders|%\s?\d|bir ders(?:i|ten)|dersin|dersi |sınav|not(?:u|lar|ta|unuz)|puan|ders (?:değiştir|ekle)|başarılı sayılmak/iu;
 const SUREKLI = /kay(?:ıt|dı)(?!lı olduğu)|ilişi[kğ]|e-posta|tebligat|bildirim|duyuru|ilanları|ödem/iu;
 /** A duty of every semester that is about courses and their examinations. When in doubt it is not. */
 export const dersKurali = (ozet: string): boolean => DERS.test(ozet) && !SUREKLI.test(ozet);

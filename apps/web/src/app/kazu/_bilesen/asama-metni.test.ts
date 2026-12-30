@@ -109,6 +109,17 @@ describe('limits at the university of the student', () => {
       gecti: false,
       metin: tr.yol.kurum.tarih.yok,
     });
+    // A month counted from the last day of a long one ends with the short one.
+    expect(son('yl', null, '2027-01-31')?.tarih).toBe('2027-02-28');
+    expect(son('dr', gercek('erciyes'), '2027-01-31')?.tarih).toBe('2027-02-28');
+    // The last day does not ask which text is the student's: within a university all texts name one number.
+    for (const [id, u] of Object.entries(paket.KURALLAR))
+      for (const d of ['yl', 'dr', 'drl'] as const) {
+        const h = u.alanlar.savunmaSonrasi?.[d];
+        const sayilar =
+          h?.durum === 'var' ? h.degerler.flatMap((x) => (x.sayi ? [`${x.sayi} ${x.birim}`] : [])) : [];
+        expect(new Set(sayilar).size, `${id} ${d}`).toBeLessThan(2);
+      }
     const gecen = sonGun('savunmaSonrasi', '2027-01-15', 'yl', null, new Date('2027-02-16T12:00:00'));
     expect(gecen?.gecti).toBe(true);
     expect(gecen?.metin).toContain(tr.yol.kurum.tarih.teslimGecmis);

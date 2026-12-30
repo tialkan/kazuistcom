@@ -169,7 +169,6 @@ const SUREKLI = [
   'Her yarıyıl, akademik takvimdeki sürede kaydınızı yenilersiniz: ders aşamasında derslere, tez aşamasında hem teze hem uzmanlık alan dersine kaydolursunuz.',
   'Her yarıyıl, yalnız seminer ya da tez yapsanız da, takvimdeki sürede ödemenizi yapıp Öğrenci Bilgi Sisteminden (ÖBS) kayıt yaptırmalısınız.',
   'Her yarıyılın başında, akademik takvimdeki süre içinde kaydınızı yenilemeli ve ders kaydı yaptırmalısınız.',
-  'Kaldığınız derse açıldığı yarıyılda ya da yaz okulunda yeniden kaydolabilirsiniz; seçmeliyse danışmanınızın onayladığı başka bir seçmeliyi de alabilirsiniz.',
   "Kaydı danışmanınız onaylar, sorumlusu önce sizsiniz. ÖBS'deki adres, e-posta ve telefonunuz güncel olmalı; eskisine yapılan tebligat geçerli sayılır.",
   'Kaydınızı yenilemezseniz o yarıyıl ders alamaz, seminer ve tez önerisi veremez, tez çalışması yapamazsınız.',
   'Kaydınızı yenilemezseniz o yarıyıl ders alamaz, seminer ve tez önerisi veremez, yeterlik ve tez çalışması yapamazsınız.',

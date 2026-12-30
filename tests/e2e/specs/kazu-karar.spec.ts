@@ -225,7 +225,9 @@ test.describe('the four decisions of the jury', () => {
       await expect(simdi(page)).not.toContainText(/Tebrikler|makale|cilt/i);
       // No count of what is finished and no jobs of the semester after it.
       await expect(page.locator('.yol-serit')).toHaveCount(0);
-      await expect(page.locator('.kazu')).not.toContainText(/aşamadan|Bu dönemin işleri|Her yarıyıl yapacaklarınız/);
+      await expect(page.locator('.kazu')).not.toContainText(
+        /aşamadan|Bu dönemin işleri|Her yarıyıl yapacaklarınız/,
+      );
       await page.reload(HAZIR);
       await dugme(page, 'Ne olacağını ve ne soracağınızı görün').click();
       await expect(ret).toBeVisible();
