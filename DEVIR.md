@@ -2,7 +2,7 @@
 
 - `docs/runbook/ilk-kurulum.md` hesapsız yayın için baştan sona düzeltildi: kim, hangi sırayla; imaj, kurallar ve `/lansman` denetimi;
   yayın günü `www`, IPv6 ve eski siteyi kapatma. Tarık'ın sayfası belgenin sonundadır.
-- 30 Aralık'ta GHCR'deki imajlarda üniversite kuralları yoktu (PR #218 ile gelir). Provaya ondan sonraki imaj çıkar.
+- 30 Aralık'ta main'in son imajında (b6eb46c9) üniversite kuralları yoktu (PR #218 ile gelir). Provaya ondan sonraki imaj çıkar.
 - Sunucu tipi: CX33 Hetzner sayfasında satışta değil işaretli, CPX22 değil. Bütün planlarda bulunan gizli "currently unavailable" metni ölçü
   değildir; ayırt eden, plandaki "not available" etiketidir.
 - Denetim betiği provadaki ayarlarla (`KAZUIST_ENV=staging`) yereldeki üretim derlemesine karşı koştu: 10 geçti; `metin` geçmedi (künyedeki

@@ -41,12 +41,13 @@ veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz 
 
 ### Adımlar
 
-1. **İmaj.** Provaya çıkacak commit main'dedir, CI'daki `publish` işi yeşildir ve PR #218'i içerir: 30 Aralık 2026'da GHCR'deki
-   imajların hiçbirinde üniversite kuralları ve `/lansman` yönlendirmesi yoktu, ikisi de o PR ile gelir. İki imaj da girişsiz
-   okunabilmelidir, sunucuya token konmaz:
+1. **İmaj.** Provaya çıkacak commit main'dedir, CI'daki `publish` işi yeşildir ve üniversite kurallarını sayfaya bağlayan değişikliği
+   (PR #218) içerir; 30 Aralık 2026'da main'in son imajı (b6eb46c9) içermiyordu. İki imaj da girişsiz okunabilmelidir, sunucuya token
+   konmaz:
 
    ```bash
    git fetch origin && sha=$(git rev-parse origin/main)
+   git cat-file -e "$sha:apps/web/scripts/kurum-paketi.ts" && git show "$sha:apps/web/next.config.ts" | grep -c lansman   # 1 ya da üstü
    gh run list --branch main --workflow ci --limit 3          # bu commit: completed, success
    for i in web maintenance; do
      t=$(curl -fsS "https://ghcr.io/token?scope=repository:tialkan/kazuist-$i:pull" | jq -r .token)
@@ -90,7 +91,7 @@ veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz 
    docker volume ls                                                            # Kazuist'e ait birim yok
    web=$(docker ps -q --filter label=kazuist.service=web)
    docker logs "$web" 2>&1 | tail                                              # yalnız Next.js açılış satırları
-   docker exec "$web" sh -c 'grep -rlF anadolu-yonetmelik apps/web/.next/static/chunks | wc -l'   # 2: üniversite kuralları imajda
+   docker exec "$web" sh -c 'grep -rlF anadolu-yonetmelik apps/web/.next/static/chunks | wc -l'   # 0 değilse geçer: üniversite kuralları
    docker inspect -f '{{json .Config.Labels}}' "$web" | grep -o 'routers[^"]*middlewares":"[^"]*kazuist-maintenance@file'   # en az bir satır
    docker exec coolify-proxy wget -qO- http://maintenance:8080/healthz         # ok
    ```
@@ -122,7 +123,8 @@ veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz 
 
 4 ile 6. adımlar panelden ya da API ile yapılır. Anahtar `~/Desktop/kazuist-coolify.txt` dosyasından okunur, komut satırına ve çıktıya
 yazılmaz; adres, tünel açıkken `http://localhost:8000/api/v1`. Uçlar 4.7.13'ün `openapi.json` dosyasından okundu (30 Aralık 2026),
-gerçek kurulumda denenmedi; olmazsa panel kullanılır.
+gerçek kurulumda denenmedi. API çalışmazsa 4 ile 6. adımlardaki panel girişlerini Tarık yapar, çünkü paneldeki tek hesap onundur; orkestra
+alan alan söyler.
 
 | İş | Uç |
 |---|---|
@@ -617,6 +619,7 @@ sitenin herkese açılması için Tarık'tan ayrı ayrı onay alınır.
    - Dokuz hukuki metin `yayinda`. Taslak kalan metnin sayfasında üretimde "hazırlanıyor" yazar.
    - Site arama motorlarına kapalı açılır (ADR-0049): `KAZUIST_DIZIN` boştur.
    - Art arda iki hesapsız sürüm provada dağıtılmış ve geri dönüş denenmiştir.
+   - Bir tarayıcıda, DNS değişmeden, bugünkü https://kazuist.com/kazu sayfasına bir cümle yazılır; tarayıcı verisi silinmez (adım 5).
 2. DNS (Tarık 7): `dns-yedek.md`, "Yayın günü kaydı". Bugün `kazuist.com` ve `www` Cloudflare vekilinin arkasındaki durağan sitededir ve
    ikisi de IPv6 cevabı verir. Kayıtlar sunucunun IP'sine çevrilirken vekil aynı anda kapatılır. Devam koşulu, sunucu dışından:
 
@@ -686,6 +689,7 @@ Hesapsız ilk yayın için, sırayla. Kalan her şeyi orkestra yapar. Parola, to
 3. **Coolify.** Orkestra "tünel açık" deyince http://localhost:8000 adresinde ilk hesabı açın. Profile > Two-factor authentication ile iki
    adımlı doğrulamayı kurun. Settings > Advanced > API access'i açın. Keys & Tokens > API Tokens > Create token: izinler `read`,
    `write`, `deploy`. Anahtarı `~/Desktop/kazuist-coolify.txt` dosyasına `COOLIFY_TOKEN=...` olarak kaydedin.
+   Orkestranın API denemesi başarısız olursa kaynağı aynı panelde siz açarsınız; alanları orkestra tek tek yazar.
 4. **Prova adresi.** https://dash.cloudflare.com > kazuist.com > DNS > Records. Önce Import and Export > Export; inen dosyayı ve sayfanın
    ekran görüntüsünü `~/Desktop/kazuist-dns-yedek/` klasörüne koyun (sohbete değil, içinde sunucu adresi vardır). Sonra Add record: Type `A`, Name `prova`, IPv4 address sunucunun IP'si, Proxy status kapalı ("DNS only"),
    Save.
