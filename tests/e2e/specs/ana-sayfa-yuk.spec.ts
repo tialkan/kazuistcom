@@ -14,27 +14,31 @@ async function indirilen(page: Page, yol: string) {
 }
 const GOK = /\/karsilama\/gok/;
 
-for (const [ad, width, height, dosya] of [
-  ['a phone', 375, 667, '/karsilama/gok-dar.webp'],
-  ['a tall phone', 390, 844, '/karsilama/gok-dar.webp'],
-  ['a tablet', 768, 1024, '/karsilama/gok.webp'],
-  ['a phone on its side', 667, 375, '/karsilama/gok.webp'],
-  ['a desk', 1440, 900, '/karsilama/gok.webp'],
+for (const [ad, width, height, gok, dag] of [
+  ['a phone', 375, 667, '/karsilama/gok-dar.webp', '/karsilama/dag-dar.avif'],
+  ['a tall phone', 390, 844, '/karsilama/gok-dar.webp', '/karsilama/dag-dar.avif'],
+  ['a tablet', 768, 1024, '/karsilama/gok.webp', '/karsilama/dag.avif'],
+  ['a phone on its side', 667, 375, '/karsilama/gok.webp', '/karsilama/dag.avif'],
+  ['a desk', 1440, 900, '/karsilama/gok.webp', '/karsilama/dag.avif'],
 ] as const)
   for (const yol of ['/', '/lansman'])
     test(`${yol} on ${ad} downloads one sky, once`, async ({ page }) => {
       await page.setViewportSize({ width, height });
-      const { hepsi } = await indirilen(page, yol);
-      expect(hepsi.filter((a) => GOK.test(a))).toEqual([dosya]);
+      const { hepsi, once } = await indirilen(page, yol);
+      expect(hepsi.filter((a) => GOK.test(a))).toEqual([gok]);
+      // Its colours are painted at once (karsilama.css); the picture leaves the line to the mountain.
+      expect(once.filter((a) => GOK.test(a))).toEqual([]);
       // One mountain too, the smaller file; dag.webp is for browsers without AVIF.
-      expect(hepsi.filter((a) => a.startsWith('/karsilama/dag'))).toEqual(['/karsilama/dag.avif']);
+      expect(hepsi.filter((a) => a.startsWith('/karsilama/dag'))).toEqual([dag]);
     });
 
-test('the mountain stands in the same place without AVIF', async ({ page }) => {
+test('the mountain stands in the same place whichever file it comes from', async ({ page }) => {
   for (const yol of ['/', '/lansman'])
-    for (const [width, height] of [
-      [375, 667],
-      [1440, 900],
+    for (const [width, height, dosya] of [
+      [375, 667, 'dag-dar.avif'],
+      [430, 932, 'dag-dar.avif'],
+      [768, 1024, 'dag.avif'],
+      [1440, 900, 'dag.avif'],
     ] as const) {
       await page.setViewportSize({ width, height });
       await page.goto(yol);
@@ -43,18 +47,38 @@ test('the mountain stands in the same place without AVIF', async ({ page }) => {
         dag.evaluate(async (i: HTMLImageElement) => {
           await i.decode();
           const r = i.getBoundingClientRect();
-          return { dosya: i.currentSrc.split('/').pop(), en: r.width, olcek: r.width / i.naturalWidth };
+          return { dosya: i.currentSrc.split('/').pop(), ust: r.top, en: r.width, alt: r.bottom };
         });
       const avif = await olc();
-      await dag.evaluate((i) => i.parentElement?.querySelector('source')?.remove());
-      const webp = await olc();
-      expect(avif.dosya).toBe('dag.avif');
-      // Same scale from the same top edge; the lowest 128 of its 800 rows fall outside the box.
-      expect(webp).toEqual({ ...avif, dosya: 'dag.webp' });
+      expect(avif.dosya).toBe(dosya);
+      // The whole mountain is 60vh high; every file is a cut of it from the top, so its width says its scale (at most the screen's width).
+      const bas = (yol === '/' ? 0.51 : 0.64) * height;
+      expect(Math.abs(avif.ust - bas)).toBeLessThan(1);
+      expect(Math.abs(avif.en - Math.min(width, (0.6 * height * 723) / 800))).toBeLessThan(1);
+      // The cut edge is out of sight: under the screen, or behind the strip of links with room for the depth shift.
+      const serit =
+        yol === '/' ? await page.locator('.kzw-alt').evaluate((e) => e.getBoundingClientRect().top) : height;
+      expect(avif.alt).toBeGreaterThan(serit + 11);
+      // A browser without AVIF: the whole file in the same box.
+      await dag.evaluate((i) => i.parentElement?.querySelectorAll('source').forEach((e) => e.remove()));
+      expect(await olc()).toEqual({ ...avif, dosya: 'dag.webp' });
       expect(await dag.evaluate((i) => getComputedStyle(i).objectPosition)).toBe('50% 0%');
-      // The cut edge stays under the screen.
-      expect(await dag.evaluate((i) => i.getBoundingClientRect().bottom - innerHeight)).toBeGreaterThan(0);
     }
+});
+
+test('scripts off: the sky is there', async ({ browser, baseURL }) => {
+  const c = await browser.newContext({ javaScriptEnabled: false, ...(baseURL ? { baseURL } : {}) });
+  const page = await c.newPage();
+  for (const [width, dosya] of [
+    [375, 'gok-dar.webp'],
+    [1440, 'gok.webp'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    const gok = page.waitForResponse((r) => GOK.test(r.url()));
+    await page.goto('/');
+    expect(new URL((await gok).url()).pathname).toBe(`/karsilama/${dosya}`);
+  }
+  await c.close();
 });
 
 test('nothing that is not seen comes before the first screen', async ({ page }) => {
@@ -62,11 +86,8 @@ test('nothing that is not seen comes before the first screen', async ({ page }) 
   const { hepsi, once } = await indirilen(page, '/');
   // The footer is hidden under the scene: its train and its mono type are never seen here.
   expect(hepsi.filter((a) => /alt-tren|KzMono/.test(a))).toEqual([]);
-  // The pen, the sun, the clouds and Kazu come when the scene starts, after the page has loaded.
-  expect(once.filter((a) => a.startsWith('/karsilama/')).sort()).toEqual([
-    '/karsilama/dag.avif',
-    '/karsilama/gok-dar.webp',
-  ]);
+  // The sky, the pen, the sun, the clouds and Kazu come when the scene starts, after the page has loaded.
+  expect(once.filter((a) => a.startsWith('/karsilama/'))).toEqual(['/karsilama/dag-dar.avif']);
   expect(hepsi).toContain('/karsilama/kalem.webp');
 });
 
