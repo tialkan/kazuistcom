@@ -45,13 +45,19 @@ function Dis({ href, children }: { href: string; children: string }) {
 }
 
 const sayac = (g: KuralGorunumu) =>
-  g.yok ? K.sayac.yok : g.degerler.length > 1 ? doldur(K.sayac.var, { n: g.degerler.length }) : K.sayac.tek;
+  g.yok
+    ? g.ulusal
+      ? K.sayac.ulusal
+      : K.sayac.yok
+    : g.degerler.length > 1
+      ? doldur(K.sayac.var, { n: g.degerler.length })
+      : K.sayac.tek;
 
 /**
  * One rule: what the text says and, always with it, whom it binds, where it stands and when it was read. Without a text:
  * why there is none, the national rule where it holds, and the question for the institute.
  */
-function Kural({ g, u }: { g: KuralGorunumu; u: Universite | null }) {
+export function Kural({ g, u }: { g: KuralGorunumu; u: Universite | null }) {
   const A = K.alan[g.alan];
   const ulusal =
     'ulusal' in A && g.ulusal ? { metin: doldur(A.ulusal, { n: g.ulusal[0] }), m: g.ulusal[1] } : null;
@@ -63,9 +69,21 @@ function Kural({ g, u }: { g: KuralGorunumu; u: Universite | null }) {
         return (
           <div key={i} className="kural__metin">
             <p className="kural__ozet">{d.ozet}</p>
+            {d.kosullar?.length ? (
+              <>
+                <p>
+                  <strong>{K.kosullar}</strong>
+                </p>
+                <ul className="kural__ozet">
+                  {d.kosullar.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             {d.sonuc ? (
               <p className="kural__ozet">
-                <strong>{K.sonuc}</strong> {d.sonuc}
+                <strong>{K.sonucBasligi}</strong> {K.sonuc[d.sonuc]}
               </p>
             ) : null}
             <p>
@@ -87,6 +105,16 @@ function Kural({ g, u }: { g: KuralGorunumu; u: Universite | null }) {
             <details>
               <summary>{K.sozu}</summary>
               <blockquote>{d.alinti}</blockquote>
+              {d.dayanaklar?.map((x) => {
+                const y = u?.kaynaklar.find((z) => z.id === x.kaynak);
+                const yer = doldur(K.yer, { ad: y?.ad ?? '', madde: x.madde });
+                return (
+                  <div key={`${x.kaynak}/${x.madde}`}>
+                    <p>{y ? <Dis href={y.url}>{yer}</Dis> : yer}</p>
+                    <blockquote>{x.alinti}</blockquote>
+                  </div>
+                );
+              })}
             </details>
           </div>
         );
@@ -224,7 +252,7 @@ export function AsamaninKurallari({ a, d, acik = false }: { a: AsamaId; d: Duzey
   return (
     <Kapali
       baslik={bilgi.u ? K.adimda : K.adimdaUlusal}
-      sayac={alanlar.map((x) => K.alan[x].ad).join(', ')}
+      sayac={doldur(K.adimdaSayi, { n: alanlar.length })}
       acik={acik}
     >
       <Uyarilar duzey={d} kisa />
@@ -370,7 +398,7 @@ export function KurumSayfasi({
                         key={`${kurum.universite ?? ''}/${kurum.enstitu ?? ''}/${x.alan}`}
                         baslik={K.alan[x.alan].ad}
                         sayac={sayac(x)}
-                        acik={x.degerler.length > 0}
+                        acik={x.degerler.length > 0 || !!x.ulusal}
                       >
                         <Kural g={x} u={bilgi.u} />
                       </Kapali>

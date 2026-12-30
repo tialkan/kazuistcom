@@ -15,8 +15,15 @@ export type { Alan, ListeUniversitesi, Universite };
  * source) or guesses the year of enrolment: a rule that parts the students is shown with all its parts.
  */
 
-/** `sonuc`: what follows when the rule is not kept, where the data say it. */
-export type Deger = VeriDegeri & { sonuc?: string | null };
+/** Fields the data are getting (branch kurum/veri-3); a value without them is shown as before. */
+export type Deger = VeriDegeri & {
+  /** Further conditions of the rule: `ozet` is incomplete without them. */
+  kosullar?: string[];
+  /** What the text itself says follows when the rule is not kept. */
+  sonuc?: 'ilisik-kesilir';
+  /** Other articles `ozet` rests on. */
+  dayanaklar?: { kaynak: string; madde: string; alinti: string }[];
+};
 
 /** Rules a stage needs, the one to read first in front. */
 export const ASAMA_KURALLARI: Readonly<Record<AsamaId, readonly Alan[]>> = {

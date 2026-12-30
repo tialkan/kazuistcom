@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { asamalariAc, kurulum, listeyeGec } from './_kazu-yol.ts';
+import { asamalariAc, kazuyuAc, kurulum, listeyeGec } from './_kazu-yol.ts';
 import { outsideRequests } from './_ag.ts';
 import { axeGate, WIDTHS } from './_axe.ts';
 
@@ -47,6 +47,7 @@ for (const width of WIDTHS) {
       await page.getByRole('radio', { name: 'Tez' }).click();
       await page.getByLabel('Çalışmanın geçici başlığı').fill('Deneme tezi');
       await page.getByRole('button', { name: 'Yazmaya başla' }).click();
+      await kazuyuAc(page);
       await page.getByRole('textbox', { name: 'Metin', exact: true }).locator('p').first().click();
       await page.keyboard.type('Denetim hakkı sınırlıdır.');
       await page.keyboard.press('ControlOrMeta+Alt+f');

@@ -421,7 +421,7 @@ export function GeriDonusTeklifi({
         </button>
         <button
           type="button"
-          className="kazu-ikincil"
+          className="kazu-metin-dugme"
           onClick={() => guncelle((s) => geriDon(s, yer, false))}
         >
           {N.hayir}

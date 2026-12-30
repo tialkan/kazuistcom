@@ -14,8 +14,6 @@ Durum: açık.
 `kazu.json` `tanitim.nerede.yorum` ve `ortak.json` `yorumAnahtari` yalnız `kazuYorumuAcik()` iken basılır (`kazu/page.tsx`, `app/page.tsx`);
 `sor.sinir` silindi.
 
-`docs/sahiplik.md`'ye `kazu/layout.tsx` ve `kazu/_bilesen/yorum-acik.tsx` için satır (öneri: tez-danismani).
-
 ## on-yuz, seo, hukuk-uyum
 
 | Yer | Söz | İstenen |

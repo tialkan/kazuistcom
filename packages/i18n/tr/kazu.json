@@ -1043,8 +1043,8 @@
       "tarih": "Kararın tarihi",
       "son": {
         "duzeltme": "Karar tarihinden hesaplandı: düzeltme için verilen bir ay {tarih} tarihinde doluyor (Yönetmelik m. 21/2).",
-        "ret_ayni": "Karar tarihinden hesaplandı: önerinizi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (Yönetmelik m. 21/3).",
-        "ret_yeni": "Karar tarihinden hesaplandı: yeni önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (Yönetmelik m. 21/3)."
+        "ret_ayni": "Önerinizi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (Yönetmelik m. 21/3).",
+        "ret_yeni": "Yeni önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (Yönetmelik m. 21/3)."
       }
     },
     "sonucBaslik": "Süreler ve sonuçlar",
@@ -1909,6 +1909,7 @@
       "sonSoz": "Son söz her zaman enstitünüzündür.",
       "tahmini": "Bu tarih tahminidir, enstitünüzden doğrulayın.",
       "adimda": "Üniversitenizin kuralı",
+      "adimdaSayi": "{n} kural",
       "adimdaUlusal": "Bu adımın kuralı",
       "erken": "Erkenden bakın: yayın şartı",
       "erkenNe": "Bir yazının yayımlanması aylar, bazen bir yıldan uzun sürer. Bu yüzden şimdiden gösteriyoruz.",
@@ -1931,9 +1932,11 @@
       "kosullu": "Bu metin her öğrenciye uygulanmaz. Size uygulanıp uygulanmadığına bakın; emin değilseniz enstitünüze sorun.",
       "yer": "{ad}, m. {madde}",
       "okundu": "{tarih} tarihinde okundu.",
-      "sonuc": "Uyulmazsa:",
+      "kosullar": "Koşulları:",
+      "sonucBasligi": "Uymazsanız:",
+      "sonuc": { "ilisik-kesilir": "Metne göre üniversiteyle ilişiğiniz kesilir." },
       "dahaSiki": "Ulusal sınırdan daha sıkı.",
-      "sozu": "Metindeki sözü",
+      "sozu": "Metnin kendi sözü",
       "eksik": "Bu kuralda yazmayanlar:",
       "yok": {
         "metinde-yok": "Okuduğumuz metinde bu konuda bir hüküm bulamadık. Bu, kural olmadığı anlamına gelmez; başka bir belgede ya da enstitü kararında olabilir.",
@@ -1947,6 +1950,7 @@
       "sayac": {
         "var": "{n} metin",
         "tek": "1 metin",
+        "ulusal": "ulusal sınır",
         "yok": "enstitünüze sorun"
       },
       "sorular": {

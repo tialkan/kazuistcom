@@ -30,3 +30,10 @@ kuraldan iyidir.
 
 - Sözleşme ve veri tabanı değişmez; veri derlemeye girer, hesapsız yayınla uyumludur.
 - Bakım işi doğar: her yarıyıl başında kaynaklar yeniden okunur.
+
+## Uygulama notu (30 Aralık 2026, tez-danismani)
+
+- Madde 3: anabilim dalı sorulmaz, çünkü o katmanda okunmuş kural yoktur; sayfa bunu söyler. İlk bölüm kuralı okununca soru geri gelir.
+- Madde 4: öğrencinin kendi kuralını yazdığı yer "Enstitünüzün kuralları" kartıdır; okunmuş kural ilgili alanın altında görünür.
+- Madde 6: tek parça, üniversite sorusu yaklaşınca ya da kayıtlı bir seçim varken istenir. Sunucu bir üniversite seçildiğini
+  anlayabilir, hangisi olduğunu anlayamaz; e2e üç ayrı seçimde aynı isteklerin gittiğini denetler.

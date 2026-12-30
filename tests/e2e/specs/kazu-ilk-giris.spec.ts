@@ -130,6 +130,8 @@ test('the setup is done with the keyboard alone', async ({ page }) => {
   await bas(dugme(/^Tezli yüksek lisans/));
   await bas(dugme('1. yarıyıl'));
   await bas(dugme('Şimdi geç'));
+  await expect(page.getByRole('searchbox')).toBeVisible();
+  await bas(dugme('Şimdi geç'));
   await bas(page.getByRole('checkbox', { name: 'Hiçbiri' }), 'Space');
   await bas(dugme('Devam et'));
   await bas(dugme('Yol haritamı çıkar'));
@@ -147,8 +149,8 @@ test('a question that waits for somebody says for whom, and "stuck" leads on wit
   await expect(page.getByText('Bu adım için danışmanınızın ve enstitünüzün onayı gerekir.')).toBeVisible();
   const takildim = page.locator('details', { hasText: 'Takıldım' });
   await takildim.locator('summary').click();
-  await takildim.getByRole('button', { name: 'Konunuz hangi sorundan çıkıyor?' }).click();
-  await expect(page.getByRole('heading', { level: 2 })).toContainText('Konunuz hangi sorundan çıkıyor?');
+  await takildim.getByRole('button', { name: 'Tek cümleyle neyi soruyorsunuz?' }).click();
+  await expect(page.getByRole('heading', { level: 2 })).toContainText('Tek cümleyle neyi soruyorsunuz?');
 });
 
 test('a journey of an earlier version opens on the map, unasked and unchanged', async ({ page }) => {

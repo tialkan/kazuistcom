@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { kazuyuAc } from './_kazu-yol.ts';
 
 /**
  * The panel under the text must not move while a finger or the mouse button is down: the press and the release have to
@@ -17,7 +18,7 @@ async function masa(p: Page) {
   await p.goto('/kazu');
   await p.getByRole('button', { name: 'Yazmaya başla' }).click();
   await expect(p.getByRole('textbox', { name: 'Metin', exact: true })).toBeFocused();
-  await expect(panel(p)).toBeVisible();
+  await kazuyuAc(p);
 }
 
 for (const [width, height] of [

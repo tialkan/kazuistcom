@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { adresiDogrula } from './_eposta.ts';
 import { kayitliMetin } from './_kazu-depo.ts';
-import { asamaAc, haritaya, simdikiAsama, soruAc, tamamla, yedegiAc } from './_kazu-yol.ts';
+import { asamaAc, haritaya, kazuyuAc, simdikiAsama, soruAc, tamamla, yedegiAc } from './_kazu-yol.ts';
 
 /**
  * The correction list, and the desk and the road map as one place: the next job, the question written once, a backup for
@@ -88,7 +88,7 @@ async function masa(page: Page, baslik = 'Düzeltme denemesi') {
   await page.getByRole('radio', { name: 'Tez' }).click();
   await page.getByLabel('Çalışmanın geçici başlığı').fill(baslik);
   await page.getByRole('button', { name: 'Yazmaya başla' }).click();
-  await expect(panel(page)).toBeVisible();
+  await kazuyuAc(page);
 }
 
 /** Signs up and proves the address: without that the account keeps no copy. */

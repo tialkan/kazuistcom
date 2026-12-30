@@ -124,3 +124,12 @@ export async function kurulum(page: Page, k: Kurulum = {}) {
   await ozeteDek(page, k);
   await haritayiCikar(page);
 }
+
+/** Opens Kazu at the desk: on a phone it starts as one line under the text, beside the text it is open already. */
+export async function kazuyuAc(page: Page) {
+  const panel = page.getByRole('complementary', { name: 'Kazu' });
+  const serit = page.getByRole('button', { name: /^Sıradaki iş:/ });
+  await expect(panel.or(serit)).toBeVisible();
+  if (await serit.isVisible()) await serit.click();
+  await expect(panel).toBeVisible();
+}

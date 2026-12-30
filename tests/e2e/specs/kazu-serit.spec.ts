@@ -25,7 +25,7 @@ test('the text has the phone until the student opens Kazu', async ({ page }) => 
   // Beside the text there is room for both.
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(serit).toBeHidden();
-  await page.reload();
+  await page.reload({ waitUntil: 'networkidle' });
   await page
     .getByRole('button', { name: /Kaldığınız yerden|Yazmaya başla/ })
     .first()

@@ -238,3 +238,41 @@ for (const width of [375, 768, 1440])
     await temiz(page, 'rules');
     await cek(page, `hepsi-${width}`);
   });
+
+test('the tallest question still fits in two heights of a small phone with a university chosen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/hukuki/cerezler');
+  await page.evaluate(
+    ([id, ad]) => {
+      const yol = {
+        duzey: 'dr',
+        yariyil: 14,
+        durumSoruldu: true,
+        tamam: { danisman: true },
+        isler: {},
+        alanlar: {
+          'izinler.veri': 'insan',
+          'izinler.kaynaklar': 'insan,kapali,uretim,acik',
+          'oneri.karar': 'ret_yeni',
+          'oneri.kararTarihi': '2026-11-01',
+        },
+        yeterlikTarihi: '2026-01-05',
+        duzeltmeTarihi: '',
+        yorumlar: {},
+      };
+      localStorage.setItem('kazu.yol.v1', JSON.stringify(yol));
+      localStorage.setItem(
+        'kazu.kurum.v1',
+        JSON.stringify({ universite: id, ad, tur: 'devlet', enstitu: null }),
+      );
+    },
+    [okunmus.id, okunmus.ad] as const,
+  );
+  await page.goto('/kazu/yol#oneri/ver');
+  await expect(page.locator('summary', { hasText: 'Üniversitenizin kuralı' })).toBeVisible();
+  expect(await page.evaluate(() => document.querySelector('.kazu')?.scrollHeight)).toBeLessThanOrEqual(
+    2 * 667,
+  );
+});

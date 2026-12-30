@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { bitenlereDek, bitenleriSec, haritayiCikar, kurHazir, kurulum } from './_kazu-yol.ts';
+import { bitenlereDek, bitenleriSec, haritayiCikar, kazuyuAc, kurHazir, kurulum } from './_kazu-yol.ts';
 
 /**
  * The first five minutes of a beginner (roadmap package 1.8): what the server prints without scripts, one question at
@@ -192,6 +192,7 @@ test.describe('the desk on a phone', () => {
     page,
   }) => {
     await masa(page);
+    await kazuyuAc(page);
     await uzunMetin(page);
     await expect(panel(page)).toBeVisible();
     const alt = await page.locator('.kazu-sayfa').boundingBox();
@@ -270,7 +271,7 @@ test.describe('the desk on a phone', () => {
       };
     });
     await masa(page);
-    await expect(panel(page)).toBeVisible();
+    await kazuyuAc(page);
     await page.evaluate(() => {
       (window as { dolu?: boolean }).dolu = true;
     });
@@ -391,6 +392,7 @@ test('with the panel open on a phone a footnote in the list is not covered when 
 }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await masa(page);
+  await kazuyuAc(page);
   await metin(page).locator('p').first().click();
   await page.keyboard.type('Cümle.');
   await page.keyboard.press('ControlOrMeta+Alt+f');

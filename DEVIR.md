@@ -1,3 +1,18 @@
+## 30 Aralık 2026, tez-danismani: üniversite kuralları yol haritasında (tez-danismani/kurum-kurallari)
+
+- Seçim kurulumda ve haritada yapılır (`KurumSec.tsx`), yalnız `kazu.kurum.v1` kaydında durur (`kurum.ts`). Yolculuk kaydına, hesap
+  kopyasına, yedeğe ve isteme girmez. `content/kurum/index.ts` tek dinamik parçadır: üniversite sorusundan bir ekran önce ya da
+  kayıtlı bir seçim varken, hangi üniversite olduğuna bakılmadan yüklenir.
+- Hangi kural nerede, neyden hesap yapılır: `_cekirdek/kurum-kurallari.ts` (saf). Üniversitenin sayısı yalnız herkes için tek ve aynıysa
+  hesaba girer; metin öğrencileri ayırıyorsa ulusal sayı "ulusal" diye yazılır. KKTC ve vakıf MYO'da süre ve son gün hesaplanmaz.
+- `ListeUniversitesi.id` kalıcıdır: üniversitenin kuralı sonradan okununca `id` değişmez, yalnız `kural` dolar.
+- Anabilim dalı sorusu kalktı: o katmanda okunmuş kural yok, cevap hiçbir şeyi değiştirmiyordu. Sayfada "bölümünüzün ayrı kuralı
+  olabilir; henüz okumadık" yazar. Enstitü yalnız kendi kuralı okunmuş enstitüsü olan üniversitede sorulur.
+- `Deger.kosullar`, `sonuc` ve `dayanaklar` (kurum/veri-3) gelirse kart özetin altında aynı boyda, alıntılarla birlikte gösterir; geçici
+  tür `kurum-kurallari.ts` içindedir, veri birleşince `tipler.ts`'teki kullanılır.
+- Konusu belli öğrenci (`isler['kur.konulu']`) ilk iş olarak danışman adayına götüreceği özeti yazar; danışmanı varsa araştırma sorusunu.
+- Telefonda Kazu paneli tek satırlık "Sıradaki iş" şeridi olarak başlar (`KazuPanel` `acikMi`).
+
 ## 30 Aralık 2026, yz-gecidi: ilk gerçek model ölçümü (yz-gecidi/ilk-olcum)
 
 - Hüküm: Kazu yorumu ilk yayında "deneme" etiketiyle açılsın; varsayılan Haiku 5.5 kalsın, GPT-6.1 Terra ilk aday. Sayılar, nedenler ve
