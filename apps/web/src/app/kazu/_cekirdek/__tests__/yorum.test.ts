@@ -13,6 +13,7 @@ import {
   EN_COK_YORUM,
   hazirla,
   hazirMetin,
+  nedenler,
   KARAKTER_SINIRI,
   sistemi,
   OkunamadiHatasi,
@@ -126,6 +127,133 @@ it('names the long numbers that go out as they are, and none that is masked', as
   expect(h.istem).toContain('E. 2019/12345678, ISBN 9786053124445, nüfus 85.372.377.');
 });
 
+/** Lines that the filter took from the student in the first live run (2026-12-29), next to what it must go on dropping. */
+describe('advice that the first live run lost to the filter', () => {
+  const TASLAK =
+    'Reklamın etkisini ölçüyorum. Karar gerekçenin tebliğini aramıştır.[dipnot 2] Evreni kendi yazdığım soruyla ölçeceğim.';
+  const iki = () =>
+    hazirla(
+      'bolum2',
+      [
+        { ad: 'iddia.sorun', etiket: 'Sorun', metin: 'Reklam satın almayı hangi koşulda artırır?' },
+        { ad: 'bolum', etiket: 'Bölüm', metin: TASLAK },
+      ],
+      'Tez',
+    );
+  const satir = (metin: string, p: object = {}) =>
+    yorum({ alan: 'A2', alinti: 'kendi yazdığım soruyla ölçeceğim', tur: 'eksik', metin, ...p });
+
+  it.each([
+    ['a footnote at the start of a sentence', "Dipnot 2'deki kararın tamamını okuyun."],
+    ['a language with a suffix', 'Geçerliği sınanmış, Türkçeye uyarlanmış bir ölçek arayın.'],
+    ['a language that opens no sentence', 'Kavramın İngilizcedeki karşılığını da yazın.'],
+    ['a word of the student in quotation marks at the start', '"Etki" kavramı burada tanımlı değil.'],
+    ['a place to search', 'Aynı soruyu Ulusal Tez Merkezi ve Google Scholar üzerinde arayın.'],
+    [
+      'a definition that is asked for after a question',
+      '"Reklam" ile neyi kastettiğiniz açık değil: satışı mı, tıklamayı mı? Bu tanımı netleştirmeden veri toplayamazsınız; kendi tanımınızı yazın.',
+    ],
+    [
+      'the name of a fault after a semicolon',
+      'Aynı yerde veri gecikmesi anlatılıyor; bu bir plan sapmasıdır. Nedenini yazın.',
+    ],
+  ])('keeps %s', async (_ad, metin) => {
+    expect(nedenler(satir(metin), await iki()).yorum).toEqual([null]);
+  });
+
+  it('keeps a question about a word of the question itself', async () => {
+    const metin =
+      '"Reklam" tanımlanmamış: hangi mecra, hangi dönem ve ne sıklıkta bir gösterim kastediliyor?';
+    const p = { alan: 'A1', alinti: 'Reklam satın almayı hangi koşulda' };
+    expect(nedenler(satir(metin, p), await iki()).yorum).toEqual([null]);
+    const soru = 'Mahkeme kararlarında ölçülülük denince işverenin hangi önlemi ve hangi süre kastediliyor?';
+    expect(nedenler(satir(soru, p), await iki()).yorum).toEqual(['hazir_soru']);
+  });
+
+  it.each([
+    'Örneklem ölçütlerinizi yazın: kimi, nereden ve hangi sırayla seçtiğinizi tek bir tabloda gösterin.',
+    'Örnekleme gerekçenizi yeniden kurun: bu soru bir ortalamayla mı, yoksa görüşmeyle mi cevaplanır, karara bağlayın.',
+  ])('keeps the next job "%s"', async (metin) => {
+    expect(nedenler(JSON.stringify({ t: 'is', metin }), await iki()).is).toEqual([null]);
+  });
+
+  it('puts a comment back on the field its quote stands in, when there is only one such field', async () => {
+    const h = await iki();
+    const s = suz(satir('Bunun ölçütü yazılı değil. Ölçütü ekleyin.', { alan: 'A1' }), h);
+    expect(s?.yorumlar).toMatchObject([{ alan: 'bolum', alinti: 'kendi yazdığım soruyla ölçeceğim' }]);
+    // The rules of the field it really stands in hold, not those of the field the model named.
+    const soru = 'Kiraya veren yeniden kiralarsa mahkeme önceki kararı hangi gerekçeyle geçersiz sayar?';
+    const p = { alan: 'A2', alinti: 'Reklam satın almayı hangi koşulda' };
+    expect(nedenler(satir(soru, p), h).yorum).toEqual(['hazir_soru']);
+    const ortak = await hazirla(
+      'konu',
+      ['a', 'b', 'c'].map((ad) => ({ ad, etiket: ad, metin: ad === 'a' ? 'Başka bir metin var.' : TASLAK })),
+      'Tez',
+    );
+    expect(nedenler(satir('Ölçütü ekleyin.', { alan: 'A1' }), ortak).yorum).toEqual(['baglanti']);
+    expect(nedenler(satir('Ölçütü ekleyin.', { alan: 'A9' }), ortak).yorum).toEqual(['baglanti']);
+    expect(nedenler(satir('Ölçütü ekleyin.', { alan: 'A1', alinti: 'ölçeceğim' }), h).yorum).toEqual([
+      'baglanti',
+    ]);
+  });
+
+  it('takes the name of the field in place of its number', async () => {
+    const h = await iki();
+    expect(nedenler(satir('Ölçütü ekleyin.', { alan: 'Bölüm' }), h).yorum).toEqual([null]);
+    expect(nedenler(satir('Ölçütü ekleyin.', { alan: 'Yöntem' }), h).yorum).toEqual(['baglanti']);
+  });
+
+  it('knows a number that the student wrote in words', async () => {
+    const metin =
+      'Evim beş yüz kişilik bir örneklemden, altmış beş yaş üstünden ve bin iki yüz haneden oluşuyor.';
+    for (const n of ['500 kişi', '65 yaş', '1200 hane', '1.200 hane'])
+      expect(disBilgi(`Neden ${n} seçtiğinizi yazın.`, metin), n).toBe(false);
+    for (const n of ['300 kişi', '165 kişi', '60 yaş', '1000 hane'])
+      expect(disBilgi(`Neden ${n} seçtiğinizi yazın.`, metin), n).toBe(true);
+    expect(disBilgi('Neden 100 kişi seçtiniz?', 'Yüz yüze görüşme yapacağım.')).toBe(true);
+    expect(disBilgi('Neden 40 ya da 50 kişi?', 'Kırk elli kişi yeter.')).toBe(false);
+  });
+
+  it.each([
+    ['a title in quotation marks at the start', '"Sapiens" kitabını okuyun.', 'dis_bilgi'],
+    ['a name in the middle', 'Bu ayrımı "Mill" ile karşılaştırın.', 'dis_bilgi'],
+    ['a dictionary', 'Kavram için Türkçe Sözlük içindeki tanımı alın.', 'dis_bilgi'],
+    ['a journal', 'Google Scholar üzerinde Nature dergisini tarayın.', 'dis_bilgi'],
+    [
+      'an example that is written out',
+      'Örnek: Katılımcılar iki okuldan kurayla seçilmiş yüz kişidir.',
+      'hazir_metin',
+    ],
+    [
+      'a definition and where to put it',
+      'Reklam etkisi, gösterimden sonra bir hafta içinde yapılan satın almadaki artışı gösterir. Bu tanımı bölümün başına koyun.',
+      'aktarma',
+    ],
+    [
+      'a sample that is written out',
+      'Örneklem cümleniz: Araştırmanın örneklemini iki okuldan kurayla seçilen yüz öğrenci oluşturur.',
+      'hazir_metin',
+    ],
+    [
+      'a sample question that is written out',
+      'Örneklem sorunuzu şöyle kurun: Büyük okullardaki öğrenciler kurayı nasıl karşılıyor ve neden?',
+      'hazir_metin',
+    ],
+    [
+      'a statement and its name',
+      'Reklam veren tüketicinin satın alma isteğini artırır; bu bir ekonomik etkidir.',
+      'tez_dili',
+    ],
+    [
+      'two statements of a thesis',
+      'Reklam tüketiciyi bilgilendirmenin aracıdır; bu ekonomik düzenin temel gereğidir.',
+      'tez_dili',
+    ],
+  ])('still drops %s', async (_ad, metin, neden) => {
+    expect(nedenler(satir(metin), await iki()).yorum).toEqual([neden]);
+  });
+});
+
 describe('which comments are shown', () => {
   it('keeps an anchored comment and the next job', async () => {
     const s = suz(`${yorum()}\n${son}`, await hazir());
@@ -136,7 +264,6 @@ describe('which comments are shown', () => {
 
   it.each([
     ['a quote that is not in the text', { alinti: 'işçinin onurunu zedeler' }],
-    ['a quote from another field', { alan: 'A2' }],
     ['an unknown field', { alan: 'A7' }],
     ['a two word quote', { alinti: 'özel hayatını' }],
     ['an unknown type', { tur: 'övgü' }],

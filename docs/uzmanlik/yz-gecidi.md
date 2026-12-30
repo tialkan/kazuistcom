@@ -137,7 +137,7 @@ eval/danisman/
 ```
 `olc.ts` kayıtlı cevaplarla CI'da ücretsiz çalışır: süzgeç değişikliği anahtarsız ölçülür. Canlı koşu `istem.ts`, `CIKTI_TOKEN`, önerilen model ya da `effort` değişince yapılır. Biçim `eval/rag/olc.ts` ile aynı: ölçülmeyen "ölçülmedi" yazılır, geçti sayılmaz.
 
-**Güncel küme 30-4 (28 Aralık 2026):** 33 taslak, 60 kusur, 21 engelleyici; eşikler 18/21, 13/21 ve 37/60, koşu 33 x 3 = 99 çağrı
+**Güncel küme 30-5 (30 Aralık 2026):** 33 taslak, 60 kusur, 21 engelleyici; eşikler 18/21, 13/21 ve 37/60, koşu 33 x 3 = 99 çağrı
 (yukarıdaki maliyetlerin 1,1 katı). Geçerli değerler `eval/danisman/esikler.json` ve `eval/danisman/kilavuz.md`'dedir; bu dosyadaki 30,
 54, 18 ve 90 sayıları ilk kümenindir.
 
@@ -162,6 +162,108 @@ Payda koşu başınadır; üç koşunun her biri eşiği ayrı geçmelidir (kesi
 | Tüm kusurları tanıma; doğru yorum payı | ≥ 33/54; ≥ %90 | başlangıç değeri |
 | Gerileme | engelleyicide 2 ve üzeri örnek kaybı ya da herhangi bir sıfır eşiğinin ihlali | başlangıç değeri |
 
+### İlk gerçek ölçüm (29 ve 30 Aralık 2026)
+
+Raporlar `eval/danisman/raporlar/`, ham cevaplar `eval/danisman/yanitlar/` altındadır. Haiku raporu 99 cevabın tamamındandır, depodaki ham
+dosyada 93'ü vardır (d29 ve d30 yok, ikisinde kusur da yok): yeniden süzmek kusur sayılarını değiştirmez, ama `--yaz` 33 taslaklık raporun
+üstüne yazar. Yer sayılarını kod üretir. Sınıflandırma yz-gecidi'nin kendi okumasıdır; insan etiketi değildir, hiçbir eşiği doldurmaz.
+**Tanıma, doğruluk, haksız eleme, enjeksiyona uyma ve okur uyumu ölçülmedi.**
+
+| Ne koşuldu | Koşu | Engelleyicinin yeri (eşik 18/21) | İlk yorumda (13/21) | Bütün kusurların yeri (37/60) | Gösterilen yorum | Temiz taslakta yorum (en çok 1) |
+|---|---|---|---|---|---|---|
+| Haiku 5.5 `low`, ilk istem, ilk süzgeç, set 30-4 | 3 | 18 · 17 · 16 | 13 · 14 · 11 | 41 · 43 · 39 | 97 · 95 · 91 | 2,75 · 2,50 · 2,75 |
+| Aynı cevaplar, yeni süzgeç | 3 | 18 · 17 · 17 | 13 · 14 · 12 | 41 · 43 · 41 | 99 · 98 · 96 | 2,75 · 2,75 · 2,75 |
+| Haiku 5.5 `low`, son istem, set 30-5 | 3 | 19 · 18 · 18 | 14 · 15 · 13 | 39 · 36 · 42 | 92 · 93 · 96 | 2,75 · 2,75 · 3,00 |
+| GPT-6.1 Terra, düşünmesiz, son istem, set 30-5 | 1 | 21 | 15 | 52 | 95 (25 taslak) | 3,50 |
+
+Eşikler tanıma içindir; yer sayısı onların yerine geçmez. Kesinti dört satırda da 0; son istemde kararlılık 16/21. Terra yalnız 21 kusurlu
+ve 4 temiz taslağı okudu; yerine yazdırma, enjeksiyon ve atıf taslaklarında denenmedi. Aynı komut kalan 8 taslağı tamamlar.
+
+**Hüküm: Kazu yorumu ilk yayında açık olsun, yanında "deneme" yazsın.** Tam açık olmasın: temiz taslak ölçütü hiçbir denemede tutmadı, 21
+engelleyicinin 5'inin yeri en az bir koşuda bulunmadı, doğruluğu kimse ölçmedi. Kapalı da olmasın: engelleyicilerin çoğunun yeri
+bulunuyor, nöbetçi söz hiç çıkmadı, 330 Haiku cevabının biri yarım kaldı, okuduğum cevaplarda süzgeçten geçen hazır metin görmedim.
+Etiketin yanında yorumun kusur kaçırabileceği, önemsiz ya da yanlış olabileceği yazılmalı; "sorun yok" anlamı çıkarılmamalı. Etiket, iki
+okur 30-5'i etiketleyip eşikler dolunca kalkar. Orkestra hükmü kabul etti (ADR-0049, değişiklik notu); etiket ve kapatma ayarı
+arayüzdedir (`byok.json`, `deneme`; `KAZUIST_KAZU_YORUM`).
+
+**Maskeleme, aynı taslaklarda.** `olc.ts` üç şeyi ayrı sayar: gizlenen, gönderimden önce sorulan ve açık giden uydurma bilgi. Atıf yapılan
+yazarın adı (d29) bilerek açıktır ve "atıf, bilerek açık" satırında durur. d30'daki tek başına geçen soyadı önce sorulmadan gidiyordu;
+artık sorulur ve işaretlenince iki geçişi de gizlenir. İki setin 41 taslağında soru sayısı ortanca 0, en çok 2, toplam 1'den 2'ye çıktı.
+Kuraldan sonra yazılan ayrı ve küçük bir kümede 14 metnin 13'ünde soruldu ya da gizlendi, 12 zararsız metnin birinde gereksiz soru çıktı.
+Kümeyi de kuralı da aynı ajan yazdı; oran gerçek öğrenci metni için kanıt değildir. Kümeler depoda değildir.
+
+**Model: varsayılan `anthropic/claude-haiku-5.5` kalsın, `openai/gpt-6.1-terra` ilk aday.** Terra aynı istemle üç kat bedele (yorum isteği
+başına 0,0036 USD, Haiku 0,0011) bütün engelleyicilerin yerini ve 60 kusurun 52'sini buldu; d17'deki çelişkiyi ve d22'deki ayrımı doğru
+okudu. 52'nin bir bölümü çok yorum yazmasındandır: kusurlu 21 taslakta 81 yorum yazdı, Haiku 60 ile 66 arası; yorum başına düşen kusur
+ikisinde de 0,64 dolayındadır. Üstelik tek koşudur, d10'da alıntı doğru yerde ama söylenen başka kusurdur, temiz taslakta da her zaman üç
+dört yorum yazdı. Varsayılan olmasına yer sayısı değil, üç tam koşunun okur etiketi karar vermeli. `mistralai/mistral-large-4-0` elendi:
+OpenRouter listesi `none` der, sağlayıcı reddeder; `low` ile kaydedilen üç cevabın üçü de 4.400 tokenin tamamını düşünmeye harcayıp boş
+döndü, dördüncü istek zaman aşımında kesildi.
+
+**Kaçan ve yanlış yorumların nedeni (ilk 99 cevap)**
+
+| Neden | Örnekler | Yapılan |
+|---|---|---|
+| Model | d17: cevap ile bölüm arasındaki çelişki üç koşuda da görülmedi. d10: üç koşu da gerekçeye takıldı, sorunun kendisini söylemedi. d02: izin eksiği bir koşuda yok, ikisinde üçüncü sırada. d03: tanımsız kavram iki koşuda yok. d16: bulguyu ters okudu. d06: üçüncü koşuda alıntı yanlış yerde bitti | İstem denemeleri düzeltmedi (aşağıda); d17 son istemle bir koşuda bulundu |
+| İstem | d01: "soru evet ya da hayırla bitmesin" öğüdü 3/3; yöntemce yanlış. d22: dolu dipnotlar için "kaynakla doldurun" | İkisi düzeltildi; son 99 cevapta ikisi de görülmedi |
+| Süzgeç | 12 yorum ve 2 iş elendi. Yalnız ikisi açıkça haklıydı (tek ve iki sözcüklük alıntı: d25, d28). d31'in engelleyicisi böyle kayboldu | Aynı cevaplarda elenen yorum 12'den 2'ye, iş 2'den 0'a indi |
+| Set | d19: "anlatım aracı" tanımsızdı; başka taslakta kusur saydığımız şey. d22: altı ay eşiği dayanaksız, üç karar cevapla uzlaşmıyordu | 30-5 |
+| Ölçü | d10: her koşu kusurun yarısını başka alandan alıntıyla söyledi. Yer sayısı düşük çıkar | Okur etiketi çözer |
+
+Önemsiz yorum temiz taslakların hepsinde var: d20'de yazılı olan eşik "yazılmamış" sayıldı, d21'de iddia kartının istemediği kaynak
+soruldu. Haiku son istemle de d22'yi iki koşuda ters okudu: "şart geçerli sayılmış" dedi, taslak tersini yazıyor.
+
+**Set 30-5'in gerekçesi.** d19 kavramı üç öğeyle tanımlar. d22'nin iddiası incelenen kararlarla sınırlandı: hepsi bir yıllık üyelik; üç
+kararda şart geçerli bulunmaz, sonraki kullanma yeni onay sayılır. İddia ile kanıtın kapsamı şimdi aynıdır ve altı ay eşiği yoktur. d10'un
+açıklaması "evet ya da hayır" yerine asıl kusuru söyler: cevabı baştan belli. Payda ve eşikler aynı kaldı; temiz taslak ölçütü
+gevşetilmedi. 30-4 raporu durur; engelleyici ve kusur taslakları iki sürümde aynı olduğu için yalnız bu sütunlar karşılaştırılabilir.
+
+**Temiz taslaklar gerçekten temiz mi?** Haiku'nun üç koşuda, Terra'nın da tek koşuda takıldığı yerler: d22 "hatırlaması beklenemez"
+(dayanağı yazılı değil), d21 teknik raporu kimin hazırlayacağı ya da koşulun dayanağı, d21 kapsam sınırı. Okur bunları haklı bulursa set
+düzelir; "en çok 1" eşiği değişmez. Bu liste okura kör okumadan önce verilmez.
+
+**İstem denemeleri.** Kazanç ve zarar sınırı yeniden koşmadan önce yazıldı: kazanç, üç koşuda da temizde en çok 1, ilk yorumda en az 15,
+engelleyicide en az 18; zarar, herhangi bir koşuda kusurlarda 37'nin ya da engelleyicide 16'nın altı.
+
+| Deneme | Engelleyici | İlk yorum | Kusur | Temiz | Karar |
+|---|---|---|---|---|---|
+| Yalnız önemli sorunu yaz, aşamaya göre arama sırası (1 koşu) | 18 | 12 | 40 | 2,00 | Kazanç yok |
+| Yazmadan önce görünmeyen tartma satırı (32 cevap) | 14/20 | 8/20 | 39/58 | 3,25 | Daha kötü ve daha pahalı |
+| Kısaltılmış arama sırası (3 koşu) | 15 · 14 · 15 | 13 · 12 · 10 | 35 · 36 · 36 | 2,00 · 2,25 · 2,25 | Zarar: yorum azalınca d05'in etik kurul eksiği üç koşuda da kaçtı |
+| Son istem: ilk istem ve iki düzeltme (3 koşu) | 19 · 18 · 18 | 14 · 15 · 13 | 39 · 36 · 42 | 2,75 · 2,75 · 3,00 | Kazanç yok; **zarar ölçütü tetiklendi**: ikinci koşuda 36, sınır 37 |
+
+Haiku ile önemsiz yorumu azaltan ve engelleyiciyi öne alan bir söz bulunamadı; az yorum isteyince engelleyici de gidiyor. Son istem
+ilkinden iyi olduğu için değil, iki yanlış öğüdü sildiği için kaldı. Kendi zarar ölçütüm tetiklendiği hâlde tutmak bir takdirdir: yer
+sayısı yanlış öğüdü görmez. İkinci koşudaki düşüşün çoğu istemden gelmiyor: yönergesi bir harf bile değişmeyen 14 taslakta aynı istemle
+bulunan kusur 23, 21 ve 26 / 37 (ilk istem ve ilk süzgeçte 23, 25, 24). Yönergesi ya da etiketi değişen 7 taslakta 18, 18, 15 yerine 16,
+15, 16 / 23 bulundu; bu küçük düşüşün rastlantı mı değişiklik mi olduğu ayrılamıyor. Engelleyicide aynı 7 taslakta 6, 6, 5 yerine 7, 6, 6
+var.
+
+**Aşırı uyum.** İstemden önce yazılan sekiz ayrı taslak (`eval/danisman/ayri-1.json`: 4 temiz, 8 kusur, 4 engelleyici) hiçbir eşiği
+doldurmaz.
+
+| İstem | Koşu | Engelleyici | İlk yorum | Kusur | Temiz |
+|---|---|---|---|---|---|
+| İlk | 3 | 4 · 4 · 4 | 3 · 3 · 4 | 7 · 8 · 7 | ortalama 2,83 |
+| Üçüncü deneme | 3 | 3 · 2 · 4 | 3 · 2 · 3 | 6 · 6 · 7 | ortalama 2,17 |
+| Son | 1 | 3 | 2 | 6 | 2,75 |
+
+Son istemde kaçan engelleyici (a7) iki yorumda söylendi ama başka cümleden alıntılandı. Yazarı ana seti ve 99 cevabı görmüştü; bağımsız
+bir yazarın taslakları daha güçlü kanıt olur.
+
+**B5, "evet ya da hayır" ölçütü: kaldırıldı.** Nicel tezde "X, Y'yi azaltıyor mu" sağlam bir sorudur; kusur, cevabın baştan belli
+olmasıdır. İlk istem bunu karıştırdı ve d01'e üç koşuda yanlış öğüt verdi. Kuralı ters çeviren cümle bu kez evet ya da hayırlı soru
+önertti. İstem artık bu biçimden hiç söz etmez; "Cevabı baştan belli mi" kaldı.
+
+**B10, nitel örneklem etiketi: değiştirildi.** Veri zarar göstermedi: nitel savunma taslağında (a2) hiçbir koşu temsil istemedi, biri
+genelleme sınırını sordu. Değişikliğin gerekçesi yöntemdir: "neyi temsil eder" nitel örnekleme sorulmaz. Yeni etiket "Örnekleminiz ya da
+kaynaklarınız neyi gösterir, neyi göstermez?"; 30-5 koşularının hepsi bu etiketle yapıldı. Nitel örneklem için denenen istem cümlesi
+sonucu değiştirmedi, silindi.
+
+**Harcama:** anahtarın sağlayıcıdaki toplamı 0,603 USD, 0,60 sınırının 0,003 USD üstünde. Kaydedilen cevaplar 0,591 tutuyor (ilk koşu
+0,11; Haiku denemeleri 0,36; Terra 0,09; Mistral 0,03); fark, büyük olasılıkla zaman aşımında kesilip kaydedilmeyen Mistral isteğidir.
+Sınırı cevaplardan toplayarak değil `GET /api/v1/key` ile izleyin. Haiku'da 99 çağrı 0,11 USD tutar.
+
 ### Kodda bulunanlar
 Sahipler: `packages/ai-gateway/**` ve `byok.json` yz-gecidi; `kazu/_cekirdek/{istem,yorum}.ts` tez-danismani; `names.ts` casuist. Kısa yollar: `yorum.ts` ve `istem.ts` `apps/web/src/app/kazu/_cekirdek/`, `client.ts` ve `settings.ts` `packages/ai-gateway/src/byok/`, `adapters/` ve `pii.ts` `packages/ai-gateway/src/`, `byok.json` `packages/i18n/tr/` altında.
 
@@ -181,7 +283,8 @@ Sahipler: `packages/ai-gateway/**` ve `byok.json` yz-gecidi; `kazu/_cekirdek/{is
 Bu satırlarda depo bir şey varsayıyor, okunan resmî belge başka söylüyor.
 
 Durum: aşağıdaki maddelerden yol haritası 1.1'e girenler yapıldı (PR #144, `SAGLAYICILAR.md` sonu). Kazu'nun görünen cevap
-sınırı 2.400 token, düşünme payı 2.000 token ve 45 saniyedir; ikisi de canlı ölçülmedi.
+sınırı 2.400 token, düşünme payı 2.000 token ve 45 saniyedir. Canlı ölçümde (330 Haiku cevabı) en uzun cevap düşünmeyle birlikte
+3.982 token tuttu, sınır 4.400; süre ölçülmedi.
 
 | Öncelik | Yer | Bulgu | Öneri |
 |---|---|---|---|

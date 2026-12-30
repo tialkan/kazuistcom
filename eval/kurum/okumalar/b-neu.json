@@ -1,0 +1,627 @@
+{
+  "dersSuresi": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi ve seminer dersinizi en geç dört yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "16/3",
+        "alinti": "gerekli kredili derslerin ve seminer dersinin başarıyla tamamlanmasına yönelik azami süre dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi ve seminer dersinizi en geç dört yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "26/3",
+        "alinti": "Doktora programı için gerekli kredili derslerini ve seminer dersini başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Kredili derslerinizi ve seminer dersinizi en geç altı yarıyılda başarıyla tamamlamanız gerekir; aksi hâlde ilişiğiniz kesilir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "26/3",
+        "alinti": "lisans derecesi ile kabul edilenler için altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "normalSure": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç dört yarıyıldır.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "16/1",
+        "alinti": "kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup azami tamamlama süresi altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç sekiz yarıyıldır.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "26/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 10,
+        "kod": null,
+        "ozet": "Programınızın olağan süresi, bilimsel hazırlık hariç on yarıyıldır.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "26/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "azamiSure": {
+    "yl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok altı yarıyılda tamamlamanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "16/1",
+        "alinti": "kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup azami tamamlama süresi altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok on iki yarıyılda tamamlamanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "26/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok on dört yarıyılda tamamlamanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "26/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "danismanAtama": {
+    "yl": "devredildi: Senato (17/2)",
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Danışmanınız ilk yarıyılın başında belirlenip enstitüye bildirilir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "27/1",
+        "alinti": "ilk yarıyılın başında bilim/anabilim/anasanat dalı kurul kararı ile her öğrenci için bir danışman belirler ve enstitüye bildirir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Danışmanınız ilk yarıyılın başında belirlenip enstitüye bildirilir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "27/1",
+        "alinti": "ilk yarıyılın başında bilim/anabilim/anasanat dalı kurul kararı ile her öğrenci için bir danışman belirler ve enstitüye bildirir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezKonusu": {
+    "yl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Danışmanınız tez konusu önerinizi en geç ikinci yarıyıl sonunda enstitüye sunar; tez aşamasına başlamak için Senatonun şartlarını sağlamanız gerekir.",
+        "kaynak": "neu-degisiklik-2025-10-27",
+        "madde": "18/2",
+        "alinti": "Danışman, öğrencinin tez konusu önerisini en geç ikinci yarıyıl sonunda enstitüye sunar.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "tezOnerisi": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Tez konusu öneriniz, danışmanınız tarafından en geç ikinci yarıyıl sonunda enstitüye sunulur.",
+        "kaynak": "neu-degisiklik-2025-10-27",
+        "madde": "18/2",
+        "alinti": "Danışman, öğrencinin tez konusu önerisini en geç ikinci yarıyıl sonunda enstitüye sunar.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra tez konusu önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "30/1",
+        "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını geçtikten sonra tez konusu önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "30/1",
+        "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "seminer": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Bir seminer dersi zorunludur; kredisizdir ve en geç dört yarıyıl içinde başarmanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "15/2",
+        "alinti": "en az sekiz ders, bir seminer dersi, uzmanlık alanı dersi ve tez çalışmasından oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; en geç dört yarıyıl içinde ve yeterlik sınavından önce tamamlamanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "25/2",
+        "alinti": "en az sekiz ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer dersi zorunludur; en geç altı yarıyıl içinde ve yeterlik sınavından önce tamamlamanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "25/2",
+        "alinti": "en az 48 kredilik 16 ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "kredi": {
+    "yl": [
+      {
+        "sayi": 24,
+        "kod": null,
+        "ozet": "Toplam en az 24 kredilik ders almanız gerekir; seminer, uzmanlık alanı dersi ve tez kredisizdir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "15/2",
+        "alinti": "Tezli yüksek lisans programı toplam 24 krediden az olmamak koşuluyla",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 27,
+        "kod": null,
+        "ozet": "Sağlık alanındaki programınızda enstitü yönetim kurulu kararıyla ders ve seminer sayısı artırılırsa toplam 27 krediden az olamaz.",
+        "kaynak": "neu-degisiklik-2026-07-11",
+        "madde": "15/2",
+        "alinti": "enstitü yönetim kurulu kararı ile 27 krediden az olmamak üzere ders ve seminer sayıları artırılabilir",
+        "uygulanir": "Sağlık alanlarında, enstitü yönetim kurulu kararıyla ders ve seminer sayısı artırılan programlar",
+        "uygulanirAlinti": "Sağlık alanlarında tezli yüksek lisans programının içeriği ve öğrenci yeterliği göz önünde bulundurularak",
+        "uygulanirMadde": "15/2"
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 24,
+        "kod": null,
+        "ozet": "Toplam en az 24 kredilik ders almanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "25/2",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 24 krediden",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 30,
+        "kod": null,
+        "ozet": "Sağlık alanındaki programınızda enstitü yönetim kurulu kararıyla ders ve seminer sayısı artırılırsa toplam 30 krediden az olamaz.",
+        "kaynak": "neu-degisiklik-2026-07-11",
+        "madde": "25/2",
+        "alinti": "enstitü yönetim kurulu kararı ile 30 krediden az olmamak üzere ders ve seminer sayıları artırılabilir",
+        "uygulanir": "Sağlık alanlarında, enstitü yönetim kurulu kararıyla ders ve seminer sayısı artırılan programlar",
+        "uygulanirAlinti": "Sağlık alanlarında doktora programının içeriği ve öğrenci yeterliği göz önünde bulundurularak",
+        "uygulanirMadde": "25/2"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 48,
+        "kod": null,
+        "ozet": "En az 48 kredilik ders almanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "25/2",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az 48 kredilik 16 ders",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "dersSayisi": {
+    "yl": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Seminer ve uzmanlık alanı dersi dışında en az sekiz ders almanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "15/2",
+        "alinti": "en az sekiz ders, bir seminer dersi, uzmanlık alanı dersi ve tez çalışmasından oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Seminer ve uzmanlık alanı dersi dışında en az sekiz ders almanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "25/2",
+        "alinti": "en az sekiz ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 16,
+        "kod": null,
+        "ozet": "Seminer ve uzmanlık alanı dersi dışında en az 16 ders almanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "25/2",
+        "alinti": "en az 48 kredilik 16 ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "akts": {
+    "yl": [
+      {
+        "sayi": 120,
+        "kod": null,
+        "ozet": "Programı bitirmek için toplam en az 120 AKTS tamamlamanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "15/2",
+        "alinti": "toplam en az 120 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 240,
+        "kod": null,
+        "ozet": "Programı bitirmek için en az 240 AKTS tamamlamanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "25/2",
+        "alinti": "en az 240 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 300,
+        "kod": null,
+        "ozet": "Programı bitirmek için en az 300 AKTS tamamlamanız gerekir.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "25/2",
+        "alinti": "en az 300 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yeterlikSuresi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur; girmezseniz birinci sınavdan başarısız sayılırsınız.",
+        "kaynak": "neu-degisiklik-2024-12-02",
+        "madde": "28/2",
+        "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur; girmezseniz birinci sınavdan başarısız sayılırsınız.",
+        "kaynak": "neu-degisiklik-2024-12-02",
+        "madde": "28/2",
+        "alinti": "lisans derecesi ile kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzleme": {
+    "yl": "metinde-yok",
+    "dr": "devredildi: Senato (30/6)",
+    "drl": "devredildi: Senato (30/6)"
+  },
+  "tezIzlemeRaporu": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanması için tez önerisi raporu hariç en az üç tez izleme komitesi raporu vermeniz gerekir.",
+        "kaynak": "neu-degisiklik-2024-12-02",
+        "madde": "31/1",
+        "alinti": "Öğrencinin tezinin sonuçlanabilmesi için tez önerisi raporu hariç en az üç tez izleme komitesi raporu vermesi gerekir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Tezinizin sonuçlanması için tez önerisi raporu hariç en az üç tez izleme komitesi raporu vermeniz gerekir.",
+        "kaynak": "neu-degisiklik-2024-12-02",
+        "madde": "31/1",
+        "alinti": "Öğrencinin tezinin sonuçlanabilmesi için tez önerisi raporu hariç en az üç tez izleme komitesi raporu vermesi gerekir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yayinSarti": {
+    "yl": "metinde-yok",
+    "dr": "devredildi: Senato (31/2)",
+    "drl": "devredildi: Senato (31/2)"
+  },
+  "benzerlik": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için benzerlik raporu alınır ve enstitüye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "19/1",
+        "alinti": "alınan benzerlik raporunu, tez jüri önerisini ve tezin bir nüshasını basılı ve elektronik ortamda bilim/anabilim/anasanat dalı başkanlığı aracılığıyla ilgili enstitüye gönderir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için benzerlik raporu alınır ve enstitüye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "31/3",
+        "alinti": "alınan benzerlik raporunu, tez jüri önerisini ve tezin bir nüshasını basılı ve elektronik ortamda bilim/anabilim/anasanat dalı başkanlığı aracılığıyla enstitüye gönderir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Teziniz için benzerlik raporu alınır ve enstitüye gönderilir; bu metinde en yüksek oran yazmıyor.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "31/3",
+        "alinti": "alınan benzerlik raporunu, tez jüri önerisini ve tezin bir nüshasını basılı ve elektronik ortamda bilim/anabilim/anasanat dalı başkanlığı aracılığıyla enstitüye gönderir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "teslimSavunma": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "19/2",
+        "alinti": "Jüri üyeleri tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null,
+        "birim": "ay"
+      }
+    ],
+    "dr": "devredildi: Senato (31/4)",
+    "drl": "devredildi: Senato (31/4)"
+  },
+  "juri": {
+    "yl": "devredildi: Senato (19/3)",
+    "dr": "devredildi: Senato (31/4)",
+    "drl": "devredildi: Senato (31/4)"
+  },
+  "duzeltme": {
+    "yl": "devredildi: Senato (19/3)",
+    "dr": "devredildi: Senato (31/4)",
+    "drl": "devredildi: Senato (31/4)"
+  },
+  "savunmaSonrasi": {
+    "yl": "devredildi: Senato (20/6)",
+    "dr": "devredildi: Senato (32/6)",
+    "drl": "devredildi: Senato (32/6)"
+  },
+  "tezDili": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "turkce",
+        "ozet": "Teziniz Türkçe yazılır; yabancı dilde öğretim yapan programlarda tez yazımının esaslarını enstitü yönetim kurulu belirler.",
+        "kaynak": "neu-degisiklik-2024-12-02",
+        "madde": "14/1",
+        "alinti": "Tez ve proje yazım dili Türkçe’dir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "turkce",
+        "ozet": "Teziniz Türkçe yazılır; yabancı dilde öğretim yapan programlarda tez yazımının esaslarını enstitü yönetim kurulu belirler.",
+        "kaynak": "neu-degisiklik-2024-12-02",
+        "madde": "14/1",
+        "alinti": "Tez ve proje yazım dili Türkçe’dir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "turkce",
+        "ozet": "Teziniz Türkçe yazılır; yabancı dilde öğretim yapan programlarda tez yazımının esaslarını enstitü yönetim kurulu belirler.",
+        "kaynak": "neu-degisiklik-2024-12-02",
+        "madde": "14/1",
+        "alinti": "Tez ve proje yazım dili Türkçe’dir.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yapayZeka": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "kayitDondurma": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Kayıt dondurma talebiniz Senato esaslarına göre enstitü yönetim kurulunca karara bağlanır; dondurulan süre azami süreden sayılmaz. Üst sınır bu metinde yazmıyor.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "10/4",
+        "alinti": "Kayıt dondurma ve tez aşamasındaki öğrencilere verilen ek süreler azami süreden sayılmaz.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Kayıt dondurma talebiniz Senato esaslarına göre enstitü yönetim kurulunca karara bağlanır; dondurulan süre azami süreden sayılmaz. Üst sınır bu metinde yazmıyor.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "10/4",
+        "alinti": "Kayıt dondurma ve tez aşamasındaki öğrencilere verilen ek süreler azami süreden sayılmaz.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": null,
+        "ozet": "Kayıt dondurma talebiniz Senato esaslarına göre enstitü yönetim kurulunca karara bağlanır; dondurulan süre azami süreden sayılmaz. Üst sınır bu metinde yazmıyor.",
+        "kaynak": "neu-yonetmelik",
+        "madde": "10/4",
+        "alinti": "Kayıt dondurma ve tez aşamasındaki öğrencilere verilen ek süreler azami süreden sayılmaz.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  }
+}

@@ -262,9 +262,11 @@ test('the desk shows one next job, the way to the road map, and remembers the st
   });
   await masa(page);
   const p = panel(page);
-  await expect(p.getByText('Sıradaki iş:')).toHaveCount(1);
+  // The eight steps are named as a part of the road, with one next job of their own.
+  await expect(p).toContainText('aşamasının aracıdır (aşama');
+  await expect(p.getByText('Masada sıradaki iş:')).toHaveCount(1);
   await expect(p.getByRole('link', { name: 'Yol haritam' })).toHaveAttribute('href', '/kazu/yol');
-  await p.getByRole('button', { name: 'Araştırma sorunuzu yazın' }).click();
+  await p.getByRole('button', { name: 'Yol haritanızdaki soruyu iddia kartına alın' }).click();
   const soru = p.locator('#kazu-masa-sorun');
   await expect(soru).toBeFocused();
   // The question of the road map comes only when the student takes it.

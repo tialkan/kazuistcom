@@ -147,6 +147,26 @@ it('a surname that begins like the noun of an institution is a surname', () => {
   expect(kisiler('Umut Köyü ve Deniz Parkı incelendi.')).toEqual({ gizle: [], soru: [] });
 });
 
+describe('a surname that stands alone and is on no list', () => {
+  it('is asked about everywhere it stands once a sentence shows that the student met the person', () => {
+    const alanlar = ['Taşyolcu ile kahvede görüştüm.', 'Kayıt silinince Taşyolcu yeniden arandı.'];
+    expect(kisileriBul(alanlar).map((b) => b.soru)).toEqual([['Taşyolcu'], ['Taşyolcu']]);
+    expect(kisileriBul(alanlar, ['Taşyolcu']).map((b) => b.gizle.length)).toEqual([1, 1]);
+  });
+
+  it.each([
+    'Taşyolcu’ya göre emek görünmezdir. Taşyolcu bunu iki yerde savunur.',
+    'Taşyolcu (2019) ölçeği uyarladı. Taşyolcu ile Weber bu noktada ayrılır.',
+    'Soma’da görüştüm; Soma ve Kınık ilçelerinde konuştum.',
+    'Kadınlar bana pazarı anlattı.',
+    'Anlatırken bana kayıtları gösterdi.',
+    'Twitter üzerinden bana yazdılar.',
+    'Bu çanakçı bana ocağı gösterdi. Çanakçı sonra sustu, beni uğurladı.',
+  ])('needs no question: %s', (t) => {
+    expect(kisiler(t)).toEqual({ gizle: [], soru: [] });
+  });
+});
+
 it('a picked word is hidden wherever it begins, not inside another word', () => {
   expect(kisileriBul(['Ada, Ada’nın, Kanada'], ['Ada'])[0]?.gizle).toHaveLength(2);
 });
@@ -161,6 +181,9 @@ it.each([
   'katılımcı ',
   '[at] ',
   'a.b',
+  'Taşyolcu ',
+  'Taşyolcu ile ',
+  'Taşyolcu bana geldi, ',
 ])('a long run of "%s" does not freeze the page', (p) => {
   const t = performance.now();
   kisiler(p.repeat(Math.round(50_000 / p.length)));

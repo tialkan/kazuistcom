@@ -515,3 +515,157 @@ a.yol-konu-bul {
 .yol-soru-degisti q {
   overflow-wrap: anywhere;
 }
+
+/* the setup: one question on a screen, its answers as buttons */
+.kur-dar.kur-dar {
+  display: block;
+  max-width: 560px;
+}
+.kur-secenekler,
+.kur-sayilar {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.kur-secenekler button,
+.kur-sayilar button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--kz-color-text-muted);
+  border-radius: var(--kz-radius-sm);
+  background: var(--kz-color-surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.kur-secenekler button small {
+  display: block;
+  color: var(--kz-color-text-muted);
+  font-weight: 400;
+}
+.kur-sayilar {
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+}
+.kur-sayilar button {
+  padding: 0;
+  text-align: center;
+}
+/* On a touch screen the hover stays under the finger and would look like an answer of the next question. */
+@media (hover: hover) {
+  .kur-secenekler button:hover,
+  .kur-sayilar button:hover {
+    border-color: var(--kz-color-text);
+  }
+}
+.kur-secenekler button[aria-pressed='true'],
+.kur-sayilar button[aria-pressed='true'] {
+  border: 2px solid var(--kz-color-text);
+  background: var(--kz-color-surface-muted);
+}
+.kazu .kur-emin {
+  min-height: 44px;
+}
+.kur-say {
+  margin: 8px 0 16px;
+}
+.kur-say [role='status']:empty {
+  display: none;
+}
+.yol-secim small {
+  display: block;
+}
+.kur-ozet {
+  margin: 12px 0;
+}
+.kur-ozet > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--kz-color-border);
+}
+.kur-ozet dt {
+  grid-column: 1;
+  color: var(--kz-color-text-muted);
+  font-size: 0.9rem;
+}
+.kur-ozet dd {
+  grid-column: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.kur-ozet dd:last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.kazu .kur-ozet button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 600px) {
+  .yol-kartlar {
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .kazu-yol__ic.kazu-yol__ic {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+  .yol-soru .yol-kart {
+    margin-bottom: 4px;
+  }
+}
+/* the way at a glance under the next job, and whose word the job waits for */
+.yol-serit {
+  margin: 16px 0 0;
+}
+.yol-serit p {
+  margin: 0 0 6px;
+}
+.yol-serit ol {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.yol-serit li {
+  padding: 2px 0;
+}
+.yol-serit__cizgi {
+  display: flex;
+  gap: 4px;
+}
+.yol-serit__cizgi span {
+  flex: 1;
+  height: 8px;
+  box-sizing: border-box;
+  border: 1px solid var(--kz-color-text-muted);
+}
+.yol-serit__cizgi .tamam {
+  background: var(--kz-color-text-muted);
+}
+.yol-serit__cizgi .simdi {
+  border-color: var(--kz-color-accent);
+  background: var(--kz-color-accent);
+}
+.kazu .yol-kim button {
+  min-height: 44px;
+  text-align: left;
+}
+.yol-takildim {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.yol-takildim li {
+  padding: 3px 0;
+}
+.yol-adimlar small {
+  display: block;
+  font-weight: 400;
+}

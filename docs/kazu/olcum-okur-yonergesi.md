@@ -7,7 +7,7 @@ Kazu'nun yorumları işe yarıyor mu sorusunu iki insan okur cevaplar. Bu belge 
 kendi ailesinin yerleştirdiği kusuru daha kolay bulabilir. Bu yüzden set, ikinci okur kusurları etiketsiz bulana kadar
 geçici sayılır ve Claude ile alınan sonuç öbür modellerle karşılaştırılırken bu not rapora yazılır.
 
-## Set neyi sınıyor? (30-4)
+## Set neyi sınıyor? (30-5)
 
 Model, ürünün gönderdiği yönergenin aynısını alır. Yönerge düzeye ve alana göre değişir; her taslağın başındaki "Aşama"
 satırı modelin de gördüğü bilgidir.
@@ -27,9 +27,16 @@ bire indi, altıncı adım birden ikiye çıktı. 30 örnek, 54 kusur, 18 engell
 
 30-4'te d20 yeniden yazıldı; d31, d32 ve d33 eklendi. Set 33 örnek, 60 kusur ve 21 engelleyici oldu;
 dosya adındaki 30 ilk setten kalmadır. Üç tanıma eşiği aynı oranla büyüdü ve yukarı yuvarlandı: 18/21, 13/21 ve 37/60.
-30-3 ya da daha eski bir setle alınmış sonuç 30-4 ile karşılaştırılmaz: taslaklar da payda da değişti, `olc.ts` eski koşuyu
-"ölçülmedi" sayar. 30-4'e kadar canlı koşu yapılmadığı için kaybolan sonuç yoktur. Öneri ve savunma
-aşamaları şimdi öbür görevlerden ağırdır; görevleri birbiriyle karşılaştırırken bunu hesaba katın.
+30-3 ya da daha eski bir setle alınmış sonuç yoktur; ilk canlı koşu 30-4 iledir. Öneri ve savunma aşamaları öbür görevlerden ağırdır;
+görevleri birbiriyle karşılaştırırken bunu hesaba katın.
+
+30-5'te iki temiz taslak düzeltildi, çünkü ilk canlı koşu ikisinde gerçek sorun gösterdi: d19 kullandığı kavramı şimdi tanımlıyor, d22'nin
+iddiası incelediği kararların kapsamını aşmıyor. d10'un kusuru daha açık yazıldı. Sayılar ve eşikler aynı kaldı. Temiz taslakta yorum
+sayısı 30-4 ile karşılaştırılmaz; kusurlu taslaklar iki sürümde aynıdır.
+
+`eval/danisman/ayri-1.json` sekiz taslaklık ayrı kümedir: istem değişikliği ana sete ezber olmuş mu diye bakar, eşik doldurmaz. Komutlara
+`cagir.ts` için `--set ayri-1`, `olc.ts` için `--set eval/danisman/ayri-1.json` eklenir. `cagir.ts --en-cok <sayı>` bir seferde yapılacak
+istek sayısını sınırlar; aynı komut kaldığı yerden sürer.
 
 ## Okurlar
 
@@ -53,6 +60,10 @@ alanındandır. İkisi de taslakların yazımına katılmamış olmalı. Etiketl
 2. Aynı komuta `--anahtar <dosya yolu> --calistir` eklenir. Anahtar depo dışında bir dosyada durur, komuta yazılmaz. 99 istek;
    tahmini bedel uzmanlık dosyasında (`docs/uzmanlik/yz-gecidi.md`, "Maliyet").
 3. Komutun sonunda yazdığı `olc.ts` satırı çalıştırılır. Kesinti, temiz taslakta yorum sayısı ve yer bulma hemen görünür.
+
+İlk koşular 30 Aralık 2026'da yapıldı (`docs/uzmanlik/yz-gecidi.md`, "İlk gerçek ölçüm"). Etiketlenecek dosyalar `eval/danisman/yanitlar/`
+altında, set 30-5 ve istem özeti 4109b7ed7856 taşıyanlardır. Haiku dosyasında 33 taslağın 31'i vardır; d29 ve d30'un
+cevapları depoda değildir, ikisinde yerleştirilmiş kusur yoktur. Bu dosyayla `--yaz` kullanılırsa rapor 31 taslağa göre yeniden yazılır.
 
 ## Üçüncü iş: etiketleme (iki okur)
 
@@ -79,4 +90,4 @@ Ortak kararla uyumu eşiği geçmeden sayısı kullanılmaz.
 - Doktora önerisinde ve savunmasında yönerge modele nitelik sorusunu da sordurur: seçilmişse (d04, d32) yazılanların ona uyup
   uymadığını, seçilmemişse (d08, d28) hangisinin hedeflendiğini. Yerinde sorulmuşsa doğru bir yorumdur ama listedeki
   kusurlardan biri değildir: `kusur` 0, `dogruluk` evet. d04 ve d08'de dörder kusur vardır ve öğrenci en çok dört yorum
-  görür; bu soru bir kusurun yerini alabilir. Eşikler bu dallardan önce yazıldı; ilk canlı koşuda iki taslağa ayrıca bakın.
+  görür; bu soru bir kusurun yerini alabilir. Eşikler bu dallardan önce yazıldı; iki taslağa ayrıca bakın.

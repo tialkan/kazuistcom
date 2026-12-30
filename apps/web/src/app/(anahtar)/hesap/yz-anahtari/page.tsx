@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
+import { notFound } from 'next/navigation';
 import { DEFAULT_BYOK_MODEL } from '@kazuist/ai-gateway/browser';
 import { platformAiAvailable } from '@kazuist/ai-gateway/config';
 import { ortak } from '@kazuist/i18n';
 import b from '@kazuist/i18n/tr/byok.json' with { type: 'json' };
-import { hesapAcik, modulGorunur } from '../../../(kabuk)/_kabuk/yayin.ts';
+import { anahtarSayfasiAcik, hesapAcik, modulGorunur } from '../../../(kabuk)/_kabuk/yayin.ts';
 import { AltSayfa } from '../../../(hesap)/_bilesen/AltSayfa';
 import { ByokAyarlari } from '../../../(hesap)/_bilesen/ByokAyarlari';
 import styles from '../../../(hesap)/_bilesen/hesap.module.css';
@@ -19,10 +20,11 @@ export const metadata: Metadata = {
 /**
  * /hesap/yz-anahtari: BYOK settings (FR-84, plan 8.3). Needs no session: the key is a setting of this browser
  * and never reaches the server, so there is nothing to authorise here. Its own route group: the layout of (hesap) closes
- * with the accounts, and this page stays (ADR-0049). First that no key is needed, then the steps for
+ * with the accounts, and this page stays (ADR-0049) as long as Kazu's comments do. First that no key is needed, then the steps for
  * a student Kazu sent here and what OpenRouter charges, only as read on its own pages with the date; the sourced summary is explained only where /ara is shown (ADR-0047).
  */
 export default async function YzAnahtariPage() {
+  if (!anahtarSayfasiAcik()) notFound();
   const donus = kazuDonusu((await headers()).get('referer'));
   const t = ortak();
   const k = b.kazu;

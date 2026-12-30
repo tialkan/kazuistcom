@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type Page } from '@playwright/test';
+import { bitenlereDek, bitenleriSec, haritayiCikar, kurHazir, kurulum } from './_kazu-yol.ts';
 
 /**
  * The first five minutes of a beginner (roadmap package 1.8): what the server prints without scripts, one question at
@@ -102,7 +103,7 @@ test.describe('before any script runs', () => {
     for (const yol of ['/kazu', '/kazu/yol']) {
       const ilk = /<h1[^>]*>([^<]+)</.exec(await (await page.request.get(yol)).text())?.[1];
       await page.goto(yol);
-      await expect(page.getByRole('button', { name: /Yazmaya başla|Yol haritamı çıkar/ })).toBeEnabled();
+      await expect(page.getByRole('button', { name: /Yazmaya başla|Evet, konum belli/ })).toBeEnabled();
       await expect(page.locator('h1')).toHaveText(ilk ?? 'none');
     }
     expect(hatalar).toEqual([]);
@@ -118,7 +119,7 @@ test('the home page opens the journey it speaks of with one click', async ({ pag
 
 test('the home page opens the product with one click', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Yazmaya başlayın' }).click();
+  await page.getByRole('link', { name: 'Yazım masasını açın' }).click();
   await expect(page).toHaveURL(/\/kazu$/);
   await expect(page.locator('h1')).toHaveText('Ne yazıyoruz?');
 });
@@ -207,22 +208,33 @@ test.describe('the desk on a phone', () => {
     await expect(panel(page)).toBeVisible();
   });
 
-  test('the hint in the first empty paragraph takes one line, so it runs over no heading', async ({
+  test('the cursor starts in a section to be written now, and every hint takes one line', async ({
     page,
   }) => {
     await masa(page);
     await expect(metin(page)).toBeFocused();
-    const { en, boy, yazi } = await page.locator('.kazu-metin p.is-empty').evaluate((e) => {
-      const y = e.appendChild(document.createElement('span'));
-      y.textContent = e.getAttribute('data-placeholder');
-      y.style.whiteSpace = 'nowrap';
-      const en = y.getBoundingClientRect().width;
-      y.remove();
-      return { en, boy: e.clientWidth, yazi: e.getAttribute('data-placeholder') };
+    const bolum = await page.evaluate(() => {
+      const n = getSelection()?.anchorNode;
+      const p = (n instanceof Element ? n : n?.parentElement)?.closest('p');
+      return { baslik: p?.previousElementSibling?.textContent, ipucu: p?.getAttribute('data-placeholder') };
     });
-    expect(yazi).toBeTruthy();
-    expect(en).toBeGreaterThan(0);
-    expect(en).toBeLessThanOrEqual(boy);
+    expect(bolum.baslik).not.toMatch(/^(Özet|Giriş|Sonuç|Kaynakça)/);
+    expect(bolum.ipucu).toBe('Yazmaya buradan başlayın.');
+    await expect(page.locator('.kazu-metin p[data-placeholder="Özet en son yazılır."]')).toHaveCount(1);
+    // Nothing is written yet, so nothing asks for a backup.
+    await expect(page.getByRole('button', { name: 'Yedeği indir' })).toHaveCount(0);
+    const satirlar = await page.locator('.kazu-metin p.is-empty').evaluateAll((l) =>
+      l.map((e) => {
+        const y = e.appendChild(document.createElement('span'));
+        y.textContent = e.getAttribute('data-placeholder');
+        y.style.whiteSpace = 'nowrap';
+        const en = y.getBoundingClientRect().width;
+        y.remove();
+        return { en, boy: e.clientWidth };
+      }),
+    );
+    expect(satirlar.length).toBeGreaterThan(2);
+    for (const { en, boy } of satirlar) expect(en).toBeLessThanOrEqual(boy);
   });
 
   test('the title of the work and the save state are readable in the top bar', async ({ page }) => {
@@ -288,7 +300,7 @@ for (const width of [375, 768, 1440])
       expect(tasma, `${yer}, ${width} px: overflow`).toBeLessThanOrEqual(0);
     };
     await page.goto('/');
-    await expect(page.getByRole('link', { name: 'Yazmaya başlayın' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Yazım masasını açın' })).toBeVisible();
     expect(await axe(page), `home, ${width} px: axe`).toEqual([]);
     await page.goto('/kazu');
     await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeEnabled();
@@ -302,9 +314,13 @@ for (const width of [375, 768, 1440])
     await expect(page.getByRole('button', { name: 'Kaldığınız yerden devam edin' })).toBeVisible();
     await bak('start with a draft');
     await page.goto('/kazu/yol');
-    await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-    await bak('journey setup');
-    await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+    await kurHazir(page);
+    await bak('journey setup, first question');
+    await bitenlereDek(page, { yariyil: 3 });
+    await bak('journey setup, finished stages');
+    await bitenleriSec(page);
+    await bak('journey setup, summary');
+    await haritayiCikar(page);
     await expect(page.getByRole('region', { name: 'Şimdi' })).toBeVisible();
     await bak('journey');
   });
@@ -326,7 +342,7 @@ test('the editor is not downloaded for the start screen, and a failed download c
   });
   for (const yol of ['/kazu', '/kazu/yol']) {
     await page.goto(yol, { waitUntil: 'networkidle' });
-    await expect(page.getByRole('button', { name: /Yazmaya başla|Yol haritamı çıkar/ })).toBeEnabled();
+    await expect(page.getByRole('button', { name: /Yazmaya başla|Evet, konum belli/ })).toBeEnabled();
     await Promise.all(bakilan);
     expect(editorlu, yol).toEqual([]);
   }
@@ -363,8 +379,7 @@ test('the shell under the writing pages is out of reach, and back on the next pa
 
 test('setting up the journey leads on to the next job without a reload', async ({ page }) => {
   await page.goto('/kazu/yol');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page);
   await expect(page.getByRole('heading', { name: 'Şimdi', exact: true })).toBeFocused();
   await page.reload();
   await expect(page.getByRole('region', { name: 'Şimdi' })).toBeVisible();
@@ -398,6 +413,7 @@ test('a read only tab on a phone can still be scrolled by keyboard and has no ax
 }) => {
   const a = await sayfa(browser, baseURL, { viewport: TELEFON });
   await masa(a);
+  await a.keyboard.type('Bir cümle.');
   await expect(a.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
   // The quiet line about backups scrolls with the text, so it takes no fixed room.
   await expect(a.locator('.kazu-sayfa .kazu-yedek')).toHaveCount(1);

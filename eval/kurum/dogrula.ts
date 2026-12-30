@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Alan, Duzey, Universite } from '../../content/kurum/tipler.ts';
-import { ALAN_ADLARI, ALANLAR, DUZEYLER, duz, sayiAlintida, yokla } from './alanlar.ts';
+import { ALAN_ADLARI, ALANLAR, DUZEYLER, duz, KIYASSIZ, sayiAlintida, yokla } from './alanlar.ts';
 import { universiteSemasi } from './sema.ts';
 
 const KAYNAK = fileURLToPath(new URL('./kaynak/', import.meta.url));
@@ -58,7 +58,7 @@ export function denetle(ham: unknown, metin: (id: string) => string | null): Son
       if (v.sayi === null || v.birim === null) return;
       for (const n of v.sayilar ?? [v.sayi])
         if (!sayiAlintida(v.alinti, n, v.birim)) s.hatalar.push(`${yer}: ${n} is not in the quote`);
-      const yok = v.kod === 'en-erken' ? null : yokla(a, d, v.sayi, v.birim);
+      const yok = KIYASSIZ.includes(v.kod) ? null : yokla(a, d, v.sayi, v.birim);
       if (yok !== v.yok) s.hatalar.push(`${yer}: comparison is ${String(yok)}, written ${String(v.yok)}`);
       if (yok === 'daha-genis' && ALANLAR[a].kesin) s.hatalar.push(`${yer}: ${v.sayi} passes the YÖK limit`);
     });

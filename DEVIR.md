@@ -1,3 +1,55 @@
+## 30 Aralık 2026, yz-gecidi: ilk gerçek model ölçümü (yz-gecidi/ilk-olcum)
+
+- Hüküm: Kazu yorumu ilk yayında "deneme" etiketiyle açılsın; varsayılan Haiku 5.5 kalsın, GPT-6.1 Terra ilk aday. Sayılar, nedenler ve
+  denenip bırakılan istemler: `docs/uzmanlik/yz-gecidi.md`, "İlk gerçek ölçüm".
+- "Deneme" etiketi arayüzde: yorum istenen bölümün başında ve her yorum kümesinin üstünde, kapatılamaz. Yorumu kapatan tek ayar
+  `KAZUIST_KAZU_YORUM=0` (yanlış yazılmış değer de kapatır): bölüm ve saklı yorumlar görünmez, sabit sorular kalır, hesapsız yayında
+  `/hesap/yz-anahtari` 404 verir. Yol haritasındaki soru ekranında "Kazu'ya sor" adlı kapalı kutu ve birkaç sabit cümle kalıyor:
+  `docs/istekler/yz-gecidi-yorum-kapali.md`. Nasıl kapatılır: `docs/runbook/ilk-kurulum.md`, "Kazu yorumunu kapatma".
+- Listede olmayan, tek başına geçen olası soyadı artık gönderimden önce sorulur (`kisi.ts`, `tekSoyadlari`). Kural yakalamayı garanti
+  etmez; soru yükü testte sınırlıdır (iki setin taslaklarında ortanca en çok 2, bugün 0).
+- Tanıma, doğruluk, haksız eleme ve enjeksiyona uyma ölçülmedi: sıradaki iş iki insan okurun `eval/danisman/yanitlar/` dosyalarını etiketlemesi.
+- `istem.ts`, `CIKTI_TOKEN`, önerilen model ya da modele giden bir alan etiketi değişirse canlı koşu yenilenir (Haiku, 99 istek, 0,11 USD; harcamayı sağlayıcının sayacından izleyin).
+  İsteme "önemsizi yazma" demek Haiku'da engelleyiciyi de susturdu; yeniden denemeden önce tabloya bakın.
+- Yorum metnin birebir bir parçasını yanlış alana bağlarsa `yorum.ts` onu tek geçtiği alana taşır; eskiden eleniyordu.
+
+## 30 Aralık 2026, altyapi: bakım sayfası, hata kaydı ve denetim betiği (altyapi/denetim-duzeltme)
+
+- Bakım kabı günlük yazmaz. Traefik ona hizmet adıyla ulaşır; web'i ona compose dosyasındaki etiket bağlar. **Tuzak:** dinamik
+  yapılandırma ilk Deploy'dan önce eklenmezse web'in yönlendiricisi hiç kurulmaz.
+- Üretimde her hata tek satırdır (`server/hata-kaydi.ts`): yöntem, sorgusuz yol, rastgele numara, hata türü. Ayrıntıyı görmek için hata
+  yerelde `KAZUIST_ENV=development` ile üretilir. Next.js yükseltmesinde CI'nın hesapsız adımındaki hata denemesine bakılır.
+- `KAZUIST_ENV` `development` ve `test` değerleri yalnız yerel `APP_URL` ile geçerlidir; gerçek adresi olan üretim derlemesi kapalı kalır.
+  Telefonla yerel ağdan denerken modülleri `KAZUIST_MODULLER=hepsi` açar.
+- `yayin-denetimi.mjs` hukuki metinleri `--surum` ile verilen commit'ten okur ve ölçemediğine "geçti" demez.
+- Kesin sonraki adım: sunucu kurulunca `docs/runbook/ilk-kurulum.md`, "Hesapsız kurulum" baştan sona sırayla uygulanır.
+
+## 30 Aralık 2026, universite-yonetmelikleri: toplam yirmi üniversite (kurum/veri-2)
+
+- On dört üniversite eklendi: Yıldız Teknik, Atatürk, Marmara, Sakarya, Gazi, ODTÜ, Hacettepe, Kocaeli, Selçuk, Bursa Uludağ, Ege, Necmettin
+  Erbakan, Dokuz Eylül, Anadolu. Yirmi üniversite doktora öğrencilerinin %47,7'sini, bütün lisansüstünün (tezsiz dahil) %35,1'ini kapsar.
+- Hacettepe ve Dokuz Eylül'de iki yönetmelik yan yana yürürlükte; her değerin `uygulanir` alanı dolu, bugün çoğunluğa uygulanan metin önce
+  gelir. ODTÜ, Atatürk, Sakarya için `duzeyNotlari` ekranda gösterilmelidir.
+- **2026-2027 bahar yarıyılı başlayınca** Hacettepe'nin `-eski-` kayıtları çıkarılıp paket yeniden üretilmelidir; o güne kadar iki metin
+  birlikte durur ve eskisi önde gelir.
+- Yeni kod: ders sayısında `seminer-dahil` (Gazi, yl ve dr). Sayı YÖK ile kıyaslanmaz.
+- `node eval/kurum/tazelik.ts` değişen kaynağı listeler; elle çalışır, CI'a konmaz. 1.530 alıntının 182'si yalnız yerelde denetlenebilir.
+
+## 30 Aralık 2026, tez-danismani: ilk giren öğrenci (tez-danismani/ilk-giris)
+
+- Kurulum ekran başına tek soru sorar (`Kur.tsx`, saf sıra `kur-adimlari.ts`). Hiçbir cevap hazır gelmez. Ekran sayısı adres
+  parçasında durur (`#kur-N`), tarayıcının geri düğmesi önceki soruya döner. "Programı değiştir" özetle açılır.
+- Konusu olmayan öğrenci `isler['kur.konusuz']` ile bilinir (`konuAranir`); yeni kayıt alanı yoktur. Eski kayıt sorulmamış sayılır,
+  haritaya düşer ve açılışta yazılmaz.
+- Üniversite, enstitü, anabilim dalı: yer ve kayıt hazır (`kurum.ts`, `kazu.kurum.v1`), `kurumVerisi()` `null` döndükçe görünmez.
+  Veri gelince o işlev bağlanır, `cerezler.md` satırı girer, `BEKLEYEN` boşalır (`docs/istekler/tez-danismani-kurum-secimi.md`).
+- Yeni soru eklerken `yol.soru.ekran.*.bitis` zorunludur; başkasını bekliyorsa `KIM` tablosuna girer (`yol-sorusu.ts`). Yeni aşama
+  `asamaSonu` ve `takildim.asama` ister. `ilk-giris.test.ts` denetler.
+- Doktorada dersler bitmiş, yeterlik açıksa `simdiki` konuyu atlar. ADR-0048'e işlendi.
+- Masada imleç özet, giriş, sonuç ve kaynakça dışındaki ilk boş bölüme gelir; araç çubuğunda 900 px ve altında "Daha fazla" vardır.
+- Hesaplı e2e için sunucuya artık `KAZUIST_HESAP=1` de verilmelidir (#199).
+- **Denenmedi:** gerçek öğrenci, gerçek telefon, gerçek Safari, ekran okuyucu. Deneme kaydı `docs/kazu/ilk-giris-denemesi.md`.
+
 ## 30 Aralık 2026, universite-yonetmelikleri: ilk altı üniversitenin kuralları (kurum/veri-1)
 
 - `content/kurum/`: 223 yükseköğretim kurumunun listesi ve altı üniversitenin kuralları (Ankara, İstanbul, İTÜ, ASBÜ, Bahçeşehir, Erciyes).

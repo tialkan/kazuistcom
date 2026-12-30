@@ -355,5 +355,404 @@
     "duzey": "drl",
     "okuma": "b",
     "ne": "erciyes-yonetmelik 51/2: Ciltlenmiş en az üç kopyayı savunma sınavına giriş tarihinden itibaren bir ay içinde teslim etmelisiniz; süre başvurunuz üzerine en fazla bir ay uzatılabilir."
+  },
+  {
+    "universite": "ytu",
+    "alan": "seminer",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "İki okuma aynı kuralı farklı maddelerden aldı; yönetmelik (8/2, 20/1) semineri herkes için sayar."
+  },
+  {
+    "universite": "ytu",
+    "alan": "seminer",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "İki okuma aynı kuralı farklı maddelerden aldı; yönetmelik (8/2, 20/1) semineri herkes için sayar."
+  },
+  {
+    "universite": "ytu",
+    "alan": "seminer",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "İki okuma aynı kuralı farklı maddelerden aldı; yönetmelik (8/2, 20/1) semineri herkes için sayar."
+  },
+  {
+    "universite": "ytu",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı fıkra; ikinci okuma iki koşulu her temel alan için tek kayıtta topladı."
+  },
+  {
+    "universite": "ytu",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı fıkra; ikinci okuma iki koşulu her temel alan için tek kayıtta topladı."
+  },
+  {
+    "universite": "ataturk",
+    "alan": "tezKonusu",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Aynı fıkra; birinci okuma ilişik kesme sınırını ayrı kayıt yaptı."
+  },
+  {
+    "universite": "ataturk",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı iki kayıt; ikinci okuma 1.1.2025 başlangıcını da yazdı."
+  },
+  {
+    "universite": "ataturk",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı iki kayıt; ikinci okuma 1.1.2025 başlangıcını da yazdı."
+  },
+  {
+    "universite": "ataturk",
+    "alan": "benzerlik",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (uygulama esasları 10/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "ataturk",
+    "alan": "benzerlik",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (uygulama esasları 23/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "ataturk",
+    "alan": "benzerlik",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (uygulama esasları 23/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "marmara",
+    "alan": "seminer",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Aynı kural; birinci okuma süreyi ayrı kayıt yaptı."
+  },
+  {
+    "universite": "sakarya",
+    "alan": "tezOnerisi",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın."
+  },
+  {
+    "universite": "sakarya",
+    "alan": "benzerlik",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (28/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "sakarya",
+    "alan": "benzerlik",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "sakarya",
+    "alan": "benzerlik",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "gazi",
+    "alan": "seminer",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "28/2 lisans derecesiyle kabul edilenler için en az on beş ders sayar, semineri ayrıca anmaz; 9/3 seminerden söz eder ama zorunlu olup olmadığını yazmaz."
+  },
+  {
+    "universite": "gazi",
+    "alan": "benzerlik",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (21/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "gazi",
+    "alan": "benzerlik",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (34/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "gazi",
+    "alan": "benzerlik",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Teziniz için intihal raporu istenir (34/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "odtu",
+    "alan": "benzerlik",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "İki okuma da oranı enstitü yönetim kurulunun belirlediğini yazdı; ikincisi hükmü alıntıladı."
+  },
+  {
+    "universite": "odtu",
+    "alan": "benzerlik",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "İki okuma da oranı enstitü yönetim kurulunun belirlediğini yazdı; ikincisi hükmü alıntıladı."
+  },
+  {
+    "universite": "odtu",
+    "alan": "benzerlik",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "İki okuma da oranı enstitü yönetim kurulunun belirlediğini yazdı; ikincisi hükmü alıntıladı."
+  },
+  {
+    "universite": "odtu",
+    "alan": "yapayZeka",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Aynı beyan şartı iki maddede geçiyor; düzeye özgü madde alındı."
+  },
+  {
+    "universite": "odtu",
+    "alan": "yapayZeka",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı beyan şartı iki maddede geçiyor; düzeye özgü madde alındı."
+  },
+  {
+    "universite": "odtu",
+    "alan": "yapayZeka",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı beyan şartı iki maddede geçiyor; düzeye özgü madde alındı."
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "juri",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "juri",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı fıkralar; okumalar bent numarasını farklı yazdı."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı fıkralar; okumalar bent numarasını farklı yazdı."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "juri",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Aynı hüküm; ikinci okuma ikinci seçenekteki üye sayısını da sayı olarak yazdı."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "juri",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı hüküm; ikinci okuma ikinci seçenekteki üye sayısını da sayı olarak yazdı."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "juri",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı hüküm; ikinci okuma ikinci seçenekteki üye sayısını da sayı olarak yazdı."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "savunmaSonrasi",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Üniversite metni iki ay yazar (25/1, 37/1), YÖK yönetmeliği ise bir ay ve başvuruyla en çok bir ay uzatma verir (10/1, 23/2). Teslim edilmezse ilişik kesilir: bir ay içinde teslim edin ya da enstitünüze yazılı sorun."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "savunmaSonrasi",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Üniversite metni iki ay yazar (25/1, 37/1), YÖK yönetmeliği ise bir ay ve başvuruyla en çok bir ay uzatma verir (10/1, 23/2). Teslim edilmezse ilişik kesilir: bir ay içinde teslim edin ya da enstitünüze yazılı sorun."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "savunmaSonrasi",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Üniversite metni iki ay yazar (25/1, 37/1), YÖK yönetmeliği ise bir ay ve başvuruyla en çok bir ay uzatma verir (10/1, 23/2). Teslim edilmezse ilişik kesilir: bir ay içinde teslim edin ya da enstitünüze yazılı sorun."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "azamiSure",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Sayı ve madde aynı; birinci okuma 20.4.2016 öncesi ve sonrası kayıtlıları ayrı yazdı (GM1/2)."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "azamiSure",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Sayı ve madde aynı; birinci okuma 20.4.2016 öncesi ve sonrası kayıtlıları ayrı yazdı (GM1/2)."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "azamiSure",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Sayı ve madde aynı; birinci okuma 20.4.2016 öncesi ve sonrası kayıtlıları ayrı yazdı (GM1/2)."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezKonusu",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Üniversite metni (27/2) tez önerisi için dört yarıyılı ilişik kesme sınırı olarak yazar; YÖK yönetmeliği (8/1) tez konusunu ikinci yarıyılın sonuna kadar ister. İkinci yarıyılı esas alın, enstitünüze sorun."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Aynı bent; ikinci okuma seçenekleri tek kayıtta topladı."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı bent; ikinci okuma seçenekleri tek kayıtta topladı."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı bent; ikinci okuma seçenekleri tek kayıtta topladı."
+  },
+  {
+    "universite": "uludag",
+    "alan": "normalSure",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "26/1 dersler için en çok dört, program için en çok altı yarıyıl der; olağan süreyi ayrıca yazmaz."
+  },
+  {
+    "universite": "ege",
+    "alan": "yayinSarti",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir."
+  },
+  {
+    "universite": "ege",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir."
+  },
+  {
+    "universite": "ege",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir."
+  },
+  {
+    "universite": "neu",
+    "alan": "tezOnerisi",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Metin yüksek lisansta öneri savunması saymaz; tez konusu önerisinin ikinci yarıyıl sonunda enstitüye sunulmasını ister (18/2). Süre için tez konusu satırına bakın."
+  },
+  {
+    "universite": "neu",
+    "alan": "benzerlik",
+    "duzey": "yl",
+    "okuma": "ikisi",
+    "ne": "Teziniz için benzerlik raporu istenir (19/1); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "neu",
+    "alan": "benzerlik",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Teziniz için benzerlik raporu istenir (31/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "neu",
+    "alan": "benzerlik",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Teziniz için benzerlik raporu istenir (31/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+  },
+  {
+    "universite": "deu",
+    "alan": "tezKonusu",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "deu-eski-yonetmelik 19/1: Danışmanınızla birlikte belirleyeceğiniz tez konusu ve başlığı enstitüye önerilir; enstitü yönetim kurulu kararıyla kesinleşir."
+  },
+  {
+    "universite": "deu",
+    "alan": "tezKonusu",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "deu-eski-yonetmelik 19/1: Danışmanınızla birlikte belirleyeceğiniz tez konusu ve başlığı enstitüye önerilir; enstitü yönetim kurulu kararıyla kesinleşir."
+  },
+  {
+    "universite": "deu",
+    "alan": "juri",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+  },
+  {
+    "universite": "deu",
+    "alan": "juri",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+  },
+  {
+    "universite": "anadolu",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "ikisi",
+    "ne": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı."
+  },
+  {
+    "universite": "anadolu",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "ikisi",
+    "ne": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı."
   }
 ]

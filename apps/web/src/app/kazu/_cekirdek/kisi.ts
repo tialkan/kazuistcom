@@ -80,6 +80,32 @@ const OZEL_HAYAT =
   /(?<!\p{L})(?:bana (?!göre)|bize (?!göre)|beni |benimle|bizimle|evinde|evimde|eşi(?!t)|kocası|karısı|yaşında|doğumlu|boşan|ağla|taburcu|görüştüğüm|konuştuğum)/u;
 const BAGLAC = kume('ile ve için veya ise gibi olan bir bu');
 
+/**
+ * A surname that stands alone and is on no list ("tek"): only what stands around it can tell. A reader speaks of an author
+ * in the present ("savunur"); these say that somebody was met, or tell a life.
+ */
+const TEMAS =
+  /(?<!\p{L})(?:bana(?! göre)|beni(?!m)|benimle|bize(?! göre)|bizi(?!m)|bizimle|yanımda|kendisi(?:yle|ne)?|(?:görüştü|konuştu|buluştu|tanıştı)[mk]|yaşında(?:y[dk]\p{L}+|dır)?|emekli|telefonda|numarası|(?:söyle|anlat|cevapla|yanıtla|konuş|sor|ağla|sus|iste|getir|ver|çiz|reddet|kabul et)(?:m[ae])?[dt][ıiuü])(?!\p{L})/u;
+/** What only a person can be said to have done together with the student: "... ile görüştüm", "... bana verdi". */
+const KISIYE =
+  /^(?: (?:ile|bana|beni|benimle|bize|bizi|bizimle|dedi)(?!\p{L})|['’]y?l[ae] |['’]n?[ıiuü]n (?:oğlu|kızı|eşi|karısı|kocası|annesi|babası|kardeşi|evi)(?!\p{L}))/u;
+/** Endings and halves that surnames are made of; enough at the start of a sentence, where every word is a capital. */
+const SOYADI =
+  /(?:o[gğ]l[ıu]|gil|soy|kan|türk|taş|alp|tekin|demir|kaya|dağ|tepe|bay|baş|ba[şs]ı|kıran|toprak|yol|yolcu|han|er|ay|gül|baz|öz|sel|gün|yurt|bulut|köse|[ck][ıiuü]|l[ıiuü])$/u;
+/** Capitals that name no person: peoples, days, months, and what a questionnaire or a school is made of. */
+const ADSIZ = kume(
+  'pazartesi salı çarşamba perşembe cuma cumartesi pazar ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık ramazan kurban nevruz alevi sünni laz çerkes ermeni rum roman boşnak müslüman hristiyan yahudi gürcü zaza yörük balkan kafkas akdeniz karadeniz ege marmara cumhuriyet kurtuluş allah tanrı google excel word zoom twitter ınstagram facebook youtube whatsapp likert cronbach bonferroni pearson spearman kürtler türkler araplar kadın erkek çocuk genç yaşlı kiracı müşteri çalışan uzman yönetici başkan patron esnaf çiftçi köylü komşu akraba anne baba kardeş nine dede eş kızı oğlu aile herkes kimse birisi biri hepsi çoğu kendisi kendileri mahkeme kurul kanun daire',
+);
+/** An inflected common word: "Görüşmeler", "Kahvede", "Anlatırken"; after a name these take an apostrophe. */
+const CEKIMLI =
+  /(?:[dt][ae]n?|[dt][ae]k[ıi]|l[ae]r[ıi]?(?:n?[dt][ae]n?|m[ıi]z?|yl[ae]|n[ıi]n?|n[ae]|[ae])?|k[ea]n|[ae]r[ae]k|[ıiuü]nc[ae]|[ıiuü]p|m[ae][ks]?|m[ae]s[ıi]|s[ıiuü]n[ıiuü]|n[ıiuü]z|[ıiuü]m[ıiuü]z?)$/u;
+/** The noun of a compound: "... kıyısı", "... depremi", "... ayında"; the word before it is a place or a time. */
+const BILESIK = /^\p{L}{3,}(?:s[ıiuü]|[ıiuü])(?:n[ıiuü]n?|n[dt][ae](?:n|ki)?|n[ae]|yl[ae])?$/u;
+/** Not such a noun: a verb, an object ("soruyu") or a short word that only ends alike. */
+const BILESIK_DEGIL =
+  /(?:[dt][ıiuü]|m[ıiuü]ş|yor|[aeıioöuü]y[ıiuü])$|^(?:b[ei]n?z?i|onu|şunu|bunu|aynı|yeni|eski|şimdi|kendi|iki|yedi|altı|adlı|ünlü|yaşlı)$/u;
+const COGUL = /l[ae]r(?:[ıi]?n?[dt][ae]n?|[ıi]n?)?$/u;
+
 interface Soz {
   s: number;
   e: number;
@@ -387,11 +413,54 @@ function bak(t: string): Bakis {
       else if (ADLAR.has(x.k) || (tanisma && (x.ekli || (!!once?.k && !/[.!?\n]/u.test(ara))))) sorAd(kisi);
       continue;
     }
+    // "Görüşmeler Soma ...": the first word is the sentence's, and tekSoyadlari looks at the other.
+    if (n === 2 && basta(t, x.s) && COGUL.test(x.k)) continue;
     if (n > 1 && TANISMA.test(c) && !kisi.some((y) => kurumMu(y.k))) sorAd(kisi);
     if (n > 1) i += n - 1;
   }
 
   return { t, w, gizle, soru, adlar };
+}
+
+/**
+ * Words standing alone that may be the surname of somebody the student met. A name of the list, a place, an institution, a
+ * cited author and a word that the student also writes in lower case are not asked about: every needless question teaches
+ * to press "gönder" unread.
+ */
+function tekSoyadlari(bakislar: readonly Bakis[]): Parca[][] {
+  const kucuk = new Set(bakislar.flatMap((b) => b.w.filter((x) => !x.buyuk).map((x) => x.k)));
+  const yazar = new Set<string>();
+  const kisi = new Set<string>();
+  const yerler: { i: number; p: Parca; k: string }[] = [];
+  for (const [i, { t, w }] of bakislar.entries())
+    for (const [j, x] of w.entries()) {
+      const once = w[j - 1];
+      const sonra = w[j + 1];
+      if (!x.buyuk || x.k.length < 4 || (sonra?.buyuk && sonra.bitisik)) continue;
+      // "Numarasını X verdi": the first word is the sentence's.
+      if (once?.buyuk && x.bitisik && !(basta(t, once.s) && (CEKIMLI.test(once.k) || SIRADAN.has(once.k))))
+        continue;
+      const ham = t.slice(x.s, x.e);
+      if (TUMU.test(ham) || BASKA.test(ham) || listede(x.k) || kurumMu(x.k)) continue;
+      if ([YER, SIRADAN, ROL, YAKIN, HITAP, ADLI, TARIHI, BAGLAC, ADSIZ].some((l) => l.has(x.k))) continue;
+      if (anilan(t, x.e)) yazar.add(x.k);
+      yerler.push({ i, p: { start: x.s, end: x.e }, k: x.k });
+      if (kucuk.has(x.k)) continue;
+      const ard = t.slice(x.e, x.e + 24);
+      // "Soma'da": a place. "... kıyısında": the head of a compound.
+      if (/^['’](?:[dt][ae]|y?[ae](?!\p{L}))/u.test(ard)) continue;
+      // "Soma ve Kınık ilçelerinde": both of them.
+      const [ve, ikinci, ad] = w.slice(j + 1, j + 4);
+      const tamlanan = ve?.k === 've' && ikinci?.buyuk ? ad : sonra;
+      if (!x.ekli && tamlanan?.bitisik && BILESIK.test(tamlanan.k) && !BILESIK_DEGIL.test(tamlanan.k))
+        continue;
+      const c = cumle(t, x.s, x.e);
+      if (!basta(t, x.s) ? TEMAS.test(c) : KISIYE.test(ard) || (SOYADI.test(x.k) && TEMAS.test(c)))
+        if (x.ekli || !CEKIMLI.test(x.k)) kisi.add(x.k);
+    }
+  const out: Parca[][] = bakislar.map(() => []);
+  for (const { i, p, k } of yerler) if (kisi.has(k) && !yazar.has(k)) out[i]?.push(p);
+  return out;
 }
 
 /** One spelling for a word typed with or without the Turkish letters of the capital i. */
@@ -475,10 +544,11 @@ export function kisileriBul(metinler: readonly string[], secilen: readonly strin
   const kucukler = new Set(bakislar.flatMap((b) => b.w.filter((x) => !x.buyuk).map((x) => x.k)));
   const arananlar = sozleri(bakislar, secilen);
   const secimler = secilen.map((s) => ({ s, kokler: sozler(s).map((x) => kat(x.k)) }));
-  return bakislar.map((b) => {
+  const tekler = tekSoyadlari(bakislar);
+  return bakislar.map((b, no) => {
     const { t, w } = b;
     const gizle = [...b.gizle];
-    const soru = [...b.soru];
+    const soru = [...b.soru, ...(tekler[no] ?? [])];
     const gizli = ortu(t, gizle);
     const sakla = (p: Parca) => {
       gizle.push(p);

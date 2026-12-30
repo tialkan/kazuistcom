@@ -1,4 +1,5 @@
 import { expect, test, type CDPSession, type Page } from '@playwright/test';
+import { kurulum } from './_kazu-yol.ts';
 
 /** The way in (package A4): the keyboard, zoom, scripts off, and the student who comes back. */
 const DEVAM = 'Kaldığınız yerden devam edin';
@@ -58,6 +59,9 @@ for (const javaScriptEnabled of [true, false])
         if (!soz || !alt || !ust) throw new Error('a part of the home page is missing');
         expect(soz.y + soz.height).toBeLessThanOrEqual(alt.y);
         expect(ust.y + ust.height).toBeLessThanOrEqual(soz.y);
+        // The way in stands on the slip that says what it leads to.
+        const giris = await yollar(page).first().boundingBox();
+        expect(giris && giris.y > soz.y && giris.y + giris.height < soz.y + soz.height).toBe(true);
       });
   });
 
@@ -194,8 +198,7 @@ test('the way to the journey comes before the desk in the menu, the footer and o
 
 const yolKur = async (page: Page) => {
   await page.goto('/kazu/yol');
-  await page.getByRole('checkbox', { name: 'Hiçbiri' }).check();
-  await page.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
+  await kurulum(page);
   await expect(page.getByRole('region', { name: 'Şimdi' })).toBeVisible();
 };
 const GIZLI_BASLIK = 'Kira uyarlaması';
@@ -228,7 +231,7 @@ test('first visit: no "continue", and looking for a record leaves none behind', 
   await anaSayfa(page);
   await expect(page.locator('.kzw-poz').first()).toBeAttached();
   await expect(yollar(page).nth(0)).toHaveAccessibleName('Yol haritanızı görün');
-  await expect(yollar(page).nth(1)).toHaveAccessibleName('Yazmaya başlayın');
+  await expect(yollar(page).nth(1)).toHaveAccessibleName('Yazım masasını açın');
   expect(await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name))).toEqual([]);
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
   // A database made here without its stores would make every later save on the desk fail.
@@ -272,18 +275,26 @@ for (const width of [320, 375, 768, 1440]) {
   });
 }
 
-test('no topic yet: the way to one is seen on the home page, the desk and the setup form', async ({
+test('no topic yet: the same door, the first question, and the way to a topic as the first job', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 667 });
-  for (const yol of ['/', '/kazu', '/kazu/yol']) {
-    await page.goto(yol);
-    const bag = page.getByRole('link', { name: /Tez konunuz yoksa buradan başlayın/ });
-    await expect(bag).toBeInViewport({ ratio: 1 });
-    await expect(bag).toHaveAttribute('href', '/kazu/konu');
-  }
-  await page.getByRole('link', { name: /Tez konunuz yoksa/ }).click();
+  await page.goto('/');
+  await expect(page.getByText('Konunuz henüz yoksa da buradan başlayın')).toBeInViewport({ ratio: 1 });
+  await yollar(page).nth(0).click();
+  await kurulum(page, { konu: false });
+  const simdi = page.getByRole('region', { name: 'Şimdi' });
+  await expect(simdi).toContainText('Size uygun bir tez konusu bulun.');
+  await expect(simdi.getByRole('link', { name: 'Konu bulmaya başla' })).toBeInViewport({ ratio: 1 });
+  await simdi.getByRole('link', { name: 'Konu bulmaya başla' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Sizi ne şaşırttı?');
+  await expect(page.locator('.konu-ic textarea')).toBeEnabled();
+  // The desk still names the way for a student who came straight to it.
+  await page.goto('/kazu');
+  await expect(page.getByRole('link', { name: /Tez konunuz yoksa buradan başlayın/ })).toBeVisible();
+  // A topic on its own, without a journey.
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('/kazu/konu');
   await expect(page.locator('.konu-ic textarea')).toBeEnabled();
   await page.locator('.konu-ic textarea').fill(CUMLE);
   // The unfinished candidate: that there is one is said, not what it is.

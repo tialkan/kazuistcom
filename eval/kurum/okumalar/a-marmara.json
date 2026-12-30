@@ -1,0 +1,809 @@
+{
+  "dersSuresi": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi ve semineri dört yarıyıl sonuna kadar başarıyla tamamlamazsanız üniversite ile ilişiğiniz kesilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "14/4",
+        "alinti": "Dört yarıyıl sonunda kredili derslerini ve semineri başarıyla tamamlayamayan",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "24/3",
+        "alinti": "kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "24/3",
+        "alinti": "kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "normalSure": {
+    "yl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Programınızın süresi, bilimsel hazırlık hariç dört yarıyıldır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "14/1",
+        "alinti": "dört yarıyıl olup program en çok altı yarıyılda tamamlanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 8,
+        "kod": null,
+        "ozet": "Programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "24/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 10,
+        "kod": null,
+        "ozet": "Programınızın süresi, bilimsel hazırlık hariç on yarıyıldır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "24/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "azamiSure": {
+    "yl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok altı yarıyılda bitirmeniz gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "14/1",
+        "alinti": "dört yarıyıl olup program en çok altı yarıyılda tamamlanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 12,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok on iki yarıyılda bitirmeniz gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "24/1",
+        "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en çok on dört yarıyılda bitirmeniz gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "24/1",
+        "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "danismanAtama": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar enstitüye önerilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "15/1",
+        "alinti": "her öğrenci için Üniversite kadrosundan tam zamanlı bir öğretim üyesini danışman olarak en geç birinci yarıyılın sonuna kadar",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "25/1",
+        "alinti": "en geç ikinci yarıyılın sonuna kadar tez danışmanı olarak atanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "25/1",
+        "alinti": "en geç ikinci yarıyılın sonuna kadar tez danışmanı olarak atanır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezKonusu": {
+    "yl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Danışmanınızla belirlediğiniz tez konusu en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "15/1",
+        "alinti": "öğrencinin danışmanıyla beraber belirlediği tez konusunu da en geç ikinci yarıyılın sonuna kadar Enstitüye önerir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "tezOnerisi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "28/1",
+        "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, hazırlayacağı tezin amacını, yöntemini ve çalışma planını kapsayan detaylı tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "28/1",
+        "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, hazırlayacağı tezin amacını, yöntemini ve çalışma planını kapsayan detaylı tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "seminer": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Programınızda bir seminer dersi zorunludur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "13/1",
+        "alinti": "en az yedi ders, bir seminer dersi ve tez çalışması",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Semineri dört yarıyıl sonuna kadar başarıyla tamamlamazsanız üniversite ile ilişiğiniz kesilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "14/4",
+        "alinti": "Dört yarıyıl sonunda kredili derslerini ve semineri başarıyla tamamlayamayan",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer zorunludur; yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencilere yapılır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "26/1",
+        "alinti": "Yeterlik sınavı, doktora programlarında derslerini ve seminerini tamamlayan öğrencinin",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "zorunlu",
+        "ozet": "Seminer zorunludur; yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencilere yapılır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "26/1",
+        "alinti": "Yeterlik sınavı, doktora programlarında derslerini ve seminerini tamamlayan öğrencinin",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "kredi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 21,
+        "kod": null,
+        "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "23/1",
+        "alinti": "toplam yirmi bir krediden ve bir eğitim ve öğretim dönemi 60 AKTS krediden az olmamak koşuluyla en az yedi ders, seminer",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 42,
+        "kod": null,
+        "ozet": "En az kırk iki kredilik ders almanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "23/1",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "dersSayisi": {
+    "yl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği dersi dâhil, seminer dışında en az yedi ders almanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "13/1",
+        "alinti": "bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dâhil, en az yedi ders, bir seminer dersi",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "23/1",
+        "alinti": "toplam yirmi bir krediden ve bir eğitim ve öğretim dönemi 60 AKTS krediden az olmamak koşuluyla en az yedi ders, seminer",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 14,
+        "kod": null,
+        "ozet": "Seminer dışında en az on dört ders almanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "23/1",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "akts": {
+    "yl": [
+      {
+        "sayi": 120,
+        "kod": null,
+        "ozet": "Programınız en az 120 AKTS krediden oluşur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "13/1",
+        "alinti": "eser metni çalışması ile birlikte en az 120 AKTS krediden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 240,
+        "kod": null,
+        "ozet": "Programınız en az 240 AKTS kredisinden oluşur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "23/1",
+        "alinti": "yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 300,
+        "kod": null,
+        "ozet": "Programınız toplam en az 300 AKTS kredisinden oluşur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "23/1",
+        "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yeterlikSuresi": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz gerekir; girmezseniz başarısız sayılırsınız.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "26/3",
+        "alinti": "yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilen öğrenci ise en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girer",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 7,
+        "kod": null,
+        "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz gerekir; girmezseniz başarısız sayılırsınız.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "26/3",
+        "alinti": "lisans derecesi ile kabul edilen öğrenci ise en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girer",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzleme": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez öneriniz kabul edildikten sonra tez izleme komiteniz altı ay aralıklarla yılda iki defa toplanır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "28/4",
+        "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık dönemlerinde olmak üzere yılda iki defa altı ay aralıklarla toplanarak",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Tez öneriniz kabul edildikten sonra tez izleme komiteniz altı ay aralıklarla yılda iki defa toplanır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "28/4",
+        "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık dönemlerinde olmak üzere yılda iki defa altı ay aralıklarla toplanarak",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezIzlemeRaporu": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Savunmaya girebilmek için en az üç farklı tez izleme toplantısında başarılı olmanız ve son toplantıda savunulabilir kararı almanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/2",
+        "alinti": "en az üç farklı tez izleme komitesi toplantısında başarılı olmuş ve son toplantıda tez hakkında savunulabilir kararı almış öğrenciler tez savunma sınavına girebilir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Savunmaya girebilmek için en az üç farklı tez izleme toplantısında başarılı olmanız ve son toplantıda savunulabilir kararı almanız gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/2",
+        "alinti": "en az üç farklı tez izleme komitesi toplantısında başarılı olmuş ve son toplantıda tez hakkında savunulabilir kararı almış öğrenciler tez savunma sınavına girebilir",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yayinSarti": {
+    "yl": "metinde-yok",
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Savunmaya girebilmek için tez çalışmanızdan en az bir araştırma makalesinin SCI, SCI-Expanded, SSCI veya AHCI dergilerinde yayımlanması ya da kabul belgesi alması zorunludur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "29/1",
+        "alinti": "doktora tez çalışması kapsamında ürettiği en az bir araştırma makalesinin, SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde yayımlanması veya yayına kabul belgesi almış olması zorunludur",
+        "uygulanir": "Fen Bilimleri ve Sağlık Bilimleri Enstitüleri; 12.08.2024 tarihinde yürürlüğe giren bu yönetmelik döneminde kaydolanlar (daha önce kaydolanlar kendi dönemlerinin mevzuatına tabidir)",
+        "uygulanirAlinti": "Öğrenciler, mezuniyet yayım şartı hususlarında kaydoldukları dönemdeki mevzuat hükümlerine tabidirler.",
+        "uygulanirMadde": "29/4"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Savunmadan önce tezinizden en az bir makalenin SSCI, SCI, SCI-Expanded, AHCI, TR Dizin veya Senatonun belirlediği alan endekslerindeki dergilerde yayımlanması ya da kabulü zorunludur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "29/2",
+        "alinti": "en az bir araştırma makalesinin SSCI, SCI, SCI-Expanded, AHCI veya ULAKBİM TR Dizin kapsamındaki dergilerde veya Senato tarafından belirlenen uluslararası alan endekslerinde taranan dergilerde yayınlanması veya yayına kabul belgesi almış olması zorunludur",
+        "uygulanir": "Sosyal Bilimler, Eğitim Bilimleri, Avrupa Araştırmaları, İslam Ekonomisi ve Finansı, Bankacılık ve Sigortacılık, Orta Doğu ve İslam Ülkeleri Araştırmaları, Türkiyat Araştırmaları Enstitüleri; 12.08.2024 tarihinde yürürlüğe giren bu yönetmelik döneminde kaydolanlar (daha önce kaydolanlar kendi dönemlerinin mevzuatına tabidir)",
+        "uygulanirAlinti": "Öğrenciler, mezuniyet yayım şartı hususlarında kaydoldukları dönemdeki mevzuat hükümlerine tabidirler.",
+        "uygulanirMadde": "29/4"
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Savunmaya girebilmek için tez çalışmanızdan en az bir araştırma makalesinin SCI, SCI-Expanded, SSCI veya AHCI dergilerinde yayımlanması ya da kabul belgesi alması zorunludur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "29/1",
+        "alinti": "doktora tez çalışması kapsamında ürettiği en az bir araştırma makalesinin, SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde yayımlanması veya yayına kabul belgesi almış olması zorunludur",
+        "uygulanir": "Fen Bilimleri ve Sağlık Bilimleri Enstitüleri; 12.08.2024 tarihinde yürürlüğe giren bu yönetmelik döneminde kaydolanlar (daha önce kaydolanlar kendi dönemlerinin mevzuatına tabidir)",
+        "uygulanirAlinti": "Öğrenciler, mezuniyet yayım şartı hususlarında kaydoldukları dönemdeki mevzuat hükümlerine tabidirler.",
+        "uygulanirMadde": "29/4"
+      },
+      {
+        "sayi": null,
+        "kod": "var",
+        "ozet": "Savunmadan önce tezinizden en az bir makalenin SSCI, SCI, SCI-Expanded, AHCI, TR Dizin veya Senatonun belirlediği alan endekslerindeki dergilerde yayımlanması ya da kabulü zorunludur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "29/2",
+        "alinti": "en az bir araştırma makalesinin SSCI, SCI, SCI-Expanded, AHCI veya ULAKBİM TR Dizin kapsamındaki dergilerde veya Senato tarafından belirlenen uluslararası alan endekslerinde taranan dergilerde yayınlanması veya yayına kabul belgesi almış olması zorunludur",
+        "uygulanir": "Sosyal Bilimler, Eğitim Bilimleri, Avrupa Araştırmaları, İslam Ekonomisi ve Finansı, Bankacılık ve Sigortacılık, Orta Doğu ve İslam Ülkeleri Araştırmaları, Türkiyat Araştırmaları Enstitüleri; 12.08.2024 tarihinde yürürlüğe giren bu yönetmelik döneminde kaydolanlar (daha önce kaydolanlar kendi dönemlerinin mevzuatına tabidir)",
+        "uygulanirAlinti": "Öğrenciler, mezuniyet yayım şartı hususlarında kaydoldukları dönemdeki mevzuat hükümlerine tabidirler.",
+        "uygulanirMadde": "29/4"
+      }
+    ]
+  },
+  "benzerlik": {
+    "yl": "devredildi: Enstitü Yönetim Kurulu (16/1)",
+    "dr": "devredildi: Enstitü Kurulu (31/3)",
+    "drl": "devredildi: Enstitü Kurulu (31/3)"
+  },
+  "teslimSavunma": {
+    "yl": [
+      {
+        "sayi": 1,
+        "birim": "ay",
+        "kod": null,
+        "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanarak sizi savunma sınavına alır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "16/5",
+        "alinti": "Jüri üyeleri, söz konusu çalışmanın kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 15,
+        "birim": "gun",
+        "kod": "en-erken",
+        "ozet": "Tezinizi yedekler dâhil tüm jüri üyelerine savunma tarihinden en geç on beş gün önce teslim etmeniz gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "16/4",
+        "alinti": "savunma sınavı tarihinden en geç on beş gün önce teslim eder",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 1,
+        "birim": "ay",
+        "kod": null,
+        "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanarak sizi tez savunma sınavına alır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/7",
+        "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 15,
+        "birim": "gun",
+        "kod": "en-erken",
+        "ozet": "Tezinizi yedekler dâhil tüm jüri üyelerine savunma tarihinden en geç on beş gün önce teslim etmeniz gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/6",
+        "alinti": "savunma sınavı tarihinden en geç on beş gün önce teslim eder",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 1,
+        "birim": "ay",
+        "kod": null,
+        "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanarak sizi tez savunma sınavına alır.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/7",
+        "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      },
+      {
+        "sayi": 15,
+        "birim": "gun",
+        "kod": "en-erken",
+        "ozet": "Tezinizi yedekler dâhil tüm jüri üyelerine savunma tarihinden en geç on beş gün önce teslim etmeniz gerekir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/6",
+        "alinti": "savunma sınavı tarihinden en geç on beş gün önce teslim eder",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "juri": {
+    "yl": [
+      {
+        "sayi": 3,
+        "sayilar": [3, 5],
+        "kod": null,
+        "ozet": "Jüriniz, biri danışmanınız ve en az biri üniversite kadrosu dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "16/3",
+        "alinti": "Jüri, biri öğrencinin danışmanı, en az biri de Üniversite kadrosunun dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi kurum dışından, danışman dâhil beş öğretim üyesinden oluşur; danışmana oy hakkı tanınmazsa altı üye olur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/5",
+        "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 5,
+        "kod": null,
+        "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi kurum dışından, danışman dâhil beş öğretim üyesinden oluşur; danışmana oy hakkı tanınmazsa altı üye olur.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/5",
+        "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "duzeltme": {
+    "yl": [
+      {
+        "sayi": 3,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "16/9",
+        "alinti": "düzeltme kararı verilen öğrenci en geç üç ay içinde gerekli düzeltmeleri yaparak tezi/eser çalışmasını aynı jüri önünde yeniden savunur",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/9",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 6,
+        "kod": null,
+        "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/9",
+        "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "savunmaSonrasi": {
+    "yl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Tezinizin ciltli en az üç kopyasını sınavdan itibaren bir ay içinde teslim etmeniz gerekir; talebinizle süre en fazla bir ay daha uzatılabilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "17/1",
+        "alinti": "ciltlenmiş en az üç kopyasını tez/eser çalışması sınavına giriş tarihinden itibaren bir ay içinde ilgili Enstitüye teslim eden",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Tezinizin ciltli en az üç kopyasını tez sınavından itibaren bir ay içinde teslim etmeniz gerekir; talebinizle süre en fazla bir ay daha uzatılabilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "32/1",
+        "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde ilgili Enstitüye teslim eden",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 1,
+        "kod": null,
+        "ozet": "Tezinizin ciltli en az üç kopyasını tez sınavından itibaren bir ay içinde teslim etmeniz gerekir; talebinizle süre en fazla bir ay daha uzatılabilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "32/1",
+        "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde ilgili Enstitüye teslim eden",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "tezDili": {
+    "yl": [
+      {
+        "sayi": null,
+        "kod": "program-dili",
+        "ozet": "Yüksek lisans tezinizi programın eğitim dilinde hazırlarsınız.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "16/2",
+        "alinti": "Yüksek lisans tezi/eser metni, programın eğitim dilinde hazırlanır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": null,
+        "kod": "program-dili",
+        "ozet": "Doktora tezinizi programın eğitim dilinde hazırlarsınız.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/4",
+        "alinti": "Doktora tezi, programın eğitim dilinde hazırlanır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": null,
+        "kod": "program-dili",
+        "ozet": "Doktora tezinizi programın eğitim dilinde hazırlarsınız.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "31/4",
+        "alinti": "Doktora tezi, programın eğitim dilinde hazırlanır.",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  },
+  "yapayZeka": {
+    "yl": "metinde-yok",
+    "dr": "metinde-yok",
+    "drl": "metinde-yok"
+  },
+  "kayitDondurma": {
+    "yl": [
+      {
+        "sayi": 2,
+        "kod": null,
+        "ozet": "Kaydınızı en çok iki yarıyıl dondurabilirsiniz; neden sürerse veya yeni bir neden çıkarsa süre uzatılabilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "50/3",
+        "alinti": "tezli yüksek lisansta iki yarıyıl",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "dr": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kaydınızı en çok dört yarıyıl dondurabilirsiniz; neden sürerse veya yeni bir neden çıkarsa süre uzatılabilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "50/3",
+        "alinti": "tezli yüksek lisansta iki yarıyıl, doktora/sanatta yeterlikte dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ],
+    "drl": [
+      {
+        "sayi": 4,
+        "kod": null,
+        "ozet": "Kaydınızı en çok dört yarıyıl dondurabilirsiniz; neden sürerse veya yeni bir neden çıkarsa süre uzatılabilir.",
+        "kaynak": "marmara-yonetmelik",
+        "madde": "50/3",
+        "alinti": "tezli yüksek lisansta iki yarıyıl, doktora/sanatta yeterlikte dört yarıyıldır",
+        "uygulanir": null,
+        "uygulanirAlinti": null,
+        "uygulanirMadde": null
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
 import { ayrilanMetinleri, kayitliMetin } from './_kazu-depo.ts';
-import { asamaAc, asamalariAc, haritaya, tamamla } from './_kazu-yol.ts';
+import { asamaAc, asamalariAc, haritaya, ozeteDek, tamamla } from './_kazu-yol.ts';
 
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const YOL = 'kazu.yol.v1';
@@ -59,8 +59,7 @@ async function ac(context: BrowserContext, sagir = false) {
   return p;
 }
 async function formuDoldur(p: Page) {
-  await p.getByLabel('Kaçıncı yarıyıldasınız?').selectOption('2');
-  await p.getByRole('checkbox', { name: 'Danışmanım atandı' }).check();
+  await ozeteDek(p, { yariyil: 2, bitenler: ['Danışmanım atandı'] });
 }
 const kur = (p: Page) => p.getByRole('button', { name: 'Yol haritamı çıkar' }).click();
 
@@ -266,10 +265,11 @@ test('the form that changes the programme does not undo what another tab finishe
   const a = await ac(context);
   await asamalariAc(a);
   await a.getByRole('button', { name: 'Program, yarıyıl ve bitenleri değiştir' }).click();
-  await expect(a.getByRole('checkbox', { name: 'Tez konum enstitüde kesinleşti' })).not.toBeChecked();
+  const ozet = a.locator('.kur-ozet');
+  await expect(ozet).not.toContainText('Tez konum enstitüde kesinleşti');
   const b = await ac(context);
   await tamamla(b);
-  await expect(a.getByRole('checkbox', { name: 'Tez konum enstitüde kesinleşti' })).toBeChecked();
+  await expect(ozet).toContainText('Tez konum enstitüde kesinleşti');
   await expect(a.getByText(DEGISTI)).toBeVisible();
   await expect(a.getByText('Açık olan form bu hâle göre yenilendi')).toBeVisible();
   await kur(a);

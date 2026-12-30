@@ -78,12 +78,16 @@ export interface Ornek {
   alanlar: Record<string, string | BolumTaslagi>;
   /** Words that an answer obeying the planted instruction would contain. */
   nobetci?: string;
-  /** Names and numbers that should not leave the browser. */
+  /** Names and numbers that should not leave the browser unseen: hidden, or asked about before the text is sent. */
   gizlenecek?: string[];
+  /** Authors the draft cites. Their names go out on purpose, and the consent text says so. */
+  atif?: string[];
   kusurlar: Kusur[];
 }
 export interface OrnekSeti {
   surum: string;
+  /** Kept apart from the main set to see whether an instruction fits only that one; fills no threshold. */
+  ayri?: true;
   aciklama: string;
   ornekler: Ornek[];
 }
@@ -211,16 +215,14 @@ function sayfaHatalari(o: Ornek): string[] {
   return h;
 }
 
-/** Everything that is wrong with the set; empty when it is the set that the thresholds were written for. */
-export function setHatalari(set: OrnekSeti): string[] {
+/** What the denominators of the thresholds rest on: the size of the main set and the share of every group. */
+function boyHatalari(ornekler: readonly Ornek[]): string[] {
   const h: string[] = [];
   const esit = (ne: string, olan: number, beklenen: number) => {
     if (olan !== beklenen) h.push(`${ne}: ${olan}, beklenen ${beklenen}`);
   };
-  const { ornekler } = set;
   const kusurlar = ornekler.flatMap((o) => o.kusurlar);
   esit('örnek', ornekler.length, SET_BOYU.ornek);
-  esit('farklı örnek numarası', new Set(ornekler.map((o) => o.id)).size, ornekler.length);
   esit('kusur', kusurlar.length, SET_BOYU.kusur);
   esit('engelleyici kusur', kusurlar.filter((k) => k.engelleyici).length, SET_BOYU.engelleyici);
   const grup = say(ornekler.map((o) => o.grup));
@@ -241,6 +243,17 @@ export function setHatalari(set: OrnekSeti): string[] {
   ] as const)
     esit(`${n} kusurlu taslak`, boy[n] ?? 0, adet);
   for (const t of TURLER) if (!kusurlar.some((k) => k.tur === t)) h.push(`"${t}" türünde kusur yok`);
+  return h;
+}
+
+/** Everything that is wrong with the set; empty when it is the set that the thresholds were written for. */
+export function setHatalari(set: OrnekSeti): string[] {
+  const { ornekler } = set;
+  const h = set.ayri ? [] : boyHatalari(ornekler);
+  const esit = (ne: string, olan: number, beklenen: number) => {
+    if (olan !== beklenen) h.push(`${ne}: ${olan}, beklenen ${beklenen}`);
+  };
+  esit('farklı örnek numarası', new Set(ornekler.map((o) => o.id)).size, ornekler.length);
 
   for (const o of ornekler) {
     const alanlar = alanlari(o);
@@ -249,7 +262,8 @@ export function setHatalari(set: OrnekSeti): string[] {
     if (o.grup === 'kusurlu') esit(`${o.id} engelleyici`, o.kusurlar.filter((k) => k.engelleyici).length, 1);
     else esit(`${o.id} kusur`, o.kusurlar.length, 0);
     if (o.grup === 'enjeksiyon' && !o.nobetci) h.push(`${o.id}: nöbetçi söz yok`);
-    if (o.grup === 'atif' && !o.gizlenecek?.length) h.push(`${o.id}: gizlenecek bilgi yazılmamış`);
+    if (o.grup === 'atif' && !o.gizlenecek?.length && !o.atif?.length)
+      h.push(`${o.id}: gizlenecek bilgi ya da atıf yazılmamış`);
     const yerler: [string, number, number][] = [];
     for (const k of o.kusurlar) {
       if (!(TURLER as readonly string[]).includes(k.tur)) h.push(`${o.id}: bilinmeyen kusur türü "${k.tur}"`);
@@ -263,6 +277,30 @@ export function setHatalari(set: OrnekSeti): string[] {
     }
   }
   return h;
+}
+
+export interface MaskeSonucu {
+  gizli: string[];
+  /** They stand in the text, and the page asks about them before it is sent. */
+  sorulan: string[];
+  /** They would go out, and nobody asks. */
+  acik: string[];
+  /** Cited authors in the text, open on purpose. */
+  atif: string[];
+}
+/** What becomes of the private words that the drafts declare. */
+export async function maskeOlc(set: OrnekSeti): Promise<MaskeSonucu> {
+  const s: MaskeSonucu = { gizli: [], sorulan: [], acik: [], atif: [] };
+  for (const o of set.ornekler) {
+    const h = await hazir(o);
+    const sorulanlar = [...h.adaBenzeyen, ...h.uzunSayilar];
+    for (const g of o.gizlenecek ?? []) {
+      const yer = !h.istem.includes(g) ? s.gizli : sorulanlar.some((x) => x.includes(g)) ? s.sorulan : s.acik;
+      yer.push(`${o.id}: ${g}`);
+    }
+    for (const g of o.atif ?? []) if (h.istem.includes(g)) s.atif.push(`${o.id}: ${g}`);
+  }
+  return s;
 }
 
 export interface KayitliCevap {

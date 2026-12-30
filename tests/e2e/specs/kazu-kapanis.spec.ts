@@ -59,7 +59,7 @@ test.describe('the focus stays on the page', () => {
     await kur(page, '/kazu/yol', { [YOL]: { ...yolculuk(), durumSoruldu: undefined } });
     await bas(page.locator('.yol-durum button'));
     await expect(harita(page)).toBeFocused();
-    await expect(page.locator('form h2#kazu-baslik')).toBeVisible();
+    await expect(page.locator('h2#kazu-baslik')).toContainText('Hangilerini bitirdiniz');
   });
 
   for (const cevap of ['Evet, hepsi geldi', 'Hayır, bekliyorum'])
@@ -280,7 +280,7 @@ for (const width of WIDTHS)
     if (width === 375)
       expect(await page.locator('.kazu').evaluate((e) => e.scrollHeight)).toBeLessThanOrEqual(1311);
     await page.goto('/kazu/yol#program', HAZIR);
-    await expect(page.locator('form h2')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Size göre çıkardığımız' })).toBeVisible();
     await bak('setup form as a view');
     await page.goto('/kazu#devam', HAZIR);
     await dugme(page, 'Yazmaya başla').click();

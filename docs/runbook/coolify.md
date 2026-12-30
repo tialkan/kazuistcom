@@ -61,11 +61,12 @@ geri alma bir değişkeni eski sha'ya çevirmektir (`geri-alma.md`).
 
 ## Bakım sayfası (FR-105)
 
-`maintenance` hizmeti yığındadır, konteyner adı `kazuist-maintenance`. Traefik dinamik yapılandırması
-(`infra/maintenance/traefik-dynamic.yml`) Servers > localhost > Proxy > Dynamic Configurations'a eklenir; `HOST` web'in
-alan adıdır. web router'ına `kazuist-maintenance@file` ara katmanı web hizmetinin etiketleriyle eklenir (yönlendirici
-adı kurulum günü okunur). Test: `docker stop <web>`; `curl -s -o /dev/null -w '%{http_code}' https://<alan>/` 503 ve
-gövdede "bakımda"; Coolify > Restart ile web döner, 200.
+`maintenance` hizmeti yığındadır. Traefik ona hizmet adıyla ulaşır (`http://maintenance:8080`); Coolify kap adlarını her
+dağıtımda değiştirir. Dinamik yapılandırma (`infra/maintenance/traefik-dynamic.yml`) ilk Deploy'dan önce eklenir, `HOST` web'in alan
+adıdır (`ilk-kurulum.md`, "Bakım sayfası"). web'i ara katmana compose dosyasındaki `coolify.traefik.middlewares` etiketi bağlar.
+
+Test: `docker stop <web>`; sayfanın gövdesinde "bakımda" yazar. Durum kodu kap listeden düşünce 503, web hâlâ yönlendiricideyken
+502'dir. `docker start <web>` ile 200 döner. Bakım kabı erişim ve hata günlüğü yazmaz.
 
 ## Docker temizliği
 

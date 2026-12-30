@@ -60,6 +60,14 @@ describe('variants of the instruction', () => {
         );
   });
 
+  it('does not bring up "yes or no" at all: the model repeated it to the student either way', () => {
+    for (const g of GOREV) expect(sistemMetni(g, true)).not.toMatch(/evet|hayır/iu);
+  });
+
+  it('says that a filled footnote needs no filling', () => {
+    expect(sistemMetni('bolum2', true)).toContain('doldurulmasını isteme');
+  });
+
   it('goes along with the request it was prepared for', async () => {
     const alan = [
       { ad: 'itiraz', etiket: 'İtiraz', metin: 'Örneklem küçük olduğu için sonuç rastlantı olabilir.' },

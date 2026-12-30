@@ -161,6 +161,9 @@ services:
     restart: unless-stopped
     labels:
       kazuist.service: web
+      # Coolify adds it to the router it makes for web. The middleware must exist before the first Deploy: Traefik leaves out
+      # a router whose middleware is missing (infra/maintenance/traefik-dynamic.yml).
+      coolify.traefik.middlewares: kazuist-maintenance@file
     # Coolify: Domains > web > https://<host>:3000 (the proxy routes to container port 3000).
     expose:
       - '3000'
@@ -176,6 +179,8 @@ services:
       KAZUIST_MODULLER: ${KAZUIST_MODULLER:-}
       # 1 lets students keep /kazu drafts in their account; stays empty until the legal texts are ready (ADR-0042).
       KAZUIST_KAZU_HESAP: ${KAZUIST_KAZU_HESAP:-}
+      # 0 closes Kazu's comments, a labelled trial (ADR-0049); empty is open.
+      KAZUIST_KAZU_YORUM: ${KAZUIST_KAZU_YORUM:-}
       # Accounts (ADR-0049): only 1 opens them; empty answers 404 on sign in, account and payment pages and on every
       # endpoint but health and version. The release without accounts has its own file, docker-compose.hesapsiz.yml.
       KAZUIST_HESAP: ${KAZUIST_HESAP:-}
@@ -394,12 +399,11 @@ services:
         max-size: 10m
         max-file: '5'
 
-  # Static maintenance page (FR-105). Traefik reaches it by container name from the dynamic configuration
+  # Static maintenance page (FR-105). Traefik reaches it by service name from the dynamic configuration
   # infra/maintenance/traefik-dynamic.yml; it never gets a domain of its own.
   maintenance:
     image: ${KAZUIST_IMAGE_PREFIX:-ghcr.io/tialkan/kazuist}-maintenance:${KAZUIST_IMAGE_TAG:-main}
     pull_policy: ${KAZUIST_PULL_POLICY:-always}
-    container_name: kazuist-maintenance
     restart: unless-stopped
     labels:
       kazuist.service: maintenance

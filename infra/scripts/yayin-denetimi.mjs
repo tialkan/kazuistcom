@@ -5,17 +5,19 @@
  * draft it writes lives and dies in its own browser. The scheduled trial (.github/workflows/canli-deneme.yml) runs a part.
  *
  *   node infra/scripts/yayin-denetimi.mjs https://<adres> --surum <sha> [--yayin] [--dizin-acik]
- *                                         [--yalniz a,b] [--atla a,b]
+ *                                         [--yorum-kapali] [--yalniz a,b] [--atla a,b]
  *
  *   --surum       commit the address must serve
  *   --yayin       launch day: a legal text that is still a draft is a failure
  *   --dizin-acik  the site is meant to be open to search engines (KAZUIST_DIZIN=1); without it, closed
+ *   --yorum-kapali  Kazu's comments are meant to be closed (KAZUIST_KAZU_YORUM=0): the key page must answer 404
  *
- * Exit code 0 only when every check that was asked for passed: what could not be measured has not passed.
+ * Exit code 0 only when every check that was asked for passed: what could not be measured has not passed, and neither has
+ * a run that measured nothing.
  */
 /* global AbortSignal, fetch */
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -40,12 +42,18 @@ const LEGAL_CLOSED = ['acik-riza', 'iade-ve-kredi', 'on-bilgilendirme', 'mesafel
 /** Works for the visitor but says nothing to a searcher: never in an index. */
 const KEY_PAGE = '/hesap/yz-anahtari';
 const DESK = ['/kazu', '/kazu/yol', '/kazu/konu'];
-const PAGES = ['/', ...DESK, '/rehberler', '/fiyatlar', '/hukuki', KEY_PAGE];
+const OPEN_PAGES = ['/', ...DESK, '/rehberler', '/fiyatlar', '/hukuki'];
+const pages = (opts) => (opts.yorumKapali ? OPEN_PAGES : [...OPEN_PAGES, KEY_PAGE]);
 const CLOSED = [
   ...['/giris', '/kayit', '/parola-sifirla', '/hesap', '/hesap/kvkk', '/odeme'].map((p) => ['GET', p]),
   ...['/api/v1/me', '/api/auth/get-session', '/api/v1/prices'].map((p) => ['GET', p]),
   ...['/api/auth/sign-up/email', '/api/v1/kvkk-requests/guest', '/api/v1/takedown-requests'].map((p) => [
     'POST',
+    p,
+  ]),
+  // Modules that stay out of this release (ADR-0047, ADR-0038).
+  ...['/ara', '/yazma', '/tespit', '/kaydettiklerim', '/pratik', '/kalemcik', '/atif-agi'].map((p) => [
+    'GET',
     p,
   ]),
 ];
@@ -102,13 +110,14 @@ const metaRobots = (html) => /<meta name="robots" content="([^"]*)"/.exec(html)?
 const CHECKS = {
   compose: {
     ad: 'Compose dosyası: web ve bakım, gizli değer yok',
-    run() {
+    run({ opts }) {
+      const source = opts.compose ?? COMPOSE;
       const dir = mkdtempSync(join(tmpdir(), 'yayin-denetimi-'));
       try {
-        let file = COMPOSE;
+        let file = source;
         try {
           const env = { ...process.env, KAZUIST_ENV: 'production', APP_URL: 'https://kazuist.com' };
-          const args = ['compose', '-f', COMPOSE, 'config', '--format', 'json'];
+          const args = ['compose', '-f', source, 'config', '--format', 'json'];
           const json = execFileSync('docker', args, { env, stdio: ['ignore', 'pipe', 'pipe'] });
           file = join(dir, 'compose.json');
           writeFileSync(file, json);
@@ -121,25 +130,28 @@ const CHECKS = {
             throw new NotMeasured('Docker ya da PyYAML gerekir');
           }
         }
-        try {
-          execFileSync('python3', [join(ROOT, 'infra/scripts/compose-env-check.py'), '--hesapsiz', file], {
-            stdio: ['ignore', 'pipe', 'pipe'],
-          });
-          return [];
-        } catch (e) {
-          return String(e.stdout).trim().split('\n').slice(0, -1);
-        }
+        // A check that crashed or never started exits like one that found something; only its last line tells them apart.
+        const check = [join(ROOT, 'infra/scripts/compose-env-check.py'), '--hesapsiz', file];
+        const { stdout } = spawnSync('python3', check, { encoding: 'utf8' });
+        const lines = (stdout ?? '').trim().split('\n');
+        if (lines.pop() !== `hesapsiz: ${lines.length} problems`)
+          throw new NotMeasured('compose-env-check.py sonuç vermedi (python3 kurulu mu?)');
+        return lines;
       } finally {
         rmSync(dir, { recursive: true });
       }
     },
   },
   metin: {
-    ad: 'Dokuz hukuki metinde açık yer tutucu yok (yerel depo)',
-    run: () =>
+    ad: 'Dokuz hukuki metinde açık yer tutucu yok (beklenen commit)',
+    run: ({ opts }) =>
       LEGAL.flatMap((slug) => {
-        const text = readFileSync(join(ROOT, `content/hukuki/tr/${slug}.md`), 'utf8');
-        const open = new Set(text.match(/\{\{[^}]*\}\}|\[DOĞRULANACAK/g));
+        // The commit that is served, not the files here: a correction that was not deployed is not on the site.
+        const file = `${opts.surum}:content/hukuki/tr/${slug}.md`;
+        const { status, stdout } = spawnSync('git', ['-C', ROOT, 'show', file], { encoding: 'utf8' });
+        if (status !== 0)
+          throw new NotMeasured('--surum ile verilen commit bu depoda okunamadı (git fetch origin)');
+        const open = new Set(stdout.match(/\{\{[^}]*\}\}|\[DOĞRULANACAK/g));
         return open.size ? [`${slug}: ${[...open].join(', ')}`] : [];
       }),
   },
@@ -195,10 +207,10 @@ const CHECKS = {
     },
   },
   kapali: {
-    ad: 'Hesap, ödeme ve form uçları 404',
-    async run({ http }) {
+    ad: 'Hesap, ödeme, form uçları ve kapalı modüller 404',
+    async run({ http, opts }) {
       const out = [];
-      for (const [method, path] of CLOSED) {
+      for (const [method, path] of opts.yorumKapali ? [...CLOSED, ['GET', KEY_PAGE]] : CLOSED) {
         const r = await http.get(path, method);
         if (r.status !== 404) out.push(`${method} ${path} ${r.status}`);
       }
@@ -233,7 +245,7 @@ const CHECKS = {
       const robots = (await http.ok('/robots.txt')).text;
       // A page whose crawling is forbidden cannot show its noindex.
       if (/^Disallow: \/$/m.test(robots)) out.push('robots.txt bütün siteyi kapatıyor');
-      for (const path of PAGES) {
+      for (const path of pages(opts)) {
         const r = await http.ok(path);
         const closed = { başlık: r.headers.get('x-robots-tag') ?? '', etiket: metaRobots(r.text) };
         for (const [where, v] of Object.entries(closed)) {
@@ -252,15 +264,15 @@ const CHECKS = {
   },
   cerez: {
     ad: 'Hiçbir yanıt çerez yazmıyor',
-    async run({ http }) {
-      for (const path of [...PAGES, ...LEGAL.map((s) => `/hukuki/${s}`)]) await http.ok(path);
+    async run({ http, opts }) {
+      for (const path of [...pages(opts), ...LEGAL.map((s) => `/hukuki/${s}`)]) await http.ok(path);
       return http.cookies.map((k) => `${k} çerez yazıyor`);
     },
   },
   gezinti: {
     ad: 'Tarayıcıda gezinti: dış istek 0, çerez 0',
     browser: true,
-    async run({ page, base, paths = [...PAGES, ...LEGAL.map((s) => `/hukuki/${s}`)] }) {
+    async run({ page, base, opts, paths = [...pages(opts), ...LEGAL.map((s) => `/hukuki/${s}`)] }) {
       const outside = new Set();
       page.on('request', (r) => {
         const u = new URL(r.url());
@@ -310,7 +322,25 @@ const CHECKS = {
         });
         await step('/kazu/yol açılmadı', async () => {
           await page.goto(new URL('/kazu/yol', base).href);
-          await page.getByRole('button', { name: 'Yol haritamı çıkar' }).waitFor();
+          await page.getByRole('button', { name: 'Evet, konum belli' }).click();
+        });
+        await step('yol haritası çıkmadı', async () => {
+          // One question per screen; "Şimdi geç" skips the optional ones, however many there are.
+          await page.getByRole('button', { name: /^Tezli yüksek lisans/ }).click();
+          await page.getByRole('button', { name: '1. yarıyıl', exact: true }).click();
+          const none = page.getByRole('checkbox', { name: 'Hiçbiri' });
+          const skip = page.getByRole('button', { name: 'Şimdi geç' });
+          const last = page.getByRole('button', { name: 'Yol haritamı çıkar' });
+          for (let i = 0; i < 10; i++) {
+            await none.or(skip).or(last).first().waitFor();
+            if (await last.isVisible()) break;
+            if (await none.isVisible()) {
+              await none.check();
+              await page.getByRole('button', { name: 'Devam et' }).click();
+            } else await skip.click();
+          }
+          await last.click();
+          await last.waitFor({ state: 'hidden' });
         });
         return [];
       } catch (e) {
@@ -323,7 +353,7 @@ export const NAMES = Object.keys(CHECKS);
 
 /** Rows of the checklist that no visitor can see. */
 const BY_HAND = [
-  '1: günlüklerde yönetici IP\'si ve "Erişim günlüğü" komutu',
+  '1: günlüklerde yönetici IP\'si, web durdurulmuşken de; "Erişim günlüğü" komutu',
   '3: anahtar denenince isteğin yalnız openrouter.ai adresine gitmesi',
   '5: sunucudaki kaplar ve birimler',
   '6: sunucunun konumu',
@@ -391,6 +421,7 @@ function options(argv) {
     if (a === '--surum') opts.surum = argv[++i];
     else if (a === '--yayin') opts.yayin = true;
     else if (a === '--dizin-acik') opts.dizinAcik = true;
+    else if (a === '--yorum-kapali') opts.yorumKapali = true;
     else if (a === '--yalniz') opts.names = list(argv[++i]);
     else if (a === '--atla') {
       const skip = list(argv[++i]);
@@ -421,7 +452,7 @@ async function main() {
   console.log(`\nElle bakılacak satırlar (bölüm 7):\n${BY_HAND.map((r) => `  ${r}`).join('\n')}`);
   const count = (s) => rows.filter((r) => r.sonuc === s).length;
   console.log(`\n${count('geçti')} geçti, ${count('geçmedi')} geçmedi, ${count('ölçülemedi')} ölçülemedi`);
-  return count('geçti') === rows.length ? 0 : 1;
+  return rows.length && count('geçti') === rows.length ? 0 : 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
