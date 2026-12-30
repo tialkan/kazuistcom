@@ -60,6 +60,8 @@ test('a failed save is said, never shown as saved', async ({ page }) => {
 test('the panel keeps its work and the check follows the text', async ({ page }) => {
   await basla(page, 'Panel taslağı');
   const panel = page.getByRole('complementary', { name: 'Kazu' });
+  // The text takes the focus as it opens; a fill that began before that would land in the text.
+  await expect(page.getByRole('textbox', { name: 'Metin' })).toBeFocused();
   await panel
     .getByRole('textbox', { name: 'Bir cümlelik cevabınız ne?' })
     .fill('Bilgilendirme tek başına yetmez.');
