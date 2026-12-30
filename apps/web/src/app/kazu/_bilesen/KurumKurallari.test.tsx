@@ -111,6 +111,14 @@ describe('a rule on the screen', () => {
     expect(acilan).toContain(K.sozYuklenemedi);
     expect(acilan).toContain('href="https://ornek.example/y"');
   });
+  it('does not part the students over the subjects of every semester, which hold side by side', () => {
+    const iki = [deger, { ...deger, uygulanir: { kime: 'Burslu öğrenciler' } }];
+    expect(bas(deger, { degerler: iki })).toContain(K.ayrim);
+    const konular = bas(deger, { alan: 'herYariyil', degerler: iki });
+    expect(konular).not.toContain(K.ayrim);
+    expect(konular).toContain(K.kosulluKonu);
+    expect(konular).toContain('Burslu öğrenciler');
+  });
   it('names the institutes with a rule of their own, and quotes what an unclear cell rests on', () => {
     expect(bas(deger, { ayri: ['Fen Bilimleri Enstitüsü'] })).toContain('Fen Bilimleri Enstitüsü');
     const html = bas(deger, {

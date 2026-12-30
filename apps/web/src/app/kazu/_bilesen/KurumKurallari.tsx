@@ -62,7 +62,7 @@ const sayisi = (g: KuralGorunumu) =>
       ? K.sayac.ulusal
       : K.sayac.yok
     : g.degerler.length > 1
-      ? doldur(K.sayac.var, { n: g.degerler.length })
+      ? doldur(g.alan === HER_YARIYIL ? K.sayac.konu : K.sayac.var, { n: g.degerler.length })
       : K.sayac.tek;
 
 /** Quotations of the other articles a sentence rests on. */
@@ -186,7 +186,10 @@ export function Kural({
     'ulusal' in A && g.ulusal ? { metin: doldur(A.ulusal, { n: g.ulusal[0] }), m: g.ulusal[1] } : null;
   return (
     <div className="kural">
-      {g.degerler.some((d) => d.uygulanir) ? <p>{g.degerler.length > 1 ? K.ayrim : K.kosullu}</p> : null}
+      {/* The texts of every semester are different subjects that hold together, not one rule for each group of students. */}
+      {g.degerler.some((d) => d.uygulanir) ? (
+        <p>{g.alan === HER_YARIYIL ? K.kosulluKonu : g.degerler.length > 1 ? K.ayrim : K.kosullu}</p>
+      ) : null}
       {g.degerler.map((d, i) => {
         const kaynak = u?.kaynaklar.find((x) => x.id === d.kaynak);
         const herkes = !d.uygulanir && !d.birimler;

@@ -1972,7 +1972,8 @@
         "tek": "1 metin",
         "ulusal": "ulusal sınır",
         "sonuc": "ilişik kesme var",
-        "yok": "sorulacak"
+        "yok": "sorulacak",
+        "konu": "{n} konu"
       },
       "sorular": {
         "baslik": "Enstitünüze soracaklarınız",
@@ -2121,7 +2122,8 @@
       "oburKosullar": "Öbür koşullar ({n})",
       "ilisikNe": "İlişik kesilmesi, öğrenciliğinizin sona ermesi demektir.",
       "sozYukleniyor": "Metnin kendi sözü yükleniyor.",
-      "sozYuklenemedi": "Metnin kendi sözü yüklenemedi. Kuralı kaynağından okuyabilirsiniz:"
+      "sozYuklenemedi": "Metnin kendi sözü yüklenemedi. Kuralı kaynağından okuyabilirsiniz:",
+      "kosulluKonu": "Bu konulardan bazıları her öğrenciye uygulanmaz; kime uygulandığı altında yazıyor."
     },
     "konulu": {
       "is": "Konunuzu, sorunuzu ve elinizdeki kaynağı danışman adayına götürecek biçimde birkaç cümleyle yazın."
