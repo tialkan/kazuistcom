@@ -32,4 +32,5 @@ Ek (dal tez-danismani/kucukler), aynı dosyada:
 - `juri.ret.once`, `gecen.*`, `kurum.ayrim`, `kosullu`, `kayitSor`: değişmedi. Kesin hüküm yok, hak uyarısı duruyor.
 - `onamBilgi`: YÖK Etik Yönergesi m. 4/2-g ile uyuşuyor. `onamVeli` ve `onamKayit` düzeltildi: "Yoksa işaretleyin", onayı
   hazırlamamış öğrenciye kutuyu işaretletebilirdi.
-- "Bakanlığın okul ya da kurumu": anlam korunuyor. Bakanlık yönergesi bu okumada yeniden açılmadı.
+- `izin.meb.baslik`: "Bakanlığının okulu" yerine yeniden "Bakanlığa bağlı okul" yazıldı; öbür izin metinleri de böyle der ve kısa
+  hâli daha dar okunabilirdi. Bakanlık yönergesi bu okumada yeniden açılmadı.
