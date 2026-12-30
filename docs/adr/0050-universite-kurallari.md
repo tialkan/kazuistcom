@@ -38,3 +38,5 @@ kuraldan iyidir.
 - Madde 6: tek parça, öğrenci üniversitesinin adını yazmaya başlayınca ya da kayıtlı bir seçim varken istenir; soruyu geçen öğrenci
   yalnız ad listesini indirir. Yalnız seçilen üniversiteyi indirmek seçimi sunucuya bildirirdi, bu yüzden yapılmadı. Sunucu bir üniversite seçildiğini
   anlayabilir, hangisi olduğunu anlayamaz; e2e üç ayrı seçimde aynı isteklerin gittiğini denetler.
+- Haritada kuralın cümlesi ve ilişik sonucu açık, koşullar "Koşulları gör (n)" altında kapalıdır; kuralın ait olduğu soru ekranında açıktır.
+  Bütün kurallar sayfasında yalnız öğrencinin şimdiki aşamasının kuralları açık başlar. İlişik uyarısı kapalı kartın başlığında da yazar.

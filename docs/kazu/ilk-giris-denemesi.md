@@ -64,3 +64,12 @@ sayıyı büyütür. Dördünde de işin düğmesi kaydırmadan görünür (alt 
 - Aşamaların ne kadar süreceği yazılmaz: yönetmelikteki en geç tarihlerin dışında dayanağımız yoktur.
 
 Kalıcı test: `tests/e2e/specs/kazu-ilk-giris.spec.ts`.
+
+## İkinci yürüyüşten sonra (30 Aralık 2026)
+
+Bağımsız yürüyüşün on dört bulgusu düzeltildi. Yukarıdaki "aşama n / t" yazıları artık "t aşamadan n'i tamam" biçimindedir. Düzeltilmiş
+sürüm dört öğrenciyle baştan sona yeniden yüründü (robotla, 390 px): yüksek lisans (kabul), ODTÜ'de doktora (düzeltme, ikinci savunma,
+kabul), izin bekleyen yüksek lisans (iki yarıyıl sonrasına alınan saatle, izin gelince sona kadar) ve savunmadan sonra düzeltme alan
+yüksek lisans (ikinci savunmanın kararını beklerken geri dönüş, sonra kabul). Dördü de sona vardı. Gerçek öğrenciyle denenmedi.
+
+Kalıcı test: `tests/e2e/specs/kazu-karar.spec.ts`.
