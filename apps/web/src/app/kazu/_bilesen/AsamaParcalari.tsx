@@ -19,7 +19,7 @@ import {
   type AsamaId,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
-import { doldur, gun, maddeli, metin, type AlanMetni } from './asama-metni.ts';
+import { doldur, maddeli, metin, type AlanMetni } from './asama-metni.ts';
 import { KazuyaSor } from './KazuyaSor.tsx';
 import { YontemDegisti } from './Yontem.tsx';
 
@@ -280,13 +280,12 @@ export function Tarih({
   etiket,
   deger,
   sonuc,
-  metin: m,
   onDegis,
 }: {
   etiket: string;
   deger: string;
+  /** What follows from the date, ready to read. */
   sonuc: string | null;
-  metin: string;
   onDegis: (v: string) => void;
 }) {
   return (
@@ -295,7 +294,7 @@ export function Tarih({
         <span>{etiket}</span>
         <input type="date" value={deger} onChange={(e) => onDegis(e.target.value)} />
       </label>
-      <p role="status">{sonuc ? doldur(m, { tarih: gun(sonuc) }) : null}</p>
+      <p role="status">{sonuc}</p>
     </div>
   );
 }

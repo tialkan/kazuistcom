@@ -6,6 +6,7 @@ import {
   isSirasi,
   insanlaDeney,
   izinGerekir,
+  konuBelli,
   metinMaddeleri,
   sayilmayan,
   sure,
@@ -88,6 +89,15 @@ export function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
       },
     };
   }
+  if (id === 'danisman') {
+    const m = Y.asama.danisman;
+    const gorunen = gorunenAlanlar(id, Object.keys(m.alan), y);
+    return {
+      ...m,
+      is: konuBelli(y) ? { ...m.is, '1': Y.konulu.is } : m.is,
+      alan: Object.fromEntries(Object.entries(m.alan).filter(([k]) => gorunen.includes(k))),
+    };
+  }
   return Y.asama[id];
 }
 /** The data stage of a student whose instrument was approved. A laboratory or a text still has its own first trial. */
@@ -141,9 +151,7 @@ export function sureMetni(
     ...(s.tur === 'kalan' ? { kalan: s.yariyil } : {}),
   });
   const ekler = [
-    ek && s.tur !== 'gecti'
-      ? doldur(a.id === 'savunma' ? Y.sure.eklendi : Y.sure.eklendiAra, { s: ek })
-      : '',
+    ek && s.tur !== 'gecti' ? doldur(a.id === 'savunma' ? Y.sure.eklendi : Y.sure.eklendiAra, { s: ek }) : '',
     sn.t === 'metin' ? Y.kurum.sure.metin : '',
   ].filter(Boolean);
   return {
@@ -174,4 +182,10 @@ export function sonGunMetni(
           tarih: gun(son),
         });
   return [m, sn.t === 'metin' ? Y.kurum.sure.metin : '', Y.kurum.tahmini].filter(Boolean).join(' ');
+}
+
+/** The last day the institute gave for the proposal of a master's: a date of the student, so nothing is calculated. */
+export function kurumSonucu(y: Yolculuk): string | null {
+  const t = ayEkle(y.alanlar['oneri.sonTarih'] ?? '', 0);
+  return t && doldur(Y.tarih.kurumSonuc, { tarih: gun(t) });
 }

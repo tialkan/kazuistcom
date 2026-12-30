@@ -52,7 +52,8 @@
     },
     "nerede": {
       "baslik": "Metniniz nerede durur?",
-      "metin": "Yazdıklarınız bu tarayıcıda saklanır, siz istemedikçe hiçbir yere gönderilmez. Kazu'nun yorumunu almak için kendi OpenRouter anahtarınızı kullanırsınız; ilk gönderimden önce size gidecek metni gösterir ve onayınızı ister. Üniversiteniz yapay zekâya izin vermiyorsa yorum istemeden adımlarla ve kontrol listeleriyle çalışırsınız."
+      "metin": "Yazdıklarınız bu tarayıcıda saklanır, siz istemedikçe hiçbir yere gönderilmez.",
+      "yorum": "Kazu'nun yorumunu almak için kendi OpenRouter anahtarınızı kullanırsınız; ilk gönderimden önce size gidecek metni gösterir ve onayınızı ister. Üniversiteniz yapay zekâya izin vermiyorsa yorum istemeden adımlarla ve kontrol listeleriyle çalışırsınız."
     }
   },
   "arac": {
@@ -613,7 +614,8 @@
       "istege": {
         "konu/soru": "Alt sorularınız ve beklentiniz (isteğe bağlı)",
         "veri/ulasilan": "Verinin söylediği ve sizin yorumunuz (isteğe bağlı)",
-        "veriYayin/ulasilan": "Kaynağın söylediği ve sizin yorumunuz (isteğe bağlı)"
+        "veriYayin/ulasilan": "Kaynağın söylediği ve sizin yorumunuz (isteğe bağlı)",
+        "danisman/ozet": "Başka merak ettikleriniz (isteğe bağlı)"
       },
       "gitmez": "Bu cevap yapay zekâya gönderilmez, Kazu'nun yorumuna girmez.",
       "konuBul": "Konunuz yoksa yedi soruyla bulun",
@@ -649,6 +651,11 @@
       "arac": "Yedek ve kayıt",
       "ekran": {
         "danisman": {
+          "ozet": {
+            "soru": "Konunuzu danışman adayına nasıl anlatacaksınız?",
+            "neden": "Yazılı bir özetle giderseniz görüşme konu aramakla değil, sizin konunuzla geçer.",
+            "bitis": "Konunuzu, cevaplamak istediğiniz soruyu ve ulaşabildiğiniz kaynağı birer cümleyle yazdığınızda biter."
+          },
           "ilgi": {
             "soru": "Neyi merak ediyorsunuz?",
             "neden": "Görüşmeye hazırlıksız giderseniz konu size önerilir, siz seçmemiş olursunuz.",
@@ -1341,6 +1348,10 @@
           "4": "Tercihinizi anabilim dalı başkanlığına yazılı bildirin ve atama kararını isteyin."
         },
         "alan": {
+          "ozet": {
+            "etiket": "Danışman adayına götüreceğiniz özet",
+            "ipucu": "Konum, sorum, elimdeki kaynak."
+          },
           "ilgi": {
             "etiket": "Merak ettiğiniz üç alan",
             "ipucu": "Her biri için bir cümle: neyi, neden merak ediyorsunuz?"
@@ -1940,7 +1951,7 @@
       "sorular": {
         "baslik": "Enstitünüze soracaklarınız",
         "ne": "Okuyamadığımız ya da açık olmayan kurallar için hazır sorular. Kopyalayıp enstitünüzün e-posta adresine yapıştırabilirsiniz.",
-        "giris": "Merhaba, {program} öğrencisiyim. Aşağıdaki konularda uyguladığınız kuralı ve dayandığı metni öğrenmek istiyorum.",
+        "giris": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. Aşağıdaki konularda uyguladığınız kuralı ve dayandığı metni öğrenmek istiyorum.",
         "kopyala": "Soruları kopyala",
         "kopyalandi": "Sorular kopyalandı.",
         "kopyalanamadi": "Kopyalanamadı. Soruları seçip elle kopyalayın."
@@ -2072,6 +2083,9 @@
         "duzeltme": "Üniversitenizin metnine göre düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (m. {madde}).",
         "yok": "Bu tarihten son günü hesaplamıyoruz: ulusal yönetmelik kurumunuzda kendiliğinden uygulanmaz. Süreyi enstitünüze sorun."
       }
+    },
+    "konulu": {
+      "is": "Konunuzu, sorunuzu ve elinizdeki kaynağı danışman adayına götürecek biçimde birkaç cümleyle yazın."
     }
   },
   "sor": {
@@ -2121,7 +2135,6 @@
     "atlanan": "Bu kayıtta, sayfanın tanımadığı ya da sayısı çok fazla olan {n} Kazu cevabı var. Sayfa açılabilsin diye okunmadılar; sonraki kayıtta silinirler. Kendi yazdıklarınız duruyor.",
     "elenen": "{n} yorum gösterilmedi. Kazu metninize bağlanamayan, kaynak uydurma riski taşıyan, sizin yerinize yazan, çalışmanızı yeterli sayan, bir iznin gerekmediğini söyleyen, sizi başka bir siteye yönlendiren ya da Türkçe olmayan yorumları eler; bu eleme de yanılabilir.",
     "isElendi": "Kazu'nun sıradaki iş önerisi gösterilmedi. Kazu kaynak uydurma riski taşıyan, sizin yerinize yazan, çalışmanızı yeterli sayan, bir iznin gerekmediğini söyleyen, sizi başka bir siteye yönlendiren ya da Türkçe olmayan önerileri eler.",
-    "sinir": "Kazu yanılabilir. Yorumu kabul etmek zorunda değilsiniz; kararı siz ve danışmanınız verirsiniz.",
     "bolum": "Okunacak bölüm",
     "bolumYok": "Metinde henüz yazılmış bölüm yok.",
     "alan": {

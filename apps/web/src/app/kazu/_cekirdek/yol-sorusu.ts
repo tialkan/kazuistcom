@@ -11,6 +11,7 @@ import {
   IZIN_HEPSI,
   izinEksik,
   izinGerekir,
+  konuBelli,
   savunmaKarari,
   veriKaynaklari,
   yayinaDayali,
@@ -51,6 +52,8 @@ const YONTEM_ALANI: Record<string, readonly Yontem[]> = {
 const yazili = (y: Yolculuk, id: AsamaId, k: string) => !!(y.alanlar[`${id}.${k}`] ?? '').trim();
 /** The fields this student sees. One that was filled stays, whatever the method is now. */
 export function gorunenAlanlar(id: AsamaId, alanlar: readonly string[], y: Yolculuk): string[] {
+  // Asked of a student with a topic; one without has no summary to write.
+  if (id === 'danisman') return alanlar.filter((k) => k !== 'ozet' || konuBelli(y) || yazili(y, id, k));
   if (id !== 'oneri') return [...alanlar];
   const m = yontemi(y);
   return alanlar.filter((k) => {
@@ -102,19 +105,23 @@ export function sorular(id: AsamaId, y: Yolculuk): Soru[] {
   switch (id) {
     case 'danisman':
       return kume(id, {
-        ilgi: { alanlar: ['ilgi'], yazinca: { '1': ['ilgi'] } },
+        ...(konuBelli(y)
+          ? { ozet: { alanlar: ['ozet'], istege: ['ilgi'], yazinca: { '1': ['ozet'] } } }
+          : { ilgi: { alanlar: ['ilgi'], yazinca: { '1': ['ilgi'] } } }),
         hocalar: { elle: ['2'] },
         gorusme: { elle: ['3'] },
         tercih: { elle: ['4'] },
       });
-    case 'konu':
+    case 'konu': {
+      const gozlem = { gozlem: { alanlar: ['gozlem'], yazinca: { '1': ['gozlem'] } } };
+      const soru = { soru: { alanlar: ['soru'], istege: ['alt'], yazinca: { '2': ['soru'] } } };
       return kume(id, {
-        gozlem: { alanlar: ['gozlem'], yazinca: { '1': ['gozlem'] } },
-        soru: { alanlar: ['soru'], istege: ['alt'], yazinca: { '2': ['soru'] } },
+        ...(konuBelli(y) ? { ...soru, ...gozlem } : { ...gozlem, ...soru }),
         yakin: { alanlar: ['yakin', 'fark'], yazinca: { '3': ['yakin'], '4': ['fark'] } },
         kaynak: { alanlar: ['kaynak', 'sinir'], yazinca: { '5': ['sinir'] } },
         onay: { elle: ['6'] },
       });
+    }
     case 'dersler':
       return kume(id, {
         odev: { elle: ['1'] },

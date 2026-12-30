@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ortak } from '@kazuist/i18n';
+import { kazuYorumuAcik } from './(kabuk)/_kabuk/yayin.ts';
 import { Sahne } from './_karsilama/Sahne.tsx';
 import { Yollar } from './_karsilama/Yollar.tsx';
 
@@ -51,7 +52,9 @@ export default function Home() {
         <p>{t.soz.metin}</p>
         <p>{t.konu}</p>
         <Yollar metin={{ yollar: t.yollar, yol: t.yol, basla: t.basla, devam: t.devam }} />
-        <p className="kzw-anahtarsiz">{o.anahtarsiz}</p>
+        <p className="kzw-anahtarsiz">
+          {o.anahtarsiz} {kazuYorumuAcik() ? o.yorumAnahtari : null}
+        </p>
       </div>
     </Sahne>
   );

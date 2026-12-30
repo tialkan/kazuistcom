@@ -10,7 +10,6 @@ import {
   enstituAdresi,
   enstituKurali,
   ayEkle,
-  duzeltmeSonGun,
   geriDon,
   geriDonus,
   metinMaddeleri,
@@ -26,7 +25,10 @@ import {
   type GeriDonus,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
-import { doldur, gun } from './asama-metni.ts';
+import { ulusalGecerli, type Alan } from '../_cekirdek/kurum-kurallari.ts';
+import { doldur, gun, sonGunMetni } from './asama-metni.ts';
+import { useKurum } from './KurumBaglami.tsx';
+import { OkunanKural } from './KurumKurallari.tsx';
 
 const Y = tr.yol;
 type Guncelle = (d: (onceki: Yolculuk) => Yolculuk) => void;
@@ -137,6 +139,12 @@ export function DonemKarti({
 }
 
 /** What only the institute can say. The card asks and keeps the answers with the page and the day they were read. */
+/** The read rules that answer a question of this card. */
+const OKUNAN: Partial<Record<(typeof ENSTITU_KURALLARI)[number], Alan>> = {
+  oran: 'benzerlik',
+  yayin: 'yayinSarti',
+  teslim: 'teslimSavunma',
+};
 export function EnstituKarti({
   y,
   guncelle,
@@ -158,15 +166,18 @@ export function EnstituKarti({
     <Kart {...kart} baslik={E.baslik} sayac={doldur(E.sayac, { n: dolu, toplam: ENSTITU_KURALLARI.length })}>
       <p className="kazu-soluk">{E.ne}</p>
       {ENSTITU_KURALLARI.map((k) => (
-        <label key={k} className="kazu-alan">
-          <span>{E.alan[k].etiket}</span>
-          <input
-            id={enstituNo(k)}
-            value={ham(k)}
-            placeholder={E.alan[k].ipucu}
-            onChange={(e) => yaz(k, e.target.value)}
-          />
-        </label>
+        <div key={k}>
+          <label className="kazu-alan">
+            <span>{E.alan[k].etiket}</span>
+            <input
+              id={enstituNo(k)}
+              value={ham(k)}
+              placeholder={E.alan[k].ipucu}
+              onChange={(e) => yaz(k, e.target.value)}
+            />
+          </label>
+          {OKUNAN[k] ? <OkunanKural alan={OKUNAN[k]} d={y.duzey} /> : null}
+        </div>
       ))}
       <label className="kazu-alan">
         <span>{E.adres}</span>
@@ -281,7 +292,9 @@ export function OneriKarari({
 }) {
   const K = Y.karar;
   const karar = oneriKarari(y);
+  const { bilgi } = useKurum();
   const son = oneriKararSonGun(y);
+  const ulusal = !bilgi || ulusalGecerli(bilgi.tur);
   return (
     <div className="kazu-yol__tarih">
       {basliksiz ? null : <h3>{K.baslik}</h3>}
@@ -315,7 +328,13 @@ export function OneriKarari({
           />
         </label>
       ) : null}
-      <p role="status">{karar && son ? doldur(K.son[karar], { tarih: gun(son) }) : null}</p>
+      <p role="status">
+        {karar && son
+          ? ulusal
+            ? `${doldur(K.son[karar], { tarih: gun(son) })} ${Y.kurum.tahmini}`
+            : Y.kurum.tarih.yok
+          : null}
+      </p>
     </div>
   );
 }
@@ -324,7 +343,8 @@ export function OneriKarari({
 export function SavunmaKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }) {
   const K = Y.savunmaKarar;
   const karar = savunmaKarari(y);
-  const son = duzeltmeSonGun(y);
+  const { bilgi } = useKurum();
+  const son = sonGunMetni('duzeltme', y.duzeltmeTarihi, y.duzey, bilgi);
   return (
     <div className="kazu-yol__tarih">
       <label className="kazu-alan">
@@ -358,9 +378,7 @@ export function SavunmaKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle
               }}
             />
           </label>
-          <p role="status">
-            {son ? doldur(Y.tarih.duzeltmeSon, { ...metinMaddeleri(y.duzey), tarih: gun(son) }) : null}
-          </p>
+          <p role="status">{son}</p>
         </>
       ) : null}
     </div>

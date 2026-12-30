@@ -7,6 +7,7 @@ import {
   geriDon,
   isSirasi,
   izinCevapla,
+  konusuzYaz,
   savunmaKarariYaz,
   VERI_KAYNAKLARI,
   veriKaynagiIsaretle,
@@ -48,7 +49,7 @@ const hepsi: Yolculuk[] = DUZEYLER.flatMap((d) =>
       return v ? veriKaynagiIsaretle(y, v, true) : y;
     }),
   ),
-);
+).concat(DUZEYLER.map((d) => konusuzYaz(yeniYolculuk(d, 4), false)));
 const ekran = (id: AsamaId, ad: string, y: Yolculuk) => {
   const e = sorular(id, y).find((x) => x.id === ad);
   if (!e) throw new Error(`${id}/${ad}`);

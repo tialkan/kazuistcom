@@ -35,7 +35,11 @@ function SatisKapali() {
     <div className="sayfa">
       <header className="sayfa-ust">
         <h1>{f.baslik}</h1>
-        {yorum ? <p className="sayfa-ust__giris">{t.anahtarsiz}</p> : null}
+        {yorum ? (
+          <p className="sayfa-ust__giris">
+            {t.anahtarsiz} {t.yorumAnahtari}
+          </p>
+        ) : null}
       </header>
       <section aria-labelledby="ucretsiz">
         <h2 id="ucretsiz">{k.ucretsizBaslik}</h2>

@@ -74,6 +74,8 @@ export interface Kurulum {
   /** Asked from the second semester on. */
   sayilmayan?: number;
   alan?: string;
+  /** Name as the list has it; passed by without one. */
+  universite?: string;
   /** Empty: none is finished. */
   bitenler?: readonly string[];
 }
@@ -81,6 +83,11 @@ const sec = (page: Page, ad: string | RegExp) => page.getByRole('button', { name
 /** The first question of the setup can be answered: the page has looked for a stored journey and found none. */
 export const kurHazir = (page: Page) =>
   expect(page.getByRole('button', { name: 'Evet, konum belli' })).toBeEnabled();
+/** Types the name and takes it from the list. */
+export async function universiteSec(page: Page, ad: string) {
+  await page.getByRole('searchbox', { name: 'Üniversitenizin adını yazın' }).fill(ad);
+  await sec(page, ad);
+}
 /** Answers the questions of the setup, one screen after the other, up to the question about finished stages. */
 export async function bitenlereDek(page: Page, k: Kurulum = {}) {
   await sec(page, (k.konu ?? true) ? 'Evet, konum belli' : 'Hayır, yok ya da emin değilim');
@@ -88,6 +95,14 @@ export async function bitenlereDek(page: Page, k: Kurulum = {}) {
   await sec(page, `${k.yariyil ?? 1}. yarıyıl`);
   if ((k.yariyil ?? 1) > 1) await sec(page, k.sayilmayan ? `${k.sayilmayan} yarıyıl` : 'Hayır, yok');
   await sec(page, k.alan ?? 'Şimdi geç');
+  await expect(page.getByRole('heading', { name: /Hangi üniversitedesiniz/ })).toBeFocused();
+  if (k.universite) await universiteSec(page, k.universite);
+  else await sec(page, 'Şimdi geç');
+  // Only some universities have rules for single institutes.
+  const bitenler = page.getByRole('heading', { name: /Hangilerini bitirdiniz/ });
+  const enstitu = page.getByRole('heading', { name: /Hangi enstitüdesiniz/ });
+  await expect(bitenler.or(enstitu)).toBeFocused();
+  if (await enstitu.isVisible()) await sec(page, 'Şimdi geç');
   await expect(page.getByRole('heading', { name: /Hangilerini bitirdiniz/ })).toBeFocused();
 }
 export async function bitenleriSec(page: Page, bitenler: readonly string[] = []) {

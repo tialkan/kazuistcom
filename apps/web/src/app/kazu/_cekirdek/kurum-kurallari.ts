@@ -40,10 +40,7 @@ const KURAL_GRUPLARI = [
   ['tez', ['danismanAtama', 'tezKonusu', 'tezOnerisi', 'tezDili']],
   ['ders', ['kredi', 'dersSayisi', 'akts', 'seminer']],
   ['yeterlik', ['yeterlikSuresi', 'tezIzleme', 'tezIzlemeRaporu']],
-  [
-    'teslim',
-    ['yayinSarti', 'benzerlik', 'yapayZeka', 'teslimSavunma', 'juri', 'duzeltme', 'savunmaSonrasi'],
-  ],
+  ['teslim', ['yayinSarti', 'benzerlik', 'yapayZeka', 'teslimSavunma', 'juri', 'duzeltme', 'savunmaSonrasi']],
 ] as const satisfies readonly (readonly [string, readonly Alan[]])[];
 
 /** A master's has no qualifying exam and no monitoring, so nothing is said to be missing there. */

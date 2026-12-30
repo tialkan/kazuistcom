@@ -19,7 +19,6 @@ import {
 import {
   alanYaz,
   asamaIsaretle,
-  ayEkle,
   beyanBilgisi,
   beyanYaz,
   disiplini,
@@ -28,7 +27,6 @@ import {
   izinEksik,
   izlemeEksik,
   oneriKarari,
-  oneriSonGun,
   veriKaynaklari,
   yayinaDayali,
   yontemi,
@@ -36,7 +34,7 @@ import {
   type AsamaId,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
-import { doldur, gun, maddeli, metin, sureMetni } from './asama-metni.ts';
+import { doldur, kurumSonucu, maddeli, metin, sonGunMetni, sureMetni } from './asama-metni.ts';
 import {
   Alanlar,
   AsamaKazu,
@@ -65,13 +63,15 @@ import {
   SavunmaKarari,
   Sonuclar,
 } from './YolKartlari.tsx';
+import { useKurum } from './KurumBaglami.tsx';
+import { AsamaninKurallari } from './KurumKurallari.tsx';
+import { BASLIK, YONETMELIK } from './yol-sabitleri.ts';
 import type { Gorunum, Yaninda } from './yol-gorunumu.ts';
 import { useYorumAcik } from './yorum-acik.tsx';
 import { YontemSec, YontemSorulari } from './Yontem.tsx';
 
 const Y = tr.yol;
 const S = Y.soru;
-export const YONETMELIK = 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5';
 /** The saved draft opens at once; without one the start screen of the desk does. */
 export const MASA = '/kazu#devam';
 
@@ -98,9 +98,6 @@ export interface Yollar {
  * from, and the screens on which data are collected. On the others one line says it.
  */
 const TAM_UYARI = new Set(['izinler/kim', 'veri/saklama', 'veri/deneme', 'veri/ulasilan']);
-
-/** The heading of the view on the page; it takes the focus when the view changes. */
-export const BASLIK = 'kazu-baslik';
 
 /** Over every view but the first: the way back, and the correction list, which no stage stands in the way of. */
 export function UstSatir({
@@ -279,6 +276,7 @@ export function YolSorusu({
             </button>
           ) : null}
         </p>
+        <AsamaninKurallari a={a.id} d={y.duzey} />
         <Takildim a={a.id} soru={soru} y={y} git={git} danismansiz={danismansiz} />
         <Kapali baslik={doldur(S.sorulari, { n: bitenler, t: liste.length })}>
           <ol className="yol-sorular">
@@ -349,7 +347,8 @@ function Takildim({
 }
 
 function AsamaNedeni({ a, y }: { a: Asama; y: Yolculuk }) {
-  const sure = sureMetni(a, y);
+  const { bilgi } = useKurum();
+  const sure = sureMetni(a, y, bilgi);
   return (
     <>
       <p>{maddeli(metin(a.id, y).ne, y.duzey)}</p>
@@ -408,8 +407,7 @@ function Icerik({
         <Tarih
           etiket={Y.tarih.kurumSon}
           deger={y.alanlar['oneri.sonTarih'] ?? ''}
-          sonuc={ayEkle(y.alanlar['oneri.sonTarih'] ?? '', 0)}
-          metin={Y.tarih.kurumSonuc}
+          sonuc={kurumSonucu(y)}
           onDegis={(v) => guncelle((s) => alanYaz(s, 'oneri.sonTarih', v))}
         />
       ) : null}
@@ -497,7 +495,15 @@ function Icerik({
       {soru.istege.length ? (
         <Kapali
           baslik={
-            S.istege[a === 'konu' ? 'konu/soru' : yayinaDayali(y) ? 'veriYayin/ulasilan' : 'veri/ulasilan']
+            S.istege[
+              a === 'danisman'
+                ? 'danisman/ozet'
+                : a === 'konu'
+                  ? 'konu/soru'
+                  : yayinaDayali(y)
+                    ? 'veriYayin/ulasilan'
+                    : 'veri/ulasilan'
+            ]
           }
           // Two more fields would make the screen of the data too long; closed, it says that something is inside.
           {...(!istegeYazili ? {} : a === 'konu' ? { acik: true } : { sayac: S.istegeYazili })}
@@ -589,14 +595,14 @@ export function YeterlikTarihi({
   // Decided once: the field must not go away under the hand that fills it.
   const [yazili] = useState(kisa && !!y.yeterlikTarihi);
   // Once the committee has decided, the limit follows from the decision.
-  const son = oneriKarari(y) ? null : oneriSonGun(y);
-  if (yazili && son) return <p>{doldur(Y.tarih.oneriSon, { tarih: gun(son) })}</p>;
+  const { bilgi } = useKurum();
+  const son = oneriKarari(y) ? null : sonGunMetni('tezOnerisi', y.yeterlikTarihi, y.duzey, bilgi);
+  if (yazili && son) return <p>{son}</p>;
   return (
     <Tarih
       etiket={Y.tarih.yeterlik}
       deger={y.yeterlikTarihi}
       sonuc={son}
-      metin={Y.tarih.oneriSon}
       onDegis={(v) => guncelle((s) => ({ ...s, yeterlikTarihi: v }))}
     />
   );

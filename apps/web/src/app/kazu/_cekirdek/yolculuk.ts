@@ -297,6 +297,7 @@ export const sorulanAsamalar = (d: Duzey): AsamaId[] =>
 
 /** Set by the setup when there is no topic yet or the student is not sure of it. */
 const KONUSUZ = 'kur.konusuz';
+const KONULU = 'kur.konulu';
 /** The first job is to find a topic: nothing was written about one, and the student has not said that there is one. */
 export const konuAranir = (y: Yolculuk): boolean =>
   !!y.isler[KONUSUZ] && !y.tamam.konu && !(y.alanlar[SORU] ?? '').trim();
@@ -307,11 +308,20 @@ export const konuBulunur = (y: Yolculuk): boolean => {
 };
 /** The answer as the setup shows it again: true without a topic, null when a journey was never asked. */
 export const konuDurumu = (y: Yolculuk): boolean | null =>
-  konuAranir(y) ? true : y.isler[KONUSUZ] || y.tamam.konu || (y.alanlar[SORU] ?? '').trim() ? false : null;
+  konuAranir(y)
+    ? true
+    : y.isler[KONUSUZ] || y.isler[KONULU] || y.tamam.konu || (y.alanlar[SORU] ?? '').trim()
+      ? false
+      : null;
 export function konusuzYaz(y: Yolculuk, konusuz: boolean): Yolculuk {
-  const isler = Object.fromEntries(Object.entries(y.isler).filter(([k]) => k !== KONUSUZ));
-  return { ...y, isler: konusuz ? { ...isler, [KONUSUZ]: true } : isler };
+  const isler = Object.fromEntries(Object.entries(y.isler).filter(([k]) => k !== KONUSUZ && k !== KONULU));
+  return { ...y, isler: { ...isler, [konusuz ? KONUSUZ : KONULU]: true } };
 }
+/**
+ * The student said that there is a topic: the first job is then to put it into words for an advisor and into a question,
+ * and not to look for one. A journey that was never asked keeps the questions it had.
+ */
+export const konuBelli = (y: Yolculuk): boolean => !!y.isler[KONULU];
 
 /** Setup or change of programme, semester and finished stages; everything else the student wrote stays. */
 export function kur(
@@ -551,8 +561,6 @@ export function ayEkle(iso: string, ay: number): string | null {
   return new Date(Date.UTC(yil, a + ay, Math.min(gun, son))).toISOString().slice(0, 10);
 }
 
-/** Thesis proposal defence: within six months of passing the qualifying exam (21/1). */
-export const oneriSonGun = (y: Yolculuk) => ayEkle(y.yeterlikTarihi, 6);
 /**
  * After a decision of the committee: one month to correct the proposal (21/2); a new defence within three months with
  * the same advisor, within six when both the advisor and the topic change (21/3).
@@ -677,9 +685,6 @@ export const donemIsleri = (y: Yolculuk): readonly DonemIsi[] => [
 export const donemAnahtari = (y: Yolculuk, is: DonemIsi) => `donem.${y.yariyil}.${is}`;
 /** A doctoral thesis needs three reports (22/3), and the student has not said that they are finished. */
 export const izlemeEksik = (y: Yolculuk): boolean => y.duzey !== 'yl' && !y.tamam.izleme;
-
-/** Second defence after a correction decision: three months for a master's (9/8), six for a doctorate (22/6). */
-export const duzeltmeSonGun = (y: Yolculuk) => ayEkle(y.duzeltmeTarihi, y.duzey === 'yl' ? 3 : 6);
 
 const metinler = (v: unknown): Record<string, string> =>
   v && typeof v === 'object'

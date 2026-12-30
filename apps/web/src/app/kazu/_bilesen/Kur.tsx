@@ -16,7 +16,9 @@ import {
   type KurDurumu,
 } from './kur-adimlari.ts';
 import type { KurVerisi } from './kur-verisi.ts';
-import { kurumOku, kurumYaz, universiteBul, type Kurum, type KurumVerisi } from './kurum.ts';
+import { asamaSiniri, BASKA_ENSTITU, type KurumBilgisi } from '../_cekirdek/kurum-kurallari.ts';
+import { enstituleri, enstituyle, kuralDosyasi, kurumdan, kurumOku, kurumYaz, listede } from './kurum.ts';
+import { UniversiteSec, useKurumPaketi } from './KurumSec.tsx';
 
 export interface KurCevabi {
   duzey: Duzey;
@@ -74,7 +76,6 @@ export function Kur({
   const kimlik = useId();
   const soruNo = baslikNo ?? `${kimlik}-soru`;
   const degisen = !!ilk;
-  const kurumVar = !!veri.kurum;
   const [c, setC] = useState<KurDurumu>(() =>
     ilk
       ? {
@@ -83,8 +84,9 @@ export function Kur({
           yariyil: ilk.yariyil,
           sayilmayan: ilk.sayilmayan,
           disiplin: ilk.disiplin,
-          kurum: kurumVar ? kurumOku() : {},
-          kurumGecildi: [],
+          kurum: kurumOku(),
+          // Not asked again of a student who passed them by; the summary leads there.
+          kurumGecildi: ['universite', 'enstitu'],
           bitenler: ilk.bitenler,
           bitenlerSoruldu: ilk.soruldu,
         }
@@ -92,10 +94,12 @@ export function Kur({
   );
   /** The questions as they were passed through, and which of them is on the screen. */
   const [yol, setYol] = useState<{ adimlar: readonly Adim[]; yer: number }>(() => ({
-    adimlar: [ilk ? siradakiAdim(c, kurumVar, true) : 'konu'],
+    adimlar: [ilk ? siradakiAdim(c, false, true) : 'konu'],
     yer: 0,
   }));
   const adim = yol.adimlar[yol.yer] ?? 'konu';
+  const durum = useKurumPaketi(adim === 'alan' || adim === 'universite' || !!c.kurum.universite);
+  const enstituler = enstituleri(durum.paket, c.kurum);
   const baslik = useRef<HTMLHeadingElement>(null);
   const gecti = useRef(false);
   useEffect(() => {
@@ -144,12 +148,12 @@ export function Kur({
     if (typeof yeni.sayilmayan === 'number')
       yeni.sayilmayan = Math.min(yeni.sayilmayan, (yeni.yariyil ?? 1) - 1);
     setC(yeni);
-    git(siradakiAdim(yeni, kurumVar, degisen));
+    git(siradakiAdim(yeni, enstituleri(durum.paket, yeni.kurum).length > 0, degisen));
   };
   const duzey = veri.duzeyler.find((d) => d.id === c.duzey);
   const bitir = () => {
     if (!c.duzey || !c.yariyil) return;
-    if (kurumVar) kurumYaz(c.kurum);
+    kurumYaz(c.kurum);
     onKur({
       duzey: c.duzey,
       yariyil: c.yariyil,
@@ -159,6 +163,13 @@ export function Kur({
       konusuz: c.konusuz,
     });
   };
+  const kurumBilgisi: KurumBilgisi | null = c.kurum.tur
+    ? {
+        tur: c.kurum.tur,
+        u: durum.paket && kuralDosyasi(durum.paket, listede(durum.paket, c.kurum)),
+        enstitu: c.kurum.enstitu ?? null,
+      }
+    : null;
   const T = M[adim];
   const ipucu = adim === 'yariyil' ? (duzey?.yariyilIpucu ?? '') : T.ipucu;
   const ilkSoru = !degisen && yol.yer === 0;
@@ -224,29 +235,44 @@ export function Kur({
               onSec={(v) => cevapla({ disiplin: v as Disiplin | 'gecildi' })}
             />
           ) : null}
-          {veri.kurum && (adim === 'universite' || adim === 'enstitu' || adim === 'anabilimDali') ? (
-            <KurumSor
-              key={adim}
-              alan={adim}
-              metin={M}
-              veri={veri.kurum}
-              kurum={c.kurum}
-              onSec={(ad) => {
-                const kalan = Object.fromEntries(
-                  Object.entries(c.kurum).filter(([k]) => k !== adim),
-                ) as Kurum;
-                // An institute belongs to its university, and a department to its institute.
-                const kurum =
-                  ad === c.kurum[adim]
-                    ? c.kurum
-                    : adim === 'anabilimDali' || !ad
-                      ? kalan
-                      : { ...ustu(kalan, adim) };
+          {adim === 'universite' ? (
+            <>
+              <UniversiteSec
+                metin={M}
+                durum={durum}
+                secili={c.kurum}
+                onSec={(u) =>
+                  cevapla(
+                    u.id === c.kurum.universite
+                      ? {}
+                      : // An institute belongs to its university.
+                        { kurum: kurumdan(u), kurumGecildi: c.kurumGecildi.filter((k) => k !== 'enstitu') },
+                  )
+                }
+              />
+              <button
+                type="button"
+                className="kazu-metin-dugme"
+                onClick={() => cevapla({ kurum: {}, kurumGecildi: [...c.kurumGecildi, 'universite'] })}
+              >
+                {M.gec}
+              </button>
+            </>
+          ) : null}
+          {adim === 'enstitu' ? (
+            <Secenekler
+              secili={c.kurum.enstitu ?? null}
+              liste={[
+                ...enstituler.map((x) => [x, x] as const),
+                [BASKA_ENSTITU, M.enstituBaska],
+                ['', M.gec],
+              ]}
+              onSec={(v) =>
                 cevapla({
-                  kurum: ad ? { ...kurum, [adim]: ad } : kurum,
-                  kurumGecildi: ad ? c.kurumGecildi : [...c.kurumGecildi, adim],
-                });
-              }}
+                  kurum: enstituyle(c.kurum, v || undefined),
+                  kurumGecildi: v ? c.kurumGecildi : [...c.kurumGecildi, 'enstitu'],
+                })
+              }
             />
           ) : null}
           {adim === 'bitenler' && duzey ? (
@@ -260,7 +286,13 @@ export function Kur({
           ) : null}
           {adim === 'ozet' ? (
             <>
-              <Ozet c={c} veri={veri} liste={adimlar(c, kurumVar)} onDegistir={git} />
+              <Ozet
+                c={c}
+                veri={veri}
+                liste={adimlar(c, enstituler.length > 0)}
+                kurum={kurumBilgisi}
+                onDegistir={git}
+              />
               <button type="button" className="kazu-birincil yol-ileri" onClick={bitir}>
                 {M.basla}
               </button>
@@ -288,10 +320,6 @@ export function Kur({
     </div>
   );
 }
-
-/** What stays when the answer at `a` changes: what lies above it. */
-const ustu = (k: Kurum, a: keyof Kurum): Kurum =>
-  a === 'enstitu' && k.universite ? { universite: k.universite } : {};
 
 /** One tap answers and leads on. */
 function Secenekler({
@@ -432,76 +460,6 @@ function YariyilSor({
   );
 }
 
-/** The list helps to write the name; the questions about the institute and the department take any name. */
-function KurumSor({
-  alan,
-  metin: M,
-  veri,
-  kurum,
-  onSec,
-}: {
-  alan: keyof Kurum;
-  metin: KurVerisi['metin'];
-  veri: KurumVerisi;
-  kurum: Kurum;
-  onSec: (ad: string) => void;
-}) {
-  const kimlik = useId();
-  const [ad, setAd] = useState(kurum[alan] ?? '');
-  const [hata, setHata] = useState(false);
-  const kutu = useRef<HTMLInputElement>(null);
-  const okunan = universiteBul(veri, kurum.universite ?? '')?.kural;
-  const liste =
-    alan === 'universite'
-      ? veri.universiteler.map((u) => u.ad)
-      : alan === 'enstitu' && okunan
-        ? (veri.enstituler[okunan] ?? [])
-        : [];
-  const gonder = (e: FormEvent) => {
-    e.preventDefault();
-    const secilen = alan === 'universite' ? universiteBul(veri, ad)?.ad : ad.trim();
-    if (secilen) return onSec(secilen);
-    setHata(true);
-    kutu.current?.focus();
-  };
-  return (
-    <form onSubmit={gonder}>
-      <label className="kazu-alan">
-        <span>{M[alan].etiket}</span>
-        <input
-          ref={kutu}
-          value={ad}
-          list={`${kimlik}-liste`}
-          autoComplete="off"
-          maxLength={200}
-          aria-invalid={hata}
-          aria-describedby={hata ? `${kimlik}-hata` : undefined}
-          onChange={(e) => {
-            setAd(e.target.value);
-            setHata(false);
-          }}
-        />
-      </label>
-      <datalist id={`${kimlik}-liste`}>
-        {liste.map((x) => (
-          <option key={x} value={x} />
-        ))}
-      </datalist>
-      <p id={`${kimlik}-hata`} role="alert" className="yol-secim__hata">
-        {hata ? (alan === 'universite' ? M.universite.hata : M.kurumHata) : null}
-      </p>
-      <button type="submit" className="kazu-birincil">
-        {M.devam}
-      </button>
-      <p className="yol-yollar">
-        <button type="button" className="kazu-metin-dugme" onClick={() => onSec('')}>
-          {M.gec}
-        </button>
-      </p>
-    </form>
-  );
-}
-
 function BitenSor({
   metin: M,
   asamalar,
@@ -584,11 +542,13 @@ function Ozet({
   c,
   veri,
   liste,
+  kurum,
   onDegistir,
 }: {
   c: KurDurumu;
   veri: KurVerisi;
   liste: readonly Adim[];
+  kurum: KurumBilgisi | null;
   onDegistir: (a: Adim) => void;
 }) {
   const O = veri.metin.ozet;
@@ -616,12 +576,15 @@ function Ozet({
             .map((x) => x.ad)
             .join(', ') || O.hicbiri
         );
-      default:
-        return c.kurum[a] ?? O.secilmedi;
+      case 'universite':
+        return c.kurum.ad ?? O.secilmedi;
+      case 'enstitu':
+        return c.kurum.enstitu === BASKA_ENSTITU ? veri.metin.enstituBaska : (c.kurum.enstitu ?? O.secilmedi);
     }
   };
   const ek = typeof c.sayilmayan === 'number' ? c.sayilmayan : 0;
   const kalan = duzey && c.yariyil ? duzey.azami + ek - c.yariyil : null;
+  const sinir = duzey ? asamaSiniri(kurum, 'savunma', duzey.id) : null;
   return (
     <>
       <dl className="kur-ozet">
@@ -647,14 +610,20 @@ function Ozet({
         )}
       </dl>
       {duzey && kalan !== null && !c.bitenler.includes('savunma') ? (
-        <p>
-          {doldur(kalan > 0 ? O.kalan : kalan === 0 ? O.bu : O.gecti, {
-            son: duzey.azami + ek,
-            kalan,
-            madde: duzey.madde,
-          })}{' '}
-          {O.kurum}
-        </p>
+        sinir?.t === 'yok' ? (
+          <p>{O.ulusalYok}</p>
+        ) : sinir?.t === 'universite' ? (
+          <p>{doldur(O.kurumBu, { son: sinir.n + ek, madde: sinir.madde })}</p>
+        ) : (
+          <p>
+            {doldur(kalan > 0 ? O.kalan : kalan === 0 ? O.bu : O.gecti, {
+              son: duzey.azami + ek,
+              kalan,
+              madde: duzey.madde,
+            })}{' '}
+            {sinir?.t === 'metin' ? O.kurumMetin : O.kurum}
+          </p>
+        )
       ) : null}
     </>
   );

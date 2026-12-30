@@ -15,7 +15,6 @@ import {
 import {
   alanYaz,
   asamaIsaretle,
-  ayEkle,
   beyanBilgisi,
   beyanYaz,
   coz,
@@ -53,7 +52,16 @@ import { bagi, tarayiciDeposu, yerelKopya, type Bag, type Belge, type Icerik } f
 import { Ayrilanlar } from '../_editor/Ayrilanlar.tsx';
 import type { Ayrilan } from '../_editor/depo.ts';
 import { yedekIndir } from '../_editor/Koruma.tsx';
-import { acikIsleri, doldur, ilkCumle, isleri, maddeli, metin, sureMetni } from './asama-metni.ts';
+import {
+  acikIsleri,
+  doldur,
+  ilkCumle,
+  isleri,
+  kurumSonucu,
+  maddeli,
+  metin,
+  sureMetni,
+} from './asama-metni.ts';
 import {
   Alanlar,
   AsamaKazu,
@@ -72,6 +80,8 @@ import { DuzeltmeListesi, duzeltmeSayaci, useDuzeltmeler, type YazmaIstegi } fro
 import { HesapCubugu, useHesap } from './Hesap.tsx';
 import { KazuYuzu } from './KazuYuzu.tsx';
 import { Kur, type KurCevabi } from './Kur.tsx';
+import { KurumSaglayici, useKurum } from './KurumBaglami.tsx';
+import { AsamaninKurallari, KurumKarti, KurumSayfasi } from './KurumKurallari.tsx';
 import { KuralIsi } from './Kural.tsx';
 import { OradaAc } from './OradaAc.tsx';
 import { atlananCevap } from '../_cekirdek/yorum.ts';
@@ -93,7 +103,6 @@ import {
   Sonuclar,
 } from './YolKartlari.tsx';
 import {
-  BASLIK,
   KonuBul,
   konuKaydiVar,
   MASA,
@@ -108,6 +117,7 @@ import { YolYedegi } from './YolYedegi.tsx';
 import { YontemSec, YontemSorulari } from './Yontem.tsx';
 import { Kolaj, type KolajAdi } from '../../_kolaj/Kolaj.tsx';
 import { kutu } from './taslak.ts';
+import { BASLIK } from './yol-sabitleri.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
 import { useGorunum } from './yol-gorunumu.ts';
 import { yolAyir, yolKopyalari, yolKopyasiniSil } from './yol-kopyalari.ts';
@@ -382,7 +392,9 @@ export function YolHaritasi({
           </>
         ) : (
           <div className="yol-dar">
-            <Harita key={surum} y={y} guncelle={guncelle} gorunum={gorunum} Teklif={Teklif} />
+            <KurumSaglayici secerken={gorunum.g.t === 'kurallar'}>
+              <Harita key={surum} y={y} veri={veri} guncelle={guncelle} gorunum={gorunum} Teklif={Teklif} />
+            </KurumSaglayici>
             {gorunum.g.t === 'harita' ? (
               <Kapali baslik={Y.soru.arac}>
                 <YolYedegi
@@ -452,11 +464,13 @@ function GerideUyarisi({
 /** One view at a time: the next job with the rest closed under it, a question, a whole stage, or the corrections. */
 function Harita({
   y,
+  veri,
   guncelle,
   gorunum: { g, git, mesaj, yaz },
   Teklif,
 }: {
   y: Yolculuk;
+  veri: KurVerisi;
   guncelle: Guncelle;
   gorunum: ReturnType<typeof useGorunum<YazmaIstegi>>;
   Teklif: TeklifBileseni | null;
@@ -464,6 +478,7 @@ function Harita({
   const liste = gorunenAsamalar(y);
   const simdi = simdiki(y);
   const duzeltme = useDuzeltmeler();
+  const { bilgi } = useKurum();
   const [enstituAcik, setEnstituAcik] = useState(false);
   const [donemAcik, setDonemAcik] = useState(false);
   const [sorAcik, setSorAcik] = useState(false);
@@ -490,6 +505,13 @@ function Harita({
         </h2>
         <p className="kazu-soluk yol-sayac">{duzeltmeSayaci(duzeltme)}</p>
         <DuzeltmeListesi yaz={yaz ?? null} kimden={kimden} />
+      </>
+    );
+  if (g.t === 'kurallar')
+    return (
+      <>
+        <UstSatir git={git} />
+        <KurumSayfasi y={y} veri={veri} onOgrendim={yollar.enstituye} />
       </>
     );
   if (a && g.t === 'soru') {
@@ -552,7 +574,7 @@ function Harita({
   ];
   // The list of the stages is closed, so a limit that has passed is said here.
   const sureler = liste.flatMap((x) => {
-    const s = sureMetni(x, y);
+    const s = sureMetni(x, y, bilgi);
     return s && (s.gecti || x.id === simdi?.id) ? [{ id: x.id, ...s }] : [];
   });
   const is = simdi ? siradakiEkran(simdi.id, y) : null;
@@ -743,6 +765,7 @@ function Harita({
         </p>
       </section>
       <Serit y={y} />
+      <KurumKarti y={y} simdi={simdi?.id ?? null} git={git} />
       <SoruDegisti y={y} guncelle={guncelle} git={git} odak={BASLIK} />
       {Teklif ? <Teklif y={y} guncelle={guncelle} odak={BASLIK} /> : null}
       {y.durumSoruldu ? null : (
@@ -761,7 +784,7 @@ function Harita({
           <nav aria-label={Y.asamalar}>
             <ol className="kazu-asamalar">
               {liste.map((x, i) => {
-                const s = sureMetni(x, y);
+                const s = sureMetni(x, y, bilgi);
                 return (
                   <li key={x.id}>
                     <button
@@ -830,11 +853,12 @@ const SOR_KARTI = 'kazu-sorulacaklar';
 
 /** The whole way at a glance: how far, this stage and the next two. The list of all stages stands closed under it. */
 function Serit({ y }: { y: Yolculuk }) {
+  const { bilgi } = useKurum();
   const s = yolSeridi(y);
   const biten = new Set(Object.keys(y.tamam));
   // The limit of the whole programme, before it is the turn of the stage it belongs to. One that has passed is in the card.
   const son = gorunenAsamalar(y).find((a) => a.id === 'savunma');
-  const sure = son && s && s.duraklar[0]?.id !== son.id ? sureMetni(son, y) : null;
+  const sure = son && s && s.duraklar[0]?.id !== son.id ? sureMetni(son, y, bilgi) : null;
   return (
     <section className="yol-serit" aria-label={Y.serit.baslik}>
       {s ? (
@@ -938,7 +962,8 @@ function AsamaAyrinti({
   const m = metin(a.id, y);
   const disiplin = disiplini(y);
   const yl = y.duzey === 'yl';
-  const s = sureMetni(a, y);
+  const { bilgi } = useKurum();
+  const s = sureMetni(a, y, bilgi);
   /** A permission is missing: the stage ends in waiting for it. */
   const bekler = a.id === 'izinler' && izinEksik(y);
   const acik = acikIsleri(a.id, y).filter(([n]) => !bekler || (n !== '5' && n !== IZIN_HEPSI));
@@ -979,13 +1004,13 @@ function AsamaAyrinti({
       </p>
       {a.id === 'danisman' || a.id === 'konu' ? <KonuBul /> : null}
       {s ? <p className={s.gecti ? 'kazu-sure kazu-sure--gecti' : 'kazu-sure'}>{s.metin}</p> : null}
+      <AsamaninKurallari a={a.id} d={y.duzey} acik />
       {!yl && (a.id === 'yeterlik' || a.id === 'oneri') ? <YeterlikTarihi y={y} guncelle={guncelle} /> : null}
       {yl && a.id === 'oneri' ? (
         <Tarih
           etiket={Y.tarih.kurumSon}
           deger={y.alanlar['oneri.sonTarih'] ?? ''}
-          sonuc={ayEkle(y.alanlar['oneri.sonTarih'] ?? '', 0)}
-          metin={Y.tarih.kurumSonuc}
+          sonuc={kurumSonucu(y)}
           onDegis={(v) => guncelle((s) => alanYaz(s, 'oneri.sonTarih', v))}
         />
       ) : null}

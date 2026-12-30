@@ -17,7 +17,12 @@ export interface Kurum {
   /** The name the rules use, or `BASKA_ENSTITU`. */
   enstitu?: string;
 }
-const TURLER: readonly string[] = ['devlet', 'vakif', 'kktc', 'vakif-myo'] satisfies ListeUniversitesi['tur'][];
+const TURLER: readonly string[] = [
+  'devlet',
+  'vakif',
+  'kktc',
+  'vakif-myo',
+] satisfies ListeUniversitesi['tur'][];
 
 export const kurumdan = (u: ListeUniversitesi, enstitu?: string): Kurum => ({
   universite: u.id,
@@ -25,6 +30,10 @@ export const kurumdan = (u: ListeUniversitesi, enstitu?: string): Kurum => ({
   tur: u.tur,
   ...(enstitu ? { enstitu } : {}),
 });
+
+/** The same university with another institute, or with none. */
+export const enstituyle = ({ universite, ad, tur }: Kurum, enstitu?: string): Kurum =>
+  universite && ad && tur ? { universite, ad, tur, ...(enstitu ? { enstitu } : {}) } : {};
 
 /** An incomplete or foreign record is no choice. */
 export function kurumOku(): Kurum {
@@ -68,9 +77,22 @@ export function enstituleri(p: KurumPaketi | null, k: Kurum): readonly string[] 
   return p && u ? p.enstituler(u) : [];
 }
 
-const HARF: Record<string, string> = { ı: 'i', ç: 'c', ğ: 'g', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
+const HARF: Record<string, string> = {
+  ı: 'i',
+  ç: 'c',
+  ğ: 'g',
+  ö: 'o',
+  ş: 's',
+  ü: 'u',
+  â: 'a',
+  î: 'i',
+  û: 'u',
+};
 const sade = (s: string) =>
-  s.normalize('NFC').toLocaleLowerCase('tr-TR').replace(/[ıçğöşüâîû]/g, (h) => HARF[h] ?? h);
+  s
+    .normalize('NFC')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/[ıçğöşüâîû]/g, (h) => HARF[h] ?? h);
 /** Universities whose name, or the short name in their address (itu, odtu), holds every word that was typed. */
 export function universiteAra(liste: readonly ListeUniversitesi[], yazilan: string): ListeUniversitesi[] {
   const sozler = sade(yazilan).split(/\s+/).filter(Boolean);

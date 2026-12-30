@@ -2,7 +2,15 @@ import { describe, expect, it } from 'vitest';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { masaIsleri, sonYazilan } from '../masa-isi.ts';
 import { BOS_CALISMA, calismaBos } from '../analiz.ts';
-import { beklerkenYap, danismanaSor, kimGerekir, sorular } from '../yol-sorusu.ts';
+import {
+  beklerkenYap,
+  cevaplandi,
+  danismanaSor,
+  ekranKaydet,
+  kimGerekir,
+  siradakiEkran,
+  sorular,
+} from '../yol-sorusu.ts';
 import {
   asamaIsaretle,
   asamalar,
@@ -12,14 +20,17 @@ import {
   duzeltmeGelir,
   gorunenAsamalar,
   konuAranir,
+  konuBelli,
   konuBulunur,
   konuDurumu,
   konusuzYaz,
   kur,
+  simdiki,
   veriKaynagiIsaretle,
   yeniYolculuk,
   yolSeridi,
   type AsamaId,
+  type Yolculuk,
 } from '../yolculuk.ts';
 
 const YL = kur(null, 'yl', 1, [], { konusuz: true });
@@ -48,6 +59,41 @@ describe('a student without a topic', () => {
     expect(Object.keys(YL).sort()).toEqual(
       Object.keys({ ...yeniYolculuk('yl', 1), durumSoruldu: true }).sort(),
     );
+  });
+});
+
+describe('a student with a topic is not sent to look for one', () => {
+  const ilk = (y: Yolculuk) => {
+    const a = simdiki(y)?.id;
+    return a ? `${a}/${siradakiEkran(a, y).id}` : null;
+  };
+  // Four students: new, with an advisor, new in the doctorate, after the qualifying exam.
+  it.each([
+    ['yl', 1, [], 'danisman/ozet', 'danisman/ilgi'],
+    ['yl', 3, ['danisman'], 'konu/soru', 'konu/gozlem'],
+    ['dr', 2, [], 'danisman/ozet', 'danisman/ilgi'],
+    ['drl', 6, ['danisman', 'dersler', 'yeterlik'], 'konu/soru', 'konu/gozlem'],
+  ] as const)('%s in semester %i with %j', (duzey, yariyil, bitenler, belli, arayan) => {
+    const y = (konusuz: boolean) => kur(null, duzey, yariyil, bitenler, { konusuz });
+    expect(ilk(y(false))).toBe(belli);
+    expect(konuBulunur(y(false))).toBe(false);
+    expect(konuBulunur(y(true))).toBe(true);
+    expect(ilk(y(true))).toBe(arayan);
+    // Never asked: the questions stay as they were.
+    expect(ilk(kur(null, duzey, yariyil, bitenler))).toBe(arayan);
+  });
+  it('may leave the curiosity question empty, and what was written there stays', () => {
+    const y = { ...kur(null, 'dr', 2, [], { konusuz: false }), alanlar: { 'danisman.ozet': 'Özet.' } };
+    const [s] = sorular('danisman', y);
+    if (!s) throw new Error('no question');
+    expect(s.istege).toEqual(['ilgi']);
+    expect(cevaplandi('danisman', s, ekranKaydet(y, 'danisman', s))).toBe(true);
+  });
+  it('is known again after a reload, and a changed answer takes the place of the old one', () => {
+    const y = kur(null, 'dr', 2, [], { konusuz: false });
+    expect(konuDurumu(coz(JSON.stringify(y)) ?? y)).toBe(false);
+    expect(konuBelli(konusuzYaz(y, true))).toBe(false);
+    expect(konuDurumu(konusuzYaz(y, true))).toBe(true);
   });
 });
 

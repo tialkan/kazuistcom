@@ -15,7 +15,6 @@ import {
   donemAnahtari,
   donemIsleri,
   DUZEYLER,
-  duzeltmeSonGun,
   geriDon,
   geriDonus,
   savunmaKarari,
@@ -36,7 +35,6 @@ import {
   metinMaddeleri,
   niteligi,
   oneriKararSonGun,
-  oneriSonGun,
   sayilmayan,
   simdiki,
   sorulanAsamalar,
@@ -795,13 +793,16 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
   it('puts the article next to every limit of the journey', () => {
     // How the student counts the semesters, not how many there may be.
     const SAYI = /^kur\.(?:yariyil\.(?:sec|sonuc|al)|sayilmayan\.var|ozet\.yariyil)$/;
-    const sureli = metinler(tr.yol).filter(([yol, s]) => SURE.test(s) && !SAYI.test(yol));
+    // Shown under the article of the national text (`yol.kurum.ulusal`), or a question to the institute; two are no limits.
+    const ALAN = /^kurum\.(?:alan\.|erkenNe$|eski$)/;
+    const sureli = metinler(tr.yol).filter(([yol, s]) => SURE.test(s) && !SAYI.test(yol) && !ALAN.test(yol));
     expect(sureli.map(([yol]) => yol)).toEqual([
       'kur.yariyil.ipucu',
       'kur.sayilmayan.ipucu',
       'kur.bitenNe.izleme',
       'kur.ozet.kalan',
       'kur.ozet.bu',
+      'kur.ozet.kurumBu',
       'sure.kalan',
       'sure.bu',
       'sure.gecti',
@@ -833,6 +834,12 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
       'asama.savunma.ne',
       'asama.sonrasi.ne',
       'asama.sonrasi.is.2',
+      'kurum.sure.kalan',
+      'kurum.sure.bu',
+      'kurum.sure.gecti',
+      'kurum.sure.sorulmadi',
+      'kurum.tarih.oneri',
+      'kurum.tarih.duzeltme',
     ]);
     for (const [yol, s] of sureli) expect(s, yol).toMatch(KAYNAK);
   });
@@ -877,13 +884,6 @@ describe('dates', () => {
     expect(ayEkle('2026-08-31', 6)).toBe('2027-02-28');
     expect(ayEkle('2026-11-30', 3)).toBe('2027-02-28');
     for (const x of ['', '2026-02-30', '15.01.2026']) expect(ayEkle(x, 6)).toBeNull();
-  });
-
-  it('gives six months to the proposal defence, and three or six for corrections', () => {
-    expect(oneriSonGun({ ...yeniYolculuk('dr', 6), yeterlikTarihi: '2026-12-23' })).toBe('2027-06-23');
-    const d = { duzeltmeTarihi: '2026-12-23' };
-    expect(duzeltmeSonGun({ ...yeniYolculuk('yl', 5), ...d })).toBe('2027-03-23');
-    expect(duzeltmeSonGun({ ...yeniYolculuk('drl', 12), ...d })).toBe('2027-06-23');
   });
 });
 

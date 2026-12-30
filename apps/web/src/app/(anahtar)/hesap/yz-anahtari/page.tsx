@@ -32,7 +32,7 @@ export default async function YzAnahtariPage() {
   return (
     <AltSayfa
       baslik={b.sayfa.baslik}
-      aciklama={`${b.sayfa.aciklama} ${t.anahtarsiz}`}
+      aciklama={`${b.sayfa.aciklama} ${t.anahtarsiz} ${t.yorumAnahtari}`}
       geri={hesapAcik() ? undefined : { href: '/kazu', ad: t.gezinme.sekme.kazu }}
     >
       <section aria-labelledby="byok-kazu">

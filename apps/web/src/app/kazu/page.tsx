@@ -5,7 +5,7 @@ import { Betiksiz } from './_bilesen/Betiksiz.tsx';
 import type { Tur } from './_bilesen/taslak.ts';
 import { Tanitim } from './_bilesen/Tanitim.tsx';
 import { YazimMasasi, type GirisMetni } from './_bilesen/YazimMasasi.tsx';
-import { kazuHesabiAcik } from '../(kabuk)/_kabuk/yayin.ts';
+import { kazuHesabiAcik, kazuYorumuAcik } from '../(kabuk)/_kabuk/yayin.ts';
 import { Kolaj } from '../_kolaj/Kolaj.tsx';
 import './kazu.css';
 
@@ -56,7 +56,7 @@ export default function Kazu() {
       betiksiz={<Betiksiz />}
       tanitim={
         <>
-          <Tanitim metin={tr.tanitim} />
+          <Tanitim metin={tr.tanitim} yorum={kazuYorumuAcik()} />
           <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" sonra />
         </>
       }

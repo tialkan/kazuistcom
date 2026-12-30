@@ -2,12 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import type { KurVerisi } from './kur-verisi.ts';
-import {
-  kurumPaketi,
-  universiteAra,
-  type KurumPaketi,
-  type Kurum,
-} from './kurum.ts';
+import { kurumPaketi, universiteAra, type KurumPaketi, type Kurum } from './kurum.ts';
 import type { ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
 
 const doldur = (s: string, v: Record<string, string | number>) =>

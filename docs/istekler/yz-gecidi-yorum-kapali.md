@@ -9,18 +9,10 @@ Durum: açık.
 4. Geriye uyumluluk: ayar boşken hiçbir şey değişmez.
 5. Aciliyet: ayar bugün boş (açık). İstekler, yorumun kapatılabileceği günden (site arama motorlarına açılmadan önce) önce işlenmeli.
 
-## tez-danismani
+## tez-danismani, orkestra: yapıldı (30 Aralık 2026, dal tez-danismani/kurum-kurallari)
 
-| Yer | Ayar `0` iken bugün | İstenen |
-|---|---|---|
-| `packages/i18n/tr/kazu.json`, `tanitim.nerede.metin` | "Kazu'nun yorumunu almak için kendi OpenRouter anahtarınızı kullanırsınız ..." yazar | Yorum cümlesi yalnız ayar açıkken basılsın |
-| `packages/i18n/tr/kazu.json`, `sor.sinir` | Kullanılmıyor: sözünü "deneme" etiketi söylüyor (`byok.json`, `deneme`) | Silinsin |
-
-## orkestra (sahibi yazılı olmayan yollar)
-
-| Yer | Ayar `0` iken bugün | İstenen |
-|---|---|---|
-| `apps/web/src/app/page.tsx`, `ortak.anahtarsiz` | "Yapay zekâ yorumu isteğe bağlıdır; kendi OpenRouter anahtarınızla çalışır" yazar | İkinci cümle yalnız ayar açıkken basılsın |
+`kazu.json` `tanitim.nerede.yorum` ve `ortak.json` `yorumAnahtari` yalnız `kazuYorumuAcik()` iken basılır (`kazu/page.tsx`, `app/page.tsx`);
+`sor.sinir` silindi.
 
 `docs/sahiplik.md`'ye `kazu/layout.tsx` ve `kazu/_bilesen/yorum-acik.tsx` için satır (öneri: tez-danismani).
 

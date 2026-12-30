@@ -559,6 +559,9 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   border-bottom-color: var(--kz-color-danger);
   color: var(--kz-color-danger);
 }
+.kazu-serit {
+  display: none;
+}
 /* The panel sits under the text, never over it. The same width is in _editor/gorunen-alan.ts. */
 @media (max-width: 900px) {
   .kazu-govde {
@@ -575,6 +578,26 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
      the panel under a pressed finger (_bilesen/panel-boyu.ts) */
   .panel-genis .kazu-panel {
     flex-basis: 75%;
+  }
+  /* the closed panel: the next job on one line, the whole text of it for a screen reader */
+  .kazu .kazu-serit {
+    display: block;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 0;
+    border-top: 2px solid var(--kz-color-text);
+    background: var(--kz-color-surface);
+    color: var(--kz-color-text);
+    font: inherit;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kazu-masa.dipnot-acik .kazu-serit,
+  .kazu-masa:has(.kazu-yedek--dolu) .kazu-serit {
+    display: none;
   }
   .kazu-arac {
     padding: 2px 8px;

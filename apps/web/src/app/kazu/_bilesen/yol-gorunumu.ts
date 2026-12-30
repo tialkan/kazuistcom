@@ -12,6 +12,8 @@ export type Gorunum =
   /** The whole stage as one list. */
   | { t: 'liste'; asama: AsamaId }
   | { t: 'duzeltme' }
+  /** The rules of the university in one place, and its choice. */
+  | { t: 'kurallar' }
   | { t: 'program' };
 
 const HARITA: Gorunum = { t: 'harita' };
@@ -29,7 +31,9 @@ export function gorunumOku(hash: string): Gorunum {
   const [ad, soru] = [m?.[1], m?.[2]];
   if (!ad) return HARITA;
   if (soru) return { t: 'soru', asama: ad as AsamaId, soru };
-  return ad === 'duzeltme' || ad === 'program' ? { t: ad } : { t: 'liste', asama: ad as AsamaId };
+  return ad === 'duzeltme' || ad === 'program' || ad === 'kurallar'
+    ? { t: ad }
+    : { t: 'liste', asama: ad as AsamaId };
 }
 
 /** `Yaz`: what the correction list is asked for; this file reads nothing of that list. What goes along with a view once: the back button brings the view back without it. */

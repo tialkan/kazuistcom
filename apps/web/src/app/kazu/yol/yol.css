@@ -669,3 +669,55 @@ a.yol-konu-bul {
   display: block;
   font-weight: 400;
 }
+
+/* the rules of the university */
+.kurum-karti,
+.kurum-sayfasi > section {
+  margin: 24px 0 0;
+}
+.kurum-karti h3,
+.kurum-sayfasi h3 {
+  margin: 0 0 8px;
+}
+.kurum-karti > p,
+.kurum-sayfasi > p {
+  margin: 0 0 12px;
+}
+.kurum-sayfasi h2:focus {
+  outline: none;
+}
+.kural__not {
+  padding: 8px 14px;
+  border-left: 4px solid var(--kz-color-text);
+  background: var(--kz-color-surface-muted);
+}
+.kural p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+/* two texts for two groups of students must not read as one */
+.kural__metin + .kural__metin {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kz-color-border);
+}
+.kural__ozet {
+  font-size: 1.05rem;
+}
+.kural blockquote {
+  margin: 0 0 6px;
+  padding-left: 12px;
+  border-left: 2px solid var(--kz-color-border);
+}
+.kural details summary {
+  font-weight: 400;
+  text-decoration: underline;
+}
+.kurum-sorular {
+  padding: 12px 16px;
+  border: 1px solid var(--kz-color-border);
+  border-radius: var(--kz-radius-sm);
+}
+.kurum-sorular li {
+  padding: 3px 0;
+}
