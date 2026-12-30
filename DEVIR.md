@@ -1,3 +1,11 @@
+## 30 Aralık 2026, üniversite yönetmelikleri: ilk yayının verisi (kurum/veri-4)
+
+- Dördüncü denetimin bulguları işlendi. Bahçeşehir lisansla doktorada eksik not, açılmayan seçmeli ders ve not yükseltme artık yazılı.
+- Kayıp anlatan koşullar aynı ağırlıkta ve önde (`agirlikHatalari`); arkada kalan beşinin nedeni `duzen/arkada.json`'da.
+- Düzeyler arası farklar `eval/kurum/duzey-farki.json`'da nedenleriyle duruyor; yeni bir fark testi düşürür.
+- `dogrula.ts` metin çıkarma farkını uyarı, eksilen alıntıyı hata sayar.
+- Yanlış kural bildirimi, bakım takvimi ve Hacettepe'nin bahar geçişi: `docs/runbook/universite-kurallari.md`. `tazelik.ts` elle çalışır.
+
 ## 30 Aralık 2026, tez-danismani: kural kartı ve iki parçalı kural paketi (tez-danismani/kural-karti)
 
 - Sayfalar `content/kurum/index.ts`'i artık yüklemez. `apps/web/scripts/kurum-paketi.ts` veriden iki dosya üretir (`apps/web/dist/kurum/`,

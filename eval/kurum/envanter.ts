@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { TumAlan, Deger, Duzey, Hucre, Universite } from '../../content/kurum/tipler.ts';
-import { duz, sayiDeseni } from './alanlar.ts';
+import { DUZEYLER, duz, sayiDeseni } from './alanlar.ts';
 import { dosyadan } from './dogrula.ts';
 import { hucreCumleleri } from './duzen.ts';
 import { okunanSayilar } from './kosullar.ts';
@@ -235,6 +235,40 @@ export function baglantiHatalari(u: Universite, e: Envanter, metin: Metin): stri
   return h;
 }
 
+/** A rule some levels are shown and the others are not, and why (duzey-farki.json). */
+export interface DuzeyFarki {
+  kaynak: string;
+  parca: string;
+  ne: string;
+  var: Duzey[];
+  yok: Duzey[];
+  neden: string;
+}
+/**
+ * Every row that leaves out a level: one that is connected at some of its levels only, and one written for fewer levels
+ * than the other rows of its article. The second kind is where a rule of both doctorates is read as a rule of one.
+ */
+export function duzeyFarklari(e: Envanter): Omit<DuzeyFarki, 'neden'>[] {
+  const madde = (s: Satir) => `${s.kaynak} ${s.parca.split('/')[0]}`;
+  const topla = (anahtar: (s: Satir) => string) => {
+    const m = new Map<string, Set<Duzey>>();
+    for (const s of e.satirlar) m.set(anahtar(s), new Set([...(m.get(anahtar(s)) ?? []), ...s.duzey]));
+    return m;
+  };
+  const ayniAlinti = (s: Satir) => `${s.kaynak} ${s.parca} ${s.alinti}`;
+  const [maddede, alintida] = [topla(madde), topla(ayniAlinti)];
+  return e.satirlar.flatMap((s) => {
+    const bagli = new Set((s.hucre ?? []).map((x) => x.split('.')[1] as Duzey));
+    const yarim = bagli.size > 0 ? s.duzey.filter((d) => !bagli.has(d)) : [];
+    const kapsanan = alintida.get(ayniAlinti(s));
+    const disarida = [...(maddede.get(madde(s)) ?? [])].filter((d) => !kapsanan?.has(d));
+    const yok = DUZEYLER.filter((d) => yarim.includes(d) || disarida.includes(d));
+    if (yok.length === 0) return [];
+    const gosterilen = s.duzey.filter((d) => !yarim.includes(d));
+    return [{ kaynak: s.kaynak, parca: s.parca, ne: s.ne, var: gosterilen, yok }];
+  });
+}
+
 /** The records of a cell; for a cell without a value, the quotes of one source behind its explanation. */
 function alintiliKayitlar(h: Hucre, kaynak: string): Pick<Deger, 'kaynak' | 'alinti' | 'dayanaklar'>[] {
   if (h.durum === 'var') return h.degerler;
@@ -377,6 +411,11 @@ export function dilHatalari(u: Universite): string[] {
   return h;
 }
 
+export const duzeyFarkiDosyasi = (): Record<string, DuzeyFarki[]> =>
+  JSON.parse(readFileSync(fileURLToPath(new URL('./duzey-farki.json', import.meta.url)), 'utf8')) as Record<
+    string,
+    DuzeyFarki[]
+  >;
 export const envanterDosyasi = (id: string): Envanter =>
   JSON.parse(
     readFileSync(fileURLToPath(new URL(`./envanter/${id}.json`, import.meta.url)), 'utf8'),

@@ -137,7 +137,7 @@
   },
   {
     "cumle": "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "not",
       "alintilar": [
@@ -153,7 +153,11 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Kredili bir dersten geçmek için en az CC, kredisiz bir dersten geçmek için S almalısınız.",
+      "Kredili bir dersten geçmek için en az CB, kredisiz bir dersten geçmek için S almalısınız."
+    ]
   },
   {
     "cumle": "Kredili bir dersten geçmek için en az CB, kredisiz bir dersten geçmek için S almalısınız.",
@@ -488,7 +492,7 @@
   },
   {
     "cumle": "Sınavı geçseniz de jüri en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Ek dersi açıldığı ilk dönemde almalısınız; BB'nin altında not ya da U alırsanız dersi her açıldığında yeniden almanız zorunludur.",

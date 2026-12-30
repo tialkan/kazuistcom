@@ -115,7 +115,7 @@
         "Bir dersten geçmek için en az B almalısınız; kaldığınız dersi tekrar etmelisiniz. F ya da NA aldığınız dersi ilk açıldığı dönemde almak zorundasınız.",
         "Tekrar edeceğiniz seçmeli ders açılmazsa danışmanınızın teklifi ve program koordinatörünün onayıyla başka bir seçmeli derse kaydolabilirsiniz.",
         "Derslere devam zorunludur. Devam koşulunu yerine getirmezseniz, sağlık raporunuz olsa bile dersten kalırsınız ve dönem sonu sınavına giremezsiniz.",
-        "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur. Üç yarıyıldan eski dersler tekrar edilemez.",
+        "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur; üç yarıyıldan eski dersler tekrar edilemez.",
         "Ders notunuza itirazınız varsa notlar ilan edildikten sonra üç iş günü içinde bölüm ya da program başkanlığına yazılı olarak başvurabilirsiniz.",
         "Notunuz eksik (I) kaldıysa sonraki yarıyılın ders kayıtları başlamadan verilmesi gerekir; verilmezse F ya da U notuna dönüşür.",
         "Sınava izinsiz telefon ya da başka bir haberleşme cihazı sokmak, kullanmasanız da kopya sayılır."
@@ -1558,7 +1558,7 @@
   ],
   "ekler": {
     "dersSuresi.drl": {
-      "neden": "Bu üniversite doktoraya tezli yüksek lisans üzerinden öğrenci alır (20/2). Hazırlık hariç on yarıyıllık bir lisanstan mezunsanız yüksek lisans derecesine sahip sayılırsınız (21/2). Metin, doktorada kimin hangi dereceyle girdiğini ayırmadan dersleri en çok dört yarıyılda bitirmeyi istiyor (22/2); size daha uzun bir süre tanındığını enstitünüzden öğrenmeden bu süreye göre davranın. Yine de kesin olan: kredili derslerinizi süresinde başarıyla tamamlayamaz ya da en az 3,00 genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir. Enstitü yönetim kurulu programa devam edebilmeniz için ek başarı koşulları da belirleyebilir. Bir dersten geçmek için en az B almalısınız. Kaldığınız dersi tekrar etmelisiniz; F ya da NA aldıysanız dersi ilk açıldığı dönemde almak zorundasınız. Devam koşulunu yerine getirmezseniz, sağlık raporunuz olsa bile dersten kalırsınız ve dönem sonu sınavına giremezsiniz. Sınava izinsiz telefon ya da başka bir haberleşme cihazı sokmak, kullanmasanız da kopya sayılır. Ders notunuza, ilan edildikten sonra üç iş günü içinde bölüm ya da program başkanlığına yazılı olarak itiraz edebilirsiniz.",
+      "neden": "Bu üniversite doktoraya tezli yüksek lisans üzerinden öğrenci alır (20/2). Hazırlık hariç on yarıyıllık bir lisanstan mezunsanız yüksek lisans derecesine sahip sayılırsınız (21/2). Metin, doktorada kimin hangi dereceyle girdiğini ayırmadan dersleri en çok dört yarıyılda bitirmeyi istiyor (22/2); size daha uzun bir süre tanındığını enstitünüzden öğrenmeden bu süreye göre davranın. Yine de kesin olan: kredili derslerinizi süresinde başarıyla tamamlayamaz ya da en az 3,00 genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir. Enstitü yönetim kurulu programa devam edebilmeniz için ek başarı koşulları da belirleyebilir. Bir dersten geçmek için en az B almalısınız. Kaldığınız dersi tekrar etmelisiniz; F ya da NA aldıysanız dersi ilk açıldığı dönemde almak zorundasınız. Devam koşulunu yerine getirmezseniz, sağlık raporunuz olsa bile dersten kalırsınız ve dönem sonu sınavına giremezsiniz. Sınava izinsiz telefon ya da başka bir haberleşme cihazı sokmak, kullanmasanız da kopya sayılır. Ders notunuza, ilan edildikten sonra üç iş günü içinde bölüm ya da program başkanlığına yazılı olarak itiraz edebilirsiniz. Notunuz eksik (I) kaldıysa sonraki yarıyılın ders kayıtları başlamadan verilmesi gerekir; verilmezse F ya da U notuna dönüşür. Tekrar edeceğiniz seçmeli ders açılmazsa danışmanınızın teklifi ve program koordinatörünün onayıyla başka bir seçmeli derse kaydolabilirsiniz. Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur; üç yarıyıldan eski dersler tekrar edilemez.",
       "dayanaklar": [
         {
           "kaynak": "bau-yonetmelik",
@@ -1624,6 +1624,36 @@
           "kaynak": "bau-yonetmelik",
           "madde": "45/3",
           "alinti": "Sokulması halinde kullanılsın veya kullanılmasın kopya işlemi görür."
+        },
+        {
+          "kaynak": "bau-yonetmelik",
+          "madde": "46/3",
+          "alinti": "Bu durumdaki öğrencilerin başarı notları, bir sonraki yarıyılın ders kayıtları başlamadan önce verilir. Bu süre içerisinde not bildiriminde bulunulmamış I notları F veya U notuna dönüşür."
+        },
+        {
+          "kaynak": "bau-yonetmelik",
+          "madde": "49/1",
+          "alinti": "Genel not ortalamalarını yükseltmek amacıyla bazı dersler öğrencinin isteğine bağlı olarak tekrarlanabilir."
+        },
+        {
+          "kaynak": "bau-yonetmelik",
+          "madde": "49/1",
+          "alinti": "Başarısız olunan veya tekrar edilmek istenen seçmeli dersin açılmaması durumunda danışmanın teklifi ve Enstitü program koordinatörünün onayı ile öğrenci başka bir seçmeli derse kayıt yaptırabilir."
+        },
+        {
+          "kaynak": "bau-yonetmelik",
+          "madde": "49/1",
+          "alinti": "Ders tekrarında en fazla üç yarıyıl önce alınmış bir ders tekrar edilebilir."
+        },
+        {
+          "kaynak": "bau-yonetmelik",
+          "madde": "49/1",
+          "alinti": "Yüksek lisans programında (B-), (C), (C+) ve doktora programında (B+), (B) notları alınmış dersler belirtilen zaman içerisinde tekrar edilebilir."
+        },
+        {
+          "kaynak": "bau-yonetmelik",
+          "madde": "49/1",
+          "alinti": "Tekrar edilen derslerden son alınan notlar geçerlidir."
         }
       ]
     },

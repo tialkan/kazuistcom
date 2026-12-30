@@ -361,7 +361,10 @@
   },
   {
     "cumle": "Aynı danışmanla yeni bir konu seçerseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
-    "sinif": "b"
+    "sinif": "b",
+    "ardindan": [
+      "Öneriyi süresinde vermez, savunmaz ya da öneriniz reddedilirse yeni bir danışman ve tez konusu seçebilirsiniz."
+    ]
   },
   {
     "cumle": "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
@@ -557,7 +560,7 @@
   },
   {
     "cumle": "İzleyen yarıyılda girerseniz yalnız başarısız olduğunuz kısmı seçebilirsiniz; o yarıyılda girmezseniz sonraki sınavlarda tümünden sorumlu olursunuz.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Notunuzu yükseltmek için başardığınız kısma da yeniden girebilirsiniz; o zaman son notunuz geçerli olur.",

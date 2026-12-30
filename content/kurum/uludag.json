@@ -1394,14 +1394,14 @@
             "birimler": null,
             "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz. İkinci kez başarısız olursanız ya da altıncı yarıyılın sonuna kadar başaramazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Beşinci yarıyılın sonuna kadar sınava girmezseniz ilk sınavdan başarısız sayılırsınız.",
               "Derslerinizi ve seminerinizi başarıyla tamamladıktan sonra, izleyen yarıyılın sonuna kadar sınava girebilirsiniz.",
+              "Beşinci yarıyılın sonuna kadar sınava girmezseniz ilk sınavdan başarısız sayılırsınız.",
               "Yazılı ve sözlü sınavın her birinden 100 üzerinden en az 75 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız.",
               "Başarısız olursanız, bir sonraki yarıyılda başarısız olduğunuz bölüm ya da bölümlerden yeniden sınava alınırsınız.",
               "Bir takvim yılında en çok iki kez yeterlik sınavına girebilirsiniz.",
               "Sınavı geçseniz ve dersleriniz tamam olsa da jüri, toplam kredinin 1/3'ünü geçmeyen ek dersler almanızı enstitüye önerebilir."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1479,15 +1479,15 @@
             "birimler": null,
             "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz. İkinci kez başarısız olursanız ya da sekizinci yarıyılın sonuna kadar başaramazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Yedinci yarıyılın sonuna kadar sınava girmezseniz ilk sınavdan başarısız sayılırsınız.",
               "Derslerinizi ve seminerinizi başarıyla tamamladıktan sonra, izleyen yarıyılın sonuna kadar sınava girebilirsiniz.",
+              "Yedinci yarıyılın sonuna kadar sınava girmezseniz ilk sınavdan başarısız sayılırsınız.",
               "Yazılı ve sözlü sınavın her birinden 100 üzerinden en az 75 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız.",
               "Başarısız olursanız, bir sonraki yarıyılda başarısız olduğunuz bölüm ya da bölümlerden yeniden sınava alınırsınız.",
               "Bir takvim yılında en çok iki kez yeterlik sınavına girebilirsiniz.",
               "Sınavı geçseniz ve dersleriniz tamam olsa da jüri, toplam kredinin 1/3'ünü geçmeyen ek dersler almanızı enstitüye önerebilir.",
               "En az yedi dersinizi başardıysanız, yeterlikte başarısız olduğunuzda yüksek lisans programına geçebilirsiniz."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -3020,7 +3020,7 @@
             "kosullar": [
               "D notu ortalamanıza FF olarak katılır; devamsızlıktan kaldıysanız bütünleme sınavına da giremezsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3162,7 +3162,7 @@
             "kosullar": [
               "D notu ortalamanıza FF olarak katılır; devamsızlıktan kaldıysanız bütünleme sınavına da giremezsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3304,7 +3304,7 @@
             "kosullar": [
               "D notu ortalamanıza FF olarak katılır; devamsızlıktan kaldıysanız bütünleme sınavına da giremezsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,

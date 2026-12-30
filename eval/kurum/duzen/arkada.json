@@ -1,0 +1,27 @@
+[
+  {
+    "universite": "gazi",
+    "cumle": "Programlar arasında yalnız bir kez geçebilirsiniz; geçerseniz eski programla ilişiğiniz kesilir.",
+    "neden": "Öğrencinin kendi istediği geçişin sonucu; kaçırılacak bir süre ya da yerine getirilmeyen bir yükümlülük yok."
+  },
+  {
+    "universite": "istanbul",
+    "cumle": "Yarıyıl başladıktan sonra kaydınız dondurulursa ya da ilişiğiniz kesilirse o yarıyılın katkı payı ya da öğrenim ücreti geri verilmez.",
+    "neden": "İlişiği kesen kural değil; ilişik kesildikten sonra ücretin geri verilmediğini söylüyor. Kesme nedenleri kendi hücrelerinde önde."
+  },
+  {
+    "universite": "istanbul",
+    "cumle": "Yarıyıl sonunda bitirme sınavına giremez ya da FF alırsanız, dersin koşullarını yerine getirmişseniz bütünleme sınavına girebilirsiniz.",
+    "neden": "Hak kaybı değil, tanınan ikinci sınav hakkı."
+  },
+  {
+    "universite": "ytu",
+    "cumle": "Kaydınız silindikten sonra aynı programı yeniden kazanırsanız, önceden aldığınız dersler ders yükü kurallarına uygun biçimde yükünüze sayılabilir.",
+    "neden": "Kaydı silen kural değil; yeniden kazanan öğrenciye tanınan olanak."
+  },
+  {
+    "universite": "ytu",
+    "cumle": "Yayın şartı yüzünden kaydınız silinirse aynı danışman, program ve konuyla döndüğünüzde ders, yeterlik ve tez öneriniz sayılabilir.",
+    "neden": "Kaydı silen kural değil; kaydı silindikten sonra dönen öğrenciye tanınan olanak. Yayın şartı kendi hücresinde önde."
+  }
+]

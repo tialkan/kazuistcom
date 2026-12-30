@@ -1,0 +1,3562 @@
+{
+  "anadolu": [
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "7/1",
+      "ne": "Lisansınızı Üniversite dışından veya farklı bir alanda aldıysanız size bilimsel hazırlık programı uygulanabilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 7/1."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "7/1",
+      "ne": "Lisans/yüksek lisans derecenizi Üniversite dışından veya farklı bir alanda aldıysanız size bilimsel hazırlık programı uygulanabilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 7/1."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "7/4",
+      "ne": "Hazırlıkta lisans düzeyindeki her dersten en az DD, lisansüstü düzeydeki her dersten en az CC almanız ve her birinde 2,00 genel ortalama sağlamanız gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 7/4."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "7/4",
+      "ne": "Hazırlıkta her dersten en az CC almanız ve 2,50 genel ortalama sağlamanız gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 7/4, 23/5."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "9/2",
+      "ne": "Yatay geçiş için genel not ortalamanızın 4,00 üzerinden en az 3,00 veya Senatoca eşdeğer sayılan düzeyde olması gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 9/2, 20/5."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "9/2",
+      "ne": "Yatay geçiş için genel ortalamanız 4,00 üzerinden en az 3,20 veya eşdeğeri olmalı ve CC’nin altında notunuz bulunmamalıdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 9/2."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "9/5",
+      "ne": "Tezsizden tezliye geçmek için puanınız, tezsize kaydolduğunuz yarıyılda tezliye kabul edilen en düşük puanlı öğrencinin puanı kadar olmalıdır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "9/5",
+      "ne": "O yarıyılda tezli programa öğrenci alınmamışsa, en son öğrenci alınan yarıyılın en düşük başarı puanı esas alınır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "18/1",
+      "ne": "Bilimsel hazırlıktaki lisans derslerinden FF veya YZ alırsanız bütünleme sınavı hakkınız vardır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 18/1."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "18/1",
+      "ne": "Doktora ve bilimsel hazırlık derslerinizde notunuz CC’nin altında veya YZ ise bütünleme sınavı hakkınız vardır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "31/2",
+      "ne": "En az 60 AKTS’lik yedi ders, seminer ve yeterlik ile en az 180 AKTS’lik tez önerisi, uzmanlık alan dersi ve tez çalışmasını tamamlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1, 31/2, 33/4."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "31/2",
+      "ne": "En az 120 AKTS’lik on dört ders, seminer ve yeterlik ile en az 180 AKTS’lik tez önerisi, uzmanlık alan dersi ve tez çalışmasını tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1, 31/2, 33/4."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "32/1",
+      "ne": "Doktora süreniz sekiz, en çok on iki yarıyıldır; bilimsel hazırlık hariçtir, kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 32/1."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "32/1",
+      "ne": "Doktora süreniz on, en çok on dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 32/1."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "32/1",
+      "ne": "Kredili dersleri veya azami sürede tezi tamamlayamaz ya da savunmada başarılı olamazsanız tezsiz yüksek lisans diploması isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 32/1."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "32/1",
+      "ne": "Tezsiz diploma için talebiniz ve reddedilen tezin Enstitü Yönetim Kurulunca dönem projesi kabul edilmesi gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "32/1",
+      "ne": "Dersleri tamamlayamayanın tezsiz diploma alabilmesi için en az 60 AKTS’lik 10 dersi ve dönem projesini başarıyla tamamlaması koşulu aranır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "34/7",
+      "ne": "En az 7 dersinizi başardıysanız, başkanlık önerisi ve Enstitü Yönetim Kurulu onayıyla tezli/tezsiz yüksek lisans programına geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "34/7",
+      "ne": "Yüksek lisansa geçerseniz başardığınız doktora dersleri orada sayılabilir; gerektiğinde ek ders almanız da istenebilir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 31/7."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "34/7",
+      "ne": "Yüksek lisansa geçerseniz doktorada geçirdiğiniz süre yeni programın süresinden sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 9/3."
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "parca": "GM1/3",
+      "ne": "2020-2021 güz döneminden önce kayıt olduysanız mezuniyet için makale şartı (37/13) size uygulanmaz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ],
+  "ankara": [
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/2",
+      "ne": "En az yedi ders, seminer, uzmanlık alan dersi, yeterliğe hazırlık ve tezi tamamlarsınız: en az 21 ulusal kredi ve 70 AKTS ders, toplam en az 240 AKTS.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/3."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/3",
+      "ne": "En az 42 ulusal kredilik 14 ders, en az iki seminer, uzmanlık alan dersi, yeterliğe hazırlık, tez ve diğer etkinlikleri tamamlarsınız: toplam en az 300 AKTS.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/2",
+      "ne": "Alabileceğiniz derslere enstitü kurulu kararıyla azami ulusal kredi ve AKTS sınırı konabilir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/3."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/2",
+      "ne": "Anabilim dalı kurulunun önerisi ve enstitü yönetim kurulunun onayıyla size bilimsel hazırlık programı uygulanabilir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/3, 49/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/2",
+      "ne": "Bilimsel hazırlık derslerinin kredisi doktora programına sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/3, 49/4."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/2",
+      "ne": "Mezun olmak için 27. maddenin ikinci fıkrasındaki şartları taşıyan yayın ya da yayınlar yapmanız gerekir. Eski kayıtlılar için geçici maddeler ayrıca hüküm koyar.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/3, GM1/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/3",
+      "ne": "Alabileceğiniz derslere enstitü kurulu kararıyla azami ulusal kredi ve AKTS sınırı konabilir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/3",
+      "ne": "Anabilim dalı kurulunun önerisi ve enstitü yönetim kurulunun onayıyla size bilimsel hazırlık programı uygulanabilir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/2, 49/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/3",
+      "ne": "Bilimsel hazırlık derslerinin kredisi doktora programına sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/2, 49/4."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "19/3",
+      "ne": "Mezun olmak için 27. maddenin ikinci fıkrasındaki şartları taşıyan yayın ya da yayınlar yapmanız gerekir. Eski kayıtlılar için geçici maddeler ayrıca hüküm koyar.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/2, GM1/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "22/1",
+      "ne": "Programın süresi sekiz yarıyıldır; en çok on iki yarıyılda tamamlamanız gerekir. Bilimsel hazırlık bu süreye girmez.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 22/1, 49/3, 49/4."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "22/1",
+      "ne": "Programın süresi on yarıyıldır; en çok on dört yarıyılda tamamlamanız gerekir. Bilimsel hazırlık bu süreye girmez.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 22/1, 49/3, 49/4."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "29/2",
+      "ne": "Yüksek lisansa geçerseniz, geçtiğiniz tezli ya da tezsiz programın azami süresini aşamazsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "29/3",
+      "ne": "Doktoradan tezli veya tezsiz yüksek lisansa yalnız bir kez geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 29/1."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "29/4",
+      "ne": "En az yedi ders (en az 21 ulusal/60 AKTS) ve en az bir semineri tamamladıysanız, kurul önerisi ve kararıyla tezli yüksek lisansa geçip tez aşamasından devam edebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "29/5",
+      "ne": "Kredili derslerinizi ve/veya azami sürede tezinizi tamamlayamazsanız ya da tezde başarısız olursanız, dalınızda tezsiz program varsa tezsiz yüksek lisans diploması isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 22/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "29/5",
+      "ne": "Bu tezsiz diploma için talepte bulunmanız ve gerekli asgari kredi yükü, dönem projesi ve benzeri şartları yerine getirmiş olmanız gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "41/2",
+      "ne": "Yüksek lisansta C1 ve üstü notlar başarılı, C2 ve altı başarısız sayılır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 41/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "41/2",
+      "ne": "Doktorada B3 ve üstü notlar başarılı, C1 ve altı başarısız sayılır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/2."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "41/6",
+      "ne": "Süresinde teslim etmediğiniz tez izleme komitesi raporu başarısız (BŞZ) sayılır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "45/1",
+      "ne": "Şartlarını yerine getirdiğiniz hâlde en geç altıncı yarıyıl sonuna kadar yeterlik sınavında başarılı olamazsanız ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 22/3, 24/2, 24/5."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "45/1",
+      "ne": "Şartlarını yerine getirdiğiniz hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamazsanız ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 22/3, 24/2, 24/5."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "54/1",
+      "ne": "Kayıtta lisans diplomanızın aslını ya da mezun olduğunuz üniversitenin onayladığı mezuniyet belgesini verirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 54/1."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "54/1",
+      "ne": "Kayıtta lisans diplomanızın aslını ya da mezun olduğunuz üniversitenin onayladığı mezuniyet belgesini verirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 54/1."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "54/1",
+      "ne": "Kayıtta tezli yüksek lisans diplomanızın aslını ya da üniversite onaylı örneğini verirsiniz.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 54/1."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "54/1",
+      "ne": "Doğrudan doktoraya kabul edildiyseniz kayıtta lisans diplomanızın ve uzmanlık yetki belgenizin aslını veya onaylı örneğini verirsiniz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 54/1, 54/3."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "GM2/1",
+      "ne": "Değişiklikle gelen yayın şartları (27/2 a ve b) size uygulanmaz. 2024-2025'te kaydolduysanız hangi yayın şartının geçerli olduğu bu metinden anlaşılmıyor.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "parca": "GM2/1",
+      "ne": "Değişiklikle gelen, savunma öncesi tez ve taslak makale teslimi fıkrası (27/3) size uygulanmaz. Yerine hangi metnin geçtiği bu metinde yazmıyor.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: GM2/1."
+    }
+  ],
+  "asbu": [
+    {
+      "kaynak": "asbu-yonetmelik",
+      "parca": "16/1",
+      "ne": "Daha önce doktora programında aldığınız bir ders yüksek lisans programında muafiyete konu olabilir.",
+      "var": ["yl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "parca": "21/9",
+      "ne": "Doktora danışmanınız, en az bir yüksek lisans tezi yönetmiş ve en az dört yarıyıl lisans veya iki yarıyıl yüksek lisans dersi vermiş kadrolu öğretim üyelerinden atanır.",
+      "var": ["dr"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "parca": "23/13",
+      "ne": "Tez İzleme Komitesi raporunuzun süresinde gelmesi gerekir.",
+      "var": ["dr"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ],
+  "ataturk": [
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/2",
+      "ne": "Doktora tez öneriniz kabul edildiyse yatay geçiş yapamazsınız.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/5",
+      "ne": "Tezsizden tezli yüksek lisansa geçtiyseniz tezsizde aldığınız dersler, anabilim dalı önerisi ve enstitü yönetim kurulu kararıyla tezli programın dersleri yerine sayılabilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 15/2."
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "16/2",
+      "ne": "Programınızda yabancı dil hazırlık zorunluysa ve muaf değilseniz hazırlık sınıfına kayıt yaptırmak ve devam etmek zorundasınız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "16/3",
+      "ne": "İsterseniz isteğe bağlı yabancı dil hazırlık sınıfına kayıt yaptırabilirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "16/3",
+      "ne": "İsteğe bağlı hazırlığa kayıt olursanız bir yıllık hazırlık süresi tamamlanmadan programınıza devam edemezsiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "9/2",
+      "ne": "Yeterlik sınavına girebilmek için bütün derslerinizi başarmış ve seminer vermiş olmanız gerekir; ikisi de aranır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/2",
+      "ne": "En az 21 kredilik en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tezi tamamlarsınız; program en az 240 AKTS'dir, bir dönemi 60 AKTS'den az olamaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/2."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/2",
+      "ne": "En az 42 kredilik en az 14 ders, seminer, yeterlik sınavı, tez önerisi ve tezi tamamlarsınız; program en az 300 AKTS'dir, bir dönemi 60 AKTS'den az olamaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/2."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/3",
+      "ne": "Başka yükseköğretim kurumundan aldığınız en çok iki lisansüstü ders (ya da 12 AKTS), başkanlık önerisi ve yönetim kurulu onayıyla zorunlu krediye sayılır.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/3, 16/4."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/3",
+      "ne": "Başka yükseköğretim kurumundan aldığınız en çok dört lisansüstü ders (ya da 24 AKTS), başkanlık önerisi ve yönetim kurulu onayıyla zorunlu krediye sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/3."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/4",
+      "ne": "Yüksek lisans derslerinden en çok ikisi (ya da 12 AKTS) zorunlu kredinize sayılır; bu dersleri yüksek lisansta almamış olmanız gerekir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/4."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/4",
+      "ne": "Yüksek lisans derslerinden en çok yedisi (ya da 42 AKTS) zorunlu kredinize sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/3, 16/4."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/1",
+      "ne": "Programın süresi sekiz, azami süresi on iki yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/1",
+      "ne": "Programın süresi on, azami süresi on dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/4",
+      "ne": "Dersleri ya da tezi süresinde bitiremez veya tezde başarısız olursanız, tezsiz yüksek lisansın kredi, proje ve diğer şartlarını sağlamışsanız isteğinizle o diplomayı alırsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/7",
+      "ne": "En az yedi dersinizi ve seminerinizi başarıyla tamamladıysanız, uygulama esaslarındaki şartları sağlayarak yüksek lisans programına geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/7",
+      "ne": "Tezde başarılı olamazsanız isteğiniz üzerine, bu esaslardaki hükümlere göre tezsiz yüksek lisans diploması alırsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/8",
+      "ne": "Tezsizde aldığınız dersler, anabilim dalı önerisi ve enstitü yönetim kurulu kararıyla tezli programın dersleri yerine sayılabilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/8",
+      "ne": "Tezli programa geçince bu programın zorunlu derslerini almak zorundasınız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/8",
+      "ne": "Tezsizde geçirdiğiniz süre tezli programdaki sürenizden sayılır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ],
+  "bau": [
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "20/2",
+      "ne": "Doktoraya tezli yüksek lisansa dayalı öğrenci alınır; metin lisansla (bütünleşik) doktora için ayrı kredi ve süre yazmıyor.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "20/3",
+      "ne": "En az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasını tamamlarsınız; toplam en az 21 kredi ve en az 240 AKTS gerekir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "20/3",
+      "ne": "Güz ve bahar yarıyıllarını kapsayan iki dönemde programınız 60 AKTS’den az olamaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "36/8",
+      "ne": "Programa başlamak için hazırlıktaki lisans derslerinin hepsini en az C, lisansüstü derslerin hepsini B notu ile tamamlamanız gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 36/8, 40/6."
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "36/8",
+      "ne": "Programa başlamak için hazırlık derslerinin hepsini en az B notu ile tamamlamanız gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 36/8, 40/6."
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "40/5",
+      "ne": "Araştırma teknikleri ve yayın etiği dersini yüksek lisansta aldıysanız doktorada bu dersten muaf tutulursunuz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "40/6",
+      "ne": "Tez danışmanınız atanıncaya kadar danışmanlığınızı anabilim/anasanat dalı başkanı/koordinatörü yapar.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "yl için aynı hüküm 11/3 satırında, danismanAtama.yl hücresinde"
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "42/1",
+      "ne": "Derslere, laboratuvar ve uygulamalara devam etmek; her sınava ve öğretim elemanının öngördüğü diğer çalışmalara katılmakla yükümlüsünüz.",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "drl için: devam etmemenin sonucu 42/1’in izleyen satırlarında, dersSuresi.drl ek cümlesinde yazılı"
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "48/2",
+      "ne": "Aynı programın tezli ve tezsizi arasında geçişte ders sayısı sınırı uygulanmaz; birinci fıkranın yürürlükteki metninde ayrıca ders sayısı sınırı yazmıyor.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "bau-yonetmelik",
+      "parca": "48/6",
+      "ne": "Tezli ve tezsiz program arasında geçerseniz, İngilizce programdan Türkçe programa ders muafiyetiniz kabul edilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ],
+  "deu": [
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "18/2",
+      "ne": "21 krediden az olmamak üzere en az yedi dersi tamamlamanız zorunludur; metin bunun için \"en az ilk üç yarıyılda\" der, bu ifade en erken bitişi mi son tarihi mi anlattığı açık değildir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/2."
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "18/2",
+      "ne": "42 krediden az olmamak üzere en az on dört dersi tamamlamanız zorunludur; metin bunun için \"en az ilk dört yarıyılda\" der, en erken bitiş mi son tarih mi olduğu açık değildir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/2, 20/2."
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "20/1",
+      "ne": "Doktorayı en çok on iki yarıyılda tamamlarsınız (normal süre sekiz); kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 20/1."
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "20/1",
+      "ne": "Doktorayı en çok on dört yarıyılda tamamlarsınız (normal süre on); kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 20/1."
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "20/4",
+      "ne": "Tezi azami sürede bitiremez veya tezde başarısız olursanız, tezsiz programın şartlarını sağlamak ve talep etmek kaydıyla tezsiz yüksek lisans diploması alırsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "20/4",
+      "ne": "Kredili derslerinizi tamamlayamazsanız da tezsiz yüksek lisansın kredi, proje ve benzeri şartlarını sağlayıp talep ederek tezsiz yüksek lisans diploması alabilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "22/7",
+      "ne": "En az yedi dersi başarıyla tamamladıysanız, enstitüde aynı programın aktif yüksek lisansı varsa yüksek lisansa geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "22/7",
+      "ne": "Tezli yüksek lisansa geçmek için talepte bulunmanız gerekir; geçiş kurul önerisi ve enstitü yönetim kurulu onayıyla olur.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "parca": "46/1",
+      "ne": "Yüksek lisans kredisine sayılmayan derslerinizin notu ortalamaya katılmaz ama not çizelgenizde görünür.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 18/4."
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "parca": "18/1",
+      "ne": "Doktorayı en çok on iki yarıyılda tamamlarsınız (normal süre sekiz); kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1."
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "parca": "18/1",
+      "ne": "Doktorayı en çok on dört yarıyılda tamamlarsınız (normal süre on); kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1."
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "parca": "20/7",
+      "ne": "En az yedi dersi başarıyla tamamladıysanız, enstitüde aynı programın yüksek lisansı varsa yüksek lisansa geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "parca": "44/1",
+      "ne": "Yüksek lisans kredisine sayılmayan derslerinizin notu ortalamaya katılmaz ama not çizelgenizde görünür.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 16/4."
+    }
+  ],
+  "ege": [
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "15/2",
+      "ne": "En az 7 ders (21 krediden az olmamak üzere), seminer, yeterlik sınavı, tez önerisi ve tez çalışmasıyla en az 240 AKTS tamamlarsınız; bir eğitim-öğretim dönemi 60 AKTS’den az olamaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 15/2."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "15/2",
+      "ne": "En az 42 kredilik 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasıyla toplam en az 300 AKTS tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 15/2."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "17/1",
+      "ne": "Program süresi 8 yarıyıl, azami süre 12 yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/1."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "17/1",
+      "ne": "Program süresi 10 yarıyıl, azami süre 14 yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/1, 36/6."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "17/4",
+      "ne": "Dersleri ve/veya tezi azami sürede tamamlayamaz ya da tezde başarılı olamazsanız tezsiz yüksek lisans diploması isteyebilirsiniz; koşulları aynı fıkradadır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/2, 22/10."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "17/4",
+      "ne": "Bu tezsiz yüksek lisans diploması için talepte bulunmanız ve gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmanız gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "19/8",
+      "ne": "En az 7 ders, 21 kredi ve 60 AKTS’yi başarıyla tamamladıysanız, anabilim dalınızda varsa aynı isimli tezli yüksek lisans programına geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/2."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "19/8",
+      "ne": "Tezli yüksek lisansa geçmek için talepte bulunursunuz; anabilim dalı kurulunun kararı ve enstitü yönetim kurulunun onayı gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/7, 18/1, 34/4."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "34/3",
+      "ne": "Yüksek lisansta aldığınız bilimsel hazırlık dersleri doktoradaki hazırlık derslerinin yerine sayılmaz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 34/2, 34/3, 34/6."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "36/6",
+      "ne": "Yatay geçişe ancak en çok ikinci yarıyılınızın sonundaysanız başvurabilirsiniz; kayıt yaptırmadığınız dönemler sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans ve yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/1, 36/6."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "36/6",
+      "ne": "Yatay geçişteki yarıyıl sınırı, derslerin verildiği dönemden başlar; kayıt yaptırmadığınız dönemler sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans ve yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/1, 34/2, 34/3."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "36/6",
+      "ne": "Yatay geçişe ancak en çok dördüncü yarıyılınızın sonundaysanız başvurabilirsiniz; kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 36/6."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "40/7",
+      "ne": "Bir dersten başarılı sayılmak için notunuz en az CC olmalıdır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 40/7."
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "parca": "40/7",
+      "ne": "Bir dersten başarılı sayılmak için notunuz en az CB olmalıdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 40/7."
+    }
+  ],
+  "erciyes": [
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "20/1",
+      "ne": "İkinci öğretim öğrencisiyseniz kayıt yenilemek için öğrenim ücretini ödemek zorundasınız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 20/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "21/1",
+      "ne": "Doktora danışmanınızın en az bir yüksek lisans tezini başarıyla yönetip tamamlatmış olması gerekir; tıp, diş hekimliği, eczacılık ve veteriner fakültelerindeki programlar hariç.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "21/3",
+      "ne": "Üniversitede Senatonun belirlediği niteliklere sahip öğretim üyesi yoksa danışmanınız enstitü yönetim kurulunca başka bir yükseköğretim kurumundan seçilebilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "22/5",
+      "ne": "Anabilim dalının önerisi ve enstitü yönetim kurulunun onayıyla başka yükseköğretim kurumlarından en fazla iki ders seçebilirsiniz.",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans ve yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 15/2, 22/5."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "22/5",
+      "ne": "Anabilim dalının önerisi ve enstitü yönetim kurulunun onayıyla başka yükseköğretim kurumlarından en fazla dört ders seçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 15/2, 22/5."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/4",
+      "ne": "Dördüncü yarıyıl sonunda 60 AKTS'lik en az 8 ders (biri araştırma teknikleri ve etik konulu), seminer ve tez danışmanlığı derslerinin hepsini başarmamışsanız ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/5, 30/6, 45/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/4",
+      "ne": "Bilimsel hazırlık hariç 6 yarıyılda mezun olamazsanız ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/3, 30/5, 30/6."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/4",
+      "ne": "Tez savunmasında başarısız olup teziniz reddedilirse ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/5, 30/6, 48/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/4",
+      "ne": "Düzeltme kararından sonra 3 ay içinde aynı jüri önünde yaptığınız savunmada da reddedilirseniz ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/5, 30/6, 48/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/4",
+      "ne": "Geçerli mazeretiniz olmadan tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/5, 30/6, 30/10."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/4",
+      "ne": "Savunmayı geçip mezuniyet belgelerinizi azami süre içinde tamamlamazsanız ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/5, 30/6."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/5",
+      "ne": "Dördüncü yarıyılın sonunda 60 AKTS'lik en az 8 ders, seminer ve tez danışmanlığı derslerinin hepsini başarmamışsanız ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/6, 39/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/5",
+      "ne": "Bilimsel hazırlık hariç 12 yarıyılda mezun olamazsanız ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/3, 30/4, 30/6."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/5",
+      "ne": "Tez savunmasında başarısız olup teziniz reddedilirse ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/6, 48/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/5",
+      "ne": "Düzeltme kararından sonra 6 ay içinde aynı jüri önünde yaptığınız savunmada da reddedilirseniz ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/6, 42/7."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/5",
+      "ne": "Geçerli mazeretiniz olmadan tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/6, 30/10."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/5",
+      "ne": "Savunmayı geçip mezuniyet belgelerinizi azami süre içinde tamamlamazsanız ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/6."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/5",
+      "ne": "Yeterlik sınavında ikinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/6, 30/8, 46/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/5",
+      "ne": "Tez çalışma raporunuz üst üste iki kez veya aralıklı olarak üç kez başarısız bulunursa ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/6, 48/5."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Altıncı yarıyıl sonunda 120 AKTS'lik en az 16 ders (biri araştırma teknikleri ve etik konulu), seminer ve tez danışmanlığı derslerinin hepsini başarmamışsanız ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/5, 39/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Bilimsel hazırlık hariç 14 yarıyılda mezun olamazsanız ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/3, 30/4, 30/5."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Tez savunmasında başarısız olup teziniz reddedilirse ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/5, 48/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Düzeltme kararından sonra 6 ay içinde aynı jüri önünde yaptığınız savunmada da reddedilirseniz ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/5, 42/7."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Geçerli mazeretiniz olmadan tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/5, 30/10."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Savunmayı geçip mezuniyet belgelerinizi azami süre içinde tamamlamazsanız ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/5."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Yeterlik sınavında ikinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/5, 30/8, 46/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Tez önerisi savunmasında ikinci kez başarısız olup öneriniz reddedilirse ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 30/5, 30/10."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/6",
+      "ne": "Tez çalışma raporunuz üst üste iki kez veya aralıklı olarak üç kez başarısız bulunursa ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/5, 48/5."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/8",
+      "ne": "Ders dönemini başarıyla tamamlayınca en geç beşinci dönemin sonuna kadar yeterliğe girmek zorundasınız; madde 46 lisansla kabul edilenler için yedinci yarıyılın sonunu yazar.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/8",
+      "ne": "Yeterlik sınavına katılmazsanız başarısız sayılırsınız; iki kez başarısız olursanız ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "30/10",
+      "ne": "Tez önerisi savunmasına mazeretsiz iki kez girmezseniz başarısız sayılırsınız ve ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/4, 42/7."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/2",
+      "ne": "En az 240, en fazla 360 AKTS almak zorundasınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 44/3."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/2",
+      "ne": "60 AKTS'lik en az 8 ders ile seminer ve tez danışmanlığı derslerini alırsınız; önceki lisansüstü programda almadıysanız biri araştırma teknikleri ile araştırma ve yayın etiği içermelidir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 44/3."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/2",
+      "ne": "Derslerin yanında 30 AKTS yeterlik, 30 AKTS tez önerisi ve en az 4 yarıyıl boyunca 25 AKTS tez çalışması ile 5 AKTS uzmanlık alan dersi alırsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 6/3, 44/3."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/3",
+      "ne": "En az 300, en fazla 420 AKTS almak zorundasınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 44/2."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/3",
+      "ne": "En az 120 AKTS'lik 16 ders ile seminer ve tez danışmanlığı derslerini alırsınız; biri araştırma teknikleri ile araştırma ve yayın etiği içermelidir. Aynı maddenin 7. fıkrası en az 14 ders der.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 44/2."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/3",
+      "ne": "Derslerin yanında 30 AKTS yeterlik, 30 AKTS tez önerisi ve en az 4 yarıyıl boyunca 25 AKTS tez çalışması ile 5 AKTS uzmanlık alan dersi alırsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 6/3, 44/2."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/3",
+      "ne": "Bir ders döneminde 45 AKTS'den fazla ders alamazsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 4/1, 15/2, 22/2."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/6",
+      "ne": "Danışman görüşü, anabilim dalı önerisi ve yönetim kurulu onayıyla daha önce almadığınız lisans derslerinden seçebilirsiniz; ancak bunlar ders yükünüze ve kredinize sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 44/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/7",
+      "ne": "En az 14 ders almak zorundasınız; aynı maddenin 3. fıkrası ile kayıt silme hükmü 16 ders der, hangisinin geçerli olduğunu enstitünüze sorun.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "44/7",
+      "ne": "Bu derslerin en fazla yedisini, daha önce almamış olmak kaydıyla, yüksek lisans için açılan derslerden seçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "45/1",
+      "ne": "Süreniz hazırlık hariç sekiz, azami on iki yarıyıldır; derslerin verildiği dönemden başlar ve kayıt yaptırmasanız da işler.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 45/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "45/1",
+      "ne": "Süreniz bilimsel hazırlık hariç on, azami on dört yarıyıldır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 45/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "45/1",
+      "ne": "Süreniz derslerin verildiği dönemden başlar ve her dönem kayıt yaptırıp yaptırmadığınıza bakılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 45/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "45/1",
+      "ne": "Dördüncü yarıyıl sonunda 60 AKTS'lik en az 8 ders, bir seminer ve tez danışmanlığı dersinin hepsini başarmamışsanız kaydınız silinir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/6, 45/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "45/1",
+      "ne": "Altıncı yarıyıl sonunda en az 120 AKTS'lik 16 ders, bir seminer ve tez danışmanlığı derslerinin hepsini başarmamışsanız kaydınız silinir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/5, 45/1."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "45/2",
+      "ne": "Bilimsel hazırlık hariç sekiz yarıyılda bitiremezseniz, ücretini ödemek koşuluyla 4 yarıyıl daha kaydolabilirsiniz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 45/2."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "45/2",
+      "ne": "On yarıyılda bitiremezseniz ilgili dönemin katkı payı ya da öğrenim ücretini ödemek koşuluyla 4 yarıyıl daha kaydolabilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 45/2."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "45/3",
+      "ne": "Doktora tezinde başarılı olamazsanız, kredi yükü, proje ve benzeri şartları sağladıysanız ve alanınızda tezsiz program açıksa talebinizle tezsiz yüksek lisans diploması alabilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "46/4",
+      "ne": "Yeterliğe en erken derslerinizin bitimini izleyen yarıyıl sonunda, en geç beşinci yarıyılın sonunda girersiniz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 46/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "46/4",
+      "ne": "Yeterliğe en erken derslerinizin bitimini izleyen yarıyıl sonunda, en geç yedinci yarıyılın sonuna kadar girersiniz; madde 30 ise ayrım yapmadan beşinci dönemi yazar.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 46/4."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "46/10",
+      "ne": "En az yedi dersi başarıyla tamamladıysanız, geçeceğiniz programın şartlarını sağlayarak tezli ya da tezsiz yüksek lisansa geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "50/7",
+      "ne": "Doktora teziniz reddedilirse, tezsiz yüksek lisansın kredi yükü, proje ve benzeri şartlarını sağlamak kaydıyla talebinizle tezsiz yüksek lisans diploması alabilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "50/7",
+      "ne": "Tezsiz yüksek lisans için bir dönem ek süre verilir; bu sürenin sonunda başarısız olursanız programla ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "parca": "21/3",
+      "ne": "Doktora danışmanınız, Senatonun belirleyeceği niteliklere sahip öğretim üyeleri arasından seçilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-tez-cikti-2024",
+      "parca": "p4",
+      "ne": "Bildiri seçeneğinde bildirinizin yayımlanmak üzere kabul edilmiş olması da yeter.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-tez-cikti-2024",
+      "parca": "p4",
+      "ne": "Üçüncü seçenek: danışmanınızla ya da onun onayıyla başka araştırmacıların yer aldığı, tez konunuzla ilgili, kurum dışı, süren veya başarıyla bitmiş hakemli bir projede yer almanız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: p6."
+    },
+    {
+      "kaynak": "erciyes-tez-cikti-2024",
+      "parca": "p4",
+      "ne": "Dördüncü seçenek: patent, faydalı model ya da endüstriyel tasarım başvurusu yapmış veya tescil ettirmiş olmanız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: p6."
+    },
+    {
+      "kaynak": "erciyes-tez-cikti-2024",
+      "parca": "p4",
+      "ne": "Savunmaya girebilmek için yayın, proje ya da patent koşullarından en az birini sağlamanız gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: p3."
+    },
+    {
+      "kaynak": "erciyes-tez-cikti-2024",
+      "parca": "p4",
+      "ne": "Birinci seçenek: danışmanınızla tezinizden ya da tez alanınızdan ürettiğiniz, SSCI, SCIE, AHCI, ESCI ya da Scopus'tan birinde taranan dergideki özgün makale.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "erciyes-sbe-kilavuz",
+      "parca": "p60",
+      "ne": "Tezinizin ana metni, ekler ve kaynaklar hariç en az 50 sayfa olmalıdır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: p60."
+    },
+    {
+      "kaynak": "erciyes-sbe-kilavuz",
+      "parca": "p60",
+      "ne": "Tezinizin ana metni, ekler ve kaynaklar hariç en az 80 sayfa olmalıdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: p60."
+    }
+  ],
+  "gazi": [
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "9/6",
+      "ne": "Ders dönemi kredinizin en çok 1/4'ünü, lisans öğreniminizde almadığınız lisans derslerinden sağlayabilirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "13/2",
+      "ne": "Teziniz reddedilirse talebinizle bir dönem ek süre verilir; ders kredisi, proje yazımı gibi gerekleri yerine getirmeniz kaydıyla tezsiz yüksek lisansa geçebilirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "13/3",
+      "ne": "60 kredilik derslerinizi başarıyla tamamladıysanız tezli ya da tezsiz yüksek lisansa geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 9/5."
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "13/4",
+      "ne": "Programlar arasında yalnız bir kez geçiş yapabilirsiniz.",
+      "var": ["yl", "drl"],
+      "yok": ["dr"],
+      "neden": "yüksek lisans derecesiyle doktora yapana metin başka programa geçiş hakkı tanımıyor (13/2 yüksek lisans, 13/3 lisans sonrası doktora için); bu yüzden dr düzeyinde gösterilmez"
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "13/4",
+      "ne": "Program değiştirirseniz dosyanız yeni programa aktarılır ve eski programla ilişiğiniz kesilir.",
+      "var": ["yl", "drl"],
+      "yok": ["dr"],
+      "neden": "yüksek lisans derecesiyle doktora yapana metin başka programa geçiş hakkı tanımıyor (13/2 yüksek lisans, 13/3 lisans sonrası doktora için); bu yüzden dr düzeyinde gösterilmez"
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "28/2",
+      "ne": "Araştırma teknikleri ve yayın etiği dersini ve seminer dersini alırsınız. Metin \"bir eğitim öğretim dönemi 60 krediden az olmamak\" diyor; bunun hangi dönemi anlattığı açık değil.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "28/2",
+      "ne": "Dersler, yeterlik sınavı, tez hazırlık dersi ve tez çalışmasıyla en az 240 kredi tamamlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 9/5, 28/2, 31/3."
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "28/2",
+      "ne": "En az on beş ders, yeterlik sınavı, tez hazırlık dersi ve tez çalışmasıyla en az 300 kredi tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 9/5, 28/2, 31/3."
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "29/1",
+      "ne": "Program sekiz yarıyıldır; en çok on iki yarıyılda bitirirsiniz. Bilimsel hazırlık sayılmaz, kayıt yaptırmadığınız dönemler sayılır.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 29/1."
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "parca": "29/1",
+      "ne": "Program on yarıyıldır; en çok on dört yarıyılda bitirirsiniz. Bilimsel hazırlık sayılmaz, kayıt yaptırmadığınız dönemler sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 29/1."
+    }
+  ],
+  "hacettepe": [
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "9/2",
+      "ne": "Yüksek lisans öğrencisiyken, giriş koşullarını sağlarsanız lisans derecesiyle doktora programına yatay geçiş yapabilirsiniz; karar enstitü yönetim kurulunundur.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 9/1, 9/3."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "9/2",
+      "ne": "Yüksek lisanstan lisans derecesiyle doktoraya geçtiyseniz lisans derecesiyle kabul edilen öğrencilere tanınan süreler size de tanınır.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "9/3",
+      "ne": "Üniversitedeki bir yüksek lisans programına geçebilirsiniz; o programın giriş koşullarını sağlamış olmanız ve enstitü yönetim kurulu kararı gerekir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 9/2."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "21/1",
+      "ne": "Bir dersten başarılı olmak için en az C1 (65-69 puan) almanız gerekir; C2, C3, D ve F3 başarısızdır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 21/1."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "21/1",
+      "ne": "Bir dersten başarılı olmak için en az B2 (75-79 puan) almanız gerekir; B3 ve altı başarısızdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 21/1."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "39/3",
+      "ne": "En az 21 ulusal kredi ve 90 AKTS ile, bilimsel araştırma teknikleri ile araştırma ve yayın etiği dersi dahil en az yedi ders almanız gerekir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39/4."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "39/3",
+      "ne": "Kredisiz seminer dersini ve tezle ilgili araştırma çalışmaları derslerini ayrıca alırsınız; geçti veya kaldı diye değerlendirilirsiniz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39/4."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "39/3",
+      "ne": "Mezuniyet için 30 AKTS yeterlik ve 120 AKTS tez çalışması dahil en az 240 AKTS gerekir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39/4."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "39/4",
+      "ne": "En az 42 ulusal kredi ve 150 AKTS ile, bilimsel araştırma teknikleri ile araştırma ve yayın etiği dersi dahil en az on dört ders almanız gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39/3."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "39/4",
+      "ne": "Kredisiz seminer dersini ve tezle ilgili araştırma çalışmaları derslerini ayrıca alırsınız; geçti veya kaldı diye değerlendirilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39/3."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "39/4",
+      "ne": "Mezuniyet için 30 AKTS yeterlik ve 120 AKTS tez çalışması dahil en az 300 AKTS gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39/3."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "41/1",
+      "ne": "Programı azami süresinde tamamlamanız gerekir; süre, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmadan işler.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 7/5, 41/1."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "41/1",
+      "ne": "Programı azami süresinde tamamlamanız gerekir; süre, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmadan işler.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 7/5, 41/1."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "41/3",
+      "ne": "Kredili derslerinizi ve/veya tezinizi azami sürede tamamlayamaz ya da tezde başarılı olamazsanız tezsiz yüksek lisans diploması alabilirsiniz; şartları vardır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "41/3",
+      "ne": "Bunun için dalda tezsiz program olması, kredi yükü, dönem projesi ve benzeri şartları yerine getirmeniz ve dal başkanlığının görüşü gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "48/4",
+      "ne": "Tezde başarılı olamazsanız, talebinizle Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 17/4 hükmüne göre tezsiz yüksek lisans diploması verilir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "dr için: gönderilen hüküm (YÖK yönetmeliği 17/4) yalnız lisans derecesiyle doktoraya girenlere bu diplomayı tanıyor; yüksek lisans derecesiyle gireni yanıltırdı."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "9/2",
+      "ne": "Lisans derecesiyle doktoraya geçişiniz kurul önerisi ve enstitü yönetim kurulu kararıyla kesinleşir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 9/1, 9/4, 9/3."
+    },
+    {
+      "kaynak": "hacettepe-yonetmelik",
+      "parca": "9/3",
+      "ne": "Yüksek lisansa geçişiniz kurul önerisi ve enstitü yönetim kurulu kararıyla kesinleşir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 9/1, 9/2, 9/4."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "35/3",
+      "ne": "Yeterlik hazırlık dersleri hariç en az 21 ulusal kredi ve 90 AKTS ile en az yedi ders, seminer, tez önerisi ve tezden oluşan en az 240 AKTS gerekir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 35/3."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "35/3",
+      "ne": "Seminer ve yeterlik hazırlık dersleri hariç en az 42 ulusal kredi ile en az on dört ders, tez önerisi ve tezden oluşan en az 300 AKTS gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 35/3."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "37/1",
+      "ne": "Programı azami süresinde tamamlamanız gerekir; süre, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmadan işler.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 37/1, 47/5."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "37/1",
+      "ne": "Programı azami süresinde tamamlamanız gerekir; süre, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmadan işler.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 37/1, 47/5."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "37/4",
+      "ne": "Kredili derslerinizi ve/veya tezinizi azami sürede tamamlayamaz ya da tezde başarılı olamazsanız talebinizle tezsiz diploma alabilirsiniz; şartları vardır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "37/4",
+      "ne": "Bunun için dalda tezsiz program olması ve kredi yükü, proje ve benzeri şartları yerine getirmiş olmanız gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "39/7",
+      "ne": "En az yedi dersinizi başarıyla tamamladıysanız yüksek lisans programına geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "49/2",
+      "ne": "Yüksek lisans öğrencisiyken, giriş koşullarını sağlarsanız bütünleşik doktora programına yatay geçiş yapabilirsiniz; karar enstitü yönetim kurulunundur.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 49/1, 49/3."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "49/2",
+      "ne": "Yüksek lisanstan bütünleşik doktoraya geçtiyseniz lisans derecesiyle kabul edilen öğrencilere tanınan süreler size de tanınır.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "49/3",
+      "ne": "Üniversitedeki bir yüksek lisans programına geçebilirsiniz; o programın giriş koşullarını sağlamış olmanız ve enstitü yönetim kurulu kararı gerekir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 49/2."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "49/2",
+      "ne": "Bütünleşik doktoraya geçişiniz kurul önerisi ve enstitü yönetim kurulu kararıyla kesinleşir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 49/1, 49/3."
+    },
+    {
+      "kaynak": "hacettepe-eski-yonetmelik",
+      "parca": "49/3",
+      "ne": "Yüksek lisansa geçişiniz kurul önerisi ve enstitü yönetim kurulu kararıyla kesinleşir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 26/2, 49/1, 49/2."
+    }
+  ],
+  "istanbul": [
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "21/3",
+      "ne": "İntibakta yalnız önceki yüksek lisans programında başardığınız ders, faaliyet ve uygulamalar dikkate alınır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 21/3."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "21/3",
+      "ne": "İntibakta önceki doktora ya da sanatta yeterlik programında başardığınız ders, faaliyet ve uygulamalar dikkate alınır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 21/3."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "25/9",
+      "ne": "Bilimsel araştırma teknikleri ve yayın etiği dersi tezli yüksek lisansta zorunludur; 3 kredidir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 25/9."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "25/9",
+      "ne": "Bilimsel araştırma teknikleri ve yayın etiği dersini tezli yüksek lisansta almadıysanız doktorada almak zorundasınız.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 25/9."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "25/11",
+      "ne": "Lisansta almamış olmanız kaydıyla Üniversitenin başka programlarından ya da başka kurumların lisansüstü programlarından en fazla üç ders seçebilirsiniz.",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans ve yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 25/11, 50/2."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "25/11",
+      "ne": "Üniversitenin başka programlarından ya da başka kurumların lisansüstü programlarından en fazla dört ders seçebilirsiniz; lisansta almadığınız dersler olmalıdır.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 25/11."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "25/18",
+      "ne": "Enstitü, programı bitirmeniz için gerekli tamamlayıcı faaliyet ya da uygulamalar belirleyebilir; bunlar ders izlencelerinde yer alır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 25/18."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "26/3",
+      "ne": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar belirlenir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 26/3."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "26/3",
+      "ne": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar belirlenir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 13/9, 26/3, 44/1."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "26/7",
+      "ne": "Danışmanınız Üniversite kadrosundan, bir lisans ya da lisansüstü programda en az iki yarıyıl ders vermiş öğretim üyeleri arasından atanır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "26/8",
+      "ne": "Danışmanınızın en az dört yarıyıl lisansta ya da iki yarıyıl yüksek lisansta ders vermiş ve en az bir yüksek lisans tezini tamamlatmış olması gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "29/4",
+      "ne": "Tez izleme raporlarınız başarılı ya da başarısız diye değerlendirilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 25/14, 29/4."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "29/5",
+      "ne": "Tez öneriniz için kabul, düzeltme veya ret kararı verilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 29/6, 45/14."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "30/5",
+      "ne": "Dersten geçmek için nihai başarı notunuzun 100 üzerinden en az 65 olması gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/5."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "30/5",
+      "ne": "Dersten geçmek için nihai başarı notunuzun 100 üzerinden en az 75 olması gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/5."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "30/6",
+      "ne": "65-74 arası (CC) sizin için geçer nottur; 65'in altındaki notlar geçmez.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/6."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "30/6",
+      "ne": "75-80 arası (CB) sizin için en düşük geçer nottur; CC ve altı geçmez.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/6."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "48/1",
+      "ne": "Süreniz bilimsel hazırlık hariç sekiz, azami on iki yarıyıldır; kayıt yaptırmasanız da süre işler.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 48/1."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "48/1",
+      "ne": "Süreniz bilimsel hazırlık hariç on, azami on dört yarıyıldır; kayıt yaptırmasanız da süre işler.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 48/1."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "48/4",
+      "ne": "Dört yarıyıl sonunda kredili derslerinizi ve seminerinizi başaramaz veya Üniversitenin başarı koşullarını sağlayamazsanız ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 48/4."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "48/4",
+      "ne": "Altı yarıyıl sonunda kredili derslerinizi ve seminerinizi başaramaz veya Üniversitenin başarı koşullarını sağlayamazsanız ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 48/4."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "48/6",
+      "ne": "Dersleri iki yarıyılda bitirmenize ek olarak yeterliği üçüncü, öneriyi dördüncü yarıyılda geçer, en az üç başarılı izleme raporu sunarsanız tezi yedinci yarıyıl sonunda verebilirsiniz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 29/4."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "48/6",
+      "ne": "Yedinci yarıyıl sonunda tez teslim edebilmek için derslerinizi kayıttan itibaren, bilimsel hazırlık hariç, en çok iki yarıyılda başarmanız da gerekir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "50/1",
+      "ne": "En az sekiz ders (en az yirmi dört kredi ve 60 AKTS), seminer, yeterlik, tez önerisi ve tezle toplam en az 240 AKTS tamamlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 50/1."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "50/1",
+      "ne": "En az kırk iki kredilik on dört ders, seminer, yeterlik, tez önerisi ve tezle toplam en az 300 AKTS tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 50/1."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "51/2",
+      "ne": "Dersleri, semineri, kredi ve AKTS'yi tamamlayıp en erken üçüncü, en geç beşinci yarıyılın sonunda yeterlik sınavına girmek üzere başvurmak zorundasınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 51/2."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "51/2",
+      "ne": "Dersleri, semineri, kredi ve AKTS'yi tamamlayıp en erken beşinci, en geç yedinci yarıyılın sonunda yeterlik sınavına girmek üzere başvurmak zorundasınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 51/2."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "54/16",
+      "ne": "Doktorayı tamamlayamaz ya da tezde başarılı olamazsanız, tezsiz yüksek lisansın kredi, proje ve benzeri şartlarını sağladıysanız talebinizle tezsiz yüksek lisans diploması alabilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "54/16",
+      "ne": "Bu diploma için enstitüde aynı adlı ya da enstitü yönetim kurulunun uygun gördüğü benzer bir tezsiz program bulunmalıdır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "istanbul-yonetmelik",
+      "parca": "GM1/2",
+      "ne": "Tez teslimindeki yayın şartı yalnız 2025-2026 bahar yarıyılından itibaren doktoraya kaydolanlara uygulanır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ],
+  "itu": [
+    {
+      "kaynak": "itu-yonetmelik",
+      "parca": "16/2",
+      "ne": "En az yedi ders ve toplam en az 21 kredi, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasını tamamlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/2."
+    },
+    {
+      "kaynak": "itu-yonetmelik",
+      "parca": "16/2",
+      "ne": "On dört ders ve toplam en az 42 kredi, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasını tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/2."
+    },
+    {
+      "kaynak": "itu-yonetmelik",
+      "parca": "16/4",
+      "ne": "En az 21 kredilik dersi başarıyla tamamladıysanız yüksek lisans programına geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-yonetmelik",
+      "parca": "17",
+      "ne": "Süre sekiz yarıyıl, azami tamamlama süresi on iki yarıyıldır. Her dönem kayıt yaptırmasanız da işler; bilimsel hazırlık süresi sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17."
+    },
+    {
+      "kaynak": "itu-yonetmelik",
+      "parca": "17",
+      "ne": "Süre on yarıyıl, azami tamamlama süresi on dört yarıyıldır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17."
+    },
+    {
+      "kaynak": "itu-yonetmelik",
+      "parca": "17",
+      "ne": "Süreniz, her dönem kayıt yaptırıp yaptırmadığınıza bakılmaksızın derslerin verildiği dönemden başlayarak işler; bilimsel hazırlıkta geçen süre sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17."
+    },
+    {
+      "kaynak": "itu-yonetmelik",
+      "parca": "17/4",
+      "ne": "Kredili dersleri ve/veya tezi süresinde bitiremez veya tezde başarısız olursanız tezsizin kredi, proje ve benzeri şartlarını sağlamak kaydıyla tezsiz yüksek lisans diploması isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-yonetmelik",
+      "parca": "23/11",
+      "ne": "Tezde başarılı olamazsanız, tezsiz programın ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olmanız kaydıyla tezsiz yüksek lisans diploması isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "11",
+      "ne": "En az 21 kredilik dersi başarıyla tamamladıysanız tezli yüksek lisansa geçmek için enstitüye dilekçeyle başvurursunuz; karar enstitü yönetim kurulunundur.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "18",
+      "ne": "Tezin başarısız olduğunu belirten, sizin ve danışmanınızın imzaladığı yazıyla, tezsiz programın kredi yükünü ve dönem projesini tamamlamış olmanız kaydıyla tezsiz diploma isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "18",
+      "ne": "Tezsiz diplomaya geçmek için tezin başarısız olduğunu belirten talep yazısını siz ve danışmanınız birlikte imzalar, enstitüye sunarsınız; yönetim kurulu uygun görmelidir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "18",
+      "ne": "Tezsiz diploma başvurusunu tez aşamasında ve en erken yedinci yarıyıl sonunda yapabilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "38",
+      "ne": "Bu geçiş için doktoraya lisans mezuniyetiyle kabul edilmiş olmanız gerekir; yüksek lisans derecesiyle girenler yararlanamaz.",
+      "var": ["drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "39",
+      "ne": "Bütün kredileriniz tamam ve ortalamanız en az 3.75 ise, tezinizle ilgili A1 makalesi ve danışmanın olumlu görüşüyle doktoraya kontenjan dışı kabul edilebilirsiniz; koşullar birlikte aranır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "39",
+      "ne": "Doktoraya bu yolla geçmek için A1 kategorisinde yayımlanmış veya yayına kabul edilmiş, tezinizle ilgili bir uluslararası makale ile danışmanınızın olumlu görüşü birlikte gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "39",
+      "ne": "Yeterlik sınavına alınmak için doktora programında en az on iki kredi veya dört ders almanız gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 48."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "39",
+      "ne": "Program yürütme kurulunun ve danışmanınızın uygun görüşüyle yeniden yüksek lisans programına dönebilirsiniz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 5."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "39",
+      "ne": "Yüksek lisansa dönerseniz diploma için yüksek lisans tezinizi en çok iki yarıyıl içinde sunarsınız.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "48",
+      "ne": "Programınızı bitirmek için en az 120 AKTS kredisi gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 39, 48."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "48",
+      "ne": "Programınızı bitirmek için en az 240 AKTS kredisi gerekir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39, 48."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "48",
+      "ne": "Programınızı bitirmek için en az 300 AKTS kredisi gerekir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39, 48."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "53",
+      "ne": "Almanız gereken toplam ders kredisinin en az %25'ini ilgili yüksek lisans programının zorunlu derslerinden seçersiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 53."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "54",
+      "ne": "Yüksek lisans seminer dersi 596 kodludur; bir yarıyıl boyunca haftada bir kez programınızca yürütülür.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 54."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "54",
+      "ne": "Doktora seminer dersi LEE696(E) kodludur; bir yarıyıl boyunca haftada bir kez Lisansüstü Eğitim Enstitüsünce yürütülür.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 54."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "Danışmanınız dönem raporlarınızı zamanında hazırlamanıza yardımcı olur, düzeltmeleri yapar ve tez izleme komitesi toplantılarını düzenler.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "Tez teslimindeki bildiri kabulü şartı 2019-2020 bahar yarıyılı ve sonrasında başlayanlara uygulanır; daha önce başlayanlara uygulanmaz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 64."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "Yeterlik jürisinin ek ders isteyebilmesi, 2019-2020 bahar yarıyılı ve sonrasında başlayanlara uygulanır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "18. maddenin a fıkrasındaki tez teslim koşulları 2019-2020 bahar yarıyılı ve sonrasında başlayanlara uygulanır; daha önce başlayanların yayın şartı ayrıdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 64."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "Tez teslimi için tezden üretilmiş bir uluslararası makalenin Scopus Q1, Q2, Q3 ya da SCI, SCI-EXP, SSCI, AHCI dergisinde yayımlanması veya kesin kabul alması gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "Makaleniz Q1, Q2, Q3, Q4, SSCI, SCI, AHCI veya ULAKBİM dergisinde yayımlanmış veya kesin kabul almış olmalıdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "Makaleniz Q1, Q2 ve Q3 sınıfı dergilerde veya SCI, SCI-EXP, SSCI ve AHCI dergilerinde yayımlanmış veya kesin kabul almış olmalıdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "Makaleniz Q1, Q2, Q3, Q4, SSCI, SCI, AHCI veya ULAKBİM dergisinde yayımlanmış veya kesin kabul almış olmalıdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64",
+      "ne": "Tez teslimindeki asgari yayın koşulunuz, öğrenime başladığınız yarıyılda geçerli yönetmelik ve Senato Esaslarıdır; bu metin o koşulları yazmaz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64/2",
+      "ne": "Tez teslimindeki asgari yayın koşulunuz, intibakınızın yapıldığı ilk yarıyılda geçerli yönetmelik ve Senato Esaslarıdır; bu metin o koşulları yazmaz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-senato-esaslari",
+      "parca": "64/2",
+      "ne": "Talep ederseniz 34. maddenin k fıkrasından, yani İTÜ lisans mezunlarına tanınan yabancı dil belgesi sunma muafiyetinden yararlanabilirsiniz (Türk Musikisi ve Devlet Konservatuvarı hariç).",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "itu-yz-beyani",
+      "parca": "p1",
+      "ne": "Yapay zekâ beyan formunu beyaz cilt tesliminde verirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: p1."
+    },
+    {
+      "kaynak": "itu-yz-beyani",
+      "parca": "p1",
+      "ne": "Yapay zekâ beyan formunu tez önerisi, beyaz cilt ve siyah cilt teslimlerinin her birinde ayrı ayrı verirsiniz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: p1."
+    }
+  ],
+  "kocaeli": [
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "14/6",
+      "ne": "Başvuru koşullarını sağlarsanız, ilan edilen yatay geçiş kontenjanı içinde tezli ve tezsiz yüksek lisans programları arasında geçebilirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "19/3",
+      "ne": "Almak zorunda olduğunuz formasyon dersleri geçer/kalır olarak değerlendirilir ve genel not ortalamasına katılmaz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "30/2",
+      "ne": "Araştırma teknikleri ve yayın etiği dersi hariç en az yedi ders, en az iki seminer, yeterlik, tez önerisi ve tez çalışmasını tamamlarsınız; toplam en az 240 AKTS.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/3, 33/1."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "30/2",
+      "ne": "Derslerin en az üçünü kabul edildiğiniz programdan alırsınız; Seminer ile araştırma teknikleri ve yayın etiği dersi bu üçe sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "30/3",
+      "ne": "Uzmanlık alan dersi hariç on dört ders, iki seminer, yeterlik sınavı, tez önerisi ve tez çalışmasını tamamlarsınız; toplam en az 300 AKTS.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/2."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "31/1",
+      "ne": "Doktora süreniz sekiz, en çok on iki yarıyıldır; bilimsel hazırlık hariçtir, kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 31/1."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "31/1",
+      "ne": "Doktora süreniz on, en çok on dört yarıyıldır; bilimsel hazırlık hariçtir, kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 31/1."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "33/9",
+      "ne": "En az yedi dersinizi başarıyla tamamladıysanız yüksek lisans programına geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 12/2."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "33/9",
+      "ne": "Yüksek lisansa geçmek için dilekçe verirsiniz; danışman görüşü, anabilim dalı kurulu onayı ve Enstitü Yönetim Kurulu kararı gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1, 32/4."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "36/12",
+      "ne": "Tezde başarılı olamazsanız, tezsiz yüksek lisans yükümlülüklerini yerine getirmiş olmanız kaydıyla ve isterseniz tezsiz yüksek lisans diploması alırsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "parca": "30/2",
+      "ne": "Program bir eğitim-öğretim yılında 60 AKTS’den az olamaz; toplam yükünüz en az 240 AKTS’dir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ],
+  "marmara": [
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "23/1",
+      "ne": "En az 21 kredilik en az yedi ders, seminer, yeterlik, tez önerisi ve tezi tamamlarsınız; program en az 240 AKTS'dir, bir dönemi 60 AKTS'den az olamaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 23/1."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "23/1",
+      "ne": "En az 42 kredilik on dört ders, seminer, yeterlik sınavı, tez önerisi ve tezi tamamlarsınız; program en az 300 AKTS'dir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 23/1."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "24/1",
+      "ne": "Programın süresi sekiz, azami süresi on iki yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 24/1."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "24/1",
+      "ne": "Programın süresi on, azami süresi on dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 24/1."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "24/4",
+      "ne": "Ders, seminer ve tezinizi başarıyla bitirseniz de altı yarıyıldan önce mezun olamazsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 24/4."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "24/4",
+      "ne": "Ders, seminer ve tezinizi başarıyla bitirseniz de sekiz yarıyıldan önce mezun olamazsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 24/4."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "29/1",
+      "ne": "Savunmaya girmek için tezinizden ürettiğiniz en az bir araştırma makalesinin SCI, SCI-Expanded, SSCI ya da AHCI dergisinde yayımlanmış veya yayına kabul edilmiş olması zorunludur.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "29/2",
+      "ne": "Savunmaya girmek için tezinizden en az bir makalenin SSCI, SCI, SCI-Expanded, AHCI, TR Dizin ya da Senatonun belirlediği alan endeksindeki dergide yayımı veya kabul belgesi zorunludur.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "31/10",
+      "ne": "Dersleri ya da tezi süresinde bitiremez veya tezde başarısız olursanız, tezsiz yüksek lisansın kredi, proje ve diğer şartlarını sağlamışsanız isteğinizle o diplomayı alırsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "41/1",
+      "ne": "Lisans derecenizi farklı bir alanda aldıysanız bilimsel hazırlık programına alınabilirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 41/1."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "41/1",
+      "ne": "Lisans ya da yüksek lisans derecenizi doktora programınızdan farklı bir alanda aldıysanız bilimsel hazırlık programına alınabilirsiniz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/1, 41/5."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "43/1",
+      "ne": "Başkanlığın onayı ve yönetim kurulunun kararıyla başka yükseköğretim kurumlarının lisansüstü derslerini özel öğrenci olarak alabilirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "doktorada aynı izin 23/2 ile dersSayisi'nda sayısıyla yazıyor (dr, drl)"
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "47/2",
+      "ne": "Doktorada yatay geçişi ancak yeterlik sınavına kadar yapabilirsiniz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "marmara-yonetmelik",
+      "parca": "47/3",
+      "ne": "Tezli ve tezsiz yüksek lisans arasında geçiş ilgili mevzuata ve Senatonun esaslarına göre yapılır; bu metin koşulları yazmaz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ],
+  "neu": [
+    {
+      "kaynak": "neu-yonetmelik",
+      "parca": "10/3",
+      "ne": "Kayıt yenilemezseniz veya mali yükümlülüğünüzü yerine getirmezseniz yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırsınız.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "neu-yonetmelik",
+      "parca": "13/2",
+      "ne": "Öneri ve enstitü yönetim kurulu kararıyla yurt içi üniversitelerden en fazla iki lisansüstü ders seçebilirsiniz; ders yükünden sayılır. (Fıkra 25.3.2024'te değişti, yeni metin elimizde yok.)",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans ve yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 13/2."
+    },
+    {
+      "kaynak": "neu-yonetmelik",
+      "parca": "13/2",
+      "ne": "Aynı usulle yurt içi üniversitelerden en fazla dört lisansüstü ders seçebilirsiniz; ders yükünüzden sayılır. (Fıkra 25.3.2024'te değişti, yeni metin elimizde yok.)",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 13/2."
+    },
+    {
+      "kaynak": "neu-yonetmelik",
+      "parca": "25/2",
+      "ne": "Toplam 24 krediden az olmamak üzere en az sekiz ders, uzmanlık alanı dersi, seminer, yeterlik sınavı ve tez çalışmasıyla en az 240 AKTS tamamlarsınız; bir yıl 60 AKTS'den az olamaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 25/2."
+    },
+    {
+      "kaynak": "neu-yonetmelik",
+      "parca": "25/2",
+      "ne": "En az 48 kredilik 16 ders, uzmanlık alanı dersi, seminer, yeterlik sınavı ve tez çalışmasıyla en az 300 AKTS tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 25/2."
+    },
+    {
+      "kaynak": "neu-yonetmelik",
+      "parca": "26/1",
+      "ne": "Doktorayı en çok on iki yarıyılda tamamlarsınız (normal süre sekiz); kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 26/1."
+    },
+    {
+      "kaynak": "neu-yonetmelik",
+      "parca": "26/1",
+      "ne": "Doktorayı en çok on dört yarıyılda tamamlarsınız (normal süre on); kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 26/1."
+    }
+  ],
+  "odtu": [
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "14/1",
+      "ne": "Yalnız aynı anabilim dalında tezliden tezsiz yüksek lisansa ya da lisans sonrası doktoraya, enstitü yönetim kurulunun ilkeleriyle geçebilirsiniz.",
+      "var": ["yl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "14/1",
+      "ne": "Yalnız aynı anabilim dalında lisans sonrası doktoradan tezli yüksek lisansa, enstitü yönetim kurulunun ilkeleriyle geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "14/1",
+      "ne": "Geçişte, sayılan dersler için dönem eksiltilmez; öğrenim süreniz mevcut döneminizden devam eder.",
+      "var": ["yl", "drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "14/1",
+      "ne": "Programlar arası geçiş için en geç ilgili dönemin kayıtlarının sonuna kadar gerekli belgelerle anabilim dalına başvurursunuz.",
+      "var": ["yl", "drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "16/2",
+      "ne": "Kaydınızın kesinleşmesi için lisans diplomanız olmalıdır.",
+      "var": ["yl", "drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/2."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "16/2",
+      "ne": "Kaydınızın kesinleşmesi için tezli yüksek lisans diplomanız olmalıdır.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/2."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "27/4",
+      "ne": "Doktora yeterlik sınavında ikinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 34/9."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "27/5",
+      "ne": "Yeterlik jürisinin istediği NI statüsündeki dersleri azami süre sonuna kadar en az BB ile tamamlayamazsanız ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 34/2, 34/9."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "27/6",
+      "ne": "Tez öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 27/7, 27/8, 34/5."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "45/8",
+      "ne": "Ders ve/veya tezinizi tamamlayamaz ya da teziniz reddedilirse talebinizle, doktora yaptığınız dalda birinci öğretim tezsiz program varsa, gerekleri için bir yarıyıl ek süre verilir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 45/8."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "45/8",
+      "ne": "Talebinizle, doktora yaptığınız dalda birinci öğretim tezsiz program varsa, onun ders ve proje gereklerini tamamlamanız için bir yarıyıl ek süre verilir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 45/8, 39/1."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "39/1",
+      "ne": "Programın süresi sekiz yarıyıldır; en çok on iki yarıyılda tamamlamanız gerekir. Bilimsel hazırlık bu süreye girmez.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 15/3, 39/1."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "39/1",
+      "ne": "Programın süresi on yarıyıldır; en çok on dört yarıyılda tamamlamanız gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 45/8, 39/1."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "39/2",
+      "ne": "Kredili derslerinizi, etik ve seminer derslerinizi en geç dört yarıyılda tamamlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39/3, 40/2, 40/6."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "39/3",
+      "ne": "Kredili derslerinizi, etik ve seminer derslerinizi en geç altı yarıyılda tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 39/2, 40/6."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "40/1",
+      "ne": "En az yedi kredili ders (en az yirmi bir kredi), etik dersi, bir seminer, yeterlik, tez önerisi, tez ve savunmayı tamamlarsınız; toplam en az 240 AKTS.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 15/6, 40/2."
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "parca": "40/2",
+      "ne": "En az on dört kredili ders (en az kırk iki kredi), etik dersi, bir seminer, yeterlik, tez önerisi, tez ve savunmayı tamamlarsınız; toplam en az 300 AKTS.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 15/6, 39/2, 40/1."
+    }
+  ],
+  "sakarya": [
+    {
+      "kaynak": "sakarya-yonetmelik",
+      "parca": "41/1",
+      "ne": "Süre sekiz yarıyıl, azami on iki yarıyıldır. Kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/1."
+    },
+    {
+      "kaynak": "sakarya-yonetmelik",
+      "parca": "41/1",
+      "ne": "Süre on yarıyıl, azami on dört yarıyıldır. Kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/1."
+    },
+    {
+      "kaynak": "sakarya-yonetmelik",
+      "parca": "41/2",
+      "ne": "Derslerinizi başarıyla tamamlar ve en az 3,00 ağırlıklı genel not ortalaması sağlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/2."
+    },
+    {
+      "kaynak": "sakarya-yonetmelik",
+      "parca": "41/2",
+      "ne": "Derslerinizi başarıyla tamamlar ve en az 3,00 ağırlıklı genel not ortalaması sağlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/2."
+    },
+    {
+      "kaynak": "sakarya-degisiklik-2019-05-31",
+      "parca": "7/1",
+      "ne": "En az sekiz ders, seminer dersi, yeterlik sınavı ve tez çalışmasını toplam en az 240 AKTS ile tamamlarsınız; zorunlu ve seçimlik dersleri başkanlık belirler.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 7/2, 9/3."
+    },
+    {
+      "kaynak": "sakarya-degisiklik-2019-05-31",
+      "parca": "7/1",
+      "ne": "Uzmanlık alan dersini her yarıyıl alırsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 8/2, 7/2."
+    },
+    {
+      "kaynak": "sakarya-degisiklik-2019-05-31",
+      "parca": "7/2",
+      "ne": "En az on altı ders, seminer dersi, yeterlik sınavı ve tez çalışmasını toplam en az 300 AKTS ile tamamlarsınız; dersleri başkanlık belirler.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 7/1."
+    },
+    {
+      "kaynak": "sakarya-degisiklik-2019-05-31",
+      "parca": "7/2",
+      "ne": "Uzmanlık alan dersini her yarıyıl alırsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 8/2, 7/1."
+    }
+  ],
+  "selcuk": [
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "12/6",
+      "ne": "Bütünleştirilmiş doktoraya geçmek için ikinci yarıyıl sonunda enstitüye başvurursunuz ve sayılan koşulların hepsini sağlarsınız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "12/6",
+      "ne": "Bütünleştirilmiş doktoraya geçişte programın puan türünden en az 80 ALES ve lisanstan en az 3,50 ortalama birlikte gerekir (öteki koşullarla beraber).",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "12/6",
+      "ne": "Aynı geçişte en az 7 ders ve 21 kredi tamamlamış, yüksek lisans ortalaması en az 3,50 olmuş ve doktora yabancı dil koşulunu sağlamış olmanız da birlikte gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "12/7",
+      "ne": "Öğreniminizin herhangi bir aşamasında isterseniz aynı anabilim dalındaki tezli yüksek lisans programına yatay geçiş yapabilirsiniz; intibakınıza enstitü yönetim kurulu karar verir.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "14/3",
+      "ne": "Danışmanınız olacak öğretim üyesinin en az iki yarıyıl lisans ya da tezli yüksek lisans programında ders vermiş olması gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 14/3."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "14/3",
+      "ne": "Danışmanınızın en az dört yarıyıl lisans ya da iki yarıyıl tezli yüksek lisans dersi vermiş ve en az bir yüksek lisans tezini tamamlatmış olması gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 14/3."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "17/1",
+      "ne": "Teze İlişkin Araştırma Konuları I ve II derslerinin kredileri, aynı öğretim üyesinden alınabilecek dokuz krediye sayılmaz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "17/4",
+      "ne": "Farklı programlardan, başka enstitüden ya da yurt içi veya yurt dışı başka yükseköğretim kurumundan bir programda en fazla iki ders seçebilirsiniz.",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans ve yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/4."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "17/4",
+      "ne": "Farklı programlardan, başka enstitüden ya da başka yükseköğretim kurumundan seçtiğiniz ders sayısı dördü geçemez.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/4."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "17/7",
+      "ne": "Yüksek lisansta araştırma teknikleri ve yayın etiği içerikli bir ders aldıysanız, bunu belgelemek şartıyla doktorada yeniden almanız zorunlu değildir.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "20/6",
+      "ne": "Ortalamanız ilk yarıyılda 1,50'nin, diğer yarıyıllarda 2,00'nin altına düşerse enstitü sizi doğrudan tezli yüksek lisansa aktarır.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "41/1",
+      "ne": "En az 21 kredi tutan en az yedi ders, uzmanlık alan dersleri, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasını tamamlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 20/8, 41/1."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "41/1",
+      "ne": "Bütün çalışmalarla (anasanat dallarında uygulama çalışması dahil) en az 240 AKTS tamamlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/1."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "41/1",
+      "ne": "En az 42 kredilik 14 ders, uzmanlık alan dersleri, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasını tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 20/8, 41/1."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "41/1",
+      "ne": "Bütün çalışmalarla (anasanat dallarında uygulama çalışması dahil) toplam en az 300 AKTS tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/1."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "42/1",
+      "ne": "Program sekiz yarıyıldır; en çok on iki yarıyılda bitirirsiniz. Bilimsel hazırlık sayılmaz, kayıt yaptırmadığınız dönemler sayılır.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/4, 41/2, 42/1."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "42/1",
+      "ne": "Program on yarıyıldır; en çok on dört yarıyılda bitirirsiniz. Bilimsel hazırlık sayılmaz, kayıt yaptırmadığınız dönemler sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/4, 41/2, 42/1."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "42/4",
+      "ne": "Programı sekiz yarıyılda bitiremezseniz katkı payı ödersiniz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 42/4."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "42/4",
+      "ne": "Programı on yarıyılda bitiremezseniz katkı payı ödersiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 42/4."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "43/1",
+      "ne": "Yeterlikte başarısız olursanız isterseniz anabilim dalı kurulunun önerisi ve enstitü yönetim kurulu kararıyla tezli yüksek lisansa geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 14/7."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "55/8",
+      "ne": "Dersleriniz hafta sonu ya da hafta içi 17.00'dan sonra yapılır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "55/8",
+      "ne": "Öğrenim ücretinizde ikinci öğretim tezsiz yüksek lisans hükümleri, düzenlenmeyen diğer konularda tezli yüksek lisans hükümleri uygulanır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "GM1/3",
+      "ne": "En az yedi ders alma kuralı size uygulanmaz; yerine hangi ders sayısının geçtiğini metin söylemiyor.",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans ve yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "GM1/5",
+      "ne": "Doktora tez jürisi için yayın şartında size 46. maddenin (b) bendinin değişiklikten önceki hali uygulanır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "20/3",
+      "ne": "Yüzlük sistemde 66-72 arası CB'dir ve yüksek lisansta geçer nottur.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 20/3."
+    },
+    {
+      "kaynak": "selcuk-yonetmelik",
+      "parca": "20/3",
+      "ne": "Yüzlük sistemde 73-79 arası BB'dir ve doktorada geçer nottur; 66-72 arası (CB) doktorada başarısızdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 20/3."
+    }
+  ],
+  "uludag": [
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "24/2",
+      "ne": "Doktora yeterlik sınavında ikinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "24/2",
+      "ne": "Tez öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 24/2, 29/5, 29/8."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "24/2",
+      "ne": "Tez izleme komitesi sizi üst üste iki kez veya aralıklı olarak üç kez başarısız sayarsa ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 24/2."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "24/2",
+      "ne": "Tez izleme raporunu enstitüye zamanında sunmazsanız ya da hiç sunmazsanız o yarıyıl tez izlemesinden başarısız sayılırsınız.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "34/1",
+      "ne": "Mezun olmak için en az 240 AKTS’den başarılı olmanız gerekir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "34/1",
+      "ne": "Ders aşamasında, bir eğitim-öğretim yılı için 60 AKTS’den az olmamak koşuluyla en az sekiz ders ve seminer tamamlarsınız; kalan yük seminer, yeterlik ve tezden sağlanır.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "34/1",
+      "ne": "Mezuniyet için en az on dört ders, seminer, yeterlik sınavı ve tez çalışmasıyla toplam en az 300 AKTS tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "35/1",
+      "ne": "Süre sekiz yarıyıl, azami tamamlama süresi on iki yarıyıldır. Kayıt yaptırmasanız da süre işler; bilimsel hazırlık sayılmaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 35/1."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "35/1",
+      "ne": "Süre on yarıyıl, azami tamamlama süresi on dört yarıyıldır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 35/1."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "35/1",
+      "ne": "Süreniz, her dönem kayıt yaptırıp yaptırmadığınıza bakılmaksızın derslerin verildiği dönemden başlayarak işler; bilimsel hazırlıkta geçen süre sayılmaz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "35/4",
+      "ne": "Dersleri ve/veya tezi süresinde bitiremez ya da tezde başarısız olursanız ve gerekli kredi, proje ve benzeri şartları sağladıysanız tezsiz yüksek lisans diploması isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "35/4",
+      "ne": "Bu diploma ancak anabilim dalınızda tezsiz yüksek lisans programı varsa verilebilir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "37/11",
+      "ne": "En az yedi dersinizi tamamladıysanız ancak yeterlik sınavında başarısız olduysanız yüksek lisans programına geçebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "uludag-yonetmelik",
+      "parca": "40/11",
+      "ne": "Tezde başarılı olamazsanız, anabilim dalınızda tezsiz yüksek lisans programı olması kaydıyla, 35. maddenin 4. fıkrasına göre tezsiz yüksek lisans diploması isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ],
+  "ytu": [
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "16/2",
+      "ne": "En az 21 kredilik en az yedi dersi ve seminer dersini tamamlarsınız; bir eğitim-öğretim dönemi 60 AKTS’den az olamaz.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "16/2",
+      "ne": "Ayrıca araştırma yöntemleri ve bilimsel etik dersini, yeterlik sınavını, tez önerisini ve tezi tamamlarsınız; toplam en az 240 AKTS gerekir.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/2."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "16/2",
+      "ne": "En az 42 kredilik on dört ders, seminer, araştırma yöntemleri ve etik dersi, yeterlik, tez önerisi ve tez ile en az 300 AKTS tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 16/2."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "18/1",
+      "ne": "Doktora süresi sekiz yarıyıl, azami on iki yarıyıldır. Kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "18/1",
+      "ne": "Doktora süresi on yarıyıl, azami on dört yarıyıldır. Kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/1."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "18/2",
+      "ne": "Kredili derslerinizi başarıyla tamamlar ve Senatonun belirlediği en az genel not ortalamasını sağlarsınız.",
+      "var": ["dr"],
+      "yok": ["drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/2."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "18/2",
+      "ne": "Kredili derslerinizi başarıyla tamamlar ve Senatonun belirlediği en az genel not ortalamasını sağlarsınız.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 18/2."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "18/4",
+      "ne": "Kredili derslerinizi ve/veya azami sürede tezinizi tamamlayamaz ya da tezde başarılı olamazsanız, tezsiz yüksek lisans programı mevcutsa bu programın diplomasını isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "18/4",
+      "ne": "Tezsiz yüksek lisans diploması için bu programın kredi yükü, proje ve benzeri diğer şartlarını yerine getirmiş olmanız ve diplomayı talep etmeniz gerekir.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "18/5",
+      "ne": "En az yedi dersinizi başarıyla tamamladıysanız yüksek lisans programına geçebilirsiniz; geçiş şartlarını Senato belirler.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "23/6",
+      "ne": "Tezde başarılı olamazsanız, tezsiz program mevcutsa ve 18. maddenin dördüncü fıkrasındaki şartları sağlıyorsanız tezsiz yüksek lisans diploması isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "35/9",
+      "ne": "Bir dersten başarılı sayılmak için en az CB (100 üzerinden 60) almanız gerekir; CC ve altı başarısızdır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 35/9."
+    },
+    {
+      "kaynak": "ytu-yonetmelik",
+      "parca": "35/9",
+      "ne": "Bir dersten başarılı sayılmak için en az BB (100 üzerinden 70) almanız gerekir; CB ve altı başarısızdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 35/9."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "6/1",
+      "ne": "Normal süre dört, en fazla altı yarıyıldır. Kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 6/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "6/1",
+      "ne": "Normal süre sekiz, en fazla on iki yarıyıldır. Kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 6/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "6/1",
+      "ne": "Normal süre on, en fazla on dört yarıyıldır. Kayıt yaptırmadığınız dönemler de sayılır.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 6/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "14/1",
+      "ne": "Aynı isimli tezli yüksek lisans programına geçmeyi isteyebilirsiniz.",
+      "var": ["drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "14/2",
+      "ne": "Yüksek lisansa geçiş için 19. maddede belirtilen ders yükünü tamamlamış olmanız gerekir.",
+      "var": ["drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/4."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "14/3",
+      "ne": "Yüksek lisansa geçiş başvurusunu anabilim/anasanat dalı başkanlığına yaparsınız.",
+      "var": ["drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "17/5",
+      "ne": "Danışmanınız atanmış ve dersleriniz bitmişse danışmanınızın tez ve uzmanlık alan derslerine kayıt yaptırırsınız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 17/1, 17/6, 21/4."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "17/6",
+      "ne": "Tez önerisi aşamasından sonra danışmanınızın açtığı tez ve uzmanlık alan derslerine kayıt yaptırırsınız.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/1, 17/5, 21/4."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "17/7",
+      "ne": "Derslerinizin en çok ikisi 3XXX ve 4XXX kodlu lisans derslerinden olabilir; bu dersleri lisans öğreniminizde almamış olmanız gerekir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "17/8",
+      "ne": "Başka üniversiteden en fazla iki ders alabilirsiniz; ders lisans ya da yüksek lisansta alınmamış ve YTÜ’de iki dönem üst üste açılmamış olmalıdır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 17/8."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "17/8",
+      "ne": "Başka üniversiteden en fazla iki ders alabilirsiniz; ders önceki öğreniminizde alınmamış ve YTÜ’de iki dönem üst üste açılmamış olmalıdır.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/8."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "17/8",
+      "ne": "Başka üniversiteden en fazla dört ders alabilirsiniz; ders önceki öğreniminizde alınmamış ve YTÜ’de iki dönem üst üste açılmamış olmalıdır.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/8."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/1",
+      "ne": "En az 21 yerel kredilik yedi dersi, seminer dersini, araştırma yöntemleri ve bilimsel etik dersini ve tezi tamamlarsınız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 19/3, 19/4, 23/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/1",
+      "ne": "Programı bitirmek için toplam en az 120 AKTS tamamlarsınız.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 19/3, 19/4."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/1",
+      "ne": "Bir eğitim-öğretim dönemi 60 AKTS’den az olamaz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 19/3, 19/4."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/3",
+      "ne": "En az 21 yerel kredilik yedi ders, seminer, araştırma yöntemleri ve etik dersi, yeterlik, tez önerisi, tez izleme raporları ve tezi tamamlarsınız.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/4, 19/1, 19/4."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/3",
+      "ne": "Programı bitirmek için en az 240 AKTS tamamlarsınız; bir eğitim-öğretim dönemi 60 AKTS’den az olamaz.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/1, 19/4."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/3",
+      "ne": "Araştırma Yöntemleri ve Bilimsel Etik dersini daha önce bir lisansüstü programda aldıysanız bu dersi intibak ettirebilirsiniz.",
+      "var": ["dr"],
+      "yok": ["yl", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 23/2."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/4",
+      "ne": "En az 42 yerel kredilik on dört ders, seminer, araştırma yöntemleri ve etik dersi, yeterlik, tez önerisi, tez izleme raporları ve tezi tamamlarsınız.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/4, 19/1, 19/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/4",
+      "ne": "Programı bitirmek için en az 300 AKTS tamamlarsınız; bir eğitim-öğretim dönemi 60 AKTS’den az olamaz.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/1, 19/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/5",
+      "ne": "Araştırma yöntemleri ve etik ile seminer dışındaki yedi dersin en az dördünü kendi anabilim dalınızın müfredatından alırsınız.",
+      "var": ["yl", "dr"],
+      "yok": ["drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans ve yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/5, 22/6."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "19/5",
+      "ne": "Araştırma yöntemleri ve etik ile seminer dışındaki on dört dersin en az sekizini kendi anabilim dalınızın müfredatından alırsınız.",
+      "var": ["drl"],
+      "yok": ["yl", "dr"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 19/5, 22/6."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "26/3",
+      "ne": "Yeterlik itirazınız için üç kişilik komisyon kurulur; komisyon maddi hata olup olmadığını inceler.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "26/3",
+      "ne": "Yeterlik itirazınızın inceleme sonucu anabilim/anasanat dalı başkanlığınca size bildirilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 26/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "27/3",
+      "ne": "Yayın şartı yüzünden azami sürede kaydınız silindiyse, aynı danışmanın kabul mektubuyla aynı program ve konuda dersleriniz, yeterliğiniz ve tez öneriniz intibak ettirilebilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "28/3",
+      "ne": "Doktora danışmanınız anabilim dalı öğretim üyelerinden olur ve en az bir yüksek lisans tezini başarıyla tamamlatmış olmalıdır.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 28/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "28/3",
+      "ne": "Tez danışmanınız anabilim/anasanat dalı öğretim üyeleri arasından atanır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 28/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "29/6",
+      "ne": "Doktora tezinizi enstitünün ilgili uygulama esaslarına uyarak bilimsel yayınlarınızdan da hazırlayabilirsiniz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "40/1",
+      "ne": "Mezuniyet için ders, yerel kredi ve AKTS koşullarını sağlar, en az 2.50/4.00 ağırlıklı ortalama tutturur ve tez savunmasını geçersiniz.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 31/4, 40/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "40/1",
+      "ne": "Mezuniyet için ders, kredi ve AKTS koşullarını sağlar, en az 3.00/4.00 ağırlıklı ortalama tutturur ve tez savunmasını geçersiniz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 40/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "40/1",
+      "ne": "Mezuniyet için en az üç tez izleme raporu sunmuş ve bunlardan başarılı bulunmuş olmanız gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/1",
+      "ne": "Mezuniyet için sayılan yayın seçeneklerinden en az birini sağlarsınız; çalışma tezinizden üretilmiş ve tez danışmanınızla birlikte yapılmış olmalıdır.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 41/2."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/1",
+      "ne": "Seçeneklerden biri: YTÜ dergilerinde yayımlanmış ya da yayına kabul edilmiş en az bir makale.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/1",
+      "ne": "Seçeneklerden biri: ulusal ya da uluslararası hakemli dergide yayımlanmış veya kabul edilmiş en az bir makale. Tablo metinde karışık; liste bütün alanlar için ortak görünüyor.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/1",
+      "ne": "Seçeneklerden biri: kabul edilmiş patent, faydalı model ya da endüstriyel tasarım belgesi.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 41/2."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/1",
+      "ne": "Seçeneklerden biri: ulusal ya da uluslararası hakemli etkinlikte sözlü veya poster olarak sunulmuş bildiri.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/2",
+      "ne": "Mezuniyet için alanınızdaki (a) ve (b) koşullarının hepsini, tezinizden üretilmiş ve danışmanınızla birlikte yapılmış çalışmalarla sağlarsınız.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/2",
+      "ne": "Danışmanınız onaylarsa patent, faydalı model, endüstriyel tasarım belgesi veya Teknoloji Geliştirme Bölgesinde şirket sahipliği danışmansız da kabul edilebilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 41/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/2",
+      "ne": "(a) koşulu, bütün alanlar: hakemli etkinlikte sözlü sunulup kitapçıkta basılmış bildiri veya patent/faydalı model/tasarım belgesi veya Teknoloji Geliştirme Bölgesinde şirket sahipliği.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/2",
+      "ne": "(b) koşulu: Scopus’ta Q1 dergide veya SCI, SCI-E, SSCI, AHCI kapsamındaki bir dergide makale yayımlamış olmanız gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "41/2",
+      "ne": "(b) koşulu: Scopus’ta veya SCI, SCI-E, SSCI, AHCI, ESCI veri tabanında taranan bir dergide makale yayımlamış olmanız gerekir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/3",
+      "ne": "Kredili ve kredisiz ders yükünüzü en az 2.50/4.00 ağırlıklı ortalamayla tamamlayamazsanız ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 17/4, 43/5."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/3",
+      "ne": "Tez savunmasına girmez ya da savunmaya girme şartlarını yerine getiremezseniz ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 43/5."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/3",
+      "ne": "Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "var": ["yl"],
+      "yok": ["dr", "drl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans. Öbür düzeyin benzer hükmü ayrı satırda: 30/13, 33/5, 43/5."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/5",
+      "ne": "Kredili ve kredisiz ders yükünüzü en az 3.00/4.00 ağırlıklı ortalamayla tamamlayamazsanız ilişiğiniz kesilir.",
+      "var": ["dr"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/4, 43/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/5",
+      "ne": "Kredili ve kredisiz ders yükünüzü en az 3.00/4.00 ağırlıklı ortalamayla tamamlayamazsanız ilişiğiniz kesilir.",
+      "var": ["drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 17/4, 43/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/5",
+      "ne": "Yeterlikte iki kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 12/4, 30/13, 43/1."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/5",
+      "ne": "Tez öneri aşamasında iki kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/13, 43/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/5",
+      "ne": "Tez izlemede üst üste iki kez veya aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/13, 43/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/5",
+      "ne": "Tez savunmasına girmez ya da savunmaya girme şartlarını yerine getiremezseniz ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 43/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "43/5",
+      "ne": "Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Fıkranın ya da üstündeki başlığın yazdığı düzey budur: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzeyin benzer hükmü ayrı satırda: 30/13, 43/3."
+    },
+    {
+      "kaynak": "ytu-esaslar",
+      "parca": "GM1/2",
+      "ne": "Araştırma Yöntemleri ve Etik ile Seminer derslerini aldıysanız ders yükünde yürürlükteki esaslara da tabi olabilirsiniz.",
+      "var": ["dr", "drl"],
+      "yok": ["yl"],
+      "neden": "Alıntının kendisi düzeyi yazar: yüksek lisans derecesiyle doktora ve lisans derecesiyle doktora. Öbür düzey için benzer sözlü bir satır yok."
+    }
+  ]
+}

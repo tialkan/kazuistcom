@@ -1492,13 +1492,13 @@
             "ozet": "Yeterlik sınavına en az 3,00 ortalamayla, en geç beşinci yarıyılın sonuna kadar girmelisiniz. Bu sürede yeterlik dersine kaydolmaz ya da ikinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
             "kosullar": [
               "Sınavdan önce kredili derslerinizi ve seminerinizi başarıyla tamamlamış olmalısınız.",
+              "Sınavı geçseniz de jüri, toplam kredinin üçte birini geçmemek üzere fazladan ders isteyebilir; bu dersleri en az B notuyla başarmalısınız.",
               "Sınavın yazılı ve sözlü bölümü vardır; yazılıda başarılı olmadan sözlüye alınmazsınız.",
               "Başarısız olursanız, başarısız olduğunuz bölümden ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
-              "Sınavı geçseniz de jüri, toplam kredinin üçte birini geçmemek üzere fazladan ders isteyebilir; bu dersleri en az B notuyla başarmalısınız.",
               "Geçme ölçütü ve notun hesabı Senato kararına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
               "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -2261,13 +2261,13 @@
             "birimler": null,
             "ozet": "Sınavdan sonra bir ay içinde tezinizin en az üç ciltli ve iki elektronik kopyasını, tutanak ve onay formlarını teslim etmelisiniz. Etmezseniz diploma alamazsınız; azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Diploma için derslerinizi süresinde tamamlamış ve en az 3,00 genel not ortalaması sağlamış olmalısınız; Senatonun öteki mezuniyet koşulları da aranır.",
               "Teslim edene kadar öğrencilik haklarından yararlanamazsınız.",
+              "Diploma için derslerinizi süresinde tamamlamış ve en az 3,00 genel not ortalaması sağlamış olmalısınız; Senatonun öteki mezuniyet koşulları da aranır.",
               "Teziniz kabul edilince son hâli, yeniden alınan intihal raporuyla birlikte yazım kuralları kontrolü için enstitüye teslim edilir.",
               "İsterseniz enstitü yönetim kurulu bu süreyi uzatabilir; metin en fazla ne kadar uzatılacağını yazmıyor.",
               "Mezuniyet tarihiniz, tezin jüri imzalı nüshasının teslim edildiği gündür."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2310,14 +2310,14 @@
             "birimler": null,
             "ozet": "Sınavdan sonra bir ay içinde tezinizin en az üç ciltli ve iki dijital kopyasını enstitüye teslim etmelisiniz. Etmezseniz diploma alamazsınız; azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Diploma için kredili derslerinizi tamamlamış ve en az 3,00 genel not ortalaması sağlamış olmalısınız; tezinizin biçimi de uygun bulunmalıdır.",
               "Teslim edene kadar öğrencilik haklarından yararlanamazsınız.",
+              "Diploma için kredili derslerinizi tamamlamış ve en az 3,00 genel not ortalaması sağlamış olmalısınız; tezinizin biçimi de uygun bulunmalıdır.",
               "Teziniz kabul edilince son hâli, yeniden alınan intihal raporuyla birlikte yazım kuralları kontrolü için enstitüye teslim edilir.",
               "Savunmayı geçince tezinizin istenen sayıda nüshasını danışmanınıza da teslim edersiniz.",
               "Başvurursanız enstitü yönetim kurulu teslim süresini en fazla bir ay daha uzatabilir.",
               "Mezuniyet tarihiniz, tezin jüri imzalı nüshasının teslim edildiği gündür."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2360,14 +2360,14 @@
             "birimler": null,
             "ozet": "Sınavdan sonra bir ay içinde tezinizin en az üç ciltli ve iki dijital kopyasını enstitüye teslim etmelisiniz. Etmezseniz diploma alamazsınız; azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Diploma için kredili derslerinizi tamamlamış ve en az 3,00 genel not ortalaması sağlamış olmalısınız; tezinizin biçimi de uygun bulunmalıdır.",
               "Teslim edene kadar öğrencilik haklarından yararlanamazsınız.",
+              "Diploma için kredili derslerinizi tamamlamış ve en az 3,00 genel not ortalaması sağlamış olmalısınız; tezinizin biçimi de uygun bulunmalıdır.",
               "Teziniz kabul edilince son hâli, yeniden alınan intihal raporuyla birlikte yazım kuralları kontrolü için enstitüye teslim edilir.",
               "Savunmayı geçince tezinizin istenen sayıda nüshasını danışmanınıza da teslim edersiniz.",
               "Başvurursanız enstitü yönetim kurulu teslim süresini en fazla bir ay daha uzatabilir.",
               "Mezuniyet tarihiniz, tezin jüri imzalı nüshasının teslim edildiği gündür."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2766,7 +2766,7 @@
               "Tekrar edeceğiniz seçmeli ders açılmazsa danışmanınızın teklifi ve program koordinatörünün onayıyla başka bir seçmeli derse kaydolabilirsiniz.",
               "Ortalamanızı yükseltmek için B-, C+ ya da C aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur. Üç yarıyıldan eski dersler tekrar edilemez."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -2915,9 +2915,9 @@
               "Yarıyılın ilk on haftasında bir dersten çekilebilirsiniz (W): bir yarıyılda en çok bir, program boyunca iki ders.",
               "Tekrarlamak zorunda olduğunuz, daha önce çekildiğiniz ya da not ortalamasına katılmayan derslerden çekilemezsiniz.",
               "Tekrar edeceğiniz seçmeli ders açılmazsa danışmanınızın teklifi ve program koordinatörünün onayıyla başka bir seçmeli derse kaydolabilirsiniz.",
-              "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur. Üç yarıyıldan eski dersler tekrar edilemez."
+              "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur; üç yarıyıldan eski dersler tekrar edilemez."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3073,11 +3073,14 @@
             "birimler": null,
             "ozet": "Bir dersten geçmek için en az B almalısınız.",
             "kosullar": [
+              "Notunuz eksik (I) kaldıysa sonraki yarıyılın ders kayıtları başlamadan verilmesi gerekir; verilmezse F ya da U notuna dönüşür.",
               "Kaldığınız dersi tekrar etmelisiniz; F ya da NA aldıysanız dersi ilk açıldığı dönemde almak zorundasınız.",
               "Yarıyılın ilk on haftasında bir dersten çekilebilirsiniz: bir yarıyılda en çok bir, program boyunca dört ders.",
-              "Tekrarlamak zorunda olduğunuz, daha önce çekildiğiniz ya da not ortalamasına katılmayan derslerden çekilemezsiniz."
+              "Tekrarlamak zorunda olduğunuz, daha önce çekildiğiniz ya da not ortalamasına katılmayan derslerden çekilemezsiniz.",
+              "Tekrar edeceğiniz seçmeli ders açılmazsa danışmanınızın teklifi ve program koordinatörünün onayıyla başka bir seçmeli derse kaydolabilirsiniz.",
+              "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur; üç yarıyıldan eski dersler tekrar edilemez."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3087,6 +3090,11 @@
             "madde": "49/1",
             "alinti": "Bir dersten başarılı sayılabilmek için; o dersten yarıyıl notu olarak yüksek lisans öğrencisinin en az (C), doktora öğrencisinin ise en az (B) notu almış olması gerekir.",
             "dayanaklar": [
+              {
+                "kaynak": "bau-yonetmelik",
+                "madde": "46/3",
+                "alinti": "Bu durumdaki öğrencilerin başarı notları, bir sonraki yarıyılın ders kayıtları başlamadan önce verilir. Bu süre içerisinde not bildiriminde bulunulmamış I notları F veya U notuna dönüşür."
+              },
               {
                 "kaynak": "bau-yonetmelik",
                 "madde": "49/1",
@@ -3111,6 +3119,31 @@
                 "kaynak": "bau-yonetmelik",
                 "madde": "46/3",
                 "alinti": "Bir öğrenci, tekrarlamak zorunda olduğu, daha önce W aldığı veya not ortalamasına katılmayan derslerden çekilemez."
+              },
+              {
+                "kaynak": "bau-yonetmelik",
+                "madde": "49/1",
+                "alinti": "Başarısız olunan veya tekrar edilmek istenen seçmeli dersin açılmaması durumunda danışmanın teklifi ve Enstitü program koordinatörünün onayı ile öğrenci başka bir seçmeli derse kayıt yaptırabilir."
+              },
+              {
+                "kaynak": "bau-yonetmelik",
+                "madde": "49/1",
+                "alinti": "Genel not ortalamalarını yükseltmek amacıyla bazı dersler öğrencinin isteğine bağlı olarak tekrarlanabilir."
+              },
+              {
+                "kaynak": "bau-yonetmelik",
+                "madde": "49/1",
+                "alinti": "Ders tekrarında en fazla üç yarıyıl önce alınmış bir ders tekrar edilebilir."
+              },
+              {
+                "kaynak": "bau-yonetmelik",
+                "madde": "49/1",
+                "alinti": "Yüksek lisans programında (B-), (C), (C+) ve doktora programında (B+), (B) notları alınmış dersler belirtilen zaman içerisinde tekrar edilebilir."
+              },
+              {
+                "kaynak": "bau-yonetmelik",
+                "madde": "49/1",
+                "alinti": "Tekrar edilen derslerden son alınan notlar geçerlidir."
               }
             ]
           },

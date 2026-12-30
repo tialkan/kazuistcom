@@ -1652,11 +1652,11 @@
             "kosullar": [
               "Bu süre içinde sınava girmezseniz ilk hakkınızdan başarısız sayılırsınız.",
               "Hem yazılıdan hem sözlü ya da performans sınavından 100 üzerinden en az 70 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız.",
-              "Başarısız olduğunuz yazılı ya da sözlü sınava (ikisiyse ikisine de) bir sonraki yarıyılda yeniden girersiniz.",
               "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmamak koşuluyla ek ders isteyebilir; bu dersleri alıp başarmak zorundasınız.",
+              "Başarısız olduğunuz yazılı ya da sözlü sınava (ikisiyse ikisine de) bir sonraki yarıyılda yeniden girersiniz.",
               "Sınava bir yarıyılda bir kez, yılda en fazla iki kez girebilirsiniz; sınav dönem sonu sınavlarının tarihleri arasında yapılır."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1721,13 +1721,13 @@
             "kosullar": [
               "Bu süre içinde sınava girmezseniz ilk hakkınızdan başarısız sayılırsınız.",
               "Hem yazılıdan hem sözlü ya da performans sınavından 100 üzerinden en az 70 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız.",
-              "Başarısız olduğunuz yazılı ya da sözlü sınava (ikisiyse ikisine de) bir sonraki yarıyılda yeniden girersiniz.",
               "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmamak koşuluyla ek ders isteyebilir; bu dersleri alıp başarmak zorundasınız.",
+              "Başarısız olduğunuz yazılı ya da sözlü sınava (ikisiyse ikisine de) bir sonraki yarıyılda yeniden girersiniz.",
               "Sınava bir yarıyılda bir kez, yılda en fazla iki kez girebilirsiniz; sınav dönem sonu sınavlarının tarihleri arasında yapılır.",
               "En az 7 dersinizi başardıysanız anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayıyla tezli ya da tezsiz yüksek lisansa geçebilirsiniz.",
               "Yüksek lisansa geçerseniz doktorada geçirdiğiniz süre yeni programınızın süresinden sayılır; başardığınız dersler sayılabilir."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -2602,11 +2602,11 @@
             "ozet": "Tezinizin ciltli bir kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Enstitü yönetim kurulu bu süreyi en fazla bir ay daha uzatabilir.",
-              "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
               "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+              "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
               "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının enstitüye teslim edildiği gündür."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2650,12 +2650,12 @@
             "ozet": "Tezinizin ciltli bir kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Enstitü yönetim kurulu bu süreyi en fazla bir ay daha uzatabilir.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Teziniz kabul edilince tezinizi danışmanınıza verirsiniz; danışmanınız kılavuza uygunluk görüşüyle bir kopyasını enstitüye gönderir.",
               "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının enstitüye teslim edildiği gündür."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2709,12 +2709,12 @@
             "ozet": "Tezinizin ciltli bir kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Enstitü yönetim kurulu bu süreyi en fazla bir ay daha uzatabilir.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Teziniz kabul edilince tezinizi danışmanınıza verirsiniz; danışmanınız kılavuza uygunluk görüşüyle bir kopyasını enstitüye gönderir.",
               "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının enstitüye teslim edildiği gündür."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,

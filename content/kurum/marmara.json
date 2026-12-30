@@ -945,9 +945,9 @@
               "Geçerli mazeretiniz olmadan öneriyi süresinde yazılı vermez ve savunmazsanız başarısız sayılırsınız.",
               "Öneriniz tezin amacını, yöntemini ve çalışma planını kapsamalı; yazılı raporu savunmadan en az on beş gün önce komite üyelerine siz dağıtmalısınız.",
               "Komite düzeltme isterse önerinizi bir ay içinde düzeltip yeniden sunarsınız; bu kez yalnız kabul ya da ret kararı verilir.",
+              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; tez izleme komiteniz de yenilenebilir.",
               "Aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
-              "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak.",
-              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; tez izleme komiteniz de yenilenebilir."
+              "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak."
             ],
             "oncelikli": 1,
             "sayi": 6,
@@ -1015,9 +1015,9 @@
               "Geçerli mazeretiniz olmadan öneriyi süresinde yazılı vermez ve savunmazsanız başarısız sayılırsınız.",
               "Öneriniz tezin amacını, yöntemini ve çalışma planını kapsamalı; yazılı raporu savunmadan en az on beş gün önce komite üyelerine siz dağıtmalısınız.",
               "Komite düzeltme isterse önerinizi bir ay içinde düzeltip yeniden sunarsınız; bu kez yalnız kabul ya da ret kararı verilir.",
+              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; tez izleme komiteniz de yenilenebilir.",
               "Aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
-              "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak.",
-              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; tez izleme komiteniz de yenilenebilir."
+              "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak."
             ],
             "oncelikli": 1,
             "sayi": 6,
@@ -2882,12 +2882,12 @@
             "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
-              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
               "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2936,12 +2936,12 @@
             "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
-              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
               "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2990,12 +2990,12 @@
             "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
-              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
               "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,

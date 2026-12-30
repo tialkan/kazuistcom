@@ -124,7 +124,7 @@
   },
   {
     "cumle": "Notunuz eksik (I) kaldıysa sonraki yarıyılın ders kayıtları başlamadan verilmesi gerekir; verilmezse F ya da U notuna dönüşür.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "not",
       "alintilar": [
@@ -135,7 +135,12 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Bir dersten geçmek için en az C almalısınız; kaldığınız dersi tekrar etmelisiniz. F ya da NA aldığınız dersi ilk açıldığı dönemde almak zorundasınız.",
+      "Bir dersten geçmek için en az B almalısınız; kaldığınız dersi tekrar etmelisiniz. F ya da NA aldığınız dersi ilk açıldığı dönemde almak zorundasınız.",
+      "Bir dersten geçmek için en az B almalısınız."
+    ]
   },
   {
     "cumle": "Enstitü yönetim kurulu, herhangi bir yarıyıldan sonra programa devam edebilmeniz için ek başarı koşulları belirleyebilir.",
@@ -192,7 +197,7 @@
     }
   },
   {
-    "cumle": "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur. Üç yarıyıldan eski dersler tekrar edilemez.",
+    "cumle": "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur; üç yarıyıldan eski dersler tekrar edilemez.",
     "sinif": "c",
     "herYariyil": {
       "konu": "not",
@@ -784,7 +789,7 @@
   },
   {
     "cumle": "Sınavı geçseniz de jüri, toplam kredinin üçte birini geçmemek üzere fazladan ders isteyebilir; bu dersleri en az B notuyla başarmalısınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Metin, doktorada kimin hangi dereceyle girdiğini ayırmadan en geç beşinci yarıyılın sonunu yazıyor (24/2); size daha geç bir tarih tanındığını enstitünüzden öğrenmeden bu tarihe göre davranın.",
@@ -935,7 +940,7 @@
   },
   {
     "cumle": "Teslim edene kadar öğrencilik haklarından yararlanamazsınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Teziniz kabul edilince son hâli, yeniden alınan intihal raporuyla birlikte yazım kuralları kontrolü için enstitüye teslim edilir.",

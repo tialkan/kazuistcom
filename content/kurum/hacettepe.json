@@ -2689,7 +2689,7 @@
             "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz; genel not ortalamanız en az 3,00 olmalı. Başarısız olursanız bir kez daha girersiniz, yine başarısız olursanız ilişiğiniz kesilir.",
             "kosullar": [
               "Derslerinizi başarıyla bitirip 90 AKTS elde ettikten sonraki yarıyılda Yeterlik Sınavına Hazırlık dersini seçersiniz.",
-              "Başarılı olsanız da toplam yerel kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
+              "Sınavı geçseniz de toplam yerel kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
               "Sınav yazılı ve sözlüdür; sözlüye girmek için yazılıdan en az 70 almalısınız.",
               "Sınav notunuzun %60'ı yazılıdan, %40'ı sözlüden gelir; geçmek için en az 75 almalısınız.",
               "Tekrar sınavına, başarısız olduğunuz bölüm veya bölümlerden bir sonraki yarıyılda girersiniz."
@@ -2743,7 +2743,7 @@
             "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz; genel not ortalamanız en az 3,00 olmalı. Başarısız olursanız bir kez daha girersiniz, yine başarısız olursanız ilişiğiniz kesilir.",
             "kosullar": [
               "Derslerinizi başarıyla bitirip 21 ulusal kredi ve 90 AKTS elde ettikten sonraki yarıyılda Yeterlik Sınavına Hazırlık dersini seçersiniz.",
-              "Başarılı olsanız da toplam ulusal kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
+              "Sınavı geçseniz de toplam ulusal kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
               "Hazırlık dersini aldığınız yarıyılda, tezle ilgili araştırma çalışmaları dersi dışında başka ders seçemezsiniz.",
               "Sınavın yazılı ve sözlü aşamalarına yüz yüze girersiniz; sözlüye girmek için yazılıdan en az 70 almalısınız.",
               "Sınav notunuzun %60'ı yazılıdan, %40'ı sözlüden gelir; geçmek için en az 75 almalısınız.",
@@ -2818,7 +2818,7 @@
             "birimler": null,
             "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz; genel not ortalamanız en az 3,00 olmalı. Başarısız olursanız bir kez daha girersiniz, yine başarısız olursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Başarılı olsanız da toplam yerel kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
+              "Sınavı geçseniz de toplam yerel kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
               "Derslerinizi (seminer hariç en az 42 ulusal kredi) başarıyla bitirdikten sonraki yarıyılda Yeterlik Sınavına Hazırlık dersini seçersiniz.",
               "Hazırlık dersi maddesi 90 AKTS yazar, lisans derecesiyle girenleri ayırmaz; hangisinin arandığını enstitünüze sorun.",
               "Sınav yazılı ve sözlüdür; sözlüye girmek için yazılıdan en az 70 almalısınız.",
@@ -2878,7 +2878,7 @@
             "birimler": null,
             "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz; genel not ortalamanız en az 3,00 olmalı. Başarısız olursanız bir kez daha girersiniz, yine başarısız olursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Başarılı olsanız da toplam ulusal kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
+              "Sınavı geçseniz de toplam ulusal kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
               "Derslerinizi (en az 42 ulusal kredi, 150 AKTS) başarıyla bitirdikten sonraki yarıyılda Yeterlik Sınavına Hazırlık dersini seçersiniz.",
               "Hazırlık dersi maddesi 21 kredi ve 90 AKTS yazar, lisans derecesiyle girenleri ayırmaz; hangisinin arandığını enstitünüze sorun.",
               "Hazırlık dersini aldığınız yarıyılda, tezle ilgili araştırma çalışmaları dersi dışında başka ders seçemezsiniz.",
@@ -5162,10 +5162,10 @@
             "birimler": null,
             "ozet": "Bir dersten geçmek için en az C1 (65-69 puan) almalısınız. Not yükseltmek için dersi tekrar alabilirsiniz; ortalamada son not geçerlidir.",
             "kosullar": [
-              "Başarısız olduğunuz seçmeli dersi açıldığı ilk yarıyılda tekrarlamalısınız; en geç izleyen yarıyılda açılmazsa onayla başka seçmeli ders alabilirsiniz.",
-              "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa (E notu) genel sınav döneminden sonra en geç bir ayda tamamlamalısınız; yoksa sıfır sayılır."
+              "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa (E notu) genel sınav döneminden sonra en geç bir ayda tamamlamalısınız; yoksa sıfır sayılır.",
+              "Başarısız olduğunuz seçmeli dersi açıldığı ilk yarıyılda tekrarlamalısınız; en geç izleyen yarıyılda açılmazsa onayla başka seçmeli ders alabilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -5191,13 +5191,13 @@
               },
               {
                 "kaynak": "hacettepe-eski-yonetmelik",
-                "madde": "16/4",
-                "alinti": "Seçmeli bir dersten başarısız olan öğrenci bu dersi açıldığı ilk yarıyılda tekrarlamak zorundadır. Bu dersin en geç izleyen yarıyıl içinde açılmaması durumunda, danışman ve akademik anabilim/anasanat dalı kurulunca önerilen ve enstitü yönetim kurulunca ekle-sil haftasına kadar onaylanan bir başka seçmeli ders alınabilir. Başarısız olunan ders transkriptten silinmez."
+                "madde": "16/2",
+                "alinti": "Bir dersin genel sınavına girmiş, ancak zorunlu nedenlerle yarıyıl içi çalışmalarını tamamlayamamış öğrencilere E notu verilir. Öğrenci eksiğini genel sınav dönemi sonundan itibaren en geç bir ay içinde tamamlamak zorundadır. Aksi halde öğrencinin o ders için başarı notunun hesaplanmasında yarıyıl içi çalışmalarının değeri sıfır kabul edilerek not verilir."
               },
               {
                 "kaynak": "hacettepe-eski-yonetmelik",
-                "madde": "16/2",
-                "alinti": "Bir dersin genel sınavına girmiş, ancak zorunlu nedenlerle yarıyıl içi çalışmalarını tamamlayamamış öğrencilere E notu verilir. Öğrenci eksiğini genel sınav dönemi sonundan itibaren en geç bir ay içinde tamamlamak zorundadır. Aksi halde öğrencinin o ders için başarı notunun hesaplanmasında yarıyıl içi çalışmalarının değeri sıfır kabul edilerek not verilir."
+                "madde": "16/4",
+                "alinti": "Seçmeli bir dersten başarısız olan öğrenci bu dersi açıldığı ilk yarıyılda tekrarlamak zorundadır. Bu dersin en geç izleyen yarıyıl içinde açılmaması durumunda, danışman ve akademik anabilim/anasanat dalı kurulunca önerilen ve enstitü yönetim kurulunca ekle-sil haftasına kadar onaylanan bir başka seçmeli ders alınabilir. Başarısız olunan ders transkriptten silinmez."
               }
             ]
           },
@@ -5288,7 +5288,7 @@
               "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa takvimdeki tarihe kadar tamamlamalısınız; tamamlamazsanız o çalışmalar sıfır sayılır.",
               "Başarısız olduğunuz seçmeli dersi başarmak zorunda değilsiniz; ancak ders transkriptinizde kalır ve ortalamanıza katılır."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -5408,10 +5408,10 @@
             "birimler": null,
             "ozet": "Bir dersten geçmek için en az B2 (75-79 puan) almalısınız. Not yükseltmek için dersi tekrar alabilirsiniz; ortalamada son not geçerlidir.",
             "kosullar": [
-              "Başarısız olduğunuz seçmeli dersi açıldığı ilk yarıyılda tekrarlamalısınız; en geç izleyen yarıyılda açılmazsa onayla başka seçmeli ders alabilirsiniz.",
-              "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa (E notu) genel sınav döneminden sonra en geç bir ayda tamamlamalısınız; yoksa sıfır sayılır."
+              "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa (E notu) genel sınav döneminden sonra en geç bir ayda tamamlamalısınız; yoksa sıfır sayılır.",
+              "Başarısız olduğunuz seçmeli dersi açıldığı ilk yarıyılda tekrarlamalısınız; en geç izleyen yarıyılda açılmazsa onayla başka seçmeli ders alabilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -5437,13 +5437,13 @@
               },
               {
                 "kaynak": "hacettepe-eski-yonetmelik",
-                "madde": "16/4",
-                "alinti": "Seçmeli bir dersten başarısız olan öğrenci bu dersi açıldığı ilk yarıyılda tekrarlamak zorundadır. Bu dersin en geç izleyen yarıyıl içinde açılmaması durumunda, danışman ve akademik anabilim/anasanat dalı kurulunca önerilen ve enstitü yönetim kurulunca ekle-sil haftasına kadar onaylanan bir başka seçmeli ders alınabilir. Başarısız olunan ders transkriptten silinmez."
+                "madde": "16/2",
+                "alinti": "Bir dersin genel sınavına girmiş, ancak zorunlu nedenlerle yarıyıl içi çalışmalarını tamamlayamamış öğrencilere E notu verilir. Öğrenci eksiğini genel sınav dönemi sonundan itibaren en geç bir ay içinde tamamlamak zorundadır. Aksi halde öğrencinin o ders için başarı notunun hesaplanmasında yarıyıl içi çalışmalarının değeri sıfır kabul edilerek not verilir."
               },
               {
                 "kaynak": "hacettepe-eski-yonetmelik",
-                "madde": "16/2",
-                "alinti": "Bir dersin genel sınavına girmiş, ancak zorunlu nedenlerle yarıyıl içi çalışmalarını tamamlayamamış öğrencilere E notu verilir. Öğrenci eksiğini genel sınav dönemi sonundan itibaren en geç bir ay içinde tamamlamak zorundadır. Aksi halde öğrencinin o ders için başarı notunun hesaplanmasında yarıyıl içi çalışmalarının değeri sıfır kabul edilerek not verilir."
+                "madde": "16/4",
+                "alinti": "Seçmeli bir dersten başarısız olan öğrenci bu dersi açıldığı ilk yarıyılda tekrarlamak zorundadır. Bu dersin en geç izleyen yarıyıl içinde açılmaması durumunda, danışman ve akademik anabilim/anasanat dalı kurulunca önerilen ve enstitü yönetim kurulunca ekle-sil haftasına kadar onaylanan bir başka seçmeli ders alınabilir. Başarısız olunan ders transkriptten silinmez."
               }
             ]
           },
@@ -5534,7 +5534,7 @@
               "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa takvimdeki tarihe kadar tamamlamalısınız; tamamlamazsanız o çalışmalar sıfır sayılır.",
               "Başarısız olduğunuz seçmeli dersi başarmak zorunda değilsiniz; ancak ders transkriptinizde kalır ve ortalamanıza katılır."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -5654,10 +5654,10 @@
             "birimler": null,
             "ozet": "Bir dersten geçmek için en az B2 (75-79 puan) almalısınız. Not yükseltmek için dersi tekrar alabilirsiniz; ortalamada son not geçerlidir.",
             "kosullar": [
-              "Başarısız olduğunuz seçmeli dersi açıldığı ilk yarıyılda tekrarlamalısınız; en geç izleyen yarıyılda açılmazsa onayla başka seçmeli ders alabilirsiniz.",
-              "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa (E notu) genel sınav döneminden sonra en geç bir ayda tamamlamalısınız; yoksa sıfır sayılır."
+              "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa (E notu) genel sınav döneminden sonra en geç bir ayda tamamlamalısınız; yoksa sıfır sayılır.",
+              "Başarısız olduğunuz seçmeli dersi açıldığı ilk yarıyılda tekrarlamalısınız; en geç izleyen yarıyılda açılmazsa onayla başka seçmeli ders alabilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -5683,13 +5683,13 @@
               },
               {
                 "kaynak": "hacettepe-eski-yonetmelik",
-                "madde": "16/4",
-                "alinti": "Seçmeli bir dersten başarısız olan öğrenci bu dersi açıldığı ilk yarıyılda tekrarlamak zorundadır. Bu dersin en geç izleyen yarıyıl içinde açılmaması durumunda, danışman ve akademik anabilim/anasanat dalı kurulunca önerilen ve enstitü yönetim kurulunca ekle-sil haftasına kadar onaylanan bir başka seçmeli ders alınabilir. Başarısız olunan ders transkriptten silinmez."
+                "madde": "16/2",
+                "alinti": "Bir dersin genel sınavına girmiş, ancak zorunlu nedenlerle yarıyıl içi çalışmalarını tamamlayamamış öğrencilere E notu verilir. Öğrenci eksiğini genel sınav dönemi sonundan itibaren en geç bir ay içinde tamamlamak zorundadır. Aksi halde öğrencinin o ders için başarı notunun hesaplanmasında yarıyıl içi çalışmalarının değeri sıfır kabul edilerek not verilir."
               },
               {
                 "kaynak": "hacettepe-eski-yonetmelik",
-                "madde": "16/2",
-                "alinti": "Bir dersin genel sınavına girmiş, ancak zorunlu nedenlerle yarıyıl içi çalışmalarını tamamlayamamış öğrencilere E notu verilir. Öğrenci eksiğini genel sınav dönemi sonundan itibaren en geç bir ay içinde tamamlamak zorundadır. Aksi halde öğrencinin o ders için başarı notunun hesaplanmasında yarıyıl içi çalışmalarının değeri sıfır kabul edilerek not verilir."
+                "madde": "16/4",
+                "alinti": "Seçmeli bir dersten başarısız olan öğrenci bu dersi açıldığı ilk yarıyılda tekrarlamak zorundadır. Bu dersin en geç izleyen yarıyıl içinde açılmaması durumunda, danışman ve akademik anabilim/anasanat dalı kurulunca önerilen ve enstitü yönetim kurulunca ekle-sil haftasına kadar onaylanan bir başka seçmeli ders alınabilir. Başarısız olunan ders transkriptten silinmez."
               }
             ]
           },
@@ -5780,7 +5780,7 @@
               "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa takvimdeki tarihe kadar tamamlamalısınız; tamamlamazsanız o çalışmalar sıfır sayılır.",
               "Başarısız olduğunuz seçmeli dersi başarmak zorunda değilsiniz; ancak ders transkriptinizde kalır ve ortalamanıza katılır."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,

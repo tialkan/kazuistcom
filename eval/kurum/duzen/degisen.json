@@ -55,9 +55,9 @@
   {
     "universite": "asbu",
     "alan": "azamiSure",
-    "duzey": ["yl", "dr"],
+    "duzey": ["yl"],
     "eski": [],
-    "yeni": "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır.",
+    "yeni": "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 2,50 olmalı; disiplin cezası olmamalıdır.",
     "kimDuzeltti": "universite-yonetmelikleri"
   },
   {
@@ -66,6 +66,14 @@
     "duzey": ["yl", "dr"],
     "eski": [],
     "yeni": "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "asbu",
+    "alan": "azamiSure",
+    "duzey": ["dr"],
+    "eski": [],
+    "yeni": "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 3,00 olmalı; disiplin cezası olmamalıdır.",
     "kimDuzeltti": "universite-yonetmelikleri"
   },
   {
@@ -134,6 +142,40 @@
     "duzey": ["dr", "drl"],
     "eski": [],
     "yeni": "Geçme ölçütü ve notun hesabı Senato kararına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "bau",
+    "alan": "herYariyil",
+    "duzey": ["dr"],
+    "eski": [
+      "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur. Üç yarıyıldan eski dersler tekrar edilemez."
+    ],
+    "yeni": "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur; üç yarıyıldan eski dersler tekrar edilemez.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "bau",
+    "alan": "herYariyil",
+    "duzey": ["drl"],
+    "eski": [],
+    "yeni": "Notunuz eksik (I) kaldıysa sonraki yarıyılın ders kayıtları başlamadan verilmesi gerekir; verilmezse F ya da U notuna dönüşür.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "bau",
+    "alan": "herYariyil",
+    "duzey": ["drl"],
+    "eski": [],
+    "yeni": "Tekrar edeceğiniz seçmeli ders açılmazsa danışmanınızın teklifi ve program koordinatörünün onayıyla başka bir seçmeli derse kaydolabilirsiniz.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "bau",
+    "alan": "herYariyil",
+    "duzey": ["drl"],
+    "eski": [],
+    "yeni": "Ortalamanızı yükseltmek için B+ ya da B aldığınız dersi tekrar edebilirsiniz; son notunuz geçerli olur; üç yarıyıldan eski dersler tekrar edilemez.",
     "kimDuzeltti": "universite-yonetmelikleri"
   },
   {
@@ -285,6 +327,26 @@
       "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersi başarmış, istenen başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir."
     ],
     "yeni": "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az B2 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Başarılı olsanız da toplam yerel kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız."
+    ],
+    "yeni": "Sınavı geçseniz de toplam yerel kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Başarılı olsanız da toplam ulusal kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız."
+    ],
+    "yeni": "Sınavı geçseniz de toplam ulusal kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
     "kimDuzeltti": "universite-yonetmelikleri"
   },
   {

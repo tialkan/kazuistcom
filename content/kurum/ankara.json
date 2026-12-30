@@ -1531,13 +1531,13 @@
             "kosullar": [
               "Sınava girmek için önce zorunlu ve seçmeli derslerinizi ve seminerinizi tamamlamalısınız.",
               "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
+              "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
               "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun.",
               "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıda başarılı olursanız alınırsınız.",
               "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
-              "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
               "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1627,13 +1627,13 @@
             "kosullar": [
               "Sınava girmek için önce zorunlu ve seçmeli derslerinizi ve seminerinizi tamamlamalısınız.",
               "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
+              "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
               "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun.",
               "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıda başarılı olursanız alınırsınız.",
               "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
-              "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
               "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -3165,7 +3165,7 @@
               "Öteki şartlar da tamamsa mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği gündür.",
               "Teziniz, tesliminden sonra üç ay içinde araştırmacıların yararlanması için dijital olarak Yükseköğretim Kuruluna gönderilir."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3225,7 +3225,7 @@
               "Öteki şartlar da tamamsa mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği gündür.",
               "Teziniz, tesliminden sonra üç ay içinde araştırmacıların yararlanması için dijital olarak Yükseköğretim Kuruluna gönderilir."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3285,7 +3285,7 @@
               "Öteki şartlar da tamamsa mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği gündür.",
               "Teziniz, tesliminden sonra üç ay içinde araştırmacıların yararlanması için dijital olarak Yükseköğretim Kuruluna gönderilir."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,

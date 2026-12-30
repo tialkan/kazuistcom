@@ -115,7 +115,7 @@
   },
   {
     "cumle": "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa (E notu) genel sınav döneminden sonra en geç bir ayda tamamlamalısınız; yoksa sıfır sayılır.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "not",
       "alintilar": [
@@ -126,7 +126,11 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Bir dersten geçmek için en az C1 (65-69 puan) almalısınız. Not yükseltmek için dersi tekrar alabilirsiniz; ortalamada son not geçerlidir.",
+      "Bir dersten geçmek için en az B2 (75-79 puan) almalısınız. Not yükseltmek için dersi tekrar alabilirsiniz; ortalamada son not geçerlidir."
+    ]
   },
   {
     "cumle": "Sınav sonucunda maddi hata varsa, ilanından itibaren bir hafta içinde ana bilim dalı başkanlığına yazılı itiraz edebilirsiniz.",
@@ -165,7 +169,7 @@
   },
   {
     "cumle": "Yarıyıl içi çalışmanız zorunlu nedenle eksik kaldıysa takvimdeki tarihe kadar tamamlamalısınız; tamamlamazsanız o çalışmalar sıfır sayılır.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "not",
       "alintilar": [
@@ -176,7 +180,11 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Bir dersten geçmek için en az C1 (65-69 puan) almalısınız. Not yükseltmek için dersi tekrar alabilirsiniz; ortalamada son not geçerlidir.",
+      "Bir dersten geçmek için en az B2 (75-79 puan) almalısınız. Not yükseltmek için dersi tekrar alabilirsiniz; ortalamada son not geçerlidir."
+    ]
   },
   {
     "cumle": "Bir dersten geçmek için en az B2 (75-79 puan) almalısınız. Not yükseltmek için dersi tekrar alabilirsiniz; ortalamada son not geçerlidir.",
@@ -561,7 +569,7 @@
     "sinif": "b"
   },
   {
-    "cumle": "Başarılı olsanız da toplam yerel kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
+    "cumle": "Sınavı geçseniz de toplam yerel kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
     "sinif": "a"
   },
   {
@@ -581,7 +589,7 @@
     "sinif": "b"
   },
   {
-    "cumle": "Başarılı olsanız da toplam ulusal kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
+    "cumle": "Sınavı geçseniz de toplam ulusal kredinin üçte birini geçmeyen ek ders yüklenebilir; bunları tez savunmasından önce başarmalısınız.",
     "sinif": "a"
   },
   {

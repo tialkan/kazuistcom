@@ -114,7 +114,7 @@ değildir. Kocaeli 36/4 dört bendi sayar, hepsini mi birini mi istediğini yazm
 
 ## 4. Yenileme yöntemi
 
-Her yarıyıl başında (Eylül ve Şubat) ve bir kaynağın 180 günü dolunca:
+Takvim, sorumlular ve yanlış kural bildirimi: `docs/runbook/universite-kurallari.md`. Her yarıyıl başında (Eylül ve Şubat) ve bir kaynağın 180 günü dolunca:
 1. `node eval/kurum/tazelik.ts` değişen kaynakları listeler; sha256 aynıysa yalnız `okumaTarihi` yenilenir. Resmî Gazete'de yeni değişiklik
    ayrıca aranır: değişiklik yeni adreste yayımlanır, betik onu göremez.
 2. Birleşik metin son değişiklikten eskiyse, değişen madde dışındakiler ancak bütün değişiklikler görüldüyse kalır; yoksa `okunmadi`.
@@ -146,6 +146,9 @@ değişiklik aranıp bulunmamıştır; bu, eksiksizliği kanıtlamaz.
 - Üçüncü denetim (0 yanlış, 100 hücrede 1 yanıltan): Ankara'da yeterlik fıkrası not hesabını 41. maddeye bırakıyordu, hücre bunu söylemiyordu.
   Aynı sınıf bütün veride arandı: 94 gönderme listelendi (`gondermeler.json`), Hacettepe yatay geçiş notu ile Yıldız Teknik dil puanı da eklendi.
   Ders: başka maddeye gönderen fıkra, gönderilen madde okunmadan bitmiş sayılmaz.
+- Dördüncü denetim (0 yanlış, 100 hücrede 1 yanıltan): Bahçeşehir'de üç cümle iki düzeyde yazılı, üçüncüsünde yoktu. Envanterde nedeni
+  "bu ayrıntı yazılmadı" idi; bu bir neden değildi. 440 düzey farkı listelendi (`duzey-farki.json`), başka eksik bulunmadı. Ders: bir satırın
+  gösterilmemesinin nedeni metinden gelir, hücrenin halinden değil.
 - En sık atlananlar: her yarıyıl kayıt yenileme, devam zorunluluğu, geçme notu, uzmanlık alan ve tez dersi kaydı, nota itiraz ve mazeret süresi, yatay geçişte
   geçen sürenin azami süreye sayılması, ÖBS'deki adrese tebligat.
 - Ölçülmeyen: ayrışan hücrelerin kararı ve değişiklik zincirinin çıkarılması. Altı üniversitede 51 ayrışma satırı çıktı; çoğu bir okumanın

@@ -217,12 +217,12 @@
             "birimler": null,
             "ozet": "Programı, bilimsel hazırlık hariç, en çok altı yarıyılda bitirmelisiniz; kayıtsız dönemler de sayılır. Bu sürede tez çalışmanızda başarısız olur ya da savunmaya girmezseniz ilişiğiniz kesilir.",
             "kosullar": [
+              "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
               "Teziniz reddedilirse ve dalınızda tezsiz program varsa, isteğinizle onun yükümlülüklerini bir yarıyılda tamamlayıp tezsiz yüksek lisans diploması alabilirsiniz.",
               "Bu bir yarıyıllık ek sürenin sonunda da başarısız olursanız programla ilişiğiniz kesilir.",
-              "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
               "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
               "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
-              "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır.",
+              "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 2,50 olmalı; disiplin cezası olmamalıdır.",
               "Devlet Memurları Kanunundaki mazeret ve hastalık izinleri, doğum nedeniyle ücretsiz izin ve muvazzaf askerlikte geçen süreler azami sürenize eklenir."
             ],
             "oncelikli": 3,
@@ -295,6 +295,11 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "7/2",
                 "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "7/3",
+                "alinti": "öğrenim gördüğü yüksek lisans genel not ortalamasının 4,00 üzerinden en az 2,50"
               }
             ]
           }
@@ -311,7 +316,7 @@
               "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
               "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
               "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
-              "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır.",
+              "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 3,00 olmalı; disiplin cezası olmamalıdır.",
               "Devlet Memurları Kanunundaki mazeret ve hastalık izinleri, doğum nedeniyle ücretsiz izin ve muvazzaf askerlikte geçen süreler azami sürenize eklenir."
             ],
             "oncelikli": 1,
@@ -374,6 +379,11 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "7/2",
                 "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "7/3",
+                "alinti": "öğrenim gördüğü doktora genel not ortalamasının 4,00 üzerinden en az 3,00 olması gerekir."
               }
             ]
           }
@@ -1808,13 +1818,13 @@
             "birimler": null,
             "ozet": "Tezinizin ciltli en az bir kopyasını ve elektronik kopyasını savunmaya girdiğiniz tarihten itibaren bir ay içinde enstitüye teslim etmelisiniz. Mezuniyet koşulları tamamlanmadan azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
+              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Elektronik kopyada tezin tamamı ile Türkçe ve yabancı dilde özetleri bulunmalıdır.",
               "Danışmanınızın tez yazım kılavuzuna uygunluk görüşünü ve intihal raporunu da eklemelisiniz.",
               "Tezinizin şekil yönünden uygun bulunması ve Senatonun mezuniyet için belirlediği diğer koşulları sağlamanız gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının teslim edildiği gündür."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1852,13 +1862,13 @@
             "birimler": null,
             "ozet": "Tezinizin ciltli en az üç kopyasını ve elektronik kopyasını savunmaya girdiğiniz tarihten itibaren bir ay içinde enstitüye teslim etmelisiniz. Mezuniyet koşulları tamamlanmadan azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
+              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Elektronik kopyada tezin tamamı ile Türkçe ve yabancı dilde özetleri bulunmalıdır.",
               "Danışmanınızın tez yazım kılavuzuna uygunluk görüşünü ve intihal raporunu da eklemelisiniz.",
               "Tezinizin şekil yönünden uygun bulunması ve Senatonun mezuniyet için belirlediği diğer koşulları sağlamanız gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının teslim edildiği gündür."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1949,7 +1959,7 @@
               "Ders ekle-bırak tarihinden önce dondurursanız ödediğiniz ücret, kaydolacağınız ilk dönemden düşülür; sonra dondurursanız iade ya da mahsup edilmez.",
               "Dondurmak yerine kaydınızı sildirirseniz ödediğiniz ücret iade edilmez; dönmek için programa yeniden başvurur, kabul koşullarına göre değerlendirilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -2011,7 +2021,7 @@
               "Ders ekle-bırak tarihinden önce dondurursanız ödediğiniz ücret, kaydolacağınız ilk dönemden düşülür; sonra dondurursanız iade ya da mahsup edilmez.",
               "Dondurmak yerine kaydınızı sildirirseniz ödediğiniz ücret iade edilmez; dönmek için programa yeniden başvurur, kabul koşullarına göre değerlendirilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
