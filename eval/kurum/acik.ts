@@ -13,6 +13,7 @@ import {
   dilHatalari,
   envanterDosyasi,
   kesikHatalari,
+  nedenHatalari,
   okumaHatalari,
   type Envanter,
 } from './envanter.ts';
@@ -35,7 +36,7 @@ if (u) {
   const e = envanter ? (JSON.parse(readFileSync(envanter, 'utf8')) as Envanter) : envanterDosyasi(id);
   const kaynaklar = u.kaynaklar.map((k) => k.id);
   hatalar.push(...okumaHatalari(kaynaklar, e, metin), ...baglantiHatalari(u, e, metin));
-  hatalar.push(...kesikHatalari(u, d.kesik ?? [], metin), ...dilHatalari(u));
+  hatalar.push(...kesikHatalari(u, d.kesik ?? [], metin), ...dilHatalari(u), ...nedenHatalari(u));
 }
 for (const h of hatalar) console.log(h);
 console.log(`${hatalar.length} open.`);

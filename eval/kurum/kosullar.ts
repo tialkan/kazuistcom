@@ -243,7 +243,7 @@ export function okunanSayilar(s: string): number[] {
     .replace(/\d+[.,]\d+/g, ' ')
     .replace(/ikinci (?=kez|savunma|sınav|danışman|bir )|ikincide/giu, ' ');
   const bulunan: number[] = [];
-  for (let n = 100; n > 1; n--) {
+  for (let n = 300; n > 1; n--) {
     const d = new RegExp(sayiDeseni(n), 'giu');
     if (!d.test(t)) continue;
     bulunan.push(n);

@@ -6,7 +6,14 @@ import { enstituler, kural, KURALLAR } from '../../content/kurum/index.ts';
 import { ALAN_ADLARI, DUZEYLER, duz, sayiAlintida, sayiDeseni, YOK, yokla } from './alanlar.ts';
 import { birlestir } from './birlestir.ts';
 import { denetle, dosyadan, icerik, kuralDosyalari } from './dogrula.ts';
-import { baglantiHatalari, dilHatalari, envanterDosyasi, kesikHatalari, okumaHatalari } from './envanter.ts';
+import {
+  baglantiHatalari,
+  dilHatalari,
+  envanterDosyasi,
+  kesikHatalari,
+  nedenHatalari,
+  okumaHatalari,
+} from './envanter.ts';
 import { degerHatalari, okunanSayilar, ozetDosyasi, taramaHatalari } from './kosullar.ts';
 import { listeSemasi } from './sema.ts';
 import { denetle as tazelikDenetle, karsilastir, robotsIzin } from './tazelik.ts';
@@ -384,4 +391,11 @@ test('a dismissal names its cause in the same sentence', () => {
   assert.match(dilHatalari(u).join(), /does not name its cause/);
   v.ozet = 'Süre altı yarıyıldır.';
   assert.match(dilHatalari(u).join(), /is not explained/);
+});
+
+test('a cell without a value quotes its numbers and names the cause of a dismissal too', () => {
+  for (const [id, u] of Object.entries(KURALLAR)) assert.deepEqual(nedenHatalari(u), [], id);
+  const u = ornek();
+  u.alanlar.akts.drl = { durum: 'belirsiz', neden: 'En az 287 AKTS gerekir. İlişiğiniz kesilir.' };
+  assert.match(nedenHatalari(u).join(), /287 is in no quote.*does not name its cause/);
 });

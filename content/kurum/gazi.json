@@ -1224,7 +1224,14 @@
       },
       "drl": {
         "durum": "belirsiz",
-        "neden": "Yönetmelik lisans derecesiyle kabul edilenlerden en az on beş ders ister, semineri ayrıca anmaz (28/2). Seminerin sizin için zorunlu olup olmadığı yazmıyor (9/3); enstitünüze sorun."
+        "neden": "Yönetmelik lisans derecesiyle kabul edilenlerden en az on beş ders ister, semineri ayrıca anmaz (28/2). Seminerin sizin için zorunlu olup olmadığı yazmıyor (9/3); enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "gazi-yonetmelik",
+            "madde": "28/2",
+            "alinti": "lisans derecesi ile kabul edilmiş öğrenciler için en az on beş ders, yeterlik sınavı"
+          }
+        ]
       }
     },
     "kredi": {

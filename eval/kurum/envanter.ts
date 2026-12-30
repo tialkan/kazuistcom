@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Alan, Deger, Duzey, Hucre, Universite } from '../../content/kurum/tipler.ts';
-import { duz } from './alanlar.ts';
+import { duz, sayiDeseni } from './alanlar.ts';
 import { dosyadan } from './dogrula.ts';
 import { okunanSayilar } from './kosullar.ts';
 
@@ -94,7 +94,11 @@ const ayrac =
   /(?<!\p{L})(?:veya|ya da|ancak|hariç|şu kadar ki|dışında|kaydıyla|şartıyla|koşuluyla)(?!\p{L})/iu;
 const devam = /^(?:\(\d+\)\s*)?(?:Ancak|Şu kadar ki|Bu (?:şart|koşul|durum|sınav|süre)|Aksi)/u;
 /** Where a quote stops although the paragraph goes on with an alternative or an exception that no other quote of the record has. */
-export function kesikler(v: Deger, metin: string, parca: Parca[]): { sonra: string; bas: string }[] {
+export function kesikler(
+  v: Pick<Deger, 'kaynak' | 'alinti' | 'dayanaklar'>,
+  metin: string,
+  parca: Parca[],
+): { sonra: string; bas: string }[] {
   const alintilar = [{ kaynak: v.kaynak, alinti: v.alinti }, ...(v.dayanaklar ?? [])].filter(
     (a) => a.kaynak === metin,
   );
@@ -230,6 +234,37 @@ export function baglantiHatalari(u: Universite, e: Envanter, metin: Metin): stri
   return h;
 }
 
+/** The records of a cell; for a cell without a value, the quotes of one source behind its explanation. */
+function alintiliKayitlar(h: Hucre, kaynak: string): Pick<Deger, 'kaynak' | 'alinti' | 'dayanaklar'>[] {
+  if (h.durum === 'var') return h.degerler;
+  if (h.durum === 'metinde-yok') return [];
+  const ds = (h.dayanaklar ?? []).filter((d) => d.kaynak === kaynak);
+  return ds[0] ? [{ kaynak, alinti: ds[0].alinti, dayanaklar: ds }] : [];
+}
+
+/** A cell without a value still tells the student numbers and dismissals: the same rules as for a record. */
+export function nedenHatalari(u: Universite): string[] {
+  const h: string[] = [];
+  for (const [a, x] of Object.entries(u.alanlar) as [Alan, Record<Duzey, Hucre>][])
+    for (const [d, c] of Object.entries(x)) {
+      if (c.durum === 'var' || c.durum === 'metinde-yok') continue;
+      const alintilar = duz((c.dayanaklar ?? []).map((q) => q.alinti).join(' '));
+      for (const cumle of c.neden.replace(/\([^()]*\)/gu, '').split(/(?<=[.;])\s+/)) {
+        // The national regulation is not a source of the university; its numbers have their own test.
+        if (/YÖK/u.test(cumle)) continue;
+        for (const n of okunanSayilar(cumle))
+          if (!new RegExp(sayiDeseni(n), 'iu').test(alintilar))
+            h.push(`${a}.${d}: ${n} is in no quote: ${cumle}`);
+        if (
+          /[iİ]lişiğiniz (?:\p{L}+ )?kesil/u.test(cumle) &&
+          !KOSUL_KIPI.test(cumle.split(/[iİ]lişiğiniz/u)[0] ?? '')
+        )
+          h.push(`${a}.${d}: the dismissal does not name its cause: ${cumle}`);
+      }
+    }
+  return h;
+}
+
 /** A quote that stops before "or", "but" or "except" needs the rest as a quote too, or a reason. */
 export function kesikHatalari(
   u: Universite,
@@ -244,7 +279,7 @@ export function kesikHatalari(
     const ps = parcalar(ham);
     for (const [a, x] of Object.entries(u.alanlar) as [Alan, Record<Duzey, Hucre>][])
       for (const [d, c] of Object.entries(x))
-        for (const v of c.durum === 'var' ? c.degerler : [])
+        for (const v of alintiliKayitlar(c, k.id))
           for (const { sonra, bas } of kesikler(v, k.id, ps)) {
             const karar = kararlar.find((r) => r.alan === a && sonra.startsWith(r.bas) && dolu(r.neden));
             if (karar) kullanilan.add(karar);

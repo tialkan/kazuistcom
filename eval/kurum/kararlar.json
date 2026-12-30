@@ -443,7 +443,7 @@
           {
             "kaynak": "bau-yonetmelik",
             "madde": "20/3",
-            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden"
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi, güz ve bahar yarıyıllarını kapsayan iki dönem için 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS’den oluşur."
           },
           {
             "kaynak": "bau-degisiklik-2025-05-14",
@@ -485,7 +485,7 @@
           {
             "kaynak": "bau-yonetmelik",
             "madde": "20/3",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden"
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi, güz ve bahar yarıyıllarını kapsayan iki dönem için 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS’den oluşur."
           },
           {
             "kaynak": "bau-yonetmelik",
@@ -846,7 +846,14 @@
     "tezOnerisi.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın."
+        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "25/1",
+            "alinti": "Öğrencinin en geç ikinci yarıyıl sonuna kadar danışman ile belirlediği tez konusunu tez öneri formuna yazarak EABD/EASD başkanlığına teslim etmesi gerekir."
+          }
+        ]
       }
     },
     "benzerlik.yl": {
@@ -908,7 +915,14 @@
     "seminer.drl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Yönetmelik lisans derecesiyle kabul edilenlerden en az on beş ders ister, semineri ayrıca anmaz (28/2). Seminerin sizin için zorunlu olup olmadığı yazmıyor (9/3); enstitünüze sorun."
+        "neden": "Yönetmelik lisans derecesiyle kabul edilenlerden en az on beş ders ister, semineri ayrıca anmaz (28/2). Seminerin sizin için zorunlu olup olmadığı yazmıyor (9/3); enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "gazi-yonetmelik",
+            "madde": "28/2",
+            "alinti": "lisans derecesi ile kabul edilmiş öğrenciler için en az on beş ders, yeterlik sınavı"
+          }
+        ]
       }
     },
     "benzerlik.yl": {
@@ -1196,7 +1210,7 @@
     "tezKonusu.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "YÖK yönetmeliği (8/1) tez konunuzun ikinci yarıyılın sonuna kadar belirlenmesini ister; üniversite metni (27/2) ise tez önerisi için dört yarıyıldan söz eder. Siz ikinci yarıyılı esas alın ve enstitünüze sorun."
+        "neden": "YÖK yönetmeliği (8/1) tez konunuzun ikinci yarıyılın sonuna kadar belirlenmesini ister; üniversite metni (27/2) ise tez önerisi için dört yarıyıldan söz eder. Siz YÖK’ün verdiği ikinci yarıyılı esas alın ve enstitünüze sorun."
       }
     },
     "dersSayisi.yl": {
@@ -1289,7 +1303,14 @@
     "normalSure.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "26/1 dersler için en çok dört, program için en çok altı yarıyıl der; olağan süreyi ayrıca yazmaz."
+        "neden": "Metin dersler için en çok dört, program için en çok altı yarıyıl yazar; olağan süreyi ayrıca yazmaz (26/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "26/1",
+            "alinti": "dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır."
+          }
+        ]
       }
     },
     "yayinSarti": {
@@ -1397,7 +1418,19 @@
     "tezOnerisi.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez konusu önerisinin ikinci yarıyıl sonunda enstitüye sunulmasını ister (18/2). Süre için tez konusu satırına bakın."
+        "neden": "Metin yüksek lisansta öneri savunması saymaz; danışmanınızın tez konusu önerinizi en geç ikinci yarıyıl sonunda enstitüye sunmasını ister (18/2). Tez aşamasına başlamak için Senatonun belirlediği şartlar da gerekir; bunları enstitünüze sorun. Süre için tez konusu satırına bakın.",
+        "dayanaklar": [
+          {
+            "kaynak": "neu-degisiklik-2025-10-27",
+            "madde": "18/2",
+            "alinti": "Danışman, öğrencinin tez konusu önerisini en geç ikinci yarıyıl sonunda enstitüye sunar"
+          },
+          {
+            "kaynak": "neu-degisiklik-2025-10-27",
+            "madde": "18/2",
+            "alinti": "Ancak tez aşamasına başlanabilmesi için Senato tarafından belirlenen şartların sağlanması gereklidir."
+          }
+        ]
       }
     },
     "benzerlik.yl": {

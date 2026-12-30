@@ -392,7 +392,14 @@
     "normalSure": {
       "yl": {
         "durum": "belirsiz",
-        "neden": "26/1 dersler için en çok dört, program için en çok altı yarıyıl der; olağan süreyi ayrıca yazmaz."
+        "neden": "Metin dersler için en çok dört, program için en çok altı yarıyıl yazar; olağan süreyi ayrıca yazmaz (26/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "26/1",
+            "alinti": "dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır."
+          }
+        ]
       },
       "dr": {
         "durum": "var",

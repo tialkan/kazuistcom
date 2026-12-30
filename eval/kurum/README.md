@@ -41,7 +41,7 @@ kayıt da `tek` altında karar ister.
 
 Envanter ters yönden bakar, metinden hücreye. Her fıkra okunmuş, her satır ya bir hücreye bağlanmış ya da `gosterilmiyor` ile gerekçelendirilmiş
 olmalıdır. Bağ sayılması için hücrede aynı fıkradan örtüşen alıntı ve satırdaki sürenin sayısı bulunur. Metni burada olmayan kaynakta fıkra
-taraması CI'da yapılamaz, yalnız bağ denetlenir; tam denetim: `node eval/kurum/acik.ts <id> eval/kurum/ozetler/<id>.json <metin dizini>`.
+ve kesik alıntı taraması CI'da yapılamaz, yalnız bağ denetlenir (İTÜ, Yıldız Teknik ve Atatürk senato esasları bunlardandır); tam denetim: `node eval/kurum/acik.ts <id> eval/kurum/ozetler/<id>.json <metin dizini>`.
 
 Denetimin göremediği: tanıyıcı sözcük arar, anlam görmez; sözcükleri tutup anlamı yanlış olan cümleyi yakalamaz. Envanter
 bağı da cümlenin kuralı doğru anlattığını değil, o fıkraya dayandığını gösterir. Bu yüzden cümleleri, yazarı
@@ -57,6 +57,6 @@ Resmî Gazete ayrıca aranır. İTÜ ve Selçuk sunucuları eksik sertifika zinc
 ## Telif
 
 Resmî Gazete'de yayımlanan yönetmelikler tam metin durur. Senato esası, yönerge, duyuru ve tez kılavuzu depoya girmez; yalnız kısa alıntı ve
-sha256 vardır (`metinDepoda: false`). 9.019 alıntının 1.284'ü bu yüzden CI'da denetlenemez (433'ü Yıldız Teknik, 376'sı İTÜ, 288'i Atatürk senato esasları). Metinleri indirip
-`node eval/kurum/dogrula.ts --yerel <dizin>` ile denetlenir; 30.12.2026'da 9.019/9.019 bulundu. İstanbul SBE duyurusu yalnız tarayıcıda açıldığı
+sha256 vardır (`metinDepoda: false`). 9.024 alıntının 1.284'ü bu yüzden CI'da denetlenemez (433'ü Yıldız Teknik, 376'sı İTÜ, 288'i Atatürk senato esasları). Metinleri indirip
+`node eval/kurum/dogrula.ts --yerel <dizin>` ile denetlenir; 30.12.2026'da 9.024/9.024 bulundu. İstanbul SBE duyurusu yalnız tarayıcıda açıldığı
 için metni elle alındı ve ham dosya özeti yoktur.

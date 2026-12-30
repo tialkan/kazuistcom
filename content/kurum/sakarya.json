@@ -857,7 +857,14 @@
     "tezOnerisi": {
       "yl": {
         "durum": "belirsiz",
-        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın."
+        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "25/1",
+            "alinti": "Öğrencinin en geç ikinci yarıyıl sonuna kadar danışman ile belirlediği tez konusunu tez öneri formuna yazarak EABD/EASD başkanlığına teslim etmesi gerekir."
+          }
+        ]
       },
       "dr": {
         "durum": "var",
