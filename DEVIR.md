@@ -9,9 +9,11 @@
   `kurum/veri-3` dalındaki 7a57035d verisiyle yerelde denendi, kod değişmeden çalışır.
   `herYariyil` haritada "Bu dönemin işleri"nin yanında bir karttır, hiçbir aşamaya girmez.
 - Haritada ve kurallar sayfasında bütün kartlar kapalı başlar; enstitüye sorular okunmuş üniversitede kapalı karttadır.
-- `kazu-yol-sekme`: WebKit her sekmede `localStorage`'ın bir kopyasını tutar ve yük altında öbür sekmenin yazdığını birkaç milisaniye geç
-  gösterebilir. Olay duymayan sekmeyi sınayan testler artık kaydın ulaşmasını bekler (`ulasti`). Üründe metin kaybolmaz: üstüne
-  yazılan sekme kendi metnini ayırır, yeni test bunu iki motorda da tutar.
+- `kazu-yol-sekme`: yük altında yakalanan iki düşüş de zaman bütçesindendi (haritanın kodu 5 saniyede inmedi; test 30 saniyeyi aştı), üründe
+  yarış görülmedi. İlk bekleme 20, test süresi 90 saniye oldu. Ayrıca WebKit'te öbür sekmenin kaydı 300 yazmada bir kez 2 ms geç
+  göründü; bu hiçbir düşüşte yakalanmadı, `ulasti` ve yeni test ona karşı önlemdir. Üstüne yazılan sekme metnini ayırır.
+- 390 px'te 7a57035d verisiyle: ODTÜ haritası 1675 px, kurallar sayfası 2484 px. En uzunlar: harita 1699 (Atatürk, DEÜ, Hacettepe), sayfa 2556
+  (DEÜ, Hacettepe).
 
 ## 30 Aralık 2026, hukuk-uyum: öğrencinin gördüğü hukuki sözler (hukuk-uyum/ogrenci-metinleri)
 
