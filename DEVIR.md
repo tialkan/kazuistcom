@@ -5,7 +5,8 @@
   çalıştırır; `tsc` ya da `vitest` tek başına çağrılacaksa önce `pnpm --filter @kazuist/web kurum`. `next dev` açıkken veri değişirse
   yeniden üretilmelidir. Veriye eklenen yeni alan sayfaya kendiliğinden geçer.
 - Alıntılar ilk "Metnin kendi sözü" açılınca iner (`SozBaglami`). Hatası kuralın hatasından ayrıdır.
-- `Deger.oncelikli` ve `alanlar.herYariyil` isteğe bağlı okunur (`kosulBol`, `herYariyil`). Veride henüz yoklar; geldiklerinde kod değişmez.
+- `Deger.oncelikli` ve `alanlar.herYariyil` isteğe bağlı okunur (`kosulBol`, `herYariyil`). Bu dalın verisinde yoklar; kurallar ajanının
+  `kurum/veri-3` dalındaki 7a57035d verisiyle yerelde denendi, kod değişmeden çalışır.
   `herYariyil` haritada "Bu dönemin işleri"nin yanında bir karttır, hiçbir aşamaya girmez.
 - Haritada ve kurallar sayfasında bütün kartlar kapalı başlar; enstitüye sorular okunmuş üniversitede kapalı karttadır.
 - `kazu-yol-sekme`: WebKit her sekmede `localStorage`'ın bir kopyasını tutar ve yük altında öbür sekmenin yazdığını birkaç milisaniye geç

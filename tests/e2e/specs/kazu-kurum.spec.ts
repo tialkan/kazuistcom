@@ -80,6 +80,8 @@ function parcalar(page: Page) {
   });
   return l;
 }
+/** Conditions behind a tap: all of them where none is put first. */
+const KALAN = /^(Koşulları gör|Öbür koşullar) \(\d+\)$/;
 const SOZ = /^Metnin kendi sözü/;
 
 const kart = (page: Page) => page.getByRole('region', { name: 'Üniversitemin kuralları' });
@@ -421,7 +423,7 @@ for (const width of [375, 768, 1440])
       if ((await k.getAttribute('open')) === null) await k.locator('summary').first().click();
       for (const d of genel(y)) {
         await expect(k.getByText(d.ozet, { exact: true }).first()).toBeVisible();
-        for (const s of await k.locator('summary', { hasText: /^Öbür koşullar/ }).all())
+        for (const s of await k.locator('summary', { hasText: KALAN }).all())
           if (!(await s.evaluate((e) => (e.parentElement as HTMLDetailsElement).open))) await s.click();
         for (const x of d.kosullar ?? []) await expect(k.getByText(x, { exact: true }).first()).toBeVisible();
         if (d.uygulanir) await expect(k.getByText(d.uygulanir.kime).first()).toBeVisible();
@@ -469,8 +471,7 @@ test('the map shortens a long list of conditions, and says a dismissal on the cl
   await expect(k.getByText(son, { exact: true }).first()).toBeHidden();
   await page.setViewportSize({ width: 375, height: 667 });
   await cek(page, 'harita-kisa-kosullar-375');
-  for (const s of await k.locator('summary', { hasText: /^(Koşulları gör|Öbür koşullar) \(\d+\)$/ }).all())
-    await s.click();
+  for (const s of await k.locator('summary', { hasText: KALAN }).all()) await s.click();
   await cek(page, 'harita-kosullar-375');
   await expect(k.getByText(son, { exact: true }).first()).toBeVisible();
 });
