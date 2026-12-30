@@ -15,8 +15,6 @@ on:
         .github/workflows/webkit.yml,
       ]
   workflow_dispatch:
-  push:
-    branches: [altyapi/bakim-1]
 
 permissions:
   contents: read

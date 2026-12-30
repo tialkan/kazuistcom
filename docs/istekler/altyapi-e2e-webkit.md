@@ -1,7 +1,7 @@
 # altyapi: CI'da WebKit ile yapıştırma ve başlık testleri
 
 Durum: kapandı (30 Aralık 2026). Ayrı iş akışı `.github/workflows/webkit.yml`: hesapsız üretim derlemesi, veri tabanı yok; zorunlu dört işe
-ve `publish`'e bağlı değildir. GitHub'da bütün iş yaklaşık 5,5 dakika, testler 3,6 dakika sürdü (135 test, 2 işçi).
+ve `publish`'e bağlı değildir. GitHub'da üç koşu 5 ile 7 dakika sürdü (2 işçi); son koşuda 134 test geçti.
 
 Kalite-guvenlik'e kalan iki not:
 
