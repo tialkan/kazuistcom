@@ -49,7 +49,7 @@ function yoldakiYer(y: Yolculuk): Yoldan['yer'] {
   const s = yolSeridi(y);
   const a = s?.duraklar[0];
   if (!s || !a) return null;
-  if (MASADA.has(a.id)) return { ad: metin(a.id, y).ad, n: s.yer, t: s.toplam };
+  if (MASADA.has(a.id)) return { ad: metin(a.id, y).ad, n: s.biten, t: s.toplam };
   const e = siradakiEkran(a.id, y);
   const ekran = tr.yol.soru.ekran as Record<string, Record<string, { soru: string }>>;
   return { is: konuBulunur(y) ? tr.yol.konuAra.baslik : (ekran[e.metin]?.[e.id]?.soru ?? metin(a.id, y).ad) };

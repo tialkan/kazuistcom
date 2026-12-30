@@ -3,6 +3,7 @@ import tr from '@kazuist/i18n/tr/kazu.json';
 import { masaIsleri, sonYazilan } from '../masa-isi.ts';
 import { BOS_CALISMA, calismaBos } from '../analiz.ts';
 import {
+  beklerkenPlan,
   beklerkenYap,
   cevaplandi,
   danismanaSor,
@@ -12,6 +13,7 @@ import {
   sorular,
 } from '../yol-sorusu.ts';
 import {
+  alanYaz,
   asamaIsaretle,
   asamalar,
   coz,
@@ -25,6 +27,7 @@ import {
   konuDurumu,
   konusuzYaz,
   kur,
+  savunmaKarariYaz,
   simdiki,
   veriKaynagiIsaretle,
   yeniYolculuk,
@@ -98,10 +101,16 @@ describe('a student with a topic is not sent to look for one', () => {
 });
 
 describe('what a beginner cannot place yet', () => {
-  it('nobody asks for corrections before there is an advisor', () => {
+  it('nobody asks for changes before there is a proposal, or after everything', () => {
     expect(duzeltmeGelir(YL)).toBe(false);
-    expect(duzeltmeGelir(kur(null, 'yl', 1, ['danisman']))).toBe(true);
-    expect(duzeltmeGelir(yeniYolculuk('yl', 1))).toBe(true);
+    expect(duzeltmeGelir(yeniYolculuk('yl', 1))).toBe(false);
+    expect(duzeltmeGelir(kur(null, 'yl', 1, ['danisman']))).toBe(false);
+    expect(duzeltmeGelir(kur(null, 'yl', 2, ['danisman', 'konu']))).toBe(true);
+    // The courses of a doctorate come before the proposal, those of a master's after it.
+    expect(duzeltmeGelir(kur(null, 'dr', 2, ['danisman', 'konu']))).toBe(false);
+    expect(duzeltmeGelir(kur(null, 'dr', 5, ['danisman', 'konu', 'dersler', 'yeterlik']))).toBe(true);
+    const hepsi = asamalar('yl').map((a) => a.id);
+    expect(duzeltmeGelir(savunmaKarariYaz(kur(null, 'yl', 6, hepsi), 'kabul'))).toBe(false);
   });
   it('nor is there a monthly meeting', () => {
     expect(donemIsleri(YL)).not.toContain('gorusme');
@@ -111,18 +120,41 @@ describe('what a beginner cannot place yet', () => {
 
 it('the strip shows this stage and the next two that are open', () => {
   const s = yolSeridi(kur(null, 'yl', 3, ['danisman', 'konu', 'dersler']));
-  expect(s?.yer).toBe(3);
+  expect(s?.biten).toBe(3);
   expect(s?.duraklar.map((a) => a.id)).toEqual(['oneri', 'izinler', 'yazim']);
-  expect(
-    yolSeridi(
-      kur(
-        null,
-        'yl',
-        3,
-        asamalar('yl').map((a) => a.id),
-      ),
-    ),
-  ).toBeNull();
+  const hepsi = kur(
+    null,
+    'yl',
+    3,
+    asamalar('yl').map((a) => a.id),
+  );
+  expect(yolSeridi(hepsi)?.duraklar.map((a) => a.id)).toEqual(['sonrasi']);
+  expect(yolSeridi(savunmaKarariYaz(hepsi, 'kabul'))).toBeNull();
+});
+
+it('the number of finished stages never goes back, and a stage that was gone past is named', () => {
+  let y = kur(null, 'dr', 4, ['danisman', 'dersler']);
+  const biten: number[] = [];
+  for (let i = 0; i < 20; i++) {
+    const s = yolSeridi(y);
+    if (!s) break;
+    biten.push(s.biten);
+    const id = s.duraklar[0]?.id;
+    if (!id) throw new Error('no stage');
+    if (id === 'sonrasi') y = savunmaKarariYaz(y, 'kabul');
+    y = asamaIsaretle(id === 'izinler' ? veriKaynagiIsaretle(y, 'uretim', true) : y, id, true);
+  }
+  expect(biten.length).toBeGreaterThan(8);
+  expect(biten).toEqual([...biten].sort((a, b) => a - b));
+  const bekleyen = asamaIsaretle(
+    veriKaynagiIsaretle(kur(null, 'yl', 4, ['danisman', 'konu', 'oneri', 'dersler']), 'insan', true),
+    'izinler',
+    true,
+  );
+  expect(yolSeridi(bekleyen)?.duraklar[0]?.id).toBe('yazim');
+  expect(yolSeridi(bekleyen)?.atlanan.map((a) => a.id)).toEqual(['izinler', 'veri']);
+  expect(beklerkenPlan(bekleyen)?.id).toBe('cozum');
+  expect(beklerkenPlan(alanYaz(bekleyen, 'veri.cozum', 'Üç adım.'))).toBeNull();
 });
 
 it('after the courses of a doctorate the examination comes before the topic', () => {
@@ -154,7 +186,8 @@ describe('waiting for somebody else', () => {
       6,
       asamalar('yl').flatMap((a) => (a.id === 'sonrasi' ? [] : [a.id])),
     );
-    expect(beklerkenYap(y, 'sonrasi', 'karar')?.ekran.id).toBe('makale');
+    expect(beklerkenYap(y, 'sonrasi', 'karar')).toBeNull();
+    expect(sorular('sonrasi', y).map((s) => s.id)).toEqual(['karar']);
   });
   it('a master’s proposal is no matter of the monitoring committee', () => {
     const ver = (d: 'yl' | 'dr') => {

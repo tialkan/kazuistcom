@@ -216,21 +216,22 @@
     "degistir": "Yerine bunu yaz",
     "birak": "Eskisi kalsın",
     "aktar": {
-      "baslik": "Öbür cevaplarınız da yol haritanızdaki boş yerlere yazılsın mı?",
       "teklif": "Konu bulmada seçtiğiniz aday, yol haritanızdaki boş yerlere yazılsın mı?",
       "alan": {
         "soru": "Araştırma sorunuz",
         "gozlem": "Hangi sorun dikkatinizi çekti?",
         "yakin": "Size en yakın üç çalışma ve cevapladıkları soru",
-        "kaynak": "Hangi kaynağa ya da veriye ulaşabiliyorsunuz?"
+        "kaynak": "Hangi kaynağa ya da veriye ulaşabiliyorsunuz?",
+        "ozet": "Danışman adayına götüreceğiniz özet"
       },
       "not": "Dolu yerlere dokunulmaz. Yol haritasına yazılanlar onunla birlikte saklanır ve yedeğine girer; yalnız siz Kazu'ya sorarsanız yapay zekâ sağlayıcısına gider.",
       "degismeyen": "Dolu olduğu için değişmeyen:",
       "goster": "Yazılacakları göster",
       "yaz": "Bunları yaz",
-      "birak": "Yazma",
-      "yazildi": "Cevaplarınız yol haritanıza yazıldı."
-    }
+      "birak": "Yazma"
+    },
+    "oburleriYazildi": "Öbür cevaplarınız da boş yerlere yazıldı:",
+    "oburleriYazilamadi": "Öbür cevaplarınız yazılamadı. Tarayıcıda yer kalmamış olabilir; bu sayfada duruyorlar."
   },
   "kalan": {
     "baslik": "Ayrı kalan yazılar: {n}",

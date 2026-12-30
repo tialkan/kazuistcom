@@ -16,6 +16,7 @@ import {
   donemIsleri,
   DUZEYLER,
   geriDon,
+  ONAMLAR,
   geriDonus,
   savunmaKarari,
   savunmaKarariYaz,
@@ -106,7 +107,8 @@ describe('where the student is', () => {
 
   it('is done when every stage is done', () => {
     const tamam = Object.fromEntries(asamalar('yl').map((a) => [a.id, true as const]));
-    expect(simdiki({ ...yeniYolculuk('yl', 5), tamam })).toBeNull();
+    const y = { ...yeniYolculuk('yl', 5), tamam };
+    expect(simdiki(savunmaKarariYaz(y, 'kabul'))).toBeNull();
   });
 
   it('tells the remaining semesters, the last one and a passed limit', () => {
@@ -313,10 +315,13 @@ describe('permissions', () => {
   it('asks for the consent of the participants only when there are any, before the application', () => {
     const adlar = (v: 'insan' | 'kapali') =>
       isSirasi('izinler', Object.keys(tr.yol.asama.izinler.is), veriKaynagiIsaretle(hazir, v, true));
-    expect(adlar('insan')).toEqual(['arac', '1', '2', 'onam', '3', '4', '5', 'hepsi']);
+    expect(adlar('insan')).toEqual(['arac', '1', '2', ...ONAMLAR, '3', '4', '5', 'hepsi']);
     expect(adlar('kapali')).toEqual(['arac', '1', '2', '3', '4', '5', 'hepsi']);
     // The article is about surveys and attitude studies, and about publishing; it is not stretched to an interview.
-    expect(tr.yol.asama.izinler.is.onam).toMatch(/Anket ve tutum.*yayımlamak.*4\/2-g/);
+    expect(tr.yol.asama.izinler.is.onamBilgi).toMatch(/Anket ve tutum.*yayımlamak/);
+    // The article stands under "Dayanak", so the box stays short.
+    expect(tr.yol.asama.izinler.is.onamBilgi).not.toContain('m. ');
+    expect(tr.yol.izin.onamDayanak).toContain('m. 4/2-g');
     expect(tr.yol.asama.veri.is.onam).not.toContain('4/2-g');
     expect(tr.yol.izin.not.insan).not.toContain('4/2-g');
   });
@@ -564,7 +569,9 @@ describe('collecting and analysing data', () => {
     // Finished the permissions for people first and changed to published texts later.
     expect(simdiki(eski(bitti, { 'kur.veri': true, 'yazim.1': true }))?.id).toBe('yazim');
     expect(simdiki(eski([...bitti, 'yazim']))?.id).toBe('teslim');
-    expect(simdiki(eski([...bitti, 'yazim', 'teslim', 'savunma', 'sonrasi']))).toBeNull();
+    const hepsi = eski([...bitti, 'yazim', 'teslim', 'savunma', 'sonrasi']);
+    expect(simdiki(hepsi)?.id).toBe('sonrasi');
+    expect(simdiki(savunmaKarariYaz(hepsi, 'kabul'))).toBeNull();
     expect(ids(eski(bitti))).toContain('veri');
     // Taking the mark away and putting it back does not call the writing back either.
     const yeniden = (y: ReturnType<typeof eski>) =>
@@ -607,7 +614,8 @@ describe('collecting and analysing data', () => {
       expect(ids(eski(d, once))).toContain('veri');
       const yazildi = [...once, 'izleme', 'yazim'];
       expect(simdiki(eski(d, yazildi))?.id).toBe('teslim');
-      expect(simdiki(eski(d, [...yazildi, 'teslim', 'savunma', 'sonrasi']))).toBeNull();
+      const hepsi = eski(d, [...yazildi, 'teslim', 'savunma', 'sonrasi']);
+      expect(simdiki(savunmaKarariYaz(hepsi, 'kabul'))).toBeNull();
       expect(simdiki(eski(d, once, ''))?.id).toBe('yazim');
       expect(simdiki(eski(d, once, 'yayin'))?.id).toBe('yazim');
       // Not yet past the permissions: the stage comes in its turn.
@@ -792,9 +800,9 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
 
   it('puts the article next to every limit of the journey', () => {
     // How the student counts the semesters, not how many there may be.
-    const SAYI = /^kur\.(?:yariyil\.(?:sec|sonuc|al)|sayilmayan\.var|ozet\.yariyil)$/;
+    const SAYI = /^yariyilSor\.|^kur\.(?:yariyil\.(?:sec|sonuc|al)|sayilmayan\.var|ozet\.yariyil)$/;
     // Shown under the article of the national text (`yol.kurum.ulusal`), or a question to the institute; two are no limits.
-    const ALAN = /^kurum\.(?:alan\.|erkenNe$|eski$)/;
+    const ALAN = /^(?:kurum\.(?:alan\.|erkenNe$|eski$)|sureIs\.soru(?:Bu|Gecti)$|juri\.ret\.sorular\.)/;
     const sureli = metinler(tr.yol).filter(([yol, s]) => SURE.test(s) && !SAYI.test(yol) && !ALAN.test(yol));
     expect(sureli.map(([yol]) => yol)).toEqual([
       'kur.yariyil.ipucu',
@@ -1043,8 +1051,8 @@ describe('a decision that sends the student back', () => {
     expect(geriDonus(savunmaKarariYaz(y, 'ret'), 'sonrasi')).toBeNull();
     const d = savunmaKarariYaz(y, 'duzeltme');
     expect(geriDonus(d, 'sonrasi')?.asamalar).toEqual(['teslim', 'savunma', 'sonrasi']);
-    // offered, not done
-    expect(simdiki(d)).toBeNull();
+    // offered, not done; and nothing but acceptance ends the way
+    expect(simdiki(d)?.id).toBe('sonrasi');
     const acik = geriDon(d, 'sonrasi', true);
     expect(simdiki(acik)?.id).toBe('teslim');
     expect(acik.isler).toEqual({ 'yazim.1': true });

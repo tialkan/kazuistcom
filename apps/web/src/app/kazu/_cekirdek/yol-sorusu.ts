@@ -9,10 +9,13 @@ import {
   insanlaDeney,
   isAcik,
   IZIN_HEPSI,
+  izinBekliyor,
   izinEksik,
   izinGerekir,
+  juriDurumu,
+  duzeltmeBasladi,
   konuBelli,
-  savunmaKarari,
+  ONAMLAR,
   veriKaynaklari,
   yayinaDayali,
   yontemi,
@@ -54,6 +57,7 @@ const yazili = (y: Yolculuk, id: AsamaId, k: string) => !!(y.alanlar[`${id}.${k}
 export function gorunenAlanlar(id: AsamaId, alanlar: readonly string[], y: Yolculuk): string[] {
   // Asked of a student with a topic; one without has no summary to write.
   if (id === 'danisman') return alanlar.filter((k) => k !== 'ozet' || konuBelli(y) || yazili(y, id, k));
+  if (id === 'sonrasi') return juriDurumu(y) === 'kabul' ? [...alanlar] : [];
   if (id !== 'oneri') return [...alanlar];
   const m = yontemi(y);
   return alanlar.filter((k) => {
@@ -159,7 +163,7 @@ export function sorular(id: AsamaId, y: Yolculuk): Soru[] {
         kurul: {
           alanlar: ['kurul'],
           yazinca: { '2': ['kurul'] },
-          elle: veriKaynaklari(y).includes('insan') ? ['onam'] : [],
+          elle: veriKaynaklari(y).includes('insan') ? ONAMLAR : [],
         },
         basvuru: { alanlar: ['basvuru', 'b'], yazinca: { '3': ['basvuru'], '4': ['b'] } },
         onay: {
@@ -207,13 +211,17 @@ export function sorular(id: AsamaId, y: Yolculuk): Soru[] {
         sonra: { alanlar: ['yeniden', 'sonra'] },
         prova: { elle: ['1', '2', '3', '4'] },
       });
-    case 'sonrasi':
+    case 'sonrasi': {
+      // What is left to do follows from the decision; without one, and after a rejection, it is the only question.
+      const j = juriDurumu(y);
       return kume(id, {
         karar: {},
-        duzeltme: { elle: ['1'], git: 'duzeltme' },
-        cilt: { elle: ['2'] },
-        makale: { alanlar: ['makale'], yazinca: { '3': ['makale'] } },
+        ...(j === 'duzeltme' ? { duzeltme: { elle: ['1'], git: 'duzeltme' } } : {}),
+        ...(j === 'kabul'
+          ? { cilt: { elle: ['2'] }, makale: { alanlar: ['makale'], yazinca: { '3': ['makale'] } } }
+          : {}),
       });
+    }
   }
 }
 /**
@@ -240,7 +248,10 @@ export const IZIN_SORULDU = 'sor';
 /** Everything the screen asks for is written or ticked. A job ticked before the screens existed counts without a text. */
 export function cevaplandi(id: AsamaId, s: Soru, y: Yolculuk): boolean {
   if (id === 'izinler' && s.id === 'kaynak') return veriKaynaklari(y).length > 0;
-  if (id === 'sonrasi' && s.id === 'karar') return savunmaKarari(y) !== null;
+  if (id === 'sonrasi' && s.id === 'karar') {
+    const j = juriDurumu(y);
+    return j === 'kabul' || j === 'ret' || (j === 'duzeltme' && duzeltmeBasladi(y));
+  }
   // A student who cannot find the date goes on; the map reminds of it.
   if (id === 'izinler' && s.id === 'onay') return !izinEksik(y);
   if (id === 'oneri' && s.id === 'yontem' && eslemeBosu(y)) return false;
@@ -306,6 +317,12 @@ export function kimGerekir(id: AsamaId, s: Soru, y: Yolculuk): Kim {
   return KIM[`${id}/${s.id}`] ?? 'siz';
 }
 
+/** While the permission is on its way the plan of the analysis can be written: it has to stand before the data does. */
+export function beklerkenPlan(y: Yolculuk): Soru | null {
+  if (!izinBekliyor(y) || y.tamam.veri) return null;
+  return acikEkranlar('veri', y).find((s) => s.id === 'cozum') ?? null;
+}
+
 /** Work of the end is no way to fill the time before an answer comes. */
 const BEKLERKEN_DISI: ReadonlySet<AsamaId> = new Set(['izleme', 'teslim', 'savunma', 'sonrasi']);
 /**
@@ -324,11 +341,7 @@ export function beklerkenYap(
     if (asama === 'veri' && izinEksik(y)) continue;
     const ekran = acikEkranlar(asama, y).find(
       (s) =>
-        !(asama === id && s.id === bekleyen) &&
-        // What the jury asked for and the bound copies come out of its decision.
-        !(bekleyen === 'karar' && (s.id === 'duzeltme' || s.id === 'cilt')) &&
-        !sorulacak(y, asama, s) &&
-        kimGerekir(asama, s, y) === 'siz',
+        !(asama === id && s.id === bekleyen) && !sorulacak(y, asama, s) && kimGerekir(asama, s, y) === 'siz',
     );
     if (ekran) return { asama, ekran };
   }

@@ -63,18 +63,16 @@ describe('a rule on the screen', () => {
     expect(html.indexOf('2020 öncesi')).toBeGreaterThan(-1);
     expect(html.indexOf('2020 öncesi')).toBeLessThan(html.indexOf(UZUN));
   });
-  it('shortens a long list on the map and says so, never what follows from the rule', () => {
+  it('closes the conditions on the map and says how many there are, never what follows from the rule', () => {
     const uzun = {
       ...deger,
       kosullar: ['A.', 'B.', 'C.', 'D.', 'E.'].map((x) => `Koşul ${x}`),
       sonuc: 'ilisik-kesilir',
     } as Deger;
     const kisa = bas(uzun, {}, true);
-    expect(kisa).toContain('Koşul C.');
-    expect(kisa).not.toContain('Koşul D.');
-    expect(kisa).toContain('Hepsini göster (2 koşul daha)');
-    expect(kisa).toContain(K.sonuc['ilisik-kesilir']);
-    expect(bas(uzun)).toContain('Koşul E.');
+    expect(kisa).toMatch(/<details><summary>Koşulları gör \(5\)<\/summary>.*Koşul E\..*?<\/details>/);
+    expect(kisa.replace(/<details>.*?<\/details>/g, '')).toContain(K.sonuc['ilisik-kesilir']);
+    expect(bas(uzun).replace(/<details>.*?<\/details>/g, '')).toContain('Koşul E.');
   });
   it('names the institutes with a rule of their own, and quotes what an unclear cell rests on', () => {
     expect(bas(deger, { ayri: ['Fen Bilimleri Enstitüsü'] })).toContain('Fen Bilimleri Enstitüsü');

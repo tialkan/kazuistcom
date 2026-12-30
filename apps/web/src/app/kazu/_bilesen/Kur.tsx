@@ -29,6 +29,7 @@ import {
   listede,
 } from './kurum.ts';
 import { UniversiteSec, useKurumPaketi } from './KurumSec.tsx';
+import { kurOku, kurSakla } from './kur-kaydi.ts';
 
 export interface KurCevabi {
   duzey: Duzey;
@@ -58,6 +59,7 @@ export function kurGecmisiniSil() {
 export function Kur({
   veri,
   ilk,
+  basla,
   kapali = false,
   tanitim = null,
   altinda = null,
@@ -69,6 +71,8 @@ export function Kur({
   veri: KurVerisi;
   /** The answers given before, when they are being changed. */
   ilk?: KurCevabi & { soruldu: boolean };
+  /** The question to open on when answers are being changed. */
+  basla?: Adim | undefined;
   /** The page does not know yet whether there is a journey to open. */
   kapali?: boolean;
   /** Beside the first question: what the journey is, and the collage. */
@@ -104,7 +108,7 @@ export function Kur({
   );
   /** The questions as they were passed through, and which of them is on the screen. */
   const [yol, setYol] = useState<{ adimlar: readonly Adim[]; yer: number }>(() => ({
-    adimlar: [ilk ? siradakiAdim(c, false, true) : 'konu'],
+    adimlar: [ilk ? (basla ?? siradakiAdim(c, false, true)) : 'konu'],
     yer: 0,
   }));
   const adim = yol.adimlar[yol.yer] ?? 'konu';
@@ -122,8 +126,19 @@ export function Kur({
   }, [yol]);
   useEffect(() => {
     if (degisen) return;
-    // After a reload the answers are gone, so the questions start again.
-    if (ADRES.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    const kayit = kurOku(veri);
+    const adres = (n: number) => `${location.pathname}${location.search}${n ? `#kur-${n}` : ''}`;
+    if (kayit) {
+      const son = kayit.adimlar.length - 1;
+      const n = Number(ADRES.exec(location.hash)?.[1] ?? 0);
+      setC(kayit.c);
+      // A reload stays where it was. A new visit goes to the last question, with the ones before it behind the back button.
+      if (n) setYol({ adimlar: kayit.adimlar, yer: Math.min(n, son) });
+      else {
+        for (let i = 1; i <= son; i++) history.pushState(null, '', adres(i));
+        setYol({ adimlar: kayit.adimlar, yer: son });
+      }
+    } else if (ADRES.test(location.hash)) history.replaceState(null, '', adres(0));
     const oku = () => {
       gecti.current = true;
       const n = Number(ADRES.exec(location.hash)?.[1] ?? 0);
@@ -132,7 +147,7 @@ export function Kur({
     window.addEventListener('popstate', oku);
     return () => window.removeEventListener('popstate', oku);
   }, [degisen]);
-  const git = (a: Adim) => {
+  const git = (a: Adim, cevaplar = c) => {
     gecti.current = true;
     const yer = yol.yer + 1;
     if (!degisen)
@@ -141,7 +156,9 @@ export function Kur({
       } catch {
         // WebKit refuses the hundredth new address in half a minute; the question changes all the same.
       }
-    setYol({ adimlar: [...yol.adimlar.slice(0, yer), a], yer });
+    const adimlar = [...yol.adimlar.slice(0, yer), a];
+    setYol({ adimlar, yer });
+    if (!degisen) kurSakla({ c: cevaplar, adimlar });
   };
   const geri = () => {
     gecti.current = true;
@@ -163,7 +180,7 @@ export function Kur({
     if (typeof yeni.sayilmayan === 'number')
       yeni.sayilmayan = Math.min(yeni.sayilmayan, (yeni.yariyil ?? 1) - 1);
     setC(yeni);
-    git(siradakiAdim(yeni, enstituleri(paket, yeni.kurum).length > 0, degisen));
+    git(siradakiAdim(yeni, enstituleri(paket, yeni.kurum).length > 0, degisen), yeni);
   };
   /** Whether the institute is asked for stands in the rules, so the next question waits for them. */
   const universiteSecildi = (u: ListeUniversitesi) => {
@@ -207,6 +224,7 @@ export function Kur({
       }
     : null;
   const T = M[adim];
+  const sorulan = adimlar(c, enstituler.length > 0 || adim === 'enstitu').filter((a) => a !== 'ozet');
   const ipucu = adim === 'yariyil' ? (duzey?.yariyilIpucu ?? '') : T.ipucu;
   const ilkSoru = !degisen && yol.yer === 0;
   return (
@@ -214,7 +232,9 @@ export function Kur({
       <section className="kazu-giris__kutu" aria-labelledby={soruNo}>
         <h2 id={soruNo} ref={baslik} tabIndex={-1}>
           {degisen || adim === 'ozet' ? null : (
-            <span className="yol-ilerleme">{doldur(M.ilerleme, { n: yol.yer + 1 })}</span>
+            <span className="yol-ilerleme">
+              {doldur(M.ilerleme, { n: sorulan.indexOf(adim) + 1, t: sorulan.length })}
+            </span>
           )}{' '}
           {T.soru}
         </h2>
@@ -322,7 +342,7 @@ export function Kur({
                 veri={veri}
                 liste={adimlar(c, enstituler.length > 0)}
                 kurum={kurumBilgisi}
-                onDegistir={git}
+                onDegistir={(a) => git(a)}
               />
               <button type="button" className="kazu-birincil yol-ileri" onClick={bitir}>
                 {M.basla}

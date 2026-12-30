@@ -227,22 +227,42 @@ function veriGecildi(y: Yolculuk): boolean {
 }
 
 /**
- * Somebody can have asked for a correction: there is an advisor, or a stage behind the student that needs one. Before
- * that "I got corrections" is a word a beginner cannot place.
+ * There is a text somebody can ask changes of: the student is at the proposal or has passed it. Before that the button is
+ * a word a beginner cannot place, and with everything done it has nothing to stand for.
  */
-export const duzeltmeGelir = (y: Yolculuk): boolean =>
-  !y.durumSoruldu || Object.keys(y.tamam).some((id) => id !== 'dersler' && id !== 'yeterlik');
+export function duzeltmeGelir(y: Yolculuk): boolean {
+  const sira = ASAMALAR[y.duzey].map((a) => a.id);
+  const metinli = sira.slice(sira.indexOf('oneri')).filter((id) => id !== 'dersler');
+  const s = simdiki(y);
+  return !!s && metinli.some((id) => id === s.id || y.tamam[id]);
+}
 
-/** Where the student is on the whole way, and the stages that come next; null when nothing is left to do. */
-export function yolSeridi(y: Yolculuk): { yer: number; toplam: number; duraklar: readonly Asama[] } | null {
+/** A finished stage. The last one is finished by a thesis that was accepted and by nothing else, whatever was ticked. */
+export const asamaBitti = (y: Yolculuk, id: AsamaId): boolean =>
+  !!y.tamam[id] && (id !== 'sonrasi' || savunmaKarari(y) === 'kabul');
+
+export interface YolSeridi {
+  biten: number;
+  toplam: number;
+  /** This stage and the next two that are open. */
+  duraklar: readonly Asama[];
+  /** Open stages the student has gone past: said by name, because the way seems to jump over them. */
+  atlanan: readonly Asama[];
+}
+/** How far the student is on the whole way; null when nothing is left to do. */
+export function yolSeridi(y: Yolculuk): YolSeridi | null {
   const s = simdiki(y);
   if (!s) return null;
   const liste = gorunenAsamalar(y);
   const yer = liste.findIndex((a) => a.id === s.id);
-  const sonra = liste
-    .filter((a, i) => (i > yer || (a.id === 'konu' && sinavOnde(y))) && !y.tamam[a.id])
-    .slice(0, 2);
-  return { yer: yer + 1, toplam: liste.length, duraklar: [s, ...sonra] };
+  const acik = liste.filter((a) => a.id !== s.id && !asamaBitti(y, a.id));
+  const sonra = acik.filter((a) => liste.indexOf(a) > yer || (a.id === 'konu' && sinavOnde(y))).slice(0, 2);
+  return {
+    biten: liste.filter((a) => asamaBitti(y, a.id)).length,
+    toplam: liste.length,
+    duraklar: [s, ...sonra],
+    atlanan: acik.filter((a) => liste.indexOf(a) < yer && !sonra.includes(a)),
+  };
 }
 
 /** The stages this student sees: what is collected and analysed is asked once its source is known. */
@@ -254,6 +274,8 @@ export const gorunenAsamalar = (y: Yolculuk): readonly Asama[] =>
  * finished while one is missing: the student waits instead, and is shown work that needs no data.
  */
 export function asamaIsaretle(y: Yolculuk, id: AsamaId, bitti: boolean): Yolculuk {
+  // Only an accepted thesis ends the way.
+  if (bitti && id === 'sonrasi' && savunmaKarari(y) !== 'kabul') return y;
   if (bitti && id === 'izinler' && izinEksik(y))
     return { ...y, isler: { ...y.isler, [BEKLIYOR]: true, [VERI_SORULDU]: true } };
   const tamam = Object.fromEntries(Object.entries(y.tamam).filter(([k]) => k !== id));
@@ -278,7 +300,7 @@ const sinavOnde = (y: Yolculuk): boolean => y.duzey !== 'yl' && !!y.tamam.dersle
 export const simdiki = (y: Yolculuk): Asama | null =>
   gorunenAsamalar(y).find(
     (a) =>
-      !y.tamam[a.id] &&
+      !asamaBitti(y, a.id) &&
       !YANINDA.has(a.id) &&
       !(a.id === 'konu' && sinavOnde(y)) &&
       !(a.id === 'izinler' && (izinBekliyor(y) ? !y.tamam.yazim || veriBitti(y) : y.tamam.yazim)) &&
@@ -418,12 +440,24 @@ const hepsiGeldi = (y: Yolculuk): boolean =>
   (!Object.keys(y.isler).some((k) => k.startsWith(HEPSI_KAYNAK)) ||
     izinliKaynaklar(y).every((v) => y.isler[HEPSI_KAYNAK + v]));
 
+/** What the participants are asked for, one box each; until 30 December 2026 one box stood for all three. */
+export const ONAMLAR: readonly string[] = ['onamBilgi', 'onamVeli', 'onamKayit'];
+const ESKI_ONAM = 'izinler.onam';
+const onamMi = (id: AsamaId, is: string) => id === 'izinler' && ONAMLAR.includes(is);
 /** Whether the box of a job is ticked; the one about the permissions only when it covers the sources of today. */
 export const isIsaretli = (y: Yolculuk, id: AsamaId, is: string): boolean =>
-  `${id}.${is}` === HEPSI ? hepsiGeldi(y) : !!y.isler[`${id}.${is}`];
+  `${id}.${is}` === HEPSI
+    ? hepsiGeldi(y)
+    : !!y.isler[`${id}.${is}`] || (onamMi(id, is) && !!y.isler[ESKI_ONAM]);
 /** Ticks the box of a job or empties it; an emptied one leaves no key behind. */
 export function isIsaretle(y: Yolculuk, id: AsamaId, is: string, acik: boolean): Yolculuk {
   const no = `${id}.${is}`;
+  // The old mark is taken apart, or the box could not be emptied.
+  if (!acik && onamMi(id, is) && y.isler[ESKI_ONAM]) {
+    const kalan = Object.fromEntries(Object.entries(y.isler).filter(([k]) => k !== ESKI_ONAM));
+    const ayri = ONAMLAR.filter((n) => n !== is).map((n) => [`${id}.${n}`, true as const]);
+    return { ...y, isler: { ...kalan, ...Object.fromEntries(ayri) } };
+  }
   const isler = Object.fromEntries(
     Object.entries(y.isler).filter(([k]) => k !== no && (no !== HEPSI || !k.startsWith(HEPSI_KAYNAK))),
   );
@@ -481,8 +515,10 @@ export function veriKaynagiIsaretle(y: Yolculuk, v: VeriKaynagi, acik: boolean):
  * the first use of the instrument is real data, so the plan, the storage and the consent come before it.
  */
 export function isSirasi(id: AsamaId, isler: readonly string[], y: Yolculuk): string[] {
+  if (id === 'sonrasi') return isler.filter((n) => SONRASI_ISLERI[juriDurumu(y)].includes(n));
   if (id !== 'izinler' && id !== 'veri') return [...isler];
-  const onam = veriKaynaklari(y).includes('insan') ? ['onam'] : [];
+  const insan = veriKaynaklari(y).includes('insan');
+  const onam = !insan ? [] : id === 'veri' ? ['onam'] : ONAMLAR;
   if (id === 'veri' && izinGerekir(y)) {
     const ilk = (n: string) => n === '2' || n === '3';
     return [...isler.filter(ilk), ...onam, ...isler.filter((n) => n !== 'onam' && !ilk(n))];
@@ -490,7 +526,9 @@ export function isSirasi(id: AsamaId, isler: readonly string[], y: Yolculuk): st
   // Number keys come first in an object, whatever the order in the file.
   return [
     ...isler.filter((n) => n === ARAC),
-    ...isler.filter((n) => n !== 'onam' && n !== ARAC).flatMap((n) => (n === '2' ? [n, ...onam] : [n])),
+    ...isler
+      .filter((n) => n !== 'onam' && !ONAMLAR.includes(n) && n !== ARAC)
+      .flatMap((n) => (n === '2' ? [n, ...onam] : [n])),
   ];
 }
 /** The instrument is finished before the application: what the board approved may not be changed afterwards. */
@@ -536,6 +574,14 @@ export function beyanYaz(y: Yolculuk, p: Partial<BeyanBilgisi>): Yolculuk {
   return { ...y, alanlar, isler: Object.fromEntries(isler) };
 }
 
+/** "I have asked my institute" about the duration; the semester is in the key, so the next one asks again. */
+const sureAnahtari = (y: Yolculuk) => `sure.${y.yariyil}.soruldu`;
+export const sureSoruldu = (y: Yolculuk): boolean => !!y.isler[sureAnahtari(y)];
+export const sureSorulduYaz = (y: Yolculuk): Yolculuk => ({
+  ...y,
+  isler: { ...y.isler, [sureAnahtari(y)]: true },
+});
+
 /** `sorulmadi`: the semester limit is behind, but nobody asked yet whether the stage is finished. */
 export type SureDurumu = { tur: 'gecti' | 'bu' | 'sorulmadi' } | { tur: 'kalan'; yariyil: number };
 
@@ -580,11 +626,46 @@ export const SAVUNMA_KARARLARI = ['kabul', 'duzeltme', 'ret'] as const;
 export type SavunmaKarari = (typeof SAVUNMA_KARARLARI)[number];
 export const savunmaKarari = (y: Yolculuk): SavunmaKarari | null =>
   SAVUNMA_KARARLARI.find((k) => k === y.alanlar['sonrasi.karar']) ?? (y.duzeltmeTarihi ? 'duzeltme' : null);
-/** Without a decision the date goes too, or it would stand for one. */
-export const savunmaKarariYaz = (y: Yolculuk, k: SavunmaKarari | null): Yolculuk => ({
-  ...alanYaz(y, 'sonrasi.karar', k ?? ''),
-  duzeltmeTarihi: k ? y.duzeltmeTarihi : '',
-});
+/**
+ * Without a decision the date goes too, or it would stand for one. A decision of the second defence that is taken back
+ * leaves the correction it came after: `yeniden` waits for it again.
+ */
+export function savunmaKarariYaz(y: Yolculuk, k: SavunmaKarari | null): Yolculuk {
+  if (!k && savunmaKarari(y) !== 'duzeltme' && y.alanlar[YENIDEN_SAVUNMA])
+    return alanYaz(y, 'sonrasi.karar', 'duzeltme');
+  const yeni = { ...alanYaz(y, 'sonrasi.karar', k ?? ''), duzeltmeTarihi: k ? y.duzeltmeTarihi : '' };
+  return k ? yeni : alanYaz(yeni, YENIDEN_SAVUNMA, '');
+}
+/** Set when the student goes back to the submission after a correction, or says that it is behind already. */
+const YENIDEN_SAVUNMA = 'sonrasi.yenidenAcildi';
+/**
+ * What the last stage waits for. `yeniden`: the corrected thesis was defended again, so the old decision is history and
+ * the second one is asked for.
+ */
+export type JuriDurumu = SavunmaKarari | 'yok' | 'yeniden';
+export function juriDurumu(y: Yolculuk): JuriDurumu {
+  const k = savunmaKarari(y);
+  if (k !== 'duzeltme') return k ?? 'yok';
+  return y.alanlar[YENIDEN_SAVUNMA] && y.tamam.savunma ? 'yeniden' : 'duzeltme';
+}
+/** The correction was taken in: the stages were opened again. An old record has only the decision. */
+export const duzeltmeBasladi = (y: Yolculuk): boolean =>
+  savunmaKarari(y) === 'duzeltme' && !!y.alanlar[YENIDEN_SAVUNMA];
+/** "Save" on a correction: the submission and the defence are done again. Nothing to open is no reason to ask later. */
+export const duzeltmeyeBasla = (y: Yolculuk): Yolculuk =>
+  savunmaKarari(y) !== 'duzeltme' || duzeltmeBasladi(y)
+    ? y
+    : geriDonus(y, 'sonrasi')
+      ? geriDon(y, 'sonrasi', true)
+      : alanYaz(y, YENIDEN_SAVUNMA, 'duzeltme');
+/** The jobs of the last stage follow from the decision: no bound copies of a thesis that was not accepted. */
+const SONRASI_ISLERI: Readonly<Record<JuriDurumu, readonly string[]>> = {
+  yok: [],
+  yeniden: [],
+  ret: [],
+  duzeltme: ['1'],
+  kabul: ['2', '3'],
+};
 
 /** A decision that sends the student back, and the stages that are done again because of it. */
 export interface GeriDonus {

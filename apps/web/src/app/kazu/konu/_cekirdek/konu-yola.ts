@@ -1,6 +1,6 @@
 /** Writes a candidate in the road map of this browser, only when the student asks for it. */
 import { tarayiciDeposu, yerelKopya } from '../../_cekirdek/hesap.ts';
-import { alanYaz, coz, type Yolculuk } from '../../_cekirdek/yolculuk.ts';
+import { alanYaz, coz, konusuzYaz, type Yolculuk } from '../../_cekirdek/yolculuk.ts';
 import { YOL_ANAHTARI } from '../../_bilesen/yol-anahtari.ts';
 import {
   cevabi,
@@ -38,7 +38,9 @@ export function yolaYaz(soru: string, gorulen: string | null, depo = tarayiciDep
   const duran = (y.alanlar[SORU] ?? '').trim();
   if (duran === soru.trim()) return { t: 'ayni' };
   if (duran && duran !== gorulen) return { t: 'dolu', soru: duran };
-  return kopya.yaz(alanYaz(y, SORU, soru.trim())) ? { t: 'yazildi', eski: duran } : { t: 'yazilamadi' };
+  return kopya.yaz(konusuzYaz(alanYaz(y, SORU, soru.trim()), false))
+    ? { t: 'yazildi', eski: duran }
+    : { t: 'yazilamadi' };
 }
 
 /** `yolaYaz`, but the question it replaces is stored on this page first: with a full storage it would be nowhere. */
@@ -70,11 +72,13 @@ export const KARSILIK = {
 } as const satisfies Record<string, readonly Alan[]>;
 export type YolAlani = keyof typeof KARSILIK;
 export interface Aktarim {
-  alan: YolAlani | 'soru';
+  /** `ozet`: what the student takes to a possible advisor. The road map asks for it first once there is a topic. */
+  alan: YolAlani | 'soru' | 'ozet';
   metin: string;
 }
 
-const yoldaki = (y: Yolculuk, alan: Aktarim['alan']) => (y.alanlar[`konu.${alan}`] ?? '').trim();
+const yeri = (alan: Aktarim['alan']) => (alan === 'ozet' ? 'danisman.ozet' : `konu.${alan}`);
+const yoldaki = (y: Yolculuk, alan: Aktarim['alan']) => (y.alanlar[yeri(alan)] ?? '').trim();
 /** The candidate's answers that have a place in the road map, one line each. */
 function karsiliklar(a: Aday): Aktarim[] {
   const hepsi: Aktarim[] = [
@@ -87,19 +91,25 @@ function karsiliklar(a: Aday): Aktarim[] {
         .join('\n'),
     })),
   ];
-  return hepsi.filter((x) => x.metin);
+  const ozet = hepsi.filter((x) => x.alan !== 'yakin' && x.metin).map((x) => x.metin);
+  return [...hepsi, { alan: 'ozet' as const, metin: ozet.join('\n') }].filter((x) => x.metin);
 }
+/** With an advisor there is nobody to write the summary for. */
+const yazilir = (a: Aday, y: Yolculuk) =>
+  karsiliklar(a).filter(({ alan }) => alan !== 'ozet' || !y.tamam.danisman);
 /** What would be written: the student's own words, and only where the road map is empty. */
 export const aktarilacak = (a: Aday, y: Yolculuk): Aktarim[] =>
-  karsiliklar(a).filter(({ alan }) => !yoldaki(y, alan));
+  yazilir(a, y).filter(({ alan }) => !yoldaki(y, alan));
 /** The places that keep another text, so the student knows which ones still speak of the earlier topic. */
 export const degismeyen = (a: Aday, y: Yolculuk): Aktarim['alan'][] =>
-  karsiliklar(a)
+  yazilir(a, y)
     .filter(({ alan, metin }) => yoldaki(y, alan) && yoldaki(y, alan) !== metin)
     .map((x) => x.alan);
-/** Writes what was shown. A field filled meanwhile keeps its text. */
-export const aktar = (y: Yolculuk, l: readonly Aktarim[]): Yolculuk =>
-  l.reduce((o, { alan, metin }) => (yoldaki(o, alan) ? o : alanYaz(o, `konu.${alan}`, metin)), y);
+/** Writes the answers. A field filled meanwhile keeps its text. With the question written there is a topic. */
+export function aktar(y: Yolculuk, l: readonly Aktarim[]): Yolculuk {
+  const yeni = l.reduce((o, { alan, metin }) => (yoldaki(o, alan) ? o : alanYaz(o, yeri(alan), metin)), y);
+  return yoldaki(yeni, 'soru') ? konusuzYaz(yeni, false) : yeni;
+}
 
 /** The other answers that still find an empty place in the stored road map. */
 export function bosaGidecek(a: Aday, depo = tarayiciDeposu()): Aktarim[] {

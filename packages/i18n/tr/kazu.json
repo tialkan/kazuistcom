@@ -313,7 +313,7 @@
       },
       "yolda": "Yol haritanızda şimdi",
       "masada": "Masada sıradaki iş",
-      "yer": "Bu masa, yol haritanızdaki \"{ad}\" aşamasının aracıdır (aşama {n} / {t}). Aşağıdaki sekiz adım o aşamanın içindedir.",
+      "yer": "Bu masa, yol haritanızdaki \"{ad}\" aşamasının aracıdır ({t} aşamanın {n} tanesi tamam). Aşağıdaki sekiz adım o aşamanın içindedir.",
       "once": "Yol haritanızda önce başka bir iş var. Masada hazırlık yapabilirsiniz."
     },
     "isTuru": {
@@ -428,7 +428,7 @@
       }
     },
     "kur": {
-      "ilerleme": "Soru {n}",
+      "ilerleme": "Soru {n} / {t}",
       "giris": "Birkaç kısa soruyla size göre bir yol çıkarıyoruz. Cevaplarınızı sonra değiştirebilirsiniz.",
       "kayitli": "Bu cihazda kayıtlı yol haritanız varsa bu sorular yerine o açılır.",
       "onceki": "Önceki soru",
@@ -620,7 +620,7 @@
       },
       "gitmez": "Bu cevap yapay zekâya gönderilmez, Kazu'nun yorumuna girmez.",
       "konuBul": "Konunuz yoksa yedi soruyla bulun",
-      "duzeltmeAldim": "Düzeltme aldım",
+      "duzeltmeAldim": "Benden değişiklik istendi",
       "acik": {
         "baslik": "Bu aşamada açık kalan sorular: {n} / {t}",
         "ne": "Açık sorular dururken aşama bitmiş sayılsın mı? Sonra yeniden dönebilirsiniz.",
@@ -964,7 +964,7 @@
           "karar": {
             "soru": "Jüri ne karar verdi?",
             "neden": "Kalan işler bu karara göre değişir.",
-            "bitis": "Jürinin kararını seçtiğinizde biter."
+            "bitis": "Jürinin kararını yazdığınızda biter."
           },
           "duzeltme": {
             "soru": "Jürinin istediklerini listeye yazdınız mı?",
@@ -988,7 +988,9 @@
       "gorusme": "Danışmanınıza {n} soru götürün.",
       "gorusmeAc": "Listeyi aç",
       "konuBulVar": "Konu bulmada bıraktığınız adaylara dönün",
-      "istegeYazili": "yazılı"
+      "istegeYazili": "yazılı",
+      "beklerkenPlan": "Beklerken ikinci iş:",
+      "beklerkenPlanAd": "Çözümleme planınızı yazın"
     },
     "isler": "Yapılacaklar",
     "calisma": "Çalışma alanı",
@@ -1012,7 +1014,7 @@
     "sure": {
       "kalan": "En geç {n}. yarıyılın sonu, {kalan} yarıyıl var (Yönetmelik m. {madde})",
       "bu": "Son süre bu yarıyılın sonu (Yönetmelik m. {madde})",
-      "gecti": "Yönetmelikteki süre {n}. yarıyılın sonuydu (m. {madde}). Süreden sayılmayan yarıyılınız varsa yukarıdan girin; yoksa durumunuzu enstitünüze sorun.",
+      "gecti": "Yönetmelikteki süre {n}. yarıyılın sonuydu (m. {madde}). Süreden sayılmayan yarıyılınız varsa programınıza ekleyin; yoksa durumunuzu enstitünüze sorun.",
       "sorulmadi": "Bunu tamamladınız mı? Yönetmelikteki süre {n}. yarıyılın sonudur (m. {madde}).",
       "gectiSayilmayan": "Yönetmelikteki süre, sayılmayan yarıyıllar düşülünce de geçmiş görünüyor (m. {madde}). Durumunuzu enstitünüze sorun.",
       "eklendi": "Süreden sayılmayan yarıyıllar ({s}) hesaba katıldı; sayıyı enstitünüzden doğrulayın.",
@@ -1197,7 +1199,9 @@
           "kurum": "Araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni",
           "bakanlik": "Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni"
         }
-      }
+      },
+      "kaynakUyari": "Bu veri için yazılı izin gerekir. Yazılı izin gelmeden veri toplamaya başlamayın.",
+      "onamDayanak": "Onam: açık rıza alınmadan elde edilen veri YÖK Etik Yönergesi m. 4/2-g'de geçer. Millî Eğitim Bakanlığına yapılan başvurunun formlarında veli onamı ve kayıt onayı da vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3). Başka yerde neyin istendiğini kurula sorun."
     },
     "yontem": {
       "soru": "Sorunuzu neyle cevaplayacaksınız?",
@@ -1488,7 +1492,9 @@
           "3": "Başvuruyu yapın ve tarihini yazın.",
           "4": "İzin gecikirse izleyeceğiniz ikinci yolu yazın.",
           "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın. Birden çok izin varsa son gelenin tarihini, hepsinin sayısını yazın.",
-          "onam": "Katılımcı bilgilendirme ve onam metnini hazırlayın. Anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir (YÖK Etik Yönergesi m. 4/2-g); görüşme, gözlem ve testte neyin istendiğini kurula sorun. Reşit olmayan katılımcı için veli onamını, ses ya da görüntü kaydı için ayrı onayı da hazırlayın. Millî Eğitim Bakanlığına yapılan başvurunun formlarında bunlar vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3); başka yerde neyin istendiğini kurula sorun.",
+          "onamBilgi": "Katılımcı bilgilendirme ve onam metnini hazırlayın. Anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir. Görüşme, gözlem ve testte neyin istendiğini kurula sorun.",
+          "onamVeli": "Reşit olmayan katılımcınız varsa veli onamını hazırlayın. Yoksa kutuyu işaretleyip geçin.",
+          "onamKayit": "Ses ya da görüntü kaydı alacaksanız ayrı bir kayıt onayı hazırlayın. Almayacaksanız kutuyu işaretleyip geçin.",
           "hepsi": "Gereken bütün izinler yazılı geldi: çalışmanıza göre etik kurul onayı, araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni, Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni."
         },
         "alan": {
@@ -1733,16 +1739,10 @@
     },
     "donus": {
       "baslik": "Bazı aşamalara dönmeniz gerekiyor",
-      "sonrasi": "Düzeltme kararından sonra tezi yeniden teslim edip yeniden savunursunuz.",
       "oneri": "Bu karardan sonra önerinizi yeniden savunursunuz.",
       "asamalar": "Yeniden açılacak aşamalar: {liste}. Yazdıklarınız durur, yalnız tamamlandı ve iş işaretleri kalkar.",
       "ac": "Bu aşamaları yeniden aç",
       "hayir": "Gerek yok"
-    },
-    "son": {
-      "duzeltme": "Jürinin düzeltme kararı yazılı. Yeniden savunduysanız yeni kararı yazın.",
-      "ret": "Jürinin ret kararı yazılı. Sonuçları bu aşamanın içinde yazar; size nasıl uygulanacağını enstitünüze sorun.",
-      "git": "Kararı aç"
     },
     "sekme": {
       "guncellendi": "Yol haritanız başka bir sekmede değişti. Burada güncel hâli var.",
@@ -1791,9 +1791,12 @@
     },
     "serit": {
       "baslik": "Yolunuz",
-      "yer": "Aşama {n} / {t}",
+      "yer": "{t} aşamadan {n}'{ek} tamam",
+      "hicbiri": "{t} aşamalık yolun başındasınız",
+      "ek": ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u", "u", "i", "si"],
       "simdi": "şimdi",
-      "sonra": "sonra"
+      "sonra": "sonra",
+      "atlanan": "Açık duran"
     },
     "konuAra": {
       "baslik": "Size uygun bir tez konusu bulun.",
@@ -1935,7 +1938,6 @@
       "yer": "{ad}, m. {madde}",
       "okundu": "{tarih} tarihinde okundu.",
       "kosullar": "Koşulları:",
-      "kosullarHepsi": "Hepsini göster ({n} koşul daha)",
       "sonucBasligi": "Ne olur?",
       "sonuc": {
         "ilisik-kesilir": "Metin, yukarıda anlatılan durumda ilişiğinizin kesileceğini yazıyor. Bu durum her zaman sürenin aşılması değildir."
@@ -2087,7 +2089,7 @@
       "sure": {
         "kalan": "En geç {n}. yarıyılın sonu, {kalan} yarıyıl var (üniversitenizin metni, m. {madde}). Tahminidir, enstitünüzden doğrulayın",
         "bu": "Son süre bu yarıyılın sonu (üniversitenizin metni, m. {madde}). Tahminidir, enstitünüzden doğrulayın",
-        "gecti": "Üniversitenizin metnindeki süre {n}. yarıyılın sonuydu (m. {madde}). Siz {siz}. yarıyıldasınız. Süreden sayılmayan yarıyılınız varsa yukarıdan girin; yoksa durumunuzu enstitünüze sorun.",
+        "gecti": "Üniversitenizin metnindeki süre {n}. yarıyılın sonuydu (m. {madde}). Siz {siz}. yarıyıldasınız. Süreden sayılmayan yarıyılınız varsa programınıza ekleyin; yoksa durumunuzu enstitünüze sorun.",
         "sorulmadi": "Bunu tamamladınız mı? Üniversitenizin metnindeki süre {n}. yarıyılın sonudur (m. {madde}).",
         "metin": "Bu, ulusal yönetmeliğin sınırıdır. Üniversitenizin metni bu konuda öğrencileri ayırıyor ya da başka türlü yazıyor; kuralına bakın."
       },
@@ -2095,10 +2097,76 @@
         "oneri": "Üniversitenizin metnine göre tez önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (m. {madde}).",
         "duzeltme": "Üniversitenizin metnine göre düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (m. {madde}).",
         "yok": "Bu tarihten son günü hesaplamıyoruz: ulusal yönetmelik kurumunuzda kendiliğinden uygulanmaz. Süreyi enstitünüze sorun."
-      }
+      },
+      "kosullarGor": "Koşulları gör ({n})",
+      "okunmamisKisa": "Kurallarını henüz okumadık.",
+      "sorulacaklarAc": "Enstitünüze soracaklarınız",
+      "simdiki": "Şimdiki aşamanızın kuralları"
     },
     "konulu": {
       "is": "Konunuzu, sorunuzu ve elinizdeki kaynağı danışman adayına götürecek biçimde birkaç cümleyle yazın."
+    },
+    "juri": {
+      "bekliyor": "Jürinin kararını bekliyorsunuz.",
+      "yeniden": "Yeniden savunmanızın kararını bekliyorsunuz.",
+      "bekliyorNe": "Karar açıklanınca buraya yazın. Kalan işler ona göre değişir.",
+      "yaz": "Kararı yaz",
+      "sonra": "Karar gelince yazacağım",
+      "bekliyorMesaj": "Karar gelince aşağıdaki \"Kararı yaz\" düğmesine basın.",
+      "yenidenNot": "Yeniden savunmadan sonra jüri tezi kabul eder ya da reddeder. Tutanakta başka bir sonuç yazıyorsa ne anlama geldiğini enstitünüze sorun.",
+      "tarihGerek": "Kararın tarihini yazın. Yeniden savunma için son gün o tarihten hesaplanır.",
+      "acilir": "Kaydettiğinizde şu aşamalar yeniden açılır: {liste}. Yazdıklarınız durur, yalnız tamamlandı ve iş işaretleri kalkar.",
+      "acildi": "Tezi yeniden teslim edip yeniden savunacaksınız. Önce jürinin istediklerini yazın.",
+      "hayir": "Gerek yok, yeniden savundum",
+      "sureDe": "En uzun süreniz de doluyor. Düzeltme süresinin bununla birlikte nasıl işleyeceğini enstitünüze sorun.",
+      "ret": {
+        "kart": "Jüri tezinizi reddetti.",
+        "kartNe": "Bu zor bir haber. Bugün her şeyi çözmeniz gerekmez. Önce kararın yazılı metnini isteyin ve başvuru sürelerini sorun.",
+        "git": "Ne olacağını ve ne soracağınızı görün",
+        "giris": "Bu zor bir haber. Bugün her şeyi çözmeniz gerekmez. Danışmanınızla ya da güvendiğiniz biriyle konuşun, sonra şu iki işi yapın: kararın yazılı metnini isteyin, başvuru sürelerini sorun.",
+        "sonuc": "Bu kararla ne olur?",
+        "ulusalYok": "Türkiye'deki lisansüstü yönetmeliği kurumunuzda kendiliğinden uygulanmaz. Kararın sonucunu enstitünüze sorun.",
+        "itiraz": "Karara itiraz edebilir misiniz?",
+        "itirazNe": "Okuduğumuz ulusal yönetmelikte jüri kararına itirazı düzenleyen bir hüküm bulamadık. Bu, itiraz yolu olmadığı anlamına gelmez. Başvuru süreleri kısa olabilir ve biz süre söyleyemeyiz. Kararı öğrenir öğrenmez enstitünüze sorun. Hukuki yardıma ihtiyacınız varsa bir avukata ya da baronun adli yardım bürosuna başvurun.",
+        "sorular": {
+          "1": "Jürinin gerekçeli kararını ve savunma tutanağını yazılı olarak nasıl alabilirim?",
+          "2": "Bu karara itiraz edebilir miyim? Nereye, hangi biçimde ve en geç hangi gün başvurmam gerekir?",
+          "3": "İlişiğim kesilecek mi, kesilecekse hangi tarihte? Bu tarihe kadar öğrenciliğim sürüyor mu?",
+          "4": "Tamamladığım dersleri gösteren belgeyi nasıl alırım? Programa yeniden başvurursam bu dersler sayılır mı?",
+          "diploma": "Tezsiz yüksek lisans diploması isteyebilir miyim? Eksik koşulum varsa hangisi?"
+        },
+        "giris2": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. Tez savunmamda ret kararı verildi. Aşağıdaki soruların cevabını ve dayandığı metni yazılı olarak öğrenmek istiyorum."
+      }
+    },
+    "sureIs": {
+      "bu": "Son yarıyılınızda görünüyorsunuz. Önce sürenizi netleştirin.",
+      "gecti": "En uzun süreniz dolmuş görünüyor. Önce durumunuzu öğrenin.",
+      "ne": "Hesap yalnız girdiğiniz yarıyıldan çıkar, sizin durumunuz farklı olabilir. Bugün yapacağınız tek iş enstitünüze şu soruyu göndermek:",
+      "sonuc": "Yönetmelik, süresi içinde bitiremeyen öğrencinin ilişiğinin kesileceğini yazar (Yönetmelik m. {azami}). Size nasıl uygulanacağını enstitünüz söyler.",
+      "soruBu": "Merhaba, {program} programında {n}. yarıyıldayım. En uzun sürem hangi tarihte doluyor, o tarihe kadar neyi bitirmem gerekiyor? Ek süre ya da süreden sayılmayan yarıyıl hakkım var mı? Dayandığı maddeyle birlikte yazılı cevap rica ederim.",
+      "soruGecti": "Merhaba, {program} programında {n}. yarıyıldayım. En uzun sürem doldu mu? Dolduysa kaydım sürüyor mu, ek süre ya da süreden sayılmayan yarıyıl hakkım var mı, şimdi ne yapmalıyım? Dayandığı maddeyle birlikte yazılı cevap rica ederim.",
+      "kopyala": "Soruyu kopyala",
+      "kopyalandi": "Soru kopyalandı.",
+      "kopyalanamadi": "Kopyalanamadı. Soruyu seçip elle kopyalayın.",
+      "sayilmayan": "Süreden sayılmayan yarıyılımı gir",
+      "sordum": "Enstitüme sordum",
+      "sirada": "Sonra yapacağınız iş:"
+    },
+    "yariyilSor": {
+      "soru": "Hâlâ {n}. yarıyılda mısınız?",
+      "evet": "Evet",
+      "sonraki": "{n}. yarıyıla geçtim",
+      "baska": "Başka bir yarıyıl",
+      "neden": "Süreler bu sayıdan hesaplanır.",
+      "evetMesaj": "Yarıyılınız {n} olarak kaldı.",
+      "sonrakiMesaj": "Yarıyılınız {n} oldu. Süreler yeniden hesaplandı."
+    },
+    "masada": {
+      "iddiaDolu": "Masada dört alan dolu, bitti sayılsın mı?",
+      "iddiaEksik": "Masadaki iddia kartında {n} / 4 alan dolu.",
+      "kontrolDolu": "Masadaki kontrol listesinde eksik yok, bitti sayılsın mı?",
+      "kontrolEksik": "Masadaki kontrol listesinde {n} eksik var.",
+      "say": "Evet, bitti say"
     }
   },
   "sor": {

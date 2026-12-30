@@ -729,3 +729,31 @@ a.yol-konu-bul {
 .kurum-sorular li {
   padding: 3px 0;
 }
+
+/* asked before the job of now, once in a while: a line and its answers, no box of its own */
+.yol-yariyil {
+  margin: 0 0 12px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--kz-color-border);
+}
+.yol-yariyil p {
+  margin: 0 0 8px;
+}
+.yol-son-gun {
+  font-weight: 600;
+}
+.yol-hazir-soru {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--kz-color-border);
+  background: var(--kz-color-surface-muted);
+}
+.yol-ret h3 {
+  margin: 16px 0 4px;
+}
+.yol-masada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}

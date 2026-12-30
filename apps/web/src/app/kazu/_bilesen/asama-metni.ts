@@ -98,6 +98,10 @@ export function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
       alan: Object.fromEntries(Object.entries(m.alan).filter(([k]) => gorunen.includes(k))),
     };
   }
+  if (id === 'sonrasi') {
+    const { alan, ...m } = Y.asama.sonrasi;
+    return gorunenAlanlar(id, Object.keys(alan), y).length ? { ...m, alan } : m;
+  }
   return Y.asama[id];
 }
 /** The data stage of a student whose instrument was approved. A laboratory or a text still has its own first trial. */
@@ -133,7 +137,7 @@ export function sureMetni(
   a: Asama,
   y: Yolculuk,
   k: KurumBilgisi | null,
-): { gecti: boolean; metin: string } | null {
+): { tur: 'gecti' | 'bu' | 'sorulmadi' | 'kalan'; gecti: boolean; metin: string } | null {
   const sn = asamaSiniri(k, a.id, y.duzey);
   if (sn.t === 'yok') return null;
   const kendi = sn.t === 'universite';
@@ -155,6 +159,7 @@ export function sureMetni(
     sn.t === 'metin' ? Y.kurum.sure.metin : '',
   ].filter(Boolean);
   return {
+    tur: s.tur,
     gecti: s.tur === 'gecti',
     metin: ekler.length ? [m.endsWith('.') ? m : `${m}.`, ...ekler].join(' ') : m,
   };
