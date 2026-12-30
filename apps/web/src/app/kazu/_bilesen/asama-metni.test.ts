@@ -80,5 +80,9 @@ describe('limits at the university of the student', () => {
     expect(gun('tezOnerisi', 'dr')).toContain('23 Haziran 2027');
     expect(gun('duzeltme', 'yl', bilgi('duzeltme', 2, 'ay'))).toMatch(/23 Şubat 2027.*30\/2/);
     expect(sonGunMetni('duzeltme', '', 'yl', null)).toBeNull();
+    // A day that is behind is said, on the next day and not before.
+    const bugun = (g: string) => sonGunMetni('duzeltme', '2026-12-23', 'yl', null, new Date(`${g}T12:00:00`));
+    expect(bugun('2027-03-23')).not.toContain(tr.yol.kurum.gecmis);
+    expect(bugun('2027-03-24')).toContain(tr.yol.kurum.gecmis);
   });
 });

@@ -621,7 +621,11 @@ function Ozet({
               kalan,
               madde: duzey.madde,
             })}{' '}
-            {sinir?.t === 'metin' ? O.kurumMetin : O.kurum}
+            {sinir?.t === 'metin'
+              ? O.kurumMetin
+              : sinir?.madde
+                ? doldur(O.kurumAyni, { madde: sinir.madde })
+                : O.kurum}
           </p>
         )
       ) : null}

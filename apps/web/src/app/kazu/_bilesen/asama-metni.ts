@@ -166,6 +166,7 @@ export function sonGunMetni(
   bas: string,
   d: Duzey,
   k: KurumBilgisi | null,
+  bugun = new Date(),
 ): string | null {
   const ulusal = ULUSAL[alan]?.[d];
   const sn = sinir(k, alan, d, 'ay');
@@ -181,7 +182,14 @@ export function sonGunMetni(
           ...metinMaddeleri(d),
           tarih: gun(son),
         });
-  return [m, sn.t === 'metin' ? Y.kurum.sure.metin : '', Y.kurum.tahmini].filter(Boolean).join(' ');
+  return [
+    m,
+    sn.t === 'metin' ? Y.kurum.sure.metin : '',
+    son < bugun.toLocaleDateString('sv') ? Y.kurum.gecmis : '',
+    Y.kurum.tahmini,
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 /** The last day the institute gave for the proposal of a master's: a date of the student, so nothing is calculated. */

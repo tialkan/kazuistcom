@@ -1,12 +1,24 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate } from './_axe.ts';
-import { asamalariAc, haritaya, kurHazir, kurulum, listeyeGec, soruAc, universiteSec } from './_kazu-yol.ts';
+import {
+  asamalariAc,
+  haritaya,
+  haritayiCikar,
+  kurHazir,
+  kurulum,
+  listeyeGec,
+  ozeteDek,
+  soruAc,
+  universiteSec,
+  yedegiAc,
+} from './_kazu-yol.ts';
 
 /** The rules of the student's university on the road map (ADR-0050). Every expected text comes from the data. */
 interface Deger {
   ozet: string;
   madde: string;
+  sayi: number | null;
   birimler: string[] | null;
   uygulanir: { kime: string } | null;
 }
@@ -27,13 +39,14 @@ const bul = <T>(l: T[], f: (x: T) => boolean): T => {
 };
 const herkese = (h: Hucre | undefined) =>
   (h?.degerler ?? []).filter((d) => !d.birimler).length === h?.degerler?.length;
+// The data are read again every semester: a case they no longer hold is skipped, not failed.
 const okunmus = bul(universiteler, (u) => {
   const a = u.kural && kurallar(u.kural).alanlar;
   return (
     !!a && a.azamiSure?.yl.durum === 'var' && herkese(a.azamiSure.yl) && a.yayinSarti?.yl.durum === 'var'
   );
 });
-const ayrilan = bul(universiteler, (u) => {
+const ayrilan = universiteler.find((u) => {
   const l = u.kural ? (kurallar(u.kural).alanlar.azamiSure?.yl.degerler ?? []) : [];
   return l.length > 1 && l.every((d) => d.uygulanir);
 });
@@ -85,9 +98,8 @@ test('a university whose rules were read: from the choice to the rule, its artic
   await hepsi(page);
   await expect(page.getByRole('heading', { name: 'Üniversitemin kuralları' })).toBeFocused();
   await expect(kart(page)).toContainText('Son söz her zaman enstitünüzündür.');
-  await expect(kart(page)).toContainText(
-    kurallar(okunmus.kural ?? '').alanlar.yayinSarti?.yl.degerler?.[0]?.ozet ?? '-',
-  );
+  const yayin = kurallar(okunmus.kural ?? '').alanlar.yayinSarti?.yl.degerler?.[0];
+  if (yayin) await expect(kart(page)).toContainText(yayin.ozet);
   await temiz(page, 'all rules');
   await cek(page, 'okunmus-hepsi');
   // At the stage that needs it: closed beside the question, open in the list of the stage.
@@ -97,7 +109,30 @@ test('a university whose rules were read: from the choice to the rule, its artic
   await expect(page.locator('details[open] > summary', { hasText: 'Üniversitenizin kuralı' })).toBeVisible();
 });
 
+test('what the student entered is weighed against the rule: a warning, and the way stays open', async ({
+  page,
+}) => {
+  const d = kurallar(okunmus.kural ?? '').alanlar.azamiSure?.yl.degerler?.[0];
+  const n = d?.sayi ?? 0;
+  const metin = d?.madde ?? '-';
+  await page.goto('/kazu/yol');
+  await kurHazir(page);
+  await ozeteDek(page, { universite: okunmus.ad, yariyil: n + 1 });
+  // The summary cites the text of the university, whether its number is its own or the national one.
+  await expect(page.getByText(new RegExp(`Üniversitenizin metni.*m\\. ${metin}`))).toBeVisible();
+  await haritayiCikar(page);
+  const uyari = page.getByText(new RegExp(`${n}\\. yarıyılın sonuydu`)).first();
+  await expect(uyari).toBeVisible();
+  await soruAc(page, /Danışman/);
+  await page.getByRole('textbox').first().fill('Yazı kalır.');
+  await page.getByRole('button', { name: /^Kaydet/ }).click();
+  await page.reload();
+  expect(await page.evaluate(() => localStorage.getItem('kazu.yol.v1'))).toContain('Yazı kalır.');
+});
+
 test('a text that parts the students is shown with all its parts', async ({ page }) => {
+  test.skip(!ayrilan, 'no text of the data parts the students in the longest duration');
+  if (!ayrilan) return;
   await page.goto('/kazu/yol');
   await kurHazir(page);
   await kurulum(page, { universite: ayrilan.ad });
@@ -136,6 +171,7 @@ test('Northern Cyprus: no duration of the national regulation is calculated', as
   await cek(page, 'kktc-harita');
   await asamalariAc(page);
   await expect(page.locator('.kazu-sure', { hasText: /yarıyıl/ })).toHaveCount(0);
+  if (process.env.KAZU_OLCUM) console.log(await page.locator('.kazu-sure').allInnerTexts());
   await hepsi(page);
   await expect(kart(page).getByText(/^Ulusal yönetmelik \(m\./)).toHaveCount(0);
   await temiz(page, 'cyprus');
@@ -159,6 +195,14 @@ test('the choice is made, changed and deleted on the map, and stays in this brow
   for (const [k, v] of Object.entries(kayitlar))
     if (k !== 'kazu.kurum.v1') expect(v, k).not.toContain(okunmus.ad);
   expect(Object.keys(JSON.parse(kayitlar['kazu.yol.v1'] ?? '{}'))).not.toContain('kurum');
+  await yedegiAc(page);
+  const inen = page.waitForEvent('download');
+  await page.getByRole('button', { name: /^Yedeği indir/ }).click();
+  const yedek = readFileSync(await (await inen).path(), 'utf8');
+  expect(yedek).toContain('yariyil');
+  expect(yedek).not.toContain('kazu.kurum');
+  expect(yedek).not.toContain(okunmus.ad);
+  await hepsi(page);
   await page.getByRole('button', { name: 'Seçimi sil' }).click();
   await expect(page.getByText('Seçiminiz silindi.')).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('kazu.kurum.v1'))).toBeNull();

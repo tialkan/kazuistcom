@@ -128,7 +128,7 @@ describe('what a limit is calculated from', () => {
     expect(s(var_(yariyil(5, { uygulanir: yeni }), yariyil(5, { uygulanir: eski })))).toMatchObject({ n: 5 });
   });
   it('stays the national one when the university writes the same or nothing', () => {
-    expect(s(var_(yariyil(6)))).toEqual({ t: 'ulusal' });
+    expect(s(var_(yariyil(6)))).toMatchObject({ t: 'ulusal', madde: expect.any(String) });
     expect(s({ durum: 'metinde-yok', bakilan: ['k'] })).toEqual({ t: 'ulusal' });
     expect(sinir(null, 'azamiSure', 'yl', 'yariyil')).toEqual({ t: 'ulusal' });
   });

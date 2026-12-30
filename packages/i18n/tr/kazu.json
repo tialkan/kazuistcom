@@ -540,6 +540,7 @@
         "gecti": "Yönetmelikteki en uzun süre geçmiş görünüyor (m. {madde}). Durumunuzu enstitünüze sorun.",
         "kurum": "Üniversiteniz daha kısa süre koyabilir. Son söz enstitünüzündür.",
         "kurumBu": "Üniversitenizin metnindeki en uzun süre {son}. yarıyılın sonunda doluyor (m. {madde}). Bu tahminidir, enstitünüzden doğrulayın.",
+        "kurumAyni": "Üniversitenizin metni de aynı süreyi yazıyor (m. {madde}). Son söz enstitünüzündür.",
         "kurumMetin": "Yukarıdaki sınır ulusal yönetmeliğindir. Üniversitenizin metni bu konuda öğrencileri ayırıyor ya da başka türlü yazıyor; yol haritanızda göreceksiniz.",
         "ulusalYok": "Seçtiğiniz kurumda Türkiye'deki lisansüstü yönetmeliğinin süreleri kendiliğinden uygulanmaz. Bu yüzden süre hesaplamadık; en uzun süreyi enstitünüze sorun."
       },
@@ -1042,7 +1043,7 @@
       },
       "tarih": "Kararın tarihi",
       "son": {
-        "duzeltme": "Karar tarihinden hesaplandı: düzeltme için verilen bir ay {tarih} tarihinde doluyor (Yönetmelik m. 21/2).",
+        "duzeltme": "Düzeltme için verilen bir ay {tarih} tarihinde doluyor (Yönetmelik m. 21/2).",
         "ret_ayni": "Önerinizi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (Yönetmelik m. 21/3).",
         "ret_yeni": "Yeni önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (Yönetmelik m. 21/3)."
       }
@@ -1907,6 +1908,7 @@
       "enstituSecilmedi": "Seçilmedi",
       "bolum": "Bölümünüzün ayrı kuralı olabilir; bölüm kurallarını henüz okumadık. Anabilim dalı başkanlığınıza sorun.",
       "sonSoz": "Son söz her zaman enstitünüzündür.",
+      "gecmis": "Bu tarih geride kaldı. Savunduysanız sorun yok; savunmadıysanız durumunuzu enstitünüze sorun.",
       "tahmini": "Bu tarih tahminidir, enstitünüzden doğrulayın.",
       "adimda": "Üniversitenizin kuralı",
       "adimdaSayi": "{n} kural",

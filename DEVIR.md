@@ -57,7 +57,7 @@
 - Konusu olmayan öğrenci `isler['kur.konusuz']` ile bilinir (`konuAranir`); yeni kayıt alanı yoktur. Eski kayıt sorulmamış sayılır,
   haritaya düşer ve açılışta yazılmaz.
 - Üniversite, enstitü, anabilim dalı: yer ve kayıt hazır (`kurum.ts`, `kazu.kurum.v1`), `kurumVerisi()` `null` döndükçe görünmez.
-  Veri gelince o işlev bağlanır, `cerezler.md` satırı girer, `BEKLEYEN` boşalır (`docs/istekler/tez-danismani-kurum-secimi.md`).
+  Veri gelince o işlev bağlanır, `cerezler.md` satırı girer, `BEKLEYEN` boşalır (yapıldı, tez-danismani/kurum-kurallari).
 - Yeni soru eklerken `yol.soru.ekran.*.bitis` zorunludur; başkasını bekliyorsa `KIM` tablosuna girer (`yol-sorusu.ts`). Yeni aşama
   `asamaSonu` ve `takildim.asama` ister. `ilk-giris.test.ts` denetler.
 - Doktorada dersler bitmiş, yeterlik açıksa `simdiki` konuyu atlar. ADR-0048'e işlendi.

@@ -156,7 +156,8 @@ export function kuralGorunumu(k: KurumBilgisi, alan: Alan, d: Duzey): KuralGorun
 
 /** What a limit may be calculated from. */
 export type Sinir =
-  | { t: 'ulusal' }
+  /** `madde`: the university writes the same number, in this article of its own text. */
+  | { t: 'ulusal'; madde?: string }
   /** The university is unclear, says it in another way or parts its students: the national number is shown as the national one. */
   | { t: 'metin' }
   | { t: 'universite'; n: number; madde: string }
@@ -183,7 +184,7 @@ export function sinir(k: KurumBilgisi | null, alan: Alan, d: Duzey, birim: 'yari
     const n = ilk.sayi ?? 0;
     // The same number is the national rule, which the pages already state with its article.
     return gecerli && ULUSAL[alan]?.[d]?.[0] === n
-      ? { t: 'ulusal' }
+      ? { t: 'ulusal', madde: ilk.madde }
       : { t: 'universite', n, madde: ilk.madde };
   }
   return { t: gecerli ? 'metin' : 'yok' };
