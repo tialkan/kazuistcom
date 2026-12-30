@@ -387,7 +387,7 @@
       "sure": "her yarıyıl başında",
       "sonuc": "Yenilemediğiniz dönem azami sürenizden sayılır ve o dönem öğrencilik haklarından yararlanamazsınız.",
       "alinti": "Öğrenci, her yarıyıl başında kaydını yenilemek zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -397,9 +397,9 @@
       "ne": "Kayıt yenilemediğiniz dönemler azami öğrenim sürenizden sayılır.",
       "alinti": "Kayıt yenilenmeyen dönemler azami öğrenim süresinden sayılır.",
       "hucre": [
-        "normalSure.yl",
-        "normalSure.dr",
-        "normalSure.drl",
+        "herYariyil.yl",
+        "herYariyil.dr",
+        "herYariyil.drl",
         "azamiSure.yl",
         "azamiSure.dr",
         "azamiSure.drl"
@@ -412,7 +412,7 @@
       "tur": "yapamaz",
       "ne": "Kaydınızı yenilemediğiniz dönemde öğrencilik haklarından yararlanamazsınız.",
       "alinti": "Öğrenci, kaydını yenilemediği dönemde öğrencilik haklarından yararlanamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -421,7 +421,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramazsınız; tezsiz yüksek lisans programları bu yasağın dışındadır.",
       "alinti": "Tezsiz yüksek lisans programları dışında, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -440,7 +440,7 @@
       "ne": "Örgün programda teorik ve uygulamalı derslerin en az %70’ine devam etmek zorundasınız.",
       "kime": "örgün program öğrencisi",
       "alinti": "Örgün programlarda teorik ve uygulamalı derslere devam zorunluluğu en az %70’tir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -450,7 +450,7 @@
       "ne": "Haklı bir nedeniniz olsa bile devam koşulunu sağlamaz ve/veya uygulamalardan başarılı olamazsanız dersin dönem sonu sınavına giremezsiniz.",
       "kime": "örgün program öğrencisi",
       "alinti": "Bir dersten Senato tarafından belirlenmiş haklı ve geçerli nedenlerden kaynaklı olsa dahi devam koşulunu yerine getirmeyen ve/veya uygulamalardan başarılı olamayan öğrenci, o dersin dönem sonu sınavına giremez.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -459,7 +459,7 @@
       "tur": "hak",
       "ne": "Üniversiteyi veya Türkiye’yi temsilen Enstitü Yönetim Kurulunca görevlendirilirseniz, Rektörlük onayından sonra bu süre için izinli sayılırsınız.",
       "alinti": "Ancak Enstitü Yönetim Kurulu tarafından Üniversiteyi veya Türkiye’yi temsilen görevlendirilen bir öğrenci, Rektörlük onayından sonra bu süreler içinde izinli sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -548,7 +548,7 @@
       "tur": "hak",
       "ne": "Lisansüstü derslerde notunuz CC’nin altında veya YZ ise bütünleme sınavı hakkınız vardır.",
       "alinti": "Herhangi bir yarıyıl sonunda, lisansüstü programlardaki derslerde CC’nin altı ve YZ harf notu;",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -567,7 +567,7 @@
       "tur": "hak",
       "ne": "Doktora ve bilimsel hazırlık derslerinizde notunuz CC’nin altında veya YZ ise bütünleme sınavı hakkınız vardır.",
       "alinti": "bilimsel hazırlık programından ders alan doktora ve sanatta yeterlik öğrencisinin aldığı derslerden CC’nin altı ve YZ harf notu alanlar ile dönem sonu sınavına girme koşulunu sağladığı hâlde sınava girmeyen öğrencilere her ders için bütünleme sınav hakkı verilir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -576,7 +576,7 @@
       "tur": "hak",
       "ne": "Dönem sonu sınavına girme koşulunu sağlayıp sınava girmediyseniz de bütünleme hakkınız vardır.",
       "alinti": "dönem sonu sınavına girme koşulunu sağladığı hâlde sınava girmeyen öğrencilere her ders için bütünleme sınav hakkı verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -585,7 +585,7 @@
       "tur": "yapamaz",
       "ne": "Seminer, yeterlik, tez önerisi, tez, uzmanlık alan dersi, laboratuvar, atölye, proje gibi dönem içi çalışmayla notlanan derslerin bütünlemesi yoktur.",
       "alinti": "Laboratuvar, uygulama, atölye ve stüdyo dersleriyle dönem içi projeler, seminer, yeterlik, tez önerisi, tez, uzmanlık alan dersi, bitirme projeleri gibi dönem içinde yapılan uygulamalara/çalışmalara göre dönem sonu sınav notu verilen dersler için bütünleme sınavı yapılmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl", "seminer.yl", "seminer.dr", "seminer.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl", "seminer.yl", "seminer.dr", "seminer.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -640,7 +640,7 @@
       "tur": "hak",
       "ne": "Ara sınava ya da bütünlemesi olmayan dönem sonu sınavına haklı ve geçerli nedenle giremezseniz Enstitü Yönetim Kurulu kararıyla mazeret sınavı hakkı alırsınız.",
       "alinti": "Bütünleme sınav hakkı verilmeyen dönem sonu ve dönem içinde yapılan ara sınavdan/sınavlardan herhangi birine Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak katılamayan öğrenciye Enstitü Yönetim Kurulu kararıyla mazeret sınav hakkı verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -650,7 +650,7 @@
       "ne": "Mazeret sınavı için mazeret belgenizi ekleyip dilekçeyle Enstitü Müdürlüğüne başvurmak zorundasınız.",
       "sure": "sınavların sona erdiği tarihi izleyen üç iş günü içinde",
       "alinti": "Mazeret sınavına girmek isteyen öğrenci, sınavların sona erdiği tarihi izleyen üç iş günü içinde mazeretini gösterir belgenin ekli olduğu bir dilekçe ile Enstitü Müdürlüğüne başvurmak zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -659,7 +659,7 @@
       "tur": "yapamaz",
       "ne": "Bütünlemesi yapılan derslerde, nedeniniz ne olursa olsun dönem sonu ve bütünleme sınavı için mazeret sınavına giremezsiniz.",
       "alinti": "Bütünleme sınavı yapılan derslerde; her ne sebeple olursa olsun dönem sonu sınavı ve bütünleme sınavı için mazeret sınavı yapılmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -733,7 +733,7 @@
       "tur": "yapamaz",
       "ne": "Devam koşulunu sağlamazsanız DZ notu alır ve dönem sonu sınavına giremezsiniz; DZ, FF veya YZ ile eşdeğerdir.",
       "alinti": "a) DZ (Devamsız) harf notu; devam koşulunu sağlayamayan öğrenciye verilir. Bu öğrenci, dönem sonu sınavına giremez. DZ harf notu, FF veya YZ harf notuyla eşdeğerdir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -743,7 +743,7 @@
       "ne": "Bütünlemesi olmayan dersten EK (eksik) notu aldıysanız eksiklerinizi tamamlamak zorundasınız.",
       "sure": "bütünleme sınavına kadar",
       "alinti": "Bütünleme sınavı hakkı olmayan dersten EK harf notu verilen öğrenci; eksiklerini, bütünleme sınavına kadar tamamlamak zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -753,7 +753,7 @@
       "ne": "Eksiklerinizi tamamlasanız da tamamlamasanız da EK notunuz, Enstitü Yönetim Kurulunca yeni bir harf notuna dönüştürülür.",
       "sure": "bütünleme sınavları harf notlarının teslimi için son tarihe kadar",
       "alinti": "tamamlayan öğrencinin de tamamlayamayan öğrencinin de EK harf notu, ders sorumlusunun önerisiyle bütünleme sınavları harf notlarının teslimi için son tarihe kadar Enstitü Yönetim Kurulu tarafından, o dersin harf notu aralıklarına göre yeni bir harf notuna dönüştürülür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -781,7 +781,7 @@
       "ne": "Danışmanınızın onayını almak koşuluyla ders değiştirebilir, bırakabilir veya yeni derse kaydolabilirsiniz.",
       "sure": "ilgili dönemin ekle/sil haftası içinde",
       "alinti": "Öğrenci; danışmanının onayını almak koşuluyla ilgili dönemin ekle/sil haftası içinde ders değiştirebilir, ders bırakabilir veya yeni derse/derslere kaydolabilir.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -828,7 +828,7 @@
       "tur": "sonuc",
       "ne": "Tekrar ettiğiniz dersin son notu ortalamaya girer; seçmeli yerine başka ders aldıysanız son alınan dersin kredisi ve notu esas alınır.",
       "alinti": "başarısızlıktan dolayı tekrar edilen veya başarılı olunup GNO’yu yükseltmek amacıyla tekrar alınan zorunlu bir dersin en son kredisi ve harf notu; seçmeli bir dersin tekrarı veya o dersin yerine başka bir dersin alınması durumunda ise en son alınan dersin kredisi ve harf notu esas alınır.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -837,7 +837,7 @@
       "tur": "hak",
       "ne": "Başarılı olduğunuz bir dersi genel not ortalamanızı yükseltmek için yeniden alabilirsiniz.",
       "alinti": "başarısızlıktan dolayı tekrar edilen veya başarılı olunup GNO’yu yükseltmek amacıyla tekrar alınan zorunlu bir dersin en son kredisi ve harf notu;",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",
@@ -876,7 +876,7 @@
       "ne": "Sınav sonucuna yalnız maddi hata nedeniyle, Enstitü Müdürlüğüne dilekçe vererek itiraz edebilirsiniz.",
       "sure": "sonuçların öğrenci bilişim sisteminde ilanını izleyen beş iş günü içinde",
       "alinti": "Sınav sonuçlarına itiraz; sadece maddi hata nedeniyle sınav sonuçlarının Üniversitenin öğrenci bilişim sisteminde ilanını izleyen beş iş günü içinde, Enstitü Müdürlüğüne dilekçeyle yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "anadolu-yonetmelik",

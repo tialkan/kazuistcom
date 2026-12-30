@@ -63,7 +63,7 @@
       "tur": "yapamaz",
       "ne": "Tezsiz yüksek lisans hariç, aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -74,7 +74,7 @@
       "sure": "akademik takvimde belirtilen süreler içinde",
       "sonuc": "Yenilemezseniz o yarıyıl derslere ve sınavlara giremezsiniz.",
       "alinti": "Her öğrenci, akademik takvimde belirtilen süreler içinde ders alma işlemlerini tamamlayarak ilgili yarıyıl için kaydını yeniler.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -83,7 +83,7 @@
       "tur": "yapamaz",
       "ne": "Kaydınızı süresinde yenilemezseniz o yarıyıl derslere ve sınavlara giremezsiniz.",
       "alinti": "Belirtilen sürede kaydını yenilemeyen öğrenci, o yarıyılda derslere ve sınavlara giremez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -93,7 +93,7 @@
       "ne": "Senatonun kabul ettiği haklı ve geçerli bir mazeretiniz yoksa her yarıyıl kaydınızı yenilemek zorundasınız.",
       "sure": "her yarıyıl",
       "alinti": "Öğrencinin, Senato tarafından kabul edilen haklı ve geçerli nedenlere dayalı bir mazereti yoksa her yarıyılda kaydını yenilemek zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -103,7 +103,7 @@
       "ne": "Mazeretle kaydınızı yenileyemediyseniz, mazeretinizi enstitü yönetim kurulu kabul ederse ek sürede yenileyebilirsiniz.",
       "sure": "akademik takvimde belirlenen ek süre içinde",
       "alinti": "Mazereti sebebiyle kaydını belirlenen süre içinde yenilemeyen öğrenci, mazereti enstitü yönetim kurulu tarafından kabul edildiği takdirde akademik takvimde belirlenen ek süre içinde kaydını yenileyebilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -113,9 +113,9 @@
       "ne": "Kayıt yenilemediğiniz yarıyıl öğrenim sürenizden sayılır.",
       "alinti": "Öğrencinin kayıt yenilemediği yarıyıl öğrenim süresinden sayılır.",
       "hucre": [
-        "normalSure.yl",
-        "normalSure.dr",
-        "normalSure.drl",
+        "herYariyil.yl",
+        "herYariyil.dr",
+        "herYariyil.drl",
         "azamiSure.yl",
         "azamiSure.dr",
         "azamiSure.drl"
@@ -128,7 +128,7 @@
       "tur": "yapmali",
       "ne": "Yarıyıl ders kaydınızı siz ve danışmanınız onaylarsınız; kayıt ancak iki onaydan sonra geçerlidir.",
       "alinti": "Yarıyıl ders kaydı, öğrenci ve danışman tarafından onaylandıktan sonra geçerlidir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -137,7 +137,7 @@
       "tur": "yapmali",
       "ne": "Program süresini aşarsanız 2547 sayılı Kanunun 46. maddesine göre katkı payı ya da öğrenim ücreti ödersiniz.",
       "alinti": "Program süresini aşan öğrenciler 2547 sayılı Yükseköğretim Kanununun 46 ncı maddesi hükümlerine göre katkı payı veya öğrenim ücreti öder.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -147,7 +147,7 @@
       "ne": "Kaydınızı tamamladıysanız ders ekleyip bırakabilirsiniz; bunu danışmanınızla, danışmanınız yoksa ana bilim/bilim dalı başkanıyla birlikte yaparsınız.",
       "sure": "akademik takvimdeki ders ekle-bırak tarihlerinde",
       "alinti": "Yarıyıl kaydını tamamlamış olan öğrenci, akademik takvimde belirtilen ders ekle-bırak tarihlerinde ders ekleme, bırakma işlemlerini danışmanı, danışmanı atanmayan öğrenciler ise danışmanı atanıncaya kadar ana bilim/bilim dalı başkanı ile birlikte yapar ve ders kayıt onayını alır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -156,7 +156,7 @@
       "tur": "yapmali",
       "ne": "Ders ekleme ve bırakmadan sonra ders kayıt onayını alırsınız.",
       "alinti": "Yarıyıl kaydını tamamlamış olan öğrenci, akademik takvimde belirtilen ders ekle-bırak tarihlerinde ders ekleme, bırakma işlemlerini danışmanı, danışmanı atanmayan öğrenciler ise danışmanı atanıncaya kadar ana bilim/bilim dalı başkanı ile birlikte yapar ve ders kayıt onayını alır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -294,7 +294,7 @@
       "tur": "yapmali",
       "ne": "Zorunlu derslerinizi başarmakla yükümlüsünüz.",
       "alinti": "Öğrenci zorunlu derslerini başarmakla yükümlüdür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -303,7 +303,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz seçmeli dersi tekrar alabilir ya da yerine başka bir ders seçebilirsiniz.",
       "alinti": "Başarısız olduğu seçmeli bir dersi tekrar alabilir, yerine başka bir dersi seçebilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -321,7 +321,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten geçmek için en az CC alırsınız.",
       "alinti": "Öğrencinin ilgili dersten başarılı sayılabilmesi için yüksek lisansta başarı harf notu en az CC; doktora ve lisans sonrası doktora programlarında başarı harf notu en az CB olmak zorundadır.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -330,7 +330,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten geçmek için en az CB alırsınız.",
       "alinti": "Öğrencinin ilgili dersten başarılı sayılabilmesi için yüksek lisansta başarı harf notu en az CC; doktora ve lisans sonrası doktora programlarında başarı harf notu en az CB olmak zorundadır.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -339,7 +339,7 @@
       "tur": "sonuc",
       "ne": "Ham başarı puanınız 25,00'ın altındaysa doğrudan FF alır, dersten başarısız sayılırsınız.",
       "alinti": "Ham başarı puanı 25,00’ın altında olan öğrenci, doğrudan (FF) notu alarak o dersten başarısız sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -367,7 +367,7 @@
       "ne": "Eksik (E) notunuz süresinde düzeltilmezse FF'ye dönüşür.",
       "sure": "dönem ya da yıl sonu harf notlarının kesinleşmesini izleyen üç hafta içinde",
       "alinti": "3) E: Eksik, (Dönem sonu/yılsonu sınav başarı harf notlarının kesinleşmesini takip eden üç hafta içerisinde düzeltilmeyen (E) notu (FF)’ye dönüştürülür.)",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -385,7 +385,7 @@
       "tur": "sonuc",
       "ne": "Girmedi (G) ve devamsız (D) notları ortalamada FF gibi işlem görür.",
       "alinti": "(G) ve (D) notları (FF) notu işlemi görür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -424,7 +424,7 @@
       "tur": "sonuc",
       "ne": "Devam yükümlülüğünü ya da ders uygulaması koşullarını yerine getirmezseniz dönem sonu sınavına giremez, devamsız (D) sayılırsınız.",
       "alinti": "Derse devam yükümlülüklerini ya da ders uygulamalarına ilişkin koşulları yerine getirmediği için dönem sonu sınavına girme hakkını elde edemeyen öğrenciler devamsız (D) sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -433,7 +433,7 @@
       "tur": "yapamaz",
       "ne": "Sınav ve değerlendirme sonuçlarına maddi hata dışında itiraz edemezsiniz; yargı yolu açıktır.",
       "alinti": "Öğrenci kabulü, ara sınav, dönem sonu sınavı ve diğer değerlendirme sonuçlarına, yargı yolu açık olmak üzere maddi hatalar dışında itiraz edilemez.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -444,7 +444,7 @@
       "sure": "sonuçların ilanını izleyen en geç beş iş günü içinde",
       "sonuc": "Süresinde yapılmayan itiraz dikkate alınmaz.",
       "alinti": "Maddi hata itirazları, sınav sonuçlarının öğrenci bilgi sisteminde veya ilgili enstitü ağ sayfasında ilan edilmesini izleyen en geç beş iş günü içinde ilgili enstitü müdürlüklerine yazılı olarak yapılır. Süresi içinde yapılmayan itirazlar dikkate alınmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -1377,7 +1377,7 @@
       "sure": "yasal süreler içinde",
       "sonuc": "Bildirmezseniz size tebligat yapılmadığını ileri süremezsiniz.",
       "alinti": "öğrenciler yasal süreler içinde adres değişikliğini ilgili kamu kurumlarına bildirmekle yükümlüdür.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -1386,7 +1386,7 @@
       "tur": "yapamaz",
       "ne": "Adresinizi ya da değişikliğini bildirmediyseniz tebligat yapılmadığını ileri süremezsiniz.",
       "alinti": "Adresini veya değişiklikleri bildirmeyen öğrenciler kendilerine tebligat yapılmadığını iddia edemezler.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",
@@ -1395,7 +1395,7 @@
       "tur": "yapmali",
       "ne": "Öğrenci bilgi sisteminde kayıtlı ya da kayıtta beyan ettiğiniz e-posta adresine gelen iletileri takip edersiniz.",
       "alinti": "Öğrenciler, öğrenci işleri bilgi sistemine kayıtlı veya kayıt esnasında beyan edilen e-posta adresine gönderilen iletileri takip etmekle yükümlüdür.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "gazi-yonetmelik",

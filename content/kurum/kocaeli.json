@@ -31,6 +31,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyılda başarıyla bitirmeli, üniversitenin başarı koşullarını da sağlamalısınız; bitiremez ya da koşulları sağlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Yönetmelik bu başarı koşullarının neler olduğunu yazmıyor; enstitünüze sorun."],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -38,17 +41,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "22/2",
-            "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyılda başarıyla bitirmeli, üniversitenin başarı koşullarını da sağlamalısınız; bitiremez ya da koşulları sağlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Yönetmelik bu başarı koşullarının neler olduğunu yazmıyor; enstitünüze sorun.",
-              "Bir dersi geçmek için en az CB (75 puan) almalısınız; puanınız yukarı yuvarlanmaz.",
-              "Uzmanlık alan dersi dışında, teorik derslerin en az %70'ine, öbür derslerin en az %80'ine devam etmelisiniz; etmezseniz D (devamsız) notu alırsınız.",
-              "Sınavlara ve dönem içi değerlendirmelere girmezseniz E (eksik) notu alırsınız; eksiği dönem sonuna kadar gidermezseniz notunuz N (girmedi) olur.",
-              "Dönem sonu sınavına girebilme koşullarını ve not ağırlıklarını dersin öğretim üyesi belirler; dönem başında öğrenin.",
-              "Bir dersi tekrar ederseniz genel not ortalamanıza son notunuz girer; başarısız olduğunuz dersin notu ortalamaya katılmaz.",
-              "Notunuza itiraz etmek için sonuçların duyurulmasından itibaren yedi iş günü içinde enstitü müdürlüğüne dilekçe vermelisiniz.",
-              "İlk inceleme sonucuna da itiraz ederseniz, dersin öğretim üyesinin yer almadığı en az üç öğretim üyeli bir komisyon sınav evrakınızı yeniden inceler."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarı ile tamamlayamayan",
             "dayanaklar": [
@@ -59,63 +51,8 @@
               },
               {
                 "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/10",
-                "alinti": "75-79 CB"
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
                 "madde": "22/2",
                 "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarı ile tamamlayamayan veya bu süre içerisinde Üniversitenin ön gördüğü başarı koşullarını/ölçütlerini yerine getiremeyen"
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "a) Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/12",
-                "alinti": "Bir dersin dönem sonu başarı puanının hesaplanmasında, elde edilen puanın tam sayı kısmı alınarak harf notuna çevrilir, yuvarlama işlemi yapılmaz."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/6",
-                "alinti": "Derslere devam zorunluluğu, uzmanlık alan dersleri hariç teorik dersler için en az %70 ve diğer öğretim türleri için en az %80’dir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "b) D harf notu, devam koşullarını sağlamayan öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "c) E harf notu, yarıyıl içi ve yarıyıl sonu sınavları ile diğer değerlendirmelere girmeyen öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "e) N harf notu, E harf notu verilmesine neden olan eksiklik dönem sonuna kadar giderilmezse, ilgili dönem sonunda öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/7",
-                "alinti": "yarıyıl içi çalışmalarının türü, sayısı, yarıyıl sonu sınavına girebilme koşulları ile yarıyıl içi çalışmaları ve yarıyıl sonu sınavının başarı puanına katkısının hangi oranlarda olacağı, ilgili öğretim üyesi tarafından belirlenir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "19/3",
-                "alinti": "Genel not ortalamasında, tekrar edilen derslerden alınan en son harf notu esas alınır. Öğrencinin başarısız olduğu dersin notu ortalama hesabında dikkate alınmaz."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "18/1",
-                "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi iş günü içinde, mesai saati bitimine kadar bağlı olduğu enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının yeniden incelenmesini isteyebilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "18/1",
-                "alinti": "Öğrencinin itirazının devamı halinde, ilgili Enstitü Yönetim Kurulu kararı ile oluşturulan, sorumlu öğretim üyesinin dâhil olmadığı, ilgili alandan en az üç öğretim üyesinden oluşan bir komisyonca, cevap anahtarıyla ve/veya diğer sınav kâğıtları ve dokümanları ile karşılaştırmalı olarak yeniden inceleme yapılır."
               }
             ]
           }
@@ -127,6 +64,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla bitirmeli, üniversitenin istediği en az genel not ortalamasını da sağlamalısınız; bitiremez ya da ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Yönetmelik bu ortalamanın kaç olduğunu yazmıyor; enstitünüze sorun."],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -134,17 +74,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "31/2",
-            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla bitirmeli, üniversitenin istediği en az genel not ortalamasını da sağlamalısınız; bitiremez ya da ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Yönetmelik bu ortalamanın kaç olduğunu yazmıyor; enstitünüze sorun.",
-              "Bir dersi geçmek için en az CB (75 puan) almalısınız; puanınız yukarı yuvarlanmaz.",
-              "Uzmanlık alan dersi dışında, teorik derslerin en az %70'ine, öbür derslerin en az %80'ine devam etmelisiniz; etmezseniz D (devamsız) notu alırsınız.",
-              "Sınavlara ve dönem içi değerlendirmelere girmezseniz E (eksik) notu alırsınız; eksiği dönem sonuna kadar gidermezseniz notunuz N (girmedi) olur.",
-              "Dönem sonu sınavına girebilme koşullarını ve not ağırlıklarını dersin öğretim üyesi belirler; dönem başında öğrenin.",
-              "Bir dersi tekrar ederseniz genel not ortalamanıza son notunuz girer; başarısız olduğunuz dersin notu ortalamaya katılmaz.",
-              "Notunuza itiraz etmek için sonuçların duyurulmasından itibaren yedi iş günü içinde enstitü müdürlüğüne dilekçe vermelisiniz.",
-              "İlk inceleme sonucuna da itiraz ederseniz, dersin öğretim üyesinin yer almadığı en az üç öğretim üyeli bir komisyon sınav evrakınızı yeniden inceler."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora programı için gerekli kredili dersleri başarı ile tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır.",
             "dayanaklar": [
@@ -155,63 +84,8 @@
               },
               {
                 "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/10",
-                "alinti": "75-79 CB"
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
                 "madde": "31/2",
                 "alinti": "Doktora programı için gerekli kredili dersleri başarı ile tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "a) Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/12",
-                "alinti": "Bir dersin dönem sonu başarı puanının hesaplanmasında, elde edilen puanın tam sayı kısmı alınarak harf notuna çevrilir, yuvarlama işlemi yapılmaz."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/6",
-                "alinti": "Derslere devam zorunluluğu, uzmanlık alan dersleri hariç teorik dersler için en az %70 ve diğer öğretim türleri için en az %80’dir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "b) D harf notu, devam koşullarını sağlamayan öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "c) E harf notu, yarıyıl içi ve yarıyıl sonu sınavları ile diğer değerlendirmelere girmeyen öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "e) N harf notu, E harf notu verilmesine neden olan eksiklik dönem sonuna kadar giderilmezse, ilgili dönem sonunda öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/7",
-                "alinti": "yarıyıl içi çalışmalarının türü, sayısı, yarıyıl sonu sınavına girebilme koşulları ile yarıyıl içi çalışmaları ve yarıyıl sonu sınavının başarı puanına katkısının hangi oranlarda olacağı, ilgili öğretim üyesi tarafından belirlenir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "19/3",
-                "alinti": "Genel not ortalamasında, tekrar edilen derslerden alınan en son harf notu esas alınır. Öğrencinin başarısız olduğu dersin notu ortalama hesabında dikkate alınmaz."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "18/1",
-                "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi iş günü içinde, mesai saati bitimine kadar bağlı olduğu enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının yeniden incelenmesini isteyebilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "18/1",
-                "alinti": "Öğrencinin itirazının devamı halinde, ilgili Enstitü Yönetim Kurulu kararı ile oluşturulan, sorumlu öğretim üyesinin dâhil olmadığı, ilgili alandan en az üç öğretim üyesinden oluşan bir komisyonca, cevap anahtarıyla ve/veya diğer sınav kâğıtları ve dokümanları ile karşılaştırmalı olarak yeniden inceleme yapılır."
               }
             ]
           }
@@ -223,6 +97,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla bitirmeli, üniversitenin istediği en az genel not ortalamasını da sağlamalısınız; bitiremez ya da ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Yönetmelik bu ortalamanın kaç olduğunu yazmıyor; enstitünüze sorun."],
+            "oncelikli": 0,
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -230,17 +107,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "31/2",
-            "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla bitirmeli, üniversitenin istediği en az genel not ortalamasını da sağlamalısınız; bitiremez ya da ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Yönetmelik bu ortalamanın kaç olduğunu yazmıyor; enstitünüze sorun.",
-              "Bir dersi geçmek için en az CB (75 puan) almalısınız; puanınız yukarı yuvarlanmaz.",
-              "Uzmanlık alan dersi dışında, teorik derslerin en az %70'ine, öbür derslerin en az %80'ine devam etmelisiniz; etmezseniz D (devamsız) notu alırsınız.",
-              "Sınavlara ve dönem içi değerlendirmelere girmezseniz E (eksik) notu alırsınız; eksiği dönem sonuna kadar gidermezseniz notunuz N (girmedi) olur.",
-              "Dönem sonu sınavına girebilme koşullarını ve not ağırlıklarını dersin öğretim üyesi belirler; dönem başında öğrenin.",
-              "Bir dersi tekrar ederseniz genel not ortalamanıza son notunuz girer; başarısız olduğunuz dersin notu ortalamaya katılmaz.",
-              "Notunuza itiraz etmek için sonuçların duyurulmasından itibaren yedi iş günü içinde enstitü müdürlüğüne dilekçe vermelisiniz.",
-              "İlk inceleme sonucuna da itiraz ederseniz, dersin öğretim üyesinin yer almadığı en az üç öğretim üyeli bir komisyon sınav evrakınızı yeniden inceler."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora programı için gerekli kredili dersleri başarı ile tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır.",
             "dayanaklar": [
@@ -251,63 +117,8 @@
               },
               {
                 "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/10",
-                "alinti": "75-79 CB"
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
                 "madde": "31/2",
                 "alinti": "Doktora programı için gerekli kredili dersleri başarı ile tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "a) Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/12",
-                "alinti": "Bir dersin dönem sonu başarı puanının hesaplanmasında, elde edilen puanın tam sayı kısmı alınarak harf notuna çevrilir, yuvarlama işlemi yapılmaz."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/6",
-                "alinti": "Derslere devam zorunluluğu, uzmanlık alan dersleri hariç teorik dersler için en az %70 ve diğer öğretim türleri için en az %80’dir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "b) D harf notu, devam koşullarını sağlamayan öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "c) E harf notu, yarıyıl içi ve yarıyıl sonu sınavları ile diğer değerlendirmelere girmeyen öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/11",
-                "alinti": "e) N harf notu, E harf notu verilmesine neden olan eksiklik dönem sonuna kadar giderilmezse, ilgili dönem sonunda öğrencilere verilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "16/7",
-                "alinti": "yarıyıl içi çalışmalarının türü, sayısı, yarıyıl sonu sınavına girebilme koşulları ile yarıyıl içi çalışmaları ve yarıyıl sonu sınavının başarı puanına katkısının hangi oranlarda olacağı, ilgili öğretim üyesi tarafından belirlenir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "19/3",
-                "alinti": "Genel not ortalamasında, tekrar edilen derslerden alınan en son harf notu esas alınır. Öğrencinin başarısız olduğu dersin notu ortalama hesabında dikkate alınmaz."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "18/1",
-                "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi iş günü içinde, mesai saati bitimine kadar bağlı olduğu enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının yeniden incelenmesini isteyebilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "18/1",
-                "alinti": "Öğrencinin itirazının devamı halinde, ilgili Enstitü Yönetim Kurulu kararı ile oluşturulan, sorumlu öğretim üyesinin dâhil olmadığı, ilgili alandan en az üç öğretim üyesinden oluşan bir komisyonca, cevap anahtarıyla ve/veya diğer sınav kâğıtları ve dokümanları ile karşılaştırmalı olarak yeniden inceleme yapılır."
               }
             ]
           }
@@ -321,6 +132,13 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç en az dört yarıyıldır; en çok altı yarıyılda bitirmelisiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
+            "kosullar": [
+              "Dördüncü yarıyıl sonunda mezun olmak için kredili derslerinizi ve seminerinizi bitirmeli, tezde en az bir dönem geçirmeli ve 120 AKTS'yi tamamlamalısınız.",
+              "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
+              "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız."
+            ],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -328,15 +146,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "22/1",
-            "ozet": "Programın süresi, bilimsel hazırlık hariç en az dört yarıyıldır; en çok altı yarıyılda bitirmelisiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
-            "kosullar": [
-              "Her yarıyıl akademik takvimdeki süre içinde kaydınızı yenilemelisiniz; danışmanınızın bunu öğrenci bilgi sisteminde onaylaması da gerekir.",
-              "Ders eklemek, bırakmak ya da değiştirmek için de takvimdeki süreye uymalı, anabilim dalınızın ve danışmanınızın onayını almalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
-              "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
-              "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız.",
-              "Dördüncü yarıyıl sonunda mezun olmak için kredili derslerinizi ve seminerinizi bitirmeli, tezde en az bir dönem geçirmeli ve 120 AKTS'yi tamamlamalısınız."
-            ],
             "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın en az dört yarıyıl olup, program en çok altı yarıyılda tamamlanır.",
             "dayanaklar": [
               {
@@ -351,21 +160,6 @@
               },
               {
                 "kaynak": "kocaeli-yonetmelik",
-                "madde": "15/2",
-                "alinti": "Öğrencilerin, her yarıyıl, akademik takvimde belirlenen süre içerisinde kayıt yenilemeleri ve bu işlemin ilgili danışmanlar tarafından öğrenci bilgi sisteminde onaylanması gerekir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "15/3",
-                "alinti": "Akademik takvimde belirlenen süre içinde anabilim/anasanat dalı ve danışman onayı ile ders değişikliği, ders ekleme ve ders bırakma işlemleri yapılabilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "51/1",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
                 "madde": "47/1",
                 "alinti": "Üniversite ile yurt dışında bir üniversite arasında yapılan Erasmus ve benzeri anlaşmalar uyarınca, öğrenci değişimi programı çerçevesinde yurt dışındaki üniversitelere bir veya iki yarıyıl süreyle öğrenci gönderilebilir veya kabul edilebilir."
               },
@@ -394,6 +188,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; en çok on iki yarıyılda bitirmelisiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
+            "kosullar": [
+              "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
+              "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız."
+            ],
+            "oncelikli": 0,
             "sayi": 8,
             "birim": "yariyil",
             "kod": null,
@@ -401,35 +201,12 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "31/1",
-            "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; en çok on iki yarıyılda bitirmelisiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
-            "kosullar": [
-              "Her yarıyıl akademik takvimdeki süre içinde kaydınızı yenilemelisiniz; danışmanınızın bunu öğrenci bilgi sisteminde onaylaması da gerekir.",
-              "Ders eklemek, bırakmak ya da değiştirmek için de takvimdeki süreye uymalı, anabilim dalınızın ve danışmanınızın onayını almalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
-              "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
-              "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız."
-            ],
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup, azami tamamlama süresi on iki yarıyıl",
             "dayanaklar": [
               {
                 "kaynak": "kocaeli-yonetmelik",
                 "madde": "31/1",
                 "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup, azami tamamlama süresi on iki yarıyıl"
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "15/2",
-                "alinti": "Öğrencilerin, her yarıyıl, akademik takvimde belirlenen süre içerisinde kayıt yenilemeleri ve bu işlemin ilgili danışmanlar tarafından öğrenci bilgi sisteminde onaylanması gerekir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "15/3",
-                "alinti": "Akademik takvimde belirlenen süre içinde anabilim/anasanat dalı ve danışman onayı ile ders değişikliği, ders ekleme ve ders bırakma işlemleri yapılabilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "51/1",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
               },
               {
                 "kaynak": "kocaeli-yonetmelik",
@@ -461,6 +238,13 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır; en çok on dört yarıyılda bitirmelisiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
+            "kosullar": [
+              "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
+              "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız.",
+              "En az yedi dersinizi başardıysanız dilekçeyle yüksek lisansa geçebilirsiniz; danışmanınızın görüşü, kurulun onayı ve enstitü yönetim kurulu kararı gerekir."
+            ],
+            "oncelikli": 0,
             "sayi": 10,
             "birim": "yariyil",
             "kod": null,
@@ -468,15 +252,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "31/1",
-            "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır; en çok on dört yarıyılda bitirmelisiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
-            "kosullar": [
-              "Her yarıyıl akademik takvimdeki süre içinde kaydınızı yenilemelisiniz; danışmanınızın bunu öğrenci bilgi sisteminde onaylaması da gerekir.",
-              "Ders eklemek, bırakmak ya da değiştirmek için de takvimdeki süreye uymalı, anabilim dalınızın ve danışmanınızın onayını almalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
-              "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
-              "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız.",
-              "En az yedi dersinizi başardıysanız dilekçeyle yüksek lisansa geçebilirsiniz; danışmanınızın görüşü, kurulun onayı ve enstitü yönetim kurulu kararı gerekir."
-            ],
             "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup, azami tamamlama süresi on dört yarıyıldır.",
             "dayanaklar": [
               {
@@ -493,21 +268,6 @@
                 "kaynak": "kocaeli-yonetmelik",
                 "madde": "33/9",
                 "alinti": "Yüksek lisans programına geçiş, öğrencinin dilekçesi üzerine, danışmanının görüşü, anabilim dalı kurulunun onayı ve Enstitü Yönetim Kurulunun kararı ile gerçekleşir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "15/2",
-                "alinti": "Öğrencilerin, her yarıyıl, akademik takvimde belirlenen süre içerisinde kayıt yenilemeleri ve bu işlemin ilgili danışmanlar tarafından öğrenci bilgi sisteminde onaylanması gerekir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "15/3",
-                "alinti": "Akademik takvimde belirlenen süre içinde anabilim/anasanat dalı ve danışman onayı ile ders değişikliği, ders ekleme ve ders bırakma işlemleri yapılabilir."
-              },
-              {
-                "kaynak": "kocaeli-yonetmelik",
-                "madde": "51/1",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
               },
               {
                 "kaynak": "kocaeli-yonetmelik",
@@ -541,6 +301,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı, bilimsel hazırlık hariç en çok altı yarıyılda bitirmelisiniz. Bu süre içinde tezinizde başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+              "Bilimsel hazırlığa alındıysanız, yaz öğretimi hariç en çok iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılır. Bitiremezseniz ilişiğiniz kesilir.",
+              "Teziniz reddedilirse, dalınızda tezsiz program varsa ve ücretini öderseniz, isteğinizle bir yarıyıl ek sürede tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Bu ek sürede tezsiz programın ders, proje ve öbür gereklerini tamamlayamazsanız ilişiğiniz kesilir.",
+              "Hazırlık derslerini başarıyla bitirmeden yüksek lisans dersi alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez.",
+              "Hazırlıkta koşullu geçilen dersler başarısız sayılır; devam ve sınavlarda, dersi aldığınız programın kuralları uygulanır.",
+              "Yatay geçiş yaparsanız size ek süre verilmez; tez aşamasına geldiyseniz yatay geçiş yapamazsınız."
+            ],
+            "oncelikli": 4,
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -548,16 +319,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "22/1",
-            "ozet": "Programı, bilimsel hazırlık hariç en çok altı yarıyılda bitirmelisiniz. Bu süre içinde tezinizde başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
-            "kosullar": [
-              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
-              "Yatay geçiş yaparsanız size ek süre verilmez; tez aşamasına geldiyseniz yatay geçiş yapamazsınız.",
-              "Bilimsel hazırlığa alındıysanız, yaz öğretimi hariç en çok iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılır. Bitiremezseniz ilişiğiniz kesilir.",
-              "Hazırlık derslerini başarıyla bitirmeden yüksek lisans dersi alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez.",
-              "Hazırlıkta koşullu geçilen dersler başarısız sayılır; devam ve sınavlarda, dersi aldığınız programın kuralları uygulanır.",
-              "Teziniz reddedilirse, dalınızda tezsiz program varsa ve ücretini öderseniz, isteğinizle bir yarıyıl ek sürede tezsiz yüksek lisans diploması alabilirsiniz.",
-              "Bu ek sürede tezsiz programın ders, proje ve öbür gereklerini tamamlayamazsanız ilişiğiniz kesilir."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın en az dört yarıyıl olup, program en çok altı yarıyılda tamamlanır.",
             "dayanaklar": [
@@ -626,6 +387,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on iki yarıyılda bitirmelisiniz. Derslerinizi, yeterliğinizi ve tez önerinizi geçseniz bile tezinizi bu sürede bitiremezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+              "Bilimsel hazırlığa alındıysanız, yaz öğretimi hariç en çok iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılır. Bitiremezseniz ilişiğiniz kesilir.",
+              "Hazırlık derslerini başarıyla bitirmeden doktora dersi alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez.",
+              "Hazırlıkta koşullu geçilen dersler başarısız sayılır; devam ve sınavlarda, dersi aldığınız programın kuralları uygulanır.",
+              "Yatay geçiş yaparsanız size ek süre verilmez; tez aşamasına geldiyseniz yatay geçiş yapamazsınız."
+            ],
+            "oncelikli": 2,
             "sayi": 12,
             "birim": "yariyil",
             "kod": null,
@@ -633,14 +403,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "31/1",
-            "ozet": "Programı, bilimsel hazırlık hariç en çok on iki yarıyılda bitirmelisiniz. Derslerinizi, yeterliğinizi ve tez önerinizi geçseniz bile tezinizi bu sürede bitiremezseniz ilişiğiniz kesilir.",
-            "kosullar": [
-              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
-              "Yatay geçiş yaparsanız size ek süre verilmez; tez aşamasına geldiyseniz yatay geçiş yapamazsınız.",
-              "Bilimsel hazırlığa alındıysanız, yaz öğretimi hariç en çok iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılır. Bitiremezseniz ilişiğiniz kesilir.",
-              "Hazırlık derslerini başarıyla bitirmeden doktora dersi alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez.",
-              "Hazırlıkta koşullu geçilen dersler başarısız sayılır; devam ve sınavlarda, dersi aldığınız programın kuralları uygulanır."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup, azami tamamlama süresi on iki yarıyıl",
             "dayanaklar": [
@@ -704,6 +466,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on dört yarıyılda bitirmelisiniz. Derslerinizi, yeterliğinizi ve tez önerinizi geçseniz bile tezinizi bu sürede bitiremezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+              "Bilimsel hazırlığa alındıysanız, yaz öğretimi hariç en çok iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılır. Bitiremezseniz ilişiğiniz kesilir.",
+              "Hazırlık derslerini başarıyla bitirmeden doktora dersi alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez.",
+              "Hazırlıkta koşullu geçilen dersler başarısız sayılır; devam ve sınavlarda, dersi aldığınız programın kuralları uygulanır.",
+              "Yatay geçiş yaparsanız size ek süre verilmez; tez aşamasına geldiyseniz yatay geçiş yapamazsınız.",
+              "Tezde başarılı olamazsanız ve tezsiz yüksek lisansın yükümlülüklerini yerine getirmişseniz, isteğinizle tezsiz yüksek lisans diploması alırsınız."
+            ],
+            "oncelikli": 2,
             "sayi": 14,
             "birim": "yariyil",
             "kod": null,
@@ -711,15 +483,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "31/1",
-            "ozet": "Programı, bilimsel hazırlık hariç en çok on dört yarıyılda bitirmelisiniz. Derslerinizi, yeterliğinizi ve tez önerinizi geçseniz bile tezinizi bu sürede bitiremezseniz ilişiğiniz kesilir.",
-            "kosullar": [
-              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
-              "Yatay geçiş yaparsanız size ek süre verilmez; tez aşamasına geldiyseniz yatay geçiş yapamazsınız.",
-              "Bilimsel hazırlığa alındıysanız, yaz öğretimi hariç en çok iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılır. Bitiremezseniz ilişiğiniz kesilir.",
-              "Hazırlık derslerini başarıyla bitirmeden doktora dersi alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez.",
-              "Hazırlıkta koşullu geçilen dersler başarısız sayılır; devam ve sınavlarda, dersi aldığınız programın kuralları uygulanır.",
-              "Tezde başarılı olamazsanız ve tezsiz yüksek lisansın yükümlülüklerini yerine getirmişseniz, isteğinizle tezsiz yüksek lisans diploması alırsınız."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup, azami tamamlama süresi on dört yarıyıldır.",
             "dayanaklar": [
@@ -790,13 +553,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 1,
-            "birim": "yariyil",
-            "kod": null,
-            "yok": "ayni",
-            "uygulanir": null,
-            "kaynak": "kocaeli-yonetmelik",
-            "madde": "23/1",
             "ozet": "Anabilim dalı kurulu en geç birinci yarıyılın sonunda sizin için bir tez danışmanı önerir; danışmanınız enstitü yönetim kurulunun onayıyla atanır.",
             "kosullar": [
               "Danışmanınızı değiştirmek için enstitüye gerekçeli başvurmalısınız; öğretim üyesi de başvurabilir. Kararı enstitü yönetim kurulu verir.",
@@ -806,6 +562,14 @@
               "Emekli olan ya da başka üniversiteye geçen danışmanınız, tezinizde en az iki yarıyıl etkin çalıştıysa enstitü onayıyla danışmanlığınızı sürdürebilir.",
               "Teziniz gerektiriyorsa ikinci bir danışman atanabilir; bunun için önce tez konunuzun enstitü yönetim kurulunca onaylanması gerekir."
             ],
+            "oncelikli": 0,
+            "sayi": 1,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "23/1",
             "alinti": "en geç birinci yarıyılın sonunda her öğrenci için bir tez danışmanını ilgili enstitüye önerir.",
             "dayanaklar": [
               {
@@ -858,6 +622,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Çalışmak istediğiniz tez alanını ve danışmanı dilekçeyle anabilim dalı başkanlığına bildirmelisiniz; danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
+            "kosullar": [
+              "Danışmanınızı değiştirmek için enstitüye gerekçeli başvurmalısınız; kararı enstitü yönetim kurulu verir.",
+              "Danışmanınız daha önce en az bir yüksek lisans ya da tıpta uzmanlık tezi yönetip tamamlatmış olmalı, enstitünün özel koşullarını da taşımalıdır.",
+              "Yeni danışmanınız atanana kadar danışmanlığınızı anabilim dalı başkanı yapar.",
+              "Danışmanınız en az altı ay yurt dışına çıkarsa ikinci danışman belirlenir ya da tez konunuzla ilgili feragat formu şartıyla başka danışmana geçebilirsiniz.",
+              "Danışmanınız emekli olur ya da başka üniversiteye geçerse, en az üç başarılı tez izlemeniz varsa danışmanlığı enstitü onayıyla sürebilir ya da devredilebilir.",
+              "Teziniz gerektiriyorsa ikinci bir danışman atanır; bunun için önce tez önerisi savunmanızı başarmış olmanız gerekir."
+            ],
+            "oncelikli": 0,
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -865,15 +639,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "32/1",
-            "ozet": "Çalışmak istediğiniz tez alanını ve danışmanı dilekçeyle anabilim dalı başkanlığına bildirmelisiniz; danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
-            "kosullar": [
-              "Danışmanınız daha önce en az bir yüksek lisans ya da tıpta uzmanlık tezi yönetip tamamlatmış olmalı, enstitünün özel koşullarını da taşımalıdır.",
-              "Danışmanınızı değiştirmek için enstitüye gerekçeli başvurmalısınız; kararı enstitü yönetim kurulu verir.",
-              "Yeni danışmanınız atanana kadar danışmanlığınızı anabilim dalı başkanı yapar.",
-              "Danışmanınız en az altı ay yurt dışına çıkarsa ikinci danışman belirlenir ya da tez konunuzla ilgili feragat formu şartıyla başka danışmana geçebilirsiniz.",
-              "Danışmanınız emekli olur ya da başka üniversiteye geçerse, en az üç başarılı tez izlemeniz varsa danışmanlığı enstitü onayıyla sürebilir ya da devredilebilir.",
-              "Teziniz gerektiriyorsa ikinci bir danışman atanır; bunun için önce tez önerisi savunmanızı başarmış olmanız gerekir."
-            ],
             "alinti": "tez danışmanı, Enstitü Yönetim Kurulu kararı ile en geç ikinci yarıyılın sonuna kadar atanır.",
             "dayanaklar": [
               {
@@ -931,6 +696,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Çalışmak istediğiniz tez alanını ve danışmanı dilekçeyle anabilim dalı başkanlığına bildirmelisiniz; danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
+            "kosullar": [
+              "Danışmanınızı değiştirmek için enstitüye gerekçeli başvurmalısınız; kararı enstitü yönetim kurulu verir.",
+              "Danışmanınız daha önce en az bir yüksek lisans ya da tıpta uzmanlık tezi yönetip tamamlatmış olmalı, enstitünün özel koşullarını da taşımalıdır.",
+              "Yeni danışmanınız atanana kadar danışmanlığınızı anabilim dalı başkanı yapar.",
+              "Danışmanınız en az altı ay yurt dışına çıkarsa ikinci danışman belirlenir ya da tez konunuzla ilgili feragat formu şartıyla başka danışmana geçebilirsiniz.",
+              "Danışmanınız emekli olur ya da başka üniversiteye geçerse, en az üç başarılı tez izlemeniz varsa danışmanlığı enstitü onayıyla sürebilir ya da devredilebilir.",
+              "Teziniz gerektiriyorsa ikinci bir danışman atanır; bunun için önce tez önerisi savunmanızı başarmış olmanız gerekir."
+            ],
+            "oncelikli": 0,
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -938,15 +713,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "32/1",
-            "ozet": "Çalışmak istediğiniz tez alanını ve danışmanı dilekçeyle anabilim dalı başkanlığına bildirmelisiniz; danışmanınız en geç ikinci yarıyılın sonuna kadar atanır.",
-            "kosullar": [
-              "Danışmanınız daha önce en az bir yüksek lisans ya da tıpta uzmanlık tezi yönetip tamamlatmış olmalı, enstitünün özel koşullarını da taşımalıdır.",
-              "Danışmanınızı değiştirmek için enstitüye gerekçeli başvurmalısınız; kararı enstitü yönetim kurulu verir.",
-              "Yeni danışmanınız atanana kadar danışmanlığınızı anabilim dalı başkanı yapar.",
-              "Danışmanınız en az altı ay yurt dışına çıkarsa ikinci danışman belirlenir ya da tez konunuzla ilgili feragat formu şartıyla başka danışmana geçebilirsiniz.",
-              "Danışmanınız emekli olur ya da başka üniversiteye geçerse, en az üç başarılı tez izlemeniz varsa danışmanlığı enstitü onayıyla sürebilir ya da devredilebilir.",
-              "Teziniz gerektiriyorsa ikinci bir danışman atanır; bunun için önce tez önerisi savunmanızı başarmış olmanız gerekir."
-            ],
             "alinti": "tez danışmanı, Enstitü Yönetim Kurulu kararı ile en geç ikinci yarıyılın sonuna kadar atanır.",
             "dayanaklar": [
               {
@@ -1006,6 +772,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez konunuzu danışmanınızla birlikte hazırlarsınız; danışmanınız konuyu, teze yazıldığınız yarıyılın başında anabilim dalı kuruluna sunar.",
+            "kosullar": [
+              "Tez çalışmasına kaydolmadan önce 40 AKTS'lik ders yükünü başarmış olmalısınız.",
+              "Tez konunuz, tez başlığınız ve bunlardaki değişiklikler için anabilim dalı kurulunun önerisi ve enstitü yönetim kurulunun kararı gerekir."
+            ],
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -1013,11 +785,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "23/1",
-            "ozet": "Tez konunuzu danışmanınızla birlikte hazırlarsınız; danışmanınız konuyu, teze yazıldığınız yarıyılın başında anabilim dalı kuruluna sunar.",
-            "kosullar": [
-              "Tez çalışmasına kaydolmadan önce 40 AKTS'lik ders yükünü başarmış olmalısınız.",
-              "Tez konunuz, tez başlığınız ve bunlardaki değişiklikler için anabilim dalı kurulunun önerisi ve enstitü yönetim kurulunun kararı gerekir."
-            ],
             "alinti": "Danışmanlığa atanan öğretim üyesi, öğrenci ile hazırlamış olduğu tez konusunu teze yazıldığı yarıyılın başında anabilim dalı kuruluna sunar.",
             "dayanaklar": [
               {
@@ -1073,6 +840,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmalısınız. Öneriniz reddedilirse bir hakkınız daha vardır; o savunmada da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız; bu durumda da bir hakkınız daha olur.",
+              "Savunma için enstitü müdürlüğüne dilekçe vermelisiniz; tarihi enstitü ilan eder.",
+              "Önerinizle ilgili yazılı raporu savunmadan en az on beş gün önce komite üyelerine ve enstitü müdürlüğüne vermelisiniz.",
+              "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
+              "Yeniden savunmaya, aynı danışmanla sürdürürseniz üç ay, danışmanınızı ve/veya tez konunuzu değiştirirseniz altı ay içinde girersiniz.",
+              "Teziniz şunlardan en az birini yapmalı: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek ya da bilinen bir yöntemi yeni bir alana uygulamak.",
+              "Yeni öneri hazırlamanız öğrenim sürenizi uzatmaz."
+            ],
+            "oncelikli": 1,
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1080,16 +858,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "35/1",
-            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmalısınız. Öneriniz reddedilirse bir hakkınız daha vardır; o savunmada da reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Savunma için enstitü müdürlüğüne dilekçe vermelisiniz; tarihi enstitü ilan eder.",
-              "Önerinizle ilgili yazılı raporu savunmadan en az on beş gün önce komite üyelerine ve enstitü müdürlüğüne vermelisiniz.",
-              "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız; bu durumda da bir hakkınız daha olur.",
-              "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
-              "Yeniden savunmaya, aynı danışmanla sürdürürseniz üç ay, danışmanınızı ve/veya tez konunuzu değiştirirseniz altı ay içinde girersiniz.",
-              "Yeni öneri hazırlamanız öğrenim sürenizi uzatmaz.",
-              "Teziniz şunlardan en az birini yapmalı: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek ya da bilinen bir yöntemi yeni bir alana uygulamak."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
             "dayanaklar": [
@@ -1143,6 +911,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmalısınız. Öneriniz reddedilirse bir hakkınız daha vardır; o savunmada da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız; bu durumda da bir hakkınız daha olur.",
+              "Savunma için enstitü müdürlüğüne dilekçe vermelisiniz; tarihi enstitü ilan eder.",
+              "Önerinizle ilgili yazılı raporu savunmadan en az on beş gün önce komite üyelerine ve enstitü müdürlüğüne vermelisiniz.",
+              "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
+              "Yeniden savunmaya, aynı danışmanla sürdürürseniz üç ay, danışmanınızı ve/veya tez konunuzu değiştirirseniz altı ay içinde girersiniz.",
+              "Teziniz şunlardan en az birini yapmalı: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek ya da bilinen bir yöntemi yeni bir alana uygulamak.",
+              "Yeni öneri hazırlamanız öğrenim sürenizi uzatmaz."
+            ],
+            "oncelikli": 1,
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1150,16 +929,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "35/1",
-            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmalısınız. Öneriniz reddedilirse bir hakkınız daha vardır; o savunmada da reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Savunma için enstitü müdürlüğüne dilekçe vermelisiniz; tarihi enstitü ilan eder.",
-              "Önerinizle ilgili yazılı raporu savunmadan en az on beş gün önce komite üyelerine ve enstitü müdürlüğüne vermelisiniz.",
-              "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız; bu durumda da bir hakkınız daha olur.",
-              "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
-              "Yeniden savunmaya, aynı danışmanla sürdürürseniz üç ay, danışmanınızı ve/veya tez konunuzu değiştirirseniz altı ay içinde girersiniz.",
-              "Yeni öneri hazırlamanız öğrenim sürenizi uzatmaz.",
-              "Teziniz şunlardan en az birini yapmalı: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek ya da bilinen bir yöntemi yeni bir alana uygulamak."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
             "dayanaklar": [
@@ -1215,6 +984,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Bir seminer vermeniz zorunludur; seminer başarılı ya da başarısız diye değerlendirilir. Seminerinizi dört yarıyıl sonunda başarıyla tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Seminerinizi herkese açık sunarsınız; öğrenciliğiniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
+            ],
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1222,10 +996,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "21/1",
-            "ozet": "Bir seminer vermeniz zorunludur; seminer başarılı ya da başarısız diye değerlendirilir. Seminerinizi dört yarıyıl sonunda başarıyla tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Seminerinizi herkese açık sunarsınız; öğrenciliğiniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi hariç en az yedi ders, bir seminer ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur.",
             "dayanaklar": [
@@ -1264,6 +1034,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "En az iki seminer almalısınız; bunların en az birini ders aşamasında seçmelisiniz.",
+            "kosullar": [
+              "Seminerinizi herkese açık sunarsınız; öğrenciliğiniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
+            ],
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1271,10 +1046,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "30/2",
-            "ozet": "En az iki seminer almalısınız; bunların en az birini ders aşamasında seçmelisiniz.",
-            "kosullar": [
-              "Seminerinizi herkese açık sunarsınız; öğrenciliğiniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
-            ],
             "alinti": "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi hariç en az yedi ders, en az iki seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur.",
             "dayanaklar": [
               {
@@ -1302,6 +1073,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "İki seminer almalısınız; bunların en az birini ders aşamasında seçmelisiniz.",
+            "kosullar": [
+              "Seminerinizi herkese açık sunarsınız; öğrenciliğiniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
+            ],
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1309,10 +1085,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "30/3",
-            "ozet": "İki seminer almalısınız; bunların en az birini ders aşamasında seçmelisiniz.",
-            "kosullar": [
-              "Seminerinizi herkese açık sunarsınız; öğrenciliğiniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
-            ],
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için, uzmanlık alan dersi hariç, on dört ders, iki seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 300 AKTS kredisinden oluşur.",
             "dayanaklar": [
               {
@@ -1356,13 +1128,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 7,
-            "birim": "ders",
-            "kod": null,
-            "yok": "ayni",
-            "uygulanir": null,
-            "kaynak": "kocaeli-yonetmelik",
-            "madde": "21/1",
             "ozet": "En az yedi ders almalısınız; seminer ile araştırma teknikleri ve yayın etiği dersi bu sayının dışındadır. Derslerinizin en az üçünü kabul edildiğiniz programdan almalısınız.",
             "kosullar": [
               "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersini de almak ve başarmak zorundasınız.",
@@ -1370,6 +1135,14 @@
               "Lisansta almadığınız lisans derslerinden en çok ikisini seçebilirsiniz; danışmanınızın ve anabilim dalı başkanlığının önerisi ile enstitü kararı gerekir.",
               "Başka yükseköğretim kurumlarından en fazla iki ders seçebilirsiniz; danışmanınızın ve anabilim dalı kurulunun önerisi ile enstitü kararı gerekir."
             ],
+            "oncelikli": 1,
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "21/1",
             "alinti": "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi hariç en az yedi ders, bir seminer ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur.",
             "dayanaklar": [
               {
@@ -1427,13 +1200,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 7,
-            "birim": "ders",
-            "kod": null,
-            "yok": "ayni",
-            "uygulanir": null,
-            "kaynak": "kocaeli-yonetmelik",
-            "madde": "30/2",
             "ozet": "En az yedi ders almalısınız; seminer ile araştırma teknikleri ve yayın etiği dersi bu sayının dışındadır. Derslerinizin en az üçünü kabul edildiğiniz programdan almalısınız.",
             "kosullar": [
               "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersini de almak ve başarmak zorundasınız.",
@@ -1441,6 +1207,14 @@
               "Başka yükseköğretim kurumlarından en fazla iki ders alabilirsiniz; danışmanınızın ve anabilim dalı başkanınızın önerisi ile enstitü onayı gerekir.",
               "Danışmanınızın önerisiyle lisans dersi de alabilirsiniz; ama bu dersler AKTS kazandırmaz."
             ],
+            "oncelikli": 1,
+            "sayi": 7,
+            "birim": "ders",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "30/2",
             "alinti": "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi hariç en az yedi ders, en az iki seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur.",
             "dayanaklar": [
               {
@@ -1498,6 +1272,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "On dört ders almalısınız; seminerler ve uzmanlık alan dersi bu sayının dışındadır. Derslerinizin en az üçünü kayıtlı olduğunuz programdan almalısınız.",
+            "kosullar": [
+              "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersini de almak ve başarmak zorundasınız.",
+              "Danışmanınız uzmanlık alan dersi açarsa almak zorundasınız; yazın da açılabilir. AKTS kazandırmaz, geçer ya da kalır diye değerlendirilir.",
+              "Yönetmelik araştırma teknikleri ve yayın etiği dersinin on dört derse sayılıp sayılmadığını yazmıyor; enstitünüze sorun.",
+              "Başka yükseköğretim kurumlarından en fazla dört ders alabilirsiniz; danışmanınızın ve anabilim dalı başkanınızın önerisi ile enstitü onayı gerekir.",
+              "Danışmanınızın önerisiyle lisans dersi de alabilirsiniz; ama bu dersler AKTS kazandırmaz."
+            ],
+            "oncelikli": 1,
             "sayi": 14,
             "birim": "ders",
             "kod": null,
@@ -1505,14 +1288,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "30/3",
-            "ozet": "On dört ders almalısınız; seminerler ve uzmanlık alan dersi bu sayının dışındadır. Derslerinizin en az üçünü kayıtlı olduğunuz programdan almalısınız.",
-            "kosullar": [
-              "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersini de almak ve başarmak zorundasınız.",
-              "Yönetmelik araştırma teknikleri ve yayın etiği dersinin on dört derse sayılıp sayılmadığını yazmıyor; enstitünüze sorun.",
-              "Danışmanınız uzmanlık alan dersi açarsa almak zorundasınız; yazın da açılabilir. AKTS kazandırmaz, geçer ya da kalır diye değerlendirilir.",
-              "Başka yükseköğretim kurumlarından en fazla dört ders alabilirsiniz; danışmanınızın ve anabilim dalı başkanınızın önerisi ile enstitü onayı gerekir.",
-              "Danışmanınızın önerisiyle lisans dersi de alabilirsiniz; ama bu dersler AKTS kazandırmaz."
-            ],
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için, uzmanlık alan dersi hariç, on dört ders, iki seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 300 AKTS kredisinden oluşur.",
             "dayanaklar": [
               {
@@ -1567,6 +1342,13 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Program toplam en az 120 AKTS'den oluşur; bir öğretim yılındaki yükü 60 AKTS'den az olamaz.",
+            "kosullar": [
+              "Bir yarıyılda 30 AKTS'lik ders alabilirsiniz; gerekirse danışmanınızın onayıyla bu miktar 1/3 oranında artırılabilir.",
+              "Dördüncü yarıyıl sonunda mezun olsanız da teziniz 60 AKTS sayılır.",
+              "Daha önce özel öğrenciyken geçtiğiniz dersler sayılabilir; ama bunlar almanız gereken toplam ders AKTS'sinin %40'ını geçemez."
+            ],
+            "oncelikli": 0,
             "sayi": 120,
             "birim": "akts",
             "kod": null,
@@ -1574,12 +1356,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "21/1",
-            "ozet": "Program toplam en az 120 AKTS'den oluşur; bir öğretim yılındaki yükü 60 AKTS'den az olamaz.",
-            "kosullar": [
-              "Bir yarıyılda 30 AKTS'lik ders alabilirsiniz; gerekirse danışmanınızın onayıyla bu miktar 1/3 oranında artırılabilir.",
-              "Dördüncü yarıyıl sonunda mezun olsanız da teziniz 60 AKTS sayılır.",
-              "Daha önce özel öğrenciyken geçtiğiniz dersler sayılabilir; ama bunlar almanız gereken toplam ders AKTS'sinin %40'ını geçemez."
-            ],
             "alinti": "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi hariç en az yedi ders, bir seminer ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur.",
             "dayanaklar": [
               {
@@ -1622,6 +1398,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Program toplam en az 240 AKTS'den oluşur; bir öğretim yılındaki yükü 60 AKTS'den az olamaz.",
+            "kosullar": [
+              "Bir yarıyılda 30 AKTS'lik ders alabilirsiniz; gerekirse danışmanınızın onayıyla bu miktar 1/3 oranında artırılabilir.",
+              "Daha önce özel öğrenciyken geçtiğiniz dersler sayılabilir; ama bunlar almanız gereken toplam ders AKTS'sinin %40'ını geçemez."
+            ],
+            "oncelikli": 0,
             "sayi": 240,
             "birim": "akts",
             "kod": null,
@@ -1629,11 +1411,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "30/2",
-            "ozet": "Program toplam en az 240 AKTS'den oluşur; bir öğretim yılındaki yükü 60 AKTS'den az olamaz.",
-            "kosullar": [
-              "Bir yarıyılda 30 AKTS'lik ders alabilirsiniz; gerekirse danışmanınızın onayıyla bu miktar 1/3 oranında artırılabilir.",
-              "Daha önce özel öğrenciyken geçtiğiniz dersler sayılabilir; ama bunlar almanız gereken toplam ders AKTS'sinin %40'ını geçemez."
-            ],
             "alinti": "Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi hariç en az yedi ders, en az iki seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur.",
             "dayanaklar": [
               {
@@ -1661,6 +1438,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Program toplam en az 300 AKTS'den oluşur.",
+            "kosullar": [
+              "Bir yarıyılda 30 AKTS'lik ders alabilirsiniz; gerekirse danışmanınızın onayıyla bu miktar 1/3 oranında artırılabilir.",
+              "Daha önce özel öğrenciyken geçtiğiniz dersler sayılabilir; ama bunlar almanız gereken toplam ders AKTS'sinin %40'ını geçemez."
+            ],
+            "oncelikli": 0,
             "sayi": 300,
             "birim": "akts",
             "kod": null,
@@ -1668,11 +1451,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "30/3",
-            "ozet": "Program toplam en az 300 AKTS'den oluşur.",
-            "kosullar": [
-              "Bir yarıyılda 30 AKTS'lik ders alabilirsiniz; gerekirse danışmanınızın onayıyla bu miktar 1/3 oranında artırılabilir.",
-              "Daha önce özel öğrenciyken geçtiğiniz dersler sayılabilir; ama bunlar almanız gereken toplam ders AKTS'sinin %40'ını geçemez."
-            ],
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için, uzmanlık alan dersi hariç, on dört ders, iki seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 300 AKTS kredisinden oluşur.",
             "dayanaklar": [
               {
@@ -1706,6 +1484,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz. Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınava girmek için araştırma teknikleri ve yayın etiği dersi hariç en az yedi dersi ve bir semineri başarıyla tamamlamış olmalısınız.",
+              "Ayrıca fen ve mühendislik ile sosyal bilimlerde en az 60, sağlık bilimlerinde en az 90 AKTS sağlamış olmalısınız.",
+              "Yeterliği geçseniz ve ders yükünüz bitmiş olsa bile komite ek ders isteyebilir; enstitü kararıyla belirlenen bu dersleri başarmak zorundasınız.",
+              "Ek dersler toplam ders AKTS yükünüzün 1/3'ünden fazla olamaz.",
+              "Sözlü sınava alınmak için önce yazılı sınavı geçmelisiniz; ikisinin her birinden en az CB (75 puan) almalısınız.",
+              "Sınav güz ve bahar yarıyıllarında, yılda iki kez yapılır."
+            ],
+            "oncelikli": 3,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1713,15 +1501,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "33/2",
-            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz. Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yine başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Sınava girmek için araştırma teknikleri ve yayın etiği dersi hariç en az yedi dersi ve bir semineri başarıyla tamamlamış olmalısınız.",
-              "Ayrıca fen ve mühendislik ile sosyal bilimlerde en az 60, sağlık bilimlerinde en az 90 AKTS sağlamış olmalısınız.",
-              "Sınav güz ve bahar yarıyıllarında, yılda iki kez yapılır.",
-              "Sözlü sınava alınmak için önce yazılı sınavı geçmelisiniz; ikisinin her birinden en az CB (75 puan) almalısınız.",
-              "Yeterliği geçseniz ve ders yükünüz bitmiş olsa bile komite ek ders isteyebilir; enstitü kararıyla belirlenen bu dersleri başarmak zorundasınız.",
-              "Ek dersler toplam ders AKTS yükünüzün 1/3'ünden fazla olamaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenciler en geç beşinci, lisans derecesi ile kabul edilen öğrenciler en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
             "dayanaklar": [
@@ -1780,6 +1559,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz. Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınava girmek için araştırma teknikleri ve yayın etiği dersi hariç en az yedi dersi ve bir semineri başarıyla tamamlamış olmalısınız.",
+              "Ayrıca fen ve mühendislik ile sosyal bilimlerde en az 60, sağlık bilimlerinde en az 90 AKTS sağlamış olmalısınız.",
+              "Yeterliği geçseniz ve ders yükünüz bitmiş olsa bile komite ek ders isteyebilir; enstitü kararıyla belirlenen bu dersleri başarmak zorundasınız.",
+              "Ek dersler toplam ders AKTS yükünüzün 1/3'ünden fazla olamaz.",
+              "Sözlü sınava alınmak için önce yazılı sınavı geçmelisiniz; ikisinin her birinden en az CB (75 puan) almalısınız.",
+              "Sınav güz ve bahar yarıyıllarında, yılda iki kez yapılır."
+            ],
+            "oncelikli": 3,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -1787,15 +1576,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "33/2",
-            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz. Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yine başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Sınava girmek için araştırma teknikleri ve yayın etiği dersi hariç en az yedi dersi ve bir semineri başarıyla tamamlamış olmalısınız.",
-              "Ayrıca fen ve mühendislik ile sosyal bilimlerde en az 60, sağlık bilimlerinde en az 90 AKTS sağlamış olmalısınız.",
-              "Sınav güz ve bahar yarıyıllarında, yılda iki kez yapılır.",
-              "Sözlü sınava alınmak için önce yazılı sınavı geçmelisiniz; ikisinin her birinden en az CB (75 puan) almalısınız.",
-              "Yeterliği geçseniz ve ders yükünüz bitmiş olsa bile komite ek ders isteyebilir; enstitü kararıyla belirlenen bu dersleri başarmak zorundasınız.",
-              "Ek dersler toplam ders AKTS yükünüzün 1/3'ünden fazla olamaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenciler en geç beşinci, lisans derecesi ile kabul edilen öğrenciler en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
             "dayanaklar": [
@@ -1860,6 +1640,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez izleme komiteniz güz ve bahar yarıyıllarında, yılda iki kez toplanır. Üst üste iki ya da aralıklı üç yarıyıl rapor vermez ya da başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Çalışmanızı komiteye sözlü sunarsınız. Raporu enstitüye vermez ya da verip sınavına girmezseniz o dönem başarısız sayılırsınız.",
+              "Yazılı raporunuzu toplantıdan en az beş iş günü önce komite üyelerine ve enstitü müdürlüğüne sunmalısınız.",
+              "Raporda o ana kadarki çalışmalarınız, ulusal ve uluslararası yayınlarınızın listesi ve sonraki dönemin planı yer almalıdır.",
+              "Sonuç tutanağını üç iş günü içinde, mesai bitimine kadar enstitü müdürlüğüne siz bildirmelisiniz.",
+              "Komiteniz, yeterliği geçmenizden sonra bir ay içinde kurulur: danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesi."
+            ],
+            "oncelikli": 1,
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -1867,14 +1656,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "35/4",
-            "ozet": "Tez izleme komiteniz güz ve bahar yarıyıllarında, yılda iki kez toplanır. Üst üste iki ya da aralıklı üç yarıyıl rapor vermez ya da başarısız bulunursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Yazılı raporunuzu toplantıdan en az beş iş günü önce komite üyelerine ve enstitü müdürlüğüne sunmalısınız.",
-              "Raporda o ana kadarki çalışmalarınız, ulusal ve uluslararası yayınlarınızın listesi ve sonraki dönemin planı yer almalıdır.",
-              "Çalışmanızı komiteye sözlü sunarsınız. Raporu enstitüye vermez ya da verip sınavına girmezseniz o dönem başarısız sayılırsınız.",
-              "Sonuç tutanağını üç iş günü içinde, mesai bitimine kadar enstitü müdürlüğüne siz bildirmelisiniz.",
-              "Komiteniz, yeterliği geçmenizden sonra bir ay içinde kurulur: danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesi."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Tez önerisi kabul edilen öğrenci için, tez izleme komitesi, güz ve bahar yarıyıllarında olmak üzere yılda iki kez toplanır.",
             "dayanaklar": [
@@ -1933,6 +1714,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez izleme komiteniz güz ve bahar yarıyıllarında, yılda iki kez toplanır. Üst üste iki ya da aralıklı üç yarıyıl rapor vermez ya da başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Çalışmanızı komiteye sözlü sunarsınız. Raporu enstitüye vermez ya da verip sınavına girmezseniz o dönem başarısız sayılırsınız.",
+              "Yazılı raporunuzu toplantıdan en az beş iş günü önce komite üyelerine ve enstitü müdürlüğüne sunmalısınız.",
+              "Raporda o ana kadarki çalışmalarınız, ulusal ve uluslararası yayınlarınızın listesi ve sonraki dönemin planı yer almalıdır.",
+              "Sonuç tutanağını üç iş günü içinde, mesai bitimine kadar enstitü müdürlüğüne siz bildirmelisiniz.",
+              "Komiteniz, yeterliği geçmenizden sonra bir ay içinde kurulur: danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesi."
+            ],
+            "oncelikli": 1,
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -1940,14 +1730,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "35/4",
-            "ozet": "Tez izleme komiteniz güz ve bahar yarıyıllarında, yılda iki kez toplanır. Üst üste iki ya da aralıklı üç yarıyıl rapor vermez ya da başarısız bulunursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Yazılı raporunuzu toplantıdan en az beş iş günü önce komite üyelerine ve enstitü müdürlüğüne sunmalısınız.",
-              "Raporda o ana kadarki çalışmalarınız, ulusal ve uluslararası yayınlarınızın listesi ve sonraki dönemin planı yer almalıdır.",
-              "Çalışmanızı komiteye sözlü sunarsınız. Raporu enstitüye vermez ya da verip sınavına girmezseniz o dönem başarısız sayılırsınız.",
-              "Sonuç tutanağını üç iş günü içinde, mesai bitimine kadar enstitü müdürlüğüne siz bildirmelisiniz.",
-              "Komiteniz, yeterliği geçmenizden sonra bir ay içinde kurulur: danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesi."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Tez önerisi kabul edilen öğrenci için, tez izleme komitesi, güz ve bahar yarıyıllarında olmak üzere yılda iki kez toplanır.",
             "dayanaklar": [
@@ -2012,6 +1794,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunmuş olmalısınız.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -2019,7 +1802,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/1",
-            "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunmuş olmalısınız.",
             "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulması gerekir.",
             "dayanaklar": [
               {
@@ -2037,6 +1819,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunmuş olmalısınız.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -2044,7 +1827,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/1",
-            "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunmuş olmalısınız.",
             "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulması gerekir.",
             "dayanaklar": [
               {
@@ -2064,6 +1846,13 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için şunlardan en az biri gerekir: makale, sunulmuş bildiri ya da tescilli patent. İlk yazar siz olmalı, danışmanınız da yazarlar arasında yer almalıdır.",
+            "kosullar": [
+              "Makale seçerseniz: ilgili alanda olmalı; hakemli bir dergide yayımlanmış ya da yayına kabul edilip DOI numarası almış olmalıdır.",
+              "Yayını yüksek lisans eğitiminiz sırasında yapmış olmalısınız.",
+              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+            ],
+            "oncelikli": 2,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2075,12 +1864,6 @@
             },
             "kaynak": "kocaeli-yonetmelik",
             "madde": "24/3",
-            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için şunlardan en az biri gerekir: makale, sunulmuş bildiri ya da tescilli patent. İlk yazar siz olmalı, danışmanınız da yazarlar arasında yer almalıdır.",
-            "kosullar": [
-              "Makale seçerseniz: ilgili alanda olmalı; hakemli bir dergide yayımlanmış ya da yayına kabul edilip DOI numarası almış olmalıdır.",
-              "Yayını yüksek lisans eğitiminiz sırasında yapmış olmalısınız.",
-              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
-            ],
             "alinti": "öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı; hakemli dergilerde yayımlanmış veya yayına kabul edilerek DOI numarası almış ilgili alanda en az bir makale veya sunulmuş bir bildiri veya tescil edilmiş bir patent gerekir.",
             "dayanaklar": [
               {
@@ -2114,6 +1897,18 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için SCI-Expanded, SSCI ya da AHCI'de taranan bir dergide en az bir araştırma makaleniz ve buna ek bir çalışmanız olmalıdır; ikisi birlikte gerekir.",
+            "kosullar": [
+              "Bu makalede ilk yazar siz olmalı, danışmanınız da yazarlar arasında yer almalıdır; makale yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
+              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
+              "Ek çalışma olarak şunlardan biri yeter: başka bir makale, bildiri, patent ya da projede görev.",
+              "Ek makale seçerseniz: ilk yazar siz, yazarlardan biri danışmanınız olmalı; ESCI ya da TR Dizin'deki bir dergide yayımlanmış ya da kabul edilip DOI almış olmalı.",
+              "Bildiri seçerseniz: ilk yazar siz, yazarlardan biri danışmanınız olmalı; bilimsel toplantıda sözlü sunulmuş ve tam metni yayımlanmış olmalı.",
+              "Patent seçerseniz tescilli olmalı; proje seçerseniz Senatonun uygun gördüğü, dış kaynakla fonlanan bir Ar-Ge projesinde en az bir yıl görev almalısınız.",
+              "SCI-Expanded, SSCI ya da AHCI'de aynı nitelikte birden fazla yayınınız varsa ek çalışmadan muafsınız.",
+              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+            ],
+            "oncelikli": 3,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2125,17 +1920,6 @@
             },
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/3",
-            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için SCI-Expanded, SSCI ya da AHCI'de taranan bir dergide en az bir araştırma makaleniz ve buna ek bir çalışmanız olmalıdır; ikisi birlikte gerekir.",
-            "kosullar": [
-              "Bu makalede ilk yazar siz olmalı, danışmanınız da yazarlar arasında yer almalıdır; makale yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
-              "Ek çalışma olarak şunlardan biri yeter: başka bir makale, bildiri, patent ya da projede görev.",
-              "Ek makale seçerseniz: ilk yazar siz, yazarlardan biri danışmanınız olmalı; ESCI ya da TR Dizin'deki bir dergide yayımlanmış ya da kabul edilip DOI almış olmalı.",
-              "Bildiri seçerseniz: ilk yazar siz, yazarlardan biri danışmanınız olmalı; bilimsel toplantıda sözlü sunulmuş ve tam metni yayımlanmış olmalı.",
-              "Patent seçerseniz tescilli olmalı; proje seçerseniz Senatonun uygun gördüğü, dış kaynakla fonlanan bir Ar-Ge projesinde en az bir yıl görev almalısınız.",
-              "SCI-Expanded, SSCI ya da AHCI'de aynı nitelikte birden fazla yayınınız varsa ek çalışmadan muafsınız.",
-              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
-            ],
             "alinti": "SCI-Expanded, SSCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi gerekir.",
             "dayanaklar": [
               {
@@ -2178,6 +1962,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez teslimi ve savunma için metin dört çalışma sayıyor: dizinli dergide araştırma makalesi, dergiye gönderilmiş araştırma makalesi, hakemli dergide çalışma ve bildiri. Hepsi mi gerekir, biri mi yeter, açık yazmıyor.",
+            "kosullar": [
+              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
+              "Metin koşulları alt alta sayıyor, hepsini mi birini mi istediğini açık yazmıyor; hepsini sağlamaya göre davranın ve enstitünüze sorun.",
+              "Dizinli makale: SCI-Expanded, ESCI, SSCI ya da AHCI'de taranan bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir araştırma makalesi.",
+              "Gönderilmiş makale: ESCI ya da SCI-Expanded dizinli bir dergiye yayın başvurusu yapılmış en az bir araştırma makalesi.",
+              "Hakemli dergide çalışma: SCI dizini dışındaki hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir çalışma.",
+              "Bildiri: bilimsel bir toplantıda sunulmuş, tam metni ya da özeti bildiri kitapçığında yayımlanmış çalışma.",
+              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+            ],
+            "oncelikli": 2,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2189,16 +1984,6 @@
             },
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/4",
-            "ozet": "Tez teslimi ve savunma için metin dört çalışma sayıyor: dizinli dergide araştırma makalesi, dergiye gönderilmiş araştırma makalesi, hakemli dergide çalışma ve bildiri. Hepsi mi gerekir, biri mi yeter, açık yazmıyor.",
-            "kosullar": [
-              "Metin koşulları alt alta sayıyor, hepsini mi birini mi istediğini açık yazmıyor; hepsini sağlamaya göre davranın ve enstitünüze sorun.",
-              "Dizinli makale: SCI-Expanded, ESCI, SSCI ya da AHCI'de taranan bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir araştırma makalesi.",
-              "Gönderilmiş makale: ESCI ya da SCI-Expanded dizinli bir dergiye yayın başvurusu yapılmış en az bir araştırma makalesi.",
-              "Hakemli dergide çalışma: SCI dizini dışındaki hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir çalışma.",
-              "Bildiri: bilimsel bir toplantıda sunulmuş, tam metni ya da özeti bildiri kitapçığında yayımlanmış çalışma.",
-              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
-            ],
             "alinti": "SCI-Expanded, ESCI, SSCI veya AHCI indekslerinde taranan dergilerde, yayımlanmış veya yayına kabul edilmiş, en az bir araştırma makalesi",
             "dayanaklar": [
               {
@@ -2236,6 +2021,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için SSCI, ESCI ya da AHCI'de taranan bir dergide en az bir araştırma makalesi ile bir bildiri birlikte gerekir. İkisinde de ilk yazar siz olmalısınız.",
+            "kosullar": [
+              "Bu dizinlerdeki dergilerde ilk yazar olduğunuz birden fazla yayınınız varsa bildiri koşulundan muafsınız.",
+              "Makaleniz yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
+              "Bildirinizi bilimsel bir toplantıda sözlü sunmuş olmalısınız; tam metni yayımlanmış olmalıdır.",
+              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
+              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+            ],
+            "oncelikli": 4,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2247,14 +2041,6 @@
             },
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/5",
-            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için SSCI, ESCI ya da AHCI'de taranan bir dergide en az bir araştırma makalesi ile bir bildiri birlikte gerekir. İkisinde de ilk yazar siz olmalısınız.",
-            "kosullar": [
-              "Makaleniz yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
-              "Bildirinizi bilimsel bir toplantıda sözlü sunmuş olmalısınız; tam metni yayımlanmış olmalıdır.",
-              "Bu dizinlerdeki dergilerde ilk yazar olduğunuz birden fazla yayınınız varsa bildiri koşulundan muafsınız.",
-              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
-            ],
             "alinti": "SSCI, ESCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi, b) Ulusal/uluslararası bilimsel toplantılarda sözlü olarak sunulan, öğrencinin ilk yazarı olduğu, tam metni yayınlanmış bildirisi",
             "dayanaklar": [
               {
@@ -2298,6 +2084,18 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için SCI-Expanded, SSCI ya da AHCI'de taranan bir dergide en az bir araştırma makaleniz ve buna ek bir çalışmanız olmalıdır; ikisi birlikte gerekir.",
+            "kosullar": [
+              "Bu makalede ilk yazar siz olmalı, danışmanınız da yazarlar arasında yer almalıdır; makale yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
+              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
+              "Ek çalışma olarak şunlardan biri yeter: başka bir makale, bildiri, patent ya da projede görev.",
+              "Ek makale seçerseniz: ilk yazar siz, yazarlardan biri danışmanınız olmalı; ESCI ya da TR Dizin'deki bir dergide yayımlanmış ya da kabul edilip DOI almış olmalı.",
+              "Bildiri seçerseniz: ilk yazar siz, yazarlardan biri danışmanınız olmalı; bilimsel toplantıda sözlü sunulmuş ve tam metni yayımlanmış olmalı.",
+              "Patent seçerseniz tescilli olmalı; proje seçerseniz Senatonun uygun gördüğü, dış kaynakla fonlanan bir Ar-Ge projesinde en az bir yıl görev almalısınız.",
+              "SCI-Expanded, SSCI ya da AHCI'de aynı nitelikte birden fazla yayınınız varsa ek çalışmadan muafsınız.",
+              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+            ],
+            "oncelikli": 3,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2309,17 +2107,6 @@
             },
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/3",
-            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için SCI-Expanded, SSCI ya da AHCI'de taranan bir dergide en az bir araştırma makaleniz ve buna ek bir çalışmanız olmalıdır; ikisi birlikte gerekir.",
-            "kosullar": [
-              "Bu makalede ilk yazar siz olmalı, danışmanınız da yazarlar arasında yer almalıdır; makale yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
-              "Ek çalışma olarak şunlardan biri yeter: başka bir makale, bildiri, patent ya da projede görev.",
-              "Ek makale seçerseniz: ilk yazar siz, yazarlardan biri danışmanınız olmalı; ESCI ya da TR Dizin'deki bir dergide yayımlanmış ya da kabul edilip DOI almış olmalı.",
-              "Bildiri seçerseniz: ilk yazar siz, yazarlardan biri danışmanınız olmalı; bilimsel toplantıda sözlü sunulmuş ve tam metni yayımlanmış olmalı.",
-              "Patent seçerseniz tescilli olmalı; proje seçerseniz Senatonun uygun gördüğü, dış kaynakla fonlanan bir Ar-Ge projesinde en az bir yıl görev almalısınız.",
-              "SCI-Expanded, SSCI ya da AHCI'de aynı nitelikte birden fazla yayınınız varsa ek çalışmadan muafsınız.",
-              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
-            ],
             "alinti": "SCI-Expanded, SSCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi gerekir.",
             "dayanaklar": [
               {
@@ -2362,6 +2149,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez teslimi ve savunma için metin dört çalışma sayıyor: dizinli dergide araştırma makalesi, dergiye gönderilmiş araştırma makalesi, hakemli dergide çalışma ve bildiri. Hepsi mi gerekir, biri mi yeter, açık yazmıyor.",
+            "kosullar": [
+              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
+              "Metin koşulları alt alta sayıyor, hepsini mi birini mi istediğini açık yazmıyor; hepsini sağlamaya göre davranın ve enstitünüze sorun.",
+              "Dizinli makale: SCI-Expanded, ESCI, SSCI ya da AHCI'de taranan bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir araştırma makalesi.",
+              "Gönderilmiş makale: ESCI ya da SCI-Expanded dizinli bir dergiye yayın başvurusu yapılmış en az bir araştırma makalesi.",
+              "Hakemli dergide çalışma: SCI dizini dışındaki hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir çalışma.",
+              "Bildiri: bilimsel bir toplantıda sunulmuş, tam metni ya da özeti bildiri kitapçığında yayımlanmış çalışma.",
+              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+            ],
+            "oncelikli": 2,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2373,16 +2171,6 @@
             },
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/4",
-            "ozet": "Tez teslimi ve savunma için metin dört çalışma sayıyor: dizinli dergide araştırma makalesi, dergiye gönderilmiş araştırma makalesi, hakemli dergide çalışma ve bildiri. Hepsi mi gerekir, biri mi yeter, açık yazmıyor.",
-            "kosullar": [
-              "Metin koşulları alt alta sayıyor, hepsini mi birini mi istediğini açık yazmıyor; hepsini sağlamaya göre davranın ve enstitünüze sorun.",
-              "Dizinli makale: SCI-Expanded, ESCI, SSCI ya da AHCI'de taranan bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir araştırma makalesi.",
-              "Gönderilmiş makale: ESCI ya da SCI-Expanded dizinli bir dergiye yayın başvurusu yapılmış en az bir araştırma makalesi.",
-              "Hakemli dergide çalışma: SCI dizini dışındaki hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir çalışma.",
-              "Bildiri: bilimsel bir toplantıda sunulmuş, tam metni ya da özeti bildiri kitapçığında yayımlanmış çalışma.",
-              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
-            ],
             "alinti": "SCI-Expanded, ESCI, SSCI veya AHCI indekslerinde taranan dergilerde, yayımlanmış veya yayına kabul edilmiş, en az bir araştırma makalesi",
             "dayanaklar": [
               {
@@ -2420,6 +2208,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için SSCI, ESCI ya da AHCI'de taranan bir dergide en az bir araştırma makalesi ile bir bildiri birlikte gerekir. İkisinde de ilk yazar siz olmalısınız.",
+            "kosullar": [
+              "Bu dizinlerdeki dergilerde ilk yazar olduğunuz birden fazla yayınınız varsa bildiri koşulundan muafsınız.",
+              "Makaleniz yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
+              "Bildirinizi bilimsel bir toplantıda sözlü sunmuş olmalısınız; tam metni yayımlanmış olmalıdır.",
+              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
+              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+            ],
+            "oncelikli": 4,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2431,14 +2228,6 @@
             },
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/5",
-            "ozet": "Tezinizi teslim etmek ve savunmaya girmek için SSCI, ESCI ya da AHCI'de taranan bir dergide en az bir araştırma makalesi ile bir bildiri birlikte gerekir. İkisinde de ilk yazar siz olmalısınız.",
-            "kosullar": [
-              "Makaleniz yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
-              "Bildirinizi bilimsel bir toplantıda sözlü sunmuş olmalısınız; tam metni yayımlanmış olmalıdır.",
-              "Bu dizinlerdeki dergilerde ilk yazar olduğunuz birden fazla yayınınız varsa bildiri koşulundan muafsınız.",
-              "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-              "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
-            ],
             "alinti": "SSCI, ESCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi, b) Ulusal/uluslararası bilimsel toplantılarda sözlü olarak sunulan, öğrencinin ilk yazarı olduğu, tam metni yayınlanmış bildirisi",
             "dayanaklar": [
               {
@@ -2529,6 +2318,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunmaya, tezinizin jüri üyelerine tesliminden itibaren en geç bir ay içinde alınırsınız. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizle birlikte danışmanınızın \"savunulabilir\" beyanını içeren teslim belgesini ve enstitünün istediği öbür belgeleri enstitüye vermelisiniz.",
+              "Danışmanınızın hazırladığı benzerlik raporunu da vermelisiniz; rapor, oranın enstitünün sınırları içinde kaldığını göstermelidir.",
+              "Tezinizi enstitünün yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
+              "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
+              "Savunmanın yerini, tarihini ve saatini enstitü ilan eder."
+            ],
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2536,14 +2334,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "24/5",
-            "ozet": "Savunmaya, tezinizin jüri üyelerine tesliminden itibaren en geç bir ay içinde alınırsınız. Teziniz reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Tezinizi enstitünün yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
-              "Tezinizle birlikte danışmanınızın \"savunulabilir\" beyanını içeren teslim belgesini ve enstitünün istediği öbür belgeleri enstitüye vermelisiniz.",
-              "Danışmanınızın hazırladığı benzerlik raporunu da vermelisiniz; rapor, oranın enstitünün sınırları içinde kaldığını göstermelidir.",
-              "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
-              "Savunmanın yerini, tarihini ve saatini enstitü ilan eder."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "jüri üyeleri tezin kendilerine teslim edildiği tarihten itibaren beş iş gününden erken olmamak koşuluyla, en geç bir ay içinde anabilim/anasanat dalı başkanının önerisi üzerine enstitü müdürlüğünce tespit edilerek ilan edilen yer, tarih ve saatte toplanarak öğrenciyi tez savunma sınavına alır.",
             "dayanaklar": [
@@ -2582,6 +2372,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunma, tezinizin jüri üyelerine tesliminden itibaren beş iş gününden önce yapılamaz.",
             "sayi": 5,
             "birim": "gun",
             "kod": "en-erken",
@@ -2589,7 +2380,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "24/5",
-            "ozet": "Savunma, tezinizin jüri üyelerine tesliminden itibaren beş iş gününden önce yapılamaz.",
             "alinti": "jüri üyeleri tezin kendilerine teslim edildiği tarihten itibaren beş iş gününden erken olmamak koşuluyla, en geç bir ay içinde anabilim/anasanat dalı başkanının önerisi üzerine enstitü müdürlüğünce tespit edilerek ilan edilen yer, tarih ve saatte toplanarak öğrenciyi tez savunma sınavına alır.",
             "dayanaklar": [
               {
@@ -2607,6 +2397,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunmaya, tezinizin jüri üyelerine tesliminden itibaren en geç bir ay içinde alınırsınız. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizle birlikte danışmanınızın \"savunulabilir\" beyanını içeren teslim belgesini ve enstitünün istediği öbür belgeleri enstitüye vermelisiniz.",
+              "Danışmanınızın hazırladığı benzerlik raporunu da vermelisiniz; rapor, oranın enstitünün sınırları içinde kaldığını göstermelidir.",
+              "Tezinizin sonuçlanması için en az üç başarılı tez izleme raporunuz olmalıdır.",
+              "Tezinizi enstitünün yazım kurallarına uygun biçimde ve istediği sayıda hazırlamalısınız.",
+              "Pedagojik formasyon kapsamındaki dersleri azami süreniz içinde, tezinizi teslim etmeden önce başarmış olmalısınız.",
+              "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
+              "Savunmanın yerini, tarihini ve saatini enstitü ilan eder."
+            ],
+            "oncelikli": 3,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2614,16 +2415,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/7",
-            "ozet": "Savunmaya, tezinizin jüri üyelerine tesliminden itibaren en geç bir ay içinde alınırsınız. Teziniz reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Tezinizi enstitünün yazım kurallarına uygun biçimde ve istediği sayıda hazırlamalısınız.",
-              "Tezinizle birlikte danışmanınızın \"savunulabilir\" beyanını içeren teslim belgesini ve enstitünün istediği öbür belgeleri enstitüye vermelisiniz.",
-              "Danışmanınızın hazırladığı benzerlik raporunu da vermelisiniz; rapor, oranın enstitünün sınırları içinde kaldığını göstermelidir.",
-              "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
-              "Savunmanın yerini, tarihini ve saatini enstitü ilan eder.",
-              "Tezinizin sonuçlanması için en az üç başarılı tez izleme raporunuz olmalıdır.",
-              "Pedagojik formasyon kapsamındaki dersleri azami süreniz içinde, tezinizi teslim etmeden önce başarmış olmalısınız."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "beş iş gününden erken olmamak koşuluyla, öğrenci, jüri üyelerine tezin teslim edildiği andan itibaren en geç bir ay içinde, ilan edilen yer, tarih ve saatte sınava alınır.",
             "dayanaklar": [
@@ -2672,6 +2463,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunma, jüri kararı anabilim dalınıza bildirildikten sonra beş iş gününden erken yapılamaz.",
             "sayi": 5,
             "birim": "gun",
             "kod": "en-erken",
@@ -2679,7 +2471,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/7",
-            "ozet": "Savunma, jüri kararı anabilim dalınıza bildirildikten sonra beş iş gününden erken yapılamaz.",
             "alinti": "beş iş gününden erken olmamak koşuluyla, öğrenci, jüri üyelerine tezin teslim edildiği andan itibaren en geç bir ay içinde, ilan edilen yer, tarih ve saatte sınava alınır.",
             "dayanaklar": [
               {
@@ -2702,6 +2493,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunmaya, tezinizin jüri üyelerine tesliminden itibaren en geç bir ay içinde alınırsınız. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizle birlikte danışmanınızın \"savunulabilir\" beyanını içeren teslim belgesini ve enstitünün istediği öbür belgeleri enstitüye vermelisiniz.",
+              "Danışmanınızın hazırladığı benzerlik raporunu da vermelisiniz; rapor, oranın enstitünün sınırları içinde kaldığını göstermelidir.",
+              "Tezinizin sonuçlanması için en az üç başarılı tez izleme raporunuz olmalıdır.",
+              "Tezinizi enstitünün yazım kurallarına uygun biçimde ve istediği sayıda hazırlamalısınız.",
+              "Pedagojik formasyon kapsamındaki dersleri azami süreniz içinde, tezinizi teslim etmeden önce başarmış olmalısınız.",
+              "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
+              "Savunmanın yerini, tarihini ve saatini enstitü ilan eder."
+            ],
+            "oncelikli": 3,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2709,16 +2511,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/7",
-            "ozet": "Savunmaya, tezinizin jüri üyelerine tesliminden itibaren en geç bir ay içinde alınırsınız. Teziniz reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Tezinizi enstitünün yazım kurallarına uygun biçimde ve istediği sayıda hazırlamalısınız.",
-              "Tezinizle birlikte danışmanınızın \"savunulabilir\" beyanını içeren teslim belgesini ve enstitünün istediği öbür belgeleri enstitüye vermelisiniz.",
-              "Danışmanınızın hazırladığı benzerlik raporunu da vermelisiniz; rapor, oranın enstitünün sınırları içinde kaldığını göstermelidir.",
-              "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
-              "Savunmanın yerini, tarihini ve saatini enstitü ilan eder.",
-              "Tezinizin sonuçlanması için en az üç başarılı tez izleme raporunuz olmalıdır.",
-              "Pedagojik formasyon kapsamındaki dersleri azami süreniz içinde, tezinizi teslim etmeden önce başarmış olmalısınız."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "beş iş gününden erken olmamak koşuluyla, öğrenci, jüri üyelerine tezin teslim edildiği andan itibaren en geç bir ay içinde, ilan edilen yer, tarih ve saatte sınava alınır.",
             "dayanaklar": [
@@ -2767,6 +2559,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunma, jüri kararı anabilim dalınıza bildirildikten sonra beş iş gününden erken yapılamaz.",
             "sayi": 5,
             "birim": "gun",
             "kod": "en-erken",
@@ -2774,7 +2567,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/7",
-            "ozet": "Savunma, jüri kararı anabilim dalınıza bildirildikten sonra beş iş gününden erken yapılamaz.",
             "alinti": "beş iş gününden erken olmamak koşuluyla, öğrenci, jüri üyelerine tezin teslim edildiği andan itibaren en geç bir ay içinde, ilan edilen yer, tarih ve saatte sınava alınır.",
             "dayanaklar": [
               {
@@ -2799,6 +2591,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Jüriniz danışmanınız dahil en az üç asıl üyeden oluşur ve biri kurum dışındandır. İkinci danışmanınız da jüride yer alırsa en az beş asıl üye gerekir.",
             "sayi": 3,
             "sayilar": [3, 5],
             "birim": "uye",
@@ -2807,7 +2600,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "24/4",
-            "ozet": "Jüriniz danışmanınız dahil en az üç asıl üyeden oluşur ve biri kurum dışındandır. İkinci danışmanınız da jüride yer alırsa en az beş asıl üye gerekir.",
             "alinti": "danışman dâhil en az üç asıl ve birisi Üniversite içerisinden diğeri ise başka bir üniversiteden olmak üzere iki yedek öğretim üyesinden oluşur. İkinci danışman jüri üyesi olması durumunda tez savunma sınav jürisi yukarıda belirtilen hususlar dikkate alınarak en az beş asıl",
             "dayanaklar": [
               {
@@ -2830,6 +2622,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Jüriniz beş kişidir; üçü tez izleme komitenizden, en az ikisi kurum dışındandır. Enstitü yönetim kurulu danışmanınıza oy hakkı vermezse jüri altı kişi olur.",
             "sayi": 5,
             "sayilar": [5, 6],
             "birim": "uye",
@@ -2838,7 +2631,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/6",
-            "ozet": "Jüriniz beş kişidir; üçü tez izleme komitenizden, en az ikisi kurum dışındandır. Enstitü yönetim kurulu danışmanınıza oy hakkı vermezse jüri altı kişi olur.",
             "alinti": "beş kişiden oluşur. Danışmanın oy hakkı olup olmadığı hususunda Enstitü Yönetim Kurulu karar verir. Danışmanın oy hakkı olamaması durumunda jüri altı öğretim üyesinden oluşur.",
             "dayanaklar": [
               {
@@ -2861,6 +2653,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Jüriniz beş kişidir; üçü tez izleme komitenizden, en az ikisi kurum dışındandır. Enstitü yönetim kurulu danışmanınıza oy hakkı vermezse jüri altı kişi olur.",
             "sayi": 5,
             "sayilar": [5, 6],
             "birim": "uye",
@@ -2869,7 +2662,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/6",
-            "ozet": "Jüriniz beş kişidir; üçü tez izleme komitenizden, en az ikisi kurum dışındandır. Enstitü yönetim kurulu danışmanınıza oy hakkı vermezse jüri altı kişi olur.",
             "alinti": "beş kişiden oluşur. Danışmanın oy hakkı olup olmadığı hususunda Enstitü Yönetim Kurulu karar verir. Danışmanın oy hakkı olamaması durumunda jüri altı öğretim üyesinden oluşur.",
             "dayanaklar": [
               {
@@ -2894,6 +2686,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç üç ay içinde aynı jüri önünde yeniden savunmalısınız. Savunmaya girmezseniz ya da başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Düzelttiğiniz tezi enstitüye yeniden verirken danışmanınızın \"savunulabilir\" beyanını, yeni benzerlik raporunu ve istenen öbür belgeleri eklemelisiniz.",
+              "Bu savunmada jüri yalnız kabul ya da ret kararı verir; yeniden düzeltme kararı çıkmaz."
+            ],
+            "oncelikli": 0,
             "sayi": 3,
             "birim": "ay",
             "kod": null,
@@ -2901,11 +2699,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "24/9",
-            "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç üç ay içinde aynı jüri önünde yeniden savunmalısınız. Savunmaya girmezseniz ya da başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Düzelttiğiniz tezi enstitüye yeniden verirken danışmanınızın \"savunulabilir\" beyanını, yeni benzerlik raporunu ve istenen öbür belgeleri eklemelisiniz.",
-              "Bu savunmada jüri yalnız kabul ya da ret kararı verir; yeniden düzeltme kararı çıkmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Öğrenci, ilk savunma sınavı tarihinden itibaren en geç üç ay içerisinde tezini aynı jüri üyeleri önünde yeniden savunur.",
             "dayanaklar": [
@@ -2949,6 +2742,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç altı ay içinde aynı jüri önünde yeniden savunmalısınız. Savunmaya girmezseniz ya da başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Düzelttiğiniz tezi enstitüye yeniden verirken danışmanınızın \"savunulabilir\" beyanını, yeni benzerlik raporunu ve istenen öbür belgeleri eklemelisiniz.",
+              "Bu savunmada jüri yalnız kabul ya da ret kararı verir; yeniden düzeltme kararı çıkmaz."
+            ],
+            "oncelikli": 0,
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -2956,11 +2755,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/11",
-            "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç altı ay içinde aynı jüri önünde yeniden savunmalısınız. Savunmaya girmezseniz ya da başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Düzelttiğiniz tezi enstitüye yeniden verirken danışmanınızın \"savunulabilir\" beyanını, yeni benzerlik raporunu ve istenen öbür belgeleri eklemelisiniz.",
-              "Bu savunmada jüri yalnız kabul ya da ret kararı verir; yeniden düzeltme kararı çıkmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Öğrenci, ilk savunma sınavı tarihinden itibaren en geç altı ay içerisinde tezini aynı jüri üyeleri önünde yeniden savunur.",
             "dayanaklar": [
@@ -3004,6 +2798,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç altı ay içinde aynı jüri önünde yeniden savunmalısınız. Savunmaya girmezseniz ya da başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Düzelttiğiniz tezi enstitüye yeniden verirken danışmanınızın \"savunulabilir\" beyanını, yeni benzerlik raporunu ve istenen öbür belgeleri eklemelisiniz.",
+              "Bu savunmada jüri yalnız kabul ya da ret kararı verir; yeniden düzeltme kararı çıkmaz."
+            ],
+            "oncelikli": 0,
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -3011,11 +2811,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "36/11",
-            "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç altı ay içinde aynı jüri önünde yeniden savunmalısınız. Savunmaya girmezseniz ya da başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Düzelttiğiniz tezi enstitüye yeniden verirken danışmanınızın \"savunulabilir\" beyanını, yeni benzerlik raporunu ve istenen öbür belgeleri eklemelisiniz.",
-              "Bu savunmada jüri yalnız kabul ya da ret kararı verir; yeniden düzeltme kararı çıkmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Öğrenci, ilk savunma sınavı tarihinden itibaren en geç altı ay içerisinde tezini aynı jüri üyeleri önünde yeniden savunur.",
             "dayanaklar": [
@@ -3141,6 +2936,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi Türkçe ya da İngilizce yazabilirsiniz; enstitünüzün tez yazım kurallarına uymalısınız.",
             "sayi": null,
             "birim": null,
             "kod": "secenekli",
@@ -3148,7 +2944,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "21/4",
-            "ozet": "Tezinizi Türkçe ya da İngilizce yazabilirsiniz; enstitünüzün tez yazım kurallarına uymalısınız.",
             "alinti": "Tezler, ilgili enstitülerin tez yazım kurallarına uygun biçimde Türkçe ya da İngilizce olarak yazılır.",
             "dayanaklar": [
               {
@@ -3166,6 +2961,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi Türkçe ya da İngilizce yazabilirsiniz; enstitünüzün tez yazım kurallarına uymalısınız.",
             "sayi": null,
             "birim": null,
             "kod": "secenekli",
@@ -3173,7 +2969,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "30/9",
-            "ozet": "Tezinizi Türkçe ya da İngilizce yazabilirsiniz; enstitünüzün tez yazım kurallarına uymalısınız.",
             "alinti": "Tezler ilgili enstitülerin tez yazım kurallarına uygun biçimde Türkçe ya da İngilizce olarak yazılır.",
             "dayanaklar": [
               {
@@ -3191,6 +2986,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi Türkçe ya da İngilizce yazabilirsiniz; enstitünüzün tez yazım kurallarına uymalısınız.",
             "sayi": null,
             "birim": null,
             "kod": "secenekli",
@@ -3198,7 +2994,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "30/9",
-            "ozet": "Tezinizi Türkçe ya da İngilizce yazabilirsiniz; enstitünüzün tez yazım kurallarına uymalısınız.",
             "alinti": "Tezler ilgili enstitülerin tez yazım kurallarına uygun biçimde Türkçe ya da İngilizce olarak yazılır.",
             "dayanaklar": [
               {
@@ -3232,6 +3027,18 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Sağlık raporuyla en çok iki yarıyıl; eğitim, araştırma, görevlendirme, yurt dışı gibi nedenlerle en çok iki yarıyıl; askerlikte askerlik süresi kadar izin alabilirsiniz. İzin, normal öğretim süresinden sayılmaz.",
+            "kosullar": [
+              "İzin nedeniniz bitince on gün içinde belgelerle yazılı başvurun; başvurmazsanız ya da belgeler yetersizse izin iptal edilir, süre öğreniminizden sayılır.",
+              "İzniniz süresince derslere, sınavlara ve tez savunmasına giremezsiniz; girseniz de geçersiz sayılır.",
+              "İzin için enstitüye yazılı başvurmalı ve nedeninizi belgelemelisiniz; kararı enstitü yönetim kurulu verir.",
+              "Sağlık raporunuz öğretim dönemini kapsamalı ve en az iki aylık olmalıdır.",
+              "Sağlık raporunuzu, bittiği tarihten itibaren en geç beş gün içinde dilekçeyle enstitüye bildirmelisiniz.",
+              "Eğitim, araştırma, yurt dışı gibi nedenlerinizi derslerin başlamasından itibaren on beş gün içinde belgelemelisiniz.",
+              "İzin nedeninizin geçerli olmadığı belirlenirse izniniz iptal edilir ve o güne kadar geçen süre öğrenim sürenizden sayılır.",
+              "Kısa mazeretlerde en çok beş gün izin verilebilir; mazeretinizi olaydan sonra en geç on gün içinde enstitüye yazılı bildirip belgelemelisiniz."
+            ],
+            "oncelikli": 2,
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -3239,17 +3046,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "49/3",
-            "ozet": "Sağlık raporuyla en çok iki yarıyıl; eğitim, araştırma, görevlendirme, yurt dışı gibi nedenlerle en çok iki yarıyıl; askerlikte askerlik süresi kadar izin alabilirsiniz. İzin, normal öğretim süresinden sayılmaz.",
-            "kosullar": [
-              "İzin için enstitüye yazılı başvurmalı ve nedeninizi belgelemelisiniz; kararı enstitü yönetim kurulu verir.",
-              "Sağlık raporunuz öğretim dönemini kapsamalı ve en az iki aylık olmalıdır.",
-              "Sağlık raporunuzu, bittiği tarihten itibaren en geç beş gün içinde dilekçeyle enstitüye bildirmelisiniz.",
-              "Eğitim, araştırma, yurt dışı gibi nedenlerinizi derslerin başlamasından itibaren on beş gün içinde belgelemelisiniz.",
-              "İzin nedeniniz bitince on gün içinde belgelerle yazılı başvurun; başvurmazsanız ya da belgeler yetersizse izin iptal edilir, süre öğreniminizden sayılır.",
-              "İzniniz süresince derslere, sınavlara ve tez savunmasına giremezsiniz; girseniz de geçersiz sayılır.",
-              "İzin nedeninizin geçerli olmadığı belirlenirse izniniz iptal edilir ve o güne kadar geçen süre öğrenim sürenizden sayılır.",
-              "Kısa mazeretlerde en çok beş gün izin verilebilir; mazeretinizi olaydan sonra en geç on gün içinde enstitüye yazılı bildirip belgelemelisiniz."
-            ],
             "alinti": "öğrencilere Enstitü Yönetim Kurulu kararı ile aşağıda belirtilen, normal öğretim süresinden sayılmayan izinler verilebilir: a) Sağlık kuruluşlarından alınan ve öğretim dönemini kapsayan en az iki aylık sağlık raporu olan öğrencilere, en çok iki yarıyıla kadar.",
             "dayanaklar": [
               {
@@ -3317,6 +3113,18 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Sağlık raporuyla en çok iki yarıyıl; eğitim, araştırma, görevlendirme, yurt dışı gibi nedenlerle en çok iki yarıyıl; askerlikte askerlik süresi kadar izin alabilirsiniz. İzin, normal öğretim süresinden sayılmaz.",
+            "kosullar": [
+              "İzin nedeniniz bitince on gün içinde belgelerle yazılı başvurun; başvurmazsanız ya da belgeler yetersizse izin iptal edilir, süre öğreniminizden sayılır.",
+              "İzniniz süresince derslere, sınavlara ve tez savunmasına giremezsiniz; girseniz de geçersiz sayılır.",
+              "İzin için enstitüye yazılı başvurmalı ve nedeninizi belgelemelisiniz; kararı enstitü yönetim kurulu verir.",
+              "Sağlık raporunuz öğretim dönemini kapsamalı ve en az iki aylık olmalıdır.",
+              "Sağlık raporunuzu, bittiği tarihten itibaren en geç beş gün içinde dilekçeyle enstitüye bildirmelisiniz.",
+              "Eğitim, araştırma, yurt dışı gibi nedenlerinizi derslerin başlamasından itibaren on beş gün içinde belgelemelisiniz.",
+              "İzin nedeninizin geçerli olmadığı belirlenirse izniniz iptal edilir ve o güne kadar geçen süre öğrenim sürenizden sayılır.",
+              "Kısa mazeretlerde en çok beş gün izin verilebilir; mazeretinizi olaydan sonra en geç on gün içinde enstitüye yazılı bildirip belgelemelisiniz."
+            ],
+            "oncelikli": 2,
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -3324,17 +3132,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "49/3",
-            "ozet": "Sağlık raporuyla en çok iki yarıyıl; eğitim, araştırma, görevlendirme, yurt dışı gibi nedenlerle en çok iki yarıyıl; askerlikte askerlik süresi kadar izin alabilirsiniz. İzin, normal öğretim süresinden sayılmaz.",
-            "kosullar": [
-              "İzin için enstitüye yazılı başvurmalı ve nedeninizi belgelemelisiniz; kararı enstitü yönetim kurulu verir.",
-              "Sağlık raporunuz öğretim dönemini kapsamalı ve en az iki aylık olmalıdır.",
-              "Sağlık raporunuzu, bittiği tarihten itibaren en geç beş gün içinde dilekçeyle enstitüye bildirmelisiniz.",
-              "Eğitim, araştırma, yurt dışı gibi nedenlerinizi derslerin başlamasından itibaren on beş gün içinde belgelemelisiniz.",
-              "İzin nedeniniz bitince on gün içinde belgelerle yazılı başvurun; başvurmazsanız ya da belgeler yetersizse izin iptal edilir, süre öğreniminizden sayılır.",
-              "İzniniz süresince derslere, sınavlara ve tez savunmasına giremezsiniz; girseniz de geçersiz sayılır.",
-              "İzin nedeninizin geçerli olmadığı belirlenirse izniniz iptal edilir ve o güne kadar geçen süre öğrenim sürenizden sayılır.",
-              "Kısa mazeretlerde en çok beş gün izin verilebilir; mazeretinizi olaydan sonra en geç on gün içinde enstitüye yazılı bildirip belgelemelisiniz."
-            ],
             "alinti": "öğrencilere Enstitü Yönetim Kurulu kararı ile aşağıda belirtilen, normal öğretim süresinden sayılmayan izinler verilebilir: a) Sağlık kuruluşlarından alınan ve öğretim dönemini kapsayan en az iki aylık sağlık raporu olan öğrencilere, en çok iki yarıyıla kadar.",
             "dayanaklar": [
               {
@@ -3402,6 +3199,18 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Sağlık raporuyla en çok iki yarıyıl; eğitim, araştırma, görevlendirme, yurt dışı gibi nedenlerle en çok iki yarıyıl; askerlikte askerlik süresi kadar izin alabilirsiniz. İzin, normal öğretim süresinden sayılmaz.",
+            "kosullar": [
+              "İzin nedeniniz bitince on gün içinde belgelerle yazılı başvurun; başvurmazsanız ya da belgeler yetersizse izin iptal edilir, süre öğreniminizden sayılır.",
+              "İzniniz süresince derslere, sınavlara ve tez savunmasına giremezsiniz; girseniz de geçersiz sayılır.",
+              "İzin için enstitüye yazılı başvurmalı ve nedeninizi belgelemelisiniz; kararı enstitü yönetim kurulu verir.",
+              "Sağlık raporunuz öğretim dönemini kapsamalı ve en az iki aylık olmalıdır.",
+              "Sağlık raporunuzu, bittiği tarihten itibaren en geç beş gün içinde dilekçeyle enstitüye bildirmelisiniz.",
+              "Eğitim, araştırma, yurt dışı gibi nedenlerinizi derslerin başlamasından itibaren on beş gün içinde belgelemelisiniz.",
+              "İzin nedeninizin geçerli olmadığı belirlenirse izniniz iptal edilir ve o güne kadar geçen süre öğrenim sürenizden sayılır.",
+              "Kısa mazeretlerde en çok beş gün izin verilebilir; mazeretinizi olaydan sonra en geç on gün içinde enstitüye yazılı bildirip belgelemelisiniz."
+            ],
+            "oncelikli": 2,
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -3409,17 +3218,6 @@
             "uygulanir": null,
             "kaynak": "kocaeli-yonetmelik",
             "madde": "49/3",
-            "ozet": "Sağlık raporuyla en çok iki yarıyıl; eğitim, araştırma, görevlendirme, yurt dışı gibi nedenlerle en çok iki yarıyıl; askerlikte askerlik süresi kadar izin alabilirsiniz. İzin, normal öğretim süresinden sayılmaz.",
-            "kosullar": [
-              "İzin için enstitüye yazılı başvurmalı ve nedeninizi belgelemelisiniz; kararı enstitü yönetim kurulu verir.",
-              "Sağlık raporunuz öğretim dönemini kapsamalı ve en az iki aylık olmalıdır.",
-              "Sağlık raporunuzu, bittiği tarihten itibaren en geç beş gün içinde dilekçeyle enstitüye bildirmelisiniz.",
-              "Eğitim, araştırma, yurt dışı gibi nedenlerinizi derslerin başlamasından itibaren on beş gün içinde belgelemelisiniz.",
-              "İzin nedeniniz bitince on gün içinde belgelerle yazılı başvurun; başvurmazsanız ya da belgeler yetersizse izin iptal edilir, süre öğreniminizden sayılır.",
-              "İzniniz süresince derslere, sınavlara ve tez savunmasına giremezsiniz; girseniz de geçersiz sayılır.",
-              "İzin nedeninizin geçerli olmadığı belirlenirse izniniz iptal edilir ve o güne kadar geçen süre öğrenim sürenizden sayılır.",
-              "Kısa mazeretlerde en çok beş gün izin verilebilir; mazeretinizi olaydan sonra en geç on gün içinde enstitüye yazılı bildirip belgelemelisiniz."
-            ],
             "alinti": "öğrencilere Enstitü Yönetim Kurulu kararı ile aşağıda belirtilen, normal öğretim süresinden sayılmayan izinler verilebilir: a) Sağlık kuruluşlarından alınan ve öğretim dönemini kapsayan en az iki aylık sağlık raporu olan öğrencilere, en çok iki yarıyıla kadar.",
             "dayanaklar": [
               {
@@ -3476,6 +3274,398 @@
                 "kaynak": "kocaeli-yonetmelik",
                 "madde": "49/1",
                 "alinti": "Öğrencilere haklı ve geçerli mazeretleri nedeniyle, mazeretlerini olayın meydana geldiği tarihten itibaren en geç on gün içinde enstitüye yazılı olarak bildirmeleri ve belgelendirmeleri halinde, Enstitü Yönetim Kurulunca en çok beş gün mazeret izni verilebilir."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "herYariyil": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her yarıyıl akademik takvimdeki süre içinde kaydınızı yenilemelisiniz; danışmanınızın bunu öğrenci bilgi sisteminde onaylaması da gerekir.",
+            "kosullar": [
+              "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "15/2",
+            "alinti": "Öğrencilerin, her yarıyıl, akademik takvimde belirlenen süre içerisinde kayıt yenilemeleri ve bu işlemin ilgili danışmanlar tarafından öğrenci bilgi sisteminde onaylanması gerekir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "51/1",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Uzmanlık alan dersi dışında, teorik derslerin en az %70'ine, öbür derslerin en az %80'ine devam etmelisiniz; etmezseniz D (devamsız) notu alırsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/6",
+            "alinti": "Derslere devam zorunluluğu, uzmanlık alan dersleri hariç teorik dersler için en az %70 ve diğer öğretim türleri için en az %80’dir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "b) D harf notu, devam koşullarını sağlamayan öğrencilere verilir."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir dersi geçmek için en az CB (75 puan) almalısınız; puanınız yukarı yuvarlanmaz.",
+            "kosullar": [
+              "Ders eklemek, bırakmak ya da değiştirmek için de takvimdeki süreye uymalı, anabilim dalınızın ve danışmanınızın onayını almalısınız.",
+              "Bir dersi tekrar ederseniz genel not ortalamanıza son notunuz girer; başarısız olduğunuz dersin notu ortalamaya katılmaz."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/10",
+            "alinti": "75-79 CB",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "a) Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/12",
+                "alinti": "Bir dersin dönem sonu başarı puanının hesaplanmasında, elde edilen puanın tam sayı kısmı alınarak harf notuna çevrilir, yuvarlama işlemi yapılmaz."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "15/3",
+                "alinti": "Akademik takvimde belirlenen süre içinde anabilim/anasanat dalı ve danışman onayı ile ders değişikliği, ders ekleme ve ders bırakma işlemleri yapılabilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "19/3",
+                "alinti": "Genel not ortalamasında, tekrar edilen derslerden alınan en son harf notu esas alınır. Öğrencinin başarısız olduğu dersin notu ortalama hesabında dikkate alınmaz."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınavlara ve dönem içi değerlendirmelere girmezseniz E (eksik) notu alırsınız; eksiği dönem sonuna kadar gidermezseniz notunuz N (girmedi) olur.",
+            "kosullar": [
+              "Dönem sonu sınavına girebilme koşullarını ve not ağırlıklarını dersin öğretim üyesi belirler; dönem başında öğrenin.",
+              "Notunuza itiraz etmek için sonuçların duyurulmasından itibaren yedi iş günü içinde enstitü müdürlüğüne dilekçe vermelisiniz.",
+              "İlk inceleme sonucuna da itiraz ederseniz, dersin öğretim üyesinin yer almadığı en az üç öğretim üyeli bir komisyon sınav evrakınızı yeniden inceler."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/11",
+            "alinti": "c) E harf notu, yarıyıl içi ve yarıyıl sonu sınavları ile diğer değerlendirmelere girmeyen öğrencilere verilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "e) N harf notu, E harf notu verilmesine neden olan eksiklik dönem sonuna kadar giderilmezse, ilgili dönem sonunda öğrencilere verilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/7",
+                "alinti": "yarıyıl içi çalışmalarının türü, sayısı, yarıyıl sonu sınavına girebilme koşulları ile yarıyıl içi çalışmaları ve yarıyıl sonu sınavının başarı puanına katkısının hangi oranlarda olacağı, ilgili öğretim üyesi tarafından belirlenir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "18/1",
+                "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi iş günü içinde, mesai saati bitimine kadar bağlı olduğu enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının yeniden incelenmesini isteyebilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "18/1",
+                "alinti": "Öğrencinin itirazının devamı halinde, ilgili Enstitü Yönetim Kurulu kararı ile oluşturulan, sorumlu öğretim üyesinin dâhil olmadığı, ilgili alandan en az üç öğretim üyesinden oluşan bir komisyonca, cevap anahtarıyla ve/veya diğer sınav kâğıtları ve dokümanları ile karşılaştırmalı olarak yeniden inceleme yapılır."
+              }
+            ]
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her yarıyıl akademik takvimdeki süre içinde kaydınızı yenilemelisiniz; danışmanınızın bunu öğrenci bilgi sisteminde onaylaması da gerekir.",
+            "kosullar": [
+              "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "15/2",
+            "alinti": "Öğrencilerin, her yarıyıl, akademik takvimde belirlenen süre içerisinde kayıt yenilemeleri ve bu işlemin ilgili danışmanlar tarafından öğrenci bilgi sisteminde onaylanması gerekir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "51/1",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Uzmanlık alan dersi dışında, teorik derslerin en az %70'ine, öbür derslerin en az %80'ine devam etmelisiniz; etmezseniz D (devamsız) notu alırsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/6",
+            "alinti": "Derslere devam zorunluluğu, uzmanlık alan dersleri hariç teorik dersler için en az %70 ve diğer öğretim türleri için en az %80’dir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "b) D harf notu, devam koşullarını sağlamayan öğrencilere verilir."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir dersi geçmek için en az CB (75 puan) almalısınız; puanınız yukarı yuvarlanmaz.",
+            "kosullar": [
+              "Ders eklemek, bırakmak ya da değiştirmek için de takvimdeki süreye uymalı, anabilim dalınızın ve danışmanınızın onayını almalısınız.",
+              "Bir dersi tekrar ederseniz genel not ortalamanıza son notunuz girer; başarısız olduğunuz dersin notu ortalamaya katılmaz."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/10",
+            "alinti": "75-79 CB",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "a) Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/12",
+                "alinti": "Bir dersin dönem sonu başarı puanının hesaplanmasında, elde edilen puanın tam sayı kısmı alınarak harf notuna çevrilir, yuvarlama işlemi yapılmaz."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "15/3",
+                "alinti": "Akademik takvimde belirlenen süre içinde anabilim/anasanat dalı ve danışman onayı ile ders değişikliği, ders ekleme ve ders bırakma işlemleri yapılabilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "19/3",
+                "alinti": "Genel not ortalamasında, tekrar edilen derslerden alınan en son harf notu esas alınır. Öğrencinin başarısız olduğu dersin notu ortalama hesabında dikkate alınmaz."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınavlara ve dönem içi değerlendirmelere girmezseniz E (eksik) notu alırsınız; eksiği dönem sonuna kadar gidermezseniz notunuz N (girmedi) olur.",
+            "kosullar": [
+              "Dönem sonu sınavına girebilme koşullarını ve not ağırlıklarını dersin öğretim üyesi belirler; dönem başında öğrenin.",
+              "Notunuza itiraz etmek için sonuçların duyurulmasından itibaren yedi iş günü içinde enstitü müdürlüğüne dilekçe vermelisiniz.",
+              "İlk inceleme sonucuna da itiraz ederseniz, dersin öğretim üyesinin yer almadığı en az üç öğretim üyeli bir komisyon sınav evrakınızı yeniden inceler."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/11",
+            "alinti": "c) E harf notu, yarıyıl içi ve yarıyıl sonu sınavları ile diğer değerlendirmelere girmeyen öğrencilere verilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "e) N harf notu, E harf notu verilmesine neden olan eksiklik dönem sonuna kadar giderilmezse, ilgili dönem sonunda öğrencilere verilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/7",
+                "alinti": "yarıyıl içi çalışmalarının türü, sayısı, yarıyıl sonu sınavına girebilme koşulları ile yarıyıl içi çalışmaları ve yarıyıl sonu sınavının başarı puanına katkısının hangi oranlarda olacağı, ilgili öğretim üyesi tarafından belirlenir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "18/1",
+                "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi iş günü içinde, mesai saati bitimine kadar bağlı olduğu enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının yeniden incelenmesini isteyebilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "18/1",
+                "alinti": "Öğrencinin itirazının devamı halinde, ilgili Enstitü Yönetim Kurulu kararı ile oluşturulan, sorumlu öğretim üyesinin dâhil olmadığı, ilgili alandan en az üç öğretim üyesinden oluşan bir komisyonca, cevap anahtarıyla ve/veya diğer sınav kâğıtları ve dokümanları ile karşılaştırmalı olarak yeniden inceleme yapılır."
+              }
+            ]
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her yarıyıl akademik takvimdeki süre içinde kaydınızı yenilemelisiniz; danışmanınızın bunu öğrenci bilgi sisteminde onaylaması da gerekir.",
+            "kosullar": [
+              "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "15/2",
+            "alinti": "Öğrencilerin, her yarıyıl, akademik takvimde belirlenen süre içerisinde kayıt yenilemeleri ve bu işlemin ilgili danışmanlar tarafından öğrenci bilgi sisteminde onaylanması gerekir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "51/1",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Uzmanlık alan dersi dışında, teorik derslerin en az %70'ine, öbür derslerin en az %80'ine devam etmelisiniz; etmezseniz D (devamsız) notu alırsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/6",
+            "alinti": "Derslere devam zorunluluğu, uzmanlık alan dersleri hariç teorik dersler için en az %70 ve diğer öğretim türleri için en az %80’dir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "b) D harf notu, devam koşullarını sağlamayan öğrencilere verilir."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir dersi geçmek için en az CB (75 puan) almalısınız; puanınız yukarı yuvarlanmaz.",
+            "kosullar": [
+              "Ders eklemek, bırakmak ya da değiştirmek için de takvimdeki süreye uymalı, anabilim dalınızın ve danışmanınızın onayını almalısınız.",
+              "Bir dersi tekrar ederseniz genel not ortalamanıza son notunuz girer; başarısız olduğunuz dersin notu ortalamaya katılmaz."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/10",
+            "alinti": "75-79 CB",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "a) Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/12",
+                "alinti": "Bir dersin dönem sonu başarı puanının hesaplanmasında, elde edilen puanın tam sayı kısmı alınarak harf notuna çevrilir, yuvarlama işlemi yapılmaz."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "15/3",
+                "alinti": "Akademik takvimde belirlenen süre içinde anabilim/anasanat dalı ve danışman onayı ile ders değişikliği, ders ekleme ve ders bırakma işlemleri yapılabilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "19/3",
+                "alinti": "Genel not ortalamasında, tekrar edilen derslerden alınan en son harf notu esas alınır. Öğrencinin başarısız olduğu dersin notu ortalama hesabında dikkate alınmaz."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınavlara ve dönem içi değerlendirmelere girmezseniz E (eksik) notu alırsınız; eksiği dönem sonuna kadar gidermezseniz notunuz N (girmedi) olur.",
+            "kosullar": [
+              "Dönem sonu sınavına girebilme koşullarını ve not ağırlıklarını dersin öğretim üyesi belirler; dönem başında öğrenin.",
+              "Notunuza itiraz etmek için sonuçların duyurulmasından itibaren yedi iş günü içinde enstitü müdürlüğüne dilekçe vermelisiniz.",
+              "İlk inceleme sonucuna da itiraz ederseniz, dersin öğretim üyesinin yer almadığı en az üç öğretim üyeli bir komisyon sınav evrakınızı yeniden inceler."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "16/11",
+            "alinti": "c) E harf notu, yarıyıl içi ve yarıyıl sonu sınavları ile diğer değerlendirmelere girmeyen öğrencilere verilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/11",
+                "alinti": "e) N harf notu, E harf notu verilmesine neden olan eksiklik dönem sonuna kadar giderilmezse, ilgili dönem sonunda öğrencilere verilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "16/7",
+                "alinti": "yarıyıl içi çalışmalarının türü, sayısı, yarıyıl sonu sınavına girebilme koşulları ile yarıyıl içi çalışmaları ve yarıyıl sonu sınavının başarı puanına katkısının hangi oranlarda olacağı, ilgili öğretim üyesi tarafından belirlenir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "18/1",
+                "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi iş günü içinde, mesai saati bitimine kadar bağlı olduğu enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının yeniden incelenmesini isteyebilir."
+              },
+              {
+                "kaynak": "kocaeli-yonetmelik",
+                "madde": "18/1",
+                "alinti": "Öğrencinin itirazının devamı halinde, ilgili Enstitü Yönetim Kurulu kararı ile oluşturulan, sorumlu öğretim üyesinin dâhil olmadığı, ilgili alandan en az üç öğretim üyesinden oluşan bir komisyonca, cevap anahtarıyla ve/veya diğer sınav kâğıtları ve dokümanları ile karşılaştırmalı olarak yeniden inceleme yapılır."
               }
             ]
           }

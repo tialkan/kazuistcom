@@ -147,7 +147,7 @@
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans programları bunun dışındadır.",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Tezsiz yüksek lisans programları hariç olmak üzere aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -492,7 +492,14 @@
       "sure": "akademik takvimde belirtilen tarihlerde",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Öğrenci, her yarıyıl başında, akademik takvimde belirtilen tarihlerde, enstitü kurulunca açılması kararlaştırılan dersler arasından seçeceği dersleri danışmanıyla birlikte belirleyerek program kaydını yaptırır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "normalSure.yl",
+        "herYariyil.dr",
+        "normalSure.dr",
+        "herYariyil.drl",
+        "normalSure.drl"
+      ]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -503,8 +510,11 @@
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Öğrencinin kayıt yaptırmadığı dönemler öğrenim süresinden sayılır.",
       "hucre": [
+        "herYariyil.yl",
         "normalSure.yl",
+        "herYariyil.dr",
         "normalSure.dr",
+        "herYariyil.drl",
         "normalSure.drl",
         "dersSuresi.yl",
         "dersSuresi.dr",
@@ -554,7 +564,7 @@
       "sonuc": "Genel sınava alınmazsınız ve F1 notu verilir.",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Teorik ve uygulamalı derslere devam zorunludur. Teorik ve uygulamalı derslerin %20’sinden fazlasına devam etmeyen öğrenci, o ders ya da derslerin yarıyıl sonu genel sınavlarına alınmaz ve öğrenciye F1 notu verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -576,7 +586,7 @@
       "sonuc": "O dersten başarısız sayılırsınız.",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Genel sınava girmeye hakkı olduğu halde girmeyen öğrenci o dersten başarısız sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -587,7 +597,7 @@
       "sure": "ara sınavda aynı yarıyıl içinde; genel sınavda genel sınavların bitiminden itibaren bir ay içinde",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Mazeret sınavı, ara ve genel sınavlar yerine kullanılabilir. Mazereti, ana bilim/ana sanat dalı akademik kurulunun kararı ile kabul edilen öğrenci, ara sınav haklarını aynı yarıyıl içinde; genel sınav haklarını genel sınavların bitiminden itibaren bir ay içinde kullanır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -638,7 +648,7 @@
       "ne": "Bir dersten başarılı olmak için en az C1 (65-69 puan) almanız gerekir; C2, C3, D ve F3 başarısızdır.",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "70-74 B3 2,75 Başarılı Başarısız 65-69 C1 2,50 Başarılı Başarısız 60-64 C2 2,25 Başarısız Başarısız 55-59 C3 2,00 Başarısız Başarısız 50-54 D 1,75 Başarısız Başarısız 0-49 F3 0,00 Başarısız Başarısız",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -648,7 +658,7 @@
       "ne": "Bir dersten başarılı olmak için en az B2 (75-79 puan) almanız gerekir; B3 ve altı başarısızdır.",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "75-79 B2 3,00 Başarılı Başarılı 70-74 B3 2,75 Başarılı Başarısız 65-69 C1 2,50 Başarılı Başarısız 60-64 C2 2,25 Başarısız Başarısız 55-59 C3 2,00 Başarısız Başarısız 50-54 D 1,75 Başarısız Başarısız 0-49 F3 0,00 Başarısız Başarısız",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -670,7 +680,7 @@
       "sonuc": "Yarıyıl içi çalışmalarınız sıfır kabul edilir.",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Bir dersin genel sınavına girmiş, ancak zorunlu nedenlerle yarıyıl içi çalışmalarını tamamlayamamış öğrencilere E notu verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -681,7 +691,7 @@
       "sure": "akademik takvimde belirtilen tarihe kadar",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Öğrencinin eksiğini akademik takvimde belirtilen tarihe kadar tamamlamaması durumunda, o ders için başarı notunun hesaplanmasında yarıyıl içi çalışmalarının değeri sıfır kabul edilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -691,7 +701,7 @@
       "ne": "Başarısız olduğunuz seçmeli dersi başarmak zorunda değilsiniz; ancak ders transkriptten silinmez ve ortalamanıza katılır.",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Seçmeli dersten başarısız olunması durumunda, o dersten başarılı olma zorunluluğu yoktur. Ancak başarısız olunan ders transkriptten silinmez ve genel akademik ortalama hesabında dikkate alınır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -701,7 +711,7 @@
       "ne": "Notunuzu yükseltmek için aldığınız dersi tekrar edebilirsiniz; ortalamada son not geçerlidir.",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Bir öğrenci almış olduğu dersten notunu yükseltmek için o dersi tekrar edebilir. Akademik ortalama hesaplamasında son not geçerlidir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -712,7 +722,7 @@
       "sure": "sonuçların ilanından itibaren bir hafta içinde",
       "kime": "2026-2027 bahar yarıyılı başından itibaren bütün öğrenciler",
       "alinti": "Maddi hatalar nedeniyle sınav sonuçlarına itiraz, sonuçların ilanından itibaren bir hafta içinde ana bilim/ana sanat dalı başkanlığına yazılı olarak yapabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-yonetmelik",
@@ -2483,7 +2493,7 @@
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans programları bunun dışındadır.",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2534,7 +2544,14 @@
       "sure": "akademik takvimde belirtilen tarihlerde",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Öğrenci, her yarıyıl başında akademik takvimde belirtilen tarihlerde öğrenci kaydını yeniler.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "normalSure.yl",
+        "herYariyil.dr",
+        "normalSure.dr",
+        "herYariyil.drl",
+        "normalSure.drl"
+      ]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2545,7 +2562,14 @@
       "sure": "her yarıyıl başında",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Öğrenci, enstitü kurulunca açılması kararlaştırılan dersler arasından danışmanıyla birlikte belirleyeceği dersleri ilgili formlara işler ve program kaydını yaptırır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "normalSure.yl",
+        "herYariyil.dr",
+        "normalSure.dr",
+        "herYariyil.drl",
+        "normalSure.drl"
+      ]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2556,8 +2580,11 @@
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Öğrencinin kayıt yaptırmadığı dönem, öğrenim süresinden sayılır.",
       "hucre": [
+        "herYariyil.yl",
         "normalSure.yl",
+        "herYariyil.dr",
         "normalSure.dr",
+        "herYariyil.drl",
         "normalSure.drl",
         "dersSuresi.yl",
         "dersSuresi.dr",
@@ -2607,7 +2634,7 @@
       "sonuc": "Genel sınava alınmazsınız ve F1 notu verilir.",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Teorik ve uygulamalı derslere devam zorunludur. Teorik ve uygulamalı derslerin %20’sinden fazlasına devam etmeyen öğrenci, o ders ya da derslerin yarıyıl sonu genel sınavlarına alınmaz ve öğrenciye F1 notu verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2629,7 +2656,7 @@
       "sonuc": "O dersten başarısız sayılırsınız.",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Genel sınava girmeye hakkı olduğu halde girmeyen öğrenci o dersten başarısız sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2640,7 +2667,7 @@
       "sure": "ara sınavda aynı yarıyıl içinde; genel sınavda genel sınavların bitiminden itibaren bir ay içinde",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Mazeret sınavı ara ve genel sınavlar yerine kullanılabilir. Mazereti, akademik anabilim/anasanat kurulunun kararı ile kabul edilen öğrenci, ara sınav haklarını aynı yarıyıl içinde; genel sınav haklarını genel sınavların bitiminden itibaren bir ay içinde kullanır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2681,7 +2708,7 @@
       "ne": "Genel sınava girdiniz ama zorunlu nedenle yarıyıl içi çalışmalarınızı tamamlayamadıysanız E notu alırsınız.",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Bir dersin genel sınavına girmiş, ancak zorunlu nedenlerle yarıyıl içi çalışmalarını tamamlayamamış öğrencilere E notu verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2693,7 +2720,7 @@
       "sonuc": "Yarıyıl içi çalışmalarınız sıfır kabul edilerek not verilir.",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Öğrenci eksiğini genel sınav dönemi sonundan itibaren en geç bir ay içinde tamamlamak zorundadır. Aksi halde öğrencinin o ders için başarı notunun hesaplanmasında yarıyıl içi çalışmalarının değeri sıfır kabul edilerek not verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2703,7 +2730,7 @@
       "ne": "Bir dersten başarılı sayılmak için en az C1 notu almanız gerekir.",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Bir dersten başarılı sayılmak için yüksek lisans öğrencilerinin en az C1, doktora/sanatta yeterlik öğrencilerinin ise en az B2 notu almış olmaları gerekir.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2713,7 +2740,7 @@
       "ne": "Bir dersten başarılı sayılmak için en az B2 notu almanız gerekir.",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Bir dersten başarılı sayılmak için yüksek lisans öğrencilerinin en az C1, doktora/sanatta yeterlik öğrencilerinin ise en az B2 notu almış olmaları gerekir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2724,7 +2751,7 @@
       "sure": "açıldığı ilk yarıyılda",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Seçmeli bir dersten başarısız olan öğrenci bu dersi açıldığı ilk yarıyılda tekrarlamak zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2735,7 +2762,7 @@
       "sure": "onay ekle-sil haftasına kadar",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Bu dersin en geç izleyen yarıyıl içinde açılmaması durumunda, danışman ve akademik anabilim/anasanat dalı kurulunca önerilen ve enstitü yönetim kurulunca ekle-sil haftasına kadar onaylanan bir başka seçmeli ders alınabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2755,7 +2782,7 @@
       "ne": "Notunuzu yükseltmek için aldığınız dersi tekrar edebilirsiniz; ortalamada son not geçerlidir.",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Bir öğrenci almış olduğu dersten notunu yükseltmek için o dersi tekrar edebilir. Akademik ortalama hesaplanmasında son not geçerlidir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",
@@ -2766,7 +2793,7 @@
       "sure": "sonuçların ilanından itibaren bir hafta içinde",
       "kime": "2026-2027 bahar yarıyılı başlayana kadar bütün öğrenciler",
       "alinti": "Maddi hatalar nedeniyle sınav sonuçlarına itirazı olan öğrenci bu itirazını, sınav sonuçlarının ilanından itibaren bir hafta içinde anabilim/anasanat dalı başkanlığına yazılı olarak yapabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "hacettepe-eski-yonetmelik",

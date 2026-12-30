@@ -458,7 +458,7 @@
       "sure": "her yarıyıl başında, akademik takvimdeki sürede",
       "sonuc": "O yarıyıla devam hakkınızı kaybedersiniz.",
       "alinti": "Lisansüstü öğrenciler, her yarıyılın başında akademik takvimde belirtilen süre içinde kaydını yenilemek zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -469,7 +469,14 @@
       "sure": "kayıt yenilerken",
       "kime": "kendi hesabına okuyan yabancı uyruklu öğrenciler",
       "alinti": "Kendi hesabına lisansüstü eğitim yapmak üzere kayıt yaptıran yabancı uyruklu öğrenciler, bu Yönetmelikle belirlenen normal öğrenim süresini dolduran öğrenciler, ikinci öğretim öğrencileri, örgün öğrenim tezsiz yüksek lisans ve uzaktan eğitim tezsiz yüksek lisans öğrencileri kayıt",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "normalSure.yl",
+        "herYariyil.dr",
+        "normalSure.dr",
+        "herYariyil.drl",
+        "normalSure.drl"
+      ]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -480,7 +487,14 @@
       "sure": "kayıt yenilerken",
       "kime": "normal öğrenim süresini dolduran öğrenciler",
       "alinti": "bu Yönetmelikle belirlenen normal öğrenim süresini dolduran öğrenciler, ikinci öğretim öğrencileri, örgün öğrenim tezsiz yüksek lisans ve uzaktan eğitim tezsiz yüksek lisans öğrencileri kayıt yenilemek için katkı payı/öğrenim ücretini ödemek zorundadırlar.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "normalSure.yl",
+        "herYariyil.dr",
+        "normalSure.dr",
+        "herYariyil.drl",
+        "normalSure.drl"
+      ]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -491,7 +505,7 @@
       "sure": "kayıt yenilerken",
       "kime": "ikinci öğretim öğrencileri",
       "alinti": "ikinci öğretim öğrencileri, örgün öğrenim tezsiz yüksek lisans ve uzaktan eğitim tezsiz yüksek lisans öğrencileri kayıt yenilemek için katkı payı/öğrenim ücretini ödemek zorundadırlar.",
-      "hucre": ["normalSure.yl"]
+      "hucre": ["herYariyil.yl", "normalSure.yl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -501,7 +515,7 @@
       "ne": "Süresinde ders kaydı yaptırmaz ya da kaydınızı yenilemezseniz o yarıyıla devam hakkınızı kaybedersiniz; kaybedilen yarıyıl öğrenim sürenizden sayılır.",
       "sure": "akademik takvimde belirlenen süre içinde",
       "alinti": "Akademik takvimde belirlenen süre içinde ders kaydını yaptırmayan ya da kaydını yenilemeyen öğrenci, o yarıyıla devam etme hakkını kaybeder. Kaybedilen yarıyıl öğrenim süresinden sayılır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl", "azamiSure.yl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl", "azamiSure.yl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -510,7 +524,7 @@
       "tur": "sonuc",
       "ne": "Kaydınızı takvimdeki tarihlerde yenilemezseniz o dönem öğrencilik haklarından yararlanamazsınız.",
       "alinti": "Akademik takvimde belirtilen tarihlerde kaydını yenilemeyen öğrenci o dönem için öğrencilik haklarından yararlanamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -519,7 +533,7 @@
       "tur": "hak",
       "ne": "Sağlık, doğal afet, tutukluluk, mahkûmiyet ya da enstitü yönetim kurulunun kabul edebileceği başka bir nedeni belgelerseniz mazeretiniz değerlendirilir; süresinde yapılmayan başvuru değerlendirilmez.",
       "alinti": "Sağlık, doğal afet, tutukluluk, mahkûmiyet ve enstitü yönetim kurulu tarafından kabul edilebilecek diğer nedenlerle özel durumlarını belgeleyen öğrencilerin mazeretleri enstitü yönetim kurulu tarafından değerlendirmeye alınır. Süresinde yapılmayan başvurular değerlendirmeye alınmaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -538,7 +552,7 @@
       "ne": "Akademik takvimdeki süreler içinde danışmanınızın onayıyla ders ekleyebilir ve/veya bırakabilirsiniz.",
       "sure": "akademik takvimde belirlenen süreler içinde",
       "alinti": "Öğrenci, akademik takvimde belirlenen süreler içerisinde danışmanının onayı ile ders ekleyebilir ve/veya ders bırakabilir.",
-      "hucre": ["danismanAtama.yl", "danismanAtama.dr", "danismanAtama.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -629,7 +643,7 @@
       "tur": "yapmali",
       "ne": "Alacağınız dersleri açılan dersler arasından danışmanınız belirler ve onaylar.",
       "alinti": "Danışman; lisansüstü programda açılması kararlaştırılan dersler arasından, öğrencinin alacağı dersleri belirler ve onaylar.",
-      "hucre": ["danismanAtama.yl", "danismanAtama.dr", "danismanAtama.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -678,7 +692,7 @@
       "ne": "Her yarıyıl başında, akademik takvimdeki tarihler arasında ders kaydı yaptırmak zorundasınız.",
       "sure": "her yarıyıl başında, akademik takvimdeki tarihler arasında",
       "alinti": "Lisansüstü öğrenciler her yarıyıl başında, akademik takvimde belirtilen tarihler arasında ders kaydı yaptırmak zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -817,7 +831,7 @@
       "sonuc": "O dersin yarıyıl sonu, bütünleme ve tek ders sınavlarına giremezsiniz.",
       "kime": "örgün program öğrencileri",
       "alinti": "Örgün lisansüstü program öğrencileri, teorik derslerin en az %70’ine, uygulamalı derslerin ise en az % 80’ine devam etmek zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -826,7 +840,7 @@
       "tur": "yapamaz",
       "ne": "Devam zorunluluğunu yerine getirmezseniz o dersin yarıyıl sonu, bütünleme ve tek ders sınavlarına giremezsiniz.",
       "alinti": "Devam zorunluluğunu yerine getirmeyen öğrenciler o dersin yarıyıl sonu bütünleme ve tek ders sınavlarına giremez.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -865,7 +879,7 @@
       "tur": "yapmali",
       "ne": "Başarısız olduğunuz zorunlu dersi yeniden almak ve başarmak zorundasınız.",
       "alinti": "Lisansüstü programa kayıtlı öğrenci, başarısız olduğu zorunlu dersleri tekrar almak ve başarmak zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -874,7 +888,7 @@
       "tur": "sonuc",
       "ne": "Başarısızlıktan dolayı tekrar aldığınız derste devam şartı aranmaz.",
       "alinti": "Başarısızlıktan dolayı tekrar alınan dersler için devam şartı aranmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -883,7 +897,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz seçmeli dersin yerine danışmanınızın görüşü doğrultusunda başka bir lisansüstü ders alabilirsiniz; yeni derste devam şartı aranır.",
       "alinti": "Başarısız olunan seçmeli dersin yerine danışmanın görüşü doğrultusunda başka bir lisansüstü ders alınabilir. Başarısız olunan ders yerine yeni alınan ders için devam şartı aranır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -948,7 +962,7 @@
       "tur": "hak",
       "ne": "Yarıyıl sonu sınavına mazeretli ya da mazeretsiz girmediyseniz veya başarısız olduysanız bütünleme sınavına girersiniz.",
       "alinti": "Bütünleme sınavına, yarıyıl/yılsonu sınavına girme hakkını kazanıp da bu sınavlara mazeretli veya mazeretsiz girmeyen öğrencilerle, girip de başarısız duruma düşen öğrenciler girer.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -957,7 +971,7 @@
       "tur": "hak",
       "ne": "Yarıyıl sonunda başarılı olsanız da not yükseltmek için bütünlemeye girebilirsiniz; son aldığınız not geçerli olur.",
       "alinti": "Ayrıca yarıyıl sonu sınavı sonucunda başarılı olan öğrenciler not yükseltmek amacıyla bütünleme sınavına girebilirler. Her iki durumda da en son alınan not geçerli sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -968,7 +982,7 @@
       "sure": "bütünleme sınavından en az üç gün önce",
       "sonuc": "Sınava giremezsiniz; girseniz de sınavınız geçersiz sayılır.",
       "alinti": "Not yükseltmek için sınava girmek isteyen öğrenciler, o dersin bütünleme sınavının yapılacağı tarihten en az üç gün önce ÖBİSİS’ten sınava gireceklerini belirtmek zorundadır. Aksi durumda sınava giremezler. Sınava girseler dahi sınavları geçersiz sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -986,7 +1000,7 @@
       "tur": "hak",
       "ne": "Ara sınava, enstitü yönetim kurulunun kabul ettiği bir mazeretle giremediyseniz mazeret sınavı hakkı verilebilir.",
       "alinti": "Enstitü yönetim kurulu tarafından kabul edilen bir mazereti sebebiyle ara sınavlara giremeyen öğrenciye mazeret sınav hakkı verilebilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -996,7 +1010,7 @@
       "ne": "Mazeret sınavı için mazeretinizin bitiminden itibaren bir hafta içinde başvurmanız gerekir.",
       "sure": "mazeretin bitiminden itibaren bir hafta içinde",
       "alinti": "Mazeret sınavları için yapılacak başvuruların mazeretin bitiminden itibaren bir hafta içinde yapılması gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1005,7 +1019,7 @@
       "tur": "sonuc",
       "ne": "Yarıyıl sonu, bütünleme ve tek ders sınavları için mazeret sınavı yapılmaz.",
       "alinti": "Yarıyıl sonu, bütünleme ve tek ders sınavları için mazeret sınavı yapılmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1015,7 +1029,7 @@
       "ne": "Mezuniyet, yeterliğe girme, tez dönemine geçme ya da hazırlığı tamamlama için başarısız olduğunuz tek ders kaldıysa, yönetim kurulu kararıyla o yarıyıl sonunda tek ders sınavı hakkı verilebilir.",
       "sure": "ilgili yarıyılın sonunda",
       "alinti": "Mezun olmak, yeterlik sınavına girmek, tez dönemine geçmek veya bilimsel hazırlık programını tamamlamak için başarısız olduğu tek dersi kalan öğrencilere, enstitü yönetim kurulu kararıyla, ilgili yarıyılın sonunda girecekleri tek ders sınavı hakkı verilebilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1024,7 +1038,7 @@
       "tur": "sonuc",
       "ne": "Seminer dersi için tek ders sınavı hakkı verilmez.",
       "alinti": "Seminer dersi ile tezsiz yüksek lisans programındaki dönem projesi dersi için tek ders sınavı hakkı verilmez.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl", "seminer.yl", "seminer.dr", "seminer.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl", "seminer.yl", "seminer.dr", "seminer.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1091,7 +1105,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten başarılı sayılmak için en az CC almanız gerekir.",
       "alinti": "Bir dersten başarılı sayılabilmek için; yüksek lisans programı öğrencilerinin en az CC, doktora programı öğrencilerinin ise en az CB notu almış olmaları gerekir.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1100,7 +1114,7 @@
       "tur": "sonuc",
       "ne": "Geçme notunuz olan CC, 70-74 puanın karşılığıdır.",
       "alinti": "75-79 2.50 CB 70-74 2.00 CC",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1109,7 +1123,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten başarılı sayılmak için en az CB almanız gerekir.",
       "alinti": "Bir dersten başarılı sayılabilmek için; yüksek lisans programı öğrencilerinin en az CC, doktora programı öğrencilerinin ise en az CB notu almış olmaları gerekir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1118,7 +1132,7 @@
       "tur": "sonuc",
       "ne": "Geçme notunuz olan CB, 75-79 puanın karşılığıdır.",
       "alinti": "75-79 2.50 CB 70-74 2.00 CC",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1205,7 +1219,7 @@
       "ne": "Sınav sonucuna, ilanından itibaren en geç yedi gün içinde anabilim dalı başkanlığına yazılı olarak itiraz edebilirsiniz.",
       "sure": "ilandan itibaren en geç yedi gün içinde",
       "alinti": "Sınav sonuçlarına itirazı olan öğrenci bu itirazını, sınav sonuçlarının ilanından itibaren en geç yedi gün içinde ilgili anabilim/anasanat dalı başkanlığına yazılı olarak yapabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -2964,7 +2978,7 @@
       "tur": "sonuc",
       "ne": "Tebligat, kayıtta bildirdiğiniz adres, e-posta ya da kurumsal e-posta yoluyla yapılır; birimlerin elektronik ortamdaki işlemleri de tebligat yerine geçer.",
       "alinti": "Öğrencilere yapılacak her türlü tebligat; enstitüye kayıt yaptırırken bildirdikleri adres/e-posta/kurumsal e-posta yoluyla yapılır. Birimler tarafından elektronik ortamlarda yapılan tüm işlemler, tebligat hükmündedir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -2982,7 +2996,7 @@
       "tur": "yapamaz",
       "ne": "Tezsiz yüksek lisans hariç, aynı anda birden fazla lisansüstü programa kaydolamaz ve devam edemezsiniz.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -2992,7 +3006,7 @@
       "ne": "Tıpta, diş hekimliğinde ya da eczacılıkta uzmanlık eğitimiyle aynı anda bu programa kaydolamaz ve devam edemezsiniz; tezsiz yüksek lisans hariçtir.",
       "kime": "uzmanlık eğitimi gören öğrenciler",
       "alinti": "Bahsedilen uzmanlık eğitimleri ile tezsiz yüksek lisans programları hariç lisansüstü programlara eş zamanlı olarak kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",

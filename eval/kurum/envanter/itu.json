@@ -1266,7 +1266,7 @@
       "ne": "Kaydınızı her yarıyıl başında yenilersiniz.",
       "sure": "her yarıyıl başında",
       "alinti": "Lisansüstü öğrencileri her yarıyıl başında, Senato kararlarına göre kayıtlarını yenilerler.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-yonetmelik",
@@ -1288,7 +1288,7 @@
       "sure": "dönem başında, akademik takvimdeki tarihlerde",
       "sonuc": "Mazeretiniz kabul edilmedikçe o dönem kayıt yaptıramaz, yeniletemez ve öğrencilik haklarından yararlanamazsınız.",
       "alinti": "İlgili mevzuat hükümleri uyarınca belirlenen öğrenci katkı payı ve/veya öğrenim ücretleri, dönem başlarında akademik takvimde belirtilen tarihlerde ödenir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-yonetmelik",
@@ -1297,7 +1297,7 @@
       "tur": "sonuc",
       "ne": "Mazeretiniz enstitü yönetim kurulunca kabul edilmedikçe, ücreti süresinde ödemezseniz o dönem kayıt yaptıramaz, yeniletemez ve öğrencilik haklarından yararlanamazsınız.",
       "alinti": "Mazeretleri enstitü yönetim kurulunca kabul edilenler hariç, süresi içinde katkı payı ve/veya öğrenim ücretini ödemeyenler o dönem için kayıt yaptıramaz/yeniletemez ve öğrencilik haklarından yararlanamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-yonetmelik",
@@ -2724,7 +2724,7 @@
       "ne": "Ders ve tez aşamasında her yarıyıl, akademik takvimdeki süre içinde kaydınızı yenilemek zorundasınız.",
       "sure": "her yarıyıl, akademik takvimde belirlenen süre içinde",
       "alinti": "Öğrenciler, ders ve tez aşamasında her akademik yarıyıl/dönem, akademik takvimde belirlenen süre içinde kayıtlarını yenilemek zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -2734,7 +2734,7 @@
       "ne": "4 yarıyılı aşarsanız her öğretim yılında yasal düzenlemelerle belirlenen katkı payını ödersiniz.",
       "sure": "4 yarıyıldan sonra her öğretim yılı",
       "alinti": "Yüksek lisansta 4 yarıyılı, doktorada 8 yarıyılı, lisans mezuniyetiyle doktoraya başlayanlarda 10 yarıyılı aşanlar her öğretim yılında kanuni düzenlemelerle belirlenen miktarda katkı payı öderler.",
-      "hucre": ["normalSure.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -2744,7 +2744,7 @@
       "ne": "8 yarıyılı aşarsanız her öğretim yılında yasal düzenlemelerle belirlenen katkı payını ödersiniz.",
       "sure": "8 yarıyıldan sonra her öğretim yılı",
       "alinti": "Yüksek lisansta 4 yarıyılı, doktorada 8 yarıyılı, lisans mezuniyetiyle doktoraya başlayanlarda 10 yarıyılı aşanlar her öğretim yılında kanuni düzenlemelerle belirlenen miktarda katkı payı öderler.",
-      "hucre": ["normalSure.dr"]
+      "hucre": ["herYariyil.dr"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -2754,7 +2754,7 @@
       "ne": "10 yarıyılı aşarsanız her öğretim yılında yasal düzenlemelerle belirlenen katkı payını ödersiniz.",
       "sure": "10 yarıyıldan sonra her öğretim yılı",
       "alinti": "Yüksek lisansta 4 yarıyılı, doktorada 8 yarıyılı, lisans mezuniyetiyle doktoraya başlayanlarda 10 yarıyılı aşanlar her öğretim yılında kanuni düzenlemelerle belirlenen miktarda katkı payı öderler.",
-      "hucre": ["normalSure.drl"]
+      "hucre": ["herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -2763,7 +2763,7 @@
       "tur": "yapmali",
       "ne": "Kaydınızı ders aşamasında derslere, tez aşamasında hem teze hem uzmanlık alan dersine kayıt yaptırarak yenilersiniz.",
       "alinti": "Lisansüstü eğitiminde kayıt yenileme; ders alma aşamasında ders(ler)e, yeterlik aşamasında yeterliğe, tez aşamasında ise teze ve uzmanlık alan dersine kayıt yapılarak gerçekleştirilir.",
-      "hucre": ["normalSure.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -2772,7 +2772,7 @@
       "tur": "yapmali",
       "ne": "Kaydınızı ders aşamasında derslere, yeterlik aşamasında yeterliğe, tez aşamasında hem teze hem uzmanlık alan dersine kayıt yaptırarak yenilersiniz.",
       "alinti": "Lisansüstü eğitiminde kayıt yenileme; ders alma aşamasında ders(ler)e, yeterlik aşamasında yeterliğe, tez aşamasında ise teze ve uzmanlık alan dersine kayıt yapılarak gerçekleştirilir.",
-      "hucre": ["normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -2782,7 +2782,7 @@
       "ne": "Akademik takvimdeki süreler içinde, danışmanınızın onayını alarak ders değiştirebilir ve derslerden çekilebilirsiniz.",
       "sure": "akademik takvimde belirlenen süreler içinde",
       "alinti": "Öğrenci, akademik takvimde belirlenen süreler içinde danışmanının onayını alarak ders değişikliği yapabilir ve derslerden çekilebilir.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -3099,7 +3099,7 @@
       "tur": "hak",
       "ne": "Dersin yarıyıl içi çalışmaları, bunların nota katkısı ve yarıyıl sonu sınavına girme koşulları size anabilim/anasanat dalı başkanlığınca duyurulur.",
       "alinti": "Bu koşullar program yürütme kurulunun onayı ve enstitü anabilim/anasanat dalı başkanının uygun görüşü ile kesinleşir ve enstitü anabilim/anasanat dalı başkanlığı tarafından öğrenciye duyurulur ve ilgili enstitüye bildirilir.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "dersSayisi.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -3108,7 +3108,7 @@
       "tur": "yapmali",
       "ne": "Yarıyıl sonu sınavına girebilmek için dersi verenin önceden belirlediği koşulları sağlarsınız.",
       "alinti": "Dersi veren öğretim üyesi yarıyıl içi çalışmalarının türlerini, sayısını ve başarı notuna katkısının hangi oranlarda olacağını ve yarıyıl sonu sınavına girebilme koşullarını, derslere kayıtların başlamasından önce program yürütme kuruluna bildirir.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -3119,7 +3119,7 @@
       "sure": "sonuçların ilanından itibaren bir hafta içinde",
       "sonuc": "Süresinde yapılmayan itiraz işleme alınmaz.",
       "alinti": "Öğrenci bir dersin başarı notuna sonuçların ilan edilmesinden itibaren bir hafta içerisinde itiraz edebilir. İtiraz enstitüye yazılı olarak yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -3138,7 +3138,7 @@
       "tur": "sonuc",
       "ne": "Bir haftalık sürede yapılmayan itirazı enstitü işleme almaz.",
       "alinti": "Belirtilen sürede yapılmayan itirazlar enstitü tarafından işleme alınmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -3147,7 +3147,7 @@
       "tur": "sonuc",
       "ne": "FF (başarısız) ve VF (vizesiz başarısız) notlarının katsayısı 0.00’dır; CB+, CB, CC+ ve CC koşullu geçer notlardır.",
       "alinti": "Koşullu-geçer CB+ 2.75 Koşullu-geçer CB 2.50 Koşullu-geçer CC+ 2.25 Koşullu-geçer CC 2.00 Başarısız FF 0.00 Vizesiz başarısız VF 0.00",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -3157,7 +3157,7 @@
       "ne": "Ortalamanızı yükseltmek için ders alma süreniz içinde aldığınız dersleri tekrar alabilirsiniz; son aldığınız not geçerlidir.",
       "sure": "ders alma süresi içinde",
       "alinti": "Ağırlıklı genel not ortalamasını yükseltmek isteyen öğrenci ders alma süresi içinde aldığı dersleri tekrar alabilir. Tekrarlanan dersler için son alınan not geçerlidir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",

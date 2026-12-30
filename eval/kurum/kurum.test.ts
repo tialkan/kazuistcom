@@ -14,6 +14,7 @@ import {
   nedenHatalari,
   okumaHatalari,
 } from './envanter.ts';
+import { birlesenler, cokOncelikliBul, cokOncelikliler, cumleler, duzenDosyasi, duzenle } from './duzen.ts';
 import { degerHatalari, okunanSayilar, ozetDosyasi, taramaHatalari } from './kosullar.ts';
 import { listeSemasi } from './sema.ts';
 import { denetle as tazelikDenetle, karsilastir, robotsIzin } from './tazelik.ts';
@@ -53,7 +54,7 @@ const BAKILAMAYAN: Record<string, number> = {
   'sakarya.json': 0,
   'selcuk.json': 0,
   'uludag.json': 15,
-  'ytu.json': 433,
+  'ytu.json': 442,
 };
 
 test('every rule file passes, and the number of quotes not checked here is known', () => {
@@ -400,4 +401,64 @@ test('a cell without a value quotes its numbers and names the cause of a dismiss
   const u = ornek();
   u.alanlar.akts.drl = { durum: 'belirsiz', neden: 'En az 287 AKTS gerekir. İlişiğiniz kesilir.' };
   assert.match(nedenHatalari(u).join(), /287 is in no quote.*does not name its cause/);
+});
+
+test('putting the conditions in order changes no sentence and drops only the listed ones', () => {
+  const { universiteler, sirasiz, acik } = birlestir();
+  assert.deepEqual(acik, []);
+  const birlesen = birlesenler();
+  for (const [i, once] of sirasiz.entries()) {
+    const sonra = universiteler[i];
+    assert.ok(sonra);
+    const listede = new Set((birlesen[once.id] ?? []).map((b) => b.cumle));
+    for (const d of DUZEYLER) {
+      const [x, y] = [cumleler(once, d), cumleler(sonra, d)];
+      const eksik = [...x].filter((c) => !y.has(c));
+      const fazla = [...y].filter((c) => !x.has(c));
+      assert.deepEqual(
+        eksik.filter((c) => !listede.has(c)),
+        [],
+        `${once.id} ${d}`,
+      );
+      assert.deepEqual(fazla, [], `${once.id} ${d}`);
+    }
+  }
+});
+
+test('a duty of every semester stands in its own cell only', () => {
+  for (const [id, u] of Object.entries(KURALLAR)) {
+    const tasinan = new Set(duzenDosyasi(id).flatMap((c) => (c.herYariyil ? [c.cumle] : [])));
+    assert.ok(tasinan.size > 0, id);
+    const kalan = Object.fromEntries(Object.entries(u.alanlar).filter(([a]) => a !== 'herYariyil'));
+    for (const d of DUZEYLER) {
+      const oteki = cumleler({ ...u, alanlar: kalan as Universite['alanlar'] }, d);
+      assert.deepEqual(
+        [...tasinan].filter((c) => oteki.has(c)),
+        [],
+        `${id} ${d}`,
+      );
+    }
+  }
+});
+
+test('more than three conditions at a glance only where the list says so', () => {
+  const liste = cokOncelikliler();
+  for (const [id, u] of Object.entries(KURALLAR)) {
+    assert.deepEqual(cokOncelikliBul(u), liste[id] ?? [], id);
+    for (const a of Object.values(u.alanlar))
+      for (const h of Object.values(a))
+        for (const v of h.durum === 'var' ? h.degerler : [])
+          assert.equal(v.oncelikli === undefined, v.kosullar === undefined, `${id} ${v.madde}`);
+  }
+});
+
+test('a sentence without a weight and an entry for a sentence that is gone stop the merge', () => {
+  const [u] = birlestir(['gazi']).sirasiz;
+  assert.ok(u);
+  const d = duzenDosyasi('gazi');
+  assert.match(duzenle(u, d.slice(1), []).hatalar.join('\n'), /no weight for/);
+  assert.match(
+    duzenle(u, [...d, { cumle: 'Böyle bir cümle yok.', sinif: 'a' }], []).hatalar.join('\n'),
+    /no such sentence/,
+  );
 });

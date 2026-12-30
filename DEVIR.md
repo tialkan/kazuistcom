@@ -1,3 +1,11 @@
+## 30 Aralık 2026, universite-yonetmelikleri: koşulların düzeni (kurum/veri-3)
+
+- Yeni hücre `alanlar.herYariyil`: aşamaya bağlı olmayan yükümlülükler (276 cümle) oraya taşındı, öbür hücrelerden kalktı. Tip `TumAlan`; `Alan` 22 soru
+  olarak kaldı. **Arayüz bu hücreyi göstermezse kayıt yenileme ve devam kuralı ekrandan kaybolur**: docs/istekler/universite-yonetmelikleri-duzen.md.
+- `Deger.oncelikli`: baştan kaç koşulun ilk bakışta görüneceği. Sıra ve ağırlık `eval/kurum/duzen/<id>.json` dosyasında; üçü geçen 47 kayıt
+  `duzen/cok-oncelikli.json`, kalkan 6 cümle `duzen/birlesen.json` dosyasında.
+- Test: düzen öncesi ve sonrası cümle kümesi listelenenler dışında aynıdır; ağırlığı yazılmamış cümle birleştirmeyi durdurur.
+
 ## 30 Aralık 2026, hukuk-uyum: öğrencinin gördüğü hukuki sözler (hukuk-uyum/ogrenci-metinleri)
 
 - Ret ve ilişik kesme sözleri artık iki işi bekletmemeyi, süre kaçarsa hakkın kaybedilebileceğini ve enstitünün cevabını beklemeden
@@ -68,7 +76,7 @@
   `docs/uzmanlik/universite-yonetmelikleri.md`, "Ölçülen emek".
 - Test düşer: envanterde bağlanmamış satır, okunmamış fıkra, "veya" ya da "ancak" öncesinde kesilmiş alıntı, sebebini söylemeyen ilişik cümlesi. İTÜ ve
   Yıldız Teknik'in eski kayıtları (`eval/kurum/ornek/onceki.json`) bu testlerde yakalanır.
-- **Arayüz için değişen:** `kosullar` en çok sekiz madde, veri 4,5 MB; `sonuc` sayının sonucu diye yazılmaz (`docs/istekler/universite-yonetmelikleri-kosullar.md`).
+- **Arayüz için değişen:** `kosullar` en çok sekiz madde, veri 4,5 MB; `sonuc` sayının sonucu diye yazılmaz (`docs/istekler/universite-yonetmelikleri-duzen.md`).
 - Dokuz Eylül'ün 17.4.2023 ve 6.11.2023 değişiklikleri kaynak oldu: eski yönetmelik öğrencisinden tümüyle yabancı dilde programda Türkçe belgesi istenmez.
 
 ## 30 Aralık 2026, on-yuz: ana sayfanın ilk karesi (on-yuz/ana-sayfa-lcp)

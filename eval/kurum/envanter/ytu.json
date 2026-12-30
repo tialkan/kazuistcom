@@ -1376,7 +1376,7 @@
       "ne": "Her yarıyıl başında kayıt yaptırırsınız: ders aşamasında derslere, tez aşamasında teze ve uzmanlık alan dersine.",
       "sure": "akademik takvimdeki süreler içinde",
       "alinti": "ders alma aşamasında ders(ler)e, yeterlik aşamasında yeterliğe, tez aşamasında ise teze ve uzmanlık alan dersine akademik takvimde belirlenen süreler içinde kayıt yaptırmak zorundadır.",
-      "hucre": ["normalSure.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1386,7 +1386,7 @@
       "ne": "Her yarıyıl başında kayıt yaptırırsınız: ders aşamasında derslere, yeterlik aşamasında yeterliğe, tez aşamasında teze ve uzmanlık alan dersine.",
       "sure": "akademik takvimdeki süreler içinde",
       "alinti": "ders alma aşamasında ders(ler)e, yeterlik aşamasında yeterliğe, tez aşamasında ise teze ve uzmanlık alan dersine akademik takvimde belirlenen süreler içinde kayıt yaptırmak zorundadır.",
-      "hucre": ["normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1396,7 +1396,7 @@
       "ne": "Öğreniminizi normal sürede bitiremezseniz o dönemin katkı payını veya öğrenim ücretini ve varsa geçmiş mali yükümlülüklerinizi ödersiniz.",
       "kime": "normal süreyi aşan öğrenciler",
       "alinti": "ilgili döneme ait öğrenci katkı payı veya öğrenim ücretlerini ödemek ve varsa geçmiş yarıyıllara ait diğer mali yükümlülüklerini yerine getirmek zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1406,7 +1406,7 @@
       "ne": "Katkı payını ve/veya öğrenim ücretini süresinde ödemezseniz o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
       "sure": "akademik takvimdeki tarihlerde",
       "alinti": "Akademik takvimde belirtilen tarihlerde, katkı payı ve/veya öğrenim ücretini ödemeyen öğrenciler o dönem için kayıt yaptıramaz ve öğrencilik haklarından yararlanamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1415,7 +1415,7 @@
       "tur": "sonuc",
       "ne": "Ders kaydı yaptırmadığınız dönemler öğrencilik sürenizden sayılır.",
       "alinti": "Ders kaydı yaptırılmayan dönemler öğrencilik süresinden sayılır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1424,7 +1424,14 @@
       "tur": "yapamaz",
       "ne": "Ders kaydı yaptırmadığınız dönemde mezuniyet başvurusu yapamaz ve başarısız sayılırsınız.",
       "alinti": "Bu dönem içerisinde öğrenci mezuniyet başvurusunda bulunamaz, tez izleme raporu veremez ve başarısız sayılır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "normalSure.yl",
+        "herYariyil.dr",
+        "normalSure.dr",
+        "herYariyil.drl",
+        "normalSure.drl"
+      ]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1443,7 +1450,7 @@
       "ne": "Ders kaydınızı tamamlarsınız.",
       "sure": "yarıyılın ikinci haftasının sonuna kadar",
       "alinti": "Ders kayıtları yarıyılın ikinci haftasının sonuna kadar tamamlanır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1537,7 +1544,7 @@
       "tur": "yapmali",
       "ne": "Yarıyıl içi değerlendirmeye mazeretle katılamazsanız dilekçenizi ve belgelerinizi başkanlığa sunarsınız; mazeretinizin kabul edilmesi gerekir. Süre için YTÜ mazeret esaslarına bakılır.",
       "alinti": "Öğrenci tarafından mazeret dilekçesinin ve ekinde ilgili belgelerin Anabilim/Anasanat Dalı Başkanlığına sunulması ve bu mazeretin kabul edilmesi gereklidir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1665,7 +1672,7 @@
       "tur": "yapmali",
       "ne": "İlk kez aldığınız ya da devamsızlık veya başarısızlık nedeniyle tekrarladığınız teorik ve uygulamalı derslerin en az %70’ine devam edersiniz.",
       "alinti": "Öğrenci, ilk defa kaydolduğu dersler ile devamsızlığı veya başarısızlığı nedeniyle tekrarlayacağı teorik ve uygulamalı derslerin en az %70’ine devam etmek zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1814,7 +1821,7 @@
       "tur": "yapmali",
       "ne": "Seminer dersinden başarılı olmak için en az CB almanız gerekir.",
       "alinti": "Seminer dersi, ilgili anabilim dalından alınmak zorunda olup ders başarı notu yüksek lisans seviyesi için en az CB ve doktora seviyesi için en az BB’dir ve AGNO’ya dahil edilmez.",
-      "hucre": ["seminer.yl", "dersSuresi.yl"]
+      "hucre": ["seminer.yl", "herYariyil.yl", "dersSuresi.yl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1823,7 +1830,14 @@
       "tur": "yapmali",
       "ne": "Seminer dersinden başarılı olmak için en az BB almanız gerekir.",
       "alinti": "Seminer dersi, ilgili anabilim dalından alınmak zorunda olup ders başarı notu yüksek lisans seviyesi için en az CB ve doktora seviyesi için en az BB’dir ve AGNO’ya dahil edilmez.",
-      "hucre": ["seminer.dr", "seminer.drl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": [
+        "seminer.dr",
+        "seminer.drl",
+        "herYariyil.dr",
+        "dersSuresi.dr",
+        "herYariyil.drl",
+        "dersSuresi.drl"
+      ]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1851,7 +1865,7 @@
       "tur": "yapmali",
       "ne": "Araştırma Yöntemleri ve Bilimsel Etik dersinden en az CB almanız gerekir; not ağırlıklı ortalamanıza girmez.",
       "alinti": "Araştırma Yöntemleri ve Bilimsel Etik dersi başarı notu yüksek lisans seviyesi için en az CB ve doktora seviyesi için en az BB’dir ve AGNO’ya dahil edilmez.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl", "dersSuresi.yl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -1860,7 +1874,7 @@
       "tur": "yapmali",
       "ne": "Araştırma Yöntemleri ve Bilimsel Etik dersinden en az BB almanız gerekir; not ağırlıklı ortalamanıza girmez.",
       "alinti": "Araştırma Yöntemleri ve Bilimsel Etik dersi başarı notu yüksek lisans seviyesi için en az CB ve doktora seviyesi için en az BB’dir ve AGNO’ya dahil edilmez.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "dersSuresi.dr", "herYariyil.drl", "dersSuresi.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2039,7 +2053,7 @@
       "ne": "Devam koşulunu sağlamazsanız ders notunuz F0 olur.",
       "sonuc": "başarı notunuz F0 olur",
       "alinti": "d) Devam koşulunu sağlamayan öğrencilerin başarı notu F0’dır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2049,7 +2063,7 @@
       "ne": "Bir dersten başarılı sayılmak için yarıyıl sonu sınavına katılırsınız.",
       "sonuc": "başarı notunuz FF olur",
       "alinti": "e) Öğrencinin bir dersten başarılı sayılabilmesi için o dersin yarıyıl sonu sınavına katılması zorunludur. Aksi takdirde, öğrencinin başarı notu FF’dir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2059,7 +2073,7 @@
       "ne": "Notunuz süresinde enstitüye iletilmezse tez ve uzmanlık alan derslerinde TDZ, diğer derslerde FF olarak işlenir.",
       "sure": "not giriş tarihlerinin bitiminden sonraki on beş iş günü içinde",
       "alinti": "*Akademik takvimde ilan edilen yarıyıl sonu sınav not giriş tarihleri bitiminden sonraki on beş iş günü içerisinde anabilim dalı başkanlığı aracılığıyla Enstitüye iletilmeyen notlar uzmanlık alan ve tez derslerinde TDZ, diğer dersler için FF olarak işlenir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2068,7 +2082,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten başarılı sayılmak için en az CB (2.50) almanız gerekir.",
       "alinti": "Bir dersten başarılı sayılabilmek için başarı notunun; yüksek lisans programlarında en az CB (2.50), doktora/sanatta yeterlik programlarında ise en az BB (3.00) olması gerekir.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2077,7 +2091,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten başarılı sayılmak için en az BB (3.00) almanız gerekir.",
       "alinti": "Bir dersten başarılı sayılabilmek için başarı notunun; yüksek lisans programlarında en az CB (2.50), doktora/sanatta yeterlik programlarında ise en az BB (3.00) olması gerekir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2104,7 +2118,7 @@
       "tur": "sonuc",
       "ne": "Aldığınız tüm dersler not çizelgenizde görünür; ağırlıklı ortalamanıza yalnız başardığınız dersler girer.",
       "alinti": "Alınan tüm dersler öğrenci not çizelgesinde bulunur. AGNO öğrencinin sadece başarılı olduğu dersler dikkate alınarak hesaplanır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2113,7 +2127,7 @@
       "tur": "hak",
       "ne": "Ağırlıklı ortalamanızı yükseltmek için başardığınız bir dersi en fazla bir kez daha alabilirsiniz; önceki not ne olursa olsun son not geçerlidir.",
       "alinti": "Öğrenciler, AGNO’larını yükseltmek amacıyla başarılı oldukları dersi en fazla bir kez daha alabilir. Ders başarı notu AA olan dersler yeniden alınamaz. Tekrarlanan derste önceki not ne olursa olsun, alınan son not geçerlidir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2122,7 +2136,7 @@
       "tur": "yapamaz",
       "ne": "Notu AA olan bir dersi yeniden alamazsınız.",
       "alinti": "Ders başarı notu AA olan dersler yeniden alınamaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2132,7 +2146,7 @@
       "ne": "Yarıyıl içi değerlendirme ve yarıyıl sonu sınav sonucuna, anabilim/anasanat dalı başkanlığına dilekçe vererek itiraz edebilirsiniz.",
       "sure": "sonucun ilanından itibaren yedi gün içinde",
       "alinti": "Öğrenci, aldığı herhangi bir derse ait yarıyıl içi değerlendirme, yarıyıl sonu ve doktora yeterlik sınav sonucunun ilan tarihinden itibaren 7 (yedi) gün içinde ilgili Anabilim/Anasanat Dalı Başkanlığına bir dilekçeyle başvurarak itirazını yapabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "dersSuresi.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -2199,7 +2213,7 @@
       "ne": "İlk incelemenin sonucuna enstitüye dilekçe vererek yeniden itiraz edebilirsiniz; enstitü gerekli görürse yeniden inceleme yaptırabilir.",
       "sure": "sonucun size bildirilmesinden itibaren yedi gün içinde",
       "alinti": "Öğrenci, yapılan ilk inceleme sonucunun kendisine bildirilmesinden itibaren 7 (yedi) gün içerisinde Enstitüye dilekçeyle başvurarak inceleme sonucuna itiraz edebilir. Enstitü tarafından gerekli görülmesi durumunda yeniden inceleme yaptırılabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl", "yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl", "yeterlikSuresi.dr", "yeterlikSuresi.drl"]
     },
     {
       "kaynak": "ytu-esaslar",
@@ -3660,7 +3674,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans bu yasağın dışındadır.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ytu-esaslar",

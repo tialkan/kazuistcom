@@ -461,7 +461,7 @@
       "sure": "akademik takvimde belirtilen süre içinde",
       "sonuc": "Yenilemezseniz o yarıyıl ders alamaz, tez çalışması yapamaz ve öğrencilik haklarından yararlanamazsınız.",
       "alinti": "enstitü yönetim kurulunun belirleyeceği esaslar çerçevesinde her dönem kayıtlarını yenilemek zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -471,7 +471,7 @@
       "ne": "Kayıt yenilerken 2547 sayılı Kanunun 46. maddesindeki koşullara göre döneme ait katkı payını ya da öğrenim ücretini ödersiniz.",
       "sure": "akademik takvimde belirtilen süre içinde",
       "alinti": "akademik takvimde belirtilen süre içerisinde, 2547 sayılı Kanunun 46 ncı maddesinde belirtilen koşullara göre ilgili döneme ait öğrenci katkı payı veya öğrenim ücretlerini ödeyerek",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -481,7 +481,14 @@
       "ne": "Kaydınızı süresinde yenilemezseniz o yarıyılın derslerini alamaz; seminer, proje ve tez önerisi veremezsiniz.",
       "sure": "akademik takvimde belirlenen süre içinde",
       "alinti": "Akademik takvimde belirlenen süre içerisinde kayıtlarını yenilemeyen öğrenciler, o yarıyıldaki dersleri alamazlar, seminer, proje, tez önerisi veremezler",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "normalSure.yl",
+        "herYariyil.dr",
+        "normalSure.dr",
+        "herYariyil.drl",
+        "normalSure.drl"
+      ]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -490,7 +497,14 @@
       "tur": "yapamaz",
       "ne": "Kaydınızı süresinde yenilemezseniz o yarıyıl yeterlik ve tez çalışması yapamazsınız.",
       "alinti": "yeterlik ve tez çalışması yapamazlar.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "normalSure.yl",
+        "herYariyil.dr",
+        "normalSure.dr",
+        "herYariyil.drl",
+        "normalSure.drl"
+      ]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -503,8 +517,11 @@
         "azamiSure.yl",
         "azamiSure.dr",
         "azamiSure.drl",
+        "herYariyil.yl",
         "normalSure.yl",
+        "herYariyil.dr",
         "normalSure.dr",
+        "herYariyil.drl",
         "normalSure.drl"
       ]
     },
@@ -519,8 +536,11 @@
         "kayitDondurma.yl",
         "kayitDondurma.dr",
         "kayitDondurma.drl",
+        "herYariyil.yl",
         "normalSure.yl",
+        "herYariyil.dr",
         "normalSure.dr",
+        "herYariyil.drl",
         "normalSure.drl"
       ]
     },
@@ -595,7 +615,7 @@
       "ne": "O dönem alacağınız dersleri danışmanınızla birlikte seçersiniz.",
       "sure": "akademik takvimde öngörülen süre içinde",
       "alinti": "Öğrenciler, akademik takvimde öngörülen süre içerisinde o dönem alacakları dersleri danışmanı ile birlikte seçerler.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -604,7 +624,7 @@
       "tur": "yapmali",
       "ne": "Ders kaydınızı danışmanınıza onaylatırsınız; kayıt ancak danışman onayıyla geçerli olur.",
       "alinti": "Ders kaydı danışmanın onayı ile geçerlilik kazanır.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -659,7 +679,7 @@
       "ne": "Danışmanınızın uygun görüşünü almak şartıyla ders ekleyip çıkarabilirsiniz.",
       "sure": "akademik takvimde belirtilen süreler içinde",
       "alinti": "Öğrenciler, danışmanının uygun görüşünü almak şartıyla, akademik takvimde belirtilen süreler içerisinde ders ekleme veya çıkarma yapabilirler.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -892,7 +912,7 @@
       "ne": "Final ve bütünlemeye girebilmek için teorik derslerin %70'ine, uygulama ve laboratuvarların %80'ine devam edersiniz.",
       "sonuc": "Etmezseniz sınava giremez, F harf notu alırsınız.",
       "alinti": "Öğrencilerin final ve bütünleme sınavlarına girebilmeleri için teorik derslerin %70’ine, uygulama ve laboratuvar çalışmalarının %80’ine devam etmiş olmaları gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -919,7 +939,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten geçmek için en az CB alırsınız.",
       "alinti": "Öğrencinin bir dersten başarılı olması için, yüksek lisans programlarında en az (CB), doktora ve sanatta yeterlik programlarında en az (BB)harf notunu alması gerekir.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -928,7 +948,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten geçmek için en az BB alırsınız.",
       "alinti": "Öğrencinin bir dersten başarılı olması için, yüksek lisans programlarında en az (CB), doktora ve sanatta yeterlik programlarında en az (BB)harf notunu alması gerekir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "dersSuresi.dr", "herYariyil.drl", "dersSuresi.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -964,7 +984,7 @@
       "tur": "sonuc",
       "ne": "Devam ya da ders uygulaması koşulunu yerine getirmezseniz F alırsınız; F, ortalamada FF gibi işlem görür.",
       "alinti": "Derse devam yükümlülüklerini veya ders uygulamalarına ilişkin koşulları yerine getirmediği için final ve bütünleme sınavına girme hakkını elde edemeyen öğrencilere (F) harf notu verilir. (F) harf notu, not ortalaması hesabında (FF) harf notu işlemi görür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -993,7 +1013,7 @@
       "ne": "Başarısız olduğunuz seçmeli dersin yerine, danışmanınız uygun görürse izleyen dönemde başka bir ders alabilirsiniz.",
       "sure": "izleyen dönemde",
       "alinti": "Seçmeli derslerden başarısız olan öğrenciler istedikleri takdirde ve danışmanın uygun görmesi halinde izleyen dönemde bu dersin yerine başka bir ders alabilirler.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -1002,7 +1022,7 @@
       "tur": "yapmali",
       "ne": "Başarısız olduğunuz seçmeli dersin yerine aldığınız yeni derse devam etmek ve dersin devamını almak zorundasınız.",
       "alinti": "Ancak öğrenciler yeni aldıkları bu derse devam etmek ve dersin devamını almak zorundadırlar.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -1077,7 +1097,7 @@
       "ne": "Sınav notunuzun maddi hata yönünden yeniden incelenmesini enstitü müdürlüğüne dilekçeyle isteyebilirsiniz.",
       "sure": "notun sisteme girilmesinden itibaren üç iş günü içinde",
       "alinti": "Öğrenciler, sınav notunun otomasyon sistemine giriş tarihinden itibaren üç iş günü içerisinde enstitü müdürlüğüne bir dilekçe ile başvurarak sınav notunun maddi hata yönünden yeniden incelenmesini isteyebilirler.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -1202,7 +1222,7 @@
       "ne": "Programı dört yarıyılda bitiremezseniz katkı payı ödersiniz.",
       "sure": "beşinci yarıyıldan itibaren",
       "alinti": "Tezli yüksek lisans programını dört yarıyılda tamamlayamayan öğrenciler beşinci yarıyıldan itibaren katkı payı ödemekle yükümlüdürler.",
-      "hucre": ["normalSure.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -1653,7 +1673,7 @@
       "ne": "Tez dönemi dahil her yarıyıl dönem kaydı yaptırırsınız.",
       "sure": "her yarıyıl",
       "alinti": "Öğrenci, tez dönemi dâhil her yarıyıl için dönem kaydı yaptırmak zorundadır.",
-      "hucre": ["normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -1752,7 +1772,7 @@
       "ne": "Programı sekiz yarıyılda bitiremezseniz katkı payı ödersiniz.",
       "sure": "dokuzuncu yarıyıldan itibaren",
       "alinti": "Doktora programını sekiz yarıyılda tamamlayamayan öğrenciler dokuzuncu yarıyıldan itibaren katkı payı ödemekle yükümlüdürler.",
-      "hucre": ["normalSure.dr"]
+      "hucre": ["herYariyil.dr"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -1762,7 +1782,7 @@
       "ne": "Programı on yarıyılda bitiremezseniz katkı payı ödersiniz.",
       "sure": "on birinci yarıyıldan itibaren",
       "alinti": "Bütünleştirilmiş doktora programını on yarıyılda tamamlamayan öğrenciler ise on birinci yarıyıldan itibaren katkı payı ödemekle yükümlüdürler.",
-      "hucre": ["normalSure.drl"]
+      "hucre": ["herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -2386,7 +2406,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla tezli ya da tezsiz lisansüstü programa kayıtlı olamazsınız.",
       "alinti": "Bir öğrenci aynı anda birden fazla tezli veya tezsiz lisansüstü programa kayıtlı olamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -2395,7 +2415,7 @@
       "tur": "hak",
       "ne": "Biri tezli yüksek lisans ya da doktora, öteki tezsiz olmak üzere aynı anda en fazla iki farklı programa kayıtlı olabilirsiniz.",
       "alinti": "Ancak biri tezli/doktora biri tezsiz olmak üzere aynı anda en fazla iki farklı lisansüstü programa kayıtlı olabilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -2433,7 +2453,7 @@
       "tur": "yapmali",
       "ne": "Size yapılan bildirimleri öğrenci otomasyon sisteminden kendiniz takip edersiniz.",
       "alinti": "Öğrenciye yapılacak bildirimler otomasyon sisteminden öğrenci tarafından takip edilmek zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -2551,7 +2571,7 @@
       "tur": "sonuc",
       "ne": "Yüzlük sistemde 66-72 arası CB'dir ve yüksek lisansta geçer nottur.",
       "alinti": "Yüksek Lisansta Başarılı 66 - 72 2.50 CB D Doktorada Başarısız",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",
@@ -2560,7 +2580,7 @@
       "tur": "sonuc",
       "ne": "Yüzlük sistemde 73-79 arası BB'dir ve doktorada geçer nottur; 66-72 arası (CB) doktorada başarısızdır.",
       "alinti": "73 - 79 3.00 BB C Yüksek Lisans/Doktora Başarılı Yüksek Lisansta Başarılı 66 - 72 2.50 CB D Doktorada Başarısız",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",

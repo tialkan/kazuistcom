@@ -1722,7 +1722,7 @@
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans hariç.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -1754,7 +1754,7 @@
       "sonuc": "Mali yükümlülüğü yerine getirmezseniz kaydınız yenilenmez.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Lisansüstü programlara kayıtlı öğrenciler, ilgili enstitü yönetim kurulu tarafından belirlenen ve ilan edilen tarihlerde her dönem mali yükümlülüklerini yerine getirerek kayıt yenilemek zorundadır. Mali yükümlülüklerini yerine getirmeyen öğrencilerin kayıtları yenilenmez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -1929,7 +1929,7 @@
       "sure": "dersler başladıktan sonra en geç on beş gün içinde",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Öğrenciler dersler başladıktan sonra, en geç on beş gün içinde danışmanının uygun görüşünü almak şartıyla, o yarıyılın eğitim ve öğretim programında mevcut olan başka dersleri programlarına ekleyebilirler veya devam etmekte olduğu dersleri bırakabilirler.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -1939,7 +1939,7 @@
       "ne": "Aldığınız her dersi başarmak zorundasınız.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Öğrenciler aldıkları her dersi başarmak zorundadırlar.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -1960,7 +1960,7 @@
       "sonuc": "Sınava girme hakkı elde edemezseniz D notu verilir ve ortalamada FF işlemi görür.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Öğrencilerin yarıyıl sonu/bütünleme sınavlarına girebilmeleri için teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -1991,7 +1991,7 @@
       "ne": "Başarısız olduğunuz dersi tekrar alırsınız.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Başarısız olunan bir ders tekrar alınır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2001,7 +2001,7 @@
       "ne": "Başarısız olduğunuz ders seçimlikse danışmanınızın onayıyla aynı kredide başka bir ders alabilirsiniz.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Seçimlik ders olması halinde danışmanın onayı ile aynı kredide başka bir ders alınabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2021,7 +2021,7 @@
       "ne": "Notunuz puanınıza göre harfe çevrilir; CB 75-79 puan ve 2,5 katsayıdır.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Puan Yarıyıl Ders Notu Katsayı 90-100 AA 4,0 85-89 BA 3,5 80-84 BB 3,0 75-79 CB 2,5",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2031,7 +2031,7 @@
       "ne": "Bir dersten geçmek için en az CB almanız gerekir (tabloda 75-79 puan).",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2041,7 +2041,7 @@
       "ne": "Devam veya uygulama koşulunu yerine getirmediğiniz için sınava giremezseniz D notu alırsınız; ortalamada FF işlemi görür.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "a) D notu; derse devam yükümlülüklerini veya ders uygulamalarına ilişkin koşulları yerine getirmediği için, sınava girme hakkını elde edemeyen öğrencilere verilir ve not ortalaması hesabında FF notu işlemi görür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2083,7 +2083,7 @@
       "sonuc": "E notu FF'ye dönüşür.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Öğrenci, herhangi bir dersten E notu aldığı takdirde notların müdürlüğe teslimi tarihinden itibaren, bir ay içinde eksiklerini tamamlayarak bir not almak zorundadır. Aksi halde, E notu FF notu haline dönüşür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2093,7 +2093,7 @@
       "ne": "Yarıyıl içinde başarılı olduğunuz halde ders için gerekli koşulları tamamlayamazsanız E notu verilir.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "d) E notu; yarıyıl içinde başarılı olduğu halde, ders için gerekli koşulları tamamlayamayan öğrencilere verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2164,7 +2164,7 @@
       "sonuc": "Giremediğiniz sınav ve faaliyetlerden başarısız sayılırsınız.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2174,7 +2174,7 @@
       "ne": "Kayıt yenilemediğiniz süre öğrenim sürenizden sayılır ve o yarıyıl öğrencilik haklarından yararlanamazsınız.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "Kayıt yenilenmeksizin geçen süreler öğrenim süresinden sayılır ve öğrenciler o yarıyıl için öğrencilik haklarından yararlanamazlar.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -2184,7 +2184,7 @@
       "ne": "Mazeretiniz nedeniyle kaydınızı süresinde yenileyemediyseniz ve devam koşulunu hâlâ sağlayabilecekseniz, enstitü yönetim kurulu uygun görürse kaydınız yenilenebilir.",
       "kime": "7.10.2026 ve sonrasında kaydolanlar",
       "alinti": "başvuru tarihi itibarıyla ders ve diğer faaliyetlere devam koşulunu sağlayabilecek durumda olanların mazeretleri ilgili enstitü yönetim kurulu tarafından incelenir ve uygun görülmesi halinde kayıtları yenilenebilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-yonetmelik",
@@ -3346,7 +3346,7 @@
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans hariç.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3542,7 +3542,7 @@
       "sure": "dersler başladıktan sonra en geç on beş gün içinde",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Öğrenciler dersler başladıktan sonra, en geç on beş gün içinde danışmanının uygun görüşünü almak şartıyla, o yarıyılın eğitim ve öğretim programında mevcut olan başka dersleri programlarına ekleyebilirler veya devam etmekte olduğu dersleri bırakabilirler.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3552,7 +3552,7 @@
       "ne": "Aldığınız her dersi başarmak zorundasınız.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Öğrenciler aldıkları her dersi başarmak zorundadırlar.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3573,7 +3573,7 @@
       "sonuc": "Sınava girme hakkı elde edemezseniz D notu verilir ve ortalamada FF işlemi görür.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Öğrencilerin yarıyıl sonu/bütünleme sınavlarına girebilmeleri için teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3604,7 +3604,7 @@
       "ne": "Başarısız olduğunuz dersi tekrar alırsınız.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Başarısız olunan bir ders tekrar alınır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3624,7 +3624,7 @@
       "ne": "Notunuz puanınıza göre harfe çevrilir; CB 75-79 puan ve 2,5 katsayıdır.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Puan Yarıyıl Ders Notu Katsayı 90-100 AA 4,0 85-89 BA 3,5 80-84 BB 3,0 75-79 CB 2,5",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3634,7 +3634,7 @@
       "ne": "Bir dersten geçmek için en az CB almanız gerekir (tabloda 75-79 puan).",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3644,7 +3644,7 @@
       "ne": "Devam veya uygulama koşulunu yerine getirmediğiniz için sınava giremezseniz D notu alırsınız; ortalamada FF işlemi görür.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "a) D notu; derse devam yükümlülüklerini veya ders uygulamalarına ilişkin koşulları yerine getirmediği için, sınava girme hakkını elde edemeyen öğrencilere verilir ve not ortalaması hesabında FF notu işlemi görür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3686,7 +3686,7 @@
       "sonuc": "E notu FF'ye dönüşür.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Öğrenci, herhangi bir dersten E notu aldığı takdirde notların müdürlüğe teslimi tarihinden itibaren, bir ay içinde eksiklerini tamamlayarak bir not almak zorundadır. Aksi halde, E notu FF notu haline dönüşür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3696,7 +3696,7 @@
       "ne": "Yarıyıl içinde başarılı olduğunuz halde ders için gerekli koşulları tamamlayamazsanız E notu verilir.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "d) E notu; yarıyıl içinde başarılı olduğu halde, ders için gerekli koşulları tamamlayamayan öğrencilere verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-yonetmelik",
@@ -3767,7 +3767,7 @@
       "sonuc": "Giremediğiniz sınav ve faaliyetlerden başarısız sayılırsınız.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-degisiklik-2017-09-28",
@@ -3777,7 +3777,7 @@
       "ne": "Kayıt yenilemediğiniz süre öğrenim sürenizden sayılır ve o yarıyıl öğrencilik haklarından yararlanamazsınız.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Kayıt yenilenmeksizin geçen süreler öğrenim süresinden sayılır ve öğrenciler o yarıyıl için öğrencilik haklarından yararlanamazlar.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-degisiklik-2017-09-28",
@@ -3787,7 +3787,7 @@
       "ne": "Mazeretiniz nedeniyle kaydınızı süresinde yenileyemediyseniz ve devam koşulunu hâlâ sağlayabilecekseniz, enstitü yönetim kurulu uygun görürse kaydınız yenilenebilir.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "başvuru tarihi itibariyle ders ve diğer faaliyetlere devam koşulunu sağlayabilecek durumda olanların mazeretleri enstitü yönetim kurulunca incelenir ve uygun görülmesi halinde kayıtları yenilenebilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-degisiklik-2020-01-23",
@@ -3857,7 +3857,7 @@
       "ne": "Başarısız olduğunuz ders seçimlikse danışmanınızın onayıyla aynı kredide başka bir ders alabilirsiniz.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Seçimlik ders olması halinde danışmanın onayı ile aynı kredide başka bir ders alınabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-degisiklik-2017-05-02",
@@ -3891,7 +3891,7 @@
       "sonuc": "Mali yükümlülüğü yerine getirmezseniz kaydınız yenilenmez.",
       "kime": "7.10.2026'dan önce kaydolanlar",
       "alinti": "Lisansüstü programlara kayıtlı öğrenciler, enstitü yönetim kurulunca belirlenen ve ilan edilen tarihlerde her dönem mali yükümlülüklerini yerine getirerek kayıt yenilemek zorundadır. Mali yükümlülüklerini yerine getirmeyen öğrencilerin kayıtları yenilenmez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "deu-eski-degisiklik-2019-07-17",

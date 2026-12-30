@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import type * as Zod from 'zod';
-import { ALAN_ADLARI, ALANLAR } from './alanlar.ts';
+import { ALANLAR, TUM_ALANLAR } from './alanlar.ts';
 
 // eval is not a workspace package; zod is resolved through the web app, which already depends on it.
 const { z } = createRequire(new URL('../../apps/web/package.json', import.meta.url))('zod') as typeof Zod;
@@ -28,6 +28,7 @@ const deger = z
     birimler,
     ozet: metin.max(220),
     kosullar: z.array(metin.max(160)).min(1).max(8).optional(),
+    oncelikli: z.number().int().min(0).max(8).optional(),
     sonuc: z.literal('ilisik-kesilir').optional(),
     ortalama: z.number().min(1).max(4).optional(),
     dayanaklar,
@@ -46,6 +47,12 @@ const deger = z
     alinti: metin.max(500),
   })
   .refine((d) => (d.sayi === null) === (d.birim === null), 'number and unit go together')
+  .refine(
+    (d) =>
+      (d.oncelikli === undefined) === (d.kosullar === undefined) &&
+      (d.oncelikli ?? 0) <= (d.kosullar?.length ?? 0),
+    'oncelikli counts conditions',
+  )
   .refine((d) => d.katman === 'universite' || d.birimler !== null, 'an institute rule names its institute');
 
 const hucre = z.discriminatedUnion('durum', [
@@ -98,7 +105,7 @@ export const universiteSemasi = z.strictObject({
       }),
     )
     .min(1),
-  alanlar: z.strictObject(Object.fromEntries(ALAN_ADLARI.map((a) => [a, alan(ALANLAR[a].kodlar)]))),
+  alanlar: z.strictObject(Object.fromEntries(TUM_ALANLAR.map((a) => [a, alan(ALANLAR[a].kodlar)]))),
 });
 
 const tur = z.enum(['devlet', 'vakif', 'kktc', 'vakif-myo']);

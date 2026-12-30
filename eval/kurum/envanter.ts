@@ -8,7 +8,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import type { Alan, Deger, Duzey, Hucre, Universite } from '../../content/kurum/tipler.ts';
+import type { TumAlan, Deger, Duzey, Hucre, Universite } from '../../content/kurum/tipler.ts';
 import { duz, sayiDeseni } from './alanlar.ts';
 import { dosyadan } from './dogrula.ts';
 import { okunanSayilar } from './kosullar.ts';
@@ -216,7 +216,7 @@ export function baglantiHatalari(u: Universite, e: Envanter, metin: Metin): stri
       if (hucreler.length === 0 && !dolu(s.gosterilmiyor)) h.push(`${yer}: not connected for ${d}`);
       for (const x of hucreler) {
         const p = bul(s);
-        const kayit = kayitlari(u.alanlar[x.split('.')[0] as Alan]?.[d]).filter((r) =>
+        const kayit = kayitlari(u.alanlar[x.split('.')[0] as TumAlan]?.[d]).filter((r) =>
           r.alintilar.some((a) => p && a.kaynak === s.kaynak && ortusur(p, a.alinti, s.alinti)),
         );
         if (kayit.length === 0) h.push(`${yer}: ${x} has no quote of this rule`);
@@ -245,7 +245,7 @@ function alintiliKayitlar(h: Hucre, kaynak: string): Pick<Deger, 'kaynak' | 'ali
 /** A cell without a value still tells the student numbers and dismissals: the same rules as for a record. */
 export function nedenHatalari(u: Universite): string[] {
   const h: string[] = [];
-  for (const [a, x] of Object.entries(u.alanlar) as [Alan, Record<Duzey, Hucre>][])
+  for (const [a, x] of Object.entries(u.alanlar) as [TumAlan, Record<Duzey, Hucre>][])
     for (const [d, c] of Object.entries(x)) {
       if (c.durum === 'var' || c.durum === 'metinde-yok') continue;
       const alintilar = duz((c.dayanaklar ?? []).map((q) => q.alinti).join(' '));
@@ -268,7 +268,7 @@ export function nedenHatalari(u: Universite): string[] {
 /** A quote that stops before "or", "but" or "except" needs the rest as a quote too, or a reason. */
 export function kesikHatalari(
   u: Universite,
-  kararlar: { alan: Alan; bas: string; neden: string }[],
+  kararlar: { alan: TumAlan; bas: string; neden: string }[],
   metin: Metin,
 ): string[] {
   const h = new Set<string>();
@@ -277,11 +277,13 @@ export function kesikHatalari(
     const ham = metin(k.id);
     if (ham === null) continue;
     const ps = parcalar(ham);
-    for (const [a, x] of Object.entries(u.alanlar) as [Alan, Record<Duzey, Hucre>][])
+    for (const [a, x] of Object.entries(u.alanlar) as [TumAlan, Record<Duzey, Hucre>][])
       for (const [d, c] of Object.entries(x))
         for (const v of alintiliKayitlar(c, k.id))
           for (const { sonra, bas } of kesikler(v, k.id, ps)) {
-            const karar = kararlar.find((r) => r.alan === a && sonra.startsWith(r.bas) && dolu(r.neden));
+            const karar = kararlar.find(
+              (r) => (r.alan === a || a === 'herYariyil') && sonra.startsWith(r.bas) && dolu(r.neden),
+            );
             if (karar) kullanilan.add(karar);
             else
               h.add(`${a}.${d} ${k.id}: quote "...${bas.slice(-40)}" stops before "${sonra.slice(0, 160)}"`);
@@ -299,7 +301,7 @@ export function dilHatalari(u: Universite): string[] {
   const h: string[] = [];
   for (const d of ['yl', 'dr', 'drl'] as const) {
     const gecen: Record<string, Set<string>> = { hazırlık: new Set(), tezsiz: new Set() };
-    for (const [a, x] of Object.entries(u.alanlar) as [Alan, Record<Duzey, Hucre>][])
+    for (const [a, x] of Object.entries(u.alanlar) as [TumAlan, Record<Duzey, Hucre>][])
       for (const v of x[d].durum === 'var' ? x[d].degerler : [])
         for (const s of [v.ozet, ...(v.kosullar ?? [])]) {
           if (/hazırlığa alın|hazırlık programına alın|hazırlıktaysanız/iu.test(s)) gecen.hazırlık?.add(a);
@@ -312,7 +314,7 @@ export function dilHatalari(u: Universite): string[] {
             )
               h.push(`${a}.${d}: the dismissal does not name its cause: ${c}`);
         }
-    for (const [a, x] of Object.entries(u.alanlar) as [Alan, Record<Duzey, Hucre>][])
+    for (const [a, x] of Object.entries(u.alanlar) as [TumAlan, Record<Duzey, Hucre>][])
       for (const v of x[d].durum === 'var' ? x[d].degerler : [])
         if (
           v.sonuc &&

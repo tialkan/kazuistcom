@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { Alan, Deger, Duzey, Universite } from '../../content/kurum/tipler.ts';
+import type { TumAlan, Deger, Duzey, Universite } from '../../content/kurum/tipler.ts';
 import { duz, sayiDeseni } from './alanlar.ts';
 
 const kucuk = (s: string) => duz(s).toLocaleLowerCase('tr-TR').replaceAll('â', 'a');
@@ -57,7 +57,7 @@ export function sayilar(s: string, sozle: boolean): string[] {
   return [...new Set([...ondalik, ...tam])];
 }
 
-export function kosullar(alan: Alan, s: string): string[] {
+export function kosullar(alan: TumAlan, s: string): string[] {
   const t = kucuk(s);
   return Object.entries(alan === 'yayinSarti' ? DESENLER : HER_YERDE)
     .filter(([, d]) => d.test(t))
@@ -96,10 +96,10 @@ export interface OzetDosyasi {
   ekler?: Record<string, { neden: string; dayanaklar: Dayanak[] }>;
   tarama: Tarama[];
   /** A quote stops before an alternative or an exception of the same paragraph: why the sentence is right without it. */
-  kesik?: { alan: Alan; bas: string; neden: string }[];
+  kesik?: { alan: TumAlan; bas: string; neden: string }[];
 }
 export interface Aday {
-  alan: Alan;
+  alan: TumAlan;
   duzey: Duzey;
   /** Every reading of this record: sentence, quote and audience. */
   okunan: { ozet: string; alinti: string; uygulanir?: string | null }[];
@@ -183,7 +183,7 @@ export function taramaHatalari(
         continue;
       }
       for (const h of t.hucre ?? []) {
-        const [a, d] = h.split('.') as [Alan, Duzey];
+        const [a, d] = h.split('.') as [TumAlan, Duzey];
         const hucre = u.alanlar[a]?.[d];
         if ((hucre?.durum === 'belirsiz' || hucre?.durum === 'okunmadi') && hucre.dayanaklar) {
           if (c.ilisik && !/ilişi[ğk]/u.test(hucre.neden))
@@ -212,7 +212,7 @@ export function taramaHatalari(
 
 /** Key of a record in ozetler/<id>.json; a second record with the same article gets " #2". */
 export function anahtarlar(
-  alan: Alan,
+  alan: TumAlan,
   duzey: Duzey,
   kayitlar: { kaynak: string; madde: string }[],
 ): string[] {
@@ -241,7 +241,7 @@ export function okunanSayilar(s: string): number[] {
   let t = s
     .replace(/\d{1,2}\/\d{1,2}(?:-\p{L}+)?(?=[\s,;)]|$)|\d{1,2}[./]\d{1,2}[./]\d{4}|\d{4}-\d{4}|\dXX/gu, ' ')
     .replace(/\d+[.,]\d+/g, ' ')
-    .replace(/ikinci (?=kez|savunma|sınav|danışman|bir )|ikincide/giu, ' ');
+    .replace(/ikinci (?=kez|savunma|sınav|danışman|bir )|ikincide|bu iki(?= )/giu, ' ');
   const bulunan: number[] = [];
   for (let n = 300; n > 1; n--) {
     const d = new RegExp(sayiDeseni(n), 'giu');

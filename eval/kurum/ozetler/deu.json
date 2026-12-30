@@ -3612,6 +3612,11 @@
       "alan": "normalSure",
       "bas": "Bu sürenin sonunda da başarı gösteremeyen",
       "neden": "Hazırlıkta tanınan ek yıl ve sonundaki ilişik kesme azamiSure.yl hücresinde söyleniyor; burada yalnız programa ne zaman başlanacağı anlatılıyor."
+    },
+    {
+      "alan": "herYariyil",
+      "bas": "Aksi halde, E notu FF notu haline",
+      "neden": "eksik (E) notunun kuralı; aynı hücredeki \"E (eksik) notu alırsanız\" cümlesi söylüyor"
     }
   ]
 }

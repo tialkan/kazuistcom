@@ -8,6 +8,10 @@
 | `okumalar/{a,b}-*.json` | Birbirinden bağımsız iki okuma. Elle yalnız biçim düzeltildi: satır sonu tiresi, “öteki düzeyle aynı” kısaltmasının açılması, Sakarya 41/1 alıntısının birimi kapsayacak kadar uzatılması, Hacettepe kayıtlarından “bugün” sözü |
 | `kararlar.json` | Ayrışan ya da çelişkili hücre için yazılı karar ve okunamayan öğrenci kümeleri |
 | `ozetler/<id>.json` | Öğrencinin okuduğu cümle ve koşullar (`kayitlar`), tek okumada kalan kaydın kararı (`tek`), belirsiz hücrede yine de kesin olan (`ekler`), kaynaktaki her ortalama ve ilişik cümlesinin hangi hücrede olduğu ya da neden dışarıda kaldığı (`tarama`), "veya" ya da "ancak" öncesinde biten alıntının neden yettiği (`kesik`) |
+| `duzen/<id>.json` | Her koşulun ağırlığı (`sinif`: a, b, c), neyin ardında kalması gerektiği (`ardindan`, `ozeteBagli`) ve `herYariyil` hücresine taşınacaksa konusu ve alıntıları |
+| `duzen/birlesen.json` | Aynı şeyi söyleyen başka cümle olduğu için kalkan cümleler ve yerine okunan cümle |
+| `duzen/cok-oncelikli.json` | Üçten çok öncelikli koşulu olan kayıtlar; `birlestir.ts` yazar |
+| `duzen.ts` | Birleştirmenin son adımı: koşulları sıralar, taşır, `oncelikli` sayısını yazar. Cümlenin sözünü değiştirmez |
 | `envanter/<id>.json` | Yükümlülük envanteri: metnin her fıkrasında öğrencinin yapacağı, yapamayacağı, hakkı, süresi ve sonucu; bağlı olduğu hücre ya da neden gösterilmediği |
 | `envanter.ts` | Metni fıkralara ayırır; envanterde atlanan fıkrayı, bağlanmamış satırı, kesik alıntıyı ve sebepsiz ilişik cümlesini bulur |
 | `ornek/onceki.json` | Denetimin bulduğu iki hatanın eski kayıtları (İTÜ, Yıldız Teknik); testler bunları yakalamak zorundadır |
@@ -18,7 +22,7 @@
 | `tazelik.ts` | Kaynakları yeniden indirip saklanan sha256 ile karşılaştırır, değişeni listeler; elle çalışır |
 | `sirada.json` | Sonraki 26 üniversite ve kaynak adresleri |
 
-`content/kurum/*.json` elle düzenlenmez: okumayı, kararı ya da `ozetler` dosyasını değiştirip `node eval/kurum/birlestir.ts`, ardından prettier çalıştırın.
+`content/kurum/*.json` elle düzenlenmez: okumayı, kararı, `ozetler` ya da `duzen` dosyasını değiştirip `node eval/kurum/birlestir.ts`, ardından prettier çalıştırın.
 
 ## YÖK metinleri
 
@@ -57,6 +61,6 @@ Resmî Gazete ayrıca aranır. İTÜ ve Selçuk sunucuları eksik sertifika zinc
 ## Telif
 
 Resmî Gazete'de yayımlanan yönetmelikler tam metin durur. Senato esası, yönerge, duyuru ve tez kılavuzu depoya girmez; yalnız kısa alıntı ve
-sha256 vardır (`metinDepoda: false`). 9.024 alıntının 1.284'ü bu yüzden CI'da denetlenemez (433'ü Yıldız Teknik, 376'sı İTÜ, 288'i Atatürk senato esasları). Metinleri indirip
-`node eval/kurum/dogrula.ts --yerel <dizin>` ile denetlenir; 30.12.2026'da 9.024/9.024 bulundu. İstanbul SBE duyurusu yalnız tarayıcıda açıldığı
+sha256 vardır (`metinDepoda: false`). 9.089 alıntının 1.293'ü bu yüzden CI'da denetlenemez (442'si Yıldız Teknik, 376'sı İTÜ, 288'i Atatürk senato esasları). Metinleri indirip
+`node eval/kurum/dogrula.ts --yerel <dizin>` ile denetlenir; 30.12.2026'da 9.089/9.089 bulundu. İstanbul SBE duyurusu yalnız tarayıcıda açıldığı
 için metni elle alındı ve ham dosya özeti yoktur.

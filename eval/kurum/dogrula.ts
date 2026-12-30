@@ -7,8 +7,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import type { Alan, Dayanak, Duzey, Universite } from '../../content/kurum/tipler.ts';
-import { ALAN_ADLARI, ALANLAR, DUZEYLER, duz, KIYASSIZ, sayiAlintida, yokla } from './alanlar.ts';
+import type { Dayanak, Duzey, TumAlan, Universite } from '../../content/kurum/tipler.ts';
+import { ALANLAR, DUZEYLER, duz, KIYASSIZ, sayiAlintida, TUM_ALANLAR, yokla } from './alanlar.ts';
 import { degerHatalari } from './kosullar.ts';
 import { universiteSemasi } from './sema.ts';
 
@@ -48,7 +48,7 @@ export function denetle(ham: unknown, metin: (id: string) => string | null): Son
   const ekler = (yer: string, ds: Dayanak[] = []) => {
     for (const x of ds) ara(`${yer} dayanak ${x.madde}`, x.alinti, [x.kaynak]);
   };
-  const hucreler = ALAN_ADLARI.flatMap((a) => DUZEYLER.map((d): [Alan, Duzey] => [a, d]));
+  const hucreler = TUM_ALANLAR.flatMap((a) => DUZEYLER.map((d): [TumAlan, Duzey] => [a, d]));
   for (const [a, d] of hucreler) {
     const h = u.alanlar[a][d];
     if (h.durum === 'metinde-yok')

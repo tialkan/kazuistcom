@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Alan, Deger, Duzey, Eksik, Hucre, Kaynak, Universite } from '../../content/kurum/tipler.ts';
 import { anahtarlar, eksikler, ozetBul, ozetDosyasi, type Ozet, type OzetDosyasi } from './kosullar.ts';
+import { birlesenler, cokOncelikliBul, duzenDosyasi, duzenle } from './duzen.ts';
 import { ALAN_ADLARI, ALANLAR, DUZEYLER, KIYASSIZ, yokla } from './alanlar.ts';
 
 export interface Kayit {
@@ -133,15 +134,15 @@ function ozetle(v: Deger, o: Ozet | null, a: Alan, d: Duzey, okunan: Kayit[]): {
   return { v: yeni, acik: eksikler({ alan: a, duzey: d, okunan }, o, v.uygulanir?.kime ?? '') };
 }
 
-/** `acik` lists the records whose sentence drops a condition of a reading or a quote; nothing is written while it is not empty. */
+/** `sirasiz` is the same before duzen.ts puts the conditions in order. `acik` lists the records whose sentence drops a condition of a reading or a quote; nothing is written while it is not empty. */
 export function birlestir(
   secim?: string[],
   ozetler: (id: string) => OzetDosyasi = ozetDosyasi,
-): { universiteler: Universite[]; ayrismalar: Ayrisma[]; acik: string[] } {
+): { universiteler: Universite[]; sirasiz: Universite[]; ayrismalar: Ayrisma[]; acik: string[] } {
   const acik: string[] = [];
   const kararlar = oku<Record<string, Record<string, Karar>>>('./kararlar.json');
   const ayrismalar: Ayrisma[] = [];
-  const universiteler = oku<Kunye[]>('./kunye.json')
+  const sirasiz = oku<Kunye[]>('./kunye.json')
     .filter((u) => !secim || secim.includes(u.id))
     .map((u): Universite => {
       const cumleler = ozetler(u.id);
@@ -227,7 +228,13 @@ export function birlestir(
         ) as Universite['alanlar'],
       };
     });
-  return { universiteler, ayrismalar, acik };
+  const birlesen = birlesenler();
+  const universiteler = sirasiz.map((u) => {
+    const s = duzenle(u, duzenDosyasi(u.id), birlesen[u.id] ?? []);
+    acik.push(...s.hatalar);
+    return s.u;
+  });
+  return { universiteler, sirasiz, ayrismalar, acik };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -239,5 +246,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const yaz = (s: string, v: unknown) => writeFileSync(yol(s), `${JSON.stringify(v, null, 2)}\n`);
   for (const u of universiteler) yaz(`../../content/kurum/${u.id}.json`, u);
   yaz('./ayrismalar.json', ayrismalar);
+  yaz(
+    './duzen/cok-oncelikli.json',
+    Object.fromEntries(
+      universiteler.map((u) => [u.id, cokOncelikliBul(u)] as const).filter(([, l]) => l.length > 0),
+    ),
+  );
   console.log(`${universiteler.length} universities, ${ayrismalar.length} divergences.`);
 }
