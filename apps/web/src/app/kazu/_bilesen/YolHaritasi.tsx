@@ -985,7 +985,7 @@ function Serit({ y }: { y: Yolculuk }) {
             {doldur(s.biten ? Y.serit.yer : Y.serit.hicbiri, {
               n: s.biten,
               t: s.toplam,
-              ek: Y.serit.ek[s.biten] ?? '',
+              ek: (Y.serit.ek as Record<string, string>)[s.biten] ?? '',
             })}
           </p>
           <div className="yol-serit__cizgi" aria-hidden="true">
