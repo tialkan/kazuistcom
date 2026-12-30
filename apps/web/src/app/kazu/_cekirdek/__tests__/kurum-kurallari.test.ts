@@ -1,7 +1,7 @@
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { describe, expect, it } from 'vitest';
 import { enstituler, KURALLAR, LISTE } from '../../../../../../../content/kurum/index.ts';
-import { ALAN_ADLARI, YOK } from '../../../../../../../eval/kurum/alanlar.ts';
+import type { Alan } from '../../../../../../../content/kurum/tipler.ts';
 import {
   ASAMA_KURALLARI,
   asamaSiniri,
@@ -22,6 +22,13 @@ import {
   type PaketHucresi as Hucre,
   type PaketUniversitesi as Universite,
 } from '../kurum-paketi.ts';
+
+// The web image is built without `eval` (.dockerignore) while its type check covers this file, so the path is no literal.
+const alanlarYolu = new URL('../../../../../../../eval/kurum/alanlar.ts', import.meta.url).href;
+const { ALAN_ADLARI, YOK } = (await import(/* @vite-ignore */ alanlarYolu)) as {
+  ALAN_ADLARI: readonly Alan[];
+  YOK: typeof ULUSAL;
+};
 
 /** The rules of the data, with the one that may still be missing there. */
 const HEPSI = new Set<KuralAlani>([...ALAN_ADLARI, 'herYariyil']);
