@@ -1,0 +1,65 @@
+name: webkit
+
+# Paste, headings, the correction list, saving and the rules card in Safari's engine, against a production build without
+# accounts and without a database (the mode of the first release, ADR-0049). Apart from ci on purpose: it neither delays
+# the docker job nor stands between main and its images, so a red run here is read by a person. It is not real Safari.
+on:
+  pull_request:
+    paths:
+      [
+        'apps/web/**',
+        'packages/**',
+        'content/**',
+        'tests/e2e/**',
+        pnpm-lock.yaml,
+        .github/workflows/webkit.yml,
+      ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webkit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Production build of web
+        run: |
+          pnpm --filter @kazuist/web build
+          cp -r apps/web/public apps/web/.next/standalone/apps/web/
+          cp -r apps/web/.next/static apps/web/.next/standalone/apps/web/.next/
+      - name: Install Playwright with WebKit
+        run: |
+          pnpm --dir tests/e2e install --ignore-workspace --frozen-lockfile
+          for i in 1 2 3; do
+            timeout -k 10 300 pnpm --dir tests/e2e exec playwright install --with-deps webkit && break
+            [ "$i" -lt 3 ] || exit 1
+            sleep 10
+          done
+      - name: Specs of the webkit project
+        # Left out: three titles that sign a member up (docs/istekler/altyapi-e2e-webkit.md); the docker job runs them in
+        # Chromium. One retry: a test that needs it is listed as "flaky" in the log.
+        env:
+          KAZUIST_E2E_WEBKIT: '1'
+          KAZUIST_E2E_BASE_URL: http://localhost:3300
+        run: |
+          (cd apps/web/.next/standalone && NODE_ENV=production KAZUIST_ENV=production KAZUIST_HESAP=0 PORT=3300 \
+            APP_URL=http://localhost:3300 KEEP_ALIVE_TIMEOUT=95000 node apps/web/server.js > "$RUNNER_TEMP/web.log" 2>&1) &
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://localhost:3300/api/health && break; sleep 1; done
+          pnpm --dir tests/e2e exec playwright test --project=webkit --retries=1 \
+            --grep-invert 'over a journey of the account|or kept in the account|without consent, to the server'
+      - name: Server log
+        if: failure()
+        run: tail -n 60 "$RUNNER_TEMP/web.log"

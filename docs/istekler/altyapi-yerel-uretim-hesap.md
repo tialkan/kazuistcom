@@ -1,5 +1,7 @@
 # İstek: yerel üretim derlemesi için `KAZUIST_HESAP=1` (kalite-guvenlik)
 
+Durum: kapandı (30 Aralık 2026). `docs/kalite/README.md` adım 3 ve 4.
+
 İsteyen: altyapi, 30 Aralık 2026. Dayanak: ADR-0049 madde 2.
 
 `docs/kalite/README.md` adım 3 sunucuyu `NODE_ENV=production` ile ve `KAZUIST_ENV` olmadan açtırır. Bu ortam artık hesapsız kiptir: hesap

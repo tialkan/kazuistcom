@@ -41,7 +41,7 @@ Güvenlik: uygulama konteynerleri root olmayan kullanıcıyla (`node` 1000, `app
 ## İmajlar ve etiketler
 
 CI (`.github/workflows/ci.yml`) PR'larda imajları yalnız derler ve test eder. main'e push'ta dört iş (node, python,
-gitleaks, docker) yeşil olunca `publish` işi aynı Dockerfile ve katman önbelleğiyle `linux/amd64` imajlarını GHCR'ye
+gitleaks, docker) ve `arm64` yeşil olunca `push` ile `publish` aynı Dockerfile'lardan `linux/amd64` ve `linux/arm64` imajlarını tek etikette GHCR'ye
 iter: `ghcr.io/tialkan/kazuist-{web,worker-node,migrate,worker-py,maintenance}`, etiketler tam commit sha'sı ve
 `main`. Sunucu imajı çeker, derlemez.
 

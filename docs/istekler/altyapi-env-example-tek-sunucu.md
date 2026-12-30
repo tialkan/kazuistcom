@@ -1,5 +1,7 @@
 # İstek: `.env.example` açıklamalarının tek sunucu düzenine göre güncellenmesi
 
+Durum: kapandı (30 Aralık 2026). `.env.example` içinde `KAZUIST_RAW_DIR` ve `POSTGRES_PASSWORD` açıklamaları istendiği gibi.
+
 Kimden: altyapi (dal `altyapi/tek-sunucu-uretim`, PR #104). Kime: mimar (`.env.example` sahibi). Dayanak: ADR-0033,
 review.md P2 madde 4.
 

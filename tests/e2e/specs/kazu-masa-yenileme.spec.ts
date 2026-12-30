@@ -252,7 +252,10 @@ test('nothing jumps on the start screen of a returning student, and the page rep
   await page.setViewportSize({ width: 375, height: 667 });
   const hatalar: string[] = [];
   page.on('pageerror', (e) => hatalar.push(e.message));
-  page.on('console', (m) => (m.type() === 'error' ? hatalar.push(m.text()) : null));
+  // WebKit reports the viewport key it does not know as an error; nothing is wrong with the page.
+  page.on('console', (m) =>
+    m.type() === 'error' && !m.text().includes('interactive-widget') ? hatalar.push(m.text()) : null,
+  );
   await yaz(page);
   await page.addInitScript(() => {
     const w = window as unknown as { kayma: number };

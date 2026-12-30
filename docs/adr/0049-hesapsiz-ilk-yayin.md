@@ -51,3 +51,8 @@ doğruluk ve okur uyumu insan etiketi beklediği için ölçülmedi. Kural harfi
 
 Gerekçe: asıl kusur fazla yorumdur, metin yazdırma ya da gizli bilgi sızdırma görülmedi; gerçek öğrencinin tepkisi olmadan da
 düzeltilemez. Yorum yalnız öğrenci anahtar ekleyip düğmeye basarsa çalışır.
+
+## Değişiklik notu: sunucu tipi (30 Aralık 2026)
+
+Madde 4'teki iki tipe CAX21 (Arm64, 4 vCPU, 8 GB, 80 GB) eklendi: CX33, CAX21 ve CPX22'nin üçü de olur, stokta olan alınır. İmajlar amd64 ve
+arm64'ü tek etikette taşır (ADR-0033 madde 4). Arm seçilirse geri dönülecek sürüm de arm64 taşımalıdır.

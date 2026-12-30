@@ -1,3 +1,29 @@
+## 30 Aralık 2026, orkestra: sunucu alındı
+
+- Hetzner CAX21 (Arm64, 4 vCPU, 8 GB, 80 GB), Falkenstein; adı `kazuist`, Ubuntu 24.04. `ilk-kurulum.md` bölüm 1 uygulandı: yalnız
+  anahtarla SSH, ufw, 2 GB takas, güncellemeler. Sağlayıcı duvarı `kazuist-uretim` bağlı. Coolify henüz bağlı değil.
+- Hukuki taslaklar, aktarım (satır A1'in alıcısı) ve envanter sunucunun yerini Falkenstein olarak yazar.
+- Hetzner projesindeki eski CPX32'de uygulama, veri birimi ve veri tabanı yok; silinmesi Tarık'ın onayını bekler.
+
+## 30 Aralık 2026, altyapi: Arm64 imajları (altyapi/arm64)
+
+- `ci.yml`: `arm64` işi web ve maintenance'ı Arm makinede derler, `docker-compose.hesapsiz.yml` ile açar, yayın denetimini koşar. main'de
+  `push` iki mimariyi etiketsiz iter, `publish` tek etikette birleştirir. Zorunlu dört işin adı ve `docker` işi değişmedi.
+- `arm64` kırmızıysa hiçbir imaj yayımlanmaz (deponun CI önbelleği dolu olduğu için Arm önbelleğini yalnız main yazar).
+- GHCR'ye gerçek itme ve birleştirme ancak main'deki ilk koşuda görülür; komutlar koşucudaki bir kayıt sunucusuna karşı denendi. İlk koşuda
+  `publish` işlerine ve `ilk-kurulum.md` adım 1'deki mimari listesine bakılır.
+- CX33, CAX21 ve CPX22 üçü de olur (ADR-0049 değişiklik notu). Hesaplı yığın Arm'da denenmedi.
+
+## 30 Aralık 2026, altyapi: bakım (altyapi/bakim-1)
+
+- Safari motorundaki testler ayrı iş akışında: `.github/workflows/webkit.yml`. Zorunlu değildir; kırmızıysa bir insan bakar. İki açık not
+  `docs/istekler/altyapi-e2e-webkit.md` içinde.
+- `services/worker-py` `ner` eki: transformers 5.27.1, gliner 0.2.31. Düzeltilmiş her sürüm huggingface-hub 2.x ister; o,
+  `tokenizers` üzerinden üretim imajına da girer (hub 2.8.0, httpx2, httpcore2, truststore, hf-xet 1.8.2; certifi ve httpx çıkar). worker-py
+  onu çalışırken yüklemez, model dosyadan açılır. onnxruntime, tokenizers ve numpy aynı.
+  Gerçek modellerle dışa aktarma yeniden ölçülmedi, model dosyaları bu makinede yok.
+- worker-py boş ortam değişkenini tanımsız sayar. `.env.example`'da `KAZUIST_HESAP` ve `KAZUIST_DIZIN` var.
+
 ## 30 Aralık 2026, hukuk-uyum: üçüncü yürüyüşün sözleri (hukuk-uyum/sozler-5)
 
 - Ret, süre ve teslim sözleri yönetmeliğin Resmî Gazete'deki ilk metniyle karşılaştırıldı, değişmedi. Okuma ve sınırları:

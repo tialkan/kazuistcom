@@ -41,7 +41,7 @@ status: taslak
 | Sicil | Ansbach Mahkemesi, HRB 6089 |
 | Telefon | +49 (0)9831 505-0 |
 | E-posta | info@hetzner.com |
-| Sunucunun yeri | Nürnberg, Almanya |
+| Sunucunun yeri | Falkenstein, Almanya |
 
 ## Hukuki uyarı
 

@@ -59,7 +59,7 @@ mektuptan ya da KEP iletisinden alınır. Sitede form yoktur, çerez kullanılma
 
 ## 4. Kimlere aktarılır
 
-- Barındırma: Hetzner Online GmbH (Almanya). Site, bu şirketin Nürnberg'deki veri merkezinde kiraladığımız sunucuda
+- Barındırma: Hetzner Online GmbH (Almanya). Site, bu şirketin Falkenstein'daki veri merkezinde kiraladığımız sunucuda
   çalışır. IP adresini kaydetmediğimiz sözü bu sunucu içindir; Hetzner'in kendi ağında ne tuttuğunu biz belirlemeyiz.
 - E-posta: teknoloji@kulular.com kutusunu barındıran sağlayıcı {{EPOSTA_KUTUSU_SAGLAYICISI_VE_ULKESI}}. Yalnız bize
   e-posta gönderirseniz iletiniz bu sağlayıcıya ulaşır.

@@ -2,8 +2,9 @@
 
 ## Güncel karar (25 Aralık 2026): ilk yayın 8 GB sunucuyla
 
-İlk yayın hesapsızdır; sunucu tipi ve fiyatı `ilk-kurulum.md`, "Tarık'tan gerekenler" bölümündedir (CPX22). Hesap açılınca küçük yığın
-(`infra/docker-compose.launch.yml`) kullanılır, hedef 4 vCPU, 8 GB RAM, 160 GB disk. Güncel plan, fiyat ve
+İlk yayın hesapsızdır; sunucu tipi ve fiyatı `ilk-kurulum.md`, "Tarık'tan gerekenler" bölümündedir (CX33, CAX21 ya da CPX22). Hesap açılınca küçük yığın
+(`infra/docker-compose.launch.yml`) kullanılır, hedef 4 vCPU, 8 GB RAM, 160 GB disk. CAX21 belleğiyle (8 GB; sınırların toplamı 4,5 GB) bu
+yığına yeter, 80 GB diskinin de derlem ve ham arşiv kapalıyken yetmesi beklenir; Arm'da ölçülmedi, 24 saatlik bellek provası orada yapılır. Güncel plan, fiyat ve
 stok `docs/uzmanlik/altyapi.md`, "Sunucu" bölümündedir (CPX32). 24 saatlik bellek provası geçmezse ya da derlem açılınca
 16 GB'a çıkılır. Sunucu henüz alınmadı. Aşağıdaki bölüm tam yığının (16 GB) hesabıdır.
 

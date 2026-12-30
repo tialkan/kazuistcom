@@ -170,7 +170,7 @@ Tablolar özettir. Ajan raporlarının tamamı [docs/denetim/2026-12-22](docs/de
 | # | Önem | Konu | Öneri |
 |---|---|---|---|
 | O1 | yüksek | Canlı `kazuist.com/lansman` geri sayımı 12 Aralık'ta doldu ve "Kazuist yayında" yazıyor; ürün yayında değil. Canlı ana sayfa ayrıca `noindex` ve `http://localhost:3000` canonical ile çıkıyor (F ajanı buldu, canlıda doğrulandı) | Yeni tarih ya da tarihsiz metin ve dizine açılma kararı; sonra kopyayı `APP_URL=https://kazuist.com`, `KAZUIST_ENV=production` ile üretip yeniden dağıtım.  |
-| O2 | düşük | `transformers` CVE-2026-145808 tarama istisnası (`tests/security/tarama/tarama.sh`). Yalnız `transformers serve` komutunu etkiler, hiçbir imaja kurulmaz; `gliner` 5.23 altını istediği için yükseltilemiyor | İstisnayı onaylayın; `gliner` izin verince kaldırılır |
+| O2 | kapandı | `transformers` CVE-2026-145808: 5.27.1 ve `gliner` 0.2.31 ile giderildi, tarama istisnası kalktı (30 Aralık 2026) | |
 | O3 | orta | Geçici sitede olmayan her adres (`/kvkk`, `/tr/...`, `/robots.txt` sonu) 200 ile karşılama sayfasını döndürüyor; canlıda künye ve aydınlatma sayfası yok | 404 durum kodu, gerçek `robots.txt`, künye sayfası. Eski Casuist adreslerinin dizinini etkilediği için sorulur |
 
 ### A. Kimlik
