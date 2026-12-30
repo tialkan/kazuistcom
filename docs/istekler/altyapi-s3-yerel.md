@@ -1,5 +1,7 @@
 # İstek ve ADR önerisi: yerel S3 deposu MinIO yerine SeaweedFS
 
+Durum: kapandı (30 Aralık 2026). ADR-0021 ve `.env.example` tamam; hiçbir servis S3 kullanmadığı için kova betiği yazılmayacak, S3 açılırsa yeni istek yazılır.
+
 Kimden: altyapi (Dalga 1). Kime: mimar (ADR ve `.env.example`).
 
 ## Bulgu

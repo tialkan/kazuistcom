@@ -95,7 +95,8 @@ test('back pressed before the page is ready still counts', async ({ page }) => {
     await r.continue();
   });
   await page.reload({ waitUntil: 'commit' });
-  await page.goBack({ waitUntil: 'commit' });
+  // The page's own history: page.goBack asks the browser, which may still be handing the tab to the reloaded document.
+  await page.evaluate(() => history.back());
   birak();
   await expect(devam(page)).toBeVisible();
   await expect(metin(page)).toHaveCount(0);

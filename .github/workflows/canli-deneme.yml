@@ -39,7 +39,12 @@ jobs:
       - name: Install Playwright
         run: |
           pnpm --dir tests/e2e install --ignore-workspace --frozen-lockfile
-          pnpm --dir tests/e2e exec playwright install --with-deps chromium
+          # Normally under a minute; a stalled mirror once took 19 and the job ran out of time.
+          for i in 1 2 3; do
+            timeout -k 10 240 pnpm --dir tests/e2e exec playwright install --with-deps chromium && break
+            [ "$i" -lt 3 ] || exit 1
+            sleep 10
+          done
       - name: Write a draft, reload, find it again; no cookie and no other site
         env:
           ADRES: ${{ inputs.adres || vars.CANLI_ADRES }}

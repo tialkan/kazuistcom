@@ -133,6 +133,20 @@
 - Üçüncü denetimin bulguları düzeltildi. Sözü yeni ya da değişen cümleler `duzen/degisen.json` dosyasında (denetçi bunu okur). Başka maddeye
   gönderen her fıkra `eval/kurum/gondermeler.json` listesindedir; listesiz gönderme testi düşürür.
 
+## 30 Aralık 2026, altyapi: prova hazırlığı (altyapi/prova-hazirlik)
+
+- `docs/runbook/ilk-kurulum.md` hesapsız yayın için baştan sona düzeltildi: kim, hangi sırayla; imaj, kurallar ve `/lansman` denetimi;
+  yayın günü `www`, IPv6 ve eski siteyi kapatma. Tarık'ın sayfası belgenin sonundadır.
+- 30 Aralık'ta main'in son imajında (b6eb46c9) üniversite kuralları yoktu (PR #218 ile gelir). Provaya ondan sonraki imaj çıkar.
+- Sunucu tipi: CX33 Hetzner sayfasında satışta değil işaretli, CPX22 değil. Bütün planlarda bulunan gizli "currently unavailable" metni ölçü
+  değildir; ayırt eden, plandaki "not available" etiketidir.
+- Denetim betiği provadaki ayarlarla (`KAZUIST_ENV=staging`) yereldeki üretim derlemesine karşı koştu: 10 geçti; `metin` geçmedi (künyedeki
+  bilinen boşluklar), `tls` ölçülemedi (adres https değil).
+- Eski durağan sitede yazılan taslak, aynı adreste yeni sürümde geri geldi (yerelde, Chromium).
+- DNS yedeği artık depoya değil `~/Desktop/kazuist-dns-yedek/` klasörüne yazılır (`infra/scripts/dns-export`): depo herkese açık, kayıtlarda
+  sunucu adresi var. Depoya hiç yedek girmemişti.
+- CI eylemlerinin sekizi de etiketinin sha'sına sabit; güncelleme yolu `dagitim.md`, "Sabitlenmiş CI eylemleri".
+
 ## 30 Aralık 2026, on-yuz: ana sayfanın ilk karesi (on-yuz/ana-sayfa-lcp)
 
 - Gökyüzünün renkleri `karsilama.css` `--kzw-gok-renk` geçişidir ve ilk kareyle gelir; resmi sahne başlayınca `.kzw--gok` ekler,

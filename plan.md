@@ -912,7 +912,7 @@ GitHub organizasyonu; Türkiye VPS sağlayıcısı; Cloudflare (mevcut); Turktic
 
 sy.3 sırası staging için uygulanır: depo, VPS'ler, SSH ve temel güvenlik, Coolify, uygulama ve veri tabanı, Cloudflare'de `staging` kaydı (DNS only), TLS, otomatik dağıtım, yedekleme ve izleme, dışarıdan kabul testleri. Üretim aynı sırayla kurulur.
 
-Erken geçiş (Dalga 1 sonu): yeni uygulama üretime çıkar; ana sayfa, fiyatlar, hukuki metinler ve korunan Casuist sayfaları açıktır, ürün özellikleri davetle çalışır. Geçiş öncesi mevcut A ve CNAME kayıtları JSON olarak `docs/runbook/dns-yedek-<tarih>.json` dosyasına alınır. Geçiş Tarık'ın onayıyla yapılır. Geri dönüş: kaydedilen önceki değerler. E-posta kayıtlarına (MX, SPF, DKIM, DMARC) dokunulmaz (sy.12).
+Erken geçiş (Dalga 1 sonu): yeni uygulama üretime çıkar; ana sayfa, fiyatlar, hukuki metinler ve korunan Casuist sayfaları açıktır, ürün özellikleri davetle çalışır. Geçiş öncesi mevcut A ve CNAME kayıtları JSON olarak depo dışında `~/Desktop/kazuist-dns-yedek/` klasörüne alınır (kayıtlarda sunucu adresi vardır, depo herkese açıktır). Geçiş Tarık'ın onayıyla yapılır. Geri dönüş: kaydedilen önceki değerler. E-posta kayıtlarına (MX, SPF, DKIM, DMARC) dokunulmaz (sy.12).
 
 ### 14.4 Coolify yapılandırması
 
