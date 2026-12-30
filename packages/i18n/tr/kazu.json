@@ -1155,7 +1155,7 @@
         "insan": "Başvurulacak kurul üniversiteye ve alana göre değişir (YÖK Etik Yönergesi m. 6/1 ve 6/2). Sağlık alanında girişimsel olmayan araştırmalara başka bir kurul bakabilir; insan üzerinde deney ve klinik araştırma ayrı bir kurula gider. Kurulun tam adını başvurudan önce enstitünüze sorun. Araştırmayı bir kurumda yapacaksanız o kurumdan da yazılı izin alın (m. 4/2-ı); sırasını kurula sorun. Millî Eğitim Bakanlığına bağlı okulda Bakanlık izni, etik kurul onayından sonra istenir (Araştırma Uygulama İzinleri Yönergesi m. 6/2).",
         "kapali": "Veriyi elinde tutan kurumdan yazılı izin alın. Hasta dosyası gibi kişileri tanıtan kaynaklarda etik kurul onayını başvurulacak kurula sorun; veri eskiden toplanmış olsa da onay istenebilir. Hayvan deneyinde yerel etik kurul onayı zorunludur (Hayvan Deneyleri Etik Kurulları Yönetmeliği m. 11/1).",
         "uretim": "Hayvanla çalışıyorsanız \"Kapalı bir kaynaktan\", insandan alınan örnekle çalışıyorsanız \"İnsandan\" seçeneğini de işaretleyin. Başka canlı örnek, koruma alanı ya da izne bağlı cihaz kullanıyorsanız gereken izni danışmanınıza sorun.",
-        "acik": "Veri setinin kullanım koşulunu okuyun. Herkese açık bir paylaşım da kişisel veri olabilir. Kişilere ait içerik varsa kurul onayı gerekip gerekmediğini danışmanınıza ve enstitünüze sorun.",
+        "acik": "Veri setinin kullanım koşulunu okuyun. Kişilere ait içerik varsa kurul onayı gerekip gerekmediğini danışmanınıza ve enstitünüze sorun.",
         "yayin": "Aşama tamamlandı olarak işaretlendi. Enstitünüz yayımlanmış kaynak için de bir belge istiyor mu, danışmanınıza sorun. Veri kaynağınız değişirse buraya dönüp cevabınızı değiştirin."
       },
       "meb": {
@@ -1201,7 +1201,7 @@
         }
       },
       "kaynakUyari": "Yazılı izin gelmeden veri toplamaya başlamayın.",
-      "onamDayanak": "Onam: anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir (YÖK Etik Yönergesi m. 4/2-g). Millî Eğitim Bakanlığına yapılan başvurunun formlarında veli onamı ve kayıt onayı da vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3). Başka yerde neyin istendiğini kurula sorun. Ad, ses kaydı ya da sağlık bilgisi gibi kişisel veri toplayacaksanız onamdan ayrı aydınlatma metni gerekip gerekmediğini de kurula ve üniversitenizin kişisel veri birimine sorun."
+      "onamDayanak": "Onam: anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir (YÖK Etik Yönergesi m. 4/2-g). Millî Eğitim Bakanlığına yapılan başvurunun formlarında veli onamı ve kayıt onayı da vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3). Başka yerde neyin istendiğini kurula sorun. Metin için kurulun formu varsa onu kullanın; yoksa şunları yazın: araştırmanın amacı, katılımın gönüllü olduğu, katılımcının nasıl vazgeçebileceği, verinin nerede ve ne kadar duracağı, size nasıl ulaşılacağı. Ad, ses kaydı ya da sağlık bilgisi gibi kişisel veri toplayacaksanız onamdan ayrı aydınlatma metni gerekip gerekmediğini de kurula ve üniversitenizin kişisel veri birimine sorun."
     },
     "yontem": {
       "soru": "Sorunuzu neyle cevaplayacaksınız?",
@@ -1492,7 +1492,7 @@
           "3": "Başvuruyu yapın ve tarihini yazın.",
           "4": "İzin gecikirse izleyeceğiniz ikinci yolu yazın.",
           "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın. Birden çok izin varsa son gelenin tarihini, hepsinin sayısını yazın.",
-          "onamBilgi": "Katılımcı bilgilendirme ve onam metnini hazırlayın: araştırmanın amacı, katılımın gönüllü olduğu, katılımcının nasıl vazgeçebileceği, verinin nerede ve ne kadar duracağı, size nasıl ulaşılacağı. Kurulun formu varsa onu kullanın. Anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir. Görüşme, gözlem ve testte neyin istendiğini kurula sorun.",
+          "onamBilgi": "Katılımcı bilgilendirme ve onam metnini hazırlayın. Anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir. Görüşme, gözlem ve testte neyin istendiğini kurula sorun.",
           "onamVeli": "Reşit olmayan katılımcınız yoksa kutuyu işaretleyip geçin. Varsa veli onamını hazırlayın ve çocuğun kendi onayının nasıl alınacağını kurula sorun.",
           "onamKayit": "Ses ya da görüntü kaydı alacaksanız ayrı bir kayıt onayı hazırlayın. Almayacaksanız kutuyu işaretleyip geçin.",
           "hepsi": "Gereken bütün izinler yazılı geldi: çalışmanıza göre etik kurul onayı, araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni, Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni."
@@ -1923,7 +1923,7 @@
       "enstituSoru": "Enstitünüz",
       "enstituSecilmedi": "Seçilmedi",
       "bolum": "Bölümünüzün ayrı kuralı olabilir; bölüm kurallarını henüz okumadık. Anabilim dalı başkanlığınıza sorun.",
-      "sonSoz": "Kuralı yanlış ya da eksik okumuş olabiliriz. Size nasıl uygulanacağını enstitünüzden doğrulayın.",
+      "sonSoz": "Size uygulanacak kuralı enstitünüzden doğrulayın; burada yazan yanlış, eksik ya da eski olabilir.",
       "gecmis": "Bu tarih geride kaldı. Savunduysanız sorun yok; savunmadıysanız durumunuzu enstitünüze sorun.",
       "tahmini": "Bu tarih tahminidir, enstitünüzden doğrulayın.",
       "adimda": "Üniversitenizin kuralı",

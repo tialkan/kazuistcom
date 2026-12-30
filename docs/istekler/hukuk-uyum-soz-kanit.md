@@ -121,7 +121,7 @@ Bu bölümdeki sözler 2026-12-26.1 sürümündedir (C sürümü, `content/hukuk
 | Bildirilen yanlış kural denetlenir, düzeltilir | kosullar 3 | Ekibin işi; sayfada bildirim düğmesi yok | elle |
 | Ret kararında süre hesaplanmaz | kosullar 3 | `K/__tests__/juri-karari.test.ts` "claim no period" | test |
 | Üniversite seçimi yalnız kendi kaydında durur | cerezler 2, gizlilik 1, aydinlatma 2 | `E/kazu-kurum.spec.ts:207` | test |
-| Yarıyıl günü ve bitmemiş kurulum yalnız cihazda; kurulum bitince silinir | cerezler 2 | `B/yariyil-gunu.ts`, `B/kur-kaydi.ts`; `E/kazu-karar.spec.ts:393` | silinmesi test, gerisi kod |
+| Yarıyıl günü ve bitmemiş kurulum yalnız cihazda; kurulum bitince silinir | cerezler 2 | Anahtarları yalnız `B/yariyil-gunu.ts` ve `B/kur-kaydi.ts` okur ve yazar; `E/kazu-karar.spec.ts:393` | silinmesi test, gerisi kod |
 | Genel süreler yönetmelikteki en uzun sürelerdir | kosullar 3 | `K/yolculuk.ts:6` (yönetmelik adresi) | kod |
 | Talep formu yok, yol e-posta | kaldirma 2, basvuru | Sitede form ve bağlantı yok | kod |
 

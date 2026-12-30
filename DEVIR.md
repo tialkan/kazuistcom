@@ -2,8 +2,9 @@
 
 - Ret ve ilişik kesme sözleri artık iki işi bekletmemeyi, süre kaçarsa hakkın kaybedilebileceğini ve enstitünün cevabını beklemeden
   avukata danışmayı söyler. Gün sayısı yazılmaz; `juri-karari.test.ts` bunu tutar.
-- "Son söz enstitünüzündür" kalktı: enstitünün kararına karşı da başvuru olabilir. Yerine "Kuralı yanlış ya da eksik okumuş olabiliriz.
-  Size nasıl uygulanacağını enstitünüzden doğrulayın." yazar. ADR-0050 madde 5 eski cümleyi anar; mimar günceller.
+- "Son söz enstitünüzündür" kalktı: enstitünün kararına karşı da başvuru olabilir. Yerine "Size uygulanacak kuralı
+  enstitünüzden doğrulayın; burada yazan yanlış, eksik ya da eski olabilir." yazar. ADR-0050 madde 5 için istek:
+  docs/istekler/hukuk-uyum-adr-0050-son-soz.md.
 - Koşullar 3 ve 8: okunan üniversite kuralı yanlış ya da eski olabilir; doğrulama istemek sorumluluğumuzu kaldırmaz.
 - Onam metninin içeriği, çocuğun kendi onayı ve kişisel veri için ayrı aydınlatma sorusu eklendi. Metinler taslaktır.
 

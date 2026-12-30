@@ -36,8 +36,9 @@ Rehberler ve Kazu'nun yorumları bilgi ve eğitim amaçlıdır. Somut bir hukuki
 danışmanız gerekir. Kazuist belirli bir avukata veya büroya yönlendirme yapmaz.
 
 Yazım masası ve tez yol haritası tez danışmanınızın, jürinizin ya da enstitünüzün yerine geçmez. Kazu'nun yorumları
-yanılabilir; kararı siz ve danışmanınız verirsiniz. Üniversitenizin tez çalışmasında yapay zekâya izin verip vermediğini öğrenmek, Kazu'nun bu konudaki sorusunu doğru
-cevaplamak ve yapay zekâ kullanımınızı kurumunuzun kurallarına göre bildirmek size aittir.
+yanılabilir; kararı siz ve danışmanınız verirsiniz. Üniversitenizin tez çalışmasında yapay
+zekâya izin verip vermediğini öğrenmek, Kazu'nun bu konudaki sorusunu doğru cevaplamak ve yapay zekâ kullanımınızı
+kurumunuzun kurallarına göre bildirmek size aittir.
 
 Yol haritasındaki genel süreler Yükseköğretim Kurulunun yönetmeliğindeki en uzun sürelerdir. Üniversiteniz daha kısa
 süre ya da ek koşul koymuşsa onun kuralı geçerlidir. Kurallarını okuduğumuz üniversitelerde bu kuralı da gösteririz;
@@ -81,8 +82,8 @@ olarak alın.
 ## 8. Sorumluluk
 
 Kazu'nun yorumları otomatik bir elemeden geçer; buna rağmen hata olabilir. Yol haritasındaki kurallarda da hata olabilir.
-Sizden doğrulamanızı istememiz, kanunen sınırlanamayan sorumluluğumuzu kaldırmaz. Kazuist'in ağır kusurundan doğan sorumluluğu
-sınırlanamaz (TBK m.115). Tüketicinin kanundan doğan hakları saklıdır.
+Sizden doğrulamanızı istememiz, kanunen sınırlanamayan sorumluluğumuzu kaldırmaz. Kazuist'in ağır kusurundan doğan
+sorumluluğu sınırlanamaz (TBK m.115). Tüketicinin kanundan doğan hakları saklıdır.
 
 ## 9. Değişiklik
 
