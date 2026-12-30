@@ -1,3 +1,14 @@
+## 30 Aralık 2026, on-yuz: Kazu sayfalarının ilk yükü (on-yuz/yol-hizi)
+
+- Neden: benzetimde LCP, react-dom'un indiği andır; sırada ondan önceki her küçük istek onu bir gidiş dönüş (150 ms) geriye atar.
+  /kazu/yol'da büyüyen kurulum formu ikinci bir parça doğurmuştu; sonuç 2320'den 2470'e çıktı. Düşük küme (1500-1960) ilk boyamanın
+  betiklerden önce görüldüğü koşulardır, ürünün hızı değildir.
+- `kazu/layout.tsx` kalktı: tek satırlık bağlam her Kazu sayfasında ayrı istekti. `yorumAcik` artık sayfadan `Yol` ve `YazimMasasi`'na
+  zorunlu özellik olarak gider; bağlamı sonradan inen parça sarar. /kazu altına yorum gösteren yeni bir sayfa eklenirse aynısını yapmalıdır.
+- `Kur`, `YolHaritasi`'na özellik olarak verilir; orada yeniden içe aktarılırsa ilk yükte ayrı parça olur. `DisiplinAlani` kendi dosyasındadır.
+- Bütçe: `tests/e2e/specs/ilk-yuk.spec.ts` (istek sayısı, betik, stil, belge). Sayı yalnız Lighthouse ölçümüyle birlikte artırılır.
+- Açık: 2300 altı hedefi tutmuyor. Kalan basamak `app/error.tsx` ile `app/global-error.tsx`'in her sayfada inen iki benzer parçasıdır.
+
 ## 30 Aralık 2026, tez-danismani: kapanış denetiminin küçük bulguları (tez-danismani/kucukler)
 
 - Yarıyıl adıyla değişen kuralda (`donemSiniri`, `donemGecisi`) gün hesaplanmaz; kartın başında "… başladıysa alttaki metne bakın" yazar.
