@@ -27,7 +27,7 @@ const API_DISI = ['/tespit/yazim-kurallari.md', KAPALI_UC];
  */
 const ACIK_KOKLER = new Set(
   (
-    'ara atif-agi bakim eski fiyatlar hukuki kalemcik kaydettiklerim kazu lansman pratik rehberler tespit tr yazma' +
+    'ara atif-agi bakim eski fiyatlar hukuki kalemcik kaydettiklerim kazu pratik rehberler tespit tr yazma' +
     ' '
   ).split(' '),
 );

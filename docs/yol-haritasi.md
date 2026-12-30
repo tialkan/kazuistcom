@@ -224,7 +224,7 @@ Tek liste budur; başka belgedeki "Tarık'tan gerekenler" bölümleri buraya ba�
 | # | İş | Öneri |
 |---|---|---|
 | 11 | ADR-0033 (tek sunucu, ayrı deneme sunucusu olmadan yayın) onayı | Onaylamak; kod ve runbook buna göre yazıldı |
-| 12 | `/lansman` sayfası: kaldırmak, ana sayfaya yönlendirmek ya da bırakmak | Ana sayfaya yönlendirmek; ana sayfa artık oraya bağlanmıyor |
+| 12 | Yapıldı (30 Aralık 2026): süresi geçen `/lansman` kalktı, adres ana sayfaya yönlenir | Geri alınabilir |
 | 13 | `~/Desktop/kazuist-ornek-tez.docx` dosyasını Word'de açıp içindekiler, dipnot ve sayfa numaralarına bakmak | Sonuç `eval/rules/el-kontrol-kaydi.md`'ye işlenir |
 | 14 | Word, LibreOffice ve Google Dokümanlar'dan dipnotlu bir sayfayı `/kazu`'ya yapıştırmak; `/kazu`'yu gerçek telefonda ve Safari'de açmak | Otomatik testler gerçek panoyu ve gerçek telefonu sınamadı |
 | 15 | Yayını beklemeyenler: Crossref ve OpenAlex kaynak onayı (`docs/kaynaklar/`); Hacettepe SBE, İstanbul SBE, Selçuk (Özel ve Kamu Hukuku) ve ODTÜ kılavuzlarının PDF'i (`eval/rules/kilavuz/`) | Yayından sonra |

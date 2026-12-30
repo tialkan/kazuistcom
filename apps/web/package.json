@@ -12,7 +12,7 @@
     "test": "pnpm run kurum && vitest run"
   },
   "dependencies": {
-    "@better-auth/passkey": "1.7.31",
+    "@better-auth/passkey": "1.7.32",
     "@kazuist/ai-gateway": "workspace:*",
     "@kazuist/casuist": "workspace:*",
     "@kazuist/contracts": "workspace:*",
@@ -26,7 +26,7 @@
     "@tiptap/pm": "3.35.1",
     "@tiptap/react": "3.35.1",
     "@tiptap/starter-kit": "3.35.1",
-    "better-auth": "1.7.31",
+    "better-auth": "1.7.32",
     "docx": "9.15.2",
     "drizzle-orm": "0.45.4",
     "fflate": "0.8.3",

@@ -77,7 +77,7 @@ Bir ajanın yeni bağımlılığı varsa paketin kendi `package.json` dosyasına
 
 - 2026-12-22, belge denetimi (kod ve git geçmişiyle karşılaştırma): 28 Kasım'da eklenen şu yollar tabloda yoktu;
   dosyanın kendi kuralı gereği orkestranındır, sahip atanınca tabloya taşınır: `apps/web/src/app/_karsilama/**`,
-  `apps/web/src/app/lansman/**`, `apps/web/public/karsilama/**` (#123 ile #128 arası), `apps/web/src/app/kazu/**` ve
+  `apps/web/public/karsilama/**` (#123 ile #128 arası), `apps/web/src/app/kazu/**` ve
   `docs/kazu/**` (#130, #131), `scripts/karsilama-snapshot.mjs` (#124). `infra/karsilama/**` altyapi satırındaki
   `infra/**` ile kapsanır; `apps/web/src/app/page.tsx` (artık karşılama sahnesi) ve `ortak.json` `karsilama` anahtarı
   on-yuz'undur. Tabloda olmayan diğer belge yolları da orkestranındır: `docs/tasarim/**`, `docs/hukuk/**`,

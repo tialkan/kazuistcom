@@ -543,7 +543,6 @@ sitenin herkese açılması için Tarık'tan ayrı ayrı onay alınır.
 1. Kod ve metin, sunucuya dokunmadan önce (her biri yayımlanacak imajda olmalı):
    - Dokuz hukuki metin `yayinda`. Taslak kalan metnin sayfasında üretimde "hazırlanıyor" yazar.
    - Site arama motorlarına kapalı açılır (ADR-0049): `KAZUIST_DIZIN` boştur.
-   - `/lansman` kararı (Tarık; `docs/yol-haritasi.md` bölüm 6).
    - Art arda iki hesapsız sürüm provada dağıtılmış ve geri dönüş denenmiştir.
 2. DNS: `dns-yedek.md`, yedek alınır, Tarık onayıyla `kazuist.com` A kaydı sunucu IP'sine (DNS only). **Kesinti buradan
    başlar:** eski site artık açılmaz, yenisi 4. adıma kadar yalnız yönetici IP'lerine açıktır. Sıra değişmez, çünkü

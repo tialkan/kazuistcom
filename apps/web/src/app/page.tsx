@@ -14,8 +14,7 @@ export const metadata: Metadata = { title: { absolute: t.baslik }, description: 
 /**
  * Welcome screen: one scene, what Kazuist is, for whom and what works without a key on a slip of paper, and the way
  * in: the thesis journey, for a student with a topic and for one without; the desk is the second way. The shell is
- * hidden under the scene (karsilama.css), so the legal texts and the particulars stand at its foot. The countdown on /lansman is over and nothing links to it; what becomes of that page is
- * the owner's decision (docs/yol-haritasi.md, section 6).
+ * hidden under the scene (karsilama.css), so the legal texts and the particulars stand at its foot.
  */
 export default function Home() {
   return (

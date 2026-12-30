@@ -37,6 +37,8 @@ const config: NextConfig = {
         destination: 'https://kazuist.com/:path*',
         statusCode: 308,
       },
+      // The countdown page went with its date (12 December 2026). Temporary, so the address can be used again.
+      { source: '/lansman', destination: '/', permanent: false },
       // Ek H rows 18-22: one 301 from the Casuist Turkish legal pages to the product legal pages.
       {
         source: '/tr/hukuki/:belge(uyari|gizlilik|cerezler|yapay-zeka|erisilebilirlik)',

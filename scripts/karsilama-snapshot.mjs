@@ -1,5 +1,5 @@
 /* global fetch, Buffer */
-// Static snapshot of the pre-launch pages (/ and /lansman) for the interim kazuist.com site.
+// Static snapshot of the pre-launch pages for the interim kazuist.com site.
 // Build and start with APP_URL=https://kazuist.com and KAZUIST_ENV=production: canonical, og:image and robots
 // come from them, and a page that still names localhost stops the script.
 // Usage: pnpm --filter @kazuist/web build && (cd apps/web && npx next start -p 3900) & node scripts/karsilama-snapshot.mjs
@@ -14,7 +14,6 @@ const SUNUCU = process.env.KARSILAMA_URL ?? 'http://localhost:3900';
 const sayfalar = [];
 for (const [yol, dosya] of [
   ['/', 'index.html'],
-  ['/lansman', 'lansman.html'],
   ['/kazu', 'kazu.html'],
   ['/icon.svg', 'icon.svg'],
   ['/favicon.ico', 'favicon.ico'],
