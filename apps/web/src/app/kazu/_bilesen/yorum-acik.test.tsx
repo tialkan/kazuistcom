@@ -1,3 +1,4 @@
+import { Children, isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import byok from '@kazuist/i18n/tr/byok.json' with { type: 'json' };
@@ -6,8 +7,12 @@ import { kapaliHedef, KAPALI_SAYFA } from '../../../server/hesap-kapisi.ts';
 import { anahtarSayfasiAcik, kazuYorumuAcik } from '../../(kabuk)/_kabuk/yayin.ts';
 import FiyatlarSayfasi from '../../(kabuk)/fiyatlar/page.tsx';
 import AnahtarSayfasi from '../../(anahtar)/hesap/yz-anahtari/page.tsx';
-import KazuYerlesimi from '../layout.tsx';
+import Kazu from '../page.tsx';
+import KazuYol from '../yol/page.tsx';
 import { KazuyaSor } from './KazuyaSor.tsx';
+import { YazimMasasi } from './YazimMasasi.tsx';
+import { Yol } from './Yol.tsx';
+import { YorumAyari } from './yorum-acik.tsx';
 
 const ANAHTAR = '/hesap/yz-anahtari';
 const URETIM = { NODE_ENV: 'production', KAZUIST_ENV: 'production' };
@@ -15,6 +20,16 @@ const URETIM = { NODE_ENV: 'production', KAZUIST_ENV: 'production' };
 const yayin = (yorum: string) => {
   for (const [k, v] of Object.entries({ ...URETIM, KAZUIST_HESAP: '0', KAZUIST_KAZU_YORUM: yorum }))
     vi.stubEnv(k, v);
+};
+/** The setting a page hands to its client part. */
+const verilen = (n: ReactNode, tur: unknown): unknown => {
+  for (const c of Children.toArray(n)) {
+    if (!isValidElement<{ children?: ReactNode; yorumAcik?: boolean }>(c)) continue;
+    if (c.type === tur) return c.props.yorumAcik;
+    const ic = verilen(c.props.children, tur);
+    if (ic !== undefined) return ic;
+  }
+  return undefined;
 };
 vi.mock('next/headers', () => ({ headers: () => Promise.resolve(new Headers()) }));
 beforeEach(() => vi.stubEnv('IYZICO_API_KEY', ''));
@@ -49,11 +64,22 @@ describe("the switch of Kazu's comments (ADR-0049)", () => {
     expect(h).toContain('href="/kazu/yol"');
   });
 
+  it('reaches the client part of both pages', async () => {
+    for (const [deger, acik] of [
+      ['0', false],
+      ['', true],
+    ] as const) {
+      yayin(deger);
+      expect(verilen(KazuYol(), Yol)).toBe(acik);
+      expect(verilen(await Kazu(), YazimMasasi)).toBe(acik);
+    }
+  });
+
   it('leaves the fixed questions in a step and nothing of a comment, a stored one included', () => {
     yayin('0');
     const adim = () =>
       renderToStaticMarkup(
-        <KazuYerlesimi>
+        <YorumAyari acik={kazuYorumuAcik()}>
           <KazuyaSor
             gorev="konu"
             alanlar={[]}
@@ -67,7 +93,7 @@ describe("the switch of Kazu's comments (ADR-0049)", () => {
             }}
             onCevap={() => {}}
           />
-        </KazuYerlesimi>,
+        </YorumAyari>,
       );
     const h = adim();
     expect(h).toContain(tr.kural.sorular.konu['1']);

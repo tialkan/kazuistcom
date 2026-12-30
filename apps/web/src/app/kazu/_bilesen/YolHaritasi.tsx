@@ -92,7 +92,7 @@ import { DisiplinSec, DisiplinSorulari } from './Disiplin.tsx';
 import { DuzeltmeListesi, duzeltmeSayaci, useDuzeltmeler, type YazmaIstegi } from './DuzeltmeListesi.tsx';
 import { HesapCubugu, useHesap } from './Hesap.tsx';
 import { KazuYuzu } from './KazuYuzu.tsx';
-import { Kur, type KurCevabi } from './Kur.tsx';
+import type { Kur as KurBileseni, KurCevabi } from './Kur.tsx';
 import { KurumSaglayici, useKurum } from './KurumBaglami.tsx';
 import { GecenSure, SureIsi, YariyilSorusu } from './KararKartlari.tsx';
 import { AsamaninKurallari, HerYariyilKarti, KurumKarti, KurumSayfasi } from './KurumKurallari.tsx';
@@ -187,6 +187,9 @@ const atlananMetni = (kayit: unknown): string | null => {
   return n ? doldur(tr.sor.atlanan, { n }) : null;
 };
 
+/** Yol.tsx puts it around the journey. */
+export { YorumAyari } from './yorum-acik.tsx';
+
 type TeklifBileseni = ComponentType<{ y: Yolculuk; guncelle: Guncelle; odak: string }>;
 
 /**
@@ -194,6 +197,7 @@ type TeklifBileseni = ComponentType<{ y: Yolculuk; guncelle: Guncelle; odak: str
  * which has made sure that one of the two is there.
  */
 export function YolHaritasi({
+  Kur,
   hesapAcik,
   veri,
   kurulum,
@@ -201,6 +205,8 @@ export function YolHaritasi({
   yedekSozu = null,
   Teklif = null,
 }: {
+  /** The setup form, given by Yol.tsx: imported here too it becomes a request of its own on the first load. */
+  Kur: typeof KurBileseni;
   hesapAcik: boolean;
   veri: KurVerisi;
   kurulum: KurCevabi | null;

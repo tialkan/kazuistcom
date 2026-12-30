@@ -68,6 +68,7 @@ export default async function Kazu() {
       <script nonce={nonce} dangerouslySetInnerHTML={{ __html: KART_YERI }} />
       <YazimMasasi
         hesapAcik={kazuHesabiAcik()}
+        yorumAcik={kazuYorumuAcik()}
         metin={metin}
         betiksiz={<Betiksiz />}
         tanitim={
