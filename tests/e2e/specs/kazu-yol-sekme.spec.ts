@@ -245,8 +245,9 @@ test('when the copy cannot be kept, the page says so and still gives the file', 
 test('a setup form left open does not empty the journey set up in another tab', async ({ context }) => {
   const a = await ac(context);
   await formuDoldur(a);
+  // The second tab goes on from the answers given in the first one, up to the same summary.
   const b = await ac(context);
-  await formuDoldur(b);
+  await expect(b.getByRole('button', { name: 'Yol haritamı çıkar' })).toBeVisible();
   await kur(b);
   await asamaAc(b, KONU);
   await soru(b).fill('Kurulan yolculuğun sorusu?');

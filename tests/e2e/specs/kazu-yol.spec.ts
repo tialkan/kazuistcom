@@ -500,7 +500,7 @@ for (const w of WIDTHS)
     await haritayiCikar(page);
     const enAz = async (ad: string) =>
       expect((await page.getByRole('button', { name: ad }).boundingBox())?.height).toBeGreaterThanOrEqual(44);
-    for (const ad of ['Düzeltme listesini aç', 'Düzeltme aldım']) await enAz(ad);
+    for (const ad of ['Düzeltme listesini aç', 'Benden değişiklik istendi']) await enAz(ad);
     await simdi(page).screenshot({ path: info.outputPath(`simdi-${w}.png`) });
     await simdikiAsama(page);
     await page.getByRole('checkbox', { name: /İnsandan/ }).check();
