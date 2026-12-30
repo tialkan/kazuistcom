@@ -2,6 +2,13 @@ import { describe, expect, it } from 'vitest';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { sorular, acikEkranlar } from '../yol-sorusu.ts';
 import {
+  alanYaz,
+  ciltBekler,
+  gecenSoruldu,
+  gecenSorulduYaz,
+  SAVUNMA_TARIHI,
+  savunmaTarihi,
+  yenidenSavundu,
   asamaBitti,
   asamaIsaretle,
   asamalar,
@@ -71,6 +78,39 @@ describe.each(DUZEYLER)('the decision of the jury, %s', (d) => {
     expect(coz(JSON.stringify(y))).toEqual(y);
   });
 
+  it('"I defended it again" waits for the second decision, whatever state the record is in', () => {
+    const karar = savunmaKarariYaz(savundu(d), 'duzeltme');
+    const acilmis = duzeltmeyeBasla({ ...karar, duzeltmeTarihi: '2026-12-20' });
+    for (const y of [
+      karar,
+      acilmis,
+      geriDon(karar, 'sonrasi', false),
+      { ...savundu(d), duzeltmeTarihi: '2026-11-02' },
+    ]) {
+      const s = yenidenSavundu(y);
+      expect(juriDurumu(s)).toBe('yeniden');
+      expect(simdiki(s)?.id).toBe('sonrasi');
+    }
+  });
+
+  it('the day of the defence belongs to the acceptance and goes with it', () => {
+    const y = alanYaz(savunmaKarariYaz(savundu(d), 'kabul'), SAVUNMA_TARIHI, '2027-01-15');
+    expect(savunmaTarihi(savunmaKarariYaz(y, 'kabul'))).toBe('2027-01-15');
+    for (const k of ['ret', 'duzeltme', null] as const)
+      expect(savunmaTarihi(savunmaKarariYaz(y, k))).toBe('');
+    const acik = asamaIsaretle(y, 'sonrasi', false);
+    expect(ciltBekler(acik)).toBe(true);
+    expect(ciltBekler(isIsaretle(acik, 'sonrasi', '2', true))).toBe(false);
+    expect(ciltBekler(y)).toBe(false);
+  });
+
+  it('a last day that is behind is asked about once, and another day anew', () => {
+    const y = gecenSorulduYaz(savundu(d), 'teslim', '2027-02-15');
+    expect(gecenSoruldu(y, 'teslim', '2027-02-15')).toBe(true);
+    expect(gecenSoruldu(y, 'teslim', '2027-02-16')).toBe(false);
+    expect(gecenSoruldu(y, 'duzeltme', '2027-02-15')).toBe(false);
+  });
+
   it('a thesis that was defended again already needs no stage opened', () => {
     const y = savunmaKarariYaz(savundu(d), 'duzeltme');
     expect(juriDurumu(geriDon(y, 'sonrasi', false))).toBe('yeniden');
@@ -105,7 +145,8 @@ describe('the words after a rejection', () => {
     expect(ret.itirazNe).toMatch(/anlamına gelmez.*enstitünüze sorun/);
     expect(JSON.stringify(ret)).not.toMatch(/cilt/i);
     // Waiting for the institute can cost the right, so the words say so and do not send the student there alone.
-    expect(ret.itirazNe).toMatch(/hakkınızı kaybedebilirsiniz.*cevabı beklemeyin.*avukata/);
+    expect(ret.itirazNe).toMatch(/hakkınızı kaybedebilirsiniz.*durduracağına güvenmeyin/);
+    expect(ret.once).toMatch(/cevabını beklemeyin.*avukata ya da baroya danışın/);
     expect(ret.kartNe).toMatch(/bekletmeyin.*hakkınızı kaybedebilirsiniz/);
     expect(tr.yol.sureIs.sonuc).toMatch(/İlişik kesme kararı.*hakkınızı kaybedebilirsiniz/);
   });

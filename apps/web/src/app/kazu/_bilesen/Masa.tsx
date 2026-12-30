@@ -67,6 +67,7 @@ export function Acilamadi({ turler, onDon }: { turler: string[]; onDon: () => vo
 
 export function Masa({
   ilk,
+  acilisSozu,
   yerel,
   kilit,
   olaylar,
@@ -75,6 +76,8 @@ export function Masa({
   uygula,
 }: {
   ilk: Taslak;
+  /** What opening a file said, for the start screen that goes away with it. */
+  acilisSozu: string | null;
   yerel: TaslakKaydi;
   kilit: SekmeKilidi;
   olaylar: RefObject<MasaOlaylari | null>;
@@ -111,7 +114,11 @@ export function Masa({
   /** What the opening, the last download or paste left to say: why there is no file, what to check, what was left out. */
   const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(() => {
     const n = atlananCevap(ilk.calisma?.yorumlar);
-    return n ? { hata: false, metin: [tr.sor.atlanan.replace('{n}', String(n))] } : null;
+    const metin = [
+      ...(acilisSozu ? [acilisSozu] : []),
+      ...(n ? [tr.sor.atlanan.replace('{n}', String(n))] : []),
+    ];
+    return metin.length ? { hata: false, metin } : null;
   });
   /** What the last rewrite of a clipboard found; read right after by the paste or the drop it belongs to. */
   const pano = useRef<PanoRaporu | null>(null);

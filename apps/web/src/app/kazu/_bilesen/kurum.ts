@@ -1,4 +1,5 @@
 import type { Liste, ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
+import { kayitCevabiMi, type KayitCevabi } from '../_cekirdek/kurum-ayrimi.ts';
 import type { KurumPaketi, PaketUniversitesi, Sozler } from '../_cekirdek/kurum-paketi.ts';
 
 export type { KurumPaketi };
@@ -19,6 +20,8 @@ export interface Kurum {
   tur?: ListeUniversitesi['tur'];
   /** The name the rules use, or `BASKA_ENSTITU`. */
   enstitu?: string;
+  /** On which side of a date of enrolment the student is (`kayitSiniri`); goes with the university. */
+  kayit?: Record<string, KayitCevabi>;
 }
 const TURLER: readonly string[] = [
   'devlet',
@@ -34,9 +37,17 @@ export const kurumdan = (u: ListeUniversitesi, enstitu?: string): Kurum => ({
   ...(enstitu ? { enstitu } : {}),
 });
 
-/** The same university with another institute, or with none. */
-export const enstituyle = ({ universite, ad, tur }: Kurum, enstitu?: string): Kurum =>
-  universite && ad && tur ? { universite, ad, tur, ...(enstitu ? { enstitu } : {}) } : {};
+/** The same university with another institute, or with none; the date of enrolment stays as it was answered. */
+export const enstituyle = ({ universite, ad, tur, kayit }: Kurum, enstitu?: string): Kurum =>
+  universite && ad && tur
+    ? { universite, ad, tur, ...(enstitu ? { enstitu } : {}), ...(kayit ? { kayit } : {}) }
+    : {};
+/** The answer about one date; null takes it back. */
+export function kayitla({ kayit, ...k }: Kurum, sinir: string, cevap: KayitCevabi | null): Kurum {
+  const l = Object.entries(kayit ?? {}).filter(([s]) => s !== sinir);
+  if (cevap) l.push([sinir, cevap]);
+  return l.length ? { ...k, kayit: Object.fromEntries(l) } : k;
+}
 
 /** An incomplete or foreign record is no choice. */
 export function kurumOku(): Kurum {
@@ -45,7 +56,16 @@ export function kurumOku(): Kurum {
     const metin = (k: string) => (typeof o?.[k] === 'string' && o[k] ? o[k] : undefined);
     const [universite, ad, tur, enstitu] = [metin('universite'), metin('ad'), metin('tur'), metin('enstitu')];
     if (!universite || !ad || !tur || !TURLER.includes(tur)) return {};
-    return { universite, ad, tur: tur as ListeUniversitesi['tur'], ...(enstitu ? { enstitu } : {}) };
+    const kayit = Object.entries(o?.kayit && typeof o.kayit === 'object' ? o.kayit : {}).filter(
+      (e): e is [string, KayitCevabi] => kayitCevabiMi(e[1]),
+    );
+    return {
+      universite,
+      ad,
+      tur: tur as ListeUniversitesi['tur'],
+      ...(enstitu ? { enstitu } : {}),
+      ...(kayit.length ? { kayit: Object.fromEntries(kayit) } : {}),
+    };
   } catch {
     return {};
   }

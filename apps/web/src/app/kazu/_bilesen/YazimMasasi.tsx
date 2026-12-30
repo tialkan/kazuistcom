@@ -258,6 +258,7 @@ export function YazimMasasi({
       <modul.Masa
         key={surum}
         ilk={taslak}
+        acilisSozu={mesaj}
         yerel={yer.yerel}
         kilit={yer.kilit}
         olaylar={olaylar}

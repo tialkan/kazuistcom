@@ -1,4 +1,5 @@
 import type { Alan, Dayanak, ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
+import { dersKurali, kayitSiniri, kesenKosul, kosulYerleri, type KayitCevabi } from './kurum-ayrimi.ts';
 import type {
   KuralAlani,
   PaketDegeri as Deger,
@@ -11,8 +12,8 @@ export type { Alan, KuralAlani, ListeUniversitesi, Universite };
 
 /**
  * What a student is shown of the rules of the university (ADR-0050): which rule at which stage, a cell of the data as it
- * may be shown, and whether it allows a calculation. Nothing here reads whom a rule binds (`kime` is a sentence of the
- * source) or guesses the year of enrolment: a rule that parts the students is shown with all its parts.
+ * may be shown, and whether it allows a calculation. The year of enrolment is never guessed: a rule that parts the
+ * students is shown with all its parts, until the student says on which side of the date they are.
  */
 
 export type { Dayanak, Deger };
@@ -97,15 +98,19 @@ export interface KurumBilgisi {
   tur: ListeUniversitesi['tur'];
   u: Universite | null;
   enstitu: string | null;
+  /** What the student said about the dates of enrolment (`kayitSiniri`) the texts part the students by. */
+  kayit?: Readonly<Record<string, KayitCevabi>>;
 }
 /** The national regulation does not hold by itself in Northern Cyprus and in the vocational schools of foundations. */
 export const ulusalGecerli = (tur: ListeUniversitesi['tur'] | undefined) =>
   tur !== 'kktc' && tur !== 'vakif-myo';
 
-type Durum = 'metinde-yok' | 'belirsiz' | 'okunmadi' | 'baska-enstitu' | 'okunmamis';
+type Durum = 'metinde-yok' | 'belirsiz' | 'okunmadi' | 'baska-enstitu' | 'baska-kayit' | 'okunmamis';
 export interface KuralGorunumu {
   alan: KuralAlani;
   degerler: readonly Deger[];
+  /** Texts for the other side of a date the student has answered about. */
+  uygulanmayan?: readonly Deger[];
   /** For whom the texts say nothing. */
   eksikler: readonly { kime: string; neden: string }[];
   /** Why there is no text to show; null when there is one. */
@@ -137,24 +142,36 @@ function hucre(k: KurumBilgisi, alan: KuralAlani, d: Duzey): { h: Hucre; baska: 
   };
 }
 
+/** The student has said that this sentence is about the others. */
+const baskasina = (k: KurumBilgisi, kime: string | undefined): boolean => {
+  const s = kime ? kayitSiniri(kime) : null;
+  const c = s && k.kayit?.[s.sinir];
+  return !!c && c !== 'emin-degil' && c !== s.yon;
+};
+
 export function kuralGorunumu(k: KurumBilgisi, alan: KuralAlani, d: Duzey): KuralGorunumu {
   const b = hucre(k, alan, d);
   const h = b?.h;
-  const degerler = h?.durum === 'var' ? h.degerler : [];
-  const eksikler = h?.durum === 'var' ? (h.eksikler ?? []) : [];
+  const hepsi = h?.durum === 'var' ? h.degerler : [];
+  const degerler = hepsi.filter((x) => !baskasina(k, x.uygulanir?.kime));
+  const uygulanmayan = hepsi.filter((x) => baskasina(k, x.uygulanir?.kime));
+  const eksikler = h?.durum === 'var' ? (h.eksikler ?? []).filter((x) => !baskasina(k, x.kime)) : [];
   const bos = { neden: null, enstituler: [], soz: null, kaynaklar: [] };
   const yok: KuralGorunumu['yok'] = degerler.length
     ? null
     : !h
       ? { ...bos, durum: 'okunmamis' }
-      : h.durum === 'var'
-        ? { ...bos, durum: 'baska-enstitu', enstituler: b.baska }
-        : h.durum === 'metinde-yok'
-          ? { ...bos, durum: h.durum }
-          : { ...bos, durum: h.durum, neden: h.neden, soz: h.soz ?? null, kaynaklar: h.bakilan ?? [] };
+      : h.durum === 'var' && uygulanmayan.length
+        ? { ...bos, durum: 'baska-kayit' }
+        : h.durum === 'var'
+          ? { ...bos, durum: 'baska-enstitu', enstituler: b.baska }
+          : h.durum === 'metinde-yok'
+            ? { ...bos, durum: h.durum }
+            : { ...bos, durum: h.durum, neden: h.neden, soz: h.soz ?? null, kaynaklar: h.bakilan ?? [] };
   return {
     alan,
     degerler,
+    uygulanmayan,
     eksikler,
     yok,
     ayri: degerler.length && k.enstitu === null ? (b?.baska ?? []) : [],
@@ -172,12 +189,45 @@ export function herYariyil(k: KurumBilgisi, d: Duzey): KuralGorunumu | null {
   return g.degerler.length ? g : null;
 }
 
-/** The conditions seen at first sight and those behind "the other conditions". None is ever left out. */
-export function kosulBol(d: Pick<Deger, 'kosullar' | 'oncelikli'>, kisa: boolean) {
+/**
+ * The dates of enrolment the student is asked about: only those with a text on either side in one of these rules. One
+ * answer holds for every rule with that date.
+ */
+export function kayitSinirlari(kurallar: readonly KuralGorunumu[]): string[] {
+  const l = kurallar.flatMap((g) => {
+    const s = [...g.degerler, ...(g.uygulanmayan ?? [])].flatMap(
+      (d) => (d.uygulanir && kayitSiniri(d.uygulanir.kime)) || [],
+    );
+    return s.filter((x) => s.some((z) => z.sinir === x.sinir && z.yon !== x.yon)).map((x) => x.sinir);
+  });
+  return [...new Set(l)];
+}
+
+/** How many subjects of every semester a student has: the texts of another date or term repeat them. */
+export function konuSayisi(l: readonly Deger[]): number {
+  const n = new Map<string, number>();
+  for (const d of l) if (d.uygulanir) n.set(d.uygulanir.kime, (n.get(d.uygulanir.kime) ?? 0) + 1);
+  return l.filter((d) => !d.uygulanir).length + Math.max(0, ...n.values());
+}
+/** With the courses finished, those about courses stand closed. One that ends the enrolment never does. */
+export const kapaliKonu = (d: Deger, dersBitti: boolean): boolean =>
+  dersBitti && !d.sonuc && !kesenKosul([d.ozet, ...(d.kosullar ?? [])].join(' ')) && dersKurali(d.ozet);
+
+/**
+ * The conditions seen at first sight and those behind "the other conditions". None is ever left out. The data put them in
+ * order for a student at the beginning; `tezde`, those of the thesis come forward and those of the preparatory year go
+ * back, but one that ends the enrolment is never closed by this.
+ */
+export function kosulBol(d: Pick<Deger, 'kosullar' | 'oncelikli'>, kisa: boolean, tezde = false) {
   const l = d.kosullar ?? [];
   // Data without `oncelikli`: all open at a question, all closed on the map.
   const n = d.oncelikli ?? (kisa ? 0 : l.length);
-  return { acik: l.slice(0, n), kalan: l.slice(n) };
+  if (!tezde) return { acik: l.slice(0, n), kalan: l.slice(n) };
+  const yer = kosulYerleri(l);
+  const once = l.filter((k, i) => yer[i] === 'tez' || (i < n && yer[i] === null));
+  const sonra = l.filter((k, i) => i < n && yer[i] === 'hazirlik' && kesenKosul(k));
+  const acik = [...once, ...sonra];
+  return { acik, kalan: l.filter((k) => !acik.includes(k)) };
 }
 
 /** What a limit may be calculated from. */
@@ -192,7 +242,7 @@ export type Sinir =
 
 /** Numbers that measure something else than the national one. */
 const KIYASSIZ: readonly (string | null)[] = ['en-erken', 'seminer-dahil'];
-export function sinir(k: KurumBilgisi | null, alan: Alan, d: Duzey, birim: 'yariyil' | 'ay'): Sinir {
+export function sinir(k: KurumBilgisi | null, alan: Alan, d: Duzey, birim: 'yariyil' | 'ay' | 'gun'): Sinir {
   if (!k) return { t: 'ulusal' };
   const gecerli = ulusalGecerli(k.tur);
   const b = hucre(k, alan, d);
@@ -212,7 +262,7 @@ export function sinir(k: KurumBilgisi | null, alan: Alan, d: Duzey, birim: 'yari
   if (tekSayi) {
     const n = ilk.sayi ?? 0;
     // The same number is the national rule, which the pages already state with its article.
-    return gecerli && ULUSAL[alan]?.[d]?.[0] === n
+    return gecerli && birim !== 'gun' && ULUSAL[alan]?.[d]?.[0] === n
       ? { t: 'ulusal', madde: ilk.madde }
       : { t: 'universite', n, madde: ilk.madde };
   }

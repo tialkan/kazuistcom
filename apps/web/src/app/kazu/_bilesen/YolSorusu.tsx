@@ -29,6 +29,7 @@ import {
   izinEksik,
   izlemeEksik,
   oneriKarari,
+  savunmaTarihi,
   veriKaynaklari,
   yayinaDayali,
   yontemi,
@@ -36,7 +37,16 @@ import {
   type AsamaId,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
-import { doldur, kurumSonucu, maddeli, metin, sonGunMetni, sureMetni } from './asama-metni.ts';
+import {
+  doldur,
+  kurumSonucu,
+  maddeli,
+  metin,
+  sonGunMetni,
+  sureMetni,
+  teslimHesaplanir,
+  teslimSonGun,
+} from './asama-metni.ts';
 import {
   Alanlar,
   AsamaKazu,
@@ -55,7 +65,7 @@ import { kutu } from './taslak.ts';
 import { Esleme, eslemeMetni } from './Esleme.tsx';
 import { OradaAc } from './OradaAc.tsx';
 import { SoruDegisti } from './SoruDegisti.tsx';
-import { WordIndir } from './WordIndir.tsx';
+import { arastirmaSorusu, WordIndir } from './WordIndir.tsx';
 import {
   DuzeltmeyeDonus,
   EnstituOzeti,
@@ -69,7 +79,7 @@ import {
 } from './YolKartlari.tsx';
 import { useKurum } from './KurumBaglami.tsx';
 import { MasaIsareti, RetEkrani } from './KararKartlari.tsx';
-import { AsamaninKurallari, KARARIN_KURALI } from './KurumKurallari.tsx';
+import { AsamaninKurallari } from './KurumKurallari.tsx';
 import { BASLIK, YONETMELIK } from './yol-sabitleri.ts';
 import type { Gorunum, Yaninda } from './yol-gorunumu.ts';
 import { useYorumAcik } from './yorum-acik.tsx';
@@ -171,13 +181,19 @@ export function YolSorusu({
   const bitmez = !!juri && juri !== 'kabul';
   const karar = juri && soru.id === 'karar' ? juri : null;
   const [tarihsiz, setTarihsiz] = useState(false);
+  const { bilgi } = useKurum();
+  /** The day a last day is counted from; asked for only where one can be counted. */
+  const tarihEksik =
+    karar === 'duzeltme'
+      ? !y.duzeltmeTarihi
+      : karar === 'kabul' && !savunmaTarihi(y) && teslimHesaplanir(y, bilgi);
   const kaynakYok = a.id === 'izinler' && !veriKaynaklari(y).length;
   /** A box on this screen is not ticked: the button says that the job stays open, and so does the next screen. */
   const isKaldi = (s: Yolculuk) => soru.elle.some((n) => isAcik(a.id, n, s));
   const kaydet = () => {
     if (kaynakYok) return setKaynaksiz(true);
     if (karar === 'yok' || karar === 'yeniden') return haritaya(Y.juri.bekliyorMesaj);
-    if (karar === 'duzeltme' && !y.duzeltmeTarihi) {
+    if (karar && tarihEksik) {
       setTarihsiz(true);
       return document.getElementById(KARAR_TARIHI)?.focus();
     }
@@ -235,8 +251,10 @@ export function YolSorusu({
         <Icerik a={a.id} soru={soru} y={y} guncelle={guncelle} {...yollar} />
         <div role="alert">
           {kaynaksiz && kaynakYok ? <p className="yol-secim__hata">{Y.izin.ilkIs}</p> : null}
-          {tarihsiz && karar === 'duzeltme' && !y.duzeltmeTarihi ? (
-            <p className="yol-secim__hata">{Y.juri.tarihGerek}</p>
+          {tarihsiz && tarihEksik ? (
+            <p className="yol-secim__hata">
+              {karar === 'kabul' ? Y.juri.savunmaTarihGerek : Y.juri.tarihGerek}
+            </p>
           ) : null}
         </div>
         {ara ? (
@@ -304,8 +322,12 @@ export function YolSorusu({
         <AsamaninKurallari
           key={juri ?? ''}
           a={a.id}
-          d={y.duzey}
-          {...(juri ? { yalniz: KARARIN_KURALI[juri], acik: juri !== 'yok' && juri !== 'yeniden' } : {})}
+          y={y}
+          soru={soru.id}
+          onSoru={{
+            ad: (id) => soruBasligi(liste.find((x) => x.id === id) ?? soru),
+            git: (id) => git({ t: 'soru', asama: a.id, soru: id }),
+          }}
         />
         <Takildim a={a.id} soru={soru} y={y} git={git} danismansiz={danismansiz} />
         <Kapali baslik={doldur(S.sorulari, { n: bitenler, t: liste.length })}>
@@ -418,6 +440,8 @@ function Icerik({
     l.flatMap((k) => (m.alan?.[k] ? [[k, m.alan[k]] as [string, (typeof m.alan)[string]]] : []));
   const is = (n: string) => [n, n === IZIN_SORULDU ? S.izinSoruldu : (m.is[n] ?? '')] as const;
   const son = sorular(a, y).at(-1)?.id === soru.id;
+  const { bilgi } = useKurum();
+  const teslim = teslimSonGun(y, bilgi);
   const istegeYazili = soru.istege.some((k) => !!y.alanlar[`${a}.${k}`]?.trim());
   return (
     <>
@@ -439,6 +463,7 @@ function Icerik({
         <DuzeltmeyeDonus y={y} guncelle={guncelle} adi={(id) => metin(id, y).ad} />
       ) : null}
       {yer === 'sonrasi/karar' && juriDurumu(y) === 'ret' ? <RetEkrani y={y} /> : null}
+      {yer === 'sonrasi/cilt' && teslim ? <p className="yol-son-gun">{teslim.metin}</p> : null}
       {masadan ? <MasaIsareti a={a} neye={masadan[0]} is={masadan[1]} y={y} guncelle={guncelle} /> : null}
       {yer === 'oneri/ver' && yl ? (
         <Tarih
@@ -509,6 +534,7 @@ function Icerik({
       {son && !karar && m.alan && a !== 'izinler' && a !== 'sonrasi' && a !== 'danisman' && a !== 'konu' ? (
         <WordIndir
           ad={m.ad}
+          bas={a === 'oneri' ? arastirmaSorusu(y) : undefined}
           alanlar={[
             ...Object.entries(m.alan).map(([k, f]): [string, string] => [
               f.etiket,

@@ -20,6 +20,8 @@ import {
   oneriKarari,
   oneriKararSonGun,
   SAVUNMA_KARARLARI,
+  SAVUNMA_TARIHI,
+  savunmaTarihi,
   savunmaKarariYaz,
   type AsamaId,
   type JuriDurumu,
@@ -385,6 +387,23 @@ export function SavunmaKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle
             />
           </label>
           <p role="status">{son}</p>
+        </>
+      ) : null}
+      {j === 'kabul' ? (
+        <>
+          <label className="kazu-alan">
+            <span>{K.savunmaTarih}</span>
+            <input
+              type="date"
+              id={KARAR_TARIHI}
+              value={savunmaTarihi(y)}
+              onChange={(e) => {
+                const v = e.target.value;
+                guncelle((s) => alanYaz(s, SAVUNMA_TARIHI, v));
+              }}
+            />
+          </label>
+          <p role="status">{sonGunMetni('savunmaSonrasi', savunmaTarihi(y), y.duzey, bilgi)}</p>
         </>
       ) : null}
     </div>

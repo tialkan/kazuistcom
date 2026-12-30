@@ -1,3 +1,13 @@
+## 30 Aralık 2026, tez-danismani: üçüncü yürüyüşün on bulgusu (tez-danismani/yuruyus-3)
+
+- Kural verisinde `uygulanir.kime`, `eksikler[].kime` ya da `herYariyil` özeti değişince `kurum-ayrimi.test.ts` düşer. Bu istenen
+  davranıştır: söz okunur, türü ve sınırı doğruysa listeye eklenir (`KIMLER`, `SUREKLI`).
+- Kabul artık savunma tarihini sorar (`sonrasi.savunmaTarihi`); tarih yazılmadan "Kaydet" bir kez durdurur. Son gün `sonGun('savunmaSonrasi', ...)`.
+- Süresi geçen düzeltme ve teslim `GecenSure` ile ilk iştir; "Enstitüme sordum" `gecen.<iş>.<son gün>` olarak işlenir.
+- Kayıt tarihinin cevabı `Kurum.kayit`; üniversite değişince silinir, enstitü değişince kalır.
+- Koşulların ve her yarıyıl konularının aşaması sözcükten okunuyor; veride alan olması için istek:
+  docs/istekler/tez-danismani-kural-asamasi.md. Hukuk okuması isteyen sözler: docs/istekler/tez-danismani-yuruyus-3-sozler.md.
+
 ## 30 Aralık 2026, üniversite yönetmelikleri: ilk yayının verisi (kurum/veri-4)
 
 - Dördüncü denetimin bulguları işlendi. Bahçeşehir lisansla doktorada eksik not, açılmayan seçmeli ders ve not yükseltme artık yazılı.

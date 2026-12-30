@@ -113,9 +113,9 @@ describe('a rule on the screen', () => {
   });
   it('does not part the students over the subjects of every semester, which hold side by side', () => {
     const iki = [deger, { ...deger, uygulanir: { kime: 'Burslu öğrenciler' } }];
-    expect(bas(deger, { degerler: iki })).toContain(K.ayrim);
+    expect(bas(deger, { degerler: iki })).toContain(K.ayrim.baska);
     const konular = bas(deger, { alan: 'herYariyil', degerler: iki });
-    expect(konular).not.toContain(K.ayrim);
+    expect(konular).not.toContain(K.ayrim.baska);
     expect(konular).toContain(K.kosulluKonu);
     expect(konular).toContain('Burslu öğrenciler');
   });

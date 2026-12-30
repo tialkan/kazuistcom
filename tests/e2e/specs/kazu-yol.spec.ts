@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
+import { parcalar } from './_docx.ts';
 import { geriGelecek } from './_kazu-depo.ts';
 import {
   asamaAc,
@@ -326,7 +328,23 @@ test('a doctoral student gets the proposal date and a Word file of the proposal'
   await page.getByLabel('Araştırmanın amacı').fill('Bir amaç.');
   const indirme = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Word olarak indir' }).click();
-  expect((await indirme).suggestedFilename()).toMatch(/\.docx$/);
+  const dosya = await indirme;
+  expect(dosya.suggestedFilename()).toMatch(/\.docx$/);
+  // What the advisor looks for first; an empty one is said to be empty.
+  const oku = async (d: typeof dosya) =>
+    parcalar(readFileSync(await d.path())).get('word/document.xml') ?? '';
+  const bos = await oku(dosya);
+  expect(bos.indexOf('Araştırma sorusu yazılmadı.')).toBeGreaterThan(-1);
+  expect(bos.indexOf('Araştırma sorusu yazılmadı.')).toBeLessThan(bos.indexOf('Araştırmanın amacı'));
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
+  await page.getByLabel('Araştırma sorunuz', { exact: true }).fill('Denetim başarıyı etkiler mi?');
+  await asamaAc(page, /Tez önerisi savunması/);
+  const ikinci = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Word olarak indir' }).click();
+  const dolu = await oku(await ikinci);
+  expect(dolu).not.toContain('Araştırma sorusu yazılmadı.');
+  expect(dolu.indexOf('Denetim başarıyı etkiler mi?')).toBeGreaterThan(-1);
+  expect(dolu.indexOf('Denetim başarıyı etkiler mi?')).toBeLessThan(dolu.indexOf('Araştırmanın amacı'));
 });
 
 test('a master’s student writes the proposal on the institute’s terms, without a date of ours', async ({

@@ -1030,7 +1030,8 @@
       "oneriSon": "Tez önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (Yönetmelik m. 21/1).",
       "duzeltmeSon": "Düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (Yönetmelik m. {duzeltme}).",
       "kurumSon": "Enstitünüzün öneri için verdiği son tarih",
-      "kurumSonuc": "Önerinizi en geç {tarih} tarihine kadar verin (enstitünüzün kuralı)."
+      "kurumSonuc": "Önerinizi en geç {tarih} tarihine kadar verin (enstitünüzün kuralı).",
+      "teslimSon": "Tezinizin ciltli kopyalarını en geç {tarih} tarihine kadar enstitüye teslim etmeniz gerekir (Yönetmelik m. {cilt})."
     },
     "karar": {
       "baslik": "Komite düzeltme istediyse ya da öneriyi reddettiyse",
@@ -1490,9 +1491,9 @@
           "3": "Başvuruyu yapın ve tarihini yazın.",
           "4": "İzin gecikirse izleyeceğiniz ikinci yolu yazın.",
           "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın. Birden çok izin varsa son gelenin tarihini, hepsinin sayısını yazın.",
-          "onamBilgi": "Katılımcı bilgilendirme ve onam metnini hazırlayın. Anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir. Görüşme, gözlem ve testte neyin istendiğini kurula sorun.",
-          "onamVeli": "Reşit olmayan katılımcınız yoksa kutuyu işaretleyip geçin. Varsa veli onamını hazırlayın ve çocuğun kendi onayının nasıl alınacağını kurula sorun.",
-          "onamKayit": "Ses ya da görüntü kaydı alacaksanız ayrı bir kayıt onayı hazırlayın. Almayacaksanız kutuyu işaretleyip geçin.",
+          "onamBilgi": "Katılımcı bilgilendirme ve onam metnini hazırlayın. Anket ve tutum araştırmasında açık rıza alınmadan toplanan veriyi yayımlamak etik ihlaldir; görüşme, gözlem ve testte ne istendiğini kurula sorun.",
+          "onamVeli": "Reşit olmayan katılımcı varsa veli onamını hazırlayın, çocuğun kendi onayını kurula sorun. Yoksa işaretleyip geçin.",
+          "onamKayit": "Ses ya da görüntü kaydı alacaksanız ayrı kayıt onayı hazırlayın. Almayacaksanız işaretleyip geçin.",
           "hepsi": "Gereken bütün izinler yazılı geldi: çalışmanıza göre etik kurul onayı, araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni, Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni."
         },
         "alan": {
@@ -1733,7 +1734,8 @@
         "duzeltme": "Düzeltme",
         "ret": "Ret"
       },
-      "tarih": "Düzeltme kararının tarihi"
+      "tarih": "Düzeltme kararının tarihi",
+      "savunmaTarih": "Kabul edildiğiniz savunmanın tarihi"
     },
     "donus": {
       "baslik": "Bazı aşamalara dönmeniz gerekiyor",
@@ -1944,8 +1946,18 @@
       "kime": "Kime uygulanır:",
       "kimeHerkes": "Metin öğrenciler arasında ayrım yapmıyor.",
       "yalniz": "Yalnız {birim} öğrencileri.",
-      "ayrim": "Metin öğrencileri ayırıyor. Kaydolduğunuz tarihe ve alanınıza göre hangisinin size uygulandığına bakın; emin değilseniz enstitünüze sorun.",
-      "kosullu": "Bu metin her öğrenciye uygulanmaz. Size uygulanıp uygulanmadığına bakın; emin değilseniz enstitünüze sorun.",
+      "ayrim": {
+        "kayit": "Metin öğrencileri ayırıyor. Hangisinin size uygulandığı kaydolduğunuz tarihe göre değişir; emin değilseniz enstitünüze sorun.",
+        "donem": "Bu kural belli bir tarihte bütün öğrenciler için değişiyor; kaydınızın eski ya da yeni olması bunu değiştirmez. Her metnin başında ne zaman uygulandığı yazıyor. Emin değilseniz enstitünüze sorun.",
+        "liste": "Metin öğrencileri ayırıyor. Hangisinin size uygulandığı {liste} göre değişir; emin değilseniz enstitünüze sorun.",
+        "baska": "Metin öğrencileri ayırıyor. Kime uygulandığı her metnin başında yazıyor; emin değilseniz enstitünüze sorun."
+      },
+      "kosullu": {
+        "kayit": "Bu metin her öğrenciye uygulanmaz. Size uygulanıp uygulanmadığı kaydolduğunuz tarihe göre değişir; emin değilseniz enstitünüze sorun.",
+        "donem": "Bu metin her zaman uygulanmaz; ne zaman uygulandığı aşağıda yazıyor. Emin değilseniz enstitünüze sorun.",
+        "liste": "Bu metin her öğrenciye uygulanmaz. Size uygulanıp uygulanmadığı {liste} göre değişir; emin değilseniz enstitünüze sorun.",
+        "baska": "Bu metin her öğrenciye uygulanmaz. Kime uygulandığı aşağıda yazıyor; emin değilseniz enstitünüze sorun."
+      },
       "yer": "{ad}, m. {madde}",
       "okundu": "{tarih} tarihinde okundu.",
       "kosullar": "Koşulları:",
@@ -1963,7 +1975,8 @@
         "belirsiz": "Okuduğumuz metin bu konuda açık değil.",
         "okunmadi": "Bu konudaki kuralı okuyamadık.",
         "baska-enstitu": "Bu konuda yalnız şu enstitülerin kuralını okuduk: {liste}.",
-        "okunmamis": "Bu üniversitenin bu konudaki kuralını henüz okumadık."
+        "okunmamis": "Bu üniversitenin bu konudaki kuralını henüz okumadık.",
+        "baska-kayit": "Okuduğumuz metin bu kuralı yalnız öbür tarihte kaydolanlara koyuyor. Sizin için ne uygulandığını enstitünüze sorun."
       },
       "ulusal": "Ulusal yönetmelik (m. {madde}):",
       "sorulacak": "Enstitünüze sorun:",
@@ -2113,7 +2126,11 @@
       "tarih": {
         "oneri": "Üniversitenizin metnine göre tez önerinizi en geç {tarih} tarihine kadar savunmanız gerekir (m. {madde}).",
         "duzeltme": "Üniversitenizin metnine göre düzeltilmiş tezi en geç {tarih} tarihine kadar yeniden savunmanız gerekir (m. {madde}).",
-        "yok": "Bu tarihten son günü hesaplamıyoruz: ulusal yönetmelik kurumunuzda kendiliğinden uygulanmaz. Süreyi enstitünüze sorun."
+        "yok": "Bu tarihten son günü hesaplamıyoruz: ulusal yönetmelik kurumunuzda kendiliğinden uygulanmaz. Süreyi enstitünüze sorun.",
+        "teslim": "Üniversitenizin metnine göre tezinizin son hâlini en geç {tarih} tarihine kadar enstitüye teslim etmeniz gerekir (m. {madde}).",
+        "teslimUniversiteKisa": "Ulusal yönetmeliğin süresi {tarih} tarihinde doluyor (m. {madde}); üniversitenizin süresi daha kısa olduğu için onu yazdık.",
+        "teslimUlusalKisa": "Üniversitenizin metnindeki süre {tarih} tarihinde doluyor (m. {madde}); ulusal yönetmeliğin süresi daha kısa olduğu için onu yazdık.",
+        "teslimGecmis": "Bu tarih geride kaldı."
       },
       "kosullarGor": "Koşulları gör ({n})",
       "okunmamisKisa": "Kurallarını henüz okumadık.",
@@ -2123,7 +2140,43 @@
       "ilisikNe": "İlişik kesilmesi, öğrenciliğinizin sona ermesi demektir.",
       "sozYukleniyor": "Metnin kendi sözü yükleniyor.",
       "sozYuklenemedi": "Metnin kendi sözü yüklenemedi. Kuralı kaynağından okuyabilirsiniz:",
-      "kosulluKonu": "Bu konulardan bazıları her öğrenciye uygulanmaz; kime uygulandığı altında yazıyor."
+      "kosulluKonu": "Bu konulardan bazıları her öğrenciye uygulanmaz; kime uygulandığı altında yazıyor.",
+      "ayrimTuru": {
+        "kayit": "kaydolduğunuz tarihe",
+        "donem": "içinde bulunduğunuz döneme",
+        "sinav": "yeterlik sınavına girip girmediğinize",
+        "savunma": "savunmaya gireceğiniz tarihe",
+        "alan": "alanınıza ya da enstitünüze",
+        "kisi": "aşağıda yazan kişisel durumunuza"
+      },
+      "kayitSor": {
+        "soru": "Programınıza ne zaman kaydoldunuz?",
+        "neden": "Üniversitenizin metni öğrencileri bu tarihe göre ayırıyor. Bir kez seçin, bütün kurallarda size uygulanan metni açık gösterelim.",
+        "gun": {
+          "once": "{sinir} tarihinden önce",
+          "sonra": "{sinir} tarihinde ya da sonra"
+        },
+        "yil": {
+          "once": "{sinir} öğretim yılından önce",
+          "sonra": "{sinir} öğretim yılında ya da sonra"
+        },
+        "donem": {
+          "once": "{sinir} yarıyılından önce",
+          "sonra": "{sinir} yarıyılında ya da sonra"
+        },
+        "emin": "Emin değilim",
+        "cevap": "Kaydolduğunuz tarih: {cevap}.",
+        "eminCevap": "Kaydolduğunuz tarihten emin değilsiniz. Bu yüzden iki metni de gösteriyoruz; hangisinin size uygulandığını enstitünüze sorun.",
+        "degistir": "Kayıt tarihimi değiştir"
+      },
+      "uygulanmayan": "Size uygulanmayan metin ({n})",
+      "dersKonulari": "Ders ve sınav kuralları ({n})",
+      "retKurali": "Üniversitenizin düzeltme ve ret kuralı",
+      "kuralNerede": "Bu adımın kuralı şu soruda açık duruyor:",
+      "yedekte": {
+        "yok": "Üniversite seçimi yedekte yoktur. Üniversitenizi yeniden seçin.",
+        "baska": "Üniversite seçimi yedekte yoktur; bu tarayıcıda {ad} seçili duruyor. Sizinki bu değilse üniversitenizi yeniden seçin."
+      }
     },
     "konulu": {
       "is": "Konunuzu, sorunuzu ve elinizdeki kaynağı danışman adayına götürecek biçimde birkaç cümleyle yazın."
@@ -2149,7 +2202,7 @@
         "sonuc": "Bu kararla ne olur?",
         "ulusalYok": "Türkiye'deki lisansüstü yönetmeliği kurumunuzda kendiliğinden uygulanmaz. Kararın sonucunu enstitünüze sorun.",
         "itiraz": "Karara itiraz edebilir misiniz?",
-        "itirazNe": "Okuduğumuz ulusal yönetmelikte jüri kararına itirazı düzenleyen bir hüküm bulamadık. Bu, itiraz yolu olmadığı anlamına gelmez. Üniversiteye başvuru ve mahkemede dava yolu açık olabilir. Bu yolların süresi kısa olabilir ve işlemeye başlamış olabilir; süre kaçarsa hakkınızı kaybedebilirsiniz. Sizin için son günü biz söyleyemeyiz. Kararı öğrenir öğrenmez enstitünüze sorun, ama cevabı beklemeyin: soru sormanın süreyi durduracağına güvenmeyin. Aynı günlerde bir avukata danışın. Avukat ücretini karşılayamıyorsanız baronun adli yardım bürosuna sorun.",
+        "itirazNe": "Okuduğumuz ulusal yönetmelikte jüri kararına itirazı düzenleyen bir hüküm bulamadık. Bu, itiraz yolu olmadığı anlamına gelmez. Üniversiteye başvuru ve mahkemede dava yolu açık olabilir. Bu yolların süresi kısa olabilir ve işlemeye başlamış olabilir; süre kaçarsa hakkınızı kaybedebilirsiniz. Sizin için son günü biz söyleyemeyiz. Kararı öğrenir öğrenmez enstitünüze sorun, ama soru sormanın süreyi durduracağına güvenmeyin. Avukat ücretini karşılayamıyorsanız baronun adli yardım bürosuna sorun.",
         "sorular": {
           "1": "Jürinin gerekçeli kararını ve savunma tutanağını yazılı olarak nasıl alabilirim?",
           "2": "Bu karar bana hangi tarihte bildirilmiş sayılıyor? Karara karşı nereye, hangi biçimde ve en geç hangi gün başvurabilirim?",
@@ -2157,8 +2210,12 @@
           "4": "Tamamladığım dersleri gösteren belgeyi nasıl alırım? Programa yeniden başvurursam bu dersler sayılır mı?",
           "diploma": "Tezsiz yüksek lisans diploması isteyebilir miyim? Eksik koşulum varsa hangisi?"
         },
-        "giris2": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. Tez savunmamda ret kararı verildi. Aşağıdaki soruların cevabını ve dayandığı metni yazılı olarak öğrenmek istiyorum."
-      }
+        "giris2": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. Tez savunmamda ret kararı verildi. Aşağıdaki soruların cevabını ve dayandığı metni yazılı olarak öğrenmek istiyorum.",
+        "once": "Enstitünün cevabını beklemeyin: aynı günlerde bir avukata ya da baroya danışın."
+      },
+      "savunmaTarihGerek": "Savunmanın tarihini yazın. Tezin teslimi için son gün o tarihten hesaplanır.",
+      "savunmaTarihYok": "Savunmanızın tarihini yazın; tezin teslimi için son günü hesaplayalım.",
+      "savunmaTarihYaz": "Tarihi yaz"
     },
     "sureIs": {
       "bu": "Son yarıyılınızda görünüyorsunuz. Önce sürenizi netleştirin.",
@@ -2189,7 +2246,24 @@
       "kontrolDolu": "Masadaki kontrol listesinde eksik yok, bitti sayılsın mı?",
       "kontrolEksik": "Masadaki kontrol listesinde {n} eksik var.",
       "say": "Evet, bitti say"
-    }
+    },
+    "gecen": {
+      "duzeltme": {
+        "baslik": "Yeniden savunma süreniz dolmuş görünüyor. Savundunuz mu?",
+        "evet": "Savundum, kararı yazacağım",
+        "hayir": "Savunmadım, enstitüye soracağım",
+        "soru": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. Tez savunmamda {bas} tarihinde düzeltme kararı verildi, tezimi henüz yeniden savunmadım. Yeniden savunma sürem doldu mu? Dolduysa kaydım sürüyor mu, ek süre ya da mazeret başvurusu hakkım var mı, şimdi ne yapmalıyım? Dayandığı maddeyle birlikte yazılı cevap rica ederim."
+      },
+      "teslim": {
+        "baslik": "Tezin teslim süresi dolmuş görünüyor. Ciltli kopyaları verdiniz mi?",
+        "evet": "Verdim",
+        "hayir": "Vermedim, enstitüye soracağım",
+        "soru": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. Tezim {bas} tarihli savunmada kabul edildi, ciltli kopyaları henüz teslim etmedim. Teslim sürem doldu mu? Dolduysa ek süre isteyebilir miyim, kaydım sürüyor mu, şimdi ne yapmalıyım? Dayandığı maddeyle birlikte yazılı cevap rica ederim."
+      },
+      "ne": "İlk işiniz enstitünüze şu soruyu göndermek:",
+      "hak": "Sürenin geçmesinin sizin için sonucunu enstitünüze sorun. İlişik kesme kararı size bildirilirse bekletmeyin: başvuru ve dava süreleri kısa olabilir, kaçarsa hakkınızı kaybedebilirsiniz. Bir avukata danışın."
+    },
+    "arastirmaSorusuYok": "Araştırma sorusu yazılmadı."
   },
   "sor": {
     "baslik": "Kazu'nun yorumu",

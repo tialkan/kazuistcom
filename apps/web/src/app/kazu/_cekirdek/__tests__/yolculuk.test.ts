@@ -801,8 +801,9 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
   it('puts the article next to every limit of the journey', () => {
     // How the student counts the semesters, not how many there may be.
     const SAYI = /^yariyilSor\.|^kur\.(?:yariyil\.(?:sec|sonuc|al)|sayilmayan\.var|ozet\.yariyil)$/;
-    // Shown under the article of the national text (`yol.kurum.ulusal`), or a question to the institute; two are no limits.
-    const ALAN = /^(?:kurum\.(?:alan\.|erkenNe$|eski$)|sureIs\.soru(?:Bu|Gecti)$|juri\.ret\.sorular\.)/;
+    // Shown under the article of the national text (`yol.kurum.ulusal`), or a question to the institute; the others are no limits.
+    const ALAN =
+      /^(?:kurum\.(?:alan\.|erkenNe$|eski$|kayitSor\.)|sureIs\.soru(?:Bu|Gecti)$|gecen\.(?:duzeltme|teslim)\.soru$|juri\.ret\.sorular\.)/;
     const sureli = metinler(tr.yol).filter(([yol, s]) => SURE.test(s) && !SAYI.test(yol) && !ALAN.test(yol));
     expect(sureli.map(([yol]) => yol)).toEqual([
       'kur.yariyil.ipucu',
@@ -818,6 +819,7 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
       'tarih.oneriSon',
       'tarih.duzeltmeSon',
       'tarih.kurumSonuc',
+      'tarih.teslimSon',
       'karar.son.duzeltme',
       'karar.son.ret_ayni',
       'karar.son.ret_yeni',
@@ -848,6 +850,7 @@ describe('sources of rules (docs/uzmanlik/tez-danismani.md, criterion 4)', () =>
       'kurum.sure.sorulmadi',
       'kurum.tarih.oneri',
       'kurum.tarih.duzeltme',
+      'kurum.tarih.teslim',
     ]);
     for (const [yol, s] of sureli) expect(s, yol).toMatch(KAYNAK);
   });

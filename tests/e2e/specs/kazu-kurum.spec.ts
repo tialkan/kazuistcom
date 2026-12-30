@@ -574,3 +574,184 @@ test('on a phone the map is two screens at most and the page of the rules three'
   await expect(kart(page).locator('details').first()).toBeVisible();
   expect(await boy()).toBeLessThanOrEqual(3 * 844);
 });
+
+/** A journey and a university already here; the clock stands still, so no text can depend on today. */
+async function kurulu(page: Page, id: string, y: object, kurum: object = {}, adres = '/kazu/yol') {
+  await page.clock.setFixedTime(new Date('2026-12-30T12:00:00'));
+  await page.goto('/hukuki/cerezler');
+  const u = bul(universiteler, (x) => x.kural === id);
+  await page.evaluate(
+    ([yol, k]) => {
+      localStorage.setItem('kazu.yol.v1', yol);
+      localStorage.setItem('kazu.kurum.v1', k);
+      localStorage.setItem(
+        'kazu.yariyil.v1',
+        JSON.stringify({ yariyil: 3, gun: '2026-12-30', soruldu: '2026-12-30' }),
+      );
+    },
+    [
+      JSON.stringify({
+        ...{ duzey: 'yl', yariyil: 3, durumSoruldu: true, isler: {}, alanlar: {}, yorumlar: {} },
+        ...{ yeterlikTarihi: '', duzeltmeTarihi: '', tamam: { danisman: true, konu: true } },
+        ...y,
+      }),
+      JSON.stringify({ universite: u.id, ad: u.ad, tur: u.tur, ...kurum }),
+    ] as const,
+  );
+  await page.goto(adres);
+  await expect(kart(page)).toContainText(u.ad);
+  return u;
+}
+const dersli = { tamam: { danisman: true, konu: true, oneri: true, dersler: true } };
+
+test('Hacettepe: a rule that changes with a term is not said to go by the date of enrolment', async ({
+  page,
+}) => {
+  await kurulu(page, 'hacettepe', dersli);
+  const sure = kural(page, 'En uzun süre');
+  await sure.locator('summary').first().click();
+  await expect(sure).toContainText('Bu kural belli bir tarihte bütün öğrenciler için değişiyor');
+  await expect(sure).toContainText('2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler.');
+  await expect(kart(page)).not.toContainText('Programınıza ne zaman kaydoldunuz?');
+  await hepsi(page);
+  for (const s of await kart(page).locator('.kural > p:first-child').allTextContents())
+    if (s.includes('kaydolduğunuz tarihe')) expect(s).toContain('yeterlik sınavına');
+  // The duties of every semester are four, however many regulations repeat them.
+  await expect(kural(page, 'Her yarıyıl yapacaklarınız').locator('summary').first()).toContainText('4 konu');
+});
+
+test('Dokuz Eylül: the date of enrolment is asked once, holds for every rule and can be changed', async ({
+  page,
+}) => {
+  const u = await kurulu(page, 'deu', dersli);
+  const soru = kart(page).getByRole('group', { name: 'Programınıza ne zaman kaydoldunuz?' });
+  await expect(soru).toHaveCount(1);
+  const sure = kural(page, 'En uzun süre');
+  await expect(sure.locator('summary').first()).toContainText('2 metin');
+  await soru.getByRole('button', { name: '7 Ekim 2026 tarihinden önce' }).click();
+  await expect(soru).toBeFocused();
+  await temiz(page, 'answered');
+  await sure.locator('summary').first().click();
+  const baska = sure.locator('details').filter({ hasText: 'Size uygulanmayan metin (1)' });
+  await expect(baska).not.toHaveAttribute('open', '');
+  const once = '7.10.2026 tarihinden önce kayıt olan öğrenciler.';
+  await expect(sure.getByText(once)).toBeVisible();
+  await expect(baska).not.toContainText(once);
+  await expect(baska).toContainText('7.10.2026 tarihinde ve sonrasında kayıt olan öğrenciler.');
+  // The courses are finished: the right that comes with the thesis is in sight.
+  await expect(
+    sure.locator('.kural > .kural__metin > .kural__ozet').getByText(/tezsiz diploması/),
+  ).toBeVisible();
+  await hepsi(page);
+  await page.reload();
+  await expect(kart(page).getByText('Kaydolduğunuz tarih: 7 Ekim 2026 tarihinden önce.')).toBeVisible();
+  await expect(kart(page).locator('summary', { hasText: /[2-9] metin/ })).toHaveCount(0);
+  // In this browser only, with the university.
+  const kayitlar = await page.evaluate(() => ({ ...localStorage }));
+  expect(kayitlar['kazu.kurum.v1']).toContain('"2026-10-07":"once"');
+  await yedegiAc(page);
+  const inen = page.waitForEvent('download');
+  await page.getByRole('button', { name: /^Yedeği indir/ }).click();
+  const yol = await (await inen).path();
+  const yedek = readFileSync(yol, 'utf8');
+  expect(yedek).not.toContain('2026-10-07');
+  expect(yedek).not.toContain(u.ad);
+  await page.getByRole('button', { name: 'Kayıt tarihimi değiştir' }).click();
+  await soru.getByRole('button', { name: 'Emin değilim' }).click();
+  await expect(kart(page)).toContainText('iki metni de gösteriyoruz');
+  await expect(sure.locator('summary').first()).toContainText('2 metin');
+  // Another journey is here now: the file brings the old one and says that the university is not in it.
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'kazu.yol.v1',
+      (localStorage.getItem('kazu.yol.v1') ?? '').replace('"yariyil":3', '"yariyil":2'),
+    ),
+  );
+  await page.reload();
+  await yedegiAc(page);
+  page.on('dialog', (d) => void d.accept());
+  await page
+    .locator('.kazu-yedekten input')
+    .setInputFiles({ name: 'yedek.json', mimeType: 'application/json', buffer: Buffer.from(yedek) });
+  await expect(page.getByText(`bu tarayıcıda ${u.ad} seçili duruyor`)).toBeVisible();
+});
+
+test('Selçuk: a second date of enrolment is asked about after the first', async ({ page }) => {
+  await kurulu(page, 'selcuk', { ...dersli, duzey: 'dr' });
+  const soru = kart(page).getByRole('group', { name: 'Programınıza ne zaman kaydoldunuz?' });
+  await expect(soru).toHaveCount(1);
+  await soru.getByRole('button', { name: 'Emin değilim' }).click();
+  await expect(soru).toHaveCount(2);
+  await expect(soru.getByRole('button', { name: 'Emin değilim' })).toHaveCount(1);
+});
+
+for (const taslakli of [false, true])
+  test(`a backup ${taslakli ? 'with a draft ' : ''}says that the university is not in it`, async ({
+    page,
+  }) => {
+    await page.goto('/kazu/yol');
+
+    await page.locator('.kazu-yedekten input').setInputFiles({
+      name: 'yedek.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          ...{ bicim: 'kazuist-yedek', surum: 1, tarih: '2026-12-01T10:00:00.000Z', baslik: '' },
+          taslak: taslakli
+            ? {
+                tur: 'tez',
+                govde: {
+                  type: 'doc',
+                  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Bir cümle.' }] }],
+                },
+              }
+            : null,
+          yolculuk: {
+            ...{ duzey: 'yl', yariyil: 3, durumSoruldu: true, isler: {}, alanlar: {}, yorumlar: {} },
+            ...{ yeterlikTarihi: '', duzeltmeTarihi: '', tamam: { danisman: true, konu: true } },
+          },
+        }),
+      ),
+    });
+    await expect(page.getByText(/Üniversitenizi yeniden seçin/)).toBeVisible();
+    // Gone once the student goes to do it.
+    await kart(page).getByRole('button', { name: 'Üniversitemi seç' }).click();
+    await expect(page.getByText(/Üniversitenizi yeniden seçin/)).toHaveCount(0);
+  });
+
+test('the desk says it too when the backup brings a draft and a journey', async ({ page }, info) => {
+  await page.goto('/kazu');
+  await page.locator('.kazu-yedekten input').setInputFiles({
+    name: 'yedek.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        ...{ bicim: 'kazuist-yedek', surum: 1, tarih: '2026-12-01T10:00:00.000Z', baslik: '' },
+        taslak: {
+          tur: 'tez',
+          govde: {
+            type: 'doc',
+            content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Bir cümle.' }] }],
+          },
+        },
+        yolculuk: {
+          ...{ duzey: 'yl', yariyil: 3, durumSoruldu: true, isler: {}, alanlar: {}, yorumlar: {} },
+          ...{ yeterlikTarihi: '', duzeltmeTarihi: '', tamam: { danisman: true, konu: true } },
+        },
+      }),
+    ),
+  });
+  await expect(page.getByText('Bir cümle.')).toBeVisible();
+  await expect(page.getByText(/Üniversitenizi yeniden seçin/)).toBeVisible();
+  // The desk is a layer over the page: what is behind it counts as visible, and is not.
+  const soz = page.getByText(/Üniversitenizi yeniden seçin/);
+  expect(
+    await soz.evaluate((e) => {
+      const k = e.getBoundingClientRect();
+      const ust = document.elementFromPoint(k.x + k.width / 2, k.y + k.height / 2);
+      return !!ust && (e.contains(ust) || ust.contains(e));
+    }),
+  ).toBe(true);
+  await temiz(page, 'desk after a backup');
+  await page.screenshot({ path: info.outputPath('masa.png') });
+});
