@@ -87,7 +87,8 @@ async function masa(page: Page, baslik = 'Düzeltme denemesi') {
   await page.goto('/kazu', HAZIR);
   await page.getByRole('radio', { name: 'Tez' }).click();
   await page.getByLabel('Çalışmanın geçici başlığı').fill(baslik);
-  await page.getByRole('button', { name: 'Yazmaya başla' }).click();
+  // With a saved draft the button says that the work will be a new one.
+  await page.getByRole('button', { name: /^(Yazmaya başla|Yeni çalışma başlat)$/ }).click();
   await expect(panel(page)).toBeVisible();
 }
 
@@ -285,7 +286,6 @@ test('the desk shows one next job, the way to the road map, and remembers the st
   await p.locator('.kazu-asamalar button').nth(3).click();
   await expect.poll(() => kayitliMetin(page)).toContain('Kira ne zaman');
   await page.reload(HAZIR);
-  await page.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
   await expect(p.locator('.kazu-asamalar button').nth(3)).toHaveAttribute('aria-current', 'step');
 
   page.on('dialog', (d) => void d.accept());

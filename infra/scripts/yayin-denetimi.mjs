@@ -316,10 +316,10 @@ const CHECKS = {
           page.locator('.kazu-durum', { hasText: 'Bu cihazda kaydedildi' }).waitFor(),
         );
         await page.reload();
-        await step('taslak geri gelmedi', async () => {
-          await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
-          await page.getByRole('textbox', { name: 'Metin', exact: true }).getByText(words).waitFor();
-        });
+        // The desk has its own address: the text is back without a click.
+        await step('taslak geri gelmedi', () =>
+          page.getByRole('textbox', { name: 'Metin', exact: true }).getByText(words).waitFor(),
+        );
         await step('/kazu/yol açılmadı', async () => {
           await page.goto(new URL('/kazu/yol', base).href);
           await page.getByRole('button', { name: 'Evet, konum belli' }).click();

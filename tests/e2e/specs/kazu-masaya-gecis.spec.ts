@@ -115,10 +115,10 @@ test('a draft begun in another tab meanwhile is not replaced without a yes', asy
   // Taking the desk over is allowed, replacing the draft is not.
   a.on('dialog', (d) => {
     sorulan.push(d.message());
-    void (d.message().includes('kayıtlı bir taslağınız var') ? d.dismiss() : d.accept());
+    void (d.message().includes('taslağınız silinecek') ? d.dismiss() : d.accept());
   });
   await basla(a).click();
-  await expect.poll(() => sorulan.at(-1) ?? '').toContain('kayıtlı bir taslağınız var');
+  await expect.poll(() => sorulan.at(-1) ?? '').toContain('taslağınız silinecek');
   await a.goto('/kazu', HAZIR);
   await a.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
   await expect(metin(a)).toContainText('Öbür sekmenin cümlesi.');

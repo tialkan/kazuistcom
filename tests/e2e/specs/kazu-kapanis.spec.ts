@@ -150,12 +150,12 @@ test.describe('nothing is written over without a copy', () => {
       void (cevap ? d.accept() : d.dismiss());
     });
     await page.getByRole('radio', { name: 'Seminer' }).check();
-    await dugme(page, 'Yazmaya başla').click();
+    await dugme(page, 'Yeni çalışma başlat').click();
     await expect.poll(() => sorular.length).toBe(1);
     expect(sorular[0]).toContain('açılamayan bir taslak kaydı var');
-    await expect(dugme(page, 'Yazmaya başla')).toBeVisible();
+    await expect(dugme(page, 'Yeni çalışma başlat')).toBeVisible();
     cevap = true;
-    await dugme(page, 'Yazmaya başla').click();
+    await dugme(page, 'Yeni çalışma başlat').click();
     const metin = page.getByRole('textbox', { name: 'Metin', exact: true });
     await expect(metin).toBeVisible();
     await metin.locator('p').first().click();

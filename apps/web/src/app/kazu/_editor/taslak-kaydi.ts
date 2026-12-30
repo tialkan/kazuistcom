@@ -33,6 +33,8 @@ export interface TaslakKaydi extends YerelKopya {
   bekliyor(): boolean;
   /** A tab that gave up the draft writes nothing more, not even a late account version. */
   izinVer(v: boolean): void;
+  /** The last read of the store failed: "no draft" is then not known. */
+  okumaHatasi(): boolean;
   /** The stored record when `oku` cannot read it, as it lies there; null when there is none or it can be read. */
   okunamayan(): string | null;
   /** Keeps a text that is not the current one; also the thesis journey a backup takes the place of. */
@@ -77,6 +79,7 @@ export function taslakKaydi(
   let son: Kayit | null = null;
   let bag: Bag | null = null;
   let eski = false;
+  let hata = false;
   let izin = true;
   let zincir: Promise<unknown> = Promise.resolve();
 
@@ -147,7 +150,11 @@ export function taslakKaydi(
   const okunamayan = () => (son && !coz(son.veri) ? son.veri : null);
   const yukle = async () => {
     await zincir;
-    const k = await (await depo()).oku().catch(() => null);
+    hata = false;
+    const k = await (await depo()).oku().catch(() => {
+      hata = true;
+      return null;
+    });
     taban = son = k;
     bag = coz(k?.veri)?.bag ?? null;
     eski = false;
@@ -174,6 +181,7 @@ export function taslakKaydi(
     },
     oku,
     okunamayan,
+    okumaHatasi: () => hata,
     yaz: (govde, b) =>
       gonder(
         JSON.stringify({ ...govde, hesap: (b === undefined ? bag : b) ?? undefined }),

@@ -18,7 +18,8 @@ const burada = (p: Page) => p.getByRole('button', { name: 'Burada yaz', exact: t
 async function yeni(p: Page, baslik = 'Kayıp denemesi') {
   await p.goto('/kazu');
   await basligi(p).fill(baslik);
-  await p.getByRole('button', { name: 'Yazmaya başla' }).click();
+  // With a saved draft the button says that the work will be a new one.
+  await p.getByRole('button', { name: /^(Yazmaya başla|Yeni çalışma başlat)$/ }).click();
   await ilkParagraf(p).click();
 }
 async function yaz(p: Page, s: string) {
@@ -73,7 +74,7 @@ test('two tabs: the second only reads until it takes over, and no word is lost e
   // Starting another draft in the second tab asks first and leaves the first one alone on "no".
   await b.goto('/kazu');
   b.once('dialog', (d) => void d.dismiss());
-  await b.getByRole('button', { name: 'Yazmaya başla' }).click();
+  await b.getByRole('button', { name: 'Yeni çalışma başlat' }).click();
   await expect(metin(a)).toHaveAttribute('contenteditable', 'true');
 });
 
@@ -464,7 +465,6 @@ for (const safari of [true, false])
       localStorage.setItem('kazu.yedek.tarih.v1', new Date(Date.now() - 3 * 86_400_000).toISOString()),
     );
     await page.reload();
-    await devam(page).click();
     await expect(satir).toContainText('Son yedek: 3 gün önce.');
     const indirme = page.waitForEvent('download');
     await satir.getByRole('button', { name: 'Yedeği indir' }).click();

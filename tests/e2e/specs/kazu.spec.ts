@@ -9,7 +9,8 @@ const ANAHTAR = 'kazu.taslak.v1';
 async function basla(page: Page, baslik: string) {
   await page.goto('/kazu');
   await page.getByLabel('Çalışmanın geçici başlığı').fill(baslik);
-  await page.getByRole('button', { name: 'Yazmaya başla' }).click();
+  // With a saved draft the button says that the work will be a new one.
+  await page.getByRole('button', { name: /^(Yazmaya başla|Yeni çalışma başlat)$/ }).click();
 }
 
 test('typing without a pause is saved, and leaving the page saves the last words', async ({ page }) => {
@@ -35,10 +36,10 @@ test('a new draft replaces the saved one only after a yes', async ({ page }) => 
   await basla(page, 'İkinci taslak');
   await expect.poll(() => sorular.length).toBe(1);
   expect(sorular[0]).toContain('Birinci taslak');
-  await expect(page.getByRole('button', { name: 'Yazmaya başla' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Yeni çalışma başlat' })).toBeVisible();
   expect(await kayitli(page)).toContain('Birinci taslak');
   page.once('dialog', (d) => void d.accept());
-  await page.getByRole('button', { name: 'Yazmaya başla' }).click();
+  await page.getByRole('button', { name: 'Yeni çalışma başlat' }).click();
   await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
   expect(await kayitli(page)).toContain('İkinci taslak');
 });
@@ -70,7 +71,6 @@ test('the panel keeps its work and the check follows the text', async ({ page })
   await expect(ozet).toContainText('Tamam');
   await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
   await page.reload();
-  await page.getByRole('button', { name: /Kaldığınız yerden devam edin/ }).click();
   // The panel opens at the step that was open last.
   await expect(ozet).toContainText('Tamam');
   await panel.getByRole('button', { name: /İddia kartı/ }).click();

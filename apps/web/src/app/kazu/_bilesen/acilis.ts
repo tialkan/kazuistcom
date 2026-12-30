@@ -19,7 +19,9 @@ import type { SekmeKilidi } from '../_editor/sekme.ts';
 import type { TaslakKaydi } from '../_editor/taslak-kaydi.ts';
 import { YEDEK_EN_COK, yedekCoz } from '../_editor/yedek.ts';
 import { MASA_ADIMI } from './masa-adimi.ts';
-import { oku, type Taslak, type Tur } from './taslak.ts';
+import { yedekIndir } from '../_editor/Koruma.tsx';
+import { ozetle } from './kayit-yeri.ts';
+import { belgeMi, oku, type Taslak, type Tur } from './taslak.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
 
 const yolHam = () => {
@@ -33,6 +35,14 @@ const yolHam = () => {
 const gun = (iso: string) => {
   const t = new Date(iso);
   return Number.isNaN(t.getTime()) ? '' : new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long' }).format(t);
+};
+
+const metniVar = (veri: string) => {
+  try {
+    return belgeMi(JSON.parse(veri) as Taslak | null);
+  } catch {
+    return false;
+  }
 };
 
 export type Uygula = (i: Icerik, bag: Bag) => Promise<boolean>;
@@ -68,7 +78,9 @@ export function icerikten({ title, body }: Icerik): Taslak | null {
  * True when nothing stands in the way.
  */
 async function okunamayaniAyir(yerel: TaslakKaydi, mesaj: (m: string) => void): Promise<boolean> {
-  const ham = yerel.okunamayan();
+  const t = oku(yerel);
+  // Not JSON, or a record without a text.
+  const ham = yerel.okunamayan() ?? (t && !belgeMi(t) ? JSON.stringify(t) : null);
   if (ham === null) return true;
   if (!window.confirm(tr.giris.okunamadiOnay)) return false;
   if (await yerel.ayir(ham, 'okunamadi')) return true;
@@ -82,10 +94,18 @@ async function okunamayaniAyir(yerel: TaslakKaydi, mesaj: (m: string) => void): 
  */
 async function ezmeOnayi(yerel: TaslakKaydi, mesaj: (m: string) => void): Promise<boolean> {
   const eski = oku(yerel);
-  if (!eski) return okunamayaniAyir(yerel, mesaj);
+  if (!belgeMi(eski)) return okunamayaniAyir(yerel, mesaj);
   if (yerel.bag && yerel.bag.imza === imza(taslakIcerigi(eski))) return true;
-  const ad = eski.baslik?.trim() || tr.giris.adsiz;
-  return window.confirm(tr.giris.ezmeOnay.replace('{ad}', () => ad));
+  const G = yazim.giris;
+  const o = ozetle(yerel);
+  // What goes, as the start screen names it: a student must not take another draft for this one.
+  const tur = tr.giris.tur[eski.tur];
+  const ozet = [
+    o?.ad || (tur ? tr.giris.adsizTur.replace('{tur}', tur) : tr.giris.adsiz),
+    ...(o ? [G.kelime.replace('{n}', String(o.kelime))] : []),
+    ...(o?.tarih ? [G.sonKayitKisa.replace('{tarih}', gun(o.tarih))] : []),
+  ].join(', ');
+  return window.confirm(G.silOnay.replace('{ozet}', () => ozet));
 }
 
 /**
@@ -150,14 +170,19 @@ export function acilis({
     async yeniden() {
       await yerel.benimse();
       const t = oku(yerel);
-      if (t) ac(t);
+      if (belgeMi(t)) ac(t);
       else kapat();
     },
     async devam(kayitli: Taslak | null) {
       if (await kilit.dene()) await yerel.benimse();
       else await yerel.yukle();
       const t = oku(yerel) ?? kayitli;
-      if (t) ac(t);
+      if (belgeMi(t)) ac(t);
+    },
+    /** A copy of what is stored, from the start screen. */
+    async yedekIndir() {
+      await yerel.yukle();
+      yedekIndir(oku(yerel));
     },
     /** `sorun`: the research question of the journey, for the claim card. */
     async baslat(tur: Tur, baslik: string, sorun = '') {
@@ -186,9 +211,12 @@ export function acilis({
     },
     async ayrilaniAc(no: string) {
       if (!(await sahipOl())) return;
+      const kopya = (await yerel.ayrilanlar()).find((a) => a.no === no);
+      // A copy without a text stays where it is: it must not take the place of the draft.
+      if (kopya && !metniVar(kopya.veri)) return mesaj(yazim.giris.bozukKopya);
       if (!(await yerel.ayrilaniAc(no))) return mesaj(yazim.yedek.hata.yazilamadi);
       const t = oku(yerel);
-      if (t) ac(t);
+      if (belgeMi(t)) ac(t);
     },
     /** Restores a backup file. Nothing that is here is replaced without a yes. */
     async yedektenAc(dosya: File) {
@@ -233,7 +261,9 @@ export function acilis({
       if (gelen) {
         if (!(await sahipOl())) return;
         if (!(await okunamayaniAyir(yerel, mesaj))) return kilit.birak();
-        const eski = oku(yerel);
+        const kayit = oku(yerel);
+        // A record without a text has been set aside above; there is nothing to ask about.
+        const eski = belgeMi(kayit) ? kayit : null;
         const fark = eski && imza(taslakIcerigi(eski)) !== imza(taslakIcerigi(gelen));
         const onay =
           !fark ||
