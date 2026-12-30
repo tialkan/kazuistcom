@@ -58,6 +58,11 @@ describe('a rule on the screen', () => {
     expect(yer.map((s) => html.indexOf(s))).toEqual(yer.map((s) => html.indexOf(s)).sort((a, b) => a - b));
     for (const s of yer) expect(html).toContain(s);
   });
+  it('says first whom a text is for when it is not for everybody', () => {
+    const html = bas({ ...deger, uygulanir: { kime: '2020 öncesi kayıtlılar' } });
+    expect(html.indexOf('2020 öncesi')).toBeGreaterThan(-1);
+    expect(html.indexOf('2020 öncesi')).toBeLessThan(html.indexOf(UZUN));
+  });
   it('shortens a long list on the map and says so, never what follows from the rule', () => {
     const uzun = {
       ...deger,

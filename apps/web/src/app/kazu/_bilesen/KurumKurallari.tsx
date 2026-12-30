@@ -47,7 +47,11 @@ function Dis({ href, children }: { href: string; children: string }) {
 
 /** Dismissal is said on the closed card too. */
 const sayac = (g: KuralGorunumu) =>
-  g.degerler.some((d) => d.sonuc) ? `${sayisi(g)}, ${K.sayac.sonuc}` : sayisi(g);
+  !g.degerler.some((d) => d.sonuc)
+    ? sayisi(g)
+    : g.degerler.length > 1
+      ? `${sayisi(g)}, ${K.sayac.sonuc}`
+      : K.sayac.sonuc;
 const sayisi = (g: KuralGorunumu) =>
   g.yok
     ? g.ulusal
@@ -133,8 +137,22 @@ export function Kural({
       {g.degerler.some((d) => d.uygulanir) ? <p>{g.degerler.length > 1 ? K.ayrim : K.kosullu}</p> : null}
       {g.degerler.map((d, i) => {
         const kaynak = u?.kaynaklar.find((x) => x.id === d.kaynak);
+        const herkes = !d.uygulanir && !d.birimler;
+        const kime = (
+          <p>
+            <strong>{K.kime}</strong>{' '}
+            {[
+              d.birimler ? doldur(K.yalniz, { birim: d.birimler.join(', ') }) : null,
+              d.uygulanir ? `${d.uygulanir.kime}.` : d.birimler ? null : K.kimeHerkes,
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          </p>
+        );
         return (
           <div key={i} className="kural__metin">
+            {/* A text for some students says so before anything else. */}
+            {herkes ? null : kime}
             <p className="kural__ozet">{d.ozet}</p>
             {d.kosullar?.length ? <Kosullar liste={d.kosullar} kisa={kisa} /> : null}
             {d.sonuc ? (
@@ -142,15 +160,7 @@ export function Kural({
                 <strong>{K.sonucBasligi}</strong> {K.sonuc[d.sonuc]}
               </p>
             ) : null}
-            <p>
-              <strong>{K.kime}</strong>{' '}
-              {[
-                d.birimler ? doldur(K.yalniz, { birim: d.birimler.join(', ') }) : null,
-                d.uygulanir ? `${d.uygulanir.kime}.` : d.birimler ? null : K.kimeHerkes,
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            </p>
+            {herkes ? kime : null}
             {kaynak ? (
               <p className="kazu-soluk">
                 <Dis href={kaynak.url}>{doldur(K.yer, { ad: kaynak.ad, madde: d.madde })}</Dis>

@@ -704,6 +704,14 @@ a.yol-konu-bul {
 .kural__ozet {
   font-size: 1.05rem;
 }
+.kural ul {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+.kural li {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .kural blockquote {
   margin: 0 0 6px;
   padding-left: 12px;

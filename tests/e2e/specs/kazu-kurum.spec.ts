@@ -154,7 +154,9 @@ test('a university whose rules were not read: the national regulation and the qu
   page,
   context,
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const okunur = test.info().project.name === 'chromium';
+  // WebKit knows no such permission: there only the notice is checked.
+  if (okunur) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/kazu/yol');
   await kurHazir(page);
   await kurulum(page, { universite: okunmamis.ad });
@@ -163,7 +165,10 @@ test('a university whose rules were not read: the national regulation and the qu
   await hepsi(page);
   await page.getByRole('button', { name: 'Soruları kopyala' }).click();
   await expect(page.getByText('Sorular kopyalandı.')).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^Merhaba[^]*1\. .*\?[^]*yayın/);
+  if (okunur)
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+      /^Merhaba[^]*1\. .*\?[^]*yayın/,
+    );
   await temiz(page, 'unread');
   await cek(page, 'okunmamis-hepsi');
 });
@@ -397,8 +402,12 @@ for (const width of [375, 768, 1440])
       for (const x of y.h.dayanaklar ?? []) await expect(k).toContainText(x.alinti);
       for (const b of (y.h.degerler ?? []).flatMap((d) => d.birimler ?? [])) await expect(k).toContainText(b);
       await temiz(page, ad);
-      if (process.env.KAZU_OLCUM)
+      if (process.env.KAZU_OLCUM) {
+        const boy = Math.ceil((await k.boundingBox())?.height ?? 0) + 400;
+        await page.setViewportSize({ width, height: Math.max(boy, 900) });
+        await k.scrollIntoViewIfNeeded();
         await k.screenshot({ path: `test-results/kurum/${ad.replaceAll(' ', '-')}-${width}.png` });
+      }
     });
 
 test('the map shortens a long list of conditions, and says a dismissal on the closed card', async ({
@@ -421,8 +430,11 @@ test('the map shortens a long list of conditions, and says a dismissal on the cl
       .find((d) => (d.kosullar?.length ?? 0) > 4)
       ?.kosullar?.at(-1) ?? '-';
   await expect(k.getByText(son, { exact: true })).toHaveCount(0);
+  await page.setViewportSize({ width: 375, height: 667 });
+  await cek(page, 'harita-kisa-kosullar-375');
   const hepsiDugme = k.getByRole('button', { name: /^Hepsini göster/ });
   for (let n = await hepsiDugme.count(); n > 0; n--) await hepsiDugme.first().click();
+  await cek(page, 'harita-kosullar-375');
   await expect(k.getByText(son, { exact: true }).first()).toBeVisible();
 });
 
