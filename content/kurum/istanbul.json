@@ -46,7 +46,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi ve seminer dersini en çok dört yarıyılda başarıyla tamamlamanız gerekir.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -54,7 +53,47 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "41/4",
-            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içinde ise tez çalışmasında başarısız olan veya tez savunma sınavına girmeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir."
+            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ya da bu sürede Üniversitenin öngördüğü başarı koşullarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Yönetmelik bu başarı koşullarının ne olduğunu ve bir not ortalaması sayısını yazmaz; enstitünüze sorun.",
+              "Zorunlu derslerin ve varsa ortak zorunlu derslerin tamamını başarmanız gerekir; başarısız olduğunuzu tekrar alırsınız.",
+              "Uluslararası proje kapsamında gelen yabancı uyruklu öğrenciyseniz ikinci yarıyılın sonuna kadar B2 Türkçe belgesi almazsanız ilişiğiniz kesilir.",
+              "Türkçe C1 belgesi istenen öğrenciyseniz (yabancı uyruklu ya da yurt dışı kontenjanından), en çok bir yıllık kurs sonunda C1 alamazsanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içinde ise tez çalışmasında başarısız olan veya tez savunma sınavına girmeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/10",
+                "alinti": "(10) Öğrenci, kayıtlı bulunduğu programdaki zorunlu derslerin ve varsa ortak zorunlu derslerin tamamını almak ve başarmak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "8/6",
+                "alinti": "en fazla bir yıl süreli Türkçe dil kursuna katılmak ve Türkçe yeterlik sınavında en az C1 seviyesinde puan almak zorundadır. Aksi takdirde bu öğrencilerin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişikleri kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/10",
+                "alinti": "en fazla bir yıl süreli Türkçe dil kursuna katılmak ve Türkçe yeterlik sınavından en az C1 seviyesinde puan almak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/9",
+                "alinti": "(9) Üniversite tarafından yürütülen veya paydaşı olunan uluslararası projeler kapsamında eğitim dili Türkçe olan lisansüstü programlarda diploma almak amacıyla öğrenim görecek yabancı uyruklu öğrencilerin"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/9",
+                "alinti": "yüksek lisans programlarında ikinci yarıyılın sonuna kadar, doktora programlarında ise doktora yeterlik sınavına kadar B2 seviyesinde Türkçe Yeterlik Belgesi almaları gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/10",
+                "alinti": "yurt dışı kontenjanlardan eğitim ve öğretimin tamamen yabancı dille yapılmadığı programlara kabul edilen öğrencilerden"
+              }
+            ]
           }
         ]
       },
@@ -64,7 +103,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi ve seminer dersini en çok dört yarıyılda başarıyla tamamlamanız gerekir.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -72,7 +110,41 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "48/4",
-            "alinti": "Tezli yüksek lisans derecesi ile kabul edilen öğrenciler için dört yarıyıl sonunda, lisans derecesi ile kabul edilen öğrenciler için altı yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ya da bu sürede Üniversitenin öngördüğü başarı koşullarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Yönetmelik bu başarı koşullarının ne olduğunu ve bir not ortalaması sayısını yazmaz; enstitünüze sorun.",
+              "Zorunlu derslerin ve varsa ortak zorunlu derslerin tamamını başarmanız gerekir; başarısız olduğunuzu tekrar alırsınız.",
+              "Türkçe C1 belgesi istenen öğrenciyseniz (yabancı uyruklu ya da yurt dışı kontenjanından), en çok bir yıllık kurs sonunda C1 alamazsanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezli yüksek lisans derecesi ile kabul edilen öğrenciler için dört yarıyıl sonunda, lisans derecesi ile kabul edilen öğrenciler için altı yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/4",
+                "alinti": "veya bu süreler içinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/10",
+                "alinti": "(10) Öğrenci, kayıtlı bulunduğu programdaki zorunlu derslerin ve varsa ortak zorunlu derslerin tamamını almak ve başarmak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "8/6",
+                "alinti": "en fazla bir yıl süreli Türkçe dil kursuna katılmak ve Türkçe yeterlik sınavında en az C1 seviyesinde puan almak zorundadır. Aksi takdirde bu öğrencilerin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişikleri kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/10",
+                "alinti": "en fazla bir yıl süreli Türkçe dil kursuna katılmak ve Türkçe yeterlik sınavından en az C1 seviyesinde puan almak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/10",
+                "alinti": "yurt dışı kontenjanlardan eğitim ve öğretimin tamamen yabancı dille yapılmadığı programlara kabul edilen öğrencilerden"
+              }
+            ]
           }
         ]
       },
@@ -82,7 +154,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi ve seminer dersini en çok altı yarıyılda başarıyla tamamlamanız gerekir.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -90,7 +161,47 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "48/4",
-            "alinti": "Tezli yüksek lisans derecesi ile kabul edilen öğrenciler için dört yarıyıl sonunda, lisans derecesi ile kabul edilen öğrenciler için altı yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+            "ozet": "Kredili derslerinizi ve seminer dersini altı yarıyıl sonuna kadar başarıyla tamamlamazsanız ya da bu sürede Üniversitenin öngördüğü başarı koşullarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Yönetmelik bu başarı koşullarının ne olduğunu ve bir not ortalaması sayısını yazmaz; enstitünüze sorun.",
+              "Zorunlu derslerin ve varsa ortak zorunlu derslerin tamamını başarmanız gerekir; başarısız olduğunuzu tekrar alırsınız.",
+              "Talep ederseniz, enstitünüzde uygun bir tezsiz program varsa ve onun koşullarını sağladıysanız tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Türkçe C1 belgesi istenen öğrenciyseniz (yabancı uyruklu ya da yurt dışı kontenjanından), en çok bir yıllık kurs sonunda C1 alamazsanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezli yüksek lisans derecesi ile kabul edilen öğrenciler için dört yarıyıl sonunda, lisans derecesi ile kabul edilen öğrenciler için altı yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/4",
+                "alinti": "veya bu süreler içinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/10",
+                "alinti": "(10) Öğrenci, kayıtlı bulunduğu programdaki zorunlu derslerin ve varsa ortak zorunlu derslerin tamamını almak ve başarmak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "8/6",
+                "alinti": "en fazla bir yıl süreli Türkçe dil kursuna katılmak ve Türkçe yeterlik sınavında en az C1 seviyesinde puan almak zorundadır. Aksi takdirde bu öğrencilerin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişikleri kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/10",
+                "alinti": "en fazla bir yıl süreli Türkçe dil kursuna katılmak ve Türkçe yeterlik sınavından en az C1 seviyesinde puan almak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/16",
+                "alinti": "(16) Lisans derecesi ile doktora programına kaydolan öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/10",
+                "alinti": "yurt dışı kontenjanlardan eğitim ve öğretimin tamamen yabancı dille yapılmadığı programlara kabul edilen öğrencilerden"
+              }
+            ]
           }
         ]
       }
@@ -102,7 +213,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, en az iki yarıyılı tez aşaması olmak üzere dört yarıyıldır; bilimsel hazırlık bu süreye girmez.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -110,7 +220,29 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "41/1",
-            "alinti": "Tezli yüksek lisans programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç, kayıtlı olunan lisansüstü programın ders döneminden başlamak üzere, her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın en az iki yarıyılı tez aşaması olmak kaydıyla dört yarıyıl olup program azami altı yarıyılda tamamlanır."
+            "ozet": "Programın süresi, bilimsel hazırlık hariç, en az iki yarıyılı tez aşaması olmak üzere dört yarıyıldır.",
+            "kosullar": [
+              "Genel kontenjanda: ALES en az 80, dil en az 70, AGNO en az 3,50 ve konunuz ilk yarıyılda kabul edildiyse tezinizi üçüncü yarıyıl sonunda verebilirsiniz.",
+              "Yurt dışı kontenjanında: üç yarıyıl içinde dil en az 70, AGNO en az 3,50 ve konunuz ilk yarıyılda kabul edildiyse aynı haktan yararlanırsınız."
+            ],
+            "alinti": "Tezli yüksek lisans programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç, kayıtlı olunan lisansüstü programın ders döneminden başlamak üzere, her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın en az iki yarıyılı tez aşaması olmak kaydıyla dört yarıyıl olup program azami altı yarıyılda tamamlanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "41/5",
+                "alinti": "AGNO’su 4,00 üzerinden en az 3,50 olan, birinci yarıyıl sonuna kadar tez konusu kabul edilen ve genel kontenjandan kayıt yaptıran öğrenciler, tezli yüksek lisans için istenen diğer koşulları da sağlamaları kaydıyla üçüncü yarıyıl sonunda tezlerini teslim edebilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "41/5",
+                "alinti": "(5) Başvuru sırasında ibraz edilen ALES veya eşdeğeri sınavlardan en az 80 puan alan, ana sanat dalları programlarında özel yetenek sınavından en az 80 puan alan, YÖKDİL, YDS veya eşdeğeri sınavlardan en az 70 puan"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "41/6",
+                "alinti": "(6) Kayıt olduğu yarıyıl itibarıyla üç yarıyıl içinde YDS veya eşdeğeri sınavlardan en az 70 puan veya bunun karşılığı puanı alan, AGNO’su 4,00 üzerinden en az 3,50 olan, birinci yarıyıl sonuna kadar tez konusu kabul edilen ve yurt dışı kontenjandan veya yurt dışı bursiyeri olarak"
+              }
+            ]
           }
         ]
       },
@@ -120,7 +252,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi sekiz yarıyıldır; bilimsel hazırlıkta geçen süre buna girmez.",
             "sayi": 8,
             "birim": "yariyil",
             "kod": null,
@@ -128,7 +259,28 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "48/1",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıtlı olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın sekiz yarıyıl, azami on iki yarıyıl;"
+            "ozet": "Yüksek lisans derecesiyle girdiyseniz programın süresi, bilimsel hazırlık hariç, sekiz yarıyıldır.",
+            "kosullar": [
+              "Dersleri iki, yeterliği üçüncü, öneriyi dördüncü yarıyılda başarır ve üç başarılı izleme raporu sunarsanız tezinizi yedinci yarıyıl sonunda verebilirsiniz."
+            ],
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıtlı olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın sekiz yarıyıl, azami on iki yarıyıl;",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/6",
+                "alinti": "kayıt tarihinden itibaren azami iki yarıyıl içinde derslerini başarıyla tamamlamaları, doktora yeterlik sınavını üçüncü yarıyılda başarı ile tamamlamaları, tez önerisini dördüncü yarıyılda başarıyla sunmaları"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/6",
+                "alinti": "en az üç başarılı tez izleme komitesi raporu sunmaları ve doktora için istenen diğer koşulları da sağlamaları kaydıyla yedinci yarıyıl sonunda tezlerini teslim edebilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/1",
+                "alinti": "(1) Doktora programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç"
+              }
+            ]
           }
         ]
       },
@@ -138,7 +290,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi on yarıyıldır; bilimsel hazırlıkta geçen süre buna girmez.",
             "sayi": 10,
             "birim": "yariyil",
             "kod": null,
@@ -146,7 +297,15 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "48/1",
-            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl, azami on dört yarıyıldır."
+            "ozet": "Lisans derecesiyle girdiyseniz programın süresi, bilimsel hazırlık hariç, on yarıyıldır.",
+            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl, azami on dört yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/1",
+                "alinti": "(1) Doktora programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç"
+              }
+            ]
           }
         ]
       }
@@ -158,7 +317,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok altı yarıyılda tamamlarsınız; kayıt yaptırmadığınız yarıyıllar da sayılır, bilimsel hazırlık sayılmaz.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -166,7 +324,42 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "41/1",
-            "alinti": "Tezli yüksek lisans programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç, kayıtlı olunan lisansüstü programın ders döneminden başlamak üzere, her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın en az iki yarıyılı tez aşaması olmak kaydıyla dört yarıyıl olup program azami altı yarıyılda tamamlanır."
+            "ozet": "Programı en çok altı yarıyılda tamamlamalısınız. Bu sürede tez çalışmanızda başarısız olursanız ya da tez savunma sınavına girmezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız yarıyıllar süreye sayılır; bilimsel hazırlık ve kayıt dondurulan süre sayılmaz.",
+              "Tez aşamasında afet ya da salgın gibi mücbir sebeple, talebinizle en çok iki yarıyıl ek süre verilebilir; azami süreden sayılmaz.",
+              "Doğum yapan öğrenciye talebiyle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre kayıt dondurma dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezli yüksek lisans programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç, kayıtlı olunan lisansüstü programın ders döneminden başlamak üzere, her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın en az iki yarıyılı tez aşaması olmak kaydıyla dört yarıyıl olup program azami altı yarıyılda tamamlanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "41/4",
+                "alinti": "azami süreler içinde ise tez çalışmasında başarısız olan veya tez savunma sınavına girmeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "41/2",
+                "alinti": "tez aşamasındaki öğrencilere talepleri halinde bir yarıyıl, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir yarıyıl daha olmak üzere en fazla iki yarıyıl ek süre verilebilir. Bu ek süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "41/3",
+                "alinti": "(3) Doğum yapan öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir. Bu ek süreler azami süreden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/8",
+                "alinti": "Kayıt dondurulan süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "33/2",
+                "alinti": "Bu süre kayıt dondurma dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -176,7 +369,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok on iki yarıyılda tamamlarsınız; kayıt yaptırmadığınız yarıyıllar da sayılır, bilimsel hazırlık sayılmaz.",
             "sayi": 12,
             "birim": "yariyil",
             "kod": null,
@@ -184,7 +376,47 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "48/1",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıtlı olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın sekiz yarıyıl, azami on iki yarıyıl;"
+            "ozet": "Yüksek lisans derecesiyle girdiyseniz programı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız yarıyıllar süreye sayılır; bilimsel hazırlık ve kayıt dondurulan süre sayılmaz.",
+              "Tez aşamasında afet ya da salgın gibi mücbir sebeple, talebinizle en çok iki yarıyıl ek süre verilebilir; azami süreden sayılmaz.",
+              "Doğum yapan öğrenciye talebiyle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre kayıt dondurma dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıtlı olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın sekiz yarıyıl, azami on iki yarıyıl;",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/5",
+                "alinti": "tez çalışmasını birinci fıkrada belirtilen azami sürelerin sonuna kadar tamamlayamayan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/1",
+                "alinti": "(1) Doktora programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/2",
+                "alinti": "tez aşamasındaki öğrencilere talepleri halinde bir yarıyıl, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir yarıyıl daha olmak üzere en fazla iki yarıyıl ek süre verilebilir. Bu ek süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/3",
+                "alinti": "(3) Doğum yapan öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir. Bu ek süreler azami süreden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/8",
+                "alinti": "Kayıt dondurulan süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "33/2",
+                "alinti": "Bu süre kayıt dondurma dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -194,7 +426,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok on dört yarıyılda tamamlarsınız; kayıt yaptırmadığınız yarıyıllar da sayılır, bilimsel hazırlık sayılmaz.",
             "sayi": 14,
             "birim": "yariyil",
             "kod": null,
@@ -202,7 +433,58 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "48/1",
-            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl, azami on dört yarıyıldır."
+            "ozet": "Lisans derecesiyle girdiyseniz programı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız yarıyıllar süreye sayılır; bilimsel hazırlık ve kayıt dondurulan süre sayılmaz.",
+              "Tez aşamasında afet ya da salgın gibi mücbir sebeple, talebinizle en çok iki yarıyıl ek süre verilebilir; azami süreden sayılmaz.",
+              "Doğum yapan öğrenciye talebiyle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+              "Talep ederseniz, enstitünüzde uygun bir tezsiz program varsa ve onun koşullarını sağladıysanız tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre kayıt dondurma dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl, azami on dört yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/5",
+                "alinti": "tez çalışmasını birinci fıkrada belirtilen azami sürelerin sonuna kadar tamamlayamayan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/1",
+                "alinti": "(1) Doktora programını tamamlama süresi, bilimsel hazırlık programında geçen süre hariç"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/1",
+                "alinti": "her dönem için kayıt yaptırıp yaptırmadığına ve derslerini tamamlayıp tamamlamadığına bakılmaksızın sekiz yarıyıl, azami on iki yarıyıl"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/2",
+                "alinti": "tez aşamasındaki öğrencilere talepleri halinde bir yarıyıl, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir yarıyıl daha olmak üzere en fazla iki yarıyıl ek süre verilebilir. Bu ek süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/3",
+                "alinti": "(3) Doğum yapan öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir. Bu ek süreler azami süreden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/8",
+                "alinti": "Kayıt dondurulan süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/16",
+                "alinti": "(16) Lisans derecesi ile doktora programına kaydolan öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "33/2",
+                "alinti": "Bu süre kayıt dondurma dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       }
@@ -214,7 +496,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar belirlenir.",
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -222,7 +503,20 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "26/3",
-            "alinti": "Tezsiz yüksek lisans programlarında dönem projesi danışmanı ile tezli yüksek lisans programlarında tez danışmanı en geç birinci yarıyılın sonuna kadar belirlenir."
+            "ozet": "Tez danışmanınız, tercihiniz dikkate alınarak en geç birinci yarıyılın sonuna kadar belirlenir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
+            "alinti": "Tezsiz yüksek lisans programlarında dönem projesi danışmanı ile tezli yüksek lisans programlarında tez danışmanı en geç birinci yarıyılın sonuna kadar belirlenir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "26/1",
+                "alinti": "Danışman ataması, ilgili enstitü yönetim kurulu kararıyla kesinleşir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "26/1",
+                "alinti": "öğrencinin tercihini ve öğretim üyesinin onayını dikkate alarak danışman önerisini"
+              }
+            ]
           }
         ]
       },
@@ -232,7 +526,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar belirlenir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -240,7 +533,20 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "26/3",
-            "alinti": "Doktora/sanatta yeterlik programlarında ise tez danışmanı en geç ikinci yarıyılın sonuna kadar birinci fıkradaki usul ile belirlenir."
+            "ozet": "Tez danışmanınız, tercihiniz dikkate alınarak en geç ikinci yarıyılın sonuna kadar belirlenir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
+            "alinti": "Doktora/sanatta yeterlik programlarında ise tez danışmanı en geç ikinci yarıyılın sonuna kadar birinci fıkradaki usul ile belirlenir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "26/1",
+                "alinti": "Danışman ataması, ilgili enstitü yönetim kurulu kararıyla kesinleşir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "26/1",
+                "alinti": "öğrencinin tercihini ve öğretim üyesinin onayını dikkate alarak danışman önerisini"
+              }
+            ]
           }
         ]
       },
@@ -250,7 +556,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar belirlenir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -258,7 +563,20 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "26/3",
-            "alinti": "Doktora/sanatta yeterlik programlarında ise tez danışmanı en geç ikinci yarıyılın sonuna kadar birinci fıkradaki usul ile belirlenir."
+            "ozet": "Tez danışmanınız, tercihiniz dikkate alınarak en geç ikinci yarıyılın sonuna kadar belirlenir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
+            "alinti": "Doktora/sanatta yeterlik programlarında ise tez danışmanı en geç ikinci yarıyılın sonuna kadar birinci fıkradaki usul ile belirlenir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "26/1",
+                "alinti": "Danışman ataması, ilgili enstitü yönetim kurulu kararıyla kesinleşir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "26/1",
+                "alinti": "öğrencinin tercihini ve öğretim üyesinin onayını dikkate alarak danışman önerisini"
+              }
+            ]
           }
         ]
       }
@@ -270,7 +588,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez başlığınız ve konunuz en geç ikinci yarıyılın sonuna kadar enstitü yönetim kurulu kararıyla belirlenir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -278,7 +595,18 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "44/1",
-            "alinti": "Tez başlığı ve tez konusu, en geç ikinci yarıyılın sonuna kadar danışmanın teklifi, ana bilim/ana sanat dalı/program başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla belirlenir."
+            "ozet": "Tez başlığınız ve konunuz en geç ikinci yarıyılın sonuna kadar enstitü yönetim kurulu kararıyla belirlenir.",
+            "kosullar": [
+              "Tez konunuzu, azami sürenizin bitmesine iki yarıyıl kalıncaya kadar değiştirebilirsiniz."
+            ],
+            "alinti": "Tez başlığı ve tez konusu, en geç ikinci yarıyılın sonuna kadar danışmanın teklifi, ana bilim/ana sanat dalı/program başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla belirlenir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "44/2",
+                "alinti": "(2) Tez konusu değişikliği azami öğrenim süresinin tamamlanmasına iki yarıyıl kalıncaya kadar yapılabilir"
+              }
+            ]
           }
         ]
       },
@@ -288,7 +616,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez başlığınız ve konunuz, doktora yeterlik sınavını başarmanızın ardından bir ay içinde belirlenir.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -296,7 +623,18 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "53/1",
-            "alinti": "Doktora yeterlik sınavında başarılı bulunan öğrenci tez başlığı ve tez konusunun belirlenmesi için danışmanı ile irtibat kurar. Danışmanın teklifi, ana bilim dalı başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla tez başlığı, tez konusu ve tez izleme komitesi bir ay içinde belirlenir."
+            "ozet": "Yeterlik sınavını başardıktan sonra danışmanınızla irtibat kurarsınız; tez başlığınız ve konunuz bir ay içinde enstitü yönetim kurulu kararıyla belirlenir.",
+            "kosullar": [
+              "Tez konunuzu, azami sürenizin bitmesine dört yarıyıl kalıncaya kadar değiştirebilirsiniz."
+            ],
+            "alinti": "Doktora yeterlik sınavında başarılı bulunan öğrenci tez başlığı ve tez konusunun belirlenmesi için danışmanı ile irtibat kurar. Danışmanın teklifi, ana bilim dalı başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla tez başlığı, tez konusu ve tez izleme komitesi bir ay içinde belirlenir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/3",
+                "alinti": "(3) Tez konusu değişikliği azami öğrenim süresinin tamamlanmasına dört yarıyıl kalıncaya kadar yapılabilir"
+              }
+            ]
           }
         ]
       },
@@ -306,7 +644,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez başlığınız ve konunuz, doktora yeterlik sınavını başarmanızın ardından bir ay içinde belirlenir.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -314,7 +651,18 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "53/1",
-            "alinti": "Doktora yeterlik sınavında başarılı bulunan öğrenci tez başlığı ve tez konusunun belirlenmesi için danışmanı ile irtibat kurar. Danışmanın teklifi, ana bilim dalı başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla tez başlığı, tez konusu ve tez izleme komitesi bir ay içinde belirlenir."
+            "ozet": "Yeterlik sınavını başardıktan sonra danışmanınızla irtibat kurarsınız; tez başlığınız ve konunuz bir ay içinde enstitü yönetim kurulu kararıyla belirlenir.",
+            "kosullar": [
+              "Tez konunuzu, azami sürenizin bitmesine dört yarıyıl kalıncaya kadar değiştirebilirsiniz."
+            ],
+            "alinti": "Doktora yeterlik sınavında başarılı bulunan öğrenci tez başlığı ve tez konusunun belirlenmesi için danışmanı ile irtibat kurar. Danışmanın teklifi, ana bilim dalı başkanının önerisi ve ilgili enstitü yönetim kurulu kararıyla tez başlığı, tez konusu ve tez izleme komitesi bir ay içinde belirlenir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/3",
+                "alinti": "(3) Tez konusu değişikliği azami öğrenim süresinin tamamlanmasına dört yarıyıl kalıncaya kadar yapılabilir"
+              }
+            ]
           }
         ]
       }
@@ -330,7 +678,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -338,7 +685,49 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "53/7",
-            "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi toplantısında savunur."
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz. Öneriniz ikinci savunmada da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+              "Danışmanınızla irtibat kurmadığınız için savunma altı ayda yapılamazsa üç ay daha verilir; onda da savunmaya girmezseniz ilişiğiniz kesilir.",
+              "Reddedilen öneri için aynı danışmanla üç ay, danışmanı ve konuyu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
+              "Komite düzeltme isterse bir ay süre verilir; sonunda kabul ya da ret kararı çıkar.",
+              "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine iletmelisiniz.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi toplantısında savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/9",
+                "alinti": "Aynı danışmanı ile devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/12",
+                "alinti": "tez önerisi savunmasına haklı ve geçerli bir mazereti olmaksızın yedinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/11",
+                "alinti": "danışmanı ile irtibat kurmaması nedeniyle tez önerisi savunması altı ay içinde yapılamayan öğrenci başarısız sayılır. Bu durumda olan öğrencilere üç ay süre verilir. Bu süre sonunda da tez önerisi savunmasına girmeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/8",
+                "alinti": "Düzeltme kararı verilmesi halinde öğrenciye bir ay süre verilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/7",
+                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine iletir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              }
+            ]
           }
         ]
       },
@@ -348,7 +737,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -356,7 +744,49 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "53/7",
-            "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi toplantısında savunur."
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz. Öneriniz ikinci savunmada da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+              "Danışmanınızla irtibat kurmadığınız için savunma altı ayda yapılamazsa üç ay daha verilir; onda da savunmaya girmezseniz ilişiğiniz kesilir.",
+              "Reddedilen öneri için aynı danışmanla üç ay, danışmanı ve konuyu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
+              "Komite düzeltme isterse bir ay süre verilir; sonunda kabul ya da ret kararı çıkar.",
+              "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine iletmelisiniz.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi toplantısında savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/9",
+                "alinti": "Aynı danışmanı ile devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/12",
+                "alinti": "tez önerisi savunmasına haklı ve geçerli bir mazereti olmaksızın yedinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/11",
+                "alinti": "danışmanı ile irtibat kurmaması nedeniyle tez önerisi savunması altı ay içinde yapılamayan öğrenci başarısız sayılır. Bu durumda olan öğrencilere üç ay süre verilir. Bu süre sonunda da tez önerisi savunmasına girmeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/8",
+                "alinti": "Düzeltme kararı verilmesi halinde öğrenciye bir ay süre verilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/7",
+                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine iletir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              }
+            ]
           }
         ]
       }
@@ -368,7 +798,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi zorunludur; ders aşamasında alınır ve başarılı ya da başarısız olarak değerlendirilir.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -376,7 +805,22 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "25/14",
-            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur."
+            "ozet": "Seminer dersi zorunludur ve ders aşamasında alınır. Dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Başarılı ya da başarısız olarak değerlendirilir."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "41/4",
+                "alinti": "(4) Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içinde"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "41/4",
+                "alinti": "tez savunma sınavına girmeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              }
+            ]
           }
         ]
       },
@@ -386,7 +830,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi zorunludur; ders aşamasında alınır ve başarılı ya da başarısız olarak değerlendirilir.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -394,7 +837,22 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "25/14",
-            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur."
+            "ozet": "Seminer dersi zorunludur ve ders aşamasında alınır. Yüksek lisans derecesiyle girdiyseniz dört, lisans derecesiyle girdiyseniz altı yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Başarılı ya da başarısız olarak değerlendirilir."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/4",
+                "alinti": "öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süreler içinde"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/4",
+                "alinti": "veya bu süreler içinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              }
+            ]
           }
         ]
       },
@@ -404,7 +862,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi zorunludur; ders aşamasında alınır ve başarılı ya da başarısız olarak değerlendirilir.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -412,7 +869,22 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "25/14",
-            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur."
+            "ozet": "Seminer dersi zorunludur ve ders aşamasında alınır. Yüksek lisans derecesiyle girdiyseniz dört, lisans derecesiyle girdiyseniz altı yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Başarılı ya da başarısız olarak değerlendirilir."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Ders aşamasında bilimsel bir konuyu inceleme ve sözlü olarak sunmayı amaçlayan seminer dersi tezsiz yüksek lisans dışındaki diğer programlarda zorunludur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/4",
+                "alinti": "öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süreler içinde"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "48/4",
+                "alinti": "veya bu süreler içinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              }
+            ]
           }
         ]
       }
@@ -424,7 +896,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Ders yükünüz en az 21, en çok 30 kredidir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -432,7 +903,16 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "43/1",
-            "alinti": "Tezli yüksek lisans programında ders yükü, yirmi bir krediden az otuz krediden çok olmamak koşuluyla en az yedi ders, seminer dersi, varsa tamamlayıcı faaliyetlerden/uygulamalardan ve tez çalışmasından oluşur."
+            "ozet": "Ders yükünüz en az 21, en çok 30 kredidir.",
+            "kosullar": ["Varsa ortak zorunlu dersler bu sayıya girmez."],
+            "alinti": "Tezli yüksek lisans programında ders yükü, yirmi bir krediden az otuz krediden çok olmamak koşuluyla en az yedi ders, seminer dersi, varsa tamamlayıcı faaliyetlerden/uygulamalardan ve tez çalışmasından oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/8",
+                "alinti": "Bu dersler, lisansüstü programlarda belirlenen en az kredi değerinin ve ders sayısının hesabında dikkate alınmaz"
+              }
+            ]
           }
         ]
       },
@@ -442,7 +922,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Derslerinizin toplamı en az 24 kredi olmalıdır.",
             "sayi": 24,
             "birim": "kredi",
             "kod": null,
@@ -450,7 +929,21 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "50/1",
-            "alinti": "Doktora programında ders yükü, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi dört krediden ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla en az sekiz ders, seminer dersi, varsa tamamlayıcı faaliyetler ve uygulamalar, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 240 AKTS kredisinden oluşur."
+            "ozet": "Yüksek lisans derecesiyle girdiyseniz derslerinizin toplamı en az 24 kredi olmalıdır.",
+            "kosullar": ["Varsa ortak zorunlu dersler ve lisans dersleri sayılmaz."],
+            "alinti": "Doktora programında ders yükü, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi dört krediden ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla en az sekiz ders, seminer dersi, varsa tamamlayıcı faaliyetler ve uygulamalar, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 240 AKTS kredisinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/8",
+                "alinti": "Bu dersler, lisansüstü programlarda belirlenen en az kredi değerinin ve ders sayısının hesabında dikkate alınmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "50/3",
+                "alinti": "(3) Lisans dersleri ders yüküne ve doktora kredisine sayılmaz"
+              }
+            ]
           }
         ]
       },
@@ -460,7 +953,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Derslerinizin toplamı en az 42 kredi olmalıdır.",
             "sayi": 42,
             "birim": "kredi",
             "kod": null,
@@ -468,7 +960,21 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "50/1",
-            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki kredilik on dört ders, seminer dersi, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
+            "ozet": "Lisans derecesiyle girdiyseniz derslerinizin toplamı en az 42 kredi olmalıdır.",
+            "kosullar": ["Varsa ortak zorunlu dersler ve lisans dersleri sayılmaz."],
+            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki kredilik on dört ders, seminer dersi, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/8",
+                "alinti": "Bu dersler, lisansüstü programlarda belirlenen en az kredi değerinin ve ders sayısının hesabında dikkate alınmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "50/3",
+                "alinti": "(3) Lisans dersleri ders yüküne ve doktora kredisine sayılmaz"
+              }
+            ]
           }
         ]
       }
@@ -480,7 +986,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -488,7 +993,24 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "43/1",
-            "alinti": "Tezli yüksek lisans programında ders yükü, yirmi bir krediden az otuz krediden çok olmamak koşuluyla en az yedi ders, seminer dersi, varsa tamamlayıcı faaliyetlerden/uygulamalardan ve tez çalışmasından oluşur."
+            "ozet": "Seminer dersi dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Varsa ortak zorunlu dersler bu sayıya girmez.",
+              "Bilimsel araştırma teknikleri ve yayın etiği dersi zorunludur."
+            ],
+            "alinti": "Tezli yüksek lisans programında ders yükü, yirmi bir krediden az otuz krediden çok olmamak koşuluyla en az yedi ders, seminer dersi, varsa tamamlayıcı faaliyetlerden/uygulamalardan ve tez çalışmasından oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/8",
+                "alinti": "Bu dersler, lisansüstü programlarda belirlenen en az kredi değerinin ve ders sayısının hesabında dikkate alınmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/9",
+                "alinti": "Bilimsel araştırma teknikleri ve yayın etiği dersinin tezli yüksek lisans programında verilmesi zorunludur. Tezli yüksek lisans programında alınmayan bu dersin doktora programında alınması zorunludur."
+              }
+            ]
           }
         ]
       },
@@ -498,7 +1020,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi dışında en az sekiz ders almanız gerekir.",
             "sayi": 8,
             "birim": "ders",
             "kod": null,
@@ -506,7 +1027,29 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "50/1",
-            "alinti": "Doktora programında ders yükü, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi dört krediden ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla en az sekiz ders, seminer dersi, varsa tamamlayıcı faaliyetler ve uygulamalar, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 240 AKTS kredisinden oluşur."
+            "ozet": "Yüksek lisans derecesiyle girdiyseniz seminer dersi dışında en az sekiz ders almanız gerekir.",
+            "kosullar": [
+              "Varsa ortak zorunlu dersler ve lisans dersleri sayılmaz.",
+              "Tezli yüksek lisansta almadıysanız bilimsel araştırma teknikleri ve yayın etiği dersini almanız zorunludur."
+            ],
+            "alinti": "Doktora programında ders yükü, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi dört krediden ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla en az sekiz ders, seminer dersi, varsa tamamlayıcı faaliyetler ve uygulamalar, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 240 AKTS kredisinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/8",
+                "alinti": "Bu dersler, lisansüstü programlarda belirlenen en az kredi değerinin ve ders sayısının hesabında dikkate alınmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "50/3",
+                "alinti": "(3) Lisans dersleri ders yüküne ve doktora kredisine sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/9",
+                "alinti": "Bilimsel araştırma teknikleri ve yayın etiği dersinin tezli yüksek lisans programında verilmesi zorunludur. Tezli yüksek lisans programında alınmayan bu dersin doktora programında alınması zorunludur."
+              }
+            ]
           }
         ]
       },
@@ -516,7 +1059,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi dışında en az on dört ders almanız gerekir.",
             "sayi": 14,
             "birim": "ders",
             "kod": null,
@@ -524,7 +1066,29 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "50/1",
-            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki kredilik on dört ders, seminer dersi, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
+            "ozet": "Lisans derecesiyle girdiyseniz seminer dersi dışında en az on dört ders almanız gerekir.",
+            "kosullar": [
+              "Varsa ortak zorunlu dersler ve lisans dersleri sayılmaz.",
+              "Tezli yüksek lisansta almadıysanız bilimsel araştırma teknikleri ve yayın etiği dersini almanız zorunludur."
+            ],
+            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki kredilik on dört ders, seminer dersi, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/8",
+                "alinti": "Bu dersler, lisansüstü programlarda belirlenen en az kredi değerinin ve ders sayısının hesabında dikkate alınmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "50/3",
+                "alinti": "(3) Lisans dersleri ders yüküne ve doktora kredisine sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "25/9",
+                "alinti": "Bilimsel araştırma teknikleri ve yayın etiği dersinin tezli yüksek lisans programında verilmesi zorunludur. Tezli yüksek lisans programında alınmayan bu dersin doktora programında alınması zorunludur."
+              }
+            ]
           }
         ]
       }
@@ -536,7 +1100,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Program en az 120 AKTS'dir: en az 60 AKTS ders (seminer dâhil) ve 60 AKTS tez çalışması.",
             "sayi": 120,
             "birim": "akts",
             "kod": null,
@@ -544,6 +1107,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "43/2",
+            "ozet": "Program en az 120 AKTS'dir: en az 60 AKTS ders (seminer dâhil) ve 60 AKTS tez çalışması.",
             "alinti": "Tezli yüksek lisans programı bir eğitim-öğretim yılı seminer dersi dâhil tüm derslerden en az 60 AKTS kredisi ders ile 60 AKTS kredisi tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur."
           }
         ]
@@ -554,7 +1118,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Program toplam en az 240 AKTS'dir.",
             "sayi": 240,
             "birim": "akts",
             "kod": null,
@@ -562,6 +1125,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "50/1",
+            "ozet": "Program toplam en az 240 AKTS'dir.",
             "alinti": "Doktora programında ders yükü, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi dört krediden ve bir eğitim-öğretim yılı 60 AKTS’den az olmamak koşuluyla en az sekiz ders, seminer dersi, varsa tamamlayıcı faaliyetler ve uygulamalar, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 240 AKTS kredisinden oluşur."
           }
         ]
@@ -572,7 +1136,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Program toplam en az 300 AKTS'dir.",
             "sayi": 300,
             "birim": "akts",
             "kod": null,
@@ -580,6 +1143,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "50/1",
+            "ozet": "Program toplam en az 300 AKTS'dir.",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki kredilik on dört ders, seminer dersi, doktora yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
           }
         ]
@@ -596,7 +1160,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavına en erken üçüncü, en geç beşinci yarıyılın sonunda girmek üzere başvurmanız zorunludur.",
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -604,7 +1167,64 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "51/2",
-            "alinti": "Derslerini, seminer dersini, kredisini ve AKTS kredisini başarıyla tamamlamak şartıyla yüksek lisans derecesi ile kabul edilen öğrenciler en erken üçüncü, en geç beşinci yarıyılın sonunda; lisans derecesi ile kabul edilen öğrenciler ise en erken beşinci, en geç yedinci yarıyılın sonunda doktora yeterlik sınavına girmek üzere başvurmak zorundadır."
+            "ozet": "Yüksek lisans derecesiyle girdiyseniz yeterlik sınavına en erken üçüncü, en geç beşinci yarıyılın sonunda başvurmanız zorunludur. İkinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Başvurmak için önce derslerinizi, seminer dersini, kredinizi ve AKTS kredinizi başarıyla tamamlamış olmalısınız.",
+              "Başvurmazsanız ya da başvurup sınava girmezseniz hakkınızı kullanmış ve başarısız olmuş sayılırsınız.",
+              "Yazılı ve sözlünün her birinden en az 75 almalısınız; başarısız olduğunuz bölümün sınavına izleyen yarıyılda yeniden girersiniz.",
+              "Sınavı geçseniz de jüri ek ders isteyebilir; bu dersleri tezinizi teslim etmeden önce başarmak zorundasınız.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir.",
+              "Uluslararası proje kapsamında gelen yabancı uyruklu öğrenciyseniz bu sınava kadar B2 Türkçe belgesi almazsanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Derslerini, seminer dersini, kredisini ve AKTS kredisini başarıyla tamamlamak şartıyla yüksek lisans derecesi ile kabul edilen öğrenciler en erken üçüncü, en geç beşinci yarıyılın sonunda; lisans derecesi ile kabul edilen öğrenciler ise en erken beşinci, en geç yedinci yarıyılın sonunda doktora yeterlik sınavına girmek üzere başvurmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/2",
+                "alinti": "Başvurmayan ya da başvurmuş olmasına rağmen sınava girmeyen öğrenciler, hakkını kullanmış ve başarısız olmuş sayılır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/9",
+                "alinti": "Yazılı ve sözlü sınavların her biri için başarı notu en az 75 puandır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/11",
+                "alinti": "(11) Doktora yeterlik sınavının yazılı ve/veya sözlü bölümlerinden başarısız olan öğrenci, başarısız olduğu yazılı ve/veya sözlü sınava izleyen yarıyılda aynı jüri tarafından alınır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/11",
+                "alinti": "Bu sınavda da başarısız olan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/10",
+                "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla onaylanan dersleri almak ve en geç tezini teslim etmeden önce başarmak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/9",
+                "alinti": "(9) Üniversite tarafından yürütülen veya paydaşı olunan uluslararası projeler kapsamında eğitim dili Türkçe olan lisansüstü programlarda diploma almak amacıyla öğrenim görecek yabancı uyruklu öğrencilerin"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/9",
+                "alinti": "yüksek lisans programlarında ikinci yarıyılın sonuna kadar, doktora programlarında ise doktora yeterlik sınavına kadar B2 seviyesinde Türkçe Yeterlik Belgesi almaları gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/9",
+                "alinti": "Aksi takdirde bu öğrencilerin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişikleri kesilir"
+              }
+            ]
           }
         ]
       },
@@ -614,7 +1234,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavına en erken beşinci, en geç yedinci yarıyılın sonunda girmek üzere başvurmanız zorunludur.",
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -622,7 +1241,64 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "51/2",
-            "alinti": "Derslerini, seminer dersini, kredisini ve AKTS kredisini başarıyla tamamlamak şartıyla yüksek lisans derecesi ile kabul edilen öğrenciler en erken üçüncü, en geç beşinci yarıyılın sonunda; lisans derecesi ile kabul edilen öğrenciler ise en erken beşinci, en geç yedinci yarıyılın sonunda doktora yeterlik sınavına girmek üzere başvurmak zorundadır."
+            "ozet": "Lisans derecesiyle girdiyseniz yeterlik sınavına en erken beşinci, en geç yedinci yarıyılın sonunda başvurmanız zorunludur. İkinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Başvurmak için önce derslerinizi, seminer dersini, kredinizi ve AKTS kredinizi başarıyla tamamlamış olmalısınız.",
+              "Başvurmazsanız ya da başvurup sınava girmezseniz hakkınızı kullanmış ve başarısız olmuş sayılırsınız.",
+              "Yazılı ve sözlünün her birinden en az 75 almalısınız; başarısız olduğunuz bölümün sınavına izleyen yarıyılda yeniden girersiniz.",
+              "Sınavı geçseniz de jüri ek ders isteyebilir; bu dersleri tezinizi teslim etmeden önce başarmak zorundasınız.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir.",
+              "Uluslararası proje kapsamında gelen yabancı uyruklu öğrenciyseniz bu sınava kadar B2 Türkçe belgesi almazsanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Derslerini, seminer dersini, kredisini ve AKTS kredisini başarıyla tamamlamak şartıyla yüksek lisans derecesi ile kabul edilen öğrenciler en erken üçüncü, en geç beşinci yarıyılın sonunda; lisans derecesi ile kabul edilen öğrenciler ise en erken beşinci, en geç yedinci yarıyılın sonunda doktora yeterlik sınavına girmek üzere başvurmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/2",
+                "alinti": "Başvurmayan ya da başvurmuş olmasına rağmen sınava girmeyen öğrenciler, hakkını kullanmış ve başarısız olmuş sayılır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/9",
+                "alinti": "Yazılı ve sözlü sınavların her biri için başarı notu en az 75 puandır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/11",
+                "alinti": "(11) Doktora yeterlik sınavının yazılı ve/veya sözlü bölümlerinden başarısız olan öğrenci, başarısız olduğu yazılı ve/veya sözlü sınava izleyen yarıyılda aynı jüri tarafından alınır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/11",
+                "alinti": "Bu sınavda da başarısız olan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "51/10",
+                "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla onaylanan dersleri almak ve en geç tezini teslim etmeden önce başarmak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/9",
+                "alinti": "(9) Üniversite tarafından yürütülen veya paydaşı olunan uluslararası projeler kapsamında eğitim dili Türkçe olan lisansüstü programlarda diploma almak amacıyla öğrenim görecek yabancı uyruklu öğrencilerin"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/9",
+                "alinti": "yüksek lisans programlarında ikinci yarıyılın sonuna kadar, doktora programlarında ise doktora yeterlik sınavına kadar B2 seviyesinde Türkçe Yeterlik Belgesi almaları gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "13/9",
+                "alinti": "Aksi takdirde bu öğrencilerin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişikleri kesilir"
+              }
+            ]
           }
         ]
       }
@@ -638,7 +1314,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez öneriniz kesinleştikten altı ay sonra ilk, ardından her altı ayın sonunda bir sonraki tez izleme raporunuzu sunup savunursunuz.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -646,7 +1321,37 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "53/10",
-            "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla tez önerisinin kesinleşmesinden itibaren altı ay sonra birinci tez izleme raporunu; takip eden her altı ayın sonunda ise izleyen tez izleme raporlarını, toplantı tarihinden bir ay önce tez izleme komitesi üyelerine yazılı olarak sunar ve sözlü olarak savunur."
+            "ozet": "İlk tez izleme raporunuzu öneriniz kesinleştikten altı ay sonra, sonrakileri her altı ayda bir savunursunuz. Üst üste iki ya da aralıklı üç rapordan başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Raporu süresinde sunmaz ya da savunmazsanız o rapordan başarısız sayılırsınız.",
+              "Raporunuzu toplantıdan bir ay önce komite üyelerine yazılı olarak sunmalısınız.",
+              "Tezinizi enstitüye teslim edene kadar rapor sunmak zorundasınız.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla tez önerisinin kesinleşmesinden itibaren altı ay sonra birinci tez izleme raporunu; takip eden her altı ayın sonunda ise izleyen tez izleme raporlarını, toplantı tarihinden bir ay önce tez izleme komitesi üyelerine yazılı olarak sunar ve sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/14",
+                "alinti": "(14) Tez izleme raporu üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/13",
+                "alinti": "(13) Tez izleme raporunu süresi içinde sunmayan veya savunmayan öğrenci bu rapordan başarısız sayılır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/10",
+                "alinti": "Öğrenci tez izleme raporlarını tezini ilgili enstitüye teslim edene kadar sunmak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              }
+            ]
           }
         ]
       },
@@ -656,7 +1361,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez öneriniz kesinleştikten altı ay sonra ilk, ardından her altı ayın sonunda bir sonraki tez izleme raporunuzu sunup savunursunuz.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -664,7 +1368,37 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "53/10",
-            "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla tez önerisinin kesinleşmesinden itibaren altı ay sonra birinci tez izleme raporunu; takip eden her altı ayın sonunda ise izleyen tez izleme raporlarını, toplantı tarihinden bir ay önce tez izleme komitesi üyelerine yazılı olarak sunar ve sözlü olarak savunur."
+            "ozet": "İlk tez izleme raporunuzu öneriniz kesinleştikten altı ay sonra, sonrakileri her altı ayda bir savunursunuz. Üst üste iki ya da aralıklı üç rapordan başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Raporu süresinde sunmaz ya da savunmazsanız o rapordan başarısız sayılırsınız.",
+              "Raporunuzu toplantıdan bir ay önce komite üyelerine yazılı olarak sunmalısınız.",
+              "Tezinizi enstitüye teslim edene kadar rapor sunmak zorundasınız.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla tez önerisinin kesinleşmesinden itibaren altı ay sonra birinci tez izleme raporunu; takip eden her altı ayın sonunda ise izleyen tez izleme raporlarını, toplantı tarihinden bir ay önce tez izleme komitesi üyelerine yazılı olarak sunar ve sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/14",
+                "alinti": "(14) Tez izleme raporu üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/13",
+                "alinti": "(13) Tez izleme raporunu süresi içinde sunmayan veya savunmayan öğrenci bu rapordan başarısız sayılır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/10",
+                "alinti": "Öğrenci tez izleme raporlarını tezini ilgili enstitüye teslim edene kadar sunmak zorundadır"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              }
+            ]
           }
         ]
       }
@@ -680,7 +1414,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezinizi teslim etmeden önce en az üç tez izleme raporunu başarıyla tamamlamanız gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -688,7 +1421,18 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/1",
-            "alinti": "Öğrencinin, tezini teslim etmeden önce kayıtlı olduğu doktora programının derslerini, seminer dersini, kredisi ile AKTS kredisini varsa tamamlayıcı faaliyetleri/uygulamalarını, doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir."
+            "ozet": "Tezinizi teslim etmeden önce en az üç tez izleme raporunu başarıyla tamamlamanız gerekir.",
+            "kosullar": [
+              "Tez konunuz değiştirilirse yeni önerinizin kabulünden itibaren en az üç tez izleme raporu sunmanız gerekir."
+            ],
+            "alinti": "Öğrencinin, tezini teslim etmeden önce kayıtlı olduğu doktora programının derslerini, seminer dersini, kredisi ile AKTS kredisini varsa tamamlayıcı faaliyetleri/uygulamalarını, doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/15",
+                "alinti": "Tez konusu değiştirilen öğrenci, tez öneri raporunun kabul edilmesinden itibaren en az üç tez izleme komitesi raporu sunmak zorundadır"
+              }
+            ]
           }
         ]
       },
@@ -698,7 +1442,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezinizi teslim etmeden önce en az üç tez izleme raporunu başarıyla tamamlamanız gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -706,7 +1449,18 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/1",
-            "alinti": "Öğrencinin, tezini teslim etmeden önce kayıtlı olduğu doktora programının derslerini, seminer dersini, kredisi ile AKTS kredisini varsa tamamlayıcı faaliyetleri/uygulamalarını, doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir."
+            "ozet": "Tezinizi teslim etmeden önce en az üç tez izleme raporunu başarıyla tamamlamanız gerekir.",
+            "kosullar": [
+              "Tez konunuz değiştirilirse yeni önerinizin kabulünden itibaren en az üç tez izleme raporu sunmanız gerekir."
+            ],
+            "alinti": "Öğrencinin, tezini teslim etmeden önce kayıtlı olduğu doktora programının derslerini, seminer dersini, kredisi ile AKTS kredisini varsa tamamlayıcı faaliyetleri/uygulamalarını, doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/15",
+                "alinti": "Tez konusu değiştirilen öğrenci, tez öneri raporunun kabul edilmesinden itibaren en az üç tez izleme komitesi raporu sunmak zorundadır"
+              }
+            ]
           }
         ]
       }
@@ -722,7 +1476,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez tesliminden önce en az biri gerekir: ilk yazarı olduğunuz, dizinlerde taranan dergide makale (yayımlanmış ya da kabul edilmiş) veya ölçütlere uyan yayımlanmış kitap bölümü.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -734,7 +1487,43 @@
             },
             "kaynak": "istanbul-yonetmelik",
             "madde": "53/16",
-            "alinti": "Öğrencinin tezini ilgili enstitüye teslim edebilmesi için, tez öneri raporunun kabul edilmiş olması, en az üç tez izleme raporunun başarılı bulunmuş olması ve aşağıdaki yayın şartlarından en az birini yerine getirmesi gerekir:"
+            "ozet": "Tez tesliminden önce biri yeter: dizinlerde taranan bir makale (yayımlanmış ya da kabul almış) veya yayımlanmış bir kitap bölümü. İkisinde de ilk yazar siz olmalısınız; yayın alanınız ya da tezinizle ilgili olmalı.",
+            "kosullar": [
+              "Makale SSCI, SCI, SCI-Expanded, AHCI, ESCI, Scopus, başka bir uluslararası alan indeksi ya da TR Dizin'de taranmalı; dizin belgesini sunarsınız.",
+              "Yayında Üniversitenin adı geçmeli; kabul yazısında makalenin künyesi, yazar bilgilerinde de Üniversitenin adı yer almalı.",
+              "Kitap bölümü, Üniversitelerarası Kurulun ölçütlerine uyan ulusal ya da uluslararası bir kitapta yayımlanmış olmalı.",
+              "Yayını danışmanınızın onayıyla teslim edersiniz; danışmanınız makalede ortak yazar olabilir, bu zorunlu değildir.",
+              "Senato ek yayın şartı koyabilir; enstitünüze sorun.",
+              "2025-2026 bahar yarıyılından önce kayıt yaptırdıysanız bu şart uygulanmaz; size uygulanacak kural bu metinde yok, enstitünüze sorun."
+            ],
+            "alinti": "Öğrencinin tezini ilgili enstitüye teslim edebilmesi için, tez öneri raporunun kabul edilmiş olması, en az üç tez izleme raporunun başarılı bulunmuş olması ve aşağıdaki yayın şartlarından en az birini yerine getirmesi gerekir:",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/16-a",
+                "alinti": "a) Alanı veya tezi ile ilgili, ilk yazarının kendisinin olduğu en az bir makalesini, SSCI, SCI, SCI-Expanded, AHCI, ESCI veya Scopus kapsamındaki dergilerde veya diğer uluslararası alan indekslerinde ya da ULAKBİM TR dizinde taranan dergilerde yayımlaması veya yayına kabul yazısını"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/16-a",
+                "alinti": "Makalenin tarandığı dizinin belgesinin sunulması gerekir. Tez danışmanı bu yayında ortak yazar olarak yer alabilir. İlgili yayında, Üniversitenin adının geçmesi şartı aranır. Yayına kabul yazısında, makalenin künyesinin yer alması ve yazar bilgilerinde Üniversitenin adının geçmesi gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/16-b",
+                "alinti": "b) Alanı veya tezi ile ilgili olmak koşuluyla, ilk yazarının kendisinin olduğu Üniversitelerarası Kurul Başkanlığı tarafından belirlenen kriterlere uyan ulusal veya uluslararası bir kitapta bölüm yayımlaması ve yayımlanan kitap bölümünü tez danışmanının onayı ile"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/17",
+                "alinti": "on altıncı fıkrada belirtilen yayın şartlarına ilave yayın şartları, Senato tarafından belirlenebilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "GM1/2",
+                "alinti": "2025-2026 eğitim-öğretim yılı bahar yarıyılından itibaren doktora ve sanatta yeterlik programlarına kayıt yaptıran öğrenciler için uygulanır"
+              }
+            ]
           }
         ],
         "eksikler": [
@@ -750,7 +1539,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez tesliminden önce en az biri gerekir: ilk yazarı olduğunuz, dizinlerde taranan dergide makale (yayımlanmış ya da kabul edilmiş) veya ölçütlere uyan yayımlanmış kitap bölümü.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -762,7 +1550,43 @@
             },
             "kaynak": "istanbul-yonetmelik",
             "madde": "53/16",
-            "alinti": "Öğrencinin tezini ilgili enstitüye teslim edebilmesi için, tez öneri raporunun kabul edilmiş olması, en az üç tez izleme raporunun başarılı bulunmuş olması ve aşağıdaki yayın şartlarından en az birini yerine getirmesi gerekir:"
+            "ozet": "Tez tesliminden önce biri yeter: dizinlerde taranan bir makale (yayımlanmış ya da kabul almış) veya yayımlanmış bir kitap bölümü. İkisinde de ilk yazar siz olmalısınız; yayın alanınız ya da tezinizle ilgili olmalı.",
+            "kosullar": [
+              "Makale SSCI, SCI, SCI-Expanded, AHCI, ESCI, Scopus, başka bir uluslararası alan indeksi ya da TR Dizin'de taranmalı; dizin belgesini sunarsınız.",
+              "Yayında Üniversitenin adı geçmeli; kabul yazısında makalenin künyesi, yazar bilgilerinde de Üniversitenin adı yer almalı.",
+              "Kitap bölümü, Üniversitelerarası Kurulun ölçütlerine uyan ulusal ya da uluslararası bir kitapta yayımlanmış olmalı.",
+              "Yayını danışmanınızın onayıyla teslim edersiniz; danışmanınız makalede ortak yazar olabilir, bu zorunlu değildir.",
+              "Senato ek yayın şartı koyabilir; enstitünüze sorun.",
+              "2025-2026 bahar yarıyılından önce kayıt yaptırdıysanız bu şart uygulanmaz; size uygulanacak kural bu metinde yok, enstitünüze sorun."
+            ],
+            "alinti": "Öğrencinin tezini ilgili enstitüye teslim edebilmesi için, tez öneri raporunun kabul edilmiş olması, en az üç tez izleme raporunun başarılı bulunmuş olması ve aşağıdaki yayın şartlarından en az birini yerine getirmesi gerekir:",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/16-a",
+                "alinti": "a) Alanı veya tezi ile ilgili, ilk yazarının kendisinin olduğu en az bir makalesini, SSCI, SCI, SCI-Expanded, AHCI, ESCI veya Scopus kapsamındaki dergilerde veya diğer uluslararası alan indekslerinde ya da ULAKBİM TR dizinde taranan dergilerde yayımlaması veya yayına kabul yazısını"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/16-a",
+                "alinti": "Makalenin tarandığı dizinin belgesinin sunulması gerekir. Tez danışmanı bu yayında ortak yazar olarak yer alabilir. İlgili yayında, Üniversitenin adının geçmesi şartı aranır. Yayına kabul yazısında, makalenin künyesinin yer alması ve yazar bilgilerinde Üniversitenin adının geçmesi gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/16-b",
+                "alinti": "b) Alanı veya tezi ile ilgili olmak koşuluyla, ilk yazarının kendisinin olduğu Üniversitelerarası Kurul Başkanlığı tarafından belirlenen kriterlere uyan ulusal veya uluslararası bir kitapta bölüm yayımlaması ve yayımlanan kitap bölümünü tez danışmanının onayı ile"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "53/17",
+                "alinti": "on altıncı fıkrada belirtilen yayın şartlarına ilave yayın şartları, Senato tarafından belirlenebilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "GM1/2",
+                "alinti": "2025-2026 eğitim-öğretim yılı bahar yarıyılından itibaren doktora ve sanatta yeterlik programlarına kayıt yaptıran öğrenciler için uygulanır"
+              }
+            ]
           }
         ],
         "eksikler": [
@@ -780,7 +1604,6 @@
           {
             "katman": "enstitu",
             "birimler": ["Sosyal Bilimler Enstitüsü"],
-            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -788,12 +1611,12 @@
             "uygulanir": null,
             "kaynak": "istanbul-sbe-benzerlik",
             "madde": "",
+            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
             "alinti": "Benzerlik raporlarında herhangi bir yüzde sınırı belirlenmemesine karar verilmiştir. Bu yaklaşımın temel gerekçesi, benzerlik oranının yalnızca sayısal bir gösterge olması ve doğrudan intihal veya akademik etik ihlali anlamına gelmemesidir."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -801,6 +1624,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "45/4",
+            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
             "alinti": "Enstitüler, enstitü kurulu kararı ile azami benzerlik oranı belirleyebilir."
           }
         ]
@@ -811,7 +1635,6 @@
           {
             "katman": "enstitu",
             "birimler": ["Sosyal Bilimler Enstitüsü"],
-            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -819,12 +1642,12 @@
             "uygulanir": null,
             "kaynak": "istanbul-sbe-benzerlik",
             "madde": "",
+            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
             "alinti": "Benzerlik raporlarında herhangi bir yüzde sınırı belirlenmemesine karar verilmiştir. Bu yaklaşımın temel gerekçesi, benzerlik oranının yalnızca sayısal bir gösterge olması ve doğrudan intihal veya akademik etik ihlali anlamına gelmemesidir."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -832,6 +1655,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/4",
+            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
             "alinti": "Enstitüler, enstitü kurulu kararı ile azami tez benzerlik oranı belirleyebilir."
           }
         ]
@@ -842,7 +1666,6 @@
           {
             "katman": "enstitu",
             "birimler": ["Sosyal Bilimler Enstitüsü"],
-            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -850,12 +1673,12 @@
             "uygulanir": null,
             "kaynak": "istanbul-sbe-benzerlik",
             "madde": "",
+            "ozet": "Benzerlik raporu için bir yüzde sınırı belirlenmemiştir; oran tek başına intihal anlamına gelmez.",
             "alinti": "Benzerlik raporlarında herhangi bir yüzde sınırı belirlenmemesine karar verilmiştir. Bu yaklaşımın temel gerekçesi, benzerlik oranının yalnızca sayısal bir gösterge olması ve doğrudan intihal veya akademik etik ihlali anlamına gelmemesidir."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -863,6 +1686,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/4",
+            "ozet": "Yönetmelik bir benzerlik oranı koymaz; enstitünüz, enstitü kurulu kararıyla azami oran belirleyebilir.",
             "alinti": "Enstitüler, enstitü kurulu kararı ile azami tez benzerlik oranı belirleyebilir."
           }
         ]
@@ -875,7 +1699,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır.",
             "sayi": 30,
             "birim": "gun",
             "kod": null,
@@ -883,12 +1706,52 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "45/9",
-            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+            "ozet": "Teziniz jüri üyelerinin e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizi teslim etmeden önce derslerinizi, seminer dersini, kredinizi ve AKTS kredinizi başarıyla tamamlamalısınız.",
+              "Jüri bilgisi size bildirilince üç iş günü içinde tezinizi asıl ve yedek üyelere e-postayla gönderip enstitüye belgelemelisiniz.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir.",
+              "Teziniz reddedilirse talebinizle Üniversitenin aynı ya da eşdeğer tezsiz yüksek lisans programına geçebilirsiniz.",
+              "Savunma çevrim içi ya da karma yapılsa da enstitüde ve/veya ana bilim dalı/program başkanlığında hazır bulunmanız zorunludur."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "45/15",
+                "alinti": "Tezi hakkında ret kararı verilen veya düzeltme kararı verilmesi üzerine ikinci sınav sonunda ret kararı verilen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "45/1",
+                "alinti": "(1) Öğrencinin, tezini teslim etmeden önce kayıtlı olduğu yüksek lisans programının derslerini, seminer dersini, kredisi ile AKTS kredisini ve varsa tamamlayıcı faaliyetlerini/uygulamalarını başarıyla tamamlaması gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "45/8",
+                "alinti": "Öğrenci, ilgili enstitü tarafından kendisine jüri bilgisinin elektronik ortamda tebliğ edilmesinden itibaren üç iş günü içinde tezini asıl ve yedek üyelerin kurumsal elektronik posta adreslerine gönderir ve bu durumu belgeleyerek ilgili enstitüye bildirir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "45/16",
+                "alinti": "(16) Tezi reddedilen öğrenciler, talepleri halinde Üniversitenin aynı veya eşdeğer tezsiz yüksek lisans programlarına ilgili enstitü yönetim kurulu kararıyla geçiş yapabilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "45/10",
+                "alinti": "Tez savunmasının çevrim içi veya karma usulle yapılması hallerinde öğrencinin ilgili enstitüde ve/veya ana bilim/ana sanat dalı/program başkanlığında hazır bulunması ve sınavın kayıt altına alınması zorunludur."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
             "sayi": 10,
             "birim": "gun",
             "kod": "en-erken",
@@ -896,6 +1759,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "45/9",
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
             "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
           }
         ]
@@ -906,7 +1770,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır.",
             "sayi": 30,
             "birim": "gun",
             "kod": null,
@@ -914,12 +1777,46 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/9",
-            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+            "ozet": "Teziniz jüri üyelerinin e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Jüri bilgisi size bildirilince üç iş günü içinde tezinizi asıl ve yedek üyelere e-postayla gönderip enstitüye belgelemelisiniz.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir.",
+              "Tezden önce ders, seminer, kredi, AKTS, yeterlik, öneri, en az üç başarılı izleme raporu, size uygulanan yayın şartı ve varsa tamamlayıcı faaliyetler bitmeli.",
+              "Savunma çevrim içi ya da karma yapılsa da enstitüde ve/veya ana bilim dalı başkanlığında hazır bulunmanız zorunludur."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/15",
+                "alinti": "Tezi hakkında ret kararı verilen veya düzeltme kararı verilmesi üzerine ikinci sınav sonunda ret kararı verilen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/8",
+                "alinti": "Öğrenci, ilgili enstitü tarafından kendisine jüri bilgisinin elektronik ortamda tebliğ edilmesinden itibaren üç iş günü içinde tezini asıl ve yedek üyelerin kurumsal elektronik posta adreslerine gönderir ve bu durumu belgeleyerek ilgili enstitüye bildirir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/1",
+                "alinti": "doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/1",
+                "alinti": "doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
             "sayi": 10,
             "birim": "gun",
             "kod": "en-erken",
@@ -927,6 +1824,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/9",
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
             "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
           }
         ]
@@ -937,7 +1835,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır.",
             "sayi": 30,
             "birim": "gun",
             "kod": null,
@@ -945,12 +1842,52 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/9",
-            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
+            "ozet": "Teziniz jüri üyelerinin e-posta adreslerine gönderildikten sonra savunma en geç 30 gün içinde yapılır. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Jüri bilgisi size bildirilince üç iş günü içinde tezinizi asıl ve yedek üyelere e-postayla gönderip enstitüye belgelemelisiniz.",
+              "Geçerli mazeretle giremezseniz mazeretinizi on iş günü içinde belgeleyip enstitüye bildirmelisiniz; kabul edilirse yeni tarih verilir.",
+              "Talep ederseniz, enstitünüzde uygun bir tezsiz program varsa ve onun koşullarını sağladıysanız tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Tezden önce ders, seminer, kredi, AKTS, yeterlik, öneri, en az üç başarılı izleme raporu, size uygulanan yayın şartı ve varsa tamamlayıcı faaliyetler bitmeli.",
+              "Savunma çevrim içi ya da karma yapılsa da enstitüde ve/veya ana bilim dalı başkanlığında hazır bulunmanız zorunludur."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/15",
+                "alinti": "Tezi hakkında ret kararı verilen veya düzeltme kararı verilmesi üzerine ikinci sınav sonunda ret kararı verilen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/8",
+                "alinti": "Öğrenci, ilgili enstitü tarafından kendisine jüri bilgisinin elektronik ortamda tebliğ edilmesinden itibaren üç iş günü içinde tezini asıl ve yedek üyelerin kurumsal elektronik posta adreslerine gönderir ve bu durumu belgeleyerek ilgili enstitüye bildirir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "31/3",
+                "alinti": "Geçerli mazeretleri nedeniyle bu sınavlar ile tez önerisi savunması ve tez izleme ara değerlendirmelerine giremeyen öğrenciler, bu mazeretlerini belgelemeleri koşuluyla on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/1",
+                "alinti": "doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/16",
+                "alinti": "(16) Lisans derecesi ile doktora programına kaydolan öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/1",
+                "alinti": "doktora yeterlik sınavını, tez öneri raporunu, en az üç tez izleme raporunu ve yayın şartını başarıyla tamamlaması gerekir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
             "sayi": 10,
             "birim": "gun",
             "kod": "en-erken",
@@ -958,6 +1895,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/9",
+            "ozet": "Teziniz jüri üyelerinin kurumsal e-posta adreslerine gönderildikten sonra savunma en erken 10 gün sonra yapılabilir.",
             "alinti": "Tez savunma sınavının yapılacağı tarih, tezin jüri üyelerinin kurumsal elektronik posta adreslerine gönderildiği tarihten itibaren on günden az, otuz günden çok olmamak kaydıyla danışman tarafından ilgili enstitüye bildirilir."
           }
         ]
@@ -970,7 +1908,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüriniz üç veya beş asıl üyeden oluşur; biri danışmanınızdır, en az biri Üniversite dışındandır.",
             "sayi": 3,
             "sayilar": [3, 5],
             "birim": "uye",
@@ -979,6 +1916,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "45/7",
+            "ozet": "Jüriniz üç veya beş asıl üyeden oluşur; biri danışmanınızdır, en az biri Üniversite dışındandır.",
             "alinti": "Tez jürisi, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere, üç veya beş asıl öğretim üyesinden oluşur."
           }
         ]
@@ -989,7 +1927,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüriniz danışman dâhil beş asıl üyeden oluşur; en az ikisi Üniversite dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -997,6 +1934,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/7",
+            "ozet": "Jüriniz danışman dâhil beş asıl üyeden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite dışındandır. Danışmanın oy hakkı yoksa jüri altı üyelidir.",
             "alinti": "Tez jürisi, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş asıl öğretim üyesinden oluşur. Ayrıca biri Üniversite dışından olmak üzere iki de yedek üye belirlenir. Danışmanın oy hakkı konusunda ilgili enstitü yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
           }
         ]
@@ -1007,7 +1945,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüriniz danışman dâhil beş asıl üyeden oluşur; en az ikisi Üniversite dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1015,6 +1952,7 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/7",
+            "ozet": "Jüriniz danışman dâhil beş asıl üyeden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite dışındandır. Danışmanın oy hakkı yoksa jüri altı üyelidir.",
             "alinti": "Tez jürisi, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş asıl öğretim üyesinden oluşur. Ayrıca biri Üniversite dışından olmak üzere iki de yedek üye belirlenir. Danışmanın oy hakkı konusunda ilgili enstitü yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
           }
         ]
@@ -1027,7 +1965,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en geç üç ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
             "sayi": 3,
             "birim": "ay",
             "kod": null,
@@ -1035,7 +1972,22 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "45/14",
-            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en geç üç ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en geç üç ay içinde tezinizi aynı jüri önünde yeniden savunursunuz; ikinci sınavda da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": ["Bu ek süre azami süreye dâhil edilmez."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en geç üç ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "45/15",
+                "alinti": "Tezi hakkında ret kararı verilen veya düzeltme kararı verilmesi üzerine ikinci sınav sonunda ret kararı verilen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "45/14",
+                "alinti": "sınav tarihinden itibaren verilecek en fazla üç aylık süre azami süreye dâhil edilmez"
+              }
+            ]
           }
         ]
       },
@@ -1045,7 +1997,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en fazla altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1053,7 +2004,22 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/14",
-            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en fazla altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en geç altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz; ikinci sınavda da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": ["Bu ek süre azami süreye dâhil edilmez."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en fazla altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/15",
+                "alinti": "Tezi hakkında ret kararı verilen veya düzeltme kararı verilmesi üzerine ikinci sınav sonunda ret kararı verilen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/14",
+                "alinti": "sınav tarihinden itibaren verilecek en fazla altı aylık süre azami süreye dâhil edilmez"
+              }
+            ]
           }
         ]
       },
@@ -1063,7 +2029,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en fazla altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1071,7 +2036,22 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "54/14",
-            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en fazla altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse ilk sınav tarihinden itibaren en geç altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz; ikinci sınavda da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": ["Bu ek süre azami süreye dâhil edilmez."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Azami süreler içinde tez savunma sınavına giren ve tezi hakkında düzeltme kararı verilen öğrenci bu maddedeki usul çerçevesinde ilk sınav tarihinden itibaren en fazla altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/15",
+                "alinti": "Tezi hakkında ret kararı verilen veya düzeltme kararı verilmesi üzerine ikinci sınav sonunda ret kararı verilen öğrencinin ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "54/14",
+                "alinti": "sınav tarihinden itibaren verilecek en fazla altı aylık süre azami süreye dâhil edilmez"
+              }
+            ]
           }
         ]
       }
@@ -1083,7 +2063,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız; talebinizle en fazla bir ay daha uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1091,7 +2070,20 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "46/1",
-            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir."
+            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız. Tamamlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Talebiniz üzerine süre en fazla bir ay daha uzatılabilir.",
+              "Bu işlemleri tamamlayana kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "46/4",
+                "alinti": "bu işlemleri yerine getirinceye kadar diplomasını alamaz ve öğrencilik haklarından yararlanamaz. Bu durumda bulunan öğrencilerden azami öğrenim sürelerini dolduranların ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              }
+            ]
           }
         ]
       },
@@ -1101,7 +2093,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız; talebinizle en fazla bir ay daha uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1109,7 +2100,20 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "55/1",
-            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir."
+            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız. Tamamlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Talebiniz üzerine süre en fazla bir ay daha uzatılabilir.",
+              "Bu işlemleri tamamlayana kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "55/4",
+                "alinti": "bu işlemleri yerine getirinceye kadar diplomasını alamaz ve öğrencilik haklarından yararlanamaz. Bu durumda bulunan öğrencilerden azami öğrenim sürelerini dolduranların ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              }
+            ]
           }
         ]
       },
@@ -1119,7 +2123,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız; talebinizle en fazla bir ay daha uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1127,7 +2130,20 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "55/1",
-            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir."
+            "ozet": "Başarılı savunmadan sonra enstitünün istediği işlemleri sınav tarihinden itibaren bir ay içinde tamamlarsınız. Tamamlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Talebiniz üzerine süre en fazla bir ay daha uzatılabilir.",
+              "Bu işlemleri tamamlayana kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi, sınav jürisi tarafından başarılı bulunan öğrenci tez sınavına giriş tarihinden itibaren ilgili enstitü tarafından istenen iş ve işlemleri bir ay içinde yerine getirir. Öğrencinin talebi üzerine bu süre ilgili enstitü yönetim kurulu kararıyla en fazla bir ay daha uzatılabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "55/4",
+                "alinti": "bu işlemleri yerine getirinceye kadar diplomasını alamaz ve öğrencilik haklarından yararlanamaz. Bu durumda bulunan öğrencilerden azami öğrenim sürelerini dolduranların ilgili enstitü yönetim kurulu kararıyla Üniversite ile ilişiği kesilir"
+              }
+            ]
           }
         ]
       }
@@ -1167,7 +2183,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlıkta bu süre aşılabilir; dondurulan süre azami süreden sayılmaz.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -1175,7 +2190,47 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "22/8",
-            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir."
+            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlık mazeretinde toplam sınır aşılabilir. Dondurulan süre azami süreden sayılmaz.",
+            "kosullar": [
+              "Askerlik, tutukluluk ve mahkûmiyette kaydınız bu hâllerin süresi kadar dondurulur.",
+              "Talebinizi eğitim-öğretim yılının başlangıcından itibaren en geç bir ay içinde yapmalısınız; mücbir sebepte enstitü yönetim kurulu karar verir.",
+              "Yönetmelikte sayılan ya da enstitü yönetim kurulunun haklı bulduğu bir nedeniniz olmalı; danışman onayı aranmaz.",
+              "Dil öğrenmek için yurt dışına giderseniz sürenin sayılmaması için yurda giriş ve çıkış belgenizi enstitüye vermelisiniz.",
+              "Kaydınız dondurulmuşken derse yazılamaz; yeterlik, tez önerisi, tez izleme ve savunma sınavlarına giremezsiniz, girerseniz geçersiz sayılır."
+            ],
+            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/8",
+                "alinti": "Askerlik, tutukluluk ve mahkûmiyet hallerinde ise öğrencilerin kayıtları bu hallerin süresi kadar dondurulur. Kayıt dondurulan süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/3",
+                "alinti": "(3) Kayıt dondurma talepleri her eğitim-öğretim yılının başlangıç tarihinden itibaren en geç bir ay içinde yapılır. Mücbir sebep hallerinde ise ilgili enstitü yönetim kurulu karar verir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/2",
+                "alinti": "(2) Kayıt dondurma, ilgili enstitü yönetim kurulu kararıyla yapılır. Kayıt dondurmada danışman onayı aranmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/1-ğ",
+                "alinti": "ğ) Enstitü yönetim kurulu tarafından haklı ve geçerli kabul edilebilecek diğer nedenlerin bulunması"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/5",
+                "alinti": "bu sürelerinin öğrenim süresinden sayılmaması için e-Devlet’ten alınan barkodlu yurda giriş/çıkış belgesini veya yurda giriş ve çıkış tarihlerini gösteren pasaport kayıtlarını ilgili enstitüye ibraz etmeleri gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/7",
+                "alinti": "kayıt dondurduğu süre içinde derslere kayıt yaptıramaz, derslerin yarıyıl içi ve yarıyıl sonu sınavları ile tez öneri, tez izleme, yeterlik ve tez/proje savunma sınavlarına giremez. Aksi takdirde bunlar geçersiz sayılır"
+              }
+            ]
           }
         ]
       },
@@ -1185,7 +2240,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlıkta bu süre aşılabilir; dondurulan süre azami süreden sayılmaz.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -1193,7 +2247,47 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "22/8",
-            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir."
+            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlık mazeretinde toplam sınır aşılabilir. Dondurulan süre azami süreden sayılmaz.",
+            "kosullar": [
+              "Askerlik, tutukluluk ve mahkûmiyette kaydınız bu hâllerin süresi kadar dondurulur.",
+              "Talebinizi eğitim-öğretim yılının başlangıcından itibaren en geç bir ay içinde yapmalısınız; mücbir sebepte enstitü yönetim kurulu karar verir.",
+              "Yönetmelikte sayılan ya da enstitü yönetim kurulunun haklı bulduğu bir nedeniniz olmalı; danışman onayı aranmaz.",
+              "Dil öğrenmek için yurt dışına giderseniz sürenin sayılmaması için yurda giriş ve çıkış belgenizi enstitüye vermelisiniz.",
+              "Kaydınız dondurulmuşken derse yazılamaz; yeterlik, tez önerisi, tez izleme ve savunma sınavlarına giremezsiniz, girerseniz geçersiz sayılır."
+            ],
+            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/8",
+                "alinti": "Askerlik, tutukluluk ve mahkûmiyet hallerinde ise öğrencilerin kayıtları bu hallerin süresi kadar dondurulur. Kayıt dondurulan süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/3",
+                "alinti": "(3) Kayıt dondurma talepleri her eğitim-öğretim yılının başlangıç tarihinden itibaren en geç bir ay içinde yapılır. Mücbir sebep hallerinde ise ilgili enstitü yönetim kurulu karar verir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/2",
+                "alinti": "(2) Kayıt dondurma, ilgili enstitü yönetim kurulu kararıyla yapılır. Kayıt dondurmada danışman onayı aranmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/1-ğ",
+                "alinti": "ğ) Enstitü yönetim kurulu tarafından haklı ve geçerli kabul edilebilecek diğer nedenlerin bulunması"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/5",
+                "alinti": "bu sürelerinin öğrenim süresinden sayılmaması için e-Devlet’ten alınan barkodlu yurda giriş/çıkış belgesini veya yurda giriş ve çıkış tarihlerini gösteren pasaport kayıtlarını ilgili enstitüye ibraz etmeleri gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/7",
+                "alinti": "kayıt dondurduğu süre içinde derslere kayıt yaptıramaz, derslerin yarıyıl içi ve yarıyıl sonu sınavları ile tez öneri, tez izleme, yeterlik ve tez/proje savunma sınavlarına giremez. Aksi takdirde bunlar geçersiz sayılır"
+              }
+            ]
           }
         ]
       },
@@ -1203,7 +2297,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlıkta bu süre aşılabilir; dondurulan süre azami süreden sayılmaz.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -1211,7 +2304,47 @@
             "uygulanir": null,
             "kaynak": "istanbul-yonetmelik",
             "madde": "22/8",
-            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir."
+            "ozet": "Kaydınızı bir defada en çok iki, toplam en çok dört yarıyıl dondurabilirsiniz; sağlık mazeretinde toplam sınır aşılabilir. Dondurulan süre azami süreden sayılmaz.",
+            "kosullar": [
+              "Askerlik, tutukluluk ve mahkûmiyette kaydınız bu hâllerin süresi kadar dondurulur.",
+              "Talebinizi eğitim-öğretim yılının başlangıcından itibaren en geç bir ay içinde yapmalısınız; mücbir sebepte enstitü yönetim kurulu karar verir.",
+              "Yönetmelikte sayılan ya da enstitü yönetim kurulunun haklı bulduğu bir nedeniniz olmalı; danışman onayı aranmaz.",
+              "Dil öğrenmek için yurt dışına giderseniz sürenin sayılmaması için yurda giriş ve çıkış belgenizi enstitüye vermelisiniz.",
+              "Kaydınız dondurulmuşken derse yazılamaz; yeterlik, tez önerisi, tez izleme ve savunma sınavlarına giremezsiniz, girerseniz geçersiz sayılır."
+            ],
+            "alinti": "Öğrencilerin kayıtları bir defada en çok iki yarıyıl/bir yıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl/iki yıl dondurulabilir. Ancak sağlık mazereti nedeniyle öğrencilerin kayıtları dört yarıyıldan/iki yıldan fazla da dondurulabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/8",
+                "alinti": "Askerlik, tutukluluk ve mahkûmiyet hallerinde ise öğrencilerin kayıtları bu hallerin süresi kadar dondurulur. Kayıt dondurulan süreler azami öğrenim süresinden sayılmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/3",
+                "alinti": "(3) Kayıt dondurma talepleri her eğitim-öğretim yılının başlangıç tarihinden itibaren en geç bir ay içinde yapılır. Mücbir sebep hallerinde ise ilgili enstitü yönetim kurulu karar verir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/2",
+                "alinti": "(2) Kayıt dondurma, ilgili enstitü yönetim kurulu kararıyla yapılır. Kayıt dondurmada danışman onayı aranmaz"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/1-ğ",
+                "alinti": "ğ) Enstitü yönetim kurulu tarafından haklı ve geçerli kabul edilebilecek diğer nedenlerin bulunması"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/5",
+                "alinti": "bu sürelerinin öğrenim süresinden sayılmaması için e-Devlet’ten alınan barkodlu yurda giriş/çıkış belgesini veya yurda giriş ve çıkış tarihlerini gösteren pasaport kayıtlarını ilgili enstitüye ibraz etmeleri gerekir"
+              },
+              {
+                "kaynak": "istanbul-yonetmelik",
+                "madde": "22/7",
+                "alinti": "kayıt dondurduğu süre içinde derslere kayıt yaptıramaz, derslerin yarıyıl içi ve yarıyıl sonu sınavları ile tez öneri, tez izleme, yeterlik ve tez/proje savunma sınavlarına giremez. Aksi takdirde bunlar geçersiz sayılır"
+              }
+            ]
           }
         ]
       }

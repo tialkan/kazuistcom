@@ -135,9 +135,23 @@
   {
     "universite": "itu",
     "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "itu-senato-esaslari GM4: Makalenizin sayılan dergilerde yayımlanmış ya da yayımlanmak üzere kesin kabul edilmiş olması aranır; Konservatuvar, İşletme-Ekonomi ve bazı başka dalların dergi listesi ayrıdır."
+  },
+  {
+    "universite": "itu",
+    "alan": "yayinSarti",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "GM4 birinci okumada iki parça, ikincide tek kayıt; içerik aynı."
+  },
+  {
+    "universite": "itu",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "itu-senato-esaslari GM4: Makalenizin sayılan dergilerde yayımlanmış ya da yayımlanmak üzere kesin kabul edilmiş olması aranır; Konservatuvar, İşletme-Ekonomi ve bazı başka dalların dergi listesi ayrıdır."
   },
   {
     "universite": "itu",
@@ -303,6 +317,13 @@
   {
     "universite": "erciyes",
     "alan": "akts",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "erciyes-yonetmelik 38/1: Mezuniyet için en az 120, en çok 180 AKTS gerekir."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "akts",
     "duzey": "dr",
     "okuma": "ikisi",
     "ne": "Geçici 1/1 birinci okumada ana kayda, ikincide ayrı kayda yazılmış; içerik aynı."
@@ -310,9 +331,23 @@
   {
     "universite": "erciyes",
     "alan": "akts",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "erciyes-yonetmelik 44/2: Mezuniyet için en az 240, en fazla 360 AKTS almanız gerekir."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "akts",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Geçici 1/1 birinci okumada ana kayda, ikincide ayrı kayda yazılmış; içerik aynı."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "akts",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "erciyes-yonetmelik 44/3: Mezuniyet için en az 300, en fazla 420 AKTS almanız gerekir."
   },
   {
     "universite": "erciyes",
@@ -326,21 +361,154 @@
     "alan": "yayinSarti",
     "duzey": "yl",
     "okuma": "ikisi",
-    "ne": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı."
+    "ne": "İçerik aynı değildi: ikinci okuma seçenekleri tek kayıtta topladı ama danışmanla birlikte, tezden ya da tez alanından ve projede tez konusuyla ilgili olma koşullarını yazmadı. Kayıt düzeni ikinciden, bu koşullar kaynağa bakılarak ozetler/erciyes.json içinden gelir."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : Savunma sınavına girebilmek için sayılan şartlardan en az birini sağlamanız gerekir; hepsi aranmaz."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından hakemli dergide makale ya da kitap/kitap bölümü; yayımlanmış, kabul almış veya değerlendirmede olması yeter."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından üretilmiş bildirinin özet ya da tam metin yayımlanması veya yayıma kabulü."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: tez konunuzla ilgili, kurum dışı, süren veya başarıyla tamamlanmış hakemli bir projede yer almanız."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: patent, faydalı model veya endüstriyel tasarım başvurusu yapmanız ya da tescil ettirmeniz."
   },
   {
     "universite": "erciyes",
     "alan": "yayinSarti",
     "duzey": "dr",
     "okuma": "ikisi",
-    "ne": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı."
+    "ne": "İçerik aynı değildi: ikinci okuma seçenekleri tek kayıtta topladı ama danışmanla birlikte, tezden ya da tez alanından ve projede tez konusuyla ilgili olma koşullarını yazmadı. Kayıt düzeni ikinciden, bu koşullar kaynağa bakılarak ozetler/erciyes.json içinden gelir."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : Savunma sınavına girebilmek için sayılan şartlardan en az birini sağlamanız gerekir; hepsi aranmaz."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından SSCI, SCIE, AHCI, ESCI ya da Scopus dergisinde yayımlanmış veya DOI almış özgün makale."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından TR Dizin dergisinde yayımlanmış veya DOI almış özgün makale."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından BKCI'de taranan, yayımlanmış veya DOI almış kitap ya da kitap bölümü."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından, Senatonun belirlediği uluslararası alan indekslerindeki dergide yayımlanmış veya DOI almış özgün makale."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: tez konunuzla ilgili, kurum dışı, süren veya başarıyla tamamlanmış hakemli bir projede yer almanız."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: patent, faydalı model veya endüstriyel tasarım başvurusu yapmanız ya da tescil ettirmeniz."
   },
   {
     "universite": "erciyes",
     "alan": "yayinSarti",
     "duzey": "drl",
     "okuma": "ikisi",
-    "ne": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı."
+    "ne": "İçerik aynı değildi: ikinci okuma seçenekleri tek kayıtta topladı ama danışmanla birlikte, tezden ya da tez alanından ve projede tez konusuyla ilgili olma koşullarını yazmadı. Kayıt düzeni ikinciden, bu koşullar kaynağa bakılarak ozetler/erciyes.json içinden gelir."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : Savunma sınavına girebilmek için sayılan şartlardan en az birini sağlamanız gerekir; hepsi aranmaz."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından SSCI, SCIE, AHCI, ESCI ya da Scopus dergisinde yayımlanmış veya DOI almış özgün makale."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından TR Dizin dergisinde yayımlanmış veya DOI almış özgün makale."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından BKCI'de taranan, yayımlanmış veya DOI almış kitap ya da kitap bölümü."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: danışmanınızla tezden veya tez alanından, Senatonun belirlediği uluslararası alan indekslerindeki dergide yayımlanmış veya DOI almış özgün makale."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: tez konunuzla ilgili, kurum dışı, süren veya başarıyla tamamlanmış hakemli bir projede yer almanız."
+  },
+  {
+    "universite": "erciyes",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "erciyes-tez-cikti-2024 : En az biri aranan şartlardan biri: patent, faydalı model veya endüstriyel tasarım başvurusu yapmanız ya da tescil ettirmeniz."
   },
   {
     "universite": "erciyes",
@@ -387,9 +555,37 @@
   {
     "universite": "ytu",
     "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "ytu-esaslar 41/2-b: Makale koşulu: SCOPUS'ta Q1 çeyrekliğindeki dergilerde veya SCI, SCI-E, SSCI, AHCI kapsamındaki dergilerde makale yayımlamış olmanız gerekir; bildiri koşulu ayrıca aranır."
+  },
+  {
+    "universite": "ytu",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "ytu-esaslar 41/2-b: Makale koşulu: SCOPUS veya SCI, SCI-E, SSCI, AHCI, ESCI veri tabanında taranan dergilerde makale yayımlamış olmanız gerekir; bildiri koşulu ayrıca aranır."
+  },
+  {
+    "universite": "ytu",
+    "alan": "yayinSarti",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Aynı fıkra; ikinci okuma iki koşulu her temel alan için tek kayıtta topladı."
+  },
+  {
+    "universite": "ytu",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "ytu-esaslar 41/2-b: Makale koşulu: SCOPUS'ta Q1 çeyrekliğindeki dergilerde veya SCI, SCI-E, SSCI, AHCI kapsamındaki dergilerde makale yayımlamış olmanız gerekir; bildiri koşulu ayrıca aranır."
+  },
+  {
+    "universite": "ytu",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "ytu-esaslar 41/2-b: Makale koşulu: SCOPUS veya SCI, SCI-E, SSCI, AHCI, ESCI veri tabanında taranan dergilerde makale yayımlamış olmanız gerekir; bildiri koşulu ayrıca aranır."
   },
   {
     "universite": "ataturk",
@@ -400,6 +596,13 @@
   },
   {
     "universite": "ataturk",
+    "alan": "tezKonusu",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "atauni-uygulama-esaslari 9/2: Tez konusu öneriniz en geç beşinci yarıyılın sonuna kadar kabul edilmezse enstitü ile ilişiğiniz kesilir."
+  },
+  {
+    "universite": "ataturk",
     "alan": "yayinSarti",
     "duzey": "dr",
     "okuma": "ikisi",
@@ -408,9 +611,23 @@
   {
     "universite": "ataturk",
     "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "atauni-uygulama-esaslari 23/8: Tez savunmasına girebilmek için Senatonun 24.10.2024 tarihli ve 24/115 sayılı kararıyla belirlenen yayın yapma şartını yerine getirmeniz gerekir."
+  },
+  {
+    "universite": "ataturk",
+    "alan": "yayinSarti",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Aynı iki kayıt; ikinci okuma 1.1.2025 başlangıcını da yazdı."
+  },
+  {
+    "universite": "ataturk",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "atauni-uygulama-esaslari 23/8: Tez savunmasına girebilmek için Senatonun 24.10.2024 tarihli ve 24/115 sayılı kararıyla belirlenen yayın yapma şartını yerine getirmeniz gerekir."
   },
   {
     "universite": "ataturk",
@@ -439,6 +656,13 @@
     "duzey": "yl",
     "okuma": "ikisi",
     "ne": "Aynı kural; birinci okuma süreyi ayrı kayıt yaptı."
+  },
+  {
+    "universite": "marmara",
+    "alan": "seminer",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "marmara-yonetmelik 14/4: Semineri dört yarıyıl sonuna kadar başarıyla tamamlamazsanız üniversite ile ilişiğiniz kesilir."
   },
   {
     "universite": "sakarya",
@@ -527,9 +751,23 @@
   {
     "universite": "odtu",
     "alan": "yapayZeka",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "odtu-yonetmelik 29/2-a: Tez sürecinde üretken yapay zekâ araçları kullandıysanız, bunları akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formunu eklemeniz gerekir."
+  },
+  {
+    "universite": "odtu",
+    "alan": "yapayZeka",
     "duzey": "dr",
     "okuma": "ikisi",
     "ne": "Aynı beyan şartı iki maddede geçiyor; düzeye özgü madde alındı."
+  },
+  {
+    "universite": "odtu",
+    "alan": "yapayZeka",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "odtu-yonetmelik 29/2-a: Tez sürecinde üretken yapay zekâ araçları kullandıysanız, bunları akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formunu eklemeniz gerekir."
   },
   {
     "universite": "odtu",
@@ -539,6 +777,13 @@
     "ne": "Aynı beyan şartı iki maddede geçiyor; düzeye özgü madde alındı."
   },
   {
+    "universite": "odtu",
+    "alan": "yapayZeka",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "odtu-yonetmelik 29/2-a: Tez sürecinde üretken yapay zekâ araçları kullandıysanız, bunları akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formunu eklemeniz gerekir."
+  },
+  {
     "universite": "hacettepe",
     "alan": "juri",
     "duzey": "dr",
@@ -548,23 +793,65 @@
   {
     "universite": "hacettepe",
     "alan": "juri",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "hacettepe-yonetmelik 47/2: Jüriniz danışmanınız dahil beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi kurum dışındandır ve üçü tez izleme komitenizdendir."
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "juri",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
   },
   {
+    "universite": "hacettepe",
+    "alan": "juri",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "hacettepe-yonetmelik 47/2: Jüriniz danışmanınız dahil beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi kurum dışındandır ve üçü tez izleme komitenizdendir."
+  },
+  {
     "universite": "kocaeli",
     "alan": "yayinSarti",
     "duzey": "dr",
     "okuma": "ikisi",
-    "ne": "Aynı fıkralar; okumalar bent numarasını farklı yazdı."
+    "ne": "İki okuma aynı fıkraları farklı bent numarasıyla yazdı; birinci okumanın kayıtları seçildi. İkincinin yazdığı ilk yazarlık, danışman, DOI ve hakemli dergi koşulları kaynağa bakılarak ozetler/kocaeli.json içine alındı."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "kocaeli-yonetmelik 36/3-a: İlk yazar olduğunuz bir SCI-Expanded/SSCI/AHCI makalesi; ayrıca ESCI/TR Dizin makalesi, tam metin bildiri, patent veya projede bir yıl görevden biri gerekir. İki SCI/SSCI/AHCI yayını yeterlidir."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "kocaeli-yonetmelik 36/5-a: İkisi birden gerekir: ilk yazar olduğunuz SSCI/ESCI/AHCI makalesi ve sözlü sunulmuş tam metin bildiri. Bu indekslerde birden fazla yayınınız varsa bildiri aranmaz."
   },
   {
     "universite": "kocaeli",
     "alan": "yayinSarti",
     "duzey": "drl",
     "okuma": "ikisi",
-    "ne": "Aynı fıkralar; okumalar bent numarasını farklı yazdı."
+    "ne": "İki okuma aynı fıkraları farklı bent numarasıyla yazdı; birinci okumanın kayıtları seçildi. İkincinin yazdığı ilk yazarlık, danışman, DOI ve hakemli dergi koşulları kaynağa bakılarak ozetler/kocaeli.json içine alındı."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "kocaeli-yonetmelik 36/3-a: İlk yazar olduğunuz bir SCI-Expanded/SSCI/AHCI makalesi; ayrıca ESCI/TR Dizin makalesi, tam metin bildiri, patent veya projede bir yıl görevden biri gerekir. İki SCI/SSCI/AHCI yayını yeterlidir."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "kocaeli-yonetmelik 36/5-a: İkisi birden gerekir: ilk yazar olduğunuz SSCI/ESCI/AHCI makalesi ve sözlü sunulmuş tam metin bildiri. Bu indekslerde birden fazla yayınınız varsa bildiri aranmaz."
   },
   {
     "universite": "kocaeli",
@@ -576,6 +863,13 @@
   {
     "universite": "kocaeli",
     "alan": "juri",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "kocaeli-yonetmelik 24/4: Jüri danışmanınız dahil en az üç asıl üyeden oluşur, biri kurum dışındandır; ikinci danışman da üyeyse en az beş asıl üye gerekir."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "juri",
     "duzey": "dr",
     "okuma": "ikisi",
     "ne": "Aynı hüküm; ikinci okuma ikinci seçenekteki üye sayısını da sayı olarak yazdı."
@@ -583,9 +877,23 @@
   {
     "universite": "kocaeli",
     "alan": "juri",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "kocaeli-yonetmelik 36/6: Jüri beş kişiden oluşur, en az ikisi kurum dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "juri",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Aynı hüküm; ikinci okuma ikinci seçenekteki üye sayısını da sayı olarak yazdı."
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "juri",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "kocaeli-yonetmelik 36/6: Jüri beş kişiden oluşur, en az ikisi kurum dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir."
   },
   {
     "universite": "kocaeli",
@@ -618,6 +926,13 @@
   {
     "universite": "selcuk",
     "alan": "azamiSure",
+    "duzey": "yl",
+    "okuma": "b",
+    "ne": "selcuk-yonetmelik 27/1: Programı en çok altı yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "azamiSure",
     "duzey": "dr",
     "okuma": "ikisi",
     "ne": "Sayı ve madde aynı; birinci okuma 20.4.2016 öncesi ve sonrası kayıtlıları ayrı yazdı (GM1/2)."
@@ -625,9 +940,23 @@
   {
     "universite": "selcuk",
     "alan": "azamiSure",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "selcuk-yonetmelik 42/1-a: Programı en çok on iki yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "azamiSure",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Sayı ve madde aynı; birinci okuma 20.4.2016 öncesi ve sonrası kayıtlıları ayrı yazdı (GM1/2)."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "azamiSure",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "selcuk-yonetmelik 42/1-a: Programı en çok on dört yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır."
   },
   {
     "universite": "selcuk",
@@ -646,6 +975,27 @@
   {
     "universite": "selcuk",
     "alan": "tezDili",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "selcuk-yonetmelik 29/1-a: Tezinizi programınızın eğitim ve öğretim dilinde yazmanız gerekir."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "selcuk-yonetmelik 29/1-a: Yabancı uyrukluysanız danışmanınızın onayı ve enstitü yönetim kurulu kararıyla tezinizi İngilizce yazabilirsiniz."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
+    "duzey": "yl",
+    "okuma": "a",
+    "ne": "selcuk-yonetmelik 29/1-a: Sosyal bilimler alanında tezinizi 40/1-ç maddesinde sayılan yabancı dillerden birinde yazabilirsiniz; enstitü yönetim kurulu kararı gerekir."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
     "duzey": "dr",
     "okuma": "ikisi",
     "ne": "Aynı bent; ikinci okuma seçenekleri tek kayıtta topladı."
@@ -653,9 +1003,37 @@
   {
     "universite": "selcuk",
     "alan": "tezDili",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "selcuk-yonetmelik 46/1-a: Yabancı uyrukluysanız danışmanınızın onayı ve enstitü yönetim kurulu kararıyla tezinizi İngilizce yazabilirsiniz."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
+    "duzey": "dr",
+    "okuma": "a",
+    "ne": "selcuk-yonetmelik 46/1-a: Sosyal bilimler alanında tezinizi 40/1-ç maddesinde sayılan yabancı dillerden birinde yazabilirsiniz; enstitü yönetim kurulu kararı gerekir."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Aynı bent; ikinci okuma seçenekleri tek kayıtta topladı."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "selcuk-yonetmelik 46/1-a: Yabancı uyrukluysanız danışmanınızın onayı ve enstitü yönetim kurulu kararıyla tezinizi İngilizce yazabilirsiniz."
+  },
+  {
+    "universite": "selcuk",
+    "alan": "tezDili",
+    "duzey": "drl",
+    "okuma": "a",
+    "ne": "selcuk-yonetmelik 46/1-a: Sosyal bilimler alanında tezinizi 40/1-ç maddesinde sayılan yabancı dillerden birinde yazabilirsiniz; enstitü yönetim kurulu kararı gerekir."
   },
   {
     "universite": "uludag",
@@ -674,6 +1052,13 @@
   {
     "universite": "ege",
     "alan": "yayinSarti",
+    "duzey": "yl",
+    "okuma": "b",
+    "ne": "ege-yonetmelik GM1/1: Maddedeki yayın şartı size uygulanmaz; Senatonun enstitünüz için belirlediği diğer mezuniyet koşulları ayrıca aranır."
+  },
+  {
+    "universite": "ege",
+    "alan": "yayinSarti",
     "duzey": "dr",
     "okuma": "ikisi",
     "ne": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir."
@@ -681,9 +1066,23 @@
   {
     "universite": "ege",
     "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "ege-yonetmelik GM1/1: Maddedeki yayın şartı size uygulanmaz; Senatonun enstitünüz için belirlediği diğer mezuniyet koşulları ayrıca aranır."
+  },
+  {
+    "universite": "ege",
+    "alan": "yayinSarti",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir."
+  },
+  {
+    "universite": "ege",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "ege-yonetmelik GM1/1: Maddedeki yayın şartı size uygulanmaz; Senatonun enstitünüz için belirlediği diğer mezuniyet koşulları ayrıca aranır."
   },
   {
     "universite": "neu",
@@ -737,9 +1136,37 @@
   {
     "universite": "deu",
     "alan": "juri",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "deu-eski-yonetmelik 23/4: Jüriniz danışmanınız dahil beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi üniversite dışındandır ve üçü tez izleme komitenizdendir."
+  },
+  {
+    "universite": "deu",
+    "alan": "juri",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "deu-yonetmelik 25/4: Jüriniz danışmanınız dahil beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi üniversite dışındandır ve üçü tez izleme komitenizdendir."
+  },
+  {
+    "universite": "deu",
+    "alan": "juri",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Aynı hüküm; ikinci okuma danışmanın oy hakkı olmadığı altı kişilik seçeneği de sayı olarak yazdı. Seçenek özette."
+  },
+  {
+    "universite": "deu",
+    "alan": "juri",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "deu-eski-yonetmelik 23/4: Jüriniz danışmanınız dahil beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi üniversite dışındandır ve üçü tez izleme komitenizdendir."
+  },
+  {
+    "universite": "deu",
+    "alan": "juri",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "deu-yonetmelik 25/4: Jüriniz danışmanınız dahil beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi üniversite dışındandır ve üçü tez izleme komitenizdendir."
   },
   {
     "universite": "anadolu",
@@ -751,8 +1178,22 @@
   {
     "universite": "anadolu",
     "alan": "yayinSarti",
+    "duzey": "dr",
+    "okuma": "b",
+    "ne": "anadolu-yonetmelik GM1/3: Doktora mezuniyeti için aranan en az bir makale şartı size uygulanmaz."
+  },
+  {
+    "universite": "anadolu",
+    "alan": "yayinSarti",
     "duzey": "drl",
     "okuma": "ikisi",
     "ne": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı."
+  },
+  {
+    "universite": "anadolu",
+    "alan": "yayinSarti",
+    "duzey": "drl",
+    "okuma": "b",
+    "ne": "anadolu-yonetmelik GM1/3: Doktora mezuniyeti için aranan en az bir makale şartı size uygulanmaz."
   }
 ]

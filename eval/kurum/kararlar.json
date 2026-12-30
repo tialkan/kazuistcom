@@ -21,10 +21,6 @@
       ]
     },
     "yayinSarti.dr": {
-      "ozetler": {
-        "27/2-a": "Biri yeter: WoS ya da Scopus dergisinde bir makale veya TR Dizin dergilerinde iki makale; yayımlanmış ya da DOI almış olmalı. Makale tezdense ilk isim siz olmalısınız.",
-        "27/2-b": "Biri yeter: SCI Expanded ya da SSCI dergilerinde tezden en az bir veya alanınızda en az iki makale; yayımlanmış ya da DOI almış olmalı. Makale tezdense ilk isim siz olmalısınız."
-      },
       "eksikler": [
         {
           "kime": "2024-2025 eğitim-öğretim yılında kaydolan doktora öğrencileri",
@@ -33,10 +29,6 @@
       ]
     },
     "yayinSarti.drl": {
-      "ozetler": {
-        "27/2-a": "Biri yeter: WoS ya da Scopus dergisinde bir makale veya TR Dizin dergilerinde iki makale; yayımlanmış ya da DOI almış olmalı. Makale tezdense ilk isim siz olmalısınız.",
-        "27/2-b": "Biri yeter: SCI Expanded ya da SSCI dergilerinde tezden en az bir veya alanınızda en az iki makale; yayımlanmış ya da DOI almış olmalı. Makale tezdense ilk isim siz olmalısınız."
-      },
       "eksikler": [
         {
           "kime": "2024-2025 eğitim-öğretim yılında kaydolan doktora öğrencileri",
@@ -129,7 +121,7 @@
       }
     },
     "yayinSarti.yl": {
-      "ikinci": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı.",
+      "ikinci": "İçerik aynı değildi: ikinci okuma seçenekleri tek kayıtta topladı ama danışmanla birlikte, tezden ya da tez alanından ve projede tez konusuyla ilgili olma koşullarını yazmadı. Kayıt düzeni ikinciden, bu koşullar kaynağa bakılarak ozetler/erciyes.json içinden gelir.",
       "eksikler": [
         {
           "kime": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler dışındaki enstitülerin öğrencileri",
@@ -142,7 +134,7 @@
       ]
     },
     "yayinSarti.dr": {
-      "ikinci": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı.",
+      "ikinci": "İçerik aynı değildi: ikinci okuma seçenekleri tek kayıtta topladı ama danışmanla birlikte, tezden ya da tez alanından ve projede tez konusuyla ilgili olma koşullarını yazmadı. Kayıt düzeni ikinciden, bu koşullar kaynağa bakılarak ozetler/erciyes.json içinden gelir.",
       "eksikler": [
         {
           "kime": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler dışındaki enstitülerin öğrencileri",
@@ -155,7 +147,7 @@
       ]
     },
     "yayinSarti.drl": {
-      "ikinci": "Senato kararındaki seçenekler birinci okumada tek tek, ikincide tek kayıt; içerik aynı.",
+      "ikinci": "İçerik aynı değildi: ikinci okuma seçenekleri tek kayıtta topladı ama danışmanla birlikte, tezden ya da tez alanından ve projede tez konusuyla ilgili olma koşullarını yazmadı. Kayıt düzeni ikinciden, bu koşullar kaynağa bakılarak ozetler/erciyes.json içinden gelir.",
       "eksikler": [
         {
           "kime": "Atatürk İlkeleri ve İnkılâp Tarihi, Eğitim Bilimleri, Güzel Sanatlar ve Sosyal Bilimler dışındaki enstitülerin öğrencileri",
@@ -247,9 +239,6 @@
     },
     "yayinSarti.dr": {
       "ikinci": "Aynı iki kayıt; ikinci okuma 1.1.2025 başlangıcını da yazdı.",
-      "ozetler": {
-        "23/5": "Tez jürinizin atanması için tez konunuz sizin ya da danışmanınızın yürüttüğü destekli bir araştırma projesinde olmalı; savunmadan önce projede en az 6 ay görev almanız şarttır."
-      },
       "eksikler": [
         {
           "kime": "Bütün doktora öğrencileri",
@@ -259,9 +248,6 @@
     },
     "yayinSarti.drl": {
       "ikinci": "Aynı iki kayıt; ikinci okuma 1.1.2025 başlangıcını da yazdı.",
-      "ozetler": {
-        "23/5": "Tez jürinizin atanması için tez konunuz sizin ya da danışmanınızın yürüttüğü destekli bir araştırma projesinde olmalı; savunmadan önce projede en az 6 ay görev almanız şarttır."
-      },
       "eksikler": [
         {
           "kime": "Bütün doktora öğrencileri",
@@ -386,7 +372,7 @@
       "eksikler": [
         {
           "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
-          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48)."
+          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48). Kesin olan: teziniz reddedilirse ilişiğiniz kesilir (48/4); danışmanınızın savunulabilir görüşü ve yayın belgeniz gerekir (48/5, 48/6)."
         }
       ]
     },
@@ -394,7 +380,7 @@
       "eksikler": [
         {
           "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
-          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48)."
+          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48). Kesin olan: teziniz reddedilirse ilişiğiniz kesilir (48/4); danışmanınızın savunulabilir görüşü ve yayın belgeniz gerekir (48/5, 48/6)."
         }
       ]
     },
@@ -409,8 +395,8 @@
     "yayinSarti.dr": {
       "eksikler": [
         {
-          "kime": "2026-2027 bahar yarıyılı başında “doktora sınavına” girmiş olanlar",
-          "neden": "Yeni şart yalnız bu sınava girmemiş olanlara uygulanır (GM1/1); metin sınavın yeterlik mi savunma mı olduğunu ve girmiş olanların şartını yazmaz."
+          "kime": "2026-2027 bahar yarıyılı başında yeterlik sınavına girmiş olanlar",
+          "neden": "Yeni şart yalnız “doktora sınavına” girmemiş olanlara uygulanır (GM1/1); girmiş olanlardan hangi şartın aranacağını metin yazmaz. Enstitünüze sorun."
         },
         {
           "kime": "2016-2017 güz yarıyılından önce doktoraya kaydolanlar",
@@ -421,8 +407,8 @@
     "yayinSarti.drl": {
       "eksikler": [
         {
-          "kime": "2026-2027 bahar yarıyılı başında “doktora sınavına” girmiş olanlar",
-          "neden": "Yeni şart yalnız bu sınava girmemiş olanlara uygulanır (GM1/1); metin sınavın yeterlik mi savunma mı olduğunu ve girmiş olanların şartını yazmaz."
+          "kime": "2026-2027 bahar yarıyılı başında yeterlik sınavına girmiş olanlar",
+          "neden": "Yeni şart yalnız “doktora sınavına” girmemiş olanlara uygulanır (GM1/1); girmiş olanlardan hangi şartın aranacağını metin yazmaz. Enstitünüze sorun."
         },
         {
           "kime": "2016-2017 güz yarıyılından önce doktoraya kaydolanlar",
@@ -441,7 +427,7 @@
       ]
     },
     "yayinSarti.dr": {
-      "birinci": "Aynı fıkralar; okumalar bent numarasını farklı yazdı.",
+      "birinci": "İki okuma aynı fıkraları farklı bent numarasıyla yazdı; birinci okumanın kayıtları seçildi. İkincinin yazdığı ilk yazarlık, danışman, DOI ve hakemli dergi koşulları kaynağa bakılarak ozetler/kocaeli.json içine alındı.",
       "eksikler": [
         {
           "kime": "18.9.2023 tarihinden önce kaydolanlar",
@@ -450,7 +436,7 @@
       ]
     },
     "yayinSarti.drl": {
-      "birinci": "Aynı fıkralar; okumalar bent numarasını farklı yazdı.",
+      "birinci": "İki okuma aynı fıkraları farklı bent numarasıyla yazdı; birinci okumanın kayıtları seçildi. İkincinin yazdığı ilk yazarlık, danışman, DOI ve hakemli dergi koşulları kaynağa bakılarak ozetler/kocaeli.json içine alındı.",
       "eksikler": [
         {
           "kime": "18.9.2023 tarihinden önce kaydolanlar",
@@ -475,7 +461,13 @@
     "tezDili": {
       "ikinci": "Aynı bent; ikinci okuma seçenekleri tek kayıtta topladı."
     },
-    "dersSayisi": {
+    "tezKonusu.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Üniversite metni (27/2) tez önerisi için dört yarıyılı ilişik kesme sınırı olarak yazar; YÖK yönetmeliği (8/1) tez konusunu ikinci yarıyılın sonuna kadar ister. İkinci yarıyılı esas alın, enstitünüze sorun."
+      }
+    },
+    "dersSayisi.yl": {
       "eksikler": [
         {
           "kime": "2018-2019 güz yarıyılından önce kaydolanlar",
@@ -483,11 +475,13 @@
         }
       ]
     },
-    "tezKonusu.yl": {
-      "hucre": {
-        "durum": "belirsiz",
-        "neden": "Üniversite metni (27/2) tez önerisi için dört yarıyılı ilişik kesme sınırı olarak yazar; YÖK yönetmeliği (8/1) tez konusunu ikinci yarıyılın sonuna kadar ister. İkinci yarıyılı esas alın, enstitünüze sorun."
-      }
+    "dersSayisi.dr": {
+      "eksikler": [
+        {
+          "kime": "2018-2019 güz yarıyılından önce kaydolanlar",
+          "neden": "En az yedi ders hükmü size uygulanmaz (GM1/3); size uygulanan sayı okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
     }
   },
   "uludag": {
@@ -516,9 +510,6 @@
     },
     "yayinSarti.dr": {
       "birinci": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir.",
-      "ozetler": {
-        "23/10": "Q1 dergide bir araştırma makalesi yeter. Yoksa (a) ve (b) bentlerinden en az iki yayın şartı gerekir; biri SCI, SCI-E veya SSCI makalesi olmalıdır."
-      },
       "eksikler": [
         {
           "kime": "5.7.2021 ile 5.11.2023 arasında doktoraya kaydolanlar",
@@ -536,9 +527,6 @@
     },
     "yayinSarti.drl": {
       "birinci": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı, çünkü Senatonun başka koşulları olabilir.",
-      "ozetler": {
-        "23/10": "Q1 dergide bir araştırma makalesi yeter. Yoksa (a) ve (b) bentlerinden en az iki yayın şartı gerekir; biri SCI, SCI-E veya SSCI makalesi olmalıdır."
-      },
       "eksikler": [
         {
           "kime": "5.7.2021 ile 5.11.2023 arasında doktoraya kaydolanlar",

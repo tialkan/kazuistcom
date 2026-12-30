@@ -1,3 +1,13 @@
+## 30 Aralık 2026, universite-yonetmelikleri: cümleler koşul düşürmesin (kurum/veri-3)
+
+- Kök neden giderildi: `birlestir.ts` artık iki okumanın cümlesini ve kapsamını da karşılaştırır. Ortalama, ilişik kesme, istisna, yayın koşulu
+  ya da kayıt yılı cümlede yoksa durur; bilerek bırakılanın nedeni `eval/kurum/ozetler/<id>.json` içindedir. Yirmi üniversitenin hepsine uygulandı.
+- `Deger` dört isteğe bağlı alan aldı (`content/kurum/tipler.ts`): `kosullar`, `sonuc` ("ilisik-kesilir"), `ortalama`, `dayanaklar`. Belirsiz ve
+  okunmamış hücreye de `dayanaklar` geldi. Eski alanlar değişmedi. **Arayüz `kosullar` listesini `ozet` altında göstermelidir**; göstermezse
+  cümle eksik kalır (`docs/istekler/universite-yonetmelikleri-kosullar.md`).
+- `kural()` enstitü seçilmemişse ayrı kuralı olan enstitüleri `eksikler` içinde söyler.
+- Kaynaktaki her ortalama ve ilişik cümlesi bir hücreye bağlıdır ya da neden dışarıda kaldığı yazılıdır (`tarama`); yeni üniversite de ister.
+
 ## 30 Aralık 2026, yz-gecidi: ilk gerçek model ölçümü (yz-gecidi/ilk-olcum)
 
 - Hüküm: Kazu yorumu ilk yayında "deneme" etiketiyle açılsın; varsayılan Haiku 5.5 kalsın, GPT-6.1 Terra ilk aday. Sayılar, nedenler ve

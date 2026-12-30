@@ -7,12 +7,15 @@
 | `sablon.md` | İki okuyucuya verilen talimat |
 | `okumalar/{a,b}-*.json` | Birbirinden bağımsız iki okuma. Elle yalnız biçim düzeltildi: satır sonu tiresi, “öteki düzeyle aynı” kısaltmasının açılması, Sakarya 41/1 alıntısının birimi kapsayacak kadar uzatılması, Hacettepe kayıtlarından “bugün” sözü |
 | `kararlar.json` | Ayrışan ya da çelişkili hücre için yazılı karar ve okunamayan öğrenci kümeleri |
+| `ozetler/<id>.json` | Öğrencinin okuduğu cümle ve koşullar (`kayitlar`), tek okumada kalan kaydın kararı (`tek`), belirsiz hücrede yine de kesin olan (`ekler`), kaynaktaki her ortalama ve ilişik cümlesinin hangi hücrede olduğu ya da neden dışarıda kaldığı (`tarama`) |
+| `kosullar.ts` | Koşul tanıyıcı: cümleyi iki okumayla, alıntılarla ve kaynakla karşılaştırır |
+| `acik.ts` | Bir üniversitede açık kalanı listeler: `node eval/kurum/acik.ts <id> [ozetler.json] [metin dizini]` |
 | `birlestir.ts` | İki okumada da olan değeri `content/kurum/<id>.json`'a, kalanını `ayrismalar.json`'a yazar |
 | `alanlar.ts`, `sema.ts`, `dogrula.ts` | Alanlar ve YÖK sınırları, zod şeması, alıntı ve sayı denetimi |
 | `tazelik.ts` | Kaynakları yeniden indirip saklanan sha256 ile karşılaştırır, değişeni listeler; elle çalışır |
 | `sirada.json` | Sonraki 26 üniversite ve kaynak adresleri |
 
-`content/kurum/*.json` elle düzenlenmez: okumayı ya da kararı değiştirip `node eval/kurum/birlestir.ts`, ardından prettier çalıştırın.
+`content/kurum/*.json` elle düzenlenmez: okumayı, kararı ya da `ozetler` dosyasını değiştirip `node eval/kurum/birlestir.ts`, ardından prettier çalıştırın.
 
 ## YÖK metinleri
 
@@ -28,7 +31,12 @@ Birleşik metin bir üniversitenin sitesindeki kopyadır; YÖK'ün kendi sitesin
 `node --test eval/kurum/kurum.test.ts` ve `node eval/kurum/dogrula.ts`. Alıntı metinde birebir aranır; yalnız boşluk, çizgi türü ve satır sonu
 tiresi eşitlenir. Sayı alıntıda biriminin yanında geçmelidir. YÖK sınırını aşan değer hata verir.
 
-Denetimin göremediği: alıntı doğru olup öğrenciye yazılan cümle (`ozet`) yanlış olabilir. Bunu iki okuma ve göz denetler.
+Birleştirme, okumalardan birinde ya da alıntıda bulunan ortalama, ilişik kesme, istisna, şart, muafiyet, sayı, yayın koşulu ya da kayıt yılı
+cümlede yoksa durur ve hiçbir şey yazmaz. Bilerek bırakılanın nedeni `gerekce` alanındadır; test hepsini listeler. Yalnız bir okumanın yazdığı
+kayıt da `tek` altında karar ister.
+
+Denetimin göremediği: tanıyıcı sözcük arar, anlam görmez; sözcükleri tutup anlamı yanlış olan cümleyi yakalamaz. Bu yüzden cümleleri, yazarı
+olmayan ikinci bir okuyucu kaynağa karşı okur.
 
 ## Tazelik
 
@@ -40,6 +48,6 @@ Resmî Gazete ayrıca aranır. İTÜ ve Selçuk sunucuları eksik sertifika zinc
 ## Telif
 
 Resmî Gazete'de yayımlanan yönetmelikler tam metin durur. Senato esası, yönerge, duyuru ve tez kılavuzu depoya girmez; yalnız kısa alıntı ve
-sha256 vardır (`metinDepoda: false`). 1.530 alıntının 182'si bu yüzden CI'da denetlenemez (71'i İTÜ, 49'u Atatürk, 33'ü Yıldız Teknik senato esasları). Metinleri indirip
-`node eval/kurum/dogrula.ts --yerel <dizin>` ile denetlenir; 30.12.2026'da 1.530/1.530 bulundu. İstanbul SBE duyurusu yalnız tarayıcıda açıldığı
+sha256 vardır (`metinDepoda: false`). 4.382 alıntının 582'si bu yüzden CI'da denetlenemez (184'ü İTÜ, 180'i Yıldız Teknik, 135'i Atatürk senato esasları). Metinleri indirip
+`node eval/kurum/dogrula.ts --yerel <dizin>` ile denetlenir; 30.12.2026'da 4.382/4.382 bulundu. İstanbul SBE duyurusu yalnız tarayıcıda açıldığı
 için metni elle alındı ve ham dosya özeti yoktur.

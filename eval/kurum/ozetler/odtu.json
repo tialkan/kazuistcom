@@ -1,0 +1,1274 @@
+{
+  "tek": {
+    "a yapayZeka.yl odtu-yonetmelik 29/2-a": "Aynı hücrenin kosullar alanında: form savunmadan sonra son teslimde de istenir.",
+    "a yapayZeka.dr odtu-yonetmelik 29/2-a": "Aynı hücrenin kosullar alanında: form savunmadan sonra son teslimde de istenir.",
+    "a yapayZeka.drl odtu-yonetmelik 29/2-a": "Aynı hücrenin kosullar alanında: form savunmadan sonra son teslimde de istenir."
+  },
+  "kayitlar": {
+    "dersSuresi.yl odtu-yonetmelik 31/2": {
+      "ozet": "Kredili, etik ve seminer derslerinizi en çok dört yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da genel not ortalamanız 3,00’ın altındaysa ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "32/5",
+          "alinti": "(5) Dört yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan ve/veya genel not ortalaması 3,00’ın altında olan öğrencinin kayıtlı olduğu programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/8",
+          "alinti": "bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/7",
+          "alinti": "lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+        }
+      ],
+      "kosullar": [
+        "Bilimsel hazırlığa alındıysanız formunuzdaki sürede, en az 2,50 ortalamayla bitirmelisiniz; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir."
+      ]
+    },
+    "dersSuresi.dr odtu-yonetmelik 39/2": {
+      "ozet": "Kredili, etik ve seminer derslerinizi en çok dört yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da genel not ortalamanız 3,00’ın altındaysa yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yüksek lisansınız başka anabilim dalındansa ve dalınızın birinci öğretim tezsiz programı varsa, onu bitirmek için bir yarıyıl isteyebilirsiniz.",
+        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir.",
+        "Bilimsel hazırlığa alındıysanız formunuzdaki sürede, en az 2,50 ortalamayla bitirmelisiniz; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/6",
+          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/6",
+          "alinti": "genel not ortalaması 3,00’ın altında olan öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/8",
+          "alinti": "bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/7",
+          "alinti": "lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+        }
+      ]
+    },
+    "dersSuresi.drl odtu-yonetmelik 39/3": {
+      "ozet": "Kredili, etik ve seminer derslerinizi en çok altı yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da genel not ortalamanız 3,00’ın altındaysa yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
+      "kosullar": [
+        "Dalınızın birinci öğretim tezsiz yüksek lisans programı varsa, onu bitirmek için bir yarıyıl ek süre isteyebilirsiniz.",
+        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir.",
+        "Bilimsel hazırlığa alındıysanız formunuzdaki sürede, en az 2,50 ortalamayla bitirmelisiniz; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/6",
+          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/6",
+          "alinti": "genel not ortalaması 3,00’ın altında olan öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/8",
+          "alinti": "bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/7",
+          "alinti": "lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+        }
+      ]
+    },
+    "normalSure.yl odtu-yonetmelik 31/1": {
+      "ozet": "Programınızın süresi, bilimsel hazırlık hariç dört yarıyıldır."
+    },
+    "normalSure.dr odtu-yonetmelik 39/1": {
+      "ozet": "Programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır."
+    },
+    "normalSure.drl odtu-yonetmelik 39/1": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programınızın süresi, bilimsel hazırlık hariç on yarıyıldır.",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/2",
+          "alinti": "(2) Bilimsel hazırlık programında geçirilen süre programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        }
+      ]
+    },
+    "azamiSure.yl odtu-yonetmelik 31/1": {
+      "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da bu sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıtsız geçirdiğiniz yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli sayıldığınız yarıyıllar sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Tez ya da teze ilişkin derslerden üst üste iki veya aralıklı üç kez başarısız (U) notu alırsanız da ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/2",
+          "alinti": "(2) Bilimsel hazırlık programında geçirilen süre programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/3",
+          "alinti": "(3) İlgili yönetim kurulunca izinli sayılan yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/5",
+          "alinti": "kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/7",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/8",
+          "alinti": "(8) Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/1",
+          "alinti": "(1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/10",
+          "alinti": "(10) Programı azami süresi içerisinde tamamlayamamak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/3",
+          "alinti": "(3) Azami süre içinde tez ve/veya teze ilişkin derslerden üst üste iki veya aralıklı üç defa U notu alan öğrenci başarısız kabul edilir ve programla ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.dr odtu-yonetmelik 39/1": {
+      "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da bu sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıtsız geçirdiğiniz yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli sayıldığınız yarıyıllar sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Yüksek lisansınız başka anabilim dalındansa ve dalınızın birinci öğretim tezsiz programı varsa, onu bitirmek için bir yarıyıl isteyebilirsiniz.",
+        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/2",
+          "alinti": "(2) Bilimsel hazırlık programında geçirilen süre programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/3",
+          "alinti": "(3) İlgili yönetim kurulunca izinli sayılan yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/5",
+          "alinti": "kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/7",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/8",
+          "alinti": "(8) Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/1",
+          "alinti": "(1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/10",
+          "alinti": "(10) Programı azami süresi içerisinde tamamlayamamak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/2",
+          "alinti": "Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.drl odtu-yonetmelik 39/1": {
+      "ozet": "Programınızı en çok on dört yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da bu sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıtsız geçirdiğiniz yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli sayıldığınız yarıyıllar sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Dalınızın birinci öğretim tezsiz yüksek lisans programı varsa, onu bitirmek için bir yarıyıl ek süre isteyebilirsiniz.",
+        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/2",
+          "alinti": "(2) Bilimsel hazırlık programında geçirilen süre programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/3",
+          "alinti": "(3) İlgili yönetim kurulunca izinli sayılan yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/5",
+          "alinti": "kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/7",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/8",
+          "alinti": "(8) Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/1",
+          "alinti": "(1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/10",
+          "alinti": "(10) Programı azami süresi içerisinde tamamlayamamak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/2",
+          "alinti": "Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+        }
+      ]
+    },
+    "danismanAtama.yl odtu-yonetmelik 33/1": {
+      "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar enstitüye önerilir ve enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "33/1",
+          "alinti": "Tez danışmanı ve tez konusu ilgili enstitü yönetim kurulu onayı ile kesinleşir."
+        }
+      ]
+    },
+    "danismanAtama.dr odtu-yonetmelik 41/1": {
+      "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar enstitü yönetim kurulu kararıyla atanır."
+    },
+    "danismanAtama.drl odtu-yonetmelik 41/1": "=danismanAtama.dr odtu-yonetmelik 41/1",
+    "tezKonusu.yl odtu-yonetmelik 33/1": {
+      "ozet": "Danışmanınızla belirlediğiniz tez konusu en geç birinci yarıyılın sonuna kadar enstitüye önerilir ve enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "33/1",
+          "alinti": "Tez danışmanı ve tez konusu ilgili enstitü yönetim kurulu onayı ile kesinleşir."
+        }
+      ]
+    },
+    "tezOnerisi.dr odtu-yonetmelik 44/1": {
+      "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi izleme komitesi önünde sözlü ve İngilizce savunmalısınız. İkinci savunmada da reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Geçerli bir mazeretiniz olmadan altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+        "Reddedilirse aynı danışmanla üç ay, danışmanınızı ve tez konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+        "Düzeltme istenirse bir ay süreniz olur; sonunda öneri kabul ya da reddedilir.",
+        "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/3",
+          "alinti": "Tez önerisi bu savunmada da reddedilen öğrencinin program ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/3",
+          "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/5",
+          "alinti": "(5) Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/2",
+          "alinti": "Düzeltme için bir ay süre verilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+        }
+      ]
+    },
+    "tezOnerisi.drl odtu-yonetmelik 44/1": "=tezOnerisi.dr odtu-yonetmelik 44/1",
+    "seminer.yl odtu-yonetmelik 31/2": {
+      "ozet": "Seminer dersi zorunludur; en çok dört yarıyılda başarıyla tamamlayamazsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "32/5",
+          "alinti": "(5) Dört yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan ve/veya genel not ortalaması 3,00’ın altında olan öğrencinin kayıtlı olduğu programla ilişiği kesilir."
+        }
+      ],
+      "gerekce": {
+        "ortalama": "ortalama sınırı ders süresi hücresinde yazılı, seminerin koşulu değil",
+        "3,00": "ortalama sınırı ders süresi hücresinde yazılı, seminerin koşulu değil"
+      }
+    },
+    "seminer.dr odtu-yonetmelik 39/2": {
+      "ozet": "Seminer dersi zorunludur; en çok dört yarıyılda başarıyla tamamlayamazsanız yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/6",
+          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/6",
+          "alinti": "öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir"
+        }
+      ]
+    },
+    "seminer.drl odtu-yonetmelik 39/3": {
+      "ozet": "Seminer dersi zorunludur; en çok altı yarıyılda başarıyla tamamlayamazsanız yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/6",
+          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/6",
+          "alinti": "öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir"
+        }
+      ]
+    },
+    "kredi.yl odtu-yonetmelik 32/1": {
+      "ozet": "En az yirmi bir kredilik ders almanız gerekir."
+    },
+    "kredi.dr odtu-yonetmelik 40/1": {
+      "ozet": "En az yirmi bir kredilik ders almanız gerekir."
+    },
+    "kredi.drl odtu-yonetmelik 40/2": {
+      "ozet": "En az kırk iki kredilik ders almanız gerekir."
+    },
+    "dersSayisi.yl odtu-yonetmelik 32/1": {
+      "ozet": "Etik ve seminer dersleri dışında en az yedi kredili ders almanız gerekir.",
+      "kosullar": [
+        "Lisansta almadığınız 3XX veya 4XX kodlu lisans derslerinden en çok ikisi ders yükünüze sayılır.",
+        "Başka üniversitelerden en fazla iki lisansüstü ders alabilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "32/3",
+          "alinti": "Ancak bu derslerden en çok iki tanesi programın ders yüküne sayılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "32/4",
+          "alinti": "diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden en fazla iki ders alınabilir"
+        }
+      ]
+    },
+    "dersSayisi.dr odtu-yonetmelik 40/1": {
+      "ozet": "Etik ve seminer dersleri dışında en az yedi kredili ders almanız gerekir.",
+      "kosullar": [
+        "Lisans dersleri ders yükünüze sayılmaz.",
+        "Başka üniversitelerden en fazla iki lisansüstü ders seçebilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/4",
+          "alinti": "(4) Doktora programlarında alınan lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/5",
+          "alinti": "diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden doktora programları için en fazla iki, lisans sonrası doktora programları için en fazla dört ders seçilebilir"
+        }
+      ]
+    },
+    "dersSayisi.drl odtu-yonetmelik 40/2": {
+      "ozet": "Etik ve seminer dersleri dışında en az on dört kredili ders almanız gerekir.",
+      "kosullar": [
+        "Lisans dersleri ders yükünüze sayılmaz.",
+        "Başka üniversitelerden en fazla dört lisansüstü ders seçebilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/4",
+          "alinti": "(4) Doktora programlarında alınan lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/5",
+          "alinti": "diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden doktora programları için en fazla iki, lisans sonrası doktora programları için en fazla dört ders seçilebilir"
+        }
+      ]
+    },
+    "akts.yl odtu-yonetmelik 32/1": {
+      "ozet": "Programınız en az 120 AKTS kredisinden oluşur."
+    },
+    "akts.dr odtu-yonetmelik 40/1": {
+      "ozet": "Programınız en az 240 AKTS kredisinden oluşur."
+    },
+    "akts.drl odtu-yonetmelik 40/2": {
+      "ozet": "Programınız en az 300 AKTS kredisinden oluşur."
+    },
+    "yeterlikSuresi.dr odtu-yonetmelik 42/5": {
+      "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz; derslerinizi bitirmiş ve en az 3,00 ortalama sağlamış olmanız gerekir. İki kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Etik ve seminer derslerini de başarıyla tamamlamış olmanız gerekir.",
+        "Kaldığınız bölümden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+        "Sınavın herhangi bir aşamasına girmezseniz hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
+        "Jüri sınavı geçseniz de en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız.",
+        "Bu ek dersleri azami sürenin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/2",
+          "alinti": "(2) DYS’ye girebilmek için öğrencinin derslerini, etik ve seminer derslerini başarıyla tamamlaması ve genel not ortalamasının ez az 3,00 olması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/3",
+          "alinti": "(3) Bir öğrenci en fazla iki kez yeterlik sınavına girebilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/10",
+          "alinti": "(10) DYS’de başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/11",
+          "alinti": "(11) DYS’nin herhangi bir aşamasında sınava girmeyen öğrenciler bu hakkını kullanmış ve o aşamada başarısız olmuş sayılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/9",
+          "alinti": "ders yükünü tamamlamış olsa bile en fazla kredili/kredisiz iki ders almasını isteyebilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/9",
+          "alinti": "Öğrenci, belirlenen derslerden en az BB/S notu almak zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/9",
+          "alinti": "Bu dersleri azami sürenin sonunda başarı ile tamamlayamayan öğrenci, tezini jüri önünde savunamaz ve programla ilişiği kesilir."
+        }
+      ]
+    },
+    "yeterlikSuresi.drl odtu-yonetmelik 42/5": {
+      "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz; derslerinizi bitirmiş ve en az 3,00 ortalama sağlamış olmanız gerekir. İki kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Etik ve seminer derslerini de başarıyla tamamlamış olmanız gerekir.",
+        "Kaldığınız bölümden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+        "Sınavın herhangi bir aşamasına girmezseniz hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
+        "Jüri sınavı geçseniz de en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız.",
+        "Bu ek dersleri azami sürenin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/2",
+          "alinti": "(2) DYS’ye girebilmek için öğrencinin derslerini, etik ve seminer derslerini başarıyla tamamlaması ve genel not ortalamasının ez az 3,00 olması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/3",
+          "alinti": "(3) Bir öğrenci en fazla iki kez yeterlik sınavına girebilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/10",
+          "alinti": "(10) DYS’de başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/11",
+          "alinti": "(11) DYS’nin herhangi bir aşamasında sınava girmeyen öğrenciler bu hakkını kullanmış ve o aşamada başarısız olmuş sayılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/9",
+          "alinti": "ders yükünü tamamlamış olsa bile en fazla kredili/kredisiz iki ders almasını isteyebilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/9",
+          "alinti": "Öğrenci, belirlenen derslerden en az BB/S notu almak zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/9",
+          "alinti": "Bu dersleri azami sürenin sonunda başarı ile tamamlayamayan öğrenci, tezini jüri önünde savunamaz ve programla ilişiği kesilir."
+        }
+      ]
+    },
+    "tezIzleme.dr odtu-yonetmelik 44/4": {
+      "ozet": "Tez izleme komiteniz ocak-haziran ve temmuz-aralık aralarında birer kez, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "İzleme, tez öneriniz kabul edildikten sonra başlar.",
+        "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalısınız.",
+        "Tez çalışması derslerinden üst üste iki ya da aralıklı üç kez U notu almak da ilişik kesme nedenidir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/4",
+          "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/4",
+          "alinti": "(4) Tez önerisi kabul edilen öğrenci için TİK"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/4",
+          "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/3",
+          "alinti": "(3) Yüksek lisans veya doktora tez çalışması ile ilgili derslerden üst üste iki kez veya aralıklı olarak üç kez U notu almak."
+        }
+      ]
+    },
+    "tezIzleme.drl odtu-yonetmelik 44/4": "=tezIzleme.dr odtu-yonetmelik 44/4",
+    "tezIzlemeRaporu.dr odtu-yonetmelik 44/6": {
+      "ozet": "Mezun olabilmek için tez önerisi savunması hariç, başarılı değerlendirilen en az üç tez izleme raporu sunmanız gerekir."
+    },
+    "tezIzlemeRaporu.drl odtu-yonetmelik 44/6": "=tezIzlemeRaporu.dr odtu-yonetmelik 44/6",
+    "benzerlik.yl odtu-yonetmelik 29/1-b": {
+      "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği azami oranı aşamaz; aşarsa tezinizi savunamazsınız.",
+      "kosullar": [
+        "Raporu danışmanınızın onaylaması gerekir.",
+        "Düzeltmeden sonraki yeniden savunmada ve tezin son hâlini teslim ederken de benzerlik raporu aranır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/1",
+          "alinti": "(1) Yüksek lisans ve doktora tezlerinin ilk kez veya tez jürisi tarafından verilen ek süre sonunda jüri önünde savunulabilmesi için;"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-a",
+          "alinti": "a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/1-c",
+          "alinti": "c) Tez danışmanı tarafından incelenerek onaylanan raporun, tez ile birlikte jüri üyelerine iletilmesi"
+        }
+      ]
+    },
+    "benzerlik.dr odtu-yonetmelik 29/1-b": {
+      "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği azami oranı aşamaz; aşarsa tezinizi savunamazsınız.",
+      "kosullar": [
+        "Raporu danışmanınızın onaylaması gerekir.",
+        "Düzeltmeden sonraki yeniden savunmada ve tezin son hâlini teslim ederken de benzerlik raporu aranır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/1",
+          "alinti": "(1) Yüksek lisans ve doktora tezlerinin ilk kez veya tez jürisi tarafından verilen ek süre sonunda jüri önünde savunulabilmesi için;"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-a",
+          "alinti": "a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/1-c",
+          "alinti": "c) Tez danışmanı tarafından incelenerek onaylanan raporun, tez ile birlikte jüri üyelerine iletilmesi"
+        }
+      ]
+    },
+    "benzerlik.drl odtu-yonetmelik 29/1-b": "=benzerlik.dr odtu-yonetmelik 29/1-b",
+    "teslimSavunma.yl odtu-yonetmelik 34/4-ç": {
+      "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Danışmanınız tez çalışmanızın tamamlandığını onaylamış olmalıdır.",
+        "Savunmaya girebileceğiniz en son tarih her yarıyıl akademik takvimde belirtilir.",
+        "Savunma İngilizce yapılır.",
+        "Teziniz reddedilirse, dalınızın birinci öğretim tezsiz programı varsa onu bitirmek için bir yarıyıl ek süre isteyebilirsiniz.",
+        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir.",
+        "Benzerlik raporu, onaylı teziniz ve jüri atama formu, jüri tarihinden bir ay önce enstitüye iletilmiş olmalıdır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/5",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/4",
+          "alinti": "(4) Tez çalışmasının tamamlandığı tez danışmanı tarafından onaylanan öğrenci"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/4-b",
+          "alinti": "b) Öğrencilerin tez savunmasına girebilecekleri en son tarih her yarıyıl akademik takvimde belirtilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/4-ç",
+          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/9",
+          "alinti": "(9) Tezi reddedilen öğrenciye, talep etmesi halinde ve ilgili EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, tezsiz yüksek lisans programının ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/9",
+          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/4-a",
+          "alinti": "Benzerlik raporu, tezin onaylanmış kopyası ve tez jürisi atama formu EABDB’nin onayıyla ilgili enstitüye jüri tarihinden bir ay önce iletilir."
+        }
+      ]
+    },
+    "teslimSavunma.dr odtu-yonetmelik 45/3-ç": {
+      "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Danışmanınız tez çalışmanızın tamamlandığını onaylamış olmalıdır.",
+        "Senatonun belirlediği yayın koşullarını da sağlamış olmanız gerekir.",
+        "Yeterlik jürisi ek ders istediyse bunları başarmadan tezinizi savunamazsınız.",
+        "Savunmaya girebileceğiniz en son tarih her yarıyıl akademik takvimde belirtilir; savunma İngilizce yapılır.",
+        "Teziniz reddedilirse, yüksek lisansınız başka daldansa ve dalınızın birinci öğretim tezsiz programı varsa, onu bitirmek için bir yarıyıl isteyebilirsiniz.",
+        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/4",
+          "alinti": "Tez savunma sınavında jüri tarafından başarısız bulunarak tezi reddedilen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3",
+          "alinti": "(3) Senato tarafından belirlenen yayın koşullarını sağlayan ve tez çalışmasının tamamlandığı tez danışmanı tarafından onaylanan öğrenci"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/9",
+          "alinti": "Bu dersleri azami sürenin sonunda başarı ile tamamlayamayan öğrenci, tezini jüri önünde savunamaz ve programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-b",
+          "alinti": "b) Öğrencilerin tez savunmasına girebilecekleri en son tarih her yarıyıl akademik takvimde belirtilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-ç",
+          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+        }
+      ]
+    },
+    "teslimSavunma.drl odtu-yonetmelik 45/3-ç": {
+      "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Danışmanınız tez çalışmanızın tamamlandığını onaylamış olmalıdır.",
+        "Senatonun belirlediği yayın koşullarını da sağlamış olmanız gerekir.",
+        "Yeterlik jürisi ek ders istediyse bunları başarmadan tezinizi savunamazsınız.",
+        "Savunmaya girebileceğiniz en son tarih her yarıyıl akademik takvimde belirtilir; savunma İngilizce yapılır.",
+        "Teziniz reddedilirse, dalınızın birinci öğretim tezsiz yüksek lisans programı varsa, onu bitirmek için bir yarıyıl ek süre isteyebilirsiniz.",
+        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/4",
+          "alinti": "Tez savunma sınavında jüri tarafından başarısız bulunarak tezi reddedilen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3",
+          "alinti": "(3) Senato tarafından belirlenen yayın koşullarını sağlayan ve tez çalışmasının tamamlandığı tez danışmanı tarafından onaylanan öğrenci"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/9",
+          "alinti": "Bu dersleri azami sürenin sonunda başarı ile tamamlayamayan öğrenci, tezini jüri önünde savunamaz ve programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-b",
+          "alinti": "b) Öğrencilerin tez savunmasına girebilecekleri en son tarih her yarıyıl akademik takvimde belirtilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-ç",
+          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/8",
+          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+        }
+      ]
+    },
+    "juri.yl odtu-yonetmelik 34/4-c": {
+      "ozet": "Jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
+    },
+    "juri.dr odtu-yonetmelik 45/3-c": {
+      "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi üniversite dışından olmak üzere beş öğretim üyesinden oluşur."
+    },
+    "juri.drl odtu-yonetmelik 45/3-c": "=juri.dr odtu-yonetmelik 45/3-c",
+    "duzeltme.yl odtu-yonetmelik 34/6": {
+      "ozet": "Jüri düzeltme için en fazla üç ay verebilir; bu sürede aynı jüri önünde yeniden savunursunuz. Savunmazsanız ya da başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Süre uzatılamaz ve düzeltme kararından sonra dönem izni verilmez.",
+        "Düzeltme süresinde kaydınızı yenilemek zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Düzeltme süresi sonunda savunmasını yapmayan ya da savunma sonunda tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Öğrenci bu süre içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur. Jüri tarafından verilen düzeltme süresi uzatılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/4",
+          "alinti": "ek süre (düzeltme) kararı verilen öğrenciler, ek sürelerde (düzeltme süresinde) kayıtlarını yenilemek zorundadır"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
+        }
+      ]
+    },
+    "duzeltme.dr odtu-yonetmelik 45/5": {
+      "ozet": "Jüri düzeltme için en fazla altı ay verir; bu sürede aynı jüri önünde yeniden savunursunuz. Savunmazsanız ya da başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Süre uzatılamaz ve düzeltme kararından sonra dönem izni verilmez.",
+        "Düzeltme süresinde kaydınızı yenilemek zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/5",
+          "alinti": "Düzeltme süresi sonunda savunmasını yapmayan ya da savunma sonunda tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/5",
+          "alinti": "Öğrenci bu süre içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur. Jüri tarafından verilen düzeltme süresi uzatılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/4",
+          "alinti": "ek süre (düzeltme) kararı verilen öğrenciler, ek sürelerde (düzeltme süresinde) kayıtlarını yenilemek zorundadır"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
+        }
+      ]
+    },
+    "duzeltme.drl odtu-yonetmelik 45/5": "=duzeltme.dr odtu-yonetmelik 45/5",
+    "savunmaSonrasi.yl odtu-yonetmelik 34/7": {
+      "ozet": "Tezinizin onaylı kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Süre bitmeden başvurursanız enstitü yönetim kurulu onayıyla en fazla bir ay daha uzatılabilir.",
+        "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Benzerlik raporunu, yapay zekâ kullandıysanız etik beyan formunu da eklemelisiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/7",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/7",
+          "alinti": "Öğrencinin tez teslim süresi bitmeden önce yaptığı uzatma talebi, ilgili EABD’nin önerisi ve ilgili enstitü yönetim kurulunun onayı ile tez teslim süresi en fazla bir ay daha uzatılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/7",
+          "alinti": "benzerlik raporunu ve Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, ilgili etik beyan formu ile birlikte"
+        }
+      ]
+    },
+    "savunmaSonrasi.dr odtu-yonetmelik 45/6": {
+      "ozet": "Tezinizin onaylı kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Süre bitmeden başvurursanız enstitü yönetim kurulu onayıyla en fazla bir ay daha uzatılabilir.",
+        "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Benzerlik raporunu, yapay zekâ kullandıysanız etik beyan formunu da eklemelisiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/6",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/6",
+          "alinti": "Öğrencinin tez teslim süresi bitmeden önce yaptığı uzatma talebi, ilgili EABD’nin önerisi ve ilgili enstitü yönetim kurulunun onayı ile tez teslim süresi en fazla bir ay daha uzatılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/6",
+          "alinti": "benzerlik raporunu ve Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, ilgili etik beyan formu ile birlikte"
+        }
+      ]
+    },
+    "savunmaSonrasi.drl odtu-yonetmelik 45/6": "=savunmaSonrasi.dr odtu-yonetmelik 45/6",
+    "tezDili.yl odtu-yonetmelik 34/4": {
+      "ozet": "Yüksek lisans tezinizi İngilizce yazmanız zorunludur; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "5/1",
+          "alinti": "(1) Üniversitenin lisansüstü programlarında eğitim öğretim dili İngilizcedir."
+        }
+      ]
+    },
+    "tezDili.dr odtu-yonetmelik 45/3": {
+      "ozet": "Doktora tezinizi İngilizce yazmanız zorunludur; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "5/1",
+          "alinti": "(1) Üniversitenin lisansüstü programlarında eğitim öğretim dili İngilizcedir."
+        }
+      ]
+    },
+    "tezDili.drl odtu-yonetmelik 45/3": "=tezDili.dr odtu-yonetmelik 45/3",
+    "yapayZeka.yl odtu-yonetmelik 34/4-a": {
+      "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formu eklemelisiniz.",
+      "kosullar": [
+        "Form, savunmadan önce tez jürisi atanırken ve savunmadan sonra tezin son hâli teslim edilirken istenir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-a",
+          "alinti": "tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2",
+          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında;"
+        }
+      ]
+    },
+    "yapayZeka.dr odtu-yonetmelik 45/3-a": {
+      "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formu eklemelisiniz.",
+      "kosullar": [
+        "Form, savunmadan önce tez jürisi atanırken ve savunmadan sonra tezin son hâli teslim edilirken istenir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-a",
+          "alinti": "tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2",
+          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında;"
+        }
+      ]
+    },
+    "yapayZeka.drl odtu-yonetmelik 45/3-a": "=yapayZeka.dr odtu-yonetmelik 45/3-a",
+    "kayitDondurma.yl odtu-yonetmelik 48/1": {
+      "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde uzatılabilir. İzinli yarıyıllar program süresine ve azami süreye dâhil değildir.",
+      "kosullar": [
+        "Sağlık, askerlik, başka üniversitede eğitim gibi akademik, maddi ya da ailevi bir nedeniniz olmalı ve bunu belgelemelisiniz.",
+        "En geç o yarıyılın ders ekleme-bırakma süresi bitene kadar başvurmalısınız; beklenmedik durumlar bunun dışındadır.",
+        "Teziniz için düzeltme kararı verildiyse izin alamazsınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/3",
+          "alinti": "(3) İlgili yönetim kurulunca izinli sayılan yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "Zorunlu hallerde bu süre, izni veren ilgili yönetim kurulu tarafından uzatılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "sağlık, askerlik, yurt içi veya yurt dışı yükseköğretim kurumlarında eğitim"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "akademik, maddi ve ailevi nedenlerle"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/2",
+          "alinti": "(2) İzinli sayılmak isteyen öğrenci, mazeretini belirten belgeleri ile birlikte ilgili EABDB’ye en geç ilgili yarıyılın ders ekleme-bırakma süresi bitimine kadar başvurur."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/2",
+          "alinti": "Beklenmedik durumlar dışında ders ekleme-bırakma süresi bittikten sonra yapılacak başvurular işleme konulmaz."
+        }
+      ]
+    },
+    "kayitDondurma.dr odtu-yonetmelik 48/1": {
+      "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde uzatılabilir. İzinli yarıyıllar program süresine ve azami süreye dâhil değildir.",
+      "kosullar": [
+        "Sağlık, askerlik, başka üniversitede eğitim gibi akademik, maddi ya da ailevi bir nedeniniz olmalı ve bunu belgelemelisiniz.",
+        "En geç o yarıyılın ders ekleme-bırakma süresi bitene kadar başvurmalısınız; beklenmedik durumlar bunun dışındadır.",
+        "Teziniz için düzeltme kararı verildiyse izin alamazsınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/3",
+          "alinti": "(3) İlgili yönetim kurulunca izinli sayılan yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "Zorunlu hallerde bu süre, izni veren ilgili yönetim kurulu tarafından uzatılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "sağlık, askerlik, yurt içi veya yurt dışı yükseköğretim kurumlarında eğitim"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "akademik, maddi ve ailevi nedenlerle"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/2",
+          "alinti": "(2) İzinli sayılmak isteyen öğrenci, mazeretini belirten belgeleri ile birlikte ilgili EABDB’ye en geç ilgili yarıyılın ders ekleme-bırakma süresi bitimine kadar başvurur."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/2",
+          "alinti": "Beklenmedik durumlar dışında ders ekleme-bırakma süresi bittikten sonra yapılacak başvurular işleme konulmaz."
+        }
+      ]
+    },
+    "kayitDondurma.drl odtu-yonetmelik 48/1": "=kayitDondurma.dr odtu-yonetmelik 48/1"
+  },
+  "tarama": [
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "df4f9b880584",
+      "bas": "(7) Lisans derecesiyle doktora programına başvuranların lisa",
+      "disi": "kabul/başvuru koşulu"
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "8be549f30d43",
+      "bas": "(7) Bilimsel hazırlık öğrencilerinin lisansüstü bilimsel haz",
+      "disi": "bilimsel hazırlık programı"
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "451593b3ab24",
+      "bas": "(8) Bilimsel hazırlık programı kayıt formunda belirtilen bil",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "f1d236467312",
+      "bas": "İlişik kesilmesi MADDE 27- (1) Aşağıdaki durumlar gerçekleşt",
+      "hucre": [
+        "dersSuresi.yl",
+        "dersSuresi.dr",
+        "dersSuresi.drl",
+        "azamiSure.yl",
+        "azamiSure.dr",
+        "azamiSure.drl",
+        "tezIzleme.dr",
+        "tezIzleme.drl"
+      ]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "4ee91c1dd552",
+      "bas": "tezli yüksek lisans ve doktora programlarında dört yarıyılda",
+      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "c07b56b27ef3",
+      "bas": "(5) Dört yarıyıl sonunda EABD tarafından belirlenen ders yük",
+      "hucre": ["dersSuresi.yl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "56f33f76a886",
+      "bas": "Azami süre sonunda tez savunmasına girmeyen öğrencinin progr",
+      "hucre": ["azamiSure.yl", "azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "d542c6c5a097",
+      "bas": "(3) Azami süre içinde tez ve/veya teze ilişkin derslerden üs",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "510e5c4b73db",
+      "bas": "Tezi başarısız bulunarak reddedilen öğrencinin programla ili",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "05685788a66b",
+      "bas": "Düzeltme süresi sonunda savunmasını yapmayan ya da savunma s",
+      "hucre": ["duzeltme.yl", "duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "0aef4e4765f8",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine get",
+      "hucre": ["savunmaSonrasi.yl", "savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "5ef5fe3ecd1b",
+      "bas": "Bu süre sonunda başarısız olan öğrencinin ise programla iliş",
+      "hucre": ["teslimSavunma.yl", "teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "8b550c5c11bb",
+      "bas": "(3) Üç yarıyıl sonunda EABD tarafından belirlenen ders yükün",
+      "disi": "tezsiz program"
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "d9e7db9e6872",
+      "bas": "(4) Tezsiz yüksek lisans programı derslerini en az 3,00 gene",
+      "disi": "tezsiz program"
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "9df3449dd684",
+      "bas": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "1a0b114ec5a9",
+      "bas": "(2) DYS’ye girebilmek için öğrencinin derslerini, etik ve se",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "d38811c6b0ce",
+      "bas": "Bu dersleri azami sürenin sonunda başarı ile tamamlayamayan ",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl", "teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "27f25a5443ac",
+      "bas": "Bu sınavda da başarısız olan öğrencinin programla ilişiği ke",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "629f6fb53a29",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin program il",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "f95bb04a39e0",
+      "bas": "Komite tarafından üst üste iki kez veya aralıklı olarak üç k",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "ab97cda2ff4b",
+      "bas": "Tez savunma sınavında jüri tarafından başarısız bulunarak te",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "odtu-yonetmelik",
+      "ozu": "f392b912efe5",
+      "bas": "Öğrencilere yapılacak bilgilendirmeler MADDE 50- (1) Lisansü",
+      "disi": "ilişik kesme işleminin sisteme işlenmesi, koşul koymuyor"
+    }
+  ]
+}

@@ -1,0 +1,1134 @@
+{
+  "tek": {
+    "b yayinSarti.dr kocaeli-yonetmelik 36/3-a": "Fen ve mühendislik kaydının (36/3) özetine ve koşullarına işlendi.",
+    "b yayinSarti.dr kocaeli-yonetmelik 36/5-a": "Sosyal bilimler kaydının (36/5) özetine ve koşullarına işlendi.",
+    "b yayinSarti.drl kocaeli-yonetmelik 36/3-a": "Fen ve mühendislik kaydının (36/3) özetine ve koşullarına işlendi.",
+    "b yayinSarti.drl kocaeli-yonetmelik 36/5-a": "Sosyal bilimler kaydının (36/5) özetine ve koşullarına işlendi.",
+    "a juri.yl kocaeli-yonetmelik 24/4": "Aynı hücredeki jüri kaydının özetinde zaten söyleniyor.",
+    "a juri.dr kocaeli-yonetmelik 36/6": "Aynı hücredeki jüri kaydının özetinde zaten söyleniyor.",
+    "a juri.drl kocaeli-yonetmelik 36/6": "Aynı hücredeki jüri kaydının özetinde zaten söyleniyor."
+  },
+  "kayitlar": {
+    "dersSuresi.yl kocaeli-yonetmelik 22/2": {
+      "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonunda başarıyla tamamlayamazsanız ya da üniversitenin öngördüğü başarı koşullarını yerine getiremezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yönetmelik bu başarı koşullarının neler olduğunu yazmıyor; enstitünüze sorun.",
+        "Bir dersten başarılı sayılmak için en az CB (75/100) almanız gerekir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "22/2",
+          "alinti": "veya bu süre içerisinde Üniversitenin ön gördüğü başarı koşullarını/ölçütlerini yerine getiremeyen"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "22/2",
+          "alinti": "öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/11-a",
+          "alinti": "Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+        }
+      ]
+    },
+    "dersSuresi.dr kocaeli-yonetmelik 31/2": {
+      "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlayamazsanız ya da üniversitenin öngördüğü en az genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yönetmelik bu ortalamanın kaç olduğunu yazmıyor; enstitünüze sorun.",
+        "Bir dersten başarılı sayılmak için en az CB (75/100) almanız gerekir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/2",
+          "alinti": "Bu süre içerisinde kredili derslerini başarı ile tamamlayamayan veya Üniversitenin ön gördüğü en az genel not ortalamasını sağlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/11-a",
+          "alinti": "Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+        }
+      ]
+    },
+    "dersSuresi.drl kocaeli-yonetmelik 31/2": {
+      "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlayamazsanız ya da üniversitenin öngördüğü en az genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yönetmelik bu ortalamanın kaç olduğunu yazmıyor; enstitünüze sorun.",
+        "Bir dersten başarılı sayılmak için en az CB (75/100) almanız gerekir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/2",
+          "alinti": "Bu süre içerisinde kredili derslerini başarı ile tamamlayamayan veya Üniversitenin ön gördüğü en az genel not ortalamasını sağlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/11-a",
+          "alinti": "Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır."
+        }
+      ]
+    },
+    "normalSure.yl kocaeli-yonetmelik 22/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç en az dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+      "kosullar": [
+        "Dördüncü yarıyıl sonunda mezun olmak için kredili dersleri ve semineri bitirmeli, tezde en az bir dönem geçirmeli ve 120 AKTS sağlamalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Dördüncü yarıyıl sonunda mezun olmak isteyen öğrencilerin kayıtlı olduğu programın öğretim planında yer alan kredili derslerini ve seminer dersini başarı ile tamamlaması, tezde en az bir dönem süre geçirmesi ve toplamda 120 AKTS kredinin sağlanması durumunda mezuniyetleri yapılabilir."
+        }
+      ]
+    },
+    "normalSure.dr kocaeli-yonetmelik 31/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır."
+    },
+    "normalSure.drl kocaeli-yonetmelik 31/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/1",
+          "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+        }
+      ]
+    },
+    "azamiSure.yl kocaeli-yonetmelik 22/1": {
+      "ozet": "Programı, bilimsel hazırlık hariç en çok altı yarıyılda tamamlamalısınız. Bu sürede tezinizde başarısız olur ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+        "Bilimsel hazırlığa alındıysanız bunu size tanınan sürede başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Tezli yüksek lisans programının süresi, bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "22/2",
+          "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "12/2",
+          "alinti": "Bilimsel hazırlık programını tamamlayamayan adayların enstitü ile ilişkileri kesilir."
+        }
+      ]
+    },
+    "azamiSure.dr kocaeli-yonetmelik 31/1": {
+      "ozet": "Programı, bilimsel hazırlık hariç en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+        "Bilimsel hazırlığa alındıysanız bunu size tanınan sürede başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/1",
+          "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/1",
+          "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/3",
+          "alinti": "tez çalışmasını birinci fıkrada belirtilen azami on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "12/2",
+          "alinti": "Bilimsel hazırlık programını tamamlayamayan adayların enstitü ile ilişkileri kesilir."
+        }
+      ]
+    },
+    "azamiSure.drl kocaeli-yonetmelik 31/1": {
+      "ozet": "Programı, bilimsel hazırlık hariç en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+        "Bilimsel hazırlığa alındıysanız bunu size tanınan sürede başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/1",
+          "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/1",
+          "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "31/3",
+          "alinti": "tez çalışmasını birinci fıkrada belirtilen azami on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "12/2",
+          "alinti": "Bilimsel hazırlık programını tamamlayamayan adayların enstitü ile ilişkileri kesilir."
+        }
+      ]
+    },
+    "danismanAtama.yl kocaeli-yonetmelik 23/1": {
+      "ozet": "Tez danışmanınız en geç birinci yarıyılın sonunda enstitüye önerilir."
+    },
+    "danismanAtama.dr kocaeli-yonetmelik 32/1": {
+      "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar atanır."
+    },
+    "danismanAtama.drl kocaeli-yonetmelik 32/1": "=danismanAtama.dr kocaeli-yonetmelik 32/1",
+    "tezKonusu.yl kocaeli-yonetmelik 23/1": {
+      "ozet": "Danışmanınız, birlikte hazırladığınız tez konusunu teze yazıldığınız yarıyılın başında anabilim dalı kuruluna sunar.",
+      "kosullar": ["Tez çalışmasına kayıt yaptırmak için 40 AKTS ders yükünü başarmış olmanız gerekir."],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "21/1",
+          "alinti": "Öğrenci, tezli yüksek lisans programında 40 AKTS ders yükünü başardıktan sonra tez çalışmasına kayıt yaptırabilir."
+        }
+      ]
+    },
+    "tezOnerisi.dr kocaeli-yonetmelik 35/1": {
+      "ozet": "Yeterlikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz. Reddedilirse bir hakkınız daha vardır; öneriniz yine reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız.",
+        "İkinci savunma, aynı danışmanla devam ederseniz üç ay, danışman veya konu değiştirirseniz altı ay içindedir.",
+        "Düzeltme istenirse bir ay süreniz vardır; sonunda kabul ya da ret kararı verilir.",
+        "Yazılı raporu savunmadan en az on beş gün önce komite üyelerine ve enstitüye vermelisiniz.",
+        "Yeni öneri nedeniyle öğrenim süreniz uzatılmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/3",
+          "alinti": "Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmediği için başarısız sayılan veya tez önerisi reddedilen öğrenci, bir kez daha yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/3",
+          "alinti": "Programa aynı danışmanla devam etmek isteyen bir öğrenci üç ay içinde; danışman ve/veya tez konusunu değiştiren öğrenci ise altı ay içinde, tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/2",
+          "alinti": "Düzeltme için bir ay süre verilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/1",
+          "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az onbeş gün önce, komite üyelerine ve enstitü müdürlüğüne verir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/5",
+          "alinti": "Yeni tez önerisinin kabulü ile ilgili işlemlerden dolayı, öğrencinin öğrenim süresi ile ilgili herhangi bir uzatma yapılmaz."
+        }
+      ]
+    },
+    "tezOnerisi.drl kocaeli-yonetmelik 35/1": "=tezOnerisi.dr kocaeli-yonetmelik 35/1",
+    "seminer.yl kocaeli-yonetmelik 21/1": {
+      "ozet": "Programda bir seminer zorunludur; başarılı veya başarısız olarak değerlendirilir. Dört yarıyıl sonunda başarıyla tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Öğrencilik süreniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "21/1",
+          "alinti": "her öğrenci öğrencilik süresince en az dört seminer sunumuna dinleyici olarak katılmak zorundadır"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "22/2",
+          "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarı ile tamamlayamayan"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "22/2",
+          "alinti": "seminer dersini başarı ile tamamlayamayan veya bu süre içerisinde Üniversitenin ön gördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+        }
+      ],
+      "gerekce": {
+        "haric": "alıntı ders sayısına hangi derslerin girmediğini söylüyor, bu hücrenin konusu değil"
+      },
+      "sonuc": "ilisik-kesilir"
+    },
+    "seminer.dr kocaeli-yonetmelik 30/2": {
+      "ozet": "En az iki seminer almanız gerekir; en az birini ders aşamasında seçersiniz.",
+      "kosullar": [
+        "Öğrencilik süreniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "30/4",
+          "alinti": "Seminer derslerinin en az biri ders aşamasında seçilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "30/4",
+          "alinti": "her öğrenci öğrencilik süresince en az dört seminer sunumuna dinleyici olarak katılmak zorundadır"
+        }
+      ],
+      "gerekce": {
+        "haric": "alıntı ders sayısına hangi derslerin girmediğini söylüyor, bu hücrenin konusu değil"
+      }
+    },
+    "seminer.drl kocaeli-yonetmelik 30/3": {
+      "ozet": "İki seminer almanız gerekir; en az birini ders aşamasında seçersiniz.",
+      "kosullar": [
+        "Öğrencilik süreniz boyunca en az dört seminer sunumuna dinleyici olarak katılmanız da zorunludur."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "30/4",
+          "alinti": "Seminer derslerinin en az biri ders aşamasında seçilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "30/4",
+          "alinti": "her öğrenci öğrencilik süresince en az dört seminer sunumuna dinleyici olarak katılmak zorundadır"
+        }
+      ],
+      "gerekce": {
+        "haric": "alıntı ders sayısına hangi derslerin girmediğini söylüyor, bu hücrenin konusu değil"
+      }
+    },
+    "dersSayisi.yl kocaeli-yonetmelik 21/1": {
+      "ozet": "Seminer ile Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi dışında en az yedi ders almanız gerekir.",
+      "kosullar": [
+        "Araştırma ve yayın etiği dersini de almak ve başarmak zorundasınız.",
+        "Yedi dersin en az üçünü kayıtlı olduğunuz programdan almalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Ayrıca Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersini de almak ve başarmak zorundadır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "21/1",
+          "alinti": "Seminer ve Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersleri hariç olmak üzere, en az üçünü kabul edildiği lisansüstü programından almak zorundadır"
+        }
+      ]
+    },
+    "dersSayisi.dr kocaeli-yonetmelik 30/2": {
+      "ozet": "Seminer ile Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersi dışında en az yedi ders almanız gerekir.",
+      "kosullar": [
+        "Araştırma ve yayın etiği dersini de almak ve başarmak zorundasınız.",
+        "Yedi dersin en az üçünü kayıtlı olduğunuz programdan almalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Ayrıca Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersini de almak ve başarmak zorundadır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "30/2",
+          "alinti": "Seminer ve Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersleri hariç olmak üzere en az üçünü kabul edildiği lisansüstü programından almak zorundadır"
+        }
+      ]
+    },
+    "dersSayisi.drl kocaeli-yonetmelik 30/3": {
+      "ozet": "Seminerler ve uzmanlık alan dersi dışında on dört ders almanız gerekir.",
+      "kosullar": [
+        "Araştırma ve yayın etiği dersini de almak ve başarmak zorundasınız.",
+        "Derslerinizin en az üçünü kayıtlı olduğunuz programdan almalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Ayrıca Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği dersini de almak ve başarmak zorundadır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Öğrenci alacağı derslerin en az 3 tanesini kayıtlı olduğu lisansüstü programındaki derslerden almalıdır."
+        }
+      ]
+    },
+    "akts.yl kocaeli-yonetmelik 21/1": {
+      "ozet": "Program toplam en az 120 AKTS kredisinden oluşur.",
+      "gerekce": {
+        "haric": "alıntı ders sayısına hangi derslerin girmediğini söylüyor, bu hücrenin konusu değil"
+      }
+    },
+    "akts.dr kocaeli-yonetmelik 30/2": {
+      "ozet": "Program toplam en az 240 AKTS kredisinden oluşur.",
+      "gerekce": {
+        "haric": "alıntı ders sayısına hangi derslerin girmediğini söylüyor, bu hücrenin konusu değil"
+      }
+    },
+    "akts.drl kocaeli-yonetmelik 30/3": {
+      "ozet": "Program toplam en az 300 AKTS kredisinden oluşur.",
+      "gerekce": {
+        "haric": "alıntı ders sayısına hangi derslerin girmediğini söylüyor, bu hücrenin konusu değil"
+      }
+    },
+    "yeterlikSuresi.dr kocaeli-yonetmelik 33/2": {
+      "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur. Başarısız olursanız bir sonraki yarıyılda yeniden girersiniz; yine başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınava girmek için araştırma ve yayın etiği dersi dışında en az yedi dersi ve bir semineri başarıyla tamamlamış olmalısınız.",
+        "Fen ve mühendislik ile sosyal bilimlerde en az 60, sağlık bilimlerinde en az 90 AKTS sağlamış olmalısınız.",
+        "Yazılı ve sözlü sınavın her birinden en az CB (75/100) almalısınız.",
+        "Komite, sınavı başarsanız da ek ders isteyebilir; bu dersleri başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/7",
+          "alinti": "Doktora yeterlik sınavında başarısız olan öğrenci, başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda, tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/1-a",
+          "alinti": "a) Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği hariç en az yedi ders ve bir seminer çalışmasını başarıyla tamamlamış olması,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/1-b",
+          "alinti": "b) Fen ve Mühendislik Bilimleri alanı ile Sosyal Bilimler alanında en az 60 AKTS, Sağlık Bilimleri alanında ise en az 90 AKTS kredisini sağlamış olması,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/8",
+          "alinti": "Öğrenci ilgili enstitü kararıyla belirlenen dersleri başarmak zorundadır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/5",
+          "alinti": "yazılı ve sözlü sınavların her birinden, en az CB (75/100) harf notunu alması gerekir"
+        }
+      ]
+    },
+    "yeterlikSuresi.drl kocaeli-yonetmelik 33/2": {
+      "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur. Başarısız olursanız bir sonraki yarıyılda yeniden girersiniz; yine başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınava girmek için araştırma ve yayın etiği dersi dışında en az yedi dersi ve bir semineri başarıyla tamamlamış olmalısınız.",
+        "Fen ve mühendislik ile sosyal bilimlerde en az 60, sağlık bilimlerinde en az 90 AKTS sağlamış olmalısınız.",
+        "Yazılı ve sözlü sınavın her birinden en az CB (75/100) almalısınız.",
+        "Komite, sınavı başarsanız da ek ders isteyebilir; bu dersleri başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/7",
+          "alinti": "Doktora yeterlik sınavında başarısız olan öğrenci, başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda, tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/1-a",
+          "alinti": "a) Bilimsel Araştırma Teknikleri ile Araştırma ve Yayın Etiği hariç en az yedi ders ve bir seminer çalışmasını başarıyla tamamlamış olması,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/1-b",
+          "alinti": "b) Fen ve Mühendislik Bilimleri alanı ile Sosyal Bilimler alanında en az 60 AKTS, Sağlık Bilimleri alanında ise en az 90 AKTS kredisini sağlamış olması,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/8",
+          "alinti": "Öğrenci ilgili enstitü kararıyla belirlenen dersleri başarmak zorundadır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "33/5",
+          "alinti": "yazılı ve sözlü sınavların her birinden, en az CB (75/100) harf notunu alması gerekir"
+        }
+      ]
+    },
+    "tezIzleme.dr kocaeli-yonetmelik 35/4": {
+      "ozet": "Tez izleme komiteniz güz ve bahar yarıyıllarında, yılda iki kez toplanır. Üst üste iki ya da aralıklı üç yarıyıl rapor vermez veya başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yazılı raporu toplantıdan en az beş iş günü önce komite üyelerine ve enstitüye sunmalısınız.",
+        "Raporu teslim etmez ya da teslim edip sınavına girmezseniz o dönem başarısız sayılırsınız.",
+        "Sonuç tutanağını üç iş günü içinde enstitüye siz bildirirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/4",
+          "alinti": "Üst üste iki yarıyıl veya aralıklı olarak üç yarıyıl tez izleme faaliyet raporu vermeyen veya başarısız bulunan öğrencilerin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/4",
+          "alinti": "Öğrenci, toplantı tarihinden en az beş iş günü önce, izleme komitesi üyelerine ve enstitü müdürlüğüne yazılı bir rapor sunar."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/4",
+          "alinti": "sonuç bir tutanakla öğrenci tarafından üç iş günü içerisinde mesai bitimine kadar enstitü müdürlüğüne bildirilir"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "35/4",
+          "alinti": "Tez izleme raporunu enstitüye teslim etmeyen veya teslim edip sınavına girmeyen öğrencinin o döneme ait tez çalışması başarısız kabul edilir."
+        }
+      ]
+    },
+    "tezIzleme.drl kocaeli-yonetmelik 35/4": "=tezIzleme.dr kocaeli-yonetmelik 35/4",
+    "tezIzlemeRaporu.dr kocaeli-yonetmelik 36/1": {
+      "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulması gerekir."
+    },
+    "tezIzlemeRaporu.drl kocaeli-yonetmelik 36/1": "=tezIzlemeRaporu.dr kocaeli-yonetmelik 36/1",
+    "yayinSarti.yl kocaeli-yonetmelik 24/3": {
+      "ozet": "Tez teslimi ve savunma için, ilk yazar olduğunuz ve danışmanınızın da yazarları arasında bulunduğu en az bir makale, bildiri veya patent gerekir; biri yeter.",
+      "kosullar": [
+        "Makale ilgili alanda olmalı; hakemli dergide yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
+        "Bildiri sunulmuş, patent tescil edilmiş olmalıdır.",
+        "Yayını yüksek lisans eğitiminiz sırasında yapmış olmalısınız.",
+        "Bu kural 18.9.2023 ve sonrasında kayıt olanlar içindir; daha önce kayıt olduysanız eski yönetmeliğin kuralı uygulanır, enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/3",
+          "alinti": "Yüksek lisans tezinin teslim edilebilmesi ve tez savunma sınavına girilebilmesi için, yüksek lisans eğitim sürecinde"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır."
+        }
+      ]
+    },
+    "yayinSarti.dr kocaeli-yonetmelik 36/3": {
+      "ozet": "Tez teslimi ve savunma için SCI-Expanded, SSCI veya AHCI dizinli dergide, ilk yazar olduğunuz ve danışmanınızın da yazar olduğu en az bir araştırma makalesi ile buna ek bir çalışma daha gerekir.",
+      "kosullar": [
+        "Makale yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
+        "Ek çalışma ESCI/TR Dizin makalesi, sözlü sunulmuş tam metin bildiri, tescilli patent ya da onaylı dış fonlu Ar-Ge projesinde bir yıl görevdir; biri yeter.",
+        "Ek makalede ve bildiride de siz ilk yazar, danışmanınız yazar olmalıdır; ek makale yayımlanmış ya da kabul edilip DOI almış olmalıdır.",
+        "SCI-Expanded, SSCI veya AHCI dizinli, aynı nitelikte birden fazla yayınınız varsa ek çalışmadan muafsınız.",
+        "Çalışmalar doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapılmış olmalıdır.",
+        "Bu kural 18.9.2023 ve sonrasında kayıt olanlar içindir; daha önce kayıt olduysanız eski yönetmeliğin kuralı uygulanır, enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/3",
+          "alinti": "Fen ve Mühendislik Bilimleri alanlarında öğrencinin doktora tezini teslim edebilmesi ve savunma sınavına girebilmesi için, doktora eğitimi sürecinde doktora tezi ile ilgili alanda;"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/3-b",
+          "alinti": "1) ESCI veya TR-DİZİN tarafından taranan dergilerde öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir makalesi,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/3-b",
+          "alinti": "2) Ulusal/uluslararası bilimsel toplantılarda sözlü olarak sunulan, öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı tam metni yayınlanmış bildirisi,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/3-b",
+          "alinti": "4) Kapsamı Senato tarafından uygun görülen dış kaynaklı olarak fonlanan Ar-Ge projelerinde en az bir yıl süreyle görev almış olması,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/3-c",
+          "alinti": "c) (a) bendinde belirtilen niteliklere sahip birden fazla yayını olan öğrenciler, (b) bendinden muaftır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır."
+        }
+      ],
+      "gerekce": {
+        "2": "metin iki değil birden fazla yayın der, koşullarda böyle söylendi",
+        "hakemli": "öteki alanların kayıtlarından geliyor, bu alanın kuralında yok"
+      }
+    },
+    "yayinSarti.dr kocaeli-yonetmelik 36/4": {
+      "ozet": "Tez teslimi ve savunma için metin dört çalışma sayar: dizinli araştırma makalesi, makale başvurusu, hakemli dergi çalışması ve bildiri. \"Biri yeter\" demez; hepsi aranıyor olabilir, enstitünüze sorun.",
+      "kosullar": [
+        "Makale SCI-Expanded, ESCI, SSCI veya AHCI dizinli dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
+        "Başvuru, ESCI veya SCI-Expanded dizinli bir dergiye yapılmış en az bir araştırma makalesidir.",
+        "Üçüncü çalışma, SCI dizini dışındaki hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
+        "Bildirinin tam metni veya özeti bildiri kitapçığında yayımlanmış olmalıdır.",
+        "Çalışmalar doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapılmış olmalıdır.",
+        "Bu kural 18.9.2023 ve sonrasında kayıt olanlar içindir; daha önce kayıt olduysanız eski yönetmeliğin kuralı uygulanır, enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/4",
+          "alinti": "(4) Sağlık Bilimleri alanlarında öğrencinin doktora tezini teslim edebilmesi ve savunma sınavına girebilmesi için, doktora eğitimi sürecinde doktora tezi ile ilgili alanda;"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/4-b",
+          "alinti": "b) ESCI veya SCI-Expanded indeksli dergilerde yayımlanmak üzere başvurusu yapılmış en az bir araştırma makalesi,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/4-c",
+          "alinti": "c) Ulusal/uluslararası SCI indeks dışı hakemli dergilerde yayımlanmış veya yayına kabul edilmiş en az bir çalışması,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/4-ç",
+          "alinti": "ç) Ulusal/uluslararası bilimsel toplantılarda sunulan tam metni veya özeti matbu veya elektronik olarak bildiri kitapçığında yayınlanmış çalışması olması,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır."
+        }
+      ]
+    },
+    "yayinSarti.dr kocaeli-yonetmelik 36/5": {
+      "ozet": "Tez teslimi ve savunma için ilk yazar olduğunuz SSCI, ESCI veya AHCI dizinli en az bir araştırma makalesi ile yine ilk yazar olduğunuz, sözlü sunulmuş, tam metni yayımlanmış bir bildiri birlikte gerekir.",
+      "kosullar": [
+        "Makale yayımlanmış ya da yayına kabul edilip DOI almış olmalıdır.",
+        "Bu dizinlerde ilk yazar olduğunuz birden fazla yayınınız varsa bildiriden muafsınız.",
+        "Çalışmalar doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapılmış olmalıdır.",
+        "Bu kural 18.9.2023 ve sonrasında kayıt olanlar içindir; daha önce kayıt olduysanız eski yönetmeliğin kuralı uygulanır, enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/5",
+          "alinti": "(5) Sosyal Bilimler alanlarında (anasanat dalları hariç olmak üzere) öğrencinin doktora tezini teslim edebilmesi ve savunma sınavına girebilmesi için, doktora eğitimi sürecinde doktora tezi ile ilgili alanda;"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/5",
+          "alinti": "SSCI, ESCI veya AHCI indekslerinde taranan dergilerde ilk yazarı olduğu birden fazla yayına sahip olan öğrenciler bildiri koşulundan muaftır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin yayımı tarihinden önce kayıt olan öğrenciler için 54 üncü maddeyle yürürlükten kaldırılan Kocaeli Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinin 24 üncü maddesinin ikinci fıkrası, 36 ncı maddesinin ikinci, üçüncü ve dördüncü fıkraları uygulanır."
+        }
+      ],
+      "gerekce": {
+        "2": "metin iki değil birden fazla yayın der, koşullarda böyle söylendi",
+        "hakemli": "öteki alanların kayıtlarından geliyor, bu alanın kuralında yok",
+        "danisman": "metin sosyal bilimlerde danışmanın yazar olmasını aramıyor"
+      }
+    },
+    "yayinSarti.drl kocaeli-yonetmelik 36/3": "=yayinSarti.dr kocaeli-yonetmelik 36/3",
+    "yayinSarti.drl kocaeli-yonetmelik 36/4": "=yayinSarti.dr kocaeli-yonetmelik 36/4",
+    "yayinSarti.drl kocaeli-yonetmelik 36/5": "=yayinSarti.dr kocaeli-yonetmelik 36/5",
+    "teslimSavunma.yl kocaeli-yonetmelik 24/5": {
+      "ozet": "Savunma, tezin jüri üyelerine tesliminden itibaren en geç bir ay içinde yapılır. Teziniz reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tezle birlikte danışmanınızın \"savunulabilir\" beyanı ve enstitünün sınırları içinde kalan benzerlik raporu teslim edilir.",
+        "Reddedilirse ve anabilim dalınızda tezsiz program varsa, ücretini ödeyip bir yarıyıl ek sürede tezsiz yüksek lisans diploması alabilirsiniz.",
+        "Bu ek sürede gerekli koşulları sağlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/7",
+          "alinti": "Tezi reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/1-a",
+          "alinti": "a) Danışmanın tezin savunulabilir olduğuna ilişkin beyanını içeren tez teslim belgesi,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/1-b",
+          "alinti": "benzerlik oranının enstitü tarafından belirlenmiş sınırlar dâhilinde olduğunu gösteren"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/10",
+          "alinti": "(10) Tezi reddedilen öğrencinin talepte bulunması ve ilgili anabilim dalı tezsiz yüksek lisans programı olması halinde, tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmesi için öğrenim ücretlerini ödemek şartıyla bir yarıyıl ek süre verilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/10",
+          "alinti": "Aksi takdirde öğrencilerin Üniversite ile ilişiği kesilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "ücret ödeme koşulu ikinci maddede söylendi"
+      }
+    },
+    "teslimSavunma.yl kocaeli-yonetmelik 24/5 #2": {
+      "ozet": "Savunma, tezin jüri üyelerine tesliminden itibaren beş iş gününden önce yapılamaz."
+    },
+    "teslimSavunma.dr kocaeli-yonetmelik 36/7": {
+      "ozet": "Savunma, tezin jüri üyelerine tesliminden itibaren en geç bir ay içinde yapılır. Teziniz reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tezin sonuçlanması için en az üç başarılı tez izleme raporunuz olmalıdır.",
+        "Pedagojik formasyon derslerini tez tesliminden önce başarmış olmanız gerekir.",
+        "Tezle birlikte danışmanınızın \"savunulabilir\" beyanı ve enstitünün sınırları içinde kalan benzerlik raporu teslim edilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/9",
+          "alinti": "Tezi reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/1",
+          "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulması gerekir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "30/6",
+          "alinti": "Doktora programının azami süresi içerisinde, tez teslimi öncesi pedagojik formasyon kapsamında verilen derslerin başarılması gerekir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/1-a",
+          "alinti": "a) Danışmanın tezin savunulabilir olduğuna ilişkin beyanını içeren tez teslim belgesi,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/1-b",
+          "alinti": "benzerlik oranının enstitü tarafından belirlenmiş sınırlar dâhilinde olduğunu gösteren"
+        }
+      ]
+    },
+    "teslimSavunma.dr kocaeli-yonetmelik 36/7 #2": {
+      "ozet": "Savunma, jüri kararı anabilim dalınıza bildirildikten sonra beş iş gününden erken yapılamaz.",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/7",
+          "alinti": "Enstitü Yönetim Kurulunun tez sınav jürisi ile ilgili kararı anabilim/anasanat dalına bildirildikten sonra, beş iş gününden erken olmamak koşuluyla"
+        }
+      ]
+    },
+    "teslimSavunma.drl kocaeli-yonetmelik 36/7": {
+      "ozet": "Savunma, tezin jüri üyelerine tesliminden itibaren en geç bir ay içinde yapılır. Teziniz reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tezin sonuçlanması için en az üç başarılı tez izleme raporunuz olmalıdır.",
+        "Pedagojik formasyon derslerini tez tesliminden önce başarmış olmanız gerekir.",
+        "Tezle birlikte danışmanınızın \"savunulabilir\" beyanı ve enstitünün sınırları içinde kalan benzerlik raporu teslim edilir.",
+        "Tezde başarılı olamazsanız, tezsiz yüksek lisansın yükümlülüklerini yerine getirmişseniz isteğinizle tezsiz yüksek lisans diploması alırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/9",
+          "alinti": "Tezi reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/1",
+          "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç başarılı tez izleme raporu sunulması gerekir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "30/6",
+          "alinti": "Doktora programının azami süresi içerisinde, tez teslimi öncesi pedagojik formasyon kapsamında verilen derslerin başarılması gerekir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/1-a",
+          "alinti": "a) Danışmanın tezin savunulabilir olduğuna ilişkin beyanını içeren tez teslim belgesi,"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/1-b",
+          "alinti": "benzerlik oranının enstitü tarafından belirlenmiş sınırlar dâhilinde olduğunu gösteren"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/12",
+          "alinti": "Lisans derecesi ile doktora programına kabul edilmiş olanlardan tezde başarılı olamayanlara, bu Yönetmeliğin tezsiz yüksek lisans ile ilgili maddelerinde öngörülen yükümlülükleri yerine getirmiş olmak kaydıyla ve talepleri halinde tezsiz yüksek lisans diploması verilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "yerine getirmişseniz diye söylendi"
+      }
+    },
+    "teslimSavunma.drl kocaeli-yonetmelik 36/7 #2": "=teslimSavunma.dr kocaeli-yonetmelik 36/7 #2",
+    "juri.yl kocaeli-yonetmelik 24/4": {
+      "ozet": "Jüriniz danışmanınız dahil en az üç asıl üyeden oluşur, biri kurum dışındandır; ikinci danışmanınız jüride yer alırsa en az beş asıl üye gerekir."
+    },
+    "juri.dr kocaeli-yonetmelik 36/6": {
+      "ozet": "Jüriniz beş kişidir, danışmanın oy hakkı yoksa altı; en az ikisi kurum dışındandır ve üçü tez izleme komitenizdendir.",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/6",
+          "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kurum dışından öğretim üyesi olmak üzere, beş kişiden oluşur."
+        }
+      ]
+    },
+    "juri.drl kocaeli-yonetmelik 36/6": "=juri.dr kocaeli-yonetmelik 36/6",
+    "duzeltme.yl kocaeli-yonetmelik 24/9": {
+      "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç üç ay içinde aynı jüri önünde yeniden savunursunuz. Savunmaya girmezseniz ya da yine başarısız olursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/9",
+          "alinti": "Belirtilen süre içerisinde yeniden savunma sınavına girmeyen veya savunma sınavında başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/10",
+          "alinti": "Tezi reddedilen öğrencinin talepte bulunması ve ilgili anabilim dalı tezsiz yüksek lisans programı olması halinde"
+        }
+      ],
+      "kosullar": [
+        "Reddedilirse ve anabilim dalınızda tezsiz program varsa, ücretini ödeyip bir yarıyıl ek sürede tezsiz yüksek lisans diploması alabilirsiniz."
+      ]
+    },
+    "duzeltme.dr kocaeli-yonetmelik 36/11": {
+      "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç altı ay içinde aynı jüri önünde yeniden savunursunuz. Savunmaya girmezseniz ya da yine başarısız olursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/12",
+          "alinti": "(12) Belirtilen süre içerisinde yeniden savunma sınavına girmeyen veya savunma sınavında başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        }
+      ]
+    },
+    "duzeltme.drl kocaeli-yonetmelik 36/11": {
+      "ozet": "Düzeltme kararı verilirse tezinizi ilk savunmadan itibaren en geç altı ay içinde aynı jüri önünde yeniden savunursunuz. Savunmaya girmezseniz ya da yine başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "İlişiğiniz kesilirse, tezsiz yüksek lisansın yükümlülüklerini yerine getirmişseniz isteğinizle tezsiz yüksek lisans diploması alırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/12",
+          "alinti": "(12) Belirtilen süre içerisinde yeniden savunma sınavına girmeyen veya savunma sınavında başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/12",
+          "alinti": "Lisans derecesi ile doktora programına kabul edilmiş olanlardan tezde başarılı olamayanlara, bu Yönetmeliğin tezsiz yüksek lisans ile ilgili maddelerinde öngörülen yükümlülükleri yerine getirmiş olmak kaydıyla ve talepleri halinde tezsiz yüksek lisans diploması verilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "yerine getirmişseniz diye söylendi"
+      }
+    },
+    "tezDili.yl kocaeli-yonetmelik 21/4": {
+      "ozet": "Tezinizi Türkçe ya da İngilizce yazabilirsiniz."
+    },
+    "tezDili.dr kocaeli-yonetmelik 30/9": {
+      "ozet": "Tezinizi Türkçe ya da İngilizce yazabilirsiniz."
+    },
+    "tezDili.drl kocaeli-yonetmelik 30/9": "=tezDili.dr kocaeli-yonetmelik 30/9",
+    "kayitDondurma.yl kocaeli-yonetmelik 49/3": {
+      "ozet": "Sağlık raporuyla en çok iki, eğitim, araştırma, görevlendirme gibi nedenlerle en çok iki yarıyıl izin alabilirsiniz; askerlikte süresi kadar. İzin, normal öğretim süresinden sayılmaz.",
+      "kosullar": [
+        "Sağlık raporu öğretim dönemini kapsamalı ve en az iki aylık olmalıdır.",
+        "Eğitim, araştırma, yurt dışı gibi nedenleri ders başlangıcından itibaren on beş gün içinde belgelemelisiniz.",
+        "Ara verme nedeniniz bitince on gün içinde yazılı başvurmazsanız izniniz iptal edilir ve geçen süre öğrenim sürenizden sayılır.",
+        "İzin süresince derslere, sınavlara ve tez savunmasına giremezsiniz; girseniz de geçersiz sayılır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/3-b",
+          "alinti": "her yarıyılın ders başlangıcından itibaren on beş gün içerisinde belgelendirmek şartı ile eğitim, öğretim, araştırma, görevlendirme, yurt dışına çıkma ve/veya benzeri nedenlerle, en çok iki yarıyıla kadar"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/3-c",
+          "alinti": "c) Öğrenim süresi içinde askere gitmek isteyen öğrencilere, askerlik süresi kadar."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/6",
+          "alinti": "geçerli nedenleri ortadan kalktıktan sonra, on gün içinde duruma ilişkin belgelerle birlikte, öğrenimlerine kaldıkları yerden devam etmek üzere, enstitüye yazılı olarak başvurmaları gerekir"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/6",
+          "alinti": "Başvurunun süresi içinde yapılmaması ya da belgelerin Enstitü Yönetim Kurulunca yeterli görülmemesi durumunda öğrenime ara verme süresi iptal edilir. Verilen süre, öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/4",
+          "alinti": "raporlu ya da mazeretli veya öğrenimine ara verilen süre içinde derslere veya ders sınavlarına ya da tez savunma sınavlarına giremez. Bu süre içinde girilen dersler ve ders sınavları ile yapılan tez savunma sınavları geçersiz sayılır."
+        }
+      ]
+    },
+    "kayitDondurma.dr kocaeli-yonetmelik 49/3": {
+      "ozet": "Sağlık raporuyla en çok iki, eğitim, araştırma, görevlendirme gibi nedenlerle en çok iki yarıyıl izin alabilirsiniz; askerlikte süresi kadar. İzin, normal öğretim süresinden sayılmaz.",
+      "kosullar": [
+        "Sağlık raporu öğretim dönemini kapsamalı ve en az iki aylık olmalıdır.",
+        "Eğitim, araştırma, yurt dışı gibi nedenleri ders başlangıcından itibaren on beş gün içinde belgelemelisiniz.",
+        "Ara verme nedeniniz bitince on gün içinde yazılı başvurmazsanız izniniz iptal edilir ve geçen süre öğrenim sürenizden sayılır.",
+        "İzin süresince derslere, sınavlara ve tez savunmasına giremezsiniz; girseniz de geçersiz sayılır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/3-b",
+          "alinti": "her yarıyılın ders başlangıcından itibaren on beş gün içerisinde belgelendirmek şartı ile eğitim, öğretim, araştırma, görevlendirme, yurt dışına çıkma ve/veya benzeri nedenlerle, en çok iki yarıyıla kadar"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/3-c",
+          "alinti": "c) Öğrenim süresi içinde askere gitmek isteyen öğrencilere, askerlik süresi kadar."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/6",
+          "alinti": "geçerli nedenleri ortadan kalktıktan sonra, on gün içinde duruma ilişkin belgelerle birlikte, öğrenimlerine kaldıkları yerden devam etmek üzere, enstitüye yazılı olarak başvurmaları gerekir"
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/6",
+          "alinti": "Başvurunun süresi içinde yapılmaması ya da belgelerin Enstitü Yönetim Kurulunca yeterli görülmemesi durumunda öğrenime ara verme süresi iptal edilir. Verilen süre, öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "49/4",
+          "alinti": "raporlu ya da mazeretli veya öğrenimine ara verilen süre içinde derslere veya ders sınavlarına ya da tez savunma sınavlarına giremez. Bu süre içinde girilen dersler ve ders sınavları ile yapılan tez savunma sınavları geçersiz sayılır."
+        }
+      ]
+    },
+    "kayitDondurma.drl kocaeli-yonetmelik 49/3": "=kayitDondurma.dr kocaeli-yonetmelik 49/3"
+  },
+  "tarama": [
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "c427bc41ae33",
+      "bas": "(4) Lisans diploması ile doktora programına başvuranların, b",
+      "disi": "kabul/başvuru: lisans diplomasıyla doktoraya başvuru koşulu"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "13bbe5320976",
+      "bas": "a) Başvuru tarihinde, genel not ortalamasının yüksek lisans ",
+      "disi": "yatay geçiş başvurusunun kabul koşulu"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "3cfa1b9c18b9",
+      "bas": "Puan Yarıyıl Ders Notu Katsayı 90-100 AA 4,0 85-89 BA 3,5 80",
+      "disi": "harf notu tablosu, ders geçme notu"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "e7b8c1e542db",
+      "bas": "azami süreler içerisinde ise tez çalışmasında başarısız olan",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "5299b6688f97",
+      "bas": "Tezi reddedilen öğrencinin Üniversite ile ilişiği kesilir.",
+      "hucre": ["teslimSavunma.yl", "teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "3ba28c40b5a3",
+      "bas": "Belirtilen süre içerisinde yeniden savunma sınavına girmeyen",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "1e7588eb467c",
+      "bas": "Aksi takdirde öğrencilerin Üniversite ile ilişiği kesilir.",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "a82f2a230581",
+      "bas": "(2) Birinci fıkrada belirtilen süre içerisinde tezini teslim",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "5130ef3d9a73",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlamayan",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "48983775861f",
+      "bas": "Projesi reddedilen öğrencinin Üniversite ile ilişiği kesilir",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "5d2d6567ce3d",
+      "bas": "(3) Projesini teslim edemeyen öğrenci koşulları yerine getir",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "82865ae192c6",
+      "bas": "Bu süre içerisinde kredili derslerini başarı ile tamamlayama",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "33b905d02eec",
+      "bas": "(3) Kredili derslerini başarı ile bitiren, yeterlik sınavınd",
+      "hucre": ["azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "2f20e7bc21db",
+      "bas": "Bu sınavda da başarısız olan öğrencinin doktora programı ile",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "60d50743d5eb",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "60197fca7060",
+      "bas": "Üst üste iki yarıyıl veya aralıklı olarak üç yarıyıl tez izl",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "f5dcbcfd7fa8",
+      "bas": "(12) Belirtilen süre içerisinde yeniden savunma sınavına gir",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "4e9ae918291e",
+      "bas": "Belirtilen süre içerisinde tezini teslim edemeyen öğrencinin",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "d6c2e479d79f",
+      "bas": "(3) Kredili derslerini ve uygulamalarını başarı ile bitiren,",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "8643f0167209",
+      "bas": "Bu sınavda da başarısız olan öğrencinin ilişiği kesilir.",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "487153564a13",
+      "bas": "Tez ve sanatta yeterlik çalışması önerisi bu savunmada da re",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "669dac427d73",
+      "bas": "Üst üste iki kez veya aralıklı olarak üç kez tez ve sanatta ",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "27069631bb96",
+      "bas": "Tezi ve sanatta yeterlik çalışması reddedilen öğrencinin Üni",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "27e25f9e9411",
+      "bas": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "29e88ea21798",
+      "bas": "Bu sürenin sonunda da başarısız olan öğrencinin Üniversite i",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "a346ba14392c",
+      "bas": "Sanatta yeterlik çalışması reddedilen veya düzeltme sonrası ",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "c27b24f5e483",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine get",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "fb0328a0b883",
+      "bas": "YEDİNCİ BÖLÜM Çeşitli ve Son Hükümler İlişik kesme ve kayıt ",
+      "disi": "kendi isteğiyle kayıt sildirme"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "d9f22cdb3bc3",
+      "bas": "(3) Herhangi bir nedenle kaydı silinen öğrencilerin, Ünivers",
+      "disi": "kaydı silinenin yapacağı ilişik kesme işlemi, ilişik nedeni değil"
+    },
+    {
+      "kaynak": "kocaeli-yonetmelik",
+      "ozu": "86d9d619b5ea",
+      "bas": "(2) Üniversiteden çıkarılma cezası alan öğrenciler ile bir b",
+      "disi": "disiplin cezasıyla çıkarılma ve öğrencinin kendi isteğiyle başka üniversiteye geçişi; hücrelerin konusu değil"
+    }
+  ],
+  "ekler": {
+    "savunmaSonrasi.yl": {
+      "neden": "Yine de kesin olan: tezinizi süresinde teslim etmezseniz ilişiğiniz kesilir.",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "25/2",
+          "alinti": "(2) Birinci fıkrada belirtilen süre içerisinde tezini teslim edemeyen öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "savunmaSonrasi.dr": {
+      "neden": "Yine de kesin olan: tezinizi süresinde teslim etmezseniz ilişiğiniz kesilir.",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "37/1",
+          "alinti": "Belirtilen süre içerisinde tezini teslim edemeyen öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "savunmaSonrasi.drl": {
+      "neden": "Yine de kesin olan: tezinizi süresinde teslim etmezseniz ilişiğiniz kesilir.",
+      "dayanaklar": [
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "37/1",
+          "alinti": "Belirtilen süre içerisinde tezini teslim edemeyen öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    }
+  }
+}
