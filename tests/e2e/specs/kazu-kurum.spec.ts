@@ -718,3 +718,40 @@ for (const taslakli of [false, true])
     await kart(page).getByRole('button', { name: 'Üniversitemi seç' }).click();
     await expect(page.getByText(/Üniversitenizi yeniden seçin/)).toHaveCount(0);
   });
+
+test('the desk says it too when the backup brings a draft and a journey', async ({ page }, info) => {
+  await page.goto('/kazu');
+  await page.locator('.kazu-yedekten input').setInputFiles({
+    name: 'yedek.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        ...{ bicim: 'kazuist-yedek', surum: 1, tarih: '2026-12-01T10:00:00.000Z', baslik: '' },
+        taslak: {
+          tur: 'tez',
+          govde: {
+            type: 'doc',
+            content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Bir cümle.' }] }],
+          },
+        },
+        yolculuk: {
+          ...{ duzey: 'yl', yariyil: 3, durumSoruldu: true, isler: {}, alanlar: {}, yorumlar: {} },
+          ...{ yeterlikTarihi: '', duzeltmeTarihi: '', tamam: { danisman: true, konu: true } },
+        },
+      }),
+    ),
+  });
+  await expect(page.getByText('Bir cümle.')).toBeVisible();
+  await expect(page.getByText(/Üniversitenizi yeniden seçin/)).toBeVisible();
+  // The desk is a layer over the page: what is behind it counts as visible, and is not.
+  const soz = page.getByText(/Üniversitenizi yeniden seçin/);
+  expect(
+    await soz.evaluate((e) => {
+      const k = e.getBoundingClientRect();
+      const ust = document.elementFromPoint(k.x + k.width / 2, k.y + k.height / 2);
+      return !!ust && (e.contains(ust) || ust.contains(e));
+    }),
+  ).toBe(true);
+  await temiz(page, 'desk after a backup');
+  await page.screenshot({ path: info.outputPath('masa.png') });
+});
