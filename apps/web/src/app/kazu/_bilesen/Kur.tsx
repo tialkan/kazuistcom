@@ -16,8 +16,18 @@ import {
   type KurDurumu,
 } from './kur-adimlari.ts';
 import type { KurVerisi } from './kur-verisi.ts';
+import type { ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
 import { asamaSiniri, BASKA_ENSTITU, type KurumBilgisi } from '../_cekirdek/kurum-kurallari.ts';
-import { enstituleri, enstituyle, kuralDosyasi, kurumdan, kurumOku, kurumYaz, listede } from './kurum.ts';
+import {
+  enstituleri,
+  enstituyle,
+  kuralDosyasi,
+  kurumdan,
+  kurumOku,
+  kurumPaketi,
+  kurumYaz,
+  listede,
+} from './kurum.ts';
 import { UniversiteSec, useKurumPaketi } from './KurumSec.tsx';
 
 export interface KurCevabi {
@@ -98,11 +108,16 @@ export function Kur({
     yer: 0,
   }));
   const adim = yol.adimlar[yol.yer] ?? 'konu';
-  const durum = useKurumPaketi(adim === 'alan' || adim === 'universite' || !!c.kurum.universite);
+  const [ariyor, setAriyor] = useState(false);
+  const [bekliyor, setBekliyor] = useState(false);
+  const durum = useKurumPaketi(adim === 'alan' || adim === 'universite', ariyor || !!c.kurum.universite);
   const enstituler = enstituleri(durum.paket, c.kurum);
   const baslik = useRef<HTMLHeadingElement>(null);
   const gecti = useRef(false);
+  const secilen = useRef<symbol | null>(null);
   useEffect(() => {
+    secilen.current = null;
+    setBekliyor(false);
     if (gecti.current) baslik.current?.focus();
   }, [yol]);
   useEffect(() => {
@@ -133,7 +148,7 @@ export function Kur({
     if (!degisen && ADRES.test(location.hash)) history.back();
     else setYol({ ...yol, yer: yol.yer - 1 });
   };
-  const cevapla = (p: Partial<KurDurumu>) => {
+  const cevapla = (p: Partial<KurDurumu>, paket = durum.paket) => {
     const yeni = { ...c, ...p };
     const duzey = veri.duzeyler.find((d) => d.id === yeni.duzey);
     // Another programme asks about other stages, and a missing topic about fewer.
@@ -148,7 +163,28 @@ export function Kur({
     if (typeof yeni.sayilmayan === 'number')
       yeni.sayilmayan = Math.min(yeni.sayilmayan, (yeni.yariyil ?? 1) - 1);
     setC(yeni);
-    git(siradakiAdim(yeni, enstituleri(durum.paket, yeni.kurum).length > 0, degisen));
+    git(siradakiAdim(yeni, enstituleri(paket, yeni.kurum).length > 0, degisen));
+  };
+  /** Whether the institute is asked for stands in the rules, so the next question waits for them. */
+  const universiteSecildi = (u: ListeUniversitesi) => {
+    const p: Partial<KurDurumu> =
+      u.id === c.kurum.universite
+        ? {}
+        : // An institute belongs to its university.
+          { kurum: kurumdan(u), kurumGecildi: c.kurumGecildi.filter((k) => k !== 'enstitu') };
+    if (durum.paket) return cevapla(p);
+    const bu = Symbol();
+    secilen.current = bu;
+    setBekliyor(true);
+    void kurumPaketi()
+      .catch(() => null)
+      .then((paket) => {
+        // Meanwhile the student may have passed the question by, gone back or chosen another one.
+        if (secilen.current !== bu) return;
+        secilen.current = null;
+        setBekliyor(false);
+        cevapla(p, paket);
+      });
   };
   const duzey = veri.duzeyler.find((d) => d.id === c.duzey);
   const bitir = () => {
@@ -166,7 +202,7 @@ export function Kur({
   const kurumBilgisi: KurumBilgisi | null = c.kurum.tur
     ? {
         tur: c.kurum.tur,
-        u: durum.paket && kuralDosyasi(durum.paket, listede(durum.paket, c.kurum)),
+        u: durum.paket && kuralDosyasi(durum.paket, listede(durum.paket.LISTE, c.kurum)),
         enstitu: c.kurum.enstitu ?? null,
       }
     : null;
@@ -241,14 +277,9 @@ export function Kur({
                 metin={M}
                 durum={durum}
                 secili={c.kurum}
-                onSec={(u) =>
-                  cevapla(
-                    u.id === c.kurum.universite
-                      ? {}
-                      : // An institute belongs to its university.
-                        { kurum: kurumdan(u), kurumGecildi: c.kurumGecildi.filter((k) => k !== 'enstitu') },
-                  )
-                }
+                bekliyor={bekliyor}
+                onYaz={() => setAriyor(true)}
+                onSec={universiteSecildi}
               />
               <button
                 type="button"

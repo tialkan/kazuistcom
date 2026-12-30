@@ -21,10 +21,15 @@ interface Deger {
   sayi: number | null;
   birimler: string[] | null;
   uygulanir: { kime: string } | null;
+  kosullar?: string[];
+  sonuc?: string;
+  dayanaklar?: { madde: string; alinti: string }[];
 }
 interface Hucre {
   durum: string;
   degerler?: Deger[];
+  neden?: string;
+  dayanaklar?: { madde: string; alinti: string }[];
 }
 const oku = (f: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../../content/kurum/${f}.json`, import.meta.url), 'utf8'));
@@ -319,4 +324,122 @@ test('the tallest question still fits in two heights of a small phone with a uni
   expect(await page.evaluate(() => document.querySelector('.kazu')?.scrollHeight)).toBeLessThanOrEqual(
     2 * 667,
   );
+});
+
+/** Every read rule with the university, the programme and the rule it belongs to. */
+const hucreler = universiteler.flatMap((u) =>
+  u.kural
+    ? Object.entries(kurallar(u.kural).alanlar).flatMap(([alan, l]) =>
+        (['yl', 'dr', 'drl'] as const).map((duzey) => ({ u, alan, duzey, h: l[duzey] })),
+      )
+    : [],
+);
+type Yer = (typeof hucreler)[number];
+const genel = ({ h }: Yer) => (h.degerler ?? []).filter((d) => !d.birimler);
+const boyu = (y: Yer) =>
+  Math.max(0, ...genel(y).map((d) => (d.kosullar ?? []).join('').length + d.ozet.length));
+const DURUMLAR: Record<string, Yer | undefined> = {
+  'the longest conditions': [...hucreler].sort((a, b) => boyu(b) - boyu(a))[0],
+  'a dismissal with conditions': hucreler.find((y) => genel(y).some((d) => d.sonuc && d.kosullar?.length)),
+  ...Object.fromEntries(
+    ['hacettepe', 'deu'].map((id) => [
+      `students parted at ${id}`,
+      hucreler.find((y) => y.u.kural === id && genel(y).length > 1 && genel(y).every((d) => d.uygulanir)),
+    ]),
+  ),
+  'an unclear text with its quotations': hucreler.find(
+    (y) => y.h.durum === 'belirsiz' && y.h.dayanaklar?.length,
+  ),
+  'institutes with a rule of their own': hucreler.find(
+    (y) => genel(y).length > 0 && genel(y).length < (y.h.degerler?.length ?? 0),
+  ),
+};
+const { yol } = JSON.parse(
+  readFileSync(new URL('../../../packages/i18n/tr/kazu.json', import.meta.url), 'utf8'),
+) as { yol: { kurum: { alan: Record<string, { ad: string }>; sonuc: Record<string, string> } } };
+
+for (const width of [375, 768, 1440])
+  for (const [ad, y] of Object.entries(DURUMLAR))
+    test(`${ad} on the page of the rules at ${width} px`, async ({ page }) => {
+      test.skip(!y, 'the data hold no such rule');
+      if (!y) return;
+      await page.setViewportSize({ width, height: width === 375 ? 667 : 900 });
+      await page.goto('/hukuki/cerezler');
+      await page.evaluate(
+        ([duzey, id, isim, tur]) => {
+          const bos = { tamam: {}, isler: {}, alanlar: {}, yorumlar: {} };
+          const gun = { yeterlikTarihi: '', duzeltmeTarihi: '' };
+          localStorage.setItem(
+            'kazu.yol.v1',
+            JSON.stringify({ duzey, yariyil: 2, durumSoruldu: true, ...bos, ...gun }),
+          );
+          localStorage.setItem('kazu.kurum.v1', JSON.stringify({ universite: id, ad: isim, tur }));
+        },
+        [y.duzey, y.u.id, y.u.ad, y.u.tur] as const,
+      );
+      await page.goto('/kazu/yol#kurallar');
+      const isim = yol.kurum.alan[y.alan]?.ad ?? '';
+      const k = page
+        .locator('.kurum-sayfasi details.yol-kart')
+        .filter({ has: page.locator('summary', { hasText: isim }) })
+        .first();
+      await expect(k).toBeVisible();
+      if ((await k.getAttribute('open')) === null) await k.locator('summary').first().click();
+      for (const d of genel(y)) {
+        await expect(k.getByText(d.ozet, { exact: true }).first()).toBeVisible();
+        for (const x of d.kosullar ?? []) await expect(k.getByText(x, { exact: true }).first()).toBeVisible();
+        if (d.uygulanir) await expect(k.getByText(d.uygulanir.kime).first()).toBeVisible();
+        if (d.sonuc) await expect(k.getByText(yol.kurum.sonuc[d.sonuc] ?? '-').first()).toBeVisible();
+      }
+      if (genel(y).some((d) => d.sonuc))
+        await expect(k.locator('summary').first()).toContainText('ilişik kesme');
+      if (y.h.neden) await expect(k).toContainText(y.h.neden);
+      for (const x of y.h.dayanaklar ?? []) await expect(k).toContainText(x.alinti);
+      for (const b of (y.h.degerler ?? []).flatMap((d) => d.birimler ?? [])) await expect(k).toContainText(b);
+      await temiz(page, ad);
+      if (process.env.KAZU_OLCUM)
+        await k.screenshot({ path: `test-results/kurum/${ad.replaceAll(' ', '-')}-${width}.png` });
+    });
+
+test('the map shortens a long list of conditions, and says a dismissal on the closed card', async ({
+  page,
+}) => {
+  // The publication is the rule with the longest lists, and the map shows it early.
+  const y = hucreler.find(
+    (x) => x.alan === 'yayinSarti' && x.duzey === 'dr' && genel(x).some((d) => (d.kosullar?.length ?? 0) > 4),
+  );
+  test.skip(!y, 'no publication rule with a long list');
+  if (!y) return;
+  await page.goto('/kazu/yol');
+  await kurHazir(page);
+  await kurulum(page, { program: 'dr', universite: y.u.ad });
+  const k = kural(page, 'yayın şartı');
+  if (genel(y).some((d) => d.sonuc)) await expect(k.locator('summary').first()).toContainText('ilişik kesme');
+  await k.locator('summary').first().click();
+  const son =
+    genel(y)
+      .find((d) => (d.kosullar?.length ?? 0) > 4)
+      ?.kosullar?.at(-1) ?? '-';
+  await expect(k.getByText(son, { exact: true })).toHaveCount(0);
+  const hepsiDugme = k.getByRole('button', { name: /^Hepsini göster/ });
+  for (let n = await hepsiDugme.count(); n > 0; n--) await hepsiDugme.first().click();
+  await expect(k.getByText(son, { exact: true }).first()).toBeVisible();
+});
+
+test('a student who passes the question by never loads the rules', async ({ page }) => {
+  const govde: number[] = [];
+  page.on('response', async (r) => {
+    if (!/\/_next\/static\/.*\.js/.test(r.url())) return;
+    const m = await r.text().catch(() => '');
+    if (m.includes('alinti') && m.includes('metinSha256')) govde.push(m.length);
+  });
+  await page.goto('/kazu/yol');
+  await kurHazir(page);
+  await kurulum(page);
+  await page.waitForLoadState('networkidle');
+  expect(govde).toEqual([]);
+  await page.getByRole('button', { name: 'Üniversitemi seç' }).click();
+  await universiteSec(page, okunmus.ad);
+  await expect.poll(() => govde.length).toBe(1);
+  if (process.env.KAZU_OLCUM) console.log('rules', govde);
 });

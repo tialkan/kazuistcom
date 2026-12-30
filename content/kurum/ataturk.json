@@ -92,7 +92,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi ve seminer dersinizi dört yarıyıl sonunda başarıyla tamamlamamışsanız Üniversite ile ilişiğiniz kesilir.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -100,7 +99,27 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "8/2",
-            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+            "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonunda başarıyla tamamlamamış ya da uygulama esaslarındaki başarı koşullarını yerine getirmemişseniz ilişiğiniz kesilir.",
+            "kosullar": ["Bir dersten başarılı olmak için 100 üzerinden en az 65 puan almalısınız."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "8/2",
+                "alinti": "bu süre içerisinde bu uygulama esaslarında yer alan başarı koşullarını/ölçütlerini yerine getiremeyen"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "8/2",
+                "alinti": "öğrencinin Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "22/1-c",
+                "alinti": "Tezli ve tezsiz yüksek lisans programlarında başarı notu, 100 puan üzerinden en az 65 puan; doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır."
+              }
+            ]
           }
         ]
       },
@@ -110,7 +129,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamanız gerekir; tamamlayamazsanız enstitü ile ilişiğiniz kesilir.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -118,7 +136,22 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "18/2",
-            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl"
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamanız gerekir; tamamlayamazsanız enstitü ile ilişiğiniz kesilir.",
+            "kosullar": ["Bir dersten başarılı olmak için 100 üzerinden en az 75 puan almalısınız."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/2",
+                "alinti": "Bu sürede kredili derslerini başarıyla tamamlayamayan öğrencinin ilgili Enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "22/1-c",
+                "alinti": "Tezli ve tezsiz yüksek lisans programlarında başarı notu, 100 puan üzerinden en az 65 puan; doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır."
+              }
+            ]
           }
         ]
       },
@@ -128,7 +161,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamanız gerekir; tamamlayamazsanız enstitü ile ilişiğiniz kesilir.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -136,7 +168,30 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "18/2",
-            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır."
+            "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamanız gerekir; tamamlayamazsanız enstitü ile ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bu sürede tamamlayamazsanız, tezsiz yüksek lisansın kredi, proje gibi şartlarını sağlamışsanız isteğinizle tezsiz yüksek lisans diploması alırsınız.",
+              "Bir dersten başarılı olmak için 100 üzerinden en az 75 puan almalısınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/2",
+                "alinti": "Bu sürede kredili derslerini başarıyla tamamlayamayan öğrencinin ilgili Enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/4",
+                "alinti": "kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri hâlinde tezsiz yüksek lisans diploması verilir"
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "22/1-c",
+                "alinti": "Tezli ve tezsiz yüksek lisans programlarında başarı notu, 100 puan üzerinden en az 65 puan; doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır."
+              }
+            ]
           }
         ]
       }
@@ -148,7 +203,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, hazırlıkta geçen süre hariç, derslerin verildiği dönemden başlayarak dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -156,6 +210,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "8/1",
+            "ozet": "Programın süresi, hazırlıkta geçen süre hariç, derslerin verildiği dönemden başlayarak dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "alinti": "kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
           }
         ]
@@ -166,7 +221,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, bilimsel hazırlık hariç, derslerin verildiği dönemden başlayarak sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 8,
             "birim": "yariyil",
             "kod": null,
@@ -174,6 +228,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "18/1",
+            "ozet": "Programın süresi, bilimsel hazırlık hariç, derslerin verildiği dönemden başlayarak sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
           }
         ]
@@ -184,7 +239,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Lisans derecesiyle kabul edildiyseniz programın süresi, bilimsel hazırlık hariç, on yarıyıldır.",
             "sayi": 10,
             "birim": "yariyil",
             "kod": null,
@@ -192,7 +246,20 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "18/1",
-            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+            "ozet": "Lisans derecesiyle kabul edildiyseniz programın süresi, bilimsel hazırlık hariç, on yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/1",
+                "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/1",
+                "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+              }
+            ]
           }
         ]
       }
@@ -204,7 +271,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı, hazırlıkta geçen süre hariç, en çok altı yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -212,7 +278,37 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "8/1",
-            "alinti": "kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+            "ozet": "Programı, hazırlık hariç en çok altı yarıyılda tamamlamalısınız. Bu sürede tezinizde başarısız olur ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+              "Hem bilimsel hazırlık hem yabancı dil hazırlık bu sürenin dışındadır.",
+              "Doğum yapan kadın öğrenciye, isterse, azami süreden sayılmayan iki dönem ek süre verilebilir.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-degisiklik-2026-04-11",
+                "madde": "29/2",
+                "alinti": "(2) Doğum yapan kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "8/1",
+                "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta veya yabancı dil hazırlıkta geçen süre hariç"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "8/2",
+                "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "15/6",
+                "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz öğretimi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilgili enstitü ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -222,7 +318,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı, bilimsel hazırlık hariç, en çok on iki yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 12,
             "birim": "yariyil",
             "kod": null,
@@ -230,7 +325,41 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "18/1",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+              "Doğum yapan kadın öğrenciye, isterse, azami süreden sayılmayan iki dönem ek süre verilebilir.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/1",
+                "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/1",
+                "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+              },
+              {
+                "kaynak": "atauni-degisiklik-2026-04-11",
+                "madde": "29/2",
+                "alinti": "(2) Doğum yapan kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/3",
+                "alinti": "ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilgili enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "15/6",
+                "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz öğretimi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilgili enstitü ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -240,7 +369,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Lisans derecesiyle kabul edildiyseniz programı, bilimsel hazırlık hariç, en çok on dört yarıyılda tamamlamanız gerekir.",
             "sayi": 14,
             "birim": "yariyil",
             "kod": null,
@@ -248,7 +376,47 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "18/1",
-            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+              "Doğum yapan kadın öğrenciye, isterse, azami süreden sayılmayan iki dönem ek süre verilebilir.",
+              "Tezinizi bu sürede tamamlayamazsanız, tezsiz yüksek lisansın kredi, proje gibi şartlarını sağlamışsanız isteğinizle tezsiz yüksek lisans diploması alırsınız.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/1",
+                "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/1",
+                "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+              },
+              {
+                "kaynak": "atauni-degisiklik-2026-04-11",
+                "madde": "29/2",
+                "alinti": "(2) Doğum yapan kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/3",
+                "alinti": "ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilgili enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/4",
+                "alinti": "kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri hâlinde tezsiz yüksek lisans diploması verilir"
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "15/6",
+                "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz öğretimi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilgili enstitü ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       }
@@ -260,7 +428,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Anabilim dalı başkanlığı tez danışmanınızı en geç birinci yarıyılın sonuna kadar enstitüye önerir; atama enstitü yönetim kurulu kararıyla yapılır.",
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -268,6 +435,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "9/1",
+            "ozet": "Anabilim dalı başkanlığı tez danışmanınızı en geç birinci yarıyılın sonuna kadar enstitüye önerir; atama enstitü yönetim kurulu kararıyla yapılır.",
             "alinti": "enstitü ana bilim/ana sanat dalı başkanlığı her öğrenci için tez danışmanını en geç birinci yarıyılın sonuna kadar enstitüye önerir, danışman ataması enstitü yönetim kurulu kararı ile yapılır."
           }
         ]
@@ -278,7 +446,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Anabilim dalı başkanlığı tez danışmanınızı en geç birinci yarıyılın sonuna kadar enstitüye önerir; atama enstitü yönetim kurulu kararıyla yapılır.",
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -286,6 +453,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "19/1",
+            "ozet": "Anabilim dalı başkanlığı tez danışmanınızı en geç birinci yarıyılın sonuna kadar enstitüye önerir; atama enstitü yönetim kurulu kararıyla yapılır.",
             "alinti": "Enstitü ana bilim/ana sanat dalı başkanlığı her öğrenci için tez danışmanını en geç birinci yarıyılın sonuna kadar enstitüye önerir, danışman ataması enstitü yönetim kurulu kararı ile yapılır."
           }
         ]
@@ -296,7 +464,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Anabilim dalı başkanlığı tez danışmanınızı en geç birinci yarıyılın sonuna kadar enstitüye önerir; atama enstitü yönetim kurulu kararıyla yapılır.",
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -304,6 +471,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "19/1",
+            "ozet": "Anabilim dalı başkanlığı tez danışmanınızı en geç birinci yarıyılın sonuna kadar enstitüye önerir; atama enstitü yönetim kurulu kararıyla yapılır.",
             "alinti": "Enstitü ana bilim/ana sanat dalı başkanlığı her öğrenci için tez danışmanını en geç birinci yarıyılın sonuna kadar enstitüye önerir, danışman ataması enstitü yönetim kurulu kararı ile yapılır."
           }
         ]
@@ -316,7 +484,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez konusu önerinizi en geç ikinci yarıyılın sonuna kadar enstitüye bildirirsiniz; öneriniz 5. yarıyıl sonuna kadar kabul edilmezse ilişiğiniz kesilir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -324,7 +491,20 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "9/2",
-            "alinti": "tez konusu önerisini en geç ikinci yarıyılın sonuna kadar enstitüye bildirir. Tez tez konusu enstitü yönetim kurulu onayı ile kesinleşir. En geç 5. yarıyıl sonuna kadar tez konusu önerisi kabul edilmeyen öğrencinin ilgili enstitü ile ilişiği kesilir"
+            "ozet": "Tez konusu önerinizi en geç ikinci yarıyılın sonuna kadar enstitüye bildirirsiniz; öneriniz beşinci yarıyılın sonuna kadar kabul edilmezse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tez konunuz insandan anket, test, görüşme, gözlem gibi yollarla veri toplamayı gerektiriyorsa çalışmaya başlamadan etik kurul onayı almalısınız.",
+              "Sağlık Bilimleri Enstitüsünde tez konusu için önce etik kurul onayı alınması zorunludur."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "tez konusu önerisini en geç ikinci yarıyılın sonuna kadar enstitüye bildirir. Tez tez konusu enstitü yönetim kurulu onayı ile kesinleşir. En geç 5. yarıyıl sonuna kadar tez konusu önerisi kabul edilmeyen öğrencinin ilgili enstitü ile ilişiği kesilir",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "9/2",
+                "alinti": "yollarla veri toplamayı gerektirmesi durumunda tez çalışmasına başlanılabilmesi için etik kurul onayı alınması zorunludur. Sağlık Bilimleri Enstitüsü programlarında, belirlenen tez konusu için önce Etik Kurul onayı alınması zorunludur."
+              }
+            ]
           }
         ]
       },
@@ -366,7 +546,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmanız gerekir.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -374,7 +553,49 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "22/1",
-            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz. Öneriniz reddedilir, yeniden savunmada da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+              "İkinci savunma, aynı danışmanla devam ederseniz üç ay, danışman ve konu değiştirirseniz altı ay içindedir.",
+              "Düzeltme istenirse bir ay süreniz vardır; sonunda kabul ya da ret kararı verilir.",
+              "Yazılı raporu savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız.",
+              "Tez konunuz insandan anket, test, görüşme, gözlem gibi yollarla veri toplamayı gerektiriyorsa çalışmaya başlamadan etik kurul onayı almalısınız.",
+              "Sağlık Bilimleri Enstitüsünde tez konusu için önce etik kurul onayı alınması zorunludur."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/3",
+                "alinti": "(3) Tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/3",
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin ilgili Enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/5",
+                "alinti": "(5) Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/2",
+                "alinti": "Düzeltme için bir ay süre verilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/1",
+                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/2",
+                "alinti": "yollarla veri toplamayı gerektirmesi durumunda tez çalışmasına başlanılabilmesi için etik kurul onayı alınması zorunludur. Sağlık Bilimleri Enstitüsü programlarında, belirlenen tez konusu için önce Etik Kurul onayı alınması zorunludur."
+              }
+            ]
           }
         ]
       },
@@ -384,7 +605,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmanız gerekir.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -392,7 +612,49 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "22/1",
-            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz. Öneriniz reddedilir, yeniden savunmada da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+              "İkinci savunma, aynı danışmanla devam ederseniz üç ay, danışman ve konu değiştirirseniz altı ay içindedir.",
+              "Düzeltme istenirse bir ay süreniz vardır; sonunda kabul ya da ret kararı verilir.",
+              "Yazılı raporu savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız.",
+              "Tez konunuz insandan anket, test, görüşme, gözlem gibi yollarla veri toplamayı gerektiriyorsa çalışmaya başlamadan etik kurul onayı almalısınız.",
+              "Sağlık Bilimleri Enstitüsünde tez konusu için önce etik kurul onayı alınması zorunludur."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/3",
+                "alinti": "(3) Tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/3",
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin ilgili Enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/5",
+                "alinti": "(5) Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/2",
+                "alinti": "Düzeltme için bir ay süre verilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/1",
+                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/2",
+                "alinti": "yollarla veri toplamayı gerektirmesi durumunda tez çalışmasına başlanılabilmesi için etik kurul onayı alınması zorunludur. Sağlık Bilimleri Enstitüsü programlarında, belirlenen tez konusu için önce Etik Kurul onayı alınması zorunludur."
+              }
+            ]
           }
         ]
       }
@@ -404,7 +666,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Bir seminer dersi almanız zorunludur; dört yarıyıl içinde kredili derslerinizle birlikte başarıyla tamamlamanız gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -412,7 +673,21 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "8/2",
-            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+            "ozet": "Bir seminer dersi almanız zorunludur; kredisizdir. Dört yarıyıl içinde kredili derslerinizle birlikte başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "7/2",
+                "alinti": "Seminer dersi ve tez çalışması kredisiz olup öğrenci “başarılı” veya “başarısız” olarak değerlendirilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "8/2",
+                "alinti": "öğrencinin Üniversite ile ilişiği kesilir"
+              }
+            ]
           }
         ]
       },
@@ -422,7 +697,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için bütün derslerinizi başarmış ve seminer vermiş olmanız gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -430,6 +704,7 @@
             "uygulanir": null,
             "kaynak": "atauni-degisiklik-2026-04-11",
             "madde": "24/2",
+            "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için bütün derslerinizi başarmış ve seminer vermiş olmanız gerekir.",
             "alinti": "Doktora programına dahil öğrencilerin yeterlik sınavına girebilmeleri için bütün derslerini başarmış ve seminer vermiş olmaları gerekir."
           }
         ]
@@ -440,7 +715,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için bütün derslerinizi başarmış ve seminer vermiş olmanız gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -448,6 +722,7 @@
             "uygulanir": null,
             "kaynak": "atauni-degisiklik-2026-04-11",
             "madde": "24/2",
+            "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için bütün derslerinizi başarmış ve seminer vermiş olmanız gerekir.",
             "alinti": "Doktora programına dahil öğrencilerin yeterlik sınavına girebilmeleri için bütün derslerini başarmış ve seminer vermiş olmaları gerekir."
           }
         ]
@@ -460,7 +735,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programda toplam en az 21 kredilik ders almanız gerekir; seminer ve tez çalışması kredisizdir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -468,6 +742,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "7/2",
+            "ozet": "Programda toplam en az 21 kredilik ders almanız gerekir; seminer ve tez çalışması kredisizdir.",
             "alinti": "Tezli yüksek lisans programı toplam yirmi bir (21) krediden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve tez çalışmasından oluşur."
           }
         ]
@@ -478,7 +753,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz toplam en az 21 kredi tamamlamanız gerekir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -486,6 +760,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "16/2-a",
+            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz toplam en az 21 kredi tamamlamanız gerekir.",
             "alinti": "Tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için, toplam yirmi bir (21) krediden ve bir eğitim- öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden"
           }
         ]
@@ -496,7 +771,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Lisans derecesiyle kabul edildiyseniz toplam en az 42 kredi tamamlamanız gerekir.",
             "sayi": 42,
             "birim": "kredi",
             "kod": null,
@@ -504,6 +778,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "16/2-b",
+            "ozet": "Lisans derecesiyle kabul edildiyseniz toplam en az 42 kredi tamamlamanız gerekir.",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki (42) krediden ve bir eğitim-öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az üç yüz (300) AKTS kredisinden oluşur."
           }
         ]
@@ -516,7 +791,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi ve tez çalışması dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -524,7 +798,24 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "7/2",
-            "alinti": "Tezli yüksek lisans programı toplam yirmi bir (21) krediden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve tez çalışmasından oluşur."
+            "ozet": "Seminer dersi ve tez çalışması dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Araştırma teknikleri ile araştırma ve yayın etiği konulu en az bir dersi yüksek lisans ya da doktorada almanız zorunludur.",
+              "En az bir Enstitü Çekirdek (EÇ) ve en az iki Bilim Dalı Çekirdek (BDÇ) dersi almanız zorunludur."
+            ],
+            "alinti": "Tezli yüksek lisans programı toplam yirmi bir (21) krediden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve tez çalışmasından oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "7/4",
+                "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin yüksek lisans veya doktora eğitimi sırasında ders dönemi içerisinde alınması zorunludur."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "37/11",
+                "alinti": "her öğrencinin zorunlu kredi karşılığı en az bir EÇ dersi ve en az iki BDÇ dersi alması zorunludur"
+              }
+            ]
           }
         ]
       },
@@ -534,7 +825,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz seminer dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -542,7 +832,24 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "16/2-a",
-            "alinti": "Tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için, toplam yirmi bir (21) krediden ve bir eğitim- öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden"
+            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz seminer dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Araştırma teknikleri ile araştırma ve yayın etiği konulu en az bir dersi yüksek lisans ya da doktorada almanız zorunludur.",
+              "En az bir Enstitü Çekirdek (EÇ) ve en az iki Bilim Dalı Çekirdek (BDÇ) dersi almanız zorunludur."
+            ],
+            "alinti": "Tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için, toplam yirmi bir (21) krediden ve bir eğitim- öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "7/4",
+                "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin yüksek lisans veya doktora eğitimi sırasında ders dönemi içerisinde alınması zorunludur."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "37/11",
+                "alinti": "her öğrencinin zorunlu kredi karşılığı en az bir EÇ dersi ve en az iki BDÇ dersi alması zorunludur"
+              }
+            ]
           }
         ]
       },
@@ -552,7 +859,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Lisans derecesiyle kabul edildiyseniz seminer dışında en az 14 ders almanız gerekir.",
             "sayi": 14,
             "birim": "ders",
             "kod": null,
@@ -560,7 +866,24 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "16/2-b",
-            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki (42) krediden ve bir eğitim-öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az üç yüz (300) AKTS kredisinden oluşur."
+            "ozet": "Lisans derecesiyle kabul edildiyseniz seminer dışında en az 14 ders almanız gerekir.",
+            "kosullar": [
+              "Araştırma teknikleri ile araştırma ve yayın etiği konulu en az bir dersi yüksek lisans ya da doktorada almanız zorunludur.",
+              "En az bir Enstitü Çekirdek (EÇ) ve en az iki Bilim Dalı Çekirdek (BDÇ) dersi almanız zorunludur."
+            ],
+            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki (42) krediden ve bir eğitim-öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az üç yüz (300) AKTS kredisinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "7/4",
+                "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin yüksek lisans veya doktora eğitimi sırasında ders dönemi içerisinde alınması zorunludur."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "37/11",
+                "alinti": "her öğrencinin zorunlu kredi karşılığı en az bir EÇ dersi ve en az iki BDÇ dersi alması zorunludur"
+              }
+            ]
           }
         ]
       }
@@ -572,7 +895,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Program, seminer dâhil en az sekiz ders ve tez çalışmasıyla toplam en az 120 AKTS'den oluşur.",
             "sayi": 120,
             "birim": "akts",
             "kod": null,
@@ -580,6 +902,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "7/2",
+            "ozet": "Program, seminer dâhil en az sekiz ders ve tez çalışmasıyla toplam en az 120 AKTS'den oluşur.",
             "alinti": "Tezli yüksek lisans programı bir eğitim-öğretim dönemi 60 AKTS kredisinden az olmamak koşuluyla seminer dersi dâhil en az sekiz ders ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur."
           }
         ]
@@ -590,7 +913,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz program en az 240 AKTS'den oluşur.",
             "sayi": 240,
             "birim": "akts",
             "kod": null,
@@ -598,6 +920,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "16/2-a",
+            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz program en az 240 AKTS'den oluşur.",
             "alinti": "Tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için, toplam yirmi bir (21) krediden ve bir eğitim- öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden"
           }
         ]
@@ -608,7 +931,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Lisans derecesiyle kabul edildiyseniz program toplam en az 300 AKTS'den oluşur.",
             "sayi": 300,
             "birim": "akts",
             "kod": null,
@@ -616,6 +938,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "16/2-b",
+            "ozet": "Lisans derecesiyle kabul edildiyseniz program toplam en az 300 AKTS'den oluşur.",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki (42) krediden ve bir eğitim-öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az üç yüz (300) AKTS kredisinden oluşur."
           }
         ]
@@ -638,7 +961,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur.",
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -646,7 +968,42 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "20/2",
-            "alinti": "Yeterlik sınavına yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur. Başarısız olur, bir sonraki yarıyıldaki tekrarda da başarısız olur ya da ona girmezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınava girmek için bütün derslerinizi başarmış ve seminer vermiş olmalısınız.",
+              "Yazılı ve sözlü sınavın her birinden en az 75 puan almalısınız.",
+              "Sınav yalnız Kasım-Aralık ve Nisan-Mayıs aylarında yapılır.",
+              "Jüri, sınavı başarsanız da ek ders isteyebilir; bu dersleri başarmak zorundasınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Yeterlik sınavına yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "20/5",
+                "alinti": "(5) Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan veya bu sınava girmeyen öğrencinin doktora programı ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-degisiklik-2026-04-11",
+                "madde": "24/2",
+                "alinti": "Doktora programına dahil öğrencilerin yeterlik sınavına girebilmeleri için bütün derslerini başarmış ve seminer vermiş olmaları gerekir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "20/4",
+                "alinti": "(4) Yeterlik sınavları Kasım-Aralık ve Nisan-Mayıs aylarında yılda iki kez yapılır. Bu iki sınav dönemi dışında yeterlik sınavı yapılmaz."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "20/4",
+                "alinti": "Bu sınavların her birinden en az 75 puan almak zorunludur."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "20/6",
+                "alinti": "Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+              }
+            ]
           }
         ]
       },
@@ -656,7 +1013,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Lisans derecesiyle kabul edildiyseniz yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur.",
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -664,7 +1020,42 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "20/2",
-            "alinti": "lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur. Başarısız olur, bir sonraki yarıyıldaki tekrarda da başarısız olur ya da ona girmezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınava girmek için bütün derslerinizi başarmış ve seminer vermiş olmalısınız.",
+              "Yazılı ve sözlü sınavın her birinden en az 75 puan almalısınız.",
+              "Sınav yalnız Kasım-Aralık ve Nisan-Mayıs aylarında yapılır.",
+              "Jüri, sınavı başarsanız da ek ders isteyebilir; bu dersleri başarmak zorundasınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "20/5",
+                "alinti": "(5) Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan veya bu sınava girmeyen öğrencinin doktora programı ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-degisiklik-2026-04-11",
+                "madde": "24/2",
+                "alinti": "Doktora programına dahil öğrencilerin yeterlik sınavına girebilmeleri için bütün derslerini başarmış ve seminer vermiş olmaları gerekir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "20/4",
+                "alinti": "(4) Yeterlik sınavları Kasım-Aralık ve Nisan-Mayıs aylarında yılda iki kez yapılır. Bu iki sınav dönemi dışında yeterlik sınavı yapılmaz."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "20/4",
+                "alinti": "Bu sınavların her birinden en az 75 puan almak zorunludur."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "20/6",
+                "alinti": "Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+              }
+            ]
           }
         ]
       }
@@ -686,7 +1077,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez öneriniz kabul edildikten sonra komite, Şubat-Temmuz ve Ağustos-Ocak aralarında birer defa olmak üzere yılda en az iki kez toplanır.",
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -694,7 +1084,64 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "22/4",
-            "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Şubat-Temmuz ve Ağustos-Ocak ayları arasında birer defa olmak üzere yılda en az iki kez toplanır."
+            "ozet": "Komite, Şubat-Temmuz ve Ağustos-Ocak aralarında birer kez, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "İlk toplantıya katılmak için tez konunuz BAP, TÜBİTAK gibi bir fon kuruluşuna araştırma projesi olarak sunulmuş olmalıdır.",
+              "İkinci toplantıya katılmak için bu projenin kabul edildiğini belgelemelisiniz.",
+              "Projeyi siz ya da danışmanınız yürütmelidir.",
+              "Yazılı raporu toplantıdan en az bir ay önce komite üyelerine sunmalısınız; süresinde sunulmayan rapor başarısız sayılır.",
+              "Önerinin kabulü ile ilk toplantı ve toplantıların her biri arasında en az üç ay olmalıdır.",
+              "Proje şartının 25.2.2025 öncesi kayıtlılara uygulanıp uygulanmadığı metinde yazmıyor; enstitünüze sorun."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Şubat-Temmuz ve Ağustos-Ocak ayları arasında birer defa olmak üzere yılda en az iki kez toplanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilgili Enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Süresi içerisinde sunulmayan tez izleme komitesi raporları başarısız tez izleme komitesi raporu olarak değerlendirilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Tez önerisi kabul tarihi ile ilk tez izleme komitesi toplantısı ve her tez izleme komitesi toplantısı arasında en az 3 ay süre olmalıdır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6-a",
+                "alinti": "Öğrencinin 1. tez izleme komitesi toplantısına katılabilmesi için tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP), ulusal (TÜBİTAK"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6-a",
+                "alinti": "fon kuruluşlarına bilimsel bir araştırma projesi olarak sunulması ön şarttır"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6-b",
+                "alinti": "Öğrencinin 2. tez izleme komitesi toplantısına katılabilmesi için tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6-b",
+                "alinti": "fon kuruluşları tarafından bilimsel bir araştırma projesi olarak kabul edildiğini belgelemesi ön şarttır"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6",
+                "alinti": "Öğrencinin 1. tez izleme komitesi toplantısına katılabilmesi için tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP)"
+              }
+            ]
           }
         ]
       },
@@ -704,7 +1151,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez öneriniz kabul edildikten sonra komite, Şubat-Temmuz ve Ağustos-Ocak aralarında birer defa olmak üzere yılda en az iki kez toplanır.",
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -712,7 +1158,64 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "22/4",
-            "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Şubat-Temmuz ve Ağustos-Ocak ayları arasında birer defa olmak üzere yılda en az iki kez toplanır."
+            "ozet": "Komite, Şubat-Temmuz ve Ağustos-Ocak aralarında birer kez, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "İlk toplantıya katılmak için tez konunuz BAP, TÜBİTAK gibi bir fon kuruluşuna araştırma projesi olarak sunulmuş olmalıdır.",
+              "İkinci toplantıya katılmak için bu projenin kabul edildiğini belgelemelisiniz.",
+              "Projeyi siz ya da danışmanınız yürütmelidir.",
+              "Yazılı raporu toplantıdan en az bir ay önce komite üyelerine sunmalısınız; süresinde sunulmayan rapor başarısız sayılır.",
+              "Önerinin kabulü ile ilk toplantı ve toplantıların her biri arasında en az üç ay olmalıdır.",
+              "Proje şartının 25.2.2025 öncesi kayıtlılara uygulanıp uygulanmadığı metinde yazmıyor; enstitünüze sorun."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Şubat-Temmuz ve Ağustos-Ocak ayları arasında birer defa olmak üzere yılda en az iki kez toplanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilgili Enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Süresi içerisinde sunulmayan tez izleme komitesi raporları başarısız tez izleme komitesi raporu olarak değerlendirilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Tez önerisi kabul tarihi ile ilk tez izleme komitesi toplantısı ve her tez izleme komitesi toplantısı arasında en az 3 ay süre olmalıdır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6-a",
+                "alinti": "Öğrencinin 1. tez izleme komitesi toplantısına katılabilmesi için tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP), ulusal (TÜBİTAK"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6-a",
+                "alinti": "fon kuruluşlarına bilimsel bir araştırma projesi olarak sunulması ön şarttır"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6-b",
+                "alinti": "Öğrencinin 2. tez izleme komitesi toplantısına katılabilmesi için tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6-b",
+                "alinti": "fon kuruluşları tarafından bilimsel bir araştırma projesi olarak kabul edildiğini belgelemesi ön şarttır"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/6",
+                "alinti": "Öğrencinin 1. tez izleme komitesi toplantısına katılabilmesi için tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP)"
+              }
+            ]
           }
         ]
       }
@@ -734,7 +1237,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -742,7 +1244,16 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/3",
-            "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+            "kosullar": ["Süresinde sunulmayan rapor başarısız sayılır."],
+            "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Süresi içerisinde sunulmayan tez izleme komitesi raporları başarısız tez izleme komitesi raporu olarak değerlendirilir."
+              }
+            ]
           }
         ]
       },
@@ -752,7 +1263,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -760,7 +1270,16 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/3",
-            "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+            "kosullar": ["Süresinde sunulmayan rapor başarısız sayılır."],
+            "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "22/4",
+                "alinti": "Süresi içerisinde sunulmayan tez izleme komitesi raporları başarısız tez izleme komitesi raporu olarak değerlendirilir."
+              }
+            ]
           }
         ]
       }
@@ -782,7 +1301,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez jürinizin atanması için tez konunuz sizin ya da danışmanınızın yürüttüğü destekli bir araştırma projesinde olmalı; savunmadan önce projede en az 6 ay görev almanız şarttır.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -790,12 +1308,23 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/5",
-            "alinti": "kuruluşları tarafından bilimsel bir araştırma projesi kapsamında desteklenmesi gerekmektedir. Tez öğrencisinin doktora savunmasına girmeden önce ilgili projede en az 6 (altı) ay süreyle görev alması şarttır"
+            "ozet": "Tez jürinizin atanması için tez konunuz sizin ya da danışmanınızın yürüttüğü destekli bir araştırma projesinde olmalı; savunmadan önce projede en az 6 ay görev almanız şarttır.",
+            "kosullar": [
+              "Destek kurumsal (BAP), ulusal (TÜBİTAK gibi) veya uluslararası bir fon kuruluşundan olmalıdır.",
+              "Bu, Senato kararındaki yayın şartına ek ayrı bir koşuldur."
+            ],
+            "alinti": "kuruluşları tarafından bilimsel bir araştırma projesi kapsamında desteklenmesi gerekmektedir. Tez öğrencisinin doktora savunmasına girmeden önce ilgili projede en az 6 (altı) ay süreyle görev alması şarttır",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/5",
+                "alinti": "(5) Doktora tez jürisinin atanabilmesi için, tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP), ulusal (TÜBİTAK"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunmaya girmek için Senatonun 24.10.2024 tarihli ve 24/115 sayılı kararıyla belirlenen yayın şartını yerine getirmeniz gerekir; şartın içeriği o karardadır.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -807,6 +1336,10 @@
             },
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/8",
+            "ozet": "1 Ocak 2025 ve sonrasında savunmaya girecekseniz, Senatonun 24.10.2024 tarihli ve 24/115 sayılı kararındaki yayın şartını yerine getirmeniz gerekir.",
+            "kosullar": [
+              "Şartın içeriği o karardadır, uygulama esaslarında yazmaz; kararı enstitünüzden isteyin."
+            ],
             "alinti": "01 Ocak 2025 tarihinden itibaren tez savunmasına girecek doktora öğrencilerinin Üniversite Senatosu’nun 24.10.2024 tarih ve 24/115 sayılı Senato Kararıyla belirlenen yayın yapma şartını yerine getirmesi gerekir"
           }
         ],
@@ -823,7 +1356,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez jürinizin atanması için tez konunuz sizin ya da danışmanınızın yürüttüğü destekli bir araştırma projesinde olmalı; savunmadan önce projede en az 6 ay görev almanız şarttır.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -831,12 +1363,23 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/5",
-            "alinti": "kuruluşları tarafından bilimsel bir araştırma projesi kapsamında desteklenmesi gerekmektedir. Tez öğrencisinin doktora savunmasına girmeden önce ilgili projede en az 6 (altı) ay süreyle görev alması şarttır"
+            "ozet": "Tez jürinizin atanması için tez konunuz sizin ya da danışmanınızın yürüttüğü destekli bir araştırma projesinde olmalı; savunmadan önce projede en az 6 ay görev almanız şarttır.",
+            "kosullar": [
+              "Destek kurumsal (BAP), ulusal (TÜBİTAK gibi) veya uluslararası bir fon kuruluşundan olmalıdır.",
+              "Bu, Senato kararındaki yayın şartına ek ayrı bir koşuldur."
+            ],
+            "alinti": "kuruluşları tarafından bilimsel bir araştırma projesi kapsamında desteklenmesi gerekmektedir. Tez öğrencisinin doktora savunmasına girmeden önce ilgili projede en az 6 (altı) ay süreyle görev alması şarttır",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/5",
+                "alinti": "(5) Doktora tez jürisinin atanabilmesi için, tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP), ulusal (TÜBİTAK"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunmaya girmek için Senatonun 24.10.2024 tarihli ve 24/115 sayılı kararıyla belirlenen yayın şartını yerine getirmeniz gerekir; şartın içeriği o karardadır.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -848,6 +1391,10 @@
             },
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/8",
+            "ozet": "1 Ocak 2025 ve sonrasında savunmaya girecekseniz, Senatonun 24.10.2024 tarihli ve 24/115 sayılı kararındaki yayın şartını yerine getirmeniz gerekir.",
+            "kosullar": [
+              "Şartın içeriği o karardadır, uygulama esaslarında yazmaz; kararı enstitünüzden isteyin."
+            ],
             "alinti": "01 Ocak 2025 tarihinden itibaren tez savunmasına girecek doktora öğrencilerinin Üniversite Senatosu’nun 24.10.2024 tarih ve 24/115 sayılı Senato Kararıyla belirlenen yayın yapma şartını yerine getirmesi gerekir"
           }
         ],
@@ -880,7 +1427,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez savunmasına alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -888,7 +1434,35 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "10/5",
-            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır."
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez savunmasına alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Danışmanınız tezi \"savunulabilir\" görüşüyle teslim eder; intihal saptanırsa kararı enstitü yönetim kurulu verir.",
+              "Teziniz reddedilirse, tezsiz programın kredi, proje ve benzeri gereklerini yerine getirmişseniz isteğinizle tezsiz yüksek lisans diploması alırsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "10/7",
+                "alinti": "(7) Tezi başarısız bulunarak reddedilen öğrencinin ilgili enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "10/2",
+                "alinti": "Danışman, tezin savunulabilir olduğuna ilişkin görüşü ile birlikte tezi enstitüye teslim eder."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "10/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez, enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "10/9",
+                "alinti": "(9) Tezi reddedilen öğrencinin talepte bulunması hâlinde, tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olmak kaydıyla kendisine tezsiz yüksek lisans diploması verilir."
+              }
+            ]
           }
         ]
       },
@@ -898,7 +1472,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez savunmasına alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -906,7 +1479,41 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/6",
-            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez savunmasına alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezin sonuçlanması için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+              "Jürinizin atanması için teziniz, siz ya da danışmanınızın yürüttüğü destekli bir araştırma projesi kapsamında olmalıdır; projede en az 6 ay görev alırsınız.",
+              "Danışmanınız tezi \"savunulabilir\" görüşüyle teslim eder; intihal saptanırsa kararı enstitü yönetim kurulu verir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/7",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/3",
+                "alinti": "(3) Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/5",
+                "alinti": "Tez öğrencisinin doktora savunmasına girmeden önce ilgili projede en az 6 (altı) ay süreyle görev alması şarttır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/5",
+                "alinti": "(5) Doktora tez jürisinin atanabilmesi için, tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez, enstitü yönetim kuruluna gönderilir."
+              }
+            ]
           }
         ]
       },
@@ -916,7 +1523,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez savunmasına alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -924,7 +1530,47 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/6",
-            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez savunmasına alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezin sonuçlanması için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+              "Jürinizin atanması için teziniz, siz ya da danışmanınızın yürüttüğü destekli bir araştırma projesi kapsamında olmalıdır; projede en az 6 ay görev alırsınız.",
+              "Danışmanınız tezi \"savunulabilir\" görüşüyle teslim eder; intihal saptanırsa kararı enstitü yönetim kurulu verir.",
+              "Tezinizde başarılı olamazsanız, tezsiz yüksek lisansın kredi, proje gibi şartlarını sağlamışsanız isteğinizle tezsiz yüksek lisans diploması alırsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/7",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/3",
+                "alinti": "(3) Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/5",
+                "alinti": "Tez öğrencisinin doktora savunmasına girmeden önce ilgili projede en az 6 (altı) ay süreyle görev alması şarttır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/5",
+                "alinti": "(5) Doktora tez jürisinin atanabilmesi için, tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez, enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/4",
+                "alinti": "kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri hâlinde tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           }
         ]
       }
@@ -936,7 +1582,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüriniz, biri danışmanınız ve en az biri Üniversite dışından olmak üzere üç veya beş asıl öğretim üyesinden oluşur.",
             "sayi": 3,
             "sayilar": [3, 5],
             "birim": "uye",
@@ -945,6 +1590,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "10/3",
+            "ozet": "Jüriniz, biri danışmanınız ve en az biri Üniversite dışından olmak üzere üç veya beş asıl öğretim üyesinden oluşur.",
             "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesi asil, birisi başka bir yükseköğretim kurumundan olmak üzere iki yedek üyeden oluşur."
           }
         ]
@@ -955,7 +1601,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüriniz, danışmanınız dâhil beş öğretim üyesinden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite dışındandır.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -963,6 +1608,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/4",
+            "ozet": "Jüriniz, danışmanınız dâhil beş öğretim üyesinden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite dışındandır.",
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur."
           }
         ]
@@ -973,7 +1619,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüriniz, danışmanınız dâhil beş öğretim üyesinden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite dışındandır.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -981,6 +1626,7 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/4",
+            "ozet": "Jüriniz, danışmanınız dâhil beş öğretim üyesinden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite dışındandır.",
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur."
           }
         ]
@@ -993,7 +1639,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz için düzeltme kararı verilirse en geç üç ay içinde düzeltilmiş tezi aynı jüri önünde yeniden savunursunuz.",
             "sayi": 3,
             "birim": "ay",
             "kod": null,
@@ -1001,7 +1646,16 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "10/8",
-            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. İkinci savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "10/8",
+                "alinti": "İkinci kez tez savunma sınavı sonunda da başarısız bulunarak tezi kabul edilmeyen öğrencinin ilgili enstitü ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -1011,7 +1665,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz için düzeltme kararı verilirse en geç altı ay içinde düzeltmeleri yapıp tezinizi aynı jüri önünde yeniden savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1019,7 +1672,16 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/7",
-            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. İkinci savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/7",
+                "alinti": "İkinci kez tez savunma sınavında da başarısız bulunarak tezi kabul edilmeyen öğrencinin ilgili enstitü ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -1029,7 +1691,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Teziniz için düzeltme kararı verilirse en geç altı ay içinde düzeltmeleri yapıp tezinizi aynı jüri önünde yeniden savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1037,7 +1698,24 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "23/7",
-            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. İkinci savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizde başarılı olamazsanız, tezsiz yüksek lisansın kredi, proje gibi şartlarını sağlamışsanız isteğinizle tezsiz yüksek lisans diploması alırsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/7",
+                "alinti": "İkinci kez tez savunma sınavında da başarısız bulunarak tezi kabul edilmeyen öğrencinin ilgili enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "18/4",
+                "alinti": "kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri hâlinde tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           }
         ]
       }
@@ -1049,7 +1727,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezin ciltlenmiş en az üç kopyasını savunma sınavına giriş tarihinden itibaren bir ay içinde teslim etmeniz gerekir; süre en fazla bir ay uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1057,7 +1734,25 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "11/1",
-            "alinti": "yüksek lisans tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden"
+            "ozet": "Tezin ciltli en az üç kopyasını savunmadan itibaren bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Teslim etmezseniz azami süreniz dolunca ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
+              "Koşulları yerine getirinceye kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "yüksek lisans tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "11/1",
+                "alinti": "süresini en fazla bir ay daha uzatabilir. Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması hâlinde ilgili enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "11/1",
+                "alinti": "tezi şekil yönünden uygun bulunan"
+              }
+            ]
           }
         ]
       },
@@ -1067,7 +1762,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezin ciltlenmiş en az üç kopyasını savunma sınavına giriş tarihinden itibaren bir ay içinde teslim etmeniz gerekir; süre en fazla bir ay uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1075,7 +1769,25 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "24/2",
-            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden"
+            "ozet": "Tezin ciltli en az üç kopyasını savunmadan itibaren bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Teslim etmezseniz azami süreniz dolunca ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
+              "Koşulları yerine getirinceye kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "24/2",
+                "alinti": "süresini en fazla bir ay daha uzatabilir. Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması hâlinde ilgili Enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "24/2",
+                "alinti": "tezi şekil yönünden uygun bulunan"
+              }
+            ]
           }
         ]
       },
@@ -1085,7 +1797,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezin ciltlenmiş en az üç kopyasını savunma sınavına giriş tarihinden itibaren bir ay içinde teslim etmeniz gerekir; süre en fazla bir ay uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1093,7 +1804,25 @@
             "uygulanir": null,
             "kaynak": "atauni-uygulama-esaslari",
             "madde": "24/2",
-            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden"
+            "ozet": "Tezin ciltli en az üç kopyasını savunmadan itibaren bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Teslim etmezseniz azami süreniz dolunca ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
+              "Koşulları yerine getirinceye kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "24/2",
+                "alinti": "süresini en fazla bir ay daha uzatabilir. Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması hâlinde ilgili Enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "24/2",
+                "alinti": "tezi şekil yönünden uygun bulunan"
+              }
+            ]
           }
         ]
       }
@@ -1169,7 +1898,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Haklı mazeretinizle bir defada en çok iki, toplamda en fazla dört yarıyıl kayıt dondurabilirsiniz; azami süreniz dondurma süresi kadar uzar.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -1177,7 +1905,43 @@
             "uygulanir": null,
             "kaynak": "atauni-degisiklik-2026-04-11",
             "madde": "19/5",
-            "alinti": "Doğal afet ve benzeri durumlarda veya ilgili enstitü yönetim kurulunun uygun göreceği haklı ve geçerli nedenlere bağlı mazeretleri çerçevesinde bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en fazla dört yarıyıl kayıt dondurulabilir."
+            "ozet": "Haklı mazeretinizle bir defada en çok iki, toplamda en fazla dört yarıyıl kayıt dondurabilirsiniz; azami süreniz dondurma süresi kadar uzatılır.",
+            "kosullar": [
+              "Ders kaydı yaptırmış olmalı ve yarıyılın ilk on iş günü içinde başvurmalısınız.",
+              "Bir yıl donduracaksanız ders kaydı aranmaz; ders kayıt süresi içinde başvurursunuz.",
+              "Bu başvuru süreleri sağlık nedeniyle dondurmada uygulanmaz.",
+              "Askerlik, tutukluluk ve hükümlülükte kaydınız bu durum sona erinceye kadar dondurulur.",
+              "Ruhsal bozukluk dışındaki raporlu sağlık sorunlarında bu üst sınırlar uygulanmaz.",
+              "Ruhsal bozuklukta en çok iki yıl dondurulur; sonrasında yeni rapora göre enstitü yönetim kurulu karar verir."
+            ],
+            "alinti": "Doğal afet ve benzeri durumlarda veya ilgili enstitü yönetim kurulunun uygun göreceği haklı ve geçerli nedenlere bağlı mazeretleri çerçevesinde bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en fazla dört yarıyıl kayıt dondurulabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/6",
+                "alinti": "Kayıt donduran öğrencinin azami öğrenim süresi kayıt dondurma süresi kadar uzatılır."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/1",
+                "alinti": "(1) Kayıt dondurmak için yapılacak başvurular ders kaydı yaptırmış olmak şartı ile yarıyılın ilk on iş günü içinde yapılır. Ancak bir eğitim ve öğretim yılı kayıt dondurmak isteğinde olan öğrenciler için ders kaydı yaptırma şartı aranmaz. Bu öğrenciler başvurularını ders kayıt süresi içinde yapar."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Sağlık nedenine dayanan kayıt dondurma istekleri bu sürenin dışındadır."
+              },
+              {
+                "kaynak": "atauni-degisiklik-2026-04-11",
+                "madde": "19/4",
+                "alinti": "Askere alınma veya tutukluluk ya da hükümlülük gibi mücbir nedenlere bağlı olarak öğrencinin talebi halinde enstitü yönetim kurulu kararı ile bu durumun sona ereceği tarihe kadar öğrencinin kaydı dondurulur."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/3",
+                "alinti": "Ruhsal bozukluklar dışındaki sağlık raporu ile belgelenmiş sağlık sorunları nedeniyle kayıt dondurmada süre aranmaz."
+              }
+            ]
           }
         ]
       },
@@ -1187,7 +1951,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Haklı mazeretinizle bir defada en çok iki, toplamda en fazla dört yarıyıl kayıt dondurabilirsiniz; azami süreniz dondurma süresi kadar uzar.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -1195,7 +1958,43 @@
             "uygulanir": null,
             "kaynak": "atauni-degisiklik-2026-04-11",
             "madde": "19/5",
-            "alinti": "Doğal afet ve benzeri durumlarda veya ilgili enstitü yönetim kurulunun uygun göreceği haklı ve geçerli nedenlere bağlı mazeretleri çerçevesinde bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en fazla dört yarıyıl kayıt dondurulabilir."
+            "ozet": "Haklı mazeretinizle bir defada en çok iki, toplamda en fazla dört yarıyıl kayıt dondurabilirsiniz; azami süreniz dondurma süresi kadar uzatılır.",
+            "kosullar": [
+              "Ders kaydı yaptırmış olmalı ve yarıyılın ilk on iş günü içinde başvurmalısınız.",
+              "Bir yıl donduracaksanız ders kaydı aranmaz; ders kayıt süresi içinde başvurursunuz.",
+              "Bu başvuru süreleri sağlık nedeniyle dondurmada uygulanmaz.",
+              "Askerlik, tutukluluk ve hükümlülükte kaydınız bu durum sona erinceye kadar dondurulur.",
+              "Ruhsal bozukluk dışındaki raporlu sağlık sorunlarında bu üst sınırlar uygulanmaz.",
+              "Ruhsal bozuklukta en çok iki yıl dondurulur; sonrasında yeni rapora göre enstitü yönetim kurulu karar verir."
+            ],
+            "alinti": "Doğal afet ve benzeri durumlarda veya ilgili enstitü yönetim kurulunun uygun göreceği haklı ve geçerli nedenlere bağlı mazeretleri çerçevesinde bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en fazla dört yarıyıl kayıt dondurulabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/6",
+                "alinti": "Kayıt donduran öğrencinin azami öğrenim süresi kayıt dondurma süresi kadar uzatılır."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/1",
+                "alinti": "(1) Kayıt dondurmak için yapılacak başvurular ders kaydı yaptırmış olmak şartı ile yarıyılın ilk on iş günü içinde yapılır. Ancak bir eğitim ve öğretim yılı kayıt dondurmak isteğinde olan öğrenciler için ders kaydı yaptırma şartı aranmaz. Bu öğrenciler başvurularını ders kayıt süresi içinde yapar."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Sağlık nedenine dayanan kayıt dondurma istekleri bu sürenin dışındadır."
+              },
+              {
+                "kaynak": "atauni-degisiklik-2026-04-11",
+                "madde": "19/4",
+                "alinti": "Askere alınma veya tutukluluk ya da hükümlülük gibi mücbir nedenlere bağlı olarak öğrencinin talebi halinde enstitü yönetim kurulu kararı ile bu durumun sona ereceği tarihe kadar öğrencinin kaydı dondurulur."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/3",
+                "alinti": "Ruhsal bozukluklar dışındaki sağlık raporu ile belgelenmiş sağlık sorunları nedeniyle kayıt dondurmada süre aranmaz."
+              }
+            ]
           }
         ]
       },
@@ -1205,7 +2004,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Haklı mazeretinizle bir defada en çok iki, toplamda en fazla dört yarıyıl kayıt dondurabilirsiniz; azami süreniz dondurma süresi kadar uzar.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -1213,7 +2011,43 @@
             "uygulanir": null,
             "kaynak": "atauni-degisiklik-2026-04-11",
             "madde": "19/5",
-            "alinti": "Doğal afet ve benzeri durumlarda veya ilgili enstitü yönetim kurulunun uygun göreceği haklı ve geçerli nedenlere bağlı mazeretleri çerçevesinde bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en fazla dört yarıyıl kayıt dondurulabilir."
+            "ozet": "Haklı mazeretinizle bir defada en çok iki, toplamda en fazla dört yarıyıl kayıt dondurabilirsiniz; azami süreniz dondurma süresi kadar uzatılır.",
+            "kosullar": [
+              "Ders kaydı yaptırmış olmalı ve yarıyılın ilk on iş günü içinde başvurmalısınız.",
+              "Bir yıl donduracaksanız ders kaydı aranmaz; ders kayıt süresi içinde başvurursunuz.",
+              "Bu başvuru süreleri sağlık nedeniyle dondurmada uygulanmaz.",
+              "Askerlik, tutukluluk ve hükümlülükte kaydınız bu durum sona erinceye kadar dondurulur.",
+              "Ruhsal bozukluk dışındaki raporlu sağlık sorunlarında bu üst sınırlar uygulanmaz.",
+              "Ruhsal bozuklukta en çok iki yıl dondurulur; sonrasında yeni rapora göre enstitü yönetim kurulu karar verir."
+            ],
+            "alinti": "Doğal afet ve benzeri durumlarda veya ilgili enstitü yönetim kurulunun uygun göreceği haklı ve geçerli nedenlere bağlı mazeretleri çerçevesinde bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en fazla dört yarıyıl kayıt dondurulabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/6",
+                "alinti": "Kayıt donduran öğrencinin azami öğrenim süresi kayıt dondurma süresi kadar uzatılır."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/1",
+                "alinti": "(1) Kayıt dondurmak için yapılacak başvurular ders kaydı yaptırmış olmak şartı ile yarıyılın ilk on iş günü içinde yapılır. Ancak bir eğitim ve öğretim yılı kayıt dondurmak isteğinde olan öğrenciler için ders kaydı yaptırma şartı aranmaz. Bu öğrenciler başvurularını ders kayıt süresi içinde yapar."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Sağlık nedenine dayanan kayıt dondurma istekleri bu sürenin dışındadır."
+              },
+              {
+                "kaynak": "atauni-degisiklik-2026-04-11",
+                "madde": "19/4",
+                "alinti": "Askere alınma veya tutukluluk ya da hükümlülük gibi mücbir nedenlere bağlı olarak öğrencinin talebi halinde enstitü yönetim kurulu kararı ile bu durumun sona ereceği tarihe kadar öğrencinin kaydı dondurulur."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "19/3",
+                "alinti": "Ruhsal bozukluklar dışındaki sağlık raporu ile belgelenmiş sağlık sorunları nedeniyle kayıt dondurmada süre aranmaz."
+              }
+            ]
           }
         ]
       }

@@ -111,6 +111,15 @@ describe('a rule as the student sees it', () => {
         sor: true,
       });
   });
+  it('says which institutes have a rule of their own until the student names one', () => {
+    const h = var_(yariyil(5), yariyil(4, { katman: 'enstitu', birimler: ['E1'] }));
+    expect(g(h)).toMatchObject({ ayri: ['E1'], degerler: [{ sayi: 5 }] });
+    expect(g(h, { enstitu: 'baska' }).ayri).toEqual([]);
+    expect(g(h, { enstitu: 'E1' })).toMatchObject({ ayri: [], degerler: { length: 2 } });
+    // Nothing is calculated from the general number while a stricter one may hold.
+    expect(sinir(bilgi(h), 'azamiSure', 'yl', 'yariyil')).toEqual({ t: 'metin' });
+    expect(sinir(bilgi(h, { enstitu: 'baska' }), 'azamiSure', 'yl', 'yariyil')).toMatchObject({ n: 5 });
+  });
   it('gives no national number where the regulation does not hold by itself', () => {
     for (const tur of ['kktc', 'vakif-myo'] as const) {
       const k: KurumBilgisi = { tur, u: null, enstitu: null };

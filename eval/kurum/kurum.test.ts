@@ -6,6 +6,7 @@ import { enstituler, kural, KURALLAR } from '../../content/kurum/index.ts';
 import { ALAN_ADLARI, DUZEYLER, duz, sayiAlintida, sayiDeseni, YOK, yokla } from './alanlar.ts';
 import { birlestir } from './birlestir.ts';
 import { denetle, dosyadan, icerik, kuralDosyalari } from './dogrula.ts';
+import { degerHatalari, okunanSayilar, ozetDosyasi, taramaHatalari } from './kosullar.ts';
 import { listeSemasi } from './sema.ts';
 import { denetle as tazelikDenetle, karsilastir, robotsIzin } from './tazelik.ts';
 
@@ -26,25 +27,25 @@ const hatasi = (degistir: (u: Universite) => void): string => {
 /** Quotes from texts that are not stored here (README, "Telif"); only `--yerel` checks them. */
 const BAKILAMAYAN: Record<string, number> = {
   'anadolu.json': 0,
-  'ankara.json': 9,
-  'asbu.json': 2,
-  'ataturk.json': 49,
+  'ankara.json': 36,
+  'asbu.json': 6,
+  'ataturk.json': 138,
   'bau.json': 0,
   'deu.json': 0,
   'ege.json': 0,
-  'erciyes.json': 9,
+  'erciyes.json': 32,
   'gazi.json': 0,
   'hacettepe.json': 0,
   'istanbul.json': 3,
-  'itu.json': 71,
+  'itu.json': 187,
   'kocaeli.json': 0,
   'marmara.json': 0,
   'neu.json': 0,
   'odtu.json': 0,
   'sakarya.json': 0,
   'selcuk.json': 0,
-  'uludag.json': 6,
-  'ytu.json': 33,
+  'uludag.json': 9,
+  'ytu.json': 191,
 };
 
 test('every rule file passes, and the number of quotes not checked here is known', () => {
@@ -244,4 +245,66 @@ test('the freshness check tells a changed file from a page, a refusal and a fail
   );
   assert.deepEqual(istenen, ['https://www.resmigazete.gov.tr/robots.txt']);
   assert.ok(kapali.length === u.kaynaklar.length && kapali.every((s) => s.durum === 'izin-yok'));
+});
+
+test('no sentence drops a condition of either reading or of a quote without a written reason', () => {
+  assert.deepEqual(birlestir().acik, []);
+  let sayi = 0;
+  for (const id of Object.keys(KURALLAR))
+    for (const [anahtar, o] of Object.entries(ozetDosyasi(id).kayitlar))
+      if (typeof o !== 'string')
+        for (const [kosul, neden] of Object.entries(o.gerekce ?? {})) {
+          sayi++;
+          console.log(`${id} ${anahtar} | ${kosul}: ${neden}`);
+        }
+  console.log(`${sayi} conditions left out, each with its reason.`);
+});
+
+test('a dropped average, dismissal, publication condition or audience stops the merge', () => {
+  const dene = (id: string, anahtar: string, degistir: (ozet: string) => string) => {
+    const d = structuredClone(ozetDosyasi(id));
+    const o = d.kayitlar[anahtar];
+    assert.ok(o && typeof o !== 'string', anahtar);
+    o.ozet = degistir(o.ozet);
+    o.kosullar = [];
+    return birlestir([id], () => d).acik.join('\n');
+  };
+  assert.match(
+    dene(
+      'gazi',
+      'yeterlikSuresi.dr gazi-yonetmelik 31/3',
+      () => 'Yeterlik sınavına beşinci yarıyılda girersiniz.',
+    ),
+    /3,00.*ilisik.*ortalama/,
+  );
+  assert.match(
+    dene('gazi', 'yayinSarti.dr gazi-yonetmelik 34/2', () => 'Hakemli dergide bir makale gerekir.'),
+    /danisman.*tezle-ilgili/,
+  );
+  const tek = structuredClone(ozetDosyasi('istanbul'));
+  tek.tek = {};
+  assert.match(birlestir(['istanbul'], () => tek).acik.join('\n'), /tek "a tezIzlemeRaporu\.dr/);
+});
+
+test('every source sentence about an average or a dismissal is in a cell or has a reason to be left out', () => {
+  for (const [id, u] of Object.entries(KURALLAR))
+    assert.deepEqual(taramaHatalari(u, ozetDosyasi(id).tarama, metin), [], id);
+  const d = ozetDosyasi('gazi').tarama;
+  assert.match(taramaHatalari(KURALLAR.gazi as Universite, d.slice(1), metin).join(), /not accounted for/);
+});
+
+test('without an institute the student is told which institutes have a rule of their own', () => {
+  const h = kural(KURALLAR.ankara as Universite, 'yayinSarti', 'dr', null);
+  assert.ok(h.durum === 'var' && h.eksikler?.some((e) => e.neden.includes('enstitünüzü seçin')));
+});
+
+test('a number the student reads is in a quote of its record', () => {
+  const juri = KURALLAR.marmara?.alanlar.juri.dr;
+  assert.ok(juri?.durum === 'var' && juri.degerler[0]);
+  const v = structuredClone(juri.degerler[0]);
+  assert.deepEqual(degerHatalari(v), []);
+  v.kosullar = [...(v.kosullar ?? []), 'Bir dersten en az 85 puan almalısınız.'];
+  assert.match(degerHatalari(v).join(), /85 is in no quote/);
+  assert.deepEqual(okunanSayilar('İkinci savunmada da reddedilirse (22/5), 1.9.2026 günü'), []);
+  assert.deepEqual(okunanSayilar('en az 60 AKTS’lik on dört ders'), [60, 14]);
 });

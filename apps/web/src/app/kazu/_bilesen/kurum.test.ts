@@ -43,12 +43,11 @@ describe('the stored choice', () => {
 });
 
 describe('finding a university', () => {
-  const paket = { LISTE } as Parameters<typeof listede>[0];
   const bul = (s: string) => universiteAra(LISTE.universiteler, s);
   it('goes by the id, and by the name when the id is gone', () => {
-    expect(listede(paket, kurumdan(u))).toBe(u);
-    expect(listede(paket, { ...kurumdan(u), universite: 'gone' })).toBe(u);
-    expect(listede(paket, { universite: 'gone', ad: 'Gone', tur: 'kktc' })).toBeNull();
+    expect(listede(LISTE, kurumdan(u))).toBe(u);
+    expect(listede(LISTE, { ...kurumdan(u), universite: 'gone' })).toBe(u);
+    expect(listede(LISTE, { universite: 'gone', ad: 'Gone', tur: 'kktc' })).toBeNull();
   });
   it('takes any case, keyboard and order of words, and the short name', () => {
     for (const s of [

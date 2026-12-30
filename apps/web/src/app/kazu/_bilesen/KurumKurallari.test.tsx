@@ -21,11 +21,21 @@ const deger = {
   madde: '7/2',
   alinti: 'Alıntının tamamı.',
 } as unknown as Deger;
-const bas = (d: Deger, ek: Partial<KuralGorunumu> = {}) =>
+const bas = (d: Deger, ek: Partial<KuralGorunumu> = {}, kisa = false) =>
   renderToStaticMarkup(
     <Kural
-      g={{ alan: 'dersSuresi', degerler: [d], eksikler: [], yok: null, ulusal: null, sor: false, ...ek }}
+      g={{
+        alan: 'dersSuresi',
+        degerler: [d],
+        eksikler: [],
+        yok: null,
+        ayri: [],
+        ulusal: null,
+        sor: false,
+        ...ek,
+      }}
       u={u}
+      kisa={kisa}
     />,
   );
 
@@ -36,18 +46,43 @@ describe('a rule on the screen', () => {
       expect(html).toContain(s);
     expect(html).not.toContain(K.sonucBasligi);
   });
-  it('has the further conditions and what follows as large as the summary, and the other articles', () => {
+  it('has the conditions under the summary, what follows from it, and the other articles', () => {
     const html = bas({
       ...deger,
-      kosullar: ['Ortalamanız en az 3,00 olur.'],
+      kosullar: ['Birinci koşul.'],
       sonuc: 'ilisik-kesilir',
       dayanaklar: [{ kaynak: 'y', madde: '9/1', alinti: 'İkinci alıntı.' }],
     });
-    expect(html).toMatch(/<ul class="kural__ozet"><li>Ortalamanız en az 3,00 olur\.<\/li>/);
-    expect(html).toContain(
-      `<p class="kural__ozet"><strong>${K.sonucBasligi}</strong> ${K.sonuc['ilisik-kesilir']}`,
-    );
-    expect(html).toContain('m. 9/1');
-    expect(html).toContain('İkinci alıntı.');
+    expect(html).toContain('<ul class="kural__ozet"><li>Birinci koşul.</li></ul>');
+    const yer = [UZUN, 'Birinci koşul.', K.sonuc['ilisik-kesilir'], K.kime, 'm. 9/1', 'İkinci alıntı.'];
+    expect(yer.map((s) => html.indexOf(s))).toEqual(yer.map((s) => html.indexOf(s)).sort((a, b) => a - b));
+    for (const s of yer) expect(html).toContain(s);
+  });
+  it('shortens a long list on the map and says so, never what follows from the rule', () => {
+    const uzun = {
+      ...deger,
+      kosullar: ['A.', 'B.', 'C.', 'D.', 'E.'].map((x) => `Koşul ${x}`),
+      sonuc: 'ilisik-kesilir',
+    } as Deger;
+    const kisa = bas(uzun, {}, true);
+    expect(kisa).toContain('Koşul C.');
+    expect(kisa).not.toContain('Koşul D.');
+    expect(kisa).toContain('Hepsini göster (2 koşul daha)');
+    expect(kisa).toContain(K.sonuc['ilisik-kesilir']);
+    expect(bas(uzun)).toContain('Koşul E.');
+  });
+  it('names the institutes with a rule of their own, and quotes what an unclear cell rests on', () => {
+    expect(bas(deger, { ayri: ['Fen Bilimleri Enstitüsü'] })).toContain('Fen Bilimleri Enstitüsü');
+    const html = bas(deger, {
+      degerler: [],
+      sor: true,
+      yok: {
+        durum: 'belirsiz',
+        neden: 'Nedeni.',
+        enstituler: [],
+        dayanaklar: [{ kaynak: 'y', madde: '9/1', alinti: 'İkinci alıntı.' }],
+      },
+    });
+    for (const s of ['Nedeni.', 'İkinci alıntı.', K.sorulacak]) expect(html).toContain(s);
   });
 });

@@ -1935,10 +1935,15 @@
       "yer": "{ad}, m. {madde}",
       "okundu": "{tarih} tarihinde okundu.",
       "kosullar": "Koşulları:",
-      "sonucBasligi": "Uymazsanız:",
-      "sonuc": { "ilisik-kesilir": "Metne göre üniversiteyle ilişiğiniz kesilir." },
+      "kosullarHepsi": "Hepsini göster ({n} koşul daha)",
+      "sonucBasligi": "Dikkat:",
+      "sonuc": {
+        "ilisik-kesilir": "Metin bu kuralda ilişik kesmeyi öngörüyor. Hangi durumda olduğu özette yazar."
+      },
       "dahaSiki": "Ulusal sınırdan daha sıkı.",
       "sozu": "Metnin kendi sözü",
+      "sozuCok": "Metnin kendi sözü ve {n} dayanağı",
+      "ayri": "Şu enstitülerin ayrı ya da ek bir kuralı var: {liste}. Enstitünüzü kural sayfasında seçin.",
       "eksik": "Bu kuralda yazmayanlar:",
       "yok": {
         "metinde-yok": "Okuduğumuz metinde bu konuda bir hüküm bulamadık. Bu, kural olmadığı anlamına gelmez; başka bir belgede ya da enstitü kararında olabilir.",
@@ -1953,6 +1958,7 @@
         "var": "{n} metin",
         "tek": "1 metin",
         "ulusal": "ulusal sınır",
+        "sonuc": "ilişik kesme var",
         "yok": "enstitünüze sorun"
       },
       "sorular": {

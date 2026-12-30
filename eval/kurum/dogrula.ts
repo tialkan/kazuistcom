@@ -7,8 +7,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import type { Alan, Duzey, Universite } from '../../content/kurum/tipler.ts';
+import type { Alan, Dayanak, Duzey, Universite } from '../../content/kurum/tipler.ts';
 import { ALAN_ADLARI, ALANLAR, DUZEYLER, duz, KIYASSIZ, sayiAlintida, yokla } from './alanlar.ts';
+import { degerHatalari } from './kosullar.ts';
 import { universiteSemasi } from './sema.ts';
 
 const KAYNAK = fileURLToPath(new URL('./kaynak/', import.meta.url));
@@ -44,17 +45,23 @@ export function denetle(ham: unknown, metin: (id: string) => string | null): Son
     else if (m.some((x) => x === null)) s.bakilamayan++;
     else s.hatalar.push(`${yer}: quote not found in ${kaynaklar.join(', ')}`);
   };
+  const ekler = (yer: string, ds: Dayanak[] = []) => {
+    for (const x of ds) ara(`${yer} dayanak ${x.madde}`, x.alinti, [x.kaynak]);
+  };
   const hucreler = ALAN_ADLARI.flatMap((a) => DUZEYLER.map((d): [Alan, Duzey] => [a, d]));
   for (const [a, d] of hucreler) {
     const h = u.alanlar[a][d];
     if (h.durum === 'metinde-yok')
       for (const k of h.bakilan) if (!metinler.has(k)) s.hatalar.push(`${a}.${d}: unknown source ${k}`);
+    if (h.durum === 'belirsiz' || h.durum === 'okunmadi') ekler(`${u.id} ${a}.${d}`, h.dayanaklar);
     if (h.durum !== 'var') continue;
     h.degerler.forEach((v, i) => {
       const yer = `${u.id} ${a}.${d}[${i}]`;
       if (!metinler.has(v.kaynak)) return void s.hatalar.push(`${yer}: unknown source ${v.kaynak}`);
       ara(yer, v.alinti, [v.kaynak]);
       if (v.uygulanir?.alinti) ara(`${yer} uygulanir`, v.uygulanir.alinti, [...metinler.keys()]);
+      ekler(yer, v.dayanaklar);
+      s.hatalar.push(...degerHatalari(v).map((x) => `${yer}: ${x}`));
       if (v.sayi === null || v.birim === null) return;
       for (const n of v.sayilar ?? [v.sayi])
         if (!sayiAlintida(v.alinti, n, v.birim)) s.hatalar.push(`${yer}: ${n} is not in the quote`);

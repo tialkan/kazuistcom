@@ -95,10 +95,16 @@ Bahçeşehir'de önceki süre düşülür ve 30 AKTS'lik muafiyet bir yarıyıl 
 **Öneri ve izleme.** Reddedilen öneride geçen süre azami süreye dahildir (Bahçeşehir 26/3). Üst üste iki ya da aralıklı üç başarısız izleme
 ilişik keser (YÖK 21, İstanbul 53/14).
 
-**Not ortalaması.** ASBÜ'de 2,50 (yl) ve 3,00 (dr) olmadan savunmaya ya da yeterliğe girilmez (23/18).
+**Not ortalaması.** Sınır çoğu zaman süre maddesinde değil, not, yeterlik ya da ilişik kesme maddesindedir; süre maddesini okumak yetmez.
+- Ders dönemi sonunda sağlanmazsa ilişik kesen örnekler: ODTÜ 3,00 (32/5, 40/6), Hacettepe yl eskide 2,50, yenide 3,00 (24/2, 29/2), dr 3,00,
+  Uludağ dr 2,25 (35/2), Yıldız Teknik yl 2,50 ve dr 3,00 (Esaslar 43). Ankara'da ikinci yarıyıldan sonra 2,00 altı (45/1-a).
+- Yeterliğe giriş 3,00: Marmara 26/3, Sakarya 40/1, ASBÜ 23/18, Gazi 31/1, ODTÜ 42/2, Hacettepe 43/1, Bahçeşehir 24/1.
+- Ege, İstanbul, Kocaeli ve Dokuz Eylül "öngörülen" ortalama ya da koşul der, sayı vermez; cümle bunu söyler.
+- `sonuc` her zaman `ortalama` için değildir: Gazi yüksek lisansta 2,50 mezuniyet koşuludur, ilişiği kestiren derslerin bitmemesidir.
 
 **Metnin kendi çelişkisi.** Erciyes 46/4 bütünleşik doktorada yeterlik için yedinci, 30/8 düzey ayırmadan beşinci yarıyıl diyor; ders sayısı
-44/3'te 16, 44/7'de 14. Değer yazılmadı.
+44/3'te 16, 44/7'de 14. Değer yazılmadı. Yeni Dokuz Eylül metni doktorada 18/2'de "en az ilk üç" (bütünleşikte "dört"), 20/2'de en çok dört
+(altı) yarıyıl der; ilişik 20/2'ye bağlıdır, cümle ikisini de söyler.
 
 ## 4. Yenileme yöntemi
 
@@ -120,6 +126,9 @@ değişiklik aranıp bulunmamıştır; bu, eksiksizliği kanıtlamaz.
   Okumalar 924 hücrenin 55'inde ayrıştı; çoğu aynı kuralın bir ya da iki kayıtta yazılmasıydı, süre sınırlarında ayrışma yoktu.
 - Tazelik betiği ilk çalışmada bir hata yakaladı: Atatürk'ün uygulama esaslarının 2022 sürümü okunmuştu, 2025 sürümünde doktoraya proje şartı
   eklenmiş ve danışman süresi değişmişti. Üniversite baştan iki kez okundu.
+- Üçüncü tur, cümlelerin koşul denetimi: yirmi üniversitede 942 cümle yazıldı, başka okuyucular kaynağa karşı okudu. Yazan ve okuyan
+  16 ajan yaklaşık 4,5 milyon belirteç harcadı. İkinci okuyucular dört yanlış, 95 eksik buldu; en sık eksik, bilimsel hazırlığı
+  bitiremeyenin ilişiğinin kesilmesiydi.
 - Ölçülmeyen: ayrışan hücrelerin kararı ve değişiklik zincirinin çıkarılması. Altı üniversitede 51 ayrışma satırı çıktı; çoğu bir okumanın
   fazladan yazdığı ek kayıttır. İşin yavaş kısmı burasıdır, özellikle birleşik metni olmayan üniversitelerde.
 

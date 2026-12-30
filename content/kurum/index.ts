@@ -53,8 +53,8 @@ export const KURALLAR = {
 
 /**
  * The rule cell as one student should see it. Rules of other institutes are left out. `enstitu` null means that the
- * student has not chosen one, or that it is not among those we read: only university wide rules remain, and a cell
- * that had nothing else comes back as `okunmadi`.
+ * student has not chosen one, or that it is not among those we read: only university wide rules remain. `eksikler`
+ * then names the institutes with a rule of their own; a cell that had nothing else comes back as `okunmadi`.
  */
 export function kural(u: Universite, alan: Alan, duzey: Duzey, enstitu: string | null): Hucre {
   const h = u.alanlar[alan][duzey];
@@ -62,9 +62,23 @@ export function kural(u: Universite, alan: Alan, duzey: Duzey, enstitu: string |
   const degerler = h.degerler.filter(
     (d) => !d.birimler || (enstitu !== null && d.birimler.includes(enstitu)),
   );
-  return degerler.length > 0
-    ? { ...h, degerler }
-    : { durum: 'okunmadi', neden: 'Bu kural yalnız bazı enstitüler için okundu; enstitünüze sorun.' };
+  if (degerler.length > 0) {
+    const gizli = [
+      ...new Set(h.degerler.filter((d) => !degerler.includes(d)).flatMap((d) => d.birimler ?? [])),
+    ];
+    const ayri =
+      enstitu === null && gizli.length > 0
+        ? [
+            {
+              kime: gizli.join(', '),
+              neden: 'Bu enstitülerin ayrı ya da ek bir kuralı var; enstitünüzü seçin.',
+            },
+          ]
+        : [];
+    const eksikler = [...ayri, ...(h.eksikler ?? [])];
+    return { ...h, degerler, ...(eksikler.length > 0 ? { eksikler } : {}) };
+  }
+  return { durum: 'okunmadi', neden: 'Bu kural yalnız bazı enstitüler için okundu; enstitünüze sorun.' };
 }
 
 /** Institutes named by at least one rule. Offer these and "another institute". */

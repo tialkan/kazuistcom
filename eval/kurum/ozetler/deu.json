@@ -1,0 +1,2085 @@
+{
+  "tek": {
+    "b tezKonusu.dr deu-eski-yonetmelik 19/1": "danismanAtama aynı düzey 19/1 kaydının kosullar alanına kondu; tezKonusu hücresinde eski yönetmeliğin kaydı yok",
+    "b tezKonusu.drl deu-eski-yonetmelik 19/1": "danismanAtama aynı düzey 19/1 kaydının kosullar alanına kondu; tezKonusu hücresinde eski yönetmeliğin kaydı yok",
+    "b juri.dr deu-eski-yonetmelik 23/4": "aynı hücredeki juri kaydının özetine eklendi: üç üye tez izleme komitesinden",
+    "b juri.dr deu-yonetmelik 25/4": "aynı hücredeki juri kaydının özetine eklendi: üç üye tez izleme komitesinden",
+    "b juri.drl deu-eski-yonetmelik 23/4": "aynı hücredeki juri kaydının özetine eklendi: üç üye tez izleme komitesinden",
+    "b juri.drl deu-yonetmelik 25/4": "aynı hücredeki juri kaydının özetine eklendi: üç üye tez izleme komitesinden"
+  },
+  "kayitlar": {
+    "dersSuresi.yl deu-eski-yonetmelik 7/2": {
+      "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonunda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Üniversitenin öngördüğü başarı koşullarını da bu sürede yerine getirmezseniz ilişiğiniz kesilir; yönetmelik bunları saymıyor, enstitünüze sorun.",
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
+        "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "7/2",
+          "alinti": "veya bu süre içerisinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "7/2",
+          "alinti": "öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "43/2",
+          "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "43/1",
+          "alinti": "75-79 CB"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "42/1",
+          "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
+        }
+      ]
+    },
+    "dersSuresi.yl deu-yonetmelik 9/2": {
+      "ozet": "Kredili derslerinizi ve seminer dersini en çok dört yarıyılda başarıyla tamamlamalısınız. Kredili derslerinizi bu sürede tamamlayamazsanız teze geçemezsiniz ve ilişiğiniz kesilir.",
+      "kosullar": [
+        "Metin süreyi seminer için de koyuyor ama ilişik kesmeyi yalnız kredili dersler için yazıyor; seminer yetişmezse ne olacağını enstitünüze sorun.",
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
+        "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "45/2",
+          "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "45/1",
+          "alinti": "75-79 CB"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
+        }
+      ]
+    },
+    "dersSuresi.dr deu-eski-yonetmelik 18/2": {
+      "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "18/2",
+          "alinti": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "43/2",
+          "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "43/1",
+          "alinti": "75-79 CB"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "42/1",
+          "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
+        }
+      ],
+      "kosullar": [
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
+        "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
+      ]
+    },
+    "dersSuresi.dr deu-yonetmelik 20/2": {
+      "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir. Başka bir madde ise yedi dersi “en az ilk üç yarıyılda” tamamlamayı zorunlu tutuyor.",
+      "kosullar": [
+        "İki madde farklı süre veriyor: ilişik kesme dört yarıyıla bağlı, üç yarıyılın sonucu yazılmamış. Hangisinin uygulandığını enstitünüze sorun.",
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
+        "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/2",
+          "alinti": "Bu süre içinde kredili derslerini ve seminerini başarıyla tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/2",
+          "alinti": "en az yedi dersi en az ilk üç yarıyılda, lisans derecesi ile kabul edilen öğrencilerin ise kırk iki krediden az olmamak koşuluyla en az on dört dersi en az ilk dört yarıyılda tamamlamaları zorunludur."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "45/2",
+          "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "45/1",
+          "alinti": "75-79 CB"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
+        }
+      ]
+    },
+    "dersSuresi.drl deu-eski-yonetmelik 18/2": {
+      "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "18/2",
+          "alinti": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-01-23",
+          "madde": "18/4",
+          "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmak ve talepte bulunmak kaydıyla tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "43/2",
+          "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "43/1",
+          "alinti": "75-79 CB"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "42/1",
+          "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
+        }
+      ],
+      "kosullar": [
+        "Tamamlayamaz ya da başarısız olursanız, tezsiz yüksek lisans şartlarını sağlamanız kaydıyla talebinizle tezsiz yüksek lisans diploması verilir.",
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
+        "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
+      ]
+    },
+    "dersSuresi.drl deu-yonetmelik 20/2": {
+      "ozet": "Kredili derslerinizi ve seminerinizi en çok altı yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir. Başka bir madde ise on dört dersi “en az ilk dört yarıyılda” tamamlamayı zorunlu tutuyor.",
+      "kosullar": [
+        "İki madde farklı süre veriyor: ilişik kesme altı yarıyıla bağlı, dört yarıyılın sonucu yazılmamış. Hangisinin uygulandığını enstitünüze sorun.",
+        "Tamamlayamaz ya da başarısız olursanız, tezsiz yüksek lisans şartlarını sağlamanız kaydıyla ve o program aktifse talebinizle tezsiz diploması verilir.",
+        "Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız.",
+        "Teorik derslerin %70'ine, uygulama ve laboratuvarın %80'ine devam etmezseniz yarıyıl sonu ve bütünleme sınavına giremezsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/2",
+          "alinti": "Bu süre içinde kredili derslerini ve seminerini başarıyla tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/2",
+          "alinti": "en az on dört dersi en az ilk dört yarıyılda tamamlamaları zorunludur."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/4",
+          "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmak ve talepte bulunmak kaydıyla, tezsiz yüksek lisans programı aktif olan programlarda tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "45/2",
+          "alinti": "Bir dersten başarılı sayılabilmek için en az CB notu alınması gerekir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "45/1",
+          "alinti": "75-79 CB"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "teorik derslerin %70’ine, uygulama/laboratuvarların ise %80’ine devam etmiş olmaları gerekir"
+        }
+      ]
+    },
+    "normalSure.yl deu-eski-yonetmelik 7/1": {
+      "ozet": "Programın süresi, bilimsel ve yabancı dil hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+      "kosullar": [
+        "Tüm yükümlülüklerinizi yerine getirirseniz programı en erken üç yarıyılda tamamlayabilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "7/3",
+          "alinti": "tüm yükümlülüklerini yerine getiren öğrenciler programı en az üç yarıyılda tamamlayabilirler."
+        }
+      ]
+    },
+    "normalSure.yl deu-yonetmelik 9/1": {
+      "ozet": "Programın süresi, bilimsel ve yabancı dil hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır."
+    },
+    "normalSure.dr deu-eski-yonetmelik 18/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+      "kosullar": [
+        "Tüm yükümlülüklerinizi yerine getirirseniz programı en erken üç yılda tamamlayabilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "16/2",
+          "alinti": "tüm yükümlülüklerini yerine getiren öğrenciler programı en az üç yılda tamamlayabilirler."
+        }
+      ]
+    },
+    "normalSure.dr deu-yonetmelik 20/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır."
+    },
+    "normalSure.drl deu-eski-yonetmelik 18/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+      "kosullar": [
+        "Tüm yükümlülüklerinizi yerine getirirseniz programı en erken üç yılda tamamlayabilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "16/2",
+          "alinti": "tüm yükümlülüklerini yerine getiren öğrenciler programı en az üç yılda tamamlayabilirler."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilenmeksizin geçen süreler öğrenim süresinden sayılır"
+        }
+      ]
+    },
+    "normalSure.drl deu-yonetmelik 20/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilenmeksizin geçen süreler öğrenim süresinden sayılır"
+        }
+      ]
+    },
+    "azamiSure.yl deu-eski-yonetmelik 7/1": {
+      "ozet": "Programı en çok altı yarıyılda tamamlamalısınız. Bu sürede tez çalışmanızda başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel ve yabancı dil hazırlık hariçtir.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "7/2",
+          "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-08-04",
+          "madde": "45/6",
+          "alinti": "tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde Enstitü Yönetim Kurulu kararı ile bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "37/5",
+          "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.yl deu-yonetmelik 9/1": {
+      "ozet": "Programı en çok altı yarıyılda tamamlamalısınız. Bu sürede tez çalışmanızda başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Üniversitenin öngördüğü başarı koşullarını bu sürede yerine getirmezseniz de ilişiğiniz kesilir; yönetmelik bunları saymıyor, enstitünüze sorun.",
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel ve yabancı dil hazırlık hariçtir.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle doğum sonrası iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "9/3",
+          "alinti": "azamî süre içerisinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen, tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "48/5",
+          "alinti": "tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde enstitü yönetim kurulu kararı ile bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azamî süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "48/7",
+          "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azamî süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "37/5",
+          "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.dr deu-eski-yonetmelik 18/1": {
+      "ozet": "Programı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık hariçtir.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "18/3",
+          "alinti": "tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-08-04",
+          "madde": "45/6",
+          "alinti": "tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde Enstitü Yönetim Kurulu kararı ile bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "37/5",
+          "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.dr deu-yonetmelik 20/1": {
+      "ozet": "Programı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık hariçtir.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle doğum sonrası iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/3",
+          "alinti": "tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "48/5",
+          "alinti": "tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde enstitü yönetim kurulu kararı ile bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azamî süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "48/7",
+          "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azamî süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "37/5",
+          "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.drl deu-eski-yonetmelik 18/1": {
+      "ozet": "Programı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık hariçtir.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Tamamlayamaz ya da başarısız olursanız, tezsiz yüksek lisans şartlarını sağlamanız kaydıyla talebinizle tezsiz yüksek lisans diploması verilir.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "18/3",
+          "alinti": "tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-08-04",
+          "madde": "45/6",
+          "alinti": "tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde Enstitü Yönetim Kurulu kararı ile bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilenmeksizin geçen süreler öğrenim süresinden sayılır"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "18/1",
+          "alinti": "bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-01-23",
+          "madde": "18/4",
+          "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmak ve talepte bulunmak kaydıyla tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "37/5",
+          "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.drl deu-yonetmelik 20/1": {
+      "ozet": "Programı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık hariçtir.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle doğum sonrası iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Tamamlayamaz ya da başarısız olursanız, tezsiz yüksek lisans şartlarını sağlamanız kaydıyla ve o program aktifse talebinizle tezsiz diploması verilir.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/3",
+          "alinti": "tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "48/5",
+          "alinti": "tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde enstitü yönetim kurulu kararı ile bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azamî süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "48/7",
+          "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azamî süreden sayılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilenmeksizin geçen süreler öğrenim süresinden sayılır"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/1",
+          "alinti": "bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/4",
+          "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmak ve talepte bulunmak kaydıyla, tezsiz yüksek lisans programı aktif olan programlarda tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "37/5",
+          "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        }
+      ]
+    },
+    "danismanAtama.yl deu-eski-yonetmelik 8/1": {
+      "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar enstitüye önerilir; enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "8/1",
+          "alinti": "Tez danışmanı ve tez konusu enstitü yönetim kurulu onayı ile kesinleşir."
+        }
+      ]
+    },
+    "danismanAtama.yl deu-yonetmelik 10/1": {
+      "ozet": "Tez danışmanınız, siz ders kaydınızı yapmadan önce enstitü yönetim kurulunca atanır; ders kaydınızı danışmanınızla birlikte yaparsınız.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "10/1",
+          "alinti": "Öğrenci ders kaydını danışmanı ile birlikte yapar."
+        }
+      ]
+    },
+    "danismanAtama.dr deu-eski-yonetmelik 19/1": {
+      "ozet": "Tez danışmanınızın en geç ikinci yarıyılın sonuna kadar atanması zorunludur.",
+      "kosullar": [
+        "Danışmanınızla birlikte belirlediğiniz tez konusu ve başlığı enstitüye önerilir, enstitü yönetim kurulu kararıyla kesinleşir; bunun için ayrı süre yazılmamış."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "19/1",
+          "alinti": "danışmanla öğrencinin birlikte belirleyeceği tez konusu ile tez başlığını ilgili enstitüye önerir. Tez danışmanı ve tez önerisi enstitü yönetim kurulu kararıyla kesinleşir."
+        }
+      ]
+    },
+    "danismanAtama.dr deu-yonetmelik 21/1": {
+      "ozet": "Tez danışmanınız, siz ders kaydınızı yapmadan önce enstitü yönetim kurulunca atanır; ders kaydınızı danışmanınızla birlikte yaparsınız.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "21/1",
+          "alinti": "Öğrenci, ders kaydını danışmanı ile birlikte yapar."
+        }
+      ]
+    },
+    "danismanAtama.drl deu-eski-yonetmelik 19/1": "=danismanAtama.dr deu-eski-yonetmelik 19/1",
+    "danismanAtama.drl deu-yonetmelik 21/1": "=danismanAtama.dr deu-yonetmelik 21/1",
+    "tezKonusu.yl deu-eski-yonetmelik 8/1": {
+      "ozet": "Danışmanınızla belirlediğiniz tez konusu en geç ikinci yarıyılın sonuna kadar enstitüye önerilir; enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "8/1",
+          "alinti": "Tez danışmanı ve tez konusu enstitü yönetim kurulu onayı ile kesinleşir."
+        }
+      ]
+    },
+    "tezKonusu.yl deu-yonetmelik 10/1": {
+      "ozet": "Danışmanınızla belirlediğiniz tez konusu en geç ikinci yarıyılın sonuna kadar enstitüye önerilir; enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "10/1",
+          "alinti": "Tez konusu ilgili enstitü yönetim kurulu onayı ile kesinleşir."
+        }
+      ]
+    },
+    "tezKonusu.dr deu-yonetmelik 21/1": {
+      "ozet": "Danışmanınızla belirlediğiniz tez konusu; derslerinizi, seminerinizi ve yeterlik sınavını başarıyla tamamlamanızdan sonra enstitüye önerilir ve enstitü yönetim kurulu kararıyla kesinleşir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "21/1",
+          "alinti": "öğrencinin tez konusu önerisi ilgili enstitü yönetim kurulunun kararıyla kesinleşir."
+        }
+      ]
+    },
+    "tezKonusu.drl deu-yonetmelik 21/1": "=tezKonusu.dr deu-yonetmelik 21/1",
+    "tezOnerisi.dr deu-eski-yonetmelik 22/1": {
+      "ozet": "Yeterliği geçtikten sonra tez önerinizi en geç altı ay içinde komite önünde savunursunuz. Öneriniz reddedilirse yeniden savunursunuz; yine reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Geçerli mazeretiniz olmadan süresinde savunmaya girmezseniz öneriniz reddedilmiş sayılır.",
+        "Ret sonrası aynı danışmanla üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+        "Komite düzeltme isterse bir ay süreniz olur.",
+        "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine vermelisiniz.",
+        "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "22/3",
+          "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "22/4",
+          "alinti": "Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "22/2",
+          "alinti": "Düzeltme için bir ay süre verilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "22/1",
+          "alinti": "yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        }
+      ]
+    },
+    "tezOnerisi.dr deu-yonetmelik 24/1": {
+      "ozet": "Yeterliği geçtikten sonra tez önerinizi en geç altı ay içinde komite önünde savunursunuz. Öneriniz reddedilirse yeniden savunursunuz; yine reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Geçerli mazeretiniz olmadan süresinde savunmaya girmezseniz öneriniz reddedilmiş sayılır.",
+        "Ret sonrası aynı danışmanla üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+        "Komite düzeltme isterse bir ay süreniz olur.",
+        "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine vermelisiniz.",
+        "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "24/3",
+          "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "24/2",
+          "alinti": "Düzeltme için bir ay süre verilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "24/1",
+          "alinti": "yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine sunar."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        }
+      ]
+    },
+    "tezOnerisi.drl deu-eski-yonetmelik 22/1": "=tezOnerisi.dr deu-eski-yonetmelik 22/1",
+    "tezOnerisi.drl deu-yonetmelik 24/1": "=tezOnerisi.dr deu-yonetmelik 24/1",
+    "seminer.yl deu-eski-yonetmelik 6/2": {
+      "ozet": "Kredisiz bir seminer dersi zorunludur. Kredili derslerinizle birlikte dört yarıyıl sonunda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "7/2",
+          "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "7/2",
+          "alinti": "öğrencinin Üniversite ile ilişiği kesilir."
+        }
+      ],
+      "gerekce": {
+        "haric": "alıntıdaki \"dışında\" uzmanlık alanı dersinin krediye katılmadığını anlatıyor, seminerin koşulu değil",
+        "basarisiz": "yalnız seminerin başarılı/başarısız diye notlandığını anlatıyor; cümle başarıyla tamamlamayı zaten istiyor"
+      }
+    },
+    "seminer.yl deu-yonetmelik 8/2": {
+      "ozet": "Kredisiz bir seminer dersi zorunludur; en çok dört yarıyılda başarıyla tamamlamanız gerekir.",
+      "kosullar": [
+        "Metin ilişik kesmeyi yalnız kredili dersler için yazıyor; seminer bu sürede tamamlanmazsa ne olacağını enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "9/2",
+          "alinti": "Yüksek lisans programı için gerekli kredili dersleri ve seminer dersini başarıyla tamamlamanın azamî süresi dört yarıyıldır."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "yalnız seminerin başarılı/başarısız diye notlandığını anlatıyor; cümle başarıyla tamamlamayı zaten istiyor"
+      }
+    },
+    "seminer.dr deu-eski-yonetmelik 16/2": {
+      "ozet": "Seminer programın zorunlu parçasıdır; yeterlik sınavından önce tamamlamanız gerekir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/1",
+          "alinti": "Yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencinin"
+        }
+      ]
+    },
+    "seminer.dr deu-yonetmelik 18/2": {
+      "ozet": "Seminer programın zorunlu parçasıdır; yeterlik sınavından önce tamamlarsınız. En çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/2",
+          "alinti": "Bu süre içinde kredili derslerini ve seminerini başarıyla tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/2",
+          "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencinin"
+        }
+      ]
+    },
+    "seminer.drl deu-eski-yonetmelik 16/2": "=seminer.dr deu-eski-yonetmelik 16/2",
+    "seminer.drl deu-yonetmelik 18/2": {
+      "ozet": "Seminer programın zorunlu parçasıdır; yeterlik sınavından önce tamamlarsınız. En çok altı yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/2",
+          "alinti": "Bu süre içinde kredili derslerini ve seminerini başarıyla tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/2",
+          "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencinin"
+        }
+      ]
+    },
+    "kredi.yl deu-eski-yonetmelik 6/2": {
+      "ozet": "Uzmanlık alanı dersi hariç, derslerinizden toplam en az 21 kredi almanız gerekir; seminer ve tez kredisizdir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "6/2",
+          "alinti": "Uzmanlık alanı dersi/dersleri, seminer ve tez çalışması kredisiz olup"
+        }
+      ]
+    },
+    "kredi.yl deu-yonetmelik 8/2": {
+      "ozet": "Derslerinizden toplam en az 21 kredi almanız gerekir; seminer ve tez kredisizdir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "8/2",
+          "alinti": "Seminer ve tez çalışması kredisiz olup"
+        }
+      ]
+    },
+    "kredi.dr deu-eski-yonetmelik 16/2": {
+      "ozet": "Derslerinizden toplam en az 21 kredi almanız gerekir; lisans dersleri krediye sayılmaz.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "16/4",
+          "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "kredi.dr deu-yonetmelik 18/2": {
+      "ozet": "Derslerinizden toplam en az 21 kredi almanız gerekir; lisans dersleri krediye sayılmaz.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/4",
+          "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "kredi.drl deu-eski-yonetmelik 16/2": {
+      "ozet": "Derslerinizden toplam en az 42 kredi almanız gerekir; lisans dersleri krediye sayılmaz.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "16/4",
+          "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "kredi.drl deu-yonetmelik 18/2": {
+      "ozet": "Derslerinizden toplam en az 42 kredi almanız gerekir; lisans dersleri krediye sayılmaz.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/4",
+          "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "dersSayisi.yl deu-eski-yonetmelik 6/2": {
+      "ozet": "Seminer ve uzmanlık alanı dersleri dışında en az yedi ders almanız gerekir.",
+      "kosullar": [
+        "Bunların en çok ikisi, lisansta almadığınız lisans derslerinden olabilir.",
+        "Başka bir anabilim dalından, enstitüden ya da üniversiteden en çok iki seçmeli ders sayılır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "6/4",
+          "alinti": "Öğrencinin alacağı derslerin en çok ikisi, lisans öğrenimi sırasında alınmamış olması kaydıyla"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "6/5",
+          "alinti": "en çok iki seçmeli ders alabilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"alınmamış olması kaydıyla\" cümlede \"lisansta almadığınız\" diye söylendi"
+      }
+    },
+    "dersSayisi.yl deu-yonetmelik 8/2": {
+      "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+      "kosullar": [
+        "Bunların en çok ikisi, lisansta almadığınız lisans derslerinden olabilir.",
+        "Başka bir anabilim dalından, enstitüden ya da üniversiteden en çok iki seçmeli ders sayılır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "8/4",
+          "alinti": "Öğrencinin alacağı derslerin en çok ikisi, lisans öğrenimi sırasında alınmamış olması kaydıyla"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "8/5",
+          "alinti": "en çok iki seçmeli ders alabilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"alınmamış olması kaydıyla\" cümlede \"lisansta almadığınız\" diye söylendi"
+      }
+    },
+    "dersSayisi.dr deu-eski-yonetmelik 16/2": {
+      "ozet": "En az yedi ders almanız gerekir; lisans dersleri ders yükünüze sayılmaz.",
+      "kosullar": ["Başka enstitü ya da üniversiteden en çok iki ders alabilirsiniz."],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "16/3",
+          "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki, lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders seçilebilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "16/4",
+          "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "dersSayisi.dr deu-yonetmelik 18/2": {
+      "ozet": "En az yedi ders almanız ve bunları “en az ilk üç yarıyılda” tamamlamanız zorunludur; lisans dersleri sayılmaz.",
+      "kosullar": [
+        "İki madde farklı süre veriyor: ders süresi maddesi en çok dört yarıyıl tanıyor ve ilişik kesmeyi ona bağlıyor. Enstitünüze sorun.",
+        "Başka enstitü ya da üniversiteden en çok iki ders alabilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/2",
+          "alinti": "en az yedi dersi en az ilk üç yarıyılda, lisans derecesi ile kabul edilen öğrencilerin ise kırk iki krediden az olmamak koşuluyla en az on dört dersi en az ilk dört yarıyılda tamamlamaları zorunludur."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/2",
+          "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/3",
+          "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki, lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders seçilebilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/4",
+          "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "dersSayisi.drl deu-eski-yonetmelik 16/2": {
+      "ozet": "En az on dört ders almanız gerekir; lisans dersleri ders yükünüze sayılmaz.",
+      "kosullar": ["Başka enstitü ya da üniversiteden en çok dört ders alabilirsiniz."],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "16/3",
+          "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki, lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders seçilebilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "16/4",
+          "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "dersSayisi.drl deu-yonetmelik 18/2": {
+      "ozet": "En az on dört ders almanız ve bunları “en az ilk dört yarıyılda” tamamlamanız zorunludur; lisans dersleri sayılmaz.",
+      "kosullar": [
+        "İki madde farklı süre veriyor: ders süresi maddesi en çok altı yarıyıl tanıyor ve ilişik kesmeyi ona bağlıyor. Enstitünüze sorun.",
+        "Başka enstitü ya da üniversiteden en çok dört ders alabilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/2",
+          "alinti": "en az on dört dersi en az ilk dört yarıyılda tamamlamaları zorunludur."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/2",
+          "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/3",
+          "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki, lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders seçilebilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/4",
+          "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "akts.yl deu-eski-yonetmelik 6/2": {
+      "ozet": "Programı tamamlamak için gereken toplam iş yükü 120 AKTS’dir."
+    },
+    "akts.yl deu-yonetmelik 8/2": {
+      "ozet": "Program toplam en az 120 AKTS’den oluşur."
+    },
+    "akts.dr deu-eski-yonetmelik 16/2": {
+      "ozet": "Programı tamamlamak için gereken toplam iş yükü 240 AKTS’dir."
+    },
+    "akts.dr deu-yonetmelik 18/2": {
+      "ozet": "Programı tamamlamak için gereken toplam iş yükü 240 AKTS’dir."
+    },
+    "akts.drl deu-eski-yonetmelik 16/2": {
+      "ozet": "Programı tamamlamak için gereken toplam iş yükü 300 AKTS’dir."
+    },
+    "akts.drl deu-yonetmelik 18/2": {
+      "ozet": "Programı tamamlamak için gereken toplam iş yükü 300 AKTS’dir."
+    },
+    "yeterlikSuresi.dr deu-eski-degisiklik-2020-01-23 20/2": {
+      "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz. Başarısız olduğunuz bölümlerden sonraki yarıyılda yeniden sınava alınırsınız; yine başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
+        "Enstitü yönetim kurulunun kabul ettiği bir mazeretiniz olmadan süresinde girmezseniz başarısız sayılırsınız.",
+        "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
+        "Kaydınızı yenilemezseniz sınava giremez ve başarısız sayılırsınız.",
+        "Sınavı geçseniz de jürinin istediği ek dersler enstitü kararıyla kesinleşirse bunları başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/1",
+          "alinti": "Yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencinin"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/1",
+          "alinti": "Bir öğrenci bir yılda en fazla iki kez yeterlik sınavına girer."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-01-23",
+          "madde": "20/1",
+          "alinti": "Yeterlik sınavlarına belirlenen süreler içinde enstitü yönetim kurulu tarafından kabul edilebilir nitelikte mazereti olmaksızın girmeyen öğrenci, bu sınavlardan başarısız sayılır."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/5",
+          "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/6",
+          "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla belirlenecek dersleri başarmak zorundadır."
+        }
+      ]
+    },
+    "yeterlikSuresi.dr deu-yonetmelik 22/2": {
+      "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz. Başarısız olduğunuz bölümlerden sonraki yarıyılda yeniden sınava alınırsınız; yine başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
+        "Sınav yalnız ocak-şubat ve temmuz-ağustos aylarında yapılır.",
+        "Haklı ve geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız.",
+        "Yeniden sınava alınacağınız yarıyılda Doktora Seminer-2 ve Doktora Uzmanlık Alanı derslerini almanız gerekir.",
+        "Kaydınızı yenilemezseniz sınava giremez ve başarısız sayılırsınız.",
+        "Sınavı geçseniz de jürinin istediği ek dersler enstitü kararıyla kesinleşirse bunları başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencinin"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "her yıl ocak-şubat ve temmuz-ağustos ayları içinde yapılır. Bu iki sınav dönemi dışında yeterlik sınavı yapılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "haklı ve geçerli mazeret hallerinden birine sahip olmaksızın girmeyen öğrenci, bu sınavlardan başarısız sayılır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/5",
+          "alinti": "takip eden yarıyılda Doktora Seminer-2 ve Doktora Uzmanlık Alanı derslerini alarak başarısız olduğu bölüm/bölümlerden tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/6",
+          "alinti": "İstenen dersler yeterlik sınav jürisinin önerisi ve ilgili enstitü yönetim kurulu kararıyla kesinleşir ve öğrenci belirlenen bu dersleri başarmak zorundadır."
+        }
+      ],
+      "gerekce": {
+        "haric": "alıntıdaki \"dışında\" iki sınav dönemini anlatıyor; koşul \"yalnız\" diye söylüyor"
+      }
+    },
+    "yeterlikSuresi.drl deu-eski-degisiklik-2020-01-23 20/2": {
+      "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz. Başarısız olduğunuz bölümlerden sonraki yarıyılda yeniden sınava alınırsınız; yine başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
+        "Enstitü yönetim kurulunun kabul ettiği bir mazeretiniz olmadan süresinde girmezseniz başarısız sayılırsınız.",
+        "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
+        "Kaydınızı yenilemezseniz sınava giremez ve başarısız sayılırsınız.",
+        "Sınavı geçseniz de jürinin istediği ek dersler enstitü kararıyla kesinleşirse bunları başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/1",
+          "alinti": "Yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencinin"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/1",
+          "alinti": "Bir öğrenci bir yılda en fazla iki kez yeterlik sınavına girer."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-01-23",
+          "madde": "20/1",
+          "alinti": "Yeterlik sınavlarına belirlenen süreler içinde enstitü yönetim kurulu tarafından kabul edilebilir nitelikte mazereti olmaksızın girmeyen öğrenci, bu sınavlardan başarısız sayılır."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/5",
+          "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "20/6",
+          "alinti": "Öğrenci, ilgili enstitü yönetim kurulu kararıyla belirlenecek dersleri başarmak zorundadır."
+        }
+      ]
+    },
+    "yeterlikSuresi.drl deu-yonetmelik 22/2": {
+      "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz. Başarısız olduğunuz bölümlerden sonraki yarıyılda yeniden sınava alınırsınız; yine başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
+        "Sınav yalnız ocak-şubat ve temmuz-ağustos aylarında yapılır.",
+        "Haklı ve geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız.",
+        "Yeniden sınava alınacağınız yarıyılda Doktora Seminer-2 ve Doktora Uzmanlık Alanı derslerini almanız gerekir.",
+        "Kaydınızı yenilemezseniz sınava giremez ve başarısız sayılırsınız.",
+        "Sınavı geçseniz de jürinin istediği ek dersler enstitü kararıyla kesinleşirse bunları başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Yeterlik sınavı, derslerini ve seminerini tamamlayan öğrencinin"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "her yıl ocak-şubat ve temmuz-ağustos ayları içinde yapılır. Bu iki sınav dönemi dışında yeterlik sınavı yapılmaz."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "haklı ve geçerli mazeret hallerinden birine sahip olmaksızın girmeyen öğrenci, bu sınavlardan başarısız sayılır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/5",
+          "alinti": "takip eden yarıyılda Doktora Seminer-2 ve Doktora Uzmanlık Alanı derslerini alarak başarısız olduğu bölüm/bölümlerden tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "22/6",
+          "alinti": "İstenen dersler yeterlik sınav jürisinin önerisi ve ilgili enstitü yönetim kurulu kararıyla kesinleşir ve öğrenci belirlenen bu dersleri başarmak zorundadır."
+        }
+      ],
+      "gerekce": {
+        "haric": "alıntıdaki \"dışında\" iki sınav dönemini anlatıyor; koşul \"yalnız\" diye söylüyor"
+      }
+    },
+    "tezIzleme.dr deu-eski-yonetmelik 22/5": {
+      "ozet": "Komiteniz ocak-haziran ve temmuz-aralık arasında birer defa, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalısınız.",
+        "Geçerli bir mazeretiniz olmadan toplantıya girmezseniz başarısız sayılırsınız.",
+        "Kaydınızı yenilemezseniz tez izlemeye giremez ve başarısız sayılırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "22/5",
+          "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "22/5",
+          "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "22/5",
+          "alinti": "Tez izleme toplantısına geçerli bir mazereti olmaksızın girmeyen öğrenci başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        }
+      ]
+    },
+    "tezIzleme.dr deu-yonetmelik 24/5": {
+      "ozet": "Komiteniz ocak-haziran ve temmuz-aralık arasında birer defa, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalısınız.",
+        "Haklı ve geçerli bir mazeretiniz olmadan toplantıya girmezseniz başarısız sayılırsınız.",
+        "Kaydınızı yenilemezseniz tez izlemeye giremez ve başarısız sayılırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "24/5",
+          "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "24/5",
+          "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "24/5",
+          "alinti": "haklı ve geçerli mazeret hallerinden birine sahip olmaksızın girmeyen öğrenci başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        }
+      ]
+    },
+    "tezIzleme.drl deu-eski-yonetmelik 22/5": "=tezIzleme.dr deu-eski-yonetmelik 22/5",
+    "tezIzleme.drl deu-yonetmelik 24/5": "=tezIzleme.dr deu-yonetmelik 24/5",
+    "tezIzlemeRaporu.dr deu-eski-yonetmelik 23/3": {
+      "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+    },
+    "tezIzlemeRaporu.dr deu-yonetmelik 25/3": {
+      "ozet": "Tezinizin sonuçlanabilmesi için, enstitünün ilan ettiği akademik takvime uygun en az üç tez izleme komitesi raporu gerekir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "18/2",
+          "alinti": "minimum üç tez izleme komitesi raporunun ilgili enstitü yönetim kurulu tarafından belirlenerek ilan edilen akademik takvime uygun olarak gerçekleştirilmiş olması gerekir."
+        }
+      ]
+    },
+    "tezIzlemeRaporu.drl deu-eski-yonetmelik 23/3": "=tezIzlemeRaporu.dr deu-eski-yonetmelik 23/3",
+    "tezIzlemeRaporu.drl deu-yonetmelik 25/3": "=tezIzlemeRaporu.dr deu-yonetmelik 25/3",
+    "yayinSarti.yl deu-eski-yonetmelik 9/11": {
+      "ozet": "Yönetmelik yayını kendiliğinden şart koşmaz; enstitü yönetim kurulu makale ya da etkinlikte yazılı veya görsel sunum şartı koyabilir. Şart konup konmadığını enstitünüze sorun.",
+      "kosullar": ["Şart konmuşsa bunu yüksek lisans öğreniminizi tamamlayana kadar sağlarsınız."]
+    },
+    "yayinSarti.yl deu-yonetmelik 11/11": {
+      "ozet": "Savunma tarihine kadar tezinizle ilgili bir makale, sözlü bildiri ya da sanat etkinliğiniz olmalı; biri yeter. Yoksa tezinize düzeltme kararı verilir ve en geç üç ay içinde yeniden savunursunuz.",
+      "kosullar": [
+        "Makale WOS/SCOPUS indeksli dergide yayımlanmış, kesin kabul almış ya da hakem sürecine kabul edilip en az iki hakeme gönderilmiş olmalı.",
+        "Bildiriyi ulusal ya da uluslararası bilimsel etkinlikte siz sözlü olarak sunmalısınız.",
+        "Sanat etkinliği; sanat uygulaması, tasarım ya da performans olarak gerçekleştirilmiş olmalı.",
+        "Senato, belirlediği dallarda tezden üretilen çalışmanın Üniversitenin ön baskı kütüphanesinde yayımlanmasını da ayrıca isteyebilir.",
+        "Yeniden savunmada başarısız bulunup teziniz reddedilirse ilişiğiniz kesilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/12",
+          "alinti": "Tez savunma sınav tarihine kadar ilgili yayın şartlarını sağlayamayan öğrenci tez savunma sınavına alınarak tezi hakkında düzeltme kararı verilir ve dokuzuncu fıkrada belirtilen hüküm uygulanır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/9",
+          "alinti": "en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur. Bu savunma sonunda da başarısız bulunarak tezi reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/11",
+          "alinti": "Öğrencinin yüksek lisans tezi ile ilgili çalışmalarından"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/11",
+          "alinti": "sanat uygulaması/tasarım/performans olarak gerçekleştirilmiş olması mezuniyet şartı olarak aranır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/11",
+          "alinti": "tezden üretilen çalışmanın Üniversiteye ait ilgili ön baskı kütüphanesinde yayımlanmasını da mezuniyet şartı olarak arayabilir."
+        }
+      ]
+    },
+    "yayinSarti.dr deu-eski-degisiklik-2019-07-17 23/7": {
+      "ozet": "Mezuniyet için ikisi birden aranır: bir makale ya da patent başvurusu ve ayrıca hakemli bir etkinlikte en az bir sunum. Bunları sağlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Makale tezinizle ilgili olmalı; ulusal ya da uluslararası hakemli dergide yayımlanmış veya kesin kabul almış olmalı.",
+        "Makalenin niteliğini enstitü kurulu belirler; dergi koşullarını enstitünüze sorun.",
+        "Makale yerine, Üniversitenin başvuru sahibi olduğu ulusal ya da uluslararası bir patent başvurusu geçer.",
+        "Sunum tez çalışmanız hakkında olmalı; ulusal ya da uluslararası hakemli bilimsel etkinlikte sözlü, yazılı veya görsel yapılabilir.",
+        "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-degisiklik-2019-07-17",
+          "madde": "23/7",
+          "alinti": "Öğrencinin doktora öğrenimi tamamlanana kadar tezi ile ilgili en az bir adet bilimsel makalesinin"
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2019-07-17",
+          "madde": "23/7",
+          "alinti": "veya Üniversitenin başvuru sahibi olduğu ulusal/uluslararası patent başvurusunun bulunması ve tezi ile ilgili çalışmaları hakkında"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Makalenin niteliğine ilişkin hususlar enstitü kurulu tarafından belirlenir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "24/2",
+          "alinti": "Tez savunmasında başarılı olmak ve diğer koşulları da sağlamak kaydıyla"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "24/2",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"diğer koşulları da sağlamak kaydıyla\" cümlede \"bunları sağlamadan\" diye söylendi"
+      }
+    },
+    "yayinSarti.dr deu-yonetmelik 25/7": {
+      "ozet": "Mezuniyet için makale, patent, proje ya da ön baskıdan biri ve ayrıca bir sözlü bildiri veya sanat etkinliği birlikte aranır. Sağlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Makale ve bildiri tezinizle ilgili olmalı. Makale WOS/SCOPUS indeksli dergide yayımlanmış veya kesin kabul almış olmalı; hakeme gönderilmesi yetmez.",
+        "Patent, Üniversitenin başvuru sahibi olduğu bir patent olmalı ve doktoranız tamamlanana kadar tescil edilmiş olmalı.",
+        "Proje başvurusu kabul almış olmalı: TÜBİTAK-ARDEB 1002, TÜSEB ya da Senatonun belirlediği asgari eşdeğeri.",
+        "Tezden üretilen çalışmanın Üniversitenin ön baskı kütüphanesinde yayımlanması yalnız Senatonun belirlediği dallarda geçer.",
+        "Bildiriyi ulusal ya da uluslararası bilimsel etkinlikte siz sözlü sunmalısınız; sanat uygulaması, tasarım ya da performans da geçer.",
+        "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/7",
+          "alinti": "Öğrencinin doktora tezi ile ilgili çalışmalarından"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/7",
+          "alinti": "TÜBİTAK-ARDEB 1002 / TÜSEB veya Senato tarafından belirlenen asgari eşdeğeri olan ulusal/uluslararası proje başvurusunun kabul almış olması"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/7",
+          "alinti": "Senatonun belirleyeceği enstitü anabilim/anasanat dalı veya bilim dalı için Üniversiteye ait ilgili ön baskı kütüphanesinde tezden üretilen çalışmanın yayınlanması şartını sağlaması"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/7",
+          "alinti": "aynı zamanda en az bir adet bildirisinin ulusal/uluslararası bilimsel etkinlikte öğrenci tarafından sözlü olarak sunulmuş ya da sanat uygulaması/tasarım/performans olarak gerçekleştirilmiş olması mezuniyet şartı olarak aranır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "26/2",
+          "alinti": "Tez savunmasında başarılı olmak ve diğer koşulları da sağlamak kaydıyla"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "26/2",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azamî süresinin dolması halinde ilişiği kesilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"diğer koşulları da sağlamak kaydıyla\" cümlede \"sağlamadan\" diye söylendi",
+        "2": "Okumanın koşul sayısı; cümle iki koşulu da tek tek yazıyor."
+      }
+    },
+    "yayinSarti.drl deu-eski-degisiklik-2019-07-17 23/7": "=yayinSarti.dr deu-eski-degisiklik-2019-07-17 23/7",
+    "yayinSarti.drl deu-yonetmelik 25/7": "=yayinSarti.dr deu-yonetmelik 25/7",
+    "teslimSavunma.yl deu-eski-yonetmelik 9/6": {
+      "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Danışmanınız, tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim etmelidir.",
+        "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız.",
+        "Teziniz reddedilirse, tezsiz yüksek lisansın gereklerini yerine getirmiş olmanız kaydıyla talebinizle tezsiz yüksek lisans diploması verilir.",
+        "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "9/8",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "9/3",
+          "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşü ile birlikte tezi enstitüye teslim eder."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-01-23",
+          "madde": "9/10",
+          "alinti": "Tezi reddedilen öğrencinin talepte bulunması halinde tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olması kaydıyla"
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "9/3",
+          "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+        }
+      ]
+    },
+    "teslimSavunma.yl deu-yonetmelik 11/6": {
+      "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Danışmanınız, tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim etmelidir.",
+        "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız.",
+        "Teziniz reddedilirse, tezsiz yüksek lisansın gereklerini tamamlamanız koşuluyla yazılı talebinizle tezsiz yüksek lisans diploması verilir.",
+        "Danışmanınız intihal raporunu da enstitüye verir; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/8",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/3",
+          "alinti": "tezin savunulabilir olduğuna ilişkin görüşünü ve teze ilişkin intihal yazılım programı raporunu ilgili enstitüye teslim eder."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/10",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin yazılı talebi üzerine tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini başarıyla tamamlaması koşuluyla"
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/3",
+          "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez ilgili enstitü yönetim kuruluna gönderilir."
+        }
+      ]
+    },
+    "teslimSavunma.dr deu-eski-yonetmelik 23/5": {
+      "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "En az üç tez izleme komitesi raporunuz olmalı.",
+        "Danışmanınız, tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim etmelidir.",
+        "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız.",
+        "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/6",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/3",
+          "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşü ile birlikte tezi enstitüye teslim eder."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+        }
+      ]
+    },
+    "teslimSavunma.dr deu-yonetmelik 25/5": {
+      "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "En az üç tez izleme komitesi raporunuz olmalı.",
+        "Danışmanınız, tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim etmelidir.",
+        "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız.",
+        "Danışmanınız intihal raporunu da enstitüye verir; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/6",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/3",
+          "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/2",
+          "alinti": "tezin savunulabilir olduğuna ilişkin görüşünü ve teze ilişkin intihal yazılım programı raporunu ilgili enstitüye teslim eder."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/2",
+          "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez ilgili enstitü yönetim kuruluna gönderilir."
+        }
+      ]
+    },
+    "teslimSavunma.drl deu-eski-yonetmelik 23/5": {
+      "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "En az üç tez izleme komitesi raporunuz olmalı.",
+        "Danışmanınız, tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim etmelidir.",
+        "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız.",
+        "Teziniz reddedilirse, şartlarını sağlarsanız ve enstitüde aynı programın tezsizi varsa talebinizle tezsiz yüksek lisans diploması verilir.",
+        "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/6",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/3",
+          "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşü ile birlikte tezi enstitüye teslim eder."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-09-28",
+          "madde": "38/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-01-23",
+          "madde": "18/4",
+          "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmak ve talepte bulunmak kaydıyla tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-11-27",
+          "madde": "23/6",
+          "alinti": "Tezde başarılı olamayan öğrencilere talepleri ve enstitüde aynı programın tezsiz yüksek lisansının bulunması halinde 18 inci maddenin dördüncü fıkrası hükümlerine göre tezsiz yüksek lisans diploması verilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"kaydıyla\" koşulu \"şartlarını sağlarsanız\" diye yazıldı"
+      }
+    },
+    "teslimSavunma.drl deu-yonetmelik 25/5": {
+      "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "En az üç tez izleme komitesi raporunuz olmalı.",
+        "Danışmanınız, tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim etmelidir.",
+        "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız.",
+        "Tamamlayamaz ya da başarısız olursanız, tezsiz yüksek lisans şartlarını sağlamanız kaydıyla ve o program aktifse talebinizle tezsiz diploması verilir.",
+        "Danışmanınız intihal raporunu da enstitüye verir; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/6",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/3",
+          "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/2",
+          "alinti": "tezin savunulabilir olduğuna ilişkin görüşünü ve teze ilişkin intihal yazılım programı raporunu ilgili enstitüye teslim eder."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Kayıt yenilemeyen öğrenciler ders, proje gibi yarıyıl içi faaliyetler ile yeterlik sınavı, tez önerisi, tez izleme ve tez savunma sınavına giremezler ve bunlardan başarısız sayılırlar."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/4",
+          "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmak ve talepte bulunmak kaydıyla, tezsiz yüksek lisans programı aktif olan programlarda tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/2",
+          "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez ilgili enstitü yönetim kuruluna gönderilir."
+        }
+      ]
+    },
+    "juri.yl deu-eski-yonetmelik 9/4": {
+      "ozet": "Jüri danışmanınız dahil üç veya beş öğretim üyesinden oluşur; en az biri Üniversite kadrosu dışındandır."
+    },
+    "juri.yl deu-yonetmelik 11/5": {
+      "ozet": "Jüri danışmanınız dahil üç veya beş öğretim üyesinden oluşur; en az biri Üniversite kadrosu dışındandır."
+    },
+    "juri.dr deu-eski-yonetmelik 23/4": {
+      "ozet": "Jüri danışmanınız dahil beş üyeden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite kadrosu dışındandır. Danışmanın oy hakkı yoksa jüri altı üyelidir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/4",
+          "alinti": "Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+        }
+      ]
+    },
+    "juri.dr deu-yonetmelik 25/4": {
+      "ozet": "Jüri danışmanınız dahil beş üyeden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite kadrosu dışındandır. Danışmanın oy hakkı yoksa jüri altı üyelidir.",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/4",
+          "alinti": "Danışmanın oy hakkı olmaması durumunda jüri danışman dâhil altı öğretim üyesinden oluşur."
+        }
+      ]
+    },
+    "juri.drl deu-eski-yonetmelik 23/4": "=juri.dr deu-eski-yonetmelik 23/4",
+    "juri.drl deu-yonetmelik 25/4": "=juri.dr deu-yonetmelik 25/4",
+    "duzeltme.yl deu-eski-yonetmelik 9/9": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Teziniz reddedilirse, tezsiz yüksek lisansın gereklerini yerine getirmiş olmanız kaydıyla talebinizle tezsiz yüksek lisans diploması verilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "9/9",
+          "alinti": "Bu savunma sonunda da başarısız bulunarak tezi kabul edilmeyen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-01-23",
+          "madde": "9/10",
+          "alinti": "Tezi reddedilen öğrencinin talepte bulunması halinde tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olması kaydıyla"
+        }
+      ]
+    },
+    "duzeltme.yl deu-yonetmelik 11/9": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yayın şartını savunma tarihine kadar sağlamadıysanız da teziniz hakkında düzeltme kararı verilir ve aynı süre uygulanır.",
+        "Teziniz reddedilirse, tezsiz yüksek lisansın gereklerini tamamlamanız koşuluyla yazılı talebinizle tezsiz yüksek lisans diploması verilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/9",
+          "alinti": "Bu savunma sonunda da başarısız bulunarak tezi reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/12",
+          "alinti": "tezi hakkında düzeltme kararı verilir ve dokuzuncu fıkrada belirtilen hüküm uygulanır."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "11/10",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin yazılı talebi üzerine tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini başarıyla tamamlaması koşuluyla"
+        }
+      ]
+    },
+    "duzeltme.dr deu-eski-yonetmelik 23/6": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/6",
+          "alinti": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        }
+      ]
+    },
+    "duzeltme.dr deu-yonetmelik 25/6": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/6",
+          "alinti": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        }
+      ]
+    },
+    "duzeltme.drl deu-eski-yonetmelik 23/6": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "23/6",
+          "alinti": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2020-01-23",
+          "madde": "18/4",
+          "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmak ve talepte bulunmak kaydıyla tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "deu-eski-degisiklik-2017-11-27",
+          "madde": "23/6",
+          "alinti": "Tezde başarılı olamayan öğrencilere talepleri ve enstitüde aynı programın tezsiz yüksek lisansının bulunması halinde 18 inci maddenin dördüncü fıkrası hükümlerine göre tezsiz yüksek lisans diploması verilir."
+        }
+      ],
+      "kosullar": [
+        "Teziniz reddedilirse, şartlarını sağlarsanız ve enstitüde aynı programın tezsizi varsa talebinizle tezsiz yüksek lisans diploması verilir."
+      ],
+      "gerekce": {
+        "sart": "\"kaydıyla\" koşulu \"şartlarını sağlarsanız\" diye yazıldı"
+      }
+    },
+    "duzeltme.drl deu-yonetmelik 25/6": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "25/6",
+          "alinti": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "20/4",
+          "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmak ve talepte bulunmak kaydıyla, tezsiz yüksek lisans programı aktif olan programlarda tezsiz yüksek lisans diploması verilir."
+        }
+      ],
+      "kosullar": [
+        "Tamamlayamaz ya da başarısız olursanız, tezsiz yüksek lisans şartlarını sağlamanız kaydıyla ve o program aktifse talebinizle tezsiz diploması verilir."
+      ]
+    },
+    "savunmaSonrasi.yl deu-eski-yonetmelik 10/1": {
+      "ozet": "Tezinizin ciltli en az üç kopyasını savunmaya giriş tarihinden itibaren bir ay içinde teslim edersiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Talebinizle enstitü yönetim kurulu teslim süresini en fazla bir ay uzatabilir.",
+        "Teziniz şekil yönünden de uygun bulunmalıdır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "10/1",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "10/1",
+          "alinti": "Enstitü yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "10/1",
+          "alinti": "tezi şekil yönünden uygun bulunan"
+        }
+      ]
+    },
+    "savunmaSonrasi.yl deu-yonetmelik 12/1": {
+      "ozet": "Tezinizin ciltli en az üç kopyasını ve dijital kopyasını savunmaya giriş tarihinden itibaren bir ay içinde teslim edersiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Süre yalnız haklı ve geçerli bir mazeretiniz varsa, talebinizle en fazla bir ay uzatılabilir.",
+        "Teziniz şekil yönünden de uygun bulunmalıdır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "12/1",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azamî süresinin dolması halinde Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "12/1",
+          "alinti": "haklı ve geçerli mazeret hallerinde, öğrencinin talebi ve ilgili enstitü yönetim kurulu tarafından tez teslim süresi en fazla bir ay daha uzatılabilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "12/1",
+          "alinti": "tezi şekil yönünden uygun bulunan"
+        }
+      ]
+    },
+    "savunmaSonrasi.dr deu-eski-yonetmelik 24/2": {
+      "ozet": "Tezinizin ciltli en az üç kopyasını savunmaya giriş tarihinden itibaren bir ay içinde teslim edersiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Talebinizle enstitü yönetim kurulu teslim süresini en fazla bir ay uzatabilir.",
+        "Teziniz şekil yönünden de uygun bulunmalıdır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "24/2",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "24/2",
+          "alinti": "Enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir."
+        },
+        {
+          "kaynak": "deu-eski-yonetmelik",
+          "madde": "24/2",
+          "alinti": "tezi şekil yönünden uygun bulunan"
+        }
+      ]
+    },
+    "savunmaSonrasi.dr deu-yonetmelik 26/2": {
+      "ozet": "Tezinizin ciltli en az üç kopyasını savunmaya giriş tarihinden itibaren bir ay içinde teslim edersiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Talebinizle enstitü yönetim kurulu teslim süresini en fazla bir ay uzatabilir.",
+        "Teziniz şekil yönünden de uygun bulunmalıdır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "26/2",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azamî süresinin dolması halinde ilişiği kesilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "26/2",
+          "alinti": "İlgili enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir."
+        },
+        {
+          "kaynak": "deu-yonetmelik",
+          "madde": "26/2",
+          "alinti": "tezi şekil yönünden uygun bulunan"
+        }
+      ]
+    },
+    "savunmaSonrasi.drl deu-eski-yonetmelik 24/2": "=savunmaSonrasi.dr deu-eski-yonetmelik 24/2",
+    "savunmaSonrasi.drl deu-yonetmelik 26/2": "=savunmaSonrasi.dr deu-yonetmelik 26/2"
+  },
+  "tarama": [
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "8443053220a1",
+      "bas": "Bu sürenin sonunda da başarı gösteremeyen öğrencilerin ensti",
+      "disi": "yabancı dil hazırlık programı; hazırlık için hücre yok"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "67f4ff0d159b",
+      "bas": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan ö",
+      "hucre": ["dersSuresi.yl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "de9e767a2a36",
+      "bas": "(3) Kredili derslerini başarıyla bitiren ancak birinci fıkra",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "5474816fd4c9",
+      "bas": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite il",
+      "hucre": ["teslimSavunma.yl", "teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "df0daec51d79",
+      "bas": "Bu savunma sonunda da başarısız bulunarak tezi reddedilen öğ",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "b0ec394d17ca",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "e08f3bdccf68",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlayamay",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "fd0dac3308d9",
+      "bas": "Bu süre içinde kredili derslerini ve seminerini başarıyla ta",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "seminer.dr", "seminer.drl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "cb2d29139899",
+      "bas": "(3) Kredili derslerini ve seminerini başarıyla tamamlayan, y",
+      "hucre": ["azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "2f20e7bc21db",
+      "bas": "Bu sınavda da başarısız olan öğrencinin doktora programı ile",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "60d50743d5eb",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "d4e0ac56b1e3",
+      "bas": "Komite tarafından üst üste iki kez veya aralıklı olarak üç k",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "27e25f9e9411",
+      "bas": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "c3fc853b854d",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl", "yayinSarti.dr", "yayinSarti.drl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "0ad788b82ecb",
+      "bas": "(2) Lisans derecesiyle sanatta yeterlik programına başvuranl",
+      "disi": "sanatta yeterlik başvurusu"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "b069187ea27f",
+      "bas": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan v",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "a7118cb9401f",
+      "bas": "(3) Kredili derslerini ve uygulamalarını başarı ile bitiren,",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "6f1987cf14ab",
+      "bas": "Bu sınavda da başarısız olan öğrencinin Sanatta Yeterlik pro",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "bb19a3f345ff",
+      "bas": "Tezi ve sanatta yeterlik çalışması başarısız bulunarak redde",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "3cd9bc05a31c",
+      "bas": "Bu savunma sonunda da başarısız bulunarak sanatta yeterlik ç",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "a7f83a4cbcc6",
+      "bas": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda ba",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "a32ae585cc45",
+      "bas": "(2) Genel not ortalaması, 3,75’ten az olmamak üzere ilgili e",
+      "disi": "üstün başarı belgesi sınırı, başarı koşulu değil"
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "e7b8c1e542db",
+      "bas": "azami süreler içerisinde ise tez çalışmasında başarısız olan",
+      "hucre": ["azamiSure.yl", "dersSuresi.yl", "seminer.yl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "47a2c8f56829",
+      "bas": "(8) Tezi başarısız bulunarak reddedilen öğrencinin Üniversit",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "d6b326710db7",
+      "bas": "Bu savunma sonunda da başarısız bulunarak tezi kabul edilmey",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "506caf95c86a",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": [
+        "savunmaSonrasi.yl",
+        "savunmaSonrasi.dr",
+        "savunmaSonrasi.drl",
+        "yayinSarti.dr",
+        "yayinSarti.drl"
+      ]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "e08f3bdccf68",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlayamay",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "fb2db52cd247",
+      "bas": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan ö",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "8bb0d97e0161",
+      "bas": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında",
+      "hucre": ["azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "2f20e7bc21db",
+      "bas": "Bu sınavda da başarısız olan öğrencinin doktora programı ile",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "60d50743d5eb",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "d4e0ac56b1e3",
+      "bas": "Komite tarafından üst üste iki kez veya aralıklı olarak üç k",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "5474816fd4c9",
+      "bas": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite il",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "27e25f9e9411",
+      "bas": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "9c9a4946d9ae",
+      "bas": "Başvuru ve kabul MADDE 26 - (1) Sanatta yeterlik çalışmasına",
+      "disi": "sanatta yeterlik başvurusu"
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "0ad788b82ecb",
+      "bas": "(2) Lisans derecesiyle sanatta yeterlik programına başvuranl",
+      "disi": "sanatta yeterlik başvurusu"
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "a7118cb9401f",
+      "bas": "(3) Kredili derslerini ve uygulamalarını başarı ile bitiren,",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "0fa041ab5ab1",
+      "bas": "Bu sınavda da başarısız olan öğrencinin sanatta yeterlik pro",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "bb19a3f345ff",
+      "bas": "Tezi ve sanatta yeterlik çalışması başarısız bulunarak redde",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "3cd9bc05a31c",
+      "bas": "Bu savunma sonunda da başarısız bulunarak sanatta yeterlik ç",
+      "disi": "sanatta yeterlik programı; bu hücreler kapsamıyor"
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "a7f83a4cbcc6",
+      "bas": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda ba",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "deu-eski-yonetmelik",
+      "ozu": "d98b60811830",
+      "bas": "(2) Genel not ortalaması, 3,75’ten az olmamak üzere, enstitü",
+      "disi": "üstün başarı belgesi sınırı, başarı koşulu değil"
+    },
+    {
+      "kaynak": "deu-yonetmelik",
+      "ozu": "8d2d0b9563c0",
+      "bas": "Ancak yabancı dil eğitimi sonunda başarılı olamayan öğrencil",
+      "disi": "isteğe bağlı yabancı dil hazırlığı; ilişik kesilmeyeceğini söylüyor"
+    }
+  ]
+}

@@ -19,14 +19,14 @@ const Baglam = createContext<KurumDurumu | null>(null);
 /** The chosen university for the views of the journey. It is no part of the journey, which leaves this browser. */
 export function KurumSaglayici({ secerken, children }: { secerken: boolean; children: ReactNode }) {
   const [kurum, setKurum] = useState(kurumOku);
-  const durum = useKurumPaketi(secerken || !!kurum.universite);
-  const { paket } = durum;
+  const durum = useKurumPaketi(secerken, !!kurum.universite);
+  const { liste, paket } = durum;
   const [kayit, bilgi] = useMemo((): [ListeUniversitesi | null, KurumBilgisi | null] => {
-    const l = paket && listede(paket, kurum);
+    const l = liste && listede(liste, kurum);
     const tur = l?.tur ?? kurum.tur;
     if (!kurum.universite || !tur) return [null, null];
     return [l, { tur, u: paket && kuralDosyasi(paket, l), enstitu: kurum.enstitu ?? null }];
-  }, [paket, kurum]);
+  }, [liste, paket, kurum]);
   const sec = (k: Kurum) => {
     setKurum(k);
     return kurumYaz(k);

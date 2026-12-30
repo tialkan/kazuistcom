@@ -17,11 +17,20 @@ const katman = z.enum(['universite', 'enstitu', 'anabilim-dali']);
 const birimler = z.array(metin).min(1).nullable();
 const eksik = z.strictObject({ kime: metin, neden: metin });
 
+const dayanaklar = z
+  .array(z.strictObject({ kaynak: metin, madde: z.string(), alinti: metin.max(500) }))
+  .min(1)
+  .optional();
+
 const deger = z
   .strictObject({
     katman,
     birimler,
     ozet: metin.max(220),
+    kosullar: z.array(metin.max(160)).min(1).max(8).optional(),
+    sonuc: z.literal('ilisik-kesilir').optional(),
+    ortalama: z.number().min(1).max(4).optional(),
+    dayanaklar,
     sayi: z.number().positive().nullable(),
     sayilar: z.array(z.number().positive()).min(2).optional(),
     birim: z
@@ -46,8 +55,8 @@ const hucre = z.discriminatedUnion('durum', [
     eksikler: z.array(eksik).min(1).optional(),
   }),
   z.strictObject({ durum: z.literal('metinde-yok'), bakilan: z.array(metin).min(1) }),
-  z.strictObject({ durum: z.literal('belirsiz'), neden: metin }),
-  z.strictObject({ durum: z.literal('okunmadi'), neden: metin }),
+  z.strictObject({ durum: z.literal('belirsiz'), neden: metin, dayanaklar }),
+  z.strictObject({ durum: z.literal('okunmadi'), neden: metin, dayanaklar }),
 ]);
 
 const alan = (kodlar?: readonly string[]) =>

@@ -1,0 +1,1346 @@
+{
+  "tek": {
+    "a akts.yl erciyes-yonetmelik 38/1": "Aynı hücredeki AKTS kaydının özetinde: alt ve üst sınır ile 2013-2014 öncesi istisnası.",
+    "a akts.dr erciyes-yonetmelik 44/2": "Aynı hücredeki AKTS kaydının özetinde: alt ve üst sınır ile 2013-2014 öncesi istisnası.",
+    "a akts.drl erciyes-yonetmelik 44/3": "Aynı hücredeki AKTS kaydının özetinde: alt ve üst sınır ile 2013-2014 öncesi istisnası.",
+    "a yayinSarti.yl erciyes-tez-cikti-2024": "Aynı hücredeki tez çıktı koşulları kaydının özetinde ve kosullar'ında: en az biri yeter, her çıktının koşulu ayrı yazılı.",
+    "a yayinSarti.dr erciyes-tez-cikti-2024": "Aynı hücredeki tez çıktı koşulları kaydının özetinde ve kosullar'ında: en az biri yeter, her çıktının koşulu ayrı yazılı.",
+    "a yayinSarti.drl erciyes-tez-cikti-2024": "Aynı hücredeki tez çıktı koşulları kaydının özetinde ve kosullar'ında: en az biri yeter, her çıktının koşulu ayrı yazılı.",
+    "b savunmaSonrasi.dr erciyes-yonetmelik 51/2": "Aynı hücredeki kaydın kosullar'ında: savunmaya giriş tarihinden bir ay, en az üç ciltli kopya; uzatma özette.",
+    "b savunmaSonrasi.drl erciyes-yonetmelik 51/2": "Aynı hücredeki kaydın kosullar'ında: savunmaya giriş tarihinden bir ay, en az üç ciltli kopya; uzatma özette."
+  },
+  "kayitlar": {
+    "dersSuresi.yl erciyes-yonetmelik 39/1": {
+      "ozet": "Dördüncü yarıyıl sonunda en az 60 AKTS'lik en az 8 ders ile seminer ve tez danışmanlığı derslerini başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Derslerinizden biri bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermelidir.",
+        "Yalnız bir dersten kaldıysanız, kurul kararıyla o yarıyılın sonunda tek ders sınavı hakkı verilebilir; seminer dersi için verilmez.",
+        "2013-2014 eğitim öğretim yılından önce kayıtlıysanız AKTS hükümleri size uygulanmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "27/1-d",
+          "alinti": "başarısız olduğu tek dersi kalan öğrencilere, enstitü yönetim kurulu kararıyla, ilgili yarıyılın sonunda girecekleri tek ders sınavı hakkı verilebilir. Seminer dersi ile tezsiz yüksek lisans programındaki dönem projesi dersi için tek ders sınavı hakkı verilmez."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla, 60 AKTS’den oluşan en az 8 ders ile birlikte seminer ve tez danışmanlığı derslerini başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tez savunma sınavından başarılı olup mezuniyet için gerekli belgelerini azami süre içerisinde tamamlamayan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/1",
+          "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki şart, bir dersin araştırma teknikleri ve yayın etiği içermesidir; koşul olarak başka sözcükle yazıldı.",
+        "basarisiz": "Alıntıdaki 'başarısız olduğu tek dersi kalan', koşulda 'bir dersten kaldıysanız' diye yazılı."
+      }
+    },
+    "dersSuresi.dr erciyes-yonetmelik 45/1": {
+      "ozet": "Dördüncü yarıyıl sonunda 60 AKTS'lik en az 8 ders ile seminer ve tez danışmanlığı derslerini başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Daha önce lisansüstünde almadıysanız, derslerinizden biri araştırma teknikleri ile araştırma ve yayın etiği konularını içermelidir.",
+        "Yalnız bir dersten kaldıysanız, kurul kararıyla o yarıyılın sonunda tek ders sınavı hakkı verilebilir; seminer dersi için verilmez.",
+        "2013-2014 eğitim öğretim yılından önce kayıtlıysanız AKTS hükümleri size uygulanmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "27/1-d",
+          "alinti": "başarısız olduğu tek dersi kalan öğrencilere, enstitü yönetim kurulu kararıyla, ilgili yarıyılın sonunda girecekleri tek ders sınavı hakkı verilebilir. Seminer dersi ile tezsiz yüksek lisans programındaki dönem projesi dersi için tek ders sınavı hakkı verilmez."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "(daha önce lisansüstü programlarında almamışsa), 60 AKTS’den oluşan en az 8 ders ile birlikte seminer ve tez danışmanlığı derslerini başarı ile tamamlayamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "olan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/1",
+          "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki şart, bir dersin araştırma teknikleri ve yayın etiği içermesidir; koşul olarak başka sözcükle yazıldı.",
+        "basarisiz": "Alıntıdaki 'başarısız olduğu tek dersi kalan', koşulda 'bir dersten kaldıysanız' diye yazılı."
+      }
+    },
+    "dersSuresi.drl erciyes-yonetmelik 45/1": {
+      "ozet": "Altıncı yarıyıl sonunda en az 120 AKTS'lik 16 ders ile seminer ve tez danışmanlığı derslerini başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Derslerinizden biri bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermelidir.",
+        "Yönetmeliğin başka bir fıkrası en az 14 ders diyor; metin çelişkili, ders sayısını enstitünüze sorun.",
+        "Yalnız bir dersten kaldıysanız, kurul kararıyla o yarıyılın sonunda tek ders sınavı hakkı verilebilir; seminer dersi için verilmez.",
+        "2013-2014 eğitim öğretim yılından önce kayıtlıysanız AKTS hükümleri size uygulanmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "27/1-d",
+          "alinti": "başarısız olduğu tek dersi kalan öğrencilere, enstitü yönetim kurulu kararıyla, ilgili yarıyılın sonunda girecekleri tek ders sınavı hakkı verilebilir. Seminer dersi ile tezsiz yüksek lisans programındaki dönem projesi dersi için tek ders sınavı hakkı verilmez."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "120 AKTS’den oluşan en az 16 ders ile birlikte seminer ve tez danışmanlığı derslerini başarı ile tamamlayamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "olan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "44/7",
+          "alinti": "Doktora programına lisans derecesiyle kabul edilen öğrenciler, en az 14 ders almak zorundadır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/1",
+          "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki şart, bir dersin araştırma teknikleri ve yayın etiği içermesidir; koşul olarak başka sözcükle yazıldı.",
+        "basarisiz": "Alıntıdaki 'başarısız olduğu tek dersi kalan', koşulda 'bir dersten kaldıysanız' diye yazılı."
+      }
+    },
+    "normalSure.yl erciyes-yonetmelik 39/1": {
+      "ozet": "Tezli yüksek lisansın asgari öğrenim süresi dört yarıyıldır."
+    },
+    "normalSure.dr erciyes-yonetmelik 45/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın sekiz yarıyıldır."
+    },
+    "normalSure.drl erciyes-yonetmelik 45/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın on yarıyıldır."
+    },
+    "azamiSure.yl erciyes-yonetmelik 39/1": {
+      "ozet": "Programı, bilimsel hazırlık hariç, en çok altı yarıyılda tamamlamalısınız; bu sürede mezun olamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kaydınızı yenilemediğiniz yarıyıl da süreye sayılır.",
+        "Tez aşamasında afet ya da salgın hâlinde, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "bilimsel hazırlık hariç 6 yarıyılda mezun olamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tez savunma sınavından başarılı olup mezuniyet için gerekli belgelerini azami süre içerisinde tamamlamayan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "20/1",
+          "alinti": "Kaybedilen yarıyıl öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "39/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/3",
+          "alinti": "Bilimsel hazırlık programında alınması istenen dersleri 2 yarıyılda başaramayan öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.yl erciyes-yonetmelik 39/1 #2": {
+      "ozet": "Yönetmelik yayımlandığında öğrenciyseniz altı yarıyıllık azami süreniz (bilimsel hazırlık hariç) 2016-2017 güz yarıyılından yeniden başlar; bu sürede mezun olamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Daha önce geçirdiğiniz süre ile ders, yeterlik ve tezdeki önceki başarısızlıklarınız sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "bilimsel hazırlık hariç 6 yarıyılda mezun olamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tez savunma sınavından başarılı olup mezuniyet için gerekli belgelerini azami süre içerisinde tamamlamayan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/2",
+          "alinti": "öğrenciler için Yönetmelikte yer alan azami sürelerin başlangıç tarihi olarak 2016-2017 güz yarıyılı esas alınacaktır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/3",
+          "alinti": "öğrencilerin ders, yeterlik, tez ve benzeri hususlarda daha önceki başarısız oldukları sayı dikkate alınmayacaktır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/3",
+          "alinti": "Bilimsel hazırlık programında alınması istenen dersleri 2 yarıyılda başaramayan öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.dr erciyes-yonetmelik 45/1": {
+      "ozet": "Programı, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın en çok on iki yarıyılda tamamlamalısınız; bu sürede mezun olamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tez aşamasında afet ya da salgın hâlinde, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "bilimsel hazırlık hariç 12 yarıyılda mezun olamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "olan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "45/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/3",
+          "alinti": "Bilimsel hazırlık programında alınması istenen dersleri 2 yarıyılda başaramayan öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.dr erciyes-yonetmelik 45/1 #2": {
+      "ozet": "Yönetmelik yayımlandığında öğrenciyseniz on iki yarıyıllık azami süreniz (bilimsel hazırlık hariç) 2016-2017 güz yarıyılından yeniden başlar; bu sürede mezun olamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Daha önce geçirdiğiniz süre ile ders, yeterlik ve tezdeki önceki başarısızlıklarınız sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "bilimsel hazırlık hariç 12 yarıyılda mezun olamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "olan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/2",
+          "alinti": "öğrenciler için Yönetmelikte yer alan azami sürelerin başlangıç tarihi olarak 2016-2017 güz yarıyılı esas alınacaktır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/3",
+          "alinti": "öğrencilerin ders, yeterlik, tez ve benzeri hususlarda daha önceki başarısız oldukları sayı dikkate alınmayacaktır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/3",
+          "alinti": "Bilimsel hazırlık programında alınması istenen dersleri 2 yarıyılda başaramayan öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.drl erciyes-yonetmelik 45/1": {
+      "ozet": "Programı, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın en çok on dört yarıyılda tamamlamalısınız; bu sürede mezun olamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tez aşamasında afet ya da salgın hâlinde, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "bilimsel hazırlık hariç 14 yarıyılda mezun olamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "olan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "45/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/3",
+          "alinti": "Bilimsel hazırlık programında alınması istenen dersleri 2 yarıyılda başaramayan öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.drl erciyes-yonetmelik 45/1 #2": {
+      "ozet": "Yönetmelik yayımlandığında öğrenciyseniz on dört yarıyıllık azami süreniz (bilimsel hazırlık hariç) 2016-2017 güz yarıyılından yeniden başlar; bu sürede mezun olamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Daha önce geçirdiğiniz süre ile ders, yeterlik ve tezdeki önceki başarısızlıklarınız sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "bilimsel hazırlık hariç 14 yarıyılda mezun olamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "olan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/2",
+          "alinti": "öğrenciler için Yönetmelikte yer alan azami sürelerin başlangıç tarihi olarak 2016-2017 güz yarıyılı esas alınacaktır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/3",
+          "alinti": "öğrencilerin ders, yeterlik, tez ve benzeri hususlarda daha önceki başarısız oldukları sayı dikkate alınmayacaktır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/3",
+          "alinti": "Bilimsel hazırlık programında alınması istenen dersleri 2 yarıyılda başaramayan öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "danismanAtama.yl erciyes-yonetmelik 21/2": {
+      "ozet": "Tez danışmanınız, enstitüye kaydolduğunuz dönemin başından itibaren atanır."
+    },
+    "danismanAtama.dr erciyes-yonetmelik 21/2": {
+      "ozet": "Tez danışmanınız, enstitüye kaydolduğunuz dönemin başından itibaren atanır."
+    },
+    "danismanAtama.drl erciyes-yonetmelik 21/2": "=danismanAtama.dr erciyes-yonetmelik 21/2",
+    "tezKonusu.yl erciyes-yonetmelik 40/1": {
+      "ozet": "Tez konunuz, ders dönemini izleyen yarıyılın ders kayıt tarihinden en az bir hafta önce danışmanınız tarafından anabilim dalı başkanlığına sunulur."
+    },
+    "tezOnerisi.yl erciyes-yonetmelik 40/1": {
+      "ozet": "Tez öneriniz, ders dönemini izleyen yarıyılın ders kayıt tarihinden en az bir hafta önce danışmanınızca anabilim dalı başkanlığına sunulur. Gerekiyorsa etik kurul raporu ya da kurum izni olmadan öneri yapılamaz.",
+      "kosullar": [
+        "Ders dönemini başarıyla tamamlamış olmalısınız.",
+        "Öneri, tez yazım kurallarına uygun hazırlanmalıdır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "40/1",
+          "alinti": "Gerekiyorsa etik kurul raporu ve/veya kurum izni olmadan tez önerisi yapılamaz."
+        }
+      ]
+    },
+    "tezOnerisi.dr erciyes-yonetmelik 48/2": {
+      "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci savunmada da reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Savunmaya geçerli mazeretiniz olmadan girmezseniz başarısız sayılırsınız; iki kez girmezseniz ilişiğiniz kesilir.",
+        "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine sunmalısınız.",
+        "Düzeltme istenirse bir ay süreniz vardır; sonunda kabul ya da ret kararı verilir.",
+        "Reddedilirse aynı danışmanla üç ay, danışman ve tez konusunu değiştirirseniz altı ay içinde yeniden savunursunuz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "48/4",
+          "alinti": "Tez önerisi bu savunmada da reddedilen öğrencinin yükseköğretim kurumu ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "48/6",
+          "alinti": "Tez önerisi savunmasına geçerli bir mazereti olmaksızın iki kez girmeyen öğrencinin yükseköğretim kurumu ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "48/2",
+          "alinti": "en az on beş gün önce komite üyelerine sunar, mazeretsiz olarak tez önerisi savunma sınavına girmeyen öğrenci başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "48/3",
+          "alinti": "Düzeltme için bir ay süre verilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "48/4",
+          "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
+        }
+      ]
+    },
+    "tezOnerisi.drl erciyes-yonetmelik 48/2": "=tezOnerisi.dr erciyes-yonetmelik 48/2",
+    "seminer.yl erciyes-yonetmelik 38/1": {
+      "ozet": "Seminer dersi zorunludur; dördüncü yarıyılın sonunda başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla, 60 AKTS’den oluşan en az 8 ders ile birlikte seminer ve tez danışmanlığı derslerini başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tez savunma sınavından başarılı olup mezuniyet için gerekli belgelerini azami süre içerisinde tamamlamayan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "27/1-c",
+          "alinti": "Seminer dersi, dönem projesi dersleri ve enstitü yönetim kurulunun belirleyeceği özel statülü dersler için bütünleme sınavı yapılmaz."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "39/1",
+          "alinti": "Öğrenci dördüncü yarıyıl sonunda bir dersin bilimsel araştırma teknikleri"
+        }
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki şart seminerle değil, araştırma teknikleri ve etik konulu dersle ilgili; ders hücrelerinde yazılı."
+      },
+      "kosullar": ["Seminer dersi için bütünleme sınavı yapılmaz, tek ders sınavı hakkı da verilmez."]
+    },
+    "seminer.dr erciyes-yonetmelik 44/2": {
+      "ozet": "Seminer dersi zorunludur; dördüncü yarıyılın sonunda başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "(daha önce lisansüstü programlarında almamışsa), 60 AKTS’den oluşan en az 8 ders ile birlikte seminer ve tez danışmanlığı derslerini başarı ile tamamlayamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "olan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "27/1-c",
+          "alinti": "Seminer dersi, dönem projesi dersleri ve enstitü yönetim kurulunun belirleyeceği özel statülü dersler için bütünleme sınavı yapılmaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki şart seminerle değil, araştırma teknikleri ve etik konulu dersle ilgili; ders hücrelerinde yazılı."
+      },
+      "kosullar": ["Seminer dersi için bütünleme sınavı yapılmaz, tek ders sınavı hakkı da verilmez."]
+    },
+    "seminer.drl erciyes-yonetmelik 44/3": {
+      "ozet": "Seminer dersi zorunludur; altıncı yarıyılın sonunda başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "120 AKTS’den oluşan en az 16 ders ile birlikte seminer ve tez danışmanlığı derslerini başarı ile tamamlayamayan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "olan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "27/1-c",
+          "alinti": "Seminer dersi, dönem projesi dersleri ve enstitü yönetim kurulunun belirleyeceği özel statülü dersler için bütünleme sınavı yapılmaz."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "altıncı yarıyıl sonunda alınacak derslerden birinin"
+        }
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki şart seminerle değil, araştırma teknikleri ve etik konulu dersle ilgili; ders hücrelerinde yazılı."
+      },
+      "kosullar": ["Seminer dersi için bütünleme sınavı yapılmaz, tek ders sınavı hakkı da verilmez."]
+    },
+    "dersSayisi.yl erciyes-yonetmelik 38/1": {
+      "ozet": "Seminer ve tez danışmanlığı dersleri dışında, 60 AKTS'den oluşan en az 8 ders almanız gerekir.",
+      "kosullar": [
+        "Derslerinizden biri bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermelidir."
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki şart, bir dersin araştırma teknikleri ve yayın etiği içermesidir; koşul olarak başka sözcükle yazıldı."
+      }
+    },
+    "dersSayisi.dr erciyes-yonetmelik 44/2": {
+      "ozet": "Seminer ve tez danışmanlığı dersleri dışında, 60 AKTS'den oluşan en az 8 ders almanız gerekir.",
+      "kosullar": [
+        "Daha önce lisansüstünde almadıysanız, derslerinizden biri araştırma teknikleri ile araştırma ve yayın etiği konularını içermelidir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "44/2",
+          "alinti": "bir dersin bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içermesi şartıyla (daha önce lisansüstü programlarında almamış ise)"
+        }
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki şart, bir dersin araştırma teknikleri ve yayın etiği içermesidir; koşul olarak başka sözcükle yazıldı."
+      }
+    },
+    "akts.yl erciyes-yonetmelik 38/1": {
+      "ozet": "Mezuniyet için en az 120, en çok 180 AKTS almalısınız. 2013-2014 eğitim öğretim yılından önce kayıtlıysanız AKTS hükümleri size uygulanmaz.",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/1",
+          "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "Alıntıdaki koşul AKTS alt ve üst sınırının kendisidir; akts kaydında sayılarıyla yazılı."
+      }
+    },
+    "akts.yl erciyes-yonetmelik GM1/1": {
+      "ozet": "2013-2014 eğitim öğretim yılından önce kayıtlıysanız Yönetmelikteki AKTS hükümleri size uygulanmaz.",
+      "gerekce": {
+        "sart": "Alıntıdaki koşul AKTS alt ve üst sınırının kendisidir; akts kaydında sayılarıyla yazılı."
+      }
+    },
+    "akts.dr erciyes-yonetmelik 44/2": {
+      "ozet": "Mezuniyet için en az 240, en çok 360 AKTS almalısınız. 2013-2014 eğitim öğretim yılından önce kayıtlıysanız AKTS hükümleri size uygulanmaz.",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/1",
+          "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz."
+        }
+      ]
+    },
+    "akts.dr erciyes-yonetmelik GM1/1": {
+      "ozet": "2013-2014 eğitim öğretim yılından önce kayıtlıysanız Yönetmelikteki AKTS hükümleri size uygulanmaz."
+    },
+    "akts.drl erciyes-yonetmelik 44/3": {
+      "ozet": "Mezuniyet için en az 300, en çok 420 AKTS almalısınız. 2013-2014 eğitim öğretim yılından önce kayıtlıysanız AKTS hükümleri size uygulanmaz.",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "GM1/1",
+          "alinti": "2013-2014 eğitim öğretim yılından önce lisansüstü programlara kayıtlı öğrenciler hakkında bu Yönetmelikte geçen AKTS kredileri ile ilgili hükümler uygulanmaz."
+        }
+      ]
+    },
+    "akts.drl erciyes-yonetmelik GM1/1": {
+      "ozet": "2013-2014 eğitim öğretim yılından önce kayıtlıysanız Yönetmelikteki AKTS hükümleri size uygulanmaz."
+    },
+    "yeterlikSuresi.dr erciyes-yonetmelik 46/4": {
+      "ozet": "Yeterlik sınavına en erken derslerinizin bitimini izleyen yarıyılın, en geç beşinci yarıyılın sonunda girersiniz. İkinci kez girmez ya da başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kredili derslerinizi başarıyla tamamlamış olmalısınız.",
+        "Süresinde girmezseniz başarısız sayılır, izleyen ilk sınav döneminde sınava alınırsınız.",
+        "Başarı için yazılı ve sözlünün her birinden en az 70, ikisinin ortalamasında en az 75 puan gerekir.",
+        "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "46/2",
+          "alinti": "Kredili dersleri başarıyla tamamlayan öğrenci doktora/sanatta yeterlik sınavına alınır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "46/4",
+          "alinti": "Belirtilen süreler sonunda yeterlik sınavına girmeyen öğrenci başarısız kabul edilir ve izleyen ilk yeterlik sınav döneminde yeterlik sınavına alınır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "46/4",
+          "alinti": "İkinci kez yeterlik sınavına girmeyen veya ikinci kez yeterlik sınavında başarısız olan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "46/7",
+          "alinti": "yazılı ve sözlü sınavların her birinden 100 üzerinden en az 70 puan alması ve bu notların aritmetik ortalamasının da 100 üzerinden en az 75 olması gerekir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "46/8",
+          "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır."
+        }
+      ]
+    },
+    "tezIzleme.dr erciyes-yonetmelik 48/5": {
+      "ozet": "Tez izleme komiteniz Haziran ve Aralık aylarında, yılda iki kez toplanır. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalısınız.",
+        "O dönemin raporunu vermez ve komite önünde sunmazsanız başarısız sayılırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "48/5",
+          "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "48/5",
+          "alinti": "vermeyen ve komisyon önünde sunmayan öğrenci başarısız kabul edilir."
+        }
+      ]
+    },
+    "tezIzleme.drl erciyes-yonetmelik 48/5": "=tezIzleme.dr erciyes-yonetmelik 48/5",
+    "tezIzlemeRaporu.dr erciyes-yonetmelik 49/1": {
+      "ozet": "Tezinizi teslim etmek için en az dört yarıyıl kayıt yenilemiş ve en az dört başarılı tez izleme raporu sunmuş olmanız gerekir; rapor sayısı artırılabilir."
+    },
+    "tezIzlemeRaporu.drl erciyes-yonetmelik 49/1": "=tezIzlemeRaporu.dr erciyes-yonetmelik 49/1",
+    "yayinSarti.yl erciyes-tez-cikti-2024 2024.015.148": {
+      "ozet": "Tez savunma sınavına girebilmek için şunlardan en az biri yeterlidir: makale ya da kitap/kitap bölümü, bildiri, kurum dışı hakemli proje, patent, faydalı model ya da endüstriyel tasarım.",
+      "kosullar": [
+        "Makale (hakemli dergide), kitap ya da bölüm, danışmanınızla birlikte tezinizden ya da tez alanınızdan üretilmiş olmalı.",
+        "Makale, kitap ya da bölümün yayımlanmış, kabul edilmiş ya da değerlendirme aşamasında olması yeter.",
+        "Bildiri danışmanınızla, tezinizden ya da tez alanınızdan üretilmiş; özet ya da tam metin olarak yayımlanmış ya da kabul edilmiş olmalı.",
+        "Proje tez konunuzla ilgili, sürüyor ya da başarıyla tamamlanmış olmalı; danışmanınızla ya da onun onayıyla başka araştırmacılarla yürümeli.",
+        "Patent, faydalı model ya da endüstriyel tasarımda başvuru yapmış olmanız yeter; tescil şart değildir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "a) Tez danışman(lar)ı ile tez çalışmasından/tez çalışma alanından üretilmiş bir makalenin ulusal veya uluslararası hakemli dergilerde, kitap veya kitap bölümünün ulusal veya uluslararası yayınevleri"
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "tarafından yayımlanmış olması veya yayımlanmak üzere kabul edilmiş olması veya değerlendirme aşamasında olması."
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "özet veya tam metin olarak yayımlanması veya yayımlanmak üzere kabul edilmiş olması."
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "Tez danışman(lar)ı ile veya tez danışmanın onayıyla diğer araştırmacıların yer aldığı ve tez konusuyla ilgili kurum dışı ulusal/uluslararası devam eden veya başarıyla tamamlanmış hakemli bir projede yer alması."
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "d) Patent/faydalı model/endüstriyel tasarım başvurusu yapmış veya tescil ettirmiş olması."
+        }
+      ],
+      "gerekce": {
+        "muaf": "Eski okumadaki 'hepsi aranmaz' bir muafiyet değil; özet 'en az biri yeterlidir' diyor."
+      }
+    },
+    "yayinSarti.yl erciyes-yonetmelik 41/1": {
+      "ozet": "Yüksek lisans tez savunma sınavına girebilmek için Senatonun belirlediği tez çıktı koşullarını sağlamalısınız.",
+      "kosullar": ["Bu madde koşulları saymaz; sizin için geçerli listeyi enstitünüze sorun."]
+    },
+    "yayinSarti.dr erciyes-tez-cikti-2024 2024.015.148": {
+      "ozet": "Tez savunma sınavına girebilmek için şunlardan en az biri yeterlidir: indeksli dergide özgün makale, BKCI kitabı ya da kitap bölümü, kurum dışı hakemli proje, patent, faydalı model ya da endüstriyel tasarım.",
+      "kosullar": [
+        "Dergi SSCI, SCIE, AHCI, ESCI, Scopus, TR Dizin ya da Senatonun belirlediği uluslararası alan indekslerinden birinde taranmalı.",
+        "Makale, kitap ya da bölüm danışmanınızla birlikte, tezinizden ya da tez alanınızdan üretilmiş olmalı.",
+        "Makale, kitap ya da bölüm yayımlanmış ya da yayımlanmak üzere DOI numarası almış olmalı.",
+        "Proje tez konunuzla ilgili, sürüyor ya da başarıyla tamamlanmış olmalı; danışmanınızla ya da onun onayıyla başka araştırmacılarla yürümeli.",
+        "Patent, faydalı model ya da endüstriyel tasarımda başvuru yapmış olmanız yeter; tescil şart değildir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "a) Tez danışman(lar)ı ile tez çalışmasından/tez çalışma alanından üretilmiş, doçentlik kriterlerinde belirtilen uluslararası indekslerin (i) SSCi, (ii) SCIE, (iii) AHCI, (iv) ESCI (v) SCOPUS birinde taranan bir dergide özgün bir makalenin yayımlanmış"
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "belirtilen ulusal indeks (i) ULAKBİM-TR Dizin’de taranan bir dergide özgün bir makalenin yayımlanmış veya yayımlanmak üzere DOI (Digital Object Identifier) numarası atanmış olması."
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "Book Citation Index (BKCI) indeksi tarafından taranan bir kitap veya kitap bölümünün yayımlanmış veya yayımlanmak üzere DOI (Digital Object Identifier) numarası atanmış olması."
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "Senatosu tarafından belirlenen güncel uluslararası alan indekslerinde taranan bir dergide özgün bir makalenin yayımlanmış"
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "Tez danışmanı ile veya tez danışmanın onayıyla diğer araştırmacıların yer aldığı ve tez konusuyla ilgili kurum dışı ulusal/uluslararası devam eden veya başarıyla tamamlanmış hakemli bir projede yer alması."
+        },
+        {
+          "kaynak": "erciyes-tez-cikti-2024",
+          "madde": "2024.015.148",
+          "alinti": "f) Patent/faydalı model/endüstriyel tasarım başvurusu yapmış veya tescil ettirmiş olması."
+        }
+      ],
+      "gerekce": {
+        "muaf": "Eski okumadaki 'hepsi aranmaz' bir muafiyet değil; özet 'en az biri yeterlidir' diyor."
+      }
+    },
+    "yayinSarti.dr erciyes-yonetmelik 49/1": {
+      "ozet": "Doktora tez savunma sınavına girebilmek için Senatonun belirlediği doktora tez çıktı koşullarını sağlamalısınız.",
+      "kosullar": ["Bu madde koşulları saymaz; sizin için geçerli listeyi enstitünüze sorun."]
+    },
+    "yayinSarti.drl erciyes-tez-cikti-2024 2024.015.148": "=yayinSarti.dr erciyes-tez-cikti-2024 2024.015.148",
+    "yayinSarti.drl erciyes-yonetmelik 49/1": "=yayinSarti.dr erciyes-yonetmelik 49/1",
+    "benzerlik.yl erciyes-sbe-kilavuz 2.1.5": {
+      "ozet": "Sosyal Bilimler Enstitüsünün Temmuz 2023 kılavuzuna göre benzerlik oranınız en fazla %30 olmalıdır; özgünlük sayfası savunmadan önce ve savunma sonrası teslimde, iki kez hazırlanır.",
+      "kosullar": [
+        "Oran alıntılar dahil hesaplanır; yedi kelimeden kısa örtüşmeler ile kapak, ön söz, özet, içindekiler ve kaynakça hariç tutulur."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-sbe-kilavuz",
+          "madde": "EK 4",
+          "alinti": "Filtrelemeye alıntılar dahil edilmiştir. Filtrelemede yedi (7) kelimeden daha az örtüşme içeren metin kısımları hariç tutulmuştur."
+        }
+      ]
+    },
+    "benzerlik.dr erciyes-sbe-kilavuz 2.1.5": {
+      "ozet": "Sosyal Bilimler Enstitüsünün Temmuz 2023 kılavuzuna göre benzerlik oranınız en fazla %30 olmalıdır; özgünlük sayfası savunmadan önce ve savunma sonrası teslimde, iki kez hazırlanır.",
+      "kosullar": [
+        "Oran alıntılar dahil hesaplanır; yedi kelimeden kısa örtüşmeler ile kapak, ön söz, özet, içindekiler ve kaynakça hariç tutulur."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-sbe-kilavuz",
+          "madde": "EK 4",
+          "alinti": "Filtrelemeye alıntılar dahil edilmiştir. Filtrelemede yedi (7) kelimeden daha az örtüşme içeren metin kısımları hariç tutulmuştur."
+        }
+      ]
+    },
+    "benzerlik.drl erciyes-sbe-kilavuz 2.1.5": "=benzerlik.dr erciyes-sbe-kilavuz 2.1.5",
+    "teslimSavunma.yl erciyes-yonetmelik 41/3": {
+      "ozet": "Jüri, tezi teslim aldıktan sonra en geç otuz gün içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ya da geçerli mazeretiniz olmadan savunmaya girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tezi teslim ettiğiniz yarıyılda kaydınızı yenilemiş olmalısınız; yoksa tezinizi sunamazsınız.",
+        "Geçerli mazeretinizi bitiminden itibaren bir hafta içinde belgeyle bildirmezseniz ilişiğiniz kesilir; yeni sınav hakkı azami süre içinde verilir.",
+        "Teziniz reddedilirse, talebinizle ve şartlarını sağlarsanız tezsiz yüksek lisans diploması alabilirsiniz; bunun için bir dönem ek süre verilir.",
+        "Tez konunuz kabul edildikten sonra iki yarıyıl uzmanlık alan dersi 1-2 ile tez çalışması dersi 1-2’yi almalı ve geçmelisiniz.",
+        "Sosyal Bilimler Enstitüsündeyseniz ve teziniz etik kurul onayı gerektiriyorsa, izin belgesini savunma başvurusunda jüri teklif formuyla sunarsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tez savunma sınavında başarısız olup tezi reddedilen, tezi hakkında düzeltme kararı verilip 3 ay içerisinde aynı jüri önünde tez savunma sınavından başarısız olup tezi reddedilen, geçerli mazereti olmadan tez savunma sınavına girmeyen"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tez savunma sınavından başarılı olup mezuniyet için gerekli belgelerini azami süre içerisinde tamamlamayan öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "40/2",
+          "alinti": "2 yarıyıl uzmanlık alan dersi ve tez çalışması dersine kayıt yaptırmak zorundadır. Tezini teslim edecek öğrenciler tezini teslim etmeden önce içinde bulunduğu yarıyılda kaydını yenilemiş olması gerekmektedir. Bu şartı sağlamayan öğrenciler tezlerini sunamazlar."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "42/9",
+          "alinti": "talep etmeleri halinde kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "42/9",
+          "alinti": "Bu öğrencilere tezsiz yüksek lisans programı için bir dönem ek süre verilir. Bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/7",
+          "alinti": "mazeretini gösterir belge ile birlikte mazeretinin bitiş tarihinden itibaren bir hafta içinde başvurması halinde azami süreler içerisinde ise enstitü yönetim kurulu tarafından yeniden sınav hakkı verilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/7",
+          "alinti": "Aksi durumda ise Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "6/3",
+          "alinti": "Her öğrenci, birinci tez danışmanı tarafından yüksek lisans programları için açılan uzmanlık alan dersi 1, 2 ve tez çalışması dersi 1, 2’yi, doktora programları için açılan uzmanlık alan dersi 1, 2, 3, 4 ve tez çalışması dersi 1, 2, 3, 4’ü almak ve geçmek zorundadır."
+        },
+        {
+          "kaynak": "erciyes-sbe-kilavuz",
+          "madde": "erciyes-sbe-kilavuz 2.3.2",
+          "alinti": "Yukarıdaki kapsama giren lisansüstü tezlerde öğrencilerin almış oldukları etik kurul izin belgesini tez savunma sınavı başvurusu esnasında Tez Jüri Teklif Formu ile sunmaları gerekmektedir."
+        }
+      ],
+      "gerekce": {
+        "sart": "Tezsiz diploma için aranan şart koşullarda 'şartlarını sağlarsanız' diye yazılı.",
+        "basarisiz": "Tezi başarısız bulunan öğrenci özette 'teziniz reddedilirse' diye anlatılıyor."
+      }
+    },
+    "teslimSavunma.yl erciyes-yonetmelik 41/3 #2": {
+      "ozet": "Savunma sınavınız, tezin jüriye teslim edildiği tarihten itibaren en erken on gün sonra yapılabilir."
+    },
+    "teslimSavunma.dr erciyes-yonetmelik 50/2": {
+      "ozet": "Jüri, tezi teslim aldıktan sonra en geç otuz gün içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ya da geçerli mazeretiniz olmadan savunmaya girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "En az dört yarıyıl kayıt yenilemiş ve en az dört başarılı tez izleme raporu sunmuş olmalısınız; yoksa tezinizi sunamazsınız.",
+        "Geçerli mazeretinizi bitiminden itibaren bir hafta içinde belgeyle bildirmezseniz ilişiğiniz kesilir; yeni sınav hakkı azami süre içinde verilir.",
+        "Uzmanlık alan dersi 1-4 ile tez çalışması dersi 1-4’ü almalı ve geçmelisiniz.",
+        "Sosyal Bilimler Enstitüsündeyseniz ve teziniz etik kurul onayı gerektiriyorsa, izin belgesini savunma başvurusunda jüri teklif formuyla sunarsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "50/7",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "49/1",
+          "alinti": "içinde bulunduğu yarıyıl dâhil en az dört yarıyıl kayıt yenilemiş ve en az dört adet başarılı tez izleme kurulu (TİK) raporunu da enstitüye sunmuş olması gerekir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "49/1",
+          "alinti": "Bu şartı sağlamayan öğrenciler tezlerini sunamazlar."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "geçerli mazereti olmadan tez savunma sınavına girmeyen"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/7",
+          "alinti": "mazeretini gösterir belge ile birlikte mazeretinin bitiş tarihinden itibaren bir hafta içinde başvurması halinde azami süreler içerisinde ise enstitü yönetim kurulu tarafından yeniden sınav hakkı verilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/7",
+          "alinti": "Aksi durumda ise Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "6/3",
+          "alinti": "Her öğrenci, birinci tez danışmanı tarafından yüksek lisans programları için açılan uzmanlık alan dersi 1, 2 ve tez çalışması dersi 1, 2’yi, doktora programları için açılan uzmanlık alan dersi 1, 2, 3, 4 ve tez çalışması dersi 1, 2, 3, 4’ü almak ve geçmek zorundadır."
+        },
+        {
+          "kaynak": "erciyes-sbe-kilavuz",
+          "madde": "erciyes-sbe-kilavuz 2.3.2",
+          "alinti": "Yukarıdaki kapsama giren lisansüstü tezlerde öğrencilerin almış oldukları etik kurul izin belgesini tez savunma sınavı başvurusu esnasında Tez Jüri Teklif Formu ile sunmaları gerekmektedir."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "Tezi başarısız bulunan öğrenci özette 'teziniz reddedilirse' diye anlatılıyor."
+      }
+    },
+    "teslimSavunma.dr erciyes-yonetmelik 50/2 #2": {
+      "ozet": "Savunma sınavınız, tezin jüriye teslim edildiği tarihten itibaren en erken on gün sonra yapılabilir."
+    },
+    "teslimSavunma.drl erciyes-yonetmelik 50/2": {
+      "ozet": "Jüri, tezi teslim aldıktan sonra en geç otuz gün içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ya da geçerli mazeretiniz olmadan savunmaya girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "En az dört yarıyıl kayıt yenilemiş ve en az dört başarılı tez izleme raporu sunmuş olmalısınız; yoksa tezinizi sunamazsınız.",
+        "Geçerli mazeretinizi bitiminden itibaren bir hafta içinde belgeyle bildirmezseniz ilişiğiniz kesilir; yeni sınav hakkı azami süre içinde verilir.",
+        "Uzmanlık alan dersi 1-4 ile tez çalışması dersi 1-4’ü almalı ve geçmelisiniz.",
+        "Teziniz reddedilirse, şartlarını sağlarsanız ve alanınızda program açıksa talebinizle tezsiz yüksek lisans diploması alabilirsiniz; bir dönem ek süre verilir.",
+        "Sosyal Bilimler Enstitüsündeyseniz ve teziniz etik kurul onayı gerektiriyorsa, izin belgesini savunma başvurusunda jüri teklif formuyla sunarsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "50/7",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "49/1",
+          "alinti": "içinde bulunduğu yarıyıl dâhil en az dört yarıyıl kayıt yenilemiş ve en az dört adet başarılı tez izleme kurulu (TİK) raporunu da enstitüye sunmuş olması gerekir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "49/1",
+          "alinti": "Bu şartı sağlamayan öğrenciler tezlerini sunamazlar."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/6",
+          "alinti": "geçerli mazereti olmadan tez savunma sınavına girmeyen"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "50/7",
+          "alinti": "gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri halinde tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "50/7",
+          "alinti": "Bu öğrencilere tezsiz yüksek lisans programı için bir dönem ek süre verilir. Bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/7",
+          "alinti": "mazeretini gösterir belge ile birlikte mazeretinin bitiş tarihinden itibaren bir hafta içinde başvurması halinde azami süreler içerisinde ise enstitü yönetim kurulu tarafından yeniden sınav hakkı verilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/7",
+          "alinti": "Aksi durumda ise Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "6/3",
+          "alinti": "Her öğrenci, birinci tez danışmanı tarafından yüksek lisans programları için açılan uzmanlık alan dersi 1, 2 ve tez çalışması dersi 1, 2’yi, doktora programları için açılan uzmanlık alan dersi 1, 2, 3, 4 ve tez çalışması dersi 1, 2, 3, 4’ü almak ve geçmek zorundadır."
+        },
+        {
+          "kaynak": "erciyes-sbe-kilavuz",
+          "madde": "erciyes-sbe-kilavuz 2.3.2",
+          "alinti": "Yukarıdaki kapsama giren lisansüstü tezlerde öğrencilerin almış oldukları etik kurul izin belgesini tez savunma sınavı başvurusu esnasında Tez Jüri Teklif Formu ile sunmaları gerekmektedir."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "Tezi başarısız bulunan öğrenci özette 'teziniz reddedilirse' diye anlatılıyor.",
+        "sart": "Tezsiz diploma için aranan şart koşullarda 'şartlarını sağlarsanız' diye yazılı."
+      }
+    },
+    "teslimSavunma.drl erciyes-yonetmelik 50/2 #2": {
+      "ozet": "Savunma sınavınız, tezin jüriye teslim edildiği tarihten itibaren en erken on gün sonra yapılabilir."
+    },
+    "juri.yl erciyes-yonetmelik 41/2": {
+      "ozet": "Jüri, biri danışmanınız ve en az biri kurum dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
+    },
+    "juri.dr erciyes-yonetmelik 49/6": {
+      "ozet": "Jüri, üçü tez izleme komitenizden ve en az ikisi kurum dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur."
+    },
+    "juri.drl erciyes-yonetmelik 49/6": "=juri.dr erciyes-yonetmelik 49/6",
+    "duzeltme.yl erciyes-yonetmelik 42/7": {
+      "ozet": "Düzeltme için en çok üç ay ek süreniz vardır; tezinizi aynı jüri önünde yeniden savunursunuz. Geçerli mazeretiniz olmadan girmez ya da yine başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Düzeltmeleri yapmayıp tezinizi teslim etmezseniz de başarısız sayılırsınız ve kaydınız silinir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "42/7",
+          "alinti": "Bu süre içerisinde geçerli mazereti olmadan tez savunma sınavına girmeyen öğrenci başarısız sayılır ve kaydı silinir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "42/8",
+          "alinti": "Gerekli düzenlemeleri yapmayarak tezini teslim etmeyen veya düzeltme sonrası savunmada reddedilen adayın tezi başarısız sayılır ve kaydı silinir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tezi hakkında düzeltme kararı verilip 3 ay içerisinde aynı jüri önünde tez savunma sınavından başarısız olup tezi reddedilen"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tez savunma sınavından başarılı olup mezuniyet için gerekli belgelerini azami süre içerisinde tamamlamayan öğrencinin enstitü ile ilişiği kesilir"
+        }
+      ]
+    },
+    "duzeltme.dr erciyes-yonetmelik 50/6": {
+      "ozet": "Düzeltme için en çok altı ay ek süreniz vardır; tezinizi aynı jüri önünde yeniden savunursunuz. Geçerli mazeretiniz olmadan girmez ya da yine başarısız olursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "50/6",
+          "alinti": "Bu süre içerisinde geçerli mazereti olmadan tez savunma sınavına girmeyen öğrenci başarısız sayılır ve kaydı silinir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "50/7",
+          "alinti": "tezini aynı jüri önünde yeniden savunan ve bu savunmada da başarısız bulunan öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "duzeltme.drl erciyes-yonetmelik 50/6": "=duzeltme.dr erciyes-yonetmelik 50/6",
+    "savunmaSonrasi.yl erciyes-yonetmelik 42/5": {
+      "ozet": "Tezinizin ciltli son halini en geç bir ay içinde teslim etmelisiniz; talebinizle en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Süre savunmaya girdiğiniz tarihten işler; en az üç ciltli kopya ve bir CD gerekir.",
+        "Tez, şekil yönünden uygun bulunmalıdır.",
+        "Teslim edinceye kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Tezin elektronik kopyası ile YÖK’ün ve kurumun istediği belgeler de gerekir; azami sürede tamamlamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "42/5",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "42/6",
+          "alinti": "yüksek lisans tezinin ciltlenmiş en az üç kopyasını ve bir adet CD kaydını"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "42/6",
+          "alinti": "tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/4",
+          "alinti": "tez savunma sınavından başarılı olup mezuniyet için gerekli belgelerini azami süre içerisinde tamamlamayan"
+        }
+      ]
+    },
+    "savunmaSonrasi.dr erciyes-yonetmelik 50/5": {
+      "ozet": "Tezinizin ciltli son halini en geç otuz gün içinde teslim etmelisiniz; talebinizle en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Diploma maddesi süreyi savunmaya girdiğiniz tarihten itibaren bir ay diye yazar ve en az üç ciltli kopya ister.",
+        "Tez, şekil yönünden uygun bulunmalıdır.",
+        "Teslim edinceye kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Tezin elektronik kopyası ile YÖK’ün ve kurumun istediği belgeler de gerekir; azami sürede tamamlamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "50/5",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "51/2",
+          "alinti": "ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan öğrenci"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "30/5",
+          "alinti": "tez savunma sınavından başarılı olup mezuniyet için gerekli belgelerini azami süre içerisinde tamamlamayan"
+        }
+      ]
+    },
+    "savunmaSonrasi.drl erciyes-yonetmelik 50/5": "=savunmaSonrasi.dr erciyes-yonetmelik 50/5",
+    "kayitDondurma.yl erciyes-yonetmelik 56/1": {
+      "ozet": "Kaydınızı bir defada en çok iki, toplamda en çok dört yarıyıl dondurabilirsiniz; bu süreler azami öğrenim süresinden sayılmaz.",
+      "kosullar": [
+        "Başvuruyu dönemin başlangıcından itibaren bir ay içinde yapmalısınız.",
+        "Önemli ve haklı sebebinizi belgelemelisiniz.",
+        "Kaydınız donduğu sürede derslere devam edemez, sınavlara giremezsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "56/1",
+          "alinti": "Bu süreler, azami öğrenim süresinden sayılmaz. Kayıt dondurma başvurularının dönemin başlangıcından itibaren bir ay içinde yapılması gerekir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "56/1",
+          "alinti": "Öğrencilerin kayıtları, belgeleyecekleri önemli ve haklı sebeplerinin bulunması hâlinde"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "56/2",
+          "alinti": "İzin döneminde öğrenci derslere devam edemez ve sınavlara giremez."
+        }
+      ]
+    },
+    "kayitDondurma.yl erciyes-yonetmelik 56/1 #2": {
+      "ozet": "Mazeretiniz değerlendirilerek kaydınız dört yarıyıldan fazla dondurulabilir; bu süreler azami öğrenim süresinden sayılmaz.",
+      "kosullar": ["Başvuruyu dönemin başlangıcından itibaren bir ay içinde yapmalısınız."],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "56/1",
+          "alinti": "Bu süreler, azami öğrenim süresinden sayılmaz. Kayıt dondurma başvurularının dönemin başlangıcından itibaren bir ay içinde yapılması gerekir."
+        }
+      ]
+    },
+    "kayitDondurma.dr erciyes-yonetmelik 56/1": {
+      "ozet": "Kaydınızı bir defada en çok iki, toplamda en çok dört yarıyıl dondurabilirsiniz; bu süreler azami öğrenim süresinden sayılmaz.",
+      "kosullar": [
+        "Başvuruyu dönemin başlangıcından itibaren bir ay içinde yapmalısınız.",
+        "Önemli ve haklı sebebinizi belgelemelisiniz.",
+        "Kaydınız donduğu sürede derslere devam edemez, sınavlara giremezsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "56/1",
+          "alinti": "Bu süreler, azami öğrenim süresinden sayılmaz. Kayıt dondurma başvurularının dönemin başlangıcından itibaren bir ay içinde yapılması gerekir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "56/1",
+          "alinti": "Öğrencilerin kayıtları, belgeleyecekleri önemli ve haklı sebeplerinin bulunması hâlinde"
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "56/2",
+          "alinti": "İzin döneminde öğrenci derslere devam edemez ve sınavlara giremez."
+        }
+      ]
+    },
+    "kayitDondurma.dr erciyes-yonetmelik 56/1 #2": {
+      "ozet": "Mazeretiniz değerlendirilerek kaydınız dört yarıyıldan fazla dondurulabilir; bu süreler azami öğrenim süresinden sayılmaz.",
+      "kosullar": ["Başvuruyu dönemin başlangıcından itibaren bir ay içinde yapmalısınız."],
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "56/1",
+          "alinti": "Bu süreler, azami öğrenim süresinden sayılmaz. Kayıt dondurma başvurularının dönemin başlangıcından itibaren bir ay içinde yapılması gerekir."
+        }
+      ]
+    },
+    "kayitDondurma.drl erciyes-yonetmelik 56/1": "=kayitDondurma.dr erciyes-yonetmelik 56/1",
+    "kayitDondurma.drl erciyes-yonetmelik 56/1 #2": "=kayitDondurma.dr erciyes-yonetmelik 56/1 #2"
+  },
+  "tarama": [
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "714af28f89ac",
+      "bas": "c) Hazırlık sınıfları hariç on yarıyıldan daha kısa süreli l",
+      "disi": "kabul/başvuru koşulu"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "87f822b2a1ab",
+      "bas": "RG-21/06/2020-31162) Lisans derecesiyle sanatta yeterlik pro",
+      "disi": "sanatta yeterlik başvurusu"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "22834f489b12",
+      "bas": "(3) Lisans diplomasıyla başvuran adayların not ortalamasının",
+      "disi": "yabancı uyruklu adayların kabul koşulu"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "42d3dc3fd1cd",
+      "bas": "İlişik kesme, kayıt silme MADDE 30 - (1) Öğrencinin kendi is",
+      "disi": "kendi isteğiyle ayrılma"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "1a740869f9e3",
+      "bas": "RG-26/02/2019-30698) Bilimsel hazırlık programında alınması ",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "0000927e3454",
+      "bas": "RG-24/08/2025-32996) Tezli yüksek lisans programına kayıt ol",
+      "hucre": [
+        "dersSuresi.yl",
+        "seminer.yl",
+        "azamiSure.yl",
+        "teslimSavunma.yl",
+        "duzeltme.yl",
+        "savunmaSonrasi.yl"
+      ]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "4c6eb19a9a6a",
+      "bas": "RG-24/08/2025-32996) Doktora/Sanatta yeterlik programına tez",
+      "hucre": [
+        "dersSuresi.dr",
+        "seminer.dr",
+        "azamiSure.dr",
+        "teslimSavunma.dr",
+        "duzeltme.dr",
+        "savunmaSonrasi.dr",
+        "yeterlikSuresi.dr",
+        "tezIzleme.dr"
+      ]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "583d60b16908",
+      "bas": "RG-24/08/2025-32996) Doktora/Sanatta yeterlik programına lis",
+      "hucre": [
+        "dersSuresi.drl",
+        "seminer.drl",
+        "azamiSure.drl",
+        "teslimSavunma.drl",
+        "duzeltme.drl",
+        "savunmaSonrasi.drl",
+        "yeterlikSuresi.drl",
+        "tezOnerisi.drl",
+        "tezIzleme.drl"
+      ]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "310c0cdf5d32",
+      "bas": "Aksi durumda ise Üniversite ile ilişiği kesilir.",
+      "hucre": ["teslimSavunma.yl", "teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "f3351b58adc8",
+      "bas": "Doktora yeterlik sınavına katılmayan öğrenci, başarısız sayı",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "e639c67f0e02",
+      "bas": "RG-26/02/2019-30698) Tez önerisi savunma sınavına mazeretsiz",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "e08f3bdccf68",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlayamay",
+      "disi": "tezsiz program (35/1)"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "506caf95c86a",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": ["savunmaSonrasi.yl", "savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "9089e73b9ec8",
+      "bas": "Bu süre sonunda başarısız olan öğrencinin programla ilişiği ",
+      "hucre": ["teslimSavunma.yl", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "dc753a96a617",
+      "bas": "İkinci kez yeterlik sınavına girmeyen veya ikinci kez yeterl",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "2f20e7bc21db",
+      "bas": "Bu sınavda da başarısız olan öğrencinin doktora programı ile",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "707b36ce5d14",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin yükseköğre",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "c0fd575834ad",
+      "bas": "Komite tarafından üst üste iki kez veya aralıklı olarak üç k",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "3548c72dbac5",
+      "bas": "(6) Tez önerisi savunmasına geçerli bir mazereti olmaksızın ",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "061d928dc48f",
+      "bas": "RG-21/06/2020-31162) Tezi başarısız bulunarak reddedilen öğr",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "794aca7801bf",
+      "bas": "Tezi hakkında düzeltme kararı verilen, en geç altı ay içinde",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "0dadbe446ee9",
+      "bas": "RG-26/02/2019-30698) Bilimsel hazırlık programında anabilim/anasanat dalı kurulunun",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "a9814ff2657a",
+      "bas": "(2) 18/8/2012 tarihli ve 28388 sayılı Resmî Gazete’de yayımlanan Yükseköğretim",
+      "disi": "çıkarma cezası ya da öğrenime engel sağlık raporu; hücresi yok"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "6ea2a267b5f0",
+      "bas": "RG-26/02/2019-30698) Tezsiz yüksek lisans programına kayıt olup",
+      "disi": "tezsiz yüksek lisans programı (30/9)"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "e3cdc9eee6cc",
+      "bas": "Üçüncü yarıyılın sonunda mezun olamayan öğrencinin kaydı silinir.",
+      "disi": "tezsiz yüksek lisans programı (35/2)"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "f7021970d724",
+      "bas": "Üçüncü yarıyıl sonunda mezun olamayan öğrencinin kaydı silinir.",
+      "disi": "tezsiz yüksek lisans programı (36/5)"
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "3e8f9fe27031",
+      "bas": "Öğrenci dördüncü yarıyıl sonunda bir dersin bilimsel araştırma teknikleri ile",
+      "hucre": ["dersSuresi.yl", "seminer.yl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "cb89ed9ca4e2",
+      "bas": "Bu süre içerisinde geçerli mazereti olmadan tez savunma sınavına girmeyen",
+      "hucre": ["duzeltme.yl", "duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "3c01cbf2cd64",
+      "bas": "(8) Gerekli düzenlemeleri yapmayarak tezini teslim etmeyen veya düzeltme",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "erciyes-yonetmelik",
+      "ozu": "46912fee027a",
+      "bas": "Yüksek lisans dereceli doktora öğrencisi dördüncü yarıyıl sonunda bir dersin",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "seminer.dr", "seminer.drl"]
+    }
+  ],
+  "ekler": {
+    "yeterlikSuresi.drl": {
+      "neden": "Yine de kesin olan: süresinde girmezseniz başarısız sayılırsınız; ikinci kez girmez ya da başarısız olursanız ilişiğiniz kesilir. Yazılı ve sözlünün her birinden en az 70, ikisinin ortalamasında en az 75 gerekir.",
+      "dayanaklar": [
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "46/4",
+          "alinti": "Belirtilen süreler sonunda yeterlik sınavına girmeyen öğrenci başarısız kabul edilir ve izleyen ilk yeterlik sınav döneminde yeterlik sınavına alınır."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "46/4",
+          "alinti": "İkinci kez yeterlik sınavına girmeyen veya ikinci kez yeterlik sınavında başarısız olan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "erciyes-yonetmelik",
+          "madde": "46/7",
+          "alinti": "yazılı ve sözlü sınavların her birinden 100 üzerinden en az 70 puan alması ve bu notların aritmetik ortalamasının da 100 üzerinden en az 75 olması gerekir."
+        }
+      ]
+    }
+  }
+}

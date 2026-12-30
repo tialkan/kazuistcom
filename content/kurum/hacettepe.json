@@ -50,7 +50,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonunda tamamlamazsanız ilişiğiniz kesilir.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -62,12 +61,40 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "24/2",
-            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan, genel not ortalaması 4 üzerinden en az 2,50 olmayan, azami süreler içerisinde ise tez/sanat çalışmasında başarısız olan veya savunma sınavına girmeyen öğrencinin ilişiği kesilir."
+            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonunda başarıyla tamamlamazsanız ya da genel not ortalamanız en az 2,50 değilse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Bilimsel hazırlık programına alındıysanız izin dışında uzatılmayan iki yarıyıllık sürenin sonunda başarısız olursanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 2.5,
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan, genel not ortalaması 4 üzerinden en az 2,50 olmayan, azami süreler içerisinde ise tez/sanat çalışmasında başarısız olan veya savunma sınavına girmeyen öğrencinin ilişiği kesilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "11/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönem, öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu süre yarıyıl izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencilerin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bilimsel hazırlık programının süresi en çok iki yarıyıldır"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonunda tamamlamazsanız ilişiğiniz kesilir.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -79,7 +106,41 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "29/2",
-            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonunda başarıyla tamamlamazsanız ya da genel not ortalamanız en az 3,00 değilse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Bilimsel hazırlık programına alındıysanız izin dışında uzatılmayan iki yarıyıllık sürenin sonunda başarısız olursanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "29/2",
+                "alinti": "genel not ortalaması 4,00 üzerinden en az 3,00 olmayan, azami süreler içinde tez/sanat çalışmasında başarılı olamayan veya savunma sınavına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "16/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönemler öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu süre yarıyıl izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencilerin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bilimsel hazırlık programının süresi en çok iki yarıyıldır"
+              }
+            ]
           }
         ]
       },
@@ -89,7 +150,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi en çok dört yarıyılda bitirmeniz gerekir; Yeterlik Sınavına Hazırlık dersi bu süreye girmez.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -101,12 +161,51 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "37/2",
-            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile bütünleşik doktora programına kabul edilenler için altı yarıyıldır."
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamazsanız ya da genel not ortalamanız en az 3,00 değilse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Bilimsel hazırlık programına alındıysanız izin dışında uzatılmayan iki yarıyıllık sürenin sonunda başarısız olursanız ilişiğiniz kesilir.",
+              "Yeterlik Sınavına Hazırlık dersini bu sürede tamamlamanız gerekmez."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile bütünleşik doktora programına kabul edilenler için altı yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/2",
+                "alinti": "Bu süre içinde, anılan kredili dersleri başarıyla tamamlayamayan veya genel not ortalaması 4 üzerinden en az 3,00 olmayan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "11/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönem, öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu süre yarıyıl izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencilerin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/2",
+                "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bilimsel hazırlık programının süresi en çok iki yarıyıldır"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi en çok dört yarıyılda bitirmeniz gerekir; Yeterlik Sınavına Hazırlık dersi bu süreye girmez.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -118,7 +217,47 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "41/2",
-            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli ulusal kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile doktora programına kabul edilenler için altı yarıyıldır."
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamazsanız ya da genel not ortalamanız en az 3,00 değilse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Bilimsel hazırlık programına alındıysanız izin dışında uzatılmayan iki yarıyıllık sürenin sonunda başarısız olursanız ilişiğiniz kesilir.",
+              "Yeterlik Sınavına Hazırlık dersini bu sürede tamamlamanız gerekmez."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli ulusal kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile doktora programına kabul edilenler için altı yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/2",
+                "alinti": "Bu süre içinde, anılan kredili dersleri başarıyla tamamlayamayan veya genel not ortalaması 4,00 üzerinden en az 3,00 olmayan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "16/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönemler öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu süre yarıyıl izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencilerin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/2",
+                "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli ulusal kredili dersleri başarıyla tamamlamanın azami süresi"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bilimsel hazırlık programının süresi en çok iki yarıyıldır"
+              }
+            ]
           }
         ]
       },
@@ -128,7 +267,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi en çok altı yarıyılda bitirmeniz gerekir; Yeterlik Sınavına Hazırlık dersi bu süreye girmez.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -140,12 +278,62 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "37/2",
-            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile bütünleşik doktora programına kabul edilenler için altı yarıyıldır."
+            "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamazsanız ya da genel not ortalamanız en az 3,00 değilse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz, talebinizle tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Bilimsel hazırlık programına alındıysanız izin dışında uzatılmayan iki yarıyıllık sürenin sonunda başarısız olursanız ilişiğiniz kesilir.",
+              "Yeterlik Sınavına Hazırlık dersini bu sürede tamamlamanız gerekmez."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile bütünleşik doktora programına kabul edilenler için altı yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/2",
+                "alinti": "Bu süre içinde, anılan kredili dersleri başarıyla tamamlayamayan veya genel not ortalaması 4 üzerinden en az 3,00 olmayan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "11/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönem, öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/4",
+                "alinti": "Lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara ilgili anabilim/anasanat dalının tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/4",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu süre yarıyıl izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencilerin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/2",
+                "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bilimsel hazırlık programının süresi en çok iki yarıyıldır"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi en çok altı yarıyılda bitirmeniz gerekir; Yeterlik Sınavına Hazırlık dersi bu süreye girmez.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -157,7 +345,58 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "41/2",
-            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli ulusal kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile doktora programına kabul edilenler için altı yarıyıldır."
+            "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamazsanız ya da genel not ortalamanız en az 3,00 değilse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Bilimsel hazırlık programına alındıysanız izin dışında uzatılmayan iki yarıyıllık sürenin sonunda başarısız olursanız ilişiğiniz kesilir.",
+              "Yeterlik Sınavına Hazırlık dersini bu sürede tamamlamanız gerekmez."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli ulusal kredili dersleri başarıyla tamamlamanın azami süresi, tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile doktora programına kabul edilenler için altı yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/2",
+                "alinti": "Bu süre içinde, anılan kredili dersleri başarıyla tamamlayamayan veya genel not ortalaması 4,00 üzerinden en az 3,00 olmayan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "16/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönemler öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/3",
+                "alinti": "Lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara veya doktora tezinde başarılı olamayanlara, ilgili ana bilim dalının tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/3",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu süre yarıyıl izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencilerin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/2",
+                "alinti": "Yeterlik Sınavına Hazırlık dersi hariç doktora programı için gerekli ulusal kredili dersleri başarıyla tamamlamanın azami süresi"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bilimsel hazırlık programının süresi en çok iki yarıyıldır"
+              }
+            ]
           }
         ]
       }
@@ -169,7 +408,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, bilimsel hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -181,12 +419,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "24/1",
+            "ozet": "Programın süresi, bilimsel hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, bilimsel hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -198,6 +436,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "29/1",
+            "ozet": "Programın süresi, bilimsel hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "alinti": "her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın dört yarıyıl olup program en çok altı yarıyılda tamamlanır."
           }
         ]
@@ -208,7 +447,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 8,
             "birim": "yariyil",
             "kod": null,
@@ -220,12 +458,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "37/1",
+            "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 8,
             "birim": "yariyil",
             "kod": null,
@@ -237,6 +475,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "41/1",
+            "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
           }
         ]
@@ -247,7 +486,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır.",
             "sayi": 10,
             "birim": "yariyil",
             "kod": null,
@@ -259,12 +497,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "37/1",
+            "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır.",
             "alinti": "lisans derecesi ile bütünleşik doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır.",
             "sayi": 10,
             "birim": "yariyil",
             "kod": null,
@@ -276,6 +514,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "41/1",
+            "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır.",
             "alinti": "lisans derecesi ile doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
           }
         ]
@@ -288,7 +527,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok altı yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -300,12 +538,31 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "24/1",
-            "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+            "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız. Azami sürede tez çalışmanızda başarısız olursanız ya da savunma sınavına girmezseniz ilişiğiniz kesilir.",
+            "kosullar": ["Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "24/2",
+                "alinti": "azami süreler içerisinde ise tez/sanat çalışmasında başarısız olan veya savunma sınavına girmeyen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "11/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönem, öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok altı yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -317,7 +574,41 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "29/1",
-            "alinti": "her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın dört yarıyıl olup program en çok altı yarıyılda tamamlanır."
+            "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız. Azami sürede tez çalışmanızda başarılı olamazsanız ya da savunma sınavına girmezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Doğum yaparsanız talebinizle iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın dört yarıyıl olup program en çok altı yarıyılda tamamlanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "29/2",
+                "alinti": "azami süreler içinde tez/sanat çalışmasında başarılı olamayan veya savunma sınavına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "16/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönemler öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/2",
+                "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/3",
+                "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              }
+            ]
           }
         ]
       },
@@ -327,7 +618,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok on iki yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 12,
             "birim": "yariyil",
             "kod": null,
@@ -339,12 +629,31 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "37/1",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+            "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/3",
+                "alinti": "tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "11/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönem, öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok on iki yarıyılda tamamlamanız gerekir; kayıt yaptırmadığınız dönemler de sayılır.",
             "sayi": 12,
             "birim": "yariyil",
             "kod": null,
@@ -356,7 +665,47 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "41/1",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+            "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız. Yönetmeliğin doktora süresi maddesi bu süreyi aşmanın sonucunu yazmıyor; enstitünüze sorun.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Doğum yaparsanız talebinizle iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Yayın koşulunu tamamlamanız için verilen izin (toplam en çok dört yarıyıl) azami süreden sayılmaz.",
+              "Savunmayı geçip teslim koşullarını tamamlamadan azami süreniz dolarsa ilişiğiniz kesilir."
+            ],
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "16/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönemler öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/2",
+                "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/3",
+                "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "enstitü yönetim kurulu kararıyla her defasında bir yarıyıl süreyle ve toplamda en fazla dört yarıyıla kadar izin verilebilir. Bu şekilde verilen izin süreleri azami öğrenim süresinden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "49/2",
+                "alinti": "azami süresinin dolması halinde ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -366,7 +715,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok on dört yarıyılda tamamlamanız gerekir.",
             "sayi": 14,
             "birim": "yariyil",
             "kod": null,
@@ -378,12 +726,44 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "37/1",
-            "alinti": "lisans derecesi ile bütünleşik doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+            "ozet": "Programınızı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz, talebinizle tezsiz yüksek lisans diploması alabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "lisans derecesi ile bütünleşik doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/3",
+                "alinti": "tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "11/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönem, öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "47/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/4",
+                "alinti": "Lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara ilgili anabilim/anasanat dalının tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/4",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı en çok on dört yarıyılda tamamlamanız gerekir.",
             "sayi": 14,
             "birim": "yariyil",
             "kod": null,
@@ -395,7 +775,58 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "41/1",
-            "alinti": "lisans derecesi ile doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+            "ozet": "Programınızı en çok on dört yarıyılda tamamlamalısınız. Yönetmeliğin doktora süresi maddesi bu süreyi aşmanın sonucunu yazmıyor; enstitünüze sorun.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Doğum yaparsanız talebinizle iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Yayın koşulunu tamamlamanız için verilen izin (toplam en çok dört yarıyıl) azami süreden sayılmaz.",
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Savunmayı geçip teslim koşullarını tamamlamadan azami süreniz dolarsa ilişiğiniz kesilir."
+            ],
+            "alinti": "lisans derecesi ile doktora programına kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "16/1",
+                "alinti": "Öğrencinin kayıt yaptırmadığı dönemler öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "7/5",
+                "alinti": "Bu programda geçirilen süre yüksek lisans ve doktora/sanatta yeterlik programı sürelerine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/2",
+                "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/3",
+                "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "enstitü yönetim kurulu kararıyla her defasında bir yarıyıl süreyle ve toplamda en fazla dört yarıyıla kadar izin verilebilir. Bu şekilde verilen izin süreleri azami öğrenim süresinden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/3",
+                "alinti": "Lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara veya doktora tezinde başarılı olamayanlara, ilgili ana bilim dalının tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/3",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "49/2",
+                "alinti": "azami süresinin dolması halinde ilişiği kesilir."
+              }
+            ]
           }
         ]
       }
@@ -407,7 +838,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -419,12 +849,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "25/1",
+            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
             "alinti": "Tezli yüksek lisans programı öğrencilerine, programa kabulleri ile birlikte, en geç birinci yarıyılın sonuna kadar danışman atanır."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Danışmanınız, programa kayıttan akademik takvimdeki ekle-sil haftasının başlangıcına kadar atanır.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -436,6 +866,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "30/1",
+            "ozet": "Danışmanınız, programa kayıttan akademik takvimdeki ekle-sil haftasının başlangıcına kadar atanır.",
             "alinti": "Tezli yüksek lisans programındaki öğrencilere, programa kayıt olma tarihinden akademik takvimde belirlenen ekle-sil haftasının başlangıç tarihine kadar danışman ataması yapılır."
           }
         ]
@@ -446,7 +877,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -458,12 +888,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "38/1",
+            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
             "alinti": "Doktora öğrencilerine, öğrencinin programa kabulü ile birlikte en geç birinci yarıyılın sonuna kadar danışman atanır."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Danışmanınız, kaydınızla birlikte akademik takvimdeki ekle-sil haftası sonuna kadar atanır.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -475,6 +905,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "42/1",
+            "ozet": "Danışmanınız, kaydınızla birlikte akademik takvimdeki ekle-sil haftası sonuna kadar atanır.",
             "alinti": "Doktora öğrencilerine, programa kayıtları ile birlikte, akademik takvimde belirlenen ekle-sil haftası sonuna kadar danışman ataması yapılır."
           }
         ]
@@ -485,7 +916,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -497,12 +927,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "38/1",
+            "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar atanır.",
             "alinti": "Doktora öğrencilerine, öğrencinin programa kabulü ile birlikte en geç birinci yarıyılın sonuna kadar danışman atanır."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Danışmanınız, kaydınızla birlikte akademik takvimdeki ekle-sil haftası sonuna kadar atanır.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -514,6 +944,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "42/1",
+            "ozet": "Danışmanınız, kaydınızla birlikte akademik takvimdeki ekle-sil haftası sonuna kadar atanır.",
             "alinti": "Doktora öğrencilerine, programa kayıtları ile birlikte, akademik takvimde belirlenen ekle-sil haftası sonuna kadar danışman ataması yapılır."
           }
         ]
@@ -526,7 +957,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez önerinizi en geç ikinci yarıyılın sonuna kadar vermeniz zorunludur; konu değişikliği de aynı süreçten geçer.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -538,12 +968,19 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "26/1",
-            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur."
+            "ozet": "Konunuzu da içeren tez önerinizi en geç ikinci yarıyılın sonuna kadar vermeniz zorunludur. Konu enstitü yönetim kurulu kararıyla kesinleşir; değişiklik de aynı süreçten geçer.",
+            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "26/2",
+                "alinti": "Öneri enstitü yönetim kurulu kararı ile kesinleşir. Tez/sanat çalışması konusu üzerinde daha sonra yapılması istenen değişikliklerde de aynı süreç izlenir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Konunuzu da içeren tez önerinizi en geç ikinci yarıyılın sonuna kadar vermeniz zorunludur.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -555,7 +992,15 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "31/1",
-            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur."
+            "ozet": "Konunuzu da içeren tez önerinizi en geç ikinci yarıyılın sonuna kadar vermeniz zorunludur. Konu enstitü yönetim kurulu kararıyla kesinleşir; değişiklik de aynı süreçten geçer.",
+            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "31/2",
+                "alinti": "Öneri enstitü yönetim kurulu kararı ile kesinleşir. Tez/sanat çalışması konusu üzerinde daha sonra yapılması istenen değişikliklerde de aynı süreç izlenir."
+              }
+            ]
           }
         ]
       },
@@ -575,7 +1020,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez önerinizi en geç ikinci yarıyılın sonuna kadar vermezseniz özel konular dersini programınıza alamazsınız.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -587,12 +1031,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "26/1",
+            "ozet": "Tez önerinizi en geç ikinci yarıyılın sonuna kadar vermeniz zorunludur; vermezseniz özel konular dersini programınıza alamazsınız.",
             "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur. Tez önerisini vermeyen öğrenciler özel konular dersini programına alamaz."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez önerinizi en geç ikinci yarıyılın sonuna kadar vermezseniz özel konular dersini programınıza alamazsınız.",
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -604,7 +1048,21 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "31/1",
-            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur. Tez önerisini vermeyen öğrenciler özel konular dersi çalışmasını programına alamaz."
+            "ozet": "Tez önerinizi en geç ikinci yarıyılın sonuna kadar vermeniz zorunludur; vermezseniz özel konular dersini programınıza alamazsınız.",
+            "kosullar": ["Öneriyi danışmanınızla hazırlar, dalınızın kuruluna seminer olarak sunarsınız."],
+            "alinti": "Tez/sanat çalışması önerisinin, en geç ikinci yarıyılın sonuna kadar verilmesi zorunludur. Tez önerisini vermeyen öğrenciler özel konular dersi çalışmasını programına alamaz.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "31/2",
+                "alinti": "Tez/sanat çalışması önerisi, öğrenci ve danışmanı tarafından hazırlanır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "31/2",
+                "alinti": "ana bilim/ana sanat dalı kuruluna veya bilim/sanat dalı kuruluna, öğrenci tarafından bir seminer şeklinde sunulur"
+              }
+            ]
           }
         ]
       },
@@ -614,7 +1072,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -626,12 +1083,35 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "41/1",
-            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur."
+            "ozet": "Yeterlikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz. Reddedilirse yeniden savunursunuz; yine reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+              "Ret hâlinde aynı danışmanla sürdürürseniz üç ay, danışman ve konu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+              "Önerinizi savunmadan en az on beş gün önce komite üyelerine dağıtırsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "41/3",
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde; danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunma sınavına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "41/4",
+                "alinti": "Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "41/1",
+                "alinti": "Öğrenci, tez önerisini sözlü savunma sınavı tarihinden en az on beş gün önce tez izleme komitesi üyelerine dağıtır."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -643,7 +1123,48 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "45/1",
-            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini, yaygın etkisini, özgünlüğünü ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur."
+            "ozet": "Yeterlikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz. Savunmaz ya da reddedilirseniz bir hakkınız daha olur; o da olumsuzsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "İkinci hakta geçerli mazeretiniz olmadan öneri hazırlamazsanız ya da savunmaya girmezseniz de ilişiğiniz kesilir.",
+              "İkinci savunma, aynı danışmanla sürdürürseniz üç ay, danışman ve konu değiştirirseniz altı ay içinde yapılır.",
+              "Komite düzeltme isterse bir ay süreniz olur.",
+              "Önerinizi savunmadan en az on beş gün önce komite üyelerine dağıtırsınız.",
+              "Tez önerinizi, yeniden savunarak en geç onuncu yarıyılın sonuna kadar değiştirebilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini, yaygın etkisini, özgünlüğünü ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/4",
+                "alinti": "Tez önerisi hazırlamayan ve/veya tez önerisi savunma sınavına girmeyen veya savunma sınavında tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/4",
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde; danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunma sınavına alınır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/4",
+                "alinti": "Bu kez de geçerli bir mazereti olmaksızın tez önerisi hazırlamayan ve/veya tez önerisi savunma sınavına girmeyen veya tez önerisi bu savunmada da reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/3",
+                "alinti": "Öğrenciye komite tarafından tespit edilen düzeltmeleri yapması için bir ay süre verilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/1",
+                "alinti": "Öğrenci, tez önerisini sözlü savunma sınavı tarihinden en az on beş gün önce tez izleme komitesi üyelerine dağıtır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/5",
+                "alinti": "Doktora tez önerisi, tez önerisi savunma sınavı yapılarak, en geç onuncu yarıyılın sonuna kadar değiştirilebilir."
+              }
+            ]
           }
         ]
       },
@@ -653,7 +1174,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -665,12 +1185,35 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "41/1",
-            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur."
+            "ozet": "Yeterlikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz. Reddedilirse yeniden savunursunuz; yine reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+              "Ret hâlinde aynı danışmanla sürdürürseniz üç ay, danışman ve konu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+              "Önerinizi savunmadan en az on beş gün önce komite üyelerine dağıtırsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "41/3",
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde; danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunma sınavına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "41/4",
+                "alinti": "Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "41/1",
+                "alinti": "Öğrenci, tez önerisini sözlü savunma sınavı tarihinden en az on beş gün önce tez izleme komitesi üyelerine dağıtır."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını geçtikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -682,7 +1225,48 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "45/1",
-            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini, yaygın etkisini, özgünlüğünü ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur."
+            "ozet": "Yeterlikten sonra tez önerinizi en geç altı ay içinde tez izleme komitesi önünde savunursunuz. Savunmaz ya da reddedilirseniz bir hakkınız daha olur; o da olumsuzsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "İkinci hakta geçerli mazeretiniz olmadan öneri hazırlamazsanız ya da savunmaya girmezseniz de ilişiğiniz kesilir.",
+              "İkinci savunma, aynı danışmanla sürdürürseniz üç ay, danışman ve konu değiştirirseniz altı ay içinde yapılır.",
+              "Komite düzeltme isterse bir ay süreniz olur.",
+              "Önerinizi savunmadan en az on beş gün önce komite üyelerine dağıtırsınız.",
+              "Tez önerinizi, yeniden savunarak en geç onuncu yarıyılın sonuna kadar değiştirebilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Yeterlik sınavını başarıyla tamamlayan öğrenci yapacağı araştırmanın amacını, yöntemini, yaygın etkisini, özgünlüğünü ve çalışma planını kapsayan tez önerisini en geç altı ay içinde tez izleme komitesi önünde sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/4",
+                "alinti": "Tez önerisi hazırlamayan ve/veya tez önerisi savunma sınavına girmeyen veya savunma sınavında tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/4",
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde; danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunma sınavına alınır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/4",
+                "alinti": "Bu kez de geçerli bir mazereti olmaksızın tez önerisi hazırlamayan ve/veya tez önerisi savunma sınavına girmeyen veya tez önerisi bu savunmada da reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/3",
+                "alinti": "Öğrenciye komite tarafından tespit edilen düzeltmeleri yapması için bir ay süre verilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/1",
+                "alinti": "Öğrenci, tez önerisini sözlü savunma sınavı tarihinden en az on beş gün önce tez izleme komitesi üyelerine dağıtır."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "45/5",
+                "alinti": "Doktora tez önerisi, tez önerisi savunma sınavı yapılarak, en geç onuncu yarıyılın sonuna kadar değiştirilebilir."
+              }
+            ]
           }
         ]
       }
@@ -694,7 +1278,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınızda en az yedi dersin yanında bir seminer dersi bulunur.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -706,12 +1289,25 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "23/3",
-            "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur."
+            "ozet": "Programınızda en az yedi dersin yanında bir seminer dersi bulunur. Seminer dersini dört yarıyıl sonunda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "24/2",
+                "alinti": "savunma sınavına girmeyen öğrencinin ilişiği kesilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; dönem sonunda geçti veya kaldı olarak değerlendirilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -723,7 +1319,21 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "28/3",
-            "alinti": "Öğrenciler kredisiz nitelikteki seminer dersi ile tezle ilgili araştırma çalışmaları derslerini ayrıca alırlar"
+            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; geçti veya kaldı olarak değerlendirilirsiniz. Seminer dersini dört yarıyıl sonunda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Öğrenciler kredisiz nitelikteki seminer dersi ile tezle ilgili araştırma çalışmaları derslerini ayrıca alırlar",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "29/2",
+                "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "29/2",
+                "alinti": "savunma sınavına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -733,7 +1343,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınızda en az yedi dersin yanında bir seminer dersi bulunur.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -745,12 +1354,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "35/3",
+            "ozet": "Programınızda, Yeterlik Sınavına Hazırlık dersi hariç en az yedi dersin yanında bir seminer dersi bulunur.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi"
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; dönem sonunda geçti veya kaldı olarak değerlendirilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -762,6 +1371,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "39/3",
+            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; dönem sonunda geçti veya kaldı olarak değerlendirilirsiniz.",
             "alinti": "Öğrenciler kredisiz nitelikteki seminer dersi ile tezle ilgili araştırma çalışmaları derslerini ayrıca alırlar"
           }
         ]
@@ -772,7 +1382,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; dönem sonunda geçti veya kaldı olarak değerlendirilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -784,6 +1393,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "39/4",
+            "ozet": "Kredisiz seminer dersini ayrıca almanız gerekir; dönem sonunda geçti veya kaldı olarak değerlendirilirsiniz.",
             "alinti": "Öğrenciler kredisiz nitelikteki seminer dersi ile tezle ilgili araştırma çalışmaları derslerini ayrıca alırlar"
           }
         ],
@@ -802,7 +1412,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -814,12 +1423,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "23/3",
+            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
             "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -831,6 +1440,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "28/3",
+            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
             "alinti": "Tezli yüksek lisans programı; toplam 21 ulusal kredi ve 120 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ve yayın etiği konularını içeren ders dahil en az yedi dersten oluşur."
           }
         ]
@@ -841,7 +1451,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -853,12 +1462,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "35/3",
+            "ozet": "Yeterlik Sınavına Hazırlık dersi hariç, derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi"
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -870,6 +1479,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "39/3",
+            "ozet": "Derslerinizden toplam en az 21 ulusal kredi almanız gerekir.",
             "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az yedi dersten oluşur."
           }
         ]
@@ -880,7 +1490,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Derslerinizden toplam en az 42 ulusal kredi almanız gerekir.",
             "sayi": 42,
             "birim": "kredi",
             "kod": null,
@@ -892,12 +1501,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "35/3",
+            "ozet": "Seminer ve Yeterlik Sınavına Hazırlık dersleri hariç, derslerinizden toplam en az 42 ulusal kredi almanız gerekir.",
             "alinti": "Lisans derecesi ile bütünleşik doktora programına kabul edilmiş öğrenciler için Seminer ve Yeterlilik Sınavına Hazırlık dersleri hariç, 42 ulusal krediden az olmamak koşuluyla en az on dört ders"
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Derslerinizden toplam en az 42 ulusal kredi almanız gerekir.",
             "sayi": 42,
             "birim": "kredi",
             "kod": null,
@@ -909,6 +1518,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "39/4",
+            "ozet": "Derslerinizden toplam en az 42 ulusal kredi almanız gerekir.",
             "alinti": "Lisans derecesi ile doktora programına kabul edilmiş öğrenciler için doktora programı, 42 ulusal kredi ve 150 AKTS kredisinden az olmamak koşuluyla bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az on dört dersten oluşur."
           }
         ]
@@ -921,7 +1531,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -933,12 +1542,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "23/3",
-            "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur."
+            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Derslerinizin en çok ikisi, lisansta almadığınız lisans derslerinden olabilir.",
+              "Başka yükseköğretim kurumlarından en fazla iki ders alabilirsiniz; enstitü yönetim kurulunun onayı gerekir."
+            ],
+            "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "23/4",
+                "alinti": "Öğrencinin alacağı derslerin en çok ikisi, lisans öğrenimi sırasında alınmamış olması kaydıyla, lisans derslerinden seçilebilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "23/4",
+                "alinti": "enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarında verilmekte olan derslerden en fazla iki ders alınabilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -950,7 +1575,29 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "28/3",
-            "alinti": "Tezli yüksek lisans programı; toplam 21 ulusal kredi ve 120 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ve yayın etiği konularını içeren ders dahil en az yedi dersten oluşur."
+            "ozet": "Araştırma teknikleri ve yayın etiği dersi dahil, seminer dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Derslerinizin en çok ikisi, lisansta almadığınız lisans derslerinden olabilir.",
+              "Başka yükseköğretim kurumlarından en fazla iki ders alabilirsiniz; enstitü yönetim kurulunun onayı gerekir."
+            ],
+            "alinti": "Tezli yüksek lisans programı; toplam 21 ulusal kredi ve 120 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ve yayın etiği konularını içeren ders dahil en az yedi dersten oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "28/4",
+                "alinti": "Öğrencinin alacağı derslerin en çok ikisi, lisans öğrenimi sırasında alınmamış olması kaydıyla lisans derslerinden seçilebilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "28/4",
+                "alinti": "enstitü yönetim kurulunun onayı ile diğer yükseköğretim kurumlarında verilmekte olan derslerden en fazla iki ders alınabilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "28/3",
+                "alinti": "seminer dersi hariç en az yedi ders"
+              }
+            ]
           }
         ]
       },
@@ -960,7 +1607,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -972,12 +1618,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "35/3",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi"
+            "ozet": "Seminer ve Yeterlik Sınavına Hazırlık dersleri dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Lisans dersleri bu sayıya ve doktora kredisine sayılmaz.",
+              "Başka yükseköğretim kurumlarından en fazla iki ders alabilirsiniz; enstitü yönetim kurulunun onayı gerekir."
+            ],
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "35/5",
+                "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "35/4",
+                "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki, lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders seçilebilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -989,7 +1651,24 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "39/3",
-            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az yedi dersten oluşur."
+            "ozet": "Araştırma teknikleri ile yayın etiği dersi dahil, seminer dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Lisans dersleri bu sayıya ve doktora kredisine sayılmaz.",
+              "Başka yükseköğretim kurumlarından en fazla iki ders alabilirsiniz; enstitü yönetim kurulunun onayı gerekir."
+            ],
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla, bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az yedi dersten oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "39/6",
+                "alinti": "Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "39/5",
+                "alinti": "yüksek lisans derecesi ile kabul edilmiş doktora öğrencileri için en fazla iki, lisans derecesiyle kabul edilmiş doktora öğrencileri için en fazla dört ders seçilebilir."
+              }
+            ]
           }
         ]
       },
@@ -999,7 +1678,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az on dört ders almanız gerekir.",
             "sayi": 14,
             "birim": "ders",
             "kod": null,
@@ -1011,12 +1689,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "35/3",
-            "alinti": "Lisans derecesi ile bütünleşik doktora programına kabul edilmiş öğrenciler için Seminer ve Yeterlilik Sınavına Hazırlık dersleri hariç, 42 ulusal krediden az olmamak koşuluyla en az on dört ders"
+            "ozet": "Seminer ve Yeterlik Sınavına Hazırlık dersleri dışında en az on dört ders almanız gerekir.",
+            "kosullar": [
+              "Lisans dersleri bu sayıya ve doktora kredisine sayılmaz.",
+              "Başka yükseköğretim kurumlarından en fazla dört ders alabilirsiniz; enstitü yönetim kurulunun onayı gerekir."
+            ],
+            "alinti": "Lisans derecesi ile bütünleşik doktora programına kabul edilmiş öğrenciler için Seminer ve Yeterlilik Sınavına Hazırlık dersleri hariç, 42 ulusal krediden az olmamak koşuluyla en az on dört ders",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "35/5",
+                "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "35/4",
+                "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki, lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders seçilebilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az on dört ders almanız gerekir.",
             "sayi": 14,
             "birim": "ders",
             "kod": null,
@@ -1028,7 +1722,24 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "39/4",
-            "alinti": "Lisans derecesi ile doktora programına kabul edilmiş öğrenciler için doktora programı, 42 ulusal kredi ve 150 AKTS kredisinden az olmamak koşuluyla bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az on dört dersten oluşur."
+            "ozet": "Araştırma teknikleri ile yayın etiği dersi dahil, seminer dışında en az on dört ders almanız gerekir.",
+            "kosullar": [
+              "Lisans dersleri bu sayıya ve doktora kredisine sayılmaz.",
+              "Başka yükseköğretim kurumlarından en fazla dört ders alabilirsiniz; enstitü yönetim kurulunun onayı gerekir."
+            ],
+            "alinti": "Lisans derecesi ile doktora programına kabul edilmiş öğrenciler için doktora programı, 42 ulusal kredi ve 150 AKTS kredisinden az olmamak koşuluyla bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dahil olmak üzere en az on dört dersten oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "39/6",
+                "alinti": "Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "39/5",
+                "alinti": "yüksek lisans derecesi ile kabul edilmiş doktora öğrencileri için en fazla iki, lisans derecesiyle kabul edilmiş doktora öğrencileri için en fazla dört ders seçilebilir."
+              }
+            ]
           }
         ]
       }
@@ -1040,7 +1751,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Program, dersler ve tez çalışmasıyla birlikte toplam 120 AKTS kredisidir.",
             "sayi": 120,
             "birim": "akts",
             "kod": null,
@@ -1052,12 +1762,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "23/3",
+            "ozet": "Programınız, 60 AKTS tez çalışması dahil toplam 120 AKTS kredisinden oluşur.",
             "alinti": "Tezli yüksek lisans programı, en az 21 ulusal kredi ve 60 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve 60 AKTS tez çalışması olmak üzere toplam 120 AKTS kredisinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Program, dersler ve tez çalışmasıyla birlikte toplam 120 AKTS kredisidir.",
             "sayi": 120,
             "birim": "akts",
             "kod": null,
@@ -1069,6 +1779,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "28/3",
+            "ozet": "Seminer hariç en az yedi ders ve tez çalışmasıyla toplam en az 120 AKTS gerekir; ders dönemi 60 AKTS'den az olamaz.",
             "alinti": "Tezli yüksek lisans programı bir ders dönemi 60 AKTS kredisinden az olmamak koşuluyla seminer dersi hariç en az yedi ders ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur."
           }
         ]
@@ -1079,7 +1790,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı tamamlamak için en az 240 AKTS kredisi gerekir.",
             "sayi": 240,
             "birim": "akts",
             "kod": null,
@@ -1091,12 +1801,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "35/3",
+            "ozet": "Yeterlik Sınavına Hazırlık dersi hariç, dersler, seminer, tez önerisi ve tez çalışmasıyla en az 240 AKTS kredisi gerekir; derslerin payı en az 90 AKTS'dir.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için Yeterlilik Sınavına Hazırlık dersleri hariç, en az 21 ulusal kredi ve 90 AKTS kredisinden az olmamak koşuluyla en az yedi ders, bir seminer dersi, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı tamamlamak için en az 240 AKTS kredisi gerekir.",
             "sayi": 240,
             "birim": "akts",
             "kod": null,
@@ -1108,6 +1818,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "39/3",
+            "ozet": "Mezuniyet için en az 240 AKTS gerekir; bunun 30'u yeterlik sınavı, 120'si tez çalışmasıdır.",
             "alinti": "Öğrencilerin 30 AKTS kredisi yeterlik sınavı ve 120 AKTS kredisi tez çalışması olmak üzere en az 240 AKTS kredisi ile mezuniyeti gerçekleşir."
           }
         ]
@@ -1118,7 +1829,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı tamamlamak için en az 300 AKTS kredisi gerekir.",
             "sayi": 300,
             "birim": "akts",
             "kod": null,
@@ -1130,12 +1840,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "35/3",
+            "ozet": "Seminer ve Yeterlik Sınavına Hazırlık dersleri hariç, dersler, tez önerisi ve tez çalışmasıyla en az 300 AKTS kredisi gerekir.",
             "alinti": "Lisans derecesi ile bütünleşik doktora programına kabul edilmiş öğrenciler için Seminer ve Yeterlilik Sınavına Hazırlık dersleri hariç, 42 ulusal krediden az olmamak koşuluyla en az on dört ders, tez önerisi ve tez çalışması olmak üzere en az 300 AKTS kredisinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programı tamamlamak için en az 300 AKTS kredisi gerekir.",
             "sayi": 300,
             "birim": "akts",
             "kod": null,
@@ -1147,6 +1857,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "39/4",
+            "ozet": "Mezuniyet için en az 300 AKTS gerekir; bunun 30'u yeterlik sınavı, 120'si tez çalışmasıdır.",
             "alinti": "Öğrencilerin 30 AKTS kredisi yeterlik sınavı ve 120 AKTS kredisi tez çalışması olmak üzere en az 300 AKTS kredisi ile mezuniyeti gerçekleşir."
           }
         ]
@@ -1163,7 +1874,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur.",
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1175,12 +1885,47 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "39/2",
-            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile bütünleşik doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur; en az 3,00 ortalama aranır. Başarısız olursanız bir kez daha girersiniz, yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Önce derslerinizi başarıyla tamamlar ve 90 AKTS elde eder, izleyen yarıyılda Yeterlik Sınavına Hazırlık dersini alırsınız.",
+              "Sözlüye girmek için yazılıdan en az 70 almanız, başarılı sayılmak için sınav notunuzun en az 75 olması gerekir.",
+              "Tekrar sınavı, başarısız olduğunuz bölümden bir sonraki yarıyılda yapılır.",
+              "Başarılı olsanız da ek ders yüklenebilir; bu dersleri tez savunmasından önce başarmanız gerekir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile bütünleşik doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/1",
+                "alinti": "Derslerini başarı ile tamamlayarak 90 AKTS kredisini elde eden ve akademik ortalaması 4 üzerinden en az 3,00 olan öğrenci, takip eden yarıyılda Yeterlik Sınavına Hazırlık dersini seçer."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/4",
+                "alinti": "Yazılı sınavdan en az 70 puan alan öğrenci sözlü sınava girebilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/4",
+                "alinti": "Başarı notu en az 75’tir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/6",
+                "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/5",
+                "alinti": "Öğrenci, bu derste/derslerde tez savunma sınavına girmeden önce başarılı olmak zorundadır."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur.",
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1192,7 +1937,43 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "43/2",
-            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur; en az 3,00 ortalama aranır. Başarısız olursanız bir kez daha girersiniz, yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Önce derslerinizi başarıyla tamamlar ve 21 ulusal kredi ile 90 AKTS elde eder, izleyen yarıyılda Yeterlik Sınavına Hazırlık dersini alırsınız.",
+              "Sözlüye girmek için yazılıdan en az 70 almanız, başarılı sayılmak için sınav notunuzun en az 75 olması gerekir.",
+              "Tekrar sınavı, başarısız olduğunuz bölümden bir sonraki yarıyılda yapılır.",
+              "Başarılı olsanız da ek ders yüklenebilir; bu dersleri tez savunmasından önce başarmanız gerekir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/1",
+                "alinti": "Derslerini başarı ile tamamlayarak 21 ulusal kredi ve 90 AKTS kredisi elde eden ve akademik ortalaması 4 üzerinden en az 3,00 olan öğrenci, takip eden yarıyılda Yeterlik Sınavına Hazırlık dersini seçer."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/5",
+                "alinti": "Yazılı sınavdan en az 70 puan alan öğrenci sözlü sınava girebilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/5",
+                "alinti": "Başarı notu en az 75’tir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/7",
+                "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm veya bölümlerden bir sonraki yarıyılda aynı jüri ile tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/6",
+                "alinti": "Öğrenci, bu derste/derslerde tez savunma sınavına girmeden önce başarılı olmak zorundadır."
+              }
+            ]
           }
         ]
       },
@@ -1202,7 +1983,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur.",
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -1214,12 +1994,47 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "39/2",
-            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile bütünleşik doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur; en az 3,00 ortalama aranır. Başarısız olursanız bir kez daha girersiniz, yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Önce derslerinizi başarıyla tamamlar, izleyen yarıyılda Yeterlik Sınavına Hazırlık dersini alırsınız.",
+              "Sözlüye girmek için yazılıdan en az 70 almanız, başarılı sayılmak için sınav notunuzun en az 75 olması gerekir.",
+              "Tekrar sınavı, başarısız olduğunuz bölümden bir sonraki yarıyılda yapılır.",
+              "Başarılı olsanız da ek ders yüklenebilir; bu dersleri tez savunmasından önce başarmanız gerekir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile bütünleşik doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/1",
+                "alinti": "Derslerini başarı ile tamamlayarak 90 AKTS kredisini elde eden ve akademik ortalaması 4 üzerinden en az 3,00 olan öğrenci, takip eden yarıyılda Yeterlik Sınavına Hazırlık dersini seçer."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/4",
+                "alinti": "Yazılı sınavdan en az 70 puan alan öğrenci sözlü sınava girebilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/4",
+                "alinti": "Başarı notu en az 75’tir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/6",
+                "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "39/5",
+                "alinti": "Öğrenci, bu derste/derslerde tez savunma sınavına girmeden önce başarılı olmak zorundadır."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur.",
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -1231,7 +2046,43 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "43/2",
-            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur; en az 3,00 ortalama aranır. Başarısız olursanız bir kez daha girersiniz, yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Önce derslerinizi başarıyla tamamlar, izleyen yarıyılda Yeterlik Sınavına Hazırlık dersini alırsınız.",
+              "Sözlüye girmek için yazılıdan en az 70 almanız, başarılı sayılmak için sınav notunuzun en az 75 olması gerekir.",
+              "Tekrar sınavı, başarısız olduğunuz bölümden bir sonraki yarıyılda yapılır.",
+              "Başarılı olsanız da ek ders yüklenebilir; bu dersleri tez savunmasından önce başarmanız gerekir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile doktora programına kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/1",
+                "alinti": "Derslerini başarı ile tamamlayarak 21 ulusal kredi ve 90 AKTS kredisi elde eden ve akademik ortalaması 4 üzerinden en az 3,00 olan öğrenci, takip eden yarıyılda Yeterlik Sınavına Hazırlık dersini seçer."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/5",
+                "alinti": "Yazılı sınavdan en az 70 puan alan öğrenci sözlü sınava girebilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/5",
+                "alinti": "Başarı notu en az 75’tir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/7",
+                "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm veya bölümlerden bir sonraki yarıyılda aynı jüri ile tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "43/6",
+                "alinti": "Öğrenci, bu derste/derslerde tez savunma sınavına girmeden önce başarılı olmak zorundadır."
+              }
+            ]
           }
         ]
       }
@@ -1247,7 +2098,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez izleme komiteniz yılda iki kez, genel sınav döneminin sonuna kadar toplanır.",
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -1259,12 +2109,20 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "40/3",
-            "alinti": "Tez izleme komitesi, yılda iki kez olmak üzere genel sınav döneminin sonuna kadar toplanır."
+            "ozet": "Tez izleme komiteniz yılda iki kez, genel sınav döneminin sonuna kadar toplanır. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez izleme komitesi, yılda iki kez olmak üzere genel sınav döneminin sonuna kadar toplanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilişiği kesilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez izleme komiteniz yılda iki defa, genel sınav döneminin sonuna kadar toplanır.",
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -1276,7 +2134,30 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "44/5",
-            "alinti": "Öğrencinin tez çalışması devam ettiği sürece tez izleme komitesi, yılda iki defa olmak üzere akademik takvimde belirtilen genel sınav döneminin sonuna kadar toplanır."
+            "ozet": "Tez izleme komiteniz yılda iki kez, genel sınav döneminin sonuna kadar toplanır. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Dönem sonuna kadar toplantı yapılmazsa ya da başarısız bulunursanız o dönem özel konular çalışmasından K (kaldı) notu alırsınız.",
+              "Komite üyelerine toplantıdan en az bir ay önce yazılı rapor sunarsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Öğrencinin tez çalışması devam ettiği sürece tez izleme komitesi, yılda iki defa olmak üzere akademik takvimde belirtilen genel sınav döneminin sonuna kadar toplanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "44/7",
+                "alinti": "İlgili yarıyıl genel sınav dönemi sonunda tez izleme komitesi toplantısı yapılmamış ise veya toplantı sonucunda çalışmaları başarısız bulunan öğrenciye özel konular dersi çalışmasından o dönem için K notu verilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "44/7",
+                "alinti": "Üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "44/6",
+                "alinti": "Öğrenci, tez izleme komitesi toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+              }
+            ]
           }
         ]
       },
@@ -1286,7 +2167,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez izleme komiteniz yılda iki kez, genel sınav döneminin sonuna kadar toplanır.",
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -1298,12 +2178,20 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "40/3",
-            "alinti": "Tez izleme komitesi, yılda iki kez olmak üzere genel sınav döneminin sonuna kadar toplanır."
+            "ozet": "Tez izleme komiteniz yılda iki kez, genel sınav döneminin sonuna kadar toplanır. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez izleme komitesi, yılda iki kez olmak üzere genel sınav döneminin sonuna kadar toplanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilişiği kesilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez izleme komiteniz yılda iki defa, genel sınav döneminin sonuna kadar toplanır.",
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -1315,7 +2203,30 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "44/5",
-            "alinti": "Öğrencinin tez çalışması devam ettiği sürece tez izleme komitesi, yılda iki defa olmak üzere akademik takvimde belirtilen genel sınav döneminin sonuna kadar toplanır."
+            "ozet": "Tez izleme komiteniz yılda iki kez, genel sınav döneminin sonuna kadar toplanır. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Dönem sonuna kadar toplantı yapılmazsa ya da başarısız bulunursanız o dönem özel konular çalışmasından K (kaldı) notu alırsınız.",
+              "Komite üyelerine toplantıdan en az bir ay önce yazılı rapor sunarsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Öğrencinin tez çalışması devam ettiği sürece tez izleme komitesi, yılda iki defa olmak üzere akademik takvimde belirtilen genel sınav döneminin sonuna kadar toplanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "44/7",
+                "alinti": "İlgili yarıyıl genel sınav dönemi sonunda tez izleme komitesi toplantısı yapılmamış ise veya toplantı sonucunda çalışmaları başarısız bulunan öğrenciye özel konular dersi çalışmasından o dönem için K notu verilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "44/7",
+                "alinti": "Üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "44/6",
+                "alinti": "Öğrenci, tez izleme komitesi toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+              }
+            ]
           }
         ]
       }
@@ -1331,7 +2242,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -1343,12 +2253,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "41/5",
+            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir.",
             "alinti": "Öğrencinin tez savunma sınavına girebilmesi için önerinin kabul edildiği toplantı dahil olmak üzere en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç komite toplantısının yapılıp tutanağa bağlanmış olması gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -1360,6 +2270,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "44/5",
+            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç komite toplantısının yapılıp tutanağa bağlanmış olması gerekir.",
             "alinti": "Öğrencinin tez savunma sınavına girebilmesi için önerinin kabul edildiği toplantı dâhil olmak üzere en az üç tez izleme komitesi toplantısının yapılmış ve tutanakla kayıt altına alınmış olması gerekir."
           }
         ]
@@ -1370,7 +2281,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -1382,12 +2292,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "41/5",
+            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir.",
             "alinti": "Öğrencinin tez savunma sınavına girebilmesi için önerinin kabul edildiği toplantı dahil olmak üzere en az üç tez izleme komitesi raporunun enstitüye gönderilmesi gerekir."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç komite toplantısının yapılıp tutanağa bağlanmış olması gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -1399,6 +2309,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "44/5",
+            "ozet": "Savunmaya girebilmeniz için önerinizin kabul edildiği toplantı dahil en az üç komite toplantısının yapılıp tutanağa bağlanmış olması gerekir.",
             "alinti": "Öğrencinin tez savunma sınavına girebilmesi için önerinin kabul edildiği toplantı dâhil olmak üzere en az üç tez izleme komitesi toplantısının yapılmış ve tutanakla kayıt altına alınmış olması gerekir."
           }
         ]
@@ -1415,7 +2326,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunma için SCI, SCI-Expanded, SSCI veya AHCI dergisinde, tezle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul almış en az bir araştırma makalesi gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -1427,12 +2337,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "43/4",
-            "alinti": "SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde; tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır."
+            "ozet": "Savunmaya girmek için SCI, SCI-Expanded, SSCI veya AHCI dergisinde, tezinizle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul belgesi almış en az bir araştırma makaleniz olmalıdır.",
+            "kosullar": [
+              "Makale doktora öğreniminiz sırasında yapılmış olmalıdır.",
+              "2016-2017 güz yarıyılında ya da sonra doktoraya kaydolduysanız uygulanır; daha önce kaydolduysanız uygulanmaz."
+            ],
+            "alinti": "SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde; tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "Geçici 1/1",
+                "alinti": "43 üncü maddesinin dördüncü ve beşinci fıkralarında belirtilen koşullar 2016-2017 eğitim-öğretim yılı güz yarıyılından önce doktora programına kayıt olan öğrencilere uygulanmaz."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "43/4",
+                "alinti": "tez savunma sınavına girebilmek için, doktora öğrenimi sürecinde"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunma için SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin dergisinde, tezle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul almış en az bir araştırma makalesi gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -1444,12 +2370,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "43/5",
-            "alinti": "SSCI, SCI, SCI-Expanded ya da AHCI kapsamındaki dergilerde veya ULAKBİM TR dizin dergi listesinde bulunan dergilerde, tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır."
+            "ozet": "Savunmaya girmek için SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin dergisinde, tezinizle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul belgesi almış en az bir araştırma makaleniz olmalıdır.",
+            "kosullar": [
+              "Makale doktora öğreniminiz sırasında yapılmış olmalıdır.",
+              "2016-2017 güz yarıyılında ya da sonra doktoraya kaydolduysanız uygulanır; daha önce kaydolduysanız uygulanmaz."
+            ],
+            "alinti": "SSCI, SCI, SCI-Expanded ya da AHCI kapsamındaki dergilerde veya ULAKBİM TR dizin dergi listesinde bulunan dergilerde, tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "Geçici 1/1",
+                "alinti": "43 üncü maddesinin dördüncü ve beşinci fıkralarında belirtilen koşullar 2016-2017 eğitim-öğretim yılı güz yarıyılından önce doktora programına kayıt olan öğrencilere uygulanmaz."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "43/5",
+                "alinti": "tez savunma sınavına girebilmek için, doktora öğrenimi sürecinde"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunma için ilk isim olduğunuz, tezle ilişkili Q1/Q2 (WoS, SCOPUS) bir araştırma makalesi gerekir; makale Q3/Q4 ise ikincisi de aranır. Kabul belgesi yeterlidir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -1461,12 +2403,42 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "47/3-a",
-            "alinti": "Web of Science (SCIE, SSCI, AHCI) Q1, Q2 veya SCOPUS Q1, Q2 kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu, basılmış veya kabul belgesi almış en az bir araştırma makalesinin olması"
+            "ozet": "Savunmaya girmek için Web of Science veya SCOPUS'ta Q1 ya da Q2 dergide, tezinizle ilişkili, ilk isim olduğunuz, basılmış ya da kabul belgesi almış en az bir araştırma makaleniz olmalıdır.",
+            "kosullar": [
+              "Dergi Q3 ya da Q4 ise aynı endekslerde, tezinizle ilişkili, ilk isim olduğunuz, basılmış ya da kabul almış ikinci bir makale (toplam iki) gerekir.",
+              "Web of Science dergisi SCIE, SSCI veya AHCI kapsamında olmalıdır.",
+              "2026-2027 bahar yarıyılı başında yeterlik sınavına girmemişseniz uygulanır; girmişseniz hangi koşulun aranacağı yazmıyor, enstitünüze sorun.",
+              "Yayınınız eksikse, danışmanınızın gerekçeli önerisiyle enstitüye başvurup birer yarıyıl, toplam en çok dört yarıyıl izin isteyebilirsiniz.",
+              "Bu başvuru, ders döneminin bitiminden en az bir ay önce yapılır; izin azami süreden sayılmaz.",
+              "SCOPUS çeyreği, makalenin yayımlandığı ya da kabul edildiği yılın SJR verisine göre belirlenir; SJR verisi yoksa CiteScore çeyreğine bakılır."
+            ],
+            "alinti": "Web of Science (SCIE, SSCI, AHCI) Q1, Q2 veya SCOPUS Q1, Q2 kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu, basılmış veya kabul belgesi almış en az bir araştırma makalesinin olması",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/3-a",
+                "alinti": "eğer araştırma makalesi Q3 ya da Q4 kapsamındaki dergilerde ise yine tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış aynı endeksler kapsamında ikinci bir makalenin olması"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "akademik yarıyıl ders döneminin bitiminden en az bir ay önce danışmanın gerekçeli önerisini de içerecek şekilde ilgili enstitüye yazılı başvuruda bulunmaları hâlinde"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "enstitü yönetim kurulu kararıyla her defasında bir yarıyıl süreyle ve toplamda en fazla dört yarıyıla kadar izin verilebilir. Bu şekilde verilen izin süreleri azami öğrenim süresinden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "4/1-ş",
+                "alinti": "Makalenin yayımlandığı veya yayıma kabul edildiği yıla ait SCImago Journal Rank (SJR) göstergesi (scimagojr.com) esas alınarak belirlenen kategoriyi ya da SJR verisi bulunmayan dergiler için SCOPUS CiteScore çeyreği kullanılarak belirlenen kategoriyi"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunma için ilk isim olduğunuz, tezle ilişkili WoS veya SCOPUS dergisinde bir araştırma makalesi gerekir; makale TR Dizin ise ikincisi de aranır. Kabul belgesi yeterlidir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -1478,13 +2450,38 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "47/3-b",
-            "alinti": "Web of Science (SCIE, SSCI, AHCI) veya SCOPUS kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi"
+            "ozet": "Savunmaya girmek için Web of Science veya SCOPUS dergisinde, tezinizle ilişkili, ilk isim olduğunuz, basılmış ya da kabul belgesi almış en az bir araştırma makaleniz olmalıdır.",
+            "kosullar": [
+              "Dergi TR Dizin'deyse tezinizle ilişkili, ilk isim olduğunuz, basılmış ya da kabul almış ikinci bir makale (toplam iki) gerekir.",
+              "Web of Science dergisi SCIE, SSCI veya AHCI kapsamında olmalıdır.",
+              "2026-2027 bahar yarıyılı başında yeterlik sınavına girmemişseniz uygulanır; girmişseniz hangi koşulun aranacağı yazmıyor, enstitünüze sorun.",
+              "Yayınınız eksikse, danışmanınızın gerekçeli önerisiyle enstitüye başvurup birer yarıyıl, toplam en çok dört yarıyıl izin isteyebilirsiniz.",
+              "Bu başvuru, ders döneminin bitiminden en az bir ay önce yapılır; izin azami süreden sayılmaz."
+            ],
+            "alinti": "Web of Science (SCIE, SSCI, AHCI) veya SCOPUS kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/3-b",
+                "alinti": "eğer araştırma makalesi ULAKBİM TR Dizin kapsamındaki dergilerde ise yine tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış ikinci bir makalenin olması"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "akademik yarıyıl ders döneminin bitiminden en az bir ay önce danışmanın gerekçeli önerisini de içerecek şekilde ilgili enstitüye yazılı başvuruda bulunmaları hâlinde"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "enstitü yönetim kurulu kararıyla her defasında bir yarıyıl süreyle ve toplamda en fazla dört yarıyıla kadar izin verilebilir. Bu şekilde verilen izin süreleri azami öğrenim süresinden sayılmaz."
+              }
+            ]
           }
         ],
         "eksikler": [
           {
-            "kime": "2026-2027 bahar yarıyılı başında “doktora sınavına” girmiş olanlar",
-            "neden": "Yeni şart yalnız bu sınava girmemiş olanlara uygulanır (GM1/1); metin sınavın yeterlik mi savunma mı olduğunu ve girmiş olanların şartını yazmaz."
+            "kime": "2026-2027 bahar yarıyılı başında yeterlik sınavına girmiş olanlar",
+            "neden": "Yeni şart yalnız “doktora sınavına” girmemiş olanlara uygulanır (GM1/1); girmiş olanlardan hangi şartın aranacağını metin yazmaz. Enstitünüze sorun."
           },
           {
             "kime": "2016-2017 güz yarıyılından önce doktoraya kaydolanlar",
@@ -1498,7 +2495,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunma için SCI, SCI-Expanded, SSCI veya AHCI dergisinde, tezle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul almış en az bir araştırma makalesi gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -1510,12 +2506,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "43/4",
-            "alinti": "SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde; tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır."
+            "ozet": "Savunmaya girmek için SCI, SCI-Expanded, SSCI veya AHCI dergisinde, tezinizle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul belgesi almış en az bir araştırma makaleniz olmalıdır.",
+            "kosullar": [
+              "Makale doktora öğreniminiz sırasında yapılmış olmalıdır.",
+              "2016-2017 güz yarıyılında ya da sonra doktoraya kaydolduysanız uygulanır; daha önce kaydolduysanız uygulanmaz."
+            ],
+            "alinti": "SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde; tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "Geçici 1/1",
+                "alinti": "43 üncü maddesinin dördüncü ve beşinci fıkralarında belirtilen koşullar 2016-2017 eğitim-öğretim yılı güz yarıyılından önce doktora programına kayıt olan öğrencilere uygulanmaz."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "43/4",
+                "alinti": "tez savunma sınavına girebilmek için, doktora öğrenimi sürecinde"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunma için SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin dergisinde, tezle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul almış en az bir araştırma makalesi gerekir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -1527,12 +2539,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "43/5",
-            "alinti": "SSCI, SCI, SCI-Expanded ya da AHCI kapsamındaki dergilerde veya ULAKBİM TR dizin dergi listesinde bulunan dergilerde, tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır."
+            "ozet": "Savunmaya girmek için SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin dergisinde, tezinizle ilişkili ve ilk isim olduğunuz, basılmış ya da kabul belgesi almış en az bir araştırma makaleniz olmalıdır.",
+            "kosullar": [
+              "Makale doktora öğreniminiz sırasında yapılmış olmalıdır.",
+              "2016-2017 güz yarıyılında ya da sonra doktoraya kaydolduysanız uygulanır; daha önce kaydolduysanız uygulanmaz."
+            ],
+            "alinti": "SSCI, SCI, SCI-Expanded ya da AHCI kapsamındaki dergilerde veya ULAKBİM TR dizin dergi listesinde bulunan dergilerde, tezi ile ilişkili ve ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi olmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "Geçici 1/1",
+                "alinti": "43 üncü maddesinin dördüncü ve beşinci fıkralarında belirtilen koşullar 2016-2017 eğitim-öğretim yılı güz yarıyılından önce doktora programına kayıt olan öğrencilere uygulanmaz."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "43/5",
+                "alinti": "tez savunma sınavına girebilmek için, doktora öğrenimi sürecinde"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunma için ilk isim olduğunuz, tezle ilişkili Q1/Q2 (WoS, SCOPUS) bir araştırma makalesi gerekir; makale Q3/Q4 ise ikincisi de aranır. Kabul belgesi yeterlidir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -1544,12 +2572,42 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "47/3-a",
-            "alinti": "Web of Science (SCIE, SSCI, AHCI) Q1, Q2 veya SCOPUS Q1, Q2 kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu, basılmış veya kabul belgesi almış en az bir araştırma makalesinin olması"
+            "ozet": "Savunmaya girmek için Web of Science veya SCOPUS'ta Q1 ya da Q2 dergide, tezinizle ilişkili, ilk isim olduğunuz, basılmış ya da kabul belgesi almış en az bir araştırma makaleniz olmalıdır.",
+            "kosullar": [
+              "Dergi Q3 ya da Q4 ise aynı endekslerde, tezinizle ilişkili, ilk isim olduğunuz, basılmış ya da kabul almış ikinci bir makale (toplam iki) gerekir.",
+              "Web of Science dergisi SCIE, SSCI veya AHCI kapsamında olmalıdır.",
+              "2026-2027 bahar yarıyılı başında yeterlik sınavına girmemişseniz uygulanır; girmişseniz hangi koşulun aranacağı yazmıyor, enstitünüze sorun.",
+              "Yayınınız eksikse, danışmanınızın gerekçeli önerisiyle enstitüye başvurup birer yarıyıl, toplam en çok dört yarıyıl izin isteyebilirsiniz.",
+              "Bu başvuru, ders döneminin bitiminden en az bir ay önce yapılır; izin azami süreden sayılmaz.",
+              "SCOPUS çeyreği, makalenin yayımlandığı ya da kabul edildiği yılın SJR verisine göre belirlenir; SJR verisi yoksa CiteScore çeyreğine bakılır."
+            ],
+            "alinti": "Web of Science (SCIE, SSCI, AHCI) Q1, Q2 veya SCOPUS Q1, Q2 kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu, basılmış veya kabul belgesi almış en az bir araştırma makalesinin olması",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/3-a",
+                "alinti": "eğer araştırma makalesi Q3 ya da Q4 kapsamındaki dergilerde ise yine tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış aynı endeksler kapsamında ikinci bir makalenin olması"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "akademik yarıyıl ders döneminin bitiminden en az bir ay önce danışmanın gerekçeli önerisini de içerecek şekilde ilgili enstitüye yazılı başvuruda bulunmaları hâlinde"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "enstitü yönetim kurulu kararıyla her defasında bir yarıyıl süreyle ve toplamda en fazla dört yarıyıla kadar izin verilebilir. Bu şekilde verilen izin süreleri azami öğrenim süresinden sayılmaz."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "4/1-ş",
+                "alinti": "Makalenin yayımlandığı veya yayıma kabul edildiği yıla ait SCImago Journal Rank (SJR) göstergesi (scimagojr.com) esas alınarak belirlenen kategoriyi ya da SJR verisi bulunmayan dergiler için SCOPUS CiteScore çeyreği kullanılarak belirlenen kategoriyi"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Savunma için ilk isim olduğunuz, tezle ilişkili WoS veya SCOPUS dergisinde bir araştırma makalesi gerekir; makale TR Dizin ise ikincisi de aranır. Kabul belgesi yeterlidir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -1561,13 +2619,38 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "47/3-b",
-            "alinti": "Web of Science (SCIE, SSCI, AHCI) veya SCOPUS kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi"
+            "ozet": "Savunmaya girmek için Web of Science veya SCOPUS dergisinde, tezinizle ilişkili, ilk isim olduğunuz, basılmış ya da kabul belgesi almış en az bir araştırma makaleniz olmalıdır.",
+            "kosullar": [
+              "Dergi TR Dizin'deyse tezinizle ilişkili, ilk isim olduğunuz, basılmış ya da kabul almış ikinci bir makale (toplam iki) gerekir.",
+              "Web of Science dergisi SCIE, SSCI veya AHCI kapsamında olmalıdır.",
+              "2026-2027 bahar yarıyılı başında yeterlik sınavına girmemişseniz uygulanır; girmişseniz hangi koşulun aranacağı yazmıyor, enstitünüze sorun.",
+              "Yayınınız eksikse, danışmanınızın gerekçeli önerisiyle enstitüye başvurup birer yarıyıl, toplam en çok dört yarıyıl izin isteyebilirsiniz.",
+              "Bu başvuru, ders döneminin bitiminden en az bir ay önce yapılır; izin azami süreden sayılmaz."
+            ],
+            "alinti": "Web of Science (SCIE, SSCI, AHCI) veya SCOPUS kategorisindeki dergilerde tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış en az bir araştırma makalesi",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/3-b",
+                "alinti": "eğer araştırma makalesi ULAKBİM TR Dizin kapsamındaki dergilerde ise yine tezle ilişkili ve öğrencinin ilk isim olduğu basılmış veya kabul belgesi almış ikinci bir makalenin olması"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "akademik yarıyıl ders döneminin bitiminden en az bir ay önce danışmanın gerekçeli önerisini de içerecek şekilde ilgili enstitüye yazılı başvuruda bulunmaları hâlinde"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/5",
+                "alinti": "enstitü yönetim kurulu kararıyla her defasında bir yarıyıl süreyle ve toplamda en fazla dört yarıyıla kadar izin verilebilir. Bu şekilde verilen izin süreleri azami öğrenim süresinden sayılmaz."
+              }
+            ]
           }
         ],
         "eksikler": [
           {
-            "kime": "2026-2027 bahar yarıyılı başında “doktora sınavına” girmiş olanlar",
-            "neden": "Yeni şart yalnız bu sınava girmemiş olanlara uygulanır (GM1/1); metin sınavın yeterlik mi savunma mı olduğunu ve girmiş olanların şartını yazmaz."
+            "kime": "2026-2027 bahar yarıyılı başında yeterlik sınavına girmiş olanlar",
+            "neden": "Yeni şart yalnız “doktora sınavına” girmemiş olanlara uygulanır (GM1/1); girmiş olanlardan hangi şartın aranacağını metin yazmaz. Enstitünüze sorun."
           },
           {
             "kime": "2016-2017 güz yarıyılından önce doktoraya kaydolanlar",
@@ -1597,7 +2680,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri, tezin ve danışman onaylı intihal raporunun ana bilim dalı başkanlığına tesliminden itibaren en geç bir ay içinde sizi savunmaya alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1609,12 +2691,46 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "27/3",
-            "alinti": "Tez/sanat çalışması raporunun ve danışman onaylı intihal raporunun, jüri üyelerine sunulmak üzere anabilim/anasanat dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez/sanat çalışması savunma sınavına alır."
+            "ozet": "Savunmaya girmek için derslerinizi tamamlamış ve en az 2,50 ortalama sağlamış olmalısınız; jüri, tesliminizden sonra en geç bir ay içinde toplanır. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizi danışman onaylı intihal raporuyla ana bilim dalı başkanlığına teslim edersiniz.",
+              "Tezinizde intihal olduğu görüşünü enstitü yönetim kurulu uygun bulursa savunmaya alınmazsınız.",
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz, talebinizle tezsiz yüksek lisans diploması alabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 2.5,
+            "alinti": "Tez/sanat çalışması raporunun ve danışman onaylı intihal raporunun, jüri üyelerine sunulmak üzere anabilim/anasanat dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez/sanat çalışması savunma sınavına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/1",
+                "alinti": "Programın derslerini başarı ile tamamlamış olan ve akademik ortalaması en az 2,50 olan öğrenci tez/sanat çalışması savunma sınavına girebilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/4",
+                "alinti": "Savunma sınavı sonucunda tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "27/2",
+                "alinti": "Jüri üyelerinin, tez/sanat çalışmasında bir intihalin varlığı yönündeki görüşleri, enstitü yönetim kurulunca uygun bulunduğu takdirde, öğrenci savunma sınavına alınmaz."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/7",
+                "alinti": "Savunma sınavı sonucunda tezi/sanat çalışması reddedilen veya düzeltme sonrası savunmada reddedilen öğrencinin talepte bulunması halinde, anabilim/anasanat dalında ilgili bir tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/7",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanıp sizi sınava alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1626,7 +2742,47 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "32/4",
-            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır."
+            "ozet": "Savunmaya girmek için derslerinizi tamamlamış ve en az 3,00 ortalama sağlamış olmalısınız; jüri, tezi aldıktan sonra en geç bir ay içinde toplanır. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Danışmanınızın tezin savunulabilir olduğuna ilişkin görüş vermesi gerekir.",
+              "İntihal tespit edilirse tez, karar verilmek üzere enstitü yönetim kuruluna gönderilir.",
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz, talebinizle tezsiz yüksek lisans diploması alabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/1",
+                "alinti": "Programın derslerini başarı ile tamamlamış olan ve akademik ortalaması en az 3,00 olan öğrenci tez/sanat çalışması savunma sınavına girebilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/4",
+                "alinti": "Tez savunma sınavı sonucunda tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "32/2",
+                "alinti": "Danışman, tezin savunulabilir olduğuna ilişkin görüşü ile birlikte tezi enstitüye teslim eder."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "32/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/6",
+                "alinti": "Savunma sınavı sonucunda tezi/sanat çalışması reddedilen veya düzeltme sonrası savunmada reddedilen öğrencinin talepte bulunması hâlinde, ana bilim/ana sanat dalında ilgili bir tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/6",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           }
         ]
       },
@@ -1636,7 +2792,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri, tezin ana bilim dalı başkanlığına tesliminden itibaren en geç bir ay içinde toplanıp sizi savunmaya alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1648,13 +2803,30 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "43/3",
-            "alinti": "Tez çalışması, jüri üyelerine sunulmak üzere anabilim dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez savunma sınavına alır."
+            "ozet": "Jüri, tezinizin ana bilim dalı başkanlığına tesliminden itibaren en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizde intihal olduğu görüşünü enstitü yönetim kurulu uygun bulursa savunmaya alınmazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez çalışması, jüri üyelerine sunulmak üzere anabilim dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez savunma sınavına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "44/6",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "43/3",
+                "alinti": "Jüri üyelerinin, tez/sanat çalışmasında bir intihalin varlığı yönündeki görüşleri, enstitü yönetim kurulunca uygun bulunduğu takdirde, öğrenci savunma sınavına alınmaz."
+              }
+            ]
           }
         ],
         "eksikler": [
           {
             "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
-            "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48)."
+            "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48). Kesin olan: teziniz reddedilirse ilişiğiniz kesilir (48/4); danışmanınızın savunulabilir görüşü ve yayın belgeniz gerekir (48/5, 48/6)."
           }
         ]
       },
@@ -1664,7 +2836,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri, tezin ana bilim dalı başkanlığına tesliminden itibaren en geç bir ay içinde toplanıp sizi savunmaya alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1676,13 +2847,41 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "43/3",
-            "alinti": "Tez çalışması, jüri üyelerine sunulmak üzere anabilim dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez savunma sınavına alır."
+            "ozet": "Jüri, tezinizin ana bilim dalı başkanlığına tesliminden itibaren en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizde intihal olduğu görüşünü enstitü yönetim kurulu uygun bulursa savunmaya alınmazsınız.",
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz, talebinizle tezsiz yüksek lisans diploması alabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez çalışması, jüri üyelerine sunulmak üzere anabilim dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez savunma sınavına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "44/6",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "43/3",
+                "alinti": "Jüri üyelerinin, tez/sanat çalışmasında bir intihalin varlığı yönündeki görüşleri, enstitü yönetim kurulunca uygun bulunduğu takdirde, öğrenci savunma sınavına alınmaz."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/4",
+                "alinti": "Lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara ilgili anabilim/anasanat dalının tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/4",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           }
         ],
         "eksikler": [
           {
             "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
-            "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48)."
+            "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48). Kesin olan: teziniz reddedilirse ilişiğiniz kesilir (48/4); danışmanınızın savunulabilir görüşü ve yayın belgeniz gerekir (48/5, 48/6)."
           }
         ]
       }
@@ -1694,7 +2893,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri danışmanınız dahil üç veya beş asıl üyeden oluşur; en az biri Üniversite dışındandır.",
             "sayi": 3,
             "sayilar": [3, 5],
             "birim": "uye",
@@ -1707,12 +2905,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "27/2",
+            "ozet": "Jüri danışmanınız dahil üç veya beş asıl üyeden oluşur; en az biri Üniversite dışındandır.",
             "alinti": "Jüri, en az biri Üniversite dışından olmak üzere, danışman dahil üç asıl veya beş asıl, en az biri Üniversite dışından olmak üzere iki yedek öğretim üyesinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri üç veya beş üyeden oluşur; biri danışmanınız, biri Üniversite dışındandır.",
             "sayi": 3,
             "sayilar": [3, 5],
             "birim": "uye",
@@ -1725,6 +2923,7 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "32/3",
+            "ozet": "Jüri üç veya beş üyeden oluşur; biri danışmanınız, biri Üniversite dışındandır.",
             "alinti": "Jüri, biri danışman ve biri de Üniversite dışından olmak üzere tez konusu ile ilgili alanından üç asıl veya beş jüri üyesinden oluşur."
           }
         ]
@@ -1735,7 +2934,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri danışman dahil beş asıl üyeden oluşur; üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1747,12 +2945,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "43/2",
+            "ozet": "Jüri danışman dahil beş asıl üyeden oluşur; üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır.",
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dahil beş asıl, biri Üniversite dışından olmak üzere iki yedek öğretim üyesinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri danışman dahil beş üyeden oluşur, en az ikisi kurum dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1764,7 +2962,15 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "47/2",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur."
+            "ozet": "Jüri danışman dahil beş üyeden oluşur; üçü tez izleme komitenizden, en az ikisi kurum dışındandır. Danışmanın oy hakkı yoksa jüri altı üyelidir.",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/2",
+                "alinti": "Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+              }
+            ]
           }
         ]
       },
@@ -1774,7 +2980,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri danışman dahil beş asıl üyeden oluşur; üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1786,12 +2991,12 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "43/2",
+            "ozet": "Jüri danışman dahil beş asıl üyeden oluşur; üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır.",
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dahil beş asıl, biri Üniversite dışından olmak üzere iki yedek öğretim üyesinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri danışman dahil beş üyeden oluşur, en az ikisi kurum dışındandır; danışmanın oy hakkı yoksa jüri altı üyelidir.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1803,7 +3008,15 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "47/2",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur."
+            "ozet": "Jüri danışman dahil beş üyeden oluşur; üçü tez izleme komitenizden, en az ikisi kurum dışındandır. Danışmanın oy hakkı yoksa jüri altı üyelidir.",
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "47/2",
+                "alinti": "Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+              }
+            ]
           }
         ]
       }
@@ -1815,7 +3028,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
             "sayi": 3,
             "birim": "ay",
             "kod": null,
@@ -1827,12 +3039,33 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "28/5",
-            "alinti": "Tezi/sanat çalışması hakkında jüri tarafından düzeltme kararı verilen öğrenci en geç üç ay içinde gerekli düzenlemeleri yaparak tezini/sanat çalışmasını aynı sınav jürisi önünde, birinci ve ikinci fıkrada belirtilen hususlar doğrultusunda yeniden sunar ve savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz, talebinizle tezsiz yüksek lisans diploması alabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi/sanat çalışması hakkında jüri tarafından düzeltme kararı verilen öğrenci en geç üç ay içinde gerekli düzenlemeleri yaparak tezini/sanat çalışmasını aynı sınav jürisi önünde, birinci ve ikinci fıkrada belirtilen hususlar doğrultusunda yeniden sunar ve savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/5",
+                "alinti": "Bu savunma sonunda da başarısız bulunarak tezi/sanat çalışması kabul edilmeyen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/7",
+                "alinti": "Savunma sınavı sonucunda tezi/sanat çalışması reddedilen veya düzeltme sonrası savunmada reddedilen öğrencinin talepte bulunması halinde, anabilim/anasanat dalında ilgili bir tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/7",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
             "sayi": 3,
             "birim": "ay",
             "kod": null,
@@ -1844,7 +3077,29 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "33/5",
-            "alinti": "Tez/sanat çalışması hakkında jüri tarafından düzeltme kararı verilen öğrenci en geç üç ay içinde gerekli düzenlemeleri yaparak tezini/sanat çalışmasını aynı sınav jürisi önünde, birinci ve ikinci fıkralarda belirtilen hususlar doğrultusunda yeniden sunar ve savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz, talebinizle tezsiz yüksek lisans diploması alabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tez/sanat çalışması hakkında jüri tarafından düzeltme kararı verilen öğrenci en geç üç ay içinde gerekli düzenlemeleri yaparak tezini/sanat çalışmasını aynı sınav jürisi önünde, birinci ve ikinci fıkralarda belirtilen hususlar doğrultusunda yeniden sunar ve savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/5",
+                "alinti": "Bu savunma sonunda da başarısız bulunarak tezi/sanat çalışması kabul edilmeyen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/6",
+                "alinti": "Savunma sınavı sonucunda tezi/sanat çalışması reddedilen veya düzeltme sonrası savunmada reddedilen öğrencinin talepte bulunması hâlinde, ana bilim/ana sanat dalında ilgili bir tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/6",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           }
         ]
       },
@@ -1854,7 +3109,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse bir kez en çok altı ay ek süre alır, tezinizi aynı jüriye yeniden sunar ve/veya savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1866,12 +3120,20 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "44/5",
-            "alinti": "Tezi hakkında jüri tarafından düzeltme kararı verilen öğrenciye bir kez en çok altı aylık ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak tezini aynı sınav jürisi önünde yeniden sunar ve/veya savunur."
+            "ozet": "Düzeltme kararı verilirse bir kez en çok altı ay ek süre alır, tezinizi aynı jüriye yeniden sunar ve/veya savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında jüri tarafından düzeltme kararı verilen öğrenciye bir kez en çok altı aylık ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak tezini aynı sınav jürisi önünde yeniden sunar ve/veya savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "44/5",
+                "alinti": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1883,7 +3145,22 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "48/4",
-            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": ["Teziniz ilk savunmada başarısız bulunup reddedilirse de ilişiğiniz kesilir."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "48/4",
+                "alinti": "Bu savunmada da başarısız bulunan öğrencinin yükseköğretim kurumu ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "48/4",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin yükseköğretim kurumu ile ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -1893,7 +3170,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse bir kez en çok altı ay ek süre alır, tezinizi aynı jüriye yeniden sunar ve/veya savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1905,12 +3181,33 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "44/5",
-            "alinti": "Tezi hakkında jüri tarafından düzeltme kararı verilen öğrenciye bir kez en çok altı aylık ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak tezini aynı sınav jürisi önünde yeniden sunar ve/veya savunur."
+            "ozet": "Düzeltme kararı verilirse bir kez en çok altı ay ek süre alır, tezinizi aynı jüriye yeniden sunar ve/veya savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz, talebinizle tezsiz yüksek lisans diploması alabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında jüri tarafından düzeltme kararı verilen öğrenciye bir kez en çok altı aylık ek süre verilir. Bu süre içinde, öğrenci gerekli düzeltmeleri yaparak tezini aynı sınav jürisi önünde yeniden sunar ve/veya savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "44/5",
+                "alinti": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/4",
+                "alinti": "Lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara ilgili anabilim/anasanat dalının tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "37/4",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1922,7 +3219,35 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "48/4",
-            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Teziniz ilk savunmada başarısız bulunup reddedilirse de ilişiğiniz kesilir.",
+              "Dalınızda tezsiz yüksek lisans programı varsa ve gereklerini yerine getirdiyseniz tezsiz yüksek lisans diploması alabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "48/4",
+                "alinti": "Bu savunmada da başarısız bulunan öğrencinin yükseköğretim kurumu ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "48/4",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin yükseköğretim kurumu ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/3",
+                "alinti": "Lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara veya doktora tezinde başarılı olamayanlara, ilgili ana bilim dalının tezsiz yüksek lisans programı var ise"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "41/3",
+                "alinti": "tezsiz yüksek lisans diploması verilir"
+              }
+            ]
           }
         ]
       }
@@ -1934,7 +3259,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu en fazla bir ay uzatabilir. Teslim etmezseniz sürenin dolmasıyla ilişiğiniz kesilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1946,12 +3270,34 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "28/3",
-            "alinti": "jüri üyelerinin de önerileriyle son haline getirilmiş tezini/sanat çalışması raporunu, enstitü tez yazım kurallarına uygun şekilde hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Teslim etmezseniz bu sürenin dolmasıyla ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bir aylık süre, savunma sınavına girdiğiniz tarihten başlar.",
+              "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "jüri üyelerinin de önerileriyle son haline getirilmiş tezini/sanat çalışması raporunu, enstitü tez yazım kurallarına uygun şekilde hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/3",
+                "alinti": "Enstitü yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "28/3",
+                "alinti": "koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve bu sürenin dolması halinde Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "29/1-a",
+                "alinti": "savunma sınavına giriş tarihinden itibaren bir ay içinde"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1963,7 +3309,32 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "33/3",
-            "alinti": "jüri üyelerinin de önerileriyle son hâline getirilmiş tezini/sanat çalışması raporunu, enstitü tez yazım kurallarına uygun şekilde hazırlayıp ciltlenmiş olarak üç kopyasını, en geç bir ay içinde enstitüye teslim eder."
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bir aylık süre, savunma sınavına girdiğiniz tarihten başlar.",
+              "Uzatma için gerekçeli talebiniz ve danışmanınızın uygun görmesi gerekir.",
+              "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+              "Yönetmelik bir yerde üç ciltli kopya, bir yerde bir ciltli nüsha ile dijital kopya ister; sayıyı enstitünüze sorun."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "jüri üyelerinin de önerileriyle son hâline getirilmiş tezini/sanat çalışması raporunu, enstitü tez yazım kurallarına uygun şekilde hazırlayıp ciltlenmiş olarak üç kopyasını, en geç bir ay içinde enstitüye teslim eder.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/3",
+                "alinti": "Enstitü yönetim kurulu, öğrencinin gerekçeli talebi ve danışmanının uygun görmesi hâlinde teslim süresini en fazla bir ay daha uzatabilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "33/3",
+                "alinti": "koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması hâlinde Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "34/1-a",
+                "alinti": "savunma sınavına giriş tarihinden itibaren bir ay içinde intihâl raporunu içeren bir adet basılı ve ciltli nüshasını ve dijital kopyasını"
+              }
+            ]
           }
         ]
       },
@@ -1973,7 +3344,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu en fazla bir ay uzatabilir. Teslim etmezseniz sürenin dolmasıyla ilişiğiniz kesilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1985,12 +3355,34 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "44/4",
-            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son haline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Teslim etmezseniz bu sürenin dolmasıyla ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bir aylık süre, savunma sınavına girdiğiniz tarihten başlar.",
+              "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son haline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "44/4",
+                "alinti": "Enstitü yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "44/4",
+                "alinti": "koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve bu süresinin dolması halinde Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "45/1-a",
+                "alinti": "tez sınavına giriş tarihinden itibaren bir ay içinde"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2002,7 +3394,31 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "49/2",
-            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son hâline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bir aylık süre, savunma sınavına girdiğiniz tarihten başlar.",
+              "Uzatma için gerekçeli talebiniz ve danışmanınızın uygun görmesi gerekir.",
+              "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son hâline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "49/2",
+                "alinti": "Enstitü yönetim kurulu, öğrencinin gerekçeli talebi ve danışmanının uygun görmesi hâlinde teslim süresini en fazla bir ay daha uzatabilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "49/2",
+                "alinti": "koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "49/1-a",
+                "alinti": "tez sınavına giriş tarihinden itibaren bir ay içinde"
+              }
+            ]
           }
         ]
       },
@@ -2012,7 +3428,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu en fazla bir ay uzatabilir. Teslim etmezseniz sürenin dolmasıyla ilişiğiniz kesilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2024,12 +3439,34 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "44/4",
-            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son haline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Teslim etmezseniz bu sürenin dolmasıyla ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bir aylık süre, savunma sınavına girdiğiniz tarihten başlar.",
+              "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son haline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "44/4",
+                "alinti": "Enstitü yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "44/4",
+                "alinti": "koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve bu süresinin dolması halinde Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "45/1-a",
+                "alinti": "tez sınavına giriş tarihinden itibaren bir ay içinde"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2041,7 +3478,31 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "49/2",
-            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son hâline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder."
+            "ozet": "Son hâli verilmiş ciltli tezinizi en geç bir ay içinde teslim edersiniz; en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bir aylık süre, savunma sınavına girdiğiniz tarihten başlar.",
+              "Uzatma için gerekçeli talebiniz ve danışmanınızın uygun görmesi gerekir.",
+              "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi kabul edilen öğrenci, jüri üyelerinin de önerileriyle son hâline getirilmiş tezini enstitü tez yazım kurallarına uygun hazırlayıp ciltlenmiş olarak, en geç bir ay içerisinde enstitüye teslim eder.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "49/2",
+                "alinti": "Enstitü yönetim kurulu, öğrencinin gerekçeli talebi ve danışmanının uygun görmesi hâlinde teslim süresini en fazla bir ay daha uzatabilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "49/2",
+                "alinti": "koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "49/1-a",
+                "alinti": "tez sınavına giriş tarihinden itibaren bir ay içinde"
+              }
+            ]
           }
         ]
       }
@@ -2081,7 +3542,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -2093,12 +3553,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "50/1",
-            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+            "ozet": "Enstitü yönetim kurulu kararıyla, sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
+            "kosullar": [
+              "İzin nedenleri sağlık, doğum, askerlik ve yurt içi ya da yurt dışında eğitimdir.",
+              "Belgelerinizle en geç ders ekleme-bırakma süresinin sonuna kadar başvurursunuz; sonraki başvurular işleme konulmaz."
+            ],
+            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "50/1",
+                "alinti": "Öğrenciler; sağlık, doğum, askerlik, yurt içi ve yurt dışı yükseköğretim kurumlarında eğitim ile ilgili nedenlerle"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "50/2",
+                "alinti": "Ders ekleme-bırakma süresi bittikten sonra yapılacak başvurular işleme konulmaz."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; hastalık ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -2110,7 +3586,29 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "10/1",
-            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler."
+            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; süren tedavide ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
+            "kosullar": [
+              "Sağlık, mahkumiyet, zorunlu askerlik gibi nedenler ya da alanınıza katkı sağlayacak eğitim veya araştırma için enstitü yönetim kurulu karar verir.",
+              "Belgelerinizle en geç ders ekleme-bırakma süresinin sonuna kadar başvurursunuz; öngörülemeyen mazeretler hariç, geç başvuru işleme konulmaz."
+            ],
+            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/1",
+                "alinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izinli sayılma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla izin verilebilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/1",
+                "alinti": "Öğrenciler; sağlık, mahkumiyet, zorunlu askerlik hizmeti gibi nedenlerle"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/4",
+                "alinti": "Öngörülemeyen sebeplerle ortaya çıkan mazeret durumları hariç, ders ekleme-bırakma haftası bitiminden sonra yapılacak başvurular işleme konulmaz."
+              }
+            ]
           }
         ]
       },
@@ -2120,7 +3618,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -2132,12 +3629,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "50/1",
-            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+            "ozet": "Enstitü yönetim kurulu kararıyla, sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
+            "kosullar": [
+              "İzin nedenleri sağlık, doğum, askerlik ve yurt içi ya da yurt dışında eğitimdir.",
+              "Belgelerinizle en geç ders ekleme-bırakma süresinin sonuna kadar başvurursunuz; sonraki başvurular işleme konulmaz."
+            ],
+            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "50/1",
+                "alinti": "Öğrenciler; sağlık, doğum, askerlik, yurt içi ve yurt dışı yükseköğretim kurumlarında eğitim ile ilgili nedenlerle"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "50/2",
+                "alinti": "Ders ekleme-bırakma süresi bittikten sonra yapılacak başvurular işleme konulmaz."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; hastalık ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -2149,7 +3662,29 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "10/1",
-            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler."
+            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; süren tedavide ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
+            "kosullar": [
+              "Sağlık, mahkumiyet, zorunlu askerlik gibi nedenler ya da alanınıza katkı sağlayacak eğitim veya araştırma için enstitü yönetim kurulu karar verir.",
+              "Belgelerinizle en geç ders ekleme-bırakma süresinin sonuna kadar başvurursunuz; öngörülemeyen mazeretler hariç, geç başvuru işleme konulmaz."
+            ],
+            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/1",
+                "alinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izinli sayılma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla izin verilebilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/1",
+                "alinti": "Öğrenciler; sağlık, mahkumiyet, zorunlu askerlik hizmeti gibi nedenlerle"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/4",
+                "alinti": "Öngörülemeyen sebeplerle ortaya çıkan mazeret durumları hariç, ders ekleme-bırakma haftası bitiminden sonra yapılacak başvurular işleme konulmaz."
+              }
+            ]
           }
         ]
       },
@@ -2159,7 +3694,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -2171,12 +3705,28 @@
             },
             "kaynak": "hacettepe-eski-yonetmelik",
             "madde": "50/1",
-            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+            "ozet": "Enstitü yönetim kurulu kararıyla, sağlık dışındaki nedenlerle en fazla iki yarıyıl izin alabilirsiniz; zorunlu hallerde uzatılabilir. İzin, öğrenim süresinden sayılmaz.",
+            "kosullar": [
+              "İzin nedenleri sağlık, doğum, askerlik ve yurt içi ya da yurt dışında eğitimdir.",
+              "Belgelerinizle en geç ders ekleme-bırakma süresinin sonuna kadar başvurursunuz; sonraki başvurular işleme konulmaz."
+            ],
+            "alinti": "enstitü yönetim kurulu kararıyla en fazla iki yarıyıllık (sağlık hariç) bir süre için Üniversiteden izinli sayılabilirler. Zorunlu hallerde bu süre uzatılabilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "50/1",
+                "alinti": "Öğrenciler; sağlık, doğum, askerlik, yurt içi ve yurt dışı yükseköğretim kurumlarında eğitim ile ilgili nedenlerle"
+              },
+              {
+                "kaynak": "hacettepe-eski-yonetmelik",
+                "madde": "50/2",
+                "alinti": "Ders ekleme-bırakma süresi bittikten sonra yapılacak başvurular işleme konulmaz."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; hastalık ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -2188,7 +3738,29 @@
             },
             "kaynak": "hacettepe-yonetmelik",
             "madde": "10/1",
-            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler."
+            "ozet": "Bir defada en çok iki, öğrenim boyunca toplam en çok dört yarıyıl izin alabilirsiniz; süren tedavide ve hükümlülükte artabilir. İzin, öğrenim süresinden sayılmaz.",
+            "kosullar": [
+              "Sağlık, mahkumiyet, zorunlu askerlik gibi nedenler ya da alanınıza katkı sağlayacak eğitim veya araştırma için enstitü yönetim kurulu karar verir.",
+              "Belgelerinizle en geç ders ekleme-bırakma süresinin sonuna kadar başvurursunuz; öngörülemeyen mazeretler hariç, geç başvuru işleme konulmaz."
+            ],
+            "alinti": "enstitü yönetim kurulu kararıyla bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl izinli sayılabilirler.",
+            "dayanaklar": [
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/1",
+                "alinti": "Ancak rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle izinli sayılma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti enstitü yönetim kurulu tarafından değerlendirilerek dört yarıyıldan fazla izin verilebilir. İzin süreleri, eğitim-öğretim süresine dahil edilmez."
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/1",
+                "alinti": "Öğrenciler; sağlık, mahkumiyet, zorunlu askerlik hizmeti gibi nedenlerle"
+              },
+              {
+                "kaynak": "hacettepe-yonetmelik",
+                "madde": "10/4",
+                "alinti": "Öngörülemeyen sebeplerle ortaya çıkan mazeret durumları hariç, ders ekleme-bırakma haftası bitiminden sonra yapılacak başvurular işleme konulmaz."
+              }
+            ]
           }
         ]
       }

@@ -1,0 +1,969 @@
+{
+  "tek": {
+    "b yayinSarti.dr anadolu-yonetmelik GM1/3": "Aynı içerik yayinSarti.dr GM1/3 kaydının özetinde: makale şartı uygulanmaz.",
+    "b yayinSarti.drl anadolu-yonetmelik GM1/3": "Aynı içerik yayinSarti.drl GM1/3 kaydının özetinde: makale şartı uygulanmaz."
+  },
+  "kayitlar": {
+    "dersSuresi.yl anadolu-yonetmelik 23/2": {
+      "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonuna kadar başarıyla tamamlamalı ve en az 2,50 genel not ortalaması sağlamalısınız; aksi hâlde ilişiğiniz kesilir.",
+      "kosullar": ["Harf notu CD, DC, DD, FF, YZ ya da DZ olan bir dersiniz kaldıysa da ilişiğiniz kesilir."],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 2.5
+    },
+    "dersSuresi.dr anadolu-yonetmelik 32/1-b": {
+      "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda başarıyla tamamlamalı ve en az 3,00 genel not ortalaması sağlamalısınız; aksi hâlde ilişiğiniz kesilir.",
+      "kosullar": ["Harf notu CD, DC, DD, FF, YZ ya da DZ olan bir dersiniz kaldıysa da ilişiğiniz kesilir."],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-b",
+          "alinti": "Bu süreler sonunda öğretim planında yer alan AKTS kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya CD, DC, DD, FF, YZ veya DZ harf notu aldığı dersi/dersleri bulunan ya da 3,00 GNO’yu sağlayamayan öğrencinin programdan ilişiği kesilir."
+        }
+      ]
+    },
+    "dersSuresi.drl anadolu-yonetmelik 32/1-b": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi ve seminerinizi en çok altı yarıyılda tamamlamalı ve en az 3,00 genel not ortalaması sağlamalısınız; aksi hâlde ilişiğiniz kesilir.",
+      "kosullar": [
+        "Harf notu CD, DC, DD, FF, YZ ya da DZ olan bir dersiniz kaldıysa da ilişiğiniz kesilir.",
+        "Programı tamamlayamazsanız, en az 60 AKTS’lik 10 ders ve dönem projesi koşuluyla talebiniz üzerine tezsiz yüksek lisans diploması alabilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-b",
+          "alinti": "Bu süreler sonunda öğretim planında yer alan AKTS kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya CD, DC, DD, FF, YZ veya DZ harf notu aldığı dersi/dersleri bulunan ya da 3,00 GNO’yu sağlayamayan öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-ç",
+          "alinti": "ç) Lisans derecesiyle doktora programına başvurmuş öğrencilerden, kredili derslerini (en az 60 AKTS kredilik 10 dersi ve dönem projesini başarıyla tamamlaması koşuluyla) ve/veya azami süresi içinde doktora tez çalışmasını tamamlayamayan"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-ç",
+          "alinti": "talepte bulunması durumunda, reddedilen doktora tezinin Enstitü Yönetim Kurulu tarafından dönem projesi olarak kabul edilmesi koşuluyla tezsiz yüksek lisans diploması verilir"
+        }
+      ]
+    },
+    "normalSure.yl anadolu-yonetmelik 23/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç, dört yarıyıldır; koşulları yerine getirirseniz daha önce de mezun olabilirsiniz."
+    },
+    "normalSure.dr anadolu-yonetmelik 32/1-a": {
+      "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz programın süresi, bilimsel hazırlık hariç, sekiz yarıyıldır."
+    },
+    "normalSure.drl anadolu-yonetmelik 32/1-a": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programın süresi, bilimsel hazırlık hariç, on yarıyıldır."
+    },
+    "azamiSure.yl anadolu-yonetmelik 23/1": {
+      "ozet": "Programı en çok altı yarıyılda tamamlamalısınız. Bu sürede tez çalışmanızda başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık ve öğrencilik haklarınızın saklı tutulduğu süre sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu size tanınan sürede başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "23/3",
+          "alinti": "Azami süre içinde tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "23/1",
+          "alinti": "bilimsel hazırlıkta geçen süre hâriç kayıtlı olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "Öğrencinin saklı tutulan öğrenim süresi, bu Yönetmelikte belirlenen azami öğrenim süresinden sayılmaz."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "47/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir; verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "7/6",
+          "alinti": "Bilimsel hazırlık programını beşinci fıkrada belirtilen sürede başarıyla tamamlayamayan öğrencinin programdan ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.dr anadolu-yonetmelik 32/1-a": {
+      "ozet": "Programı en çok on iki yarıyılda tamamlamalısınız; bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık ve öğrencilik haklarınızın saklı tutulduğu süre sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu size tanınan sürede başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-c",
+          "alinti": "doktora, yeterlik sınavında başarılı olan ve doktora tez önerisi kabul edilen ancak doktora (a) bendinde belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-a",
+          "alinti": "a) Doktora programı, bilimsel hazırlıkta geçen süre hariç, tezli yüksek lisans derecesiyle kabul edilenler için kaydolduğu programa ilişkin derslerin verildiği dönemden başlamak üzere her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "Öğrencinin saklı tutulan öğrenim süresi, bu Yönetmelikte belirlenen azami öğrenim süresinden sayılmaz."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "47/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir; verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "7/6",
+          "alinti": "Bilimsel hazırlık programını beşinci fıkrada belirtilen sürede başarıyla tamamlayamayan öğrencinin programdan ilişiği kesilir."
+        }
+      ]
+    },
+    "azamiSure.drl anadolu-yonetmelik 32/1-a": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programı en çok on dört yarıyılda tamamlamalısınız; bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık ve öğrencilik haklarınızın saklı tutulduğu süre sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
+        "Programı tamamlayamazsanız, en az 60 AKTS’lik 10 ders ve dönem projesi koşuluyla talebiniz üzerine tezsiz yüksek lisans diploması alabilirsiniz.",
+        "Bunun için doktora tezinizin enstitü yönetim kurulunca dönem projesi olarak kabul edilmesi gerekir.",
+        "Bilimsel hazırlığa alındıysanız bunu size tanınan sürede başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-c",
+          "alinti": "doktora, yeterlik sınavında başarılı olan ve doktora tez önerisi kabul edilen ancak doktora (a) bendinde belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-a",
+          "alinti": "a) Doktora programı, bilimsel hazırlıkta geçen süre hariç, tezli yüksek lisans derecesiyle kabul edilenler için kaydolduğu programa ilişkin derslerin verildiği dönemden başlamak üzere her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "Öğrencinin saklı tutulan öğrenim süresi, bu Yönetmelikte belirlenen azami öğrenim süresinden sayılmaz."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "47/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir; verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-ç",
+          "alinti": "ç) Lisans derecesiyle doktora programına başvurmuş öğrencilerden, kredili derslerini (en az 60 AKTS kredilik 10 dersi ve dönem projesini başarıyla tamamlaması koşuluyla) ve/veya azami süresi içinde doktora tez çalışmasını tamamlayamayan"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-ç",
+          "alinti": "talepte bulunması durumunda, reddedilen doktora tezinin Enstitü Yönetim Kurulu tarafından dönem projesi olarak kabul edilmesi koşuluyla tezsiz yüksek lisans diploması verilir"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "7/6",
+          "alinti": "Bilimsel hazırlık programını beşinci fıkrada belirtilen sürede başarıyla tamamlayamayan öğrencinin programdan ilişiği kesilir."
+        }
+      ]
+    },
+    "danismanAtama.yl anadolu-yonetmelik 24/1": {
+      "ozet": "Tez danışmanınız, yazılı görüşünüz alınarak en geç birinci yarıyılın sonuna kadar önerilir ve enstitü yönetim kurulu onayıyla kesinleşir.",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "24/1",
+          "alinti": "Tez danışmanı ve tez konusu önerisi, Enstitü Yönetim Kurulu onayıyla kesinleşir."
+        }
+      ]
+    },
+    "tezKonusu.yl anadolu-yonetmelik 24/1": {
+      "ozet": "Danışmanınız, birlikte belirlediğiniz tez konusunu ve başlığını ikinci yarıyılın sonuna kadar enstitüye önerir; öneri enstitü yönetim kurulu onayıyla kesinleşir.",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "24/1",
+          "alinti": "Tez danışmanı ve tez konusu önerisi, Enstitü Yönetim Kurulu onayıyla kesinleşir."
+        }
+      ]
+    },
+    "tezOnerisi.dr anadolu-yonetmelik 36/1": {
+      "ozet": "Yeterlikten sonraki yarıyılın dönem sonu sınavları bitene kadar tez önerinizi savunmalısınız. Öneriniz ikinci savunmada da reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yazılı önerinizi savunmadan en az on beş gün önce tez izleme komitesi üyelerine ulaştırmalısınız.",
+        "Senatonun kabul ettiği haklı bir neden olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız.",
+        "Reddedilirse aynı danışmanla üç ay, danışmanınızı ve tez konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+        "Düzeltme istenirse bir ay süreniz olur."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "36/3",
+          "alinti": "Tez önerisi bu savunmada da reddedilen öğrencinin, programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "36/3",
+          "alinti": "Programa aynı tez danışmanıyla devam etmek isteyen öğrenci üç ay içinde; tez danışmanı ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "36/2",
+          "alinti": "Düzeltme için bir ay süre verilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "36/5",
+          "alinti": "(5) Senato tarafından kabul edilen haklı ve geçerli nedenlerden biri olmaksızın tez önerisi savunmasına birinci fıkrada belirtilen sürede girmeyen öğrenci, tez önerisi vermiş olsa dahi başarısız sayılır."
+        }
+      ]
+    },
+    "tezOnerisi.drl anadolu-yonetmelik 36/1": "=tezOnerisi.dr anadolu-yonetmelik 36/1",
+    "seminer.yl anadolu-yonetmelik 22/1": {
+      "ozet": "Seminer dersi zorunludur; ikinci yarıyıldan itibaren danışmanınızdan alırsınız. Dört yarıyıl sonuna kadar başaramazsanız ilişiğiniz kesilir.",
+      "kosullar": ["Seminerden başarısız olursanız bir sonraki yarıyılda tekrar edersiniz."],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "23/2",
+          "alinti": "(2) Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "23/2",
+          "alinti": "öğrencinin programdan ilişiği kesilir"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Seminer dersinde başarısız olan öğrenci, bir sonraki yarıyılda seminer dersini tekrar eder."
+        }
+      ]
+    },
+    "seminer.dr anadolu-yonetmelik 31/5": {
+      "ozet": "Seminer dersi zorunludur; ikinci yarıyıldan itibaren danışmanınızdan alırsınız. Dört yarıyıl sonuna kadar başaramazsanız ilişiğiniz kesilir.",
+      "kosullar": ["Seminerden başarısız olursanız bir sonraki yarıyılda tekrar edersiniz."],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-b",
+          "alinti": "tezli yüksek lisans derecesiyle kabul edilenler için dört yarıyıl, lisans derecesiyle kabul edilenler için altı yarıyıldır"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-b",
+          "alinti": "Bu süreler sonunda öğretim planında yer alan AKTS kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-b",
+          "alinti": "öğrencinin programdan ilişiği kesilir"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "31/5",
+          "alinti": "Seminer dersinde başarısız bulunan öğrenci, bir sonraki yarıyılda seminer dersini tekrar eder."
+        }
+      ]
+    },
+    "seminer.drl anadolu-yonetmelik 31/5": {
+      "ozet": "Seminer dersi zorunludur; ikinci yarıyıldan itibaren danışmanınızdan alırsınız. Altı yarıyıl sonuna kadar başaramazsanız ilişiğiniz kesilir.",
+      "kosullar": ["Seminerden başarısız olursanız bir sonraki yarıyılda tekrar edersiniz."],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-b",
+          "alinti": "tezli yüksek lisans derecesiyle kabul edilenler için dört yarıyıl, lisans derecesiyle kabul edilenler için altı yarıyıldır"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-b",
+          "alinti": "Bu süreler sonunda öğretim planında yer alan AKTS kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "32/1-b",
+          "alinti": "öğrencinin programdan ilişiği kesilir"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "31/5",
+          "alinti": "Seminer dersinde başarısız bulunan öğrenci, bir sonraki yarıyılda seminer dersini tekrar eder."
+        }
+      ]
+    },
+    "dersSayisi.yl anadolu-yonetmelik 22/1": {
+      "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+      "kosullar": [
+        "Derslerinizin en çok ikisi, lisansta almadığınız lisans derslerinden olabilir.",
+        "Başka üniversitelerden en fazla iki ders alabilirsiniz.",
+        "Bilimsel araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders zorunludur."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "22/2",
+          "alinti": "(2) Öğrencinin alacağı derslerin en çok ikisi, lisans öğrenimi sırasında alınmamış olması koşuluyla lisans derslerinden seçilebilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "22/2",
+          "alinti": "diğer yükseköğretim kurumlarında verilmekte olan derslerden en fazla iki ders alınabilir"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "22/3",
+          "alinti": "(3) Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin lisansüstü eğitim sırasında alınması zorunludur."
+        }
+      ],
+      "gerekce": {
+        "sart": "lisansta almamış olma koşulu \"lisansta almadığınız\" diye yazıldı"
+      }
+    },
+    "dersSayisi.dr anadolu-yonetmelik 31/2": {
+      "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+      "kosullar": [
+        "Lisans dersleri ders yükünüze sayılmaz.",
+        "Başka üniversitelerden en fazla iki ders alabilirsiniz.",
+        "Bilimsel araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders zorunludur."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "31/7",
+          "alinti": "(7) Lisans dersleri, ders yüküne ve doktora kredilerine sayılmaz."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "31/6",
+          "alinti": "yüksek lisans derecesiyle kabul edilmiş öğrenci en fazla iki, lisans derecesiyle kabul edilmiş öğrenci ise en fazla dört ders alabilir"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "31/4",
+          "alinti": "(4) Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin lisansüstü eğitim sırasında alınması zorunludur."
+        }
+      ]
+    },
+    "dersSayisi.drl anadolu-yonetmelik 31/2": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz seminer dışında en az on dört ders almanız gerekir.",
+      "kosullar": [
+        "Lisans dersleri ders yükünüze sayılmaz.",
+        "Başka üniversitelerden en fazla dört ders alabilirsiniz.",
+        "Bilimsel araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders zorunludur."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "31/7",
+          "alinti": "(7) Lisans dersleri, ders yüküne ve doktora kredilerine sayılmaz."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "31/6",
+          "alinti": "yüksek lisans derecesiyle kabul edilmiş öğrenci en fazla iki, lisans derecesiyle kabul edilmiş öğrenci ise en fazla dört ders alabilir"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "31/4",
+          "alinti": "(4) Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin lisansüstü eğitim sırasında alınması zorunludur."
+        }
+      ]
+    },
+    "akts.yl anadolu-yonetmelik 22/1": {
+      "ozet": "Dersler ve seminer için en az 60 AKTS, uzmanlık alan dersi ve tez çalışması için ayrıca en az 60 AKTS gerekir; metinde tek bir toplam yazmıyor."
+    },
+    "akts.dr anadolu-yonetmelik 31/2": {
+      "ozet": "Dersler ve seminer için en az 60 AKTS; tez önerisi, uzmanlık alan dersi ve tez çalışması için ayrıca en az 180 AKTS gerekir. Metinde tek bir toplam yazmıyor."
+    },
+    "akts.drl anadolu-yonetmelik 31/2": {
+      "ozet": "Dersler ve seminer için en az 120 AKTS; tez önerisi, uzmanlık alan dersi ve tez çalışması için ayrıca en az 180 AKTS gerekir. Metinde tek bir toplam yazmıyor."
+    },
+    "yeterlikSuresi.dr anadolu-yonetmelik 34/2": {
+      "ozet": "Derslerinizi başarıyla tamamlayıp en geç beşinci yarıyılın sonuna kadar yeterlik sınavına girmelisiniz. İkinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Bu süre içinde sınava girmezseniz ilk hakkınızdan başarısız sayılırsınız.",
+        "Hem yazılı hem sözlü ya da performans sınavından 100 üzerinden en az 70 puan almalısınız; yazılıda kalırsanız sözlüye alınmazsınız.",
+        "Kaldığınız sınava bir sonraki yarıyılda yeniden girersiniz.",
+        "Sınavı geçseniz de jüri ek ders isteyebilir; bu dersleri alıp başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Bu sürelerde yeterlik sınavına girmeyen öğrenci ilk hakkından başarısız sayılır."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "34/4",
+          "alinti": "Öğrencinin başarılı olması için yazılı sınavdan da sözlü/performans sınavından da 100 puan üzerinden en az 70 puan alması gerekir. Yazılı sınavda başarısız olan öğrenci için sözlü sınav yapılmaz."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "34/5",
+          "alinti": "başarısız olduğu yazılı ve/veya sözlü sınavdan bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programıyla ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Bu durumdaki öğrenci, Enstitü Yönetim Kurulu kararıyla belirlenecek dersleri almak ve başarmak zorundadır."
+        }
+      ]
+    },
+    "yeterlikSuresi.drl anadolu-yonetmelik 34/2": {
+      "ozet": "Derslerinizi başarıyla tamamlayıp en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmelisiniz. İkinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Bu süre içinde sınava girmezseniz ilk hakkınızdan başarısız sayılırsınız.",
+        "Hem yazılı hem sözlü ya da performans sınavından 100 üzerinden en az 70 puan almalısınız; yazılıda kalırsanız sözlüye alınmazsınız.",
+        "Kaldığınız sınava bir sonraki yarıyılda yeniden girersiniz.",
+        "Sınavı geçseniz de jüri ek ders isteyebilir; bu dersleri alıp başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Bu sürelerde yeterlik sınavına girmeyen öğrenci ilk hakkından başarısız sayılır."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "34/4",
+          "alinti": "Öğrencinin başarılı olması için yazılı sınavdan da sözlü/performans sınavından da 100 puan üzerinden en az 70 puan alması gerekir. Yazılı sınavda başarısız olan öğrenci için sözlü sınav yapılmaz."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "34/5",
+          "alinti": "başarısız olduğu yazılı ve/veya sözlü sınavdan bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programıyla ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Bu durumdaki öğrenci, Enstitü Yönetim Kurulu kararıyla belirlenecek dersleri almak ve başarmak zorundadır."
+        }
+      ]
+    },
+    "tezIzleme.dr anadolu-yonetmelik 36/4": {
+      "ozet": "Tez izleme komiteniz her dönem bir kez, bir eğitim-öğretim yılında iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalı ve sözlü olarak savunmalısınız.",
+        "Tez savunmasına gireceğiniz dönemde izleme toplantısı yapılmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "36/4",
+          "alinti": "Tez izleme komitesi tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "36/4",
+          "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce tez izleme komitesi üyelerine yazılı rapor sunar; raporu, tez izleme komitesi önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "35/5",
+          "alinti": "(5) Öğrencinin tez savunma sınavına gireceği dönemde tez izleme komitesi yapılmaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"bir kez olmak koşuluyla\" sözü yalnız sıklığı anlatıyor, özette \"her dönem bir kez\" diye yazılı"
+      }
+    },
+    "tezIzleme.drl anadolu-yonetmelik 36/4": "=tezIzleme.dr anadolu-yonetmelik 36/4",
+    "tezIzlemeRaporu.dr anadolu-yonetmelik 37/3": {
+      "ozet": "Tezinizi savunabilmeniz için en az üç kez tez izleme komitesi raporu sunulmuş olması gerekir."
+    },
+    "tezIzlemeRaporu.drl anadolu-yonetmelik 37/3": "=tezIzlemeRaporu.dr anadolu-yonetmelik 37/3",
+    "yayinSarti.dr anadolu-yonetmelik 37/13": {
+      "ozet": "Mezuniyet için, enstitü yönetim kurulunun belirlediği endekslerde taranan hakemli dergilerden birinde en az bir makalenizin yayımlanmış veya yayıma kabul edilmiş olması gerekir.",
+      "kosullar": [
+        "Makaleniz ilgili anabilim dalında olmalıdır.",
+        "Hangi endekslerin geçerli olduğu metinde yazmıyor; enstitünüze sorun."
+      ]
+    },
+    "yayinSarti.dr anadolu-yonetmelik GM1/3": {
+      "ozet": "2020-2021 güz döneminden önce kayıt olduysanız mezuniyet için aranan en az bir makale şartı size uygulanmaz.",
+      "gerekce": {
+        "3": "öteki kaydın (uygulanan makale şartının) koşulu ya da madde numarası; bu öğrenciye makale şartı hiç uygulanmıyor",
+        "10": "öteki kaydın (uygulanan makale şartının) koşulu ya da madde numarası; bu öğrenciye makale şartı hiç uygulanmıyor",
+        "dizin": "öteki kaydın (uygulanan makale şartının) koşulu ya da madde numarası; bu öğrenciye makale şartı hiç uygulanmıyor",
+        "hakemli": "öteki kaydın (uygulanan makale şartının) koşulu ya da madde numarası; bu öğrenciye makale şartı hiç uygulanmıyor",
+        "kabul": "öteki kaydın (uygulanan makale şartının) koşulu ya da madde numarası; bu öğrenciye makale şartı hiç uygulanmıyor",
+        "kime-sonra": "öteki kaydın (uygulanan makale şartının) koşulu ya da madde numarası; bu öğrenciye makale şartı hiç uygulanmıyor"
+      }
+    },
+    "yayinSarti.drl anadolu-yonetmelik 37/13": "=yayinSarti.dr anadolu-yonetmelik 37/13",
+    "yayinSarti.drl anadolu-yonetmelik GM1/3": "=yayinSarti.dr anadolu-yonetmelik GM1/3",
+    "teslimSavunma.yl anadolu-yonetmelik 25/5": {
+      "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Danışmanınız tezin savunulabilir olduğuna ilişkin yazılı görüş vermelidir.",
+        "Tezinizi güzde bütünleme notlarının son teslim gününe kadar savunmalı, baharda aynı güne kadar teslim edip bir ay içinde savunmalısınız.",
+        "İntihal raporunda intihal olasılığı görülürse tez, karar için enstitü yönetim kuruluna gider.",
+        "Teziniz reddedilirse, dönem projesi olarak kabul edilmesi ve en az 60 AKTS’lik 10 ders koşuluyla tezsiz yüksek lisans diploması isteyebilirsiniz.",
+        "Tezsiz diploma koşulları için bir yarıyıl ek süre verilir; yine sağlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "25/8",
+          "alinti": "(8) Tezi başarısız bulunarak reddedilen öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "25/2",
+          "alinti": "Danışman; tezin savunulabilir olduğuna ilişkin yazılı görüşüyle birlikte tezi, Enstitüye teslim eder."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "25/1",
+          "alinti": "güz dönemi için bütünleme sınavı harf notlarının tesliminin son tarihine kadar jüriye sözlü olarak savunur. Bahar dönemi için ise bahar dönemi bütünleme sınavı harf notlarının tesliminin son tarihine kadar tezini teslim eder, tezini en geç bir ay içinde jüriye sözlü olarak savunur"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "25/4",
+          "alinti": "Rapordaki verilerde intihal olasılığının belirlenmesi durumunda tez, jürinin gerekçesiyle birlikte karar verilmek üzere Enstitü Yönetim Kuruluna gönderilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "26/5",
+          "alinti": "reddedilen tezinin Enstitü Yönetim Kurulu tarafından dönem projesi olarak kabul edilmesi ve en az 60 AKTS kredilik 10 dersi almış ve başarmış olması koşuluyla kendisine tezsiz yüksek lisans diploması verilir"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "26/5",
+          "alinti": "bir yarıyıl ek öğrenim süresi verilir. Bu sürenin sonunda da tezsiz yüksek lisans mezuniyet koşullarını sağlayamayan öğrencinin programdan ilişiği kesilir."
+        }
+      ]
+    },
+    "teslimSavunma.dr anadolu-yonetmelik 37/6": {
+      "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Danışmanınız tezin savunulabilir olduğuna ilişkin yazılı görüş vermelidir.",
+        "En az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+        "Tezinizi güzde bütünleme notlarının son teslim gününe kadar savunmalı, baharda aynı güne kadar teslim edip bir ay içinde savunmalısınız.",
+        "İntihal raporunda intihal olasılığı görülürse tez, karar için enstitü yönetim kuruluna gider.",
+        "Başarılı olamazsanız, kredi ve proje koşullarını sağlamak kaydıyla tezsiz yüksek lisans diploması isteyebilirsiniz.",
+        "Tezsiz diploma koşulları için bir yarıyıl ek süre verilir; yine sağlayamazsanız ilişiğiniz kesilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/9",
+          "alinti": "(9) Doktora tezi ve çalışması başarısız bulunarak reddedilen öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/2",
+          "alinti": "Danışman; tezin savunulabilir olduğuna ilişkin yazılı görüşüyle birlikte tezi Enstitüye teslim eder."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/3",
+          "alinti": "(3) Öğrencinin doktora tezini savunabilmesi için en az üç kez tez izleme komitesi raporunun sunulmuş olması gerekir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/1",
+          "alinti": "güz dönemi için bütünleme sınavı harf notlarının tesliminin son tarihine kadar jüriye sözlü olarak savunur. Bahar dönemi için ise bahar dönemi bütünleme sınavı harf notlarının tesliminin son tarihine kadar tezini teslim eder, tezini en geç bir ay içinde jüriye sözlü olarak savunur"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/5",
+          "alinti": "Rapordaki verilerde intihal olasılığının belirlenmesi durumunda tez, jürinin gerekçesiyle birlikte karar verilmek üzere Enstitü Yönetim Kuruluna gönderilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/11",
+          "alinti": "(11) Doktora tezinde ve çalışmasında başarılı olamayan öğrenciye tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer koşulları yerine getirmiş olması kaydıyla talepte bulunması durumunda Enstitü Yönetim Kurulu kararıyla tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/11",
+          "alinti": "bir yarıyıl ek öğrenim süresi verilir. Bu sürenin sonunda da tezsiz yüksek lisans mezuniyet koşullarını sağlayamayan öğrencinin programdan ilişiği kesilir."
+        }
+      ]
+    },
+    "teslimSavunma.drl anadolu-yonetmelik 37/6": "=teslimSavunma.dr anadolu-yonetmelik 37/6",
+    "juri.yl anadolu-yonetmelik 25/3": {
+      "ozet": "Tez jüriniz üç veya beş asıl üyeden oluşur; biri danışmanınız, en az biri başka bir yükseköğretim kurumundandır. Ayrıca iki yedek üye vardır."
+    },
+    "juri.dr anadolu-yonetmelik 37/4": {
+      "ozet": "Tez jüriniz beş asıl üyeden oluşur; üçü tez izleme komitenizdendir, en az ikisi başka bir yükseköğretim kurumundan olmalıdır. Ayrıca iki yedek üye vardır."
+    },
+    "juri.drl anadolu-yonetmelik 37/4": "=juri.dr anadolu-yonetmelik 37/4",
+    "duzeltme.yl anadolu-yonetmelik 25/10": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde aynı jüri önünde yeniden savunmalısınız. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Düzelttiğiniz tezi en geç üç ay içinde danışmanınıza sunmalısınız.",
+        "Danışmanınız tezin savunulabilir olduğuna ilişkin görüş vermelidir.",
+        "Teziniz reddedilirse, dönem projesi olarak kabul edilmesi ve en az 60 AKTS’lik 10 ders koşuluyla tezsiz yüksek lisans diploması isteyebilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "25/10",
+          "alinti": "Bu savunma sonunda başarısız bulunan ve tezi kabul edilmeyen öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "25/9",
+          "alinti": "(9) Yüksek lisans tezi için düzeltme kararı verilen öğrenci, en geç üç ay içinde gerekli düzeltmeleri yaparak tezi danışmanına tekrar sunar. Danışmanın tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tez, Enstitüye teslim edilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "26/5",
+          "alinti": "Tezli yüksek lisans programındaki tezi reddedilen öğrencinin talepte bulunması durumunda, reddedilen tezinin Enstitü Yönetim Kurulu tarafından dönem projesi olarak kabul edilmesi"
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "25/10",
+          "alinti": "reddedilen tezinin Enstitü Yönetim Kurulu tarafından dönem projesi olarak kabul edilmesi ve en az 60 AKTS kredilik 10 dersi almış ve başarmış olması koşuluyla kendisine tezsiz yüksek lisans diploması verilir"
+        }
+      ]
+    },
+    "duzeltme.dr anadolu-yonetmelik 37/10": {
+      "ozet": "Düzeltme kararı verilirse en geç altı ay içinde düzelttiğiniz tezi danışmanınıza sunar, sonra aynı jüri önünde yeniden savunursunuz. Yine başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": ["Danışmanınız tezin savunulabilir olduğuna ilişkin görüş vermelidir."],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/10",
+          "alinti": "Danışman, doktora tezinin ve çalışmasının savunulabilir olduğuna ilişkin görüşüyle birlikte doktora tezi ve çalışmasını, Enstitüye teslim eder."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/10",
+          "alinti": "Bu savunma sonunda başarısız bulunan ve doktora tezi ve çalışması kabul edilmeyen öğrencinin programdan ilişiği kesilir."
+        }
+      ]
+    },
+    "duzeltme.drl anadolu-yonetmelik 37/10": "=duzeltme.dr anadolu-yonetmelik 37/10",
+    "savunmaSonrasi.yl anadolu-yonetmelik 26/1": {
+      "ozet": "Tezinizin ciltli bir kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Enstitü yönetim kurulu süreyi en fazla bir ay daha uzatabilir.",
+        "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
+        "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "26/1",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci; koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması durumunda programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "26/1",
+          "alinti": "Enstitü Yönetim Kurulu, teslim süresini en fazla bir ay daha uzatabilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "26/1",
+          "alinti": "tezi şekil yönünden Kılavuza uygun bulunan"
+        }
+      ]
+    },
+    "savunmaSonrasi.dr anadolu-yonetmelik 38/2": {
+      "ozet": "Tezinizin ciltli bir kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Enstitü yönetim kurulu süreyi en fazla bir ay daha uzatabilir.",
+        "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
+        "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması durumunda programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Enstitü Yönetim Kurulu tez teslim süresini en fazla bir ay daha uzatabilir."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "38/2",
+          "alinti": "tezi şekil yönünden Kılavuza uygun bulunan"
+        }
+      ]
+    },
+    "savunmaSonrasi.drl anadolu-yonetmelik 38/2": "=savunmaSonrasi.dr anadolu-yonetmelik 38/2",
+    "tezDili.yl anadolu-yonetmelik 25/11": {
+      "ozet": "Tezinizi programınızın dilinde yazarsınız; öğretim dili Türkçe olan programda talebiniz, danışmanınızın uygun görüşü ve enstitü yönetim kurulu onayıyla İngilizce de yazabilirsiniz."
+    },
+    "tezDili.dr anadolu-yonetmelik 37/12": {
+      "ozet": "Tezinizi programınızın dilinde yazarsınız; öğretim dili Türkçe olan programda talebiniz, danışmanınızın uygun görüşü ve enstitü yönetim kurulu onayıyla İngilizce de yazabilirsiniz."
+    },
+    "tezDili.drl anadolu-yonetmelik 37/12": "=tezDili.dr anadolu-yonetmelik 37/12",
+    "kayitDondurma.yl anadolu-yonetmelik 16/1": {
+      "ozet": "Haklı ve geçerli bir nedenle öğrencilik haklarınız saklı tutulabilir; bu süre azami süreden sayılmaz. En çok kaç yarıyıl olabileceği metinde yazmıyor.",
+      "kosullar": [
+        "Nedeniniz Senatonun belirlediği nedenlerden olmalı; belgelerinizi enstitüye verirsiniz, kararı enstitü yönetim kurulu verir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "(1) Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak öğrencinin, öğrencilik hakları saklı tutulabilir. Öğrenci, mazeretini belirten belgeleri Enstitü Müdürlüğüne teslim eder ve talep, Enstitü Yönetim Kurulu tarafından karara bağlanır."
+        }
+      ]
+    },
+    "kayitDondurma.dr anadolu-yonetmelik 16/1": {
+      "ozet": "Haklı ve geçerli bir nedenle öğrencilik haklarınız saklı tutulabilir; bu süre azami süreden sayılmaz. En çok kaç yarıyıl olabileceği metinde yazmıyor.",
+      "kosullar": [
+        "Nedeniniz Senatonun belirlediği nedenlerden olmalı; belgelerinizi enstitüye verirsiniz, kararı enstitü yönetim kurulu verir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "(1) Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak öğrencinin, öğrencilik hakları saklı tutulabilir. Öğrenci, mazeretini belirten belgeleri Enstitü Müdürlüğüne teslim eder ve talep, Enstitü Yönetim Kurulu tarafından karara bağlanır."
+        }
+      ]
+    },
+    "kayitDondurma.drl anadolu-yonetmelik 16/1": "=kayitDondurma.dr anadolu-yonetmelik 16/1"
+  },
+  "tarama": [
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "79b92fb745a0",
+      "bas": "a) Tezli yüksek lisans başvurusu için lisans diplomasına, en",
+      "disi": "kabul/başvuru koşulu"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "95800bb1b838",
+      "bas": "c) Tezsiz yüksek lisans programına başvuruda ise adayın lisa",
+      "disi": "kabul/başvuru koşulu"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "bfa6f66b401e",
+      "bas": "(2) Doktora veya sanatta yeterlik programına başvurabilmek i",
+      "disi": "kabul/başvuru koşulu"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "f65cae40cd8b",
+      "bas": "yüksek lisans derecesiyle başvuranların en az 2,50/4,00 veya",
+      "disi": "kabul/başvuru koşulu"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "a89e5987923b",
+      "bas": "(4) Yüksek lisans öğrencisinin bilimsel hazırlık programında",
+      "disi": "bilimsel hazırlık programı"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "73a9ead2f0e0",
+      "bas": "lisansüstü düzeyde aldığı her dersten en az CC harf notu alm",
+      "disi": "bilimsel hazırlık programı"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "5030f9940557",
+      "bas": "doktora ve sanatta yeterlik programı öğrencisinin ise her de",
+      "disi": "bilimsel hazırlık programı"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "cc8aca69721c",
+      "bas": "(6) Bilimsel hazırlık programını beşinci fıkrada belirtilen ",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "88a50459eefb",
+      "bas": "(2) Yüksek lisans düzeyinde yatay geçiş başvurusu için öğren",
+      "disi": "yatay geçiş başvurusu"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "55e9a88dcb84",
+      "bas": "Doktora ve sanatta yeterlik düzeyinde ise 4,00 üzerinden en ",
+      "disi": "yatay geçiş başvurusu"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "6f84f9f1526a",
+      "bas": "Kayıt silme talebi MADDE 17- (1) Öğrencinin yazılı istekte b",
+      "disi": "kendi isteğiyle ayrılma"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "600b8674733d",
+      "bas": "(5) Öğrencinin başarılı sayılabilmesi için her dönemin sonun",
+      "hucre": ["dersSuresi.yl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "a0a0881cba8a",
+      "bas": "doktora ve sanatta yeterlik programları için ise en az 3,00 ",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "2a58e01cd80b",
+      "bas": "(2) Dört yarıyıl sonunda öğretim planında yer alan kredili d",
+      "hucre": ["dersSuresi.yl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "f27f84adc3f1",
+      "bas": "Azami süre içinde tez çalışmasında başarısız olan veya tez s",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "89f1fd904bd0",
+      "bas": "(5) Tezli yüksek lisans öğrencisinin başarılı sayılabilmesi ",
+      "hucre": ["dersSuresi.yl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "5206b5eaf193",
+      "bas": "(8) Tezi başarısız bulunarak reddedilen öğrencinin programda",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "9958898ba128",
+      "bas": "Bu savunma sonunda başarısız bulunan ve tezi kabul edilmeyen",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "2d3c60c2b2b2",
+      "bas": "koşulları yerine getirinceye kadar diplomasını alamaz, öğren",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "8c57b0b0e8a6",
+      "bas": "Bu sürenin sonunda da tezsiz yüksek lisans mezuniyet koşulla",
+      "hucre": ["teslimSavunma.yl", "teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "2fbe8c6e5697",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlayamay",
+      "disi": "tezsiz program"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "df2498383e88",
+      "bas": "aldığı derslerden YT, CC veya bunun üzerinde bir not almış o",
+      "disi": "tezsiz program"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "913a5d95c357",
+      "bas": "Bu süreler sonunda öğretim planında yer alan AKTS kredili de",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "3518822360c5",
+      "bas": "doktora, yeterlik sınavında başarılı olan ve doktora tez öne",
+      "hucre": ["azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "985f607ef6b2",
+      "bas": "d) Doktora öğrencisinin başarılı sayılabilmesi için aldığı t",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "79061735add7",
+      "bas": "Bu sınavda da başarısız olan öğrencinin doktora programıyla ",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "f7a684e59eb2",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin, programda",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "1858da2b45c9",
+      "bas": "Tez izleme komitesi tarafından üst üste iki kez veya aralıkl",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "b77ef397bce2",
+      "bas": "(9) Doktora tezi ve çalışması başarısız bulunarak reddedilen",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "a452da17485b",
+      "bas": "Bu savunma sonunda başarısız bulunan ve doktora tezi ve çalı",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "6dcdaaad7927",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine get",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "f12f92aae72d",
+      "bas": "sanatta yeterlik, yeterlik sınavında başarılı olan ve sanatt",
+      "disi": "sanatta yeterlik"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "bd8da4bcc230",
+      "bas": "e) Sanatta yeterlik öğrencisinin başarılı sayılabilmesi için",
+      "disi": "sanatta yeterlik"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "80267bf645e2",
+      "bas": "Bu sınavda da başarısız olan öğrencinin sanatta yeterlik pro",
+      "disi": "sanatta yeterlik"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "2012cbac1e99",
+      "bas": "(9) Sanatta yeterlik tezi ve çalışması başarısız bulunarak r",
+      "disi": "sanatta yeterlik"
+    },
+    {
+      "kaynak": "anadolu-yonetmelik",
+      "ozu": "8733be43d465",
+      "bas": "Bu savunma sonunda başarısız bulunan ve sanatta yeterlik tez",
+      "disi": "sanatta yeterlik"
+    }
+  ]
+}

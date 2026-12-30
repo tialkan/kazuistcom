@@ -46,7 +46,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi ve seminer dersini dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -54,7 +53,63 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "8/2-a",
-            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan yirmi bir krediden az olmamak koşuluyla en az yedi ders ile seminer dersi, araştırma yöntemleri ve bilimsel etik dersini başarıyla tamamlayamamak"
+            "ozet": "En az yedi dersinizi, seminer ile araştırma yöntemleri ve bilimsel etik dersini dört yarıyıl sonunda en az 2,50 genel ortalamayla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Ortalamaya yalnız başarılı dersleriniz girer; yükseltmek için bir dersi en fazla bir kez daha alabilirsiniz, son not geçerli olur.",
+              "2016-2017 Bahar yarıyılından önce kaydolduysanız seminer ile araştırma yöntemleri dersinde kendi döneminizin esasları geçerlidir.",
+              "Bir dersten başarılı sayılmak için en az CB (60 puan) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
+              "Derslerin en az %70'ine devam etmezseniz o dersten başarısız sayılırsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 2.5,
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan yirmi bir krediden az olmamak koşuluyla en az yedi ders ile seminer dersi, araştırma yöntemleri ve bilimsel etik dersini başarıyla tamamlayamamak",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "8/2",
+                "alinti": "(2) Aşağıdaki durumlarda öğrencinin ilişiği kesilir:"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/3-a",
+                "alinti": "a) Lisansüstü öğrenimi süresince Madde 19’da belirtilen kredili, kredisiz ders yükünü dört yarıyıl sonunda en az 2.50/4.00 AGNO ile tamamlayamayan"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/4",
+                "alinti": "AGNO öğrencinin sadece başarılı olduğu dersler dikkate alınarak hesaplanır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/5",
+                "alinti": "Öğrenciler, AGNO’larını yükseltmek amacıyla başarılı oldukları dersi en fazla bir kez daha alabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/5",
+                "alinti": "Tekrarlanan derste önceki not ne olursa olsun, alınan son not geçerlidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "GM1/2",
+                "alinti": "2016-2017 Bahar yarıyılı öncesinde kayıt yaptırmış öğrenciler Seminer, Araştırma Yöntemleri ve Bilimsel Etik dersi hususlarında kaydoldukları dönemdeki senato esaslarına tabidirler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/2",
+                "alinti": "Bir dersten başarılı sayılabilmek için başarı notunun; yüksek lisans programlarında en az CB (2.50), doktora/sanatta yeterlik programlarında ise en az BB (3.00) olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/1",
+                "alinti": "CB 60-69"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/7",
+                "alinti": "teorik ve uygulamalı derslerin en az %70’ine devam etmek zorundadır"
+              }
+            ]
           }
         ]
       },
@@ -64,7 +119,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamanız gerekir.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -72,7 +126,63 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "18/2",
-            "alinti": "kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl"
+            "ozet": "Kredili derslerinizi, seminer ile araştırma yöntemleri ve bilimsel etik dersini en çok dört yarıyılda, en az 3,00 genel ortalamayla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Ortalamaya yalnız başarılı dersleriniz girer; yükseltmek için bir dersi en fazla bir kez daha alabilirsiniz, son not geçerli olur.",
+              "2016-2017 Bahar yarıyılından önce kaydolduysanız seminer ile araştırma yöntemleri dersinde kendi döneminizin esasları geçerlidir.",
+              "Bir dersten başarılı sayılmak için en az BB (70 puan) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
+              "Derslerin en az %70'ine devam etmezseniz o dersten başarısız sayılırsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "18/2",
+                "alinti": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan veya Senato tarafından belirtilen en az genel not ortalamasını sağlayamayan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-a",
+                "alinti": "yüksek lisans derecesiyle kabul edilenler için 4 (dört) yarıyıl, lisans derecesiyle kabul edilenler için 6 (altı) yarıyıl sonunda en az 3.00/4.00 AGNO ile tamamlayamayan"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/4",
+                "alinti": "AGNO öğrencinin sadece başarılı olduğu dersler dikkate alınarak hesaplanır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/5",
+                "alinti": "Öğrenciler, AGNO’larını yükseltmek amacıyla başarılı oldukları dersi en fazla bir kez daha alabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/5",
+                "alinti": "Tekrarlanan derste önceki not ne olursa olsun, alınan son not geçerlidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "GM1/2",
+                "alinti": "2016-2017 Bahar yarıyılı öncesinde kayıt yaptırmış öğrenciler Seminer, Araştırma Yöntemleri ve Bilimsel Etik dersi hususlarında kaydoldukları dönemdeki senato esaslarına tabidirler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/2",
+                "alinti": "Bir dersten başarılı sayılabilmek için başarı notunun; yüksek lisans programlarında en az CB (2.50), doktora/sanatta yeterlik programlarında ise en az BB (3.00) olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/1",
+                "alinti": "BB 70-79"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/7",
+                "alinti": "teorik ve uygulamalı derslerin en az %70’ine devam etmek zorundadır"
+              }
+            ]
           }
         ]
       },
@@ -82,7 +192,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamanız gerekir.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -90,7 +199,63 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "18/2",
-            "alinti": "kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır"
+            "ozet": "Kredili derslerinizi, seminer ile araştırma yöntemleri ve bilimsel etik dersini en çok altı yarıyılda, en az 3,00 genel ortalamayla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Ortalamaya yalnız başarılı dersleriniz girer; yükseltmek için bir dersi en fazla bir kez daha alabilirsiniz, son not geçerli olur.",
+              "2016-2017 Bahar yarıyılından önce kaydolduysanız seminer ile araştırma yöntemleri dersinde kendi döneminizin esasları geçerlidir.",
+              "Bir dersten başarılı sayılmak için en az BB (70 puan) almalısınız; seminer ve bilimsel etik dersinde de sınır budur.",
+              "Derslerin en az %70'ine devam etmezseniz o dersten başarısız sayılırsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "18/2",
+                "alinti": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan veya Senato tarafından belirtilen en az genel not ortalamasını sağlayamayan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-a",
+                "alinti": "yüksek lisans derecesiyle kabul edilenler için 4 (dört) yarıyıl, lisans derecesiyle kabul edilenler için 6 (altı) yarıyıl sonunda en az 3.00/4.00 AGNO ile tamamlayamayan"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/4",
+                "alinti": "AGNO öğrencinin sadece başarılı olduğu dersler dikkate alınarak hesaplanır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/5",
+                "alinti": "Öğrenciler, AGNO’larını yükseltmek amacıyla başarılı oldukları dersi en fazla bir kez daha alabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/5",
+                "alinti": "Tekrarlanan derste önceki not ne olursa olsun, alınan son not geçerlidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "GM1/2",
+                "alinti": "2016-2017 Bahar yarıyılı öncesinde kayıt yaptırmış öğrenciler Seminer, Araştırma Yöntemleri ve Bilimsel Etik dersi hususlarında kaydoldukları dönemdeki senato esaslarına tabidirler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/2",
+                "alinti": "Bir dersten başarılı sayılabilmek için başarı notunun; yüksek lisans programlarında en az CB (2.50), doktora/sanatta yeterlik programlarında ise en az BB (3.00) olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "25/1",
+                "alinti": "BB 70-79"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/7",
+                "alinti": "teorik ve uygulamalı derslerin en az %70’ine devam etmek zorundadır"
+              }
+            ]
           }
         ]
       }
@@ -102,7 +267,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınızın normal süresi, bilimsel hazırlık hariç dört yarıyıldır.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -110,6 +274,7 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "6/1-a",
+            "ozet": "Programınızın normal süresi, bilimsel hazırlık hariç dört yarıyıldır.",
             "alinti": "Tezli yüksek lisans programları için normal süre 4 (dört) yarıyıl olup, en fazla 6 (altı) yarıyıldır."
           }
         ]
@@ -120,7 +285,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınızın normal süresi, bilimsel hazırlık hariç sekiz yarıyıldır.",
             "sayi": 8,
             "birim": "yariyil",
             "kod": null,
@@ -128,6 +292,7 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "6/1-c",
+            "ozet": "Programınızın normal süresi, bilimsel hazırlık hariç sekiz yarıyıldır.",
             "alinti": "Doktora/sanatta yeterlik programına tezli yüksek lisans derecesi ile kabul edilenler için normal süre 8 (sekiz) yarıyıl olup, en fazla 12 (on iki) yarıyıldır."
           }
         ]
@@ -138,7 +303,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınızın normal süresi, bilimsel hazırlık hariç on yarıyıldır.",
             "sayi": 10,
             "birim": "yariyil",
             "kod": null,
@@ -146,6 +310,7 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "6/1-ç",
+            "ozet": "Programınızın normal süresi, bilimsel hazırlık hariç on yarıyıldır.",
             "alinti": "Doktora/sanatta yeterlik programına lisans derecesi ile kabul edilenler için normal süre 10 (on) yarıyıl olup, en fazla 14 (on dört) yarıyıldır."
           }
         ]
@@ -158,7 +323,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en fazla altı yarıyılda bitirmeniz gerekir.",
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -166,7 +330,53 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "6/1-a",
-            "alinti": "Tezli yüksek lisans programları için normal süre 4 (dört) yarıyıl olup, en fazla 6 (altı) yarıyıldır."
+            "ozet": "Bilimsel hazırlık hariç, kaydolmadığınız dönemler de sayılarak programı en fazla altı yarıyılda, en az 2,50 ortalamayla bitirmelisiniz; bitiremezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bu süre içinde tez savunmanızı başarmış ve yayın şartını sağlamış olmalısınız.",
+              "İzinli yarıyıllarınızın süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
+              "Tez aşamasında afet ya da salgın hâlinde, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 2.5,
+            "alinti": "Tezli yüksek lisans programları için normal süre 4 (dört) yarıyıl olup, en fazla 6 (altı) yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/1",
+                "alinti": "(1) Öğrenim süresi, bilimsel hazırlıkta geçen süre hariç, kaydolunan programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın;"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/1",
+                "alinti": "(1) Program için tanımlanan azami süreler sonunda başarısız olan veya programı tamamlayamayan öğrencinin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-a",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 2.50/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/2",
+                "alinti": "(2) İlgili lisansüstü program için Madde 41’de belirtilen yayın şartının sağlanmış olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/2",
+                "alinti": "(2) İzinli sayılan yarıyılların öğrenim sürelerine dâhil edilip edilmeyeceği, EYK tarafından belirlenir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "36/6",
+                "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "31/4",
+                "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -176,7 +386,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en fazla on iki yarıyılda bitirmeniz gerekir.",
             "sayi": 12,
             "birim": "yariyil",
             "kod": null,
@@ -184,7 +393,59 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "6/1-c",
-            "alinti": "Doktora/sanatta yeterlik programına tezli yüksek lisans derecesi ile kabul edilenler için normal süre 8 (sekiz) yarıyıl olup, en fazla 12 (on iki) yarıyıldır."
+            "ozet": "Bilimsel hazırlık hariç, kaydolmadığınız dönemler de sayılarak programı en fazla on iki yarıyılda, en az 3,00 ortalamayla bitirmelisiniz; bitiremezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bu süre içinde tez savunmanızı başarmış ve yayın şartını sağlamış olmalısınız.",
+              "Yayın şartı yüzünden kaydınız silinirse aynı danışman, program ve konuyla döndüğünüzde ders, yeterlik ve tez öneriniz sayılabilir.",
+              "İzinli yarıyıllarınızın süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
+              "Tez aşamasında afet ya da salgın hâlinde, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Doktora/sanatta yeterlik programına tezli yüksek lisans derecesi ile kabul edilenler için normal süre 8 (sekiz) yarıyıl olup, en fazla 12 (on iki) yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/1",
+                "alinti": "(1) Öğrenim süresi, bilimsel hazırlıkta geçen süre hariç, kaydolunan programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın;"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/1",
+                "alinti": "(1) Program için tanımlanan azami süreler sonunda başarısız olan veya programı tamamlayamayan öğrencinin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-c",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 3.00/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/2",
+                "alinti": "(2) İlgili lisansüstü program için Madde 41’de belirtilen yayın şartının sağlanmış olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "27/3",
+                "alinti": "(3) Doktora/sanatta yeterlik programlarından mezuniyet yayın şartını sağlayamama nedeniyle azami süre sonunda kaydı silinen öğrencilerin, aynı danışman tarafından verilen kabul mektubu ile aynı programa kaydolması ve aynı konuda devam etmesi durumunda"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/2",
+                "alinti": "(2) İzinli sayılan yarıyılların öğrenim sürelerine dâhil edilip edilmeyeceği, EYK tarafından belirlenir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "36/6",
+                "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "31/4",
+                "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+              }
+            ]
           }
         ]
       },
@@ -194,7 +455,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınızı, kayıt yaptırmadığınız dönemler de sayılarak en fazla on dört yarıyılda bitirmeniz gerekir.",
             "sayi": 14,
             "birim": "yariyil",
             "kod": null,
@@ -202,7 +462,59 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "6/1-ç",
-            "alinti": "Doktora/sanatta yeterlik programına lisans derecesi ile kabul edilenler için normal süre 10 (on) yarıyıl olup, en fazla 14 (on dört) yarıyıldır."
+            "ozet": "Bilimsel hazırlık hariç, kaydolmadığınız dönemler de sayılarak programı en fazla on dört yarıyılda, en az 3,00 ortalamayla bitirmelisiniz; bitiremezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Bu süre içinde tez savunmanızı başarmış ve yayın şartını sağlamış olmalısınız.",
+              "Yayın şartı yüzünden kaydınız silinirse aynı danışman, program ve konuyla döndüğünüzde ders, yeterlik ve tez öneriniz sayılabilir.",
+              "İzinli yarıyıllarınızın süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
+              "Tez aşamasında afet ya da salgın hâlinde, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre izin dışında uzatılmaz. Bitiremezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Doktora/sanatta yeterlik programına lisans derecesi ile kabul edilenler için normal süre 10 (on) yarıyıl olup, en fazla 14 (on dört) yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/1",
+                "alinti": "(1) Öğrenim süresi, bilimsel hazırlıkta geçen süre hariç, kaydolunan programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın;"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/1",
+                "alinti": "(1) Program için tanımlanan azami süreler sonunda başarısız olan veya programı tamamlayamayan öğrencinin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-c",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 3.00/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/2",
+                "alinti": "(2) İlgili lisansüstü program için Madde 41’de belirtilen yayın şartının sağlanmış olması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "27/3",
+                "alinti": "(3) Doktora/sanatta yeterlik programlarından mezuniyet yayın şartını sağlayamama nedeniyle azami süre sonunda kaydı silinen öğrencilerin, aynı danışman tarafından verilen kabul mektubu ile aynı programa kaydolması ve aynı konuda devam etmesi durumunda"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/2",
+                "alinti": "(2) İzinli sayılan yarıyılların öğrenim sürelerine dâhil edilip edilmeyeceği, EYK tarafından belirlenir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "36/6",
+                "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "31/4",
+                "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+              }
+            ]
           }
         ]
       }
@@ -214,7 +526,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar enstitüye önerilir.",
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -222,6 +533,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "9/1",
+            "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar enstitüye önerilir.",
             "alinti": "bir tez danışmanı en geç birinci yarıyılın sonuna, öğrencinin danışmanıyla beraber belirlediği tez konusu ise en geç ikinci yarıyılın sonuna kadar enstitüye önerilir"
           }
         ]
@@ -232,7 +544,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -240,6 +551,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "19/1",
+            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "alinti": "tez danışmanı ile birlikte tez konusu ve tez başlığı en geç ikinci yarıyılın sonuna kadar enstitüye önerilir"
           }
         ]
@@ -250,7 +562,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -258,6 +569,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "19/1",
+            "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "alinti": "tez danışmanı ile birlikte tez konusu ve tez başlığı en geç ikinci yarıyılın sonuna kadar enstitüye önerilir"
           }
         ]
@@ -270,7 +582,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Danışmanınızla belirlediğiniz tez konusu en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -278,6 +589,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "9/1",
+            "ozet": "Danışmanınızla belirlediğiniz tez konusu en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "alinti": "öğrencinin danışmanıyla beraber belirlediği tez konusu ise en geç ikinci yarıyılın sonuna kadar enstitüye önerilir"
           }
         ]
@@ -288,7 +600,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez konunuz ve tez başlığınız en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -296,6 +607,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "19/1",
+            "ozet": "Tez konunuz ve tez başlığınız en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "alinti": "tez danışmanı ile birlikte tez konusu ve tez başlığı en geç ikinci yarıyılın sonuna kadar enstitüye önerilir"
           }
         ]
@@ -306,7 +618,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez konunuz ve tez başlığınız en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -314,6 +625,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "19/1",
+            "ozet": "Tez konunuz ve tez başlığınız en geç ikinci yarıyılın sonuna kadar enstitüye önerilir.",
             "alinti": "tez danışmanı ile birlikte tez konusu ve tez başlığı en geç ikinci yarıyılın sonuna kadar enstitüye önerilir"
           }
         ]
@@ -330,7 +642,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmanız gerekir.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -338,7 +649,58 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "22/1",
-            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmalısınız. İki kez başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Süresinde yazılı öneri vermez ya da geçerli mazeretiniz olmadan savunmaya girmezseniz başarısız sayılırsınız.",
+              "Yazılı önerinizi savunmadan en az on beş gün önce komiteye iletmelisiniz.",
+              "Düzeltme istenirse bir ay süreniz vardır; sonunda kabul ya da ret kararı verilir.",
+              "Reddedilirse aynı danışmanla üç ay, danışman ve tez konusunu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+              "Öneriniz kabul edildikten sonra konunuz değişirse üç ay, danışmanınız da değişirse altı ay içinde yeniden savunursunuz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/3",
+                "alinti": "Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "32/5",
+                "alinti": "Tez öneri aşamasında iki defa başarısız bulunan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "32/4",
+                "alinti": "(4) Süresi içerisinde tez önerisini yazılı olarak vermeyen, savunma yapmayan veya tez önerisi reddedilen öğrenci, tez öneri savunmasından başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/5",
+                "alinti": "(5) Geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede tez önerisi savunmasına girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/2",
+                "alinti": "Düzeltme için bir ay süre verilir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/3",
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "32/6",
+                "alinti": "aynı danışman ile 3 (üç) ay içinde, tez konusu ile birlikte danışmanını da değiştirmesi durumunda ise 6 (altı) ay içinde yeniden tez öneri savunmasına alınır."
+              }
+            ]
           }
         ]
       },
@@ -348,7 +710,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmanız gerekir.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -356,7 +717,58 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "22/1",
-            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+            "ozet": "Yeterlik sınavını başardıktan sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunmalısınız. İki kez başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Süresinde yazılı öneri vermez ya da geçerli mazeretiniz olmadan savunmaya girmezseniz başarısız sayılırsınız.",
+              "Yazılı önerinizi savunmadan en az on beş gün önce komiteye iletmelisiniz.",
+              "Düzeltme istenirse bir ay süreniz vardır; sonunda kabul ya da ret kararı verilir.",
+              "Reddedilirse aynı danışmanla üç ay, danışman ve tez konusunu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+              "Öneriniz kabul edildikten sonra konunuz değişirse üç ay, danışmanınız da değişirse altı ay içinde yeniden savunursunuz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/3",
+                "alinti": "Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "32/5",
+                "alinti": "Tez öneri aşamasında iki defa başarısız bulunan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "32/4",
+                "alinti": "(4) Süresi içerisinde tez önerisini yazılı olarak vermeyen, savunma yapmayan veya tez önerisi reddedilen öğrenci, tez öneri savunmasından başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/5",
+                "alinti": "(5) Geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede tez önerisi savunmasına girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/2",
+                "alinti": "Düzeltme için bir ay süre verilir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/3",
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "32/6",
+                "alinti": "aynı danışman ile 3 (üç) ay içinde, tez konusu ile birlikte danışmanını da değiştirmesi durumunda ise 6 (altı) ay içinde yeniden tez öneri savunmasına alınır."
+              }
+            ]
           }
         ]
       }
@@ -368,7 +780,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi zorunludur; dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -376,12 +787,20 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "8/2-a",
-            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan yirmi bir krediden az olmamak koşuluyla en az yedi ders ile seminer dersi, araştırma yöntemleri ve bilimsel etik dersini başarıyla tamamlayamamak"
+            "ozet": "Seminer dersi zorunludur; dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan yirmi bir krediden az olmamak koşuluyla en az yedi ders ile seminer dersi, araştırma yöntemleri ve bilimsel etik dersini başarıyla tamamlayamamak",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "8/2",
+                "alinti": "(2) Aşağıdaki durumlarda öğrencinin ilişiği kesilir:"
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersine en erken ikinci yarıyılda kaydolabilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -393,6 +812,7 @@
             },
             "kaynak": "ytu-esaslar",
             "madde": "22/2",
+            "ozet": "Seminer dersine en erken ikinci yarıyılda kaydolabilirsiniz.",
             "alinti": "Seminer dersine en erken ikinci yarıyılda kaydolunabilir."
           }
         ],
@@ -409,7 +829,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi zorunludur; yeterlik sınavı, kredili derslerini ve seminer dersini tamamlayan öğrencilere yapılır.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -417,12 +836,25 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "20/1",
-            "alinti": "Yeterlik sınavı, kredili derslerini ve seminer dersini tamamlayan öğrencinin"
+            "ozet": "Seminer dersi zorunludur; dört yarıyıl sonuna kadar tamamlamazsanız ilişiğiniz kesilir. Seminer dersini tamamlamadan yeterlik sınavına giremezsiniz.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Yeterlik sınavı, kredili derslerini ve seminer dersini tamamlayan öğrencinin",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-a",
+                "alinti": "Öğrenimi süresince Madde 19’da belirtilen kredili, kredisiz ders yükünü; yüksek lisans derecesiyle kabul edilenler için 4 (dört) yarıyıl"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5",
+                "alinti": "öğrencilerin üniversite ile ilişiği kesilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersine en erken ikinci yarıyılda kaydolabilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -434,6 +866,7 @@
             },
             "kaynak": "ytu-esaslar",
             "madde": "22/2",
+            "ozet": "Seminer dersine en erken ikinci yarıyılda kaydolabilirsiniz.",
             "alinti": "Seminer dersine en erken ikinci yarıyılda kaydolunabilir."
           }
         ],
@@ -450,7 +883,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersi zorunludur; yeterlik sınavı, kredili derslerini ve seminer dersini tamamlayan öğrencilere yapılır.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -458,12 +890,25 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "20/1",
-            "alinti": "Yeterlik sınavı, kredili derslerini ve seminer dersini tamamlayan öğrencinin"
+            "ozet": "Seminer dersi zorunludur; altı yarıyıl sonuna kadar tamamlamazsanız ilişiğiniz kesilir. Seminer dersini tamamlamadan yeterlik sınavına giremezsiniz.",
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Yeterlik sınavı, kredili derslerini ve seminer dersini tamamlayan öğrencinin",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-a",
+                "alinti": "lisans derecesiyle kabul edilenler için 6 (altı) yarıyıl sonunda"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5",
+                "alinti": "öğrencilerin üniversite ile ilişiği kesilir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dersine en erken ikinci yarıyılda kaydolabilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -475,6 +920,7 @@
             },
             "kaynak": "ytu-esaslar",
             "madde": "22/2",
+            "ozet": "Seminer dersine en erken ikinci yarıyılda kaydolabilirsiniz.",
             "alinti": "Seminer dersine en erken ikinci yarıyılda kaydolunabilir."
           }
         ],
@@ -493,7 +939,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -501,6 +946,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "7/2",
+            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
             "alinti": "toplam yirmi bir krediden az olmamak koşuluyla en az yedi ders ile seminer dersi"
           }
         ]
@@ -511,7 +957,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -519,6 +964,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "16/2",
+            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi altmış 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer"
           }
         ]
@@ -529,7 +975,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "En az kırk iki kredilik ders almanız gerekir.",
             "sayi": 42,
             "birim": "kredi",
             "kod": null,
@@ -537,6 +982,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "16/2",
+            "ozet": "En az kırk iki kredilik ders almanız gerekir.",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders"
           }
         ]
@@ -549,7 +995,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -557,7 +1002,30 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "7/2",
-            "alinti": "toplam yirmi bir krediden az olmamak koşuluyla en az yedi ders ile seminer dersi"
+            "ozet": "Seminer ile araştırma yöntemleri ve bilimsel etik dersi dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Bu derslerin en az dördü kendi anabilim dalınızın müfredatından olmalıdır.",
+              "Başka anabilim dalı ve üniversitelerden toplam en fazla üç ders sayılır; bunların en fazla ikisi başka üniversiteden olabilir.",
+              "En çok iki ders, lisansta almadığınız lisans derslerinden olabilir."
+            ],
+            "alinti": "toplam yirmi bir krediden az olmamak koşuluyla en az yedi ders ile seminer dersi",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/5",
+                "alinti": "Bilimsel Etik ile Seminer dersi haricindeki 7 (yedi) dersin en az 4 (dört)’ü, öğrencinin kayıtlı olduğu anabilim dalı müfredatında bulunan derslerden oluşur."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/6",
+                "alinti": "(6) Diğer Anabilim/Anasanat Dalında veya diğer yükseköğretim kurumlarında verilen lisansüstü derslerden en fazla 3 (üç), lisans derecesi ile kabul edilmiş doktora öğrencileri için en fazla 6 (altı) ders"
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "7/4",
+                "alinti": "diğer yükseköğretim kurumlarında verilmekte olan derslerden en fazla iki ders, ders yüküne saydırılabilir."
+              }
+            ]
           }
         ]
       },
@@ -567,7 +1035,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -575,7 +1042,30 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "16/2",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi altmış 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer"
+            "ozet": "Seminer ile araştırma yöntemleri ve bilimsel etik dersi dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Bu derslerin en az dördü kendi anabilim dalınızın müfredatından olmalıdır.",
+              "Başka anabilim dalı ve üniversitelerden toplam en fazla üç ders sayılır; bunların en fazla ikisi başka üniversiteden olabilir.",
+              "Lisans dersleri ders yükünüze sayılmaz."
+            ],
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi altmış 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/5",
+                "alinti": "Bilimsel Etik ile Seminer dersi haricindeki 7 (yedi) dersin en az 4 (dört)’ü, öğrencinin kayıtlı olduğu anabilim dalı müfredatında bulunan derslerden oluşur."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/6",
+                "alinti": "(6) Diğer Anabilim/Anasanat Dalında veya diğer yükseköğretim kurumlarında verilen lisansüstü derslerden en fazla 3 (üç), lisans derecesi ile kabul edilmiş doktora öğrencileri için en fazla 6 (altı) ders"
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "16/3",
+                "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders seçilebilir."
+              }
+            ]
           }
         ]
       },
@@ -585,7 +1075,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Seminer dışında en az on dört ders almanız gerekir.",
             "sayi": 14,
             "birim": "ders",
             "kod": null,
@@ -593,7 +1082,30 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "16/2",
-            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders"
+            "ozet": "Seminer ile araştırma yöntemleri ve bilimsel etik dersi dışında en az on dört ders almanız gerekir.",
+            "kosullar": [
+              "Bu derslerin en az sekizi kendi anabilim dalınızın müfredatından olmalıdır.",
+              "Başka anabilim dalı ve üniversitelerden toplam en fazla altı ders sayılır; bunların en fazla dördü başka üniversiteden olabilir.",
+              "Lisans dersleri ders yükünüze sayılmaz."
+            ],
+            "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/5",
+                "alinti": "14 (on dört) dersin en az 8 (sekiz)’i öğrencinin kayıtlı olduğu anabilim dalı müfredatında bulunan derslerden oluşur."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "19/6",
+                "alinti": "(6) Diğer Anabilim/Anasanat Dalında veya diğer yükseköğretim kurumlarında verilen lisansüstü derslerden en fazla 3 (üç), lisans derecesi ile kabul edilmiş doktora öğrencileri için en fazla 6 (altı) ders"
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "16/3",
+                "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders seçilebilir."
+              }
+            ]
           }
         ]
       }
@@ -605,7 +1117,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınız toplam en az 120 AKTS kredisinden oluşur.",
             "sayi": 120,
             "birim": "akts",
             "kod": null,
@@ -613,6 +1124,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "7/2",
+            "ozet": "Programınız toplam en az 120 AKTS kredisinden oluşur.",
             "alinti": "bir eğitim-öğretim dönemi 60 AKTS kredisinden az olmamak koşuluyla toplam en az 120 AKTS kredisinden oluşur"
           }
         ]
@@ -623,7 +1135,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınız en az 240 AKTS kredisinden oluşur.",
             "sayi": 240,
             "birim": "akts",
             "kod": null,
@@ -631,6 +1142,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "16/2",
+            "ozet": "Programınız en az 240 AKTS kredisinden oluşur.",
             "alinti": "yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur"
           }
         ]
@@ -641,7 +1153,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Programınız toplam en az 300 AKTS kredisinden oluşur.",
             "sayi": 300,
             "birim": "akts",
             "kod": null,
@@ -649,6 +1160,7 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "16/2",
+            "ozet": "Programınız toplam en az 300 AKTS kredisinden oluşur.",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders, seminer dersi, araştırma yöntemleri ve bilimsel etik dersi, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur"
           }
         ]
@@ -665,7 +1177,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmeniz zorunludur.",
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -673,7 +1184,57 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "20/2",
-            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz; girmezseniz başarısız sayılırsınız. İkinci kez başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınava girmek için kredili derslerinizi ve seminer dersini tamamlamış olmalısınız.",
+              "Yazılıdan en az 70, sözlüden en az 50, ikisinin ortalamasında en az 70 puan gerekir; yazılıyı geçemezseniz sözlüye giremezsiniz.",
+              "Başarısız olursanız bir sonraki sınav döneminde yeniden başvurun; başvurmaz ya da girmezseniz ikinci kez başarısız sayılırsınız.",
+              "Sınavı geçseniz de jüri ek ders isteyebilir; enstitü kararıyla belirlenen bu dersleri başarmak zorundasınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "20/1",
+                "alinti": "Yeterlik sınavı, kredili derslerini ve seminer dersini tamamlayan öğrencinin"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/5",
+                "alinti": "Sınava girmeyen öğrenci başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/6",
+                "alinti": "Yeterlik sınavında ikinci kez başarısız olan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/11",
+                "alinti": "(11) Öğrenci yeterlik yazılı sınavından en az 70/100 puan almalıdır. Yeterlik yazılı sınavdan başarılı olamayan öğrenci sözlü sınava giremez."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/12",
+                "alinti": "(12) Yeterlik sözlü sınavından en az 50/100 puan alınmalıdır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/13",
+                "alinti": "(13) Yeterlik yazılı ve sözlü sınav aritmetik ortalaması en az 70/100 puan olmalıdır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/15",
+                "alinti": "Başvuru yapmayan veya sınava girmeyen öğrenci yeterlik sınavından ikinci kez başarısız sayılır. İkinci kez başarısız olan öğrencinin ilgili program ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "20/6",
+                "alinti": "Öğrenci, enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+              }
+            ]
           }
         ]
       },
@@ -683,7 +1244,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmeniz zorunludur.",
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -691,7 +1251,57 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "20/2",
-            "alinti": "lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır"
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz; girmezseniz başarısız sayılırsınız. İkinci kez başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınava girmek için kredili derslerinizi ve seminer dersini tamamlamış olmalısınız.",
+              "Yazılıdan en az 70, sözlüden en az 50, ikisinin ortalamasında en az 70 puan gerekir; yazılıyı geçemezseniz sözlüye giremezsiniz.",
+              "Başarısız olursanız bir sonraki sınav döneminde yeniden başvurun; başvurmaz ya da girmezseniz ikinci kez başarısız sayılırsınız.",
+              "Sınavı geçseniz de jüri ek ders isteyebilir; enstitü kararıyla belirlenen bu dersleri başarmak zorundasınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "20/1",
+                "alinti": "Yeterlik sınavı, kredili derslerini ve seminer dersini tamamlayan öğrencinin"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/5",
+                "alinti": "Sınava girmeyen öğrenci başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/6",
+                "alinti": "Yeterlik sınavında ikinci kez başarısız olan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/11",
+                "alinti": "(11) Öğrenci yeterlik yazılı sınavından en az 70/100 puan almalıdır. Yeterlik yazılı sınavdan başarılı olamayan öğrenci sözlü sınava giremez."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/12",
+                "alinti": "(12) Yeterlik sözlü sınavından en az 50/100 puan alınmalıdır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/13",
+                "alinti": "(13) Yeterlik yazılı ve sözlü sınav aritmetik ortalaması en az 70/100 puan olmalıdır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "31/15",
+                "alinti": "Başvuru yapmayan veya sınava girmeyen öğrenci yeterlik sınavından ikinci kez başarısız sayılır. İkinci kez başarısız olan öğrencinin ilgili program ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "20/6",
+                "alinti": "Öğrenci, enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+              }
+            ]
           }
         ]
       }
@@ -707,7 +1317,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez öneriniz kabul edildikten sonra tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık aralarında birer kez, yılda iki kez toplanır.",
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -715,7 +1324,47 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "22/4",
-            "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez toplanır"
+            "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık arasında birer kez toplanır. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalısınız.",
+              "Raporu süresinde vermezseniz başarısız sayılırsınız.",
+              "O dönem ders kaydı yaptırmazsanız tez izleme raporu veremez ve başarısız sayılırsınız.",
+              "Mazeretiniz olursa on beş gün içinde dilekçeyle başvurun; kurul kararıyla o dönemin raporundan muaf tutulabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez toplanır",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/4",
+                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/4",
+                "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "33/4",
+                "alinti": "(4) Süresi içerisinde tez çalışmasının gelişimi ile ilgili yazılı bir rapor sunmayan veya değerlendirme raporu Enstitüye iletilmeyen öğrenci, tez izleme raporundan başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "33/4",
+                "alinti": "öğrenci ilgili dönem tez izleme raporundan muaf tutulabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "17/3",
+                "alinti": "Bu dönem içerisinde öğrenci mezuniyet başvurusunda bulunamaz, tez izleme raporu veremez ve başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "33/4",
+                "alinti": "mazeretin oluştuğu tarihten itibaren en geç 15 (on beş gün) içinde"
+              }
+            ]
           }
         ]
       },
@@ -725,7 +1374,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tez öneriniz kabul edildikten sonra tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık aralarında birer kez, yılda iki kez toplanır.",
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -733,7 +1381,47 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "22/4",
-            "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez toplanır"
+            "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık arasında birer kez toplanır. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalısınız.",
+              "Raporu süresinde vermezseniz başarısız sayılırsınız.",
+              "O dönem ders kaydı yaptırmazsanız tez izleme raporu veremez ve başarısız sayılırsınız.",
+              "Mazeretiniz olursa on beş gün içinde dilekçeyle başvurun; kurul kararıyla o dönemin raporundan muaf tutulabilirsiniz."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez toplanır",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/4",
+                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "22/4",
+                "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "33/4",
+                "alinti": "(4) Süresi içerisinde tez çalışmasının gelişimi ile ilgili yazılı bir rapor sunmayan veya değerlendirme raporu Enstitüye iletilmeyen öğrenci, tez izleme raporundan başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "33/4",
+                "alinti": "öğrenci ilgili dönem tez izleme raporundan muaf tutulabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "17/3",
+                "alinti": "Bu dönem içerisinde öğrenci mezuniyet başvurusunda bulunamaz, tez izleme raporu veremez ve başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "33/4",
+                "alinti": "mazeretin oluştuğu tarihten itibaren en geç 15 (on beş gün) içinde"
+              }
+            ]
           }
         ]
       }
@@ -749,7 +1437,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Mezun olabilmeniz için en az üç tez izleme raporu sunmanız ve bunların başarılı bulunması gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -757,6 +1444,7 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "40/1-d",
+            "ozet": "Mezun olabilmeniz için en az üç tez izleme raporu sunmanız ve bunların başarılı bulunması gerekir.",
             "alinti": "Doktora/sanatta yeterlik programları için en az 3 (üç) tez izleme raporunun sunulması ve başarılı bulunması gerekir."
           }
         ]
@@ -767,7 +1455,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Mezun olabilmeniz için en az üç tez izleme raporu sunmanız ve bunların başarılı bulunması gerekir.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -775,6 +1462,7 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "40/1-d",
+            "ozet": "Mezun olabilmeniz için en az üç tez izleme raporu sunmanız ve bunların başarılı bulunması gerekir.",
             "alinti": "Doktora/sanatta yeterlik programları için en az 3 (üç) tez izleme raporunun sunulması ve başarılı bulunması gerekir."
           }
         ]
@@ -787,7 +1475,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Mezuniyet için danışmanınızla tezden üretilmiş bir çalışma gerekir; hakemli dergide makale, patent/faydalı model/tasarım belgesi veya hakemli etkinlikte bildiriden en az biri yeterlidir.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -799,7 +1486,41 @@
             },
             "kaynak": "ytu-esaslar",
             "madde": "41/1",
-            "alinti": "Yüksek lisans mezuniyeti için aşağıdaki yayın şartlarından en az birinin sağlanması ve ilgili bilimsel çalışmanın öğrencinin tez danışmanı ile birlikte tezden üretilmiş olması gerekmektedir."
+            "ozet": "Mezuniyet için danışmanınızla birlikte, tezden üretilmiş en az bir çalışma gerekir: makale, patent/faydalı model/endüstriyel tasarım belgesi ya da hakemli etkinlikte sunulmuş bildiri.",
+            "kosullar": [
+              "Makale, YTÜ dergilerinde ya da ulusal/uluslararası hakemli dergilerde yayımlanmış ya da yayına kabul edilmiş olmalı.",
+              "Patent, faydalı model ya da endüstriyel tasarım belgeniz kabul edilmiş olmalı.",
+              "Bildiri sözlü ya da poster olarak sunulmuş olmalı.",
+              "Jüri yayınların tezden üretilmediğine karar verirse savunmaya alınmaz, başarısız sayılırsınız."
+            ],
+            "alinti": "Yüksek lisans mezuniyeti için aşağıdaki yayın şartlarından en az birinin sağlanması ve ilgili bilimsel çalışmanın öğrencinin tez danışmanı ile birlikte tezden üretilmiş olması gerekmektedir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/1",
+                "alinti": "a) YTÜ dergilerinde yayımlanmış/yayına kabul edilmiş en az bir"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/1",
+                "alinti": "b) Ulusal/uluslararası hakemli dergilerde yayımlanmış/yayına"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/1",
+                "alinti": "c) Kabul edilmiş patent/faydalı model/endüstriyel tasarım"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/1",
+                "alinti": "ç) Ulusal/uluslararası hakemli etkinliklerde sözlü/poster olarak"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              }
+            ]
           }
         ],
         "eksikler": [
@@ -815,7 +1536,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "İkisi de gerekir: bildiri, patent/tasarım belgesi ya da teknopark şirketi; ayrıca SCOPUS Q1 ya da SCI, SCI-E, SSCI, AHCI dergisinde yayımlanmış makale. Çalışmalar tezden üretilmiş olmalıdır.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -827,12 +1547,52 @@
             },
             "kaynak": "ytu-esaslar",
             "madde": "41/2",
-            "alinti": "Doktora/sanatta yeterlik öğrencilerinin mezun olması için tezden üretilmiş ve danışmanı ile birlikte yapılmış çalışmalarıyla aşağıdaki koşulların hepsini sağlaması gerekmektedir."
+            "ozet": "Mezuniyet için ikisi de gerekir: hakemli etkinlikte bildiri, patent/tasarım belgesi ya da teknopark şirketi; ayrıca SCOPUS Q1 ya da SCI, SCI-E, SSCI, AHCI'de taranan dergide yayımlanmış makale.",
+            "kosullar": [
+              "Çalışmalar tezden üretilmiş ve danışmanınızla birlikte yapılmış olmalı.",
+              "Bildiri sözlü sunulmuş ve bildiri kitapçığında basılmış olmalı.",
+              "Patent, faydalı model ya da endüstriyel tasarım belgesi kabul edilmiş, şirketiniz Teknoloji Geliştirme Bölgesinde kurulmuş olmalı.",
+              "Danışmanınız onaylarsa patent/tasarım belgesi ya da şirket koşulunda danışmansız yapılan çalışma da kabul edilebilir.",
+              "Jüri yayınların tezden üretilmediğine karar verirse savunmaya alınmaz, başarısız sayılırsınız.",
+              "11.12.2025 değişikliğinden sonra kaydolanlara uygulanır; daha önce kaydolduysanız kendi döneminizin yayın şartı geçerlidir."
+            ],
+            "alinti": "Doktora/sanatta yeterlik öğrencilerinin mezun olması için tezden üretilmiş ve danışmanı ile birlikte yapılmış çalışmalarıyla aşağıdaki koşulların hepsini sağlaması gerekmektedir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2",
+                "alinti": "Danışmanın onayı olması şartıyla aşağıda a) bendinde yer alan “patent/faydalı model/endüstriyel tasarımı belgesi veya Teknoloji Geliştirme Bölgelerinde kurulmuş şirket sahibi olmak” koşulları için danışman hariç yapılan çalışmalar da kabul edilebilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-a",
+                "alinti": "a) Ulusal/uluslararası hakemli etkinliklerde sözlü sunumu"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-a",
+                "alinti": "yapılmış ve bildiri kitapçığında basılmış bildiri veya kabul"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-b",
+                "alinti": "b) SCOPUS'ta Q1 çeyrekliğinde taranan dergilerde veya SCI,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "GM1/3",
+                "alinti": "(3) Öğrenciler, mezuniyet yayın şartı hususlarında kaydoldukları dönemdeki senato esaslarına tabiidir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "İkisi de gerekir: bildiri, patent/tasarım belgesi ya da teknopark şirketi; ayrıca SCOPUS, SCI, SCI-E, SSCI, AHCI ya da ESCI dergisinde yayımlanmış makale. Çalışmalar tezden üretilmiş olmalıdır.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -844,7 +1604,48 @@
             },
             "kaynak": "ytu-esaslar",
             "madde": "41/2",
-            "alinti": "Doktora/sanatta yeterlik öğrencilerinin mezun olması için tezden üretilmiş ve danışmanı ile birlikte yapılmış çalışmalarıyla aşağıdaki koşulların hepsini sağlaması gerekmektedir."
+            "ozet": "Mezuniyet için ikisi de gerekir: hakemli etkinlikte bildiri, patent/tasarım belgesi ya da teknopark şirketi; ayrıca SCOPUS, SCI, SCI-E, SSCI, AHCI ya da ESCI'de taranan dergide yayımlanmış makale.",
+            "kosullar": [
+              "Çalışmalar tezden üretilmiş ve danışmanınızla birlikte yapılmış olmalı.",
+              "Bildiri sözlü sunulmuş ve bildiri kitapçığında basılmış olmalı.",
+              "Patent, faydalı model ya da endüstriyel tasarım belgesi kabul edilmiş, şirketiniz Teknoloji Geliştirme Bölgesinde kurulmuş olmalı.",
+              "Danışmanınız onaylarsa patent/tasarım belgesi ya da şirket koşulunda danışmansız yapılan çalışma da kabul edilebilir.",
+              "Jüri yayınların tezden üretilmediğine karar verirse savunmaya alınmaz, başarısız sayılırsınız.",
+              "11.12.2025 değişikliğinden sonra kaydolanlara uygulanır; daha önce kaydolduysanız kendi döneminizin yayın şartı geçerlidir."
+            ],
+            "alinti": "Doktora/sanatta yeterlik öğrencilerinin mezun olması için tezden üretilmiş ve danışmanı ile birlikte yapılmış çalışmalarıyla aşağıdaki koşulların hepsini sağlaması gerekmektedir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2",
+                "alinti": "Danışmanın onayı olması şartıyla aşağıda a) bendinde yer alan “patent/faydalı model/endüstriyel tasarımı belgesi veya Teknoloji Geliştirme Bölgelerinde kurulmuş şirket sahibi olmak” koşulları için danışman hariç yapılan çalışmalar da kabul edilebilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-a",
+                "alinti": "a) Ulusal/uluslararası hakemli etkinliklerde sözlü sunumu"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-a",
+                "alinti": "yapılmış ve bildiri kitapçığında basılmış bildiri veya kabul"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-b",
+                "alinti": "b) SCOPUS veya SCI, SCI-E, SSCI, AHCI, ESCI veri tabanında taranan dergilerde makale yayımlamış olmak."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "GM1/3",
+                "alinti": "(3) Öğrenciler, mezuniyet yayın şartı hususlarında kaydoldukları dönemdeki senato esaslarına tabiidir."
+              }
+            ]
           }
         ],
         "eksikler": [
@@ -860,7 +1661,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "İkisi de gerekir: bildiri, patent/tasarım belgesi ya da teknopark şirketi; ayrıca SCOPUS Q1 ya da SCI, SCI-E, SSCI, AHCI dergisinde yayımlanmış makale. Çalışmalar tezden üretilmiş olmalıdır.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -872,12 +1672,52 @@
             },
             "kaynak": "ytu-esaslar",
             "madde": "41/2",
-            "alinti": "Doktora/sanatta yeterlik öğrencilerinin mezun olması için tezden üretilmiş ve danışmanı ile birlikte yapılmış çalışmalarıyla aşağıdaki koşulların hepsini sağlaması gerekmektedir."
+            "ozet": "Mezuniyet için ikisi de gerekir: hakemli etkinlikte bildiri, patent/tasarım belgesi ya da teknopark şirketi; ayrıca SCOPUS Q1 ya da SCI, SCI-E, SSCI, AHCI'de taranan dergide yayımlanmış makale.",
+            "kosullar": [
+              "Çalışmalar tezden üretilmiş ve danışmanınızla birlikte yapılmış olmalı.",
+              "Bildiri sözlü sunulmuş ve bildiri kitapçığında basılmış olmalı.",
+              "Patent, faydalı model ya da endüstriyel tasarım belgesi kabul edilmiş, şirketiniz Teknoloji Geliştirme Bölgesinde kurulmuş olmalı.",
+              "Danışmanınız onaylarsa patent/tasarım belgesi ya da şirket koşulunda danışmansız yapılan çalışma da kabul edilebilir.",
+              "Jüri yayınların tezden üretilmediğine karar verirse savunmaya alınmaz, başarısız sayılırsınız.",
+              "11.12.2025 değişikliğinden sonra kaydolanlara uygulanır; daha önce kaydolduysanız kendi döneminizin yayın şartı geçerlidir."
+            ],
+            "alinti": "Doktora/sanatta yeterlik öğrencilerinin mezun olması için tezden üretilmiş ve danışmanı ile birlikte yapılmış çalışmalarıyla aşağıdaki koşulların hepsini sağlaması gerekmektedir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2",
+                "alinti": "Danışmanın onayı olması şartıyla aşağıda a) bendinde yer alan “patent/faydalı model/endüstriyel tasarımı belgesi veya Teknoloji Geliştirme Bölgelerinde kurulmuş şirket sahibi olmak” koşulları için danışman hariç yapılan çalışmalar da kabul edilebilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-a",
+                "alinti": "a) Ulusal/uluslararası hakemli etkinliklerde sözlü sunumu"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-a",
+                "alinti": "yapılmış ve bildiri kitapçığında basılmış bildiri veya kabul"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-b",
+                "alinti": "b) SCOPUS'ta Q1 çeyrekliğinde taranan dergilerde veya SCI,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "GM1/3",
+                "alinti": "(3) Öğrenciler, mezuniyet yayın şartı hususlarında kaydoldukları dönemdeki senato esaslarına tabiidir."
+              }
+            ]
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "İkisi de gerekir: bildiri, patent/tasarım belgesi ya da teknopark şirketi; ayrıca SCOPUS, SCI, SCI-E, SSCI, AHCI ya da ESCI dergisinde yayımlanmış makale. Çalışmalar tezden üretilmiş olmalıdır.",
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -889,7 +1729,48 @@
             },
             "kaynak": "ytu-esaslar",
             "madde": "41/2",
-            "alinti": "Doktora/sanatta yeterlik öğrencilerinin mezun olması için tezden üretilmiş ve danışmanı ile birlikte yapılmış çalışmalarıyla aşağıdaki koşulların hepsini sağlaması gerekmektedir."
+            "ozet": "Mezuniyet için ikisi de gerekir: hakemli etkinlikte bildiri, patent/tasarım belgesi ya da teknopark şirketi; ayrıca SCOPUS, SCI, SCI-E, SSCI, AHCI ya da ESCI'de taranan dergide yayımlanmış makale.",
+            "kosullar": [
+              "Çalışmalar tezden üretilmiş ve danışmanınızla birlikte yapılmış olmalı.",
+              "Bildiri sözlü sunulmuş ve bildiri kitapçığında basılmış olmalı.",
+              "Patent, faydalı model ya da endüstriyel tasarım belgesi kabul edilmiş, şirketiniz Teknoloji Geliştirme Bölgesinde kurulmuş olmalı.",
+              "Danışmanınız onaylarsa patent/tasarım belgesi ya da şirket koşulunda danışmansız yapılan çalışma da kabul edilebilir.",
+              "Jüri yayınların tezden üretilmediğine karar verirse savunmaya alınmaz, başarısız sayılırsınız.",
+              "11.12.2025 değişikliğinden sonra kaydolanlara uygulanır; daha önce kaydolduysanız kendi döneminizin yayın şartı geçerlidir."
+            ],
+            "alinti": "Doktora/sanatta yeterlik öğrencilerinin mezun olması için tezden üretilmiş ve danışmanı ile birlikte yapılmış çalışmalarıyla aşağıdaki koşulların hepsini sağlaması gerekmektedir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2",
+                "alinti": "Danışmanın onayı olması şartıyla aşağıda a) bendinde yer alan “patent/faydalı model/endüstriyel tasarımı belgesi veya Teknoloji Geliştirme Bölgelerinde kurulmuş şirket sahibi olmak” koşulları için danışman hariç yapılan çalışmalar da kabul edilebilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-a",
+                "alinti": "a) Ulusal/uluslararası hakemli etkinliklerde sözlü sunumu"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-a",
+                "alinti": "yapılmış ve bildiri kitapçığında basılmış bildiri veya kabul"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "41/2-b",
+                "alinti": "b) SCOPUS veya SCI, SCI-E, SSCI, AHCI, ESCI veri tabanında taranan dergilerde makale yayımlamış olmak."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "GM1/3",
+                "alinti": "(3) Öğrenciler, mezuniyet yayın şartı hususlarında kaydoldukları dönemdeki senato esaslarına tabiidir."
+              }
+            ]
           }
         ],
         "eksikler": [
@@ -921,7 +1802,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanarak sizi tez sınavına alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -929,7 +1809,69 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "10/5",
-            "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içerisinde toplanarak öğrenciyi tez sınavına alır."
+            "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde sizi savunmaya alır. Teziniz reddedilirse, savunmaya girmez ya da giriş şartlarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Mezuniyet için genel ortalamanız en az 2,50 olmalıdır.",
+              "Danışmanınız yayın şartını sağladığınızı ve tezin savunulabilir olduğunu onaylamalıdır.",
+              "Tezinizi mezuniyet takvimindeki süre içinde sisteme yüklemelisiniz; o yarıyılda tez ve uzmanlık alan dersi kaydınız olmalı.",
+              "Jüri önceden tezi savunmaya uygun bulmaz ya da yayınların tezden üretilmediğine karar verirse sınava alınmaz, başarısız sayılırsınız.",
+              "Teziniz reddedilirse, talebinizle ve aynı isimli tezsiz programın gereklerini yerine getirerek tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içerisinde toplanarak öğrenciyi tez sınavına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "10/7",
+                "alinti": "(7) Tezi başarısız bulunarak reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/3-b",
+                "alinti": "b) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/3",
+                "alinti": "öğrencilerin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-a",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 2.50/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "Danışman, öğrencinin mezuniyet yayın şartını sağladığını, tezin orijinal ve savunulabilir olduğunu taahhüt ederek sistem üzerinden onay verir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-ç",
+                "alinti": "ç) Mezun olunmak istenilen yarıyılda tez ve uzmanlık alan dersi kaydını yapmış olması gereklidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "(8) Öğrenci savunma sınavına alınmadan önce, tezin bilimsel olarak savunmaya uygun olmadığının veya yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "44/1",
+                "alinti": "(1) Tez çalışması başarısız bulunan tezli yüksek lisans veya lisans derecesi ile doktora programına kabul edilmiş öğrencinin talep etmesi durumunda, aynı isimli tezsiz yüksek lisans programının ders kredi yükü, proje yazımı, öğrenim ücreti ve diğer gereklerini yerine getirmesi şartı ile"
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "10/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ye gönderilir."
+              }
+            ]
           }
         ]
       },
@@ -939,7 +1881,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanarak sizi tez savunmasına alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -947,7 +1888,68 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "23/5",
-            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+            "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde sizi savunmaya alır. Teziniz reddedilirse, savunmaya girmez ya da giriş şartlarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Mezuniyet için genel ortalamanız en az 3,00 olmalı ve en az üç başarılı tez izleme raporunuz bulunmalıdır.",
+              "Danışmanınız yayın şartını sağladığınızı ve tezin savunulabilir olduğunu onaylamalıdır.",
+              "Tezinizi mezuniyet takvimindeki süre içinde sisteme yüklemelisiniz; o yarıyılda tez ve uzmanlık alan dersi kaydınız olmalı.",
+              "Jüri önceden tezi savunmaya uygun bulmaz ya da yayınların tezden üretilmediğine karar verirse sınava alınmaz, başarısız sayılırsınız.",
+              "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/6",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-d",
+                "alinti": "d) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5",
+                "alinti": "öğrencilerin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-c",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 3.00/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-d",
+                "alinti": "d) Doktora/sanatta yeterlik programları için en az 3 (üç) tez izleme raporunun sunulması ve başarılı bulunması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "Danışman, öğrencinin mezuniyet yayın şartını sağladığını, tezin orijinal ve savunulabilir olduğunu taahhüt ederek sistem üzerinden onay verir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-ç",
+                "alinti": "ç) Mezun olunmak istenilen yarıyılda tez ve uzmanlık alan dersi kaydını yapmış olması gereklidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "(8) Öğrenci savunma sınavına alınmadan önce, tezin bilimsel olarak savunmaya uygun olmadığının veya yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ya gönderilir."
+              }
+            ]
           }
         ]
       },
@@ -957,7 +1959,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanarak sizi tez savunmasına alır.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -965,7 +1966,74 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "23/5",
-            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır."
+            "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde sizi savunmaya alır. Teziniz reddedilirse, savunmaya girmez ya da giriş şartlarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Mezuniyet için genel ortalamanız en az 3,00 olmalı ve en az üç başarılı tez izleme raporunuz bulunmalıdır.",
+              "Danışmanınız yayın şartını sağladığınızı ve tezin savunulabilir olduğunu onaylamalıdır.",
+              "Tezinizi mezuniyet takvimindeki süre içinde sisteme yüklemelisiniz; o yarıyılda tez ve uzmanlık alan dersi kaydınız olmalı.",
+              "Jüri önceden tezi savunmaya uygun bulmaz ya da yayınların tezden üretilmediğine karar verirse sınava alınmaz, başarısız sayılırsınız.",
+              "Teziniz reddedilirse, talebinizle ve aynı isimli tezsiz programın gereklerini yerine getirerek tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/6",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-d",
+                "alinti": "d) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5",
+                "alinti": "öğrencilerin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-c",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 3.00/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-d",
+                "alinti": "d) Doktora/sanatta yeterlik programları için en az 3 (üç) tez izleme raporunun sunulması ve başarılı bulunması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "Danışman, öğrencinin mezuniyet yayın şartını sağladığını, tezin orijinal ve savunulabilir olduğunu taahhüt ederek sistem üzerinden onay verir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-ç",
+                "alinti": "ç) Mezun olunmak istenilen yarıyılda tez ve uzmanlık alan dersi kaydını yapmış olması gereklidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "(8) Öğrenci savunma sınavına alınmadan önce, tezin bilimsel olarak savunmaya uygun olmadığının veya yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "44/1",
+                "alinti": "(1) Tez çalışması başarısız bulunan tezli yüksek lisans veya lisans derecesi ile doktora programına kabul edilmiş öğrencinin talep etmesi durumunda, aynı isimli tezsiz yüksek lisans programının ders kredi yükü, proje yazımı, öğrenim ücreti ve diğer gereklerini yerine getirmesi şartı ile"
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ya gönderilir."
+              }
+            ]
           }
         ]
       }
@@ -977,7 +2045,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yönetmeliğe göre jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
             "sayi": 3,
             "sayilar": [3, 5],
             "birim": "uye",
@@ -986,12 +2053,12 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "10/3",
+            "ozet": "Yönetmeliğe göre jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
             "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Uygulama esaslarına göre jüriniz, danışmanınız ve en az biri üniversite dışından olmak üzere toplam üç öğretim üyesinden oluşur.",
             "sayi": 3,
             "birim": "uye",
             "kod": null,
@@ -999,6 +2066,7 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "35/2",
+            "ozet": "Uygulama esaslarına göre jüriniz, danışmanınız ve en az biri üniversite dışından olmak üzere toplam üç öğretim üyesinden oluşur.",
             "alinti": "Yüksek lisans tez jürisi, öğrencinin tez danışmanı ile en az biri üniversite dışından olmak üzere toplam 3 (üç) öğretim üyesinden oluşur."
           }
         ]
@@ -1009,7 +2077,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yönetmeliğe göre jüriniz, üçü tez izleme komitenizden ve en az ikisi başka bir yükseköğretim kurumundan olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1017,12 +2084,12 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "23/4",
+            "ozet": "Yönetmeliğe göre jüriniz, üçü tez izleme komitenizden ve en az ikisi başka bir yükseköğretim kurumundan olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi başka bir yükseköğretim kurumundan olmak üzere danışman dâhil beş öğretim üyesinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Uygulama esaslarına göre jüriniz, üçü tez izleme komitenizden ve en az biri üniversite dışından olmak üzere toplam beş asıl öğretim üyesinden oluşur.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1030,6 +2097,7 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "36/2",
+            "ozet": "Uygulama esaslarına göre jüriniz, üçü tez izleme komitenizden ve en az biri üniversite dışından olmak üzere toplam beş asıl öğretim üyesinden oluşur.",
             "alinti": "Doktora tez jürisi, 3 (üç)’ü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve üniversite dışından en az bir üye olmak üzere toplam beş asıl öğretim üyesinden oluşur."
           }
         ]
@@ -1040,7 +2108,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yönetmeliğe göre jüriniz, üçü tez izleme komitenizden ve en az ikisi başka bir yükseköğretim kurumundan olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1048,12 +2115,12 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "23/4",
+            "ozet": "Yönetmeliğe göre jüriniz, üçü tez izleme komitenizden ve en az ikisi başka bir yükseköğretim kurumundan olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi başka bir yükseköğretim kurumundan olmak üzere danışman dâhil beş öğretim üyesinden oluşur."
           },
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Uygulama esaslarına göre jüriniz, üçü tez izleme komitenizden ve en az biri üniversite dışından olmak üzere toplam beş asıl öğretim üyesinden oluşur.",
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -1061,6 +2128,7 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "36/2",
+            "ozet": "Uygulama esaslarına göre jüriniz, üçü tez izleme komitenizden ve en az biri üniversite dışından olmak üzere toplam beş asıl öğretim üyesinden oluşur.",
             "alinti": "Doktora tez jürisi, 3 (üç)’ü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve üniversite dışından en az bir üye olmak üzere toplam beş asıl öğretim üyesinden oluşur."
           }
         ]
@@ -1073,7 +2141,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
             "sayi": 3,
             "birim": "ay",
             "kod": null,
@@ -1081,7 +2148,27 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "10/8",
-            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Savunmaya girmez ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": ["Düzeltme süresi yalnız bir kez verilir."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "10/8",
+                "alinti": "Bu savunma sonunda başarısız bulunarak tezi kabul edilmeyen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/3-b",
+                "alinti": "b) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/11",
+                "alinti": "(11) Tez hakkında düzeltme kararı verilen öğrenciye bir defaya mahsus olmak üzere"
+              }
+            ]
           }
         ]
       },
@@ -1091,7 +2178,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1099,7 +2185,27 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "23/6",
-            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Savunmaya girmez ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": ["Düzeltme süresi yalnız bir kez verilir."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/6",
+                "alinti": "Bu savunmada da başarısız bulunan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-d",
+                "alinti": "d) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/11",
+                "alinti": "(11) Tez hakkında düzeltme kararı verilen öğrenciye bir defaya mahsus olmak üzere"
+              }
+            ]
           }
         ]
       },
@@ -1109,7 +2215,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1117,7 +2222,27 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "23/6",
-            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur."
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Savunmaya girmez ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": ["Düzeltme süresi yalnız bir kez verilir."],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/6",
+                "alinti": "Bu savunmada da başarısız bulunan öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-d",
+                "alinti": "d) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/11",
+                "alinti": "(11) Tez hakkında düzeltme kararı verilen öğrenciye bir defaya mahsus olmak üzere"
+              }
+            ]
           }
         ]
       }
@@ -1129,7 +2254,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezinizin ciltli en az üç kopyasını tez sınavından itibaren bir ay içinde teslim etmeniz gerekir; talebinizle süre en fazla bir ay daha uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1137,7 +2261,31 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "11/1",
-            "alinti": "yüksek lisans tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden"
+            "ozet": "Ciltli en az üç kopyayı tez sınavından itibaren bir ay içinde teslim etmelisiniz; süre en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Uzatma için dilekçeyle başvurmalısınız; danışmanınızın onayı gerekir.",
+              "Tez, şekil yönünden uygun bulunmalıdır.",
+              "Teslim edinceye kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "yüksek lisans tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "11/1",
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/4",
+                "alinti": "(4) Öğrencinin dilekçe ile başvurması ve danışmanın onayı halinde, tez teslim süresi EYK kararı ile en fazla 1 (bir) ay daha uzatılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/7",
+                "alinti": "(7) Tez sınavında başarılı olmakla birlikte belirlenen süreler içinde tezini teslim etmeyen veya şekil uygunluğunu sağlayamayan öğrenciler"
+              }
+            ]
           }
         ]
       },
@@ -1147,7 +2295,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezinizin ciltli en az üç kopyasını tez sınavından itibaren bir ay içinde teslim etmeniz gerekir; başvurunuzla süre en fazla bir ay daha uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1155,7 +2302,31 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "24/2",
-            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden"
+            "ozet": "Ciltli en az üç kopyayı tez sınavından itibaren bir ay içinde teslim etmelisiniz; süre en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Uzatma için dilekçeyle başvurmalısınız; danışmanınızın onayı gerekir.",
+              "Tez, şekil yönünden uygun bulunmalıdır.",
+              "Teslim edinceye kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/4",
+                "alinti": "(4) Öğrencinin dilekçe ile başvurması ve danışmanın onayı halinde, tez teslim süresi EYK kararı ile en fazla 1 (bir) ay daha uzatılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/7",
+                "alinti": "(7) Tez sınavında başarılı olmakla birlikte belirlenen süreler içinde tezini teslim etmeyen veya şekil uygunluğunu sağlayamayan öğrenciler"
+              }
+            ]
           }
         ]
       },
@@ -1165,7 +2336,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Tezinizin ciltli en az üç kopyasını tez sınavından itibaren bir ay içinde teslim etmeniz gerekir; başvurunuzla süre en fazla bir ay daha uzatılabilir.",
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1173,7 +2343,31 @@
             "uygulanir": null,
             "kaynak": "ytu-yonetmelik",
             "madde": "24/2",
-            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden"
+            "ozet": "Ciltli en az üç kopyayı tez sınavından itibaren bir ay içinde teslim etmelisiniz; süre en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Uzatma için dilekçeyle başvurmalısınız; danışmanınızın onayı gerekir.",
+              "Tez, şekil yönünden uygun bulunmalıdır.",
+              "Teslim edinceye kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/4",
+                "alinti": "(4) Öğrencinin dilekçe ile başvurması ve danışmanın onayı halinde, tez teslim süresi EYK kararı ile en fazla 1 (bir) ay daha uzatılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/7",
+                "alinti": "(7) Tez sınavında başarılı olmakla birlikte belirlenen süreler içinde tezini teslim etmeyen veya şekil uygunluğunu sağlayamayan öğrenciler"
+              }
+            ]
           }
         ]
       }
@@ -1185,7 +2379,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yabancı dilde öğretim yapılmayan programlarda tezinizi, dil yeterliği koşulu, anabilim dalı başkanının görüşü ve enstitü yönetim kurulu kararıyla ilgili yabancı dilde yazabilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "secenekli",
@@ -1193,7 +2386,19 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "29/2",
-            "alinti": "Yabancı dilde öğretim yapılmayan programlarda tezler, öğrencinin, danışmanın ve TİK üyelerinin ilgili dil yeterliği olmak koşulu ile Anabilim/Anasanat Dalı Başkanının uygun görüşü ve EYK kararıyla ilgili yabancı dilde yazılabilir."
+            "ozet": "Yabancı dilde öğretim yapılmayan programlarda tezinizi, dil yeterliği koşulu, anabilim dalı başkanının görüşü ve enstitü yönetim kurulu kararıyla ilgili yabancı dilde yazabilirsiniz.",
+            "kosullar": [
+              "Sizin ve danışmanınızın ilgili dilde yeterliği olmalıdır.",
+              "Yabancı dilde öğretim yapan programların başvurudaki dil puanı şartını da sağlamalısınız."
+            ],
+            "alinti": "Yabancı dilde öğretim yapılmayan programlarda tezler, öğrencinin, danışmanın ve TİK üyelerinin ilgili dil yeterliği olmak koşulu ile Anabilim/Anasanat Dalı Başkanının uygun görüşü ve EYK kararıyla ilgili yabancı dilde yazılabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "29/5",
+                "alinti": "(5) Türkçe öğrenim yapılan lisansüstü programlarda yabancı dilde tez hazırlamak isteyen öğrencilerin, Madde 9’da belirtilen yabancı dilde eğitim ve öğretim yapan programların başvurularındaki yabancı dil puan şartını sağlamaları gerekmektedir."
+              }
+            ]
           }
         ]
       },
@@ -1203,7 +2408,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yabancı dilde öğretim yapılmayan programlarda tezinizi, dil yeterliği koşulu, anabilim dalı başkanının görüşü ve enstitü yönetim kurulu kararıyla ilgili yabancı dilde yazabilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "secenekli",
@@ -1211,7 +2415,19 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "29/2",
-            "alinti": "Yabancı dilde öğretim yapılmayan programlarda tezler, öğrencinin, danışmanın ve TİK üyelerinin ilgili dil yeterliği olmak koşulu ile Anabilim/Anasanat Dalı Başkanının uygun görüşü ve EYK kararıyla ilgili yabancı dilde yazılabilir."
+            "ozet": "Yabancı dilde öğretim yapılmayan programlarda tezinizi, dil yeterliği koşulu, anabilim dalı başkanının görüşü ve enstitü yönetim kurulu kararıyla ilgili yabancı dilde yazabilirsiniz.",
+            "kosullar": [
+              "Sizin, danışmanınızın ve tez izleme komitesi üyelerinin ilgili dilde yeterliği olmalıdır.",
+              "Yabancı dilde öğretim yapan programların başvurudaki dil puanı şartını da sağlamalısınız."
+            ],
+            "alinti": "Yabancı dilde öğretim yapılmayan programlarda tezler, öğrencinin, danışmanın ve TİK üyelerinin ilgili dil yeterliği olmak koşulu ile Anabilim/Anasanat Dalı Başkanının uygun görüşü ve EYK kararıyla ilgili yabancı dilde yazılabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "29/5",
+                "alinti": "(5) Türkçe öğrenim yapılan lisansüstü programlarda yabancı dilde tez hazırlamak isteyen öğrencilerin, Madde 9’da belirtilen yabancı dilde eğitim ve öğretim yapan programların başvurularındaki yabancı dil puan şartını sağlamaları gerekmektedir."
+              }
+            ]
           }
         ]
       },
@@ -1221,7 +2437,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Yabancı dilde öğretim yapılmayan programlarda tezinizi, dil yeterliği koşulu, anabilim dalı başkanının görüşü ve enstitü yönetim kurulu kararıyla ilgili yabancı dilde yazabilirsiniz.",
             "sayi": null,
             "birim": null,
             "kod": "secenekli",
@@ -1229,7 +2444,19 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "29/2",
-            "alinti": "Yabancı dilde öğretim yapılmayan programlarda tezler, öğrencinin, danışmanın ve TİK üyelerinin ilgili dil yeterliği olmak koşulu ile Anabilim/Anasanat Dalı Başkanının uygun görüşü ve EYK kararıyla ilgili yabancı dilde yazılabilir."
+            "ozet": "Yabancı dilde öğretim yapılmayan programlarda tezinizi, dil yeterliği koşulu, anabilim dalı başkanının görüşü ve enstitü yönetim kurulu kararıyla ilgili yabancı dilde yazabilirsiniz.",
+            "kosullar": [
+              "Sizin, danışmanınızın ve tez izleme komitesi üyelerinin ilgili dilde yeterliği olmalıdır.",
+              "Yabancı dilde öğretim yapan programların başvurudaki dil puanı şartını da sağlamalısınız."
+            ],
+            "alinti": "Yabancı dilde öğretim yapılmayan programlarda tezler, öğrencinin, danışmanın ve TİK üyelerinin ilgili dil yeterliği olmak koşulu ile Anabilim/Anasanat Dalı Başkanının uygun görüşü ve EYK kararıyla ilgili yabancı dilde yazılabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "29/5",
+                "alinti": "(5) Türkçe öğrenim yapılan lisansüstü programlarda yabancı dilde tez hazırlamak isteyen öğrencilerin, Madde 9’da belirtilen yabancı dilde eğitim ve öğretim yapan programların başvurularındaki yabancı dil puan şartını sağlamaları gerekmektedir."
+              }
+            ]
           }
         ]
       }
@@ -1255,7 +2482,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Öğreniminiz boyunca toplam en çok iki yarıyıl izin alabilirsiniz; neden sürerse iki yarıyıl daha uzatılabilir. İznin süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler (6/2).",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -1263,7 +2489,34 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "42/6",
-            "alinti": "Bir öğrenciye, öğrenim süresince toplam olarak en çok iki yarıyıl izin verilebilir."
+            "ozet": "Öğreniminiz boyunca toplam en çok iki yarıyıl izin alabilirsiniz; neden sürerse iki yarıyıl daha uzatılabilir. İznin süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
+            "kosullar": [
+              "Haklı ve geçerli nedenle bir defada en çok bir yarıyıl izin verilir; askerlikte izin askerlik süresi kadardır.",
+              "Mazeretin gerçekleştiği tarihten itibaren on beş gün içinde belgeleriyle başvurmalısınız."
+            ],
+            "alinti": "Bir öğrenciye, öğrenim süresince toplam olarak en çok iki yarıyıl izin verilebilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/2",
+                "alinti": "(2) İzinli sayılan yarıyılların öğrenim sürelerine dâhil edilip edilmeyeceği, EYK tarafından belirlenir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/1",
+                "alinti": "haklı ve geçerli nedenlerle bir defada en çok bir yarıyıl süre ile (askerlik durumunda askerlik süresince) izin verilebilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "tarihten itibaren 15 (onbeş gün) içinde, belgeleriyle birlikte izinli sayılma talebini belirten bir"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "mazeretini oluşturan koşulun gerçekleştiği tarihten itibaren 15 (onbeş gün) içinde"
+              }
+            ]
           }
         ]
       },
@@ -1273,7 +2526,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Öğreniminiz boyunca toplam en çok iki yarıyıl izin alabilirsiniz; neden sürerse iki yarıyıl daha uzatılabilir. İznin süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler (6/2).",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -1281,7 +2533,34 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "42/6",
-            "alinti": "Bir öğrenciye, öğrenim süresince toplam olarak en çok iki yarıyıl izin verilebilir."
+            "ozet": "Öğreniminiz boyunca toplam en çok iki yarıyıl izin alabilirsiniz; neden sürerse iki yarıyıl daha uzatılabilir. İznin süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
+            "kosullar": [
+              "Haklı ve geçerli nedenle bir defada en çok bir yarıyıl izin verilir; askerlikte izin askerlik süresi kadardır.",
+              "Mazeretin gerçekleştiği tarihten itibaren on beş gün içinde belgeleriyle başvurmalısınız."
+            ],
+            "alinti": "Bir öğrenciye, öğrenim süresince toplam olarak en çok iki yarıyıl izin verilebilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/2",
+                "alinti": "(2) İzinli sayılan yarıyılların öğrenim sürelerine dâhil edilip edilmeyeceği, EYK tarafından belirlenir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/1",
+                "alinti": "haklı ve geçerli nedenlerle bir defada en çok bir yarıyıl süre ile (askerlik durumunda askerlik süresince) izin verilebilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "tarihten itibaren 15 (onbeş gün) içinde, belgeleriyle birlikte izinli sayılma talebini belirten bir"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "mazeretini oluşturan koşulun gerçekleştiği tarihten itibaren 15 (onbeş gün) içinde"
+              }
+            ]
           }
         ]
       },
@@ -1291,7 +2570,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "ozet": "Öğreniminiz boyunca toplam en çok iki yarıyıl izin alabilirsiniz; neden sürerse iki yarıyıl daha uzatılabilir. İznin süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler (6/2).",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -1299,7 +2577,34 @@
             "uygulanir": null,
             "kaynak": "ytu-esaslar",
             "madde": "42/6",
-            "alinti": "Bir öğrenciye, öğrenim süresince toplam olarak en çok iki yarıyıl izin verilebilir."
+            "ozet": "Öğreniminiz boyunca toplam en çok iki yarıyıl izin alabilirsiniz; neden sürerse iki yarıyıl daha uzatılabilir. İznin süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
+            "kosullar": [
+              "Haklı ve geçerli nedenle bir defada en çok bir yarıyıl izin verilir; askerlikte izin askerlik süresi kadardır.",
+              "Mazeretin gerçekleştiği tarihten itibaren on beş gün içinde belgeleriyle başvurmalısınız."
+            ],
+            "alinti": "Bir öğrenciye, öğrenim süresince toplam olarak en çok iki yarıyıl izin verilebilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "6/2",
+                "alinti": "(2) İzinli sayılan yarıyılların öğrenim sürelerine dâhil edilip edilmeyeceği, EYK tarafından belirlenir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/1",
+                "alinti": "haklı ve geçerli nedenlerle bir defada en çok bir yarıyıl süre ile (askerlik durumunda askerlik süresince) izin verilebilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "tarihten itibaren 15 (onbeş gün) içinde, belgeleriyle birlikte izinli sayılma talebini belirten bir"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "42/7",
+                "alinti": "mazeretini oluşturan koşulun gerçekleştiği tarihten itibaren 15 (onbeş gün) içinde"
+              }
+            ]
           }
         ]
       }

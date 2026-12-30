@@ -1,17 +1,27 @@
 ## 30 Aralık 2026, tez-danismani: üniversite kuralları yol haritasında (tez-danismani/kurum-kurallari)
 
 - Seçim kurulumda ve haritada yapılır (`KurumSec.tsx`), yalnız `kazu.kurum.v1` kaydında durur (`kurum.ts`). Yolculuk kaydına, hesap
-  kopyasına, yedeğe ve isteme girmez. `content/kurum/index.ts` tek dinamik parçadır: üniversite sorusundan bir ekran önce ya da
-  kayıtlı bir seçim varken, hangi üniversite olduğuna bakılmadan yüklenir.
+  kopyasına, yedeğe ve isteme girmez. Üniversite adları (`universiteler.json`) soruyla gelir. Kurallar (`content/kurum/index.ts`) tek dinamik
+  parçadır: öğrenci adını yazmaya başlayınca ya da kayıtlı bir seçim varken, hangi üniversite olduğuna bakılmadan yüklenir.
 - Hangi kural nerede, neyden hesap yapılır: `_cekirdek/kurum-kurallari.ts` (saf). Üniversitenin sayısı yalnız herkes için tek ve aynıysa
   hesaba girer; metin öğrencileri ayırıyorsa ulusal sayı "ulusal" diye yazılır. KKTC ve vakıf MYO'da süre ve son gün hesaplanmaz.
 - `ListeUniversitesi.id` kalıcıdır: üniversitenin kuralı sonradan okununca `id` değişmez, yalnız `kural` dolar.
 - Anabilim dalı sorusu kalktı: o katmanda okunmuş kural yok, cevap hiçbir şeyi değiştirmiyordu. Sayfada "bölümünüzün ayrı kuralı
   olabilir; henüz okumadık" yazar. Enstitü yalnız kendi kuralı okunmuş enstitüsü olan üniversitede sorulur.
-- `Deger.kosullar`, `sonuc` ve `dayanaklar` (kurum/veri-3) gelirse kart özetin altında aynı boyda, alıntılarla birlikte gösterir; geçici
-  tür `kurum-kurallari.ts` içindedir, veri birleşince `tipler.ts`'teki kullanılır.
+- `Deger.kosullar` özetin altında açık listedir; `sonuc` uyarı kutusudur ve kapalı kartın başlığında da yazar. Haritadaki kısa kartta üç
+  koşuldan sonrası düğmenin arkasındadır, sonuç hiçbir yerde gizlenmez. `ortalama` özette zaten yazdığı için ayrıca basılmaz.
 - Konusu belli öğrenci (`isler['kur.konulu']`) ilk iş olarak danışman adayına götüreceği özeti yazar; danışmanı varsa araştırma sorusunu.
 - Telefonda Kazu paneli tek satırlık "Sıradaki iş" şeridi olarak başlar (`KazuPanel` `acikMi`).
+
+## 30 Aralık 2026, universite-yonetmelikleri: cümleler koşul düşürmesin (kurum/veri-3)
+
+- Kök neden giderildi: `birlestir.ts` artık iki okumanın cümlesini ve kapsamını da karşılaştırır. Ortalama, ilişik kesme, istisna, yayın koşulu
+  ya da kayıt yılı cümlede yoksa durur; bilerek bırakılanın nedeni `eval/kurum/ozetler/<id>.json` içindedir. Yirmi üniversitenin hepsine uygulandı.
+- `Deger` dört isteğe bağlı alan aldı (`content/kurum/tipler.ts`): `kosullar`, `sonuc` ("ilisik-kesilir"), `ortalama`, `dayanaklar`. Belirsiz ve
+  okunmamış hücreye de `dayanaklar` geldi. Eski alanlar değişmedi. **Arayüz `kosullar` listesini `ozet` altında göstermelidir**; göstermezse
+  cümle eksik kalır (yapıldı, tez-danismani/kurum-kurallari).
+- `kural()` enstitü seçilmemişse ayrı kuralı olan enstitüleri `eksikler` içinde söyler.
+- Kaynaktaki her ortalama ve ilişik cümlesi bir hücreye bağlıdır ya da neden dışarıda kaldığı yazılıdır (`tarama`); yeni üniversite de ister.
 
 ## 30 Aralık 2026, yz-gecidi: ilk gerçek model ölçümü (yz-gecidi/ilk-olcum)
 

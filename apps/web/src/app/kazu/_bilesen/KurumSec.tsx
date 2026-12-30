@@ -2,23 +2,40 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import type { KurVerisi } from './kur-verisi.ts';
-import { kurumPaketi, universiteAra, type KurumPaketi, type Kurum } from './kurum.ts';
-import type { ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
+import { kurumListesi, kurumPaketi, universiteAra, type KurumPaketi, type Kurum } from './kurum.ts';
+import type { Liste, ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
 
 const doldur = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (m, k: string) => String(v[k] ?? m));
 
 export interface PaketDurumu {
+  /** The names, here before the rules. */
+  liste: Liste | null;
+  /** The rules of all universities. */
   paket: KurumPaketi | null;
   hata: boolean;
   yeniden: () => void;
 }
-/** The rules of all universities, once they are wanted: with the question about the university, or with a choice. */
-export function useKurumPaketi(gerekli: boolean): PaketDurumu {
+/** Loads the names with the question about the university, and the rules once one is to be shown. */
+export function useKurumPaketi(adlar: boolean, kurallar: boolean): PaketDurumu {
+  const [liste, setListe] = useState<Liste | null>(null);
   const [paket, setPaket] = useState<KurumPaketi | null>(null);
   const [hata, setHata] = useState(false);
+  const listeGerek = adlar && !liste && !paket && !hata;
+  const paketGerek = kurallar && !paket && !hata;
   useEffect(() => {
-    if (!gerekli || paket || hata) return;
+    if (!listeGerek) return;
+    let acik = true;
+    kurumListesi().then(
+      (l) => acik && setListe(l),
+      () => acik && setHata(true),
+    );
+    return () => {
+      acik = false;
+    };
+  }, [listeGerek]);
+  useEffect(() => {
+    if (!paketGerek) return;
     let acik = true;
     kurumPaketi().then(
       (p) => acik && setPaket(p),
@@ -27,8 +44,8 @@ export function useKurumPaketi(gerekli: boolean): PaketDurumu {
     return () => {
       acik = false;
     };
-  }, [gerekli, paket, hata]);
-  return { paket, hata, yeniden: () => setHata(false) };
+  }, [paketGerek]);
+  return { liste: paket?.LISTE ?? liste, paket, hata, yeniden: () => setHata(false) };
 }
 
 /** Most names shown at once: a phone still shows the field over them. */
@@ -37,13 +54,19 @@ const EN_COK = 6;
 /** The university is found by a few letters of its name and chosen with one tap. */
 export function UniversiteSec({
   metin: M,
-  durum: { paket, hata: yuklenemedi, yeniden },
+  durum: { liste, hata: yuklenemedi, yeniden },
+  bekliyor = false,
+  onYaz,
   secili,
   onSec,
 }: {
   metin: KurVerisi['metin'];
   durum: PaketDurumu;
   secili: Kurum;
+  /** Chosen, and what follows from it is on its way. */
+  bekliyor?: boolean;
+  /** The student began to type a name. */
+  onYaz?: () => void;
   onSec: (u: ListeUniversitesi) => void;
 }) {
   const A = M.kurumArama;
@@ -51,14 +74,15 @@ export function UniversiteSec({
   const [yazilan, setYazilan] = useState(secili.ad ?? '');
   const [hata, setHata] = useState(false);
   const kutu = useRef<HTMLInputElement>(null);
-  const bulunan = paket ? universiteAra(paket.LISTE.universiteler, yazilan) : [];
+  const bulunan = liste ? universiteAra(liste.universiteler, yazilan) : [];
   const gonder = (e: FormEvent) => {
     e.preventDefault();
     if (bulunan.length === 1 && bulunan[0]) return onSec(bulunan[0]);
     setHata(true);
     kutu.current?.focus();
   };
-  if (yuklenemedi)
+  // Without the rules the name can still be chosen; the page of the rules offers to load them again.
+  if (yuklenemedi && !liste)
     return (
       <div role="alert">
         <p>{A.yuklenemedi}</p>
@@ -82,11 +106,12 @@ export function UniversiteSec({
           onChange={(e) => {
             setYazilan(e.target.value);
             setHata(false);
+            onYaz?.();
           }}
         />
       </label>
       <p id={`${kimlik}-sayi`} role="status" className="kazu-soluk">
-        {!paket
+        {!liste || bekliyor
           ? A.yukleniyor
           : !yazilan.trim()
             ? A.ara

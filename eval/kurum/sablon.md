@@ -19,7 +19,7 @@ Tezsiz yüksek lisans ve sanatta yeterlik ALINMAZ.
 Kayit = {
  "sayi": <sayı ya da null>,        // sayısal alanda zorunlu; "üç veya beş" gibi seçenekte "sayilar":[3,5] ekle, sayi en küçüğü
  "kod": "<kod ya da null>",        // aşağıda kodu olan alanlarda
- "ozet": "<öğrenciye yazılmış tek cümle Türkçe açıklama, en çok 200 karakter, siz diliyle, metinde olmayan hiçbir şey ekleme>",
+ "ozet": "<öğrenciye yazılmış bir ya da iki kısa cümle, siz diliyle, metinde olmayan hiçbir şey ekleme; koşulu düşürme (aşağıda)>",
  "kaynak": "<dosya adı, .txt olmadan>",
  "madde": "7/1",                   // madde/fıkra; bent varsa 7/1-a. Maddesi olmayan sayfada ""
  "alinti": "<metinden birebir, satır sonları boşluk olabilir, en çok 400 karakter, kuralın kendisini ve sayıyı içermeli; '...' ile kısaltma YOK>",
@@ -30,6 +30,10 @@ Aynı alanda farklı öğrenci kümelerine (kayıt yılı gibi) farklı kural va
 birlikte verildiyse yeni metin geçerlidir; eski hüküm bazı öğrencilere hâlâ uygulanıyorsa ikisini de yaz.
 Aynı kural birden çok yerde geçiyorsa tek Kayit yeter. Üniversite metni YÖK yönetmeliğiyle aynı sayıyı veriyorsa yine yaz.
 Üniversite metni konuyu yalnız YÖK'e ya da senatoya bırakıyorsa "metinde-yok" yaz.
+
+Özet koşul düşürmez. Metinde varsa mutlaka yaz: aranan en düşük ortalama (sayısıyla), süre ya da koşul sağlanmazsa ilişiğin kesilmesi,
+"hariç", "şartıyla", muafiyet, izin ve kime uygulandığı. Bunlar aynı maddede değil, ilişik kesme, not ya da sınav maddesinde olabilir; oraya da
+bak. Yayında: tezle ilgili mi, danışmanla mı, yazar sırası, dizin, hakemli mi, üniversite adı/adresi, DOI, kabul yeterli mi, biri mi hepsi mi.
 
 Alanlar (sayının birimi köşeli parantezde):
 - dersSuresi [yarıyıl]: kredili dersleri bitirmek için en çok kaç yarıyıl.

@@ -1,6 +1,7 @@
 import type {
   Alan,
-  Deger as VeriDegeri,
+  Dayanak,
+  Deger,
   Hucre,
   ListeUniversitesi,
   Universite,
@@ -15,15 +16,7 @@ export type { Alan, ListeUniversitesi, Universite };
  * source) or guesses the year of enrolment: a rule that parts the students is shown with all its parts.
  */
 
-/** Fields the data are getting (branch kurum/veri-3); a value without them is shown as before. */
-export type Deger = VeriDegeri & {
-  /** Further conditions of the rule: `ozet` is incomplete without them. */
-  kosullar?: string[];
-  /** What the text itself says follows when the rule is not kept. */
-  sonuc?: 'ilisik-kesilir';
-  /** Other articles `ozet` rests on. */
-  dayanaklar?: { kaynak: string; madde: string; alinti: string }[];
-};
+export type { Dayanak, Deger };
 
 /** Rules a stage needs, the one to read first in front. */
 export const ASAMA_KURALLARI: Readonly<Record<AsamaId, readonly Alan[]>> = {
@@ -113,7 +106,14 @@ export interface KuralGorunumu {
   /** For whom the texts say nothing. */
   eksikler: readonly { kime: string; neden: string }[];
   /** Why there is no text to show; null when there is one. */
-  yok: { durum: Durum; neden: string | null; enstituler: readonly string[] } | null;
+  yok: {
+    durum: Durum;
+    neden: string | null;
+    enstituler: readonly string[];
+    dayanaklar: readonly Dayanak[];
+  } | null;
+  /** Institutes with a rule of their own, while the student has not said which institute is theirs. */
+  ayri: readonly string[];
   /** The national number, where no text of the university stands in its place. */
   ulusal: readonly [n: number, madde: string] | null;
   /** The student is given a question for the institute. */
@@ -140,15 +140,18 @@ export function kuralGorunumu(k: KurumBilgisi, alan: Alan, d: Duzey): KuralGorun
   const yok: KuralGorunumu['yok'] = degerler.length
     ? null
     : !h
-      ? { durum: 'okunmamis', neden: null, enstituler: [] }
+      ? { durum: 'okunmamis', neden: null, enstituler: [], dayanaklar: [] }
       : h.durum === 'var'
-        ? { durum: 'baska-enstitu', neden: null, enstituler: b.baska }
-        : { durum: h.durum, neden: h.durum === 'metinde-yok' ? null : h.neden, enstituler: [] };
+        ? { durum: 'baska-enstitu', neden: null, enstituler: b.baska, dayanaklar: [] }
+        : h.durum === 'metinde-yok'
+          ? { durum: h.durum, neden: null, enstituler: [], dayanaklar: [] }
+          : { durum: h.durum, neden: h.neden, enstituler: [], dayanaklar: h.dayanaklar ?? [] };
   return {
     alan,
     degerler,
     eksikler,
     yok,
+    ayri: degerler.length && k.enstitu === null ? (b?.baska ?? []) : [],
     ulusal: yok && ulusalGecerli(k.tur) ? (ULUSAL[alan]?.[d] ?? null) : null,
     sor: !!yok || eksikler.length > 0,
   };
@@ -169,7 +172,8 @@ const KIYASSIZ: readonly (string | null)[] = ['en-erken', 'seminer-dahil'];
 export function sinir(k: KurumBilgisi | null, alan: Alan, d: Duzey, birim: 'yariyil' | 'ay'): Sinir {
   if (!k) return { t: 'ulusal' };
   const gecerli = ulusalGecerli(k.tur);
-  const h = hucre(k, alan, d)?.h;
+  const b = hucre(k, alan, d);
+  const h = b?.h;
   if (h?.durum === 'belirsiz') return { t: gecerli ? 'metin' : 'yok' };
   if (h?.durum !== 'var' || !h.degerler.length) return { t: gecerli ? 'ulusal' : 'yok' };
   const [ilk] = h.degerler;
@@ -177,6 +181,8 @@ export function sinir(k: KurumBilgisi | null, alan: Alan, d: Duzey, birim: 'yari
     ilk &&
     ilk.sayi !== null &&
     !h.eksikler?.length &&
+    // The institute of the student may be one of those with a rule of their own.
+    !(k.enstitu === null && b?.baska.length) &&
     // One text that binds only some students says nothing sure about this one; two that agree do.
     (h.degerler.length > 1 || !ilk.uygulanir) &&
     h.degerler.every((x) => x.sayi === ilk.sayi && x.birim === birim && !KIYASSIZ.includes(x.kod));

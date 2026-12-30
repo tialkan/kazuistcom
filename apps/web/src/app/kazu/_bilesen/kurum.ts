@@ -1,4 +1,4 @@
-import type { ListeUniversitesi, Universite } from '../../../../../../content/kurum/tipler.ts';
+import type { Liste, ListeUniversitesi, Universite } from '../../../../../../content/kurum/tipler.ts';
 
 /**
  * University and institute of the student. Kept in an entry of its own and not in the journey: the choice stays in this
@@ -59,21 +59,22 @@ export function kurumYaz(k: Kurum): boolean {
 }
 
 export type KurumPaketi = typeof import('../../../../../../content/kurum/index.ts');
+/** The names alone, for the search: a student who passes the question by never loads the rules. */
+export const kurumListesi = (): Promise<Liste> =>
+  import('../../../../../../content/kurum/universiteler.json').then((m) => m.default as Liste);
 /**
- * The list and the rules of all universities in one piece. A request per university, or one made only for a university
+ * The rules of all universities in one piece. A request per university, or one made only for a university
  * whose rules were read, would tell the server which one was chosen (ADR-0050, decision 6).
  */
 export const kurumPaketi = (): Promise<KurumPaketi> => import('../../../../../../content/kurum/index.ts');
 
-export const listede = (p: KurumPaketi, k: Kurum): ListeUniversitesi | null =>
-  p.LISTE.universiteler.find((u) => u.id === k.universite) ??
-  p.LISTE.universiteler.find((u) => u.ad === k.ad) ??
-  null;
+export const listede = (l: Liste, k: Kurum): ListeUniversitesi | null =>
+  l.universiteler.find((u) => u.id === k.universite) ?? l.universiteler.find((u) => u.ad === k.ad) ?? null;
 export const kuralDosyasi = (p: KurumPaketi, u: ListeUniversitesi | null): Universite | null =>
   (u?.kural && p.KURALLAR[u.kural]) || null;
 /** Institutes with a rule of their own; empty when the answer would change nothing. */
 export function enstituleri(p: KurumPaketi | null, k: Kurum): readonly string[] {
-  const u = p && kuralDosyasi(p, listede(p, k));
+  const u = p && kuralDosyasi(p, listede(p.LISTE, k));
   return p && u ? p.enstituler(u) : [];
 }
 

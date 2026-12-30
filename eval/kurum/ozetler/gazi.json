@@ -1,0 +1,828 @@
+{
+  "tek": {},
+  "kayitlar": {
+    "dersSuresi.yl gazi-yonetmelik 22/1-b": {
+      "ozet": "Zorunlu ve seçmeli derslerinizi dört yarıyıl sonunda başarıyla tamamlamazsanız ilişiğiniz kesilir. Mezuniyet için ise en az 2,50 ortalama aranır.",
+      "kosullar": [
+        "Senatonun onayladığı başarı koşullarını da bu dört yarıyılda yerine getirmezseniz ilişiğiniz kesilir; bu koşulları enstitünüze sorun.",
+        "Bir dersten başarılı sayılmak için harf notunuz en az CC olmalıdır.",
+        "Kredinizi tamamladığınız hâlde ortalamanız yetmiyorsa yeni dersler alarak yükseltirsiniz.",
+        "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız bu ortalama sınırı uygulanmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 2.5,
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Aşağıdaki hâllerde yönetim kurulu kararıyla öğrencinin enstitü ile ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "22/1-b",
+          "alinti": "b) Öğrencinin dört yarıyıl sonunda öğretim planında yer alan zorunlu ve seçmeli derslerini başarıyla tamamlayamaması veya bu süre içerisinde enstitü yönetim kurulu önerisi ve Senato onayıyla belirlenen başarı koşullarını/ölçütlerini yerine getirememesi."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "11/10",
+          "alinti": "(10) Mezuniyet için AGNO’nun; tezli/tezsiz yüksek lisans programlarında en az 2,50/4,00"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "11/10",
+          "alinti": "Toplam kredisini tamamladığı halde mezuniyet şartını sağlayamamış olan öğrenciler yeni ders/dersler alarak bu şartı sağlarlar"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "11/4",
+          "alinti": "Öğrencinin ilgili dersten başarılı sayılabilmesi için yüksek lisansta başarı harf notu en az CC; doktora ve lisans sonrası doktora programlarında başarı harf notu en az CB olmak zorundadır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin 11 inci maddesinin onuncu fıkrası, 21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "kayıt yaptıran öğrenciler hakkında uygulanmaz"
+        }
+      ]
+    },
+    "dersSuresi.dr gazi-yonetmelik 29/1": {
+      "ozet": "Derslerinizi en çok dört yarıyılda başarıyla tamamlamalısınız. Tamamlayamazsanız ya da mezuniyet için aranan en az 3,00 ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Ortalamanız 3,00'ın altındaysa danışmanınızın uygun gördüğü dersleri alırsınız; bu sırada geçen süre azami süreden sayılır.",
+        "Bir dersten başarılı sayılmak için harf notunuz en az CB olmalıdır.",
+        "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız bu ortalama sınırı uygulanmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-b",
+          "alinti": "b) Öğrencinin, gerekli zorunlu ve seçmeli dersleri başarıyla tamamlayamaması veya bu Yönetmeliğin 11 inci maddesinin onuncu fıkrasında belirtilen asgari AGNO’yu sağlayamaması."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "11/10",
+          "alinti": "yüksek lisans/lisans derecesiyle doktora programlarında en az 3,00/4,00 olması gerekir"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/1",
+          "alinti": "AGNO’su 3.00/4.00’ün altında olan öğrenciler, bu şartı sağlayana kadar danışmanının uygun göreceği ders/dersleri alır. Bu derslerin alımı sırasında geçen süre, azami süreden kullanılmış sayılır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "11/4",
+          "alinti": "Öğrencinin ilgili dersten başarılı sayılabilmesi için yüksek lisansta başarı harf notu en az CC; doktora ve lisans sonrası doktora programlarında başarı harf notu en az CB olmak zorundadır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin 11 inci maddesinin onuncu fıkrası, 21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "kayıt yaptıran öğrenciler hakkında uygulanmaz"
+        }
+      ]
+    },
+    "dersSuresi.drl gazi-yonetmelik 29/1": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz derslerinizi en çok altı yarıyılda başarıyla tamamlamalısınız. Tamamlayamazsanız ya da en az 3,00 ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Ortalamanız 3,00'ın altındaysa danışmanınızın uygun gördüğü dersleri alırsınız; bu sırada geçen süre azami süreden sayılır.",
+        "Bir dersten başarılı sayılmak için harf notunuz en az CB olmalıdır.",
+        "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız bu ortalama sınırı uygulanmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-b",
+          "alinti": "b) Öğrencinin, gerekli zorunlu ve seçmeli dersleri başarıyla tamamlayamaması veya bu Yönetmeliğin 11 inci maddesinin onuncu fıkrasında belirtilen asgari AGNO’yu sağlayamaması."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "11/10",
+          "alinti": "yüksek lisans/lisans derecesiyle doktora programlarında en az 3,00/4,00 olması gerekir"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/1",
+          "alinti": "AGNO’su 3.00/4.00’ün altında olan öğrenciler, bu şartı sağlayana kadar danışmanının uygun göreceği ders/dersleri alır. Bu derslerin alımı sırasında geçen süre, azami süreden kullanılmış sayılır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "11/4",
+          "alinti": "Öğrencinin ilgili dersten başarılı sayılabilmesi için yüksek lisansta başarı harf notu en az CC; doktora ve lisans sonrası doktora programlarında başarı harf notu en az CB olmak zorundadır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin 11 inci maddesinin onuncu fıkrası, 21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "kayıt yaptıran öğrenciler hakkında uygulanmaz"
+        }
+      ]
+    },
+    "normalSure.yl gazi-yonetmelik 19/1": {
+      "ozet": "Programınızın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın dört yarıyıldır."
+    },
+    "normalSure.dr gazi-yonetmelik 29/1": {
+      "ozet": "Programınızın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın sekiz yarıyıldır."
+    },
+    "normalSure.drl gazi-yonetmelik 29/1": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programınızın süresi, bilimsel hazırlık hariç, on yarıyıldır."
+    },
+    "azamiSure.yl gazi-yonetmelik 19/1": {
+      "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız. Bu sürede tez çalışmanızda başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Aşağıdaki hâllerde yönetim kurulu kararıyla öğrencinin enstitü ile ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "22/1-c",
+          "alinti": "c) Öğrencinin azami süreler içerisinde tez çalışmasında başarısız olması veya tez savunmasına girmemesi."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "8/3",
+          "alinti": "(3) Öğrencinin kayıt yenilemediği yarıyıl öğrenim süresinden sayılır"
+        },
+        {
+          "kaynak": "gazi-degisiklik-2020-09-29",
+          "madde": "41/A-1",
+          "alinti": "Tez aşamasındaki lisansüstü eğitim öğrencilerine afet ve salgınlarda talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        }
+      ]
+    },
+    "azamiSure.dr gazi-yonetmelik 29/1": {
+      "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-d",
+          "alinti": "d) Zorunlu ve seçmeli derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen öğrencinin, tez çalışmasını azami sürede tamamlayamaması."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "8/3",
+          "alinti": "(3) Öğrencinin kayıt yenilemediği yarıyıl öğrenim süresinden sayılır"
+        },
+        {
+          "kaynak": "gazi-degisiklik-2020-09-29",
+          "madde": "41/A-1",
+          "alinti": "Tez aşamasındaki lisansüstü eğitim öğrencilerine afet ve salgınlarda talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        }
+      ]
+    },
+    "azamiSure.drl gazi-yonetmelik 29/1": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programınızı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
+        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-d",
+          "alinti": "d) Zorunlu ve seçmeli derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen öğrencinin, tez çalışmasını azami sürede tamamlayamaması."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "8/3",
+          "alinti": "(3) Öğrencinin kayıt yenilemediği yarıyıl öğrenim süresinden sayılır"
+        },
+        {
+          "kaynak": "gazi-degisiklik-2020-09-29",
+          "madde": "41/A-1",
+          "alinti": "Tez aşamasındaki lisansüstü eğitim öğrencilerine afet ve salgınlarda talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "29/1",
+          "alinti": "(1) Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+        }
+      ]
+    },
+    "danismanAtama.yl gazi-yonetmelik 20/1": {
+      "ozet": "Talebiniz ve akademik kurulun uygun görüşüyle tez danışmanınız en geç birinci yarıyılın sonuna kadar enstitü yönetim kurulunca atanır.",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "20/1",
+          "alinti": "(1) Öğrencinin talebi ve ana bilim/bilim dalı akademik kurulunun uygun görüşü ile"
+        }
+      ]
+    },
+    "danismanAtama.dr gazi-yonetmelik 30/1": {
+      "ozet": "Talebiniz ve akademik kurulun uygun görüşüyle danışmanınız en geç ikinci yarıyılın sonuna kadar enstitü yönetim kurulunca atanır.",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "30/1",
+          "alinti": "(1) Öğrencinin talebi ve ana bilim/bilim dalı akademik kurulunun uygun görüşü ile"
+        }
+      ],
+      "gerekce": {
+        "haric": "istisna, danışmanın önceden yüksek lisans tezi yönetmiş olması koşuluna ilişkin; öğrencinin süresini etkilemez"
+      }
+    },
+    "danismanAtama.drl gazi-yonetmelik 30/1": "=danismanAtama.dr gazi-yonetmelik 30/1",
+    "tezKonusu.yl gazi-yonetmelik 20/1": {
+      "ozet": "Danışmanınızla belirlediğiniz tez konusunu, anabilim dalı başkanlığının uygun görüşüyle en geç ikinci yarıyılın sonuna kadar enstitüye önerirsiniz."
+    },
+    "tezKonusu.dr gazi-yonetmelik 30/1": {
+      "ozet": "Danışmanınızla belirlediğiniz tez konusunu, anabilim dalı başkanlığının uygun görüşüyle en geç ikinci yarıyılın sonuna kadar enstitüye önerirsiniz."
+    },
+    "tezKonusu.drl gazi-yonetmelik 30/1": "=tezKonusu.dr gazi-yonetmelik 30/1",
+    "tezOnerisi.dr gazi-yonetmelik 33/1": {
+      "ozet": "Yeterliği geçtikten sonra en geç altı ay içinde tez önerinizi savunursunuz; savunmazsanız öneriniz reddedilmiş sayılır. Öneride ikinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yazılı raporunuzu sözlü savunmadan en az on beş gün önce komite üyelerine ulaştırırsınız.",
+        "Düzeltme kararı verilirse bir ay süreniz olur.",
+        "Öneriniz reddedilirse aynı danışmanla üç ay içinde yeniden savunmaya alınırsınız.",
+        "Danışmanınızı ya da tez konunuzu değiştirirseniz bu süre altı aydır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-ç",
+          "alinti": "ç) Tez önerisinde veya doktora yeterlik sınavında ikinci kez başarısız bulunması."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "33/3",
+          "alinti": "(3) Tez önerisini altı ay içinde savunmayan öğrencinin önerisi reddedilmiş sayılır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "33/1",
+          "alinti": "Öğrenci, söz konusu öneri ile ilgili yazılı raporunu sözlü savunmadan en az on beş gün önce komite üyelerine ulaştırır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "33/2",
+          "alinti": "Düzeltme verilmesi durumunda öğrenciye bir ay süre verilir"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "33/4",
+          "alinti": "Programa, aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışmanı ve/veya tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır"
+        }
+      ]
+    },
+    "tezOnerisi.drl gazi-yonetmelik 33/1": "=tezOnerisi.dr gazi-yonetmelik 33/1",
+    "seminer.yl gazi-yonetmelik 18/2": {
+      "ozet": "Seminer dersi programınızın zorunlu parçasıdır."
+    },
+    "seminer.dr gazi-degisiklik-2020-09-29 28/2": {
+      "ozet": "Seminer dersi programınızın zorunlu parçasıdır."
+    },
+    "dersSayisi.yl gazi-degisiklik-2020-09-29 18/2": {
+      "ozet": "En az dokuz ders almalısınız; bu sayıya seminer dersi ve tez hazırlık dersi dahildir."
+    },
+    "dersSayisi.dr gazi-degisiklik-2020-09-29 28/2": {
+      "ozet": "En az dokuz ders almalısınız; bu sayıya seminer dersi ve tez hazırlık dersi dahildir."
+    },
+    "dersSayisi.drl gazi-yonetmelik 28/2": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz en az on beş ders almalısınız; yeterlik sınavı, tez hazırlık dersi ve tez çalışması ayrıca sayılır."
+    },
+    "akts.yl gazi-yonetmelik 18/2": {
+      "ozet": "Programınız en az 120 krediden oluşur; bu yönetmelikte kredi, AKTS kredisidir."
+    },
+    "akts.dr gazi-yonetmelik 28/2": {
+      "ozet": "Programınız en az 240 krediden oluşur; bu yönetmelikte kredi, AKTS kredisidir."
+    },
+    "akts.drl gazi-yonetmelik 28/2": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programınız en az 300 krediden oluşur; bu yönetmelikte kredi, AKTS kredisidir."
+    },
+    "yeterlikSuresi.dr gazi-yonetmelik 31/3": {
+      "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar, en az 3,00 ortalamayla girmelisiniz. Sınavda ikinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınava girebilmek için tüm derslerinizi başarıyla tamamlamış olmalısınız.",
+        "Sınavın bir aşamasına girmezseniz o aşamada başarısız sayılırsınız.",
+        "Başarısız olduğunuz aşama için bir sonraki yarıyılda yeniden sınava alınırsınız.",
+        "Ortalamanız 3,00'ın altındaysa danışmanınızın uygun gördüğü dersleri alırsınız; bu sırada geçen süre azami süreden sayılır.",
+        "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız sınava giriş için ders ve ortalama koşulu uygulanmaz.",
+        "Sınavı geçseniz de jüri ek ders almanızı isteyebilir; komitenin onayladığı bu dersleri başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/1",
+          "alinti": "(1) Doktora yeterlik sınavına girebilmek için öğrencinin tüm derslerini başarıyla tamamlaması ve AGNO’sunun ez az 3.00/4.00 olması gerekir"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/1",
+          "alinti": "AGNO’su 3.00/4.00’ün altında olan öğrenciler, bu şartı sağlayana kadar danışmanının uygun göreceği ders/dersleri alır. Bu derslerin alımı sırasında geçen süre, azami süreden kullanılmış sayılır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/7",
+          "alinti": "(7) Yeterlik sınavında başarısız olan öğrenci başarısız olduğu aşama için bir sonraki yarıyılda tekrar sınava alınır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/8",
+          "alinti": "(8) Doktora yeterlik sınavının herhangi bir aşamasında sınava girmeyen öğrenciler bu hakkını kullanmış ve o aşamada başarısız olmuş sayılır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-ç",
+          "alinti": "ç) Tez önerisinde veya doktora yeterlik sınavında ikinci kez başarısız bulunması."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin 11 inci maddesinin onuncu fıkrası, 21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "kayıt yaptıran öğrenciler hakkında uygulanmaz"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/6",
+          "alinti": "Öğrenci aldığı dersleri başarmak zorundadır."
+        }
+      ]
+    },
+    "yeterlikSuresi.drl gazi-yonetmelik 31/3": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz yeterlik sınavına en geç yedinci yarıyılın sonuna kadar, en az 3,00 ortalamayla girmelisiniz. İkinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınava girebilmek için tüm derslerinizi başarıyla tamamlamış olmalısınız.",
+        "Sınavın bir aşamasına girmezseniz o aşamada başarısız sayılırsınız.",
+        "Başarısız olduğunuz aşama için bir sonraki yarıyılda yeniden sınava alınırsınız.",
+        "Ortalamanız 3,00'ın altındaysa danışmanınızın uygun gördüğü dersleri alırsınız; bu sırada geçen süre azami süreden sayılır.",
+        "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız sınava giriş için ders ve ortalama koşulu uygulanmaz.",
+        "Sınavı geçseniz de jüri ek ders almanızı isteyebilir; komitenin onayladığı bu dersleri başarmak zorundasınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/1",
+          "alinti": "(1) Doktora yeterlik sınavına girebilmek için öğrencinin tüm derslerini başarıyla tamamlaması ve AGNO’sunun ez az 3.00/4.00 olması gerekir"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/1",
+          "alinti": "AGNO’su 3.00/4.00’ün altında olan öğrenciler, bu şartı sağlayana kadar danışmanının uygun göreceği ders/dersleri alır. Bu derslerin alımı sırasında geçen süre, azami süreden kullanılmış sayılır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/7",
+          "alinti": "(7) Yeterlik sınavında başarısız olan öğrenci başarısız olduğu aşama için bir sonraki yarıyılda tekrar sınava alınır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/8",
+          "alinti": "(8) Doktora yeterlik sınavının herhangi bir aşamasında sınava girmeyen öğrenciler bu hakkını kullanmış ve o aşamada başarısız olmuş sayılır"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-ç",
+          "alinti": "ç) Tez önerisinde veya doktora yeterlik sınavında ikinci kez başarısız bulunması."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin 11 inci maddesinin onuncu fıkrası, 21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "kayıt yaptıran öğrenciler hakkında uygulanmaz"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/6",
+          "alinti": "Öğrenci aldığı dersleri başarmak zorundadır."
+        }
+      ]
+    },
+    "tezIzleme.dr gazi-yonetmelik 33/5": {
+      "ozet": "Komiteniz Ocak-Haziran ve Temmuz-Aralık arasında birer kez, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-c",
+          "alinti": "c) Öğrencinin tez izleme komitesi tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunması."
+        }
+      ]
+    },
+    "tezIzleme.drl gazi-yonetmelik 33/5": "=tezIzleme.dr gazi-yonetmelik 33/5",
+    "tezIzlemeRaporu.dr gazi-yonetmelik 34/9": {
+      "ozet": "Tezinizin sonuçlanabilmesi için enstitüye en az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır."
+    },
+    "tezIzlemeRaporu.drl gazi-yonetmelik 34/9": "=tezIzlemeRaporu.dr gazi-yonetmelik 34/9",
+    "yayinSarti.yl gazi-yonetmelik 21/2": {
+      "ozet": "Jüri kurulması için tez konunuzla ilgili, danışmanınızla birlikte hazırladığınız şunlardan birini belgelersiniz: sunulmuş bildiri, hakemli dergide makale, patent ya da faydalı model.",
+      "kosullar": [
+        "Bildiri ulusal ya da uluslararası konferans, kongre veya sempozyumda poster ya da sözlü olarak sunulmuş olmalıdır.",
+        "Makalenin ulusal ya da uluslararası hakemli bir dergide yayıma kabul edilmiş olması yeter; yayımlanmış olması şart değildir.",
+        "Başvurunuz için danışmanınızın onayını da alırsınız.",
+        "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız bu şart uygulanmaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "21/2",
+          "alinti": "Tez savunma jürisinin kurulabilmesi için öğrenci, tez konusuyla ilgili danışmanıyla birlikte hazırladığı bir ulusal"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "21/2",
+          "alinti": "belgeleyerek danışmanının onayını da alıp ana bilim/bilim dalı başkanlığı aracılığıyla enstitüye müracaat eder"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin 11 inci maddesinin onuncu fıkrası, 21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "kayıt yaptıran öğrenciler hakkında uygulanmaz"
+        }
+      ]
+    },
+    "yayinSarti.dr gazi-yonetmelik 34/2": {
+      "ozet": "Jüri kurulması için tez konunuzla ilgili, danışmanınızla birlikte hazırladığınız şunlardan birini belgelersiniz: hakemli dergide makale, patent ya da faydalı model.",
+      "kosullar": [
+        "Makalenin ulusal ya da uluslararası hakemli bir dergide yayıma kabul edilmiş olması yeter; yayımlanmış olması şart değildir.",
+        "Başvurunuz için danışmanınızın onayını da alırsınız.",
+        "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız bu şart uygulanmaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Tez savunma jürisinin kurulabilmesi için öğrenci, tez konusuyla ilgili danışmanıyla birlikte hazırladığı en az bir"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "34/2",
+          "alinti": "belgeleyerek danışmanının onayını da alıp ana bilim/bilim dalı başkanlığı aracılığıyla enstitüye müracaat eder"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "(3) Bu Yönetmeliğin 11 inci maddesinin onuncu fıkrası, 21 inci maddesinin ikinci fıkrası, 31 inci maddesinin birinci fıkrası ve 34 üncü maddesinin ikinci fıkrası 2013-2014 eğitim-öğretim yılı öncesinde kayıt yaptıran öğrenciler hakkında"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "Geçici 1/3",
+          "alinti": "kayıt yaptıran öğrenciler hakkında uygulanmaz"
+        }
+      ]
+    },
+    "yayinSarti.drl gazi-yonetmelik 34/2": "=yayinSarti.dr gazi-yonetmelik 34/2",
+    "teslimSavunma.dr gazi-yonetmelik 34/6": {
+      "ozet": "Tez jüriye teslim edildikten sonra en geç bir ay içinde savunmaya alınırsınız. Savunmada teziniz reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tezinizin sonuçlanması için en az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır.",
+        "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-e",
+          "alinti": "e) Tez savunmasında ret kararı verilmesi veya düzeltme kararı verilmiş tezin reddedilmesi."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "34/9",
+          "alinti": "(9) Tezin sonuçlanabilmesi için enstitüye en az üç başarılı tez izleme komitesi raporunun sunulmuş olması gerekir"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "34/3",
+          "alinti": "(3) İlgili enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez ilgili enstitü yönetim kuruluna gönderilir"
+        }
+      ]
+    },
+    "teslimSavunma.drl gazi-yonetmelik 34/6": "=teslimSavunma.dr gazi-yonetmelik 34/6",
+    "juri.yl gazi-yonetmelik 21/4": {
+      "ozet": "Tez jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
+    },
+    "juri.dr gazi-yonetmelik 34/4": {
+      "ozet": "Tez jüriniz, tez izleme komiteniz dahil ve en az ikisi başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur."
+    },
+    "juri.dr gazi-yonetmelik 34/5": {
+      "ozet": "İkinci danışmanınız varsa jüriniz, ikinci danışmanınızın da üye olduğu yedi öğretim üyesinden oluşur."
+    },
+    "juri.drl gazi-yonetmelik 34/4": "=juri.dr gazi-yonetmelik 34/4",
+    "juri.drl gazi-yonetmelik 34/5": "=juri.dr gazi-yonetmelik 34/5",
+    "duzeltme.yl gazi-yonetmelik 21/5": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Teziniz savunmada ya da düzeltmeden sonra reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Teziniz reddedilirse talebinizle tezsiz yüksek lisansa geçebilirsiniz; ders kredisi ve proje gibi gerekleri tamamlamanız için bir dönem ek süre verilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Aşağıdaki hâllerde yönetim kurulu kararıyla öğrencinin enstitü ile ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "22/1-ç",
+          "alinti": "ç) Tez savunmasında ret kararı verilmesi veya düzeltme kararı verilmiş tezin reddedilmesi."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "13/2",
+          "alinti": "(2) Tezli yüksek lisans öğrencisiyken tezi reddedilen öğrencilerin talepte bulunması hâlinde, bir dönem ek süre verilerek ders kredi yükü, proje yazımı ve benzeri gerekleri yerine getirmeleri kaydıyla tezsiz yüksek lisans programına geçme hakkı verilir"
+        }
+      ],
+      "gerekce": {
+        "sart": "tezsiz programa geçişin gerekleri (ders kredisi, proje) koşul cümlesinde sayıldı"
+      }
+    },
+    "duzeltme.dr gazi-yonetmelik 34/8": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Düzeltilen teziniz reddedilirse ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1-e",
+          "alinti": "e) Tez savunmasında ret kararı verilmesi veya düzeltme kararı verilmiş tezin reddedilmesi."
+        }
+      ]
+    },
+    "duzeltme.drl gazi-yonetmelik 34/8": "=duzeltme.dr gazi-yonetmelik 34/8",
+    "savunmaSonrasi.yl gazi-yonetmelik 22/1-d": {
+      "ozet": "Savunmada başarılı olduktan sonra tezinizin bir kopyasını programın azami süresi içinde enstitüye teslim etmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Diploma için enstitünün istediği diğer belgeleri de teslim etmelisiniz.",
+        "Mezuniyet tarihiniz, jürinin imzaladığı tezi enstitüye teslim ettiğiniz tarihtir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Aşağıdaki hâllerde yönetim kurulu kararıyla öğrencinin enstitü ile ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "21/6",
+          "alinti": "yüksek lisans tezini ve enstitü tarafından istenen diğer belgeleri enstitüye teslim eden öğrenci"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "21/7",
+          "alinti": "(7) Öğrencinin mezuniyet tarihi, tezin başarılı bulunduğu tez savunma sınavından sonra, tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye teslim edildiği tarihtir"
+        }
+      ]
+    },
+    "savunmaSonrasi.dr gazi-yonetmelik 35/1-f": {
+      "ozet": "Savunmada başarılı olduktan sonra tezinizin bir örneğini programın azami süresi içinde enstitüye teslim etmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Diploma için enstitünün istediği belgeleri de teslim etmelisiniz.",
+        "Mezuniyet tarihiniz, jürinin imzaladığı tezi enstitüye teslim ettiğiniz tarihtir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "35/1",
+          "alinti": "(1) Aşağıdaki hâllerde ilgili yönetim kurulu kararıyla öğrencinin enstitüyle ilişiği kesilir:"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "34/11",
+          "alinti": "tezini enstitü tarafından istenen belgelerle ilgili enstitüye teslim eden öğrenci"
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "34/12",
+          "alinti": "(12) Öğrencinin mezuniyet tarihi, tezin başarılı bulunduğu tez savunma sınavından sonra, tezin sınav jüri komisyonu tarafından imzalı nüshasının ilgili enstitüye teslim edildiği tarihtir"
+        }
+      ]
+    },
+    "savunmaSonrasi.drl gazi-yonetmelik 35/1-f": "=savunmaSonrasi.dr gazi-yonetmelik 35/1-f"
+  },
+  "tarama": [
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "092ca4f046b3",
+      "bas": "tezli/tezsiz yüksek lisans programlarında en az 2,50/4,00, y",
+      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "d5365336f82c",
+      "bas": "Geçiş yapan öğrencilerin dosyası yeni programa aktarılır ve ",
+      "disi": "kendi isteğiyle programlar arası geçiş; öğrenci yeni programda devam eder"
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "3d3effce4b75",
+      "bas": "İlişik kesme MADDE 22 - (1) Aşağıdaki hâllerde yönetim kurul",
+      "hucre": ["dersSuresi.yl", "azamiSure.yl", "duzeltme.yl", "savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "9fab42492dcb",
+      "bas": "a) Öğrencinin, 18/8/2012 tarihli ve 28388 sayılı Resmî Gazet",
+      "disi": "disiplin cezasıyla çıkarılma"
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "6dc42e2c5a0e",
+      "bas": "b) Öğrencinin dört yarıyıl sonunda öğretim planında yer alan",
+      "hucre": ["dersSuresi.yl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "70d4bbae7533",
+      "bas": "c) Öğrencinin azami süreler içerisinde tez çalışmasında başa",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "89faf8961e81",
+      "bas": "ç) Tez savunmasında ret kararı verilmesi veya düzeltme karar",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "56503ebc1b4e",
+      "bas": "d) Tez savunmasında başarılı olan öğrencinin, tezinin bir ko",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "154189c662fc",
+      "bas": "İlişik kesme MADDE 27 - (1) Aşağıdaki hâllerde enstitü yönet",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "3eb4e8d69b11",
+      "bas": "b) Öğrencinin, programı azami süre içerisinde tamamlayamamas",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "dc777b985cef",
+      "bas": "Doktora yeterlik sınavı MADDE 31 - (1) Doktora yeterlik sına",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "feba8e09552c",
+      "bas": "AGNO’su 3.00/4.00’ün altında olan öğrenciler, bu şartı sağla",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl", "dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "3961962e8695",
+      "bas": "İlişik kesme MADDE 35 - (1) Aşağıdaki hâllerde ilgili yöneti",
+      "hucre": [
+        "dersSuresi.dr",
+        "dersSuresi.drl",
+        "azamiSure.dr",
+        "azamiSure.drl",
+        "yeterlikSuresi.dr",
+        "yeterlikSuresi.drl",
+        "tezOnerisi.dr",
+        "tezOnerisi.drl",
+        "tezIzleme.dr",
+        "tezIzleme.drl",
+        "teslimSavunma.dr",
+        "teslimSavunma.drl",
+        "duzeltme.dr",
+        "duzeltme.drl",
+        "savunmaSonrasi.dr",
+        "savunmaSonrasi.drl"
+      ]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "c9e2bf74bb26",
+      "bas": "b) Öğrencinin, gerekli zorunlu ve seçmeli dersleri başarıyla",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "60d53f8a440f",
+      "bas": "c) Öğrencinin tez izleme komitesi tarafından üst üste iki ke",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "0f459a15c3a6",
+      "bas": "ç) Tez önerisinde veya doktora yeterlik sınavında ikinci kez",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl", "yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "57358969f8e4",
+      "bas": "d) Zorunlu ve seçmeli derslerini başarıyla bitiren, yeterlik",
+      "hucre": ["azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "10fb81302d50",
+      "bas": "e) Tez savunmasında ret kararı verilmesi veya düzeltme karar",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl", "duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "0759e7f3dd99",
+      "bas": "f) Tez savunmasında başarılı olan öğrencinin, tezinin bir ör",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "gazi-yonetmelik",
+      "ozu": "5f1b2032000c",
+      "bas": "Üniversiteden ayrılan, çıkarılan, kaydı silinen veya mezun o",
+      "disi": "katkı payı ve öğrenim ücretinin iadesi; ilişik kesme koşulu değil"
+    }
+  ]
+}
