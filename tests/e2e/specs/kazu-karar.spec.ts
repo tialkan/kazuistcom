@@ -1,0 +1,323 @@
+import { expect, test, type Page } from '@playwright/test';
+import { axeGate, WIDTHS } from './_axe.ts';
+import { asamaAc, haritaya, haritayiCikar, izinGeldi, kurHazir, ozeteDek, tamamla } from './_kazu-yol.ts';
+
+/**
+ * What the second walk of four students found (docs/kazu/ilk-giris-denemesi.md): the decision of the jury, the semester,
+ * the duration, what the desk holds, and answers that were asked for twice.
+ */
+const HAZIR = { waitUntil: 'domcontentloaded' } as const;
+const YOL = 'kazu.yol.v1';
+const YARIYIL = 'kazu.yariyil.v1';
+const KIP = {
+  yl: ['danisman', 'konu', 'oneri', 'dersler', 'izinler', 'veri', 'yazim', 'teslim', 'savunma'],
+  dr: [
+    ...['danisman', 'konu', 'dersler', 'yeterlik', 'oneri', 'izinler', 'veri', 'izleme', 'yazim'],
+    ...['teslim', 'savunma'],
+  ],
+} as const;
+type Duzey = 'yl' | 'dr' | 'drl';
+interface Yolculuk {
+  duzey: Duzey;
+  yariyil: number;
+  tamam: Record<string, true>;
+  isler: Record<string, true>;
+  alanlar: Record<string, string>;
+  duzeltmeTarihi: string;
+  [k: string]: unknown;
+}
+const yolculuk = (duzey: Duzey, tamam: readonly string[], ek: Partial<Yolculuk> = {}): Yolculuk => ({
+  duzey,
+  yariyil: 4,
+  durumSoruldu: true,
+  tamam: Object.fromEntries(tamam.map((id) => [id, true as const])),
+  alanlar: {},
+  yeterlikTarihi: '',
+  duzeltmeTarihi: '',
+  yorumlar: {},
+  ...ek,
+  isler: { 'kur.oneri': true, 'kur.veri': true, ...ek.isler },
+});
+/** Defended; the data were the student's own, with every permission. */
+const savundu = (d: Duzey, ek: Partial<Yolculuk> = {}) =>
+  yolculuk(d, KIP[d === 'yl' ? 'yl' : 'dr'], {
+    ...ek,
+    isler: { 'izinler.hepsi': true, ...ek.isler },
+    alanlar: { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan', ...ek.alanlar },
+  });
+const bugun = () => new Date().toLocaleDateString('sv');
+/** The semester was said today, so the card has the job alone; `null` leaves the question to the page. */
+async function ac(page: Page, y: Yolculuk, yariyilGunu: string | null = bugun(), adres = '/kazu/yol') {
+  await page.addInitScript(
+    (v) => {
+      if (sessionStorage.getItem('kuruldu')) return;
+      sessionStorage.setItem('kuruldu', '1');
+      for (const [a, x] of Object.entries(v)) if (x) localStorage.setItem(a, x);
+    },
+    {
+      [YOL]: JSON.stringify(y),
+      [YARIYIL]: yariyilGunu
+        ? JSON.stringify({ yariyil: y.yariyil, gun: yariyilGunu, soruldu: yariyilGunu })
+        : '',
+    },
+  );
+  await page.goto(adres, HAZIR);
+}
+const simdi = (page: Page) => page.getByRole('region', { name: 'Şimdi' });
+const ileri = (page: Page) => page.locator('.yol-ileri');
+const dugme = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true });
+const karar = (page: Page) => page.getByLabel('Jürinin kararı');
+const kayit = (page: Page) =>
+  page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? '{}') as Yolculuk, YOL);
+const adimlar = async (page: Page) => {
+  await page.locator('summary', { hasText: 'Bu aşamanın soruları' }).click();
+  return page.locator('.yol-sorular > li > button');
+};
+const soru = (page: Page, ad: string) =>
+  expect(page.getByRole('heading', { level: 2, name: new RegExp(ad) })).toBeVisible();
+
+test.describe('the four decisions of the jury', () => {
+  test('none yet: the decision is waited for, nothing else is asked and nobody is congratulated', async ({
+    page,
+  }, info) => {
+    await ac(page, savundu('yl'));
+    await expect(simdi(page)).toContainText('Jürinin kararını bekliyorsunuz.');
+    await expect(simdi(page)).not.toContainText(/Tebrikler|makale|cilt/i);
+    await expect(page.locator('.yol-serit')).toContainText("10 aşamadan 9'u tamam");
+    await dugme(page, 'Kararı yaz').click();
+    await expect(await adimlar(page)).toHaveCount(1);
+    await axeGate(page, info, 'no decision');
+    await dugme(page, 'Karar gelince yazacağım').click();
+    await expect(simdi(page)).toContainText('Kararı yaz');
+    // The whole stage in one list does not finish it either.
+    await asamaAc(page, /Düzeltme, teslim ve diploma/);
+    await expect(dugme(page, 'Bu aşamayı tamamladım')).toHaveCount(0);
+  });
+
+  test('accepted: the bound copies, the article, and only then the congratulation', async ({ page }) => {
+    await ac(page, savundu('yl'));
+    await dugme(page, 'Kararı yaz').click();
+    await karar(page).selectOption('kabul');
+    await expect(await adimlar(page)).toHaveCount(3);
+    await ileri(page).click();
+    await soru(page, 'Ciltli');
+    await haritaya(page);
+    await expect(simdi(page)).not.toContainText('Tebrikler');
+    await tamamla(page);
+    await expect(simdi(page)).toContainText('Tebrikler');
+  });
+
+  for (const d of ['yl', 'dr'] as const)
+    test(`a correction, ${d}: the date, the last day, both stages again, and the second defence`, async ({
+      page,
+    }) => {
+      await ac(page, savundu(d));
+      await dugme(page, 'Kararı yaz').click();
+      await karar(page).selectOption('duzeltme');
+      // Without the date there is no last day: saving asks for it and opens nothing.
+      await ileri(page).click();
+      await expect(
+        page
+          .locator('.kazu-kabuk, body')
+          .getByText(/^Kararın tarihini yazın\./)
+          .first(),
+      ).toBeVisible();
+      expect((await kayit(page)).tamam).toHaveProperty('savunma');
+      await page.locator('#kazu-karar-tarihi').fill('2026-12-10');
+      await expect(page.getByText(/Kaydettiğinizde şu aşamalar yeniden açılır/)).toBeVisible();
+      await ileri(page).click();
+      await expect(page.getByText(/Önce jürinin istediklerini yazın/)).toBeVisible();
+      const { tamam } = await kayit(page);
+      expect(tamam).not.toHaveProperty('teslim');
+      expect(tamam).not.toHaveProperty('savunma');
+      await haritaya(page);
+      // The last day is the first line of the card: three months for a master's, six for a doctorate (9/8, 22/6).
+      const son = d === 'yl' ? /10 Mart 2027/ : /10 Haziran 2027/;
+      await expect(simdi(page).locator('.yol-son-gun')).toContainText(son);
+      await expect(simdi(page)).not.toContainText(/Tebrikler|makale/i);
+      await tamamla(page);
+      await tamamla(page);
+      await haritaya(page);
+      await expect(simdi(page)).toContainText('Yeniden savunmanızın kararını bekliyorsunuz.');
+      await dugme(page, 'Kararı yaz').click();
+      await expect(karar(page)).toHaveValue('');
+      await expect(karar(page).locator('option')).toHaveCount(3);
+      await karar(page).selectOption('kabul');
+      await haritaya(page);
+      await tamamla(page);
+      await expect(simdi(page)).toContainText('Tebrikler');
+    });
+
+  test('a thesis defended again before it was written down opens nothing', async ({ page }) => {
+    await ac(page, savundu('yl'), bugun(), '/kazu/yol#sonrasi/karar');
+    await karar(page).selectOption('duzeltme');
+    await dugme(page, 'Gerek yok, yeniden savundum').click();
+    await expect(karar(page)).toHaveValue('');
+    expect((await kayit(page)).tamam).toHaveProperty('savunma');
+  });
+
+  for (const d of ['yl', 'dr', 'drl'] as const)
+    test(`rejected, ${d}: what it means, the appeal to ask about, and questions ready to send`, async ({
+      page,
+    }, info) => {
+      await ac(page, savundu(d));
+      await dugme(page, 'Kararı yaz').click();
+      await karar(page).selectOption('ret');
+      const ret = page.locator('.yol-ret');
+      await expect(ret).toContainText('Bu kararla ne olur?');
+      await expect(ret).toContainText(/ilişi/i);
+      await expect(ret).toContainText(d === 'yl' ? 'm. 9/' : 'm. 22/');
+      await expect(ret).toContainText('Bu, itiraz yolu olmadığı anlamına gelmez.');
+      // A master's without a thesis is open to a master's student and to a doctorate begun without one (9/9, 17/4).
+      await expect(ret.getByText(/Tezsiz yüksek lisans diploması isteyebilir miyim/)).toHaveCount(
+        d === 'dr' ? 0 : 1,
+      );
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 900 });
+        await axeGate(page, info, `rejected, ${d}, ${width}`);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+        ).toBeLessThanOrEqual(0);
+      }
+      await haritaya(page);
+      await expect(simdi(page)).toContainText('Jüri tezinizi reddetti.');
+      await expect(simdi(page)).not.toContainText(/Tebrikler|makale|cilt/i);
+      await page.reload(HAZIR);
+      await dugme(page, 'Ne olacağını ve ne soracağınızı görün').click();
+      await expect(ret).toBeVisible();
+    });
+});
+
+test('the semester is asked about once, kept on this device, and moves the durations', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-03-01T10:00:00') });
+  await ac(page, yolculuk('yl', ['danisman'], { yariyil: 2 }), '2026-12-20');
+  const sor = page.getByRole('group', { name: /Hâlâ 2\. yarıyılda mısınız/ });
+  await expect(sor).toBeVisible();
+  // Not twice on one day, answered or not.
+  await page.reload(HAZIR);
+  await expect(simdi(page)).toBeVisible();
+  await expect(sor).toHaveCount(0);
+  await page.clock.setFixedTime(new Date('2027-03-02T10:00:00'));
+  await page.reload(HAZIR);
+  await sor.getByRole('button', { name: '3. yarıyıla geçtim' }).click();
+  await expect(page.getByText('Yarıyılınız 3 oldu.')).toBeVisible();
+  await expect(simdi(page)).toContainText('Yönetmelikteki süre 2. yarıyılın sonuydu (m. 8/1).');
+  expect((await kayit(page)).yariyil).toBe(3);
+  expect(JSON.stringify(await kayit(page))).not.toContain('2027-03');
+  expect(await page.evaluate((k) => localStorage.getItem(k), YARIYIL)).toContain('2027-03-02');
+});
+
+test('an older journey without a date is asked once', async ({ page }) => {
+  await ac(page, yolculuk('yl', ['danisman'], { yariyil: 2 }), null);
+  const sor = page.getByRole('group', { name: /Hâlâ 2\. yarıyılda mısınız/ });
+  await sor.getByRole('button', { name: 'Evet', exact: true }).click();
+  await expect(sor).toHaveCount(0);
+  await page.reload(HAZIR);
+  await expect(simdi(page)).toBeVisible();
+  await expect(sor).toHaveCount(0);
+});
+
+for (const [n, metin] of [
+  [6, 'Son yarıyılınızda görünüyorsunuz.'],
+  [7, 'En uzun süreniz dolmuş görünüyor.'],
+] as const)
+  test(`the duration in semester ${n} is the first job, with the question to send`, async ({
+    page,
+    context,
+  }, info) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await ac(
+      page,
+      yolculuk('yl', ['danisman', 'konu', 'oneri', 'dersler'], { yariyil: n, isler: { 'kur.konu': true } }),
+    );
+    await expect(simdi(page).locator('.kazu-yol__buyuk')).toContainText(metin);
+    await expect(simdi(page).locator('.kazu-birincil')).toHaveCount(1);
+    await dugme(page, 'Soruyu kopyala').click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(`${n}. yarıyıldayım`);
+    await axeGate(page, info, `duration, ${n}`);
+    await expect(simdi(page)).toContainText('Sonra yapacağınız iş:');
+    await dugme(page, 'Enstitüme sordum').click();
+    await expect(simdi(page)).toContainText('Tezinizin verisi nereden gelecek?');
+    await page.reload(HAZIR);
+    await expect(simdi(page).locator('.kazu-yol__buyuk')).not.toContainText(metin);
+  });
+
+test('semesters that do not count are entered from the card', async ({ page }) => {
+  await ac(page, yolculuk('yl', ['danisman', 'konu'], { yariyil: 7 }));
+  await dugme(page, 'Süreden sayılmayan yarıyılımı gir').click();
+  await expect(page.getByRole('heading', { name: /sayılmayan/ })).toBeVisible();
+});
+
+test('what the desk holds is shown, and marked only when the student says so', async ({ page }) => {
+  await page.goto('/kazu', HAZIR);
+  await page.getByRole('radio', { name: 'Tez' }).click();
+  await dugme(page, 'Yazmaya başla').click();
+  const p = page.getByRole('complementary', { name: 'Kazu' });
+  await p.locator('#kazu-masa-sorun').fill('Kira ne zaman uyarlanır?');
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [
+    YOL,
+    JSON.stringify(yolculuk('yl', KIP.yl.slice(0, 6), { isler: { 'izinler.hepsi': true } })),
+  ] as const);
+  await expect
+    .poll(async () => {
+      await page.goto('/kazu/yol#yazim/iddia', HAZIR);
+      return page.locator('.yol-masada').textContent();
+    })
+    .toContain('1 / 4 alan dolu');
+  expect((await kayit(page)).isler).not.toHaveProperty('yazim.1');
+});
+
+test('while the permission is waited for, the plan of the analysis is offered as well', async ({ page }) => {
+  const y = yolculuk('yl', KIP.yl.slice(0, 5), {
+    alanlar: { 'izinler.veri': 'insan', 'izinler.kaynaklar': 'insan' },
+  });
+  await ac(page, y);
+  await dugme(page, 'Hayır, bekliyorum').click();
+  await expect(simdi(page).locator('.kazu-birincil')).toHaveCount(1);
+  await dugme(page, 'Çözümleme planınızı yazın').click();
+  await soru(page, 'çözümle');
+  await expect(page.getByRole('note').filter({ hasText: 'Yazılı izin gelmeden' })).toHaveCount(1);
+});
+
+test('the permission is warned about at the choice, and the consent has three boxes and its article in the basis', async ({
+  page,
+}) => {
+  await ac(page, yolculuk('yl', KIP.yl.slice(0, 4)), bugun(), '/kazu/yol#izinler/kaynak');
+  const uyari = page.getByText('Yazılı izin gelmeden veri toplamaya başlamayın.');
+  await expect(uyari).toHaveCount(0);
+  await page.locator('.yol-soru input[type=checkbox]').first().check();
+  await expect(uyari).toBeVisible();
+  await page.goto('/kazu/yol#izinler/kurul', HAZIR);
+  await expect(page.getByRole('note').filter({ hasText: 'Yazılı izin' })).toHaveCount(0);
+  const onam = page.locator('.yol-soru .kazu-kontrol input');
+  await expect(onam).toHaveCount(3);
+  await expect(page.locator('.yol-soru .kazu-kontrol')).not.toContainText('m. ');
+  await page.locator('summary', { hasText: 'Dayanak' }).click();
+  await expect(page.getByText(/m\. 4\/2-g/).first()).toBeVisible();
+  await page.goto('/kazu/yol#izinler/onay', HAZIR);
+  await expect(izinGeldi(page)).toBeVisible();
+});
+
+test('the answers of the setup and the question it stood at survive a reload, and go when the map is there', async ({
+  page,
+}) => {
+  await page.goto('/kazu/yol', HAZIR);
+  await kurHazir(page);
+  await dugme(page, 'Evet, konum belli').click();
+  await dugme(page, /^Tezli yüksek lisans/).click();
+  const baslik = page.getByRole('heading', { name: /^Soru 3 \/ \d/ });
+  await expect(baslik).toBeVisible();
+  await page.reload(HAZIR);
+  await expect(baslik).toBeVisible();
+  await page.goBack();
+  await expect(dugme(page, /^Tezli yüksek lisans/)).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => localStorage.removeItem('kazu.kur.v1'));
+  await page.goto('/hukuki/cerezler', HAZIR);
+  await page.goto('/kazu/yol', HAZIR);
+  await kurHazir(page);
+  await ozeteDek(page);
+  expect(await page.evaluate(() => localStorage.getItem('kazu.kur.v1'))).toContain('"duzey":"yl"');
+  await haritayiCikar(page);
+  await expect(simdi(page)).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('kazu.kur.v1'))).toBeNull();
+});

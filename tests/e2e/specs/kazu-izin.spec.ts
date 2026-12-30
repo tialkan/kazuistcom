@@ -89,25 +89,27 @@ for (const [ad, alanlar] of [
     await expect(not(page)).toHaveCount(0);
   });
 
-test('the warning is whole where the data are near, and one line with the way back elsewhere', async ({
+test('the warning is whole at the approval, one line with the way back outside the stage, and not between', async ({
   page,
 }) => {
   await ac(page, { [YOL]: yolculuk(ONCE, INSAN) }, '/kazu/yol#izinler/kim');
   for (const [yer, tam] of [
-    ['izinler/kim', true],
-    ['izinler/kurul', false],
-    ['izinler/basvuru', false],
-    ['izinler/onay', false],
+    ['izinler/kim', null],
+    ['izinler/kurul', null],
+    ['izinler/basvuru', null],
+    ['izinler/onay', true],
     ['veri/cozum', false],
-    ['veri/saklama', true],
-    ['veri/deneme', true],
-    ['veri/ulasilan', true],
+    ['veri/saklama', false],
+    ['veri/deneme', false],
+    ['veri/ulasilan', false],
     ['veri/sapma', false],
     ['yazim/iddia', false],
     ['yazim/son', false],
   ] as const) {
     await page.goto(`/kazu/yol#${yer}`, HAZIR);
-    await expect(not(page), yer).toHaveCount(1);
+    await expect(page.locator('#kazu-baslik')).toContainText('soru');
+    await expect(not(page), yer).toHaveCount(tam === null ? 0 : 1);
+    if (tam === null) continue;
     await expect(not(page), yer).toContainText(tam ? TAM : KISA);
     if (!tam) await expect(not(page), yer).not.toContainText(TAM);
     await expect(not(page).getByRole('button', { name: 'İzinler aşamasını aç' }), yer).toHaveCount(

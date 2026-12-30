@@ -4,12 +4,13 @@ import { haritayiCikar, kurHazir, kurulum, ozeteDek, type Kurulum } from './_kaz
 
 /** Four students who know neither the site nor the stages; the record is docs/kazu/ilk-giris-denemesi.md. */
 const simdi = (p: Page) => p.getByRole('region', { name: 'Şimdi' });
-const TIPLER: readonly [string, Kurulum, string, string][] = [
+const TIPLER: readonly [string, Kurulum, string, string, boolean][] = [
   [
     'a master’s in the first semester without a topic',
     { konu: false },
     'Size uygun bir tez konusu bulun.',
-    '1 / 9',
+    '9 aşamalık yolun başındasınız',
+    false,
   ],
   [
     'a late master’s in the fifth semester',
@@ -18,13 +19,15 @@ const TIPLER: readonly [string, Kurulum, string, string][] = [
       bitenler: ['Danışmanım atandı', 'Tez konum enstitüde kesinleşti', 'Derslerimi ve seminerimi bitirdim'],
     },
     'Ne yapmak istiyorsunuz, bu neden gerekli?',
-    '3 / 9',
+    "9 aşamadan 3'ü tamam",
+    true,
   ],
   [
     'a doctorate before the examination',
     { program: 'dr', yariyil: 4, bitenler: ['Danışmanım atandı', 'Derslerimi ve seminerimi bitirdim'] },
     'Neye, hangi sırayla çalışacaksınız?',
-    '4 / 11',
+    "11 aşamadan 2'si tamam",
+    false,
   ],
   [
     'a doctorate with a date for the defence',
@@ -43,25 +46,30 @@ const TIPLER: readonly [string, Kurulum, string, string][] = [
       ],
     },
     'Teziniz alana ne ekledi?',
-    '10 / 11',
+    "11 aşamadan 8'i tamam",
+    true,
   ],
 ];
 
-for (const [ad, k, is, yer] of TIPLER)
+for (const [ad, k, is, yer, degisir] of TIPLER)
   test(`${ad} sees the next job, its reason and the way on one phone screen`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await page.getByRole('link', { name: 'Yol haritanızı görün' }).click();
     await kurulum(page, k);
     await expect(simdi(page)).toContainText(is);
-    await expect(simdi(page)).toContainText(/ biter[.;]/);
+    // The reason and the finish line stand on the question, not here as well.
+    if (k.konu ?? true) await expect(simdi(page)).not.toContainText(/ biter[.;]/);
+    await expect(simdi(page)).not.toContainText('yarıyılda mısınız');
     await expect(simdi(page).locator('.kazu-birincil')).toHaveCount(1);
     await expect(simdi(page).locator('.kazu-birincil')).toBeInViewport({ ratio: 1 });
     const yol = page.getByRole('region', { name: 'Yolunuz' });
-    await expect(yol.getByText(`Aşama ${yer}`)).toBeInViewport({ ratio: 1 });
+    await expect(yol.getByText(yer)).toBeInViewport({ ratio: 1 });
     await expect(yol.getByRole('listitem').first()).toBeInViewport({ ratio: 1 });
-    // Before there is an advisor nobody has asked for a correction.
-    await expect(page.getByRole('button', { name: 'Düzeltme aldım' })).toHaveCount(k.bitenler ? 1 : 0);
+    // Before there is a proposal nobody has asked for a change.
+    await expect(page.getByRole('button', { name: 'Benden değişiklik istendi' })).toHaveCount(
+      degisir ? 1 : 0,
+    );
   });
 
 test('a student without a topic comes back from the seven questions with one, and may see the advisor meanwhile', async ({
@@ -93,8 +101,12 @@ test('a student without a topic comes back from the seven questions with one, an
     .poll(() => page.evaluate(() => localStorage.getItem('kazu.yol.v1')))
     .toContain('Öğretmenler grup ödevini');
   await page.goto('/kazu/yol');
-  await expect(simdi(page)).toContainText('Neyi merak ediyorsunuz?');
+  // The topic is found: what is asked next is who to talk to, with the summary already written.
+  await expect(simdi(page)).toContainText('Bölümünüzde kim, ne çalışıyor?');
   await expect(simdi(page)).not.toContainText('tez konusu bulun');
+  await page.goto('/kazu/yol#danisman/ozet');
+  await page.reload();
+  await expect(page.locator('#kazu-alan-danisman-ozet')).toHaveValue(/^Öğretmenler grup ödevini/);
 });
 
 test('no answer is ready, the browser goes back one question, and an answer can be put right at the end', async ({
@@ -198,7 +210,10 @@ for (const width of WIDTHS)
     await sec(/^Tezli yüksek lisans/);
     await sec('Emin değilim, birlikte sayalım');
     await bak('counting');
-    await page.reload();
+    // A reload stays on this question (kazu-karar.spec.ts); here the setup starts over.
+    await page.evaluate(() => localStorage.removeItem('kazu.kur.v1'));
+    await page.goto('/hukuki/cerezler');
+    await page.goto('/kazu/yol');
     await kurHazir(page);
     await ozeteDek(page, { konu: false });
     await bak('summary');

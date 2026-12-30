@@ -60,6 +60,9 @@ const kktc = bul(universiteler, (u) => u.tur === 'kktc' && !u.kural);
 
 const kart = (page: Page) => page.getByRole('region', { name: 'Üniversitemin kuralları' });
 const hepsi = (page: Page) => page.getByRole('button', { name: 'Bütün kuralları göster' }).click();
+/** The same page, named after what is there for a university whose rules were not read. */
+const sorulacaklar = (page: Page) =>
+  page.getByRole('button', { name: 'Enstitünüze soracaklarınız', exact: true }).click();
 const kural = (page: Page, ad: string) =>
   kart(page)
     .locator('details.yol-kart')
@@ -160,9 +163,9 @@ test('a university whose rules were not read: the national regulation and the qu
   await page.goto('/kazu/yol');
   await kurHazir(page);
   await kurulum(page, { universite: okunmamis.ad });
-  await expect(kart(page)).toContainText('kurallarını henüz okumadık');
+  await expect(kart(page)).toContainText('Kurallarını henüz okumadık.');
   await expect(kart(page)).toContainText('Ulusal yönetmelik (m. 7/1)');
-  await hepsi(page);
+  await sorulacaklar(page);
   await page.getByRole('button', { name: 'Soruları kopyala' }).click();
   await expect(page.getByText('Sorular kopyalandı.')).toBeVisible();
   if (okunur)
@@ -230,7 +233,7 @@ test('the server cannot tell which university was chosen', async ({ browser }) =
     await kurHazir(page);
     const ilk = l.length;
     await kurulum(page, { universite });
-    await hepsi(page);
+    await (universite === okunmamis.ad ? sorulacaklar(page) : hepsi(page));
     await page.reload();
     await expect(kart(page)).toContainText(universite);
     await page.waitForLoadState('networkidle');
@@ -429,11 +432,10 @@ test('the map shortens a long list of conditions, and says a dismissal on the cl
     genel(y)
       .find((d) => (d.kosullar?.length ?? 0) > 4)
       ?.kosullar?.at(-1) ?? '-';
-  await expect(k.getByText(son, { exact: true })).toHaveCount(0);
+  await expect(k.getByText(son, { exact: true }).first()).toBeHidden();
   await page.setViewportSize({ width: 375, height: 667 });
   await cek(page, 'harita-kisa-kosullar-375');
-  const hepsiDugme = k.getByRole('button', { name: /^Hepsini göster/ });
-  for (let n = await hepsiDugme.count(); n > 0; n--) await hepsiDugme.first().click();
+  for (const s of await k.locator('summary', { hasText: /^Koşulları gör \(\d+\)$/ }).all()) await s.click();
   await cek(page, 'harita-kosullar-375');
   await expect(k.getByText(son, { exact: true }).first()).toBeVisible();
 });
