@@ -1,20 +1,30 @@
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { describe, expect, it } from 'vitest';
-import { KURALLAR } from '../../../../../../../content/kurum/index.ts';
-import type { Deger, Hucre, Universite } from '../../../../../../../content/kurum/tipler.ts';
+import { enstituler, KURALLAR, LISTE } from '../../../../../../../content/kurum/index.ts';
 import { ALAN_ADLARI, YOK } from '../../../../../../../eval/kurum/alanlar.ts';
 import {
   ASAMA_KURALLARI,
   asamaSiniri,
   eskidi,
+  herYariyil,
   haritaKurallari,
   kuralGorunumu,
   kuralGruplari,
+  kosulBol,
   sinir,
   ULUSAL,
-  type Alan,
+  type KuralAlani,
   type KurumBilgisi,
 } from '../kurum-kurallari.ts';
+import {
+  ikiyeAyir,
+  type PaketDegeri as Deger,
+  type PaketHucresi as Hucre,
+  type PaketUniversitesi as Universite,
+} from '../kurum-paketi.ts';
+
+/** The rules of the data, with the one that may still be missing there. */
+const HEPSI = new Set<KuralAlani>([...ALAN_ADLARI, 'herYariyil']);
 
 /** An invented university: no test here depends on what a real one writes. */
 const deger = (p: Partial<Deger>): Deger => ({
@@ -28,18 +38,18 @@ const deger = (p: Partial<Deger>): Deger => ({
   uygulanir: null,
   kaynak: 'k',
   madde: '1/1',
-  alinti: 'söz',
+  soz: 0,
   ...p,
 });
 const yariyil = (n: number, p: Partial<Deger> = {}) => deger({ sayi: n, birim: 'yariyil', ...p });
 const var_ = (...degerler: Deger[]): Hucre => ({ durum: 'var', degerler });
-const bilgi = (h: Hucre, p: Partial<KurumBilgisi> = {}, alan: Alan = 'azamiSure'): KurumBilgisi => ({
+const bilgi = (h: Hucre, p: Partial<KurumBilgisi> = {}, alan: KuralAlani = 'azamiSure'): KurumBilgisi => ({
   tur: 'devlet',
   enstitu: null,
   u: {
     alanlar: Object.fromEntries(
-      ALAN_ADLARI.map((a) => {
-        const x = a === alan ? h : ({ durum: 'metinde-yok', bakilan: ['k'] } as const);
+      [...HEPSI].map((a) => {
+        const x = a === alan ? h : ({ durum: 'metinde-yok' } as const);
         return [a, { yl: x, dr: x, drl: x }];
       }),
     ),
@@ -52,9 +62,14 @@ const yeni = { kime: 'Sonra kaydolanlar' };
 describe('which rule stands where', () => {
   it('gives every rule a stage or a place among all of them', () => {
     const toplu = (d: 'yl' | 'dr') => kuralGruplari(d).flatMap((g) => g.alanlar);
-    expect([...toplu('dr')].sort()).toEqual([...ALAN_ADLARI].sort());
+    // What comes back every semester has a card of its own.
+    expect([...toplu('dr'), 'herYariyil'].sort()).toEqual([...HEPSI].sort());
     expect(toplu('yl')).not.toContain('yeterlikSuresi');
-    for (const l of Object.values(ASAMA_KURALLARI)) for (const a of l) expect(ALAN_ADLARI).toContain(a);
+    for (const l of Object.values(ASAMA_KURALLARI))
+      for (const a of l) {
+        expect(ALAN_ADLARI).toContain(a);
+        expect(a).not.toBe('herYariyil');
+      }
   });
   it('says the long durations first and the publication long before its turn', () => {
     const ilk = haritaKurallari('danisman', {}, 'yl');
@@ -67,7 +82,7 @@ describe('which rule stands where', () => {
   });
   it('has a sentence for every national number, and a question for every rule', () => {
     const alanlar: Record<string, { soru: string; ulusal?: string }> = tr.yol.kurum.alan;
-    expect(Object.keys(alanlar).sort()).toEqual([...ALAN_ADLARI].sort());
+    expect(Object.keys(alanlar).sort()).toEqual([...HEPSI].sort());
     for (const a of ALAN_ADLARI) {
       expect(alanlar[a]?.soru, a).toMatch(/\?$/);
       expect(alanlar[a]?.ulusal?.includes('{n}') ?? false, a).toBe(!!ULUSAL[a]);
@@ -88,7 +103,7 @@ describe('a rule as the student sees it', () => {
     expect(g(h)).toMatchObject({ sor: true, eksikler: [{ kime: 'A' }] });
   });
   it('never turns a missing text into a missing rule', () => {
-    expect(g({ durum: 'metinde-yok', bakilan: ['k'] })).toMatchObject({
+    expect(g({ durum: 'metinde-yok' })).toMatchObject({
       yok: { durum: 'metinde-yok' },
       ulusal: [6, '7/1'],
       sor: true,
@@ -130,6 +145,37 @@ describe('a rule as the student sees it', () => {
   });
 });
 
+describe('what has to be done every semester', () => {
+  const k = (h: Hucre) => herYariyil(bilgi(h, {}, 'herYariyil'), 'yl');
+  it('is shown where a text says it for this student, and only there', () => {
+    expect(k(var_(deger({ ozet: 'Kaydınızı yenileyin.' })))?.degerler).toHaveLength(1);
+    expect(k(var_(deger({ birimler: ['E1'] })))).toBeNull();
+    expect(k({ durum: 'metinde-yok' })).toBeNull();
+    expect(herYariyil({ tur: 'devlet', u: null, enstitu: null }, 'yl')).toBeNull();
+    const { u } = bilgi(var_(yariyil(6)));
+    const alanlar = { azamiSure: u?.alanlar.azamiSure };
+    expect(
+      herYariyil({ tur: 'devlet', u: u && ({ ...u, alanlar } as Universite), enstitu: null }, 'yl'),
+    ).toBeNull();
+  });
+});
+
+describe('the conditions seen at first sight', () => {
+  const kosullar = ['A', 'B', 'C'];
+  it('are those the data put first, on the map and at the question', () => {
+    for (const kisa of [true, false]) {
+      expect(kosulBol({ kosullar, oncelikli: 2 }, kisa)).toEqual({ acik: ['A', 'B'], kalan: ['C'] });
+      expect(kosulBol({ kosullar, oncelikli: 0 }, kisa)).toEqual({ acik: [], kalan: kosullar });
+      expect(kosulBol({ kosullar, oncelikli: 5 }, kisa)).toEqual({ acik: kosullar, kalan: [] });
+      expect(kosulBol({}, kisa)).toEqual({ acik: [], kalan: [] });
+    }
+  });
+  it('are all or none while the data do not say', () => {
+    expect(kosulBol({ kosullar }, false)).toEqual({ acik: kosullar, kalan: [] });
+    expect(kosulBol({ kosullar }, true)).toEqual({ acik: [], kalan: kosullar });
+  });
+});
+
 describe('what a limit is calculated from', () => {
   const s = (h: Hucre, p?: Partial<KurumBilgisi>) => sinir(bilgi(h, p), 'azamiSure', 'yl', 'yariyil');
   it('is the number of the university only when it holds for every student', () => {
@@ -138,7 +184,7 @@ describe('what a limit is calculated from', () => {
   });
   it('stays the national one when the university writes the same or nothing', () => {
     expect(s(var_(yariyil(6)))).toMatchObject({ t: 'ulusal', madde: expect.any(String) });
-    expect(s({ durum: 'metinde-yok', bakilan: ['k'] })).toEqual({ t: 'ulusal' });
+    expect(s({ durum: 'metinde-yok' })).toEqual({ t: 'ulusal' });
     expect(sinir(null, 'azamiSure', 'yl', 'yariyil')).toEqual({ t: 'ulusal' });
   });
   it('is said to be the national one when the text parts the students or gives no such number', () => {
@@ -163,11 +209,15 @@ it('a rule older than half a year is said to be old', () => {
 });
 
 it('every cell of the data can be shown at every institute', () => {
-  for (const u of Object.values(KURALLAR))
+  const { paket, sozler } = ikiyeAyir(LISTE, KURALLAR, enstituler);
+  for (const u of Object.values(paket.KURALLAR))
     for (const a of ALAN_ADLARI)
       for (const d of ['yl', 'dr', 'drl'] as const) {
         const g = kuralGorunumu({ tur: 'devlet', u, enstitu: null }, a, d);
         expect(g.degerler.length > 0 || g.yok !== null, `${u.id} ${a} ${d}`).toBe(true);
-        for (const x of g.degerler) expect(u.kaynaklar.some((k) => k.id === x.kaynak)).toBe(true);
+        for (const x of g.degerler) {
+          expect(u.kaynaklar.some((k) => k.id === x.kaynak)).toBe(true);
+          expect(sozler[x.soz]?.alinti).toBeTruthy();
+        }
       }
 });

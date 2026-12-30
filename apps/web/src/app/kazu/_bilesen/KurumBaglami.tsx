@@ -1,8 +1,9 @@
 'use client';
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { KurumBilgisi, ListeUniversitesi } from '../_cekirdek/kurum-kurallari.ts';
-import { kuralDosyasi, kurumOku, kurumYaz, listede, type Kurum } from './kurum.ts';
+import type { Sozler } from '../_cekirdek/kurum-paketi.ts';
+import { kuralDosyasi, kurumOku, kurumSozleri, kurumYaz, listede, type Kurum } from './kurum.ts';
 import { useKurumPaketi, type PaketDurumu } from './KurumSec.tsx';
 
 interface KurumDurumu extends PaketDurumu {
@@ -14,6 +15,13 @@ interface KurumDurumu extends PaketDurumu {
   /** Whether the browser kept the choice. */
   sec: (k: Kurum) => boolean;
 }
+/** The words of the sources: asked for once, when the student opens the first of them. */
+interface SozDurumu {
+  sozler: Sozler | null;
+  hata: boolean;
+  iste: () => void;
+}
+export const SozBaglami = createContext<SozDurumu>({ sozler: null, hata: false, iste: () => {} });
 const Baglam = createContext<KurumDurumu | null>(null);
 
 /** The chosen university for the views of the journey. It is no part of the journey, which leaves this browser. */
@@ -31,7 +39,22 @@ export function KurumSaglayici({ secerken, children }: { secerken: boolean; chil
     setKurum(k);
     return kurumYaz(k);
   };
-  return <Baglam.Provider value={{ ...durum, kurum, bilgi, kayit, sec }}>{children}</Baglam.Provider>;
+  const [sozler, setSozler] = useState<Sozler | null>(null);
+  const [hata, setHata] = useState(false);
+  const yolda = useRef(false);
+  const iste = () => {
+    if (sozler || yolda.current) return;
+    yolda.current = true;
+    setHata(false);
+    kurumSozleri()
+      .then(setSozler, () => setHata(true))
+      .finally(() => (yolda.current = false));
+  };
+  return (
+    <Baglam.Provider value={{ ...durum, kurum, bilgi, kayit, sec }}>
+      <SozBaglami.Provider value={{ sozler, hata, iste }}>{children}</SozBaglami.Provider>
+    </Baglam.Provider>
+  );
 }
 export function useKurum(): KurumDurumu {
   const d = useContext(Baglam);

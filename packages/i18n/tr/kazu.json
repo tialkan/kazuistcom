@@ -1053,12 +1053,12 @@
       "oneri": {
         "1": "Düzeltme kararında bir ay süre verilir. Sürenin sonunda öneri kabul ya da reddedilir (Yönetmelik m. 21/2).",
         "2": "Ret kararında aynı danışmanla üç ay, danışmanınızı ve tez konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz (Yönetmelik m. 21/3). Yalnız birini değiştirecekseniz süreyi enstitünüze sorun.",
-        "3": "Öneri ikinci savunmada da reddedilirse programla ilişiğiniz kesilir (Yönetmelik m. 21/3). Böyle bir karar size bildirilirse başvuru ve dava sürelerini hemen öğrenin; süre kaçarsa hakkınızı kaybedebilirsiniz.",
+        "3": "Öneri ikinci savunmada da reddedilirse programla ilişiğiniz kesilir, yani öğrenciliğiniz sona erer (Yönetmelik m. 21/3). Böyle bir karar size bildirilirse başvuru ve dava sürelerini hemen öğrenin; süre kaçarsa hakkınızı kaybedebilirsiniz.",
         "4": "Geçerli bir mazeretiniz olmadan altı ay içinde savunmaya girmezseniz öneriniz reddedilmiş sayılır (Yönetmelik m. 21/5)."
       },
       "izleme": {
         "1": "Komite, yeterlik sınavını geçtikten sonra bir ay içinde kurulur (Yönetmelik m. 20/1).",
-        "2": "Komite çalışmanızı üst üste iki kez ya da aralıklı olarak üç kez başarısız bulursa programla ilişiğiniz kesilir (Yönetmelik m. 21/4). Böyle bir karar size bildirilirse başvuru ve dava sürelerini hemen öğrenin; süre kaçarsa hakkınızı kaybedebilirsiniz."
+        "2": "Komite çalışmanızı üst üste iki kez ya da aralıklı olarak üç kez başarısız bulursa programla ilişiğiniz kesilir, yani öğrenciliğiniz sona erer (Yönetmelik m. 21/4). Böyle bir karar size bildirilirse başvuru ve dava sürelerini hemen öğrenin; süre kaçarsa hakkınızı kaybedebilirsiniz."
       },
       "teslim": {
         "1": "Savunmaya azami süre dolmadan girmeniz gerekir (Yönetmelik m. {azami}). Teslim gününüzü bu tarihten geriye sayarak bulun.",
@@ -1067,7 +1067,7 @@
         "4": "Düzeltme kararı çıkarsa yeniden savunma için en geç {duzeltmeAy} ay vardır (Yönetmelik m. {duzeltme}). Azami sürenin sonuna yakınsanız bunun size nasıl uygulanacağını enstitünüze sorun."
       },
       "sonrasi": {
-        "1": "Tez reddedilirse programla ilişiğiniz kesilir (Yönetmelik m. {ret}). Düzeltmeden sonraki savunmada kabul edilmezse sonuç aynıdır (m. {duzeltme}).",
+        "1": "Tez reddedilirse programla ilişiğiniz kesilir, yani öğrenciliğiniz sona erer (Yönetmelik m. {ret}). Düzeltmeden sonraki savunmada kabul edilmezse sonuç aynıdır (m. {duzeltme}).",
         "yl": "Tezi reddedilen öğrenci, tezsiz programın ders, proje ve öbür koşullarını yerine getirmişse tezsiz yüksek lisans diploması isteyebilir (Yönetmelik m. 9/9).",
         "drl": "Doktora tezinde başarılı olamayan öğrenci, tezsiz programın kredi, proje ve öbür koşullarını yerine getirmişse tezsiz yüksek lisans diploması isteyebilir (Yönetmelik m. 17/4).",
         "2": "Ciltli kopyalar için enstitüden en çok bir ay ek süre isteyebilirsiniz (Yönetmelik m. {cilt})."
@@ -1415,7 +1415,7 @@
       },
       "yeterlik": {
         "ad": "Yeterlik sınavı",
-        "ne": "Derslerden sonra alanınızın temel konularına hâkimiyetiniz yazılı ve sözlü sınavla ölçülür. Başarısız olunan bölüme bir sonraki yarıyılda yeniden girilir; ikinci başarısızlıkta ilişik kesilir (Yönetmelik m. 19/5).",
+        "ne": "Derslerden sonra alanınızın temel konularına hâkimiyetiniz yazılı ve sözlü sınavla ölçülür. Başarısız olunan bölüme bir sonraki yarıyılda yeniden girilir; ikinci başarısızlıkta ilişik kesilir, yani öğrencilik sona erer (Yönetmelik m. 19/5).",
         "is": {
           "1": "Yeterlik komitesinin konu listesini ve önceki yılların sorularını isteyin.",
           "2": "Konuları haftalara bölün, her konu için bir sayfalık özet çıkarın.",
@@ -1920,7 +1920,7 @@
       "bulunamadi": "Seçtiğiniz üniversiteyi listede bulamadık. Lütfen yeniden seçin.",
       "enstituSoru": "Enstitünüz",
       "enstituSecilmedi": "Seçilmedi",
-      "bolum": "Bölümünüzün ayrı kuralı olabilir; bölüm kurallarını henüz okumadık. Anabilim dalı başkanlığınıza sorun.",
+      "bolum": "Bölümünüzün ayrı kuralı olabilir, onu henüz okumadık; anabilim dalı başkanlığınıza sorun.",
       "sonSoz": "Size uygulanacak kuralı enstitünüzden doğrulayın; burada yazan yanlış, eksik ya da eski olabilir.",
       "gecmis": "Bu tarih geride kaldı. Savunduysanız sorun yok; savunmadıysanız durumunuzu enstitünüze sorun.",
       "tahmini": "Bu tarih tahminidir, enstitünüzden doğrulayın.",
@@ -1972,7 +1972,7 @@
         "tek": "1 metin",
         "ulusal": "ulusal sınır",
         "sonuc": "ilişik kesme var",
-        "yok": "enstitünüze sorun"
+        "yok": "sorulacak"
       },
       "sorular": {
         "baslik": "Enstitünüze soracaklarınız",
@@ -1980,7 +1980,8 @@
         "giris": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. Aşağıdaki konularda uyguladığınız kuralı ve dayandığı metni öğrenmek istiyorum.",
         "kopyala": "Soruları kopyala",
         "kopyalandi": "Sorular kopyalandı.",
-        "kopyalanamadi": "Kopyalanamadı. Soruları seçip elle kopyalayın."
+        "kopyalanamadi": "Kopyalanamadı. Soruları seçip elle kopyalayın.",
+        "sayac": "{n} soru"
       },
       "kaynaklar": "Okuduğumuz metinler",
       "sonDegisiklik": "Son değişiklik: {tarih}.",
@@ -2095,6 +2096,10 @@
           "ad": "Savunmadan sonra teslim",
           "soru": "Savunmadan sonra tezimin son hâlini ne kadar süre içinde, hangi biçimde teslim etmem gerekiyor?",
           "ulusal": "Ciltlenmiş tez, savunmaya girilen tarihten itibaren {n} ay içinde enstitüye teslim edilir."
+        },
+        "herYariyil": {
+          "ad": "Her yarıyıl yapacaklarınız",
+          "soru": "Her yarıyıl hangi işlemleri, hangi tarihlere kadar yapmam gerekiyor ve yapmazsam ne olur?"
         }
       },
       "sure": {
@@ -2112,7 +2117,11 @@
       "kosullarGor": "Koşulları gör ({n})",
       "okunmamisKisa": "Kurallarını henüz okumadık.",
       "sorulacaklarAc": "Enstitünüze soracaklarınız",
-      "simdiki": "Şimdiki aşamanızın kuralları"
+      "simdiki": "Şimdiki aşamanızın kuralları",
+      "oburKosullar": "Öbür koşullar ({n})",
+      "ilisikNe": "İlişik kesilmesi, öğrenciliğinizin sona ermesi demektir.",
+      "sozYukleniyor": "Metnin kendi sözü yükleniyor.",
+      "sozYuklenemedi": "Metnin kendi sözü yüklenemedi. Kuralı kaynağından okuyabilirsiniz:"
     },
     "konulu": {
       "is": "Konunuzu, sorunuzu ve elinizdeki kaynağı danışman adayına götürecek biçimde birkaç cümleyle yazın."

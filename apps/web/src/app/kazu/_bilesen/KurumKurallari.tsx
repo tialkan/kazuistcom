@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useContext, useId, useState } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   asamaKurallari,
@@ -8,11 +8,15 @@ import {
   ERKEN,
   eskidi,
   haritaKurallari,
+  HER_YARIYIL,
+  herYariyil,
+  kosulBol,
   kuralGorunumu,
   kuralGruplari,
   ulusalGecerli,
   type Alan,
   type Dayanak,
+  type KuralAlani,
   type KuralGorunumu,
   type Universite,
 } from '../_cekirdek/kurum-kurallari.ts';
@@ -21,7 +25,7 @@ import { doldur, gun } from './asama-metni.ts';
 import { Kapali } from './AsamaParcalari.tsx';
 import type { KurVerisi } from './kur-verisi.ts';
 import { enstituleri, kurumdan } from './kurum.ts';
-import { useKurum } from './KurumBaglami.tsx';
+import { SozBaglami, useKurum } from './KurumBaglami.tsx';
 import { UniversiteSec } from './KurumSec.tsx';
 import type { Gorunum } from './yol-gorunumu.ts';
 import { BASLIK, YONETMELIK } from './yol-sabitleri.ts';
@@ -76,30 +80,91 @@ function Dayanaklar({ liste, u }: { liste: readonly Dayanak[]; u: Universite | n
 }
 
 /**
- * The conditions: in sight where the rule belongs to the question, and one tap away on the map, where the card would be a
- * wall. How many there are is said while they are closed: without them the summary is incomplete.
+ * The words of the source, which come with the first one that is opened. Until then, and when they do not come, the
+ * article and its address are still here.
  */
-function Kosullar({ liste, kisa }: { liste: readonly string[]; kisa: boolean }) {
-  const maddeler = (
+function Sozu({ no, baslik, kaynaklar, u }: SozOzellikleri) {
+  const { sozler, hata, iste } = useContext(SozBaglami);
+  const soz = sozler?.[no];
+  return (
+    <details onToggle={(e) => e.currentTarget.open && iste()}>
+      <summary>{baslik}</summary>
+      {soz ? (
+        <>
+          {soz.alinti ? <blockquote>{soz.alinti}</blockquote> : null}
+          <Dayanaklar liste={soz.dayanaklar ?? []} u={u} />
+        </>
+      ) : hata ? (
+        <div role="alert">
+          <p>{K.sozYuklenemedi}</p>
+          <ul className="yol-sonuc">
+            {u?.kaynaklar
+              .filter((x) => kaynaklar.includes(x.id))
+              .map((x) => (
+                <li key={x.id}>
+                  <Dis href={x.url}>{x.ad}</Dis>
+                </li>
+              ))}
+          </ul>
+          <button type="button" className="kazu-metin-dugme" onClick={iste}>
+            {tr.yol.kur.kurumArama.yeniden}
+          </button>
+        </div>
+      ) : (
+        <p role="status">{K.sozYukleniyor}</p>
+      )}
+    </details>
+  );
+}
+interface SozOzellikleri {
+  no: number;
+  baslik: string;
+  /** Ids of the sources, linked to when the words do not come. */
+  kaynaklar: readonly string[];
+  u: Universite | null;
+}
+
+/** The first conditions in sight, the others one tap away. How many those are is said: without them the rule is incomplete. */
+function Kosullar({ d, kisa }: { d: KuralGorunumu['degerler'][number]; kisa: boolean }) {
+  const { acik, kalan } = kosulBol(d, kisa);
+  const maddeler = (l: readonly string[]) => (
     <ul className="kural__ozet">
-      {liste.map((x, i) => (
+      {l.map((x, i) => (
         <li key={i}>{x}</li>
       ))}
     </ul>
   );
-  return kisa ? (
-    <details>
-      <summary>{doldur(K.kosullarGor, { n: liste.length })}</summary>
-      {maddeler}
-    </details>
-  ) : (
+  return (
     <>
-      <p>
-        <strong>{K.kosullar}</strong>
-      </p>
-      {maddeler}
+      {acik.length ? (
+        <>
+          <p>
+            <strong>{K.kosullar}</strong>
+          </p>
+          {maddeler(acik)}
+        </>
+      ) : null}
+      {kalan.length ? (
+        <details>
+          <summary>{doldur(acik.length ? K.oburKosullar : K.kosullarGor, { n: kalan.length })}</summary>
+          {maddeler(kalan)}
+        </details>
+      ) : null}
     </>
   );
+}
+
+const ILISIK = /ilişi[kğ]/iu;
+/** What a dismissal is, said once on a screen, before the first rule that speaks of it. */
+function IlisikNe({ kurallar }: { kurallar: readonly KuralGorunumu[] }) {
+  const gecer = (g: KuralGorunumu) => {
+    const A = K.alan[g.alan];
+    return (
+      g.degerler.some((d) => d.sonuc || ILISIK.test([d.ozet, ...(d.kosullar ?? [])].join(' '))) ||
+      (g.ulusal !== null && 'ulusal' in A && ILISIK.test(A.ulusal))
+    );
+  };
+  return kurallar.some(gecer) ? <p className="kazu-soluk">{K.ilisikNe}</p> : null;
 }
 
 /**
@@ -113,7 +178,7 @@ export function Kural({
 }: {
   g: KuralGorunumu;
   u: Universite | null;
-  /** On the map: the conditions are closed, what follows from the rule never is. */
+  /** On the map: without `oncelikli` the conditions are closed. What follows from the rule never is. */
   kisa?: boolean;
 }) {
   const A = K.alan[g.alan];
@@ -141,7 +206,7 @@ export function Kural({
             {/* A text for some students says so before anything else. */}
             {herkes ? null : kime}
             <p className="kural__ozet">{d.ozet}</p>
-            {d.kosullar?.length ? <Kosullar liste={d.kosullar} kisa={kisa} /> : null}
+            <Kosullar d={d} kisa={kisa} />
             {d.sonuc ? (
               <p className="kural__not">
                 <strong>{K.sonucBasligi}</strong> {K.sonuc[d.sonuc]}
@@ -156,13 +221,12 @@ export function Kural({
                 {d.yok === 'daha-siki' ? K.dahaSiki : null}
               </p>
             ) : null}
-            <details>
-              <summary>
-                {d.dayanaklar?.length ? doldur(K.sozuCok, { n: d.dayanaklar.length }) : K.sozu}
-              </summary>
-              <blockquote>{d.alinti}</blockquote>
-              <Dayanaklar liste={d.dayanaklar ?? []} u={u} />
-            </details>
+            <Sozu
+              no={d.soz}
+              baslik={d.dayanakSayisi ? doldur(K.sozuCok, { n: d.dayanakSayisi }) : K.sozu}
+              kaynaklar={[d.kaynak]}
+              u={u}
+            />
           </div>
         );
       })}
@@ -184,11 +248,8 @@ export function Kural({
           {doldur(K.yok[g.yok.durum], { liste: g.yok.enstituler.join(', ') })} {g.yok.neden}
         </p>
       ) : null}
-      {g.yok?.dayanaklar.length ? (
-        <details>
-          <summary>{K.sozu}</summary>
-          <Dayanaklar liste={g.yok.dayanaklar} u={u} />
-        </details>
+      {g.yok && g.yok.soz !== null ? (
+        <Sozu no={g.yok.soz} baslik={K.sozu} kaynaklar={g.yok.kaynaklar} u={u} />
       ) : null}
       {ulusal ? (
         <p>
@@ -247,7 +308,7 @@ function Uyarilar({
   );
 }
 
-/** On the first screen: the rules that count now, each closed but the first, and the way to all of them. */
+/** On the first screen: the rules that count now, each closed under its name, and the way to all of them. */
 export function KurumKarti({
   y,
   simdi,
@@ -260,6 +321,9 @@ export function KurumKarti({
   const { kurum, bilgi, paket } = useKurum();
   const { alanlar, erken } = haritaKurallari(simdi, y.tamam, y.duzey);
   const ac = () => git({ t: 'kurallar' });
+  const kurallar = bilgi
+    ? [...alanlar, ...(erken ? [ERKEN] : [])].map((a) => kuralGorunumu(bilgi, a, y.duzey))
+    : [];
   /** Nothing was read, and the national limits hold: one line instead of a paragraph at every return. */
   const okunmadi = !!bilgi && !!paket && !bilgi.u && ulusalGecerli(bilgi.tur);
   return (
@@ -272,23 +336,24 @@ export function KurumKarti({
           </p>
           <Uyarilar duzey={y.duzey} haritada />
           {paket ? (
-            <div className="yol-kartlar">
-              {[...alanlar, ...(erken ? [ERKEN] : [])].map((a, i) => {
-                const g = kuralGorunumu(bilgi, a, y.duzey);
-                const once = erken && a === ERKEN;
-                return (
-                  <Kapali
-                    key={`${kurum.universite ?? ''}/${kurum.enstitu ?? ''}/${a}`}
-                    baslik={once ? K.erken : K.alan[a].ad}
-                    sayac={sayac(g)}
-                    acik={i === 0 && !!bilgi.u}
-                  >
-                    {once ? <p>{K.erkenNe}</p> : null}
-                    <Kural g={g} u={bilgi.u} kisa />
-                  </Kapali>
-                );
-              })}
-            </div>
+            <>
+              <IlisikNe kurallar={kurallar} />
+              <div className="yol-kartlar">
+                {kurallar.map((g) => {
+                  const once = erken && g.alan === ERKEN;
+                  return (
+                    <Kapali
+                      key={`${kurum.universite ?? ''}/${kurum.enstitu ?? ''}/${g.alan}`}
+                      baslik={once ? K.erken : K.alan[g.alan].ad}
+                      sayac={sayac(g)}
+                    >
+                      {once ? <p>{K.erkenNe}</p> : null}
+                      <Kural g={g} u={bilgi.u} kisa />
+                    </Kapali>
+                  );
+                })}
+              </div>
+            </>
           ) : null}
           <p>
             {okunmadi ? K.okunmamisKisa : K.sonSoz}{' '}
@@ -306,6 +371,22 @@ export function KurumKarti({
         </>
       )}
     </section>
+  );
+}
+
+/** What comes back every semester, beside the jobs of this one. Nothing is shown where no text says it. */
+export function HerYariyilKarti({ duzey }: { duzey: Duzey }) {
+  const { kurum, bilgi } = useKurum();
+  const g = bilgi && herYariyil(bilgi, duzey);
+  if (!g) return null;
+  return (
+    <Kapali
+      key={`${kurum.universite ?? ''}/${kurum.enstitu ?? ''}`}
+      baslik={K.alan[HER_YARIYIL].ad}
+      sayac={sayac(g)}
+    >
+      <Kural g={g} u={bilgi.u} kisa />
+    </Kapali>
   );
 }
 
@@ -344,6 +425,7 @@ export function AsamaninKurallari({
       acik={acik}
     >
       <Uyarilar duzey={d} kisa />
+      <IlisikNe kurallar={kurallar} />
       {kurallar.map((g) => (
         <div key={g.alan}>
           <h3>{K.alan[g.alan].ad}</h3>
@@ -391,24 +473,24 @@ export function KurumSayfasi({
         kurallar: g.alanlar.map((a) => kuralGorunumu(bilgi, a, y.duzey)),
       }))
     : [];
-  /** The stage of the student comes first and is the only part that is open. */
-  const simdi = haritaKurallari(simdiki(y)?.id ?? null, y.tamam, y.duzey).alanlar;
+  /** The stage of the student comes first. Every rule is closed: the page is a list to find one in. */
+  const simdi: readonly KuralAlani[] = haritaKurallari(simdiki(y)?.id ?? null, y.tamam, y.duzey).alanlar;
   const kurali = gruplar.flatMap((g) => g.kurallar);
+  /** Only where the data know this rule at all: older data say nothing about it, not that it was not found. */
+  const surekli = bilgi?.u?.alanlar[HER_YARIYIL] ? [kuralGorunumu(bilgi, HER_YARIYIL, y.duzey)] : [];
   const bolumler = [
     {
       id: 'simdiki',
       ad: K.simdiki,
-      acik: true,
-      kurallar: simdi.flatMap((a) => kurali.filter((x) => x.alan === a)),
+      kurallar: [...simdi.flatMap((a) => kurali.filter((x) => x.alan === a)), ...surekli],
     },
     ...gruplar.map((g) => ({
       id: g.id,
       ad: K.gruplar[g.id],
-      acik: false,
       kurallar: g.kurallar.filter((x) => !simdi.includes(x.alan)),
     })),
   ].filter((b) => b.kurallar.length);
-  const sorular = gruplar.flatMap((g) => g.kurallar.filter((x) => x.sor).map((x) => K.alan[x.alan].soru));
+  const sorular = [...kurali, ...surekli].filter((x) => x.sor).map((x) => K.alan[x.alan].soru);
   return (
     <section className="kurum-sayfasi" aria-labelledby={BASLIK}>
       <h2 id={BASLIK} tabIndex={-1}>
@@ -494,6 +576,7 @@ export function KurumSayfasi({
                   </li>
                 ) : null}
               </ul>
+              <IlisikNe kurallar={bolumler.flatMap((g) => g.kurallar)} />
               {bolumler.map((g) => (
                 <section key={g.id} aria-labelledby={`${kimlik}-${g.id}`}>
                   <h3 id={`${kimlik}-${g.id}`}>{g.ad}</h3>
@@ -503,7 +586,6 @@ export function KurumSayfasi({
                         key={`${kurum.universite ?? ''}/${kurum.enstitu ?? ''}/${x.alan}`}
                         baslik={K.alan[x.alan].ad}
                         sayac={sayac(x)}
-                        acik={g.acik}
                       >
                         <Kural g={x} u={bilgi.u} />
                       </Kapali>
@@ -511,24 +593,37 @@ export function KurumSayfasi({
                   </div>
                 </section>
               ))}
-              {sorular.length ? <Sorular sorular={sorular} duzey={y.duzey} /> : null}
+              {/* Without rules the questions are what the page is for, so they stay open there. */}
+              {!sorular.length ? null : bilgi.u ? (
+                <div className="yol-kartlar">
+                  <Kapali baslik={K.sorular.baslik} sayac={doldur(K.sorular.sayac, { n: sorular.length })}>
+                    <Sorular sorular={sorular} duzey={y.duzey} basliksiz />
+                  </Kapali>
+                </div>
+              ) : (
+                <Sorular sorular={sorular} duzey={y.duzey} />
+              )}
               <p>
                 <button type="button" className="kazu-ikincil" onClick={onOgrendim}>
                   {K.ogrendim}
                 </button>
               </p>
               {bilgi.u ? (
-                <Kapali baslik={K.kaynaklar} sayac={String(bilgi.u.kaynaklar.length)}>
-                  <ul className="yol-sonuc">
-                    {bilgi.u.kaynaklar.map((x) => (
-                      <li key={x.id}>
-                        <Dis href={x.url}>{x.ad}</Dis> {doldur(K.okundu, { tarih: tarih(x.okumaTarihi) })}{' '}
-                        {x.sonDegisiklik ? doldur(K.sonDegisiklik, { tarih: tarih(x.sonDegisiklik) }) : null}{' '}
-                        {x.guncellikNotu}
-                      </li>
-                    ))}
-                  </ul>
-                </Kapali>
+                <div className="yol-kartlar">
+                  <Kapali baslik={K.kaynaklar} sayac={String(bilgi.u.kaynaklar.length)}>
+                    <ul className="yol-sonuc">
+                      {bilgi.u.kaynaklar.map((x) => (
+                        <li key={x.id}>
+                          <Dis href={x.url}>{x.ad}</Dis> {doldur(K.okundu, { tarih: tarih(x.okumaTarihi) })}{' '}
+                          {x.sonDegisiklik
+                            ? doldur(K.sonDegisiklik, { tarih: tarih(x.sonDegisiklik) })
+                            : null}{' '}
+                          {x.guncellikNotu}
+                        </li>
+                      ))}
+                    </ul>
+                  </Kapali>
+                </div>
               ) : null}
             </>
           ) : null}
@@ -545,11 +640,14 @@ export function Sorular({
   duzey,
   giris: acilis = K.sorular.giris,
   ne = K.sorular.ne,
+  basliksiz = false,
 }: {
   sorular: readonly string[];
   duzey: Duzey;
   giris?: string;
   ne?: string | null;
+  /** It stands in a card that has the title. */
+  basliksiz?: boolean;
 }) {
   const S = K.sorular;
   const [durum, setDurum] = useState<'kopyalandi' | 'kopyalanamadi' | null>(null);
@@ -563,8 +661,8 @@ export function Sorular({
     }
   };
   return (
-    <section aria-labelledby="kazu-enstitu-sorulari">
-      <h3 id="kazu-enstitu-sorulari">{S.baslik}</h3>
+    <section aria-label={S.baslik}>
+      {basliksiz ? null : <h3>{S.baslik}</h3>}
       {ne ? <p>{ne}</p> : null}
       <div className="kurum-sorular">
         <p>{giris}</p>

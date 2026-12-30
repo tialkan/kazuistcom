@@ -1,14 +1,13 @@
+import type { Alan, Dayanak, ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
 import type {
-  Alan,
-  Dayanak,
-  Deger,
-  Hucre,
-  ListeUniversitesi,
-  Universite,
-} from '../../../../../../content/kurum/tipler.ts';
+  KuralAlani,
+  PaketDegeri as Deger,
+  PaketHucresi as Hucre,
+  PaketUniversitesi as Universite,
+} from './kurum-paketi.ts';
 import type { AsamaId, Duzey } from './yolculuk.ts';
 
-export type { Alan, ListeUniversitesi, Universite };
+export type { Alan, KuralAlani, ListeUniversitesi, Universite };
 
 /**
  * What a student is shown of the rules of the university (ADR-0050): which rule at which stage, a cell of the data as it
@@ -37,6 +36,8 @@ export const ASAMA_KURALLARI: Readonly<Record<AsamaId, readonly Alan[]>> = {
 const BASTAKILER: readonly Alan[] = ['azamiSure', 'dersSuresi'];
 /** Said long before its turn: a publication takes months. */
 export const ERKEN: Alan = 'yayinSarti';
+/** Said once beside the jobs of the semester, and at no stage: it comes back every semester. */
+export const HER_YARIYIL: KuralAlani = 'herYariyil';
 
 const KURAL_GRUPLARI = [
   ['sure', ['azamiSure', 'dersSuresi', 'normalSure', 'kayitDondurma']],
@@ -86,6 +87,8 @@ export const ULUSAL: Partial<Record<Alan, Partial<Record<Duzey, readonly [n: num
   savunmaSonrasi: { yl: [1, '10/1'], dr: [1, '23/2'], drl: [1, '23/2'] },
 };
 
+const ulusalSayilar: Partial<Record<KuralAlani, Partial<Record<Duzey, readonly [number, string]>>>> = ULUSAL;
+
 /** The student is at an institute whose rules we did not read. No institute has this name. */
 export const BASKA_ENSTITU = 'baska';
 
@@ -101,7 +104,7 @@ export const ulusalGecerli = (tur: ListeUniversitesi['tur'] | undefined) =>
 
 type Durum = 'metinde-yok' | 'belirsiz' | 'okunmadi' | 'baska-enstitu' | 'okunmamis';
 export interface KuralGorunumu {
-  alan: Alan;
+  alan: KuralAlani;
   degerler: readonly Deger[];
   /** For whom the texts say nothing. */
   eksikler: readonly { kime: string; neden: string }[];
@@ -110,7 +113,9 @@ export interface KuralGorunumu {
     durum: Durum;
     neden: string | null;
     enstituler: readonly string[];
-    dayanaklar: readonly Dayanak[];
+    /** Where the quotations are, and the ids of the sources they are from. */
+    soz: number | null;
+    kaynaklar: readonly string[];
   } | null;
   /** Institutes with a rule of their own, while the student has not said which institute is theirs. */
   ayri: readonly string[];
@@ -121,8 +126,8 @@ export interface KuralGorunumu {
 }
 
 /** The values for a student of this institute, and the institutes the others are for. */
-function hucre(k: KurumBilgisi, alan: Alan, d: Duzey): { h: Hucre; baska: string[] } | null {
-  const h = k.u?.alanlar[alan][d];
+function hucre(k: KurumBilgisi, alan: KuralAlani, d: Duzey): { h: Hucre; baska: string[] } | null {
+  const h = k.u?.alanlar[alan]?.[d];
   if (!h) return null;
   if (h.durum !== 'var') return { h, baska: [] };
   const uyar = (x: Deger) => !x.birimler || (k.enstitu !== null && x.birimler.includes(k.enstitu));
@@ -132,29 +137,47 @@ function hucre(k: KurumBilgisi, alan: Alan, d: Duzey): { h: Hucre; baska: string
   };
 }
 
-export function kuralGorunumu(k: KurumBilgisi, alan: Alan, d: Duzey): KuralGorunumu {
+export function kuralGorunumu(k: KurumBilgisi, alan: KuralAlani, d: Duzey): KuralGorunumu {
   const b = hucre(k, alan, d);
   const h = b?.h;
   const degerler = h?.durum === 'var' ? h.degerler : [];
   const eksikler = h?.durum === 'var' ? (h.eksikler ?? []) : [];
+  const bos = { neden: null, enstituler: [], soz: null, kaynaklar: [] };
   const yok: KuralGorunumu['yok'] = degerler.length
     ? null
     : !h
-      ? { durum: 'okunmamis', neden: null, enstituler: [], dayanaklar: [] }
+      ? { ...bos, durum: 'okunmamis' }
       : h.durum === 'var'
-        ? { durum: 'baska-enstitu', neden: null, enstituler: b.baska, dayanaklar: [] }
+        ? { ...bos, durum: 'baska-enstitu', enstituler: b.baska }
         : h.durum === 'metinde-yok'
-          ? { durum: h.durum, neden: null, enstituler: [], dayanaklar: [] }
-          : { durum: h.durum, neden: h.neden, enstituler: [], dayanaklar: h.dayanaklar ?? [] };
+          ? { ...bos, durum: h.durum }
+          : { ...bos, durum: h.durum, neden: h.neden, soz: h.soz ?? null, kaynaklar: h.bakilan ?? [] };
   return {
     alan,
     degerler,
     eksikler,
     yok,
     ayri: degerler.length && k.enstitu === null ? (b?.baska ?? []) : [],
-    ulusal: yok && ulusalGecerli(k.tur) ? (ULUSAL[alan]?.[d] ?? null) : null,
+    ulusal: yok && ulusalGecerli(k.tur) ? (ulusalSayilar[alan]?.[d] ?? null) : null,
     sor: !!yok || eksikler.length > 0,
   };
+}
+
+/**
+ * What has to be done every semester, where a text says it for this student. Null otherwise: a university whose cell is
+ * missing or empty has nothing to put on the map, and the page of all rules says why.
+ */
+export function herYariyil(k: KurumBilgisi, d: Duzey): KuralGorunumu | null {
+  const g = kuralGorunumu(k, HER_YARIYIL, d);
+  return g.degerler.length ? g : null;
+}
+
+/** The conditions seen at first sight and those behind "the other conditions". None is ever left out. */
+export function kosulBol(d: Pick<Deger, 'kosullar' | 'oncelikli'>, kisa: boolean) {
+  const l = d.kosullar ?? [];
+  // Data without `oncelikli`: all open at a question, all closed on the map.
+  const n = d.oncelikli ?? (kisa ? 0 : l.length);
+  return { acik: l.slice(0, n), kalan: l.slice(n) };
 }
 
 /** What a limit may be calculated from. */

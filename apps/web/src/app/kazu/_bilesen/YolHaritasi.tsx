@@ -86,7 +86,13 @@ import { KazuYuzu } from './KazuYuzu.tsx';
 import { Kur, type KurCevabi } from './Kur.tsx';
 import { KurumSaglayici, useKurum } from './KurumBaglami.tsx';
 import { SureIsi, YariyilSorusu } from './KararKartlari.tsx';
-import { AsamaninKurallari, KARARIN_KURALI, KurumKarti, KurumSayfasi } from './KurumKurallari.tsx';
+import {
+  AsamaninKurallari,
+  KARARIN_KURALI,
+  HerYariyilKarti,
+  KurumKarti,
+  KurumSayfasi,
+} from './KurumKurallari.tsx';
 import { KuralIsi } from './Kural.tsx';
 import { OradaAc } from './OradaAc.tsx';
 import { atlananCevap } from '../_cekirdek/yorum.ts';
@@ -958,6 +964,7 @@ function Harita({
           acik={donemAcik}
           onAcik={setDonemAcik}
         />
+        <HerYariyilKarti duzey={y.duzey} />
         <EnstituKarti y={y} guncelle={guncelle} acik={enstituAcik} onAcik={setEnstituAcik} />
       </div>
       <KuralIsi />

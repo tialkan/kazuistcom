@@ -1,4 +1,7 @@
-import type { Liste, ListeUniversitesi, Universite } from '../../../../../../content/kurum/tipler.ts';
+import type { Liste, ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
+import type { KurumPaketi, PaketUniversitesi, Sozler } from '../_cekirdek/kurum-paketi.ts';
+
+export type { KurumPaketi };
 
 /**
  * University and institute of the student. Kept in an entry of its own and not in the journey: the choice stays in this
@@ -58,7 +61,6 @@ export function kurumYaz(k: Kurum): boolean {
   }
 }
 
-export type KurumPaketi = typeof import('../../../../../../content/kurum/index.ts');
 /** The names alone, for the search: a student who passes the question by never loads the rules. */
 export const kurumListesi = (): Promise<Liste> =>
   import('../../../../../../content/kurum/universiteler.json').then((m) => m.default as Liste);
@@ -66,16 +68,19 @@ export const kurumListesi = (): Promise<Liste> =>
  * The rules of all universities in one piece. A request per university, or one made only for a university
  * whose rules were read, would tell the server which one was chosen (ADR-0050, decision 6).
  */
-export const kurumPaketi = (): Promise<KurumPaketi> => import('../../../../../../content/kurum/index.ts');
+export const kurumPaketi = (): Promise<KurumPaketi> =>
+  import('../../../../dist/kurum/cumleler.json').then((m) => m.default as unknown as KurumPaketi);
+/** The quotations of all universities, in one piece for the same reason; asked for when a student opens one. */
+export const kurumSozleri = (): Promise<Sozler> =>
+  import('../../../../dist/kurum/sozler.json').then((m) => m.default as Sozler);
 
 export const listede = (l: Liste, k: Kurum): ListeUniversitesi | null =>
   l.universiteler.find((u) => u.id === k.universite) ?? l.universiteler.find((u) => u.ad === k.ad) ?? null;
-export const kuralDosyasi = (p: KurumPaketi, u: ListeUniversitesi | null): Universite | null =>
+export const kuralDosyasi = (p: KurumPaketi, u: ListeUniversitesi | null): PaketUniversitesi | null =>
   (u?.kural && p.KURALLAR[u.kural]) || null;
 /** Institutes with a rule of their own; empty when the answer would change nothing. */
 export function enstituleri(p: KurumPaketi | null, k: Kurum): readonly string[] {
-  const u = p && kuralDosyasi(p, listede(p.LISTE, k));
-  return p && u ? p.enstituler(u) : [];
+  return (p && kuralDosyasi(p, listede(p.LISTE, k))?.enstituler) || [];
 }
 
 const HARF: Record<string, string> = {

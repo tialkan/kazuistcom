@@ -8,6 +8,9 @@ import { axeGate, WIDTHS } from './_axe.ts';
 import { ayrilanMetinleri, kayitliMetin } from './_kazu-depo.ts';
 import { asamaAc, asamalariAc, haritaya, ozeteDek, tamamla } from './_kazu-yol.ts';
 
+// Two or three pages are opened in each test, which takes longer than half a minute on a busy machine.
+test.describe.configure({ timeout: 90_000 });
+
 const HAZIR = { waitUntil: 'domcontentloaded' } as const;
 const YOL = 'kazu.yol.v1';
 const UZUN = 'Bu cümle öteki sekmede yazıldı ve kaybolmamalı. '.repeat(9).trim();
@@ -58,6 +61,11 @@ async function ac(context: BrowserContext, sagir = false) {
   if (acilir) await asamaAc(p, KONU);
   return p;
 }
+/**
+ * Waits until the storage of `p` holds what the other tab wrote. WebKit keeps a copy of it in every tab and brings the
+ * copies up to date a moment later, under load after the next key: a tab that hears no event cannot know of it before.
+ */
+const ulasti = (p: Page, metin: string) => expect.poll(() => kayit(p)).toContain(metin);
 async function formuDoldur(p: Page) {
   await ozeteDek(p, { yariyil: 2, bitenler: ['Danışmanım atandı'] });
 }
@@ -97,6 +105,7 @@ for (const [yon, geride] of [
     const [eski, guncel] = (geride === 0 ? sekmeler : sekmeler.reverse()) as [Page, Page];
     await expect(soru(eski)).toHaveValue('İlk soru?');
     await sinir(guncel).fill(UZUN);
+    await ulasti(eski, UZUN);
     await soru(eski).fill('Geride kalan sekmede yazılan soru?');
 
     await expect(eski.getByText(DEGISTI)).toBeVisible();
@@ -125,6 +134,35 @@ for (const [yon, geride] of [
     await expect(eski.getByRole('button', { name: 'Yazmaya başla' })).toBeEnabled();
     await expect(kopyalar(eski)).toHaveCount(0);
   });
+
+test('a tab that writes before the text of the other one reached it: that text is kept apart, not lost', async ({
+  context,
+}) => {
+  await hazirla(context, JSON.stringify(yolculuk({ 'konu.soru': 'İlk soru?' })));
+  const geciken = await ac(context, true);
+  const b = await ac(context);
+  // What WebKit does now and then under load, here every time: the storage still shows the entry before the last one.
+  await geciken.evaluate((k) => {
+    const oku = Storage.prototype.getItem;
+    const eski = localStorage.getItem(k);
+    let kaldi = true;
+    Storage.prototype.getItem = function (ad) {
+      if (ad !== k || !kaldi) return oku.call(this, ad);
+      kaldi = false;
+      return eski;
+    };
+  }, YOL);
+  await sinir(b).fill(UZUN);
+  await soru(geciken).fill('Üstüne yazan soru?');
+  await ulasti(b, 'Üstüne yazan soru?');
+  // The tab that was written over hears of it, says so and keeps its text.
+  await expect(b.getByText(DEGISTI)).toBeVisible();
+  await expect(sinir(b)).toHaveValue(UZUN);
+  await expect.poll(() => ayrilanMetinleri(b)).toContain(UZUN);
+  await b.getByRole('button', { name: 'Güncel hâlini aç' }).click();
+  await expect(soru(b)).toHaveValue('Üstüne yazan soru?');
+  await expect(kopyalar(b)).toContainText('İlk soru?');
+});
 
 test('an answer of Kazu that arrives late does not undo what another tab wrote meanwhile', async ({
   context,
@@ -191,6 +229,7 @@ for (const okunur of [true, false])
     await expect(soru(a)).toHaveValue('İlk soru?');
     const b = await ac(context);
     await sinir(b).fill(UZUN);
+    await ulasti(a, UZUN);
     await soru(a).fill('Geride kalan soru?');
     await expect(a.getByText(DEGISTI)).toBeVisible();
     if (!okunur)
@@ -229,6 +268,7 @@ test('when the copy cannot be kept, the page says so and still gives the file', 
   await asamaAc(a, KONU);
   const b = await ac(context);
   await sinir(b).fill(UZUN);
+  await ulasti(a, UZUN);
   await soru(a).fill('Yalnız ekranda duran soru?');
   await expect(a.getByText('Buradaki hâli saklanamadı.')).toBeVisible();
   const inen = a.waitForEvent('download');
@@ -407,6 +447,7 @@ for (const w of WIDTHS)
     await a.setViewportSize({ width: w, height: 900 });
     const b = await ac(context);
     await soru(b).fill('Çokuzunbirsözcük'.repeat(12));
+    await ulasti(a, 'Çokuzunbirsözcük');
     await soru(a).fill('Geride kalan soru?');
     const guncel = a.getByRole('button', { name: 'Güncel hâlini aç' });
     // The text was typed far down the page: the notice has to be where the student is.

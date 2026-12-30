@@ -18,6 +18,7 @@ import {
 interface Deger {
   ozet: string;
   madde: string;
+  alinti: string;
   sayi: number | null;
   birimler: string[] | null;
   uygulanir: { kime: string } | null;
@@ -57,6 +58,29 @@ const ayrilan = universiteler.find((u) => {
 });
 const okunmamis = bul(universiteler, (u) => u.tur === 'devlet' && !u.kural);
 const kktc = bul(universiteler, (u) => u.tur === 'kktc' && !u.kural);
+
+/** The piece of the rules an answer of the server holds: the sentences, or the words of the sources. */
+const duz = (s: string) => s.split(/['"\\]/).sort((a, b) => b.length - a.length)[0] ?? s;
+const ornek = okunmusDeger();
+function okunmusDeger() {
+  const d = kurallar(okunmus.kural ?? '').alanlar.azamiSure?.yl.degerler?.[0];
+  if (!d) throw new Error('not in the data');
+  return d;
+}
+/** Every file with the sentences and with the quotations that the page asked for, and their sizes. */
+function parcalar(page: Page) {
+  const l = { cumle: [] as string[], soz: [] as string[], ikisi: [] as string[] };
+  page.on('response', async (r) => {
+    if (!/\/_next\/static\/.*\.js/.test(r.url())) return;
+    const m = await r.text().catch(() => '');
+    const [c, s] = [m.includes(duz(ornek.ozet)), m.includes(duz(ornek.alinti))];
+    if (c && s) l.ikisi.push(r.url());
+    else if (c) l.cumle.push(r.url());
+    else if (s) l.soz.push(r.url());
+  });
+  return l;
+}
+const SOZ = /^Metnin kendi sözü/;
 
 const kart = (page: Page) => page.getByRole('region', { name: 'Üniversitemin kuralları' });
 const hepsi = (page: Page) => page.getByRole('button', { name: 'Bütün kuralları göster' }).click();
@@ -110,6 +134,8 @@ test('a university whose rules were read: from the choice to the rule, its artic
   if (yayin) await expect(kart(page)).toContainText(yayin.ozet);
   await temiz(page, 'all rules');
   await cek(page, 'okunmus-hepsi');
+  // Closed at the opening: a list to find one in.
+  await expect(kart(page).locator('details.yol-kart[open]')).toHaveCount(0);
   // At the stage that needs it: closed beside the question, open in the list of the stage.
   await soruAc(page, /Dersler/);
   await expect(page.locator('summary', { hasText: 'Üniversitenizin kuralı' })).toBeVisible();
@@ -395,6 +421,8 @@ for (const width of [375, 768, 1440])
       if ((await k.getAttribute('open')) === null) await k.locator('summary').first().click();
       for (const d of genel(y)) {
         await expect(k.getByText(d.ozet, { exact: true }).first()).toBeVisible();
+        for (const s of await k.locator('summary', { hasText: /^Öbür koşullar/ }).all())
+          if (!(await s.evaluate((e) => (e.parentElement as HTMLDetailsElement).open))) await s.click();
         for (const x of d.kosullar ?? []) await expect(k.getByText(x, { exact: true }).first()).toBeVisible();
         if (d.uygulanir) await expect(k.getByText(d.uygulanir.kime).first()).toBeVisible();
         if (d.sonuc) await expect(k.getByText(yol.kurum.sonuc[d.sonuc] ?? '-').first()).toBeVisible();
@@ -402,7 +430,13 @@ for (const width of [375, 768, 1440])
       if (genel(y).some((d) => d.sonuc))
         await expect(k.locator('summary').first()).toContainText('ilişik kesme');
       if (y.h.neden) await expect(k).toContainText(y.h.neden);
-      for (const x of y.h.dayanaklar ?? []) await expect(k).toContainText(x.alinti);
+      for (const s of await k.locator('summary', { hasText: SOZ }).all()) await s.click();
+      for (const x of [
+        ...genel(y),
+        ...genel(y).flatMap((d) => d.dayanaklar ?? []),
+        ...(y.h.dayanaklar ?? []),
+      ])
+        await expect(k.getByText(x.alinti, { exact: true }).first()).toBeVisible();
       for (const b of (y.h.degerler ?? []).flatMap((d) => d.birimler ?? [])) await expect(k).toContainText(b);
       await temiz(page, ad);
       if (process.env.KAZU_OLCUM) {
@@ -435,25 +469,107 @@ test('the map shortens a long list of conditions, and says a dismissal on the cl
   await expect(k.getByText(son, { exact: true }).first()).toBeHidden();
   await page.setViewportSize({ width: 375, height: 667 });
   await cek(page, 'harita-kisa-kosullar-375');
-  for (const s of await k.locator('summary', { hasText: /^Koşulları gör \(\d+\)$/ }).all()) await s.click();
+  for (const s of await k.locator('summary', { hasText: /^(Koşulları gör|Öbür koşullar) \(\d+\)$/ }).all())
+    await s.click();
   await cek(page, 'harita-kosullar-375');
   await expect(k.getByText(son, { exact: true }).first()).toBeVisible();
 });
 
 test('a student who passes the question by never loads the rules', async ({ page }) => {
-  const govde: number[] = [];
-  page.on('response', async (r) => {
-    if (!/\/_next\/static\/.*\.js/.test(r.url())) return;
-    const m = await r.text().catch(() => '');
-    if (m.includes('alinti') && m.includes('metinSha256')) govde.push(m.length);
-  });
+  const l = parcalar(page);
   await page.goto('/kazu/yol');
   await kurHazir(page);
   await kurulum(page);
   await page.waitForLoadState('networkidle');
-  expect(govde).toEqual([]);
+  expect(l).toEqual({ cumle: [], soz: [], ikisi: [] });
   await page.getByRole('button', { name: 'Üniversitemi seç' }).click();
   await universiteSec(page, okunmus.ad);
-  await expect.poll(() => govde.length).toBe(1);
-  if (process.env.KAZU_OLCUM) console.log('rules', govde);
+  await expect.poll(() => l.cumle.length).toBe(1);
+});
+
+test('the words of the sources come with the first one that is opened, once and for every university alike', async ({
+  browser,
+}) => {
+  const ikinci = bul(
+    universiteler,
+    (u) => !!u.kural && u.id !== okunmus.id && kurallar(u.kural).alanlar.azamiSure?.yl.durum === 'var',
+  );
+  const adresler: string[][] = [];
+  for (const u of [okunmus, ikinci]) {
+    const baglam = await browser.newContext();
+    const page = await baglam.newPage();
+    const l = parcalar(page);
+    const istekler: string[] = [];
+    page.on('request', (r) => istekler.push(r.url()));
+    await page.goto('/kazu/yol');
+    await kurHazir(page);
+    await kurulum(page, { universite: u.ad });
+    const sure = kural(page, 'En uzun süre');
+    await sure.locator('summary').first().click();
+    await page.waitForLoadState('networkidle');
+    expect(l).toMatchObject({ soz: [], ikisi: [] });
+    const once = istekler.length;
+    await sure.locator('summary', { hasText: SOZ }).first().click();
+    const d = kurallar(u.kural ?? '').alanlar.azamiSure?.yl.degerler?.find((x) => !x.birimler);
+    await expect(sure.getByText(d?.alinti ?? '-', { exact: true }).first()).toBeVisible();
+    const ders = kural(page, 'Dersleri bitirme süresi');
+    await ders.locator('summary').first().click();
+    await ders.locator('summary', { hasText: SOZ }).first().click();
+    await expect(ders.locator('blockquote').first()).toBeVisible();
+    expect(l.soz).toHaveLength(1);
+    adresler.push(istekler.slice(once).filter((x) => x.includes('/_next/static/')));
+    await baglam.close();
+  }
+  expect(adresler[0]).toHaveLength(1);
+  expect(adresler[1]).toEqual(adresler[0]);
+});
+
+test('quotations that do not load leave the rule, the address of its source and another try', async ({
+  page,
+}) => {
+  await page.goto('/kazu/yol');
+  await kurHazir(page);
+  await kurulum(page, { universite: okunmus.ad });
+  const sure = kural(page, 'En uzun süre');
+  await sure.locator('summary').first().click();
+  await page.waitForLoadState('networkidle');
+  await page.route('**/_next/static/**', (r) => r.abort());
+  await sure.locator('summary', { hasText: SOZ }).first().click();
+  const uyari = sure.getByRole('alert');
+  await expect(uyari).toContainText('Metnin kendi sözü yüklenemedi.');
+  await expect(uyari.getByRole('link').first()).toHaveAttribute('href', /^https?:/);
+  await expect(sure.getByText(ornek.ozet, { exact: true })).toBeVisible();
+  await expect(kart(page)).not.toContainText('Üniversitenizin kuralları yüklenemedi');
+  await temiz(page, 'quotation not loaded');
+  await page.unroute('**/_next/static/**');
+  await uyari.getByRole('button', { name: 'Yeniden dene' }).click();
+  await expect(sure.getByText(ornek.alinti, { exact: true })).toBeVisible();
+});
+
+test('what a dismissal means is said once, before the rules that speak of it', async ({ page }) => {
+  const y = bul(hucreler, (x) => x.alan === 'azamiSure' && x.duzey === 'yl' && genel(x).some((d) => d.sonuc));
+  await page.goto('/kazu/yol');
+  await kurHazir(page);
+  await kurulum(page, { universite: y.u.ad });
+  const ne = page.getByText(/^İlişik kesilmesi, öğrenciliğinizin sona ermesi/);
+  await expect(ne).toHaveCount(1);
+  await expect(ne).toBeVisible();
+  const [once, kartlar] = [await ne.boundingBox(), await kart(page).locator('details').first().boundingBox()];
+  expect(once?.y ?? 0).toBeLessThan(kartlar?.y ?? 0);
+  await hepsi(page);
+  await expect(ne).toHaveCount(1);
+});
+
+test('on a phone the map is two screens at most and the page of the rules three', async ({ page }) => {
+  const odtu = bul(universiteler, (u) => u.kural === 'odtu');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kazu/yol');
+  await kurHazir(page);
+  await kurulum(page, { universite: odtu.ad, yariyil: 2, bitenler: ['Danışmanım atandı'] });
+  const boy = () => page.evaluate(() => document.querySelector('.kazu')?.scrollHeight);
+  await expect(kart(page).locator('details').first()).toBeVisible();
+  expect(await boy()).toBeLessThanOrEqual(2 * 844);
+  await hepsi(page);
+  await expect(kart(page).locator('details').first()).toBeVisible();
+  expect(await boy()).toBeLessThanOrEqual(3 * 844);
 });

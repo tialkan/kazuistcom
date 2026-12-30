@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import type { Deger, KuralGorunumu, Universite } from '../_cekirdek/kurum-kurallari.ts';
+import type { Sozler } from '../_cekirdek/kurum-paketi.ts';
+import { SozBaglami } from './KurumBaglami.tsx';
 import { Kural } from './KurumKurallari.tsx';
 
 const K = tr.yol.kurum;
@@ -19,30 +21,47 @@ const deger = {
   uygulanir: null,
   kaynak: 'y',
   madde: '7/2',
-  alinti: 'Alıntının tamamı.',
+  soz: 0,
 } as unknown as Deger;
-const bas = (d: Deger, ek: Partial<KuralGorunumu> = {}, kisa = false) =>
+const SOZLER: Sozler = [
+  { alinti: 'Alıntının tamamı.', dayanaklar: [{ kaynak: 'y', madde: '9/1', alinti: 'İkinci alıntı.' }] },
+];
+const bas = (
+  d: Deger,
+  ek: Partial<KuralGorunumu> = {},
+  kisa = false,
+  soz: { sozler: Sozler | null; hata: boolean } = { sozler: SOZLER, hata: false },
+) =>
   renderToStaticMarkup(
-    <Kural
-      g={{
-        alan: 'dersSuresi',
-        degerler: [d],
-        eksikler: [],
-        yok: null,
-        ayri: [],
-        ulusal: null,
-        sor: false,
-        ...ek,
-      }}
-      u={u}
-      kisa={kisa}
-    />,
+    <SozBaglami.Provider value={{ ...soz, iste: () => {} }}>
+      <Kural
+        g={{
+          alan: 'dersSuresi',
+          degerler: [d],
+          eksikler: [],
+          yok: null,
+          ayri: [],
+          ulusal: null,
+          sor: false,
+          ...ek,
+        }}
+        u={u}
+        kisa={kisa}
+      />
+    </SozBaglami.Provider>,
   );
 
 describe('a rule on the screen', () => {
   it('has with the summary whom it binds, the article, the source, the day it was read and the quotation', () => {
     const html = bas(deger);
-    for (const s of [UZUN, K.kimeHerkes, 'm. 7/2', 'https://ornek.example/y', '30 Aralık 2026', deger.alinti])
+    for (const s of [
+      UZUN,
+      K.kimeHerkes,
+      'm. 7/2',
+      'https://ornek.example/y',
+      '30 Aralık 2026',
+      'Alıntının tamamı.',
+    ])
       expect(html).toContain(s);
     expect(html).not.toContain(K.sonucBasligi);
   });
@@ -51,7 +70,7 @@ describe('a rule on the screen', () => {
       ...deger,
       kosullar: ['Birinci koşul.'],
       sonuc: 'ilisik-kesilir',
-      dayanaklar: [{ kaynak: 'y', madde: '9/1', alinti: 'İkinci alıntı.' }],
+      dayanakSayisi: 1,
     });
     expect(html).toContain('<ul class="kural__ozet"><li>Birinci koşul.</li></ul>');
     const yer = [UZUN, 'Birinci koşul.', K.sonuc['ilisik-kesilir'], K.kime, 'm. 9/1', 'İkinci alıntı.'];
@@ -74,6 +93,24 @@ describe('a rule on the screen', () => {
     expect(kisa.replace(/<details>.*?<\/details>/g, '')).toContain(K.sonuc['ilisik-kesilir']);
     expect(bas(uzun).replace(/<details>.*?<\/details>/g, '')).toContain('Koşul E.');
   });
+  it('shows the conditions the data put first and counts the others, on the map and at the question', () => {
+    const d = { ...deger, kosullar: ['Koşul A.', 'Koşul B.', 'Koşul C.'], oncelikli: 1 };
+    for (const kisa of [true, false]) {
+      const html = bas(d, {}, kisa);
+      expect(html).toMatch(/<details><summary>Öbür koşullar \(2\)<\/summary>.*Koşul B\..*Koşul C\./);
+      expect(html.replace(/<details>.*?<\/details>/g, '')).toContain('Koşul A.');
+    }
+    expect(bas({ ...d, oncelikli: 3 })).not.toContain('Öbür koşullar');
+  });
+  it('keeps the article and the address while the quotation is on its way or does not come', () => {
+    const yolda = bas(deger, {}, false, { sozler: null, hata: false });
+    expect(yolda).toContain(K.sozYukleniyor);
+    expect(yolda).toContain('m. 7/2');
+    const gelmedi = bas(deger, {}, false, { sozler: null, hata: true });
+    const acilan = /<details>(.*)<\/details>/.exec(gelmedi)?.[1];
+    expect(acilan).toContain(K.sozYuklenemedi);
+    expect(acilan).toContain('href="https://ornek.example/y"');
+  });
   it('names the institutes with a rule of their own, and quotes what an unclear cell rests on', () => {
     expect(bas(deger, { ayri: ['Fen Bilimleri Enstitüsü'] })).toContain('Fen Bilimleri Enstitüsü');
     const html = bas(deger, {
@@ -83,7 +120,8 @@ describe('a rule on the screen', () => {
         durum: 'belirsiz',
         neden: 'Nedeni.',
         enstituler: [],
-        dayanaklar: [{ kaynak: 'y', madde: '9/1', alinti: 'İkinci alıntı.' }],
+        soz: 0,
+        kaynaklar: ['y'],
       },
     });
     for (const s of ['Nedeni.', 'İkinci alıntı.', K.sorulacak]) expect(html).toContain(s);

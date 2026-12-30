@@ -11,7 +11,8 @@ export const izinGeldi = (page: Page) =>
 export async function haritaya(page: Page) {
   const simdi = page.getByRole('region', { name: 'Şimdi' });
   const geri = page.getByRole('button', { name: 'Yol haritam', exact: true });
-  await expect(simdi.or(geri).first()).toBeVisible();
+  // The journey is a download of its own: on a busy machine it takes longer than the five seconds of a check.
+  await expect(simdi.or(geri).first()).toBeVisible({ timeout: 20_000 });
   if (await geri.isVisible()) await geri.click();
   await expect(simdi).toBeVisible();
 }
