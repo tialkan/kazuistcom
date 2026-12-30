@@ -146,10 +146,10 @@ Veri tabanı, yedek, silme listesi, yönetici kaydı ve standart sözleşme sat�
 | Geri dönüş kullanıcılara duyurulur | gizlilik 3 | `docs/runbook/yedek.md` | elle |
 | İhlal 72 saatte Kurul'a bildirilir | gizlilik 2 | `docs/runbook/ihlal.md` | elle |
 | KVKK başvurusu 30 günde cevaplanır | aydinlatma 6, basvuru | `apps/worker-node/src/notify/__tests__/staff-notices.test.ts:81`; `docs/runbook/basvurular.md` | hatırlatma test, cevap elle; e-postayla gelene hatırlatma yok |
-| Başvuru formunun alanları | basvuru | Başvuru mektup, imzalı e-posta ya da KEP ile gelir; alanları başvuran doldurur | elle |
+| Başvuru formunun alanları | basvuru | Başvuru mektup ya da imzalı e-posta ile gelir; alanları başvuran doldurur | elle |
 | Kaldırma: alındı bildirimi, 72 saatte gizleme, kararın kaydı | kaldirma 3 | `docs/runbook/basvurular.md`, "E-postayla ya da postayla gelen başvuru" | elle |
-| Erişilebilirlik bildirimine 10 iş gününde dönülür | erisilebilirlik | Kodda karşılığı yok | elle; süre kararı bekliyor |
-| Klavye, başlık yapısı, karşıtlık, hareket azaltma | erisilebilirlik | `E/erisilebilirlik.spec.ts`, `E/kazu-klavye.spec.ts`, `E/kazu-kapi.spec.ts` | test; gerçek ekran okuyucuyla denenmedi |
+| Erişilebilirlik bildirimine 10 iş gününde dönülür | erisilebilirlik | Kodda karşılığı yok | elle; süre 30 Aralık 2026'da onaylandı |
+| Klavye, başlık yapısı, karşıtlık, hareket azaltma | erisilebilirlik | `E/erisilebilirlik.spec.ts`, `E/kazu-klavye.spec.ts`, `E/kazu-kapi.spec.ts` | test; gerçek ekran okuyucuyla denenmedi (beyan bunu ve "kısmen uyumlu" durumunu yazar) |
 | Künye | uyari | Unvan, MERSİS, sicil, adres: docs/kararlar.md, 20 Ekim 2026 | açık yer tutucular yayını durdurur |
 | Yedek ve e-posta sağlayıcısı | aydinlatma 4 ve 5 | Seçilmedi | kanıt yok; yer tutucu yayını durdurur |
 

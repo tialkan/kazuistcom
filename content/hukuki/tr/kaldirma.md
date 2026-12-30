@@ -4,14 +4,10 @@ slug: kaldirma
 route: /hukuki/kaldirma
 lang: tr
 binding: true
-version: 2026-12-30.1
+version: 2026-12-30.2
 date: 2026-12-30
-status: taslak
+status: yayinda
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre gözden geçirildi (ADR-0049). Karar ve
-> resmî kaynak maddeleri karar yayımlanmadan önce geri eklenir (content/hukuki/README.md, "Kapalı özellikler"). 72 saatlik söz,
-> kutuyu her gün okuyan kişi belli olmadan yayımlanmaz.
 
 Dayanak: 5846 sayılı Fikir ve Sanat Eserleri Kanunu; KVKK m.11 ve m.13 (başvuru en geç otuz gün içinde
 ücretsiz sonuçlandırılır, m.13/2).

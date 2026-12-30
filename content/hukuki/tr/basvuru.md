@@ -4,14 +4,10 @@ slug: basvuru
 route: /hukuki/basvuru
 lang: tr
 binding: true
-version: 2026-12-30.2
+version: 2026-12-30.3
 date: 2026-12-30
-status: taslak
+status: yayinda
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre yazıldı (ADR-0049): hesaptan başvuru
-> yolu çıktı. Hesaplı düzenin metni: content/hukuki/README.md, "Kapalı özellikler", C sürümü.
-> Açık yer tutucu: KEP. KEP adresi yoksa onun maddesi silinir.
 
 Dayanak: KVKK m.11 ve m.13; Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ (RG 10/3/2018, 30356), başvuru usulü
 Tebliğ m.5.
@@ -23,7 +19,6 @@ Sitede başvuru formu yoktur. Aşağıdaki bilgileri içeren başvurunuzu şu yo
 - İmzalı mektupla: Kızılırmak Mah. 1450 Sk. Hayat Plaza No: 16 Çankaya / Ankara.
 - Güvenli elektronik imza ya da mobil imzayla imzalanmış olarak: teknoloji@kulular.com.
 - Daha önce bize bildirdiğiniz ve kaydımızda bulunan bir e-posta adresiniz varsa o adresten: teknoloji@kulular.com.
-- KEP ile: {{KEP}}
 
 Sitede hesap olmadığı için e-posta adresiniz büyük olasılıkla kaydımızda yoktur; o durumda öteki yolları kullanın. Kimlik
 numaranızı sıradan e-postayla göndermeyin.

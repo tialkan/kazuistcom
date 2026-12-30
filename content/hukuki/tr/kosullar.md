@@ -4,15 +4,11 @@ slug: kosullar
 route: /hukuki/kosullar
 lang: tr
 binding: true
-version: 2026-12-30.2
+version: 2026-12-30.3
 date: 2026-12-30
-status: taslak
+status: yayinda
 consent_kind: kullanim_kosullari
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre yazıldı (ADR-0049): hesap maddeleri
-> çıktı, konu bulma eklendi. Hesaplı düzenin metni: content/hukuki/README.md, "Kapalı özellikler", C sürümü.
-> 6502 sayılı Kanun'a dayanak atfı satış açılınca geri eklenir.
 
 Dayanak: 6098 sayılı Türk Borçlar Kanunu (genel işlem koşulları) ve 6563 sayılı Elektronik Ticaretin Düzenlenmesi
 Hakkında Kanun (m.3 bilgi verme yükümlülüğü).

@@ -4,13 +4,10 @@ slug: erisilebilirlik
 route: /hukuki/erisilebilirlik
 lang: tr
 binding: true
-version: 2026-12-30.1
+version: 2026-12-30.2
 date: 2026-12-30
-status: taslak
+status: yayinda
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre gözden geçirildi (ADR-0049). Uygunluk
-> durumu yayın öncesi ölçümle doldurulur; ölçüm sonucu gelmeden metin yayımlanmaz. 10 iş günü cevap süresi varsayılan karardır.
 
 ## Hedef
 
@@ -18,9 +15,11 @@ Kazuist, Web İçeriği Erişilebilirlik Yönergeleri (WCAG) 2.1 AA düzeyini he
 
 ## Durum
 
-[DOĞRULANACAK: uygunluk durumu (tam, kısmi veya değerlendirilmedi), son değerlendirme tarihi ve kapsanan sayfalar;
-kaynak kalite-guvenlik ölçümü (axe taraması ve 375, 768, 1440 piksel genişliklerde elle kontrol)]. Bu beyan ölçüm
-sonucu gelmeden "tam uygun" ifadesiyle yayımlanmaz.
+Kısmen uyumlu. Bu değerlendirmeyi kendimiz yaptık; bağımsız bir denetim değildir.
+
+- Son değerlendirme: 30 Aralık 2026.
+- Yöntem: sitenin ana sayfalarında ve yazım masasında üç ekran genişliğinde (375, 768 ve 1440 piksel) otomatik tarama (axe)
+  ile klavye testleri. Taramada kritik ya da ciddi sorun bulunmadı.
 
 ## Uyguladıklarımız
 
@@ -31,7 +30,8 @@ sonucu gelmeden "tam uygun" ifadesiyle yayımlanmaz.
 
 ## Bilinen sınırlamalar
 
-[DOĞRULANACAK: ölçümde bulunan sınırlamalar; bulunmadıysa bu bölüm çıkarılır].
+- Site ekran okuyucuyla ve gerçek telefonda henüz elle denenmedi.
+- Otomatik tarama her sorunu bulamaz.
 
 ## Geri bildirim
 

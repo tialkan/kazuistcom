@@ -74,12 +74,29 @@ describe('publication gate (ADR-0023)', () => {
     expect(() => oku(f)).toThrow(/ADR-0032/);
   });
   it('hides drafts in production and bands them elsewhere', () => {
-    const m = hukukiMetin('tr', 'uyari');
-    if (!m) throw new Error('uyari missing');
+    const m = hukukiMetin('tr', 'abonelik');
+    if (!m) throw new Error('abonelik missing');
     expect(m.fm.status).toBe('taslak');
     expect(gosterimKipi(m, 'production')).toBe('gizli');
     expect(gosterimKipi(m, 'staging')).toBe('taslak_bandi');
     expect(gosterimKipi(m, 'development')).toBe('taslak_bandi');
+  });
+  it('publishes the nine texts of the accountless release and no other (ADR-0049)', () => {
+    const open = hukukiMetinler().filter((m) => gosterimKipi(m, 'production') === 'yayin');
+    expect(open.map((m) => m.fm.slug).sort()).toEqual(
+      [
+        'uyari',
+        'aydinlatma',
+        'gizlilik',
+        'cerezler',
+        'kosullar',
+        'yapay-zeka',
+        'basvuru',
+        'kaldirma',
+        'erisilebilirlik',
+      ].sort(),
+    );
+    for (const m of open) expect(m.ham, m.fm.slug).not.toContain('TASLAK');
   });
   it('fails the build for a text marked yayinda that still has a placeholder', () => {
     const d = mkdtempSync(join(tmpdir(), 'hukuki-'));

@@ -56,3 +56,9 @@ düzeltilemez. Yorum yalnız öğrenci anahtar ekleyip düğmeye basarsa çalı�
 
 Madde 4'teki iki tipe CAX21 (Arm64, 4 vCPU, 8 GB, 80 GB) eklendi: CX33, CAX21 ve CPX22'nin üçü de olur, stokta olan alınır. İmajlar amd64 ve
 arm64'ü tek etikette taşır (ADR-0033 madde 4). Arm seçilirse geri dönülecek sürüm de arm64 taşımalıdır.
+
+## Değişiklik notu: provasız yayın (30 Aralık 2026)
+
+Tarık'ın kararıyla `prova` alt alanı kurulmaz, site doğrudan `kazuist.com`'a çıkar. Provada ölçülecekler, DNS değişmeden sunucunun kendisine
+bağlanılarak ölçülür (`curl --resolve`, tarayıcıda ad eşlemesi); TLS satırı ancak DNS geçişinden sonra ölçülür ve 443 o satır geçmeden herkese
+açılmaz. Sunucu, yeni bir Coolify yerine var olan panele bağlıdır.

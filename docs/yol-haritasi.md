@@ -200,11 +200,11 @@ Tek liste budur; başka belgedeki "Tarık'tan gerekenler" bölümleri buraya ba�
 | 0 | Alan adının otomatik yenilemesinin açık olduğunu görmek (24 Şubat 2027'de bitiyor) | https://www.turkticaret.net, alan adı yönetimi | Adresin elde kalması |
 | 1 | Yapıldı: OpenRouter anahtarı `~/Desktop/kazuist-openrouter-test.txt` dosyasında | | Kazu'nun gerçek modelle ölçümü (1.5, bölüm 3) |
 | 4 | Açık kalan dört soruya hukukçudan evet ya da hayır cevabı almak | `~/Desktop/kazuist-avukata-kisa-sorular.md` | 7. iş |
-| 5 | Sunucu satın almak (Hetzner Cloud, Nürnberg); IP'yi `~/Desktop/kazuist-uretim.txt` dosyasına yazmak. Yedek deposu gerekmez | https://console.hetzner.com, "Servers"; ayrıntı `docs/runbook/ilk-kurulum.md` adım 0 | Kapalı prova |
-| 5b | Coolify'da ilk hesabı açmak, iki adımlı doğrulamayı kurmak, API anahtarını `~/Desktop/kazuist-coolify.txt` dosyasına yazmak | Orkestra "tünel açık" deyince; ayrıntı `docs/runbook/ilk-kurulum.md`, "Tarık'tan gerekenler" 3 | Kapalı prova |
-| 6 | `teknoloji@kulular.com` kutusunun sağlayıcısını ve ülkesini, kutuyu her gün kimin okuyacağını ve başvuru kaydının nerede duracağını söylemek | Yer: `content/hukuki/tr/aydinlatma.md` bölüm 4; `docs/runbook/basvurular.md` | 7. iş |
-| 7 | Dokuz hukuki metni ve künyeyi onaylamak. Künyede sorumlu kişinin adı soyadı zorunludur; vergi ve KEP bilgisi yoksa satırları silinir. Onay şu sözleri de kapsar: başvuruya 30 gün, kaldırma talebinde 72 saat, erişilebilirlik bildirimine 10 iş günü, başvuru kaydına üç yıl | `content/hukuki/tr/`: uyari, aydinlatma, gizlilik, cerezler, kosullar, yapay-zeka, basvuru, kaldirma, erisilebilirlik | Yayın |
-| 8 | DNS değişikliğine onay: prova alt alanı; yayın günü `kazuist.com` ve `www`, Cloudflare vekili kapalı | https://dash.cloudflare.com, kazuist.com, DNS, Records; `docs/runbook/dns-yedek.md` | Prova ve yayın |
+| 5 | Yapıldı (30 Aralık 2026): Hetzner CAX21, Falkenstein | | |
+| 5b | Yapıldı: sunucu var olan Coolify paneline bağlandı | | |
+| 6 | `teknoloji@kulular.com` kutusunu her gün kimin okuyacağını ve başvuru kaydının nerede duracağını belirlemek (sağlayıcı: Google) | `docs/runbook/basvurular.md` | Verilen sürelerin tutulması |
+| 7 | Yapıldı (30 Aralık 2026): dokuz metin ve künye onaylandı | `docs/kararlar.md` | |
+| 8 | Yapıldı (30 Aralık 2026): kazuist.com ve www geçişi onaylandı, prova atlandı | `docs/kararlar.md` | |
 
 ### B. Hesaplı yayına ertelendi
 
