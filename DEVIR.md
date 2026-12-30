@@ -1,3 +1,17 @@
+## 30 Aralık 2026, tez-danismani: kural kartı ve iki parçalı kural paketi (tez-danismani/kural-karti)
+
+- Sayfalar `content/kurum/index.ts`'i artık yüklemez. `apps/web/scripts/kurum-paketi.ts` veriden iki dosya üretir (`apps/web/dist/kurum/`,
+  depoda değildir): `cumleler.json` ve `sozler.json`. `apps/web` içindeki `dev`, `build`, `typecheck` ve `test` betikleri önce onu
+  çalıştırır; `tsc` ya da `vitest` tek başına çağrılacaksa önce `pnpm --filter @kazuist/web kurum`. `next dev` açıkken veri değişirse
+  yeniden üretilmelidir. Veriye eklenen yeni alan sayfaya kendiliğinden geçer.
+- Alıntılar ilk "Metnin kendi sözü" açılınca iner (`SozBaglami`). Hatası kuralın hatasından ayrıdır.
+- `Deger.oncelikli` ve `alanlar.herYariyil` isteğe bağlı okunur (`kosulBol`, `herYariyil`). Veride henüz yoklar; geldiklerinde kod değişmez.
+  `herYariyil` haritada "Bu dönemin işleri"nin yanında bir karttır, hiçbir aşamaya girmez.
+- Haritada ve kurallar sayfasında bütün kartlar kapalı başlar; enstitüye sorular okunmuş üniversitede kapalı karttadır.
+- `kazu-yol-sekme`: WebKit her sekmede `localStorage`'ın bir kopyasını tutar ve yük altında öbür sekmenin yazdığını birkaç milisaniye geç
+  gösterebilir. Olay duymayan sekmeyi sınayan testler artık kaydın ulaşmasını bekler (`ulasti`). Üründe metin kaybolmaz: üstüne
+  yazılan sekme kendi metnini ayırır, yeni test bunu iki motorda da tutar.
+
 ## 30 Aralık 2026, hukuk-uyum: öğrencinin gördüğü hukuki sözler (hukuk-uyum/ogrenci-metinleri)
 
 - Ret ve ilişik kesme sözleri artık iki işi bekletmemeyi, süre kaçarsa hakkın kaybedilebileceğini ve enstitünün cevabını beklemeden

@@ -42,3 +42,16 @@ kuraldan iyidir.
   anlayabilir, hangisi olduğunu anlayamaz; e2e üç ayrı seçimde aynı isteklerin gittiğini denetler.
 - Haritada kuralın cümlesi ve ilişik sonucu açık, koşullar "Koşulları gör (n)" altında kapalıdır; kuralın ait olduğu soru ekranında açıktır.
   Bütün kurallar sayfasında yalnız öğrencinin şimdiki aşamasının kuralları açık başlar. İlişik uyarısı kapalı kartın başlığında da yazar.
+
+## Uygulama notu (30 Aralık 2026, tez-danismani, iki parçalı paket)
+
+- Madde 6: paket iki parçadır, ikisi de bütün üniversiteler için tek dosyadır. Cümleler, koşullar, kaynak adresi ve madde kural gösterilirken;
+  alıntılar öğrenci "Metnin kendi sözü"nü ilk kez açınca iner. İnemezse kaynağın bağlantısı ve yeniden deneme düğmesi kalır.
+- Bunun bedeli: okunmamış üniversitede açılacak alıntı yoktur. Alıntıyı açan öğrencinin, kuralı okunmuş üniversitelerden birini (bugün
+  20) seçtiğini sunucu istekten anlayabilir; hangisi olduğunu anlayamaz. Alıntıyı açmayan öğrencide ilk parça herkes için aynıdır.
+- Parçalar elle yazılmaz: `apps/web/scripts/kurum-paketi.ts` her derleme, tip denetimi ve testten önce `content/kurum`'dan
+  `apps/web/dist/kurum/`'a üretir. Bir test iki parçanın birlikte kaynağın aynısı olduğunu denetler. Sayfada hiç gösterilmeyen
+  alanlar (özetler, `bakilan`, `uygulanir.alinti` gibi) `GITMEYEN` listesindedir ve öğrenciye gönderilmez.
+- Yukarıdaki son maddenin yerine: haritada ve bütün kurallar sayfasında kartların hepsi kapalı başlar. Açılan kartta cümle, ilişik sonucu ve
+  `oncelikli` kadar koşul görünür, kalanlar "Öbür koşullar (n)" altındadır; soru ekranında da böyledir. `oncelikli` yazmayan
+  değerde haritada koşullar kapalı, öbür yerlerde açıktır.
