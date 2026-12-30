@@ -43,7 +43,9 @@ jobs:
             sleep 10
           done
       - name: Specs of the webkit project
-        # The three titles left out sign a member up; the docker job runs them in Chromium.
+        # Left out: three titles that sign a member up, and "nothing jumps", which counts WebKit's harmless notice about the
+        # interactive-widget viewport key as an error (docs/istekler/altyapi-e2e-webkit.md). The docker job runs all four in
+        # Chromium. One retry: a test that needs it is listed as "flaky" in the log.
         env:
           KAZUIST_E2E_WEBKIT: '1'
           KAZUIST_E2E_BASE_URL: http://localhost:3300
@@ -51,8 +53,8 @@ jobs:
           (cd apps/web/.next/standalone && NODE_ENV=production KAZUIST_ENV=production KAZUIST_HESAP=0 PORT=3300 \
             APP_URL=http://localhost:3300 KEEP_ALIVE_TIMEOUT=95000 node apps/web/server.js > "$RUNNER_TEMP/web.log" 2>&1) &
           for i in $(seq 1 30); do curl -fsS -o /dev/null http://localhost:3300/api/health && break; sleep 1; done
-          pnpm --dir tests/e2e exec playwright test --project=webkit \
-            --grep-invert 'over a journey of the account|or kept in the account|without consent, to the server'
+          pnpm --dir tests/e2e exec playwright test --project=webkit --retries=1 \
+            --grep-invert 'over a journey of the account|or kept in the account|without consent, to the server|nothing jumps on the start screen'
       - name: Server log
         if: failure()
         run: tail -n 60 "$RUNNER_TEMP/web.log"

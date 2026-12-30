@@ -1,3 +1,11 @@
+## 30 Aralık 2026, altyapi: bakım (altyapi/bakim-1)
+
+- Safari motorundaki testler ayrı iş akışında: `.github/workflows/webkit.yml`. Zorunlu değildir; kırmızıysa bir insan bakar. İki açık not
+  `docs/istekler/altyapi-e2e-webkit.md` içinde.
+- `services/worker-py` `ner` eki: transformers 5.27.1, gliner 0.2.31. Yalnız yerel; üretim imajındaki `ner-runtime` paketleri değişmedi.
+  Gerçek modellerle dışa aktarma yeniden ölçülmedi, model dosyaları bu makinede yok.
+- worker-py boş ortam değişkenini tanımsız sayar. `.env.example`'da `KAZUIST_HESAP` ve `KAZUIST_DIZIN` var.
+
 ## 30 Aralık 2026, hukuk-uyum: üçüncü yürüyüşün sözleri (hukuk-uyum/sozler-5)
 
 - Ret, süre ve teslim sözleri yönetmeliğin Resmî Gazete'deki ilk metniyle karşılaştırıldı, değişmedi. Okuma ve sınırları:

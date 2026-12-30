@@ -1,5 +1,7 @@
 # İstek: `.env.example` içine `KAZUIST_HESAP` ve `KAZUIST_DIZIN` (mimar)
 
+Durum: kapandı (30 Aralık 2026). İki satır `.env.example`, "Launch scope" başlığında.
+
 İsteyen: altyapi, 30 Aralık 2026. Dayanak: ADR-0049 madde 2.
 
 "Launch scope" başlığı altında, `KAZUIST_KAZU_HESAP` satırından önce şu satırlar eklensin:

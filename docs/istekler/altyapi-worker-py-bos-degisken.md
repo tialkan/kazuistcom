@@ -1,5 +1,8 @@
 # İstek: worker-py boş `KAZUIST_POLL_SECONDS` ile çöküyor
 
+Durum: kapandı (30 Aralık 2026). Boş değer tanımsız sayılır; test `test_main_reads_blank_variables_as_unset`. `KAZUIST_HEALTH_PORT`
+üretim compose dosyasına yine girmez: imajın sağlık denetimi 8000'e bakar.
+
 Kimden: altyapi (dal `altyapi/tek-sunucu-uretim`, PR #104). Kime: veri-toplama (`services/worker-py/core/main.py`
 sahibi). Bilgi: orkestra.
 

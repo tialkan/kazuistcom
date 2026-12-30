@@ -109,7 +109,7 @@ Kaynak: plan 6.4/2 ve 15.3/2, ADR-0026, ADR-0037 (embedding modeli, 15 Kasım 20
 ## Sabitlenmiş CI eylemleri
 
 `.github/workflows` içindeki her `uses:` tam commit sha'sına sabittir. Güncellemek için `git ls-remote https://github.com/<sahip>/<eylem> "refs/tags/<sürüm>*"` çalıştırılır; `^{}` satırı varsa onun, yoksa etiketin sha'sı alınır.
-Sürüm notu okunur, sha ve yanındaki `# v...` yorumu iki iş akışında birlikte değiştirilir, PR'da dört CI işi yeşil olunca birleşir; ayda bir ve güvenlik duyurusunda bakılır.
+Sürüm notu okunur, sha ve yanındaki `# v...` yorumu bütün iş akışlarında birlikte değiştirilir, PR'da dört CI işi yeşil olunca birleşir; ayda bir ve güvenlik duyurusunda bakılır.
 
 ## Geçici durağan site (ilk yayına kadar)
 
