@@ -2,7 +2,7 @@
 
 import tr from '@kazuist/i18n/tr/kazu.json';
 import { DISIPLINLER, type Disiplin } from '../_cekirdek/disiplin.ts';
-import { DisiplinAlani } from './Kur.tsx';
+import { DisiplinAlani } from './DisiplinAlani.tsx';
 
 const D = tr.disiplin;
 const secenek = DISIPLINLER.map((d) => [d, D.ad[d]] as const);

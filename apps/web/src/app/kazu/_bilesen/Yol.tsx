@@ -39,11 +39,14 @@ const teklifModulu = async (): Promise<Teklif | null> => {
  */
 export function Yol({
   hesapAcik,
+  yorumAcik,
   metin,
   veri,
   tanitim,
 }: {
   hesapAcik: boolean;
+  /** Kazu's comments are open (yorum-acik.tsx). */
+  yorumAcik: boolean;
   metin: YolMetni;
   veri: KurVerisi;
   /** Rendered by the server: what the journey is, and the collage. */
@@ -126,14 +129,17 @@ export function Yol({
 
   if (durum === 'acik' && modul)
     return (
-      <modul.YolHaritasi
-        hesapAcik={hesapAcik}
-        veri={veri}
-        kurulum={kurulum}
-        ilkBildirim={bildirim}
-        yedekSozu={yedekSozu}
-        Teklif={teklif}
-      />
+      <modul.YorumAyari acik={yorumAcik}>
+        <modul.YolHaritasi
+          Kur={Kur}
+          hesapAcik={hesapAcik}
+          veri={veri}
+          kurulum={kurulum}
+          ilkBildirim={bildirim}
+          yedekSozu={yedekSozu}
+          Teklif={teklif}
+        />
+      </modul.YorumAyari>
     );
   if (durum === 'aciliyor') return <p role="status">{metin.aciliyor}</p>;
   if (durum === 'acilamadi')

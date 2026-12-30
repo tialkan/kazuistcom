@@ -94,11 +94,14 @@ const ilkBoyama = () =>
 
 export function YazimMasasi({
   hesapAcik,
+  yorumAcik,
   metin,
   betiksiz,
   tanitim,
 }: {
   hesapAcik: boolean;
+  /** Kazu's comments are open (yorum-acik.tsx). */
+  yorumAcik: boolean;
   metin: GirisMetni;
   /** Rendered by the server: said only without scripts. */
   betiksiz: ReactNode;
@@ -255,17 +258,19 @@ export function YazimMasasi({
     if (yabanci.length) return <modul.Acilamadi turler={yabanci} onDon={() => setTaslak(null)} />;
     const { uygula, yeniden } = acilisi(modul, yer);
     return (
-      <modul.Masa
-        key={surum}
-        ilk={taslak}
-        acilisSozu={mesaj}
-        yerel={yer.yerel}
-        kilit={yer.kilit}
-        olaylar={olaylar}
-        yeniden={yeniden}
-        hesapAcik={hesapAcik}
-        uygula={uygula}
-      />
+      <modul.YorumAyari acik={yorumAcik}>
+        <modul.Masa
+          key={surum}
+          ilk={taslak}
+          acilisSozu={mesaj}
+          yerel={yer.yerel}
+          kilit={yer.kilit}
+          olaylar={olaylar}
+          yeniden={yeniden}
+          hesapAcik={hesapAcik}
+          uygula={uygula}
+        />
+      </modul.YorumAyari>
     );
   }
   return (
