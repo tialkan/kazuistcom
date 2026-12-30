@@ -25,10 +25,74 @@
   inset: 0;
   z-index: 1000;
   overflow: hidden;
-  background: #2a2230 url('/karsilama/gok.webp') center bottom / cover;
+  background-color: #2a2230;
+  background-image: var(--kzw-gok, none), var(--kzw-gok-renk);
+  background-position: center bottom;
+  background-size:
+    cover,
+    100% max(100%, 56vw),
+    100% max(100%, 56vw);
   color: #fff;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   overscroll-behavior: none;
+}
+/*
+ * The colours of the sky, measured on gok-dar.webp row by row and, for its lighter left, on gok.webp: they are there with
+ * the first paint and cost no download. The picture itself lies over them once the scene starts (sahne.ts), or at once
+ * where scripts are off (Sahne.tsx); it would otherwise hold up the mountain and the page's scripts on a slow line.
+ */
+.kzw {
+  --kzw-gok-renk:
+    linear-gradient(to right, rgba(255, 236, 200, 0.2), rgba(255, 236, 200, 0) 45%, rgba(40, 60, 90, 0.2)),
+    linear-gradient(
+      #5c879e,
+      #92a9b0 41.7%,
+      #b1b9b6 56%,
+      #e5bf9d 78.6%,
+      #e9af85 82.3%,
+      #fcc691 83.2%,
+      #e8a476 87%,
+      #f3a674 89.5%,
+      #e59b6d 90.1%,
+      #f6a775 90.7%,
+      #df996c 91.3%,
+      #d08b6c 93.7%,
+      #a26a52 93.9%,
+      #7b4935 94%,
+      #5c3726 94.3%,
+      #4e3223 96.4%,
+      #443326
+    );
+}
+.kzw--gok {
+  --kzw-gok: url('/karsilama/gok.webp');
+}
+/* A phone held upright: the part of the sky it shows, at the same resolution. */
+@media (max-aspect-ratio: 5/8) {
+  .kzw {
+    --kzw-gok-renk: linear-gradient(
+      #5c879e,
+      #92a9b0 41.7%,
+      #b1b9b6 56%,
+      #e5bf9d 78.6%,
+      #e9af85 82.3%,
+      #fcc691 83.2%,
+      #e8a476 87%,
+      #f3a674 89.5%,
+      #e59b6d 90.1%,
+      #f6a775 90.7%,
+      #df996c 91.3%,
+      #d08b6c 93.7%,
+      #a26a52 93.9%,
+      #7b4935 94%,
+      #5c3726 94.3%,
+      #4e3223 96.4%,
+      #443326
+    );
+  }
+  .kzw--gok {
+    --kzw-gok: url('/karsilama/gok-dar.webp');
+  }
 }
 /* Moving the sun downwards must not reload the page. */
 html:has(.kzw) {
@@ -47,7 +111,6 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  will-change: transform;
 }
 .kzw-tint {
   background: linear-gradient(
@@ -78,12 +141,8 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   margin-left: -6.5vh;
   /* no CSS filter here: Safari paints a filtered transparent image as a visible square */
 }
-/* at night the foreground layers lose light with the sky */
-.kzw-l-cl,
-.kzw-l-dag,
-.kzw-l-kz,
-.kzw-l-wm,
-.kzw-l-serap {
+/* at night the foreground layers lose light with the sky; there is no night before the scene starts */
+.kzw--gok > :is(.kzw-l-cl, .kzw-l-dag, .kzw-l-kz, .kzw-l-wm, .kzw-l-serap) {
   filter: brightness(calc(1 - var(--gece, 0) * 0.55));
 }
 .kzw-l-sun {
@@ -97,7 +156,6 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   top: 5vh;
   width: 22vh;
   margin-left: -11vh;
-  will-change: transform;
 }
 .kzw-tas {
   position: absolute;
@@ -116,7 +174,6 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 /* above the mountain foot, as before, but not shifted by depth */
 .kzw-l-serap {
   z-index: 5;
-  will-change: auto;
 }
 /*
  * The whole mountain is 60vh high and its foot lies 11vh under the screen. dag.avif is dag.webp without the lowest 128 of
@@ -132,25 +189,24 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   object-position: top;
   transform: translateX(-50%);
 }
+/* dag-dar.avif: only the top 579 rows, at 85 percent. The strip of links (88px) or, on /lansman, the screen ends above the cut. */
+@media (max-width: 640px) and (max-aspect-ratio: 5/8) {
+  .kzw-dag {
+    bottom: 5.575vh;
+    height: 43.425vh;
+    aspect-ratio: 723 / 579;
+  }
+}
 .kzw-haze {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 9vh;
-  background: url('/karsilama/gok.webp') center bottom / cover;
+  background-image: var(--kzw-gok, none), var(--kzw-gok-renk);
+  background-position: center bottom;
+  background-size: 100% 56vw;
   mask-image: linear-gradient(to top, #000 40%, transparent);
-}
-/* A phone held upright: the part of the sky it shows, at the same resolution (Sahne.tsx preloads by this condition). */
-@media (max-aspect-ratio: 5/8) {
-  .kzw,
-  .kzw-haze {
-    background-image: url('/karsilama/gok-dar.webp');
-  }
-  /* The strip shows the whole sky across its width; the cut has the full height, so only its width is stretched. */
-  .kzw-haze {
-    background-size: 100% 56vw;
-  }
 }
 .kzw-glow {
   position: absolute;
@@ -226,7 +282,6 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   height: auto;
   overflow: visible;
   transform-origin: 50% 100%;
-  will-change: transform;
 }
 .kzw-kum {
   position: absolute;
@@ -245,6 +300,10 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   opacity: 0.16;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .2  0 0 0 1.4 -.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+/* The grain is noise worked out on the spot: it waits for the first frame instead of holding it up. */
+.kzw:not(.kzw--gok) > .kzw-grain {
+  display: none;
 }
 .kzw-ust {
   position: absolute;
@@ -579,6 +638,11 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 .kzw[data-gunes='batis'] .kzw-dag {
   bottom: -14.4vh;
 }
+@media (max-width: 640px) and (max-aspect-ratio: 5/8) {
+  .kzw[data-gunes='batis'] .kzw-dag {
+    bottom: -7.425vh;
+  }
+}
 .kzw[data-gunes='batis'] .kzw-kazu {
   bottom: calc(-24vh + 60vh - 2.2vh);
 }
@@ -604,7 +668,6 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   /* seen only while it writes (sahne.ts), not parked in the corner */
   opacity: 0;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 @media (max-width: 640px) {
   .kzw-yazi {
@@ -615,6 +678,14 @@ body:has(> main > .kzw) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   }
 }
 
+/* A layer of its own for whatever moves; before the scene starts nothing does, and the first frame is one picture. */
+.kzw--gok > .kzw-ly:not(.kzw-l-serap),
+.kzw--gok :is(.kzw-isin, .kzw-harf) {
+  will-change: transform;
+}
+.kzw--gok > .kzw-kalem {
+  will-change: transform, opacity;
+}
 /* The mirage filter is costly to paint, so it starts with the motion (sahne.ts adds .kzw--canli). */
 .kzw--canli .kzw-haze {
   filter: url(#kzw-serap);

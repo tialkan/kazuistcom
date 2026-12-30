@@ -17,6 +17,8 @@ Türev, kaynağının kökenini ve koşullarını taşır (ADR-0043, "Lisans ve 
 |---|---|---|
 | `gok-dar.webp` | `gok.webp` | Orta 842 x 1343 piksel, webp kalite 80 |
 | `dag.avif` | `dag.webp` (723 x 800) | Üstteki 672 satır; avifenc 1.4.2: `-s 0 -q 45 --qalpha 60 -y 420 -a tune=iq` |
+| `dag-dar.avif` | `dag.webp` | Üstteki 579 satır, yüzde 85 (615 x 492); avifenc 1.4.2: `-s 0 -q 40 --qalpha 50 -y 420 -a tune=iq` |
+| `--kzw-gok-renk` (`karsilama.css`) | `gok-dar.webp`, `gok.webp` | Satır ortalamalarından renk geçişi; resim gelene kadar görünür |
 
 ## Eksik parçalar için istemler
 

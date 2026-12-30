@@ -36,6 +36,17 @@
 - `kural()` enstitü seçilmemişse ayrı kuralı olan enstitüleri `eksikler` içinde söyler.
 - Kaynaktaki her ortalama ve ilişik cümlesi bir hücreye bağlıdır ya da neden dışarıda kaldığı yazılıdır (`tarama`); yeni üniversite de ister.
 
+## 30 Aralık 2026, on-yuz: ana sayfanın ilk karesi (on-yuz/ana-sayfa-lcp)
+
+- Gökyüzünün renkleri `karsilama.css` `--kzw-gok-renk` geçişidir ve ilk kareyle gelir; resmi sahne başlayınca `.kzw--gok` ekler,
+  betik kapalıysa `Sahne.tsx` `noscript`. `gok.webp` değişirse geçiş de yeniden ölçülür (`docs/tasarim/kolaj/README.md`).
+- Kâğıt dokusu, gece süzgeçleri ve `will-change` da `.kzw--gok` altındadır; sahne ilk kare çizildikten sonra başlar (`ilkBoya`).
+- Dik telefonda dağ `dag-dar.avif`'tir (16 kB). Kesik kenarı alttaki 88 px bağlantı şeridi örter; şerit kısalırsa kesit de değişir.
+  Koşul `Sahne.tsx` `TELEFON` ile `karsilama.css`'te aynı olmalıdır.
+- LCP hedefi (ortanca 2300, en kötü 2500) TUTMUYOR. Engel `react-dom` betiği: gzip ile 74 kB, bağlantı sırasında beşinci. Brotli 11 ile
+  63 kB olur; Lighthouse benzetiminde 12 kaydın hepsi 2329-2440'a iner. Sunumda sıkıştırma kararı gerekir (altyapi).
+- Denendi, alınmadı: ortak stilleri tek dosya yapmak (`/` ve `/kazu` yavaşladı), yazı tiplerini küçültmek (13 kB altı gerekir).
+
 ## 30 Aralık 2026, yz-gecidi: ilk gerçek model ölçümü (yz-gecidi/ilk-olcum)
 
 - Hüküm: Kazu yorumu ilk yayında "deneme" etiketiyle açılsın; varsayılan Haiku 5.5 kalsın, GPT-6.1 Terra ilk aday. Sayılar, nedenler ve
@@ -80,7 +91,7 @@
 - Konusu olmayan öğrenci `isler['kur.konusuz']` ile bilinir (`konuAranir`); yeni kayıt alanı yoktur. Eski kayıt sorulmamış sayılır,
   haritaya düşer ve açılışta yazılmaz.
 - Üniversite, enstitü, anabilim dalı: yer ve kayıt hazır (`kurum.ts`, `kazu.kurum.v1`), `kurumVerisi()` `null` döndükçe görünmez.
-  Veri gelince o işlev bağlanır, `cerezler.md` satırı girer, `BEKLEYEN` boşalır (yapıldı, tez-danismani/kurum-kurallari).
+  Veri gelince o işlev bağlanır, `cerezler.md` satırı girer, `BEKLEYEN` boşalır (`docs/istekler/tez-danismani-kurum-secimi.md`).
 - Yeni soru eklerken `yol.soru.ekran.*.bitis` zorunludur; başkasını bekliyorsa `KIM` tablosuna girer (`yol-sorusu.ts`). Yeni aşama
   `asamaSonu` ve `takildim.asama` ister. `ilk-giris.test.ts` denetler.
 - Doktorada dersler bitmiş, yeterlik açıksa `simdiki` konuyu atlar. ADR-0048'e işlendi.
