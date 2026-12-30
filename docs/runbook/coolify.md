@@ -7,8 +7,9 @@ kurulum adımları `ilk-kurulum.md`'dedir; bu belge kaynağın yapısını ve g�
 ## Yapı
 
 Tek Coolify kaynağı: Projects > kazuist > production > Docker Compose, Git kaynağı `tialkan/kazuistcom` `main`. Dosya ilk
-yayında `infra/docker-compose.launch.yml` (küçük yığın, 8 GB, worker-py yok), derlem açılınca
-`infra/docker-compose.prod.yml` (tam yığın, 16 GB). Ortak hizmetler iki dosyada aynıdır; farklar yalnız
+yayında `infra/docker-compose.hesapsiz.yml` (yalnız web ve maintenance, ADR-0049; `ilk-kurulum.md`, "Hesapsız kurulum"), hesap açılınca
+`infra/docker-compose.launch.yml` (küçük yığın, 8 GB, worker-py yok), derlem açılınca `infra/docker-compose.prod.yml` (tam yığın,
+16 GB). Aşağıdaki tablo son ikisini anlatır. Ortak hizmetler o iki dosyada aynıdır; farklar yalnız
 `infra/scripts/compose-env-check.py` içindeki listededir ve CI kaymayı yakalar. Neyin neden kapalı olduğu
 `ilk-kurulum.md`, "Kapalı olanlar" bölümündedir.
 

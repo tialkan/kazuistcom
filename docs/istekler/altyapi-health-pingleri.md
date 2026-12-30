@@ -1,5 +1,7 @@
 # İstek: /api/health ping'lerinin gerçek istemcilere bağlanması
 
+Durum: kapandı (30 Aralık 2026). `deps.ts` ve `instrumentation.ts` gerçek istemcilere bağlı.
+
 Kimden: altyapi (Dalga 1). Kime: orkestra (apps/web/package.json) ve mimar (paylaşılan istemci kararı).
 
 ## Durum

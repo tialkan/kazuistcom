@@ -14,8 +14,8 @@ PR -> CI: node, python, gitleaks, docker (imajlar yalnız derlenir ve test edili
    -> /api/version commit'i <sha>, /api/health 200, dış kabul testleri
 ```
 
-İlk yayında dosya `infra/docker-compose.launch.yml`'dir ve worker-py yoktur (`coolify.md`); aşağıda worker-py geçen adımlar
-yalnız tam yığın içindir.
+İlk yayında dosya `infra/docker-compose.hesapsiz.yml`'dir: yalnız web ve maintenance vardır (ADR-0049, `ilk-kurulum.md`). postgres, valkey,
+migrate ve worker-node hesaplı yığının (`docker-compose.launch.yml`), worker-py tam yığının adımlarıdır.
 
 Kurallar:
 
@@ -106,7 +106,12 @@ Kaynak: plan 6.4/2 ve 15.3/2, ADR-0026, ADR-0037 (embedding modeli, 15 Kasım 20
    Sunucuda: `docker ps --format '{{.Names}}\t{{.Status}}'` hepsi `healthy`; dış izleme panelinde kırmızı yok.
 6. Sorun varsa `geri-alma.md`.
 
-## Geçici durağan site (tam yığın kurulana kadar)
+## Sabitlenmiş CI eylemleri
+
+`.github/workflows` içindeki her `uses:` tam commit sha'sına sabittir. Güncellemek için `git ls-remote https://github.com/<sahip>/<eylem> "refs/tags/<sürüm>*"` çalıştırılır; `^{}` satırı varsa onun, yoksa etiketin sha'sı alınır.
+Sürüm notu okunur, sha ve yanındaki `# v...` yorumu iki iş akışında birlikte değiştirilir, PR'da dört CI işi yeşil olunca birleşir; ayda bir ve güvenlik duyurusunda bakılır.
+
+## Geçici durağan site (ilk yayına kadar)
 
 28 Kasım 2026'dan beri kazuist.com bu runbook'taki yığından değil, Kulular sunucusundaki (`kulular-uretim-01`) mevcut
 Coolify uygulamasından sunulur (PR #124, `DEVIR.md`). İmaj `infra/karsilama/Dockerfile`'dır: nginx, port 3000, içerik

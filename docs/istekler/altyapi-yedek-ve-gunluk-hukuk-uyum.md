@@ -1,5 +1,8 @@
 # İstek: yedek süresi, silme listesi ve erişim günlüğü kararının metinlere işlenmesi
 
+Durum (30 Aralık 2026): 1, 2, 3 ve arayüz metni yapıldı (envanter satır 29, 35 ve madde 7; `hesap.silOnay` "30 gün"). Açık kalan yalnız
+4. sorudur: 5651, hesapta saklama açılmadan önce hukukçuyla kapanır (`docs/uzmanlik/hukuk-uyum.md` bölüm 6).
+
 İsteyen: altyapi, dal `altyapi/kucuk-kurulum`, 25 Aralık 2026 (yol haritası 2.1). Dayanak:
 `docs/istekler/hukuk-uyum-ilk-yayin-arayuz-metinleri.md` madde 1, 2, 5 ve 6. Hiçbiri bu dalın birleşmesini beklemez.
 
