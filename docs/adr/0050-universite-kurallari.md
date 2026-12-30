@@ -51,7 +51,7 @@ kuraldan iyidir.
   20) seçtiğini sunucu istekten anlayabilir; hangisi olduğunu anlayamaz. Alıntıyı açmayan öğrencide ilk parça herkes için aynıdır.
 - Parçalar elle yazılmaz: `apps/web/scripts/kurum-paketi.ts` her derleme, tip denetimi ve testten önce `content/kurum`'dan
   `apps/web/dist/kurum/`'a üretir. Bir test iki parçanın birlikte kaynağın aynısı olduğunu denetler. Sayfada hiç gösterilmeyen
-  alanlar (özetler, `bakilan`, `uygulanir.alinti` gibi) `GITMEYEN` listesindedir ve öğrenciye gönderilmez.
+  alanlar (SHA-256 değerleri, `bakilan`, `uygulanir.alinti` gibi) `GITMEYEN` listesindedir ve öğrenciye gönderilmez.
 - Yukarıdaki son maddenin yerine: haritada ve bütün kurallar sayfasında kartların hepsi kapalı başlar. Açılan kartta cümle, ilişik sonucu ve
   `oncelikli` kadar koşul görünür, kalanlar "Öbür koşullar (n)" altındadır; soru ekranında da böyledir. `oncelikli` yazmayan
   değerde haritada koşullar kapalı, öbür yerlerde açıktır.
