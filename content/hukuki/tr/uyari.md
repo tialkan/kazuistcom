@@ -4,7 +4,7 @@ slug: uyari
 route: /hukuki/uyari
 lang: tr
 binding: true
-version: 2026-12-30.3
+version: 2026-12-30.4
 date: 2026-12-30
 status: yayinda
 ---
@@ -14,7 +14,7 @@ status: yayinda
 | Bilgi | Değer |
 |---|---|
 | Unvan | Kulular Bilişim Teknolojileri Limited Şirketi |
-| Sorumlu kişi | Tarık İsmet Alkan |
+| Siteden sorumlu | Kulular Teknoloji (Kulular Bilişim Teknolojileri Limited Şirketi). Kazuist, [kulular.com.tr](https://kulular.com.tr) projesidir |
 | MERSİS numarası | 0591095454600001 |
 | Ticaret sicil müdürlüğü ve numarası | Ankara Ticaret Sicili, 550123 |
 | Adres | Kızılırmak Mah. 1450 Sk. Hayat Plaza No: 16 Çankaya / Ankara |
