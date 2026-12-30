@@ -33,7 +33,15 @@ export function KurumSaglayici({ secerken, children }: { secerken: boolean; chil
     const l = liste && listede(liste, kurum);
     const tur = l?.tur ?? kurum.tur;
     if (!kurum.universite || !tur) return [null, null];
-    return [l, { tur, u: paket && kuralDosyasi(paket, l), enstitu: kurum.enstitu ?? null }];
+    return [
+      l,
+      {
+        tur,
+        u: paket && kuralDosyasi(paket, l),
+        enstitu: kurum.enstitu ?? null,
+        ...(kurum.kayit ? { kayit: kurum.kayit } : {}),
+      },
+    ];
   }, [liste, paket, kurum]);
   const sec = (k: Kurum) => {
     setKurum(k);

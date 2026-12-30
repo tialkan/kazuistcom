@@ -55,3 +55,13 @@ kuraldan iyidir.
 - Yukarıdaki son maddenin yerine: haritada ve bütün kurallar sayfasında kartların hepsi kapalı başlar. Açılan kartta cümle, ilişik sonucu ve
   `oncelikli` kadar koşul görünür, kalanlar "Öbür koşullar (n)" altındadır; soru ekranında da böyledir. `oncelikli` yazmayan
   değerde haritada koşullar kapalı, öbür yerlerde açıktır.
+
+## Uygulama notu (30 Aralık 2026, tez-danismani, üçüncü yürüyüş)
+
+- Ayrım cümlesi `uygulanir.kime` ve `eksikler` sözünden okunur (`_cekirdek/kurum-ayrimi.ts`). Bugünkü bütün sözler ve okunan türleri
+  `kurum-ayrimi.test.ts`'de tek tek yazılıdır; yeni ya da değişen söz testi düşürür, bir kişi okuyup ekler. Tarihle değişen kuralda
+  bugün hangisinin yürürlükte olduğu söylenmez, metnin sözü yazılır.
+- Kayıt tarihi yalnız sınırın iki yanında da metin varsa bir kez sorulur; cevap `kazu.kurum.v1` içindedir, yedeğe girmez,
+  değiştirilebilir. Öbür metin silinmez, "Size uygulanmayan metin" altında kapalı durur. Son gün hesabı cevaba bakmaz.
+- Teslim için son gün ulusal ve üniversite süresinin kısa olanıdır, nedeni yanında yazar. Üniversitenin süresi sayı değilse ulusal süre durur.
+- Dersleri biten öğrencide teze ilişkin koşullar öne geçer; ilişik kestiren koşul açık kalır.

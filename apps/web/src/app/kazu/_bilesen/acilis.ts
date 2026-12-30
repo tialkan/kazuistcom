@@ -22,8 +22,10 @@ import { MASA_ADIMI } from './masa-adimi.ts';
 import { yedekIndir } from '../_editor/Koruma.tsx';
 import { ozetle } from './kayit-yeri.ts';
 import { belgeMi, oku, type Taslak, type Tur } from './taslak.ts';
+import { kurumOku } from './kurum.ts';
 import { YOL_ANAHTARI } from './yol-anahtari.ts';
 
+const K = tr.yol.kurum.yedekte;
 const yolHam = () => {
   try {
     return tarayiciDeposu()?.getItem(YOL_ANAHTARI) ?? null;
@@ -282,6 +284,7 @@ export function acilis({
         } else kilit.birak();
         if (acilacak) kayitAl();
       }
+      let kurumSozu = '';
       if (yolculuk) {
         const yol = yerelKopya(YOL_ANAHTARI);
         const eski = yol.oku();
@@ -298,14 +301,19 @@ export function acilis({
             if (!(await yerel.ayir(veri, neden, 'yolculuk'))) return mesaj(H.yazilamadi);
           }
           if (!yol.yaz(yolculuk, null)) return mesaj(yol.eski ? yazim.yedek.yolDegisti : H.yazilamadi);
+          // The university is not in the file: another student's, or none, may be chosen in this browser.
+          const { ad } = kurumOku();
+          kurumSozu = ad ? K.baska.replace('{ad}', () => ad) : K.yok;
           if (!gelen) {
-            mesaj(yazim.yedek.yolAcildi);
             // After it: what could not be taken matters more.
+            mesaj(`${yazim.yedek.yolAcildi} ${kurumSozu}`);
             kayitAl();
           }
         } else if (ayni && !gelen) kayitAl();
       }
       if (acilacak) ac(acilacak);
+      // After the opening, which clears what was said before it.
+      if (gelen && kurumSozu) mesaj(kurumSozu);
     },
   };
 }

@@ -607,6 +607,11 @@ export function ayEkle(iso: string, ay: number): string | null {
   return new Date(Date.UTC(yil, a + ay, Math.min(gun, son))).toISOString().slice(0, 10);
 }
 
+export function gunEkle(iso: string, n: number): string | null {
+  if (!ayEkle(iso, 0)) return null;
+  return new Date(Date.parse(iso) + n * 86_400_000).toISOString().slice(0, 10);
+}
+
 /**
  * After a decision of the committee: one month to correct the proposal (21/2); a new defence within three months with
  * the same advisor, within six when both the advisor and the topic change (21/3).
@@ -631,11 +636,19 @@ export const savunmaKarari = (y: Yolculuk): SavunmaKarari | null =>
  * leaves the correction it came after: `yeniden` waits for it again.
  */
 export function savunmaKarariYaz(y: Yolculuk, k: SavunmaKarari | null): Yolculuk {
+  // The day belongs to the defence that ended in acceptance.
+  const o = k === 'kabul' ? y : alanYaz(y, SAVUNMA_TARIHI, '');
   if (!k && savunmaKarari(y) !== 'duzeltme' && y.alanlar[YENIDEN_SAVUNMA])
-    return alanYaz(y, 'sonrasi.karar', 'duzeltme');
-  const yeni = { ...alanYaz(y, 'sonrasi.karar', k ?? ''), duzeltmeTarihi: k ? y.duzeltmeTarihi : '' };
+    return alanYaz(o, 'sonrasi.karar', 'duzeltme');
+  const yeni = { ...alanYaz(o, 'sonrasi.karar', k ?? ''), duzeltmeTarihi: k ? y.duzeltmeTarihi : '' };
   return k ? yeni : alanYaz(yeni, YENIDEN_SAVUNMA, '');
 }
+/** The day of the defence that was accepted; the last day for the bound copies is counted from it. */
+export const SAVUNMA_TARIHI = 'sonrasi.savunmaTarihi';
+export const savunmaTarihi = (y: Yolculuk): string => y.alanlar[SAVUNMA_TARIHI] ?? '';
+/** The bound copies are still to be handed in. */
+export const ciltBekler = (y: Yolculuk): boolean =>
+  savunmaKarari(y) === 'kabul' && !y.tamam.sonrasi && !isIsaretli(y, 'sonrasi', '2');
 /** Set when the student goes back to the submission after a correction, or says that it is behind already. */
 const YENIDEN_SAVUNMA = 'sonrasi.yenidenAcildi';
 /**
@@ -658,6 +671,20 @@ export const duzeltmeyeBasla = (y: Yolculuk): Yolculuk =>
     : geriDonus(y, 'sonrasi')
       ? geriDon(y, 'sonrasi', true)
       : alanYaz(y, YENIDEN_SAVUNMA, 'duzeltme');
+/** Defended again: the two stages are behind, however the record got here, and the second decision is waited for. */
+export const yenidenSavundu = (y: Yolculuk): Yolculuk => ({
+  ...alanYaz(y, YENIDEN_SAVUNMA, 'duzeltme'),
+  tamam: { ...y.tamam, teslim: true, savunma: true },
+});
+/** "I have asked my institute" about a last day that is behind; the day is in the key, so another one asks again. */
+export type GecenIs = 'duzeltme' | 'teslim';
+const gecenAnahtari = (is: GecenIs, son: string) => `gecen.${is}.${son}`;
+export const gecenSoruldu = (y: Yolculuk, is: GecenIs, son: string): boolean =>
+  !!y.isler[gecenAnahtari(is, son)];
+export const gecenSorulduYaz = (y: Yolculuk, is: GecenIs, son: string): Yolculuk => ({
+  ...y,
+  isler: { ...y.isler, [gecenAnahtari(is, son)]: true },
+});
 /** The jobs of the last stage follow from the decision: no bound copies of a thesis that was not accepted. */
 const SONRASI_ISLERI: Readonly<Record<JuriDurumu, readonly string[]>> = {
   yok: [],

@@ -2,6 +2,7 @@
 
 import { useContext, useId, useState } from 'react';
 import tr from '@kazuist/i18n/tr/kazu.json';
+import { ayrimlari, type KayitCevabi } from '../_cekirdek/kurum-ayrimi.ts';
 import {
   asamaKurallari,
   BASKA_ENSTITU,
@@ -10,21 +11,32 @@ import {
   haritaKurallari,
   HER_YARIYIL,
   herYariyil,
+  kapaliKonu,
+  kayitSinirlari,
+  konuSayisi,
   kosulBol,
   kuralGorunumu,
   kuralGruplari,
   ulusalGecerli,
   type Alan,
   type Dayanak,
+  type Deger,
   type KuralAlani,
   type KuralGorunumu,
   type Universite,
 } from '../_cekirdek/kurum-kurallari.ts';
-import { simdiki, type AsamaId, type Duzey, type JuriDurumu, type Yolculuk } from '../_cekirdek/yolculuk.ts';
+import {
+  juriDurumu,
+  simdiki,
+  type AsamaId,
+  type Duzey,
+  type JuriDurumu,
+  type Yolculuk,
+} from '../_cekirdek/yolculuk.ts';
 import { doldur, gun } from './asama-metni.ts';
 import { Kapali } from './AsamaParcalari.tsx';
 import type { KurVerisi } from './kur-verisi.ts';
-import { enstituleri, kurumdan } from './kurum.ts';
+import { enstituleri, enstituyle, kayitla, kurumdan } from './kurum.ts';
 import { SozBaglami, useKurum } from './KurumBaglami.tsx';
 import { UniversiteSec } from './KurumSec.tsx';
 import type { Gorunum } from './yol-gorunumu.ts';
@@ -61,9 +73,34 @@ const sayisi = (g: KuralGorunumu) =>
     ? g.ulusal
       ? K.sayac.ulusal
       : K.sayac.yok
-    : g.degerler.length > 1
-      ? doldur(g.alan === HER_YARIYIL ? K.sayac.konu : K.sayac.var, { n: g.degerler.length })
-      : K.sayac.tek;
+    : g.alan === HER_YARIYIL && konuSayisi(g.degerler) > 1
+      ? doldur(K.sayac.konu, { n: konuSayisi(g.degerler) })
+      : g.degerler.length > 1
+        ? doldur(K.sayac.var, { n: g.degerler.length })
+        : K.sayac.tek;
+
+/** What the texts of a rule part the students by, in the words of the data (kurum-ayrimi.ts). */
+export function ayrimSozu(g: KuralGorunumu): string | null {
+  const ayrilan = g.degerler.filter((d) => d.uygulanir);
+  if (!ayrilan.length) return null;
+  // The student has answered, and what is left is one text: whom it is for stands on it.
+  if (g.uygulanmayan?.length && g.degerler.length === 1 && !g.eksikler.length) return null;
+  // Different subjects that hold together, some of them not for everybody.
+  if (g.alan === HER_YARIYIL && ayrilan.length < g.degerler.length) return K.kosulluKonu;
+  const turler = ayrimlari([
+    ...ayrilan.map((d) => d.uygulanir?.kime ?? ''),
+    ...g.eksikler.map((e) => e.kime),
+  ]);
+  const T =
+    new Set(ayrilan.map((d) => d.uygulanir?.kime)).size > 1 || g.degerler.length > ayrilan.length
+      ? K.ayrim
+      : K.kosullu;
+  const [ilk, ...oburleri] = turler;
+  if (!ilk || turler.includes('baska')) return T.baska;
+  if (!oburleri.length && (ilk === 'kayit' || ilk === 'donem')) return T[ilk];
+  const l = turler.flatMap((t) => (t === 'baska' ? [] : [K.ayrimTuru[t]]));
+  return doldur(T.liste, { liste: new Intl.ListFormat('tr-TR').format(l) });
+}
 
 /** Quotations of the other articles a sentence rests on. */
 function Dayanaklar({ liste, u }: { liste: readonly Dayanak[]; u: Universite | null }) {
@@ -125,8 +162,8 @@ interface SozOzellikleri {
 }
 
 /** The first conditions in sight, the others one tap away. How many those are is said: without them the rule is incomplete. */
-function Kosullar({ d, kisa }: { d: KuralGorunumu['degerler'][number]; kisa: boolean }) {
-  const { acik, kalan } = kosulBol(d, kisa);
+function Kosullar({ d, kisa, tezde }: { d: Deger; kisa: boolean; tezde: boolean }) {
+  const { acik, kalan } = kosulBol(d, kisa, tezde);
   const maddeler = (l: readonly string[]) => (
     <ul className="kural__ozet">
       {l.map((x, i) => (
@@ -167,6 +204,63 @@ function IlisikNe({ kurallar }: { kurallar: readonly KuralGorunumu[] }) {
   return kurallar.some(gecer) ? <p className="kazu-soluk">{K.ilisikNe}</p> : null;
 }
 
+/** One text: whom it is for, what it says with its conditions and what follows, where it stands and when it was read. */
+function Metin({
+  d,
+  u,
+  kisa,
+  tezde,
+  kimsiz = false,
+}: {
+  d: Deger;
+  u: Universite | null;
+  kisa: boolean;
+  tezde: boolean;
+  /** The text before it is for the same students. */
+  kimsiz?: boolean;
+}) {
+  const kaynak = u?.kaynaklar.find((x) => x.id === d.kaynak);
+  const herkes = !d.uygulanir && !d.birimler;
+  const kime = (
+    <p>
+      <strong>{K.kime}</strong>{' '}
+      {[
+        d.birimler ? doldur(K.yalniz, { birim: d.birimler.join(', ') }) : null,
+        d.uygulanir ? `${d.uygulanir.kime}.` : d.birimler ? null : K.kimeHerkes,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    </p>
+  );
+  return (
+    <div className="kural__metin">
+      {/* A text for some students says so before anything else. */}
+      {herkes || kimsiz ? null : kime}
+      <p className="kural__ozet">{d.ozet}</p>
+      <Kosullar d={d} kisa={kisa} tezde={tezde} />
+      {d.sonuc ? (
+        <p className="kural__not">
+          <strong>{K.sonucBasligi}</strong> {K.sonuc[d.sonuc]}
+        </p>
+      ) : null}
+      {herkes ? kime : null}
+      {kaynak ? (
+        <p className="kazu-soluk">
+          <Dis href={kaynak.url}>{doldur(K.yer, { ad: kaynak.ad, madde: d.madde })}</Dis>
+          <br />
+          {doldur(K.okundu, { tarih: tarih(kaynak.okumaTarihi) })} {d.yok === 'daha-siki' ? K.dahaSiki : null}
+        </p>
+      ) : null}
+      <Sozu
+        no={d.soz}
+        baslik={d.dayanakSayisi ? doldur(K.sozuCok, { n: d.dayanakSayisi }) : K.sozu}
+        kaynaklar={[d.kaynak]}
+        u={u}
+      />
+    </div>
+  );
+}
+
 /**
  * One rule: what the text says and, always with it, whom it binds, where it stands and when it was read. Without a text:
  * why there is none, the national rule where it holds, and the question for the institute.
@@ -175,64 +269,44 @@ export function Kural({
   g,
   u,
   kisa = false,
+  dersBitti = false,
 }: {
   g: KuralGorunumu;
   u: Universite | null;
   /** On the map: without `oncelikli` the conditions are closed. What follows from the rule never is. */
   kisa?: boolean;
+  /** The courses are behind: what is about the thesis comes first. */
+  dersBitti?: boolean;
 }) {
   const A = K.alan[g.alan];
   const ulusal =
     'ulusal' in A && g.ulusal ? { metin: doldur(A.ulusal, { n: g.ulusal[0] }), m: g.ulusal[1] } : null;
+  const ayrim = ayrimSozu(g);
+  const surekli = g.alan === HER_YARIYIL;
+  const tezde = dersBitti && g.alan === 'azamiSure';
+  const metinler = (l: readonly Deger[]) =>
+    l.map((d, i) => (
+      <Metin
+        key={d.soz}
+        d={d}
+        u={u}
+        kisa={kisa}
+        tezde={tezde}
+        // The subjects of one regulation stand together: whom they are for is said once.
+        kimsiz={surekli && !d.birimler && !!d.uygulanir && l[i - 1]?.uygulanir?.kime === d.uygulanir.kime}
+      />
+    ));
+  const kapali = g.degerler.filter((d) => surekli && kapaliKonu(d, dersBitti));
   return (
     <div className="kural">
-      {/* The texts of every semester are different subjects that hold together, not one rule for each group of students. */}
-      {g.degerler.some((d) => d.uygulanir) ? (
-        <p>{g.alan === HER_YARIYIL ? K.kosulluKonu : g.degerler.length > 1 ? K.ayrim : K.kosullu}</p>
+      {ayrim ? <p>{ayrim}</p> : null}
+      {metinler(g.degerler.filter((d) => !kapali.includes(d)))}
+      {kapali.length ? (
+        <details>
+          <summary>{doldur(K.dersKonulari, { n: konuSayisi(kapali) })}</summary>
+          {metinler(kapali)}
+        </details>
       ) : null}
-      {g.degerler.map((d, i) => {
-        const kaynak = u?.kaynaklar.find((x) => x.id === d.kaynak);
-        const herkes = !d.uygulanir && !d.birimler;
-        const kime = (
-          <p>
-            <strong>{K.kime}</strong>{' '}
-            {[
-              d.birimler ? doldur(K.yalniz, { birim: d.birimler.join(', ') }) : null,
-              d.uygulanir ? `${d.uygulanir.kime}.` : d.birimler ? null : K.kimeHerkes,
-            ]
-              .filter(Boolean)
-              .join(' ')}
-          </p>
-        );
-        return (
-          <div key={i} className="kural__metin">
-            {/* A text for some students says so before anything else. */}
-            {herkes ? null : kime}
-            <p className="kural__ozet">{d.ozet}</p>
-            <Kosullar d={d} kisa={kisa} />
-            {d.sonuc ? (
-              <p className="kural__not">
-                <strong>{K.sonucBasligi}</strong> {K.sonuc[d.sonuc]}
-              </p>
-            ) : null}
-            {herkes ? kime : null}
-            {kaynak ? (
-              <p className="kazu-soluk">
-                <Dis href={kaynak.url}>{doldur(K.yer, { ad: kaynak.ad, madde: d.madde })}</Dis>
-                <br />
-                {doldur(K.okundu, { tarih: tarih(kaynak.okumaTarihi) })}{' '}
-                {d.yok === 'daha-siki' ? K.dahaSiki : null}
-              </p>
-            ) : null}
-            <Sozu
-              no={d.soz}
-              baslik={d.dayanakSayisi ? doldur(K.sozuCok, { n: d.dayanakSayisi }) : K.sozu}
-              kaynaklar={[d.kaynak]}
-              u={u}
-            />
-          </div>
-        );
-      })}
       {g.ayri.length ? <p className="kural__not">{doldur(K.ayri, { liste: g.ayri.join(', ') })}</p> : null}
       {g.eksikler.length ? (
         <>
@@ -254,6 +328,14 @@ export function Kural({
       {g.yok && g.yok.soz !== null ? (
         <Sozu no={g.yok.soz} baslik={K.sozu} kaynaklar={g.yok.kaynaklar} u={u} />
       ) : null}
+      {g.uygulanmayan?.length ? (
+        <details>
+          <summary>
+            {doldur(K.uygulanmayan, { n: surekli ? konuSayisi(g.uygulanmayan) : g.uygulanmayan.length })}
+          </summary>
+          {metinler(g.uygulanmayan)}
+        </details>
+      ) : null}
       {ulusal ? (
         <p>
           <strong>{doldur(K.ulusal, { madde: ulusal.m })}</strong> {ulusal.metin}{' '}
@@ -267,6 +349,69 @@ export function Kural({
       ) : null}
     </div>
   );
+}
+
+const kayitAdi = (sinir: string, yon: 'once' | 'sonra') => {
+  const S = K.kayitSor;
+  const gunMu = sinir.length === 10 && !sinir.includes(' ');
+  return doldur((gunMu ? S.gun : sinir.includes(' ') ? S.donem : S.yil)[yon], {
+    sinir: gunMu ? gun(sinir) : sinir,
+  });
+};
+/**
+ * "When did you enrol?", asked once where the texts part the students by a date. The answer stays in this browser with
+ * the university, holds for every rule and can be changed here.
+ */
+function KayitSorusu({ kurallar }: { kurallar: readonly KuralGorunumu[] }) {
+  const { kurum, sec } = useKurum();
+  const no = useId();
+  const S = K.kayitSor;
+  const hepsi = kayitSinirlari(kurallar);
+  // A text with two dates asks about the second once the first is answered.
+  const ilkAcik = hepsi.find((x) => !kurum.kayit?.[x]);
+  const gorunen = hepsi.filter((x) => kurum.kayit?.[x] || x === ilkAcik);
+  return gorunen.map((sinir) => {
+    const c = kurum.kayit?.[sinir];
+    const yaz = (v: KayitCevabi | null) => {
+      sec(kayitla(kurum, sinir, v));
+      document.getElementById(`${no}-${sinir}`)?.focus();
+    };
+    return (
+      <div
+        key={sinir}
+        id={`${no}-${sinir}`}
+        className="kurum-kayit"
+        role="group"
+        tabIndex={-1}
+        aria-label={S.soru}
+      >
+        {c ? (
+          <p>
+            {c === 'emin-degil' ? S.eminCevap : doldur(S.cevap, { cevap: kayitAdi(sinir, c) })}{' '}
+            <button type="button" className="kazu-metin-dugme" onClick={() => yaz(null)}>
+              {S.degistir}
+            </button>
+          </p>
+        ) : (
+          <>
+            <p>
+              <strong>{S.soru}</strong> {S.neden}
+            </p>
+            <p className="kazu-sor__eylem">
+              {(['once', 'sonra'] as const).map((yon) => (
+                <button key={yon} type="button" className="kazu-ikincil" onClick={() => yaz(yon)}>
+                  {kayitAdi(sinir, yon)}
+                </button>
+              ))}
+              <button type="button" className="kazu-metin-dugme" onClick={() => yaz('emin-degil')}>
+                {S.emin}
+              </button>
+            </p>
+          </>
+        )}
+      </div>
+    );
+  });
 }
 
 /** What holds for every rule under it: how far the data goes, the year of enrolment, and that it may be out of date. */
@@ -322,7 +467,12 @@ export function KurumKarti({
   git: (g: Gorunum) => void;
 }) {
   const { kurum, bilgi, paket } = useKurum();
-  const { alanlar, erken } = haritaKurallari(simdi, y.tamam, y.duzey);
+  const { alanlar: asamaninki, erken } = haritaKurallari(simdi, y.tamam, y.duzey);
+  // After the defence the decision says which rules are left; after a rejection none of them is a job.
+  const juri = simdi === 'sonrasi' ? juriDurumu(y) : null;
+  const kararin = juri === 'ret' ? [] : juri && KARARIN_KURALI[juri];
+  const alanlar = kararin ? asamaninki.filter((a) => kararin.includes(a)) : asamaninki;
+  const surekli = bilgi && juri !== 'ret' ? herYariyil(bilgi, y.duzey) : null;
   const ac = () => git({ t: 'kurallar' });
   const kurallar = bilgi
     ? [...alanlar, ...(erken ? [ERKEN] : [])].map((a) => kuralGorunumu(bilgi, a, y.duzey))
@@ -340,6 +490,7 @@ export function KurumKarti({
           <Uyarilar duzey={y.duzey} haritada />
           {paket ? (
             <>
+              <KayitSorusu kurallar={[...kurallar, ...(surekli ? [surekli] : [])]} />
               <IlisikNe kurallar={kurallar} />
               <div className="yol-kartlar">
                 {kurallar.map((g) => {
@@ -351,7 +502,7 @@ export function KurumKarti({
                       sayac={sayac(g)}
                     >
                       {once ? <p>{K.erkenNe}</p> : null}
-                      <Kural g={g} u={bilgi.u} kisa />
+                      <Kural g={g} u={bilgi.u} kisa dersBitti={!!y.tamam.dersler} />
                     </Kapali>
                   );
                 })}
@@ -378,9 +529,9 @@ export function KurumKarti({
 }
 
 /** What comes back every semester, beside the jobs of this one. Nothing is shown where no text says it. */
-export function HerYariyilKarti({ duzey }: { duzey: Duzey }) {
+export function HerYariyilKarti({ y }: { y: Yolculuk }) {
   const { kurum, bilgi } = useKurum();
-  const g = bilgi && herYariyil(bilgi, duzey);
+  const g = bilgi && herYariyil(bilgi, y.duzey);
   if (!g) return null;
   return (
     <Kapali
@@ -388,38 +539,56 @@ export function HerYariyilKarti({ duzey }: { duzey: Duzey }) {
       baslik={K.alan[HER_YARIYIL].ad}
       sayac={sayac(g)}
     >
-      <Kural g={g} u={bilgi.u} kisa />
+      <Kural g={g} u={bilgi.u} kisa dersBitti={!!y.tamam.dersler} />
     </Kapali>
   );
 }
 
 /** What each decision of the jury needs of the rules of the last stage. A rejection is written beside the correction. */
-export const KARARIN_KURALI: Partial<Record<JuriDurumu, readonly Alan[]>> = {
+const KARARIN_KURALI: Partial<Record<JuriDurumu, readonly Alan[]>> = {
   kabul: ['savunmaSonrasi'],
   duzeltme: ['duzeltme'],
   yeniden: ['duzeltme'],
   ret: ['duzeltme'],
 };
+/** The one question of the last stage where the rule of the decision stands open; the others name it. */
+const KURALIN_SORUSU: Partial<Record<JuriDurumu, string>> = { kabul: 'cilt', duzeltme: 'karar' };
 /** At a stage: its rules, closed on a question screen so that the question keeps the phone's screen. */
 export function AsamaninKurallari({
   a,
-  d,
-  acik = false,
-  yalniz,
+  y,
+  soru,
+  onSoru,
 }: {
   a: AsamaId;
-  d: Duzey;
-  acik?: boolean;
-  /** Those of them that belong to this question. */
-  yalniz?: readonly Alan[] | undefined;
+  y: Yolculuk;
+  /** The question on the screen; without one the stage stands in one list, its rules open. */
+  soru?: string;
+  /** Leads to the question where the rule stands open; its name is the text of the button. */
+  onSoru?: { ad: (soru: string) => string; git: (soru: string) => void };
 }) {
   const { bilgi, paket } = useKurum();
+  const d = y.duzey;
+  const juri = a === 'sonrasi' ? juriDurumu(y) : null;
+  const yalniz = juri ? KARARIN_KURALI[juri] : undefined;
+  const yer = juri ? KURALIN_SORUSU[juri] : undefined;
+  // After a rejection the text of the university on it stays within reach, but it is no job and does not open by itself.
+  const acik = juri !== 'ret' && (soru ? soru === yer : true);
   const alanlar = asamaKurallari(a, d).filter((x) => !yalniz || yalniz.includes(x));
   if (!bilgi || !paket || !alanlar.length) return null;
+  if (soru && yer && soru !== yer && onSoru)
+    return (
+      <p>
+        {K.kuralNerede}{' '}
+        <button type="button" className="kazu-metin-dugme" onClick={() => onSoru.git(yer)}>
+          {onSoru.ad(yer)}
+        </button>
+      </p>
+    );
   const kurallar = alanlar.map((x) => kuralGorunumu(bilgi, x, d));
   return (
     <Kapali
-      baslik={bilgi.u ? K.adimda : K.adimdaUlusal}
+      baslik={!bilgi.u ? K.adimdaUlusal : juri === 'ret' ? K.retKurali : K.adimda}
       sayac={
         kurallar.some((g) => g.degerler.some((x) => x.sonuc))
           ? K.sayac.sonuc
@@ -428,11 +597,12 @@ export function AsamaninKurallari({
       acik={acik}
     >
       <Uyarilar duzey={d} kisa />
+      <KayitSorusu kurallar={kurallar} />
       <IlisikNe kurallar={kurallar} />
       {kurallar.map((g) => (
         <div key={g.alan}>
           <h3>{K.alan[g.alan].ad}</h3>
-          <Kural g={g} u={bilgi.u} />
+          <Kural g={g} u={bilgi.u} dersBitti={!!y.tamam.dersler} />
         </div>
       ))}
       <p>{K.sonSoz}</p>
@@ -509,7 +679,7 @@ export function KurumSayfasi({
             metin={veri.metin}
             durum={d}
             secili={kurum}
-            onSec={(u) => bitti(d.sec(kurumdan(u, u.id === kurum.universite ? kurum.enstitu : undefined)))}
+            onSec={(u) => bitti(d.sec(u.id === kurum.universite ? kurum : kurumdan(u)))}
           />
           {secerken ? (
             <p>
@@ -531,7 +701,7 @@ export function KurumSayfasi({
                 value={kurum.enstitu ?? ''}
                 onChange={(e) => {
                   const enstitu = e.target.value || undefined;
-                  if (kayit) setBildirim(d.sec(kurumdan(kayit, enstitu)) ? '' : K.kaydedilemedi);
+                  if (kayit) setBildirim(d.sec(enstituyle(kurum, enstitu)) ? '' : K.kaydedilemedi);
                 }}
               >
                 <option value="">{K.enstituSecilmedi}</option>
@@ -579,6 +749,7 @@ export function KurumSayfasi({
                   </li>
                 ) : null}
               </ul>
+              <KayitSorusu kurallar={bolumler.flatMap((g) => g.kurallar)} />
               <IlisikNe kurallar={bolumler.flatMap((g) => g.kurallar)} />
               {bolumler.map((g) => (
                 <section key={g.id} aria-labelledby={`${kimlik}-${g.id}`}>
@@ -590,7 +761,7 @@ export function KurumSayfasi({
                         baslik={K.alan[x.alan].ad}
                         sayac={sayac(x)}
                       >
-                        <Kural g={x} u={bilgi.u} />
+                        <Kural g={x} u={bilgi.u} dersBitti={!!y.tamam.dersler} />
                       </Kapali>
                     ))}
                   </div>

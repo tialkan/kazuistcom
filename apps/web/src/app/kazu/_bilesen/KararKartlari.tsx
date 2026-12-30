@@ -11,9 +11,10 @@ import {
   isIsaretli,
   metinMaddeleri,
   type AsamaId,
+  type GecenIs,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
-import { doldur } from './asama-metni.ts';
+import { doldur, gun } from './asama-metni.ts';
 import type { Guncelle } from './AsamaParcalari.tsx';
 import { useKurum } from './KurumBaglami.tsx';
 import { Sorular } from './KurumKurallari.tsx';
@@ -137,6 +138,87 @@ export function SureIsi({
   );
 }
 
+/** A last day that is behind: the student says which of the two happened, and only one of them needs the institute. */
+export function GecenSure({
+  is,
+  y,
+  sure,
+  bas,
+  onEvet,
+  onSordum,
+  siradaki,
+}: {
+  is: GecenIs;
+  y: Yolculuk;
+  /** The day as it stands in the texts, with its article. */
+  sure: string;
+  /** The day it was counted from. */
+  bas: string;
+  onEvet: () => void;
+  onSordum: () => void;
+  siradaki: ReactNode;
+}) {
+  const G = Y.gecen;
+  const T = Y.sureIs;
+  const [soruyor, setSoruyor] = useState(false);
+  const [durum, setDurum] = useState<'kopyalandi' | 'kopyalanamadi' | null>(null);
+  const kutu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (soruyor) kutu.current?.focus();
+  }, [soruyor]);
+  const soru = doldur(G[is].soru, { program: Y.duzey[y.duzey], bas: gun(bas) });
+  const kopyala = async () => {
+    try {
+      await navigator.clipboard.writeText(soru);
+      setDurum('kopyalandi');
+    } catch {
+      setDurum('kopyalanamadi');
+    }
+  };
+  return (
+    <>
+      <p id="kazu-siradaki" className="kazu-yol__buyuk">
+        {G[is].baslik}
+      </p>
+      <p className="kazu-sure">{sure}</p>
+      <p className="kazu-sor__eylem">
+        <button type="button" className="kazu-ikincil" onClick={onEvet}>
+          {G[is].evet}
+        </button>
+        <button
+          type="button"
+          className="kazu-ikincil"
+          aria-expanded={soruyor}
+          onClick={() => setSoruyor(true)}
+        >
+          {G[is].hayir}
+        </button>
+      </p>
+      {soruyor ? (
+        <div ref={kutu} tabIndex={-1} role="group" aria-label={G.ne}>
+          <p>{G.ne}</p>
+          <blockquote className="yol-hazir-soru">{soru}</blockquote>
+          <button type="button" className="kazu-birincil yol-ise-git" onClick={() => void kopyala()}>
+            {T.kopyala}
+          </button>
+          <p role="status">{durum ? T[durum] : null}</p>
+          <p>{G.hak}</p>
+          <p>
+            <button type="button" className="kazu-metin-dugme" onClick={onSordum}>
+              {T.sordum}
+            </button>
+          </p>
+          {siradaki ? (
+            <p className="yol-kim">
+              {T.sirada} {siradaki}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
 /** After a rejection: what follows from it, that an appeal is to be asked about at once, and the questions ready to send. */
 export function RetEkrani({ y }: { y: Yolculuk }) {
   const R = Y.juri.ret;
@@ -145,6 +227,9 @@ export function RetEkrani({ y }: { y: Yolculuk }) {
   return (
     <div className="yol-ret">
       <p>{R.giris}</p>
+      <p>
+        <strong>{R.once}</strong>
+      </p>
       {bilgi && !ulusalGecerli(bilgi.tur) ? (
         <>
           <h3>{R.sonuc}</h3>

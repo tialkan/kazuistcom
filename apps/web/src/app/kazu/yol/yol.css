@@ -743,6 +743,12 @@ p.yol-son-gun {
   margin-bottom: 12px;
   font-weight: 600;
 }
+.kurum-kayit {
+  margin: 12px 0;
+}
+.kurum-kayit p {
+  margin: 0 0 8px;
+}
 .yol-hazir-soru {
   margin: 12px 0;
   padding: 10px 14px;

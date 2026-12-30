@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { KURALLAR, LISTE } from '../../../../../../content/kurum/index.ts';
-import { enstituyle, KURUM, kurumdan, kurumOku, kurumYaz, listede, universiteAra } from './kurum.ts';
+import { enstituyle, kayitla, KURUM, kurumdan, kurumOku, kurumYaz, listede, universiteAra } from './kurum.ts';
 
 const u = LISTE.universiteler.find((x) => x.kural && KURALLAR[x.kural]);
 if (!u) throw new Error('no university was read');
@@ -25,6 +25,19 @@ describe('the stored choice', () => {
     expect(enstituyle(k)).toEqual(kurumdan(u));
     kurumYaz({});
     expect(depo.has(KURUM)).toBe(false);
+  });
+  it('keeps the answer about the date of enrolment with the university, and drops it with it', () => {
+    const k = kayitla(kurumdan(u, 'Bir Enstitü'), '2026-10-07', 'once');
+    kurumYaz(k);
+    expect(kurumOku()).toEqual(k);
+    expect(enstituyle(k, 'Başka').kayit).toEqual({ '2026-10-07': 'once' });
+    expect(kayitla(k, '2026-10-07', 'sonra').kayit).toEqual({ '2026-10-07': 'sonra' });
+    expect(kayitla(k, '2026-10-07', null)).toEqual(kurumdan(u, 'Bir Enstitü'));
+    expect(kurumdan(u)).not.toHaveProperty('kayit');
+    depo.set(KURUM, JSON.stringify({ ...k, kayit: { a: 'x', b: 5, c: 'emin-degil' } }));
+    expect(kurumOku().kayit).toEqual({ c: 'emin-degil' });
+    depo.set(KURUM, JSON.stringify({ ...k, kayit: 'once' }));
+    expect(kurumOku()).not.toHaveProperty('kayit');
   });
   it('a broken, incomplete or foreign record is no choice', () => {
     for (const ham of ['{', 'null', '[1]', '{"universite":5}', '{"universite":"a","ad":"A","tur":"x"}']) {

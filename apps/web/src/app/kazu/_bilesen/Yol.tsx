@@ -107,11 +107,18 @@ export function Yol({
       mesgul.current = false;
     }
   };
+  const [yedekSozu, setYedekSozu] = useState<string | null>(null);
   const yedektenAc = async (f: File) => {
     setMesaj(null);
     try {
       const { yoldanYedekAc } = await import('./yol-yedegi.ts');
-      if (await yoldanYedekAc(f, setMesaj)) await kayitliyiAc();
+      // The form goes away with its message once the map opens: the map says it then.
+      let son: string | null = null;
+      const soyle = (m: string) => setMesaj((son = m));
+      if (await yoldanYedekAc(f, soyle)) {
+        setYedekSozu(son);
+        await kayitliyiAc();
+      }
     } catch {
       setMesaj(metin.yedekHata);
     }
@@ -124,6 +131,7 @@ export function Yol({
         veri={veri}
         kurulum={kurulum}
         ilkBildirim={bildirim}
+        yedekSozu={yedekSozu}
         Teklif={teklif}
       />
     );
