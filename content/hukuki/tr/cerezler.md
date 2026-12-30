@@ -4,17 +4,11 @@ slug: cerezler
 route: /hukuki/cerezler
 lang: tr
 binding: true
-version: 2026-12-30.3
+version: 2026-12-30.4
 date: 2026-12-30
-status: taslak
+status: yayinda
 consent_kind: acik_riza_analitik
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre yazıldı (ADR-0049): giriş çerezleri,
-> tercih paneli ve analitik rıza metni çıktı. Hesaplı düzenin metni: content/hukuki/README.md, "Kapalı özellikler", C sürümü.
-> Konu bulma kaydı yedek dosyasına giriyormuş gibi yazıldı; o iş (tez-danismani/konu-yedegi) birleşmeden metin yayımlanmaz.
-> "Çerez kullanmaz" sözü provada ölçülür (docs/runbook/ilk-kurulum.md, bölüm 7). Tablo ile kodu
-> apps/web/test/cerez-anahtarlari.test.ts karşılaştırır.
 
 Dayanak: KVKK ve Kişisel Verileri Koruma Kurumu'nun çerez uygulamalarına ilişkin rehberi
 "Çerez Uygulamaları Hakkında Rehber" (Kurumun internet sitesindeki güncel sürüm: Temmuz 2025, KVKK

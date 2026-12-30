@@ -4,17 +4,11 @@ slug: aydinlatma
 route: /hukuki/aydinlatma
 lang: tr
 binding: true
-version: 2026-12-30.3
+version: 2026-12-30.4
 date: 2026-12-30
-status: taslak
+status: yayinda
 consent_kind: aydinlatma
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre yazıldı (ADR-0049): yalnız sayfayı
-> göndermek için işlenen teknik bilgi ve bize gönderilen iletiler anlatılır. Hesaplı düzenin metni: content/hukuki/README.md, "Kapalı özellikler", C sürümü.
-> Haklar bölümü Kurul'un 18 Şubat 2026 tarihli ve 2026/347 sayılı ilke kararına göredir (RG 24/3/2026, 33203). Açık yer
-> tutucular: posta kutusunun sağlayıcısı ve KEP. KEP adresi yoksa onun satırı silinir. "Kaydetmeyiz" sözü provada
-> ölçülmeden yayımlanmaz (docs/runbook/ilk-kurulum.md, bölüm 7).
 
 Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi ve Aydınlatma
 Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ (RG 10/3/2018, 30356)
@@ -24,8 +18,6 @@ uyarınca hazırlanmıştır. Amacı sizi bilgilendirmektir; bu metni kabul etme
 
 Kulular Bilişim Teknolojileri Ltd. Şti. ("Kazuist"). MERSİS: 0591095454600001. Adres: Kızılırmak Mah. 1450 Sk. Hayat
 Plaza No: 16 Çankaya / Ankara. Telefon: +90 505 781 48 46. E-posta: teknoloji@kulular.com.
-
-KEP: {{KEP}}
 
 ## 2. Hangi verileri, hangi amaçla ve hangi hukuki sebeple işliyoruz
 
@@ -55,14 +47,14 @@ bu kişileri tanıtan bilgileri çıkarın ya da kod adıyla değiştirin.
 ## 3. Toplama yöntemi
 
 Teknik bilgi, sayfayı açtığınızda tarayıcınızdan otomatik olarak gelir. Öteki bilgiler sizin gönderdiğiniz e-postadan,
-mektuptan ya da KEP iletisinden alınır. Sitede form yoktur, çerez kullanılmaz.
+ya da mektuptan alınır. Sitede form yoktur, çerez kullanılmaz.
 
 ## 4. Kimlere aktarılır
 
 - Barındırma: Hetzner Online GmbH (Almanya). Site, bu şirketin Falkenstein'daki veri merkezinde kiraladığımız sunucuda
   çalışır. IP adresini kaydetmediğimiz sözü bu sunucu içindir; Hetzner'in kendi ağında ne tuttuğunu biz belirlemeyiz.
-- E-posta: teknoloji@kulular.com kutusunu barındıran sağlayıcı {{EPOSTA_KUTUSU_SAGLAYICISI_VE_ULKESI}}. Yalnız bize
-  e-posta gönderirseniz iletiniz bu sağlayıcıya ulaşır.
+- E-posta: teknoloji@kulular.com kutusunu Google LLC (ABD) barındırır. Yalnız bize e-posta gönderirseniz
+  iletiniz bu sağlayıcıya ulaşır.
 - Kanunen yetkili kamu kurumları.
 
 ### Kendi yapay zekâ anahtarınızı kullanırsanız

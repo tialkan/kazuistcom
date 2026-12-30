@@ -17,8 +17,10 @@ Plan dışı ya da plan içinde Tarık onayı bekleyen kararların tarihli kayd�
 | 2026-10-23 | Platform YZ sağlayıcısı | OpenRouter (ADR-0025); Anthropic doğrudan yedek, anahtarı zorunlu değil | Sohbet kararı |
 | 2026-10-23 | Künye iletişim bilgileri | E-posta teknoloji@kulular.com, telefon +90 505 781 48 46 (kulular.com.tr'de yayımlı); önceki gmail adresinin yerine | Orkestra varsayılanı, kaynak kulular.com.tr |
 | 2026-10-23 | iyzico sandbox anahtarları | ~/Desktop/kazuist-iyzico-sandbox.txt (izin 600); kaynak Tarık'ın verdiği dosya, iki değer de sandbox önekli; IYZICO_MERCHANT_ID eksik | Tarık |
+| 2026-12-30 | İlk yayının dokuz hukuki metni ve künye | Kabul; siteden sorumlu Kulular Teknoloji (Tarık aynı gün kişi adını şirketle değiştirdi; Kazuist kulular.com.tr projesidir), KEP ve vergi satırı yok, posta kutusu Google LLC (ABD). 30 gün, 72 saat, 10 iş günü ve üç yıl sözleri dahil | Sohbet onayı |
+| 2026-12-30 | Yayın yolu | `prova` alt alanı atlanır, doğrudan kazuist.com; DNS geçişi ve herkese açma onaylı. Arama motorlarına açma ve eski siteyi kapatma ayrı onay | Sohbet onayı |
 
-Henüz onaylanmamış: hukuki metinler (TASLAK), kaynak bağlayıcılarının üretimde açılması (docs/kaynaklar), anonimleştirme policy.yaml, DNS ve canlı ödeme.
+Henüz onaylanmamış: ilk yayında görünmeyen beş hukuki metin (TASLAK), kaynak bağlayıcılarının üretimde açılması (docs/kaynaklar), anonimleştirme policy.yaml ve canlı ödeme.
 
 ## Orkestra devralma varsayılanları, 25 Ekim 2026
 

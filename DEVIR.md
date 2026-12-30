@@ -1,9 +1,17 @@
+## 30 Aralık 2026, orkestra: metinler yayında, provasız yayın
+
+- Dokuz hukuki metin Tarık'ın onayıyla `yayinda` (`docs/kararlar.md`). Erişilebilirlik beyanı "kısmen uyumlu" der; ekran okuyucu ve gerçek
+  telefon denemesi yok diye yazar.
+- `prova` alt alanı atlanır (ADR-0049 değişiklik notu). Site bu değişikliğin imajıyla kurulur; henüz kurulmadı.
+- Yönetici IP'si değişkendir: sunucuya erişim kesilirse önce Hetzner duvarındaki 22 ve 443 kurallarına bakın.
+
 ## 30 Aralık 2026, orkestra: sunucu alındı
 
 - Hetzner CAX21 (Arm64, 4 vCPU, 8 GB, 80 GB), Falkenstein; adı `kazuist`, Ubuntu 24.04. `ilk-kurulum.md` bölüm 1 uygulandı: yalnız
-  anahtarla SSH, ufw, 2 GB takas, güncellemeler. Sağlayıcı duvarı `kazuist-uretim` bağlı. Coolify henüz bağlı değil.
+  anahtarla SSH, ufw, 2 GB takas, güncellemeler. Sağlayıcı duvarı `kazuist-uretim` bağlı. Var olan Coolify paneline `kazuist` adıyla bağlı; erişim
+  günlüğü kapalı.
 - Hukuki taslaklar, aktarım (satır A1'in alıcısı) ve envanter sunucunun yerini Falkenstein olarak yazar.
-- Hetzner projesindeki eski CPX32'de uygulama, veri birimi ve veri tabanı yok; silinmesi Tarık'ın onayını bekler.
+- Boş duran eski CPX32 Tarık'ın onayıyla silindi.
 
 ## 30 Aralık 2026, altyapi: Arm64 imajları (altyapi/arm64)
 

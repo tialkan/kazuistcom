@@ -4,15 +4,10 @@ slug: gizlilik
 route: /hukuki/gizlilik
 lang: tr
 binding: true
-version: 2026-12-30.3
+version: 2026-12-30.4
 date: 2026-12-30
-status: taslak
+status: yayinda
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre yazıldı (ADR-0049): hesap, oturum,
-> yedek ve veri indirme bölümleri çıktı. Hesaplı düzenin metni: content/hukuki/README.md, "Kapalı özellikler", C sürümü.
-> 72 saat süresi Kurul'un 24 Ocak 2019 tarihli ve 2019/10 sayılı kararındandır (kvkk.gov.tr/Icerik/5362, 25 Aralık 2026'da
-> okundu). 3. bölümdeki üç yıl bizim önerimizdir (docs/kvkk/envanter.md, satır A2).
 
 Bu politika, Kazuist'in kişisel verileri nasıl koruduğunu anlatır. Yasal bilgilendirme
 [aydınlatma metnindedir](/hukuki/aydinlatma); bu sayfa onu tamamlar.

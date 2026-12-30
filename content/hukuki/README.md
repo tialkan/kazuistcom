@@ -1,6 +1,6 @@
 # content/hukuki
 
-TASLAK, Tarık onayı bekliyor. Sürüm: 2026-12-30 (hesapsız ilk yayın, ADR-0049; öncesi 2026-12-26, hesaplı dar yayın,
+Dokuz metin 30 Aralık 2026'da onaylandı ve `yayinda`; öteki beşi TASLAK. Sürüm: 2026-12-30 (hesapsız ilk yayın, ADR-0049; öncesi 2026-12-26, hesaplı dar yayın,
 ADR-0047). Sahibi: hukuk-uyum ajanı (docs/sahiplik.md).
 
 İlk yayında dokuz metin görünür: uyari, aydinlatma, gizlilik, cerezler, kosullar, yapay-zeka, basvuru, kaldirma,
@@ -27,10 +27,7 @@ consent_kind: aydinlatma    # varsa packages/db consent_kind değeri
 
 Gövdede `{{...}}` biçimindeki yer tutucular (unvan dışı künye bilgileri, iletişim adresi, fiyat) yayından
 önce doldurulur; dolmamış yer tutucu içeren sayfa yayımlanmamalıdır (istek: docs/istekler/hukuk-uyum-yayin-kapisi.md).
-`[DOĞRULANACAK: ...]` işaretleri onaydan önce kapatılır. Hesapsız sürümde açık yer tutucular: `SORUMLU_KISI` (uyari),
-`EPOSTA_KUTUSU_SAGLAYICISI_VE_ULKESI` (aydinlatma 4), `VERGI_DAIRESI` ve `VKN` (uyari), `KEP` (uyari, aydinlatma 1, basvuru).
-İlk ikisi doldurulmadan yayın olmaz. Vergi ve KEP bilgisi yoksa o satırlar silinir. Erişilebilirlik beyanındaki iki işaret
-ölçümle kapanır. Yurt dışı aktarım için var olmayan bir sözleşme ya da dayanak yazılmaz.
+`[DOĞRULANACAK: ...]` işaretleri onaydan önce kapatılır. Yayındaki dokuz metinde açık yer tutucu yoktur; şirketin KEP adresi olursa uyari, aydinlatma 1 ve 3 ile basvuru'ya eklenir. Yurt dışı aktarım için var olmayan bir sözleşme ya da dayanak yazılmaz.
 
 `version` kuralı: metin değişince sürüm o günün tarihi ve `.1` olur, aynı gün ikinci değişiklikte `.2`. `date` aynı
 gündür. Değişmeyen dosyanın sürümü değişmez, çünkü consents kayıtları bu değeri taşır.

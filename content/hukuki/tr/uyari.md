@@ -4,30 +4,20 @@ slug: uyari
 route: /hukuki/uyari
 lang: tr
 binding: true
-version: 2026-12-30.2
+version: 2026-12-30.4
 date: 2026-12-30
-status: taslak
+status: yayinda
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre yazıldı (ADR-0049). Künye alanları
-> İnternet Ortamında Yapılan Yayınların Düzenlenmesine Dair Usul ve Esaslar Hakkında Yönetmelik m.5'e göredir (RG 30/11/2007,
-> 26716). Resmî Gazete'deki ilk metin 30 Aralık 2026'da yeniden okundu: "vergi kimlik numarası veya ticaret sicil numarası" der,
-> sicil numarası yazıldığı için vergi satırı zorunlu değildir. Sonraki değişiklikler bugün doğrulanamadı. Vergi ve KEP bilgisi
-> yoksa bu iki satır silinir; sorumlu kişi zorunludur. Hetzner bilgileri hetzner.com/legal/legal-notice sayfasından 25 Aralık
-> 2026'da alındı. Unvan, MERSİS, sicil ve adres 20 Ekim 2026'da onaylandı (docs/kararlar.md); e-posta ve telefon 23 Ekim
-> 2026'da güncellendi.
 
 ## Künye ve iletişim
 
 | Bilgi | Değer |
 |---|---|
 | Unvan | Kulular Bilişim Teknolojileri Limited Şirketi |
-| Sorumlu kişi | {{SORUMLU_KISI}} |
+| Siteden sorumlu | Kulular Teknoloji (Kulular Bilişim Teknolojileri Limited Şirketi). Kazuist, [kulular.com.tr](https://kulular.com.tr) projesidir |
 | MERSİS numarası | 0591095454600001 |
 | Ticaret sicil müdürlüğü ve numarası | Ankara Ticaret Sicili, 550123 |
-| Vergi dairesi ve numarası | {{VERGI_DAIRESI}} / {{VKN}} |
 | Adres | Kızılırmak Mah. 1450 Sk. Hayat Plaza No: 16 Çankaya / Ankara |
-| KEP | {{KEP}} |
 | E-posta | teknoloji@kulular.com |
 | Telefon | +90 505 781 48 46 |
 | Alan adı | kazuist.com |

@@ -4,15 +4,10 @@ slug: yapay-zeka
 route: /hukuki/yapay-zeka
 lang: tr
 binding: true
-version: 2026-12-30.1
+version: 2026-12-30.2
 date: 2026-12-30
-status: taslak
+status: yayinda
 ---
-
-> TASLAK, Tarık onayı bekliyor. Sürüm tarihi: 30 Aralık 2026. Hesapsız ilk yayına göre gözden geçirildi (ADR-0049). Yalnız
-> "Kazu'ya sor"u anlatır; kaynaklı özet çıkarıldı (content/hukuki/README.md, "Kapalı özellikler"). İlk yayın Kazu kapalı
-> yapılırsa (ADR-0049 madde 8) bu metin ve onu anlatan öteki bölümler yeniden yazılır. Her sözün kanıtı:
-> docs/istekler/hukuk-uyum-soz-kanit.md.
 
 ## 1. Kazuist'te yapay zekânın rolü
 
