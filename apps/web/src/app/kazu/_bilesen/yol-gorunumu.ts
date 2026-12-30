@@ -56,11 +56,14 @@ export function useGorunum<Yaz>(basla: boolean) {
     g: basla ? HARITA : gorunumOku(location.hash),
     gecis: basla ? 1 : 0,
   }));
+  const [ilk] = useState(() => ({ basla, adres: location.hash }));
   useEffect(() => {
     const oku = () => setD((o) => ({ g: gorunumOku(location.hash), gecis: o.gecis + 1 }));
     window.addEventListener('popstate', oku);
+    // The back button pressed right after a reload can come between the first drawing and this line.
+    if (!ilk.basla && location.hash !== ilk.adres) oku();
     return () => window.removeEventListener('popstate', oku);
-  }, []);
+  }, [ilk]);
   const git = (g: Gorunum, yaninda: Yaninda<Yaz> = {}, yerine = false) => {
     const adres = location.pathname + location.search + adresi(g);
     try {
