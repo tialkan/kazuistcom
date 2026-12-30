@@ -4,7 +4,7 @@ slug: cerezler
 route: /hukuki/cerezler
 lang: tr
 binding: true
-version: 2026-12-30.2
+version: 2026-12-30.3
 date: 2026-12-30
 status: taslak
 consent_kind: acik_riza_analitik

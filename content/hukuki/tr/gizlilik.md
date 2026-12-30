@@ -4,7 +4,7 @@ slug: gizlilik
 route: /hukuki/gizlilik
 lang: tr
 binding: true
-version: 2026-12-30.2
+version: 2026-12-30.3
 date: 2026-12-30
 status: taslak
 ---
@@ -29,8 +29,9 @@ Bu politika, Kazuist'in kişisel verileri nasıl koruduğunu anlatır. Yasal bil
   adı yakalamaz. Ayrıntı: [Yapay zekâ politikası](/hukuki/yapay-zeka), 3. ve 4. bölümler.
 - Anahtarınız yalnız açık sekmede, tarayıcının oturum deposunda durur; sekmeyi kapatınca silinir. Kazuist sunucusuna
   gönderilmez. Tarayıcınız kapanan sekmeyi geri açarsa anahtar da geri gelebilir.
-- Yazım masasındaki taslağınız, tez yol haritanız, seçtiğiniz üniversite ve enstitü, konu bulma yanıtlarınız, düzeltme
-  listeniz, yapay zekâ kullanım kaydınız ve rehber işaretleriniz tarayıcınızda kalır, sunucumuza gönderilmez. Ayrıntı:
+- Yazım masasındaki taslağınız, tez yol haritanız, seçtiğiniz üniversite ve enstitü, kayıt tarihi sorusuna verdiğiniz
+  cevap, konu bulma yanıtlarınız, düzeltme listeniz, yapay zekâ kullanım kaydınız ve rehber işaretleriniz tarayıcınızda
+  kalır, sunucumuza gönderilmez. Kural alıntısını açmanın sunucuya ne gösterdiği ve öteki ayrıntılar:
   [Çerez politikası](/hukuki/cerezler).
 - Yazım masasına, yol haritasına ve konu bulma sayfasına yazdıklarınız ile Kazu'nun yorumları sunucumuza gelmez, bu
   yüzden sunucu kayıtlarında (log) da yer almaz.

@@ -1,3 +1,10 @@
+## 30 Aralık 2026, hukuk-uyum: üçüncü yürüyüşün sözleri (hukuk-uyum/sozler-5)
+
+- Ret, süre ve teslim sözleri yönetmeliğin Resmî Gazete'deki ilk metniyle karşılaştırıldı, değişmedi. Okuma ve sınırları:
+  docs/istekler/tez-danismani-yuruyus-3-sozler.md (kapandı).
+- `onamVeli` ve `onamKayit`: kutunun ne zaman boş geçileceği önce söylenir.
+- Kayıt tarihi cevabı aydınlatma ve gizlilik metinlerine eklendi. Metinler taslaktır.
+
 ## 30 Aralık 2026, tez-danismani: kapanış denetiminin küçük bulguları (tez-danismani/kucukler)
 
 - Yarıyıl adıyla değişen kuralda (`donemSiniri`, `donemGecisi`) gün hesaplanmaz; kartın başında "… başladıysa alttaki metne bakın" yazar.

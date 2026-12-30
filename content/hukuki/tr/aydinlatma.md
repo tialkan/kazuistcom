@@ -4,7 +4,7 @@ slug: aydinlatma
 route: /hukuki/aydinlatma
 lang: tr
 binding: true
-version: 2026-12-30.2
+version: 2026-12-30.3
 date: 2026-12-30
 status: taslak
 consent_kind: aydinlatma
@@ -42,7 +42,7 @@ Aşağıdakiler tarayıcınızda durur ve bize gönderilmez. "Kazu'ya sor" dedi�
 
 - yazım masasındaki (/kazu) taslağınız, tez yol haritanız (/kazu/yol), konu bulma sayfasına (/kazu/konu) yazdıklarınız ve
   düzeltme listeniz,
-- yol haritasında seçtiğiniz üniversite ve enstitü,
+- yol haritasında seçtiğiniz üniversite ve enstitü ile kayıt tarihi sorusuna verdiğiniz cevap,
 - yapay zekâ kullanım kaydınız ve üniversitenizin yapay zekâ kuralı için verdiğiniz cevap,
 - rehberlerdeki işaretleriniz,
 - kendi yapay zekâ anahtarınız.
