@@ -7,7 +7,12 @@ describe('whether the student is asked about the semester', () => {
   it('asks once of an older journey, and of one that came with another number', () => {
     expect(yariyilSorulur(null, 3, '2026-12-30')).toBe(true);
     expect(yariyilSorulur(k('2026-12-20', '2026-12-20', 2), 3, '2026-12-30')).toBe(true);
-    expect(yariyilSorulur(k('', '2026-12-29'), 3, '2026-12-30')).toBe(true);
+    expect(yariyilSorulur(k('', ''), 3, '2026-12-30')).toBe(true);
+  });
+  it('not again the next day when it was left unanswered', () => {
+    expect(yariyilSorulur(k('', '2026-12-29'), 3, '2026-12-30')).toBe(false);
+    expect(yariyilSorulur(k('2026-01-01', '2026-12-29'), 3, '2026-12-30')).toBe(false);
+    expect(yariyilSorulur(k('', '2026-12-29'), 3, '2027-02-27')).toBe(true);
   });
   it('never twice on one day', () => {
     expect(yariyilSorulur(k('', '2026-12-30'), 3, '2026-12-30')).toBe(false);

@@ -34,10 +34,15 @@ export function gunCoz(ham: string | null): YariyilGunu | null {
     return null;
   }
 }
-/** Asked when nobody said it, or long ago; once a day. A clock that was put back asks nothing. */
+/**
+ * Asked when nobody said it, or long ago. Shown once, answered or not, it stays away as long as an answer would. A clock
+ * that was put back asks nothing.
+ */
 export function yariyilSorulur(k: YariyilGunu | null, yariyil: number, bugun: string): boolean {
   if (k?.soruldu === bugun) return false;
-  return !k || k.yariyil !== yariyil || !k.gun || gecen(k.gun, bugun) >= SORMA_ARALIGI;
+  if (!k || k.yariyil !== yariyil) return true;
+  const son = k.soruldu > k.gun ? k.soruldu : k.gun;
+  return !son || gecen(son, bugun) >= SORMA_ARALIGI;
 }
 
 const yaz = (k: YariyilGunu): boolean => {

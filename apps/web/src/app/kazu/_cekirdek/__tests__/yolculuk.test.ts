@@ -321,7 +321,7 @@ describe('permissions', () => {
     expect(tr.yol.asama.izinler.is.onamBilgi).toMatch(/Anket ve tutum.*yayımlamak/);
     // The article stands under "Dayanak", so the box stays short.
     expect(tr.yol.asama.izinler.is.onamBilgi).not.toContain('m. ');
-    expect(tr.yol.izin.onamDayanak).toContain('m. 4/2-g');
+    expect(tr.yol.izin.onamDayanak).toMatch(/Anket ve tutum.*yayımlamak[^.]*m\. 4\/2-g/i);
     expect(tr.yol.asama.veri.is.onam).not.toContain('4/2-g');
     expect(tr.yol.izin.not.insan).not.toContain('4/2-g');
   });

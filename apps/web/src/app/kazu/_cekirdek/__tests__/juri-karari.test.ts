@@ -76,6 +76,20 @@ describe.each(DUZEYLER)('the decision of the jury, %s', (d) => {
     expect(juriDurumu(geriDon(y, 'sonrasi', false))).toBe('yeniden');
   });
 
+  it('a record of an earlier version: a date alone is a correction, and one opened again already is not opened twice', () => {
+    const yalnizTarih = { ...savundu(d), duzeltmeTarihi: '2026-11-02' };
+    expect(juriDurumu(yalnizTarih)).toBe('duzeltme');
+    expect(asamaBitti(yalnizTarih, 'sonrasi')).toBe(false);
+    expect(simdiki(duzeltmeyeBasla(yalnizTarih))?.id).toBe('teslim');
+    // The button of that version opened the stages and wrote this same mark.
+    const acilmis = geriDon(yalnizTarih, 'sonrasi', true);
+    expect(duzeltmeyeBasla(acilmis)).toBe(acilmis);
+    expect(simdiki(acilmis)?.id).toBe('teslim');
+    const yeniden = asamaIsaretle(asamaIsaretle(acilmis, 'teslim', true), 'savunma', true);
+    expect(juriDurumu(yeniden)).toBe('yeniden');
+    expect(duzeltmeyeBasla(yeniden).tamam).toEqual(yeniden.tamam);
+  });
+
   it('a decision written before the defence was ticked asks for the second one all the same', () => {
     const y = savunmaKarariYaz(kur(null, d, 4, []), 'duzeltme');
     const basladi = duzeltmeyeBasla(y);

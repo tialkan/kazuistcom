@@ -247,7 +247,8 @@ export function YolHaritasi({
     return oldu;
   };
   useEffect(() => {
-    if (!kurulum) return;
+    // There is a road map, so answers of a setup that was left half way have nothing to wait for.
+    if (!kurulum) return kurSil();
     const oldu = sakla(son.current);
     setKayitHatasi(!oldu && !yerel.eski);
     if (oldu) kurSil();
