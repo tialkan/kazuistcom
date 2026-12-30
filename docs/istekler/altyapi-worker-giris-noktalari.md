@@ -1,5 +1,7 @@
 # İstek: worker-py giriş modülü, worker-node derlemesi ve uv.lock
 
+Durum: kapandı (30 Aralık 2026). `core/main.py`, `uv.lock`, `dist/main.js` ve `@kazuist/db/migrate` depoda.
+
 Kimden: altyapi (Dalga 1). Kime: mimar ve orkestra.
 
 1. worker-py giriş modülü yok. `infra/docker/worker-py/Dockerfile` `python -m core.main` çalıştırır. `core/` altında `jobs.py` dışı dosyalar veri-toplama ajanınındır; `core/main.py` (jobs tüketicisi, SIGTERM ile düzgün kapanış, 8000'de iç sağlık ucu) için sahip ve yazım istenir. O zamana kadar CI yalnız imajın derlendiğini ve `import core.jobs, psycopg` yapılabildiğini doğrular.

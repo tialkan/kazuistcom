@@ -19,7 +19,7 @@ Tezsiz yüksek lisans ve sanatta yeterlik ALINMAZ.
 Kayit = {
  "sayi": <sayı ya da null>,        // sayısal alanda zorunlu; "üç veya beş" gibi seçenekte "sayilar":[3,5] ekle, sayi en küçüğü
  "kod": "<kod ya da null>",        // aşağıda kodu olan alanlarda
- "ozet": "<öğrenciye yazılmış tek cümle Türkçe açıklama, en çok 200 karakter, siz diliyle, metinde olmayan hiçbir şey ekleme>",
+ "ozet": "<öğrenciye yazılmış bir ya da iki kısa cümle, siz diliyle, metinde olmayan hiçbir şey ekleme; koşulu düşürme (aşağıda)>",
  "kaynak": "<dosya adı, .txt olmadan>",
  "madde": "7/1",                   // madde/fıkra; bent varsa 7/1-a. Maddesi olmayan sayfada ""
  "alinti": "<metinden birebir, satır sonları boşluk olabilir, en çok 400 karakter, kuralın kendisini ve sayıyı içermeli; '...' ile kısaltma YOK>",
@@ -30,6 +30,10 @@ Aynı alanda farklı öğrenci kümelerine (kayıt yılı gibi) farklı kural va
 birlikte verildiyse yeni metin geçerlidir; eski hüküm bazı öğrencilere hâlâ uygulanıyorsa ikisini de yaz.
 Aynı kural birden çok yerde geçiyorsa tek Kayit yeter. Üniversite metni YÖK yönetmeliğiyle aynı sayıyı veriyorsa yine yaz.
 Üniversite metni konuyu yalnız YÖK'e ya da senatoya bırakıyorsa "metinde-yok" yaz.
+
+Özet koşul düşürmez. Metinde varsa mutlaka yaz: aranan en düşük ortalama (sayısıyla), süre ya da koşul sağlanmazsa ilişiğin kesilmesi,
+"hariç", "şartıyla", muafiyet, izin ve kime uygulandığı. Bunlar aynı maddede değil, ilişik kesme, not ya da sınav maddesinde olabilir; oraya da
+bak. Yayında: tezle ilgili mi, danışmanla mı, yazar sırası, dizin, hakemli mi, üniversite adı/adresi, DOI, kabul yeterli mi, biri mi hepsi mi.
 
 Alanlar (sayının birimi köşeli parantezde):
 - dersSuresi [yarıyıl]: kredili dersleri bitirmek için en çok kaç yarıyıl.
@@ -70,3 +74,38 @@ Alanlar (sayının birimi köşeli parantezde):
 - Bir öğrenci kümesine uygulanan kural metinde yok ama var olduğu anlaşılıyorsa (eski hüküm gibi) son mesajında "EKSİK:" satırıyla yaz.
 - Sıkça atlanan ek kayıtlar yazılmasın: yalnız alanın kendisini cevaplayan hüküm Kayit olur; doğum/afet ek süresi gibi istisnalar yazılmaz
   (bunlar ayrıca ele alınıyor). Farklı kayıt yılı ya da enstitü için farklı kural yazılır.
+
+# Yükümlülük envanteri (iki okumadan sonra)
+
+İki okuma alan alan sorduğu için alanı olmayan yükümlülüğü ikisi de atlayabilir. Envanter bunun içindir; iki ayrı kişi yapar.
+
+1. **Okuyucu**, yalnız metni görür; hücreleri ve cümleleri görmez. `node eval/kurum/envanter.ts --metin <kaynak> [metin dizini]` metni fıkra fıkra yazar.
+   Her fıkra için öğrencinin yapacağı (`yapmali`), yapamayacağı (`yapamaz`), isteyebileceği (`hak`) ve başına geleceği (`sonuc`) ayrı satırdır:
+   `ne`, varsa `sure`, `sonuc`, `kime`, en çok 300 karakter birebir `alinti`. Öğrenciyi ilgilendirmeyen fıkra `disi` altında nedeniyle yazılır.
+   Süre içermeyen yükümlülüğe özellikle bakılır: belge, imza, kayıt, devam, bildirim, izin, itiraz.
+   Denetim: `node eval/kurum/envanter.ts --okuma <id> <dosya> [metin dizini]`.
+2. **Eşleyen**, her satırı hücreye bağlar (`hucre`: "alan.düzey") ya da `gosterilmiyor` ile nedenini yazar. "Yer yok" ve "hücresi yok", bilmeyenin hak, dönem ya da
+   kayıt kaybedeceği hükümde neden değildir; en yakın hücreye koşul olarak girer.
+3. **Üçüncü okuyucu**, yazmadığı cümleleri ve `gosterilmiyor` nedenlerini metne karşı okur.
+
+Cümle: ilişik kesilmesi aynı cümlede sebebini söyler; "veya" ile sayılan şeyler "biri yeter" ya da "hepsi gerekir" diye okunur; metin açık değilse
+açık olmadığı yazılır; bilimsel hazırlık ve tezsiz diploma cümlesi düzey başına bir hücrededir.
+
+# Koşulların düzeni (cümleler bittikten sonra)
+
+Cümlenin sözü değişmez; `duzen/<id>.json` yalnız yerini söyler. Sözü sonradan değişen ya da yeni yazılan cümle `duzen/degisen.json` listesine girer.
+
+Bir fıkra başka maddeye gönderiyorsa (geçme notu, süre, jüri, itiraz) gönderilen maddenin sonucu cümlede yazar; `gondermeler.json` hangi sözle
+yazdığını ya da neden yazılmadığını söyler. Metin ölçütü vermiyorsa "bu metinde yazmıyor; anabilim dalınıza sorun" denir.
+
+- `a`: kaçırılırsa ilişik kesen ya da hak kaybettiren (başarısız sayılma, savunmaya ya da sınava alınmama, kaydın silinmesi, haklardan yararlanamama, eksik notun
+  FF'ye dönmesi, sınava girmek ya da tezi vermek için bitirilecek dersler, jürinin istediği ek ders). Üniversiteden üniversiteye değişmez. Bir
+  yükümlülük yerine gelmediği için sürenin işlemesi de `a`'dır; yalnız neyin süreye sayıldığını anlatan cümle değildir. `b`: süre, başvuru, belge. `c`: kalanı.
+- Kaydın `oncelikli` sayısı, son `a` koşuluna kadar baştan sayılan koşullardır; `a` koşuluna dayandığı için arada duran hafif cümle de sayılır.
+  Üçü geçerse sayı düşürülmez, kayıt `cok-oncelikli.json` dosyasına düşer: `sayi` öndeki koşul, `ilk` bunların kaçının `a` olduğu.
+- Kayıp anlatan koşul arkada kalacaksa nedeni `arkada.json`'a yazılır. Seyrek bir kayıp hücrenin ana kuralının önüne geçiyorsa (eksik not, geçme
+  notu) ağırlığı düşmez; `ardindan` ile ana kuralın ardına konur.
+- "Bu ek sürede" gibi başka cümleye dayanan cümleye `ardindan`, "bu süre", "bu dersler" ile özete dayanana `ozeteBagli` yazılır. Böyle bir cümle
+  araya başka cümle girerse yanlış okunur; hafif de olsa dayandığının ardında kalır, `oncelikli` sayısına girebilir.
+- `herYariyil`: aşamaya bağlı olmayan yükümlülük (kayıt yenileme, devam, geçme notu, sınav mazereti ve itirazı, tebligat). Öbür hücrelerden kalkar.
+- Yeni cümle yazılınca `birlestir.ts` ağırlığını sorar ve ağırlıksız cümleyle durur.

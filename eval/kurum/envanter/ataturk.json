@@ -1,0 +1,2930 @@
+{
+  "disi": {
+    "atauni-yonetmelik": {
+      "5": "program açma, başvuru ve ortak program işleri; kurumun işi",
+      "6": "6. madde 11.4.2026 değişikliğiyle yeniden yazıldı",
+      "13": "özel öğrencilik; kapsam dışı ve 11.4.2026 değişikliğiyle kaldırılan metin",
+      "18": "18. madde 11.4.2026 değişikliğiyle yeniden yazıldı; bu metin artık geçerli değil",
+      "bas": "başlık, amaç, kapsam, dayanak, tanım",
+      "1/1": "başlık, amaç, kapsam, dayanak, tanım",
+      "2/1": "başlık, amaç, kapsam, dayanak, tanım",
+      "3/1": "başlık, amaç, kapsam, dayanak, tanım",
+      "4/1": "başlık, amaç, kapsam, dayanak, tanım",
+      "7/1": "öğretim planının tanımı ve onayı; kurumun işi",
+      "7/2": "öğretim planının tanımı ve onayı; kurumun işi",
+      "7/3": "ders kredisi ve AKTS hesaplama yöntemi; kurumun işi",
+      "8/1": "eğitim dilinin belirlenmesi; programa ilk kayıt koşulu ve kabul sınavları",
+      "8/2": "eğitim dilinin belirlenmesi; programa ilk kayıt koşulu ve kabul sınavları",
+      "8/3": "eğitim dilinin belirlenmesi; programa ilk kayıt koşulu ve kabul sınavları",
+      "9/1": "başvuru koşulları",
+      "10/1": "başvuru koşulları",
+      "11/1": "başvuru koşulları",
+      "12/1": "başvuru koşulları",
+      "14/4": "yatay geçiş kontenjanının belirlenmesi ve ilanı; kurumun işi",
+      "17/1": "ilk kesin kayıt; adayın işi, kabul aşaması",
+      "17/2": "ilk kesin kayıt; adayın işi, kabul aşaması",
+      "17/3": "ilk kesin kayıt; adayın işi, kabul aşaması",
+      "19/4": "bu fıkra 11.4.2026 değişikliğiyle yeniden yazıldı",
+      "19/5": "bu fıkra 11.4.2026 değişikliğiyle yeniden yazıldı",
+      "20/2": "devamın kimce izleneceği ve denetleneceği; kurumun işi",
+      "21/1": "sınav türlerinin listesi",
+      "21/6": "soru hazırlama, elektronik sınav ve sınav güvenliği; kurumun işi",
+      "24/1": "24.7.2022 değişikliğiyle yürürlükten kaldırıldı",
+      "24/2": "11.4.2026 değişikliğiyle yeniden yazıldı",
+      "26/1": "11.4.2026 değişikliğiyle yeniden yazıldı",
+      "27/6": "üç yıllık muafiyet sınırı 24.10.2018 değişikliğiyle kaldırıldı",
+      "31/1": "başka üniversitenin araştırma görevlisinin kabulü ve proje bütçesi",
+      "31/2": "başka üniversitenin araştırma görevlisinin kabulü ve proje bütçesi",
+      "32/1": "boşlukta uygulanacak mevzuat; öğrenciye ayrı hüküm getirmez",
+      "33/1": "eski yönetmeliğin kaldırılması; etkisi geçici 1. maddede",
+      "34/1": "yürürlük ve yürütme",
+      "35/1": "yürürlük ve yürütme"
+    },
+    "atauni-degisiklik-2018-10-24": {
+      "*": "yalnız 27. maddenin altıncı fıkrasını (üç yıllık muafiyet sınırı) kaldırır; yeni kural getirmez"
+    },
+    "atauni-degisiklik-2022-07-24": {
+      "*": "yalnız 24. maddenin birinci fıkrasını kaldırır; yeni kural getirmez"
+    },
+    "atauni-degisiklik-2026-04-11": {
+      "1": "kontenjan ilanı ve öğretim planı sözcüklerinde değişiklik; kurumun işi",
+      "2": "yalnız hangi maddenin değiştiğini bildiren giriş",
+      "3": "kontenjan ilanı ve öğretim planı sözcüklerinde değişiklik; kurumun işi",
+      "4": "yalnız hangi maddenin değiştiğini bildiren giriş",
+      "5": "yalnız hangi maddenin değiştiğini bildiren giriş",
+      "6": "19/1 son cümlesini (iki yarıyıl sınırı) kaldıran giriş; yeni kural 6/4 ve 6/5 parçalarında",
+      "7": "yalnız hangi maddenin değiştiğini bildiren giriş",
+      "9": "yalnız hangi maddenin değiştiğini bildiren giriş",
+      "11": "yalnız hangi maddenin değiştiğini bildiren giriş",
+      "12": "başlık, yürürlük, yürütme",
+      "13": "başlık, yürürlük, yürütme",
+      "bas": "başlık, yürürlük, yürütme",
+      "6/1": "akademik takvimin Senatoca belirlenmesi; kurumun işi",
+      "6/2": "yarıyıl süresinin tanımı",
+      "13/1": "özel öğrencilik; kapsam dışı"
+    },
+    "atauni-uygulama-esaslari": {
+      "6": "başvuru ve kabul",
+      "12": "tezsiz yüksek lisans; kapsam dışı",
+      "13": "tezsiz yüksek lisans; kapsam dışı",
+      "14": "tezsiz yüksek lisans; kapsam dışı",
+      "15": "tezsiz yüksek lisans; kapsam dışı",
+      "17": "başvuru ve kabul",
+      "25": "sanatta yeterlik; kapsam dışı",
+      "26": "sanatta yeterlik; kapsam dışı",
+      "27": "sanatta yeterlik; kapsam dışı",
+      "28": "sanatta yeterlik; kapsam dışı",
+      "29": "sanatta yeterlik; kapsam dışı",
+      "30": "sanatta yeterlik; kapsam dışı",
+      "31": "sanatta yeterlik; kapsam dışı",
+      "32": "sanatta yeterlik; kapsam dışı",
+      "33": "sanatta yeterlik; kapsam dışı",
+      "34": "özel öğrencilik; kapsam dışı",
+      "41": "yürürlükten kaldırma, yürürlük, yürütme ve Senato karar tarihleri",
+      "bas": "başlık, amaç, kapsam, dayanak, tanım",
+      "1/1": "başlık, amaç, kapsam, dayanak, tanım",
+      "2/1": "başlık, amaç, kapsam, dayanak, tanım",
+      "3/1": "başlık, amaç, kapsam, dayanak, tanım",
+      "4/1": "başlık, amaç, kapsam, dayanak, tanım",
+      "5/1": "program türleri ve programın amacı",
+      "7/1": "program türleri ve programın amacı",
+      "16/1": "program türleri ve programın amacı",
+      "7/4": "programın ikinci öğretim olarak açılması; kurumun işi",
+      "16/5": "programın ikinci öğretim olarak açılması; kurumun işi",
+      "35/6": "yatay geçiş kontenjanının belirlenmesi ve ilanı; kurumun işi",
+      "36/1": "yabancı uyruklu ve yurt dışı mezunu adayların başvuru ve kabulü",
+      "36/2": "yabancı uyruklu ve yurt dışı mezunu adayların başvuru ve kabulü",
+      "36/7": "yabancı uyruklu ve yurt dışı mezunu adayların başvuru ve kabulü",
+      "36/8": "yabancı uyruklu ve yurt dışı mezunu adayların başvuru ve kabulü",
+      "37/1": "uzaktan öğretim programlarının açılması; kurumun işi",
+      "37/8": "başvuru puanları ve başvuru türü; kabul aşaması",
+      "37/9": "başvuru puanları ve başvuru türü; kabul aşaması",
+      "37/10": "tezsiz yüksek lisans ücret iadesi; kapsam dışı",
+      "38/1": "boşlukta uygulanacak mevzuat",
+      "39/1": "yürürlükten kaldırma, yürürlük, yürütme ve Senato karar tarihleri",
+      "40/1": "yürürlükten kaldırma, yürürlük, yürütme ve Senato karar tarihleri"
+    }
+  },
+  "cumle": [
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/5",
+      "bas": "(5) Tezsiz yüksek lisans programından, te",
+      "neden": "tezsiz öğrencisinin geçiş koşulu; tezsiz kapsam dışı"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "GM1/1",
+      "bas": "Lisansüstü eğitimin çeşitli aşamalarında",
+      "neden": "süre intibakını enstitü yapar; öğrenciye ek yükümlülük getirmez"
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/5",
+      "bas": "Ders kayıtları ile ilgili olarak öğrenci",
+      "neden": "işlemlerin sistemde kayıt altına alınması; kurumun işi"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/4",
+      "bas": "Öğrencinin tez çalışması, komite tarafınd",
+      "neden": "değerlendirme biçimi; sonucu ayrı satırda"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/8",
+      "bas": "(8) Tezsiz yüksek lisans programından, te",
+      "neden": "tezsiz öğrencisinin geçiş başvurusu; kapsam dışı"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/8",
+      "bas": "a) Anabilim dalı başkanlığının tezsiz yük",
+      "neden": "tezsiz öğrencisinin geçiş koşulları; kapsam dışı"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/3",
+      "bas": "(3) Üniversitede Türkçe eğitim verilen li",
+      "neden": "bentlerin girişi; hükümler ayrı satırlarda"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "bas": "(6) Bu uygulama esasları kapsamında yürüt",
+      "neden": "danışmanın genel görev tanımı"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/11",
+      "bas": "Enstitü Çekirdek [EÇ] dersleri bir enstit",
+      "neden": "ders türünün tanımı"
+    }
+  ],
+  "satirlar": [
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "7/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersi ders döneminizde almanız zorunludur.",
+      "sure": "ders dönemi içerisinde",
+      "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin yüksek lisans veya doktora eğitimi sırasında ders dönemi içerisinde alınması zorunludur.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "7/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Ders programınızda yer alacak dersleri, enstitü yönetim kurulunun onayladığı dersler içinden danışmanınızla birlikte belirlersiniz.",
+      "alinti": "Enstitü Yönetim Kurulu tarafından onaylanan dersler içinden hangilerinin öğrencilerin ders programlarında yer alacağına, öğrenci ile birlikte öğrencinin danışmanı karar verir.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "7/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez danışmanınız atanıncaya kadar danışmanlığınızı anabilim/anasanat dalı başkanı yapar.",
+      "sure": "tez danışmanı atanıncaya kadar",
+      "alinti": "Danışmanlık görevi tez danışmanı atanıncaya kadar, enstitü anabilim/anasanat dalı başkanı tarafından yapılır.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl", "danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "7/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Uzmanlık alan dersiniz danışmanınızın atandığı yarıyılda başlar; yarıyıl ve yaz tatillerinde de kesilmeden öğrenim sürenizin sonuna kadar sürer.",
+      "sure": "danışmanın atandığı yarıyıldan öğrenim süresinin bitimine kadar",
+      "alinti": "Uzmanlık alan dersi; haftalık 5 kredi saat olup, öğretim üyesinin danışman olarak atandığı yarıyılda başlar, yarıyıl ve yaz tatilleri de dâhil olmak üzere kesintisiz olarak öğrencinin öğrenim süresinin bitimine kadar devam eder.",
+      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "7/7",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Uzmanlık alan dersi kredi hesabında ve asgari ders sayısında sayılmaz; yalnız AKTS hesabında dikkate alınır.",
+      "alinti": "Uzmanlık alan dersi, kredi hesaplanmasında ve asgari ders sayısında dikkate alınmaz, bu dersler AKTS hesabında dikkate alınır.",
+      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "8/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Programın aradığı dili istenen düzeyde bilmediğiniz anlaşılırsa Yabancı Dil Hazırlık Programına alınırsınız.",
+      "alinti": "İlgili programın aradığı dil veya diller seviyesinde yabancı dil veya dilleri bilmediği anlaşılan öğrenciler, Yabancı Dil Hazırlık Programına kabul edilirler.",
+      "gosterilmiyor": "yabancı dil hazırlığına alınma kayıt aşamasında belirlenir ve bildirilir; hazırlıktayken uyulacak kural normalSure'de"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yatay geçiş için en az bir yarıyılı bitirmiş, azami sürenin yarısını doldurmamış, disiplin cezası almamış, geçişe kadarki derslerin tümünü normal sürede başarmış olmanız gerekir; hepsi aranır.",
+      "kime": "Yatay geçiş yapmak isteyenler",
+      "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış",
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yatay geçişte ayrıca geçeceğiniz enstitünün asgari başvuru koşullarını sağlamanız gerekir.",
+      "kime": "Yatay geçiş yapmak isteyenler",
+      "alinti": "derslerinin tümünü normal süresi içinde başarmış ve ilgili enstitünün asgari başvuru koşullarını sağlamış olması gerekir.",
+      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/2",
+      "duzey": ["dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Doktora tez öneriniz kabul edildiyse yatay geçiş yapamazsınız.",
+      "alinti": "Doktora tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar.",
+      "gosterilmiyor": "aynı hüküm: uygulama esasları 35/2 satırında, azamiSure'de"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yatay geçiş başvurunuzu geçmek istediğiniz enstitünün müdürlüğüne yaparsınız.",
+      "sure": "en geç ders kayıtlarından on gün öncesine kadar",
+      "kime": "Yatay geçiş yapmak isteyenler",
+      "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir.",
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/5",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "Tezsizden tezli yüksek lisansa geçtiyseniz tezsizde aldığınız dersler, anabilim dalı önerisi ve enstitü yönetim kurulu kararıyla tezli programın dersleri yerine sayılabilir.",
+      "kime": "Tezsizden tezli yüksek lisansa geçenler",
+      "alinti": "Bu durumda tezsiz yüksek lisans programında alınan dersler, ilgili anabilim dalı başkanlığının önerisi ve Enstitü Yönetim Kurulu kararıyla tezli yüksek lisans programındaki derslerin yerine sayılabilir.",
+      "gosterilmiyor": "tezsizden geçişte ders saydırma geçiş kararıyla birlikte yapılır; geçen sürenin sayıldığı azamiSure'de yazılı"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yatay geçişte not dökümünüz ve ders içerikleriniz incelenir; anabilim dalı gerekli görürse programa uyum için ek ders almanızı önerebilir.",
+      "kime": "Yatay geçiş yapanlar",
+      "alinti": "Yatay geçiş için başvuran öğrencinin not dökümü ve ders içerikleri, ilgili anabilim/anasanat dalı başkanlığı tarafından değerlendirilir. Anabilim/anasanat dalı başkanlığı gerekli görmesi halinde ilgili öğrencinin müracaat ettiği programa intibakı için ek dersler almasını önerebilir.",
+      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "14/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yatay geçişiniz ancak ilgili enstitü yönetim kurulunun kararıyla kesinleşir.",
+      "kime": "Yatay geçiş yapanlar",
+      "alinti": "Yatay geçiş işlemi, ilgili enstitü yönetim kurulu kararı ile kesinleşir.",
+      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Lisans ya da yüksek lisans derecenizi girdiğiniz programdan farklı bir alanda aldıysanız eksiklerinizi gidermek için bilimsel hazırlık programına alınabilirsiniz.",
+      "kime": "Derecesi farklı alandan olanlar",
+      "alinti": "(1) Yüksek lisans ve doktora programlarına kabul edilen öğrencilerden lisans veya yüksek lisans derecesini kabul edildikleri yüksek lisans veya doktora programından farklı alanlarda almış olanlar ile",
+      "gosterilmiyor": "hazırlığın kime uygulanacağı kabulde belirlenir ve bildirilir; alınan öğrencinin kuralları azamiSure'de"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Lisans ya da yüksek lisans derecenizi Atatürk Üniversitesi dışında aldıysanız da eksiklerinizi gidermek için bilimsel hazırlık programına alınabilirsiniz.",
+      "kime": "Derecesi başka üniversiteden olanlar",
+      "alinti": "lisans veya yüksek lisans derecesini Üniversite dışındaki yükseköğretim kurumlarından almış olan yüksek lisans veya doktora programı adayları için eksikliklerini gidermek amacıyla bilimsel hazırlık programı uygulanabilir.",
+      "gosterilmiyor": "hazırlığın kime uygulanacağı kabulde belirlenir ve bildirilir; alınan öğrencinin kuralları azamiSure'de"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Bilimsel hazırlıkta almanız zorunlu olan dersleri lisansüstü programınızın dersleri yerine saydıramazsınız.",
+      "kime": "Bilimsel hazırlık öğrencileri",
+      "alinti": "Bilimsel hazırlık programında alınması zorunlu dersler, ilgili lisansüstü programını tamamlamak için gerekli görülen derslerin yerine geçemez.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Bilimsel hazırlık derslerinizin yanında, anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayıyla lisansüstü programın derslerini de alabilirsiniz.",
+      "kime": "Bilimsel hazırlık öğrencileri",
+      "alinti": "Ancak bilimsel hazırlık programındaki bir öğrenci, bilimsel hazırlık derslerinin yanı sıra ilgili enstitü anabilim/anasanat dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayı ile lisansüstü programa yönelik dersler de alabilir.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Bilimsel hazırlıkta en az on iki, en çok otuz kredilik ders yükü alırsınız.",
+      "kime": "Bilimsel hazırlık öğrencileri",
+      "alinti": "Bilimsel hazırlık programı en az on iki, en fazla otuz kredilik ders yükünden oluşur.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Bilimsel hazırlıkta devam, sınav, not, başarı, ders tekrarı ve kayıt silme uygulama esaslarına göre yürür; bu yönetmelik ayrıntı vermez.",
+      "kime": "Bilimsel hazırlık öğrencileri",
+      "alinti": "Bilimsel hazırlık programı ile ilgili devam, ders sınavları, ders notları, derslerden başarılı sayılma şartları, ders tekrarı, kayıt silme ve diğer esaslar uygulama esaslarına göre yürütülür.",
+      "gosterilmiyor": "yalnız uygulama esaslarına gönderme; okunan esaslarda hazırlığın devam ve not kuralları yazmıyor"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Bilimsel hazırlık öğrencisiyseniz yaz okulundan ders alabilirsiniz.",
+      "kime": "Bilimsel hazırlık öğrencileri",
+      "alinti": "Bilimsel hazırlık sınıfı öğrencileri yaz okulundan ders alabilirler.",
+      "gosterilmiyor": "yaz okulundan ders alma olanağı; yazın hazırlık süresine girmediği azamiSure'de yazılı"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Bilimsel hazırlığı en çok iki yarıyılda bitirirsiniz; yaz öğretimi bu süreye katılmaz.",
+      "sure": "en çok iki yarıyıl",
+      "kime": "Bilimsel hazırlık öğrencileri",
+      "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz öğretimi bu süreye dâhil edilmez.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Bilimsel hazırlık süresi, dönem izinleri dışında uzatılamaz; süre sonunda başarılı olamazsanız enstitüyle ilişiğiniz kesilir.",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "kime": "Bilimsel hazırlık öğrencileri",
+      "alinti": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilgili enstitü ile ilişiği kesilir.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "15/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Bilimsel hazırlıkta geçen süreniz yüksek lisans ya da doktora sürenizden sayılmaz.",
+      "kime": "Bilimsel hazırlık öğrencileri",
+      "alinti": "Bu programda geçirilen süre yüksek lisans veya doktora programı sürelerine dâhil edilmez.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "16/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yabancı dil hazırlıkta kayıt, eğitim, başarı ve muafiyet işlemleriniz hazırlık sınıfının kendi mevzuatına göre yapılır.",
+      "kime": "Yabancı dil hazırlık öğrencileri",
+      "alinti": "Yabancı dil hazırlık sınıfına kayıtlı enstitü öğrencilerinin; kayıt, eğitim ve öğretim ile başarı ve muafiyet gibi işlemleri ilgili mevzuat hükümlerine göre yapılır.",
+      "gosterilmiyor": "yalnız hazırlık sınıfının kendi mevzuatına gönderme; o mevzuat okunan metinler arasında değil"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "16/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Programınızda yabancı dil hazırlık zorunluysa ve muaf değilseniz hazırlık sınıfına kayıt yaptırmak ve devam etmek zorundasınız.",
+      "kime": "Yabancı dil hazırlığı zorunlu olan programların öğrencileri, muaf olanlar hariç",
+      "alinti": "Tezli yüksek lisans programlarını kazanan öğrenciler, kabul edildikleri programda yabancı dil hazırlık sınıfının zorunlu olması durumunda, muaf olanlar hariç, yabancı dil hazırlık sınıfına kayıt yaptırmak ve devam etmek zorundadırlar.",
+      "hucre": ["normalSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "16/3",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "İsterseniz isteğe bağlı yabancı dil hazırlık sınıfına kayıt yaptırabilirsiniz.",
+      "alinti": "Tezli ve tezsiz yüksek lisans öğrencileri, isteğe bağlı yabancı dil hazırlık sınıfına kayıt yaptırabilir.",
+      "gosterilmiyor": "isteğe bağlı hazırlığa kayıt olanağı; sürenin azami süreye girmediği azamiSure.yl'de yazılı"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "16/3",
+      "duzey": ["yl"],
+      "tur": "yapamaz",
+      "ne": "İsteğe bağlı hazırlığa kayıt olursanız bir yıllık hazırlık süresi tamamlanmadan programınıza devam edemezsiniz.",
+      "sure": "bir yıllık hazırlık süresi tamamlanana kadar",
+      "kime": "İsteğe bağlı yabancı dil hazırlık öğrencileri",
+      "alinti": "Bu durumdaki öğrenciler, bir yıllık yabancı dil hazırlık sınıfı süresi tamamlanmadan yerleştirildikleri programa devam edemezler.",
+      "gosterilmiyor": "hazırlıktayken ders, seminer ve tez yürütülemeyeceği 16/4 satırında, normalSure'de"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "16/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Yabancı dil hazırlık sınıfına kayıtlıyken aynı anda ders, seminer ve tez gibi lisansüstü çalışmalarınızı yürütemezsiniz.",
+      "kime": "Yabancı dil hazırlık öğrencileri",
+      "alinti": "Yabancı dil hazırlık sınıfına kayıtlı öğrenciler, eşzamanlı olarak yüksek lisans, ders, seminer, tez gibi çalışmaları yürütemezler.",
+      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "17/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Kesin kayıtta sunduğunuz belge ya da bilgilerin doğru olmadığı belirlenirse, hangi yarıyılda olursanız olun kaydınız yönetim kurulu kararıyla iptal edilir.",
+      "sonuc": "Kaydınız iptal edilir.",
+      "alinti": "Kesin kaydını yaptıran öğrencinin sunduğu belge ve bilgilerin doğru olmadığının belirlenmesi durumunda, hangi yarıyılda olduğuna bakılmadan enstitüdeki kaydı ilgili enstitü yönetim kurulu kararı ile iptal edilir.",
+      "gosterilmiyor": "hücresi yok: ilk kayıtta yanlış belge verilmesi, kabul aşamasının konusu"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "17/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Kayıtta sunduğunuz belgelerin doğru olmadığı mezun olduktan sonra anlaşılırsa diplomanız dahil tüm belgeleriniz iptal edilir ve hakkınızda kanuni işlem yapılır.",
+      "sonuc": "Diploma dahil tüm belgeler iptal edilir, kanuni işlem yapılır.",
+      "alinti": "Söz konusu öğrencinin mezun olması halinde kendisine verilmiş olan tüm belgeler, diploma dâhil iptal edilir ve hakkında kanuni işlem yapılır.",
+      "gosterilmiyor": "hücresi yok: ilk kayıtta yanlış belge verilmesi, kabul aşamasının konusu"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Kayıt dondurmak için ders kaydı yaptırmış olmanız ve başvurunuzu yarıyılın ilk on iş günü içinde yapmanız gerekir.",
+      "sure": "yarıyılın ilk on iş günü içinde",
+      "alinti": "Kayıt dondurmak için yapılacak başvurular ders kaydı yaptırmış olmak şartı ile yarıyılın ilk on iş günü içinde yapılır. Ancak bir eğitim ve öğretim yılı kayıt dondurmak isteğinde olan öğrenciler için ders kaydı yaptırma şartı aranmaz.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Bir eğitim öğretim yılı için kayıt dondurmak istiyorsanız ders kaydı yaptırmanız aranmaz; başvurunuzu ders kayıt süresi içinde yaparsınız.",
+      "sure": "ders kayıt süresi içinde",
+      "kime": "Bir yıllık kayıt dondurmak isteyenler",
+      "alinti": "Ancak bir eğitim ve öğretim yılı kayıt dondurmak isteğinde olan öğrenciler için ders kaydı yaptırma şartı aranmaz. Bu öğrenciler başvurularını ders kayıt süresi içinde yapar.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Sağlık nedeniyle kayıt dondurma isteğiniz bu başvuru süreleriyle sınırlı değildir.",
+      "alinti": "Sağlık nedenine dayanan kayıt dondurma istekleri bu sürenin dışındadır.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Bir yarıyıldan az süreyle kayıt donduramazsınız.",
+      "sure": "en az bir yarıyıl",
+      "alinti": "Öğrencinin kayıt dondurma isteği bir yarıyıldan az olmaz.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Ruhsal bozukluk nedeniyle tüm öğreniminiz boyunca en çok iki yıl kayıt dondurabilirsiniz.",
+      "sure": "en fazla iki yıl",
+      "kime": "Ruhsal bozukluğu olanlar",
+      "alinti": "Basit şizofreni, paranoid şizofreni, disasosiyatif sendrom, borderline vakalar gibi ruhsal bozukluklar nedeniyle tüm öğrenim süresi içinde en fazla iki yıl süreyle kayıt dondurulabilir.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Ruhsal bozukluk nedeniyle iki yılı aşarsanız yeniden sağlık raporu alınır; öğrenime devam edip edemeyeceğinize enstitü yönetim kurulu karar verir.",
+      "kime": "Ruhsal bozukluk nedeniyle iki yıldan fazla kayıt donduranlar",
+      "alinti": "Bu süreyi aşan öğrencilerden yeniden sağlık raporu alınmak ve incelenmek suretiyle, öğrenime devam edip edemeyeceklerine ilgili enstitü yönetim kurulu karar verir.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Ruhsal bozukluk dışındaki sağlık sorununuzu sağlık raporuyla belgelerseniz kayıt dondurmada süre aranmaz.",
+      "alinti": "Ruhsal bozukluklar dışındaki sağlık raporu ile belgelenmiş sağlık sorunları nedeniyle kayıt dondurmada süre aranmaz.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Kaydınızı dondurduğunuz yarıyılda öğreniminize devam edemez ve sınavlara giremezsiniz.",
+      "alinti": "Öğrenci, kayıt dondurduğu yarıyılda öğrenimine devam edemez ve sınavlara giremez.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Azami öğrenim süreniz, kayıt dondurduğunuz süre kadar uzatılır.",
+      "alinti": "Kayıt donduran öğrencinin azami öğrenim süresi kayıt dondurma süresi kadar uzatılır.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "19/7",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Kaydınızı kendi isteğinizle sildirmek için enstitünüze dilekçeyle başvurursunuz.",
+      "alinti": "Kendi isteği ile kaydını sildirmek isteyen öğrenci, bir dilekçe ile ilgili enstitüye başvurusunu yapar ve ilgili enstitü tarafından kaydı silinir.",
+      "gosterilmiyor": "hücresi yok: kendi isteğiyle ayrılma; bu ekran programı sürdürmenin kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "20/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Bir dersin sınavına girebilmek için o derse en az %70 devam etmeniz gerekir.",
+      "alinti": "Lisansüstü programlarda alınan derslerden sınava girebilmek için %70 devam şartı aranır.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "21/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Sınavlar yazılı, sözlü, hem yazılı hem sözlü ve/veya uygulamalı yapılabilir.",
+      "alinti": "Sınavlar; yazılı, sözlü veya hem yazılı hem sözlü ve/veya uygulamalı olarak yapılabilir.",
+      "gosterilmiyor": "sınavın biçimi derste duyurulur; öğrenciden bir işlem istemez: öğretim üyesi seçer"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "21/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Sınavların türleri size yarıyılın başında duyurulur.",
+      "sure": "yarıyılın ilk iki haftası içinde",
+      "alinti": "Sınavların türleri, ilgili yarıyılın ilk iki haftası içerisinde duyurulur.",
+      "gosterilmiyor": "duyuru görevi öğretim üyesinin; öğrenci sınav türünü duyurudan öğrenir"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "21/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Her dersten en az bir ara sınav yapılır.",
+      "alinti": "Her ders için en az bir ara sınav yapılır.",
+      "gosterilmiyor": "her derste ara sınav yapılması öğretim üyesinin görevi; öğrenci ders planından görür"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "21/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Ara sınav bir ders saati, yarıyıl sonu ve bütünleme sınavları iki ders saati sürer.",
+      "alinti": "Ara sınavların süresi bir ders saati, yarıyıl sonu sınavı ile bütünleme sınavlarının süresi iki ders saatidir.",
+      "gosterilmiyor": "sınav süresi sınavda bildirilir; öğrencinin bir süresini ya da hakkını etkilemez"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "21/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Ara sınava ya da bütünlemeye giremezseniz ve enstitü yönetim kurulu mazeretinizi uygun görürse mazeret sınavına girersiniz.",
+      "alinti": "İlgili enstitü yönetim kurulunun uygun göreceği mazeretler sebebiyle, ara sınavlara ve bütünleme sınavlarına giremeyen lisansüstü öğrencilere, enstitü yönetim kurulunca mazeret sınav hakkı verilir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "21/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Kısa süreli sınavlar ile yarıyıl sonu sınavları için mazeret sınavı isteyemezsiniz.",
+      "alinti": "Kısa süreli sınavlar ile yarıyıl sonu sınavları için mazeret sınav hakkı verilmez.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "22/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Örgün programda başarı notunuz ara sınav ortalamasının %40'ı ile yarıyıl sonu ya da bütünleme sınavının %60'ının toplamıdır.",
+      "kime": "Örgün program öğrencileri",
+      "alinti": "Örgün lisansüstü programlarda başarı notu, ara sınav not ortalamasının %40’ı ile yarıyıl sonu sınavı veya bütünleme sınavının %60’ının toplamı alınarak hesaplanır.",
+      "gosterilmiyor": "notun hesaplanma oranı; geçme sınırı olan puan dersSuresi'nde, notu sistem hesaplar"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "22/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Uzaktan eğitim programında başarı notunuz ara sınav ortalamasının %20'si ile yarıyıl sonu ya da bütünleme sınavının %80'inin toplamıdır.",
+      "kime": "Uzaktan eğitim programı öğrencileri",
+      "alinti": "Uzaktan eğitimle yürütülen lisansüstü programlarda ise başarı notu, ara sınav not ortalamasının %20’si ile yarıyıl sonu sınavı veya bütünleme sınavının %80’inin toplamı alınarak hesaplanır.",
+      "gosterilmiyor": "notun hesaplanma oranı; geçme sınırı olan puan dersSuresi'nde, notu sistem hesaplar"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "22/1",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Bir dersten geçmek için 100 üzerinden en az 65 başarı notu almanız gerekir.",
+      "alinti": "Tezli ve tezsiz yüksek lisans programlarında başarı notu, 100 puan üzerinden en az 65 puan; doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır.",
+      "hucre": ["herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "22/1",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Bir dersten geçmek için 100 üzerinden en az 75 başarı notu almanız gerekir.",
+      "alinti": "Tezli ve tezsiz yüksek lisans programlarında başarı notu, 100 puan üzerinden en az 65 puan; doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "22/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Notunuzun karşılığı: 90-100 AA, 85-89 BA, 80-84 BB, 75-79 CB, 65-74 CC, 0-64 FF. Doktorada geçme notu 75 olduğundan CC yetmez.",
+      "alinti": "Başarı Notu Harf Notu Katsayısı 90 - 100 AA 4,00 85 - 89 BA 3,50 80 - 84 BB 3,00 75 - 79 CB 2,50 65 - 74 CC 2,00 0 - 64 FF 0,00",
+      "gosterilmiyor": "harf notu tablosu; geçme sınırı (yüksek lisansta 65, doktorada 75 puan) dersSuresi'nde yazılı"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "22/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Kredisiz dersler, uzmanlık alan dersi, seminer ve tez çalışması başarıyla tamamlanınca G (Geçer) notu alır.",
+      "alinti": "G (Geçer), kredisiz dersler, uzmanlık alan dersi, seminer ve tez çalışmasının başarı ile tamamlanması halinde kullanılır.",
+      "gosterilmiyor": "notun gösterim biçimi; kredisiz derslerde başarı aranması seminer hücresinde"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "22/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yatay geçişle geldiyseniz ya da önceki lisansüstü programınızda başardığınız dersten yönetim kurulu kararıyla muaf tutulduysanız o ders M (Muaf) olarak işlenir.",
+      "alinti": "M (Muaf), yatay geçişle gelen öğrencilerin önceki programlarında başarılı oldukları veya daha önce başka bir lisansüstü programa kayıtlı iken alıp başardıkları ders/derslerden ilgili yönetim kurulu kararı ile muaf tutuldukları durumda kullanılır.",
+      "gosterilmiyor": "muaf dersin gösterim biçimi; muafiyet için yapılacaklar dersSayisi'nda"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "22/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "G ya da M notuyla değerlendirilen dersler not ortalamanıza katılmaz.",
+      "alinti": "ile takdir edilen dersler not ortalaması hesaplamasında değerlendirmeye alınmaz.",
+      "gosterilmiyor": "ortalama hesabının ayrıntısı; okunan metinlerde mezuniyet için ortalama sınırı yok"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "23/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Sınavda kopya yapamaz, yaptıramaz ve kopyaya yardım edemezsiniz.",
+      "sonuc": "O sınavdan sıfır almış sayılırsınız.",
+      "alinti": "Sınav esnasında veya sınav evrakının incelenmesi sırasında kopya yaptığı, kopya yaptırdığı veya kopya yapılmasına yardım ettiği tespit edilen öğrenci o sınavdan sıfır (0) almış sayılır.",
+      "gosterilmiyor": "hücresi yok: kopya, genel öğrencilik ve disiplin kuralı"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "23/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Kopya nedeniyle sıfır almanızın yanında hakkınızda ilgili mevzuata göre ayrıca işlem yapılır.",
+      "alinti": "Bu öğrenciler hakkında ayrıca ilgili mevzuat hükümlerine göre işlem yapılır.",
+      "gosterilmiyor": "hücresi yok: kopya, genel öğrencilik ve disiplin kuralı"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "24/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Genel not ortalamanızı yükseltmek için başarılı olduğunuz bir dersi bir kez tekrarlayabilirsiniz.",
+      "sure": "bir kez",
+      "alinti": "Öğrenciler, genel not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri bir kez tekrarlayabilir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "24/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tekrarladığınız derste ortalamaya en son aldığınız not girer.",
+      "alinti": "Başarı ortalaması hesabında tekrarlanan dersler için öğrencinin aldığı en son not geçerlidir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "24/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Not yükseltmek için tekrarladığınız dersten başarısız olursanız dersi yeniden almak ve başarmak zorundasınız.",
+      "alinti": "Öğrenciler, not ortalamasını yükseltmek için tekrar ettikleri derslerden başarısız olmaları halinde bu dersleri tekrar almak ve başarmak zorundadırlar.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "25/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Aldığınız bütün notlar not döküm belgenize işlenir.",
+      "alinti": "Öğrencinin aldığı tüm notlar not döküm belgesine işlenir.",
+      "gosterilmiyor": "notların döküm belgesine işlenmesi kurumun işi"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "25/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Genel not ortalamanız (AGNO), programa başladığınızdan beri kayıt yaptırdığınız her dersin notu kredisiyle ağırlıklandırılarak hesaplanır.",
+      "alinti": "AGNO; öğrencinin lisansüstü programda öğrenimine başladığı andan itibaren, tamamlamış olduğu yarıyıl da dâhil olmak üzere, o güne kadar kayıt yaptırdığı her dersin kredi saatinin yüzlük sistemde o dersin başarı notu,",
+      "gosterilmiyor": "ortalama hesabının yöntemi; okunan metinlerde mezuniyet için ortalama sınırı yok"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "26/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Sınav sonucunuza dilekçeyle itiraz edebilir, sınav evrakınızın ve/veya başarı notunuzun incelenmesini enstitü müdürlüğünden isteyebilirsiniz; süre 11.4.2026 değişikliğindedir.",
+      "alinti": "içinde ilgili enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının ve/veya başarı notunun incelenmesini isteyebilir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "26/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "İtirazınız yalnız maddi hata yönünden incelenir; enstitü sınav evrakınızı ve/veya notunuzu dersin öğretim üyesine yeniden inceletebilir.",
+      "alinti": "Enstitü yönetimi bu sınav evrakını ve/veya başarı notunu, maddi hata yönünden ilgili öğretim üyesine yeniden inceletebilir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "26/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Maddi hata bulunursa notunuz enstitü yönetim kurulu kararıyla düzeltilir ve karar size bildirilir.",
+      "sure": "başvuru tarihinden itibaren en geç on beş gün içinde",
+      "alinti": "Sınav evrakı ve/veya başarı notunda, ilgili öğretim üyesi tarafından maddi bir hata tespit edilirse, bu hata ilgili enstitü yönetim kurulu kararı ile düzeltilir ve verilen karar, başvuru tarihinden itibaren en geç on beş gün içinde öğrenciye bildirilir.",
+      "gosterilmiyor": "itiraz sonrası düzeltme ve bildirim kurumun işi; öğrencinin üç iş günlük süresi dersSuresi'nde"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "27/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Ders muafiyeti için dersleri belirten bir dilekçeyle, not döküm belgenizi ve ders içeriklerini kapsayan onaylı belgeleri ekleyerek enstitü müdürlüğüne başvurursunuz.",
+      "alinti": "muaf olarak değerlendirilebilmeleri için, ilgili enstitü müdürlüğüne muafiyet istedikleri dersleri belirten bir dilekçe ve ekinde not döküm belgesi ile ders içeriklerini kapsayan onaylı belgelerle başvurmaları gerekir.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "27/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Muafiyet başvurunuzu ders kaydı yaptırdığınız yarıyılın ikinci haftasının sonuna kadar yaparsınız.",
+      "sure": "ders kaydı yapılan yarıyılın ikinci haftasının sonuna kadar",
+      "alinti": "Başvurular, öğrencinin ders kaydını yaptırdığı yarıyılın ikinci haftasının sonuna kadar yapılır.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "27/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Muafiyet isteğiniz karara bağlanıncaya kadar muafiyet istediğiniz derslere devam edersiniz.",
+      "sure": "karar verilinceye kadar",
+      "alinti": "Muafiyet talebi ilgili enstitü yönetim kurulu tarafından karara bağlanıncaya kadar öğrenciler, muafiyet talebinde bulunduğu derse/derslere devam eder.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "27/3",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Başka lisansüstü programdan aldığınız dersin muaf sayılması için notunuzun en az CC ya da karşılığı olması gerekir.",
+      "alinti": "muafiyet talebinde bulunulan dersin/derslerin başarı notunun, bu Yönetmeliğin 22 nci maddesinde belirlenen harf notlarından yüksek lisans için en az CC harf notu veya karşılığı, doktora için en az CB harf notu veya karşılığı olması gerekir.",
+      "hucre": ["dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "27/3",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Başka lisansüstü programdan aldığınız dersin muaf sayılması için notunuzun en az CB ya da karşılığı olması gerekir.",
+      "alinti": "muafiyet talebinde bulunulan dersin/derslerin başarı notunun, bu Yönetmeliğin 22 nci maddesinde belirlenen harf notlarından yüksek lisans için en az CC harf notu veya karşılığı, doktora için en az CB harf notu veya karşılığı olması gerekir.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "27/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Önceki programınızda başarılı/başarısız diye değerlendirilen dersten başarılıysanız harf notu alt sınırı aranmadan muaf sayılabilirsiniz.",
+      "alinti": "Lisansüstü programlarda başarılı/başarısız olarak değerlendirilen ders/dersler için en az CC/CB harf notu veya karşılığı aranmadan başarılı olanlar bu derslerden muaf sayılabilir.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "27/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Uluslararası ve ulusal değişim programlarında aldığınız notlar üniversitenin not sistemine çevrilerek not dökümünüze işlenir.",
+      "kime": "Değişim programı öğrencileri",
+      "alinti": "Uluslararası ve ulusal öğrenci değişim programları kapsamında öğrencinin aldığı derslerin notları Üniversitede uygulanan not sistemine dönüştürülerek not döküm belgesine işlenir.",
+      "gosterilmiyor": "değişim programı notlarını kurum çevirir; öğrenciden bir işlem istemez: süre ya da hak kaybı doğurmaz"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "27/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Muafiyeti ya da intibakı kabul edilen derslerinizin notları harf notuna çevrilip Öğrenci Bilgi Sistemine işlenir.",
+      "alinti": "İlgili enstitü yönetim kurullarınca intibakları ve/veya muafiyetleri uygun görülen derslerin notları bu Yönetmelikte belirtilen harf notlarına çevrilerek Öğrenci Bilgi Sistemine işlenir.",
+      "gosterilmiyor": "muaf dersin notunu kurum çevirip sisteme işler; başvurunun nasıl yapılacağı dersSayisi'nda"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "28/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Engelli öğrenci de ders alma kurallarına uymakla yükümlüdür; engel durumu ve derecesi sağlık raporuyla kanıtlanır.",
+      "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
+      "alinti": "Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan, lisansüstü programlara kayıtlı öğrenci, bu Yönetmeliğin ders almaya ilişkin hükümlerine uymakla yükümlüdür.",
+      "gosterilmiyor": "engelli öğrencinin de genel ders kurallarına bağlı olması; uyarlama hakkı 28/1'in öteki satırında, dersSuresi'nde"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "28/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Engeliniz nedeniyle dersin gereklerinde güçlük çekerseniz, danışmanın ve öğretim elemanının onayıyla ders size göre uyarlanır.",
+      "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
+      "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "28/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Uyarlamaya karşın dersin gereklerini yerine getiremezseniz, varsa eşdeğer başka bir ders alırsınız.",
+      "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
+      "alinti": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğer olan başka bir ders alır.",
+      "gosterilmiyor": "uyarlama yetmezse eşdeğer ders alma; asıl hak olan uyarlama dersSuresi'nde yazılı, dar durum"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "28/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Engelli öğrenci de ara sınav, yarıyıl sonu, bütünleme gibi sınavlara girmek zorundadır.",
+      "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
+      "alinti": "Lisansüstü programlara kayıtlı engelli öğrenci, 21 inci maddede belirtilen sınavlara girmek zorundadır.",
+      "gosterilmiyor": "engelli öğrencinin de sınava girmesi genel kural; sınavın uyarlanması dersSuresi'nde"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "28/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Engelinize göre, öğretim elemanının onayıyla sınavın yeri, süresi ve biçimi değiştirilebilir.",
+      "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
+      "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "28/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Sınavda gereken özel alfabe, bilgisayar, büyüteç ya da okuma ve yazma yardımcısı anabilim dalı başkanlığınca sağlanır.",
+      "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
+      "alinti": "Sınavda kullanılacak özel alfabe, bilgisayar, büyüteç gibi ek gereçler, okumaya ya da yazmaya yardımcı kişi ya da araçlar ilgili enstitü anabilim dalı başkanlığı tarafından sağlanır.",
+      "gosterilmiyor": "sınav gereçlerini anabilim dalı sağlar; uyarlama isteme hakkı dersSuresi'nde"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "29/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "657 sayılı Kanundaki mazeret ve hastalık izinleri, doğum nedeniyle verilen ücretsiz izin ve muvazzaf askerlikte geçen süre azami öğrenim sürenize eklenir.",
+      "alinti": "sayılı Devlet Memurları Kanununun 104 ve 105 inci maddelerinde belirtilen mazeret ve hastalık izinleri ile aynı Kanun uyarınca doğum nedeniyle kadın öğrenciye verilen ücretsiz izin ve muvazzaf askerlikte geçen süreler, azamî öğrenim süresine eklenir.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "30/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Disiplin işlemlerinizde Yükseköğretim Kurumları Öğrenci Disiplin Yönetmeliği uygulanır.",
+      "alinti": "Lisansüstü program öğrencilerinin disiplin iş ve işlemlerinde, 18/8/2012 tarihli ve 28388 sayılı Resmî Gazete’de yayımlanan Yükseköğretim Kurumları Öğrenci Disiplin Yönetmeliği hükümleri uygulanır.",
+      "gosterilmiyor": "hücresi yok: disiplin işlemleri"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "GM1/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Kaydınız bu yönetmelikten önceyse öğreniminizi 2013 tarihli eski yönetmeliğe göre sürdürürsünüz.",
+      "kime": "2016-2017 eğitim öğretim yılı başından önce kayıt yaptıranlar",
+      "alinti": "Bu Yönetmeliğin yürürlüğe girmesinden önce kayıt yaptıran öğrenciler; bu Yönetmeliğin 33 üncü maddesi ile yürürlükten kaldırılan yönetmelik hükümlerine göre öğrenimlerini sürdürürler.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "GM1/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Kaydınız eskiyse isteğiniz üzerine ve enstitü yönetim kurulu kararıyla bu yönetmeliğin sağladığı haklardan yararlanabilirsiniz.",
+      "kime": "2016-2017 eğitim öğretim yılı başından önce kayıt yaptıranlar",
+      "alinti": "Bu öğrencilerden talep edenler bu Yönetmelikle sağlanan haklardan enstitü yönetim kurulu kararıyla yararlanabilirler.",
+      "gosterilmiyor": "eski kayıtlının yeni haklardan yararlanması isteğe ve kurul kararına bağlı; ekranın düzey notu eski kayıtlıyı enstitüye yönlendiriyor"
+    },
+    {
+      "kaynak": "atauni-yonetmelik",
+      "parca": "GM1/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Eski kayıtlıysanız ders ve tez dönemi azami süreleriniz 2016-2017 güz yarıyılından başlar.",
+      "sure": "2016-2017 güz yarıyılından itibaren",
+      "kime": "2016-2017 eğitim öğretim yılı başından önce kayıt yaptıranlar",
+      "alinti": "Bu öğrencilerin ders ve tez dönemi için belirlenen azami süreler 2016-2017 eğitim ve öğretim yılı güz yarıyılından itibaren başlar.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Ders kaydınızı Senatonun her yıl kabul ettiği akademik takvime göre yaparsınız.",
+      "sure": "akademik takvimdeki kayıt süresi içinde",
+      "alinti": "Ders kayıt işlemleri, her yıl Senato tarafından kabul edilen akademik takvime göre yapılır.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Her yarıyıl dersleriniz, semineriniz ve teziniz için mali yükümlülüğünüzü yerine getirip Öğrenci Bilgi Sisteminden (ÖBS) ders kaydı yaptırmak zorundasınız.",
+      "sure": "her yarıyıl",
+      "alinti": "Öğrenciler, her yarıyıl ilgili mevzuat hükümleri kapsamında mali yükümlülüklerini yerine getirerek alacakları dersler veya yapacakları seminer ve tez gibi çalışmalar için Öğrenci Bilgi Sistemi (ÖBS) üzerinden ders kaydı yaptırmak zorundadır.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Ders kaydını akademik takvimdeki sürede yaptırmazsanız o yarıyılda/yılda derslere devam edemez, sınavlara giremez ve öğrencilik haklarından yararlanamazsınız.",
+      "sonuc": "O yarıyılda/yılda derslere, sınavlara ve öğrencilik haklarına erişemezsiniz.",
+      "alinti": "Akademik takvimde belirtilen sürelerde ders kaydını yaptırmayan öğrenciler, o yarıyılda/yılda derslere devam edemezler, sınavlara giremezler ve öğrencilik haklarından yararlanamazlar.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Ders kaydı yaptırmadığınız dönemler azami öğrenim sürenizden sayılır.",
+      "alinti": "Ders kaydı yaptırılmayan dönemler, azami öğrenim süresinden sayılır.",
+      "hucre": [
+        "azamiSure.dr",
+        "azamiSure.drl",
+        "azamiSure.yl",
+        "normalSure.dr",
+        "normalSure.drl",
+        "normalSure.yl"
+      ]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Ders kaydını süresinde yaptıramadıysanız haklı ve geçerli mazeretinizle kayıt yenilemeye yönetim kurulu karar verir; mazeretli geçen süre devamsızlıktan sayılır.",
+      "alinti": "Süresi içinde ders kaydını yaptıramayanlardan haklı ve geçerli mazereti olan öğrencilerin, mazeretli olarak geçen sürenin devamsızlıktan sayılması şartıyla ders kayıtlarının yenilenmesine ilgili yönetim kurulu tarafından karar verilir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Ders kaydınızı danışmanınız kontrol eder ve öğrenci bilgi sistemi üzerinden onaylar.",
+      "alinti": "Ders kaydı yapan öğrencinin ders kayıt bilgileri danışman tarafından kontrol edilip, öğrenci bilgi sistemi üzerinden onaylanır.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Ders kaydınızın doğru yapılmasından birinci derecede siz sorumlusunuz.",
+      "alinti": "Ders kayıt işleminden birinci derecede öğrenci sorumludur.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "18/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Bir yarıyılda, uzmanlık alan dersi hariç, on beş kredi saatten fazla ders alamazsınız.",
+      "sure": "bir yarıyılda en çok on beş kredi saat",
+      "alinti": "Tezli lisansüstü programlarda bir öğrencinin bir yarıyıl için alabileceği azami kredi saati, uzmanlık alan dersi hariç on beş kredi saattir.",
+      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "6/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Askere alınma, tutukluluk ya da hükümlülük gibi mücbir nedenlerde, isterseniz kaydınız yönetim kurulu kararıyla bu durum bitene kadar dondurulur.",
+      "sure": "durumun sona ereceği tarihe kadar",
+      "alinti": "Askere alınma veya tutukluluk ya da hükümlülük gibi mücbir nedenlere bağlı olarak öğrencinin talebi halinde enstitü yönetim kurulu kararı ile bu durumun sona ereceği tarihe kadar öğrencinin kaydı dondurulur.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "6/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Doğal afet ve benzeri durumda ya da yönetim kurulunun uygun gördüğü mazeretle bir defada en çok iki, öğreniminiz boyunca en çok dört yarıyıl kayıt dondurabilirsiniz.",
+      "sure": "bir defada en çok iki yarıyıl, toplam en fazla dört yarıyıl",
+      "alinti": "Doğal afet ve benzeri durumlarda veya ilgili enstitü yönetim kurulunun uygun göreceği haklı ve geçerli nedenlere bağlı mazeretleri çerçevesinde bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en fazla dört yarıyıl kayıt dondurulabilir.",
+      "hucre": ["kayitDondurma.dr", "kayitDondurma.drl", "kayitDondurma.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "7/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Devamsızlıktan başarısız sayıldıysanız bu, öğretim üyesince ÖBS'den ilan edilir.",
+      "sure": "en geç yarıyılın son haftası içinde",
+      "alinti": "Devamsızlıkları nedeniyle başarısız sayılan öğrencilerin başarısızlık durumu, en geç yarıyılın son haftası içinde ilgili öğretim üyesi tarafından ÖBS’den ilan edilir.",
+      "gosterilmiyor": "devamsızlığı ilan etmek öğretim üyesinin görevi; devam şartı ve sonucu dersSuresi'nde"
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "8",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Dersin devam şartını yerine getirmezseniz Z (Devamsız) notu alır ve dersin devamından başarısız sayılırsınız.",
+      "sonuc": "Dersin devamından başarısız sayılırsınız.",
+      "alinti": "Z (Devamsız) harf notu, dersin devam yükümlülüğüne ilişkin şartların yerine getirilmemesi durumunda kullanılır ve Z harf notu verilen öğrenci dersin devamından başarısız sayılır.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "8",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Sınava girmezseniz sınav notunuz E (Eksik not) olarak işlenir.",
+      "alinti": "E (Eksik not), sınava girmeyen öğrenciler için kullanılan sınav notudur.",
+      "gosterilmiyor": "girilmeyen sınavın notunun gösterim biçimi; mazeret sınavı hakkı dersSuresi'nde"
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "9/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "FF ya da Z aldığınız dersi, açıldığı ilk dönemde yeniden almak zorundasınız.",
+      "sure": "dersin açıldığı ilk dönemde",
+      "alinti": "Bir dersten FF veya Z harf notu alan öğrenciler, bu dersi açıldığı ilk dönemde almak zorundadırlar.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "9/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Tekrarlayacağınız ders seçmeliyse yerine, danışmanınızın uygun bulduğu aynı kredi değerinde başka bir ders alabilirsiniz.",
+      "alinti": "Tekrarlanacak seçmeli derslerin yerine danışman tarafından uygun bulunan aynı kredi değerinde başka dersler alınabilir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "9/2",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yeterlik sınavına girebilmek için bütün derslerinizi başarmış ve seminer vermiş olmanız gerekir; ikisi de aranır.",
+      "alinti": "Doktora programına dahil öğrencilerin yeterlik sınavına girebilmeleri için bütün derslerini başarmış ve seminer vermiş olmaları gerekir.",
+      "hucre": ["seminer.dr", "seminer.drl", "yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "10",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Sınav sonucuna itiraz ve inceleme isteği için süreniz üç iş günüdür; önceki beş iş günü değiştirilmiştir.",
+      "sure": "sonucun ilanından itibaren en geç üç iş günü içinde",
+      "alinti": "aynı maddenin ikinci fıkrasında yer alan “beş iş günü” ibaresi “üç iş günü” şeklinde değiştirilmiştir.",
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "10/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Sınav sonucunuz sınavdan sonra en geç yedi gün içinde, harf notunuz da yarıyıl sonu ve bütünleme sonuçlarının ilan edildiği gün ÖBS'de ilan edilir.",
+      "sure": "sınavdan itibaren en geç yedi gün içinde",
+      "alinti": "Öğretim üyeleri, sınav sonuçlarını sınavın yapıldığı tarihten itibaren en geç yedi gün içinde, harf notlarını da yarıyıl sonu ve bütünleme sınav sonuçlarının ilanından sonra aynı gün içinde ÖBS’de hesaplatıp ilan ederler.",
+      "gosterilmiyor": "notu ilan etme süresi öğretim üyesinin; öğrencinin itiraz süresi dersSuresi'nde"
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "11/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Doğum yaptıysanız isteğiniz üzerine doğum sonrası iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+      "sure": "iki dönem",
+      "kime": "Doğum yapan kadın öğrenciler",
+      "alinti": "Doğum yapan kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "11/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tebligat ve bilgilendirme ÖBS'de kayıtlı adresinize, e-postanıza, cep telefonunuza SMS ile ya da ÖBS mesajıyla yapılır.",
+      "alinti": "Öğrencileri doğrudan ilgilendiren tüm idari işlemlere ait tebligat veya bilgilendirme öğrencilerin ÖBS’de kayıtlı adreslerine veya elektronik posta adreslerine yazılı olarak ya da cep telefon numaralarına SMS veya ÖBS’ye bilgi mesajı gönderilerek yapılır.",
+      "gosterilmiyor": "hücresi yok: tebligat yolu, genel öğrencilik kuralı"
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "11/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Genel ve özel duyurular birimin internet sayfasında ya da panosunda ilan edilir veya kayıtlı e-postanıza, telefonunuza ya da ÖBS'ye gönderilir.",
+      "alinti": "ilgili birimlerin internet sayfasında veya duyuru panosunda ilan edilir ya da öğrencilerin ÖBS’de kayıtlı elektronik posta adreslerine yazılı olarak, cep telefon numaralarına SMS veya ÖBS’ye bilgi mesajı gönderilerek yapılır.",
+      "gosterilmiyor": "hücresi yok: duyuru yolu, genel öğrencilik kuralı"
+    },
+    {
+      "kaynak": "atauni-degisiklik-2026-04-11",
+      "parca": "11/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "ÖBS'deki posta adresi, e-posta ve cep telefonu bilgilerinizi doğru girmeniz ve değişince güncellemeniz beklenir.",
+      "sonuc": "Güncellemezseniz ya da yanlış, eksik kaydettiyseniz eski bilgilerinize yapılan tebligat size yapılmış sayılır.",
+      "alinti": "posta adresleri, elektronik posta adresleri veya cep telefon numaralarında değişiklik olması durumunda bunları güncellememiş olan veya yanlış ve eksik kaydetmiş bulunan öğrenciler için mevcut bilgilerine yapılmış bilgilendirme ve tebligat kendilerine yapılmış sayılır.",
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "7/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Programı bitirmek için en az 21 kredi tutan en az yedi ders, bir seminer dersi ve tez çalışmasını tamamlarsınız.",
+      "alinti": "Tezli yüksek lisans programı toplam yirmi bir (21) krediden az olmamak koşuluyla en az yedi ders, bir seminer dersi ve tez çalışmasından oluşur.",
+      "hucre": ["dersSayisi.yl", "kredi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "7/2",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Seminer ve tez çalışması kredisizdir; \"başarılı\" ya da \"başarısız\" olarak değerlendirilir.",
+      "alinti": "Seminer dersi ve tez çalışması kredisiz olup öğrenci “başarılı” veya “başarısız” olarak değerlendirilir.",
+      "hucre": ["kredi.yl", "seminer.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "7/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Program en az 120 AKTS'dir: seminer dahil en az sekiz ders ve tez; bir eğitim öğretim dönemi 60 AKTS'den az olamaz.",
+      "alinti": "Tezli yüksek lisans programı bir eğitim-öğretim dönemi 60 AKTS kredisinden az olmamak koşuluyla seminer dersi dâhil en az sekiz ders ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur.",
+      "hucre": ["akts.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "7/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "En geç danışmanınızın atanmasını izleyen dönemden başlayarak her yarıyıl tez dönemi için kayıt yaptırmak zorundasınız.",
+      "sure": "en geç danışman atanmasını izleyen dönemden itibaren her yarıyıl",
+      "alinti": "Öğrenci, en geç danışman atanmasını izleyen dönemden itibaren her yarıyıl tez dönemi için kayıt yaptırmak zorundadır.",
+      "hucre": ["herYariyil.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "7/3",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "Derslerinizin en çok ikisini (ya da en çok 12 AKTS) lisans derslerinden seçebilirsiniz; bu dersleri lisansta almamış olmanız gerekir.",
+      "sure": "en fazla iki ders veya en fazla 12 AKTS",
+      "alinti": "Öğrencinin alacağı derslerin en fazla ikisi (veya en fazla 12 AKTS), lisans öğrenimi sırasında alınmamış olması kaydıyla, lisans derslerinden seçilebilir.",
+      "hucre": ["dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "7/3",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "Başka yükseköğretim kurumundan aldığınız en çok iki yüksek lisans dersi (ya da 12 AKTS), anabilim dalı önerisi ve yönetim kurulu onayıyla zorunlu krediye sayılır.",
+      "sure": "en fazla iki ders veya en fazla 12 AKTS",
+      "alinti": "Ayrıca enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarından alınan yüksek lisans derslerinden en fazla iki ders (veya en fazla 12 AKTS) zorunlu krediye sayılır.",
+      "hucre": ["dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "8/1",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Programın süresi dört, en uzun süresi altı yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık ve yabancı dil hazırlığı sayılmaz.",
+      "sure": "en çok altı yarıyıl",
+      "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta veya yabancı dil hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır.",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "8/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonunda bitirmiş, başarı koşullarını sağlamış olmanız gerekir.",
+      "sure": "dört yarıyıl sonunda",
+      "sonuc": "Üniversiteyle ilişiğiniz kesilir.",
+      "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde bu uygulama esaslarında yer alan başarı koşullarını/ölçütlerini yerine getiremeyen;",
+      "hucre": ["dersSuresi.yl", "seminer.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "8/2",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Azami süre içinde tez çalışmanızda başarısız olursanız ya da tez savunmasına girmezseniz üniversiteyle ilişiğiniz kesilir.",
+      "sure": "azami süre içinde",
+      "sonuc": "Üniversiteyle ilişiğiniz kesilir.",
+      "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir.",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/1",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Anabilim/anasanat dalı başkanlığı tez danışmanınızı en geç birinci yarıyılın sonuna kadar enstitüye önerir; atamayı enstitü yönetim kurulu yapar.",
+      "sure": "en geç birinci yarıyılın sonuna kadar",
+      "alinti": "her öğrenci için tez danışmanını en geç birinci yarıyılın sonuna kadar enstitüye önerir, danışman ataması enstitü yönetim kurulu kararı ile yapılır.",
+      "hucre": ["danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/1",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Tez danışmanınız, anabilim/anasanat dalınızdaki öğretim üyelerinden ya da doçent unvanı almış öğretim elemanlarından seçilir.",
+      "alinti": "Tez danışmanı, ana bilim/ana sanat dalında görevli öğretim üyelerinden veya doçent unvanı almış öğretim elemanlarından seçilir.",
+      "gosterilmiyor": "danışman olabilecek öğretim üyesinin niteliği; danışmanı anabilim dalı önerir, koşulu kurum denetler"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/1",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "Doktoralı, kısmi zamanlı bir araştırmacının danışmanınız olması için sizin talebiniz, araştırmacının yazılı muvafakati ve yönetim kurulu kararı birlikte gerekir.",
+      "alinti": "Ancak bu kişilerin danışman olarak görevlendirilebilmesi için öğrencinin talebi, ilgili araştırmacının yazılı muvafakati ve enstitü yönetim kurulunun kararı şarttır.",
+      "hucre": ["danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/1",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "Tez konunuz gerektirirse ikinci tez danışmanı atanabilir; üniversite dışından en az doktora dereceli biri de olabilir.",
+      "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda atanacak ikinci tez danışmanı, üniversite kadrosu dışından da en az doktora derecesine sahip kişilerden olabilir.",
+      "gosterilmiyor": "ikinci danışman atanması isteğe bağlı bir olanak; tezin niteliğine göre kurulun kararı"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/1",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "Anabilim dalınızda yeterli öğretim üyesi yoksa danışmanınız en yakın anabilim dalından ya da başka bir yükseköğretim kurumundan atanabilir.",
+      "alinti": "yeterli öğretim üyesi olmadığı takdirde üniversitedeki en yakın ana bilim/ana sanat dalında veya diğer yükseköğretim kurumlarında görev yapan öğretim üyelerinden ilgili ana bilim/ana sanat dalı başkanlığının teklifi",
+      "gosterilmiyor": "yeterli öğretim üyesi yoksa kurulun izleyeceği yol; öğrenciden bir işlem istemez: atama süresi değişmez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Tez konusu önerinizi danışmanınızla birlikte belirler ve enstitüye bildirirsiniz.",
+      "sure": "en geç ikinci yarıyılın sonuna kadar",
+      "alinti": "Tezli yüksek lisans öğrencisi danışmanıyla beraber belirlediği tez konusu önerisini en geç ikinci yarıyılın sonuna kadar enstitüye bildirir.",
+      "hucre": ["tezKonusu.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/2",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Tez konunuz enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "alinti": "tez konusu enstitü yönetim kurulu onayı ile kesinleşir.",
+      "hucre": ["tezKonusu.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/2",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Tez konusu öneriniz beşinci yarıyılın sonuna kadar kabul edilmezse enstitüyle ilişiğiniz kesilir.",
+      "sure": "en geç 5. yarıyıl sonuna kadar",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "En geç 5. yarıyıl sonuna kadar tez konusu önerisi kabul edilmeyen öğrencinin ilgili enstitü ile ilişiği kesilir.",
+      "hucre": ["tezKonusu.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Teziniz insandan anket, test, görüşme, gözlem gibi yollarla veri toplamayı gerektiriyorsa çalışmaya başlamadan etik kurul onayı almanız zorunludur.",
+      "sure": "tez çalışmasına başlamadan önce",
+      "kime": "İnsandan veri toplayanlar",
+      "alinti": "insandan anket, test, görüşme, gözlem vb. yollarla veri toplamayı gerektirmesi durumunda tez çalışmasına başlanılabilmesi için etik kurul onayı alınması zorunludur.",
+      "hucre": ["tezKonusu.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "9/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Sağlık Bilimleri Enstitüsündeyseniz belirlediğiniz tez konusu için önce etik kurul onayı almanız zorunludur.",
+      "kime": "Sağlık Bilimleri Enstitüsü öğrencileri",
+      "alinti": "Sağlık Bilimleri Enstitüsü programlarında, belirlenen tez konusu için önce Etik Kurul onayı alınması zorunludur.",
+      "hucre": ["tezKonusu.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/1",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Tezinizi enstitü yönetim kurulunun yazım kurallarına uygun yazarsınız.",
+      "alinti": "elde ettiği sonuçları enstitü yönetim kurulu tarafından belirlenen yazım kurallarına uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur.",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/1",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Tezinizi jüri önünde sözlü olarak savunursunuz.",
+      "alinti": "elde ettiği sonuçları enstitü yönetim kurulu tarafından belirlenen yazım kurallarına uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur.",
+      "gosterilmiyor": "savunma zorunluluğu ve süresi 10/5 satırında, teslimSavunma'da"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/2",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Savunmadan önce tezinizi tamamlayıp danışmanınıza sunarsınız; düzeltme verildiyse düzeltilmiş tezi de yine danışmanınıza sunarsınız.",
+      "sure": "savunmadan önce",
+      "alinti": "tezinin savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar.",
+      "hucre": ["duzeltme.yl", "teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/2",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Teziniz, danışmanınızın \"savunulabilir\" görüşüyle enstitüye teslim edilir.",
+      "alinti": "tezin savunulabilir olduğuna ilişkin görüşü ile birlikte tezi enstitüye teslim eder.",
+      "hucre": ["duzeltme.yl", "teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/2",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Enstitü teziniz için intihal yazılım raporu alır; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gönderilir.",
+      "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez, enstitü yönetim kuruluna gönderilir.",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/3",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Tez jüriniz danışmanınız dahil üç ya da beş asıl üyeden oluşur; en az biri üniversite dışındandır, ayrıca iki yedek üye bulunur.",
+      "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesi asil, birisi başka bir yükseköğretim kurumundan olmak üzere iki yedek üyeden oluşur.",
+      "hucre": ["juri.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/3",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Jüriniz üç kişiyse ikinci tez danışmanınız jüri üyesi olamaz.",
+      "alinti": "Jürinin üç kişiden oluşması durumunda ikinci tez danışmanı jüri üyesi olamaz.",
+      "hucre": ["juri.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/3",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Tez jüriniz, danışmanınızın ve anabilim dalı başkanlığının önerisi ile enstitü yönetim kurulunun onayıyla atanır.",
+      "alinti": "Yüksek lisans tez jürisi, tez danışmanı ve ilgili enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile atanır.",
+      "gosterilmiyor": "jüriyi danışman ve anabilim dalı önerir, kurul atar; öğrencinin yapacağı bir iş yok"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/4",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Tez çalışmanız bitince tezinizin istenen sayıda nüshasını danışmanınıza teslim edersiniz; metin sayıyı söylemez.",
+      "alinti": "Tez çalışmasını tamamlayan öğrenci, tezin istenen sayıda nüshasını tez danışmanına teslim eder.",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/4",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Danışmanınız tezin yazım kurallarına uygunluğu hakkında yazılı görüş verir ve nüshaları başkanlık aracılığıyla enstitüye gönderir.",
+      "alinti": "Danışman, tezin yazım kurallarına uygunluğu yönünden yazılı olarak belirttiği görüşü ile tezin nüshalarını ana bilim/ana sanat/bilim/sanat dalı/ başkanlığı aracılığıyla ilgili enstitüye gönderir.",
+      "gosterilmiyor": "yazım görüşünü danışman yazar ve nüshaları o gönderir; öğrencinin işi olan nüsha teslimi teslimSavunma'da"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/5",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanıp sizi savunmaya alır.",
+      "sure": "tezin jüriye tesliminden itibaren en geç bir ay içinde",
+      "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır.",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/5",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Savunmada tez çalışmanızı sunar, ardından soruları yanıtlarsınız.",
+      "alinti": "Tez savunma sınavı, tez çalışmasının sunulması ve bunu izleyen soru-cevap bölümünden oluşur.",
+      "gosterilmiyor": "savunmanın sunum ve soru cevap bölümleri usul ayrıntısı; savunma süresi teslimSavunma'da"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/5",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Savunmanız öğretim elemanları, lisansüstü öğrenciler ve alan uzmanlarının katılımına açık yapılır.",
+      "alinti": "Tez savunma sınavı, öğretim elemanları, lisansüstü öğrenciler ve alanın uzmanlarından oluşan dinleyicilerin katılımına açık ortamlarda gerçekleştirilir.",
+      "gosterilmiyor": "savunmanın dinleyiciye açık olması öğrenciden bir işlem istemez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/6",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Jüri teziniz hakkında salt çoğunlukla kabul, ret ya da düzeltme kararı verir; karar üç gün içinde tutanakla enstitüye bildirilir.",
+      "sure": "savunmayı izleyen üç gün içinde",
+      "alinti": "Tez savunma sınavının tamamlanmasından sonra jüri tez hakkında salt çoğunlukla “kabul”, “ret” veya “düzeltme” kararı verir. Bu karar enstitü ana bilim/ana sanat dalı başkanlığınca tez savunma sınavını izleyen üç gün içinde ilgili enstitüye tutanakla bildirilir.",
+      "gosterilmiyor": "jürinin karar türleri; ret ve düzeltmenin öğrenciye sonucu teslimSavunma ve duzeltme'de"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/7",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Teziniz başarısız bulunup reddedilirse enstitüyle ilişiğiniz kesilir.",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin ilgili enstitü ile ilişiği kesilir.",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/8",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Düzeltme kararı verilirse tezinizi düzeltip aynı jüri önünde yeniden savunursunuz.",
+      "sure": "en geç üç ay içinde",
+      "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur.",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/8",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "İkinci savunmada da teziniz kabul edilmezse enstitüyle ilişiğiniz kesilir.",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "İkinci kez tez savunma sınavı sonunda da başarısız bulunarak tezi kabul edilmeyen öğrencinin ilgili enstitü ile ilişiği kesilir.",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "10/9",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "Teziniz reddedilirse ve tezsiz programın kredi, proje ve benzeri gereklerini karşılıyorsanız isteğiniz üzerine tezsiz yüksek lisans diploması alırsınız.",
+      "alinti": "Tezi reddedilen öğrencinin talepte bulunması hâlinde, tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olmak kaydıyla kendisine tezsiz yüksek lisans diploması verilir.",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "11/1",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Savunmada başarılı olduktan sonra tezinizin ciltlenmiş en az üç kopyasını enstitüye teslim edersiniz.",
+      "sure": "savunmaya giriş tarihinden itibaren bir ay içinde",
+      "alinti": "Tez savunma sınavında başarılı olmak ve mezuniyet için gerekli diğer koşulları da sağlamış bulunmak kaydıyla, yüksek lisans tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "11/1",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Diploma için tezinizin şekil yönünden de uygun bulunması gerekir.",
+      "alinti": "ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan yüksek lisans öğrencisine tezli yüksek lisans diploması verilir.",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "11/1",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Diploma için savunmada başarılı olmanın yanında mezuniyetin gerektirdiği diğer koşulları da sağlamanız gerekir.",
+      "alinti": "Tez savunma sınavında başarılı olmak ve mezuniyet için gerekli diğer koşulları da sağlamış bulunmak kaydıyla, yüksek lisans tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "11/1",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "İsterseniz enstitü yönetim kurulu tez teslim sürenizi en çok bir ay daha uzatabilir.",
+      "sure": "en fazla bir ay",
+      "alinti": "Enstitü yönetim kurulu talep hâlinde teslim süresini en fazla bir ay daha uzatabilir.",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "11/1",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Bu teslim koşullarını yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız; azami süreniz dolarsa ilişiğiniz kesilir.",
+      "sonuc": "Diploma verilmez; azami süre dolarsa ilişiğiniz kesilir.",
+      "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması hâlinde ilgili enstitü ile ilişiği kesilir.",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "11/2",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Mezuniyet tarihiniz, jürinin tezinizi başarılı bulduğu tarihtir.",
+      "alinti": "Mezuniyet tarihi tezin sınav jürisi tarafından başarılı bulunduğu tarihtir.",
+      "hucre": ["savunmaSonrasi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "11/3",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Tezinizin elektronik bir kopyası bilimin hizmetine sunulmak üzere üç ay içinde Yükseköğretim Kurulu Başkanlığına gönderilir.",
+      "sure": "tezin tesliminden itibaren üç ay içinde",
+      "alinti": "Tezin tesliminden itibaren üç ay içinde yüksek lisans tezinin bir kopyası elektronik ortamda, bilimsel araştırma ve faaliyetlerin hizmetine sunulmak üzere enstitü tarafından Yükseköğretim Kurulu Başkanlığına gönderilir.",
+      "gosterilmiyor": "tezin YÖK'e gönderilmesi enstitünün işi; öğrenciden bir işlem istemez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "11/3",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Üniversite de tezinizi elektronik ortamda yayımlayabilir.",
+      "alinti": "Aynı amaçla tezin diğer bir nüshası da Üniversite tarafından elektronik ortamda yayımlanabilir.",
+      "gosterilmiyor": "tezi yayımlamak üniversitenin yetkisi; metin öğrenciye bir başvuru ya da itiraz yolu yazmıyor"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/2",
+      "duzey": ["dr"],
+      "tur": "yapmali",
+      "ne": "En az 21 kredilik en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tezi tamamlarsınız; program en az 240 AKTS'dir, bir dönemi 60 AKTS'den az olamaz.",
+      "alinti": "a) Tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için, toplam yirmi bir (21) krediden ve bir eğitim- öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden;",
+      "hucre": ["akts.dr", "dersSayisi.dr", "kredi.dr"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/2",
+      "duzey": ["drl"],
+      "tur": "yapmali",
+      "ne": "En az 42 kredilik en az 14 ders, seminer, yeterlik sınavı, tez önerisi ve tezi tamamlarsınız; program en az 300 AKTS'dir, bir dönemi 60 AKTS'den az olamaz.",
+      "alinti": "b) Lisans derecesi ile kabul edilmiş öğrenciler için ise en az kırk iki (42) krediden ve bir eğitim-öğretim dönemi altmış (60) AKTS’den az olmamak koşuluyla en az 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az üç yüz (300) AKTS kredisinden oluşur.",
+      "hucre": ["akts.drl", "dersSayisi.drl", "kredi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/3",
+      "duzey": ["dr"],
+      "tur": "hak",
+      "ne": "Başka yükseköğretim kurumundan aldığınız en çok iki lisansüstü ders (ya da 12 AKTS), başkanlık önerisi ve yönetim kurulu onayıyla zorunlu krediye sayılır.",
+      "sure": "en fazla iki ders veya en fazla 12 AKTS",
+      "alinti": "başkanlığının önerisi ve enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarından alınan lisansüstü derslerden yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki ders (veya en fazla 12 AKTS)",
+      "hucre": ["kredi.dr"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/3",
+      "duzey": ["drl"],
+      "tur": "hak",
+      "ne": "Başka yükseköğretim kurumundan aldığınız en çok dört lisansüstü ders (ya da 24 AKTS), başkanlık önerisi ve yönetim kurulu onayıyla zorunlu krediye sayılır.",
+      "sure": "en fazla dört ders veya en fazla 24 AKTS",
+      "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla iki ders (veya en fazla 12 AKTS), lisans derecesiyle kabul edilmiş öğrenciler için en fazla dört ders (veya en fazla 24 AKTS) zorunlu krediye sayılır.",
+      "hucre": ["kredi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/4",
+      "duzey": ["dr", "drl"],
+      "tur": "hak",
+      "ne": "Tezli yüksek lisans programlarının derslerinden de alabilirsiniz.",
+      "alinti": "Doktora programına kabul edilen öğrenciler tezli yüksek lisans programlarındaki derslerden alabilirler.",
+      "hucre": ["kredi.dr", "kredi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/4",
+      "duzey": ["dr"],
+      "tur": "hak",
+      "ne": "Yüksek lisans derslerinden en çok ikisi (ya da 12 AKTS) zorunlu kredinize sayılır; bu dersleri yüksek lisansta almamış olmanız gerekir.",
+      "sure": "en fazla iki ders veya en fazla 12 AKTS",
+      "alinti": "Yüksek lisans derecesi ile kabul edilmiş öğrenciler için, yüksek lisans öğrenimi sırasında alınmamış olması kaydıyla, bu derslerden en fazla iki ders (veya en fazla 12 AKTS), lisans derecesi ile kabul edilen öğrenciler için ise en fazla yedi ders (veya en fazla 42 AKTS) zorunlu krediye sayılır.",
+      "hucre": ["kredi.dr"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/4",
+      "duzey": ["drl"],
+      "tur": "hak",
+      "ne": "Yüksek lisans derslerinden en çok yedisi (ya da 42 AKTS) zorunlu kredinize sayılır.",
+      "sure": "en fazla yedi ders veya en fazla 42 AKTS",
+      "alinti": "lisans derecesi ile kabul edilen öğrenciler için ise en fazla yedi ders (veya en fazla 42 AKTS) zorunlu krediye sayılır.",
+      "hucre": ["kredi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "16/6",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Teziniz bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme ya da bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini taşımalıdır.",
+      "alinti": "Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir.",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "17/2",
+      "duzey": ["dr"],
+      "tur": "sonuc",
+      "ne": "Hazırlık hariç on yarıyıl süreli bir lisans bitirdiyseniz yüksek lisans derecesine sahip sayılırsınız.",
+      "kime": "On yarıyıl süreli lisans mezunları",
+      "alinti": "Hazırlık sınıfları hariç, on yarıyıl süreli lisans eğitimi alanlar yüksek lisans derecesine sahip sayılır.",
+      "hucre": ["azamiSure.dr"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/1",
+      "duzey": ["dr"],
+      "tur": "yapmali",
+      "ne": "Programın süresi sekiz, azami süresi on iki yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "sure": "en çok on iki yarıyıl",
+      "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl;",
+      "hucre": ["azamiSure.dr"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/1",
+      "duzey": ["drl"],
+      "tur": "yapmali",
+      "ne": "Programın süresi on, azami süresi on dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır, bilimsel hazırlık sayılmaz.",
+      "sure": "en çok on dört yarıyıl",
+      "alinti": "kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+      "hucre": ["azamiSure.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/1",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tıpta uzmanlık eğitimi yapılan programlarda doktoranın asgari süresi, tıpta uzmanlığın asgari süresinden az olamaz.",
+      "kime": "Tıpta uzmanlık eğitimi yapılan programların öğrencileri",
+      "alinti": "Tıpta uzmanlık eğitiminin yapıldığı programlarda doktora programını tamamlamanın asgari süresi, tıpta uzmanlık eğitiminin asgari süresinden az olamaz.",
+      "hucre": ["normalSure.dr", "normalSure.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/2",
+      "duzey": ["dr"],
+      "tur": "yapmali",
+      "ne": "Kredili derslerinizi en geç dört yarıyılda başarıyla tamamlarsınız.",
+      "sure": "en çok dört yarıyıl",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır.",
+      "hucre": ["dersSuresi.dr"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/2",
+      "duzey": ["drl"],
+      "tur": "yapmali",
+      "ne": "Kredili derslerinizi en geç altı yarıyılda başarıyla tamamlarsınız.",
+      "sure": "en çok altı yarıyıl",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır.",
+      "hucre": ["dersSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/2",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Kredili derslerinizi bu sürede tamamlayamazsanız enstitüyle ilişiğiniz kesilir.",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "Bu sürede kredili derslerini başarıyla tamamlayamayan öğrencinin ilgili Enstitü ile ilişiği kesilir.",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/3",
+      "duzey": ["dr"],
+      "tur": "sonuc",
+      "ne": "Derslerinizi, yeterliği ve tez önerisini geçmiş olsanız da tezinizi on iki yarıyıl sonuna kadar bitiremezseniz ilişiğiniz kesilir.",
+      "sure": "on iki yarıyıl sonuna kadar",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "Kredili derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilgili enstitü ile ilişiği kesilir.",
+      "hucre": ["azamiSure.dr"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/3",
+      "duzey": ["drl"],
+      "tur": "sonuc",
+      "ne": "Derslerinizi, yeterliği ve tez önerisini geçmiş olsanız da tezinizi on dört yarıyıl sonuna kadar bitiremezseniz ilişiğiniz kesilir.",
+      "sure": "on dört yarıyıl sonuna kadar",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "Kredili derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin ilgili enstitü ile ilişiği kesilir.",
+      "hucre": ["azamiSure.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "18/4",
+      "duzey": ["drl"],
+      "tur": "hak",
+      "ne": "Dersleri ya da tezi süresinde bitiremez veya tezde başarısız olursanız, tezsiz yüksek lisansın kredi, proje ve diğer şartlarını sağlamışsanız isteğinizle o diplomayı alırsınız.",
+      "alinti": "kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri hâlinde tezsiz yüksek lisans diploması verilir.",
+      "hucre": ["azamiSure.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "19/1",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Anabilim/anasanat dalı başkanlığı tez danışmanınızı en geç birinci yarıyılın sonuna kadar enstitüye önerir; atamayı enstitü yönetim kurulu yapar.",
+      "sure": "en geç birinci yarıyılın sonuna kadar",
+      "alinti": "her öğrenci için tez danışmanını en geç birinci yarıyılın sonuna kadar enstitüye önerir, danışman ataması enstitü yönetim kurulu kararı ile yapılır.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "19/1",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez danışmanınız, anabilim/anasanat dalınızdaki öğretim üyelerinden ya da doçent unvanı almış öğretim elemanlarından seçilir.",
+      "alinti": "Tez danışmanı, ana bilim/ana sanat dalında görevli öğretim üyelerinden veya doçent unvanı almış öğretim elemanlarından seçilir.",
+      "gosterilmiyor": "danışman olabilecek öğretim üyesinin niteliği; danışmanı anabilim dalı önerir, koşulu kurum denetler"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "19/1",
+      "duzey": ["dr", "drl"],
+      "tur": "hak",
+      "ne": "Doktoralı, kısmi zamanlı bir araştırmacının danışmanınız olması için sizin talebiniz, araştırmacının yazılı muvafakati ve yönetim kurulu kararı birlikte gerekir.",
+      "alinti": "Ancak bu kişilerin danışman olarak görevlendirilebilmesi için öğrencinin talebi, ilgili araştırmacının yazılı muvafakati ve enstitü yönetim kurulunun kararı şarttır.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "19/1",
+      "duzey": ["dr", "drl"],
+      "tur": "hak",
+      "ne": "Tez konunuz gerektirirse ikinci tez danışmanı atanabilir; üniversite dışından en az doktora dereceli biri de olabilir.",
+      "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda atanacak ikinci tez danışmanı, üniversite kadrosu dışından da en az doktora derecesine sahip kişilerden olabilir.",
+      "gosterilmiyor": "ikinci danışman atanması isteğe bağlı bir olanak; tezin niteliğine göre kurulun kararı"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "19/1",
+      "duzey": ["dr", "drl"],
+      "tur": "hak",
+      "ne": "Anabilim dalınızda yeterli öğretim üyesi yoksa danışmanınız en yakın anabilim dalından ya da başka bir yükseköğretim kurumundan atanabilir.",
+      "alinti": "yeterli öğretim üyesi olmadığı takdirde üniversitedeki en yakın ana bilim/ana sanat dalında veya diğer yükseköğretim kurumlarında görev yapan öğretim üyelerinden veya doçent unvanı almış öğretim elemanlarından ilgili ana bilim/ana sanat dalı başkanlığının teklifi",
+      "gosterilmiyor": "yeterli öğretim üyesi yoksa kurulun izleyeceği yol; öğrenciden bir işlem istemez: atama süresi değişmez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "19/1",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Danışmanınızın en az bir yüksek lisans tezini başarıyla yönetip tamamlatmış olması gerekir; Diş Hekimliği, Eczacılık, Tıp ve Veteriner fakültelerinin anabilim dalları hariçtir.",
+      "alinti": "Diş Hekimliği Fakültesi, Eczacılık Fakültesi, Tıp Fakültesi ve Veteriner Fakültesi Ana Bilim Dalları hariç doktora programlarında, öğretim üyelerinin tez yönetebilmesi için, başarıyla tamamlanmış en az bir yüksek lisans tezi yönetmiş olması gerekir.",
+      "gosterilmiyor": "danışmanın daha önce tez yönetmiş olması; öneren anabilim dalı ve atayan kurul denetler"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/1",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yeterlik sınavına derslerinizi ve seminerinizi başarıyla tamamladıktan sonra girersiniz.",
+      "alinti": "Yeterlik sınavı, derslerini ve seminerini başarı ile tamamlayan öğrencinin alanındaki temel konular ve kavramlar ile doktora çalışmasıyla ilgili bilimsel araştırma derinliğine sahip olup olmadığının ölçülmesidir.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/1",
+      "duzey": ["dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Bir yılda en çok iki kez yeterlik sınavına girebilirsiniz.",
+      "sure": "bir yılda en fazla iki kez",
+      "alinti": "Bir öğrenci bir yılda en fazla iki kez yeterlik sınavına girer.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/2",
+      "duzey": ["dr"],
+      "tur": "yapmali",
+      "ne": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmek zorundasınız.",
+      "sure": "en geç beşinci yarıyılın sonuna kadar",
+      "alinti": "Yeterlik sınavına yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+      "hucre": ["yeterlikSuresi.dr"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/2",
+      "duzey": ["drl"],
+      "tur": "yapmali",
+      "ne": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmek zorundasınız.",
+      "sure": "en geç yedinci yarıyılın sonuna kadar",
+      "alinti": "Yeterlik sınavına yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilmiş olan öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır.",
+      "hucre": ["yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/3",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yeterlik jüriniz danışmanınız dahil beş öğretim üyesinden oluşur, en az ikisi üniversite dışındandır; danışmanınızın oy hakkı vardır.",
+      "alinti": "Sınav jürisi en az ikisi Üniversite dışından olmak üzere, danışman dâhil beş öğretim üyesinden oluşur. Yeterlik sınavında danışman oy hakkına sahiptir.",
+      "gosterilmiyor": "yeterlik jürisinin yapısı; jüriyi komite kurar ve juri hücresi tez jürisini anlatır"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/3",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yeterlik sınavınız öğretim elemanları, lisansüstü öğrenciler ve alan uzmanlarından oluşan dinleyicilere açık yapılır.",
+      "alinti": "Yeterlik sınavı toplantıları öğretim elemanları, lisansüstü öğrenciler ve alanın uzmanlarından oluşan dinleyicilerin katılımına açık olarak yapılır.",
+      "gosterilmiyor": "yeterlik sınavının dinleyiciye açık olması öğrenciden bir işlem istemez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yeterlik sınavı yılda iki kez, Kasım-Aralık ve Nisan-Mayıs aylarında yapılır; bu dönemler dışında yapılmaz.",
+      "sure": "Kasım-Aralık ve Nisan-Mayıs",
+      "alinti": "Yeterlik sınavları Kasım-Aralık ve Nisan-Mayıs aylarında yılda iki kez yapılır. Bu iki sınav dönemi dışında yeterlik sınavı yapılmaz.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/4",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yeterlik yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıda başarılı olursanız alınırsınız.",
+      "alinti": "Yeterlik sınavı yazılı ve sözlü olarak iki bölüm hâlinde yapılır. Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/4",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yazılı ve sözlü sınavların her birinden en az 75 puan almanız zorunludur; başarı notu ikisinin ortalamasıdır.",
+      "alinti": "Bu sınavların her birinden en az 75 puan almak zorunludur. Başarı notunun hesaplanmasında yazılı ve sözlü sınavlarda alınan puanların aritmetik ortalaması alınır.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yeterlikte başarılı olup olmadığınıza jüri salt çoğunlukla karar verir; karar üç gün içinde tutanakla enstitüye bildirilir.",
+      "sure": "sınavı izleyen üç gün içinde",
+      "alinti": "öğrencinin başarılı veya başarısız olduğuna salt çoğunlukla karar verir. Bu karar, enstitü ana bilim/ana sanat dalı başkanlığınca yeterlik sınavını izleyen üç gün içinde enstitüye tutanakla bildirilir.",
+      "gosterilmiyor": "yeterlik jürisinin oylaması ve tutanağı; öğrencinin geçme koşulu olan 75 puan yeterlikSuresi'nde"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/5",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yeterlikte başarısız olursanız yalnız başarısız olduğunuz bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+      "sure": "bir sonraki yarıyılda",
+      "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/5",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "İkinci yeterlik sınavında da başarısız olur ya da sınava girmezseniz doktora programıyla ilişiğiniz kesilir.",
+      "sonuc": "Doktora programıyla ilişiğiniz kesilir.",
+      "alinti": "Bu sınavda da başarısız olan veya bu sınava girmeyen öğrencinin doktora programı ile ilişiği kesilir.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/6",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yeterliği geçseniz ve ders yükünüz tamam olsa da jüri, toplam kredinizin üçte birini geçmeyen fazladan ders isteyebilir.",
+      "sure": "toplam kredinin en çok üçte biri",
+      "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/6",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yeterlik sonrası istenen ve enstitü kararıyla belirlenen dersleri başarmak zorundasınız.",
+      "alinti": "Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır.",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "20/7",
+      "duzey": ["drl"],
+      "tur": "hak",
+      "ne": "En az yedi dersinizi ve seminerinizi başarıyla tamamladıysanız, uygulama esaslarındaki şartları sağlayarak yüksek lisans programına geçebilirsiniz.",
+      "alinti": "Lisans derecesi ile doktora programına kabul edilmiş ve en az yedi dersi ile semineri başarı ile tamamlamış bir öğrenci bu uygulama esaslarında belirtilen şartları sağlaması şartıyla yüksek lisans programına geçebilir.",
+      "hucre": ["dersSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "21/1",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yeterliği geçince sizin için bir tez izleme komitesi kurulur.",
+      "sure": "bir ay içinde",
+      "alinti": "Yeterlik sınavında başarılı bulunan öğrenci için ilgili enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile bir ay içinde bir tez izleme komitesi oluşturulur.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "21/2",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez izleme komiteniz üç öğretim üyesidir: danışmanınız, anabilim dalınızın içinden bir ve dışından bir üye.",
+      "alinti": "Tez izleme komitesi üç öğretim üyesinden oluşur. Komitede tez danışmanından başka enstitü ana bilim/ana sanat dalı içinden ve dışından birer üye yer alır.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "21/2",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "İkinci tez danışmanınız varsa dilerse komite toplantılarına katılabilir.",
+      "alinti": "İkinci tez danışmanının atanması durumunda ikinci tez danışmanı dilerse komite toplantılarına katılabilir.",
+      "gosterilmiyor": "ikinci danışmanın komitedeki durumu; öğrencinin yükümlülüğünü değiştirmez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "21/3",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez izleme komitenizin üyeleri, başkanlığın önerisi ve yönetim kurulunun onayıyla sonraki dönemlerde değiştirilebilir.",
+      "alinti": "Tez izleme komitesinin kurulmasından sonraki dönemlerde, enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile üyelerde değişiklik yapılabilir.",
+      "gosterilmiyor": "komite üyelerinin değişmesi kurulun işi; öğrencinin yükümlülüğünü değiştirmez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/1",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yeterliği geçtikten sonra araştırmanızın amacını, yöntemini ve çalışma planını içeren tez önerinizi tez izleme komitesi önünde sözlü savunursunuz.",
+      "sure": "en geç altı ay içinde",
+      "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/1",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Tez önerinize ilişkin yazılı raporu komite üyelerine dağıtırsınız.",
+      "sure": "sözlü savunmadan en az on beş gün önce",
+      "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/2",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Komite tez önerinizi salt çoğunlukla kabul eder, düzeltmeye bırakır ya da reddeder; düzeltme için bir ay süreniz olur.",
+      "sure": "düzeltme için bir ay",
+      "alinti": "Tez izleme komitesi, öğrencinin sunduğu tez önerisinin kabul, düzeltme veya reddedileceğine salt çoğunlukla karar verir. Düzeltme için bir ay süre verilir.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/2",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez konunuz enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "alinti": "Tez konusu enstitü yönetim kurulu onayı ile kesinleşir.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/2",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Teziniz insandan anket, test, görüşme, gözlem gibi yollarla veri toplamayı gerektiriyorsa çalışmaya başlamadan etik kurul onayı almanız zorunludur.",
+      "sure": "tez çalışmasına başlamadan önce",
+      "kime": "İnsandan veri toplayanlar",
+      "alinti": "insandan anket, test, görüşme, gözlem vb. yollarla veri toplamayı gerektirmesi durumunda tez çalışmasına başlanılabilmesi için etik kurul onayı alınması zorunludur.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/2",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Sağlık Bilimleri Enstitüsündeyseniz belirlediğiniz tez konusu için önce etik kurul onayı almanız zorunludur.",
+      "kime": "Sağlık Bilimleri Enstitüsü öğrencileri",
+      "alinti": "Sağlık Bilimleri Enstitüsü programlarında, belirlenen tez konusu için önce Etik Kurul onayı alınması zorunludur.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/3",
+      "duzey": ["dr", "drl"],
+      "tur": "hak",
+      "ne": "Tez öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; yeni bir tez izleme komitesi atanabilir.",
+      "alinti": "Tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir. Bu durumda yeni bir tez izleme komitesi atanabilir.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/3",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Öneriniz reddedildiyse aynı danışmanla devamda üç ay, danışman ve konuyu değiştirdiyseniz altı ay içinde yeniden savunmaya alınırsınız.",
+      "sure": "aynı danışmanla üç ay, danışman ve konu değişince altı ay içinde",
+      "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/3",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez öneriniz ikinci savunmada da reddedilirse enstitüyle ilişiğiniz kesilir.",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "Tez önerisi bu savunmada da reddedilen öğrencinin ilgili Enstitü ile ilişiği kesilir.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez izleme komiteniz yılda en az iki kez toplanır: biri Şubat-Temmuz, biri Ağustos-Ocak arasında.",
+      "sure": "yılda en az iki kez",
+      "alinti": "Tez önerisi kabul edilen öğrenci için tez izleme komitesi, Şubat-Temmuz ve Ağustos-Ocak ayları arasında birer defa olmak üzere yılda en az iki kez toplanır.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/4",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Öneri kabulü ile ilk tez izleme toplantısı ve izleyen her iki toplantı arasında en az 3 ay geçmesi gerekir.",
+      "sure": "en az 3 ay",
+      "alinti": "Tez önerisi kabul tarihi ile ilk tez izleme komitesi toplantısı ve her tez izleme komitesi toplantısı arasında en az 3 ay süre olmalıdır.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/4",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Tez izleme toplantısından önce komite üyelerine, yaptığınız çalışmaların özetini ve sonraki dönemin planını içeren yazılı bir rapor sunarsınız.",
+      "sure": "toplantıdan en az bir ay önce",
+      "sonuc": "Süresinde sunulmayan rapor başarısız sayılır.",
+      "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar. Bu raporda o ana kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez izleme raporunuzu süresinde sunmazsanız rapor başarısız sayılır.",
+      "alinti": "Süresi içerisinde sunulmayan tez izleme komitesi raporları başarısız tez izleme komitesi raporu olarak değerlendirilir.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl", "tezIzlemeRaporu.dr", "tezIzlemeRaporu.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Komite sizi üst üste iki kez ya da aralıklı olarak üç kez başarısız bulursa enstitüyle ilişiğiniz kesilir.",
+      "sure": "üst üste iki kez veya aralıklı üç kez",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin ilgili Enstitü ile ilişiği kesilir.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/5",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez önerisi savunmasına süresinde ve geçerli mazeretiniz olmadan girmezseniz başarısız sayılır, öneriniz reddedilir.",
+      "sonuc": "Tez öneriniz reddedilir.",
+      "alinti": "Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir.",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/6",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Birinci tez izleme toplantısından önce tez konunuzun, siz ya da danışmanınız yürütücü olarak, kurumsal, ulusal ya da uluslararası bir fona proje olarak sunulması ön şarttır.",
+      "sure": "birinci tez izleme komitesi toplantısından önce",
+      "sonuc": "Şart sağlanmadan tez çalışmanız değerlendirmeye alınmaz.",
+      "alinti": "a) Öğrencinin 1. tez izleme komitesi toplantısına katılabilmesi için tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP), ulusal (TÜBİTAK, SSB, TAGEM, TENMAK, TİTCK, TÜSEB, TUSAŞ ve Diğer Bakanlıklar) veya uluslararası",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/6",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Birinci tez izleme öncesi proje sunumunda Ufuk Avrupa, Erasmus+ (KA2, KA3, Jean Monnet), ikili ve çoklu iş birlikleri gibi uluslararası fonlar da geçerlidir.",
+      "alinti": "uluslararası (UFUK AVRUPA, ERASMUS+ [KA2, KA3 ve Jean Monnet], İkili ve Çoklu İş Birlikleri, Diğer Uluslararası Kamu Teşkilatları vb.) fon kuruluşlarına bilimsel bir araştırma projesi olarak sunulması ön şarttır.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/6",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez çalışmanız, proje sunma şartı sağlandıktan sonra komitece değerlendirmeye alınır.",
+      "alinti": "Bu şart sağlandıktan sonra öğrencinin tez çalışması, komite tarafından değerlendirmeye alınır.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/6",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "İkinci tez izleme toplantısından önce tez konunuzun, siz ya da danışmanınız yürütücü olarak, kurumsal, ulusal ya da uluslararası fonca proje olarak kabul edildiğini belgelemeniz gerekir.",
+      "sure": "ikinci tez izleme komitesi toplantısından önce",
+      "alinti": "b) Öğrencinin 2. tez izleme komitesi toplantısına katılabilmesi için tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP), ulusal (TÜBİTAK, SSB, TAGEM, TENMAK, TİTCK, TÜSEB, TUSAŞ ve Diğer Bakanlıklar) veya uluslararası",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "22/6",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Projenin fon kuruluşunca kabul edildiğini belgeleyin; belge olmadan tez çalışmanız ikinci toplantıda değerlendirilmez.",
+      "sonuc": "Tez çalışmanız değerlendirmeye alınmaz.",
+      "alinti": "tarafından bilimsel bir araştırma projesi olarak kabul edildiğini belgelemesi ön şarttır. Bu şart sağlandıktan sonra öğrencinin tez çalışması, komite tarafından değerlendirmeye alınır.",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/1",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Tezinizi enstitü yönetim kurulunun yazım kurallarına uygun yazarsınız.",
+      "alinti": "elde ettiği sonuçları ilgili enstitü yönetim kurulu tarafından kabul edilen yazım kurallarına uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur.",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/1",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Tezinizi jüri önünde sözlü olarak savunursunuz.",
+      "alinti": "elde ettiği sonuçları ilgili enstitü yönetim kurulu tarafından kabul edilen yazım kurallarına uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur.",
+      "gosterilmiyor": "savunma zorunluluğu ve süresi 23/6 satırında, teslimSavunma'da"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/2",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Savunmadan önce tezinizi tamamlayıp danışmanınıza sunarsınız; düzeltme verildiyse düzeltilmiş tezi de yine danışmanınıza sunarsınız.",
+      "sure": "savunmadan önce",
+      "alinti": "tezinin savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar.",
+      "hucre": ["duzeltme.dr", "duzeltme.drl", "teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/2",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Teziniz, danışmanınızın \"savunulabilir\" görüşüyle enstitüye teslim edilir.",
+      "alinti": "tezin savunulabilir olduğuna ilişkin görüşü ile birlikte tezi enstitüye teslim eder.",
+      "hucre": ["duzeltme.dr", "duzeltme.drl", "teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/2",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Enstitü teziniz için intihal yazılım raporu alır; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gönderilir.",
+      "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez, enstitü yönetim kuruluna gönderilir.",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/3",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+      "sure": "en az üç rapor",
+      "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl", "tezIzlemeRaporu.dr", "tezIzlemeRaporu.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez jüriniz danışmanınız dahil beş öğretim üyesidir: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanınız oy kullanır.",
+      "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Doktora tez savunmasında danışman oy hakkına sahiptir.",
+      "hucre": ["juri.dr", "juri.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "İkinci tez danışmanınız jüride oy hakkı olmadan yer alabilir.",
+      "alinti": "Ayrıca ikinci tez danışmanı oy hakkı olmaksızın jüride yer alabilir.",
+      "hucre": ["juri.dr", "juri.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez jüriniz, danışmanınızın ve anabilim dalı başkanlığının önerisi ile enstitü yönetim kurulunun onayıyla atanır.",
+      "alinti": "Doktora tez jürisi, danışman ve enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile atanır.",
+      "gosterilmiyor": "jüriyi danışman ve anabilim dalı önerir, kurul atar; öğrenciye düşen proje koşulu teslimSavunma'da"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/5",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Tez jürinizin atanabilmesi için tez konunuzun, siz ya da danışmanınız yürütücü olarak, kurumsal, ulusal ya da uluslararası bir fonun projesi kapsamında desteklenmesi gerekir.",
+      "sure": "tez jürisi atanmadan önce",
+      "sonuc": "Destek yoksa jüri atanamaz.",
+      "alinti": "Doktora tez jürisinin atanabilmesi için, tez konusunun tez öğrencisi ya da danışmanın yürütücülüğünde kurumsal (BAP), ulusal (TÜBİTAK, SSB, TAGEM, TENMAK, TİTCK, TÜSEB, TUSAŞ ve Diğer Bakanlıklar) veya uluslararası",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl", "yayinSarti.dr", "yayinSarti.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/5",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Uluslararası fonlarda Ufuk Avrupa, Erasmus+ (KA2, KA3, Jean Monnet), ikili ve çoklu iş birlikleri gibi proje destekleri de jüri atanması için geçerlidir.",
+      "alinti": "uluslararası (UFUK AVRUPA, ERASMUS+ [KA2, KA3 ve Jean Monnet], İkili ve Çoklu İş Birlikleri, Diğer Uluslararası Kamu Teşkilatları vb.) fon kuruluşları tarafından bilimsel bir araştırma projesi kapsamında desteklenmesi gerekmektedir.",
+      "hucre": ["yayinSarti.dr", "yayinSarti.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/5",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Doktora savunmasına girmeden önce ilgili projede en az altı ay görev almış olmanız şarttır.",
+      "sure": "savunmadan önce en az 6 ay",
+      "alinti": "Tez öğrencisinin doktora savunmasına girmeden önce ilgili projede en az 6 (altı) ay süreyle görev alması şarttır.",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl", "yayinSarti.dr", "yayinSarti.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/6",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanıp sizi savunmaya alır.",
+      "sure": "tezin jüriye tesliminden itibaren en geç bir ay içinde",
+      "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır.",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/6",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Savunmada tez çalışmanızı sunar, ardından soruları yanıtlarsınız.",
+      "alinti": "Tez savunma sınavı, tez çalışmasının sunumu ve bunu izleyen soru-cevap bölümünden oluşur.",
+      "gosterilmiyor": "savunmanın sunum ve soru cevap bölümleri usul ayrıntısı; savunma süresi teslimSavunma'da"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/6",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Savunmanız öğretim elemanları, lisansüstü öğrenciler ve alan uzmanlarından oluşan dinleyicilere açık yapılır.",
+      "alinti": "Tez savunma toplantıları öğretim elemanları, lisansüstü öğrenciler ve alanın uzmanlarından oluşan dinleyicilerin katılımına açık olarak yapılır.",
+      "gosterilmiyor": "savunmanın dinleyiciye açık olması öğrenciden bir işlem istemez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/7",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Jüri dinleyicilere kapalı olarak, teziniz hakkında salt çoğunlukla kabul, ret ya da düzeltme kararı verir.",
+      "alinti": "Tez savunma sınavının tamamlanmasından sonra jüri dinleyicilere kapalı olarak, tez hakkında salt çoğunlukla “kabul”, “ret” veya “düzeltme” kararı verir. Tezi kabul edilen öğrenciler başarılı olarak değerlendirir.",
+      "gosterilmiyor": "jürinin karar türleri; ret ve düzeltmenin öğrenciye sonucu teslimSavunma ve duzeltme'de"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/7",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tez savunması kararı üç gün içinde tutanakla enstitüye bildirilir.",
+      "sure": "savunmayı izleyen üç gün içinde",
+      "alinti": "Bu karar, enstitü ana bilim/ana sanat dalı başkanlığınca tez savunma sınavını izleyen üç gün içinde ilgili enstitüye tutanakla bildirilir.",
+      "gosterilmiyor": "jüri tutanağının enstitüye iletilmesi kurumun iç yazışması"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/7",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Teziniz başarısız bulunup reddedilirse üniversiteyle ilişiğiniz kesilir.",
+      "sonuc": "Üniversiteyle ilişiğiniz kesilir.",
+      "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir.",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/7",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Düzeltme kararı verilirse gerekli düzeltmeleri yapıp tezinizi aynı jüri önünde yeniden savunursunuz.",
+      "sure": "en geç altı ay içinde",
+      "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/7",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "İkinci savunmada da teziniz kabul edilmezse enstitüyle ilişiğiniz kesilir.",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "alinti": "İkinci kez tez savunma sınavında da başarısız bulunarak tezi kabul edilmeyen öğrencinin ilgili enstitü ile ilişiği kesilir.",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/7",
+      "duzey": ["drl"],
+      "tur": "hak",
+      "ne": "Tezde başarılı olamazsanız isteğiniz üzerine, bu esaslardaki hükümlere göre tezsiz yüksek lisans diploması alırsınız.",
+      "alinti": "Lisans derecesi ile doktoraya kabul edilmiş olanlardan tezde başarılı olamayanlar için talepleri hâlinde bu uygulama esasları hükümlerine göre tezsiz yüksek lisans diploması verilir.",
+      "hucre": ["azamiSure.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "23/8",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Tez savunmasına girmek için 24.10.2024 tarihli ve 24/115 sayılı Senato kararındaki yayın şartını yerine getirmeniz gerekir; şartın içeriği bu metinde yazmaz.",
+      "kime": "1 Ocak 2025'ten sonra savunmaya girecekler",
+      "alinti": "01 Ocak 2025 tarihinden itibaren tez savunmasına girecek doktora öğrencilerinin Üniversite Senatosu’nun 24.10.2024 tarih ve 24/115 sayılı Senato Kararıyla belirlenen yayın yapma şartını yerine getirmesi gerekir.",
+      "hucre": ["yayinSarti.dr", "yayinSarti.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/1",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Tez çalışmanız bitince tezinizin istenen sayıda nüshasını danışmanınıza teslim edersiniz; metin sayıyı söylemez.",
+      "alinti": "Tez çalışmasını tamamlayan öğrenci, tezin istenen sayıda nüshasını danışmanına teslim eder.",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/1",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Danışmanınız tezin yazım kurallarına uygunluğu hakkında yazılı görüş verir ve nüshaları başkanlık aracılığıyla enstitüye gönderir.",
+      "alinti": "Danışman, tezin yazım kurallarına uygunluğu yönünden yazılı olarak belirttiği görüşü ile tezin nüshalarını ana bilim/bilim dalı başkanlığı aracılığıyla ilgili enstitüye gönderir.",
+      "gosterilmiyor": "yazım görüşünü danışman yazar ve nüshaları o gönderir; öğrencinin işi olan nüsha teslimi teslimSavunma'da"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/2",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Savunmada başarılı olduktan sonra tezinizin ciltlenmiş en az üç kopyasını enstitüye teslim edersiniz.",
+      "sure": "savunmaya giriş tarihinden itibaren bir ay içinde",
+      "alinti": "Tez savunma sınavında başarılı olmak ve diğer koşulları da sağlamak kaydıyla doktora tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/2",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Diploma için tezinizin şekil yönünden de uygun bulunması gerekir.",
+      "alinti": "ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan öğrenci doktora diploması almaya hak kazanır.",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/2",
+      "duzey": ["dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Diploma için savunmada başarılı olmanın yanında mezuniyetin gerektirdiği diğer koşulları da sağlamanız gerekir.",
+      "alinti": "Tez savunma sınavında başarılı olmak ve diğer koşulları da sağlamak kaydıyla doktora tezinin ciltlenmiş en az üç kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/2",
+      "duzey": ["dr", "drl"],
+      "tur": "hak",
+      "ne": "İsterseniz enstitü yönetim kurulu tez teslim sürenizi en çok bir ay daha uzatabilir.",
+      "sure": "en fazla bir ay",
+      "alinti": "Enstitü yönetim kurulu başvuru üzerine tez teslim süresini en fazla bir ay daha uzatabilir.",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/2",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Bu teslim koşullarını yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız; azami süreniz dolarsa ilişiğiniz kesilir.",
+      "sonuc": "Diploma verilmez; azami süre dolarsa ilişiğiniz kesilir.",
+      "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması hâlinde ilgili Enstitü ile ilişiği kesilir.",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/3",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Mezuniyet tarihiniz, tezinizin jürice imzalanmış nüshasının enstitüye teslim edildiği tarihtir.",
+      "alinti": "Mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye teslim edildiği tarihtir.",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Tezinizin elektronik bir kopyası bilimin hizmetine sunulmak üzere üç ay içinde Yükseköğretim Kurulu Başkanlığına gönderilir.",
+      "sure": "tezin tesliminden itibaren üç ay içinde",
+      "alinti": "İlgili enstitü tarafından tezin tesliminden itibaren üç ay içinde doktora tezinin bir kopyası elektronik ortamda, bilimsel araştırma ve faaliyetlerin hizmetine sunulmak üzere Yükseköğretim Kurulu Başkanlığına gönderilir.",
+      "gosterilmiyor": "tezin YÖK'e gönderilmesi enstitünün işi; öğrenciden bir işlem istemez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "24/4",
+      "duzey": ["dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Üniversite de tezinizi elektronik ortamda yayımlayabilir.",
+      "alinti": "Aynı amaçla tezin diğer bir nüshası da Üniversite tarafından elektronik ortamda yayımlanabilir.",
+      "gosterilmiyor": "tezi yayımlamak üniversitenin yetkisi; metin öğrenciye bir başvuru ya da itiraz yolu yazmıyor"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/1",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Yatay geçişi yalnız aynı ya da yakın anabilim dalları arasında yapabilirsiniz.",
+      "alinti": "Yatay geçiş, aynı veya yakın anabilim dalları arasında yapılabilir.",
+      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Tez öneriniz kabul edildiyse yatay geçiş yapamazsınız; yönetmelik bunu yalnız doktora tez önerisi için söyler, bu metin ayrım yapmaz.",
+      "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar.",
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Başka üniversitede lisansüstü öğrencisiyken Atatürk Üniversitesine 33. ya da 50/d maddesiyle araştırma görevlisi atandıysanız, başvuru şartlarını sağlamanız halinde yatay geçişiniz kabul edilir.",
+      "kime": "Bu üniversiteye atanan araştırma görevlileri",
+      "alinti": "2547 sayılı Yükseköğretim Kanunu’nun 33 üncü veya 50 nci maddesinin (d) fıkrasına göre Üniversitemizde araştırma görevlisi kadrosuna atananların ilgili programın başvuru şartlarını sağlamaları hâlinde yatay geçişleri kabul edilir.",
+      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yatay geçiş için en az bir yarıyılı bitirmiş, azami sürenin yarısını doldurmamış, disiplin cezası almamış ve geçişe kadarki derslerin tümünü başarmış olmanız gerekir; hepsi aranır.",
+      "kime": "Yatay geçiş yapmak isteyenler",
+      "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış",
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yatay geçişte ayrıca geçeceğiniz enstitünün asgari başvuru koşullarını sağlamanız gerekir.",
+      "kime": "Yatay geçiş yapmak isteyenler",
+      "alinti": "derslerinin tümünü başarmış ve ilgili enstitünün asgari başvuru koşullarını sağlamış olması gerekir.",
+      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Yatay geçiş başvurunuzu geçmek istediğiniz enstitünün müdürlüğüne yaparsınız.",
+      "sure": "en geç ders kayıtlarından on gün öncesine kadar",
+      "kime": "Yatay geçiş yapmak isteyenler",
+      "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir.",
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/7",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yatay geçişte not dökümünüz ve ders içerikleriniz incelenir; anabilim dalı gerekli görürse programa uyum için ek ders almanızı önerebilir.",
+      "kime": "Yatay geçiş yapanlar",
+      "alinti": "Yatay geçiş için başvuran öğrencinin not dökümü ve ders içerikleri, ilgili ana bilim/ana sanat dalı başkanlığı tarafından değerlendirilir. Ana bilim/ana sanat dalı başkanlığı gerekli görmesi halinde ilgili öğrencinin müracaat ettiği programa intibakı için ek dersler almasını önerebilir.",
+      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/7",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Yatay geçişiniz ancak ilgili enstitü yönetim kurulunun kararıyla kesinleşir.",
+      "kime": "Yatay geçiş yapanlar",
+      "alinti": "Yatay geçiş işlemi, ilgili enstitü yönetim kurulu kararı ile kesinleşir.",
+      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/8",
+      "duzey": ["yl"],
+      "tur": "hak",
+      "ne": "Tezsizde aldığınız dersler, anabilim dalı önerisi ve enstitü yönetim kurulu kararıyla tezli programın dersleri yerine sayılabilir.",
+      "kime": "Tezsizden tezli yüksek lisansa geçenler",
+      "alinti": "Bu durumda tezsiz yüksek lisans programında alınan dersler, ilgili ana bilim dalı başkanlığının önerisi ve enstitü yönetim kurulu kararıyla tezli yüksek lisans programındaki derslerin yerine sayılabilir.",
+      "gosterilmiyor": "tezsizden geçişte ders saydırma geçiş kararıyla birlikte yapılır; geçen sürenin sayıldığı azamiSure'de yazılı"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/8",
+      "duzey": ["yl"],
+      "tur": "yapmali",
+      "ne": "Tezli programa geçince bu programın zorunlu derslerini almak zorundasınız.",
+      "kime": "Tezsizden tezli yüksek lisansa geçenler",
+      "alinti": "Geçişi takiben öğrenci, tezli yüksek lisans programındaki zorunlu dersleri almak zorundadır.",
+      "gosterilmiyor": "tezli programın zorunlu dersleri her öğrenci için dersSayisi'nda yazılı; geçen öğrenciye ayrı bir sayı getirmiyor"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "35/8",
+      "duzey": ["yl"],
+      "tur": "sonuc",
+      "ne": "Tezsizde geçirdiğiniz süre tezli programdaki sürenizden sayılır.",
+      "kime": "Tezsizden tezli yüksek lisansa geçenler",
+      "alinti": "Tezsiz yüksek lisans programında geçirilen süreler, tezli yüksek lisans programındaki sürelere sayılır.",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Türkçe hazırlıktan muaf olmak için C1, derslere başlayabilmek için en az B2 düzeyinde Türkçe yeterlik belgesi sunmanız gerekir.",
+      "kime": "Türkçe programlardaki yabancı uyruklu öğrenciler",
+      "alinti": "a) Türkçe hazırlık eğitiminden muaf tutulmaları için C1, derslere başlayabilmeleri için ise en az B2 düzeyinde Türkçe bildiklerini gösteren Türkçe yeterlik belgesi ibraz etmeleri gerekmektedir.",
+      "gosterilmiyor": "derslere başlamadan sunulan Türkçe belgesi, kayıt aşamasının konusu; sonradan istenen C1 belgesi normalSure'de"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Türkçeniz B2 ise \"şartlı muaf\" sayılır, C1 düzeyini gösteren Türkçe yeterlik belgesini sonradan sunarsınız.",
+      "sure": "en geç 1 (bir) öğretim yılı içinde",
+      "kime": "Türkçe programlardaki yabancı uyruklu öğrenciler, B2 düzeyinde olanlar",
+      "alinti": "b) B2 düzeyindeki adaylar/öğrenciler Türkçe hazırlık eğitiminden “şartlı muaf” sayılırlar. Bu öğrencilerin en geç 1 (bir) öğretim yılı içerisinde C1 seviyesinde Türkçe bildiklerini gösteren Türkçe yeterlik belgesini ibraz etmeleri gerekir.",
+      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Muafiyet belgenizi Yunus Emre Enstitüsünden ya da YÖK'e bağlı üniversitelerin Türkçe öğretim merkezlerinden, son iki yıl içinde almış olmanız gerekir.",
+      "sure": "son 2 (iki) yıl içinde alınmış",
+      "kime": "Türkçe programlardaki yabancı uyruklu öğrenciler",
+      "alinti": "c) Türkçe hazırlık eğitiminden muaf tutulmak için ibraz edilecek belgelerin Yunus Emre Enstitüsü veya Yükseköğretim Kurulu (YÖK)’na bağlı üniversitelerin Türkçe öğretim merkezlerinden son 2 (iki) yıl içerisinde alınmış olması gerekmektedir.",
+      "gosterilmiyor": "belgenin nereden alınacağı; dar grup, C1 belgesi zorunluluğu normalSure'de ve belgeyi enstitü ister"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Türkçe belgenizin aslını ya da doğrulama kodlu kopyasını sunarsınız; belge ATATÖMER tarafından değerlendirilip onaylanır.",
+      "kime": "Türkçe programlardaki yabancı uyruklu öğrenciler",
+      "alinti": "Adaylar tarafından aslı veya üzerinde doğrulama kodu bulunan kopyası ibraz edilecek olan belgelerin Atatürk Üniversitesi Türkçe Öğretimi Uygulama ve Araştırma Merkezi (ATATÖMER) tarafından değerlendirilmesi ve geçerliğinin onaylanması gerekmektedir.",
+      "gosterilmiyor": "belgenin sunulma ve onay usulü; dar grup, C1 belgesi zorunluluğu normalSure'de"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Türkçe hazırlıktan muaf değilseniz Türkçenizi geliştirip belge getirmeniz için bir öğretim yılı süre tanınır; bu süre azami sürenize katılmaz.",
+      "sure": "1 (bir) öğretim yılı",
+      "kime": "Türkçe programlardaki yabancı uyruklu öğrenciler",
+      "alinti": "ç) Türkçe hazırlık eğitiminden muaf olamayan adaylar/öğrenciler Türkçe öğrenmek ve geçerli bir Türkçe yeterlik belgesi getirmek üzere 1 (bir) öğretim yılı Türkçe düzeyini geliştirebilmesi için süre tanınır ve bu süre ilgili programın azami süresine dâhil edilmez.",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Liseyi Türkiye'de MEB'e bağlı örgün bir okulda bitirdiyseniz Türkçe yeterlik belgesi sunmanız gerekmez.",
+      "kime": "Türkçe programlardaki yabancı uyruklu öğrenciler",
+      "alinti": "d) Lise öğrenimini Türkiye’de Millî Eğitim Bakanlığına bağlı örgün eğitim kurumlarında tamamlayan adaylar/öğrenciler ile ön lisans",
+      "gosterilmiyor": "Türkçe belgesinden bağışıklık, derslere başlamadan belgelenen kayıt aşaması konusu"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Türkiye'de tamamen Türkçe bir bölümden mezunsanız ve bunu diploma ile not dökümüyle belgelerseniz Türkçe yeterlik belgesi sunmanız gerekmez; lise istisnasında da aynı belgeler istenir.",
+      "kime": "Türkçe programlardaki yabancı uyruklu öğrenciler",
+      "alinti": "ön lisans, lisans ya da lisansüstü öğrenimini Türkiye’de, öğretim dili tamamen Türkçe olan bölümlerde tamamlayan adaylar/öğrenciler durumlarını diploma ve not dökümü ile belgelendirdikleri takdirde Türkçe yeterlik belgesi sunmaları gerekmez.",
+      "gosterilmiyor": "Türkçe belgesinden bağışıklık, derslere başlamadan belgelenen kayıt aşaması konusu"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Diploma denkliğiniz YÖK kararlarına aykırı bulunursa ilişiğiniz kesilir; mezun olduysanız diplomanız iptal edilir.",
+      "sonuc": "İlişiğiniz kesilir ya da diplomanız iptal edilir.",
+      "kime": "Yabancı uyruklular ve lisansının tamamını yurt dışında bitirenler",
+      "alinti": "Lisans veya yüksek lisans diplomalarının denkliğinde YÖK tarafından alınan kararlar uygulanır. Bu kararlara aykırı bir durumun belirlenmesi hâlinde programa devam eden öğrencilerin ilişikleri kesilir, mezun olanların da diplomaları iptal edilir.",
+      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Anabilim dalının görüşüyle bilimsel hazırlık programına alınabilirsiniz.",
+      "kime": "Yabancı uyruklular ve lisansının tamamını yurt dışında bitirenler",
+      "alinti": "Bu öğrenciler, ilgili ana bilim/ana sanat dalının görüşü doğrultusunda bilimsel hazırlık programına tabi tutulabilir.",
+      "gosterilmiyor": "hazırlığın kime uygulanacağı kabulde belirlenir ve bildirilir; alınan öğrencinin kuralları azamiSure'de"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Kaydınız önce geçici yapılır; mezun olduğunuz kurumun denkliğini YÖK kabul edince kesinleşir, etmezse enstitüyle ilişiğiniz kesilir.",
+      "sonuc": "Enstitüyle ilişiğiniz kesilir.",
+      "kime": "Yabancı uyruklular ve lisansının tamamını yurt dışında bitirenler",
+      "alinti": "Bu öğrencilerin mezun oldukları yükseköğretim kurumunun YÖK tarafından denkliği kabul edildikten sonra kesin kayıtları yapılır, aksi takdirde adayların ilgili enstitü ile ilişikleri kesilir.",
+      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "36/9",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Çift uyrukluysanız öğreniminiz boyunca programa hangi uyrukla yerleştiyseniz ona göre işlem görürsünüz.",
+      "kime": "Çift uyruklular",
+      "alinti": "Bu adayların öğrenim süreçleri programa hangi uyrukla yerleştirilmiş ise o uyruğa bağlı olarak yürütülür.",
+      "gosterilmiyor": "hücresi yok: çift uyrukluğun kayıtta seçilmesi, kabul aşamasının konusu"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/2",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersi ders döneminizde almanız zorunludur.",
+      "sure": "ders dönemi içerisinde",
+      "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin yüksek lisans veya doktora ya da sanatta yeterlik eğitimi sırasında ders dönemi içerisinde alınması zorunludur.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/3",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "İkinci tez danışmanınız adına uzmanlık alan dersi açılamaz.",
+      "alinti": "İkinci tez danışmanı adına uzmanlık alan dersi açılamaz.",
+      "gosterilmiyor": "ikinci danışman adına ders açılmaması kurumun ders açma kuralı; öğrenciden bir işlem istemez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/4",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Enstitü müdürlüğünün verdiği dersler kredinize, AKTS'nize ve asgari ders sayınıza sayılır.",
+      "alinti": "Enstitü Müdürlüğü tarafından verilen dersler; kredi hesaplanmasında, AKTS hesabında ve asgari ders sayısında dikkate alınır.",
+      "gosterilmiyor": "enstitü derslerinin sayılması olağan durum; öğrencinin alacağı ders ve kredi sayısını değiştirmez"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Muafiyet isteğiniz dersin kredisi/saati, adı ve içeriği yönünden değerlendirilir, enstitü yönetim kurulunca karara bağlanır.",
+      "alinti": "Ders muafiyeti talepleri, dersin kredisi/saati, dersin adı ve ders içeriği bakımından ilgili ana bilim dalı başkanlığı tarafından değerlendirilir ve Enstitü Yönetim Kurulunca karara bağlanır.",
+      "gosterilmiyor": "muafiyet isteğini değerlendirme ölçütleri kurumun işi; öğrencinin başvurusu ve not sınırı dersSayisi'nda"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Muaf tutulduğunuz dersin notu üniversitenin harf notuna çevrilip not dökümünüze işlenir.",
+      "alinti": "Muafiyeti kabul edilen ders ve/veya derslerin başarı notları Üniversitede uygulanan harf notlarına çevrilerek not döküm belgelerine işlenir.",
+      "gosterilmiyor": "muaf dersin notunu kurum çevirip işler; öğrencinin başvurusu dersSayisi'nda"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/5",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapamaz",
+      "ne": "Seminer dersi ve yeterlik sınavı için muafiyet alamazsınız.",
+      "alinti": "Seminer dersi ile yeterlik sınavı için muafiyet uygulanmaz.",
+      "hucre": ["seminer.dr", "seminer.drl", "seminer.yl", "yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Gerekçenizi yazarak danışman değişikliği isteyebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun kararı gerekir. Danışmanınız da isteyebilir.",
+      "alinti": "b) Danışman değişikliği, danışmanın ve/veya öğrencinin gerekçeli talebi ve ana bilim/ana sanat dalı akademik kurulunun önerisi, enstitü yönetim kurulu kararı ile yapılabilir.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl", "danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Danışmanlıkta aksaklık belgeyle saptanırsa enstitü yönetim kurulu, başkanlığın görüşünü alarak danışmanınızı değiştirebilir.",
+      "alinti": "Somut bilgi ve belgelere dayalı olarak bu faaliyetlerdeki aksaklıkların ilgili enstitü müdürlüğünce tespiti hâlinde ana bilim/ana sanat dalı başkanlığının görüşü alınarak öğrencinin tez danışmanı, ilgili enstitü yönetim kurulu tarafından değiştirilebilir.",
+      "gosterilmiyor": "aksaklıkta danışmanı değiştirmek enstitünün yetkisi; öğrencinin kendi isteme hakkı danismanAtama'da"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Danışmanınız ayrılır ya da emekli olursa, tez öneriniz yönetim kurulunca onaylanmışsa danışmanlığı süreç bitene kadar sürer.",
+      "alinti": "c) Üniversite kadrosundan ayrılan veya emekli olan öğretim üyelerinin başlamış olan tez danışmanlıkları tez önerisinin Enstitü Yönetim Kurulu tarafından onaylanmış olması kaydıyla süreç tamamlanıncaya kadar devam eder.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl", "danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Ayrılan ya da emekli olan danışmanınız devam etmek istemezse size akademik kurulun önerisi ve yönetim kurulunun onayıyla yeni bir danışman atanır.",
+      "alinti": "devam etmek istememesi durumunda, ilgili öğrenciye ana bilim/ana sanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile yeni bir danışman atanır.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl", "danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Danışmanınız istifa ederek ayrılırsa danışmanlığı sona erer ve size yeni bir danışman atanır.",
+      "alinti": "ç) Üniversite kadrosundan istifa ederek ayrılan öğretim üyelerinin lisansüstü danışmanlıkları sona erer. İlgili öğrenciye ana bilim/ana sanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile yeni bir danışman atanır.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl", "danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "İstifa eden danışmanınızla tezi sürdürmek için ikinizin de isteğini enstitü müdürlüğüne yazılı bildirmesi gerekir; kararı müdürlük verir.",
+      "alinti": "Ancak yürütülmekte olan tezler için ilgili öğrenci ve önceki danışmanın tezi birlikte yürütme taleplerini enstitü müdürlüğüne yazılı olarak bildirmeleri durumunda süreç ilgili Müdürlük tarafından yürürlükteki mevzuat çerçevesinde değerlendirilerek karara bağlanır.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl", "danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "hak",
+      "ne": "Danışmanınız üç ay ya da daha uzun görevlendirilirse, tez aşamasındaysanız ikinizin isteği ve yönetim kurulu kararıyla danışmanlık sürdürülebilir.",
+      "kime": "Tez aşamasındaki öğrenciler",
+      "alinti": "d) Öğretim üyesinin yurt içinde veya yurt dışında uzun süreli (üç ay veya daha fazla) görevlendirilmesi durumunda tez aşamasındaki öğrencinin ve danışmanının talep etmesi hâlinde 3. aydan sonra ücret ödenmeksizin Enstitü Yönetim Kurulu kararıyla danışmanlıkları devam ettirilebilir.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl", "danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/6",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Birinci dereceden akrabanız danışmanınız olamaz, sınav jürinizde ve tez izleme komitenizde yer alamaz.",
+      "alinti": "e) Öğrenci ile birinci dereceden akrabalık ilişkisi olanlar, ilgili öğrencinin danışmanı olamaz, sınav jürilerinde ve tez izleme komitesinde görev alamazlar.",
+      "hucre": ["danismanAtama.dr", "danismanAtama.drl", "danismanAtama.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/7",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Jürili sınav ve etkinlikleriniz çevrim içi, hibrit ya da yüz yüze yapılabilir.",
+      "alinti": "Jüri oluşturularak gerçekleştirilen etkinlik ve sınavlar çevrim içi, hibrit (çevrim içi/yüz yüze) veya yüz yüze a yapılabilir.",
+      "gosterilmiyor": "savunmanın çevrim içi ya da yüz yüze olması öğrenciye bildirilir; ikisi de geçerli, hak kaybı doğurmaz"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/7",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Jürili sınav ve etkinlikleriniz her durumda sisteme bağlı video konferans yazılımıyla kayda alınır.",
+      "alinti": "Fakat her durumda etkinlik ve sınavlar Öğrenci Bilgi Sistemi’ne (OBS) entegre video konferans yazılımı kullanılarak kayıt altına alınır.",
+      "gosterilmiyor": "kayda alma kurumun işi; öğrenciden bir işlem istemez ve metin bir seçenek tanımıyor"
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/11",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "yapmali",
+      "ne": "Zorunlu kredi karşılığı en az bir Enstitü Çekirdek (EÇ) dersi ve en az iki Bilim Dalı Çekirdek (BDÇ) dersi almanız zorunludur.",
+      "alinti": "Bu kapsamda her öğrencinin zorunlu kredi karşılığı en az bir EÇ dersi ve en az iki BDÇ dersi alması zorunludur.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    },
+    {
+      "kaynak": "atauni-uygulama-esaslari",
+      "parca": "37/11",
+      "duzey": ["yl", "dr", "drl"],
+      "tur": "sonuc",
+      "ne": "Enstitü kurulu almanız gereken zorunlu ders sayısını artırabilir.",
+      "alinti": "Bu kapsamda zorunlu kredi karşılığı alınması gereken zorunlu ders sayıları enstitü kurulları tarafından artırılabilir.",
+      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+    }
+  ]
+}

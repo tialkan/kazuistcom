@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import tr from '@kazuist/i18n/tr/kazu-konu.json';
-import { yeniYolculuk } from '../../../_cekirdek/yolculuk.ts';
+import { siradakiEkran } from '../../../_cekirdek/yol-sorusu.ts';
+import { konusuzYaz, yeniYolculuk } from '../../../_cekirdek/yolculuk.ts';
 import {
   AYRI_ANAHTARI,
   ADAYLAR,
@@ -316,11 +317,15 @@ describe('the other answers go to the road map', () => {
       { alan: 'gozlem', metin: 'Şaşırtan.\nAnlaşılamayan.' },
       { alan: 'yakin', metin: 'B (2098).' },
       { alan: 'kaynak', metin: 'Arşiv.' },
+      // For a possible advisor, in the student's own words; with an advisor there is nobody to write it for.
+      { alan: 'ozet', metin: 'Soru?\nŞaşırtan.\nAnlaşılamayan.\nArşiv.' },
     ]);
+    const danismanli = { ...y(), tamam: { danisman: true as const } };
+    expect(aktarilacak(aday, danismanli).map((x) => x.alan)).not.toContain('ozet');
     // Whose problem it is and the time have no place there.
     expect(JSON.stringify(aktarilacak(aday, y()))).not.toMatch(/Öğretmenin|Altı ay/);
     const dolu = y({ 'konu.gozlem': 'Benim cümlem.', 'konu.yakin': '  ' });
-    expect(aktarilacak(aday, dolu).map((x) => x.alan)).toEqual(['soru', 'yakin', 'kaynak']);
+    expect(aktarilacak(aday, dolu).map((x) => x.alan)).toEqual(['soru', 'yakin', 'kaynak', 'ozet']);
   });
   it('names the places that keep an older text, and only those', () => {
     const a = {
@@ -344,10 +349,14 @@ describe('the other answers go to the road map', () => {
       'konu.gozlem': 'Şaşırtan.\nAnlaşılamayan.',
       'konu.yakin': 'B (2098).',
       'konu.kaynak': 'Yeni yazdım.',
+      'danisman.ozet': 'Soru?\nŞaşırtan.\nAnlaşılamayan.\nArşiv.',
     });
+    // "What are you curious about?" is behind a student who has found a topic: the next job is a possible advisor.
+    const konusuz = { ...konusuzYaz(yeniYolculuk('yl', 1), true), alanlar: {} };
+    expect(siradakiEkran('danisman', aktar(konusuz, aktarilacak(aday, konusuz))).id).toBe('hocalar');
     const d = sahteDepo({ [YOL]: JSON.stringify(y({ 'konu.soru': 'Eski?' })) });
     const oburleri = bosaGidecek(aday, d);
-    expect(oburleri.map((x) => x.alan)).toEqual(['gozlem', 'yakin', 'kaynak']);
+    expect(oburleri.map((x) => x.alan)).toEqual(['gozlem', 'yakin', 'kaynak', 'ozet']);
     expect(cevaplariYaz(oburleri, d)).toBe(true);
     expect(d.getItem(YOL)).toContain('Eski?');
     expect(bosaGidecek(aday, d)).toEqual([]);
@@ -356,7 +365,9 @@ describe('the other answers go to the road map', () => {
   it('names the places as the road map does', () => {
     const { alan } = tr.yol.aktar;
     for (const k of ['soru', ...Object.keys(KARSILIK)] as const)
-      expect(alan[k as keyof typeof alan]).toBe(kazu.yol.asama.konu.alan[k as keyof typeof alan].etiket);
+      expect(alan[k as keyof typeof alan]).toBe(
+        kazu.yol.asama.konu.alan[k as 'soru' | keyof typeof KARSILIK].etiket,
+      );
   });
   it('keeps the choice of a student without a road map until it is taken or refused', () => {
     const d = sahteDepo();

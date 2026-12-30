@@ -1,10 +1,10 @@
 ---
-title: Hukuki uyarı ve künye
+title: Künye ve iletişim
 slug: uyari
 route: /hukuki/uyari
 lang: tr
 binding: true
-version: 2026-12-30.1
+version: 2026-12-30.2
 date: 2026-12-30
 status: taslak
 ---

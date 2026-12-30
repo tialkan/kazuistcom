@@ -1,6 +1,6 @@
 # İstek: Kazu yorumu kapatılınca kalan yerler
 
-Durum: açık.
+Durum: koddaki iş bitti; kalan satırlar yalnız yorumun kapatılacağı gün uygulanır.
 
 1. İsteyen: yz-gecidi, dal `yz-gecidi/ilk-olcum`, 30 Aralık 2026.
 2. Gerekçe: `KAZUIST_KAZU_YORUM=0` (ADR-0049, değişiklik notu) yorum bölümünü, saklı yorumları ve hesapsız yayında
@@ -9,26 +9,15 @@ Durum: açık.
 4. Geriye uyumluluk: ayar boşken hiçbir şey değişmez.
 5. Aciliyet: ayar bugün boş (açık). İstekler, yorumun kapatılabileceği günden (site arama motorlarına açılmadan önce) önce işlenmeli.
 
-## tez-danismani
+## tez-danismani, orkestra: yapıldı (30 Aralık 2026, dal tez-danismani/kurum-kurallari)
 
-| Yer | Ayar `0` iken bugün | İstenen |
-|---|---|---|
-| `packages/i18n/tr/kazu.json`, `tanitim.nerede.metin` | "Kazu'nun yorumunu almak için kendi OpenRouter anahtarınızı kullanırsınız ..." yazar | Yorum cümlesi yalnız ayar açıkken basılsın |
-| `packages/i18n/tr/kazu.json`, `sor.sinir` | Kullanılmıyor: sözünü "deneme" etiketi söylüyor (`byok.json`, `deneme`) | Silinsin |
-
-## orkestra (sahibi yazılı olmayan yollar)
-
-| Yer | Ayar `0` iken bugün | İstenen |
-|---|---|---|
-| `apps/web/src/app/page.tsx`, `ortak.anahtarsiz` | "Yapay zekâ yorumu isteğe bağlıdır; kendi OpenRouter anahtarınızla çalışır" yazar | İkinci cümle yalnız ayar açıkken basılsın |
-
-`docs/sahiplik.md`'ye `kazu/layout.tsx` ve `kazu/_bilesen/yorum-acik.tsx` için satır (öneri: tez-danismani).
+`kazu.json` `tanitim.nerede.yorum` ve `ortak.json` `yorumAnahtari` yalnız `kazuYorumuAcik()` iken basılır (`kazu/page.tsx`, `app/page.tsx`);
+`sor.sinir` silindi.
 
 ## on-yuz, seo, hukuk-uyum
 
 | Yer | Söz | İstenen |
 |---|---|---|
-| `packages/i18n/tr/ortak.json`, `fiyatlar.kapali.aciklama` (sayfa açıklaması) | "Yapay zekâ yorumu isteğe bağlıdır ve kendi OpenRouter anahtarınızla çalışır." | Ayar kapalıyken basılmasın. Sayfadaki bölüm ve düğme bu dalda kalktı |
 | `apps/web/public/llms.txt`, "Fiyatlar" satırı ve "Kazu adlı yardımcı" maddesi | Yorumun var olduğunu söyler | Kapatma günü iki satır çıkar |
 | `content/hukuki/tr/gizlilik.md` ve `yapay-zeka.md`, anahtarı silme cümleleri | "Kendi YZ anahtarınız" sayfasını (`/hesap/yz-anahtari`) gösterir | Kapatma günü sayfa 404 verir; "sekmeyi kapatın" yeterlidir. Metin elle güncellenir |
 

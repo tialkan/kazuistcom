@@ -9,7 +9,6 @@ import {
   type AsamaId,
   type Duzey,
 } from '../_cekirdek/yolculuk.ts';
-import { kurumVerisi, type KurumVerisi } from './kurum.ts';
 
 /** What the setup asks at one level of study. */
 interface DuzeySorusu {
@@ -30,8 +29,6 @@ export interface KurVerisi {
   duzeyler: readonly DuzeySorusu[];
   enCokSayilmayan: number;
   disiplin: { etiket: string; yok: string; ipucu: string; secenek: readonly (readonly [Disiplin, string])[] };
-  /** Null until the data about the universities are here: the questions are not asked then. */
-  kurum: KurumVerisi | null;
 }
 
 /**
@@ -66,6 +63,5 @@ export function kurVerisi(): KurVerisi {
       ipucu: D.ipucu,
       secenek: DISIPLINLER.map((d) => [d, D.ad[d]] as const),
     },
-    kurum: kurumVerisi(),
   };
 }

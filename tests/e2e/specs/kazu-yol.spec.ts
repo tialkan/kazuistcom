@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { axeGate, WIDTHS } from './_axe.ts';
+import { parcalar } from './_docx.ts';
 import { geriGelecek } from './_kazu-depo.ts';
 import {
   asamaAc,
@@ -49,23 +51,25 @@ test('a new master’s student is led from the first stage to the topic', async 
   await tamamla(page);
   await haritaya(page);
   await expect(simdi(page)).toContainText('Tez konusu ve araştırma sorusu');
-  await expect(simdi(page)).toContainText('Konunuz hangi sorundan çıkıyor?');
+  // The topic is known, so the first question is the research question.
+  await expect(simdi(page)).toContainText('Tek cümleyle neyi soruyorsunuz?');
 
   // One tap leads to the question, and what is written there does the job.
   const git = page.getByRole('button', { name: 'Bu işe git' });
   await git.click();
-  await expect(page.getByRole('heading', { level: 2, name: /Konunuz hangi sorundan/ })).toBeFocused();
-  await page.getByLabel('Hangi sorun dikkatinizi çekti?').fill('İki karar çelişiyor.');
+  await expect(page.getByRole('heading', { level: 2, name: /Tek cümleyle neyi/ })).toBeFocused();
+  await page.getByLabel('Araştırma sorunuz').fill('Yeterli mi?');
   await page.getByRole('button', { name: 'Kaydet, sıradaki soru' }).click();
-  await expect(page.getByLabel('Araştırma sorunuz')).toBeInViewport();
+  await expect(page.getByLabel('Hangi sorun dikkatinizi çekti?')).toBeInViewport();
   // Also from another stage.
   await soruAc(page, /Dersler ve seminer/);
   await haritaya(page);
-  await expect(simdi(page)).toContainText('Tek cümleyle neyi soruyorsunuz?');
+  await expect(simdi(page)).toContainText('Konunuz hangi sorundan çıkıyor?');
   await git.click();
-  await page.getByLabel('Araştırma sorunuz').fill('Yeterli mi?');
+  await page.getByLabel('Hangi sorun dikkatinizi çekti?').fill('İki karar çelişiyor.');
   await page.reload();
-  await expect(page.getByLabel('Araştırma sorunuz')).toHaveValue('Yeterli mi?');
+  await expect(page.getByLabel('Hangi sorun dikkatinizi çekti?')).toHaveValue('İki karar çelişiyor.');
+  await page.getByRole('button', { name: 'Kaydet, sıradaki soru' }).click();
   await listeyeGec(page);
   await expect(page.getByRole('checkbox', { name: /Alanınızda birbiriyle çelişen/ })).toBeChecked();
 });
@@ -324,7 +328,23 @@ test('a doctoral student gets the proposal date and a Word file of the proposal'
   await page.getByLabel('Araştırmanın amacı').fill('Bir amaç.');
   const indirme = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Word olarak indir' }).click();
-  expect((await indirme).suggestedFilename()).toMatch(/\.docx$/);
+  const dosya = await indirme;
+  expect(dosya.suggestedFilename()).toMatch(/\.docx$/);
+  // What the advisor looks for first; an empty one is said to be empty.
+  const oku = async (d: typeof dosya) =>
+    parcalar(readFileSync(await d.path())).get('word/document.xml') ?? '';
+  const bos = await oku(dosya);
+  expect(bos.indexOf('Araştırma sorusu yazılmadı.')).toBeGreaterThan(-1);
+  expect(bos.indexOf('Araştırma sorusu yazılmadı.')).toBeLessThan(bos.indexOf('Araştırmanın amacı'));
+  await asamaAc(page, /Tez konusu ve araştırma sorusu/);
+  await page.getByLabel('Araştırma sorunuz', { exact: true }).fill('Denetim başarıyı etkiler mi?');
+  await asamaAc(page, /Tez önerisi savunması/);
+  const ikinci = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Word olarak indir' }).click();
+  const dolu = await oku(await ikinci);
+  expect(dolu).not.toContain('Araştırma sorusu yazılmadı.');
+  expect(dolu.indexOf('Denetim başarıyı etkiler mi?')).toBeGreaterThan(-1);
+  expect(dolu.indexOf('Denetim başarıyı etkiler mi?')).toBeLessThan(dolu.indexOf('Araştırmanın amacı'));
 });
 
 test('a master’s student writes the proposal on the institute’s terms, without a date of ours', async ({
@@ -498,7 +518,7 @@ for (const w of WIDTHS)
     await haritayiCikar(page);
     const enAz = async (ad: string) =>
       expect((await page.getByRole('button', { name: ad }).boundingBox())?.height).toBeGreaterThanOrEqual(44);
-    for (const ad of ['Düzeltme listesini aç', 'Düzeltme aldım']) await enAz(ad);
+    for (const ad of ['Düzeltme listesini aç', 'Benden değişiklik istendi']) await enAz(ad);
     await simdi(page).screenshot({ path: info.outputPath(`simdi-${w}.png`) });
     await simdikiAsama(page);
     await page.getByRole('checkbox', { name: /İnsandan/ }).check();

@@ -21,7 +21,7 @@ for (const [ad, width, height, gok, dag] of [
   ['a phone on its side', 667, 375, '/karsilama/gok.webp', '/karsilama/dag.avif'],
   ['a desk', 1440, 900, '/karsilama/gok.webp', '/karsilama/dag.avif'],
 ] as const)
-  for (const yol of ['/', '/lansman'])
+  for (const yol of ['/'])
     test(`${yol} on ${ad} downloads one sky, once`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       const { hepsi, once } = await indirilen(page, yol);
@@ -33,7 +33,7 @@ for (const [ad, width, height, gok, dag] of [
     });
 
 test('the mountain stands in the same place whichever file it comes from', async ({ page }) => {
-  for (const yol of ['/', '/lansman'])
+  for (const yol of ['/'])
     for (const [width, height, dosya] of [
       [375, 667, 'dag-dar.avif'],
       [430, 932, 'dag-dar.avif'],

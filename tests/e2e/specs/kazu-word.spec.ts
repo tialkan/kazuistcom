@@ -242,7 +242,6 @@ test('two devices open an account draft from before paragraph ids and neither is
     .toContain('"version":2');
 
   await ikinci.reload();
-  await ikinci.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
   await expect(metin(ikinci)).toContainText('Yeni cümle.');
   for (const p of [page, ikinci]) await expect(soru(p)).toBeHidden();
   await ikinci.context().close();

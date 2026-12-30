@@ -1,7 +1,8 @@
 {
   "marka": "Kazuist",
   "amac": "Tezinizde sıradaki işi görün, metninizi kendiniz yazın, Kazu yazdıklarınızı sorgulasın.",
-  "anahtarsiz": "Yol haritası ve yazım masası ücretsizdir, anahtar istemez. Yapay zekâ yorumu isteğe bağlıdır; kendi OpenRouter anahtarınızla çalışır.",
+  "anahtarsiz": "Yol haritası ve yazım masası ücretsizdir, anahtar istemez.",
+  "yorumAnahtari": "Yapay zekâ yorumu isteğe bağlıdır; kendi OpenRouter anahtarınızla çalışır.",
   "paylasim": {
     "kartAlt": "Kazuist adı ve amaç cümlesi",
     "notlar": {
@@ -108,7 +109,8 @@
       "4": "20 kredinin üstündeki işlemlerde önce onayınız istenir."
     },
     "kapali": {
-      "aciklama": "Kazuist'te yol haritası, yazım masası ve rehberler ücretsizdir. Yapay zekâ yorumu isteğe bağlıdır ve kendi OpenRouter anahtarınızla çalışır.",
+      "aciklama": "Kazuist'te yol haritası, yazım masası ve rehberler ücretsizdir.",
+      "aciklamaYorum": "Yapay zekâ yorumu isteğe bağlıdır ve kendi OpenRouter anahtarınızla çalışır.",
       "ucretsizBaslik": "Ücretsiz olan",
       "ucretsiz": {
         "1": "Tez yol haritası: aşamalar, sıradaki iş, kontrol listeleri",
@@ -162,18 +164,6 @@
       "kosullar": "Koşullar",
       "cerezler": "Çerezler",
       "kunye": "Künye ve iletişim"
-    },
-    "lansman": {
-      "baslik": "Kazuist lansmanı 12 Aralık'ta",
-      "aciklama": "Kazuist 12 Aralık 2026'da saat 12.12'de açılıyor. Geri sayımı buradan izleyebilirsiniz.",
-      "ust": "Lansman, saat 12.12",
-      "tarih": "12.12'de",
-      "gun": "gün",
-      "saat": "saat",
-      "dakika": "dakika",
-      "saniye": "saniye",
-      "bitti": "Kazuist yayında",
-      "geri": "Karşılama sayfasına dön"
     },
     "yazilar": {
       "1": "Tez",

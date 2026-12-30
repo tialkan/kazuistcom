@@ -14,7 +14,9 @@ const f = t.fiyatlar;
 
 export const generateMetadata = (): Metadata => ({
   title: f.baslik,
-  description: odemeAcik() ? f.aciklama : f.kapali.aciklama,
+  description: odemeAcik()
+    ? f.aciklama
+    : [f.kapali.aciklama, ...(kazuYorumuAcik() ? [f.kapali.aciklamaYorum] : [])].join(' '),
 });
 
 /**
@@ -35,7 +37,11 @@ function SatisKapali() {
     <div className="sayfa">
       <header className="sayfa-ust">
         <h1>{f.baslik}</h1>
-        {yorum ? <p className="sayfa-ust__giris">{t.anahtarsiz}</p> : null}
+        {yorum ? (
+          <p className="sayfa-ust__giris">
+            {t.anahtarsiz} {t.yorumAnahtari}
+          </p>
+        ) : null}
       </header>
       <section aria-labelledby="ucretsiz">
         <h2 id="ucretsiz">{k.ucretsizBaslik}</h2>

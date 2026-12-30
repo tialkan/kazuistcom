@@ -59,4 +59,14 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // The images are built without `eval` (.dockerignore), and only their build would notice.
+    files: ['apps/**/*.{ts,tsx}', 'packages/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ regex: '(^|/)\\.\\./eval/', message: 'eval is not in the images.' }] },
+      ],
+    },
+  },
 );

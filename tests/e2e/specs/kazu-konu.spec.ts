@@ -174,15 +174,9 @@ test('the question goes to the road map when asked, and never over another one w
   await yaz.click();
   await sor.getByRole('button', { name: 'Yerine bunu yaz' }).click();
   await expect(page.getByText('Soru yol haritanıza yazıldı.')).toBeVisible();
-  // The other answers are shown first; saying no writes nothing.
-  const obur = page.getByRole('group', {
-    name: 'Öbür cevaplarınız da yol haritanızdaki boş yerlere yazılsın mı?',
-  });
-  await expect(obur).toContainText('sasirtan sözü?');
-  await expect(obur).not.toContainText('kim sözü?');
-  await obur.getByRole('button', { name: 'Yazma' }).click();
-  await expect(obur).toHaveCount(0);
-  await expect(yaz).toBeFocused();
+  // The same press takes the other answers to the places that were empty, and the page names them.
+  await expect(page.getByText(/^Öbür cevaplarınız da boş yerlere yazıldı: "Hangi sorun/)).toBeVisible();
+  await expect(yaz).toHaveClass(/kazu-birincil/);
   await page.locator('summary', { hasText: 'Ayrı kalan yazılar: 1' }).click();
   await expect(page.getByText('Eski soru?')).toBeVisible();
 
@@ -341,7 +335,7 @@ for (const width of WIDTHS)
     await expect(kutu(page)).toHaveValue('');
   });
 
-test('the other answers fill the empty places of the road map after they were shown, and no full one', async ({
+test('the other answers fill the empty places of the road map with the same press, and no full one', async ({
   page,
 }, info) => {
   await page.goto('/kazu/konu', HAZIR);
@@ -350,12 +344,9 @@ test('the other answers fill the empty places of the road map after they were sh
   await koy(page, YOL, { ...y, alanlar: { ...y.alanlar, 'konu.kaynak': 'Kendi kaynağım' } });
   await page.reload(HAZIR);
   await page.getByRole('button', { name: 'Bu soruyu yol haritama yaz' }).click();
-  const obur = page.getByRole('group', { name: /Öbür cevaplarınız/ });
-  await expect(obur.locator('dt')).toHaveCount(2);
-  await axeGate(page, info, 'answers offered');
-  expect(await kayit(page, YOL)).not.toContain('sasirtan sözü?');
-  await obur.getByRole('button', { name: 'Bunları yaz' }).click();
-  await expect(page.getByText('Cevaplarınız yol haritanıza yazıldı.')).toBeVisible();
+  await expect(page.getByText(/^Öbür cevaplarınız da boş yerlere yazıldı:/)).toBeVisible();
+  await expect(page.getByText(/^Dolu olduğu için değişmeyen: "Hangi kaynağa/)).toBeVisible();
+  await axeGate(page, info, 'answers written');
   const { alanlar } = JSON.parse(await kayit(page, YOL)) as { alanlar: Record<string, string> };
   expect(alanlar).toEqual({
     'konu.sinir': 'Yalnız bir okul',

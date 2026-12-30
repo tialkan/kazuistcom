@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ortak } from '@kazuist/i18n';
+import { kazuYorumuAcik } from './(kabuk)/_kabuk/yayin.ts';
 import { Sahne } from './_karsilama/Sahne.tsx';
 import { Yollar } from './_karsilama/Yollar.tsx';
 
@@ -13,8 +14,7 @@ export const metadata: Metadata = { title: { absolute: t.baslik }, description: 
 /**
  * Welcome screen: one scene, what Kazuist is, for whom and what works without a key on a slip of paper, and the way
  * in: the thesis journey, for a student with a topic and for one without; the desk is the second way. The shell is
- * hidden under the scene (karsilama.css), so the legal texts and the particulars stand at its foot. The countdown on /lansman is over and nothing links to it; what becomes of that page is
- * the owner's decision (docs/yol-haritasi.md, section 6).
+ * hidden under the scene (karsilama.css), so the legal texts and the particulars stand at its foot.
  */
 export default function Home() {
   return (
@@ -51,7 +51,9 @@ export default function Home() {
         <p>{t.soz.metin}</p>
         <p>{t.konu}</p>
         <Yollar metin={{ yollar: t.yollar, yol: t.yol, basla: t.basla, devam: t.devam }} />
-        <p className="kzw-anahtarsiz">{o.anahtarsiz}</p>
+        <p className="kzw-anahtarsiz">
+          {o.anahtarsiz} {kazuYorumuAcik() ? o.yorumAnahtari : null}
+        </p>
       </div>
     </Sahne>
   );

@@ -33,6 +33,18 @@ başlayan öğrenci o an ne yapacağını bu yığından kendisi bulmak zorunday
   yapay zekâsız çalışan kapalı bir "Takıldım" kutusu vardır. Kurulum da aynı ilkeyle ekran başına tek soru sorar.
 - Doktorada dersler bitmiş, yeterlik açıksa sıradaki aşama konu değil yeterliktir. Kayıt değişmez, yalnız sıra değişir.
 
+### Değişiklik, 30 Aralık 2026 (tez-danismani, ikinci yürüyüş)
+
+- Madde 4 bir kez daha daraldı: düğmenin adı "Benden değişiklik istendi" oldu; öneri aşamasından önce, tez kabul ya da reddedilince ve
+  listesi boşken görünmez. Aşama durumu sorulmamış eski kayıtta da aynı kural geçerlidir.
+- Neden ve bitiş ölçütü yalnız soru ekranındadır. Haritanın kartında soru, son süre ve düğme durur.
+- Jüri kararı bir dallanmadır: karar yok, kabul, düzeltme, ret. Son aşama yalnız kabulle biter; işaret tek başına yetmez. Düzeltmede
+  teslim ve savunma tarihiyle birlikte yeniden açılır, ikinci savunmanın kararı ayrıca sorulur.
+- En uzun süre bu yarıyıl doluyorsa ya da dolduysa ilk iş enstitüye gönderilecek sorudur; öğrenci sorduğunu söyleyince olağan iş döner.
+- İki ekran boyu sınırının istisnası jüri kararının ekranıdır. 375 px'te üniversite seçilmemişken kabul 683, düzeltme 1057, ret 1876 px'tir;
+  retteki sonuç, itiraz ve hazır sorular kapalı kutuya konmaz. Kuralı okunmuş on dokuz üniversitede, karar yazılınca açık gelen kural kartı
+  birincil düğmenin altına eklenir: kabul 1209 ile 2401, düzeltme 1583 ile 2650, ret 2246 ile 3469 px (30 Aralık 2026 ölçümü).
+
 ## Sonuçlar
 
 - Yeni soru `_cekirdek/yol-sorusu.ts`'e eklenir; `yol-sorusu.test.ts` her alanın ve işin bir ekranda olduğunu, beş ekran sınırını

@@ -70,7 +70,6 @@ test('a draft moves to another device; when both changed the student chooses and
 
   await oturum(page, 'sign-up', email, baseURL);
   await page.reload();
-  await page.getByRole('button', { name: 'Kaldığınız yerden devam edin' }).click();
   await sakla(page);
 
   const iki = await ikinciCihaz(browser, email, baseURL);

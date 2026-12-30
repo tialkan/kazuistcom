@@ -19,7 +19,7 @@ import {
   type Konum,
 } from '../_cekirdek/konu.ts';
 import type { Aktarim, YolSonucu } from '../_cekirdek/konu-yola.ts';
-import { AktarimListesi, Degismeyen } from './Aktarim.tsx';
+import { Degismeyen } from './Aktarim.tsx';
 import type { Degistir } from './KonuBulma.tsx';
 
 const A = tr.adaylar;
@@ -103,8 +103,8 @@ export function Adaylar({
               </label>
             ))}
           </fieldset>
-          <Word aday={aday} digerleri={kayit.adaylar.filter((a) => a !== aday)} />
           <Yola key={`${aday.id} ${cevabi(aday, 'soru')}`} aday={aday} degistir={degistir} />
+          <Word aday={aday} digerleri={kayit.adaylar.filter((a) => a !== aday)} />
         </>
       ) : (
         <p>{A.yok}</p>
@@ -146,7 +146,7 @@ function Word({ aday, digerleri }: { aday: Aday; digerleri: readonly Aday[] }) {
     <div>
       <button
         type="button"
-        className="kazu-birincil konu-ileri"
+        className="kazu-ikincil konu-ileri"
         aria-disabled={durum === 'hazirlaniyor'}
         onClick={() => void indir()}
       >
@@ -159,13 +159,16 @@ function Word({ aday, digerleri }: { aday: Aday; digerleri: readonly Aday[] }) {
   );
 }
 
-/** Hands the question over only when asked to, and asks again where the road map holds another one. */
+/**
+ * Hands the question over only when asked to, and asks again where the road map holds another one. The other answers go
+ * into the empty places with the same press, and the page shows what was written.
+ */
 function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
   const [sonuc, setSonuc] = useState<YolSonucu | { t: 'hata' } | null>(null);
-  /** The other answers with an empty place in the road map, shown before they are written. */
-  const [oburleri, setOburleri] = useState<readonly Aktarim[]>([]);
+  /** The other answers that found an empty place in the road map. */
+  const [yazilan, setYazilan] = useState<readonly Aktarim[]>([]);
   const [kalan, setKalan] = useState<readonly Aktarim['alan'][]>([]);
-  const [aktarildi, setAktarildi] = useState<'yazildi' | 'yazilamadi' | null>(null);
+  const [eksik, setEksik] = useState(false);
   const kutu = useRef<HTMLDivElement>(null);
   const dugme = useRef<HTMLButtonElement>(null);
   const soru = cevabi(aday, 'soru');
@@ -175,29 +178,26 @@ function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
   }, [dolu]);
   const yaz = async (gorulen: string | null) => {
     try {
-      const { bosaGidecek, doluKalan, soruyuYaz } = await import('../_cekirdek/konu-yola.ts');
+      const { bosaGidecek, cevaplariYaz, doluKalan, soruyuYaz } = await import('../_cekirdek/konu-yola.ts');
       const s = soruyuYaz(aday, gorulen, konular(), degistir);
       // Without a road map the choice is kept, and offered there once it is set up.
       degistir((k) => adaySec(k, s.t === 'yok' ? aday.id : null));
-      setOburleri(s.t === 'yazildi' || s.t === 'ayni' ? bosaGidecek(aday) : []);
-      setKalan(s.t === 'yazildi' || s.t === 'ayni' ? doluKalan(aday) : []);
-      setAktarildi(null);
+      const yazili = s.t === 'yazildi' || s.t === 'ayni';
+      const oburleri = yazili ? bosaGidecek(aday) : [];
+      setKalan(yazili ? doluKalan(aday) : []);
+      const oldu = !yazili || cevaplariYaz(oburleri);
+      setYazilan(oldu ? oburleri : []);
+      setEksik(!oldu);
       setSonuc(s);
     } catch {
       setSonuc({ t: 'hata' });
     }
     if (gorulen !== null) dugme.current?.focus();
   };
-  const oburleriniYaz = async () => {
-    const { cevaplariYaz } = await import('../_cekirdek/konu-yola.ts');
-    setAktarildi(cevaplariYaz(oburleri) ? 'yazildi' : 'yazilamadi');
-    setOburleri([]);
-    dugme.current?.focus();
-  };
   if (!soru) return <p className="kazu-soluk">{Y.sorusuz}</p>;
   return (
     <div>
-      <button ref={dugme} type="button" className="kazu-ikincil konu-ileri" onClick={() => void yaz(null)}>
+      <button ref={dugme} type="button" className="kazu-birincil konu-ileri" onClick={() => void yaz(null)}>
         {Y.yaz}
       </button>
       <div role="status" className="konu-bildirim">
@@ -207,21 +207,14 @@ function Yola({ aday, degistir }: { aday: Aday; degistir: Degistir }) {
         ) : sonuc?.t === 'yazildi' || sonuc?.t === 'ayni' ? (
           <a href="/kazu/yol">{Y.ac}</a>
         ) : null}
-        {aktarildi ? <p>{aktarildi === 'yazildi' ? Y.aktar.yazildi : Y.yazilamadi}</p> : null}
-        {oburleri.length ? null : <Degismeyen alanlar={kalan} />}
+        {eksik ? <p>{Y.oburleriYazilamadi}</p> : null}
+        {yazilan.length ? (
+          <p>
+            {Y.oburleriYazildi} {yazilan.map((x) => `"${Y.aktar.alan[x.alan]}"`).join(', ')}.
+          </p>
+        ) : null}
+        <Degismeyen alanlar={kalan} />
       </div>
-      {oburleri.length ? (
-        <AktarimListesi
-          baslik={Y.aktar.baslik}
-          liste={oburleri}
-          kalan={kalan}
-          onYaz={() => void oburleriniYaz()}
-          onBirak={() => {
-            setOburleri([]);
-            dugme.current?.focus();
-          }}
-        />
-      ) : null}
       {dolu !== null ? (
         <div ref={kutu} tabIndex={-1} role="group" aria-labelledby="konu-dolu" className="konu-is">
           <p id="konu-dolu">

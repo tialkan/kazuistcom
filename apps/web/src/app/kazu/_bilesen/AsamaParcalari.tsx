@@ -19,7 +19,7 @@ import {
   type AsamaId,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
-import { doldur, gun, maddeli, metin, type AlanMetni } from './asama-metni.ts';
+import { doldur, maddeli, metin, type AlanMetni } from './asama-metni.ts';
 import { KazuyaSor } from './KazuyaSor.tsx';
 import { YontemDegisti } from './Yontem.tsx';
 
@@ -159,9 +159,10 @@ export function AsamaKazu({ a, y, guncelle }: { a: AsamaId; y: Yolculuk; guncell
 }
 
 /** What the stage rests on. */
-export function Dayanak({ a }: { a: Asama }) {
+export function Dayanak({ a, y }: { a: Asama; y: Yolculuk }) {
   return (
     <p className="kazu-soluk">
+      {a.id === 'izinler' && veriKaynaklari(y).includes('insan') ? `${Y.izin.onamDayanak} ` : null}
       {a.id === 'veri'
         ? Y.veri.dayanak
         : a.kurum
@@ -180,8 +181,8 @@ export function Dayanak({ a }: { a: Asama }) {
 }
 
 /**
- * No data before the written permission: said in the stages where it could be forgotten, finished or not. `kisa`: the full
- * text stood on a screen before this one, so one line keeps saying it, with the way to the permissions.
+ * No data before the written permission: said in the stages where it could be forgotten, finished or not. `kisa`: one line,
+ * with the way to the permissions. The full text stands on the question about the approval.
  */
 export function IzinUyarisi({
   a,
@@ -199,11 +200,9 @@ export function IzinUyarisi({
     return (
       <p className="yol-izin-kisa" role="note">
         <strong>{Y.izin.kisa}</strong>{' '}
-        {a === 'izinler' ? null : (
-          <button type="button" className="kazu-metin-dugme" onClick={onIzinler}>
-            {Y.izin.git}
-          </button>
-        )}
+        <button type="button" className="kazu-metin-dugme" onClick={onIzinler}>
+          {Y.izin.git}
+        </button>
       </p>
     );
   return (
@@ -264,6 +263,9 @@ export function VeriKaynagi({
         <div role="status">{notlar}</div>
       )}
       <div role="status">
+        {soruda && izinEksik(y) ? <p className="yol-izin-kisa">{Y.izin.kaynakUyari}</p> : null}
+      </div>
+      <div role="status">
         <YontemDegisti y={y} />
       </div>
       {onSonraki && secili.includes('yayin') && y.tamam.izinler ? (
@@ -280,13 +282,12 @@ export function Tarih({
   etiket,
   deger,
   sonuc,
-  metin: m,
   onDegis,
 }: {
   etiket: string;
   deger: string;
+  /** What follows from the date, ready to read. */
   sonuc: string | null;
-  metin: string;
   onDegis: (v: string) => void;
 }) {
   return (
@@ -295,7 +296,7 @@ export function Tarih({
         <span>{etiket}</span>
         <input type="date" value={deger} onChange={(e) => onDegis(e.target.value)} />
       </label>
-      <p role="status">{sonuc ? doldur(m, { tarih: gun(sonuc) }) : null}</p>
+      <p role="status">{sonuc}</p>
     </div>
   );
 }

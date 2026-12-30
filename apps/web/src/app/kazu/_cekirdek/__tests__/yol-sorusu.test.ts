@@ -7,6 +7,8 @@ import {
   geriDon,
   isSirasi,
   izinCevapla,
+  konusuzYaz,
+  SAVUNMA_KARARLARI,
   savunmaKarariYaz,
   VERI_KAYNAKLARI,
   veriKaynagiIsaretle,
@@ -48,6 +50,10 @@ const hepsi: Yolculuk[] = DUZEYLER.flatMap((d) =>
       return v ? veriKaynagiIsaretle(y, v, true) : y;
     }),
   ),
+).concat(
+  DUZEYLER.map((d) => konusuzYaz(yeniYolculuk(d, 4), false)),
+  // Every decision of the jury has questions of its own.
+  DUZEYLER.flatMap((d) => SAVUNMA_KARARLARI.map((k) => savunmaKarariYaz(yeniYolculuk(d, 4), k))),
 );
 const ekran = (id: AsamaId, ad: string, y: Yolculuk) => {
   const e = sorular(id, y).find((x) => x.id === ad);

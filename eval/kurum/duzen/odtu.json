@@ -1,0 +1,693 @@
+[
+  {
+    "cumle": "Kredili bir dersten geçmek için en az CC, kredisiz bir dersten geçmek için S almalısınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-a",
+          "bas": "a) Yüksek lisans programlarında kredili bir derste başarılı"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-b",
+          "bas": "b) Lisansüstü programlarda kredisiz bir derste başarılı olma"
+        }
+      ],
+      "ortak": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-b",
+          "bas": "b) Lisansüstü programlarda kredisiz bir derste başarılı olma"
+        }
+      ]
+    }
+  },
+  {
+    "cumle": "Başarısız olduğunuz ya da müfredattaki yarıyılında almadığınız dersi, açıldığı ilk yarıyılda almak zorundasınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-c, ç",
+          "bas": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Tekrarlayacağınız seçmeli dersin yerine danışmanınızın uygun bulduğu dersi alabilirsiniz; zorunlu ders yalnız kendisiyle ya da eşdeğeriyle tekrarlanır.",
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-c, ç",
+          "bas": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-f",
+          "bas": "f) Müfredat gereği zorunlu olan bir ders, sadece aynı ders v"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Ortalamanızı yükseltmek için geçtiğiniz bir dersi, öğretim elemanının onayıyla tekrarlayabilirsiniz; önceki not dikkate alınmaz, son not geçerlidir.",
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-d",
+          "bas": "d) Öğrenciler, genel not ortalamalarını yükseltmek amacıyla"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Dersten çekilemezsiniz; kaydınızı süresinde tamamladıysanız dersi yalnız akademik takvimdeki ders ekleme bırakma tarihlerinde bırakabilirsiniz.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "18/8",
+          "bas": "(8) Üniversitede lisansüstü programlarına kayıtlı öğrenciler"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/3",
+          "bas": "(3) Yarıyıl kaydını kayıt tarihlerinde tamamlamış olan öğren"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Devam ya da ders koşulunu sağlamaz veya hiç sınava girmezseniz NA alırsınız (FF sayılır). Öğretim elemanı mazeretinizi kabul ederse kaçan sınava telafi verilir.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "devam",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "22/1",
+          "bas": "(1) Öğrenciler derslere, uygulamalara, sınavlara ve öğretim"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/5",
+          "bas": "(5) NA notu aşağıdaki nedenlerin herhangi birinden dolayı ta"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "22/7",
+          "bas": "Herhangi bir dersin gereği olan yazılı sınav, proje teslimi,"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Notta maddi hata varsa hemen öğretim elemanına başvurun; notların son veriliş tarihinden bir hafta sonra düzeltme, enstitü yönetim kurulu kararına bağlıdır.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "24/3",
+          "bas": "(3) Notlarla ilgili herhangi bir maddi hata, dersi veren öğr"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/6-ç",
+          "bas": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tar"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/6-d",
+          "bas": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinde"
+        }
+      ],
+      "ortak": []
+    },
+    "ardindan": [
+      "Kredili bir dersten geçmek için en az CC, kredisiz bir dersten geçmek için S almalısınız.",
+      "Kredili bir dersten geçmek için en az CB, kredisiz bir dersten geçmek için S almalısınız."
+    ]
+  },
+  {
+    "cumle": "Kredili bir dersten geçmek için en az CB, kredisiz bir dersten geçmek için S almalısınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-a",
+          "bas": "a) Yüksek lisans programlarında kredili bir derste başarılı"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-b",
+          "bas": "b) Lisansüstü programlarda kredisiz bir derste başarılı olma"
+        }
+      ],
+      "ortak": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-b",
+          "bas": "b) Lisansüstü programlarda kredisiz bir derste başarılı olma"
+        }
+      ]
+    }
+  },
+  {
+    "cumle": "Her yarıyıl akademik takvimdeki kayıt tarihlerinde kaydınızı yenilemelisiniz; yenilemezseniz kayıtsız kalır, kayıtlı öğrenci haklarından yararlanamazsınız.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/1",
+          "bas": "MADDE 21- (1) Öğrenciler her yarıyıl, akademik takvimde ilan"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Kayıt için, yükümlüyseniz katkı payını ya da öğrenim ücretini ve geçmiş dönem borçlarınızı ödemeli, ayrıca yarıyıl kaydınızı yapmalısınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/2",
+          "bas": "(2) Yarıyıl kayıt işlemleri aşağıdaki aşamalardan oluşur: a)"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Kayıt tarihini kaçırdıysanız ders ekleme bırakma süresi bitene kadar mazeret belgenizle anabilim dalı başkanlığına başvurun; mazeretiniz kabul edilmelidir.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/5",
+          "bas": "(5) Program süresi veya azami süresi içinde kayıtsız duruma"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Kayıtsız bir yarıyıldan sonra dönmek için en geç kayıtların başladığı tarihe kadar Öğrenci İşleri Daire Başkanlığına başvurmalısınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/6",
+          "bas": "(6) Kayıtsız duruma düşen öğrenciler daha sonraki yarıyıllar"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Kuzey Kıbrıs Kampüsündeyseniz bu yönetmeliğin size nasıl uygulanacağını Senato ayrıca belirler; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "İlişik kesme dâhil işlemler size ayrıca tebliğ edilmez; durumunuzu öğrenci bilgi sisteminden, iletileri üniversite e-postanızdan izlemelisiniz.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "tebligat",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "50/1",
+          "bas": "MADDE 50- (1) Lisansüstü programlara kayıtlı olan öğrenciler"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "50/3",
+          "bas": "(3) Öğrenci Üniversitemiz tarafından sağlanan e-posta adresi"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Enstitünün ilkelerine göre yalnız kendi anabilim dalınızın tezsiz ya da lisans sonrası doktora programına geçebilirsiniz; dönem kayıtları bitmeden başvurun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Geçişte sayılan dersler için dönem eksiltilmez, süreniz kaldığı yerden devam eder; başka anabilim dalından ya da üniversiteden yatay geçiş yapılamaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başka bir anabilim dalındaki ya da başka bir üniversitedeki lisansüstü programdan yatay geçiş yapılamaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Enstitünün ilkelerine göre yalnız kendi anabilim dalınızın tezli yüksek lisans programına geçebilirsiniz; dönem kayıtları bitmeden başvurun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Kayıtsız geçen yarıyıllar ile değişim ya da uluslararası ortak programda geçen yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli yarıyıllar sayılmaz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tez aşamasında afet ya da salgın olursa isteğinizle bir dönem, yeniden başvurursanız bir dönem daha (en çok iki) ek süre verilebilir; azami süreye girmez.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Doğum yaptıysanız isteğinizle iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Tez ya da teze ilişkin derslerden üst üste iki veya aralıklı üç kez başarısız (U) notu alırsanız ilişiğiniz kesilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Bilimsel hazırlığa alındıysanız formunuzda yazan sürede (en çok iki yarıyıl) başarılı olmalısınız; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Hazırlıkta lisans derslerinden en az CC, lisansüstünden en az CB ve 2,50 genel not ortalaması gerekir; bu dersler (NI alınanlar dışında) ders yükünüze sayılmaz.",
+    "sinif": "b",
+    "ardindan": [
+      "Bilimsel hazırlığa alındıysanız formunuzda yazan sürede (en çok iki yarıyıl) başarılı olmalısınız; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir."
+    ]
+  },
+  {
+    "cumle": "Teziniz reddedilirse ve dalınızda birinci öğretim tezsiz program varsa, isteğinizle bir yarıyıl daha alıp tezsiz yüksek lisans diploması kazanabilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Bu ek yarıyılda tezsiz programın bütün gereklerini tamamlayamazsanız ilişiğiniz kesilir.",
+    "sinif": "a",
+    "ardindan": [
+      "Teziniz reddedilirse ve dalınızda birinci öğretim tezsiz program varsa, isteğinizle bir yarıyıl daha alıp tezsiz yüksek lisans diploması kazanabilirsiniz.",
+      "Bunun için yüksek lisansınız başka bir anabilim dalından olmalı ve doktora yaptığınız dalda birinci öğretim tezsiz program bulunmalıdır.",
+      "Bunun için doktora yaptığınız dalda birinci öğretim tezsiz yüksek lisans programı bulunmalıdır."
+    ]
+  },
+  {
+    "cumle": "Derslerinizi ya da tezinizi süresinde bitiremez veya teziniz reddedilirse, isteğinizle bir yarıyıl daha alıp tezsiz yüksek lisans diploması kazanabilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Bunun için yüksek lisansınız başka bir anabilim dalından olmalı ve doktora yaptığınız dalda birinci öğretim tezsiz program bulunmalıdır.",
+    "sinif": "c",
+    "ardindan": [
+      "Derslerinizi ya da tezinizi süresinde bitiremez veya teziniz reddedilirse, isteğinizle bir yarıyıl daha alıp tezsiz yüksek lisans diploması kazanabilirsiniz."
+    ]
+  },
+  {
+    "cumle": "Bunun için doktora yaptığınız dalda birinci öğretim tezsiz yüksek lisans programı bulunmalıdır.",
+    "sinif": "c",
+    "ardindan": [
+      "Derslerinizi ya da tezinizi süresinde bitiremez veya teziniz reddedilirse, isteğinizle bir yarıyıl daha alıp tezsiz yüksek lisans diploması kazanabilirsiniz."
+    ]
+  },
+  {
+    "cumle": "Danışmanınız atandıktan sonraki dönemin başından itibaren her yarıyıl tez ve teze ilişkin derslere kaydolmak zorundasınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tez danışmanınız atanana kadar size ilk yarıyıldan itibaren bir akademik danışman yol gösterir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "ODTÜ'de uygun bir öğretim üyesi yoksa danışmanınız Yükseköğretim Kurulunun ilkelerine göre seçilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Teziniz birden fazla danışman gerektiriyorsa, ODTÜ'den ya da dışından, en az doktora derecesi olan bir eş danışman atanabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışman değiştirme koşullarını enstitü yönetim kurulu belirler; bu metinde yazmıyor, enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınız daha önce en az bir yüksek lisans tezini yönetmiş ve bu tez başarıyla tamamlanmış olmalıdır.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Öneriyle ilgili yazılı raporunuzu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Geçerli bir mazeretiniz olmadan altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Komite düzeltme isterse bir ay süreniz olur; bu sürenin sonunda öneriniz kabul edilir ya da reddedilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Öneriniz reddedilirse yeni bir danışman, yeni bir tez konusu ya da ikisini birden seçme hakkınız vardır.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Reddedilen öneriden sonra aynı danışmanla üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Yalnız danışmanınızı değiştirirseniz hangi sürenin geçerli olduğu metinde açık değildir; enstitünüze sorun.",
+    "sinif": "c",
+    "ardindan": [
+      "Reddedilen öneriden sonra aynı danışmanla üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz."
+    ]
+  },
+  {
+    "cumle": "Teziniz özgün olmalı; yeni bilgi, yeni bir araştırma yöntemi ya da bilinen bir yöntemin yeni bir uygulamasından en az birini getirmelidir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Seminer kredisiz bir derstir; başarılı sayılmak için S notu almalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Başka üniversitelerden saydırdığınız dersler, programınızın toplam kredisinin %50'sini geçemez; sayıma enstitü yönetim kurulu karar verir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Daha önce mezun olduğunuz bir programda aldığınız dersler, Senatonun kurallarına göre programınıza sayılabilir; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Aynı anda ikinci bir lisansüstü programa kaydolamazsınız (tezsiz yüksek lisans dışında); bir dersi iki programa birden de saydıramazsınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/5",
+          "bas": "(5) Eş zamanlı olarak iki farklı lisansüstü programda alınan"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "16/6",
+          "bas": "(6) Tezsiz yüksek lisans programları hariç, aynı anda birden"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Program dışı (NI) aldığınız ders, o yarıyıl kayıtlı olduğunuz programa ve ortalamanıza sayılmaz; kayıt süreci bitince NI statüsü değiştirilemez.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Lisansta almadığınız 3XX veya 4XX kodlu lisans derslerini alabilirsiniz; bunlardan en çok ikisi ders yükünüze sayılır.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başka üniversitelerden en fazla iki lisansüstü ders alabilirsiniz; bunun için anabilim dalınızın önerisi ve yönetim kurulunun onayı gerekir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başka üniversiteden aldığınız ders programınıza sayılırsa notu ortalamanıza katılmaz; EX (muaf) olarak işlenir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Zorunlu dersin yerine başka ders saydıramazsınız; müfredatta ona eşdeğer sayılan dersler bunun dışındadır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Başarısız olduğunuz seçmeli dersin yerine, başka üniversiteden (Erasmus dâhil) alıp EX işlenen bir dersi saydıramazsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Kredili bir zorunlu dersten muaf olursanız onun kredisi kadar seçmeli ders almalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Aldığınız lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Başka üniversitelerden en fazla dört lisansüstü ders alabilirsiniz; bunun için anabilim dalınızın önerisi ve yönetim kurulunun onayı gerekir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Sınav mayıs ve kasım aylarında yapılır. Başvuranlar enstitüye sınavdan bir ay önce bildirilir; son başvuru gününü anabilim dalı başkanlığına sorun.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Sınavın tümü İngilizcedir. Önce yazılı sınava girersiniz; sözlü sınava alınmak için yazılıda başarılı olmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Geçme ölçütünü ve notun nasıl hesaplandığını doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başarısız olduğunuz bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Sınavın herhangi bir aşamasına girmezseniz hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Sınavı geçseniz de jüri en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Ek dersi açıldığı ilk dönemde almalısınız; BB'nin altında not ya da U alırsanız dersi her açıldığında yeniden almanız zorunludur.",
+    "sinif": "b",
+    "ardindan": [
+      "Sınavı geçseniz de jüri en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız."
+    ]
+  },
+  {
+    "cumle": "Ek dersleri azami sürenizin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir.",
+    "sinif": "a",
+    "ardindan": [
+      "Ek dersi açıldığı ilk dönemde almalısınız; BB'nin altında not ya da U alırsanız dersi her açıldığında yeniden almanız zorunludur."
+    ]
+  },
+  {
+    "cumle": "İzleme, tez öneriniz kabul edildikten sonra başlar.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Her toplantıdan en az bir ay önce komite üyelerine yazılı rapor sunmalısınız; raporda yaptıklarınızın özeti ve sonraki dönemin çalışma planı yer alır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tez çalışmasıyla ilgili derslerden üst üste iki ya da aralıklı üç kez U notu alırsanız da ilişiğiniz kesilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Komite, yeterliği geçmenizden sonra bir ay içinde atanır: danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesi.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Bu koşulları tezinizi savunmadan önce sağlamış olmanız gerekir.",
+    "sinif": "a",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Benzerlik raporunu, tezinizin kopyasını verdiğinizde danışmanınız alır, inceler ve onaylar.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Onaylı rapor, savunmadan önce tezinizle birlikte jüri üyelerine iletilmelidir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Düzeltme süresinden sonraki savunmada ve tezin son hâlini teslim ederken de onaylı benzerlik raporu gerekir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizde intihal saptanırsa hakkınızda 2547 sayılı Kanunun 54. maddesine göre disiplin işlemi yapılır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Danışmanınız tez çalışmanızın tamamlandığını onaylamalı, siz de tezinizin bir kopyasını danışmanınıza teslim etmelisiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Benzerlik raporu, onaylı teziniz ve jüri atama formu, anabilim dalı başkanlığının onayıyla jüri tarihinden bir ay önce enstitüye iletilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Savunmaya girebileceğiniz son tarih her yarıyıl akademik takvimde yazar; savunmanızı bu tarihe kadar yapmalısınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Savunma İngilizcedir ve dinleyicilere açıktır: önce tezinizi sunar, sonra soruları yanıtlarsınız.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Jüri teziniz için salt çoğunlukla kabul, düzeltme ya da ret kararı verir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Senatonun belirlediği yayın koşullarını sağlamış olmalısınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Benzerlik raporu, onaylı teziniz ve jüri atama formu, anabilim dalı başkanlığının onayıyla enstitüye iletilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Yeterlik jürisi ek ders istediyse ve bunları azami sürenizin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Eş danışmanınız üç kişilik jüride yer alamaz; beş kişilik jüride, öğretim üyesiyse yer alabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınızın oy hakkı vardır. İkinci danışmanınız varsa bu beş üyeye ek olarak, oy hakkı olmadan jüride yer alabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Jürinin verdiği düzeltme süresi uzatılamaz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Düzeltme süresinde de yarıyıl kaydınızı yenilemek zorundasınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Teziniz için düzeltme kararı verildikten sonra dönem izni alamazsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Teslimden önce enstitü, tezinizin biçimini uygun bulmalıdır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Onaylı benzerlik raporunu tezle birlikte önce anabilim dalı başkanlığına sunmalısınız; tez ve rapor onun onayıyla enstitüye teslim edilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizde üretken yapay zekâ kullandıysanız etik beyan formunu da eklemelisiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Süre bitmeden başvurursanız, anabilim dalının önerisi ve enstitü yönetim kurulunun onayıyla süre en fazla bir ay daha uzatılabilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizi bu koşullarla teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Mezuniyet tarihiniz, jürinin imzaladığı tezin enstitüye teslim edildiği tarihtir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Mezun olacağınız son yarıyılı ODTÜ'de geçirmelisiniz; yurt dışıyla yürütülen uluslararası ortak programlar bunun dışındadır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Adınız ya da soyadınız değiştiyse mezuniyet tarihine kadar Öğrenci İşleri Daire Başkanlığına bildirin; diplomanız sonradan değiştirilmez.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizi üniversitenin belirlediği yazım esaslarına uygun yazmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Dersler de İngilizcedir; Türkçe ya da başka bir dilde yapılması zorunlu dersleri Senato belirler.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Tezinizi enstitünüzün tez yazım kılavuzuna uygun yazmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Form iki kez istenir: savunmadan önce jüri evrakıyla, savunmadan sonra tezin son hâliyle birlikte.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Sağlık, askerlik, başka üniversitede eğitim gibi akademik, maddi ya da ailevi bir nedeniniz olmalıdır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Ders alma sürenizin son döneminde almanız gereken zorunlu ders açılmazsa bu da izin nedenidir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Mazeret belgelerinizle en geç ders ekleme bırakma süresinin sonuna kadar anabilim dalı başkanlığına başvurmalısınız; beklenmedik durumlar bunun dışındadır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Kayıtların son gününden önce başvurursanız ücret ve ders kaydı aranmaz; sonra başvurursanız varsa ücretinizi ödemiş, ders kaydınızı yapmış olmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Ders ekleme bırakma süresinin bitiminde çıkan bir nedenle izin isteyecekseniz o yarıyıl kayıtlı olmanız gerekir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Teziniz için düzeltme kararı verildiyse izin alamazsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "İzin bitince takvimdeki tarihlerde yarıyıl kaydınızı yaptırın; erken dönmek için kayıtlar başlamadan önce anabilim dalı başkanlığına başvurmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Kaydınızı sildirirseniz geri dönmek için programa yeniden başvurmanız ve olağan kabul koşullarını sağlamanız gerekir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezde üretken yapay zekâ aracı kullandıysanız jüri evrakına, bunu etik kurallara uygun kullandığınıza dair beyan formunu da eklemelisiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (45/3).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "O karar okunmadı; enstitünüze sorun.",
+    "sinif": "c",
+    "ardindan": ["Metin bu konuyu başka bir karara bırakıyor: Senato (45/3)."]
+  }
+]

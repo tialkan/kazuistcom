@@ -49,7 +49,7 @@ function yoldakiYer(y: Yolculuk): Yoldan['yer'] {
   const s = yolSeridi(y);
   const a = s?.duraklar[0];
   if (!s || !a) return null;
-  if (MASADA.has(a.id)) return { ad: metin(a.id, y).ad, n: s.yer, t: s.toplam };
+  if (MASADA.has(a.id)) return { ad: metin(a.id, y).ad, n: s.biten, t: s.toplam };
   const e = siradakiEkran(a.id, y);
   const ekran = tr.yol.soru.ekran as Record<string, Record<string, { soru: string }>>;
   return { is: konuBulunur(y) ? tr.yol.konuAra.baslik : (ekran[e.metin]?.[e.id]?.soru ?? metin(a.id, y).ad) };
@@ -92,12 +92,17 @@ export function KazuPanel({
   baslik,
   calisma,
   setCalisma,
+  acikMi,
+  onAc,
 }: {
   tur: keyof typeof tr.iskelet;
   govde: PmDugum | null;
   baslik: string;
   calisma: Calisma;
   setCalisma: Dispatch<SetStateAction<Calisma>>;
+  /** Closed, it is one line with the next job, on a narrow screen only (kazu.css). */
+  acikMi: boolean;
+  onAc: () => void;
 }) {
   const [acik, setAcikAdim] = useState(sonAdim);
   const icerik = useId();
@@ -168,6 +173,32 @@ export function KazuPanel({
       onCevap={(c) => setCalisma((s) => ({ ...s, yorumlar: { ...s.yorumlar, [anahtar]: c } }))}
     />
   );
+  const isMetni = siradaki ? P.is.metin[siradaki.is].replace('{ad}', () => siradaki.ad ?? '') : P.is.bitti;
+  const iseGit = () => {
+    if (!siradaki) return;
+    setAcik(siradaki.adim);
+    // The step opens below the list; on a phone it is out of sight.
+    requestAnimationFrame(() => {
+      const e =
+        document.getElementById(masaAlani(siradaki.is === 'sorunYoldan' ? 'sorun' : siradaki.is)) ??
+        document.getElementById(icerik);
+      e?.focus({ preventScroll: true });
+      e?.scrollIntoView({ block: 'start' });
+    });
+  };
+  if (!acikMi)
+    return isler ? (
+      <button
+        type="button"
+        className="kazu-serit"
+        onClick={() => {
+          onAc();
+          iseGit();
+        }}
+      >
+        <strong>{P.is.baslik}:</strong> <span>{isMetni}</span>
+      </button>
+    ) : null;
   return (
     <aside className="kazu-panel" aria-label={P.baslik}>
       <h2>{P.baslik}</h2>
@@ -188,26 +219,11 @@ export function KazuPanel({
           <p>
             <strong>{yol.yer ? P.is.masada : P.is.baslik}:</strong>
             {siradaki ? (
-              <button
-                type="button"
-                className="kazu-metin-dugme"
-                onClick={() => {
-                  setAcik(siradaki.adim);
-                  // The step opens below the list; on a phone it is out of sight.
-                  requestAnimationFrame(() => {
-                    const e =
-                      document.getElementById(
-                        masaAlani(siradaki.is === 'sorunYoldan' ? 'sorun' : siradaki.is),
-                      ) ?? document.getElementById(icerik);
-                    e?.focus({ preventScroll: true });
-                    e?.scrollIntoView({ block: 'start' });
-                  });
-                }}
-              >
-                {P.is.metin[siradaki.is].replace('{ad}', () => siradaki.ad ?? '')}
+              <button type="button" className="kazu-metin-dugme" onClick={iseGit}>
+                {isMetni}
               </button>
             ) : (
-              <span>{P.is.bitti}</span>
+              <span>{isMetni}</span>
             )}
           </p>
         ) : null}

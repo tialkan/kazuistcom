@@ -16,8 +16,8 @@ export interface KurDurumu {
   /** `gecildi`: asked, and passed by. */
   disiplin: Disiplin | 'gecildi' | null;
   kurum: Kurum;
-  /** The three questions about the university that were passed by. */
-  kurumGecildi: readonly (keyof Kurum)[];
+  /** The questions about the university that were passed by. */
+  kurumGecildi: readonly KurumSorusu[];
   bitenler: readonly AsamaId[];
   bitenlerSoruldu: boolean;
 }
@@ -33,17 +33,18 @@ export const BOS_DURUM: KurDurumu = {
   bitenlerSoruldu: false,
 };
 
-export type Adim = 'konu' | 'duzey' | 'yariyil' | 'sayilmayan' | 'alan' | keyof Kurum | 'bitenler' | 'ozet';
+export type KurumSorusu = 'universite' | 'enstitu';
+export type Adim = 'konu' | 'duzey' | 'yariyil' | 'sayilmayan' | 'alan' | KurumSorusu | 'bitenler' | 'ozet';
 
-/** The questions this student gets. Institute and department only follow a university; without the data none is asked. */
-export const adimlar = (c: KurDurumu, kurumVar: boolean): readonly Adim[] => [
+/** The questions this student gets. `enstituVar`: the chosen university has rules for some institutes only. */
+export const adimlar = (c: KurDurumu, enstituVar: boolean): readonly Adim[] => [
   'konu',
   'duzey',
   'yariyil',
   ...((c.yariyil ?? 1) > 1 ? (['sayilmayan'] as const) : []),
   'alan',
-  ...(kurumVar ? (['universite'] as const) : []),
-  ...(kurumVar && c.kurum.universite ? (['enstitu', 'anabilimDali'] as const) : []),
+  'universite',
+  ...(enstituVar && c.kurum.universite ? (['enstitu'] as const) : []),
   'bitenler',
   'ozet',
 ];
@@ -63,8 +64,7 @@ export function cevapli(a: Adim, c: KurDurumu, degisen: boolean): boolean {
       return degisen || c.disiplin !== null;
     case 'universite':
     case 'enstitu':
-    case 'anabilimDali':
-      return degisen || !!c.kurum[a] || c.kurumGecildi.includes(a);
+      return !!c.kurum[a] || c.kurumGecildi.includes(a);
     case 'bitenler':
       return c.bitenlerSoruldu;
     case 'ozet':
@@ -72,8 +72,8 @@ export function cevapli(a: Adim, c: KurDurumu, degisen: boolean): boolean {
   }
 }
 /** The first question without an answer, and the summary when there is none. */
-export const siradakiAdim = (c: KurDurumu, kurumVar: boolean, degisen: boolean): Adim =>
-  adimlar(c, kurumVar).find((a) => !cevapli(a, c, degisen)) ?? 'ozet';
+export const siradakiAdim = (c: KurDurumu, enstituVar: boolean, degisen: boolean): Adim =>
+  adimlar(c, enstituVar).find((a) => !cevapli(a, c, degisen)) ?? 'ozet';
 
 /** Nobody has finished these without a topic. */
 const KONUYA_BAGLI: ReadonlySet<AsamaId> = new Set(['konu', 'oneri', 'izleme', 'yazim', 'teslim', 'savunma']);

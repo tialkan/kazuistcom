@@ -1,0 +1,878 @@
+[
+  {
+    "cumle": "Bir dersi geçmek için hem yarıyıl sonu sınavından hem ders notu olarak 4,00 üzerinden en az 2,75 (C1) almalısınız; lisans derslerinde de sınır budur.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "bas": "Yarıyıl sonu sınavlarında başarılı sayılmak için yüksek lisa"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/3",
+          "bas": "Lisans ve bilimsel hazırlık programından alınan derslere ili"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Sınava girmek için kuramsal derslerin %70'ine, uygulama ve öteki etkinliklerin %80'ine katılmalısınız; ders ikisini de içeriyorsa sınır %80'dir.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "devam",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/7",
+          "bas": "(7) Öğrencilerin sınavlara girebilmeleri için kuramsal dersl"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir.",
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/7",
+          "bas": "(7) Öğrencilerin sınavlara girebilmeleri için kuramsal dersl"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Devam ya da uygulama koşulunu sağlamazsanız veya hakkınız varken sınava girmezseniz notunuz ortalamanıza F2 (0,00) olarak girer.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "devam",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/5",
+          "bas": "49 ve aşağısı F2 0,00"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-a",
+          "bas": "a) FF1: Bu Yönetmelikte öngörülen şartları yerine getirerek;"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-b",
+          "bas": "b) FF2: Derse devam yükümlülüklerini veya ders uygulamaların"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir; bu sınava dersin açıldığı ilk yarıyılda girersiniz. İkinci bir mazeret hakkı yoktur.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "bas": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğ"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "bas": "Öğrenciler “MZ” notu verilen dersin sınavına, o dersin açıld"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "bas": "Mazeret sınavları için ikinci bir mazeret hakkı verilmez."
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Zorunlu dersleri ve zorunlu ders havuzundan aldıklarınızı geçmek zorundasınız; öteki derslerden kalırsanız yerine başka bir ders alabilirsiniz.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/4",
+          "bas": "(4) Öğrencinin, kayıtlı olduğu programda yer alan zorunlu ya"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Ortalamanızı yükseltmek için geçtiğiniz dersleri yeniden alabilirsiniz; genel not ortalamanıza son aldığınız not girer.",
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/4",
+          "bas": "(4) Öğrencinin, kayıtlı olduğu programda yer alan zorunlu ya"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "42/4",
+          "bas": "Genel akademik başarı not ortalamasına, tekrar edilen dersle"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Sınav sonucuna, açıklandıktan sonra en geç beş iş günü içinde enstitü müdürlüğüne yazılı olarak itiraz edebilirsiniz.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "44/1",
+          "bas": "Öğrenciler, derslerin sınav sonuçları açıklandıktan sonraki"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Bir dersi geçmek için hem yarıyıl sonu sınavından hem ders notu olarak 4,00 üzerinden en az 3,00 (B3) almalısınız; lisans derslerinde de sınır budur.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "bas": "Yarıyıl sonu sınavlarında başarılı sayılmak için yüksek lisa"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/3",
+          "bas": "Lisans ve bilimsel hazırlık programından alınan derslere ili"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Her güz ve bahar başında, akademik takvimdeki tarihlerde katkı payınızı ya da öğrenim ücretinizi ödeyip kaydınızı yenilemelisiniz; tez aşamasında da.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/1",
+          "bas": "(1) Lisansüstü programlara kayıtlı öğrenciler, güz ve bahar"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/2",
+          "bas": "Dönem projesi/tez aşamasındaki her öğrenci kayıt yenilemek z"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Bu ödemeyi yapmazsanız kaydınız yenilenmez ve öğrencilik haklarından yararlanamazsınız.",
+    "sinif": "a",
+    "ardindan": [
+      "Her güz ve bahar başında, akademik takvimdeki tarihlerde katkı payınızı ya da öğrenim ücretinizi ödeyip kaydınızı yenilemelisiniz; tez aşamasında da."
+    ],
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/1",
+          "bas": "(1) Lisansüstü programlara kayıtlı öğrenciler, güz ve bahar"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl ders seçemezsiniz; geçen süre yine program sürenize sayılır.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "bas": "(3) Senato tarafından belirlenen haklı ve geçerli bir nedeni"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "bas": "Bu durumlarda geçen süreler, programın içinde değerlendirili"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Programın bütün yükümlülüklerini daha önce tamamlarsanız enstitü yönetim kurulu kararıyla süresinden önce mezun olabilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Aynı anda ikinci bir lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "48/4",
+          "bas": "Tezsiz yüksek lisans programları hariç, aynı anda birden faz"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Tezsiz yüksek lisansa en geç ikinci yarıyılın sonuna kadar ve yalnız bir kez, enstitü yönetim kurulunun izniyle geçebilirsiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Geçiş için ortalama sınırı konabilir. Geçerseniz tezsiz programın kredisini ve zorunlu derslerini tamamlarsınız; azami süresi olan üç yarıyılı aşamazsınız.",
+    "sinif": "c",
+    "ardindan": [
+      "Tezsiz yüksek lisansa en geç ikinci yarıyılın sonuna kadar ve yalnız bir kez, enstitü yönetim kurulunun izniyle geçebilirsiniz."
+    ]
+  },
+  {
+    "cumle": "Üniversitede başka programa yatay geçiş ders aşamanız bitene kadar mümkündür; en az bir yarıyılı bitirmiş, başarılı olmalı, kabul şartlarını belgelemelisiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Enstitü yönetim kurulunun izniyle tezli ya da varsa tezsiz yüksek lisans programına geçebilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Üniversitede başka programa yatay geçiş yeterlik sınavına kadar mümkündür; en az bir yarıyılı bitirmiş, başarılı olmalı, kabul şartlarını belgelemelisiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Enstitü yönetim kurulunun izniyle yalnız bir kez yüksek lisansa geçebilirsiniz; o programın azami süresini (tezli altı, varsa tezsiz üç yarıyıl) aşamazsınız.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "En az yedi ders (en az 21 ulusal, 60 AKTS kredisi) ve bir semineri başardıysanız yönetim kurulu kararıyla tezli yüksek lisansa tez aşamasından geçebilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Haklı ve geçerli bir nedeniniz olmadan kaydınızı art arda iki dönem yenilemezseniz ilişiğiniz kesilir.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "bas": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-c",
+          "bas": "c) Senato tarafından belirlenen esaslara göre haklı ve geçer"
+        }
+      ],
+      "ortak": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "bas": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine"
+        }
+      ]
+    }
+  },
+  {
+    "cumle": "Tez çalışmasından, uzmanlık alan dersinden ya da ikisinden üst üste iki kez veya aralıklı olarak üç kez başarısız (BŞZ) notu alırsanız ilişiğiniz kesilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Tez aşamasında haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl başarısız sayılırsınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Programa kayıtlıyken doğum yaparsanız, isteğiniz üzerine enstitü yönetim kurulu iki dönem ek süre verebilir; bu süre azami süreden sayılmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda başarmalısınız; dönem izni dışında uzatılmaz. Hazırlığı bu sürede başaramazsanız ilişiğiniz kesilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Bilimsel hazırlığa alındıysanız zorunlu hazırlık derslerinden en az C1 almalısınız; bunlar programınızın derslerinin ve kredisinin yerine geçmez.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Bilimsel hazırlığa alındıysanız, enstitü yönetim kurulunun onayıyla lisansüstü programınızın derslerini de almaya başlayabilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Teziniz reddedilirse tezsiz diploma isteyebilirsiniz: anabilim dalınızda tezsiz program olmalı ve onun ders, proje gibi gereklerini tamamlamış olmalısınız.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Bilimsel hazırlığa alındıysanız zorunlu hazırlık derslerinden en az B3 almalısınız; bunlar programınızın derslerinin ve kredisinin yerine geçmez.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Dersi ya da tezi süresinde bitiremez veya tezde kalırsanız, tezsiz program varsa ve kredi, proje gibi şartlarını sağladıysanız tezsiz diploma isteyebilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınız atanana kadar derslerinizi anabilim dalı başkanıyla ya da onun bildirdiği öğretim üyesiyle, sonra tez danışmanınızla birlikte seçersiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışman değişikliğini siz, çekilmeyi danışmanınız gerekçesiyle isteyebilir; akademik kurulun önerisiyle enstitü yönetim kurulu karar verir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Tez aşamasında danışman değiştirmek için sizin, şimdiki danışmanınızın ve önerilen danışmanın onayı birlikte gerekir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Değişiklik istediğinizde kurul bir ay içinde yeni danışman önermezse enstitü yönetim kurulu anabilim dalınızdan bir öğretim üyesini kendisi atayabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınız emekli olur ya da kurum değiştirirse danışmanlığı ancak tez öneriniz kabul edilmişse ve enstitü yönetim kurulu onaylarsa sürebilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Teziniz birden fazla danışman gerektiriyorsa, en az doktora derecesi olan ikinci (eş) bir danışman atanabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınız daha önce en az bir yüksek lisans tezi yönetip tamamlatmış olmalıdır; diş hekimliği, eczacılık, tıp ve veteriner fakülteleri hariç.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Tez konunuzu danışmanınızla birlikte belirler ve önerinizi bu konuya göre hazırlarsınız (15/1).",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Okunan metinlerde konu seçimi için bir son tarih yazmıyor; tarihi enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Teziniz şunlardan en az birini yerine getirmelidir: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek ya da bilinen bir yöntemi yeni bir alana uygulamak (19/6).",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Öneriniz reddedilirse yeni bir konu seçebilirsiniz (26/4).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metinde konu seçimi için ayrı bir süre yazmıyor; tez önerinizi yeterlik sınavını geçtikten sonra en geç altı ay içinde savunursunuz (26/1).",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tez önerinizi hazırlayıp danışmanınızın ve akademik kurulun kararıyla enstitüye sunmanız gerekir; öneri enstitü yönetim kurulunun onayıyla kesinleşir (15/1).",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Öneriniz kabul edildikten sonra her yarıyıl tez çalışmasına kaydolmak zorundasınız (11/7).",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Metinde öneri için bir son tarih yazmıyor; tarihi enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatır, metni savunmadan en az on beş gün önce komite üyelerine dağıtırsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Geçerli bir mazeretiniz olmadan bu altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Komite düzeltme isterse bir ay süreniz olur; bu sürenin sonunda kabul ya da ret kararı verilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Öneriniz reddedilirse danışmanınızı, tez konunuzu ya da ikisini birden değiştirebilirsiniz; bu durumda yeni bir komite atanabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Reddedilen önerinizden sonra aynı danışmanla sürdürürseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
+    "sinif": "b",
+    "ardindan": [
+      "Öneriniz reddedilirse danışmanınızı, tez konunuzu ya da ikisini birden değiştirebilirsiniz; bu durumda yeni bir komite atanabilir."
+    ]
+  },
+  {
+    "cumle": "Seminerde bilimsel bir konuyu inceleyen yazılı bir metin hazırlar ve bunu sözlü olarak sunarsınız.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Seminer notunuz başarılı ya da başarısız olarak verilir ve ortalamanıza katılmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Ders ve seminer ödevlerinizi değerlendirirken intihal yazılım programı raporu alınabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Programınızın gerektirdiği toplam kredinin en az yarısını kendi programınızdan almak zorundasınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Danışmanınızın atanmasını izleyen dönemden itibaren her yarıyıl uzmanlık alan dersine kaydolmak zorundasınız. Yaz döneminde açılırsa o dersi de almalısınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "11/7",
+          "bas": "Öğrenci, tez danışmanı atanmasını izleyen dönemden itibaren"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "15/3",
+          "bas": "(3) Tez danışmanı, enstitü yönetim kurulunca atandığı tariht"
+        }
+      ],
+      "ortak": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "11/7",
+          "bas": "Öğrenci, tez danışmanı atanmasını izleyen dönemden itibaren"
+        }
+      ]
+    }
+  },
+  {
+    "cumle": "Tez öneriniz kabul edildikten sonra her yarıyıl tez çalışmasına kaydolmak zorundasınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Yaz döneminde, özel öğrenciyken, yatay geçişten önce ya da önceki bir programda aldığınız derslerin sayılma koşullarını enstitü yönetim kurulu belirler.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Enstitü kurulu, alabileceğiniz derslere üst kredi sınırı koyabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınızın atanmasını izleyen dönemden itibaren her yarıyıl uzmanlık alan dersine kaydolmak zorundasınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/9",
+          "bas": "Öğrenci, tez danışmanı atanmasını izleyen dönemden itibaren"
+        }
+      ],
+      "ortak": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/9",
+          "bas": "Öğrenci, tez danışmanı atanmasını izleyen dönemden itibaren"
+        }
+      ]
+    }
+  },
+  {
+    "cumle": "Yeterlik sınavından sonra her yarıyıl tez çalışmasına kaydolmak zorundasınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Derslerin en çok ikisini lisans derslerinden seçebilirsiniz; bunlar lisansta almadığınız dersler olmalıdır.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Üniversitedeki öteki lisansüstü programlardan ya da başka kurumlardan en çok iki ders seçebilirsiniz; enstitü yönetim kurulu onaylamalıdır.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başka bir yükseköğretim kurumundan aldığınız ders seçmeli ders sayılır.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Araştırma yöntemleri dersi lisansüstü eğitim sırasında verilmek zorundadır; hangi yarıyılda alacağınızı danışmanınıza sorun.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Akademik takvimdeki süre içinde, danışmanınızın onayıyla ders değiştirebilir, ekleyebilir ya da bırakabilirsiniz.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/3",
+          "bas": "Akademik takvimde belirlenen süre içerisinde ders değişikliğ"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz.",
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "bas": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan l"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "bas": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine get"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/2",
+          "bas": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi i"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Tezsiz programdan geçtiyseniz oradaki dersleriniz kurul kararıyla sayılabilir; tezli programın zorunlu derslerini yine tamamlamalısınız.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başka yükseköğretim kurumlarından en çok iki ders seçebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun onayı gerekir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başka yükseköğretim kurumlarından en çok dört ders seçebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun onayı gerekir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Sınava girmek için önce zorunlu ve seçmeli derslerinizi ve seminerinizi tamamlamalısınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıda başarılı olursanız alınırsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Toplantılar yılda en az iki kez yapılır; geçerli bir mazeretiniz olmadan toplantıya girmezseniz başarısız sayılırsınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Her toplantıdan en az on beş gün önce komite üyelerine yazılı rapor vermelisiniz; süresinde teslim etmediğiniz rapor başarısız (BŞZ) sayılır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Komiteniz, yeterliği geçmenizden sonra bir ay içinde kurulur: danışmanınız, anabilim dalınızın içinden bir üye ve dışından bir üye.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Her raporda o dönem yaptığınız çalışmaları özetler ve bir sonraki dönemin çalışma planını yazarsınız.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Raporunuzu toplantı tarihinden en az on beş gün önce komite üyelerine vermelisiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Danışmanınız, taslak makalenin bir dergiye gönderilmek için yeterli olduğunu onaylamalıdır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "2025-2026 eğitim-öğretim yılından önce kaydolduysanız bu kural size uygulanmaz. Önceki kural bu metinde yazmıyor; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yayınlarınızı belgelemeden ve belgeler danışmanınızın onayıyla enstitüye gönderilmeden jüriniz kurulmaz, savunmaya giremezsiniz.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Makaleniz yayımlanmış ya da yayına kabul edilip DOI numarası almış olmalıdır; ikisinden biri yeter.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Makaleniz doktora öğreniminiz sırasında yayımlanmalıdır. WoS ya da Scopus dergisi, makalenin yayımlandığı yıl o dizinde taranıyor olmalıdır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Makaleniz özgün araştırma ya da derleme olmalıdır; vaka, teknik not, editöre mektup, \"short\" ve \"brief communications\" sayılmaz.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Makalede enstitünüzün adı yazmalıdır; mezun olduktan sonra tezinizden çıkardığınız makalelerde de enstitünün adını yazarsınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Yayında birden çok doktora öğrencisinin adı varsa yayın yalnız biriniz için sayılır; öteki öğrencilerden feragat yazısı almalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "2024-2025 eğitim-öğretim yılında kaydolduysanız bu şart size uygulanmaz. Size uygulanacak kural bu metinde yazmıyor; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Makaleniz doktora öğreniminiz sırasında yayımlanmalı ve dergi, yayımlandığı yıl bu dizinlerden birinde taranıyor olmalıdır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Makalede hem Üniversitenin hem enstitünüzün adı yazmalıdır; mezun olduktan sonra tezinizden çıkardığınız makalelerde de enstitünün adını yazarsınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Projede yer aldığınızı tez danışmanınız yazılı olarak beyan etmelidir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Proje, Üniversitenin sahibi olduğu ya da katıldığı bir proje olmalıdır (TÜBİTAK, BAP, AB ve benzeri). Yürütücünün danışmanınız olması tercih edilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "2025-2026 eğitim-öğretim yılından önce kaydolduysanız bu kural size uygulanmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Dergi ulusal ya da uluslararası olabilir; makaleniz tek yazarlı ya da çok yazarlı olabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yeni kuraldaki dizin, ilk isim ve enstitü adı şartları bu yayında aranmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Savunmadan önce tezinizin 1 basılı ve 1 dijital nüshasını danışmanınıza teslim etmelisiniz; tezi Turnitin'e danışmanınız yükler.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Danışmanınız raporu ve imzaladığı Benzerlik Endeksi sayfasını CD'ye kaydedip size verir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Kapak, iç sayfa, onay ve beyan sayfalarını enstitünün web sayfasındaki standarda göre hazırlamalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Jüri üyeleri tezinizde intihal saptarsa raporlar, karar verilmesi için enstitü yönetim kuruluna gönderilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız. Anasanat dalındaysanız özgün çalışmanızı da jüri önünde ve halka açık olarak sunarsınız.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Üniversite içinden ya da dışından asıl bir üye katılamazsa yerine aynı taraftan belirlenmiş yedek üye girer.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Üniversite içinden ve dışından en az birer üyenin katılması sağlanamazsa jüri toplanamaz ve on beş gün içinde yeni savunma tarihi belirlenir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Jüri üç kişiyse ikinci (eş) danışmanınız jüri üyesi olamaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınızın oy hakkı olup olmadığına yönetim kurulu karar verir; oy hakkı yoksa jüri altı öğretim üyesinden oluşur.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Varsa ikinci (eş) danışmanınız jüride oy hakkı olmadan yer alabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Düzelttiğiniz tez için yeni bir intihal yazılım programı raporu almalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "2025-2026'da ya da sonra kaydolduysanız düzeltilmiş tezin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Zorunlu nedenlerle aynı jüri kurulamazsa enstitü yönetim kurulunun oluşturduğu yeni jüri önünde savunursunuz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "İsterseniz enstitü yönetim kurulu teslim süresini en çok bir ay daha uzatabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Teziniz, enstitünün tez yazım kılavuzundaki şekil şartlarına uygun bulunmalıdır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Bu şartları yerine getirene kadar geçici mezuniyet belgenizi ve diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+    "sinif": "a",
+    "ardindan": ["Teziniz, enstitünün tez yazım kılavuzundaki şekil şartlarına uygun bulunmalıdır."]
+  },
+  {
+    "cumle": "Tezin onay sayfasında danışmanınızın ve öteki jüri üyelerinin ıslak imzası bulunmalıdır; tezi başarısız bulan üyeler de imzalar.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Öteki şartlar da tamamsa mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği gündür.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Teziniz, tesliminden sonra üç ay içinde araştırmacıların yararlanması için dijital olarak Yükseköğretim Kuruluna gönderilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Formda aracın adını, sürümünü, kullanım tarihini, hangi aşamada ve amaçla kullandığınızı, çıktıları nasıl doğruladığınızı ve katkı verdiği bölümleri yazarsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Literatür tarama, kaynak özetleme, yöntem önerisi, kod, veri analizi, şekil ve sunum için aldığınız desteği de beyan etmelisiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Doğru kullanımdan ve beyandan siz sorumlusunuz; aykırılık, niteliğine göre disiplin, ceza ve tazminat sorumluluğu doğurabilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Yapay zekâyı kurallara aykırı kullandığınız inceleme sonunda tespit edilirse çalışmanız başarılı sayılamaz.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Denetimde, Üniversitenin belirleyip internet sitesinde duyurduğu tespit araçlarının kullanılması esastır; aracın raporu tek başına kanıt sayılamaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Raporda ciddi bulgu çıkarsa yazılı, sözlü ya da her iki yolla açıklamanız istenir; taslak ve sürüm geçmişiniz incelenebilir, mülakat yapılabilir.",
+    "sinif": "b",
+    "ardindan": [
+      "Denetimde, Üniversitenin belirleyip internet sitesinde duyurduğu tespit araçlarının kullanılması esastır; aracın raporu tek başına kanıt sayılamaz."
+    ]
+  },
+  {
+    "cumle": "Yönergeden önce başlayıp bitmemiş çalışmalarınıza da, geldikleri aşamadan itibaren bu kurallar uygulanır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Sahte kaynak üretmek; var olmayan eser, mevzuat, karar ya da atıflara yer vermek yasaktır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Uydurma veri, görüşme, anket ya da veri seti ürettirip gerçek veri gibi sunmak yasaktır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Danışmanı, jüriyi ya da etik kurul sürecini yapay zekâ çıktılarıyla yanıltmak yasaktır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Yapay zekâyı benzerliği azaltmak, intihali gizlemek ya da tespit araçlarını aşmak için kullanmak yasaktır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Gizli, kişisel, hassas ya da yayımlanmamış veriyi yetkisiz olarak kamuya açık yapay zekâ sistemlerine yüklemek yasaktır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Kişisel verileri, etik kurul belgelerini, gizli ya da yayımlanmamış bilgileri ve araştırma verilerini bu sistemlere yükleyemez, onlarla işleyemezsiniz.",
+    "sinif": "b",
+    "ardindan": [
+      "Gizli, kişisel, hassas ya da yayımlanmamış veriyi yetkisiz olarak kamuya açık yapay zekâ sistemlerine yüklemek yasaktır."
+    ]
+  },
+  {
+    "cumle": "Kişisel veri ve telifli ya da sözleşmeyle korunan içerik barındırmayan anonimleştirilmiş bölümler bu yükleme yasağının dışındadır.",
+    "sinif": "c",
+    "ardindan": [
+      "Kişisel verileri, etik kurul belgelerini, gizli ya da yayımlanmamış bilgileri ve araştırma verilerini bu sistemlere yükleyemez, onlarla işleyemezsiniz."
+    ]
+  },
+  {
+    "cumle": "Gizliliği, kişisel verileri ve fikrî mülkiyet haklarını koruyacak önlemleri almalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Kayıt, devam, uygulama ya da sınav yükümlülüğünüzü yerine getiremiyorsanız kanıtlayıcı belgelerle başvurmalısınız; kararı enstitü yönetim kurulu verir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Hangi nedenlerin haklı ve geçerli sayılacağını Senato belirler.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Tez aşamasında haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl başarısız sayılırsınız. Bu süre program sürenize sayılır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü savunmalısınız: önce sunar, sonra soruları yanıtlarsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Üniversite içinden ya da dışından üye katılmadığı için jüri toplanamazsa on beş gün içinde yeni savunma tarihi belirlenir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Savunmadan önce yayın şartına da bakın: enstitünüze ve kayıt yılınıza göre değişir, ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
+  }
+]

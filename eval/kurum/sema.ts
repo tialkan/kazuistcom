@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import type * as Zod from 'zod';
-import { ALAN_ADLARI, ALANLAR } from './alanlar.ts';
+import { ALANLAR, TUM_ALANLAR } from './alanlar.ts';
 
 // eval is not a workspace package; zod is resolved through the web app, which already depends on it.
 const { z } = createRequire(new URL('../../apps/web/package.json', import.meta.url))('zod') as typeof Zod;
@@ -17,11 +17,21 @@ const katman = z.enum(['universite', 'enstitu', 'anabilim-dali']);
 const birimler = z.array(metin).min(1).nullable();
 const eksik = z.strictObject({ kime: metin, neden: metin });
 
+const dayanaklar = z
+  .array(z.strictObject({ kaynak: metin, madde: z.string(), alinti: metin.max(500) }))
+  .min(1)
+  .optional();
+
 const deger = z
   .strictObject({
     katman,
     birimler,
     ozet: metin.max(220),
+    kosullar: z.array(metin.max(160)).min(1).max(8).optional(),
+    oncelikli: z.number().int().min(0).max(8).optional(),
+    sonuc: z.literal('ilisik-kesilir').optional(),
+    ortalama: z.number().min(1).max(4).optional(),
+    dayanaklar,
     sayi: z.number().positive().nullable(),
     sayilar: z.array(z.number().positive()).min(2).optional(),
     birim: z
@@ -37,6 +47,12 @@ const deger = z
     alinti: metin.max(500),
   })
   .refine((d) => (d.sayi === null) === (d.birim === null), 'number and unit go together')
+  .refine(
+    (d) =>
+      (d.oncelikli === undefined) === (d.kosullar === undefined) &&
+      (d.oncelikli ?? 0) <= (d.kosullar?.length ?? 0),
+    'oncelikli counts conditions',
+  )
   .refine((d) => d.katman === 'universite' || d.birimler !== null, 'an institute rule names its institute');
 
 const hucre = z.discriminatedUnion('durum', [
@@ -46,8 +62,8 @@ const hucre = z.discriminatedUnion('durum', [
     eksikler: z.array(eksik).min(1).optional(),
   }),
   z.strictObject({ durum: z.literal('metinde-yok'), bakilan: z.array(metin).min(1) }),
-  z.strictObject({ durum: z.literal('belirsiz'), neden: metin }),
-  z.strictObject({ durum: z.literal('okunmadi'), neden: metin }),
+  z.strictObject({ durum: z.literal('belirsiz'), neden: metin, dayanaklar }),
+  z.strictObject({ durum: z.literal('okunmadi'), neden: metin, dayanaklar }),
 ]);
 
 const alan = (kodlar?: readonly string[]) =>
@@ -89,7 +105,7 @@ export const universiteSemasi = z.strictObject({
       }),
     )
     .min(1),
-  alanlar: z.strictObject(Object.fromEntries(ALAN_ADLARI.map((a) => [a, alan(ALANLAR[a].kodlar)]))),
+  alanlar: z.strictObject(Object.fromEntries(TUM_ALANLAR.map((a) => [a, alan(ALANLAR[a].kodlar)]))),
 });
 
 const tur = z.enum(['devlet', 'vakif', 'kktc', 'vakif-myo']);
@@ -98,6 +114,7 @@ export const listeSemasi = z.strictObject({
   okumaTarihi: tarih,
   universiteler: z.array(
     z.strictObject({
+      id: z.string().regex(/^[a-z0-9]+([.-][a-z0-9]+)*$/),
       ad: metin,
       tur,
       sehir: metin,

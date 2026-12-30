@@ -1,0 +1,2916 @@
+{
+  "tek": {
+    "b yayinSarti.yl ege-yonetmelik GM1/1": "GM1/1 kaydının kosullar alanına kondu: Senatonun diğer mezuniyet koşulları bu öğrenciler için de aranır (8/1, 22/2).",
+    "b yayinSarti.dr ege-yonetmelik GM1/1": "GM1/1 kaydının kosullar alanına kondu: Senatonun diğer mezuniyet koşulları bu öğrenciler için de aranır (8/1, 22/2).",
+    "b yayinSarti.drl ege-yonetmelik GM1/1": "GM1/1 kaydının kosullar alanına kondu: Senatonun diğer mezuniyet koşulları bu öğrenciler için de aranır (8/1, 22/2)."
+  },
+  "kayitlar": {
+    "dersSuresi.yl ege-yonetmelik 6/3": {
+      "ozet": "Kredili derslerinizi ve seminer dersinizi dört yarıyıl sonuna kadar başarıyla tamamlamalısınız. Tamamlamazsanız programla ilişiğiniz kesilir.",
+      "kosullar": [
+        "Bir dersi geçmek için en az CC almalısınız.",
+        "Final sınavına girebilmek için teorik derslerin en az %70'ine, tamamen ya da kısmen uygulamalı derslerin %80'ine devam etmelisiniz.",
+        "Kaldığınız derse açıldığı yarıyılda ya da yaz okulunda yeniden kaydolabilirsiniz; seçmeliyse danışmanınızın onayladığı başka bir seçmeliyi de alabilirsiniz.",
+        "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
+        "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
+        "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
+        "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz.",
+        "Yönetmelik, başka programdan ya da tez aşamasında ders alıp başarısız olanın \"kaydı silinir\" diyor. Hangi kaydın silineceği açık değil; enstitünüze sorun."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Tez aşamasında olan yüksek lisans/doktora öğrencisi uzmanlık alan ve tez çalışması haricinde açılmış olan derslerden olmak kaydıyla ders alabilir. Öğrenci aldığı derslerden başarısız olması durumunda kaydı silinir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/7",
+          "alinti": "Yüksek lisans programına kayıtlı bir öğrencinin bir dersten başarılı sayılabilmesi için ders başarı notunun en az CC olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/8",
+          "alinti": "Öğrencinin kayıtlandığı bir dersin final sınavına girebilmesi için teorik ders saatlerinin en az %70’ine, tamamen veya kısmen uygulamalı ders saatlerinin ise %80’ine devam etmesi gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/9",
+          "alinti": "Öğrenci başarısız olduğu zorunlu/seçmeli derslere, o derslerin açıldığı yarıyılda veya yaz okulunda tekrar kayıt yaptırabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/9",
+          "alinti": "Seçmeli dersler yerine danışmanının onayladığı başka bir seçmeli derse de kayıtlanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Öğrencinin bir dersten mazeret sınavına alınıp alınmayacağını enstitü yönetim kurulu karara bağlayıp, mazeret sınavının hangi tarihte, nerede ve ne şekilde yapılacağını tespit ve ilan eder."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Hastalık nedeniyle sınavlara giremeyen öğrencilerin durumlarını, hastaneler tarafından verilen sağlık raporu ile belgelemeleri gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Yakınlarının ölümü, doğal afet ve benzeri durumlardaki mazeretlerini belgeleyen öğrencilerin tüm sınavları için mazeret sınavı hakkından yararlanıp yararlanamayacağı enstitü yönetim kurulunda karara bağlanır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Mazeret sınavına girmeyen öğrencilere yeni bir mazeret sınav hakkı verilmez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/13",
+          "alinti": "İlanını izleyen üç iş günü içinde sınav sonuçlarına ilişkin itirazlar ilgili enstitü müdürlüğüne yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Mazeret sınavları, sadece ara sınav ve final sınavları için geçerlidir. Bütünleme sınavı yapıldığı takdirde mazeret sınavı final yerine bütünleme sınavı için yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/4",
+          "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Öğrenci, kendi programı için belirlenmiş dersler dışında danışman onayı ile başka programlardan seçmeli ders alabilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"olmak kaydıyla\" hangi ek derslerin alınabileceğini anlatıyor; süreyi etkilemez",
+        "haric": "\"belirlenmiş dersler dışında\" sözü başka programdan alınan dersi anlatıyor; \"başka programdan\" diye yazıldı"
+      }
+    },
+    "dersSuresi.dr ege-yonetmelik 17/2": {
+      "ozet": "Kredili derslerinizi en çok 4 yarıyılda başarıyla tamamlamazsanız ya da Üniversitenin öngördüğü en az genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yönetmelik en az genel not ortalamasının kaç olduğunu yazmıyor; sayıyı enstitünüze sorun.",
+        "Bir dersi geçmek için en az CB almalısınız. Finale girmek için teorik derslerin en az %70'ine, kısmen de olsa uygulamalı derslerin %80'ine devam etmelisiniz.",
+        "Kaldığınız derse açıldığı yarıyılda ya da yaz okulunda yeniden kaydolabilirsiniz; seçmeliyse danışmanınızın onayladığı başka bir seçmeliyi de alabilirsiniz.",
+        "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
+        "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
+        "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
+        "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz.",
+        "Yönetmelik, başka programdan ya da tez aşamasında ders alıp başarısız olanın \"kaydı silinir\" diyor. Hangi kaydın silineceği açık değil; enstitünüze sorun."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/2",
+          "alinti": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az genel not ortalamasını sağlayamayan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Tez aşamasında olan yüksek lisans/doktora öğrencisi uzmanlık alan ve tez çalışması haricinde açılmış olan derslerden olmak kaydıyla ders alabilir. Öğrenci aldığı derslerden başarısız olması durumunda kaydı silinir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/7",
+          "alinti": "Doktora veya Sanatta yeterlik programına kayıtlı bir öğrencinin bir dersten başarılı sayılabilmesi için ders başarı notunun en az CB olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/8",
+          "alinti": "Öğrencinin kayıtlandığı bir dersin final sınavına girebilmesi için teorik ders saatlerinin en az %70’ine, tamamen veya kısmen uygulamalı ders saatlerinin ise %80’ine devam etmesi gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/9",
+          "alinti": "Öğrenci başarısız olduğu zorunlu/seçmeli derslere, o derslerin açıldığı yarıyılda veya yaz okulunda tekrar kayıt yaptırabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/9",
+          "alinti": "Seçmeli dersler yerine danışmanının onayladığı başka bir seçmeli derse de kayıtlanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Öğrencinin bir dersten mazeret sınavına alınıp alınmayacağını enstitü yönetim kurulu karara bağlayıp, mazeret sınavının hangi tarihte, nerede ve ne şekilde yapılacağını tespit ve ilan eder."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Hastalık nedeniyle sınavlara giremeyen öğrencilerin durumlarını, hastaneler tarafından verilen sağlık raporu ile belgelemeleri gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Yakınlarının ölümü, doğal afet ve benzeri durumlardaki mazeretlerini belgeleyen öğrencilerin tüm sınavları için mazeret sınavı hakkından yararlanıp yararlanamayacağı enstitü yönetim kurulunda karara bağlanır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Mazeret sınavına girmeyen öğrencilere yeni bir mazeret sınav hakkı verilmez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/13",
+          "alinti": "İlanını izleyen üç iş günü içinde sınav sonuçlarına ilişkin itirazlar ilgili enstitü müdürlüğüne yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Mazeret sınavları, sadece ara sınav ve final sınavları için geçerlidir. Bütünleme sınavı yapıldığı takdirde mazeret sınavı final yerine bütünleme sınavı için yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/4",
+          "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Öğrenci, kendi programı için belirlenmiş dersler dışında danışman onayı ile başka programlardan seçmeli ders alabilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"olmak kaydıyla\" hangi ek derslerin alınabileceğini anlatıyor; süreyi etkilemez",
+        "haric": "\"belirlenmiş dersler dışında\" sözü başka programdan alınan dersi anlatıyor; \"başka programdan\" diye yazıldı"
+      }
+    },
+    "dersSuresi.drl ege-yonetmelik 17/2": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok 6 yarıyılda başarıyla tamamlamazsanız ya da Üniversitenin öngördüğü en az genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yönetmelik en az genel not ortalamasının kaç olduğunu yazmıyor; sayıyı enstitünüze sorun.",
+        "Bir dersi geçmek için en az CB almalısınız. Finale girmek için teorik derslerin en az %70'ine, kısmen de olsa uygulamalı derslerin %80'ine devam etmelisiniz.",
+        "Kaldığınız derse açıldığı yarıyılda ya da yaz okulunda yeniden kaydolabilirsiniz; seçmeliyse danışmanınızın onayladığı başka bir seçmeliyi de alabilirsiniz.",
+        "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
+        "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
+        "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
+        "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz.",
+        "Yönetmelik, başka programdan ya da tez aşamasında ders alıp başarısız olanın \"kaydı silinir\" diyor. Hangi kaydın silineceği açık değil; enstitünüze sorun."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/2",
+          "alinti": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az genel not ortalamasını sağlayamayan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Tez aşamasında olan yüksek lisans/doktora öğrencisi uzmanlık alan ve tez çalışması haricinde açılmış olan derslerden olmak kaydıyla ders alabilir. Öğrenci aldığı derslerden başarısız olması durumunda kaydı silinir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/7",
+          "alinti": "Doktora veya Sanatta yeterlik programına kayıtlı bir öğrencinin bir dersten başarılı sayılabilmesi için ders başarı notunun en az CB olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/8",
+          "alinti": "Öğrencinin kayıtlandığı bir dersin final sınavına girebilmesi için teorik ders saatlerinin en az %70’ine, tamamen veya kısmen uygulamalı ders saatlerinin ise %80’ine devam etmesi gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/9",
+          "alinti": "Öğrenci başarısız olduğu zorunlu/seçmeli derslere, o derslerin açıldığı yarıyılda veya yaz okulunda tekrar kayıt yaptırabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/9",
+          "alinti": "Seçmeli dersler yerine danışmanının onayladığı başka bir seçmeli derse de kayıtlanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Öğrencinin bir dersten mazeret sınavına alınıp alınmayacağını enstitü yönetim kurulu karara bağlayıp, mazeret sınavının hangi tarihte, nerede ve ne şekilde yapılacağını tespit ve ilan eder."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Hastalık nedeniyle sınavlara giremeyen öğrencilerin durumlarını, hastaneler tarafından verilen sağlık raporu ile belgelemeleri gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Yakınlarının ölümü, doğal afet ve benzeri durumlardaki mazeretlerini belgeleyen öğrencilerin tüm sınavları için mazeret sınavı hakkından yararlanıp yararlanamayacağı enstitü yönetim kurulunda karara bağlanır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Mazeret sınavına girmeyen öğrencilere yeni bir mazeret sınav hakkı verilmez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "40/13",
+          "alinti": "İlanını izleyen üç iş günü içinde sınav sonuçlarına ilişkin itirazlar ilgili enstitü müdürlüğüne yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Mazeret sınavları, sadece ara sınav ve final sınavları için geçerlidir. Bütünleme sınavı yapıldığı takdirde mazeret sınavı final yerine bütünleme sınavı için yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "41/4",
+          "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Öğrenci, kendi programı için belirlenmiş dersler dışında danışman onayı ile başka programlardan seçmeli ders alabilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"olmak kaydıyla\" hangi ek derslerin alınabileceğini anlatıyor; süreyi etkilemez",
+        "haric": "\"belirlenmiş dersler dışında\" sözü başka programdan alınan dersi anlatıyor; \"başka programdan\" diye yazıldı"
+      }
+    },
+    "normalSure.yl ege-yonetmelik 6/1": {
+      "ozet": "Programın süresi, bilimsel hazırlık hariç, 4 yarıyıldır; en çok 6 yarıyılda bitirmelisiniz. Süre, programınızın derslerinin verildiği dönemde başlar.",
+      "kosullar": [
+        "En az 2 yarıyıl tez çalışması yürütürseniz, anabilim dalı kurulunun gerekçeli önerisi ve enstitü yönetim kurulu kararıyla 3 yarıyılda bitirebilirsiniz.",
+        "Her yarıyıl başında kaydınızı yenilemelisiniz; danışmanınız onaylar. Yenilemezseniz öğrencilik haklarından yararlanamazsınız; o dönem de azami süreden sayılır.",
+        "Kaydı belgeli mazeretle geç yenilerseniz beşinci hafta sonuna kadar ders ekleyip çıkarmanıza enstitü yönetim kurulu karar verir; aradaki süre devamsızlıktır.",
+        "Kaydınız sizden kaynaklanmayan bir nedenle yenilenemediyse, derse devamınızı belgeleyip kurul onayıyla aynı dönemde ders ekleyebilir ve çıkarabilirsiniz.",
+        "Ders ekleme ve çıkarma, danışmanınızın onayıyla her yarıyılın ikinci haftasında yapılır.",
+        "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+        "Enstitünüzde başka dala geçmek isterseniz en geç ikinci yarıyılın sonunda başvurun; aldığınız dersleri geçmiş, ortalamanız en az 2,50 olmalı.",
+        "Adres değişikliğini enstitüye bildirin; bildirmezseniz eski adrese giden tebligat size yapılmış sayılır. Enstitünün pano ve site duyuruları da öyledir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "6/2",
+          "alinti": "(2) Öğrenci, tezli yüksek lisans programını ilgili anabilim/anasanat dalı kurulunun gerekçeli önerisi ve enstitü yönetim kurulu kararı ile en az 2 yarıyıl tez çalışması yürütmek koşuluyla 3 yarıyılda tamamlayabilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "6/1",
+          "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın 4 yarıyıldır ve program en çok 6 yarıyılda tamamlanır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, her yarıyıl başında kaydını yenilemek zorundadır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, kaydını yenilemediği dönemde öğrencilik haklarından yararlanamaz. Kayıt yenilenmeyen dönemler azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemi öğrenci tarafından yapılır ve kayıt yenileme onayından da danışman sorumludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemlerini süresi içinde yapmayan öğrencilerden belgelenebilir mazereti bulunanların, geçen sürenin devamsızlıktan sayılması şartıyla beşinci hafta sonuna kadar ders ekleme ve çıkarma işlemlerinin yapılıp yapılmamasına ilgili enstitü yönetim kurulu karar verir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemlerinin öğrenciden kaynaklanmayan nedenlerle yapılamaması durumunda, öğrencinin derse devamının belgelendirilmesi koşuluyla aynı eğitimöğretim dönemi içerisinde"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "öğrencinin derse devamının belgelendirilmesi koşuluyla aynı eğitimöğretim dönemi içerisinde ilgili anabilim/anasanat dalı başkanlığının gerekçeli kurul kararı ve enstitü yönetim kurulunun onayı ile ders ekleme ve çıkarma işlemleri yapılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/9",
+          "alinti": "Her yarıyılın ikinci haftasında danışmanın onayıyla ders ekleme ve çıkarma işlemleri yapılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/4",
+          "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/2",
+          "alinti": "Bir öğrencinin yatay geçiş başvurusunun kabul edilebilmesi için başvuru tarihine kadar kayıt yaptırmış olduğu derslerden başarılı olması, ağırlıklı not ortalamasının 4,00 üzerinden en az 2,50 olması ve ilgili programın başvuru koşullarını sağlıyor olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/6",
+          "alinti": "bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın en çok ikinci yarıyılının sonunda"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "45/1",
+          "alinti": "Enstitü tarafından, eğitim-öğretim, sınavlar ve benzeri konularda, enstitü veya Üniversite duyuru panolarında/internet sayfalarında ve benzeri yerlerde açık olarak yapılan ilan ve duyurular öğrencinin şahsına yapılmış sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "45/3",
+          "alinti": "Yanlış veya eksik adres bildiren veya adres değişikliklerini enstitüye bildirmeyen öğrencilerin, enstitüde bulunan adresine yapılan tebligat kendilerine yapılmış sayılır, öğrenci tebligat konusunda hiçbir hak talebinde bulunamaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşullar \"belgeli bir mazeretle\" ve \"belgeleyip\" sözleriyle yazıldı; 3 yarıyıl hakkının koşulu \"yürütürseniz\" ile"
+      }
+    },
+    "normalSure.dr ege-yonetmelik 17/1": {
+      "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz programın süresi, bilimsel hazırlık hariç, 8 yarıyıldır; en çok 12 yarıyılda bitirmelisiniz. Süre, programınızın derslerinin verildiği dönemde başlar.",
+      "kosullar": [
+        "Bu sürenin en az 3 yarıyılını tez çalışmasına ayırmanız gerekir.",
+        "Her yarıyıl başında kaydınızı yenilemelisiniz; danışmanınız onaylar. Yenilemezseniz öğrencilik haklarından yararlanamazsınız; o dönem de azami süreden sayılır.",
+        "Kaydı belgeli mazeretle geç yenilerseniz beşinci hafta sonuna kadar ders ekleyip çıkarmanıza enstitü yönetim kurulu karar verir; aradaki süre devamsızlıktır.",
+        "Kaydınız sizden kaynaklanmayan bir nedenle yenilenemediyse, derse devamınızı belgeleyip kurul onayıyla aynı dönemde ders ekleyebilir ve çıkarabilirsiniz.",
+        "Ders ekleme ve çıkarma, danışmanınızın onayıyla her yarıyılın ikinci haftasında yapılır.",
+        "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+        "Enstitünüzde başka dala geçmek isterseniz en geç ikinci yarıyılın sonunda başvurun; aldığınız dersleri geçmiş, ortalamanız en az 2,50 olmalı.",
+        "Adres değişikliğini enstitüye bildirin; bildirmezseniz eski adrese giden tebligat size yapılmış sayılır. Enstitünün pano ve site duyuruları da öyledir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/1",
+          "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın 8 yarıyıl olup azami tamamlama süresi 12 yarıyıl;"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/1",
+          "alinti": "Bu sürenin, en az 3 yarıyılının tez çalışması için kullanılmış olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, her yarıyıl başında kaydını yenilemek zorundadır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, kaydını yenilemediği dönemde öğrencilik haklarından yararlanamaz. Kayıt yenilenmeyen dönemler azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemi öğrenci tarafından yapılır ve kayıt yenileme onayından da danışman sorumludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemlerini süresi içinde yapmayan öğrencilerden belgelenebilir mazereti bulunanların, geçen sürenin devamsızlıktan sayılması şartıyla beşinci hafta sonuna kadar ders ekleme ve çıkarma işlemlerinin yapılıp yapılmamasına ilgili enstitü yönetim kurulu karar verir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemlerinin öğrenciden kaynaklanmayan nedenlerle yapılamaması durumunda, öğrencinin derse devamının belgelendirilmesi koşuluyla aynı eğitimöğretim dönemi içerisinde"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "öğrencinin derse devamının belgelendirilmesi koşuluyla aynı eğitimöğretim dönemi içerisinde ilgili anabilim/anasanat dalı başkanlığının gerekçeli kurul kararı ve enstitü yönetim kurulunun onayı ile ders ekleme ve çıkarma işlemleri yapılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/9",
+          "alinti": "Her yarıyılın ikinci haftasında danışmanın onayıyla ders ekleme ve çıkarma işlemleri yapılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/4",
+          "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/2",
+          "alinti": "Bir öğrencinin yatay geçiş başvurusunun kabul edilebilmesi için başvuru tarihine kadar kayıt yaptırmış olduğu derslerden başarılı olması, ağırlıklı not ortalamasının 4,00 üzerinden en az 2,50 olması ve ilgili programın başvuru koşullarını sağlıyor olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/6",
+          "alinti": "bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın en çok ikinci yarıyılının sonunda"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "45/1",
+          "alinti": "Enstitü tarafından, eğitim-öğretim, sınavlar ve benzeri konularda, enstitü veya Üniversite duyuru panolarında/internet sayfalarında ve benzeri yerlerde açık olarak yapılan ilan ve duyurular öğrencinin şahsına yapılmış sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "45/3",
+          "alinti": "Yanlış veya eksik adres bildiren veya adres değişikliklerini enstitüye bildirmeyen öğrencilerin, enstitüde bulunan adresine yapılan tebligat kendilerine yapılmış sayılır, öğrenci tebligat konusunda hiçbir hak talebinde bulunamaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşullar \"belgeli bir mazeretle\" ve \"belgeleyip\" sözleriyle yazıldı; 3 yarıyıl hakkının koşulu \"yürütürseniz\" ile"
+      }
+    },
+    "normalSure.drl ege-yonetmelik 17/1": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programın süresi, bilimsel hazırlık hariç, 10 yarıyıldır; en çok 14 yarıyılda bitirmelisiniz. Süre, programınızın derslerinin verildiği dönemde başlar.",
+      "kosullar": [
+        "Bu sürenin en az 3 yarıyılını tez çalışmasına ayırmanız gerekir.",
+        "Her yarıyıl başında kaydınızı yenilemelisiniz; danışmanınız onaylar. Yenilemezseniz öğrencilik haklarından yararlanamazsınız; o dönem de azami süreden sayılır.",
+        "Kaydı belgeli mazeretle geç yenilerseniz beşinci hafta sonuna kadar ders ekleyip çıkarmanıza enstitü yönetim kurulu karar verir; aradaki süre devamsızlıktır.",
+        "Kaydınız sizden kaynaklanmayan bir nedenle yenilenemediyse, derse devamınızı belgeleyip kurul onayıyla aynı dönemde ders ekleyebilir ve çıkarabilirsiniz.",
+        "Ders ekleme ve çıkarma, danışmanınızın onayıyla her yarıyılın ikinci haftasında yapılır.",
+        "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+        "Enstitünüzde başka dala geçmek isterseniz en geç dördüncü yarıyılın sonunda başvurun; aldığınız dersleri geçmiş, ortalamanız en az 2,50 olmalı.",
+        "Adres değişikliğini enstitüye bildirin; bildirmezseniz eski adrese giden tebligat size yapılmış sayılır. Enstitünün pano ve site duyuruları da öyledir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/1",
+          "alinti": "derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın 8 yarıyıl olup azami tamamlama süresi 12 yarıyıl; lisans derecesi ile kabul edilenler için 10 yarıyıl olup azami tamamlama süresi 14 yarıyıldır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/1",
+          "alinti": "Bu sürenin, en az 3 yarıyılının tez çalışması için kullanılmış olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, her yarıyıl başında kaydını yenilemek zorundadır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, kaydını yenilemediği dönemde öğrencilik haklarından yararlanamaz. Kayıt yenilenmeyen dönemler azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemi öğrenci tarafından yapılır ve kayıt yenileme onayından da danışman sorumludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemlerini süresi içinde yapmayan öğrencilerden belgelenebilir mazereti bulunanların, geçen sürenin devamsızlıktan sayılması şartıyla beşinci hafta sonuna kadar ders ekleme ve çıkarma işlemlerinin yapılıp yapılmamasına ilgili enstitü yönetim kurulu karar verir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "Kayıt yenileme işlemlerinin öğrenciden kaynaklanmayan nedenlerle yapılamaması durumunda, öğrencinin derse devamının belgelendirilmesi koşuluyla aynı eğitimöğretim dönemi içerisinde"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/10",
+          "alinti": "öğrencinin derse devamının belgelendirilmesi koşuluyla aynı eğitimöğretim dönemi içerisinde ilgili anabilim/anasanat dalı başkanlığının gerekçeli kurul kararı ve enstitü yönetim kurulunun onayı ile ders ekleme ve çıkarma işlemleri yapılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/9",
+          "alinti": "Her yarıyılın ikinci haftasında danışmanın onayıyla ders ekleme ve çıkarma işlemleri yapılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/4",
+          "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/2",
+          "alinti": "Bir öğrencinin yatay geçiş başvurusunun kabul edilebilmesi için başvuru tarihine kadar kayıt yaptırmış olduğu derslerden başarılı olması, ağırlıklı not ortalamasının 4,00 üzerinden en az 2,50 olması ve ilgili programın başvuru koşullarını sağlıyor olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/6",
+          "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın en çok ikinci yarıyılının sonunda, lisans derecesi ile doktora programına kabul edilmiş öğrencilerin ise en çok dördüncü yarıyılının sonunda olmaları durumunda yatay geçiş başvuruları kabul edilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "45/1",
+          "alinti": "Enstitü tarafından, eğitim-öğretim, sınavlar ve benzeri konularda, enstitü veya Üniversite duyuru panolarında/internet sayfalarında ve benzeri yerlerde açık olarak yapılan ilan ve duyurular öğrencinin şahsına yapılmış sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "45/3",
+          "alinti": "Yanlış veya eksik adres bildiren veya adres değişikliklerini enstitüye bildirmeyen öğrencilerin, enstitüde bulunan adresine yapılan tebligat kendilerine yapılmış sayılır, öğrenci tebligat konusunda hiçbir hak talebinde bulunamaz."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşullar \"belgeli bir mazeretle\" ve \"belgeleyip\" sözleriyle yazıldı; 3 yarıyıl hakkının koşulu \"yürütürseniz\" ile"
+      }
+    },
+    "azamiSure.yl ege-yonetmelik 6/4": {
+      "ozet": "Programı en çok 6 yarıyılda tamamlamalısınız. Bu sürede tez çalışmanızda başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kaydınızı yenilemediğiniz dönemler bu süreye sayılır; bilimsel hazırlık ve kayıt dondurduğunuz süre sayılmaz.",
+        "Tez aşamasındayken afet ya da salgın olursa talebinizle bir dönem, yeniden başvurursanız bir dönem daha ek süre verilebilir; azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle doğum sonrası iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Teziniz reddedilirse, tezsiz programın ders kredisi ve proje gibi gereklerini tamamladıysanız talebinizle tezsiz yüksek lisans diploması alırsınız.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla bitirmelisiniz; hazırlığı bitiremezseniz ilişiğiniz kesilir.",
+        "Hazırlık dersini yaz okulunda da alabilir ya da başarısız olduysanız yineleyebilirsiniz; yaz hazırlık süresine girmez. Bu süre dönem izinleri dışında uzatılmaz.",
+        "Hazırlık dersleri lisansüstü ders yükünüze sayılmaz ve bunlardan muaf olamazsınız; bir yarıyılda en çok 30 AKTS hazırlık dersi alabilirsiniz.",
+        "Hazırlık sırasında, anabilim dalı kurulunun önerisi ve enstitü yönetim kurulu kararıyla lisansüstü ders de alabilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "6/4",
+          "alinti": "Azami süre içinde tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin programdan ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "6/1",
+          "alinti": "(1) Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın 4 yarıyıldır"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/1",
+          "alinti": "(1) Üniversite tarafından, afet ve salgınlarda tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/2",
+          "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Kayıt dondurulan süre azami öğrenim süresinden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, kaydını yenilemediği dönemde öğrencilik haklarından yararlanamaz. Kayıt yenilenmeyen dönemler azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz öğretimi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Bu programda geçirilen süre yüksek lisans veya doktora programı sürelerine dâhil edilmez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Bu dersler, kayıtlı olunan lisansüstü programın ders yüküne sayılmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/3",
+          "alinti": "Öğrenci bilimsel hazırlık programından aldığı derslerden muaf tutulamaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Ancak bilimsel hazırlık programındaki bir öğrenci, bilimsel hazırlık programı kapsamındaki derslerinin yanı sıra, ilgili enstitü anabilim/anasanat dalı kurulunun önerisi ve enstitü yönetim kurulu kararı ile lisansüstü programa yönelik ders(ler) de alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Bilimsel hazırlık programı kapsamında; bir yarıyılda en fazla 30 AKTS krediyi geçmemek üzere, yüksek lisans öğrencileri Fakülte/Yüksekokulların lisans programında yer alan derslere, doktora öğrencileri ise lisans ve/veya yüksek lisans programlarında yer alan derslere kayıtlanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/9",
+          "alinti": "Tezi reddedilen öğrencinin talepte bulunması halinde, tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olmak kaydıyla kendisine tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Öğrenciler bu dersleri yaz okulu eğitim-öğretim programı kapsamında da alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/3",
+          "alinti": "Öğrenci başarısız olduğu bilimsel hazırlık derslerine, derslerin açıldığı yarıyılda veya yaz okulunda tekrar kayıt yaptırabileceği gibi bu derslerin yerine ilgili anabilim/anasanat dalı kurulu önerisi ile enstitü yönetim kurulunun onayladığı başka derslere de kayıtlanabilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşul \"gereklerini tamamladıysanız\" sözüyle yazıldı"
+      }
+    },
+    "azamiSure.dr ege-yonetmelik 17/1": {
+      "ozet": "Programı en çok 12 yarıyılda tamamlamalısınız. Tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kaydınızı yenilemediğiniz dönemler bu süreye sayılır; bilimsel hazırlık ve kayıt dondurduğunuz süre sayılmaz.",
+        "Tez aşamasındayken afet ya da salgın olursa talebinizle bir dönem, yeniden başvurursanız bir dönem daha ek süre verilebilir; azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle doğum sonrası iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Tezinizde başarılı olamazsanız, tezsiz programın kredili derslerini ve dönem projesini tamamladıysanız talebinizle tezsiz yüksek lisans diploması alırsınız.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla bitirmelisiniz; hazırlığı bitiremezseniz ilişiğiniz kesilir.",
+        "Hazırlık dersini yaz okulunda da alabilir ya da başarısız olduysanız yineleyebilirsiniz; yaz hazırlık süresine girmez. Bu süre dönem izinleri dışında uzatılmaz.",
+        "Hazırlık dersleri lisansüstü ders yükünüze sayılmaz ve bunlardan muaf olamazsınız; bir yarıyılda en çok 30 AKTS hazırlık dersi alabilirsiniz.",
+        "Hazırlık sırasında, anabilim dalı kurulunun önerisi ve enstitü yönetim kurulu kararıyla lisansüstü ders de alabilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/3",
+          "alinti": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen 12 veya 14 yarıyıl sonuna kadar tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/1",
+          "alinti": "(1) Üniversite tarafından, afet ve salgınlarda tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/2",
+          "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Kayıt dondurulan süre azami öğrenim süresinden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, kaydını yenilemediği dönemde öğrencilik haklarından yararlanamaz. Kayıt yenilenmeyen dönemler azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz öğretimi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Bu programda geçirilen süre yüksek lisans veya doktora programı sürelerine dâhil edilmez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Bu dersler, kayıtlı olunan lisansüstü programın ders yüküne sayılmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/3",
+          "alinti": "Öğrenci bilimsel hazırlık programından aldığı derslerden muaf tutulamaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Ancak bilimsel hazırlık programındaki bir öğrenci, bilimsel hazırlık programı kapsamındaki derslerinin yanı sıra, ilgili enstitü anabilim/anasanat dalı kurulunun önerisi ve enstitü yönetim kurulu kararı ile lisansüstü programa yönelik ders(ler) de alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Bilimsel hazırlık programı kapsamında; bir yarıyılda en fazla 30 AKTS krediyi geçmemek üzere, yüksek lisans öğrencileri Fakülte/Yüksekokulların lisans programında yer alan derslere, doktora öğrencileri ise lisans ve/veya yüksek lisans programlarında yer alan derslere kayıtlanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/10",
+          "alinti": "Tezde başarılı olamayan öğrencilere talepleri halinde 14 üncü maddenin birinci fıkrasına göre tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Kredili derslerini ve dönem projesini başarıyla tamamlayan tezsiz yüksek lisans öğrencisine tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Öğrenciler bu dersleri yaz okulu eğitim-öğretim programı kapsamında da alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/3",
+          "alinti": "Öğrenci başarısız olduğu bilimsel hazırlık derslerine, derslerin açıldığı yarıyılda veya yaz okulunda tekrar kayıt yaptırabileceği gibi bu derslerin yerine ilgili anabilim/anasanat dalı kurulu önerisi ile enstitü yönetim kurulunun onayladığı başka derslere de kayıtlanabilir."
+        }
+      ]
+    },
+    "azamiSure.drl ege-yonetmelik 17/1": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programı en çok 14 yarıyılda tamamlamalısınız. Tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kaydınızı yenilemediğiniz dönemler bu süreye sayılır; bilimsel hazırlık ve kayıt dondurduğunuz süre sayılmaz.",
+        "Tez aşamasındayken afet ya da salgın olursa talebinizle bir dönem, yeniden başvurursanız bir dönem daha ek süre verilebilir; azami süreden sayılmaz.",
+        "Doğum yaptıysanız talebinizle doğum sonrası iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Ders ya da tezi süresinde bitiremez veya tezde başarısız olursanız, kredi, proje ve öteki gerekler tamamsa tezsiz yüksek lisans diploması isteyebilirsiniz.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla bitirmelisiniz; hazırlığı bitiremezseniz ilişiğiniz kesilir.",
+        "Hazırlık dersini yaz okulunda da alabilir ya da başarısız olduysanız yineleyebilirsiniz; yaz hazırlık süresine girmez. Bu süre dönem izinleri dışında uzatılmaz.",
+        "Hazırlık dersleri lisansüstü ders yükünüze sayılmaz ve bunlardan muaf olamazsınız; bir yarıyılda en çok 30 AKTS hazırlık dersi alabilirsiniz.",
+        "Hazırlık sırasında, anabilim dalı kurulunun önerisi ve enstitü yönetim kurulu kararıyla lisansüstü ders de alabilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/3",
+          "alinti": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen 12 veya 14 yarıyıl sonuna kadar tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/1",
+          "alinti": "(1) Üniversite tarafından, afet ve salgınlarda tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/1",
+          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "43/2",
+          "alinti": "Doğum yapan lisansüstü kadın öğrencilere talepleri halinde doğum sonrası iki dönem ek süre verilebilir, verilen bu ek süreler azami süreden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Kayıt dondurulan süre azami öğrenim süresinden sayılmaz"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/4",
+          "alinti": "(4) Lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara, doktora tezinde başarılı olamayanlara"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Öğrenci, kaydını yenilemediği dönemde öğrencilik haklarından yararlanamaz. Kayıt yenilenmeyen dönemler azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz öğretimi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/6",
+          "alinti": "Bu programda geçirilen süre yüksek lisans veya doktora programı sürelerine dâhil edilmez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Bu dersler, kayıtlı olunan lisansüstü programın ders yüküne sayılmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/3",
+          "alinti": "Öğrenci bilimsel hazırlık programından aldığı derslerden muaf tutulamaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Ancak bilimsel hazırlık programındaki bir öğrenci, bilimsel hazırlık programı kapsamındaki derslerinin yanı sıra, ilgili enstitü anabilim/anasanat dalı kurulunun önerisi ve enstitü yönetim kurulu kararı ile lisansüstü programa yönelik ders(ler) de alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Bilimsel hazırlık programı kapsamında; bir yarıyılda en fazla 30 AKTS krediyi geçmemek üzere, yüksek lisans öğrencileri Fakülte/Yüksekokulların lisans programında yer alan derslere, doktora öğrencileri ise lisans ve/veya yüksek lisans programlarında yer alan derslere kayıtlanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/10",
+          "alinti": "Tezde başarılı olamayan öğrencilere talepleri halinde 14 üncü maddenin birinci fıkrasına göre tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "17/4",
+          "alinti": "doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri halinde tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Kredili derslerini ve dönem projesini başarıyla tamamlayan tezsiz yüksek lisans öğrencisine tezsiz yüksek lisans diploması verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Öğrenciler bu dersleri yaz okulu eğitim-öğretim programı kapsamında da alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "34/3",
+          "alinti": "Öğrenci başarısız olduğu bilimsel hazırlık derslerine, derslerin açıldığı yarıyılda veya yaz okulunda tekrar kayıt yaptırabileceği gibi bu derslerin yerine ilgili anabilim/anasanat dalı kurulu önerisi ile enstitü yönetim kurulunun onayladığı başka derslere de kayıtlanabilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşul \"gereklerini yerine getirdiyseniz\" sözüyle yazıldı"
+      }
+    },
+    "danismanAtama.yl ege-yonetmelik 7/1": {
+      "ozet": "Anabilim dalı kurulu, kesin kaydınızı izleyen 15 gün içinde enstitüye bir danışman önerir; danışmanınız enstitü yönetim kurulu onayıyla kesinleşir.",
+      "kosullar": [
+        "Danışmanınız atanana kadar bu görevi anabilim dalı başkanı yapar.",
+        "Alacağınız dersleri danışmanınız belirler; seçmeli derslerinize birlikte karar verirsiniz. Kayıt yenilemenizi de danışmanınız onaylar.",
+        "Danışmanınızın değiştirilmesini isteyebilirsiniz; anabilim dalı kurulunun gerekçeli önerisi ve enstitü yönetim kurulu onayı gerekir.",
+        "Teziniz gerektiriyorsa ikinci danışman atanabilir; Üniversite dışından da olabilir, en az doktora derecesi gerekir.",
+        "Tez konunuz belirlenmeden ikinci danışman önerilemez.",
+        "Danışmanınız yurt dışı görev, hastalık, idari izin gibi nedenle yoksa ders ekleme, değiştirme ve bırakma onayını anabilim dalı başkanı verebilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/1",
+          "alinti": "Danışmanlık görevi danışmanı atanıncaya kadar, enstitü anabilim/anasanat dalı başkanı tarafından yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/4",
+          "alinti": "Danışmanın; öğrencinin öğrenimi süresince alacağı dersleri belirleme, kayıt yenileme onayı vererek bu derslere devamını ve öğrenim durumunu izleme"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/7",
+          "alinti": "Öğretim planlarında yer alan seçmeli dersler içinden hangilerinin ilgili öğrencilerin ders programlarında yer alacağına, öğrenci ile birlikte öğrencinin danışmanı karar verir. Danışmanlık görevi danışmanı atanıncaya kadar, enstitü anabilim/anasanat dalı başkanı tarafından yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/6",
+          "alinti": "Bir öğrencinin danışmanı, öğrencinin veya danışman öğretim üyesinin talebi doğrultusunda, anabilim/anasanat dalı kurulunun gerekçeli önerisi ve enstitü yönetim kurulunun onayı ile değiştirilebilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/2",
+          "alinti": "Tez çalışmasının niteliğinin birden fazla danışman gerektirdiği durumlarda tezin konusunu ilgilendiren alanlarda öğretim üyeleri ya da doktora derecesine sahip öğretim görevlileri ikinci danışman olarak anabilim/anasanat dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayı ile atanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/2",
+          "alinti": "İkinci danışman Üniversite kadrosu dışından en az doktora derecesine sahip kişiler arasından da seçilebilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/2",
+          "alinti": "Tez konusu tespit edilmemiş öğrenci için ikinci danışman önerilemez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/12",
+          "alinti": "Yurt dışı görevlendirme, hastalık, idari izin gibi danışmanın bulunamadığı durumlarda; danışmanın yerine ilgili anabilim/anasanat dalı başkanı süresi içinde ders değiştirme, ekleme, bırakma onayı işlemleri yapabilir."
+        }
+      ]
+    },
+    "danismanAtama.dr ege-yonetmelik 18/1": {
+      "ozet": "Anabilim dalı kurulu, kesin kaydınızı izleyen 15 gün içinde bir danışman önerir. Danışmanınızın birinci yarıyılın ilk ayı içinde enstitü yönetim kurulu onayıyla atanması zorunludur.",
+      "kosullar": [
+        "Danışmanınız atanana kadar bu görevi anabilim dalı başkanı yapar.",
+        "Alacağınız dersleri danışmanınız belirler; seçmeli derslerinize birlikte karar verirsiniz. Kayıt yenilemenizi de danışmanınız onaylar.",
+        "Danışmanınızın değiştirilmesini isteyebilirsiniz; anabilim dalı kurulunun gerekçeli önerisi ve enstitü yönetim kurulu onayı gerekir.",
+        "Teziniz gerektiriyorsa ikinci danışman atanabilir; Üniversite dışından da olabilir, en az doktora derecesi gerekir.",
+        "Tez izleme komitesi tez konunuzu onaylamadan ikinci danışman belirlenemez.",
+        "Danışmanınız yurt dışı görev, hastalık, idari izin gibi nedenle yoksa ders ekleme, değiştirme ve bırakma onayını anabilim dalı başkanı verebilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/1",
+          "alinti": "Enstitü anabilim/anasanat dalı kurulu her öğrenci için Üniversite kadrosunda bulunan bir öğretim üyesini, öğrencinin kesin kaydını takip eden 15 gün içinde danışman olarak enstitü müdürlüğüne önerir. Danışman, enstitü yönetim kurulu onayı ile kesinleşir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/1",
+          "alinti": "Danışmanlık görevi danışmanı atanıncaya kadar, enstitü anabilim/anasanat dalı başkanı tarafından yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/5",
+          "alinti": "Danışmanın; öğrencinin öğrenimi süresince alacağı dersleri belirleme, kayıt yenileme onayı vererek bu derslere devamını ve öğrenim durumunu izleme, dönem projesinin yürütülmesini sağlama, gerektiğinde idare ile ilişkilerinde aracılık etme ve akademik problemleriyle ilgilenme yükümlülüğü vardır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/7",
+          "alinti": "Öğretim planlarında yer alan seçmeli dersler içinden hangilerinin ilgili öğrencilerin ders programlarında yer alacağına, öğrenci ile birlikte öğrencinin danışmanı karar verir. Danışmanlık görevi danışmanı atanıncaya kadar, enstitü anabilim/anasanat dalı başkanı tarafından yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/7",
+          "alinti": "Bir öğrencinin danışmanı, öğrencinin veya danışman öğretim üyesinin talebi doğrultusunda, anabilim/anasanat dalı kurulunun gerekçeli önerisi ve enstitü yönetim kurulunun onayı ile değiştirilebilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/4",
+          "alinti": "Tez çalışmasının niteliğinin birden fazla danışman gerektirdiği durumlarda atanacak ikinci danışman, Üniversite içinden veya dışından da en az doktora derecesine sahip kişilerden olabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/4",
+          "alinti": "İkinci danışman, tez izleme komitesinin tez konusunu onaylamasından önce belirlenemez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/12",
+          "alinti": "Yurt dışı görevlendirme, hastalık, idari izin gibi danışmanın bulunamadığı durumlarda; danışmanın yerine ilgili anabilim/anasanat dalı başkanı süresi içinde ders değiştirme, ekleme, bırakma onayı işlemleri yapabilir."
+        }
+      ]
+    },
+    "danismanAtama.drl ege-yonetmelik 18/1": "=danismanAtama.dr ege-yonetmelik 18/1",
+    "tezKonusu.yl ege-yonetmelik 7/3": {
+      "ozet": "Danışmanınız tez önerinizi en geç ikinci yarıyıl sonuna kadar enstitüye gönderir; öneri enstitü yönetim kurulu onayıyla kesinleşir.",
+      "kosullar": [
+        "Tez konunuzu ya da tezinizin adını değiştirmek isterseniz danışmanınızın önerisi ve enstitü yönetim kurulunun kararı gerekir.",
+        "Başka dala geçişe enstitü yönetim kurulu karar verir. Yeni yarıyıldan en az üç hafta önce başvurun; en az bir yarıyıl okumuş olmalısınız.",
+        "Tez konusu aldıktan sonra başka dala geçmek isterseniz yeni bir tez hazırlamayı kabul etmelisiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/3",
+          "alinti": "Enstitü yönetim kurulu kararı ile danışman olarak atanan öğretim üyesi, danışmanı olduğu öğrencinin tez önerisini en geç ikinci yarıyıl sonuna kadar anabilim/anasanat dalı başkanlığı aracılığıyla enstitü müdürlüğüne gönderir. Tez önerisi enstitü yönetim kurulu onayı ile kesinleşir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/9",
+          "alinti": "Öğrencinin tez konusu ve isim değişiklik talebi, danışmanın önerisi üzerine, ilgili enstitü anabilim/anasanat dalı aracılığı ile enstitüye bildirilir ve enstitü yönetim kurulu tarafından karara bağlanır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/3",
+          "alinti": "devam etmekte olduğu lisansüstü programı tanıtan ve kayıt olduğu derslerden başarı durumunu belirten belgeleri dilekçesine ekleyerek izleyen yarıyılın başlama tarihinden en az üç hafta önce enstitü müdürlüğüne başvurur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/1",
+          "alinti": "Üniversitedeki aynı enstitünün bir başka anabilim/anasanat dalında veya başka bir yükseköğretim kurumunun eşdeğer enstitüsüne bağlı lisansüstü programında en az bir yarıyılı tamamlamış"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/1",
+          "alinti": "en az bir yarıyılı tamamlamış, tez konusu/dönem projesi almamış veya yatay geçiş yapacağı programda yeterlik sınavına tekrar gireceğini ve yeni bir tez/dönem projesi hazırlayacağını kabul eden öğrenci"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/1",
+          "alinti": "ilgili anabilim/anasanat dalı kurulunun önerisi ve enstitü yönetim kurulunun kararı ile lisansüstü programa yatay geçiş yoluyla kabul edilebilir."
+        }
+      ]
+    },
+    "tezKonusu.dr ege-yonetmelik 18/3": {
+      "ozet": "Yeterlikten önce tez konusu önerisi alınıp alınmayacağına enstitü yönetim kurulu karar verir. Alınacaksa öneriyi danışmanınızla birlikte belirlersiniz; danışmanınız üçüncü yarıyılın başında enstitüye sunar.",
+      "kosullar": [
+        "Bu öneri enstitü yönetim kurulunca onaylanır ve yeterlikten sonra savunacağınız tez önerisinin temelini oluşturur.",
+        "Konunuzu sonradan değiştirmek isterseniz yeni tez önerinizi tez izleme komitesi önünde savunmalısınız; enstitü yönetim kurulunun da onaylaması gerekir.",
+        "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak.",
+        "Başka dala geçişe enstitü yönetim kurulu karar verir. Yeni yarıyıldan en az üç hafta önce başvurun; en az bir yarıyıl okumuş olmalısınız.",
+        "Tez konusu aldıktan sonra başka dala geçmek isterseniz yeterliğe yeniden girmeyi ve yeni bir tez hazırlamayı kabul etmelisiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/3",
+          "alinti": "Alınacak olması halinde danışman, öğrencisi ile birlikte belirleyeceği tez başlığı ve konusu önerisini üçüncü yarıyılın başında ilgili enstitüye teklif eder. Bu teklif, enstitü yönetim kurulu tarafından onaylanır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/3",
+          "alinti": "İlgili tez başlığı ve konu önerisi, öğrencinin yeterlik sınavını başarı ile tamamladıktan sonra tez izleme komitesine sunacağı tez önerisi için yapacağı çalışmalara temel oluşturur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/7",
+          "alinti": "Tez konusunu değiştirmek isteyen bir öğrenci, yeni tez önerisini birinci fıkrada belirtildiği şekilde savunur. Tez izleme komitesi, öğrencinin sunduğu tez önerisinin kabul veya reddine salt çoğunlukla karar verir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/7",
+          "alinti": "Tez konusu değişikliği önerileri enstitü yönetim kurulunca onaylanarak kesinleşir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/6",
+          "alinti": "Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/3",
+          "alinti": "devam etmekte olduğu lisansüstü programı tanıtan ve kayıt olduğu derslerden başarı durumunu belirten belgeleri dilekçesine ekleyerek izleyen yarıyılın başlama tarihinden en az üç hafta önce enstitü müdürlüğüne başvurur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/1",
+          "alinti": "Üniversitedeki aynı enstitünün bir başka anabilim/anasanat dalında veya başka bir yükseköğretim kurumunun eşdeğer enstitüsüne bağlı lisansüstü programında en az bir yarıyılı tamamlamış"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/1",
+          "alinti": "en az bir yarıyılı tamamlamış, tez konusu/dönem projesi almamış veya yatay geçiş yapacağı programda yeterlik sınavına tekrar gireceğini ve yeni bir tez/dönem projesi hazırlayacağını kabul eden öğrenci"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "36/1",
+          "alinti": "ilgili anabilim/anasanat dalı kurulunun önerisi ve enstitü yönetim kurulunun kararı ile lisansüstü programa yatay geçiş yoluyla kabul edilebilir."
+        }
+      ]
+    },
+    "tezKonusu.drl ege-yonetmelik 18/3": "=tezKonusu.dr ege-yonetmelik 18/3",
+    "tezOnerisi.yl ege-yonetmelik 7/3": {
+      "ozet": "Danışmanınız tez önerinizi en geç ikinci yarıyıl sonuna kadar enstitüye gönderir; öneri enstitü yönetim kurulu onayıyla kesinleşir.",
+      "kosullar": [
+        "Konunuz etik kurul onayı gerektiriyorsa, konuyu belirledikten sonra ilgili etik kurula siz başvurmalısınız.",
+        "Etik kurul sürecini danışmanınızla birlikte takip etmek sizin de sorumluluğunuzdur.",
+        "Etik onay ya da araştırma izni gereken konularda, bu onay veya izinler alınmadan tez çalışmanıza başlayamazsınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/3",
+          "alinti": "Tez önerisi enstitü yönetim kurulu onayı ile kesinleşir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/8",
+          "alinti": "Öğrenci tez çalışma konusunu belirlemesinin ardından etik kurul onayı gerektiren durumlarda ilgili etik kurula başvuru yapar."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/8",
+          "alinti": "Etik kurul onay sürecini takip etmek tez önerisinde bulunan öğrenci ve danışmanın sorumluluğundadır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/8",
+          "alinti": "Etik onay ve araştırma izni gerektiren durumlarda, gerekli onay veya izinler alındıktan sonra tez çalışmasına başlanır."
+        }
+      ]
+    },
+    "tezOnerisi.dr ege-yonetmelik 21/1": {
+      "ozet": "Yeterliği geçtikten sonra en geç altı ay içinde tez önerinizi savunmalısınız; geçerli bir mazeretiniz olmadan girmezseniz öneriniz reddedilir. Öneriniz ikinci savunmada da reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Araştırmanızın amacını, yöntemini ve çalışma planını anlatan yazılı önerinizi savunmadan en az on beş gün önce tez izleme komitesi üyelerine iletmelisiniz.",
+        "Komite düzeltme isterse bir ay süreniz olur; bu sürenin sonunda yalnız kabul ya da ret kararı verilir.",
+        "Öneriniz reddedilirse yeni bir danışman ve/veya yeni bir tez konusu seçebilirsiniz.",
+        "Reddedilen öneriden sonra aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya girersiniz.",
+        "Konunuz aynı kalıp yalnız danışmanınız değişirse bu sürenin kaç ay olduğu yazmıyor; enstitünüze sorun."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/8",
+          "alinti": "(8) Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/1",
+          "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan bir öğrenci; en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisi hazırlar ve tez izleme komitesi önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/1",
+          "alinti": "Öğrencinin tez önerisini savunma tarihinden en az on beş gün önce yazılı olarak tez izleme komitesi üyelerine iletmiş olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/2",
+          "alinti": "Tez izleme komitesi, öğrencinin sunduğu tez önerisinin kabul, düzeltme veya reddedileceğine salt çoğunlukla karar verir. Düzeltme için bir ay süre verilir. Bu süre sonunda kabul veya ret yönünde salt çoğunlukla verilen karar"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/2",
+          "alinti": "Bu süre sonunda kabul veya ret yönünde salt çoğunlukla verilen karar, enstitü anabilim/anasanat dalı başkanlığı tarafından işlemin bitişini izleyen üç iş günü içinde tez izleme komitesi toplantı tutanağı ile birlikte enstitüye iletilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/3",
+          "alinti": "Tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir. Bu durumda yeni bir tez izleme komitesi atanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/3",
+          "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "mazeretsiz girmemenin sonucu olan \"öneriniz reddedilir\" yazıldı; aynı sonuç"
+      }
+    },
+    "tezOnerisi.drl ege-yonetmelik 21/1": "=tezOnerisi.dr ege-yonetmelik 21/1",
+    "seminer.yl ege-yonetmelik 4/1": {
+      "ozet": "Seminer dersi zorunludur; dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+      "kosullar": ["Seminer kredisizdir; notla değil, başarılı ya da başarısız olarak değerlendirilir."],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "6/3",
+          "alinti": "(3) Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan öğrencinin programdan ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "4/1",
+          "alinti": "Kredisi olmayan seminer dersi, uzmanlık alan dersi ve tez çalışması başarılı veya başarısız olarak değerlendirilir."
+        }
+      ]
+    },
+    "seminer.dr ege-yonetmelik 15/2": {
+      "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için önce seminerinizi başarıyla tamamlamalısınız.",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/1",
+          "alinti": "(1) Yeterlik sınavı, derslerini ve seminerini başarı ile tamamlayan öğrencinin alanındaki temel konular ve kavramlar ile doktora çalışmasıyla ilgili bilimsel araştırma derinliğine sahip olup olmadığının ölçülmesidir"
+        }
+      ]
+    },
+    "seminer.drl ege-yonetmelik 15/2": "=seminer.dr ege-yonetmelik 15/2",
+    "kredi.yl ege-yonetmelik 4/1": {
+      "ozet": "Dersleriniz toplam en az 21 kredi ve 60 AKTS olmalıdır.",
+      "kosullar": [
+        "Seminer, uzmanlık alan dersi ve tez çalışması kredisizdir; başarılı ya da başarısız olarak değerlendirilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "4/1",
+          "alinti": "Kredisi olmayan seminer dersi, uzmanlık alan dersi ve tez çalışması başarılı veya başarısız olarak değerlendirilir."
+        }
+      ]
+    },
+    "kredi.dr ege-yonetmelik 15/2": {
+      "ozet": "Dersleriniz toplam en az 21 kredi olmalıdır. Yönetmelik ayrıca bir eğitim-öğretim dönemi için en az 60 AKTS istiyor; bunun nasıl sayıldığını enstitünüze sorun.",
+      "kosullar": ["Lisans dersleri ders yükünüze ve doktora kredinize sayılmaz."],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/2",
+          "alinti": "toplam 21 krediden ve bir eğitim-öğretim dönemi 60 AKTS’den az olmamak koşuluyla en az 7 ders"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/4",
+          "alinti": "Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ],
+      "gerekce": {
+        "haric": "\"sayılmaz\" sözüyle yazıldı"
+      }
+    },
+    "kredi.drl ege-yonetmelik 15/2": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz en az 42 kredilik ders almanız gerekir.",
+      "kosullar": ["Lisans dersleri ders yükünüze ve doktora kredinize sayılmaz."],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/4",
+          "alinti": "Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz."
+        }
+      ]
+    },
+    "dersSayisi.yl ege-yonetmelik 4/1": {
+      "ozet": "Seminer dışında en az 7 ders almanız gerekir.",
+      "kosullar": [
+        "Derslerinizin en çok ikisini lisans derslerinden seçebilirsiniz; bunları lisans öğreniminizde almamış olmalısınız.",
+        "Danışman önerisi, anabilim dalı kurulu kararı ve enstitü yönetim kurulu onayıyla başka üniversiteden ders alabilirsiniz; en fazla ikisi ders yükünüze sayılır.",
+        "Danışmanınızın onayıyla başka programlardan seçmeli ders alabilirsiniz.",
+        "Daha önce başka bir üniversitede aldığınız lisansüstü derslerin hangilerinin ders yükünüze sayılacağına enstitü yönetim kurulu karar verir.",
+        "Programınızda araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders bulunur; almanızın zorunlu olup olmadığını danışmanınıza sorun.",
+        "Danışmanınız atandıktan sonra her yarıyıl ve yaz döneminde sizin için uzmanlık alan dersi açar; bu dersin kurallarını Senato belirler."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "4/2",
+          "alinti": "Öğrencinin alacağı derslerin en çok ikisi, lisans öğrenimi sırasında alınmamış olması koşuluyla lisans derslerinden seçilebilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "4/2",
+          "alinti": "Öğrenci danışmanının önerisi, anabilim/anasanat dalı kurulunun kararı ve enstitü yönetim kurulunun onayı ile diğer yükseköğretim kurumlarında verilmekte olan derslere de kayıtlanabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "4/2",
+          "alinti": "Öğrenci, danışman onayı ve enstitü yönetim kurulu kararı ile diğer yükseköğretim kurumlarından, asgari ders yükünden sayılmak üzere en fazla iki ders alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Öğrenci, kendi programı için belirlenmiş dersler dışında danışman onayı ile başka programlardan seçmeli ders alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/8",
+          "alinti": "Öğrencinin bir başka üniversitenin lisansüstü programından aldığı derslerin, sonradan Üniversitede bir lisansüstü programa kayıtlanması durumunda hangilerinin asgari ders yükünden sayılacağı, anabilim/anasanat dalı kurulunun önerisi üzerine enstitü yönetim kurulu kararı ile belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/6",
+          "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin tüm lisansüstü eğitim programlarına eklenmesi zorunludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "7/7",
+          "alinti": "Danışman; enstitü yönetim kurulu tarafından atandığı tarihten itibaren her yarıyıl ve yaz döneminde, tüm diğer akademik/idari yük ve görevlerine ek olarak danışmanı olduğu öğrenciler için uzmanlık alan dersi adlı teorik bir ders açar."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşul \"almamış olmalısınız\" sözüyle yazıldı"
+      }
+    },
+    "dersSayisi.dr ege-yonetmelik 15/2": {
+      "ozet": "Seminer dışında en az 7 ders almanız gerekir.",
+      "kosullar": [
+        "Lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+        "Başka üniversitelerden en fazla 2 ders seçebilirsiniz; anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı gerekir.",
+        "Danışmanınızın onayıyla başka programlardan seçmeli ders alabilirsiniz.",
+        "Daha önce başka bir üniversitede aldığınız lisansüstü derslerin hangilerinin ders yükünüze sayılacağına enstitü yönetim kurulu karar verir.",
+        "Programınızda araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders bulunur; almanızın zorunlu olup olmadığını danışmanınıza sorun.",
+        "Danışmanınız atandıktan sonra her yarıyıl ve yaz döneminde sizin için uzmanlık alan dersi açar; bu dersin kurallarını Senato belirler."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/4",
+          "alinti": "Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/3",
+          "alinti": "enstitü anabilim/anasanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarında verilmekte olan derslerden yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla 2, lisans derecesiyle kabul edilmiş öğrenciler için en fazla 4 ders seçilebilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Öğrenci, kendi programı için belirlenmiş dersler dışında danışman onayı ile başka programlardan seçmeli ders alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/8",
+          "alinti": "Öğrencinin bir başka üniversitenin lisansüstü programından aldığı derslerin, sonradan Üniversitede bir lisansüstü programa kayıtlanması durumunda hangilerinin asgari ders yükünden sayılacağı, anabilim/anasanat dalı kurulunun önerisi üzerine enstitü yönetim kurulu kararı ile belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/6",
+          "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin tüm lisansüstü eğitim programlarına eklenmesi zorunludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/8",
+          "alinti": "Danışman; enstitü yönetim kurulu tarafından atandığı tarihten itibaren her yarıyıl ve yaz döneminde, tüm diğer akademik/idari yük ve görevlerine ek olarak, danışmanı olduğu öğrenciler için uzmanlık alan dersi adlı teorik bir ders açar."
+        }
+      ]
+    },
+    "dersSayisi.drl ege-yonetmelik 15/2": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz seminer dışında en az 14 ders almanız gerekir.",
+      "kosullar": [
+        "Lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+        "Başka üniversitelerden en fazla 4 ders seçebilirsiniz; anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı gerekir.",
+        "Danışmanınızın onayıyla başka programlardan seçmeli ders alabilirsiniz.",
+        "Daha önce başka bir üniversitede aldığınız lisansüstü derslerin hangilerinin ders yükünüze sayılacağına enstitü yönetim kurulu karar verir.",
+        "Programınızda araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders bulunur; almanızın zorunlu olup olmadığını danışmanınıza sorun.",
+        "Danışmanınız atandıktan sonra her yarıyıl ve yaz döneminde sizin için uzmanlık alan dersi açar; bu dersin kurallarını Senato belirler."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/4",
+          "alinti": "Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/3",
+          "alinti": "enstitü anabilim/anasanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarında verilmekte olan derslerden yüksek lisans derecesi ile kabul edilmiş öğrenciler için en fazla 2, lisans derecesiyle kabul edilmiş öğrenciler için en fazla 4 ders seçilebilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/11",
+          "alinti": "Öğrenci, kendi programı için belirlenmiş dersler dışında danışman onayı ile başka programlardan seçmeli ders alabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/8",
+          "alinti": "Öğrencinin bir başka üniversitenin lisansüstü programından aldığı derslerin, sonradan Üniversitede bir lisansüstü programa kayıtlanması durumunda hangilerinin asgari ders yükünden sayılacağı, anabilim/anasanat dalı kurulunun önerisi üzerine enstitü yönetim kurulu kararı ile belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "39/6",
+          "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin tüm lisansüstü eğitim programlarına eklenmesi zorunludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "18/8",
+          "alinti": "Danışman; enstitü yönetim kurulu tarafından atandığı tarihten itibaren her yarıyıl ve yaz döneminde, tüm diğer akademik/idari yük ve görevlerine ek olarak, danışmanı olduğu öğrenciler için uzmanlık alan dersi adlı teorik bir ders açar."
+        }
+      ]
+    },
+    "akts.yl ege-yonetmelik 4/1": {
+      "ozet": "Programı bitirmek için toplam en az 120 AKTS tamamlamalısınız.",
+      "kosullar": ["Bu toplama dersler, seminer, uzmanlık alan dersi ve tez çalışması girer."],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "4/1",
+          "alinti": "Bu program toplamda 60 AKTS ve 21 krediden az olmamak koşuluyla en az 7 adet ders, seminer dersi, uzmanlık alan dersi ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur."
+        }
+      ]
+    },
+    "akts.dr ege-yonetmelik 15/2": {
+      "ozet": "Programı bitirmek için toplam en az 240 AKTS tamamlamalısınız.",
+      "kosullar": ["Bu toplama dersler, seminer, yeterlik sınavı, tez önerisi ve tez çalışması girer."],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/2",
+          "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 21 krediden ve bir eğitim-öğretim dönemi 60 AKTS’den az olmamak koşuluyla en az 7 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur."
+        }
+      ]
+    },
+    "akts.drl ege-yonetmelik 15/2": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programı bitirmek için toplam en az 300 AKTS tamamlamalısınız.",
+      "kosullar": ["Bu toplama dersler, seminer, yeterlik sınavı, tez önerisi ve tez çalışması girer."],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "15/2",
+          "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için ise en az 42 kredilik 14 ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
+        }
+      ]
+    },
+    "yeterlikSuresi.dr ege-yonetmelik 19/2": {
+      "ozet": "Yüksek lisans derecesiyle kabul edildiyseniz en geç beşinci yarıyılın sonuna kadar yeterlik sınavına girmelisiniz; girmezseniz ilk sınavdan başarısız sayılırsınız. İkinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınava girebilmek için derslerinizi ve seminerinizi başarıyla tamamlamış olmalısınız.",
+        "Önce yazılı sınavı geçmelisiniz; hem yazılıdan hem sözlüden 100 üzerinden en az 75 puan almanız gerekir.",
+        "Sınavda başarısız olursanız, kaldığınız bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+        "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
+        "Sınavı geçseniz ve ders yükünüz tamam olsa bile jüri, toplam kredinin üçte birini aşmayan ek ders isteyebilir; bu dersleri başarmak zorundasınız.",
+        "Sınav süreci danışmanınızın yazısıyla başlar; sınava yüz yüze girersiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/1",
+          "alinti": "(1) Yeterlik sınavı, derslerini ve seminerini başarı ile tamamlayan öğrencinin alanındaki temel konular ve kavramlar ile doktora çalışmasıyla ilgili bilimsel araştırma derinliğine sahip olup olmadığının ölçülmesidir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/2",
+          "alinti": "Öğrenci yeterlik sınavına girmediği takdirde birinci yeterlik sınavından başarısız sayılır"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/4",
+          "alinti": "Başarı için öğrencinin hem yazılı hem sözlü sınavdan 100 puan üzerinden en az 75 puan alması gerekir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/6",
+          "alinti": "(6) Yeterlik sınavında başarısız olan öğrenci başarısız olduğu sınav bölüm/bölümlerinden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/4",
+          "alinti": "Yazılı bilimsel değerlendirmede başarılı olan öğrenci sözlü sınava girmeye hak kazanır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/1",
+          "alinti": "Bir öğrenci bir yılda en fazla iki kez yeterlik sınavına girebilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/7",
+          "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/3",
+          "alinti": "Yeterlik sınavları, danışmanın yazısı ile başlayan süreçte enstitü anabilim/anasanat dalı başkanlığı tarafından önerilen ve enstitü yönetim kurulu tarafından onaylanan beş kişilik doktora yeterlik komitesi tarafından düzenlenir ve yürütülür."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/3",
+          "alinti": "Yeterlilik sınavı yüz yüze yapılır."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşul \"üçte birini aşmayan\" sözüyle yazıldı"
+      }
+    },
+    "yeterlikSuresi.drl ege-yonetmelik 19/2": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmelisiniz; girmezseniz ilk sınavdan başarısız sayılırsınız. İkinci kez başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınava girebilmek için derslerinizi ve seminerinizi başarıyla tamamlamış olmalısınız.",
+        "Önce yazılı sınavı geçmelisiniz; hem yazılıdan hem sözlüden 100 üzerinden en az 75 puan almanız gerekir.",
+        "Sınavda başarısız olursanız, kaldığınız bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+        "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
+        "Sınavı geçseniz ve ders yükünüz tamam olsa bile jüri, toplam kredinin üçte birini aşmayan ek ders isteyebilir; bu dersleri başarmak zorundasınız.",
+        "Sınav süreci danışmanınızın yazısıyla başlar; sınava yüz yüze girersiniz.",
+        "En az 7 ders, 21 kredi ve 60 AKTS tamamladıysanız, dalınızda varsa aynı isimli tezli yüksek lisansa geçmeyi isteyebilirsiniz; kurul kararı ve onayı gerekir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/1",
+          "alinti": "(1) Yeterlik sınavı, derslerini ve seminerini başarı ile tamamlayan öğrencinin alanındaki temel konular ve kavramlar ile doktora çalışmasıyla ilgili bilimsel araştırma derinliğine sahip olup olmadığının ölçülmesidir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/2",
+          "alinti": "Öğrenci yeterlik sınavına girmediği takdirde birinci yeterlik sınavından başarısız sayılır"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/4",
+          "alinti": "Başarı için öğrencinin hem yazılı hem sözlü sınavdan 100 puan üzerinden en az 75 puan alması gerekir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/6",
+          "alinti": "(6) Yeterlik sınavında başarısız olan öğrenci başarısız olduğu sınav bölüm/bölümlerinden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/8",
+          "alinti": "(8) Lisans mezunu olarak doktora programına kabul edilmiş ve en az 7 ders ve 21 kredi, 60 AKTS kredi yükünü başarıyla tamamlamış bir öğrenci anabilim/anasanat dalında varsa aynı isimli tezli yüksek lisans programına geçiş yapabilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/4",
+          "alinti": "Yazılı bilimsel değerlendirmede başarılı olan öğrenci sözlü sınava girmeye hak kazanır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/1",
+          "alinti": "Bir öğrenci bir yılda en fazla iki kez yeterlik sınavına girebilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/7",
+          "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/3",
+          "alinti": "Yeterlik sınavları, danışmanın yazısı ile başlayan süreçte enstitü anabilim/anasanat dalı başkanlığı tarafından önerilen ve enstitü yönetim kurulu tarafından onaylanan beş kişilik doktora yeterlik komitesi tarafından düzenlenir ve yürütülür."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/3",
+          "alinti": "Yeterlilik sınavı yüz yüze yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/8",
+          "alinti": "Lisans mezunu olarak doktora programına kabul edilmiş ve en az 7 ders ve 21 kredi, 60 AKTS kredi yükünü başarıyla tamamlamış bir öğrenci anabilim/anasanat dalında varsa aynı isimli tezli yüksek lisans programına geçiş yapabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "19/8",
+          "alinti": "Tezli yüksek lisans programına geçiş; öğrencinin talebi üzerine anabilim/anasanat dalı kurulunun kararı ve enstitü yönetim kurulunun onayı ile gerçekleşir."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşul \"üçte birini aşmayan\" sözüyle yazıldı"
+      }
+    },
+    "tezIzleme.dr ege-yonetmelik 21/4": {
+      "ozet": "Tez izleme komiteniz ocak-haziran ve temmuz-aralık arasında birer kez, yılda iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Toplantıdan en az bir ay önce komite üyelerine yazılı rapor sunmalısınız; raporda yaptığınız çalışmaların özeti ve sonraki dönemin planı yer alır.",
+        "Enstitü yönetim kurulunun kabul ettiği bir mazeretiniz olmadan belirlenen gün ve saatte girmezseniz o izlemede başarısız sayılırsınız.",
+        "Toplantılar tez öneriniz kabul edilince başlar. Tarihi danışmanınız belirler, anabilim dalı başkanlığı size bildirir.",
+        "Komiteniz, yeterliği geçmenizden sonra bir ay içinde danışmanınızın yazılı önerisiyle başlayan süreçte kurulur."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/5",
+          "alinti": "(5) Tez izleme komitesi tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/6",
+          "alinti": "(6) Enstitü yönetim kurulu tarafından kabul edilmiş bir mazereti bulunmadan danışman tarafından belirlenen ve anabilim/anasanat dalı başkanlığınca onaylanan gün ve saatte sınava girmeyen öğrencinin tez izleme sınavı başarısız sayılır"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/4",
+          "alinti": "Öğrenci toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar. Bu raporda o tarihe kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "21/4",
+          "alinti": "Anabilim/anasanat dalı başkanlığı, danışman tarafından belirlenen tez izleme komitesi toplantı tarihini öğrenciye ve enstitüye bildirir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "20/1",
+          "alinti": "Yeterlik sınavında başarılı bulunan öğrenci için danışmanın yazılı önerisi ile başlayan süreçte ilgili enstitü anabilim/anasanat dalı kurulunun önerisi ve enstitü yönetim kurulu onayı ile bir ay içinde tez izleme komitesi oluşturulur."
+        }
+      ]
+    },
+    "tezIzleme.drl ege-yonetmelik 21/4": "=tezIzleme.dr ege-yonetmelik 21/4",
+    "tezIzlemeRaporu.dr ege-yonetmelik 22/1": {
+      "ozet": "Tezinizin sonuçlanabilmesi için en az 3 başarılı tez izleme komitesi raporu sunulmuş olmalıdır."
+    },
+    "tezIzlemeRaporu.drl ege-yonetmelik 22/1": "=tezIzlemeRaporu.dr ege-yonetmelik 22/1",
+    "yayinSarti.yl ege-yonetmelik 9/4": {
+      "ozet": "Tezinizi ilk teslim ederken ya başlıca yazarı olduğunuz hakemli dergi makaleniz ya da ilk yazarı olduğunuz hakemli toplantı bildiriniz olmalıdır; yoksa savunmaya alınmazsınız.",
+      "kosullar": [
+        "Makaleniz tez konunuzla ilgili ve Üniversite adresli olmalıdır.",
+        "Makalenin ulusal ya da uluslararası hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş olması yeter.",
+        "Bildiriniz ulusal ya da uluslararası hakemli bir toplantıda sunulmuş, tam metni ya da özeti bildiriler kitabında yayımlanmış olmalıdır.",
+        "Bildirinin de tez konunuzla ilgili ve Üniversite adresli olması gerekip gerekmediği açık yazmıyor; enstitünüze sorun.",
+        "Yayın şartını sağlamadan geçen zaman tez sürenizden sayılır.",
+        "Uluslararası kurumlarla protokole dayalı bir yüksek lisans programındaysanız, aksi belirtilmedikçe bu şart size uygulanmaz.",
+        "Senato, anabilim dalınızın önerisiyle ek koşullar da belirler; bunları enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/4",
+          "alinti": "mezun olabilmeleri için enstitüye tezin ilk teslimiyle birlikte tez konusuyla ilgili Üniversite adresli olarak ulusal veya uluslararası hakemli dergilerde öğrencinin başlıca yazar olduğu bir makalesinin yayımlanmış"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/4",
+          "alinti": "enstitüye tezin ilk teslimiyle birlikte tez konusuyla ilgili Üniversite adresli olarak ulusal veya uluslararası hakemli dergilerde öğrencinin başlıca yazar olduğu bir makalesinin yayımlanmış veya yayına kabul edilmiş olması veya"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/4",
+          "alinti": "yayına kabul edilmiş olması veya hakemli ulusal veya uluslararası bilimsel toplantılarda sunulan, eleştiriden geçmiş, tartışılmış ve bildiriler kitabında tam metinli veya özeti yayınlanmış öğrencinin ilk yazar olduğu bildirisinin olması zorunludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/4",
+          "alinti": "Uluslararası kurum ve kuruluşlarla protokoller temelinde yürütülen yüksek lisans programlarındaki öğrenciler aksi belirtilmediği sürece bu madde dışında değerlendirilecektir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/4",
+          "alinti": "Belirtilen asgari şartların sağlanmasının yanı sıra konuyla ilişkili ek koşullar ilgili anabilim/anasanat dalı kurulunun önerisi, enstitü yönetim kurulu kararıyla Senato tarafından belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/4",
+          "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz ve geçen zaman tez süresinden sayılır."
+        }
+      ],
+      "gerekce": {
+        "haric": "\"bu madde dışında değerlendirilir\" hükmü \"size uygulanmaz\" diye yazıldı"
+      }
+    },
+    "yayinSarti.yl ege-yonetmelik GM1/1": {
+      "ozet": "5/7/2021 tarihinden önce kayıtlıysanız yüksek lisans için aranan makale ya da bildiri şartı size uygulanmaz.",
+      "kosullar": [
+        "Senatonun enstitünüz için ayrıca belirlediği diğer mezuniyet koşullarını yine de yerine getirmelisiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/1",
+          "alinti": "Öğrenci öğretim planındaki tüm yükümlülükleri başarı ile tamamlaması ve her bir lisansüstü enstitü için Senato tarafından ayrı olarak belirlenen mezuniyet için gerekli diğer koşulları yerine getirmesi durumunda tezini jüri önünde sözlü olarak savunur"
+        }
+      ],
+      "gerekce": {
+        "4": "madde ya da fıkra numarası; öğrencinin koşulu değil",
+        "9": "madde ya da fıkra numarası; öğrencinin koşulu değil",
+        "adres": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "hakemli": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "ilk-yazar": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "kabul": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "tezle-ilgili": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "kime-sonra": "öteki kayıtların kapsamı; bu kayıt yalnız 5/7/2021 öncesini anlatıyor"
+      }
+    },
+    "yayinSarti.dr ege-yonetmelik 23/8": {
+      "ozet": "Tezinizi ilk teslim ederken şunlardan en az birini belgelemelisiniz: dizinli dergide makale, araştırma kitabı ya da kitap bölümü, uluslararası kongrede tam metin bildiri, patent ya da faydalı model başvurusu.",
+      "kosullar": [
+        "Yayınınız tez konunuzla ilgili ve Ege Üniversitesi adresli olmalı, programa kaydınızdan sonra yapılmış olmalıdır.",
+        "Yayının başlıca yazarı olmalı, yayını danışmanınızla ya da danışmanınızın onayıyla yapmalısınız.",
+        "Makaleniz şu dizinlerden birindeki bir dergide yayımlanmış ya da kabul edilmiş olmalıdır: SCI-E, SSCI, AHCI, ESCI, Scopus, başka uluslararası indeks, TR Dizin.",
+        "Kitabın ya da bölümün BKCI kapsamında ya da ÜAK'ın uluslararası saydığı bir yayınevinde olması gerekir; yayıma kabul edilmiş olması yeter.",
+        "Bildiriniz Web of Science ya da Scopus'ta dizinlenen uluslararası bir kongre kitabında tam metin olarak yayımlanmış ya da kabul edilmiş olmalıdır.",
+        "Patent ya da faydalı model tezinizle ilişkili olmalıdır; tescil için başvuru belgesi yeter.",
+        "Belgeleri enstitüye siz verirsiniz; enstitü yönetim kurulu şartın sağlandığına karar vermeden savunmaya alınmazsınız.",
+        "Senato onayıyla ek koşullar da konabilir; bunları enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "öğrencilerin, ilgili programa kaydolma tarihinden sonra olmak şartıyla, tezin ilk teslimi ile birlikte, doktora tez konusuyla ilgili danışmanıyla veya danışmanın onayı ile başlıca yazar olarak, Ege Üniversitesi adresli belirli yayın şartlarını sağlaması gerekmektedir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "ilgili programa kaydolma tarihinden sonra olmak şartıyla, tezin ilk teslimi ile birlikte, doktora tez konusuyla ilgili danışmanıyla veya danışmanın onayı ile başlıca yazar olarak, Ege Üniversitesi adresli belirli yayın şartlarını sağlaması gerekmektedir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Belirtilen asgari şartların sağlanmasının yanı sıra konuyla ilişkili ek koşullar var ise ilgili anabilim dalı kurulunun önerisi ile Enstitü Yönetim Kurulu kararıyla ve Senato onayıyla ek koşullar belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Öğrencilerin tez savunma sınavına girebilmeleri için, tezin ilk teslimi ile birlikte söz konusu yayınlara ilişkin kanıtlayıcı belgeleri Enstitüye ibraz etmeleri zorunludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/8",
+          "alinti": "SCI-E, SSCI, AHCI, ESCI, Scopus, diğer uluslararası indekslerde taranan dergiler veya TR Dizin kapsamındaki dergilerde yayımlanmış/yayımlanmak üzere kabul edilmiş bir makaleye dair kanıtlayıcı bir belgeyi ya da"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/8",
+          "alinti": "ya da BKCI kapsamındaki veya ÜAK tarafından uluslararası yayınevi statüsünde kabul edilen, yayınlanmış/yayınlanmak üzere kabul edilmiş bir araştırma kitabı veya kitap bölümüne dair kanıtlayıcı bir belgeyi ya da"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/8",
+          "alinti": "ya da Web of Science veya Scopus veri tabanları tarafından endekslenen uluslararası kongre, konferans ve sempozyum kitabında yayımlanmış/yayıma kabul edilmiş tam metin bildiriye ilişkin bir belgeyi ya da"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/8",
+          "alinti": "ya da teziyle ilişkili ulusal/uluslararası patent/faydalı model tescili için başvuru belgesini enstitüye ibraz etmeleri gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "İbraz edilen yayınların ve kanıtlayıcı belgelerin ilgili şartları sağladığına Enstitü Yönetim Kurulu tarafından karar verildikten sonra öğrenci tez savunma sınavına alınır. Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz.”"
+        }
+      ],
+      "gerekce": {
+        "sart": "\"programa kaydınızdan sonra yapılmış olmalıdır\" cümlesiyle yazıldı"
+      }
+    },
+    "yayinSarti.dr ege-yonetmelik 23/9": {
+      "ozet": "Tezinizi ilk teslim ederken şunlardan en az birini belgelemelisiniz: dizinli ya da hakemli dergide makale, araştırma kitabı ya da bölümü, uluslararası kongrede tam metin bildiri, patent ya da faydalı model başvurusu.",
+      "kosullar": [
+        "Yayınınız tez konunuzla ilgili ve Ege Üniversitesi adresli olmalı, programa kaydınızdan sonra yapılmış olmalıdır.",
+        "Yayının başlıca yazarı olmalı, yayını danışmanınızla ya da danışmanınızın onayıyla yapmalısınız.",
+        "Makaleniz şunlardan birinde yayımlanmış ya da kabul edilmiş olmalıdır: AHCI, SCI-E, SSCI, Scopus, ESCI, TR Dizin dergisi ya da uluslararası hakemli dergi.",
+        "Kitabın ya da bölümün BKCI kapsamında ya da ÜAK'ın uluslararası saydığı bir yayınevinde olması gerekir; yayıma kabul edilmiş olması yeter.",
+        "Bildiriniz Web of Science ya da Scopus'ta dizinlenen uluslararası bir kongre kitabında tam metin olarak yayımlanmış ya da kabul edilmiş olmalıdır.",
+        "Patent ya da faydalı model tezinizle ilişkili olmalıdır; tescil için başvuru belgesi yeter.",
+        "Belgeleri enstitüye siz verirsiniz; enstitü yönetim kurulu şartın sağlandığına karar vermeden savunmaya alınmazsınız.",
+        "Senato onayıyla ek koşullar da konabilir; bunları enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "öğrencilerin, ilgili programa kaydolma tarihinden sonra olmak şartıyla, tezin ilk teslimi ile birlikte, doktora tez konusuyla ilgili danışmanıyla veya danışmanın onayı ile başlıca yazar olarak, Ege Üniversitesi adresli belirli yayın şartlarını sağlaması gerekmektedir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "ilgili programa kaydolma tarihinden sonra olmak şartıyla, tezin ilk teslimi ile birlikte, doktora tez konusuyla ilgili danışmanıyla veya danışmanın onayı ile başlıca yazar olarak, Ege Üniversitesi adresli belirli yayın şartlarını sağlaması gerekmektedir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Belirtilen asgari şartların sağlanmasının yanı sıra konuyla ilişkili ek koşullar var ise ilgili anabilim dalı kurulunun önerisi ile Enstitü Yönetim Kurulu kararıyla ve Senato onayıyla ek koşullar belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Öğrencilerin tez savunma sınavına girebilmeleri için, tezin ilk teslimi ile birlikte söz konusu yayınlara ilişkin kanıtlayıcı belgeleri Enstitüye ibraz etmeleri zorunludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/9",
+          "alinti": "AHCI, SCI-E, SSCI, Scopus, ESCI, diğer uluslararası hakemli dergiler veya TR Dizin dergilerde yayımlanmış/yayımlanmak üzere kabul edilmiş bir makaleye dair kanıtlayıcı bir belgeyi ya da"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/9",
+          "alinti": "ya da BKCI’da taranan veya ÜAK tarafından uluslararası yayınevi statüsünde kabul edilen, yayımlanmış/yayımlanmak üzere kabul edilmiş bir araştırma kitabı veya kitap bölümüne dair kanıtlayıcı bir belgeyi ya da"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/9",
+          "alinti": "ya da Web of Science veya Scopus veri tabanları tarafından endekslenen uluslararası kongre, konferans ve sempozyum kitabında yayımlanmış/yayıma kabul edilmiş tam metin bildiriye ilişkin bir belgeyi ya da"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/9",
+          "alinti": "ya da teziyle ilişkili ulusal/uluslararası patent/faydalı model tescili için başvuru belgesini enstitüye ibraz etmeleri gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "İbraz edilen yayınların ve kanıtlayıcı belgelerin ilgili şartları sağladığına Enstitü Yönetim Kurulu tarafından karar verildikten sonra öğrenci tez savunma sınavına alınır. Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz.”"
+        }
+      ],
+      "gerekce": {
+        "sart": "\"programa kaydınızdan sonra yapılmış olmalıdır\" cümlesiyle yazıldı"
+      }
+    },
+    "yayinSarti.dr ege-yonetmelik 23/10": {
+      "ozet": "Q1 dergide (SCI, SCI-E ya da SSCI) yayımlanmış ya da kabul edilmiş bir araştırma makalesi tek başına yeter. Yoksa en az iki çalışma gerekir; biri bu dizinlerde taranan bir dergide araştırma makalesi olmalıdır.",
+      "kosullar": [
+        "Öteki çalışma şunlardan biri olabilir: SCI, SCI-E, SSCI, ESCI, AHCI, Scopus ya da TR Dizin'de araştırma makalesi, tam metin bildiri, patent, faydalı model.",
+        "Yönetmelik bu ikinci gruptan en az bir çalışmanın da SCI, SCI-E ya da SSCI makalesi olmasını istiyor; nasıl sayıldığı açık değil, enstitünüze sorun.",
+        "Bildiri, Web of Science ya da Scopus'ta dizinlenen ya da düzenleme komitesinde resmî görevli akademisyen bulunan uluslararası kongrenin kitabında olmalıdır.",
+        "Makalenin ya da bildirinin yayıma kabul edilmiş olması, tezinizle ilişkili patent ya da faydalı model için başvuru ya da kabul belgesi yeter.",
+        "Yayınınız tez konunuzla ilgili ve Ege Üniversitesi adresli olmalı, programa kaydınızdan sonra yapılmış olmalıdır.",
+        "Yayının başlıca yazarı olmalı, yayını danışmanınızla ya da danışmanınızın onayıyla yapmalısınız.",
+        "Belgeleri tezin ilk teslimiyle birlikte enstitüye siz verirsiniz; enstitü yönetim kurulu şartın sağlandığına karar vermeden savunmaya alınmazsınız.",
+        "Senato onayıyla ek koşullar da konabilir; bunları enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "öğrencilerin, ilgili programa kaydolma tarihinden sonra olmak şartıyla, tezin ilk teslimi ile birlikte, doktora tez konusuyla ilgili danışmanıyla veya danışmanın onayı ile başlıca yazar olarak, Ege Üniversitesi adresli belirli yayın şartlarını sağlaması gerekmektedir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "SCI, SCI-E veya SSCI indekslerinin Q1 çeyreğinde taranan dergilerde yayımlanmış veya yayımlanmak üzere kabul edilmiş bir araştırma makalesinin olması veya"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "ilgili programa kaydolma tarihinden sonra olmak şartıyla, tezin ilk teslimi ile birlikte, doktora tez konusuyla ilgili danışmanıyla veya danışmanın onayı ile başlıca yazar olarak, Ege Üniversitesi adresli belirli yayın şartlarını sağlaması gerekmektedir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Belirtilen asgari şartların sağlanmasının yanı sıra konuyla ilişkili ek koşullar var ise ilgili anabilim dalı kurulunun önerisi ile Enstitü Yönetim Kurulu kararıyla ve Senato onayıyla ek koşullar belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Öğrencilerin tez savunma sınavına girebilmeleri için, tezin ilk teslimi ile birlikte söz konusu yayınlara ilişkin kanıtlayıcı belgeleri Enstitüye ibraz etmeleri zorunludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "aşağıda belirtilen yayın şartlarına uygunluk sağlamaları ve bunlara ilişkin kanıtlayıcı belgeleri enstitüye ibraz etmeleri gerekir:"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "a) SCI, SCI-E veya SSCI indekslerinde taranan dergilerde yayımlanmış veya yayımlanmak üzere kabul edilmiş bir araştırma makalesi olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "b) Aşağıdaki bilimsel çalışmalardan en az bir tanesini sağlamış olması gerekir: 1) SCI, SCI-E, SSCI, ESCI, AHCI, Scopus veya TR Dizin kapsamındaki dergilerde yayımlanmış veya yayımlanmak üzere kabul edilmiş bir araştırma makalesi olması."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "2) Web of Science veya Scopus veri tabanları tarafından indekslenen veya düzenleme komitesinde, kurum/tüzel kişilik/karar organı tarafından resmi olarak görevlendirilmiş üniversite/enstitü/bilimsel kurum/branş derneği akademisyen temsilcisi bulunan uluslararası kongre"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "uluslararası kongre, konferans veya sempozyum kitabında yayımlanmış/yayıma kabul edilmiş tam metin bildirisi olması."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "3) Teziyle ilişkili ulusal/uluslararası patent/faydalı model tesciline ilişkin başvurusu veya kabul belgesi olması."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "c) Öğrencilerin (a) ve (b) bentlerinde belirtilen yayın şartlarından en az ikisini sağlamaları gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/10",
+          "alinti": "ç) Öğrencilerin (b) bendi kapsamındaki çalışmalarından en az birinin (a) bendindeki şartı sağlaması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "İbraz edilen yayınların ve kanıtlayıcı belgelerin ilgili şartları sağladığına Enstitü Yönetim Kurulu tarafından karar verildikten sonra öğrenci tez savunma sınavına alınır. Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz.”"
+        }
+      ],
+      "gerekce": {
+        "sart": "\"programa kaydınızdan sonra yapılmış olmalıdır\" cümlesiyle yazıldı"
+      }
+    },
+    "yayinSarti.dr ege-yonetmelik 23/11": {
+      "ozet": "Savunmaya girebilmek için tez konunuzla ilgili, en az ikisi araştırma makalesi olan üç yayın gerekir. İlk yazarı olduğunuz araştırma makalesi Q1 dergideyse tek başına, Q2 dergideyse ikinci bir yayınla birlikte yeter.",
+      "kosullar": [
+        "Birinci yayın, ilk yazarı olduğunuz ve SCI-E, SSCI ya da AHCI dergisinde yayımlanmış ya da kabul edilmiş bir araştırma makalesi olmalıdır.",
+        "İkinci yayın bu dizinlerdeki, başka bir uluslararası alan indeksindeki ya da TR Dizin'deki bir dergide yayımlanmış ya da kabul edilmiş olmalıdır.",
+        "Üçüncü yayının böyle bir dergiye gönderilmiş ve incelemede olması yeter. İkinci ve üçüncü yayında ilk yazar olmanız tercih edilir.",
+        "Tezinizle ilişkili patent ya da faydalı model başvurunuz onaylanırsa birinci yayının yerine geçer.",
+        "Derginin çeyreği JCR ve/veya Scimago veri tabanına göre belirlenir.",
+        "Yayınlarınız Üniversite adresli olmalı, danışmanınızla ya da onun onayıyla yapılmalıdır; belgelerini tezin ilk teslimiyle birlikte enstitüye vermelisiniz.",
+        "18.10.2026'dan itibaren kaydolduysanız yayınlar kaydınızdan sonra yapılmış olmalı; önce kaydolduysanız eski şart da aranıyor mu, enstitünüze sorun.",
+        "Senato onayıyla ek koşullar da konabilir; bunları enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "öğrencilerin, ilgili programa kaydolma tarihinden sonra olmak şartıyla, tezin ilk teslimi ile birlikte, doktora tez konusuyla ilgili danışmanıyla veya danışmanın onayı ile başlıca yazar olarak, Ege Üniversitesi adresli belirli yayın şartlarını sağlaması gerekmektedir"
+        },
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "doktora tez çalışma konusuyla ilgili danışmanı ile veya danışmanın onayı ile Üniversite adresli olarak"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11-b",
+          "alinti": "b) İkinci yayının doktora öğrencisinin tercihen birinci isim olarak yer aldığı SCI-E, SSCI veya AHCI kapsamında veya bunların dışındaki uluslararası alan indekslerinde veya ULAKBİM TR dizininde taranan bir dergide yayınlanmış ya da yayına kabul edilmiş"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "ilgili programa kaydolma tarihinden sonra olmak şartıyla, tezin ilk teslimi ile birlikte, doktora tez konusuyla ilgili danışmanıyla veya danışmanın onayı ile başlıca yazar olarak, Ege Üniversitesi adresli belirli yayın şartlarını sağlaması gerekmektedir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Belirtilen asgari şartların sağlanmasının yanı sıra konuyla ilişkili ek koşullar var ise ilgili anabilim dalı kurulunun önerisi ile Enstitü Yönetim Kurulu kararıyla ve Senato onayıyla ek koşullar belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Öğrencilerin tez savunma sınavına girebilmeleri için, tezin ilk teslimi ile birlikte söz konusu yayınlara ilişkin kanıtlayıcı belgeleri Enstitüye ibraz etmeleri zorunludur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11",
+          "alinti": "Sağlık Bilimleri Enstitüsünde öğrenim gören doktora programı öğrencilerinin aşağıda özellikleri belirtilmiş olan tez konusu ile ilişkili en az iki tanesi araştırma makalesi olmak üzere toplam üç adet yayın koşulunu sağlamış olması gerekmektedir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11",
+          "alinti": "a) Yayınlardan en az bir tanesinin doktora öğrencisinin ilk isim olduğu SCI-E, SSCI veya AHCI kapsamındaki bir dergide yayınlanmış ya da yayına kabul edilmiş tez konusu ile ilişkili araştırma makalesi olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11",
+          "alinti": "İkinci yayının doktora öğrencisinin tercihen birinci isim olarak yer aldığı SCI-E, SSCI veya AHCI kapsamında veya bunların dışındaki uluslararası alan indekslerinde veya ULAKBİM TR dizininde taranan bir dergide yayınlanmış ya da yayına kabul edilmiş tez konusu ile ilişkili bir yayın olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11",
+          "alinti": "c) Üçüncü yayının doktora öğrencisinin tercihen birinci isim olarak yer aldığı SCI-E, SSCI veya AHCI kapsamında veya bunların dışındaki uluslararası alan indekslerinde veya ULAKBİM TR dizininde taranan bir dergiye gönderilmiş ve inceleme aşamasında olan tez konusu ile ilişkili yayın olması gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11",
+          "alinti": "1) Doktora öğrencisinin ilk isim olduğu araştırma makalesi Q1 kategorisinde yer alan bir dergide yayınlanmış veya kabul yazısı almış ise başka yayına gerek kalmaksızın yayın koşulu sağlanmış olur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11",
+          "alinti": "2) Doktora öğrencisinin ilk isim olduğu araştırma makalesi Q2 kategorisinde yer alan bir dergide yayınlanmış veya kabul yazısı almış ise buna ilave ikinci bir yayın ile yayın koşulu sağlanmış olur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11",
+          "alinti": "d) Doktora öğrencisinin tezi ile ilişkili bir patent/faydalı model tescili için başvuru yapması ve yapılan başvurunun onaylanması durumunda (a) bendinde belirtilen yayın koşulu sağlanmış olur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/11",
+          "alinti": "e) Söz konusu dergilerin hangi çeyrekte olduğu WoS tarafından kullanılan veri tabanı \"Journal Citation Report\" 'a ve/veya \"Scopus\" tarafından kullanılan veri tabanı \"Scimago\"ya göre belirlenir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "Bu maddeyi ihdas eden Yönetmeliğin 9 uncu maddesiyle; a) 23 üncü maddenin yedinci fıkrasında yapılan değişiklikler, maddenin yayımlandığı tarihten önce, b)"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "İbraz edilen yayınların ve kanıtlayıcı belgelerin ilgili şartları sağladığına Enstitü Yönetim Kurulu tarafından karar verildikten sonra öğrenci tez savunma sınavına alınır. Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz.”"
+        }
+      ],
+      "gerekce": {
+        "sart": "\"programa kaydınızdan sonra yapılmış olmalıdır\" cümlesiyle yazıldı",
+        "haric": "\"bunların dışındaki indeksler\" sözü; \"başka bir uluslararası alan indeksi\" diye yazıldı"
+      }
+    },
+    "yayinSarti.dr ege-yonetmelik GM1/1": {
+      "ozet": "5/7/2021 tarihinden önce kayıtlıysanız doktora için aranan yayın şartı size uygulanmaz.",
+      "kosullar": [
+        "Senatonun enstitünüz için ayrıca belirlediği diğer mezuniyet koşullarını yine de yerine getirmelisiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/2",
+          "alinti": "Öğrenci, öğretim planındaki tüm yükümlülükleri başarı ile tamamlaması ve her bir lisansüstü enstitü için Senato tarafından ayrı olarak belirlenen mezuniyet için gerekli diğer koşulları yerine getirmesi durumunda tezini jüri önünde sözlü olarak savunur"
+        }
+      ],
+      "gerekce": {
+        "2": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "3": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "7": "madde ya da fıkra numarası; öğrencinin koşulu değil",
+        "23": "madde ya da fıkra numarası; öğrencinin koşulu değil",
+        "hakemli": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "ilk-yazar": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "kabul": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "tezle-ilgili": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "dizin": "yayın şartının ayrıntısı; bu öğrencilere uygulanmıyor, öteki kayıtta yazıyor",
+        "kime-sonra": "öteki kayıtların kapsamı; bu kayıt yalnız 5/7/2021 öncesini anlatıyor",
+        "kime-2023": "öteki kayıtların kapsamı; bu kayıt yalnız 5/7/2021 öncesini anlatıyor",
+        "kime-2024": "öteki kayıtların kapsamı; bu kayıt yalnız 5/7/2021 öncesini anlatıyor",
+        "kime-2026": "öteki kayıtların kapsamı; bu kayıt yalnız 5/7/2021 öncesini anlatıyor"
+      }
+    },
+    "yayinSarti.dr ege-onceki-yonetmelik 23/7": {
+      "ozet": "Savunmaya girebilmek için şunlardan birini belgelemelisiniz: ilk yazarı olduğunuz bir tam makale, ilk yazarı olduğunuz bir tam metin bildiri ya da tezinizle ilişkili patent veya faydalı model başvurusu.",
+      "kosullar": [
+        "Belgeyi tezinizin ilk teslimiyle birlikte enstitüye vermelisiniz.",
+        "Yayınınız tez konunuzla ilgili ve Üniversite adresli olmalıdır.",
+        "Yayınınızı danışmanınızla ya da danışmanınızın onayıyla yapmalısınız.",
+        "Makaleniz şu dizinlerden birinde taranan bir dergide olmalıdır: AHCI, SCI-Exp, ESCI ya da ÜAK'ın kabul ettiği alan indeksleri.",
+        "Bildiriniz, Web of Science ya da Scopus'ta dizinlenen ya da ÜAK doçentlik ölçütleri kapsamındaki uluslararası bir kongrenin kitabında olmalıdır.",
+        "Makalenin ya da bildirinin yayımlanmış veya yayıma kabul edilmiş olması yeter.",
+        "Senato, anabilim dalınızın önerisiyle ek koşullar da belirler; bunları enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "öğrencilerin, enstitüye tezin ilk teslimi ile birlikte, doktora tez çalışma konusuyla ilgili danışmanı ile veya danışmanın onayı ile Üniversite adresli olarak AHCI, SCI-Exp, ESCI veya ÜAK tarafından kabul edilen alan indekslerince taranan dergilerde yayımlanmış/yayımlanmak üzere kabul edilmiş"
+        },
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "AHCI, SCI-Exp, ESCI veya ÜAK tarafından kabul edilen alan indekslerince taranan dergilerde yayımlanmış/yayımlanmak üzere kabul edilmiş öğrencinin ilk yazar olduğu en az bir tam makale ya da"
+        },
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "ya da Web of Science veya Scopus veri tabanları tarafından indekslenen veya ÜAK’ın doçentlik kriterleri kapsamında olan uluslararası kongre, konferans ve sempozyum kitabında öğrencinin ilk yazar olduğu yayımlanmış/yayıma kabul edilmiş tam metin bildiriye ilişkin bir belgeyi veya"
+        },
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "veya teziyle ilişkili ulusal/uluslararası patent/faydalı model tescili için başvuru belgesini enstitüye ibraz etmeleri gerekir."
+        },
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Doktora programlarından mezun olabilmek için öğrencilerin, enstitüye tezin ilk teslimi ile birlikte, doktora tez çalışma konusuyla ilgili danışmanı ile veya danışmanın onayı ile Üniversite adresli olarak"
+        },
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Belirtilen asgari şartların sağlanmasının yanı sıra konuyla ilişkili ek koşullar ilgili anabilim/anasanat dalı kurulunun önerisi, enstitü yönetim kurulu kararıyla Senato tarafından belirlenir. Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
+        }
+      ]
+    },
+    "yayinSarti.drl ege-yonetmelik 23/8": "=yayinSarti.dr ege-yonetmelik 23/8",
+    "yayinSarti.drl ege-yonetmelik 23/9": "=yayinSarti.dr ege-yonetmelik 23/9",
+    "yayinSarti.drl ege-yonetmelik 23/10": "=yayinSarti.dr ege-yonetmelik 23/10",
+    "yayinSarti.drl ege-yonetmelik 23/11": "=yayinSarti.dr ege-yonetmelik 23/11",
+    "yayinSarti.drl ege-yonetmelik GM1/1": "=yayinSarti.dr ege-yonetmelik GM1/1",
+    "yayinSarti.drl ege-onceki-yonetmelik 23/7": "=yayinSarti.dr ege-onceki-yonetmelik 23/7",
+    "benzerlik.yl ege-yonetmelik 8/4": {
+      "ozet": "Tezinizdeki benzerlik oranı özgeçmiş, ekler, kaynakça ve alıntılar hariç en fazla %15 veya bunlar dahil en fazla %20 olabilir.",
+      "kosullar": [
+        "Benzerlik raporunu enstitü alır; danışmanınıza ve jüri üyelerine gönderir.",
+        "Tezinize düzeltme verildiyse düzeltilmiş tezin tesliminde intihal raporu yeniden alınır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/4",
+          "alinti": "Enstitü söz konusu teze ilişkin benzerlik raporunu alarak danışmana ve jüri üyelerine gönderir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/8",
+          "alinti": "Düzeltme verilen tezlerin tesliminde intihal raporunun tekrar alınması gerekir."
+        }
+      ]
+    },
+    "benzerlik.dr ege-yonetmelik 22/3": {
+      "ozet": "Tezinizdeki benzerlik oranı özgeçmiş, ekler, kaynakça ve alıntılar hariç en fazla %15 veya bunlar dahil en fazla %20 olabilir.",
+      "kosullar": ["Benzerlik raporunu enstitü alır; danışmanınıza ve jüri üyelerine gönderir."],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/3",
+          "alinti": "Enstitü söz konusu teze ilişkin benzerlik raporunu alarak danışmana ve jüri üyelerine gönderir."
+        }
+      ]
+    },
+    "benzerlik.drl ege-yonetmelik 22/3": "=benzerlik.dr ege-yonetmelik 22/3",
+    "teslimSavunma.yl ege-yonetmelik 8/3": {
+      "ozet": "Savunma sınavınız, enstitü yönetim kurulunun karar tarihinden itibaren en geç bir ay içinde yapılır.",
+      "kosullar": [
+        "Öğretim planındaki bütün yükümlülüklerinizi ve Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını savunmadan önce yerine getirmelisiniz.",
+        "Jüri oy çokluğuyla intihal saptarsa savunmanız başlatılmaz; kararı enstitü yönetim kurulu verir.",
+        "Savunmaya alınmanız için jürinin en az çoğunlukla tezinizi savunulabilir bulması da gerekir.",
+        "Savunmaya yüz yüze girersiniz; tezinizi sunar ve soruları yanıtlarsınız. Sınav en az 45, en fazla 90 dakika sürer.",
+        "6 yarıyıllık azami süre içinde tez çalışmanızda başarısız olursanız ya da savunmaya girmezseniz ilişiğiniz kesilir.",
+        "Tezinizi ilk teslim ederken yayın şartını da belgelemezseniz savunmaya alınmazsınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/1",
+          "alinti": "Öğrenci öğretim planındaki tüm yükümlülükleri başarı ile tamamlaması ve her bir lisansüstü enstitü için Senato tarafından ayrı olarak belirlenen mezuniyet için gerekli diğer koşulları yerine getirmesi durumunda tezini jüri önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/5",
+          "alinti": "Jüri üyeleri en az oy çokluğu ile tezde intihal olduğu kararına varırsa savunmayı başlatmaz, durumu gerekçeli olarak tutanağa bağlar ve tez ile ilgili nihai kararın verilebilmesi için ilgili belgeler enstitü yönetim kuruluna gönderilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/5",
+          "alinti": "Tezde intihal tespit edilmemişse ve jüri üyeleri en az çoğunluk kararıyla tezin savunulabilir olduğuna karar vermişse öğrenciyi tez savunma sınavına alır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/3",
+          "alinti": "Tez savunma sınavı yüz yüze yapılır. (Değişik cümle: RG-11.07.2024-32599) Ancak anabilim dalı teklifi ve enstitü yönetim kurulu onayı ile il dışı ve yurt dışında olan jüri üyeleri senkron şekilde uzaktan erişim yöntemi ile tez savunma sınavına katılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/6",
+          "alinti": "Tez savunma sınavı, tez çalışmasının sunulması ve bunu izleyen soru-cevap bölümünden oluşur. Tez savunma sınavının süresi en az 45, en fazla 90 dakikadır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "6/4",
+          "alinti": "Tezli yüksek lisans programının azami süresi 6 yarıyıldır. Azami süre içinde tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/4",
+          "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz ve geçen zaman tez süresinden sayılır."
+        }
+      ],
+      "gerekce": {
+        "haric": "\"il dışı ve yurt dışında olan jüri üyeleri\" sözü; öğrencinin koşulu değil"
+      }
+    },
+    "teslimSavunma.yl ege-yonetmelik 8/4": {
+      "ozet": "Tezinizi tamamlayıp danışmanınıza sunmalısınız. Danışmanınız tezi, savunulabilir olduğuna ilişkin görüşüyle birlikte sınavdan en az dört hafta önce enstitüye teslim eder.",
+      "kosullar": ["Tezinizi, Senatonun enstitünüz için belirlediği yazım kurallarına uygun yazmalısınız."],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/4",
+          "alinti": "Yüksek lisans tezinin savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/4",
+          "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi, anabilim dalı başkanlığı aracılığıyla sınav tarihinden en az dört hafta önce enstitüye teslim eder."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/1",
+          "alinti": "Tezli yüksek lisans programında eğitim alan bir öğrenci, elde ettiği sonuçları Senato tarafından enstitü için belirlenen yazım kurallarına uygun biçimde yazar."
+        }
+      ]
+    },
+    "teslimSavunma.dr ege-yonetmelik 22/6": {
+      "ozet": "Savunma sınavınız, enstitü yönetim kurulunun karar tarihinden itibaren en geç bir ay içinde yapılır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Savunmadan önce en az 3 başarılı tez izleme komitesi raporunuz olmalıdır.",
+        "Öğretim planındaki bütün yükümlülüklerinizi ve Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını savunmadan önce yerine getirmelisiniz.",
+        "Jüri oy çokluğuyla intihal saptarsa savunmanız başlatılmaz; kararı enstitü yönetim kurulu verir.",
+        "Savunmaya alınmanız için jürinin en az çoğunlukla tezinizi savunulabilir bulması da gerekir.",
+        "Savunmaya yüz yüze girersiniz; tezinizi sunar ve soruları yanıtlarsınız. Sınav en az 60, en fazla 120 dakika sürer.",
+        "Tezinizi ilk teslim ederken yayın şartını da belgelemezseniz savunmaya alınmazsınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/8",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Öğrencinin tezinin sonuçlanabilmesi için en az 3 başarılı tez izleme komitesi raporu sunulması gerekir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/2",
+          "alinti": "Öğrenci, öğretim planındaki tüm yükümlülükleri başarı ile tamamlaması ve her bir lisansüstü enstitü için Senato tarafından ayrı olarak belirlenen mezuniyet için gerekli diğer koşulları yerine getirmesi durumunda tezini jüri önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/4",
+          "alinti": "Jüri üyeleri en az oy çokluğu ile tezde intihal olduğu kararına varırsa savunmayı başlatmaz, durumu gerekçeli olarak tutanağa bağlar ve tez ile ilgili nihai kararın verilebilmesi için ilgili belgeler enstitü yönetim kuruluna gönderilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/4",
+          "alinti": "Tezde intihal tespit edilmemişse ve jüri üyeleri en az çoğunluk kararıyla tezin savunulabilir olduğuna karar vermişse öğrenciyi tez savunma sınavına alır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/7",
+          "alinti": "Tez savunma sınavı, tez çalışmasının sunumu ve bunu izleyen soru-cevap bölümünden oluşur. Tez savunma sınavının süresi en az 60, en fazla 120 dakikadır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/7",
+          "alinti": "Tez savunma sınavı yüz yüze yapılır. (Değişik cümle: RG-11.07.2024-32599) Ancak anabilim dalı teklifi ve enstitü yönetim kurulu onayı ile il dışı ve yurt dışında olan jüri üyeleri senkron şekilde uzaktan erişim yöntemi ile tez savunma sınavına katılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
+        },
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
+        }
+      ],
+      "gerekce": {
+        "haric": "\"il dışı ve yurt dışında olan jüri üyeleri\" sözü; öğrencinin koşulu değil"
+      }
+    },
+    "teslimSavunma.dr ege-yonetmelik 22/3": {
+      "ozet": "Tezinizi tamamlayıp danışmanınıza sunmalısınız. Danışmanınız tezi, savunulabilir olduğuna ilişkin görüşüyle birlikte sınavdan en az dört hafta önce enstitüye teslim eder.",
+      "kosullar": [
+        "Tezinizi enstitünüzün Tez Yazım Kılavuzuna uygun yazmalısınız.",
+        "Tezin istenen sayıda nüshasını da danışmanınıza teslim etmelisiniz; yönetmelik sayıyı yazmıyor, enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/3",
+          "alinti": "Doktora tez savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/3",
+          "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi, anabilim dalı başkanlığı aracılığıyla sınav tarihinden en az dört hafta önce enstitüye teslim eder."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/2",
+          "alinti": "Doktora programındaki bir öğrenci, elde ettiği sonuçları Senato tarafından kabul edilen enstitü Tez Yazım Kılavuzuna uygun biçimde yazar."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/1",
+          "alinti": "Tez çalışmasını tamamlayan öğrenci, tezin istenen sayıda nüshasını danışmanına teslim eder."
+        }
+      ]
+    },
+    "teslimSavunma.drl ege-yonetmelik 22/6": "=teslimSavunma.dr ege-yonetmelik 22/6",
+    "teslimSavunma.drl ege-yonetmelik 22/3": "=teslimSavunma.dr ege-yonetmelik 22/3",
+    "juri.yl ege-yonetmelik 8/2": {
+      "ozet": "Tez jüriniz, biri danışmanınız ve en az biri Üniversite dışından olmak üzere 3 veya 5 öğretim üyesinden oluşur.",
+      "kosullar": ["Jüriniz 3 kişiyse ikinci danışmanınız jüri üyesi olamaz."],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/2",
+          "alinti": "Jürinin 3 kişiden oluşması durumunda ikinci danışman jüri üyesi olamaz."
+        }
+      ]
+    },
+    "juri.dr ege-yonetmelik 22/5": {
+      "ozet": "Tez jüriniz danışmanınız dahil 5 öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi Üniversite dışından. Danışmanınızın oy hakkı yoksa jüri 6 kişi olur.",
+      "kosullar": [
+        "Danışmanınızın oy hakkı olup olmadığına enstitü yönetim kurulu karar verir.",
+        "İkinci danışmanınız jüride yer alabilir, ama oy kullanamaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/5",
+          "alinti": "Danışmanın oy hakkı olup olmadığı hususunda ilgili enstitü yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda, jüri 6 öğretim üyesinden oluşur."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/5",
+          "alinti": "Ayrıca ikinci danışman oy hakkı olmaksızın jüride yer alabilir."
+        }
+      ]
+    },
+    "juri.drl ege-yonetmelik 22/5": "=juri.dr ege-yonetmelik 22/5",
+    "duzeltme.yl ege-yonetmelik 8/8": {
+      "ozet": "Düzeltme kararı verilirse düzelttiğiniz tezi aynı jüri önünde en geç üç ay içinde yeniden savunmalısınız. Bu savunmada da başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Düzelttiğiniz tezi de danışmanınıza sunmalısınız; danışmanınız yeni savunmadan en az dört hafta önce enstitüye teslim eder. Üç ayı buna göre planlayın.",
+        "Düzeltilmiş tezin tesliminde intihal raporu yeniden alınır.",
+        "Yönetmelik, üç ay içinde savunmaya girmezseniz ne olacağını ayrıca yazmıyor; enstitünüze sorun."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/8",
+          "alinti": "Bu savunma sonunda da başarısız bulunarak tezi kabul edilmeyen öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/4",
+          "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi, anabilim dalı başkanlığı aracılığıyla sınav tarihinden en az dört hafta önce enstitüye teslim eder."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/4",
+          "alinti": "Yüksek lisans tezinin savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/8",
+          "alinti": "Düzeltme verilen tezlerin tesliminde intihal raporunun tekrar alınması gerekir."
+        }
+      ]
+    },
+    "duzeltme.dr ege-yonetmelik 22/8": {
+      "ozet": "Düzeltme kararı verilirse düzelttiğiniz tezi aynı jüri önünde en geç altı ay içinde yeniden savunmalısınız. Bu savunmada da başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Düzelttiğiniz tezi de danışmanınıza sunmalısınız; danışmanınız yeni savunmadan en az dört hafta önce enstitüye teslim eder. Altı ayı buna göre planlayın.",
+        "Yönetmelik, altı ay içinde savunmaya girmezseniz ne olacağını ayrıca yazmıyor; enstitünüze sorun."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/8",
+          "alinti": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/3",
+          "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi, anabilim dalı başkanlığı aracılığıyla sınav tarihinden en az dört hafta önce enstitüye teslim eder."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/3",
+          "alinti": "Doktora tez savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar."
+        }
+      ]
+    },
+    "duzeltme.drl ege-yonetmelik 22/8": "=duzeltme.dr ege-yonetmelik 22/8",
+    "savunmaSonrasi.yl ege-yonetmelik 9/1": {
+      "ozet": "Tezinizin bir ciltli ve iki elektronik kopyasını savunmadan sonra bir ay içinde enstitüye teslim etmelisiniz. Teslim etmezseniz diplomanızı alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tezle birlikte danışmanınızın kabul yazısını vermelisiniz; tezinizin şekil yönünden de uygun bulunması gerekir.",
+        "Onaylanan tezin ciltli ya da elektronik birer kopyasını jüri üyelerine teslim etmeli, teslim belgesini enstitüye vermelisiniz.",
+        "Talep ederseniz enstitü yönetim kurulu, danışmanınızın önerisi ve anabilim dalı kararıyla teslim süresini en fazla bir ay daha uzatabilir.",
+        "Diploma için Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını da sağlamalısınız.",
+        "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
+        "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının anabilim dalı başkanlığınca enstitüye iletildiği tarihtir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/1",
+          "alinti": "Öğrenci onaylanan tezinin ciltli veya elektronik birer kopyasını, jüri üyelerine teslim ettiğine dair belgeyi enstitü müdürlüğüne vermekle yükümlüdür."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/1",
+          "alinti": "yüksek lisans tezinin ciltlenmiş bir kopyası ile elektronik kayıtlı (USB bellek, CD, DVD) iki kopyasını tez danışmanının kabul yazısı ile birlikte tez savunma sınavı tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/1",
+          "alinti": "Tez savunma sınavında başarılı olmak ve Senato tarafından her bir lisansüstü enstitü için ayrı olarak belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/1",
+          "alinti": "Enstitü yönetim kurulu danışman önerisi ve ilgili anabilim/anasanat dalı kararıyla talep halinde teslim süresini en fazla bir ay daha uzatabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/1",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/2",
+          "alinti": "Mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının anabilim dalı başkanlığınca enstitüye iletildiği tarihtir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"sağlamak kaydıyla\" koşulu \"sağlamalısınız\" diye ayrı maddede yazıldı"
+      }
+    },
+    "savunmaSonrasi.dr ege-yonetmelik 23/2": {
+      "ozet": "Tezinizin kopyalarını savunmadan sonra bir ay içinde enstitüye teslim etmelisiniz. Teslim etmezseniz diplomanızı alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Kaç kopya vereceğiniz açık değil: bir fıkra bir ciltli ve iki elektronik, öteki fıkra beş ciltli kopya istiyor. Teslimden önce enstitünüze sorun.",
+        "Tezle birlikte danışmanınızın kabul yazısını vermelisiniz; tezinizin şekil yönünden de uygun bulunması gerekir.",
+        "Onaylanan tezin birer kopyasını jüri üyelerine teslim etmeli, teslim belgesini enstitüye vermelisiniz.",
+        "Jüri kopyaları için bir fıkra ciltli ya da elektronik, öteki yalnız ciltli diyor; ciltli kopya ikisine de uyar.",
+        "Talep ederseniz enstitü yönetim kurulu, danışmanınızın önerisi ve anabilim dalı kararıyla teslim süresini en fazla bir ay daha uzatabilir.",
+        "Diploma için Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını da sağlamalısınız.",
+        "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
+        "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye iletildiği tarihtir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Öğrenci onaylanan tezinin ciltli ya da elektronik birer kopyasını, jüri üyelerine teslim ettiğine dair belgeyi enstitü müdürlüğüne vermekle yükümlüdür."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/2",
+          "alinti": "doktora tezinin ciltlenmiş bir kopyası ile elektronik kayıtlı (USB bellek, CD, DVD) iki kopyasını tez danışmanının kabul yazısı ile birlikte tez savunma sınavı tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Tez savunma sınavında başarılı olmak ve Senato tarafından her bir lisansüstü enstitü için ayrı olarak belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Enstitü yönetim kurulu danışman önerisi ve ilgili anabilim/anasanat dalı kararıyla talep halinde teslim süresini en fazla bir ay daha uzatabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/3",
+          "alinti": "kaydıyla doktora tezinin ciltlenmiş beş kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde ilgili enstitüye teslim eden ve tezi şekil yönünden uygun bulunan doktora öğrencisine doktora diploması verilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/3",
+          "alinti": "Öğrenci, onaylanan tezinin ciltli kopyalarını, jüri üyelerine teslim eder. Teslim ettiğine dair belgeyi enstitü müdürlüğüne verir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/5",
+          "alinti": "Mezuniyet tarihi, tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye iletildiği tarihtir."
+        }
+      ],
+      "gerekce": {
+        "sart": "\"sağlamak kaydıyla\" koşulu \"sağlamalısınız\" diye ayrı maddede yazıldı"
+      }
+    },
+    "savunmaSonrasi.drl ege-yonetmelik 23/2": "=savunmaSonrasi.dr ege-yonetmelik 23/2",
+    "yapayZeka.yl ege-yonetmelik 8/4": {
+      "ozet": "Tezinizi teslim ederken üretken yapay zekâ kullanımınızın durumunu beyan etmelisiniz. Kullanırken YÖK'ün bu konudaki etik rehberinin kurallarına uymalısınız.",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "8/4",
+          "alinti": "Öğrencilerin tezlerinde üretken yapay zeka kullanımında YÖK tarafından yayımlanan konu ile ilgili etik rehber kuralları geçerlidir."
+        }
+      ]
+    },
+    "yapayZeka.dr ege-yonetmelik 22/3": {
+      "ozet": "Tezinizi teslim ederken üretken yapay zekâ kullanımınızın durumunu beyan etmelisiniz. Kullanırken YÖK'ün bu konudaki etik rehberinin kurallarına uymalısınız.",
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "22/3",
+          "alinti": "Öğrencilerin tezlerinde üretken yapay zeka kullanımında YÖK tarafından yayımlanan konu ile ilgili etik rehber kuralları geçerlidir."
+        }
+      ]
+    },
+    "yapayZeka.drl ege-yonetmelik 22/3": "=yapayZeka.dr ege-yonetmelik 22/3",
+    "kayitDondurma.yl ege-yonetmelik 42/1": {
+      "ozet": "Bir defada en çok iki, öğrenim süreniz boyunca en çok dört yarıyıl kayıt dondurabilirsiniz; bu süre azami süreden sayılmaz.",
+      "kosullar": [
+        "Haklı ve geçerli bir mazeretiniz ve enstitü yönetim kurulu kararı gerekir.",
+        "Gerekçeli dilekçenizi ve belgelerinizi dönem başından itibaren 3 hafta içinde enstitüye verin; ani ve beklenmedik durumlar dışında geç başvuru işleme konmaz.",
+        "Kayıt dondurma işlemini her dönem için ayrı ayrı yaptırmalısınız.",
+        "Tedaviniz sürüyorsa ya da hükümlüyseniz, enstitü yönetim kurulu uygun bulursa dört yarıyıldan fazla dondurabilirsiniz; bu süre de azami süreden sayılmaz.",
+        "Kaydınız dondurulmuşken ya da kabul edilmiş rapor veya mazeret sürenizde derse, ders sınavına ve tez savunmasına giremezsiniz.",
+        "Bu sürede girdiğiniz dersler, ders sınavları ve tez savunması geçersiz sayılır.",
+        "Bir seferde bir yıldan fazla ara veremezsiniz; askerlikte geçen süre bunun dışındadır.",
+        "Ara verdiğiniz dönemin katkı payını ya da ücretini ödemezsiniz. Ara vermeyi iptal ettirmek için de aynı başvuru yolunu izlersiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Öğrenciler haklı ve geçerli bir mazerete dayanarak ilgili enstitü yönetim kurulu kararı ile bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en çok dört yarıyıl kayıt dondurabilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Enstitü yönetim kurullarının kararıyla öğrenciler, öğrenime ara verme hakkından yararlandırılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Kayıt dondurma işlemleri her dönem için ayrı ayrı yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Askerlikte geçirilen süre hariç öğrenime ara verme hakkı, bir seferde bir yılı aşamaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Kayıt dondurulan süre azami öğrenim süresinden sayılmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti ilgili enstitü yönetim kurulu tarafından değerlendirilerek, azami öğrenim süresinden sayılmadan dört yarıyıldan fazla kayıt dondurulabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Öğrenime ara verilen yarıyıla/yıla ait öğrenci katkı payı/ öğrenim ücreti ödenmez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/2",
+          "alinti": "Öğrenime ara verme başvurusu, gerekçenin belirtildiği bir dilekçe ve belgelerle birlikte ilgili enstitü müdürlüğüne yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/2",
+          "alinti": "Öğrenime ara verme isteklerinin dönem başlangıcından itibaren 3 hafta içerisinde yapılması esastır. Ani ve beklenmedik durumlar dışında, bu süreler bittikten sonra yapılacak başvurular işleme konulmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/2",
+          "alinti": "Öğrenime ara vermenin iptali için de aynı sürecin izlenmesi gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/3",
+          "alinti": "Mazereti ya da raporları enstitü yönetim kurulu tarafından kabul edilmiş olan ve/veya öğrenimine ara veren öğrenciler, raporlu, mazeretli veya öğrenimine ara verilen süre içinde derslere ve ders sınavlarına ya da tez öneri, tez izleme, yeterlik, tez/proje savunma sınavlarına giremez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/3",
+          "alinti": "Bu süre içinde girilen dersler ve ders sınavları ile yapılan tez/proje savunma sınavları geçersiz sayılır."
+        }
+      ]
+    },
+    "kayitDondurma.dr ege-yonetmelik 42/1": {
+      "ozet": "Bir defada en çok iki, öğrenim süreniz boyunca en çok dört yarıyıl kayıt dondurabilirsiniz; bu süre azami süreden sayılmaz.",
+      "kosullar": [
+        "Haklı ve geçerli bir mazeretiniz ve enstitü yönetim kurulu kararı gerekir.",
+        "Gerekçeli dilekçenizi ve belgelerinizi dönem başından itibaren 3 hafta içinde enstitüye verin; ani ve beklenmedik durumlar dışında geç başvuru işleme konmaz.",
+        "Kayıt dondurma işlemini her dönem için ayrı ayrı yaptırmalısınız.",
+        "Tedaviniz sürüyorsa ya da hükümlüyseniz, enstitü yönetim kurulu uygun bulursa dört yarıyıldan fazla dondurabilirsiniz; bu süre de azami süreden sayılmaz.",
+        "Kaydınız dondurulmuşken ya da kabul edilmiş rapor veya mazeret sürenizde derse, ders sınavına, yeterliğe, tez önerisine, izlemeye ve savunmaya giremezsiniz.",
+        "Bu sürede girdiğiniz dersler, ders sınavları ve tez savunması geçersiz sayılır.",
+        "Bir seferde bir yıldan fazla ara veremezsiniz; askerlikte geçen süre bunun dışındadır.",
+        "Ara verdiğiniz dönemin katkı payını ya da ücretini ödemezsiniz. Ara vermeyi iptal ettirmek için de aynı başvuru yolunu izlersiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Öğrenciler haklı ve geçerli bir mazerete dayanarak ilgili enstitü yönetim kurulu kararı ile bir defada en çok iki yarıyıl ve öğrenim süresi boyunca en çok dört yarıyıl kayıt dondurabilir"
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Enstitü yönetim kurullarının kararıyla öğrenciler, öğrenime ara verme hakkından yararlandırılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Kayıt dondurma işlemleri her dönem için ayrı ayrı yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Askerlikte geçirilen süre hariç öğrenime ara verme hakkı, bir seferde bir yılı aşamaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Kayıt dondurulan süre azami öğrenim süresinden sayılmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Rahatsızlığı ve tedavi sürecinin devam etmesi nedeniyle kayıt dondurma talebinde bulunan öğrenciler ile hükümlü öğrenciler için mazereti ilgili enstitü yönetim kurulu tarafından değerlendirilerek, azami öğrenim süresinden sayılmadan dört yarıyıldan fazla kayıt dondurulabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/1",
+          "alinti": "Öğrenime ara verilen yarıyıla/yıla ait öğrenci katkı payı/ öğrenim ücreti ödenmez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/2",
+          "alinti": "Öğrenime ara verme başvurusu, gerekçenin belirtildiği bir dilekçe ve belgelerle birlikte ilgili enstitü müdürlüğüne yapılır."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/2",
+          "alinti": "Öğrenime ara verme isteklerinin dönem başlangıcından itibaren 3 hafta içerisinde yapılması esastır. Ani ve beklenmedik durumlar dışında, bu süreler bittikten sonra yapılacak başvurular işleme konulmaz."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/2",
+          "alinti": "Öğrenime ara vermenin iptali için de aynı sürecin izlenmesi gerekir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/3",
+          "alinti": "Mazereti ya da raporları enstitü yönetim kurulu tarafından kabul edilmiş olan ve/veya öğrenimine ara veren öğrenciler, raporlu, mazeretli veya öğrenimine ara verilen süre içinde derslere ve ders sınavlarına ya da tez öneri, tez izleme, yeterlik, tez/proje savunma sınavlarına giremez."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "42/3",
+          "alinti": "Bu süre içinde girilen dersler ve ders sınavları ile yapılan tez/proje savunma sınavları geçersiz sayılır."
+        }
+      ]
+    },
+    "kayitDondurma.drl ege-yonetmelik 42/1": "=kayitDondurma.dr ege-yonetmelik 42/1"
+  },
+  "tarama": [
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "f4d37ae63d84",
+      "bas": "(3) Dört yarıyıl sonunda öğretim planında yer alan kredili d",
+      "hucre": ["dersSuresi.yl", "seminer.yl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "f27f84adc3f1",
+      "bas": "Azami süre içinde tez çalışmasında başarısız olan veya tez s",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "d6b326710db7",
+      "bas": "Bu savunma sonunda da başarısız bulunarak tezi kabul edilmey",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "506caf95c86a",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": ["savunmaSonrasi.yl", "savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "e08f3bdccf68",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlayamay",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "d3b7ce63489e",
+      "bas": "c) Lisans derecesiyle doktora programına başvuranların lisan",
+      "disi": "programa başvuru ve kabul koşulu"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "b069187ea27f",
+      "bas": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan v",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "5dadf11a2ab5",
+      "bas": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında",
+      "hucre": ["azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "2f20e7bc21db",
+      "bas": "Bu sınavda da başarısız olan öğrencinin doktora programı ile",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "60d50743d5eb",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "3a3f3599ce21",
+      "bas": "(5) Tez izleme komitesi tarafından üst üste iki kez veya ara",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "5474816fd4c9",
+      "bas": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite il",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "27e25f9e9411",
+      "bas": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "9b62ba121a14",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "ddf940749121",
+      "bas": "(2) Lisans derecesiyle sanatta yeterlik programına başvuranl",
+      "disi": "sanatta yeterlik programına başvuru koşulu"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "1d7beaf9fa14",
+      "bas": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan v",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "6752de32c78d",
+      "bas": "(3) Kredili derslerini ve uygulamalarını başarı ile bitiren,",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "69512b7037eb",
+      "bas": "Bu sınavda da başarısız olan öğrencinin Sanatta yeterlik pro",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "603bac3b154a",
+      "bas": "Tezi ve Sanatta yeterlik programı başarısız bulunarak redded",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "a6fc69f0a7d7",
+      "bas": "Bu savunma sonunda da başarısız bulunarak Sanatta yeterlik p",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "d3801437af58",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "a7f83a4cbcc6",
+      "bas": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda ba",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "f80a64c308a2",
+      "bas": "(2) Bir öğrencinin yatay geçiş başvurusunun kabul edilebilme",
+      "disi": "yatay geçiş başvurusu; programın kendi ortalaması değil, normalSure hücresinde koşul olarak yazılı"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "f4d37ae63d84",
+      "bas": "(3) Dört yarıyıl sonunda öğretim planında yer alan kredili d",
+      "hucre": ["dersSuresi.yl", "seminer.yl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "f27f84adc3f1",
+      "bas": "Azami süre içinde tez çalışmasında başarısız olan veya tez s",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "d6b326710db7",
+      "bas": "Bu savunma sonunda da başarısız bulunarak tezi kabul edilmey",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "506caf95c86a",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": ["savunmaSonrasi.yl", "savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "e08f3bdccf68",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlayamay",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "d3b7ce63489e",
+      "bas": "c) Lisans derecesiyle doktora programına başvuranların lisan",
+      "disi": "programa başvuru ve kabul koşulu"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "b069187ea27f",
+      "bas": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan v",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "5dadf11a2ab5",
+      "bas": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında",
+      "hucre": ["azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "2f20e7bc21db",
+      "bas": "Bu sınavda da başarısız olan öğrencinin doktora programı ile",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "60d50743d5eb",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "3a3f3599ce21",
+      "bas": "(5) Tez izleme komitesi tarafından üst üste iki kez veya ara",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "5474816fd4c9",
+      "bas": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite il",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "27e25f9e9411",
+      "bas": "Bu savunmada da başarısız bulunan öğrencinin Üniversite ile ",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "9b62ba121a14",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": ["savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "ddf940749121",
+      "bas": "(2) Lisans derecesiyle sanatta yeterlik programına başvuranl",
+      "disi": "sanatta yeterlik programına başvuru koşulu"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "1d7beaf9fa14",
+      "bas": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan v",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "6752de32c78d",
+      "bas": "(3) Kredili derslerini ve uygulamalarını başarı ile bitiren,",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "69512b7037eb",
+      "bas": "Bu sınavda da başarısız olan öğrencinin Sanatta yeterlik pro",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "603bac3b154a",
+      "bas": "Tezi ve Sanatta yeterlik programı başarısız bulunarak redded",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "a6fc69f0a7d7",
+      "bas": "Bu savunma sonunda da başarısız bulunarak Sanatta yeterlik p",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "a7f83a4cbcc6",
+      "bas": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda ba",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "f80a64c308a2",
+      "bas": "(2) Bir öğrencinin yatay geçiş başvurusunun kabul edilebilme",
+      "disi": "yatay geçiş başvurusu; programın kendi ortalaması değil, normalSure hücresinde koşul olarak yazılı"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "06930425bbed",
+      "bas": "Başvuru için gerekli şartları taşımadığı, gerçeğe aykırı veya sahte belgelerle",
+      "disi": "başvuru koşulunu taşımayan ya da sahte belgeyle başvuran; hücresi yok"
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "eb6f5834e99b",
+      "bas": "Öğrenci aldığı derslerden başarısız olması durumunda kaydı silinir.",
+      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "ege-yonetmelik",
+      "ozu": "4896f7083e48",
+      "bas": "(2) Kendi isteği ile veya disiplin cezası alarak kaydı silinen öğrencilerin",
+      "disi": "kendi isteğiyle ya da disiplin cezasıyla ayrılanın ücret iadesi"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "06930425bbed",
+      "bas": "Başvuru için gerekli şartları taşımadığı, gerçeğe aykırı veya sahte belgelerle",
+      "disi": "başvuru koşulunu taşımayan ya da sahte belgeyle başvuran; hücresi yok"
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "eb6f5834e99b",
+      "bas": "Öğrenci aldığı derslerden başarısız olması durumunda kaydı silinir.",
+      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "ege-onceki-yonetmelik",
+      "ozu": "4896f7083e48",
+      "bas": "(2) Kendi isteği ile veya disiplin cezası alarak kaydı silinen öğrencilerin",
+      "disi": "kendi isteğiyle ya da disiplin cezasıyla ayrılanın ücret iadesi"
+    }
+  ],
+  "kesik": [
+    {
+      "alan": "azamiSure",
+      "bas": "Bu sürenin, en az 3 yarıyılının tez çalışması için",
+      "neden": "Tez çalışmasına ayrılacak en az 3 yarıyıl normalSure hücresinde yazılı; azami süreyi değiştirmez."
+    },
+    {
+      "alan": "yayinSarti",
+      "bas": "AHCI, SCI-Exp, ESCI veya ÜAK tarafından kabul",
+      "neden": "Bu alıntı 23/11 kaydında yalnız adres ve danışman koşulu içindir; eski 23/7'nin yayın yolları kendi kaydında tam yazılı."
+    },
+    {
+      "alan": "yayinSarti",
+      "bas": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz.",
+      "neden": "23/11 kaydının ilk cümlesi savunmaya girmek için yayın şartının gerektiğini zaten söylüyor."
+    }
+  ]
+}

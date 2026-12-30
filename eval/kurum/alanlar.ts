@@ -1,4 +1,4 @@
-import type { Alan, Birim, Duzey } from '../../content/kurum/tipler.ts';
+import type { Alan, Birim, Duzey, TumAlan } from '../../content/kurum/tipler.ts';
 
 export const DUZEYLER: readonly Duzey[] = ['yl', 'dr', 'drl'];
 
@@ -10,7 +10,7 @@ export interface AlanTanimi {
   kodlar?: readonly string[];
 }
 
-export const ALANLAR: Record<Alan, AlanTanimi> = {
+export const ALANLAR: Record<TumAlan, AlanTanimi> = {
   dersSuresi: { birim: 'yariyil', sinir: 'en-cok', kesin: true },
   normalSure: { birim: 'yariyil', sinir: 'en-cok', kesin: true },
   azamiSure: { birim: 'yariyil', sinir: 'en-cok', kesin: true },
@@ -33,11 +33,14 @@ export const ALANLAR: Record<Alan, AlanTanimi> = {
   tezDili: { birim: null, kodlar: ['program-dili', 'turkce', 'secenekli'] },
   yapayZeka: { birim: null, kodlar: ['beyan-zorunlu', 'yasak', 'sinirli'] },
   kayitDondurma: { birim: 'yariyil' },
+  herYariyil: { birim: null },
 };
-export const ALAN_ADLARI = Object.keys(ALANLAR) as Alan[];
+export const TUM_ALANLAR = Object.keys(ALANLAR) as TumAlan[];
+/** The questions the readers answered. `herYariyil` is not one: duzen.ts fills it with sentences of the others. */
+export const ALAN_ADLARI = TUM_ALANLAR.filter((a): a is Alan => a !== 'herYariyil');
 
 /** Numbers of the national regulation with their article; the test looks each one up in kaynak/yok-yonetmelik.txt. */
-export const YOK: Partial<Record<Alan, Partial<Record<Duzey, readonly [sayi: number, madde: string]>>>> = {
+export const YOK: Partial<Record<TumAlan, Partial<Record<Duzey, readonly [sayi: number, madde: string]>>>> = {
   dersSuresi: { yl: [4, '7/2'], dr: [4, '17/2'], drl: [6, '17/2'] },
   normalSure: { yl: [4, '7/1'], dr: [8, '17/1'], drl: [10, '17/1'] },
   azamiSure: { yl: [6, '7/1'], dr: [12, '17/1'], drl: [14, '17/1'] },
@@ -102,7 +105,7 @@ export function sayiAlintida(alinti: string, sayi: number, birim: Birim): boolea
 export const KIYASSIZ: readonly (string | null)[] = ['en-erken', 'seminer-dahil'];
 
 export type YokSonucu = 'ayni' | 'daha-siki' | 'daha-genis';
-export function yokla(alan: Alan, duzey: Duzey, sayi: number, birim: Birim | null): YokSonucu | null {
+export function yokla(alan: TumAlan, duzey: Duzey, sayi: number, birim: Birim | null): YokSonucu | null {
   const t = ALANLAR[alan];
   const y = YOK[alan]?.[duzey];
   if (!y || !t.sinir) return null;

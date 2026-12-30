@@ -4,7 +4,7 @@ slug: kosullar
 route: /hukuki/kosullar
 lang: tr
 binding: true
-version: 2026-12-30.1
+version: 2026-12-30.2
 date: 2026-12-30
 status: taslak
 consent_kind: kullanim_kosullari
@@ -36,10 +36,20 @@ Rehberler ve Kazu'nun yorumları bilgi ve eğitim amaçlıdır. Somut bir hukuki
 danışmanız gerekir. Kazuist belirli bir avukata veya büroya yönlendirme yapmaz.
 
 Yazım masası ve tez yol haritası tez danışmanınızın, jürinizin ya da enstitünüzün yerine geçmez. Kazu'nun yorumları
-yanılabilir; kararı siz ve danışmanınız verirsiniz. Yol haritasındaki süreler Yükseköğretim Kurulunun
-yönetmeliğindeki en uzun sürelerdir. Üniversiteniz daha kısa süre ya da ek koşul koymuşsa onun kuralı geçerlidir.
-Üniversitenizin tez çalışmasında yapay zekâya izin verip vermediğini öğrenmek, Kazu'nun bu konudaki sorusunu doğru
-cevaplamak ve yapay zekâ kullanımınızı kurumunuzun kurallarına göre bildirmek size aittir.
+yanılabilir; kararı siz ve danışmanınız verirsiniz. Üniversitenizin tez çalışmasında yapay
+zekâya izin verip vermediğini öğrenmek, Kazu'nun bu konudaki sorusunu doğru cevaplamak ve yapay zekâ kullanımınızı
+kurumunuzun kurallarına göre bildirmek size aittir.
+
+Yol haritasındaki genel süreler Yükseköğretim Kurulunun yönetmeliğindeki en uzun sürelerdir. Üniversiteniz daha kısa
+süre ya da ek koşul koymuşsa onun kuralı geçerlidir. Kurallarını okuduğumuz üniversitelerde bu kuralı da gösteririz;
+kaynağını ve okuduğumuz tarihi yazarız. Kurallarını okumadığımız üniversitelerde bunu söyleriz.
+
+Bir kuralı yanlış ya da eksik okumuş olabiliriz. Kural, okuduğumuz tarihten sonra değişmiş de olabilir. Süreye ya da
+koşula bağlı bir işten önce kaynağa bakın ve enstitünüzden doğrulayın. Yanlış bir kural görürseniz
+teknoloji@kulular.com adresine yazın; denetler, yanlışsa düzeltiriz.
+
+Yol haritası, tezin reddi ya da ilişik kesme gibi bir karara karşı başvuru ve dava süresini hesaplamaz. Bu süreler kısa
+olabilir, kaçarsa hakkınızı kaybedebilirsiniz. Böyle bir karar alırsanız bekletmeden bir avukata danışın.
 
 ## 4. Kimler kullanabilir
 
@@ -71,8 +81,9 @@ olarak alın.
 
 ## 8. Sorumluluk
 
-Kazu'nun yorumları otomatik bir elemeden geçer; buna rağmen hata olabilir. Kazuist'in ağır kusurundan doğan sorumluluğu
-sınırlanamaz (TBK m.115). Tüketicinin kanundan doğan hakları saklıdır.
+Kazu'nun yorumları otomatik bir elemeden geçer; buna rağmen hata olabilir. Yol haritasındaki kurallarda da hata olabilir.
+Sizden doğrulamanızı istememiz, kanunen sınırlanamayan sorumluluğumuzu kaldırmaz. Kazuist'in ağır kusurundan doğan
+sorumluluğu sınırlanamaz (TBK m.115). Tüketicinin kanundan doğan hakları saklıdır.
 
 ## 9. Değişiklik
 

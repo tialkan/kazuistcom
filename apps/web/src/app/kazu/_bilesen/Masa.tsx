@@ -28,6 +28,7 @@ import { kimliklendir } from '../_editor/kimlik.ts';
 import { DoluUyarisi, SekmeUyarisi, YedekSatiri, type Devir } from '../_editor/Koruma.tsx';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
 import type { TaslakKaydi } from '../_editor/taslak-kaydi.ts';
+import { imlecIzle, imlecOku } from '../_editor/imlec.ts';
 import { useDipnot } from '../_editor/useDipnot.ts';
 import { bosRapor, panoyuCevir, type PanoRaporu } from '../_editor/pano.ts';
 import { dusenler } from '../_editor/yapistirma.ts';
@@ -66,6 +67,7 @@ export function Acilamadi({ turler, onDon }: { turler: string[]; onDon: () => vo
 
 export function Masa({
   ilk,
+  acilisSozu,
   yerel,
   kilit,
   olaylar,
@@ -74,6 +76,8 @@ export function Masa({
   uygula,
 }: {
   ilk: Taslak;
+  /** What opening a file said, for the start screen that goes away with it. */
+  acilisSozu: string | null;
   yerel: TaslakKaydi;
   kilit: SekmeKilidi;
   olaylar: RefObject<MasaOlaylari | null>;
@@ -98,13 +102,23 @@ export function Masa({
   // Blocks written before they had ids get them now.
   const [icerik] = useState(() => (ilk.govde ? kimliklendir(ilk.govde as PmDugum) : null));
   const [govde, setGovde] = useState<PmDugum | null>(() => icerik);
-  // Beside the text on a wide screen, below it on a narrow one (kazu.css).
-  const [panel, setPanel] = useState(true);
+  // Beside the text on a wide screen. On a narrow one it takes half of the page from the text, so it starts as one line
+  // with the next job, and the student opens it (kazu.css). The desk is never drawn on the server.
+  const [panel, setPanel] = useState(() => !darEkran());
+  const paneliAc = () => {
+    // The keyboard goes away before the panel takes its place.
+    if (darEkran()) editor?.commands.blur();
+    setPanel(true);
+  };
   const panelGenis = usePanelBoyu();
   /** What the opening, the last download or paste left to say: why there is no file, what to check, what was left out. */
   const [word, setWord] = useState<{ hata: boolean; metin: string[] } | null>(() => {
     const n = atlananCevap(ilk.calisma?.yorumlar);
-    return n ? { hata: false, metin: [tr.sor.atlanan.replace('{n}', String(n))] } : null;
+    const metin = [
+      ...(acilisSozu ? [acilisSozu] : []),
+      ...(n ? [tr.sor.atlanan.replace('{n}', String(n))] : []),
+    ];
+    return metin.length ? { hata: false, metin } : null;
   });
   /** What the last rewrite of a clipboard found; read right after by the paste or the drop it belongs to. */
   const pano = useRef<PanoRaporu | null>(null);
@@ -217,8 +231,10 @@ export function Masa({
       if (d.type.name === 'paragraph' && !d.content.size) boslar.push(p);
     });
     const yer = boslar.find((p) => !sonYazilan(bolumYeri(doc, p)?.baslik ?? '')) ?? boslar[0];
-    editor.commands.focus(yer === undefined ? 'end' : yer + 1);
+    // Back where the student was, when the page was only reloaded or left for a moment.
+    editor.commands.focus(imlecOku(doc) ?? (yer === undefined ? 'end' : yer + 1));
   }, [editor]);
+  useEffect(() => (editor ? imlecIzle(editor, () => location.hash === '#masa') : undefined), [editor]);
   // The on-screen keyboard and the panel do not fit on a phone together: while the text is written it gets the room.
   useGorunenAlan(
     useCallback(
@@ -347,6 +363,14 @@ export function Masa({
         salt();
         setKip('okuyan');
         return true;
+      },
+      async kapat() {
+        // A desk that only reads has nothing of its own to store.
+        if (!editor?.isEditable || degisti.current) return true;
+        kayitciRef.current?.simdi();
+        const oldu = await yerel.yaz(taslak());
+        if (!oldu) setDolu(true);
+        return oldu;
       },
       kaybedildi() {
         // Taken without asking: what is not stored yet is kept apart, the words the autosave has not seen included.
@@ -533,11 +557,7 @@ export function Masa({
           className="kazu-ikincil"
           aria-label={panel ? tr.arac.kazuKapat : tr.arac.kazuAc}
           aria-expanded={panel}
-          onClick={() => {
-            // The keyboard goes away before the panel takes its place.
-            if (!panel && darEkran()) editor?.commands.blur();
-            setPanel((p) => !p);
-          }}
+          onClick={() => (panel ? setPanel(false) : paneliAc())}
         >
           <span className="kazu-genis">{panel ? tr.arac.kazuKapat : tr.arac.kazuAc}</span>
           <span className="kazu-dar">{yazim.ust.kazu}</span>
@@ -622,8 +642,16 @@ export function Masa({
             </section>
           ) : null}
         </div>
-        {panel && yazabilir ? (
-          <KazuPanel tur={ilk.tur} govde={govde} baslik={baslik} calisma={calisma} setCalisma={setCalisma} />
+        {yazabilir ? (
+          <KazuPanel
+            tur={ilk.tur}
+            govde={govde}
+            baslik={baslik}
+            calisma={calisma}
+            setCalisma={setCalisma}
+            acikMi={panel}
+            onAc={paneliAc}
+          />
         ) : null}
       </div>
       <p id={IPUCU} className={`kazu-klavye${durum?.madde ? ' kazu-klavye--liste' : ''}`} hidden={!yazabilir}>

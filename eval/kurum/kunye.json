@@ -257,7 +257,7 @@
         "ilkTarih": "2025-05-14",
         "sonDegisiklik": null,
         "guncellik": "yayim-metni",
-        "guncellikNotu": "35 ve 48 inci maddeleri değiştirir; buradaki değerlerin hiçbirini etkilemez.",
+        "guncellikNotu": "35 ve 48 inci maddeleri değiştirir. Dayanılan metin güncel birleşik metindir; bu metin değişikliğin kendisidir.",
         "hamSha256": "9d9d49e4625af00b6a62239ac2c11176072a481ebd40b23fce332c8b9dedcbb6",
         "metinSha256": "b82ea04ae66ae70aee1ff98252c49eee18f1c1d32907013e3482a9f6450f788b",
         "metinDepoda": true
@@ -523,7 +523,7 @@
     "kaynaklar": [
       {
         "id": "gazi-yonetmelik",
-        "ad": "Gazi Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliği",
+        "ad": "Gazi Üniversitesi Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği",
         "katman": "universite",
         "birimler": null,
         "url": "https://www.resmigazete.gov.tr/eskiler/2019/06/20190611-1.htm",
@@ -538,7 +538,7 @@
       },
       {
         "id": "gazi-degisiklik-2020-09-29",
-        "ad": "Gazi Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (29.9.2020)",
+        "ad": "Gazi Üniversitesi Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (29.9.2020)",
         "katman": "universite",
         "birimler": null,
         "url": "https://www.resmigazete.gov.tr/eskiler/2020/09/20200929-2.htm",
@@ -781,7 +781,7 @@
         "ilkTarih": "2023-06-25",
         "sonDegisiklik": null,
         "guncellik": "arama",
-        "guncellikNotu": "Bulunan değişiklikler: 25.3.2024 (13/2 ve 39, burada kullanılmadı), 2.12.2024, 27.10.2025, 11.7.2026. Üniversitenin sitesi otomatik okumaya kapalı olduğu için listesi doğrulanamadı.",
+        "guncellikNotu": "Bulunan değişiklikler: 25.3.2024 (13/2 ve 39; yeni metin okunamadı, hücreler enstitüye yönlendirir), 2.12.2024, 27.10.2025, 11.7.2026. Üniversitenin sitesi otomatik okumaya kapalı olduğu için listesi doğrulanamadı.",
         "hamSha256": "7fde3b0dc38382755b14af7bdd857d259c59235a10905f8c6202e0ecff122fa8",
         "metinSha256": "7ce7e5b775731dee87ed5891a0bf6515e77cc25ddf3b798dedb90a462ae786b8",
         "metinDepoda": true
@@ -866,7 +866,7 @@
         "ilkTarih": "2016-08-15",
         "sonDegisiklik": null,
         "guncellik": "arama",
-        "guncellikNotu": "7.10.2026 öncesi kayıtlılara uygulanır. On iki değişikliğin hepsi açıldı; bu alanlara dokunanlar ayrı kaynaktır. 27.11.2017, 30.11.2019, 14.6.2020, 26.3.2022, 17.4.2023 ve 6.11.2023 değişiklikleri bu alanları etkilemez. Sonraki değişiklik arandı, bulunmadı; arama eksiksizliği kanıtlamaz.",
+        "guncellikNotu": "7.10.2026 öncesi kayıtlılara uygulanır. On iki değişikliğin hepsi açıldı; bu alanlara dokunanlar ayrı kaynaktır. 30.11.2019, 14.6.2020 ve 26.3.2022 değişiklikleri bu alanları etkilemez. Sonraki değişiklik arandı, bulunmadı; arama eksiksizliği kanıtlamaz.",
         "hamSha256": "b0832bae4cb86ab9278fa6cdbe6b4ff9e17b1520f2bfc8dd8793ec5138eb3962",
         "metinSha256": "bd8059ada35a79138f2e43bce33cfdfbdf5a7adf5c793221d763fa4038a06d2f",
         "metinDepoda": true
@@ -897,6 +897,20 @@
         "guncellik": "yayim-metni",
         "hamSha256": "e7e689874c87bff161f6ec8475322c267d7859b92a6092c0f2f9fcfa1eae5e2a",
         "metinSha256": "e7b155238cde3b3f274ab85f94401f494fea421264e9c61964d0ed71f8fece5b",
+        "metinDepoda": true
+      },
+      {
+        "id": "deu-eski-degisiklik-2017-11-27",
+        "ad": "Dokuz Eylül Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (27.11.2017)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.resmigazete.gov.tr/eskiler/2017/11/20171127-1.htm",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2017-11-27",
+        "sonDegisiklik": null,
+        "guncellik": "yayim-metni",
+        "hamSha256": "3af2f0ad8ffe4d79dfe8a5e503a0319d9a9c35eed4be18457daf2cd4c410fe27",
+        "metinSha256": "5d4cd74d62bfdfb6f55c8f7c1f2dd3ee9581e7b74162611c54ef319cb33b3173",
         "metinDepoda": true
       },
       {
@@ -953,6 +967,34 @@
         "guncellik": "yayim-metni",
         "hamSha256": "15b66b05c3695285c3e0f59d84fee471309e28bc36ab75e41061812a8c09c60e",
         "metinSha256": "cba8c3e9f658024672f9652b0af3f2c290c03d02d66b1e5f81a0b66e84963faa",
+        "metinDepoda": true
+      },
+      {
+        "id": "deu-eski-degisiklik-2023-04-17",
+        "ad": "Dokuz Eylül Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (17.4.2023)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/04/20230417-2.htm",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2023-04-17",
+        "sonDegisiklik": null,
+        "guncellik": "yayim-metni",
+        "hamSha256": "21bfe9d5389a63e448d0adeee3bd58b8ab2a675d1ed04aec254f9091d6692d3c",
+        "metinSha256": "041179ae30e4949174354f7dde2cc0103835393fd1cbced19c283d570b80ff19",
+        "metinDepoda": true
+      },
+      {
+        "id": "deu-eski-degisiklik-2023-11-06",
+        "ad": "Dokuz Eylül Üniversitesi Lisansüstü Eğitim ve Öğretim Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (6.11.2023)",
+        "katman": "universite",
+        "birimler": null,
+        "url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231106-4.htm",
+        "okumaTarihi": "2026-12-30",
+        "ilkTarih": "2023-11-06",
+        "sonDegisiklik": null,
+        "guncellik": "yayim-metni",
+        "hamSha256": "5a6e574cc1a3ceeaaf0d23a62a735d4bc73065016434f2da47230b43b74221fd",
+        "metinSha256": "18704b2686864df5d308e74b8e1e7f1520e9f6b14658da5f35a0a83b4d1136d2",
         "metinDepoda": true
       }
     ]

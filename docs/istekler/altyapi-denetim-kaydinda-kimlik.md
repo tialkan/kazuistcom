@@ -1,5 +1,7 @@
 # İstek: silinen hesabın numarası denetim kaydında kalıyor
 
+Durum: kapandı (30 Aralık 2026). ADR-0046, migration 0011 ve `purge.ts`; kalan iş `mimar-denetim-kaydi-odeme.md` dosyasındadır.
+
 Kimden: altyapi (dal `altyapi/kucuk-kurulum`, 25 Aralık 2026). Kime: kimlik; tetikleyici için mimar. Kod okumasıyla bulundu,
 veritabanında denenmedi. Bu dalı bekletmez.
 

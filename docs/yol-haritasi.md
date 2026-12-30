@@ -1,6 +1,6 @@
 # Yol haritası
 
-Tarih: 28 Aralık 2026. Hazırlayan: orkestra. İşlerin güncel sırası buradadır; plan.md bölüm 17.2 ve 18.2'nin yerini alır.
+Tarih: 30 Aralık 2026. Hazırlayan: orkestra. İşlerin güncel sırası buradadır; plan.md bölüm 17.2 ve 18.2'nin yerini alır.
 Dayanak: [docs/uzmanlik](uzmanlik/README.md) altındaki kaynaklı araştırma ve [review.md](../review.md).
 
 ## 1. Özet
@@ -19,21 +19,22 @@ Bir aşamanın ölçütleri karşılanmadan sonrakine geçilmez. Yeni özellik f
 
 ## 2. Bugün gerçekte ne var
 
+Tarih: 30 Aralık 2026.
+
 | Alan | Durum | Kanıt ya da eksik |
 |---|---|---|
-| Kod tabanı | Sağlam | `main` 8936b9c, CI yeşil (28 Aralık 2026) |
-| Tez yol haritası | Çalışıyor | Konu bulmadan savunmaya kadar aşamalar var; izin kuralları yönergelerle karşılaştırıldı. Hiçbir gerçek öğrenci denemedi |
-| Yazım masası | Çalışıyor, eksik | Dipnot, içindekiler ve Word çıktısı var; çıktı Microsoft Word'de açılıp denetlenmedi |
-| Kazu'nun yorumu | Yazıldı, **canlı denenmedi** | Gerçek anahtarla tek çağrı yapılmadı; cevabın yarıda kesilme riski bulundu |
-| Danışmanlık niteliği | **Ölçülmedi** | Ölçüm kümesi hazır (33 taslak, 60 kusur), gerçek modelle koşulmadı; "iyi yorum yapıyor" denemez |
-| Hesapta saklama | Yazıldı, kapalı | Hukuki metin onayını bekliyor |
-| Arama ve kaynaklı özet | Çalışıyor, boş | Üretimde derlem yok |
-| Canlı site | Yalnız karşılama sayfası | Geri sayım 12 Aralık'ta doldu; sunucu alınmadı |
-| Hukuki metinler | Taslak | Avukat cevabı ve onay bekliyor |
+| Kod tabanı | Sağlam | `main` b6eb46c9; sıradaki paket PR #214 |
+| Tez yol haritası | Çalışıyor | Konu bulmadan savunma sonrasına kadar; beş yapay zekâ öğrencisi iki kez yürüdü. Hiçbir gerçek öğrenci denemedi |
+| Üniversite kuralları | Yirmi üniversite, tek tek kaynaklı | Dört denetim: yanlış sayı 0; son örneklemde 50 kuralda bir yanıltan eksik bulundu ve düzeltildi. Bakım: [universite-kurallari.md](runbook/universite-kurallari.md) |
+| Yazım masası | Çalışıyor | Dipnot, içindekiler, yedek ve Word çıktısı var; çıktı Microsoft Word'de açılıp denetlenmedi |
+| Kazu'nun yorumu | Gerçek modelle ölçüldü, "deneme" etiketli | Kusurun yerini 21'de 18-19 buluyor; temiz taslakta gereğinden çok yorum yazıyor (2,75-3, eşik 1). İki insan okur etiketlemedi (ADR-0049) |
+| Hesap, ödeme, arama | Yazıldı, ilk yayında kapalı | Hesap barındırma ve hukuk kararlarını, arama derlemi bekliyor |
+| Canlı site | Yalnız karşılama sayfası | Sunucu alınmadı |
+| Hukuki metinler | Hesapsız yayına göre dokuz taslak | Künye bilgisi, hukukçu cevabı ve onay bekliyor |
 
 ## 3. "Mükemmel" ne demek
 
-Duyguyla değil, bu ölçütlerle karar verilir. Bugün hepsi "ölçülmedi" durumundadır; ölçülmeyen madde geçmedi sayılır.
+Duyguyla değil, bu ölçütlerle karar verilir; ölçülmeyen madde geçmedi sayılır. Bugün 1 ve 5 ölçülmedi, 2 ve 3 iki insan okuru bekliyor.
 
 | # | Ölçüt | Eşik | Nasıl ölçülür |
 |---|---|---|---|
@@ -150,6 +151,15 @@ yüksek bulgu yazmadı; yöntem uzmanı bir kritik, UX uzmanı üç yüksek bulg
 Provada ek ölçüt: beş öğrenciden en az üçü 14 gün içinde kendiliğinden döner, en az ikisi çıktıyı danışmanına gösterir. Tek tıkla
 OpenRouter bağlantısının (4.3) yayından önceye alınıp alınmayacağına, provada anahtar adımında takılan öğrenci sayısıyla karar verilir.
 
+### Hesapsız yayın ve üniversite kuralları (29-30 Aralık 2026)
+
+| İş | Durum |
+|---|---|
+| Hesapsız ilk yayın (ADR-0049) ve yayın denetimi | Birleşti (#203, #207); sunucuya bağlı maddeler ancak sunucuda kanıtlanır |
+| İlk ziyaretin yeniden kurulması, ana sayfa hızı | Birleşti (#207, #210); yerel telefon ölçümü 2,34 saniye |
+| Yirmi üniversitenin kuralları (ADR-0050), yarıyıl takibi, dört jüri kararı, yenilemede masa | PR #214 |
+| Kalan yirmi altı üniversite | Yayından sonra (`eval/kurum/sirada.json`) |
+
 ### Aşama 2 ve 3: prova ve yayın
 
 | Paket | Sahip | İş | Biter sayılır | Bekler |
@@ -187,9 +197,11 @@ Tek liste budur; başka belgedeki "Tarık'tan gerekenler" bölümleri buraya ba�
 
 | # | İş | Nerede | Neyi açar |
 |---|---|---|---|
+| 0 | Alan adının otomatik yenilemesinin açık olduğunu görmek (24 Şubat 2027'de bitiyor) | https://www.turkticaret.net, alan adı yönetimi | Adresin elde kalması |
 | 1 | Yapıldı: OpenRouter anahtarı `~/Desktop/kazuist-openrouter-test.txt` dosyasında | | Kazu'nun gerçek modelle ölçümü (1.5, bölüm 3) |
 | 4 | Açık kalan dört soruya hukukçudan evet ya da hayır cevabı almak | `~/Desktop/kazuist-avukata-kisa-sorular.md` | 7. iş |
 | 5 | Sunucu satın almak (Hetzner Cloud, Nürnberg); IP'yi `~/Desktop/kazuist-uretim.txt` dosyasına yazmak. Yedek deposu gerekmez | https://console.hetzner.com, "Servers"; ayrıntı `docs/runbook/ilk-kurulum.md` adım 0 | Kapalı prova |
+| 5b | Coolify'da ilk hesabı açmak, iki adımlı doğrulamayı kurmak, API anahtarını `~/Desktop/kazuist-coolify.txt` dosyasına yazmak | Orkestra "tünel açık" deyince; ayrıntı `docs/runbook/ilk-kurulum.md`, "Tarık'tan gerekenler" 3 | Kapalı prova |
 | 6 | `teknoloji@kulular.com` kutusunun sağlayıcısını ve ülkesini, kutuyu her gün kimin okuyacağını ve başvuru kaydının nerede duracağını söylemek | Yer: `content/hukuki/tr/aydinlatma.md` bölüm 4; `docs/runbook/basvurular.md` | 7. iş |
 | 7 | Dokuz hukuki metni ve künyeyi onaylamak. Künyede sorumlu kişinin adı soyadı zorunludur; vergi ve KEP bilgisi yoksa satırları silinir. Onay şu sözleri de kapsar: başvuruya 30 gün, kaldırma talebinde 72 saat, erişilebilirlik bildirimine 10 iş günü, başvuru kaydına üç yıl | `content/hukuki/tr/`: uyari, aydinlatma, gizlilik, cerezler, kosullar, yapay-zeka, basvuru, kaldirma, erisilebilirlik | Yayın |
 | 8 | DNS değişikliğine onay: prova alt alanı; yayın günü `kazuist.com` ve `www`, Cloudflare vekili kapalı | https://dash.cloudflare.com, kazuist.com, DNS, Records; `docs/runbook/dns-yedek.md` | Prova ve yayın |
@@ -214,7 +226,7 @@ Tek liste budur; başka belgedeki "Tarık'tan gerekenler" bölümleri buraya ba�
 | # | İş | Öneri |
 |---|---|---|
 | 11 | ADR-0033 (tek sunucu, ayrı deneme sunucusu olmadan yayın) onayı | Onaylamak; kod ve runbook buna göre yazıldı |
-| 12 | `/lansman` sayfası: kaldırmak, ana sayfaya yönlendirmek ya da bırakmak | Ana sayfaya yönlendirmek; ana sayfa artık oraya bağlanmıyor |
+| 12 | Yapıldı (30 Aralık 2026): süresi geçen `/lansman` kalktı, adres ana sayfaya yönlenir | Geri alınabilir |
 | 13 | `~/Desktop/kazuist-ornek-tez.docx` dosyasını Word'de açıp içindekiler, dipnot ve sayfa numaralarına bakmak | Sonuç `eval/rules/el-kontrol-kaydi.md`'ye işlenir |
 | 14 | Word, LibreOffice ve Google Dokümanlar'dan dipnotlu bir sayfayı `/kazu`'ya yapıştırmak; `/kazu`'yu gerçek telefonda ve Safari'de açmak | Otomatik testler gerçek panoyu ve gerçek telefonu sınamadı |
 | 15 | Yayını beklemeyenler: Crossref ve OpenAlex kaynak onayı (`docs/kaynaklar/`); Hacettepe SBE, İstanbul SBE, Selçuk (Özel ve Kamu Hukuku) ve ODTÜ kılavuzlarının PDF'i (`eval/rules/kilavuz/`) | Yayından sonra |

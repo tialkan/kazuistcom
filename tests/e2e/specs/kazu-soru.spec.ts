@@ -208,12 +208,13 @@ test('a stage with open questions asks once before it is finished', async ({ pag
   await expect(simdi(page)).toContainText('Tez önerisi');
 });
 
-test('the correction list opens from every stage in one tap', async ({ page }) => {
-  await ac(page, yolculuk(['danisman'], INSAN));
+test('once there is a proposal, the correction list opens from every stage in one tap', async ({ page }) => {
+  // Before the proposal nobody has asked for a change.
+  await ac(page, yolculuk(['danisman', 'konu'], INSAN));
   await expect(simdi(page)).toBeVisible();
   for (const id of YL) {
     await page.goto(`/kazu/yol#${id}`, HAZIR);
-    await page.getByRole('button', { name: 'Düzeltme aldım' }).click();
+    await page.getByRole('button', { name: 'Benden değişiklik istendi' }).click();
     await expect(page.getByLabel('Ne istendi?')).toBeFocused();
   }
 });
@@ -290,7 +291,10 @@ for (const w of WIDTHS)
       ).toBeLessThanOrEqual(0);
       await page.screenshot({ path: info.outputPath(`${ad}-${w}.png`) });
     };
-    await ac(page, yolculuk(['danisman'], INSAN, { isler: { 'kur.oneri': true, 'sor.konu.soru': true } }));
+    await ac(
+      page,
+      yolculuk(['danisman', 'konu'], INSAN, { isler: { 'kur.oneri': true, 'sor.konu.soru': true } }),
+    );
     await expect(simdi(page)).toBeVisible();
     await bak('ev');
     for (const s of await page.locator('.kazu summary').all()) await s.click();
@@ -299,7 +303,7 @@ for (const w of WIDTHS)
     await expect(baslik(page, /soru 2/)).toBeVisible();
     for (const ad of [
       'Yol haritam',
-      'Düzeltme aldım',
+      'Benden değişiklik istendi',
       'Kaydet, sıradaki soru',
       'Danışmanıma soracağım',
       'Önceki soru',

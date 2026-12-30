@@ -1,0 +1,596 @@
+[
+  {
+    "cumle": "Bir dersten geçmek için sınavda 100 üzerinden en az 70 almalısınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "13/4",
+          "bas": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Sınava girebilmek için teorik derslerin %70’ine, uygulama ve laboratuvarın %80’ine devam etmelisiniz; etmezseniz, sağlık raporunuz olsa bile dersten kalırsınız.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "devam",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "13/3",
+          "bas": "(3) Öğrencilerin sınavlara girebilmeleri için teorik dersler"
+        },
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "13/3",
+          "bas": "Sağlık raporları da dahil devam zorunluluğunu yerine getirem"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Genel sınavda başarısız olursanız bir ek genel sınav hakkınız vardır. Bu iki sınav için mazeret sınavı yapılmaz.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "13/4",
+          "bas": "Her ders için her yarıyılda akademik takvimde belirtilen sür"
+        },
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "13/5",
+          "bas": "Genel ve ek genel sınavlar için mazeret sınavı yapılmaz."
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Kaldığınız dersi yeniden alabilir ya da danışmanınızın ve anabilim dalının teklifi, enstitü yönetim kurulunun kabulüyle başka bir ders seçebilirsiniz.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "13/6",
+          "bas": "Aldığı derslerden başarısız olan öğrenci, aynı dersi tekrar"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Ders döneminiz en az iki yarıyıl sürer; önceki derslerinizi saydırdıysanız (intibak) bu sınır uygulanmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Bir dersten geçmek için sınavda 100 üzerinden en az 75 almalısınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "13/4",
+          "bas": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Ders döneminiz en az üç yarıyıl sürer; önceki derslerinizi saydırdıysanız (intibak) bu sınır uygulanmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Her dönem kaydınızı akademik takvimdeki sürede yenilemek ve varsa mali yükümlülüğünüzü yerine getirmek zorundasınız.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders de"
+        },
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Akademik takvimde belirtilen süre içerisinde varsa mali yükü"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz.",
+    "sinif": "a",
+    "ardindan": [
+      "Her dönem kaydınızı akademik takvimdeki sürede yenilemek ve varsa mali yükümlülüğünüzü yerine getirmek zorundasınız."
+    ],
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Akademik takvimde belirtilen süre içerisinde varsa mali yükü"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Ders ekleme, bırakma ve değiştirme işlemlerini de akademik takvimdeki sürede yapmalısınız.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders de"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bu yasağın dışındadır.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "40/1",
+          "bas": "Tezsiz yüksek lisans programları hariç, aynı anda birden faz"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "E-postanızı ve öğrenci otomasyon sistemini düzenli izleyin: resmî bildirim kuralı 2024 yılında değişti, yeni metni okunamadı; geçerli yolu enstitünüze sorun.",
+    "sinif": "b",
+    "herYariyil": {
+      "konu": "tebligat",
+      "alintilar": [],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık, kayıt dondurma ve tez aşamasında verilen ek süre sayılmaz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tez aşamasındaysanız ek süre isteyebilirsiniz; kararı, Senatonun esaslarına göre enstitü yönetim kurulu verir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Azami süreniz son yarıyılınızın sonunda dolar; yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Süreniz bahar yarıyılında doluyor ve yalnız tez savunmanız kaldıysa savunma için son gün temmuz ayının son iş günüdür.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Savunmayı geçseniz de diploma için Senatonun aradığı koşulları azami süreniz dolana kadar yerine getirmezseniz ilişiğiniz kesilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Bilimsel hazırlığa alındıysanız bunu art arda en çok iki yarıyılda başarmalısınız; başaramazsanız ilişiğiniz kesilir. Bu süre hiçbir nedenle uzatılmaz.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Yine de kesin olan: danışmanınızı anabilim ya da bilim dalı başkanlığı kurul kararıyla belirler; atama enstitü yönetim kurulu kararıyla kesinleşir (17/1).",
+    "sinif": "c",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Atamanın ne zaman yapılacağı okunan metinde yazmıyor.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Teziniz birden fazla danışman gerektiriyorsa ikinci bir danışman atanabilir; bu kişi üniversite dışından, en az doktoralı biri olabilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınızı değiştirmek isterseniz izlenecek yolu enstitünüze sorun; bunu da Senato belirler (17/2).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınızı değiştirmek isterseniz izlenecek yolu enstitünüze sorun; bunu Senato belirler ve okunan metin ayrıntı vermiyor.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Danışmanınızın atanmasını izleyen yarıyıldan itibaren her yarıyıl tez dönemi için kayıt yaptırmak zorundasınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tez konunuz, danışmanınızın teklifi, anabilim dalı başkanlığının onayı ve enstitü yönetim kurulunun kararıyla değiştirilebilir; bunun için ek süre verilmez.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Anket, görüşme, gözlem, deney gibi yollarla katılımcılardan veri toplayacaksanız etik kurul onayı almanız zorunludur.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "İnsan ya da hayvanlarla, onların materyal veya verileriyle ya da gerektiğinde geçmişe dönük (retrospektif) çalışacaksanız da etik kurul onayı zorunludur.",
+    "sinif": "a",
+    "ardindan": [
+      "Anket, görüşme, gözlem, deney gibi yollarla katılımcılardan veri toplayacaksanız etik kurul onayı almanız zorunludur."
+    ]
+  },
+  {
+    "cumle": "Tez konunuzu, tez konusu öneriniz içinde sunarsınız: yeterliği geçtikten sonra en geç altı ay içinde önerinizi tez izleme komitesi önünde sözlü olarak savunursunuz (30/1).",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Bundan önce konu için ayrı bir son tarih okunan metinde yazmıyor.",
+    "sinif": "c",
+    "ardindan": [
+      "Tez konunuzu, tez konusu öneriniz içinde sunarsınız: yeterliği geçtikten sonra en geç altı ay içinde önerinizi tez izleme komitesi önünde sözlü olarak savunursunuz (30/1)."
+    ]
+  },
+  {
+    "cumle": "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; bunlardan biri yeter (25/1).",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Metin yüksek lisansta öneri savunması saymaz; danışmanınızın tez konusu önerinizi en geç ikinci yarıyıl sonunda enstitüye sunmasını ister (18/2).",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tez aşamasına başlamak için Senatonun belirlediği şartlar da gerekir; bunları enstitünüze sorun.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Süre için tez konusu satırına bakın.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Komite önerinizi kabul edebilir, düzeltme isteyebilir ya da reddedebilir; düzeltme için ne kadar süreniz olduğu okunan metinde yazmıyor.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Öneriniz ilk kez reddedilirse yeni bir danışman, yeni bir tez konusu ya da ikisini birden seçebilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem tez konusu önerisi veremezsiniz.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Akademik takvimde belirtilen süre içerisinde varsa mali yükü"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Seminer başarılı ya da başarısız olarak değerlendirilir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem seminer veremezsiniz.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Akademik takvimde belirtilen süre içerisinde varsa mali yükü"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Sağlık alanlarında enstitü yönetim kurulu ders ve seminer sayısını artırabilir; kaç kredi almanız gerektiğini enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiğini içeren bir dersi en az bir kez almanız zorunludur.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Önceden aldığınız lisansüstü dersleri saydırmak istiyorsanız kesin kayıt sırasında enstitüye başvurmalısınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Anabilim dalı başkanlığınızın onayıyla başka üniversitelerin lisansüstü derslerine özel öğrenci olarak başvurabilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başka üniversitelerden kaç ders seçebileceğinizi enstitünüze sorun: bu kural 2024 yılında değişti ve yeni metni okunamadı.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız. Sınava girişin öteki koşullarını ve sınav tarihlerini Senato belirler; enstitünüze sorun.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Başarısız olursanız, başarısız olduğunuz bölümden ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz yeterlikten başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Akademik takvimde belirtilen süre içerisinde varsa mali yükü"
+        },
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Yeterlik sınavından ve tez izleme komitesi raporundan başarı"
+        },
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Bu durumlarda geçen süreler programlar için öngörülen azami"
+        }
+      ],
+      "ortak": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Bu durumlarda geçen süreler programlar için öngörülen azami"
+        }
+      ]
+    }
+  },
+  {
+    "cumle": "Sınavı geçseniz de jüri, toplam kredinin üçte birini geçmemek üzere ek ders isteyebilir; enstitü yönetim kurulunun belirlediği dersleri başarmak zorundasınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Sınava girmeniz için son gün olan yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Yine de kesin olan: yeterliği geçtikten sonra bir ay içinde, biri danışmanınız olmak üzere üç öğretim üyesinden oluşan tez izleme komiteniz kurulur (29/1).",
+    "sinif": "c",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Raporunuzu süresinde hazırlayıp komite önünde sunmazsanız başarısız sayılırsınız; üst üste iki ya da aralıklı üç kez başarısız olursanız ilişiğiniz kesilir (30/4).",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Komitenin hangi aralıklarla toplanacağı okunan metinde yazmıyor; rapor kuralları tez izleme raporu satırındadır.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Raporunuzu süresinde hazırlayıp komite önünde sunmazsanız başarısız sayılırsınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz izleme raporundan başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
+    "sinif": "a",
+    "herYariyil": {
+      "konu": "kayit",
+      "alintilar": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Akademik takvimde belirtilen süre içerisinde varsa mali yükü"
+        },
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Yeterlik sınavından ve tez izleme komitesi raporundan başarı"
+        },
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Bu durumlarda geçen süreler programlar için öngörülen azami"
+        }
+      ],
+      "ortak": [
+        {
+          "kaynak": "neu-yonetmelik",
+          "madde": "10/3",
+          "bas": "Bu durumlarda geçen süreler programlar için öngörülen azami"
+        }
+      ]
+    }
+  },
+  {
+    "cumle": "Tez önerisi raporu ile ilk tez izleme raporunu aynı yarıyılda veremezsiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Savunma tarihi için, son raporunuzu verdikten en erken bir ay sonra enstitüye başvurabilirsiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tez hazırlama süreniz üç yarıyıldan ve on sekiz aydan az olamaz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Teziniz sonuçlanana kadar tez izleme raporu sunmayı sürdürmelisiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Yine de kesin olan: savunmaya girmek için yayın şartı aranıp aranmayacağını ve ölçütlerini Senato belirler.",
+    "sinif": "c",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Yayın şartı varsa tezinizi teslim etmeden önce bu şartı sağlamalısınız; sağladığınızı gösteren belge tezinizle birlikte enstitüye gönderilir (31/3).",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Teziniz için benzerlik raporu istenir (19/1); okunan metinlerde en yüksek oran yazmıyor.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Oranı enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Raporu danışmanınız, tezinizle birlikte enstitüye gönderir (19/1).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Teziniz için benzerlik raporu istenir (31/3); okunan metinlerde en yüksek oran yazmıyor.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Raporu danışmanınız, tezinizle birlikte enstitüye gönderir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Raporda intihal saptanırsa teziniz, gerekçesiyle birlikte karar için enstitü yönetim kuruluna gönderilir (31/3).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Tezinizi tez yazım kurallarına göre yazıp danışmanınıza teslim edersiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Danışmanınız, tezinizin yazım kurallarına uygun ve savunulabilir olduğunu yazılı olarak bildirir; tezi benzerlik raporuyla birlikte enstitüye gönderir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yine de kesin olan: teziniz savunmada reddedilirse ilişiğiniz kesilir (31/5).",
+    "sinif": "a",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Savunma tarihi için, son tez izleme raporunuzu verdikten en erken bir ay sonra enstitüye başvurabilirsiniz; tez önerisi raporu hariç en az üç rapor vermiş olmalısınız (31/1).",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Varsa yayın şartını sağladıktan sonra tezinizi yazım kurallarına göre yazıp danışmanınıza teslim edersiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Danışmanınız, tezin kurallara uygun ve savunulabilir olduğuna dair görüşünü, benzerlik raporunu ve tezi enstitüye gönderir (31/3).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yine de kesin olan: düzeltmeleri süresinde yapıp tezinizi enstitüye teslim etmezseniz ilişiğiniz kesilir (19/4).",
+    "sinif": "a",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Sürenin kaç ay olduğu okunan metinde yazmıyor.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yine de kesin olan: düzeltmeleri süresinde yapıp tezinizi enstitüye teslim etmezseniz ilişiğiniz kesilir (31/5).",
+    "sinif": "a",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Yine de kesin olan: diploma için savunmada başarılı olmanız ve Senatonun belirlediği öteki koşulları da sağlamanız gerekir (20/1).",
+    "sinif": "a",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Bu koşulları sağlayana kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız; sağlamadan azami süreniz dolarsa ilişiğiniz kesilir (20/2).",
+    "sinif": "a",
+    "ardindan": [
+      "Yine de kesin olan: diploma için savunmada başarılı olmanız ve Senatonun belirlediği öteki koşulları da sağlamanız gerekir (20/1)."
+    ]
+  },
+  {
+    "cumle": "Mezuniyet tarihiniz, tezin jüri imzalı nüshasının enstitüye teslim edildiği gündür (20/4).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yine de kesin olan: diploma için savunmada başarılı olmanız ve Senatonun belirlediği öteki koşulları da sağlamanız gerekir (32/1).",
+    "sinif": "a",
+    "ardindan": ["O karar okunmadı; enstitünüze sorun."]
+  },
+  {
+    "cumle": "Bu koşulları sağlayana kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız; sağlamadan azami süreniz dolarsa ilişiğiniz kesilir (32/2).",
+    "sinif": "a",
+    "ardindan": [
+      "Yine de kesin olan: diploma için savunmada başarılı olmanız ve Senatonun belirlediği öteki koşulları da sağlamanız gerekir (32/1)."
+    ]
+  },
+  {
+    "cumle": "Mezuniyet tarihiniz, tezin jüri imzalı nüshasının enstitüye teslim edildiği gündür (32/4).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Kaç dönem dondurabileceğiniz, hangi nedenlerin kabul edildiği ve hangi belgelerin istendiği okunan metinde yazmıyor; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Tez aşamasındaysanız ek süre de isteyebilirsiniz; verilen ek süre de azami süreden sayılmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yeterliğin geçme ölçütü ve sonuçlandırılması Senato esaslarına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (17/2).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "O karar okunmadı; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (30/6).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (31/2).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (31/4).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (19/3).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (20/6).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (32/6).",
+    "sinif": "c"
+  }
+]

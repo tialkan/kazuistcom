@@ -29,6 +29,12 @@ export type Alan =
   | 'yapayZeka'
   | 'kayitDondurma';
 
+/**
+ * The questions above, and the duties of every semester whatever the stage: enrolment, attendance, pass marks, exams,
+ * notices. In `herYariyil` each record is one subject; several stand side by side and all of them hold.
+ */
+export type TumAlan = Alan | 'herYariyil';
+
 export type Birim =
   'yariyil' | 'ay' | 'gun' | 'kredi' | 'ders' | 'akts' | 'yilda-kez' | 'rapor' | 'yuzde' | 'uye';
 
@@ -46,8 +52,31 @@ export interface Deger {
   katman: Katman;
   /** Institutes the rule is limited to; null when it holds for the whole university. */
   birimler: string[] | null;
-  /** One sentence for the student. */
+  /** One or two short sentences for the student: the limit, the average it asks for and a dismissal. */
   ozet: string;
+  /**
+   * The other conditions of the rule, one short phrase each, e.g. what a publication has to satisfy to count. All of
+   * them hold together unless a phrase says otherwise. Always show them under `ozet`: without them it is incomplete.
+   */
+  kosullar?: string[];
+  /**
+   * How many of `kosullar`, from the first, must be seen at a glance: up to the last one whose neglect ends the enrolment
+   * or costs a right. A lighter one can stand among them because it explains the one before it. Usually at most three. Given whenever `kosullar` is, 0 when none is of that
+   * weight. After them come dates and applications, then the rest.
+   */
+  oncelikli?: number;
+  /**
+   * What the regulation itself says happens to a student who misses this limit or the condition in `ozet`. Only
+   * dismissal is coded; `ozet` says it too, and for which failure: not always for the average in `ortalama`. Absent means that no text we read says so, not that nothing happens.
+   */
+  sonuc?: 'ilisik-kesilir';
+  /**
+   * Lowest grade average (out of 4) the rule asks for at this step: at the end of the courses in `dersSuresi`, for the
+   * qualifying exam in `yeterlikSuresi`, for the defence in `teslimSavunma`. Always in `ozet` as well.
+   */
+  ortalama?: number;
+  /** Other articles `ozet` rests on, quoted like `alinti`. Show them with it. */
+  dayanaklar?: Dayanak[];
   sayi: number | null;
   /** All allowed numbers when the text gives a choice ("three or five members"). */
   sayilar?: number[];
@@ -55,6 +84,14 @@ export interface Deger {
   kod: string | null;
   yok: YokKarsilastirma | null;
   uygulanir: Uygulanir | null;
+  /** Id in `kaynaklar`. */
+  kaynak: string;
+  madde: string;
+  /** Verbatim from the source. */
+  alinti: string;
+}
+
+export interface Dayanak {
   /** Id in `kaynaklar`. */
   kaynak: string;
   madde: string;
@@ -73,8 +110,8 @@ export type Hucre =
   /** Not in the texts listed in `bakilan`. It does not mean that no rule exists. */
   | { durum: 'metinde-yok'; bakilan: string[] }
   /** The two readings disagree, or the text contradicts itself. No value is given; `neden` says why. */
-  | { durum: 'belirsiz'; neden: string }
-  | { durum: 'okunmadi'; neden: string };
+  | { durum: 'belirsiz'; neden: string; dayanaklar?: Dayanak[] }
+  | { durum: 'okunmadi'; neden: string; dayanaklar?: Dayanak[] };
 
 export interface Kaynak {
   id: string;
@@ -109,10 +146,15 @@ export interface Universite {
   /** Warning for one level, e.g. the university does not take bachelor graduates into the doctorate. */
   duzeyNotlari: Partial<Record<Duzey, string>>;
   kaynaklar: Kaynak[];
-  alanlar: Record<Alan, Record<Duzey, Hucre>>;
+  alanlar: Record<TumAlan, Record<Duzey, Hucre>>;
 }
 
 export interface ListeUniversitesi {
+  /**
+   * Written down in the browsers of students, so it never changes: neither when the site moves nor when the rules are
+   * read later (`kural` is set then). Given first as the id of the rule file, the host of the site, or the name in ASCII.
+   */
+  id: string;
   /** Name as the Council of Higher Education writes it. */
   ad: string;
   tur: 'devlet' | 'vakif' | 'kktc' | 'vakif-myo';

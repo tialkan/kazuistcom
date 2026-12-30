@@ -1,4 +1,15 @@
 {
+  "giris": {
+    "donuyor": "Metniniz açılıyor.",
+    "yeni": "Yeni çalışma başlat",
+    "kelime": "{n} kelime",
+    "sonKayit": "Son kayıt: {tarih}",
+    "bozuk": "Bu cihazdaki taslak kaydı bu sayfada açılamıyor. Silinmedi. Yeni bir çalışma başlatırsanız ayrı kopya olarak saklanır; bu ekrandan indirebilirsiniz.",
+    "okunamadi": "Bu tarayıcıda kaydedilmiş bir taslağınız var ama şu an okunamıyor. Sayfayı yenileyin ya da tarayıcıyı kapatıp açın; tarayıcı verilerini silmeyin.",
+    "silOnay": "Bu cihazdaki taslağınız silinecek ve geri getirilemeyecek: {ozet}. Önce yedeğini almak isterseniz vazgeçin ve \"Yedeği indir\"e dokunun. Devam edilsin mi?",
+    "bozukKopya": "Bu kopyada açılacak bir metin yok. Dosya olarak indirebilirsiniz.",
+    "sonKayitKisa": "son kayıt {tarih}"
+  },
   "dipnot": {
     "isaret": "Dipnot",
     "ekle": "Dipnot ekle",

@@ -2,9 +2,14 @@
 import tr from '@kazuist/i18n/tr/kazu.json';
 import {
   acikIsler,
+  ayEkle,
+  ciltBekler,
+  savunmaTarihi,
+  gunEkle,
   isSirasi,
   insanlaDeney,
   izinGerekir,
+  konuBelli,
   metinMaddeleri,
   sayilmayan,
   sure,
@@ -16,6 +21,13 @@ import {
   type Yolculuk,
   type Yontem,
 } from '../_cekirdek/yolculuk.ts';
+import {
+  asamaSiniri,
+  sinir,
+  ULUSAL,
+  ulusalGecerli,
+  type KurumBilgisi,
+} from '../_cekirdek/kurum-kurallari.ts';
 import { gorunenAlanlar } from '../_cekirdek/yol-sorusu.ts';
 
 const Y = tr.yol;
@@ -86,6 +98,19 @@ export function metin(id: AsamaId, y: Yolculuk): AsamaMetni {
       },
     };
   }
+  if (id === 'danisman') {
+    const m = Y.asama.danisman;
+    const gorunen = gorunenAlanlar(id, Object.keys(m.alan), y);
+    return {
+      ...m,
+      is: konuBelli(y) ? { ...m.is, '1': Y.konulu.is } : m.is,
+      alan: Object.fromEntries(Object.entries(m.alan).filter(([k]) => gorunen.includes(k))),
+    };
+  }
+  if (id === 'sonrasi') {
+    const { alan, ...m } = Y.asama.sonrasi;
+    return gorunenAlanlar(id, Object.keys(alan), y).length ? { ...m, alan } : m;
+  }
   return Y.asama[id];
 }
 /** The data stage of a student whose instrument was approved. A laboratory or a text still has its own first trial. */
@@ -116,24 +141,112 @@ export const maddeli = (s: string, d: Duzey) => doldur(s, metinMaddeleri(d));
 /** Enough to recognise a job by, where the full text stands on the same page; "m. 4" ends no sentence. */
 export const ilkCumle = (s: string) => /^.*?[.?](?=\s+\p{Lu}|$)/u.exec(s)?.[0] ?? s;
 
-export function sureMetni(a: Asama, y: Yolculuk): { gecti: boolean; metin: string } | null {
-  const s = sure(a, y);
+/** What limits the stage at this student's university, and how many semesters are left. */
+export function sureMetni(
+  a: Asama,
+  y: Yolculuk,
+  k: KurumBilgisi | null,
+): { tur: 'gecti' | 'bu' | 'sorulmadi' | 'kalan'; gecti: boolean; metin: string } | null {
+  const sn = asamaSiniri(k, a.id, y.duzey);
+  if (sn.t === 'yok') return null;
+  const kendi = sn.t === 'universite';
+  const yariyil = kendi ? sn.n : a.yariyil;
+  if (yariyil === undefined) return null;
+  const s = sure({ ...a, yariyil }, y);
   if (!s) return null;
   const ek = sayilmayan(y);
-  const m = doldur(s.tur === 'gecti' && ek ? Y.sure.gectiSayilmayan : Y.sure[s.tur], {
+  const T = kendi ? Y.kurum.sure : Y.sure;
+  const m = doldur(!kendi && s.tur === 'gecti' && ek ? Y.sure.gectiSayilmayan : T[s.tur], {
     // The student counts every semester, so the limit is written on the same count.
-    n: (a.yariyil ?? 0) + ek,
-    madde: a.madde.split(',')[0] ?? a.madde,
+    n: yariyil + ek,
+    siz: y.yariyil,
+    madde: kendi ? sn.madde : (a.madde.split(',')[0] ?? a.madde),
     ...(s.tur === 'kalan' ? { kalan: s.yariyil } : {}),
   });
+  const ekler = [
+    ek && s.tur !== 'gecti' ? doldur(a.id === 'savunma' ? Y.sure.eklendi : Y.sure.eklendiAra, { s: ek }) : '',
+    sn.t === 'metin' ? Y.kurum.sure.metin : '',
+  ].filter(Boolean);
   return {
+    tur: s.tur,
     gecti: s.tur === 'gecti',
-    metin:
-      ek && s.tur !== 'gecti'
-        ? `${m}. ${doldur(a.id === 'savunma' ? Y.sure.eklendi : Y.sure.eklendiAra, { s: ek })}`.replace(
-            '..',
-            '.',
-          )
-        : m,
+    metin: ekler.length ? [m.endsWith('.') ? m : `${m}.`, ...ekler].join(' ') : m,
   };
+}
+
+/** A last day that follows from a date the student gave. `tarih` null: nothing is calculated here, and `metin` says so. */
+export interface SonGun {
+  tarih: string | null;
+  gecti: boolean;
+  metin: string;
+}
+type SonGunAlani = 'tezOnerisi' | 'duzeltme' | 'savunmaSonrasi';
+const SON_GUN: Record<SonGunAlani, { ulusal: string; universite: string; gecmis: string }> = {
+  tezOnerisi: { ulusal: Y.tarih.oneriSon, universite: Y.kurum.tarih.oneri, gecmis: Y.kurum.gecmis },
+  duzeltme: { ulusal: Y.tarih.duzeltmeSon, universite: Y.kurum.tarih.duzeltme, gecmis: Y.kurum.gecmis },
+  savunmaSonrasi: {
+    ulusal: Y.tarih.teslimSon,
+    universite: Y.kurum.tarih.teslim,
+    gecmis: Y.kurum.tarih.teslimGecmis,
+  },
+};
+/**
+ * From the number of the university where it has one of its own. For the bound copies both limits are counted and the
+ * earlier day is the one that is said, with the other one as the reason.
+ */
+export function sonGun(
+  alan: SonGunAlani,
+  bas: string,
+  d: Duzey,
+  k: KurumBilgisi | null,
+  bugun = new Date(),
+): SonGun | null {
+  const ulusal = ULUSAL[alan]?.[d];
+  const ay = sinir(k, alan, d, 'ay');
+  const gunluk = ay.t === 'universite' ? ay : sinir(k, alan, d, 'gun');
+  if (!ulusal || !ayEkle(bas, 0)) return null;
+  const T = Y.kurum.tarih;
+  const M = SON_GUN[alan];
+  const kendi =
+    ay.t === 'universite'
+      ? { son: ayEkle(bas, ay.n), madde: ay.madde }
+      : gunluk.t === 'universite'
+        ? { son: gunEkle(bas, gunluk.n), madde: gunluk.madde }
+        : null;
+  const genel = k && !ulusalGecerli(k.tur) ? null : ayEkle(bas, ulusal[0]);
+  const ikisi = alan === 'savunmaSonrasi' && kendi?.son && genel ? { kendi: kendi.son, genel } : null;
+  const ulusali = !kendi?.son || (!!ikisi && ikisi.genel < ikisi.kendi);
+  const son = ulusali ? genel : kendi.son;
+  if (!son) return { tarih: null, gecti: false, metin: T.yok };
+  const gecti = son < bugun.toLocaleDateString('sv');
+  const neden =
+    !ikisi || ikisi.genel === ikisi.kendi
+      ? ''
+      : ulusali
+        ? doldur(T.teslimUlusalKisa, { tarih: gun(ikisi.kendi), madde: kendi?.madde ?? '' })
+        : doldur(T.teslimUniversiteKisa, { tarih: gun(ikisi.genel), madde: ulusal[1] });
+  const metin = [
+    ulusali
+      ? doldur(M.ulusal, { ...metinMaddeleri(d), tarih: gun(son) })
+      : doldur(M.universite, { tarih: gun(son), madde: kendi.madde }),
+    neden,
+    !kendi && ay.t === 'metin' ? Y.kurum.sure.metin : '',
+    gecti ? M.gecmis : '',
+    Y.kurum.tahmini,
+  ];
+  return { tarih: son, gecti, metin: metin.filter(Boolean).join(' ') };
+}
+export const sonGunMetni = (...a: Parameters<typeof sonGun>): string | null => sonGun(...a)?.metin ?? null;
+
+/** The last day for the bound copies while they are still to be handed in; null without the day of the defence. */
+export const teslimSonGun = (y: Yolculuk, k: KurumBilgisi | null): SonGun | null =>
+  ciltBekler(y) ? sonGun('savunmaSonrasi', savunmaTarihi(y), y.duzey, k) : null;
+/** Whether a day of the defence would give one. */
+export const teslimHesaplanir = (y: Yolculuk, k: KurumBilgisi | null): boolean =>
+  !!sonGun('savunmaSonrasi', '2026-01-01', y.duzey, k)?.tarih;
+
+/** The last day the institute gave for the proposal of a master's: a date of the student, so nothing is calculated. */
+export function kurumSonucu(y: Yolculuk): string | null {
+  const t = ayEkle(y.alanlar['oneri.sonTarih'] ?? '', 0);
+  return t && doldur(Y.tarih.kurumSonuc, { tarih: gun(t) });
 }

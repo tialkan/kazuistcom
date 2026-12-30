@@ -22,7 +22,7 @@ const KAPALI = new Set([
  * Keys whose row waits for the owner of the legal texts; the sentence is ready in the named file. Take the key off here
  * when the row lands: the last test below fails until then. The site must not open with a key still on this list.
  */
-const BEKLEYEN = new Map<string, string>([['kazu.kurum.v1', 'docs/istekler/tez-danismani-kurum-secimi.md']]);
+const BEKLEYEN = new Map<string, string>();
 
 const ANAHTAR = /['"`](kazu(?:ist)?\.[\w.${}-]+\.v\d+)['"`]/g;
 

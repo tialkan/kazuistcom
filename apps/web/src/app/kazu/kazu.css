@@ -161,6 +161,53 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 .kazu-giris__yol p:last-child {
   margin: 10px 0 0;
 }
+/* While the storage opens, where a draft was saved (page.tsx): the room its card will take, instead of the advice. */
+html[data-kazu-taslak] .kazu-giris[data-bekliyor] .kazu-giris__yol {
+  display: none;
+}
+html[data-kazu-taslak] .kazu-giris[data-bekliyor] .kazu-turler {
+  margin-top: 234px;
+}
+/* In the card's room, so that nothing moves here either. */
+html[data-kazu-taslak] .kazu-giris__sorun {
+  box-sizing: border-box;
+  min-height: 218px;
+}
+.kazu-giris__satir {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 4px;
+}
+.kazu-giris__satir > .kazu-metin-dugme {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+}
+/*
+ * The address of the desk (`#masa`, `#devam`): until the text is open the start screen is kept out of sight, by the
+ * address alone before any script runs and by the page after it.
+ */
+.kazu-hedef {
+  position: fixed;
+  top: 0;
+}
+.kazu-donuyor {
+  display: none;
+  grid-area: soru;
+}
+.kazu-hedef:target ~ .kazu-donuyor,
+.kazu-giris[data-donus='true'] > .kazu-donuyor {
+  display: block;
+}
+.kazu-hedef:target ~ .kazu-giris__kutu,
+.kazu-hedef:target ~ .kazu-giris__kutu ~ *,
+.kazu-giris[data-donus='true'] > .kazu-giris__kutu,
+.kazu-giris[data-donus='true'] > .kazu-giris__kutu ~ * {
+  display: none;
+}
 .kazu-tanitim {
   grid-area: tanitim;
   min-width: 0;
@@ -559,6 +606,9 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
   border-bottom-color: var(--kz-color-danger);
   color: var(--kz-color-danger);
 }
+.kazu-serit {
+  display: none;
+}
 /* The panel sits under the text, never over it. The same width is in _editor/gorunen-alan.ts. */
 @media (max-width: 900px) {
   .kazu-govde {
@@ -575,6 +625,26 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
      the panel under a pressed finger (_bilesen/panel-boyu.ts) */
   .panel-genis .kazu-panel {
     flex-basis: 75%;
+  }
+  /* the closed panel: the next job on one line, the whole text of it for a screen reader */
+  .kazu .kazu-serit {
+    display: block;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 0;
+    border-top: 2px solid var(--kz-color-text);
+    background: var(--kz-color-surface);
+    color: var(--kz-color-text);
+    font: inherit;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kazu-masa.dipnot-acik .kazu-serit,
+  .kazu-masa:has(.kazu-yedek--dolu) .kazu-serit {
+    display: none;
   }
   .kazu-arac {
     padding: 2px 8px;

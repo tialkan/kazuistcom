@@ -1,0 +1,1718 @@
+{
+  "tek": {
+    "b azamiSure.yl asbu-yonetmelik 42/1": "azamiSure.yl kaydının kosullar alanına eklendi.",
+    "b azamiSure.dr asbu-yonetmelik 42/1": "azamiSure.dr kaydının kosullar alanına eklendi."
+  },
+  "kayitlar": {
+    "dersSuresi.yl asbu-yonetmelik 27/2": {
+      "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonuna kadar başarıyla tamamlayamazsanız ya da gerekli genel not ortalamasını sağlayamazsanız enstitü ile ilişiğiniz kesilir.",
+      "kosullar": [
+        "Bu madde ortalamanın kaç olacağını yazmıyor; tez savunmasına alınmak için en az 2,50 aranıyor.",
+        "Bir dersi geçmek için en az CC almalısınız. Başarısız olduğunuz seçmeli dersi tekrarlayabilir ya da yerine aynı kredili başka bir seçmeli ders alabilirsiniz.",
+        "Her teorik dersin %70'ine, uygulamalı dersin %80'ine devam etmezseniz DZ alır, dönem sonu sınavına giremezsiniz; raporlu günler de devamsızlık sayılır.",
+        "DC notuyla kaldığınız dersi tekrarlarken devam zorunluluğunuz yoktur; diğer harf notlarıyla kaldıysanız vardır.",
+        "Dönem sonu sınavına girme hakkınız olup başarısızsanız bütünlemeye girebilirsiniz. Hakkınız olan sınava girmezseniz GR alırsınız; ortalamada FF sayılır.",
+        "Ara sınavı kaçırırsanız mazeretiniz bitince en geç üç iş günü içinde dilekçeyle mazeret sınavı isteyin; haklı mazeretinizi akademik kurul kabul etmelidir.",
+        "Dönem sonu sınavını mazeretle kaçırırsanız bütünlemeye girersiniz; ayrıca mazeret sınavı verilmez. Bütünlemenin de mazeret sınavı yoktur.",
+        "Sınav sonucuna, ilanından itibaren üç iş günü içinde anabilim dalı başkanlığına dilekçeyle itiraz edebilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/18",
+          "alinti": "tezli yüksek lisans programlarında tez savunmasına alınabilmek"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/18",
+          "alinti": "genel not ortalamasının yüksek lisans programlarında en az 2,50"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/8",
+          "alinti": "Seçmeli bir derste başarısız olan öğrenci, aynı dersi veya yerine aynı kredili başka bir seçmeli dersi alabilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Programlarda derslere ve uygulamalara devam zorunludur. Her bir ders için olmak üzere, teorik derslerin %70’ine, uygulamalı derslerin ise %80’ine devam etmeyen öğrenci, o dersin yarıyıl sonu sınavlarına katılma hakkına sahip değildir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Devamsızlık sürelerine öğrencinin sağlık raporu alarak geçirdiği süreler dahildir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "22/2",
+          "alinti": "Devam şartlarını yerine getirmeyen öğrenciye DZ notu verilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Bütünleme sınavına, dönem sonu sınavına girme hakkına sahip başarısız öğrenciler girebilir. Bütünleme sınavı dönem sonu sınavı yerine geçer."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/11",
+          "alinti": "(DZ) notu, derse devam yükümlülüklerini veya ders uygulamalarına ilişkin koşulları yerine getiremediği için sınava girme hakkını elde edemeyen öğrencilere verilir. Bu not, not ortalaması hesabında (FF) harf başarı notu işlemi görür."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/12",
+          "alinti": "(GR) notu; bu Yönetmelikte öngörülen koşulları yerine getirerek ders, yeterlik, tez ve benzeri sınavlara girme hakkı olduğu halde sınava girmeyen öğrencilere verilir. Bu not, yarıyıl ve genel akademik başarı not ortalaması hesaplanırken (FF) harf başarı notu olarak işleme alınır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/19",
+          "alinti": "kurulu tarafından kabul edilen haklı ve geçerli bir mazereti nedeniyle ara sınavlara katılamayan öğrencilere, süresi içinde başvurmaları halinde mazeret sınav hakkı verilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/19",
+          "alinti": "Öğrenciler mazeret sınavına yönelik başvurularını, mazeret bitimi tarihinden itibaren en geç 3 (üç) iş günü içinde ilgili akademik birime dilekçe vererek bildirirler."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/19",
+          "alinti": "Final sınavlarının mazereti bütünleme sınavlarıdır. Bütünleme sınavına girebilecek mazeretli öğrenciler için ayrıca bir mazeret sınav hakkı tanınmaz. Bütünleme sınavının mazeret sınavı yoktur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "25/1",
+          "alinti": "Sonuçlara, ilan tarihinden itibaren üç iş günü içerisinde ilgili bilim/anabilim dalı başkanlığına dilekçe ile itiraz edilebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/9",
+          "alinti": "Öğrencilerin bir dersten başarılı sayılabilmesi için o dersten yüksek lisans programlarında en az (CC), doktora programlarında en az (CB) notu almaları gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/10",
+          "alinti": "Yüksek lisans programlarında (DC), doktora programlarında ise (CC) notuyla başarısız olan öğrencinin ders tekrarında devam zorunluluğu yoktur. Diğer harf notlarıyla başarısız olan öğrencilerin ders tekrarında devam zorunluluğu vardır."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "tez çalışmasında başarısızlık azami süreyle ilgili; azamiSure.yl özetinde yazıyor"
+      }
+    },
+    "dersSuresi.dr asbu-yonetmelik 35/2": {
+      "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlayamazsanız ya da gerekli genel not ortalamasını sağlayamazsanız enstitü ile ilişiğiniz kesilir.",
+      "kosullar": [
+        "Bu madde ortalamanın kaç olacağını yazmıyor; yeterlik sınavına girmek için en az 3,00 aranıyor.",
+        "Bir dersi geçmek için en az CB almalısınız. Başarısız olduğunuz seçmeli dersi tekrarlayabilir ya da yerine aynı kredili başka bir seçmeli ders alabilirsiniz.",
+        "Her teorik dersin %70'ine, uygulamalı dersin %80'ine devam etmezseniz DZ alır, dönem sonu sınavına giremezsiniz; raporlu günler de devamsızlık sayılır.",
+        "CC notuyla kaldığınız dersi tekrarlarken devam zorunluluğunuz yoktur; diğer harf notlarıyla kaldıysanız vardır.",
+        "Dönem sonu sınavına girme hakkınız olup başarısızsanız bütünlemeye girebilirsiniz. Hakkınız olan sınava girmezseniz GR alırsınız; ortalamada FF sayılır.",
+        "Ara sınavı kaçırırsanız mazeretiniz bitince en geç üç iş günü içinde dilekçeyle mazeret sınavı isteyin; haklı mazeretinizi akademik kurul kabul etmelidir.",
+        "Dönem sonu sınavını mazeretle kaçırırsanız bütünlemeye girersiniz; ayrıca mazeret sınavı verilmez. Bütünlemenin de mazeret sınavı yoktur.",
+        "Sınav sonucuna, ilanından itibaren üç iş günü içinde anabilim dalı başkanlığına dilekçeyle itiraz edebilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/18",
+          "alinti": "doktora programlarında yeterlilik sınavına girebilmek için"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/18",
+          "alinti": "doktora programlarında en az 3,00 olması ve mezuniyet için gerekli derslerin tümünün başarılması gerekir"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/8",
+          "alinti": "Seçmeli bir derste başarısız olan öğrenci, aynı dersi veya yerine aynı kredili başka bir seçmeli dersi alabilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Programlarda derslere ve uygulamalara devam zorunludur. Her bir ders için olmak üzere, teorik derslerin %70’ine, uygulamalı derslerin ise %80’ine devam etmeyen öğrenci, o dersin yarıyıl sonu sınavlarına katılma hakkına sahip değildir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Devamsızlık sürelerine öğrencinin sağlık raporu alarak geçirdiği süreler dahildir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "22/2",
+          "alinti": "Devam şartlarını yerine getirmeyen öğrenciye DZ notu verilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Bütünleme sınavına, dönem sonu sınavına girme hakkına sahip başarısız öğrenciler girebilir. Bütünleme sınavı dönem sonu sınavı yerine geçer."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/11",
+          "alinti": "(DZ) notu, derse devam yükümlülüklerini veya ders uygulamalarına ilişkin koşulları yerine getiremediği için sınava girme hakkını elde edemeyen öğrencilere verilir. Bu not, not ortalaması hesabında (FF) harf başarı notu işlemi görür."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/12",
+          "alinti": "(GR) notu; bu Yönetmelikte öngörülen koşulları yerine getirerek ders, yeterlik, tez ve benzeri sınavlara girme hakkı olduğu halde sınava girmeyen öğrencilere verilir. Bu not, yarıyıl ve genel akademik başarı not ortalaması hesaplanırken (FF) harf başarı notu olarak işleme alınır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/19",
+          "alinti": "kurulu tarafından kabul edilen haklı ve geçerli bir mazereti nedeniyle ara sınavlara katılamayan öğrencilere, süresi içinde başvurmaları halinde mazeret sınav hakkı verilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/19",
+          "alinti": "Öğrenciler mazeret sınavına yönelik başvurularını, mazeret bitimi tarihinden itibaren en geç 3 (üç) iş günü içinde ilgili akademik birime dilekçe vererek bildirirler."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/19",
+          "alinti": "Final sınavlarının mazereti bütünleme sınavlarıdır. Bütünleme sınavına girebilecek mazeretli öğrenciler için ayrıca bir mazeret sınav hakkı tanınmaz. Bütünleme sınavının mazeret sınavı yoktur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "25/1",
+          "alinti": "Sonuçlara, ilan tarihinden itibaren üç iş günü içerisinde ilgili bilim/anabilim dalı başkanlığına dilekçe ile itiraz edilebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/9",
+          "alinti": "Öğrencilerin bir dersten başarılı sayılabilmesi için o dersten yüksek lisans programlarında en az (CC), doktora programlarında en az (CB) notu almaları gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/10",
+          "alinti": "Yüksek lisans programlarında (DC), doktora programlarında ise (CC) notuyla başarısız olan öğrencinin ders tekrarında devam zorunluluğu yoktur. Diğer harf notlarıyla başarısız olan öğrencilerin ders tekrarında devam zorunluluğu vardır."
+        }
+      ]
+    },
+    "normalSure.yl asbu-yonetmelik 27/1": {
+      "ozet": "Tezli yüksek lisans, bilimsel hazırlık hariç, derslerin verildiği dönemden başlayarak dört yarıyıldır ve en çok altı yarıyılda biter; kayıt yaptırmadığınız dönemler de sayılır.",
+      "kosullar": [
+        "Mezun olana kadar her dönem başında, ilan edilen sürede ders kaydı yapmalısınız; yapmazsanız o dönem öğrencilik haklarından yararlanamazsınız.",
+        "Kaydınızın tamamlanması için varsa katkı payını ya da öğrenim ücretini ödemeniz, ders seçmeniz ve danışmanınızın seçiminizi onaylaması gerekir.",
+        "Katkı payını ya da öğrenim ücretini süresinde ödemezseniz o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
+        "Ders ekleme ve silme işlemlerini yalnız akademik takvimde belirtilen günlerde yapabilirsiniz.",
+        "Danışmanınızın açtığı 8 saatlik uzmanlık alan dersini almak zorundasınız; ders, danışmanınız atanınca başlar ve mezuniyet kararınıza kadar sürer.",
+        "Önceki yükümlülüklerinizi yerine getirdiyseniz tez dersine de kaydolmak zorundasınız.",
+        "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+        "Tebligat ve duyurular öğrenci bilgi sisteminden, posta adresinize ve/veya Üniversite e-postanıza yapılır; bu e-postaya gelenleri izlemekle yükümlüsünüz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "12/3",
+          "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/1",
+          "alinti": "Öğrencilerin bulundukları programdan mezun oluncaya kadar her dönem başında ilan edilen şekilde ve sürede ders kaydı yapmaları gerekir. Ders kaydını yenilemeyen öğrenci o dönem için öğrencilik haklarından yararlanamaz. Ders kaydı işlemlerinden öğrenci sorumludur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/2",
+          "alinti": "Öğrencinin ders kaydını yapmadığı yarıyıl, azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/4",
+          "alinti": "danışmanının atandığı tarihten itibaren başlar, enstitü yönetim kurulunun öğrencinin mezuniyetine karar verdiği tarihe kadar devam eder. Bu ders yarıyıl ve yaz tatillerinde de devam edebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/5",
+          "alinti": "Tezli yüksek lisans ve doktora öğrencileri, danışmanı tarafından açılan 8 saatlik uzmanlık alan dersini almak zorundadır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/6",
+          "alinti": "Dönem başında kayıt yaptıran öğrenciler, ancak akademik takvimde belirtilen günlerde ders ekleme ve silme işlemleri yapabilirler."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/7",
+          "alinti": "Ders kayıt işlemleri danışman onayı ile sonuçlandırılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Yarıyıl kayıt işlemleri, öğrencinin varsa ilgili mevzuat hükümleri uyarınca katkı payı ya da öğrenim ücretini yatırması, yarıyıl ders seçme işlemlerini yapması ve danışmanın ders seçimlerini onaylaması ile gerçekleşir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Süresi içinde katkı payı veya öğrenim ücreti ödemeyen öğrenciler o dönem için kayıt yaptıramaz ve öğrencilik haklarından yararlanamaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/4",
+          "alinti": "Tezli yüksek lisans ve doktora öğrencisi, kendisine atanan danışmanın açacağı uzmanlık alan dersine ve öncesinde yükümlülüklerini yerine getirmiş olmak şartıyla tez dersine kayıt yaptırmak zorundadır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "İlgili tebligat mevzuatı hükümleri saklı kalmak kaydıyla öğrenciye her türlü tebligat ve duyurular, Öğrenci Bilgi Sisteminden ve öğrencinin resmî kayıtlarda yer alan posta adresine ve/veya öğrenciye Üniversite tarafından sağlanan e-posta adresine gönderilerek yapılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "Öğrenci, Üniversite tarafından sağlanan e-posta adresine gönderilen iletileri izlemekle yükümlüdür."
+        }
+      ],
+      "gerekce": {
+        "sart": "Koşul 'önceki yükümlülüklerinizi yerine getirdiyseniz' diye yazılı."
+      }
+    },
+    "normalSure.dr asbu-yonetmelik 35/1": {
+      "ozet": "Doktora, bilimsel hazırlık hariç, derslerin verildiği dönemden başlayarak sekiz yarıyıldır ve en çok on iki yarıyılda biter; kayıt yaptırmadığınız dönemler de sayılır.",
+      "kosullar": [
+        "Mezun olana kadar her dönem başında, ilan edilen sürede ders kaydı yapmalısınız; yapmazsanız o dönem öğrencilik haklarından yararlanamazsınız.",
+        "Kaydınızın tamamlanması için varsa katkı payını ya da öğrenim ücretini ödemeniz, ders seçmeniz ve danışmanınızın seçiminizi onaylaması gerekir.",
+        "Katkı payını ya da öğrenim ücretini süresinde ödemezseniz o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
+        "Ders ekleme ve silme işlemlerini yalnız akademik takvimde belirtilen günlerde yapabilirsiniz.",
+        "Danışmanınızın açtığı 8 saatlik uzmanlık alan dersini almak zorundasınız; ders, danışmanınız atanınca başlar ve mezuniyet kararınıza kadar sürer.",
+        "Önceki yükümlülüklerinizi yerine getirdiyseniz tez dersine de kaydolmak zorundasınız.",
+        "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+        "Tebligat ve duyurular öğrenci bilgi sisteminden, posta adresinize ve/veya Üniversite e-postanıza yapılır; bu e-postaya gelenleri izlemekle yükümlüsünüz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "12/3",
+          "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/1",
+          "alinti": "Öğrencilerin bulundukları programdan mezun oluncaya kadar her dönem başında ilan edilen şekilde ve sürede ders kaydı yapmaları gerekir. Ders kaydını yenilemeyen öğrenci o dönem için öğrencilik haklarından yararlanamaz. Ders kaydı işlemlerinden öğrenci sorumludur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/2",
+          "alinti": "Öğrencinin ders kaydını yapmadığı yarıyıl, azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/4",
+          "alinti": "danışmanının atandığı tarihten itibaren başlar, enstitü yönetim kurulunun öğrencinin mezuniyetine karar verdiği tarihe kadar devam eder. Bu ders yarıyıl ve yaz tatillerinde de devam edebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/5",
+          "alinti": "Tezli yüksek lisans ve doktora öğrencileri, danışmanı tarafından açılan 8 saatlik uzmanlık alan dersini almak zorundadır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/6",
+          "alinti": "Dönem başında kayıt yaptıran öğrenciler, ancak akademik takvimde belirtilen günlerde ders ekleme ve silme işlemleri yapabilirler."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/7",
+          "alinti": "Ders kayıt işlemleri danışman onayı ile sonuçlandırılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Yarıyıl kayıt işlemleri, öğrencinin varsa ilgili mevzuat hükümleri uyarınca katkı payı ya da öğrenim ücretini yatırması, yarıyıl ders seçme işlemlerini yapması ve danışmanın ders seçimlerini onaylaması ile gerçekleşir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Süresi içinde katkı payı veya öğrenim ücreti ödemeyen öğrenciler o dönem için kayıt yaptıramaz ve öğrencilik haklarından yararlanamaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/4",
+          "alinti": "Tezli yüksek lisans ve doktora öğrencisi, kendisine atanan danışmanın açacağı uzmanlık alan dersine ve öncesinde yükümlülüklerini yerine getirmiş olmak şartıyla tez dersine kayıt yaptırmak zorundadır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "İlgili tebligat mevzuatı hükümleri saklı kalmak kaydıyla öğrenciye her türlü tebligat ve duyurular, Öğrenci Bilgi Sisteminden ve öğrencinin resmî kayıtlarda yer alan posta adresine ve/veya öğrenciye Üniversite tarafından sağlanan e-posta adresine gönderilerek yapılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "Öğrenci, Üniversite tarafından sağlanan e-posta adresine gönderilen iletileri izlemekle yükümlüdür."
+        }
+      ],
+      "gerekce": {
+        "sart": "Koşul 'önceki yükümlülüklerinizi yerine getirdiyseniz' diye yazılı."
+      }
+    },
+    "azamiSure.yl asbu-yonetmelik 27/1": {
+      "ozet": "Programı, bilimsel hazırlık hariç, en çok altı yarıyılda bitirmelisiniz; kayıtsız dönemler de sayılır. Bu sürede tez çalışmanızda başarısız olur ya da savunmaya girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Devlet Memurları Kanunundaki mazeret ve hastalık izinleri, doğum nedeniyle ücretsiz izin ve muvazzaf askerlikte geçen süreler azami sürenize eklenir.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
+        "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
+        "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
+        "Teziniz reddedilirse ve dalınızda tezsiz program varsa, isteğinizle onun yükümlülüklerini bir yarıyılda tamamlayıp tezsiz yüksek lisans diploması alabilirsiniz.",
+        "Bu bir yarıyıllık ek sürenin sonunda da başarısız olursanız programla ilişiğiniz kesilir.",
+        "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 2,50 olmalı; disiplin cezası olmamalıdır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/2",
+          "alinti": "Öğrencinin ders kaydını yapmadığı yarıyıl, azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/3",
+          "alinti": "Azami kayıt dondurma süresi; bilimsel hazırlık programı ve tezsiz yüksek lisansta bir yarıyıl, tezli yüksek lisansta iki yarıyıl, doktora/sanatta yeterlikte dört yarıyıldır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/3",
+          "alinti": "Bilimsel hazırlık programına kabul edilen öğrencilere en çok iki yarıyıl bilimsel hazırlık programı uygulanır. Burada geçirilen süre, ilgili lisansüstü programın süresine dahil değildir. Bilimsel hazırlık programını süresinde tamamlayamayan öğrencinin ilgili lisansüstü programdan kaydı silinir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/4",
+          "alinti": "Bilimsel hazırlık programı ile ilgili devam, ders sınavları, ders notları, derslerden başarılı sayılma koşulları, kayıt silme ve diğer esaslar, alınan ders düzeyinin ilgili mevzuatında belirlenen kurallara tabidir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/4",
+          "alinti": "Bilimsel hazırlık dersleri lisansüstü not ortalamasında hesaba katılmaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/5",
+          "alinti": "Bilimsel hazırlık programında alınması gereken dersler, ilgili lisansüstü programını tamamlamak için gerekli görülen derslerin yerine geçemez."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/5",
+          "alinti": "Bilimsel hazırlık programını başarıyla tamamlamayan öğrenci lisansüstü ders alamaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "27/2",
+          "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin enstitü ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/14",
+          "alinti": "Tezi reddedilen öğrenciye, talep etmesi ve ilgili anabilim dalının tezsiz yüksek lisans programının bulunması halinde, tezsiz yüksek lisans programının gerektirdiği yükümlülükleri yerine getirmesi için bir yarıyıl ek süre verilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/14",
+          "alinti": "Bu süre sonunda tezsiz yüksek lisans programının gerektirdiği yükümlülükleri başarıyla tamamlayan öğrenciye tezsiz yüksek lisans diploması verilir. Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "42/1",
+          "alinti": "104 üncü ve 105 inci maddelerinde belirtilen mazeret ve hastalık izinleri ile aynı Kanun uyarınca doğum nedeniyle kadın öğrenciye verilen ücretsiz izin ve muvazzaf askerlikte geçen süreler, azamî öğrenim süresine eklenir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "7/2",
+          "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "7/3",
+          "alinti": "öğrenim gördüğü yüksek lisans genel not ortalamasının 4,00 üzerinden en az 2,50"
+        }
+      ]
+    },
+    "azamiSure.dr asbu-yonetmelik 35/1": {
+      "ozet": "Programı, bilimsel hazırlık hariç, en çok on iki yarıyılda bitirmelisiniz; kayıtsız dönemler de sayılır. Tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Devlet Memurları Kanunundaki mazeret ve hastalık izinleri, doğum nedeniyle ücretsiz izin ve muvazzaf askerlikte geçen süreler azami sürenize eklenir.",
+        "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
+        "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
+        "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
+        "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 3,00 olmalı; disiplin cezası olmamalıdır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/2",
+          "alinti": "Öğrencinin ders kaydını yapmadığı yarıyıl, azami öğrenim süresinden sayılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/3",
+          "alinti": "Azami kayıt dondurma süresi; bilimsel hazırlık programı ve tezsiz yüksek lisansta bir yarıyıl, tezli yüksek lisansta iki yarıyıl, doktora/sanatta yeterlikte dört yarıyıldır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/3",
+          "alinti": "Bilimsel hazırlık programına kabul edilen öğrencilere en çok iki yarıyıl bilimsel hazırlık programı uygulanır. Burada geçirilen süre, ilgili lisansüstü programın süresine dahil değildir. Bilimsel hazırlık programını süresinde tamamlayamayan öğrencinin ilgili lisansüstü programdan kaydı silinir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/4",
+          "alinti": "Bilimsel hazırlık programı ile ilgili devam, ders sınavları, ders notları, derslerden başarılı sayılma koşulları, kayıt silme ve diğer esaslar, alınan ders düzeyinin ilgili mevzuatında belirlenen kurallara tabidir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/4",
+          "alinti": "Bilimsel hazırlık dersleri lisansüstü not ortalamasında hesaba katılmaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/5",
+          "alinti": "Bilimsel hazırlık programında alınması gereken dersler, ilgili lisansüstü programını tamamlamak için gerekli görülen derslerin yerine geçemez."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "20/5",
+          "alinti": "Bilimsel hazırlık programını başarıyla tamamlamayan öğrenci lisansüstü ders alamaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "35/3",
+          "alinti": "Kredili derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki yarıyıl sonuna kadar tamamlayamayan öğrencinin ilişiği kesilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "42/1",
+          "alinti": "104 üncü ve 105 inci maddelerinde belirtilen mazeret ve hastalık izinleri ile aynı Kanun uyarınca doğum nedeniyle kadın öğrenciye verilen ücretsiz izin ve muvazzaf askerlikte geçen süreler, azamî öğrenim süresine eklenir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "7/2",
+          "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "7/3",
+          "alinti": "öğrenim gördüğü doktora genel not ortalamasının 4,00 üzerinden en az 3,00 olması gerekir."
+        }
+      ]
+    },
+    "danismanAtama.yl asbu-yonetmelik 21/1": {
+      "ozet": "Danışmanınız, anabilim dalı akademik kurulunun önerisi ve Enstitü Yönetim Kurulu kararıyla en geç birinci yarıyılın sonuna kadar atanır.",
+      "kosullar": [
+        "Danışmanınız atanana kadar danışmanlığınızı bilim ya da anabilim dalı başkanı yürütür.",
+        "Danışmanınızı değiştirmek isterseniz isteğinizi ve gerekçesini dal başkanlığına yazılı bildirirsiniz; yeni danışmanı enstitü yönetim kurulu belirler.",
+        "Danışmanınız başka bir üniversiteye geçer, emekli olur ya da üst kurullarda görev alırsa danışmanlığı süreç tamamlanana kadar sürebilir.",
+        "Üniversitede belirlenen niteliklere uygun öğretim üyesi yoksa başka bir yükseköğretim kurumundan danışman seçilebilir.",
+        "Teziniz birden fazla danışman gerektiriyorsa ikinci danışmanınız Üniversite dışından, en az doktora derecesi olan biri de olabilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/2",
+          "alinti": "Danışman öğretim üyesi veya öğretim görevlisinin başka bir yükseköğretim kurumuna geçmek suretiyle yer değiştirmesi veya emekliye ayrılması veya yükseköğretim üst kurullarında görev alması halinde, başlamış olan danışmanlıkları süreç tamamlanıncaya kadar devam edebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/5",
+          "alinti": "Danışmanlık görevi danışman atanıncaya kadar enstitü bilim/anabilim dalı başkanı tarafından yürütülür."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/6",
+          "alinti": "Tezli yüksek lisans ve doktora danışmanı, Üniversitede belirlenen niteliklere sahip öğretim üyeleri arasından seçilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/6",
+          "alinti": "Üniversitede, belirlenen niteliklere uygun öğretim üyesi bulunmaması halinde ilgili bilim/ana bilim/ana sanat dalı akademik kurulunun gerekçeli önerisi ve Enstitü Yönetim Kurulunun kararı ile başka bir yükseköğretim kurumundan öğretim üyesi danışman olarak seçilebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/8",
+          "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda atanacak ikinci tez danışmanı, üniversite kadrosu dışından en az doktora derecesine sahip kişilerden olabilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/10",
+          "alinti": "Danışmanını değiştirmek isteyen öğrenci veya danışmanlık görevini bırakmak isteyen öğretim üyesi, değiştirme/bırakma isteğini ve gerekçesini ilgili bilim/anabilim dalı başkanlığına yazılı olarak bildirir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/10",
+          "alinti": "Yeni danışman bilim/anabilim dalı başkanlığının önerisi üzerine Enstitü Yönetim Kurulu kararıyla belirlenir."
+        }
+      ],
+      "gerekce": {
+        "haric": "'Üniversite kadrosu dışından' sözü bir istisna değil; cümlede 'Üniversite dışından' diye yazılı."
+      }
+    },
+    "danismanAtama.dr asbu-yonetmelik 21/1": {
+      "ozet": "Danışmanınız, anabilim dalı akademik kurulunun önerisi ve Enstitü Yönetim Kurulu kararıyla en geç birinci yarıyılın sonuna kadar atanır.",
+      "kosullar": [
+        "Danışmanınız atanana kadar danışmanlığınızı bilim ya da anabilim dalı başkanı yürütür.",
+        "Danışmanınızı değiştirmek isterseniz isteğinizi ve gerekçesini dal başkanlığına yazılı bildirirsiniz; yeni danışmanı enstitü yönetim kurulu belirler.",
+        "Danışmanınız başka bir üniversiteye geçer, emekli olur ya da üst kurullarda görev alırsa danışmanlığı süreç tamamlanana kadar sürebilir.",
+        "Üniversitede belirlenen niteliklere uygun öğretim üyesi yoksa başka bir yükseköğretim kurumundan danışman seçilebilir.",
+        "Teziniz birden fazla danışman gerektiriyorsa ikinci danışmanınız Üniversite dışından, en az doktora derecesi olan biri de olabilir.",
+        "Doktora danışmanınız en az bir yüksek lisans tezi yönetmiş; lisansta en az dört ya da yüksek lisansta iki yarıyıl ders vermiş olmalıdır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/2",
+          "alinti": "Danışman öğretim üyesi veya öğretim görevlisinin başka bir yükseköğretim kurumuna geçmek suretiyle yer değiştirmesi veya emekliye ayrılması veya yükseköğretim üst kurullarında görev alması halinde, başlamış olan danışmanlıkları süreç tamamlanıncaya kadar devam edebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/5",
+          "alinti": "Danışmanlık görevi danışman atanıncaya kadar enstitü bilim/anabilim dalı başkanı tarafından yürütülür."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/6",
+          "alinti": "Tezli yüksek lisans ve doktora danışmanı, Üniversitede belirlenen niteliklere sahip öğretim üyeleri arasından seçilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/6",
+          "alinti": "Üniversitede, belirlenen niteliklere uygun öğretim üyesi bulunmaması halinde ilgili bilim/ana bilim/ana sanat dalı akademik kurulunun gerekçeli önerisi ve Enstitü Yönetim Kurulunun kararı ile başka bir yükseköğretim kurumundan öğretim üyesi danışman olarak seçilebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/8",
+          "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda atanacak ikinci tez danışmanı, üniversite kadrosu dışından en az doktora derecesine sahip kişilerden olabilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/9",
+          "alinti": "Doktora tez danışmanı, en az dört yarıyıl süreyle bir lisans programında veya iki yarıyıl süreyle yüksek lisans programında ders vermiş ve bir yüksek lisans tezi yönetmiş olan ve Üniversite kadrosunda bulunan öğretim üyeleri arasından atanır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/10",
+          "alinti": "Danışmanını değiştirmek isteyen öğrenci veya danışmanlık görevini bırakmak isteyen öğretim üyesi, değiştirme/bırakma isteğini ve gerekçesini ilgili bilim/anabilim dalı başkanlığına yazılı olarak bildirir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "21/10",
+          "alinti": "Yeni danışman bilim/anabilim dalı başkanlığının önerisi üzerine Enstitü Yönetim Kurulu kararıyla belirlenir."
+        }
+      ],
+      "gerekce": {
+        "haric": "'Üniversite kadrosu dışından' sözü bir istisna değil; cümlede 'Üniversite dışından' diye yazılı."
+      }
+    },
+    "tezKonusu.yl asbu-yonetmelik 28/1": {
+      "ozet": "Danışmanınızla belirlediğiniz tez konusunu en geç ikinci yarıyılın sonuna kadar anabilim dalı başkanlığına önerirsiniz; konu enstitü yönetim kurulu onayıyla kesinleşir.",
+      "kosullar": [
+        "Konunuzu değiştirmek isterseniz aynı onay yolu izlenir; mücbir sebep dışında dördüncü dönemden sonra konu değiştirilemez.",
+        "Konunuz etik kurul onayı gerektiriyorsa öneriniz enstitü yönetim kuruluna bu onay alındıktan sonra sunulur.",
+        "Tez aşamasına geçip tez dersine kaydolmak için en az iki yarıyıl ders almış, tüm dersleri, semineri ve diğer etkinlikleri başarmış olmalısınız.",
+        "Yatay geçişte ya da özel öğrencilikte aldığınız dersleri saydırdıysanız bu en az iki yarıyıl ders alma şartı aranmaz.",
+        "Tez dersine kaydolabilmek için tez konusu öneri formunuzun da onaylanmış olması gerekir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/1",
+          "alinti": "Öğrenci, danışmanıyla beraber belirlediği tez konusunu en geç ikinci yarıyılın sonuna kadar ilgili bilim/anabilim dalı başkanlığına önerir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/1",
+          "alinti": "Tez konusu enstitü yönetim kurulu onayı ile kesinleşir. Tez konusuyla ilgili değişiklik talepleri aynı sürece tabidir. Tez konusunun uygun görülmemesi halinde, ilgili enstitü yönetim kurulu değişiklik talep eder."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/1",
+          "alinti": "Yüksek lisans programlarında seçilen tez konusu, mücbir sebep dışında dördüncü dönemden sonra değiştirilemez."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/2",
+          "alinti": "tez aşamasına geçebilmesi ve tez çalışması dersine kayıtlanabilmesi için en az iki yarıyıl ders alması ve ilgili program için alması gereken tüm dersleri, bir seminer ve diğer öğrenim etkinliklerini başarı ile tamamlamış olması ve tez konusu öneri formunun verilerek onaylanmış olması gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/2",
+          "alinti": "Ancak öğrencilerin yatay geçiş ve özel öğrencilikte aldıkları derslerini saydırmaları durumunda en az iki yarıyıl ders alma şartı aranmaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/3",
+          "alinti": "Tez konusu etik kurul onayı gerektiriyorsa ilgili Etik Kurul onayı alındıktan sonra, Enstitü Yönetim Kuruluna sunulur."
+        }
+      ]
+    },
+    "tezOnerisi.dr asbu-yonetmelik 38/1": {
+      "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunursunuz. Öneriniz reddedilir ve ikinci savunmada da kabul edilmezse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Öneriniz araştırmanızın amacını, yöntemini ve çalışma planını kapsamalıdır.",
+        "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine siz dağıtırsınız; komite yeterlikten sonra bir ay içinde kurulur.",
+        "Geçerli bir mazeretiniz olmadan bu sürede savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+        "Komite düzeltme isterse bir ay süreniz olur; bu sürenin sonunda önerinizi kabul ya da reddeder.",
+        "Öneriniz reddedilirse yeni bir danışman, yeni bir konu ya da ikisini birden seçebilirsiniz; yeni bir komite de atanabilir.",
+        "Reddedildikten sonra aynı danışmanla üç ay, danışmanınızı ve tez konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+        "Tez konunuz, mücbir sebep dışında ikinci tez izleme komitesi toplantısından sonra değiştirilemez."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/1",
+          "alinti": "Doktorada seçilen tez konusu, mücbir sebep dışında ikinci tez izleme komitesi toplantısından sonra değiştirilemez"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "37/1",
+          "alinti": "Yeterlik sınavında başarılı bulunan öğrenci için ilgili enstitü anabilim dalı başkanlığının önerisi ve Enstitü Yönetim Kurulu onayı ile bir ay içinde bir tez izleme komitesi oluşturulur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/1",
+          "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/1",
+          "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Tez izleme komitesi, öğrencinin sunduğu tez önerisinin kabul, düzeltme veya reddedileceğine salt çoğunlukla karar verir. Düzeltme için bir ay süre verilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/2",
+          "alinti": "Bu süre sonunda kabul veya red yönünde salt çoğunlukla verilen karar, enstitü anabilim dalı başkanlığınca işlemin bitişini izleyen üç gün içinde enstitüye tutanakla bildirilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/3",
+          "alinti": "Tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir. Bu durumda yeni bir tez izleme komitesi atanabilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/3",
+          "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/3",
+          "alinti": "Tez önerisi bu savunmada da reddedilen öğrencinin enstitü ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/5",
+          "alinti": "Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+        }
+      ]
+    },
+    "seminer.yl asbu-yonetmelik 26/1": {
+      "ozet": "Kredisiz bir seminer dersi zorunludur; tez aşamasına geçmeden önce bu dersi başarmalısınız. Dört yarıyıl sonunda semineri başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Seminerin sonunda yazılı bir rapor hazırlarsınız. Anabilim dalı başkanlığı raporu dönem sonu sınavının ilanından sonraki iki hafta içinde enstitüye gönderir.",
+        "Çalışmanızın ve raporunuzun çerçevesini enstitü kurulu belirler; hazırlamaya başlamadan önce enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "27/2",
+          "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "27/2",
+          "alinti": "öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/2",
+          "alinti": "bir seminer ve diğer öğrenim etkinliklerini başarı ile tamamlamış olması"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "26/2",
+          "alinti": "Seminer dersinin sonunda hazırlanan yazılı raporların birer elektronik kopyası, dönem sonu sınavının ilanından sonraki iki hafta içinde anabilim dalı başkanlığı tarafından ilgili enstitüye gönderilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "26/2",
+          "alinti": "Seminer dersinde yapılacak çalışmaların ve hazırlanacak yazılı raporların çerçevesi ilgili enstitü kurulları tarafından belirlenir."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "başarılı veya başarısız olarak değerlendirme seminer ve tezin not biçimi; bu kuralın koşulu değil"
+      }
+    },
+    "seminer.dr asbu-yonetmelik 34/1": {
+      "ozet": "Seminer programın zorunlu parçasıdır; yeterlik sınavına girebilmeniz için başarıyla tamamlamış olmanız gerekir.",
+      "kosullar": [
+        "Seminerin sonunda yazılı bir rapor hazırlarsınız. Anabilim dalı başkanlığı raporu dönem sonu sınavının ilanından sonraki iki hafta içinde enstitüye gönderir.",
+        "Çalışmanızın ve raporunuzun çerçevesini enstitü kurulu belirler; hazırlamaya başlamadan önce enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "36/1",
+          "alinti": "Öğrenci, derslerini, seminerini, kredisini ve AKTS kredisini başarıyla tamamlamak şartıyla"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "34/4",
+          "alinti": "Seminer dersinin sonunda hazırlanan yazılı raporların birer elektronik kopyası, dönem sonu sınavının ilanından sonraki iki hafta içinde anabilim dalı başkanlığı tarafından ilgili enstitüye gönderilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "34/4",
+          "alinti": "Seminer dersinde yapılacak çalışmaların ve hazırlanacak yazılı raporların çerçevesi ilgili enstitü kurulları tarafından belirlenir."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşul cümlede \"tamamlamış olmanız gerekir\" diye yazıyor"
+      }
+    },
+    "kredi.yl asbu-yonetmelik 26/1": {
+      "ozet": "Derslerinizin toplamı en az 21 kredi olmalıdır; seminer ve tez çalışması kredisizdir.",
+      "gerekce": {
+        "basarisiz": "başarılı veya başarısız olarak değerlendirme seminer ve tezin not biçimi; bu kuralın koşulu değil"
+      }
+    },
+    "kredi.dr asbu-yonetmelik 34/1": {
+      "ozet": "Derslerinizin toplamı en az 21 kredi olmalıdır."
+    },
+    "dersSayisi.yl asbu-yonetmelik 26/1": {
+      "ozet": "Seminer dışında en az 7 ders almalısınız.",
+      "kosullar": [
+        "Programınızda bilimsel araştırma teknikleri ve yayın etiği dersi bulunur. Sizin almanızın zorunlu olup olmadığı açık değil; enstitünüze sorun.",
+        "Danışmanınızın onayıyla kendi programınızın dışından da ders seçebilirsiniz.",
+        "Başka bir lisansüstü programda aldığınız dersler sayesinde, enstitü yönetim kurulu kararıyla aynı derecedeki programınızın derslerinden muaf olabilirsiniz.",
+        "Muaf tutulduğunuz derslerin kredisi, programın toplam kredisinin %50'sini geçemez; yatay geçiş bunun dışındadır.",
+        "Daha önce doktora programında aldığınız bir ders de yüksek lisansta muafiyet sağlayabilir.",
+        "Engeliniz sağlık raporuyla kanıtlıysa danışmanınızın ve öğretim elemanının onayıyla dersin gerekleri size göre uyarlanır.",
+        "Öğretim elemanının onayıyla sınavınızın yeri, süresi ve biçimi de engelinize göre değiştirilebilir.",
+        "Uyarlamaya rağmen engeliniz nedeniyle dersin gereklerini yerine getiremiyorsanız, varsa ona eşdeğer başka bir ders alırsınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/3",
+          "alinti": "Bilimsel Araştırma Teknikleri ve Yayın Etiği konusunda derslere lisansüstü programlarda yer verilmesi zorunludur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "a) Başka lisansüstü programdan aldıkları dersler, ilgili bilim/anabilim dalı intibak komisyonunun görüşü ve Enstitü Yönetim Kurulunun kararı ile kayıt yaptırdığı aynı derecedeki programın derslerinden muaf tutulabilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "b) Daha önce doktora programında alınan bir ders yüksek lisans programı için muafiyete konu olabilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "c) Yatay geçiş hariç olmak üzere, muafiyet verilecek derslerin toplam kredisi, ilgili programın toplam kredisinin %50’sinden fazla olamaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "19/2",
+          "alinti": "Öğrenciler danışman onayı ile kendi programları dışında dersler seçebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğer olan başka bir ders alır."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "başarılı veya başarısız olarak değerlendirme seminer ve tezin not biçimi; bu kuralın koşulu değil"
+      }
+    },
+    "dersSayisi.dr asbu-yonetmelik 34/1": {
+      "ozet": "Seminer dışında en az 7 ders almalısınız.",
+      "kosullar": [
+        "Programınızda bilimsel araştırma teknikleri ve yayın etiği dersi bulunur. Sizin almanızın zorunlu olup olmadığı açık değil; enstitünüze sorun.",
+        "Danışmanınızın onayıyla kendi programınızın dışından da ders seçebilirsiniz.",
+        "Başka üniversitelerin doktora derslerinden en fazla iki ders seçebilirsiniz; anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayı gerekir.",
+        "Başka bir lisansüstü programda aldığınız dersler sayesinde, enstitü yönetim kurulu kararıyla aynı derecedeki programınızın derslerinden muaf olabilirsiniz.",
+        "Muaf tutulduğunuz derslerin kredisi, programın toplam kredisinin %50'sini geçemez; yatay geçiş bunun dışındadır.",
+        "Engeliniz sağlık raporuyla kanıtlıysa danışmanınızın ve öğretim elemanının onayıyla dersin gerekleri size göre uyarlanır.",
+        "Öğretim elemanının onayıyla sınavınızın yeri, süresi ve biçimi de engelinize göre değiştirilebilir.",
+        "Uyarlamaya rağmen engeliniz nedeniyle dersin gereklerini yerine getiremiyorsanız, varsa ona eşdeğer başka bir ders alırsınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "13/3",
+          "alinti": "Bilimsel Araştırma Teknikleri ve Yayın Etiği konusunda derslere lisansüstü programlarda yer verilmesi zorunludur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "a) Başka lisansüstü programdan aldıkları dersler, ilgili bilim/anabilim dalı intibak komisyonunun görüşü ve Enstitü Yönetim Kurulunun kararı ile kayıt yaptırdığı aynı derecedeki programın derslerinden muaf tutulabilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "16/1",
+          "alinti": "c) Yatay geçiş hariç olmak üzere, muafiyet verilecek derslerin toplam kredisi, ilgili programın toplam kredisinin %50’sinden fazla olamaz."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "19/2",
+          "alinti": "Öğrenciler danışman onayı ile kendi programları dışında dersler seçebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "34/2",
+          "alinti": "Doktora programlarında, enstitü anabilim dalı başkanlığının önerisi ve Enstitü Yönetim Kurulu onayı ile diğer yükseköğretim kurumlarında verilmekte olan doktora derslerinden en fazla iki ders seçilebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "alinti": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğer olan başka bir ders alır."
+        }
+      ]
+    },
+    "akts.yl asbu-yonetmelik 26/1": {
+      "ozet": "Program toplam en az 120 AKTS kredisinden oluşur.",
+      "kosullar": [
+        "Güz ve bahar yarıyıllarından oluşan bir eğitim-öğretim döneminin toplamı 60 AKTS'den az olamaz."
+      ],
+      "gerekce": {
+        "basarisiz": "başarılı veya başarısız olarak değerlendirme seminer ve tezin not biçimi; bu kuralın koşulu değil"
+      },
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "18/1",
+          "alinti": "en az 14 (on dört) haftalık güz ve 14 (on dört) haftalık bahar yarıyıllarından oluşur."
+        }
+      ]
+    },
+    "akts.dr asbu-yonetmelik 34/1": {
+      "ozet": "Program toplam en az 240 AKTS kredisinden oluşur.",
+      "kosullar": [
+        "Güz ve bahar yarıyıllarından oluşan bir eğitim-öğretim döneminin toplamı 60 AKTS'den az olamaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "18/1",
+          "alinti": "en az 14 (on dört) haftalık güz ve 14 (on dört) haftalık bahar yarıyıllarından oluşur."
+        }
+      ]
+    },
+    "yeterlikSuresi.dr asbu-yonetmelik 36/1": {
+      "ozet": "Yeterlik sınavına en erken üçüncü, en geç beşinci yarıyılın sonunda, en az 3,00 genel not ortalamasıyla girmelisiniz. İkinci sınava girmez ya da bunda da başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Beşinci yarıyılın sonuna kadar sınava girmezseniz ilk sınavdan başarısız sayılırsınız.",
+        "Sınava girmeden önce derslerinizi, seminerinizi, kredinizi ve AKTS kredinizi başarıyla tamamlamış olmalısınız.",
+        "Sınavlar her yarıyıl bir kez, akademik takvimde belirtilen süreler içinde yapılır.",
+        "Yazılıdan en az 70 puan almazsanız sözlüye alınmazsınız; başarılı sayılmak için sözlüden de en az 70 puan almalısınız.",
+        "Başarısız olduğunuz sınava bir sonraki yarıyılda yeniden alınırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 3,
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/18",
+          "alinti": "tezli yüksek lisans programlarında tez savunmasına alınabilmek ve doktora programlarında yeterlilik sınavına girebilmek için genel not ortalamasının yüksek lisans programlarında en az 2,50, doktora programlarında en az 3,00 olması ve mezuniyet için gerekli derslerin tümünün başarılması gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "36/1",
+          "alinti": "Doktora yeterlik sınavları her yarıyıl bir kez olmak üzere akademik takvimde belirtilen süreler içinde yapılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "36/1",
+          "alinti": "Öğrenci, derslerini, seminerini, kredisini ve AKTS kredisini başarıyla tamamlamak şartıyla en erken üçüncü, en geç beşinci yarıyılın sonunda yeterlik sınavına girmek zorundadır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "36/1",
+          "alinti": "Beşinci yarıyıl sonuna kadar yeterlik sınavına girmeyen öğrenci ilk yeterlik sınavından başarısız olmuş sayılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "36/4",
+          "alinti": "Yazılı sınav ortalaması en az 70 puan olan öğrenci sözlü sınava alınır. Sözlü sınav ortalaması da en az 70 puan olan öğrenci başarılı sayılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "36/5",
+          "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu sınavdan bir sonraki yarıyılda tekrar sınava alınır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "36/5",
+          "alinti": "Bu ikinci sınava girmeyen veya bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşul \"tamamlamış olmanız gerekir\" diye koşullarda yazıyor",
+        "2,50": "Aynı cümledeki yüksek lisans ortalaması (23/18); doktora öğrencisine uygulanmaz."
+      }
+    },
+    "tezIzleme.dr asbu-yonetmelik 38/4": {
+      "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık arasında birer kez, yılda iki kez toplanır. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalısınız.",
+        "Raporunuza o ana kadar yaptığınız çalışmaların özetini ve sonraki dönemin çalışma planını yazarsınız.",
+        "Tez izleme komitesi raporu süresinde gelmezse başarısız (BŞZ) notu alırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/13",
+          "alinti": "Süresinde gelmeyen Tez İzleme Komitesi raporları için başarısız (BŞZ) notu verilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/4",
+          "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar. Bu raporda o ana kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "38/4",
+          "alinti": "Öğrencinin tez çalışması, komite tarafından başarılı veya başarısız olarak belirlenir. Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir."
+        }
+      ]
+    },
+    "tezIzlemeRaporu.dr asbu-yonetmelik 39/3": {
+      "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+      "kosullar": ["Tez izleme komitesi raporu süresinde gelmezse başarısız (BŞZ) notu alırsınız."],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/13",
+          "alinti": "Süresinde gelmeyen Tez İzleme Komitesi raporları için başarısız (BŞZ) notu verilir."
+        }
+      ]
+    },
+    "yayinSarti.yl asbu-yonetmelik 28/4": {
+      "ozet": "Tezinizi teslim etmeden önce şunlardan biri yeter: sunulmuş bildiri; dergide yayımlanmış makale, çeviri ya da kitap incelemesi; uluslararası bilimsel kitap ya da bölümü. Yayın kabul yazısı da yeter.",
+      "kosullar": [
+        "Bildirinin yazarı tek başınıza siz ya da sizinle birlikte bir öğretim elemanı olmalıdır.",
+        "Bildiriyi sunduğunuz etkinliği ya da yayının çıktığı bilimsel dergiyi anabilim dalınızın uygun görmesi gerekir.",
+        "Kitap ya da bölüm, Book Citation Index-WoS'da taranan bir yayınevinden çıkmalıdır; ders kitapları ve özgün olmayan derleme kitaplar hariçtir.",
+        "Etkinlikte ya da yayında Üniversitenin adının geçmesi gerekir.",
+        "Programınızın mezuniyet için öngördüğü diğer şartları da yerine getirmiş olmanız gerekir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/4",
+          "alinti": "yayımlamış olması ya da yayın kabul yazısı almış olması ve ilgili programın mezuniyet için öngördüğü diğer şartları yerine getirmiş olması gerekir. İlgili etkinlikte veya yayında Üniversitenin adının geçmesi şartı aranır"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/4",
+          "alinti": "Öğrencinin tez teslim tarihinden önce, kendisinin veya kendisiyle birlikte bir öğretim elemanının yazar olarak yer aldığı anabilim/anasanat dalının uygun göreceği bir kongre, konferans, sempozyum ve benzeri etkinlikte bildiri sunmuş olması veya"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/4",
+          "alinti": "bildiri sunmuş olması veya ilgili anabilim/ana sanat dalının uygun göreceği bilimsel bir dergide yayımlanmış makalesinin, çevirisinin veya kitap kritiğinin/incelemesinin bulunması veya"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/4",
+          "alinti": "veya ders kitapları veya özgün nitelikte olmayan derleme kitaplar hariç Book Citation Index-WoS’da taranan yayınevlerinde bir uluslararası bilimsel kitap veya uluslararası bilimsel kitap bölümünü yayımlamış olması ya da yayın kabul yazısı almış olması"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/4",
+          "alinti": "İlgili etkinlikte veya yayında Üniversitenin adının geçmesi şartı aranır."
+        }
+      ]
+    },
+    "yayinSarti.dr asbu-degisiklik-2026-08-01 39/1": {
+      "ozet": "Tezinizi teslim etmeden önce şunlardan biri yeter: ilk yazarı olmanız kaydıyla ortak yazarlı en az bir makale; uluslararası bilimsel kitap; uluslararası bilimsel kitap bölümü. Yayın kabul yazısı da yeter.",
+      "kosullar": [
+        "Makalenin ortak yazarı danışmanınız ya da danışmanınızın uygun gördüğü bir Üniversite öğretim elemanı olmalıdır.",
+        "Makaleniz, anabilim dalınızın uygun gördüğü indekslerdeki hakemli bir dergide olmalıdır.",
+        "Kitap ya da bölüm, Book Citation Index-WoS'da taranan bir yayınevinden çıkmalıdır; ders kitapları ve özgün olmayan derleme kitaplar hariçtir.",
+        "Yayında Üniversitenin adının geçmesi gerekir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-degisiklik-2026-08-01",
+          "madde": "39/1",
+          "alinti": "tez danışmanı veya tez danışmanının uygun göreceği Üniversitenin öğretim elemanı ile ilk yazarının öğrenci olmak kaydıyla ortak yazarlı"
+        },
+        {
+          "kaynak": "asbu-degisiklik-2026-08-01",
+          "madde": "39/1",
+          "alinti": "yayımlamış olması veya yayın kabul yazısı almış olması gerekir. İlgili yayında, Üniversitenin adının geçmesi şartı aranır"
+        }
+      ]
+    },
+    "yayinSarti.dr asbu-yonetmelik 39/1": {
+      "ozet": "Tezinizi teslim etmeden önce şunlardan biri yeter: hakemli dergide en az bir makale; uluslararası bilimsel kitap; uluslararası bilimsel kitap bölümü. Yayın kabul yazısı da yeter.",
+      "kosullar": [
+        "Makalenin yazarı tek başınıza siz ya da sizinle birlikte bir öğretim elemanı olmalıdır.",
+        "Hakemli dergiyi anabilim dalınızın uygun görmesi gerekir.",
+        "Kitap ya da bölüm, Book Citation Index-WoS'da taranan bir yayınevinden çıkmalıdır; ders kitapları ve özgün olmayan derleme kitaplar hariçtir.",
+        "Yayında Üniversitenin adının geçmesi gerekir.",
+        "2026-2027'den önce kayıt yaptırdığınız için yayın şartının 2026 değişikliğinden önceki hâli size uygulanmaya devam eder."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/1",
+          "alinti": "kendisinin veya kendisiyle birlikte bir öğretim elemanının yazar olarak yer aldığı en az bir makaleyi"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/1",
+          "alinti": "İlgili yayında, Üniversitenin adının geçmesi şartı aranır"
+        },
+        {
+          "kaynak": "asbu-degisiklik-2026-08-01",
+          "madde": "GM1/1",
+          "alinti": "2026-2027 eğitim-öğretim yılından önce kayıt yaptıran öğrencilere bu maddeyi ihdas eden Yönetmelikle 39 uncu maddenin birinci fıkrasında yapılan değişiklikten önceki hükümler uygulanmaya devam olunur."
+        }
+      ]
+    },
+    "benzerlik.yl asbu-sbe-orijinallik 5/7": {
+      "ozet": "Benzerlik oranı, kaynakça hariç, alıntılar dahil %15’i geçmemelidir. Geçerse savunmaya ancak danışmanınızın gerekçeli önerisi, anabilim dalının olumlu görüşü ve Enstitü Yönetim Kurulu kararıyla alınabilirsiniz.",
+      "kosullar": [
+        "Oranın %15'in altında olması tek başına intihal olmadığı anlamına gelmez; Fikir ve Sanat Eserleri Kanununa uymamanın sorumluluğu size ve danışmanınıza aittir.",
+        "Turnitin sürümüne göre 5 ya da 8 kelimeden kısa örtüşmeler hariç tutulur; bu uzunluktaki ve daha uzun ardışık eşleşmeler benzerlik sayılır.",
+        "Raporu danışmanınız kendi hesabından alır; orijinallik raporu beyan belgesini danışmanınızla birlikte siz de imzalarsınız.",
+        "Tez jüriniz atandıktan sonra beyan belgesini ve tez metnini bütün jüri üyelerine siz gönderirsiniz.",
+        "Jüri düzeltme kararı verirse mezuniyet için beyan belgesi yeniden düzenlenip teslim edilmelidir; savunmada doğrudan başarılı olduysanız mevcut belge yeter."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/1",
+          "alinti": "danışman tarafından kendi kişisel hesabı üzerinden Turnitin veya Enstitü Yönetim Kurulu tarafından uygun bulunacak başka bir intihal tespit programı kullanılarak alınır."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/4",
+          "alinti": "(a) Kaynakça hariç (Bibliography excluded) (b) Alıntılar dahil (Quotes included)"
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/4",
+          "alinti": "(c) Turnitin sürümüne göre, 5/8 kelimeden daha az örtüşme içeren metin kısımları hariç tutulmalıdır (Limit match size to 5/8 words). Turnitin sürümüne göre, 5/8 ve daha fazla ardışık kelime eşleşmeleri benzerlik olarak kabul edilir."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/6",
+          "alinti": "ilgili beyan belgesine (Tez Çalışması Orijinallik Raporu Beyan Belgesi veya Dönem Projesi Orijinallik Raporu Beyan Belgesi) danışman tarafından işlenir ve belge öğrenci ile danışman tarafından imzalanır."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/8",
+          "alinti": "Benzerlik oranının %15’in altında olması, tek başına tezde/dönem projesinde intihal olmadığı anlamına gelmez. Benzerlik oranı bu oranların altında olsa bile, 5846 sayılı Fikir ve Sanat Eserleri Kanununa uyulması gerekmektedir."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/8",
+          "alinti": "Bu kanuna uyulmaması halinde bundan doğacak sorumluluk öğrenciye ve danışmana aittir."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "6/2",
+          "alinti": "Enstitü Yönetim Kurulunun gerekli incelemeleri yaparak tez jürisi atamasını müteakip Tez Çalışması Orijinallik Raporu Beyan Belgesi ve tez metni öğrenci tarafından tüm jüri üyelerine gönderilir."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "7/1",
+          "alinti": "Tez savunma sınav sonucu ve dönem projesi başarılı olan öğrencilerin mezuniyet işlemleri için mevcut orijinallik raporu beyan belgesi kullanılacak olup yeniden beyan belgesi düzenlenmesine gerek bulunmamaktadır."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "7/2",
+          "alinti": "Tez savunma sınavı sonrasında jüri tarafından tez hakkında “düzeltme” kararı verilmesi halinde, mezuniyet işlemleri için orijinallik raporu beyan belgesinin yeniden düzenlenerek teslim edilmesi gerekmektedir."
+        }
+      ]
+    },
+    "benzerlik.yl asbu-yonetmelik 28/6": {
+      "ozet": "Benzerlik oranını enstitünüz belirler; danışmanınız intihal raporunu bu orana göre hazırlar."
+    },
+    "benzerlik.dr asbu-sbe-orijinallik 5/7": {
+      "ozet": "Benzerlik oranı, kaynakça hariç, alıntılar dahil %15’i geçmemelidir. Geçerse savunmaya ancak danışmanınızın gerekçeli önerisi, anabilim dalının olumlu görüşü ve Enstitü Yönetim Kurulu kararıyla alınabilirsiniz.",
+      "kosullar": [
+        "Oranın %15'in altında olması tek başına intihal olmadığı anlamına gelmez; Fikir ve Sanat Eserleri Kanununa uymamanın sorumluluğu size ve danışmanınıza aittir.",
+        "Turnitin sürümüne göre 5 ya da 8 kelimeden kısa örtüşmeler hariç tutulur; bu uzunluktaki ve daha uzun ardışık eşleşmeler benzerlik sayılır.",
+        "Raporu danışmanınız kendi hesabından alır; orijinallik raporu beyan belgesini danışmanınızla birlikte siz de imzalarsınız.",
+        "Tez jüriniz atandıktan sonra beyan belgesini ve tez metnini bütün jüri üyelerine siz gönderirsiniz.",
+        "Jüri düzeltme kararı verirse mezuniyet için beyan belgesi yeniden düzenlenip teslim edilmelidir; savunmada doğrudan başarılı olduysanız mevcut belge yeter."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/1",
+          "alinti": "danışman tarafından kendi kişisel hesabı üzerinden Turnitin veya Enstitü Yönetim Kurulu tarafından uygun bulunacak başka bir intihal tespit programı kullanılarak alınır."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/4",
+          "alinti": "(a) Kaynakça hariç (Bibliography excluded) (b) Alıntılar dahil (Quotes included)"
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/4",
+          "alinti": "(c) Turnitin sürümüne göre, 5/8 kelimeden daha az örtüşme içeren metin kısımları hariç tutulmalıdır (Limit match size to 5/8 words). Turnitin sürümüne göre, 5/8 ve daha fazla ardışık kelime eşleşmeleri benzerlik olarak kabul edilir."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/6",
+          "alinti": "ilgili beyan belgesine (Tez Çalışması Orijinallik Raporu Beyan Belgesi veya Dönem Projesi Orijinallik Raporu Beyan Belgesi) danışman tarafından işlenir ve belge öğrenci ile danışman tarafından imzalanır."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/8",
+          "alinti": "Benzerlik oranının %15’in altında olması, tek başına tezde/dönem projesinde intihal olmadığı anlamına gelmez. Benzerlik oranı bu oranların altında olsa bile, 5846 sayılı Fikir ve Sanat Eserleri Kanununa uyulması gerekmektedir."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/8",
+          "alinti": "Bu kanuna uyulmaması halinde bundan doğacak sorumluluk öğrenciye ve danışmana aittir."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "6/2",
+          "alinti": "Enstitü Yönetim Kurulunun gerekli incelemeleri yaparak tez jürisi atamasını müteakip Tez Çalışması Orijinallik Raporu Beyan Belgesi ve tez metni öğrenci tarafından tüm jüri üyelerine gönderilir."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "7/1",
+          "alinti": "Tez savunma sınav sonucu ve dönem projesi başarılı olan öğrencilerin mezuniyet işlemleri için mevcut orijinallik raporu beyan belgesi kullanılacak olup yeniden beyan belgesi düzenlenmesine gerek bulunmamaktadır."
+        },
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "7/2",
+          "alinti": "Tez savunma sınavı sonrasında jüri tarafından tez hakkında “düzeltme” kararı verilmesi halinde, mezuniyet işlemleri için orijinallik raporu beyan belgesinin yeniden düzenlenerek teslim edilmesi gerekmektedir."
+        }
+      ]
+    },
+    "benzerlik.dr asbu-yonetmelik 39/4": {
+      "ozet": "Benzerlik oranını enstitünüz belirler; danışmanınız intihal raporunu bu orana göre hazırlar."
+    },
+    "teslimSavunma.yl asbu-yonetmelik 28/8": {
+      "ozet": "Savunmanız, tezin jüri üyelerine tesliminden itibaren bir ay içinde yapılır; savunmaya alınmak için genel not ortalamanız en az 2,50 olmalıdır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Savunmaya alınmak için mezuniyete gerekli derslerin tümünü de başarmış olmalısınız.",
+        "Tezinizi Tez Yazım Kılavuzuna uygun yazıp savunmadan önce danışmanınıza sunarsınız; danışmanınız intihal raporu ve görüşüyle dal başkanlığına verir.",
+        "Jüri eksik üyeyle toplanamaz. İlan edilen günde toplanamazsa en geç on beş gün içinde ikinci bir toplantı günü belirlenir.",
+        "Jüri ikinci kez de toplanamazsa ne yapılacağına enstitü yönetim kurulu karar verir.",
+        "Jüri sayısından bir fazla tez nüshası enstitüye teslim edilir; bunu kimin yapacağı metinde yazmıyor; enstitünüze sorun.",
+        "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 2.5,
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/18",
+          "alinti": "tezli yüksek lisans programlarında tez savunmasına alınabilmek"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/18",
+          "alinti": "genel not ortalamasının yüksek lisans programlarında en az 2,50"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/18",
+          "alinti": "mezuniyet için gerekli derslerin tümünün başarılması gerekir"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/12",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/5",
+          "alinti": "Öğrenci, tez çalışması sırasında elde ettiği sonuçları, Senato tarafından kabul edilen Tez Yazım Kılavuzuna uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/6",
+          "alinti": "Öğrenci, yüksek lisans tezini savunmadan önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte tezini danışmanına sunar."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/6",
+          "alinti": "Danışman, ilgili enstitü tarafından belirlenen benzerlik oranlarını dikkate alarak intihal yazılım programı raporunu hazırlar ve teze ilişkin görüşü ile birlikte tezi ilgili anabilim dalı başkanlığına teslim eder."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/7",
+          "alinti": "Jüri sayısından bir fazla sayıda tez nüshası enstitüye teslim edilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/8",
+          "alinti": "Yüksek lisans tez sınavı, tezin jüri üyelerine teslim tarihinden itibaren bir ay içindeki bir tarihte, Enstitü Yönetim Kurulu tarafından belirlenen gün, yer ve saatte yapılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/8",
+          "alinti": "Jüri toplantıları eksik üyeyle yapılamaz. İlan edilen günde yapılamayan jüri toplantısı için durum bir tutanakla belirlenerek enstitüye bildirilir ve en geç on beş gün içinde ikinci bir toplantı günü belirlenir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/8",
+          "alinti": "İkinci kez toplanamayan jüri konusunda yapılacak işleme Enstitü Yönetim Kurulu karar verir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/4",
+          "alinti": "Öğrencinin tez teslim tarihinden önce, kendisinin veya kendisiyle birlikte bir öğretim elemanının yazar olarak yer aldığı anabilim/anasanat dalının uygun göreceği bir kongre, konferans, sempozyum ve benzeri etkinlikte bildiri sunmuş olması veya"
+        }
+      ]
+    },
+    "teslimSavunma.dr asbu-yonetmelik 39/6": {
+      "ozet": "Savunmanız, tezin jüri üyelerine tesliminden itibaren bir ay içinde yapılır. Teziniz başarısız bulunarak reddedilirse enstitü ile ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Tezinizi Tez Yazım Kılavuzuna uygun yazıp savunmadan önce danışmanınıza sunarsınız; danışmanınız intihal raporu ve görüşüyle dal başkanlığına verir.",
+        "Jüri eksik üyeyle toplanamaz. İlan edilen günde toplanamazsa en geç on beş gün içinde ikinci bir toplantı günü belirlenir.",
+        "Jüri ikinci kez de toplanamazsa ne yapılacağına enstitü yönetim kurulu karar verir.",
+        "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+        "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır.",
+        "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/8",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "34/3",
+          "alinti": "Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/2",
+          "alinti": "Doktora programındaki bir öğrenci, elde ettiği sonuçları Senato tarafından kabul edilen tez yazım kılavuzuna uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/3",
+          "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/4",
+          "alinti": "Öğrenci, doktora tezini savunmadan önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte tezini danışmanına sunar."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/4",
+          "alinti": "Danışman, ilgili enstitü tarafından belirlenen benzerlik oranlarını dikkate alarak intihal yazılım programı raporunu hazırlar ve teze ilişkin görüşü ile birlikte tezi ilgili anabilim dalı başkanlığına teslim eder."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/6",
+          "alinti": "Doktora tez sınavı, tezin jüri üyelerine teslim tarihinden itibaren bir ay içindeki bir tarihte, Enstitü Yönetim Kurulu tarafından belirlenen gün, yer ve saatte yapılır."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/6",
+          "alinti": "Jüri toplantıları eksik üyeyle yapılamaz. İlan edilen günde yapılamayan jüri toplantısı için durum bir tutanakla belirlenerek enstitüye bildirilir ve en geç on beş gün içinde ikinci bir toplantı günü belirlenir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/6",
+          "alinti": "İkinci kez toplanamayan jüriler konusunda yapılacak işleme Enstitü Yönetim Kurulu karar verir."
+        },
+        {
+          "kaynak": "asbu-degisiklik-2026-08-01",
+          "madde": "39/1",
+          "alinti": "yayımlamış olması veya yayın kabul yazısı almış olması gerekir"
+        }
+      ]
+    },
+    "juri.yl asbu-yonetmelik 28/7": {
+      "ozet": "Jüriniz danışmanınız dahil üç veya beş öğretim üyesinden oluşur; en az biri üniversite dışındandır.",
+      "kosullar": ["Jüriniz üç kişiden oluşuyorsa ikinci danışmanınız jüri üyesi olamaz."],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/7",
+          "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur. Jürinin üç kişiden oluşması durumunda ikinci tez danışmanı jüri üyesi olamaz."
+        }
+      ]
+    },
+    "juri.dr asbu-yonetmelik 39/5": {
+      "ozet": "Jüriniz danışman dahil beş öğretim üyesinden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite dışındandır.",
+      "kosullar": [
+        "Ayrıca iki yedek üye belirlenir. İkinci danışmanınız jüride oy hakkı olmadan yer alabilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/5",
+          "alinti": "Ayrıca biri Üniversite dışından olmak üzere iki de yedek üye belirlenir. Ayrıca ikinci tez danışmanı oy hakkı olmaksızın jüride yer alabilir."
+        }
+      ]
+    },
+    "duzeltme.yl asbu-yonetmelik 28/13": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde aynı jüri önünde yeniden savunursunuz; yine başarısız olursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "kosullar": ["Düzelttiğiniz tezi, yeniden savunmadan önce danışmanınıza sunarsınız."],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/6",
+          "alinti": "Öğrenci, yüksek lisans tezini savunmadan önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte tezini danışmanına sunar."
+        }
+      ]
+    },
+    "duzeltme.dr asbu-yonetmelik 39/8": {
+      "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde aynı jüri önünde yeniden savunursunuz; yine başarısız olursanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "kosullar": ["Düzelttiğiniz tezi, yeniden savunmadan önce danışmanınıza sunarsınız."],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "39/4",
+          "alinti": "Öğrenci, doktora tezini savunmadan önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte tezini danışmanına sunar."
+        }
+      ]
+    },
+    "savunmaSonrasi.yl asbu-yonetmelik 28/15": {
+      "ozet": "Tezinizin ciltli en az bir kopyasını ve elektronik kopyasını savunmaya girdiğiniz tarihten itibaren bir ay içinde enstitüye teslim etmelisiniz. Mezuniyet koşulları tamamlanmadan azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Elektronik kopyada tezin tamamı ile Türkçe ve yabancı dilde özetleri bulunmalıdır.",
+        "Danışmanınızın tez yazım kılavuzuna uygunluk görüşünü ve intihal raporunu da eklemelisiniz.",
+        "Tezinizin şekil yönünden uygun bulunması ve Senatonun mezuniyet için belirlediği diğer koşulları sağlamanız gerekir.",
+        "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının teslim edildiği gündür."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "29/1",
+          "alinti": "Tez sınavında başarılı olmak ve Senato tarafından belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla, tezi şekil yönünden uygun bulunan"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "29/1",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "29/2",
+          "alinti": "Mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının teslim edildiği tarihtir."
+        }
+      ],
+      "gerekce": {
+        "sart": "diğer koşulları sağlama gereği koşullarda \"sağlamanız gerekir\" diye yazıyor"
+      }
+    },
+    "savunmaSonrasi.dr asbu-yonetmelik 40/1": {
+      "ozet": "Tezinizin ciltli en az üç kopyasını ve elektronik kopyasını savunmaya girdiğiniz tarihten itibaren bir ay içinde enstitüye teslim etmelisiniz. Mezuniyet koşulları tamamlanmadan azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "Elektronik kopyada tezin tamamı ile Türkçe ve yabancı dilde özetleri bulunmalıdır.",
+        "Danışmanınızın tez yazım kılavuzuna uygunluk görüşünü ve intihal raporunu da eklemelisiniz.",
+        "Tezinizin şekil yönünden uygun bulunması ve Senatonun mezuniyet için belirlediği diğer koşulları sağlamanız gerekir.",
+        "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının teslim edildiği gündür."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "40/2",
+          "alinti": "Tez sınavında başarılı olmak ve Senato tarafından belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla, tezi şekil yönünden uygun bulunan"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "40/2",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının teslim edildiği tarihtir."
+        }
+      ],
+      "gerekce": {
+        "sart": "diğer koşulları sağlama gereği koşullarda \"sağlamanız gerekir\" diye yazıyor"
+      }
+    },
+    "kayitDondurma.yl asbu-yonetmelik 15/3": {
+      "ozet": "Belgelediğiniz haklı ve geçerli mazeretle, Enstitü Yönetim Kurulu kabul ederse en çok iki yarıyıl kayıt dondurabilirsiniz; bu dönem öğrenim sürenize dahil edilmez.",
+      "kosullar": [
+        "Kaydınızı bir yarıyıldan az donduramazsınız; dondurduğunuz sürede öğreniminize devam edemez, sınavlara giremezsiniz.",
+        "Dondurma süresi bitince izleyen yarıyılın başında ders kaydınızı yaptırmalısınız; kaldığınız yarıyıldan devam edersiniz.",
+        "Ders ekle-bırak tarihinden önce dondurursanız ödediğiniz ücret, kaydolacağınız ilk dönemden düşülür; sonra dondurursanız iade ya da mahsup edilmez.",
+        "Dondurmak yerine kaydınızı sildirirseniz ödediğiniz ücret iade edilmez; dönmek için programa yeniden başvurur, kabul koşullarına göre değerlendirilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/1",
+          "alinti": "Öğrenci, başvurusu ve belgelendireceği haklı ve geçerli mazeretlerinin bulunması ve Enstitü Yönetim Kurulunun kabul etmesi halinde kayıt dondurabilir. Kaydı dondurulan öğrencinin kayıt dondurduğu dönemi, öğrenim süresine dâhil edilmez. Kayıt dondurma süresi bir yarıyıldan az olamaz"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/4",
+          "alinti": "Öğrenci kayıt dondurduğu süre içinde öğrenimine devam edemez; sınavlara giremez"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/2",
+          "alinti": "Ders ekle-bırak tarihinden önce kaydı dondurulan öğrencinin ödemiş olduğu katkı payı veya öğrenim ücreti, ders kaydı yapacağı ilk dönemin katkı payından veya öğrenim ücretinden düşülür."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/2",
+          "alinti": "Ders ekle-bırak tarihinden sonra kaydı dondurulan öğrenciden tahsil edilen katkı payı veya öğrenim ücreti iade veya mahsup edilmez."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/5",
+          "alinti": "Kayıt dondurmuş olan öğrenciler kayıt dondurma süresinin bitimini takip eden yarıyılın başında yarıyıl ders kayıtlarını yaptırarak öğrenimlerine kaldıkları yarıyıldan devam ederler."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "17/3",
+          "alinti": "Kayıt sildiren öğrencilerden tekrar öğrenimlerine dönmek isteyenler, ilgili programa yeniden başvuru yaparlar. Bu başvuru, ilgili anabilim dalı başkanlığı tarafından lisansüstü programlara başvuru ve kabul koşulları çerçevesinde değerlendirilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "17/4",
+          "alinti": "Kayıt sildirme talebi uygun görülen öğrencinin ödemiş olduğu katkı payı veya öğrenim ücreti iade edilmez."
+        }
+      ]
+    },
+    "kayitDondurma.dr asbu-yonetmelik 15/3": {
+      "ozet": "Belgelediğiniz haklı ve geçerli mazeretle, Enstitü Yönetim Kurulu kabul ederse en çok dört yarıyıl kayıt dondurabilirsiniz; bu dönem öğrenim sürenize dahil edilmez.",
+      "kosullar": [
+        "Kaydınızı bir yarıyıldan az donduramazsınız; dondurduğunuz sürede öğreniminize devam edemez, sınavlara giremezsiniz.",
+        "Dondurma süresi bitince izleyen yarıyılın başında ders kaydınızı yaptırmalısınız; kaldığınız yarıyıldan devam edersiniz.",
+        "Ders ekle-bırak tarihinden önce dondurursanız ödediğiniz ücret, kaydolacağınız ilk dönemden düşülür; sonra dondurursanız iade ya da mahsup edilmez.",
+        "Dondurmak yerine kaydınızı sildirirseniz ödediğiniz ücret iade edilmez; dönmek için programa yeniden başvurur, kabul koşullarına göre değerlendirilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/1",
+          "alinti": "Öğrenci, başvurusu ve belgelendireceği haklı ve geçerli mazeretlerinin bulunması ve Enstitü Yönetim Kurulunun kabul etmesi halinde kayıt dondurabilir. Kaydı dondurulan öğrencinin kayıt dondurduğu dönemi, öğrenim süresine dâhil edilmez. Kayıt dondurma süresi bir yarıyıldan az olamaz"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/4",
+          "alinti": "Öğrenci kayıt dondurduğu süre içinde öğrenimine devam edemez; sınavlara giremez"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/2",
+          "alinti": "Ders ekle-bırak tarihinden önce kaydı dondurulan öğrencinin ödemiş olduğu katkı payı veya öğrenim ücreti, ders kaydı yapacağı ilk dönemin katkı payından veya öğrenim ücretinden düşülür."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/2",
+          "alinti": "Ders ekle-bırak tarihinden sonra kaydı dondurulan öğrenciden tahsil edilen katkı payı veya öğrenim ücreti iade veya mahsup edilmez."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "15/5",
+          "alinti": "Kayıt dondurmuş olan öğrenciler kayıt dondurma süresinin bitimini takip eden yarıyılın başında yarıyıl ders kayıtlarını yaptırarak öğrenimlerine kaldıkları yarıyıldan devam ederler."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "17/3",
+          "alinti": "Kayıt sildiren öğrencilerden tekrar öğrenimlerine dönmek isteyenler, ilgili programa yeniden başvuru yaparlar. Bu başvuru, ilgili anabilim dalı başkanlığı tarafından lisansüstü programlara başvuru ve kabul koşulları çerçevesinde değerlendirilir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "17/4",
+          "alinti": "Kayıt sildirme talebi uygun görülen öğrencinin ödemiş olduğu katkı payı veya öğrenim ücreti iade edilmez."
+        }
+      ]
+    }
+  },
+  "tarama": [
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "8146626a6af5",
+      "bas": "İKİNCİ BÖLÜM Lisansüstü Programlar, Başvuru, Öğrenci Kabulü,",
+      "disi": "bölüm ve madde başlığı; hüküm taşımıyor"
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "fb490d073fe3",
+      "bas": "öğrenim gördüğü yüksek lisans genel not ortalamasının 4,00 ü",
+      "disi": "yatay geçişle kabul koşulu (7/3)"
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "3e2d74b2eb76",
+      "bas": "öğrenim gördüğü doktora genel not ortalamasının 4,00 üzerind",
+      "disi": "yatay geçişle kabul koşulu (7/3)"
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "d3ce45992191",
+      "bas": "Talebin değerlendirilmesi için ilişik kesme belgesinin öğren",
+      "disi": "kendi isteğiyle kayıt sildirme (17/1)"
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "d098e79f791e",
+      "bas": "(2) Enstitüden kaydını sildiren veya disiplin cezası nedeniy",
+      "disi": "kendi isteğiyle ayrılma ve disiplin cezası sonrası belge alma (17/2)"
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "1a3165ceea29",
+      "bas": "(18) (Ek:RG-7/3/2019-30707)(1) Tezsiz yüksek lisans programl",
+      "hucre": ["teslimSavunma.yl", "yeterlikSuresi.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "a4fc04259471",
+      "bas": "azami süreler içerisinde ise tez çalışmasında başarısız olan",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "a4065ff1b069",
+      "bas": "(12) Tezi başarısız bulunarak reddedilen öğrencinin enstitü ",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "249bdd4253a6",
+      "bas": "Bu savunma sonunda da başarısız bulunarak tezi kabul edilmey",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "5ef5fe3ecd1b",
+      "bas": "Bu süre sonunda başarısız olan öğrencinin ise programla iliş",
+      "hucre": ["azamiSure.yl"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "506caf95c86a",
+      "bas": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine geti",
+      "hucre": ["savunmaSonrasi.yl", "savunmaSonrasi.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "ca489f493cad",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlayamay",
+      "disi": "tezsiz yüksek lisans programı (31/1)"
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "6aa24c23f864",
+      "bas": "(Değişik ikinci cümle:RG-29/6/2021-31526) Bu süre içinde kre",
+      "hucre": ["dersSuresi.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "6282d9360b62",
+      "bas": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında",
+      "hucre": ["azamiSure.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "b0d80e687fbd",
+      "bas": "(Değişik cümle:RG-24/8/2020-31223) Bu ikinci sınava girmeyen",
+      "hucre": ["yeterlikSuresi.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "8d8e030be3c5",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin enstitü il",
+      "hucre": ["tezOnerisi.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "c0fd575834ad",
+      "bas": "Komite tarafından üst üste iki kez veya aralıklı olarak üç k",
+      "hucre": ["tezIzleme.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "50650faf42bc",
+      "bas": "Tezi başarısız bulunarak reddedilen öğrencinin enstitü ile i",
+      "hucre": ["teslimSavunma.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "9a8e5d1436b9",
+      "bas": "Bu savunmada da başarısız bulunan öğrencinin enstitü ile ili",
+      "hucre": ["duzeltme.dr"]
+    },
+    {
+      "kaynak": "asbu-yonetmelik",
+      "ozu": "4311711a2647",
+      "bas": "Bilimsel hazırlık programını süresinde tamamlayamayan öğren",
+      "hucre": ["azamiSure.yl", "azamiSure.dr"]
+    }
+  ],
+  "ekler": {
+    "yapayZeka.yl": {
+      "neden": "Zorunlu tutulursa beyanı orijinallik raporunun yanında verirsiniz; tezinizi teslim etmeden önce enstitünüze sorun.",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/9",
+          "alinti": "Enstitü Yönetim Kurulunun gerekli görmesi halinde tezler ve dönem projeleri için orijinallik raporunun yanı sıra yapay zekâ kullanım beyanı zorunlu tutulabilir."
+        }
+      ]
+    },
+    "yapayZeka.dr": {
+      "neden": "Zorunlu tutulursa beyanı orijinallik raporunun yanında verirsiniz; tezinizi teslim etmeden önce enstitünüze sorun.",
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-sbe-orijinallik",
+          "madde": "5/9",
+          "alinti": "Enstitü Yönetim Kurulunun gerekli görmesi halinde tezler ve dönem projeleri için orijinallik raporunun yanı sıra yapay zekâ kullanım beyanı zorunlu tutulabilir."
+        }
+      ]
+    }
+  },
+  "kesik": [
+    {
+      "alan": "seminer",
+      "bas": "Ancak öğrencilerin yatay geçiş ve özel öğrencilikte",
+      "neden": "İstisna yalnız en az iki yarıyıl ders alma şartı için; seminer koşulunu kaldırmıyor. tezKonusu hücresinde yazılı."
+    },
+    {
+      "alan": "teslimSavunma",
+      "bas": "ilgili anabilim/ana sanat dalının uygun göreceği",
+      "neden": "Cümle yalnız yayın şartının bulunduğunu ve zamanını söylüyor; sayılan seçenekler yayinSarti hücresinde."
+    }
+  ]
+}

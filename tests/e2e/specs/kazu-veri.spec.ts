@@ -406,7 +406,8 @@ test('a journey and a backup from before the stage go on where they were', async
   // Published texts, past the permissions or finished: neither is called back to the new stage.
   for (const [tamam, beklenen] of [
     [ONCE, 'Araştırma ve yazım'],
-    [bitti, 'Tebrikler'],
+    // Everything was ticked by an older version, which did not ask what the jury decided.
+    [bitti, 'Jürinin kararını bekliyorsunuz.'],
   ] as const) {
     await page
       .locator('.kazu-yedekten input')
@@ -421,9 +422,9 @@ test('a journey and a backup from before the stage go on where they were', async
   await page
     .locator('.kazu-yedekten input')
     .setInputFiles(dosya(yolculuk(bitti, { 'izinler.veri': 'insan' })));
-  // The page congratulated before this file too: the record says when it is in.
+  // The page said the same before this file too: the record says when it is in.
   await expect.poll(() => kayit(page)).toContain('"izinler.veri":"insan"');
-  await expect(simdi(page)).toContainText('Tebrikler');
+  await expect(simdi(page)).toContainText('Jürinin kararını bekliyorsunuz.');
   await page
     .locator('.kazu-yedekten input')
     .setInputFiles(dosya(yolculuk(ONCE.slice(0, 2), { 'konu.soru': 'Yedekteki soru?' })));

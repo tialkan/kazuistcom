@@ -8,8 +8,6 @@ import {
   yariyilSay,
   type KurDurumu,
 } from './kur-adimlari.ts';
-import { kurVerisi } from './kur-verisi.ts';
-import { universiteBul } from './kurum.ts';
 
 const c = (p: Partial<KurDurumu>): KurDurumu => ({ ...BOS_DURUM, ...p });
 
@@ -26,19 +24,18 @@ describe('order of the setup questions', () => {
       'duzey',
       'yariyil',
       'alan',
+      'universite',
       'bitenler',
       'ozet',
     ]);
     expect(adimlar(c({ yariyil: 5 }), false)).toContain('sayilmayan');
   });
-  it('leaves the university out until its data are here, and its institute until it is chosen', () => {
-    expect(kurVerisi().kurum).toBeNull();
-    expect(adimlar(c({}), false)).not.toContain('universite');
-    expect(adimlar(c({}), true)).toContain('universite');
+  it('asks about the university, and about the institute only where it has rules of its own', () => {
+    expect(adimlar(c({}), false)).toContain('universite');
     expect(adimlar(c({}), true)).not.toContain('enstitu');
-    expect(adimlar(c({ kurum: { universite: 'X' } }), true)).toEqual(
-      expect.arrayContaining(['enstitu', 'anabilimDali']),
-    );
+    const secili = c({ kurum: { universite: 'x', ad: 'X', tur: 'devlet' } });
+    expect(adimlar(secili, false)).not.toContain('enstitu');
+    expect(adimlar(secili, true)).toContain('enstitu');
   });
   it('a university that was passed by is not asked again', () => {
     const dolu = c({
@@ -52,7 +49,12 @@ describe('order of the setup questions', () => {
     expect(siradakiAdim({ ...dolu, kurumGecildi: ['universite'] }, true, false)).toBe('ozet');
   });
   it('a stored journey is asked only what it cannot do without', () => {
-    const eski = c({ duzey: 'dr', yariyil: 3, sayilmayan: 0 });
+    const eski = c({
+      duzey: 'dr',
+      yariyil: 3,
+      sayilmayan: 0,
+      kurumGecildi: ['universite', 'enstitu'],
+    });
     expect(siradakiAdim(eski, true, true)).toBe('bitenler');
     expect(siradakiAdim({ ...eski, bitenlerSoruldu: true }, true, true)).toBe('ozet');
   });
@@ -85,10 +87,4 @@ describe('counting the semesters', () => {
     expect(yariyilSay({ yil: 2026, donem: 'bahar' }, b, 15)).toBeNull();
     expect(yariyilSay({ yil: 2010, donem: 'guz' }, b, 15)).toBeNull();
   });
-});
-
-it('finds a university in any case of letters, the Turkish ones too', () => {
-  const v = { universiteler: [{ ad: 'İSTANBUL TEKNİK ÜNİVERSİTESİ', kural: 'itu' }], enstituler: {} };
-  expect(universiteBul(v, ' istanbul teknik  üniversitesi ')?.kural).toBe('itu');
-  expect(universiteBul(v, 'İstanbul')).toBeNull();
 });

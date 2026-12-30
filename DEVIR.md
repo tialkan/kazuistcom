@@ -1,3 +1,163 @@
+## 30 Aralık 2026, hukuk-uyum: üçüncü yürüyüşün sözleri (hukuk-uyum/sozler-5)
+
+- Ret, süre ve teslim sözleri yönetmeliğin Resmî Gazete'deki ilk metniyle karşılaştırıldı, değişmedi. Okuma ve sınırları:
+  docs/istekler/tez-danismani-yuruyus-3-sozler.md (kapandı).
+- `onamVeli` ve `onamKayit`: kutunun ne zaman boş geçileceği önce söylenir.
+- Kayıt tarihi cevabı aydınlatma ve gizlilik metinlerine eklendi. Metinler taslaktır.
+
+## 30 Aralık 2026, tez-danismani: kapanış denetiminin küçük bulguları (tez-danismani/kucukler)
+
+- Yarıyıl adıyla değişen kuralda (`donemSiniri`, `donemGecisi`) gün hesaplanmaz; kartın başında "… başladıysa alttaki metne bakın" yazar.
+- `KuralGorunumu.kayitBelli`: kayıt tarihi cevaplanmış ve kalan bütün metinler o cevaba aitse kart "tarihe göre değişir" demez.
+- Kayıt sorusu notların önünde, kısa düğmelerle durur; ölçülen sekiz haritada 390x844'e sığar.
+- `kosulBol` artık `{acik, kalan, son}` döner; tez aşamasında açık duran hazırlık koşulları `son`dadır ve hep görünür.
+- Süresi geçen düzeltmede yarıyıl sorusu "Şimdi" kartının altına iner. Savunma işaretliyse (teslim süresi) yarıyıl zaten sorulmaz.
+- Ret kartı ulusal ret maddesiyle başlar; üniversitenin metni "Düzeltme kararı da aldıysanız" başlığıyla altındadır. Veride ret için
+  ayrı alan yoktur.
+
+## 30 Aralık 2026, tez-danismani: üçüncü yürüyüşün on bulgusu (tez-danismani/yuruyus-3)
+
+- Kural verisinde `uygulanir.kime`, `eksikler[].kime` ya da `herYariyil` özeti değişince `kurum-ayrimi.test.ts` düşer. Bu istenen
+  davranıştır: söz okunur, türü ve sınırı doğruysa listeye eklenir (`KIMLER`, `SUREKLI`).
+- Kabul artık savunma tarihini sorar (`sonrasi.savunmaTarihi`); tarih yazılmadan "Kaydet" bir kez durdurur. Son gün `sonGun('savunmaSonrasi', ...)`.
+- Süresi geçen düzeltme ve teslim `GecenSure` ile ilk iştir; "Enstitüme sordum" `gecen.<iş>.<son gün>` olarak işlenir.
+- Kayıt tarihinin cevabı `Kurum.kayit`; üniversite değişince silinir, enstitü değişince kalır.
+- Koşulların ve her yarıyıl konularının aşaması sözcükten okunuyor; veride alan olması için istek:
+  docs/istekler/tez-danismani-kural-asamasi.md. Hukuk okuması isteyen sözler: docs/istekler/tez-danismani-yuruyus-3-sozler.md.
+
+## 30 Aralık 2026, üniversite yönetmelikleri: ilk yayının verisi (kurum/veri-4)
+
+- Dördüncü denetimin bulguları işlendi. Bahçeşehir lisansla doktorada eksik not, açılmayan seçmeli ders ve not yükseltme artık yazılı.
+- Kayıp anlatan koşullar aynı ağırlıkta ve önde (`agirlikHatalari`); arkada kalan beşinin nedeni `duzen/arkada.json`'da.
+- Düzeyler arası farklar `eval/kurum/duzey-farki.json`'da nedenleriyle duruyor; yeni bir fark testi düşürür.
+- `dogrula.ts` metin çıkarma farkını uyarı, eksilen alıntıyı hata sayar.
+- Yanlış kural bildirimi, bakım takvimi ve Hacettepe'nin bahar geçişi: `docs/runbook/universite-kurallari.md`. `tazelik.ts` elle çalışır.
+
+## 30 Aralık 2026, tez-danismani: kural kartı ve iki parçalı kural paketi (tez-danismani/kural-karti)
+
+- Sayfalar `content/kurum/index.ts`'i artık yüklemez. `apps/web/scripts/kurum-paketi.ts` veriden iki dosya üretir (`apps/web/dist/kurum/`,
+  depoda değildir): `cumleler.json` ve `sozler.json`. `apps/web` içindeki `dev`, `build`, `typecheck` ve `test` betikleri önce onu
+  çalıştırır; `tsc` ya da `vitest` tek başına çağrılacaksa önce `pnpm --filter @kazuist/web kurum`. `next dev` açıkken veri değişirse
+  yeniden üretilmelidir. Veriye eklenen yeni alan sayfaya kendiliğinden geçer.
+- Alıntılar ilk "Metnin kendi sözü" açılınca iner (`SozBaglami`). Hatası kuralın hatasından ayrıdır.
+- `Deger.oncelikli` ve `alanlar.herYariyil` isteğe bağlı okunur (`kosulBol`, `herYariyil`). Bu dalın verisinde yoklar; kurallar ajanının
+  `kurum/veri-3` dalındaki 7a57035d verisiyle yerelde denendi, kod değişmeden çalışır.
+  `herYariyil` haritada "Bu dönemin işleri"nin yanında bir karttır, hiçbir aşamaya girmez.
+- Haritada ve kurallar sayfasında bütün kartlar kapalı başlar; enstitüye sorular okunmuş üniversitede kapalı karttadır.
+- `kazu-yol-sekme`: yük altında yakalanan iki düşüş de zaman bütçesindendi (haritanın kodu 5 saniyede inmedi; test 30 saniyeyi aştı), üründe
+  yarış görülmedi. İlk bekleme 20, test süresi 90 saniye oldu. Ayrıca WebKit'te öbür sekmenin kaydı 300 yazmada bir kez 2 ms geç
+  göründü; bu hiçbir düşüşte yakalanmadı, `ulasti` ve yeni test ona karşı önlemdir. Üstüne yazılan sekme metnini ayırır.
+- 390 px'te 7a57035d verisiyle: ODTÜ haritası 1675 px, kurallar sayfası 2484 px. En uzunlar: harita 1699 (Atatürk, DEÜ, Hacettepe), sayfa 2556
+  (DEÜ, Hacettepe).
+
+## 30 Aralık 2026, hukuk-uyum: öğrencinin gördüğü hukuki sözler (hukuk-uyum/ogrenci-metinleri)
+
+- Ret ve ilişik kesme sözleri artık iki işi bekletmemeyi, süre kaçarsa hakkın kaybedilebileceğini ve enstitünün cevabını beklemeden
+  avukata danışmayı söyler. Gün sayısı yazılmaz; `juri-karari.test.ts` bunu tutar.
+- "Son söz enstitünüzündür" kalktı: enstitünün kararına karşı da başvuru olabilir. Yerine "Size uygulanacak kuralı
+  enstitünüzden doğrulayın; burada yazan yanlış, eksik ya da eski olabilir." yazar. ADR-0050 madde 5 için istek:
+  docs/istekler/hukuk-uyum-adr-0050-son-soz.md.
+- Koşullar 3 ve 8: okunan üniversite kuralı yanlış ya da eski olabilir; doğrulama istemek sorumluluğumuzu kaldırmaz.
+- Onam metninin içeriği, çocuğun kendi onayı ve kişisel veri için ayrı aydınlatma sorusu eklendi. Metinler taslaktır.
+
+## 30 Aralık 2026, tez-danismani: ikinci yürüyüşün on dört bulgusu (tez-danismani/yuruyus-2)
+
+- Jüri kararı `juriDurumu(y)`'den okunur (`yok`, `kabul`, `duzeltme`, `ret`, `yeniden`). Son aşamayı yalnız kabul bitirir: bitmiş mi diye
+  `y.tamam` yerine `asamaBitti(y, id)` sorulur. Düzeltmeyi `duzeltmeyeBasla` başlatır, karar tarihi olmadan başlamaz.
+- `kazu.yariyil.v1`: yarıyıl sayısının söylendiği gün. Tarih hiç yoksa ya da son söylenmesinin üstünden 60 gün geçmişse kart
+  bir kez sorar; cevapsız kalırsa da 60 gün susar.
+  Yalnız cihazda; hesap kopyasına ve yedeğe girmez. Takvim tahmini yoktur.
+- `kazu.kur.v1`: bitmemiş kurulumun yanıtları. Harita çıkınca silinir.
+- Masanın durumu salt okunur (`masa-durumu.ts`); işareti yalnız öğrenci koyar. Masa kodu değişmedi.
+- Onam üç iştir (`ONAMLAR`). Eski `izinler.onam` işareti üçü için de geçerli sayılır, biri kaldırılınca ayrılır.
+- `/kazu/konu`: tek basış soruyu ve öbür cevapları boş yerlere yazar; danışmanı olmayana özet de öğrencinin kendi cümlelerinden dolar.
+- Test: `kazu-karar.spec.ts`, `juri-karari.test.ts`. Saklı yolculukla başlayan e2e'de kart yarıyılı sorar; istenmiyorsa `kazu.yariyil.v1` konur.
+
+## 30 Aralık 2026, tez-danismani: üniversite kuralları yol haritasında (tez-danismani/kurum-kurallari)
+
+- Seçim kurulumda ve haritada yapılır (`KurumSec.tsx`), yalnız `kazu.kurum.v1` kaydında durur (`kurum.ts`). Yolculuk kaydına, hesap
+  kopyasına, yedeğe ve isteme girmez. Üniversite adları (`universiteler.json`) soruyla gelir. Kurallar (`content/kurum/index.ts`) tek dinamik
+  parçadır: öğrenci adını yazmaya başlayınca ya da kayıtlı bir seçim varken, hangi üniversite olduğuna bakılmadan yüklenir.
+- Hangi kural nerede, neyden hesap yapılır: `_cekirdek/kurum-kurallari.ts` (saf). Üniversitenin sayısı yalnız herkes için tek ve aynıysa
+  hesaba girer; metin öğrencileri ayırıyorsa ulusal sayı "ulusal" diye yazılır. KKTC ve vakıf MYO'da süre ve son gün hesaplanmaz.
+- `ListeUniversitesi.id` kalıcıdır: üniversitenin kuralı sonradan okununca `id` değişmez, yalnız `kural` dolar.
+- Anabilim dalı sorusu kalktı: o katmanda okunmuş kural yok, cevap hiçbir şeyi değiştirmiyordu. Sayfada "bölümünüzün ayrı kuralı
+  olabilir; henüz okumadık" yazar. Enstitü yalnız kendi kuralı okunmuş enstitüsü olan üniversitede sorulur.
+- `Deger.kosullar` özetin altında açık listedir; `sonuc` uyarı kutusudur ve kapalı kartın başlığında da yazar. Haritadaki kısa kartta üç
+  koşuldan sonrası düğmenin arkasındadır, sonuç hiçbir yerde gizlenmez. `ortalama` özette zaten yazdığı için ayrıca basılmaz.
+- Konusu belli öğrenci (`isler['kur.konulu']`) ilk iş olarak danışman adayına götüreceği özeti yazar; danışmanı varsa araştırma sorusunu.
+- Telefonda Kazu paneli tek satırlık "Sıradaki iş" şeridi olarak başlar (`KazuPanel` `acikMi`).
+
+## 30 Aralık 2026, universite-yonetmelikleri: cümleler koşul düşürmesin (kurum/veri-3)
+
+- Kök neden giderildi: `birlestir.ts` artık iki okumanın cümlesini ve kapsamını da karşılaştırır. Ortalama, ilişik kesme, istisna, yayın koşulu
+  ya da kayıt yılı cümlede yoksa durur; bilerek bırakılanın nedeni `eval/kurum/ozetler/<id>.json` içindedir. Yirmi üniversitenin hepsine uygulandı.
+- `Deger` dört isteğe bağlı alan aldı (`content/kurum/tipler.ts`): `kosullar`, `sonuc` ("ilisik-kesilir"), `ortalama`, `dayanaklar`. Belirsiz ve
+  okunmamış hücreye de `dayanaklar` geldi. Eski alanlar değişmedi. **Arayüz `kosullar` listesini `ozet` altında göstermelidir**; göstermezse
+  cümle eksik kalır (yapıldı, tez-danismani/kurum-kurallari).
+- `kural()` enstitü seçilmemişse ayrı kuralı olan enstitüleri `eksikler` içinde söyler.
+- Kaynaktaki her ortalama ve ilişik cümlesi bir hücreye bağlıdır ya da neden dışarıda kaldığı yazılıdır (`tarama`); yeni üniversite de ister.
+
+## 30 Aralık 2026, yazma: yenileme artık metne dönüyor (yazma/masa-yenileme)
+
+- Masanın adresi `/kazu#masa`. Yenileme, sekmenin kapanıp açılması ve geri/ileri metne döner; "geri" başlangıç ekranını gösterir.
+  `/kazu#devam` bağlantıları aynı işi görür. Başlangıç ekranına yalnız adreste parça kalmayınca dönülür (sayfa içi atlama masayı kapatmaz).
+- İmleç yeri `history.state` içinde (`_editor/imlec.ts`); yeni sekmede ilk boş paragraf kuralı geçerli.
+- Başlangıç ekranında kayıtlı taslak birinci sırada; açılamayan ya da okunamayan kayıt boş belge olarak açılmaz, söylenir.
+- **Tuzak:** `belgeMi` artık her açılışın kapısı: `govde.type === 'doc'` olan kayıt ya da `govde` alanı olmayıp panel çalışması
+  (`calisma`, `iddia`) taşıyan eski kayıt açılır; başka her şey "açılamıyor" sayılır.
+- **Tuzak:** başlangıç ekranındaki sözcük sayısı editörsüz hesaplanır (`taslak.ts`, `kelimeSayisi`); editöre yeni satır içi düğüm
+  eklenirse `__tests__/kelime.test.ts` güncellenir.
+- **Tuzak:** dönen öğrencide kartın yeri ilk boyamadan önce ayrılır: `kazu/page.tsx` içindeki nonce'lu küçük betik ve
+  `kazu.css`'teki 234 ve 218 px. Kartın yüksekliği değişirse bu sayılar da değişir (e2e CLS testi Chromium'da yakalar). Kart tek
+  satırlık ada göre ölçülüdür; uzun adda küçük bir kayma kalır (320 px'te CLS 0,034).
+- Açık istek: `docs/istekler/yazma-masa-yenileme.md` (çerez metni, envanter, iki boşta metin).
+
+## 30 Aralık 2026, universite-yonetmelikleri: metinden hücreye yükümlülük envanteri (kurum/veri-3)
+
+- Yirmi üniversitenin metni, hücreleri görmeyen okuyucularca fıkra fıkra yeniden okundu: 5.522 yükümlülük `eval/kurum/envanter/`, 4.064'ü bir hücreye bağlı,
+  kalanının nedeni yazılı. Ekranda olmayan ya da yanlış duran 1.249 yükümlülük bulundu, 416'sı öğrenciyi yanıltacak türdendi. Sayılar:
+  `docs/uzmanlik/universite-yonetmelikleri.md`, "Ölçülen emek".
+- Test düşer: envanterde bağlanmamış satır, okunmamış fıkra, "veya" ya da "ancak" öncesinde kesilmiş alıntı, sebebini söylemeyen ilişik cümlesi. İTÜ ve
+  Yıldız Teknik'in eski kayıtları (`eval/kurum/ornek/onceki.json`) bu testlerde yakalanır.
+- **Arayüz için değişen:** `kosullar` en çok sekiz madde, veri 4,5 MB; `sonuc` sayının sonucu diye yazılmaz (`docs/istekler/universite-yonetmelikleri-kosullar.md`).
+- Dokuz Eylül'ün 17.4.2023 ve 6.11.2023 değişiklikleri kaynak oldu: eski yönetmelik öğrencisinden tümüyle yabancı dilde programda Türkçe belgesi istenmez.
+
+## 30 Aralık 2026, universite-yonetmelikleri: koşulların düzeni (kurum/veri-3)
+
+- Yeni hücre `alanlar.herYariyil`: aşamaya bağlı olmayan yükümlülükler (276 cümle) oraya taşındı, öbür hücrelerden kalktı. Tip `TumAlan`; `Alan` 22 soru
+  olarak kaldı. **Arayüz bu hücreyi göstermezse kayıt yenileme ve devam kuralı ekrandan kaybolur**: docs/istekler/universite-yonetmelikleri-duzen.md.
+- `Deger.oncelikli`: baştan kaç koşulun ilk bakışta görüneceği. Sıra ve ağırlık `eval/kurum/duzen/<id>.json` dosyasında; üçü geçen kayıtlar
+  `duzen/cok-oncelikli.json`, kalkan 6 cümle `duzen/birlesen.json` dosyasında.
+- Test: düzen öncesi ve sonrası cümle kümesi listelenenler dışında aynıdır; ağırlığı yazılmamış cümle birleştirmeyi durdurur.
+- Üçüncü denetimin bulguları düzeltildi. Sözü yeni ya da değişen cümleler `duzen/degisen.json` dosyasında (denetçi bunu okur). Başka maddeye
+  gönderen her fıkra `eval/kurum/gondermeler.json` listesindedir; listesiz gönderme testi düşürür.
+
+## 30 Aralık 2026, altyapi: prova hazırlığı (altyapi/prova-hazirlik)
+
+- `docs/runbook/ilk-kurulum.md` hesapsız yayın için baştan sona düzeltildi: kim, hangi sırayla; imaj, kurallar ve `/lansman` denetimi;
+  yayın günü `www`, IPv6 ve eski siteyi kapatma. Tarık'ın sayfası belgenin sonundadır.
+- 30 Aralık'ta main'in son imajında (b6eb46c9) üniversite kuralları yoktu (PR #218 ile gelir). Provaya ondan sonraki imaj çıkar.
+- Sunucu tipi: CX33 Hetzner sayfasında satışta değil işaretli, CPX22 değil. Bütün planlarda bulunan gizli "currently unavailable" metni ölçü
+  değildir; ayırt eden, plandaki "not available" etiketidir.
+- Denetim betiği provadaki ayarlarla (`KAZUIST_ENV=staging`) yereldeki üretim derlemesine karşı koştu: 10 geçti; `metin` geçmedi (künyedeki
+  bilinen boşluklar), `tls` ölçülemedi (adres https değil).
+- Eski durağan sitede yazılan taslak, aynı adreste yeni sürümde geri geldi (yerelde, Chromium).
+- DNS yedeği artık depoya değil `~/Desktop/kazuist-dns-yedek/` klasörüne yazılır (`infra/scripts/dns-export`): depo herkese açık, kayıtlarda
+  sunucu adresi var. Depoya hiç yedek girmemişti.
+- CI eylemlerinin sekizi de etiketinin sha'sına sabit; güncelleme yolu `dagitim.md`, "Sabitlenmiş CI eylemleri".
+
+## 30 Aralık 2026, on-yuz: Kazu sayfalarının ilk yükü (on-yuz/yol-hizi)
+
+- Neden: benzetimde LCP, react-dom'un indiği andır; sırada ondan önceki her küçük istek onu bir gidiş dönüş (150 ms) geriye atar.
+  /kazu/yol'da büyüyen kurulum formu ikinci bir parça doğurmuştu; sonuç 2320'den 2470'e çıktı. Düşük küme (1500-1960) ilk boyamanın
+  betiklerden önce görüldüğü koşulardır, ürünün hızı değildir.
+- `kazu/layout.tsx` kalktı: tek satırlık bağlam her Kazu sayfasında ayrı istekti. `yorumAcik` artık sayfadan `Yol` ve `YazimMasasi`'na
+  zorunlu özellik olarak gider; bağlamı sonradan inen parça sarar. /kazu altına yorum gösteren yeni bir sayfa eklenirse aynısını yapmalıdır.
+- `Kur`, `YolHaritasi`'na özellik olarak verilir; orada yeniden içe aktarılırsa ilk yükte ayrı parça olur. `DisiplinAlani` kendi dosyasındadır.
+- Bütçe: `tests/e2e/specs/ilk-yuk.spec.ts` (istek sayısı, betik, stil, belge). Sayı yalnız Lighthouse ölçümüyle birlikte artırılır.
+- Açık: 2300 altı hedefi tutmuyor. Kalan basamak `app/error.tsx` ile `app/global-error.tsx`'in her sayfada inen iki benzer parçasıdır.
+
 ## 30 Aralık 2026, on-yuz: ana sayfanın ilk karesi (on-yuz/ana-sayfa-lcp)
 
 - Gökyüzünün renkleri `karsilama.css` `--kzw-gok-renk` geçişidir ve ilk kareyle gelir; resmi sahne başlayınca `.kzw--gok` ekler,

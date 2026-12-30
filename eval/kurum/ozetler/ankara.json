@@ -1,0 +1,2704 @@
+{
+  "tek": {
+    "b azamiSure.yl ankara-yonetmelik 14/3": "doğru; aynı düzeyin azami süre kaydında kosullar içinde yazıldı",
+    "b azamiSure.dr ankara-yonetmelik 22/4": "doğru; aynı düzeyin azami süre kaydında kosullar içinde yazıldı",
+    "b azamiSure.drl ankara-yonetmelik 22/4": "doğru; aynı düzeyin azami süre kaydında kosullar içinde yazıldı",
+    "b yayinSarti.yl ankara-yonetmelik GM2/1": "doğru; yayinSarti.yl 16/2 kaydının kosullar alanında yazıldı",
+    "b yayinSarti.dr ankara-yonetmelik GM2/1": "doğru; 27/2-a ve 27/2-b kayıtlarının kosullar alanında 2024-2025 kayıtlıları için yazıldı",
+    "b yayinSarti.drl ankara-yonetmelik GM2/1": "doğru; 27/2-a ve 27/2-b kayıtlarının kosullar alanında 2024-2025 kayıtlıları için yazıldı",
+    "a benzerlik.yl ankara-sbe-benzerlik": "doğru; benzerlik kaydının özetine Sosyal Bilimler Enstitüsü adıyla eklendi",
+    "a benzerlik.dr ankara-sbe-benzerlik": "doğru; benzerlik kaydının özetine Sosyal Bilimler Enstitüsü adıyla eklendi",
+    "a benzerlik.drl ankara-sbe-benzerlik": "doğru; benzerlik kaydının özetine Sosyal Bilimler Enstitüsü adıyla eklendi",
+    "b yapayZeka.yl ankara-yz-yonergesi 6/3": "doğru; 6/3-f kaydının kosullar alanında ayrı yasaklar olarak yazıldı",
+    "b yapayZeka.dr ankara-yz-yonergesi 6/3": "doğru; 6/3-f kaydının kosullar alanında ayrı yasaklar olarak yazıldı",
+    "b yapayZeka.drl ankara-yz-yonergesi 6/3": "doğru; 6/3-f kaydının kosullar alanında ayrı yasaklar olarak yazıldı"
+  },
+  "kayitlar": {
+    "dersSuresi.yl ankara-yonetmelik 14/2": {
+      "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir. Genel not ortalamanız ikinci ya da sonraki bir yarıyıl sonunda 2,00'nin altındaysa da ilişiğiniz kesilir.",
+      "kosullar": [
+        "Bir dersi geçmek için hem yarıyıl sonu sınavından hem ders notu olarak 4,00 üzerinden en az 2,75 (C1) almalısınız; lisans derslerinde de sınır budur.",
+        "Sınava girmek için kuramsal derslerin %70'ine, uygulama ve öteki etkinliklerin %80'ine katılmalısınız; ders ikisini de içeriyorsa sınır %80'dir.",
+        "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir.",
+        "Devam ya da uygulama koşulunu sağlamazsanız veya hakkınız varken sınava girmezseniz notunuz ortalamanıza F2 (0,00) olarak girer.",
+        "Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir; bu sınava dersin açıldığı ilk yarıyılda girersiniz. İkinci bir mazeret hakkı yoktur.",
+        "Zorunlu dersleri ve zorunlu ders havuzundan aldıklarınızı geçmek zorundasınız; öteki derslerden kalırsanız yerine başka bir ders alabilirsiniz.",
+        "Ortalamanızı yükseltmek için geçtiğiniz dersleri yeniden alabilirsiniz; genel not ortalamanıza son aldığınız not girer.",
+        "Sınav sonucuna, açıklandıktan sonra en geç beş iş günü içinde enstitü müdürlüğüne yazılı olarak itiraz edebilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 2,
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "(1) Enstitü yönetim kurulu kararıyla; a) İkinci ve daha sonraki herhangi bir yarıyıl sonunda genel akademik başarı not ortalaması 2,00’den az olan öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Yarıyıl sonu sınavlarında başarılı sayılmak için yüksek lisans öğrencilerinin 4,00 üzerinden en az 2,75; doktora öğrencilerinin ise en az 3,00 almaları gerekir. Yüksek lisans programlarında C1 ve yukarısında yer alan notlar başarılı, C2 ve aşağısında yer alan notlar başarısız; doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Lisans ve bilimsel hazırlık programından alınan derslere ilişkin başarı değerlendirmesinde de ikinci fıkra hükümleri uygulanır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/4",
+          "alinti": "(4) Öğrencinin, kayıtlı olduğu programda yer alan zorunlu ya da zorunlu ders havuzundan aldığı derslerden başarılı olması gerekir. Zorunlu olmayan bir dersten başarısız olunması durumunda o ders yerine başka bir ders alınabilir. Öğrenciler, genel akademik başarı not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri tekrarlayabilirler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/5",
+          "alinti": "49 ve aşağısı F2 0,00"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-a",
+          "alinti": "a) FF1: Bu Yönetmelikte öngörülen şartları yerine getirerek; ders, yeterlik, tez ve benzeri sınavlara girme hakkı olduğu hâlde sınava girmeyen öğrencilere verilir. Bu not, yarıyıl ve genel akademik başarı not ortalaması hesaplanırken F2 notu olarak işleme alınır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-b",
+          "alinti": "b) FF2: Derse devam yükümlülüklerini veya ders uygulamalarına ilişkin şartları yerine getiremediği için sınava girme hakkını elde edemeyen öğrencilere verilir. Bu not, not ortalaması hesabında F2 notu işlemi görür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Öğrenciler “MZ” notu verilen dersin sınavına, o dersin açıldığı ilk yarıyılda girerler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Mazeret sınavları için ikinci bir mazeret hakkı verilmez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/7",
+          "alinti": "(7) Öğrencilerin sınavlara girebilmeleri için kuramsal derslerin %70’ine, uygulamaların ve/veya diğer öğrenim etkinliklerinin %80’ine devam etmiş olmaları gerekir. Dersin kuramsal ve uygulamalı olması durumunda bu derste %80 devam şartı aranır. Anabilim dalı akademik kurulu kararı ile ara sınav başarı şartı da aranabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "42/4",
+          "alinti": "Genel akademik başarı not ortalamasına, tekrar edilen derslerden alınan en son not katılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "44/1",
+          "alinti": "Öğrenciler, derslerin sınav sonuçları açıklandıktan sonraki en geç beş iş günü içinde ilgili enstitü müdürlüklerine yazılı olarak itirazda bulunabilirler."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "alıntıdaki söz yeterlik ya da tez çalışmasıyla ilgili; yeterlik ve azami süre kayıtlarında yazıyor",
+        "3,00": "alıntı iki düzeyin geçme notunu birlikte veriyor; bu öteki düzeyin sayısı"
+      }
+    },
+    "dersSuresi.dr ankara-yonetmelik 22/2": {
+      "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir. Genel not ortalamanız ikinci ya da sonraki bir yarıyıl sonunda 2,00'nin altındaysa da ilişiğiniz kesilir.",
+      "kosullar": [
+        "Bir dersi geçmek için hem yarıyıl sonu sınavından hem ders notu olarak 4,00 üzerinden en az 3,00 (B3) almalısınız; lisans derslerinde de sınır budur.",
+        "Sınava girmek için kuramsal derslerin %70'ine, uygulama ve öteki etkinliklerin %80'ine katılmalısınız; ders ikisini de içeriyorsa sınır %80'dir.",
+        "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir.",
+        "Devam ya da uygulama koşulunu sağlamazsanız veya hakkınız varken sınava girmezseniz notunuz ortalamanıza F2 (0,00) olarak girer.",
+        "Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir; bu sınava dersin açıldığı ilk yarıyılda girersiniz. İkinci bir mazeret hakkı yoktur.",
+        "Zorunlu dersleri ve zorunlu ders havuzundan aldıklarınızı geçmek zorundasınız; öteki derslerden kalırsanız yerine başka bir ders alabilirsiniz.",
+        "Ortalamanızı yükseltmek için geçtiğiniz dersleri yeniden alabilirsiniz; genel not ortalamanıza son aldığınız not girer.",
+        "Sınav sonucuna, açıklandıktan sonra en geç beş iş günü içinde enstitü müdürlüğüne yazılı olarak itiraz edebilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 2,
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "(1) Enstitü yönetim kurulu kararıyla; a) İkinci ve daha sonraki herhangi bir yarıyıl sonunda genel akademik başarı not ortalaması 2,00’den az olan öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Yarıyıl sonu sınavlarında başarılı sayılmak için yüksek lisans öğrencilerinin 4,00 üzerinden en az 2,75; doktora öğrencilerinin ise en az 3,00 almaları gerekir. Yüksek lisans programlarında C1 ve yukarısında yer alan notlar başarılı, C2 ve aşağısında yer alan notlar başarısız; doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Lisans ve bilimsel hazırlık programından alınan derslere ilişkin başarı değerlendirmesinde de ikinci fıkra hükümleri uygulanır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/4",
+          "alinti": "(4) Öğrencinin, kayıtlı olduğu programda yer alan zorunlu ya da zorunlu ders havuzundan aldığı derslerden başarılı olması gerekir. Zorunlu olmayan bir dersten başarısız olunması durumunda o ders yerine başka bir ders alınabilir. Öğrenciler, genel akademik başarı not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri tekrarlayabilirler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/5",
+          "alinti": "49 ve aşağısı F2 0,00"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-a",
+          "alinti": "a) FF1: Bu Yönetmelikte öngörülen şartları yerine getirerek; ders, yeterlik, tez ve benzeri sınavlara girme hakkı olduğu hâlde sınava girmeyen öğrencilere verilir. Bu not, yarıyıl ve genel akademik başarı not ortalaması hesaplanırken F2 notu olarak işleme alınır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-b",
+          "alinti": "b) FF2: Derse devam yükümlülüklerini veya ders uygulamalarına ilişkin şartları yerine getiremediği için sınava girme hakkını elde edemeyen öğrencilere verilir. Bu not, not ortalaması hesabında F2 notu işlemi görür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Öğrenciler “MZ” notu verilen dersin sınavına, o dersin açıldığı ilk yarıyılda girerler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Mazeret sınavları için ikinci bir mazeret hakkı verilmez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/7",
+          "alinti": "(7) Öğrencilerin sınavlara girebilmeleri için kuramsal derslerin %70’ine, uygulamaların ve/veya diğer öğrenim etkinliklerinin %80’ine devam etmiş olmaları gerekir. Dersin kuramsal ve uygulamalı olması durumunda bu derste %80 devam şartı aranır. Anabilim dalı akademik kurulu kararı ile ara sınav başarı şartı da aranabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "42/4",
+          "alinti": "Genel akademik başarı not ortalamasına, tekrar edilen derslerden alınan en son not katılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "44/1",
+          "alinti": "Öğrenciler, derslerin sınav sonuçları açıklandıktan sonraki en geç beş iş günü içinde ilgili enstitü müdürlüklerine yazılı olarak itirazda bulunabilirler."
+        }
+      ],
+      "gerekce": {
+        "2,75": "alıntı iki düzeyin geçme notunu birlikte veriyor; bu öteki düzeyin sayısı",
+        "basarisiz": "alıntıdaki söz başarı notunun sınırını anlatıyor; cümlede \"geçmek\" ve \"kalırsanız\" diye yazıyor"
+      }
+    },
+    "dersSuresi.drl ankara-yonetmelik 22/2": {
+      "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir. Genel not ortalamanız ikinci ya da sonraki bir yarıyıl sonunda 2,00'nin altındaysa da ilişiğiniz kesilir.",
+      "kosullar": [
+        "Bir dersi geçmek için hem yarıyıl sonu sınavından hem ders notu olarak 4,00 üzerinden en az 3,00 (B3) almalısınız; lisans derslerinde de sınır budur.",
+        "Sınava girmek için kuramsal derslerin %70'ine, uygulama ve öteki etkinliklerin %80'ine katılmalısınız; ders ikisini de içeriyorsa sınır %80'dir.",
+        "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir.",
+        "Devam ya da uygulama koşulunu sağlamazsanız veya hakkınız varken sınava girmezseniz notunuz ortalamanıza F2 (0,00) olarak girer.",
+        "Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir; bu sınava dersin açıldığı ilk yarıyılda girersiniz. İkinci bir mazeret hakkı yoktur.",
+        "Zorunlu dersleri ve zorunlu ders havuzundan aldıklarınızı geçmek zorundasınız; öteki derslerden kalırsanız yerine başka bir ders alabilirsiniz.",
+        "Ortalamanızı yükseltmek için geçtiğiniz dersleri yeniden alabilirsiniz; genel not ortalamanıza son aldığınız not girer.",
+        "Sınav sonucuna, açıklandıktan sonra en geç beş iş günü içinde enstitü müdürlüğüne yazılı olarak itiraz edebilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "ortalama": 2,
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "(1) Enstitü yönetim kurulu kararıyla; a) İkinci ve daha sonraki herhangi bir yarıyıl sonunda genel akademik başarı not ortalaması 2,00’den az olan öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Yarıyıl sonu sınavlarında başarılı sayılmak için yüksek lisans öğrencilerinin 4,00 üzerinden en az 2,75; doktora öğrencilerinin ise en az 3,00 almaları gerekir. Yüksek lisans programlarında C1 ve yukarısında yer alan notlar başarılı, C2 ve aşağısında yer alan notlar başarısız; doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/3",
+          "alinti": "Lisans ve bilimsel hazırlık programından alınan derslere ilişkin başarı değerlendirmesinde de ikinci fıkra hükümleri uygulanır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/4",
+          "alinti": "(4) Öğrencinin, kayıtlı olduğu programda yer alan zorunlu ya da zorunlu ders havuzundan aldığı derslerden başarılı olması gerekir. Zorunlu olmayan bir dersten başarısız olunması durumunda o ders yerine başka bir ders alınabilir. Öğrenciler, genel akademik başarı not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri tekrarlayabilirler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/5",
+          "alinti": "49 ve aşağısı F2 0,00"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-a",
+          "alinti": "a) FF1: Bu Yönetmelikte öngörülen şartları yerine getirerek; ders, yeterlik, tez ve benzeri sınavlara girme hakkı olduğu hâlde sınava girmeyen öğrencilere verilir. Bu not, yarıyıl ve genel akademik başarı not ortalaması hesaplanırken F2 notu olarak işleme alınır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-b",
+          "alinti": "b) FF2: Derse devam yükümlülüklerini veya ders uygulamalarına ilişkin şartları yerine getiremediği için sınava girme hakkını elde edemeyen öğrencilere verilir. Bu not, not ortalaması hesabında F2 notu işlemi görür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Öğrenciler “MZ” notu verilen dersin sınavına, o dersin açıldığı ilk yarıyılda girerler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Mazeret sınavları için ikinci bir mazeret hakkı verilmez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/7",
+          "alinti": "(7) Öğrencilerin sınavlara girebilmeleri için kuramsal derslerin %70’ine, uygulamaların ve/veya diğer öğrenim etkinliklerinin %80’ine devam etmiş olmaları gerekir. Dersin kuramsal ve uygulamalı olması durumunda bu derste %80 devam şartı aranır. Anabilim dalı akademik kurulu kararı ile ara sınav başarı şartı da aranabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "42/4",
+          "alinti": "Genel akademik başarı not ortalamasına, tekrar edilen derslerden alınan en son not katılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "44/1",
+          "alinti": "Öğrenciler, derslerin sınav sonuçları açıklandıktan sonraki en geç beş iş günü içinde ilgili enstitü müdürlüklerine yazılı olarak itirazda bulunabilirler."
+        }
+      ],
+      "gerekce": {
+        "2,75": "alıntı iki düzeyin geçme notunu birlikte veriyor; bu öteki düzeyin sayısı",
+        "basarisiz": "alıntıdaki söz başarı notunun sınırını anlatıyor; cümlede \"geçmek\" ve \"kalırsanız\" diye yazıyor"
+      }
+    },
+    "normalSure.yl ankara-yonetmelik 14/1": {
+      "ozet": "Tezli yüksek lisansın süresi, bilimsel hazırlık hariç, programınızın derslerinin verildiği dönemden başlayarak dört yarıyıldır. Kaydolmadığınız dönemler de bu süreye sayılır.",
+      "kosullar": [
+        "Her güz ve bahar başında, akademik takvimdeki tarihlerde katkı payınızı ya da öğrenim ücretinizi ödeyip kaydınızı yenilemelisiniz; tez aşamasında da.",
+        "Bu ödemeyi yapmazsanız kaydınız yenilenmez ve öğrencilik haklarından yararlanamazsınız.",
+        "Haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl ders seçemezsiniz; geçen süre yine program sürenize sayılır.",
+        "Programın bütün yükümlülüklerini daha önce tamamlarsanız enstitü yönetim kurulu kararıyla süresinden önce mezun olabilirsiniz.",
+        "Aynı anda ikinci bir lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+        "Tezsiz yüksek lisansa en geç ikinci yarıyılın sonuna kadar ve yalnız bir kez, enstitü yönetim kurulunun izniyle geçebilirsiniz.",
+        "Geçiş için ortalama sınırı konabilir. Geçerseniz tezsiz programın kredisini ve zorunlu derslerini tamamlarsınız; azami süresi olan üç yarıyılı aşamazsınız.",
+        "Üniversitede başka programa yatay geçiş ders aşamanız bitene kadar mümkündür; en az bir yarıyılı bitirmiş, başarılı olmalı, kabul şartlarını belgelemelisiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/1",
+          "alinti": "(1) Lisansüstü programlara kayıtlı öğrenciler, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde, ilgili mevzuat uyarınca belirlenen katkı payı/öğrenim ücretini ödemek ve ilgili enstitü müdürlüğünce istenen kayıt yenileme işlemlerini yerine getirmekle yükümlüdürler. Katkı payı/öğrenim ücretini ödemeyen öğrencilerin kaydı yenilenmez ve bu öğrenciler, öğrencilere tanınan haklardan yararlandırılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/2",
+          "alinti": "Dönem projesi/tez aşamasındaki her öğrenci kayıt yenilemek zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "(3) Senato tarafından belirlenen haklı ve geçerli bir nedeni olmadan bir yarıyıl kaydını yenilemeyen öğrenciler, o yarıyıl ders seçemezler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Bu durumlarda geçen süreler, programın içinde değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "48/4",
+          "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Kayıtlı olduğu programın tüm yükümlülüklerini yerine getiren öğrencinin süresinden önce mezun olmasına, ilgili enstitü yönetim kurulu karar verir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "18/1",
+          "alinti": "Tezli yüksek lisans programından tezsiz yüksek lisans programlarına geçiş izni ve süresi ile ilgili karar, anabilim/anasanat dallarının önerisi üzerine enstitü yönetim kurullarınca verilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "18/2",
+          "alinti": "Tezli yüksek lisans programından tezsiz yüksek lisans programına geçiş, en geç ikinci yarıyılın sonuna kadar yapılabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "18/3",
+          "alinti": "(3) Aynı anabilim/anasanat dalında yer alan tezli yüksek lisans programından tezsiz yüksek lisans programına geçen öğrenci, tezsiz yüksek lisans programı için gerekli kredileri tamamlamak zorundadır. Tezsiz yüksek lisans programına geçiş yapan öğrenci, program kapsamındaki zorunlu ders/dersler şartını sağlamakla yükümlüdür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "18/4",
+          "alinti": "Tezli yüksek lisans programından tezsiz yüksek lisans programına geçen öğrenci, programı tamamlamak için tezsiz yüksek lisans programında verilen azami süreyi aşamaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "18/5",
+          "alinti": "Tezli yüksek lisans programından tezsiz yüksek lisans programına geçebilmek için, anabilim/anasanat dalının önerisi ve enstitü yönetim kurulunun onayı ile genel akademik başarı not ortalaması barajı da konulabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "18/6",
+          "alinti": "Tezli yüksek lisans programından tezsiz yüksek lisans programına geçiş bir kez yapılabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "7/1",
+          "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın en az iki, en çok üç yarıyıldır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/1",
+          "alinti": "Üniversite içindeki başka bir enstitü anabilim/anasanat dalında veya başka bir üniversitenin lisansüstü programında en az bir yarıyılı tamamlamış olan başarılı öğrenci, lisansüstü programlara yatay geçiş yoluyla kabul edilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/1",
+          "alinti": "Öğrencinin yatay geçiş yapacağı programın kayıt kabul şartlarını sağladığına ilişkin belgeleri sunması gerekir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/2",
+          "alinti": "(2) Öğrenci, yüksek lisans programında ders aşaması tamamlanana kadar, doktora programında yeterlik/sanatta yeterlik sınavına kadar yatay geçiş yapabilir."
+        }
+      ]
+    },
+    "normalSure.dr ankara-yonetmelik 22/1": {
+      "ozet": "Yüksek lisans derecesiyle girdiyseniz doktoranın süresi, bilimsel hazırlık hariç, programınızın derslerinin verildiği dönemden başlayarak sekiz yarıyıldır. Kaydolmadığınız dönemler de sayılır.",
+      "kosullar": [
+        "Her güz ve bahar başında, akademik takvimdeki tarihlerde katkı payınızı ya da öğrenim ücretinizi ödeyip kaydınızı yenilemelisiniz; tez aşamasında da.",
+        "Bu ödemeyi yapmazsanız kaydınız yenilenmez ve öğrencilik haklarından yararlanamazsınız.",
+        "Haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl ders seçemezsiniz; geçen süre yine program sürenize sayılır.",
+        "Programın bütün yükümlülüklerini daha önce tamamlarsanız enstitü yönetim kurulu kararıyla süresinden önce mezun olabilirsiniz.",
+        "Aynı anda ikinci bir lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+        "Enstitü yönetim kurulunun izniyle tezli ya da varsa tezsiz yüksek lisans programına geçebilirsiniz.",
+        "Üniversitede başka programa yatay geçiş yeterlik sınavına kadar mümkündür; en az bir yarıyılı bitirmiş, başarılı olmalı, kabul şartlarını belgelemelisiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Kayıtlı olduğu programın tüm yükümlülüklerini yerine getiren öğrencinin süresinden önce mezun olmasına, ilgili enstitü yönetim kurulu karar verir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/1",
+          "alinti": "(1) Lisansüstü programlara kayıtlı öğrenciler, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde, ilgili mevzuat uyarınca belirlenen katkı payı/öğrenim ücretini ödemek ve ilgili enstitü müdürlüğünce istenen kayıt yenileme işlemlerini yerine getirmekle yükümlüdürler. Katkı payı/öğrenim ücretini ödemeyen öğrencilerin kaydı yenilenmez ve bu öğrenciler, öğrencilere tanınan haklardan yararlandırılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/2",
+          "alinti": "Dönem projesi/tez aşamasındaki her öğrenci kayıt yenilemek zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "(3) Senato tarafından belirlenen haklı ve geçerli bir nedeni olmadan bir yarıyıl kaydını yenilemeyen öğrenciler, o yarıyıl ders seçemezler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Bu durumlarda geçen süreler, programın içinde değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "48/4",
+          "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "29/1",
+          "alinti": "Doktora programından tezli ve varsa tezsiz yüksek lisans programlarına geçiş izni ve süresi ile ilgili karar, anabilim/anasanat dallarının önerisi üzerine enstitü yönetim kurullarınca verilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/1",
+          "alinti": "Üniversite içindeki başka bir enstitü anabilim/anasanat dalında veya başka bir üniversitenin lisansüstü programında en az bir yarıyılı tamamlamış olan başarılı öğrenci, lisansüstü programlara yatay geçiş yoluyla kabul edilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/1",
+          "alinti": "Öğrencinin yatay geçiş yapacağı programın kayıt kabul şartlarını sağladığına ilişkin belgeleri sunması gerekir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/2",
+          "alinti": "(2) Öğrenci, yüksek lisans programında ders aşaması tamamlanana kadar, doktora programında yeterlik/sanatta yeterlik sınavına kadar yatay geçiş yapabilir."
+        }
+      ]
+    },
+    "normalSure.drl ankara-yonetmelik 22/1": {
+      "ozet": "Lisans derecesiyle girdiyseniz doktoranın süresi, bilimsel hazırlık hariç, programınızın derslerinin verildiği dönemden başlayarak on yarıyıldır. Kaydolmadığınız dönemler de sayılır.",
+      "kosullar": [
+        "Her güz ve bahar başında, akademik takvimdeki tarihlerde katkı payınızı ya da öğrenim ücretinizi ödeyip kaydınızı yenilemelisiniz; tez aşamasında da.",
+        "Bu ödemeyi yapmazsanız kaydınız yenilenmez ve öğrencilik haklarından yararlanamazsınız.",
+        "Haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl ders seçemezsiniz; geçen süre yine program sürenize sayılır.",
+        "Programın bütün yükümlülüklerini daha önce tamamlarsanız enstitü yönetim kurulu kararıyla süresinden önce mezun olabilirsiniz.",
+        "Aynı anda ikinci bir lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
+        "Enstitü yönetim kurulunun izniyle yalnız bir kez yüksek lisansa geçebilirsiniz; o programın azami süresini (tezli altı, varsa tezsiz üç yarıyıl) aşamazsınız.",
+        "En az yedi ders (en az 21 ulusal, 60 AKTS kredisi) ve bir semineri başardıysanız yönetim kurulu kararıyla tezli yüksek lisansa tez aşamasından geçebilirsiniz.",
+        "Üniversitede başka programa yatay geçiş yeterlik sınavına kadar mümkündür; en az bir yarıyılı bitirmiş, başarılı olmalı, kabul şartlarını belgelemelisiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/1",
+          "alinti": "Kayıtlı olduğu programın tüm yükümlülüklerini yerine getiren öğrencinin süresinden önce mezun olmasına, ilgili enstitü yönetim kurulu karar verir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/1",
+          "alinti": "(1) Lisansüstü programlara kayıtlı öğrenciler, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde, ilgili mevzuat uyarınca belirlenen katkı payı/öğrenim ücretini ödemek ve ilgili enstitü müdürlüğünce istenen kayıt yenileme işlemlerini yerine getirmekle yükümlüdürler. Katkı payı/öğrenim ücretini ödemeyen öğrencilerin kaydı yenilenmez ve bu öğrenciler, öğrencilere tanınan haklardan yararlandırılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/2",
+          "alinti": "Dönem projesi/tez aşamasındaki her öğrenci kayıt yenilemek zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "(3) Senato tarafından belirlenen haklı ve geçerli bir nedeni olmadan bir yarıyıl kaydını yenilemeyen öğrenciler, o yarıyıl ders seçemezler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Bu durumlarda geçen süreler, programın içinde değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "48/4",
+          "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "29/1",
+          "alinti": "Doktora programından tezli ve varsa tezsiz yüksek lisans programlarına geçiş izni ve süresi ile ilgili karar, anabilim/anasanat dallarının önerisi üzerine enstitü yönetim kurullarınca verilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "29/2",
+          "alinti": "Lisans derecesi ile doktora programından tezli yüksek lisans veya tezsiz yüksek lisans programına geçen öğrenci, programı tamamlamak için hangi yüksek lisans programına başvurduysa o programda verilen azami süreyi aşamaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "29/3",
+          "alinti": "Lisans derecesi ile doktora programından tezli veya tezsiz yüksek lisans programlarına geçiş bir kez yapılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "29/4",
+          "alinti": "(4) Lisans derecesi ile doktora programına kabul edilmiş olan ve 21 ulusal/60 AKTS kredisinden az olmamak şartıyla en az yedi dersini ve en az bir seminerini başarı ile tamamlamış bir öğrenci, ilgili anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun kararıyla tezli yüksek lisans programına geçerek tez aşamasından devam edebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "7/1",
+          "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın en az iki, en çok üç yarıyıldır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "14/1",
+          "alinti": "her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/1",
+          "alinti": "Üniversite içindeki başka bir enstitü anabilim/anasanat dalında veya başka bir üniversitenin lisansüstü programında en az bir yarıyılı tamamlamış olan başarılı öğrenci, lisansüstü programlara yatay geçiş yoluyla kabul edilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/1",
+          "alinti": "Öğrencinin yatay geçiş yapacağı programın kayıt kabul şartlarını sağladığına ilişkin belgeleri sunması gerekir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "51/2",
+          "alinti": "(2) Öğrenci, yüksek lisans programında ders aşaması tamamlanana kadar, doktora programında yeterlik/sanatta yeterlik sınavına kadar yatay geçiş yapabilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "kredi alt sınırı cümlede \"en az 21 ulusal, 60 AKTS kredisi\" diye yazıyor"
+      }
+    },
+    "azamiSure.yl ankara-yonetmelik 14/1": {
+      "ozet": "Bilimsel hazırlık hariç, kaydolmadığınız dönemler de sayılarak programı en çok altı yarıyılda bitirmelisiniz. Bu sürede tez çalışmanızda başarısız olur ya da savunmaya girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Haklı ve geçerli bir nedeniniz olmadan kaydınızı art arda iki dönem yenilemezseniz ilişiğiniz kesilir.",
+        "Tez çalışmasından, uzmanlık alan dersinden ya da ikisinden üst üste iki kez veya aralıklı olarak üç kez başarısız (BŞZ) notu alırsanız ilişiğiniz kesilir.",
+        "Tez aşamasında haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl başarısız sayılırsınız.",
+        "Programa kayıtlıyken doğum yaparsanız, isteğiniz üzerine enstitü yönetim kurulu iki dönem ek süre verebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda başarmalısınız; dönem izni dışında uzatılmaz. Hazırlığı bu sürede başaramazsanız ilişiğiniz kesilir.",
+        "Bilimsel hazırlığa alındıysanız zorunlu hazırlık derslerinden en az C1 almalısınız; bunlar programınızın derslerinin ve kredisinin yerine geçmez.",
+        "Bilimsel hazırlığa alındıysanız, enstitü yönetim kurulunun onayıyla lisansüstü programınızın derslerini de almaya başlayabilirsiniz.",
+        "Teziniz reddedilirse tezsiz diploma isteyebilirsiniz: anabilim dalınızda tezsiz program olmalı ve onun ders, proje gibi gereklerini tamamlamış olmalısınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "14/2",
+          "alinti": "azami süreler içerisinde tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-c",
+          "alinti": "c) Senato tarafından belirlenen esaslara göre haklı ve geçerli bir nedeni olmadan aynı programda kayıt yenileme işlemini art arda iki dönem yerine getirmeyen öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-b",
+          "alinti": "b) Yüksek lisans veya doktora tez çalışması ve/veya uzmanlık alan dersinden üst üste iki kez veya aralıklı olarak üç kez başarısız (BŞZ) notu alan öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "(3) Senato tarafından belirlenen haklı ve geçerli bir nedeni olmadan bir yarıyıl kaydını yenilemeyen öğrenciler, o yarıyıl ders seçemezler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Tez aşamasında ise tez danışmanı/tez izleme komitesi tarafından o yarıyıl değerlendirme dışı bırakılarak başarısız sayılırlar."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Bu durumlarda geçen süreler, programın içinde değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "14/3",
+          "alinti": "doğum yapan kadın öğrencilere talepleri halinde doğum sonrası enstitü yönetim kurulu kararı ile iki dönem ek süre verilebilir. Verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/3",
+          "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz dönemi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin Üniversite ile ilişiği kesilir. Bu programda geçirilen süre yüksek lisans veya doktora programı sürelerine dâhil edilmez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/2",
+          "alinti": "(2) Bilimsel hazırlıkta alınacak dersler, ilgili enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile zorunlu dersler olarak belirlenir. Bilimsel hazırlık programında alınması zorunlu dersler, ilgili lisansüstü programı tamamlamak için gerekli görülen derslerin yerine geçemez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/2",
+          "alinti": "Ancak bilimsel hazırlık programındaki bir öğrenci, bilimsel hazırlık derslerinin yanı sıra ilgili enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile lisansüstü programa yönelik dersler de alabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/4",
+          "alinti": "(4) Bilimsel hazırlık programı derslerinde ders başarı notu, yüksek lisans programları için C1, doktora/sanatta yeterlik programları için B3’tür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "11/4",
+          "alinti": "Bilimsel hazırlık programında alınacak derslerin kredileri tezli yüksek lisans programına dâhil edilmez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/9",
+          "alinti": "(9) İlgili anabilim dalında tezsiz yüksek lisans programı var ise ve yüksek lisans tezi reddedilen öğrenci talepte bulunmuşsa, tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olmak kaydıyla kendisine tezsiz yüksek lisans diploması verilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "tezsiz programın gerekleri cümlede \"tamamlamış olmalısınız\" diye yazıyor"
+      }
+    },
+    "azamiSure.dr ankara-yonetmelik 22/1": {
+      "ozet": "Yüksek lisans derecesiyle girdiyseniz doktorayı, bilimsel hazırlık hariç ve kaydolmadığınız dönemler dahil, en çok on iki yarıyılda bitirmelisiniz. Tezinizi bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Haklı ve geçerli bir nedeniniz olmadan kaydınızı art arda iki dönem yenilemezseniz ilişiğiniz kesilir.",
+        "Programa kayıtlıyken doğum yaparsanız, isteğiniz üzerine enstitü yönetim kurulu iki dönem ek süre verebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda başarmalısınız; dönem izni dışında uzatılmaz. Hazırlığı bu sürede başaramazsanız ilişiğiniz kesilir.",
+        "Bilimsel hazırlığa alındıysanız zorunlu hazırlık derslerinden en az B3 almalısınız; bunlar programınızın derslerinin ve kredisinin yerine geçmez.",
+        "Bilimsel hazırlığa alındıysanız, enstitü yönetim kurulunun onayıyla lisansüstü programınızın derslerini de almaya başlayabilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/3",
+          "alinti": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-c",
+          "alinti": "c) Senato tarafından belirlenen esaslara göre haklı ve geçerli bir nedeni olmadan aynı programda kayıt yenileme işlemini art arda iki dönem yerine getirmeyen öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/4",
+          "alinti": "doğum yapan kadın öğrencilere talepleri halinde doğum sonrası enstitü yönetim kurulu kararı ile iki dönem ek süre verilebilir. Verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/3",
+          "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz dönemi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin Üniversite ile ilişiği kesilir. Bu programda geçirilen süre yüksek lisans veya doktora programı sürelerine dâhil edilmez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/2",
+          "alinti": "(2) Bilimsel hazırlıkta alınacak dersler, ilgili enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile zorunlu dersler olarak belirlenir. Bilimsel hazırlık programında alınması zorunlu dersler, ilgili lisansüstü programı tamamlamak için gerekli görülen derslerin yerine geçemez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/2",
+          "alinti": "Ancak bilimsel hazırlık programındaki bir öğrenci, bilimsel hazırlık derslerinin yanı sıra ilgili enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile lisansüstü programa yönelik dersler de alabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/4",
+          "alinti": "(4) Bilimsel hazırlık programı derslerinde ders başarı notu, yüksek lisans programları için C1, doktora/sanatta yeterlik programları için B3’tür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/2",
+          "alinti": "Bilimsel hazırlık programında alınacak derslerin kredileri doktora programına dâhil edilmez."
+        }
+      ]
+    },
+    "azamiSure.drl ankara-yonetmelik 22/1": {
+      "ozet": "Lisans derecesiyle girdiyseniz doktorayı, bilimsel hazırlık hariç ve kaydolmadığınız dönemler dahil, en çok on dört yarıyılda bitirmelisiniz. Tezinizi bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Haklı ve geçerli bir nedeniniz olmadan kaydınızı art arda iki dönem yenilemezseniz ilişiğiniz kesilir.",
+        "Programa kayıtlıyken doğum yaparsanız, isteğiniz üzerine enstitü yönetim kurulu iki dönem ek süre verebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda başarmalısınız; dönem izni dışında uzatılmaz. Hazırlığı bu sürede başaramazsanız ilişiğiniz kesilir.",
+        "Bilimsel hazırlığa alındıysanız zorunlu hazırlık derslerinden en az B3 almalısınız; bunlar programınızın derslerinin ve kredisinin yerine geçmez.",
+        "Bilimsel hazırlığa alındıysanız, enstitü yönetim kurulunun onayıyla lisansüstü programınızın derslerini de almaya başlayabilirsiniz.",
+        "Dersi ya da tezi süresinde bitiremez veya tezde kalırsanız, tezsiz program varsa ve kredi, proje gibi şartlarını sağladıysanız tezsiz diploma isteyebilirsiniz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/3",
+          "alinti": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Doktora programı, bilimsel hazırlıkta geçen süre hariç"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-c",
+          "alinti": "c) Senato tarafından belirlenen esaslara göre haklı ve geçerli bir nedeni olmadan aynı programda kayıt yenileme işlemini art arda iki dönem yerine getirmeyen öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "22/4",
+          "alinti": "doğum yapan kadın öğrencilere talepleri halinde doğum sonrası enstitü yönetim kurulu kararı ile iki dönem ek süre verilebilir. Verilen bu ek süreler azami süreden sayılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/3",
+          "alinti": "Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır. Yaz dönemi bu süreye dâhil edilmez. Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda başarılı olamayan öğrencinin Üniversite ile ilişiği kesilir. Bu programda geçirilen süre yüksek lisans veya doktora programı sürelerine dâhil edilmez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/2",
+          "alinti": "(2) Bilimsel hazırlıkta alınacak dersler, ilgili enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile zorunlu dersler olarak belirlenir. Bilimsel hazırlık programında alınması zorunlu dersler, ilgili lisansüstü programı tamamlamak için gerekli görülen derslerin yerine geçemez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/2",
+          "alinti": "Ancak bilimsel hazırlık programındaki bir öğrenci, bilimsel hazırlık derslerinin yanı sıra ilgili enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile lisansüstü programa yönelik dersler de alabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "49/4",
+          "alinti": "(4) Bilimsel hazırlık programı derslerinde ders başarı notu, yüksek lisans programları için C1, doktora/sanatta yeterlik programları için B3’tür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/3",
+          "alinti": "Bilimsel hazırlık programında alınacak derslerin kredileri doktora programına dâhil edilmez."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "29/5",
+          "alinti": "(5) İlgili anabilim dalında tezsiz yüksek lisans programı var ise lisans derecesi ile doktora programına başvurmuş öğrencilerden, kredili derslerini ve/veya azami süresi içinde tez çalışmasını tamamlayamayanlara ya da doktora tezinde başarılı olamayanlara, tezsiz yüksek lisans için gerekli asgari kredi yükü, dönem projesi ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla, talep etmeleri durumunda tezsiz yüksek lisans diploması verilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "tezsiz programın koşulları cümlede \"şartlarını sağladıysanız\" diye yazıyor"
+      }
+    },
+    "danismanAtama.yl ankara-yonetmelik 15/1": {
+      "ozet": "Akademik kurul; tercihinize, çalışmak istediğiniz alana ve önceki çalışmalarınıza bakarak en geç birinci yarıyılın sonuna kadar bir tez danışmanı önerir. Enstitü yönetim kurulu onaylayınca kesinleşir.",
+      "kosullar": [
+        "Danışmanınız atanana kadar derslerinizi anabilim dalı başkanıyla ya da onun bildirdiği öğretim üyesiyle, sonra tez danışmanınızla birlikte seçersiniz.",
+        "Danışman değişikliğini siz, çekilmeyi danışmanınız gerekçesiyle isteyebilir; akademik kurulun önerisiyle enstitü yönetim kurulu karar verir.",
+        "Tez aşamasında danışman değiştirmek için sizin, şimdiki danışmanınızın ve önerilen danışmanın onayı birlikte gerekir.",
+        "Değişiklik istediğinizde kurul bir ay içinde yeni danışman önermezse enstitü yönetim kurulu anabilim dalınızdan bir öğretim üyesini kendisi atayabilir.",
+        "Danışmanınız emekli olur ya da kurum değiştirirse danışmanlığı ancak tez öneriniz kabul edilmişse ve enstitü yönetim kurulu onaylarsa sürebilir.",
+        "Teziniz birden fazla danışman gerektiriyorsa, en az doktora derecesi olan ikinci (eş) bir danışman atanabilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "15/1",
+          "alinti": "Tez danışmanı ve tez önerisi enstitü yönetim kurulunun onayı ile kesinleşir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "15/1",
+          "alinti": "her öğrencinin önceki bilimsel çalışmalarını ve çalışmak istediği alanı, tez danışmanı tercihini de dikkate alarak"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "15/2",
+          "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanını gerektirdiği durumlarda anabilim/anasanat dalı akademik kurulunun önerisi ile enstitü yönetim kurulu tarafından Üniversite içinden ya da başka bir kurumdan en az doktora derecesine sahip kişiler ikinci/eş tez danışmanı olarak atanabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "38/1",
+          "alinti": "tezli yüksek lisans, doktora ve sanatta yeterlikte ise öğrenci ile birlikte tez danışmanı karar verir. Danışman/tez danışmanı atanmayan öğrenciler için ise, bu görev danışman/tez danışmanı atanıncaya kadar ilgili enstitü anabilim dalı başkanı veya anabilim dalı başkanının enstitüye bildirdiği öğretim üyeleri tarafından yürütülür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "15/4",
+          "alinti": "Öğrencinin tez danışmanı değişikliği talebi gerekçesiyle birlikte anabilim/anasanat dalı akademik kurulunun önerisi ile enstitü yönetim kurulunda karara bağlanır. Tez danışmanının bir öğrencinin danışmanlığından çekilme talebi de gerekçesiyle birlikte anabilim/anasanat dalı akademik kurulunun önerisi ile enstitü yönetim kurulunda karara bağlanır. Her iki durumda da yeni tez danışmanı, anabilim/anasanat dalı akademik kurulu tarafından enstitüye önerilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "15/4",
+          "alinti": "Tez danışmanı değişikliği talebi tez aşamasında olursa mevcut tez danışmanı ve önerilen tez danışmanı ile öğrencinin onayı olmak zorundadır. Tez danışmanı değişikliği talebi üzerine anabilim/anasanat dalı akademik kurulunun bir ay içinde danışman önerisinde bulunmaması durumunda enstitü yönetim kurulu ilgili anabilim/anasanat dalı içinden bir öğretim üyesini re’sen danışman olarak atayabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "15/5",
+          "alinti": "ilgili yükseköğretim kurumundan ayrılan öğretim üyelerinin danışmanlıkları, öğrencinin tez önerisinin kabul edilmiş olması koşuluyla anabilim/anasanat dalının önerisi ve enstitü yönetim kurulunun onayı ile devam edebilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "önerinin kabul edilmiş olması koşulu cümlede \"ancak ... kabul edilmişse\" diye yazıyor"
+      }
+    },
+    "danismanAtama.dr ankara-yonetmelik 23/1": {
+      "ozet": "Akademik kurul; tercihinize, çalışmak istediğiniz alana ve önceki çalışmalarınıza bakarak en geç birinci yarıyılın sonuna kadar bir tez danışmanı önerir. Enstitü yönetim kurulu onaylayınca kesinleşir.",
+      "kosullar": [
+        "Danışmanınız atanana kadar derslerinizi anabilim dalı başkanıyla ya da onun bildirdiği öğretim üyesiyle, sonra tez danışmanınızla birlikte seçersiniz.",
+        "Danışman değişikliğini siz, çekilmeyi danışmanınız gerekçesiyle isteyebilir; akademik kurulun önerisiyle enstitü yönetim kurulu karar verir.",
+        "Tez aşamasında danışman değiştirmek için sizin, şimdiki danışmanınızın ve önerilen danışmanın onayı birlikte gerekir.",
+        "Değişiklik istediğinizde kurul bir ay içinde yeni danışman önermezse enstitü yönetim kurulu anabilim dalınızdan bir öğretim üyesini kendisi atayabilir.",
+        "Danışmanınız emekli olur ya da kurum değiştirirse danışmanlığı ancak tez öneriniz kabul edilmişse ve enstitü yönetim kurulu onaylarsa sürebilir.",
+        "Teziniz birden fazla danışman gerektiriyorsa, en az doktora derecesi olan ikinci (eş) bir danışman atanabilir.",
+        "Danışmanınız daha önce en az bir yüksek lisans tezi yönetip tamamlatmış olmalıdır; diş hekimliği, eczacılık, tıp ve veteriner fakülteleri hariç."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "23/1",
+          "alinti": "Tez danışmanı önerisi enstitü yönetim kurulu kararı ile kesinleşir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "23/1",
+          "alinti": "Diş hekimliği, eczacılık, tıp ve veteriner fakülteleri anabilim dalları hariç doktora programlarında öğretim üyelerinin tez yönetebilmesi için, başarıyla tamamlanmış en az bir yüksek lisans tezi yönetmiş olması gerekir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "23/1",
+          "alinti": "her öğrencinin önceki bilimsel çalışmalarını ve çalışmak istediği alanı, tez danışmanı tercihini de dikkate alarak"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "23/2",
+          "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda anabilim/anasanat dalı akademik kurulunun önerisi ile enstitü yönetim kurulu tarafından Üniversite içinden ya da başka bir kurumdan en az doktora derecesine sahip kişiler ikinci/eş tez danışmanı olarak atanabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "38/1",
+          "alinti": "tezli yüksek lisans, doktora ve sanatta yeterlikte ise öğrenci ile birlikte tez danışmanı karar verir. Danışman/tez danışmanı atanmayan öğrenciler için ise, bu görev danışman/tez danışmanı atanıncaya kadar ilgili enstitü anabilim dalı başkanı veya anabilim dalı başkanının enstitüye bildirdiği öğretim üyeleri tarafından yürütülür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "23/3",
+          "alinti": "Öğrencinin tez danışmanı değişikliği talebi gerekçesiyle birlikte anabilim/anasanat dalı akademik kurulun önerisi ile enstitü yönetim kurulunda karara bağlanır. Tez danışmanın bir öğrencinin danışmanlığından çekilme talebi de gerekçesiyle birlikte anabilim/anasanat dalı akademik kurulun önerisi ile enstitü yönetim kurulunda karara bağlanır. Her iki durumda da yeni tez danışmanı, anabilim/anasanat dalı akademik kurulu tarafından enstitüye önerilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "23/3",
+          "alinti": "Tez danışmanı değişikliği talebi tez aşamasında olursa mevcut tez danışmanı ve önerilen tez danışmanı ile öğrencinin onayı olmak zorundadır. Tez danışmanı değişikliği talebi üzerine anabilim/anasanat dalı akademik kurulunun bir ay içinde danışman önerisinde bulunmaması durumunda enstitü yönetim kurulu ilgili anabilim/anasanat dalı içinden bir öğretim üyesini re’sen danışman olarak atayabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "23/4",
+          "alinti": "ilgili yükseköğretim kurumundan ayrılan öğretim üyelerinin danışmanlıkları, öğrencinin tez önerisinin kabul edilmiş olması koşuluyla anabilim/anasanat dalının önerisi ve enstitü yönetim kurulunun onayı ile devam edebilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "önerinin kabul edilmiş olması koşulu cümlede \"ancak ... kabul edilmişse\" diye yazıyor"
+      }
+    },
+    "danismanAtama.drl ankara-yonetmelik 23/1": "=danismanAtama.dr ankara-yonetmelik 23/1",
+    "tezOnerisi.dr ankara-yonetmelik 26/1": {
+      "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz yeniden savunmada da reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatır, metni savunmadan en az on beş gün önce komite üyelerine dağıtırsınız.",
+        "Geçerli bir mazeretiniz olmadan bu altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+        "Komite düzeltme isterse bir ay süreniz olur; bu sürenin sonunda kabul ya da ret kararı verilir.",
+        "Öneriniz reddedilirse danışmanınızı, tez konunuzu ya da ikisini birden değiştirebilirsiniz; bu durumda yeni bir komite atanabilir.",
+        "Reddedilen önerinizden sonra aynı danışmanla sürdürürseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "26/1",
+          "alinti": "Öğrenci, hazırlamış olduğu tez önerisini sözlü savunmadan en az on beş gün önce tez izleme komitesi üyelerine dağıtır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "26/2",
+          "alinti": "Düzeltme için bir ay süre verilir. Bu süre sonunda kabul veya ret yönünde oy çokluğu ile verilen karar"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "26/3",
+          "alinti": "(3) Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci, başarısız sayılarak tez önerisi enstitü yönetim kurulunca reddedilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "26/4",
+          "alinti": "(4) Tez önerisi reddedilen öğrenci, yeni bir tez danışmanı ve/veya tez konusu seçme hakkına sahiptir. Bu durumda yeni bir tez izleme komitesi atanabilir. Programa aynı tez danışmanıyla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır. Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+        }
+      ]
+    },
+    "tezOnerisi.drl ankara-yonetmelik 26/1": "=tezOnerisi.dr ankara-yonetmelik 26/1",
+    "seminer.yl ankara-yonetmelik 11/4": {
+      "ozet": "Seminer zorunludur ve ulusal kredisi yoktur. Seminerinizi dört yarıyıl sonuna kadar, kredili derslerinizle birlikte başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Seminerde bilimsel bir konuyu inceleyen yazılı bir metin hazırlar ve bunu sözlü olarak sunarsınız.",
+        "Seminer notunuz başarılı ya da başarısız olarak verilir ve ortalamanıza katılmaz.",
+        "Ders ve seminer ödevlerinizi değerlendirirken intihal yazılım programı raporu alınabilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "11/4",
+          "alinti": "Seminer, uzmanlık alan dersi ve tez çalışmasının ulusal kredisi yoktur; seminer, uzmanlık alan dersi ve tez çalışması, başarılı veya başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "14/2",
+          "alinti": "(2) Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminerini başarıyla tamamlayamayan, azami süreler içerisinde tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "3/1",
+          "alinti": "aa) Seminer: Lisansüstü öğrencilerin ders döneminde hazırladıkları, bilimsel bir konunun incelenip irdelenmesine dayanan, sözlü sunularak değerlendirilen yazılı bir metinden oluşan çalışmayı"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-ç",
+          "alinti": "ç) BŞ: Bilimsel hazırlık derslerinden, dönem projesi, uzmanlık alan dersi, seminer, tez çalışması ve tez izleme komitesi raporlarından başarılı. Bu not akademik başarı not ortalamasına katılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-d",
+          "alinti": "d) BŞZ: Bilimsel hazırlık dersleri, dönem projesi, uzmanlık alan dersi, seminer, tez çalışması, tez izleme komitesi ve süresinde teslim edilmeyen tez izleme komitesi raporlarından başarısız. Bu not akademik başarı not ortalamasına katılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/10",
+          "alinti": "Dersler ve seminerler kapsamında sunulan ödevler ve diğer etkinliklerin değerlendirilmesinde intihal yazılım programı raporu alınabilir."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "alıntıdaki söz tez çalışmasıyla ilgili; azami süre kaydında yazıyor"
+      }
+    },
+    "seminer.dr ankara-yonetmelik 19/2": {
+      "ozet": "Seminer zorunludur; yeterlik sınavına girmeden önce tamamlamanız gerekir.",
+      "kosullar": [
+        "Seminerde bilimsel bir konuyu inceleyen yazılı bir metin hazırlar ve bunu sözlü olarak sunarsınız.",
+        "Seminer notunuz başarılı ya da başarısız olarak verilir ve ortalamanıza katılmaz.",
+        "Ders ve seminer ödevlerinizi değerlendirirken intihal yazılım programı raporu alınabilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/1",
+          "alinti": "(1) Yeterlik sınavı, zorunlu ve seçmeli derslerini ve seminerini tamamlayan öğrencinin"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "3/1",
+          "alinti": "aa) Seminer: Lisansüstü öğrencilerin ders döneminde hazırladıkları, bilimsel bir konunun incelenip irdelenmesine dayanan, sözlü sunularak değerlendirilen yazılı bir metinden oluşan çalışmayı"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-ç",
+          "alinti": "ç) BŞ: Bilimsel hazırlık derslerinden, dönem projesi, uzmanlık alan dersi, seminer, tez çalışması ve tez izleme komitesi raporlarından başarılı. Bu not akademik başarı not ortalamasına katılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-d",
+          "alinti": "d) BŞZ: Bilimsel hazırlık dersleri, dönem projesi, uzmanlık alan dersi, seminer, tez çalışması, tez izleme komitesi ve süresinde teslim edilmeyen tez izleme komitesi raporlarından başarısız. Bu not akademik başarı not ortalamasına katılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/10",
+          "alinti": "Dersler ve seminerler kapsamında sunulan ödevler ve diğer etkinliklerin değerlendirilmesinde intihal yazılım programı raporu alınabilir."
+        }
+      ]
+    },
+    "seminer.drl ankara-yonetmelik 19/3": {
+      "ozet": "En az iki seminer almanız zorunludur; ikisini de yeterlik sınavına girmeden önce tamamlamanız gerekir.",
+      "kosullar": [
+        "Seminerde bilimsel bir konuyu inceleyen yazılı bir metin hazırlar ve bunu sözlü olarak sunarsınız.",
+        "Seminer notunuz başarılı ya da başarısız olarak verilir ve ortalamanıza katılmaz.",
+        "Ders ve seminer ödevlerinizi değerlendirirken intihal yazılım programı raporu alınabilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/1",
+          "alinti": "(1) Yeterlik sınavı, zorunlu ve seçmeli derslerini ve seminerini tamamlayan öğrencinin"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "3/1",
+          "alinti": "aa) Seminer: Lisansüstü öğrencilerin ders döneminde hazırladıkları, bilimsel bir konunun incelenip irdelenmesine dayanan, sözlü sunularak değerlendirilen yazılı bir metinden oluşan çalışmayı"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-ç",
+          "alinti": "ç) BŞ: Bilimsel hazırlık derslerinden, dönem projesi, uzmanlık alan dersi, seminer, tez çalışması ve tez izleme komitesi raporlarından başarılı. Bu not akademik başarı not ortalamasına katılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-d",
+          "alinti": "d) BŞZ: Bilimsel hazırlık dersleri, dönem projesi, uzmanlık alan dersi, seminer, tez çalışması, tez izleme komitesi ve süresinde teslim edilmeyen tez izleme komitesi raporlarından başarısız. Bu not akademik başarı not ortalamasına katılmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/10",
+          "alinti": "Dersler ve seminerler kapsamında sunulan ödevler ve diğer etkinliklerin değerlendirilmesinde intihal yazılım programı raporu alınabilir."
+        }
+      ]
+    },
+    "kredi.yl ankara-yonetmelik 11/4": {
+      "ozet": "Derslerinizin toplamı en az 21 ulusal kredi olmalıdır; seminer, uzmanlık alan dersi ve tez çalışması bu toplama girmez.",
+      "kosullar": [
+        "Programınızın gerektirdiği toplam kredinin en az yarısını kendi programınızdan almak zorundasınız.",
+        "Danışmanınızın atanmasını izleyen dönemden itibaren her yarıyıl uzmanlık alan dersine kaydolmak zorundasınız. Yaz döneminde açılırsa o dersi de almalısınız.",
+        "Tez öneriniz kabul edildikten sonra her yarıyıl tez çalışmasına kaydolmak zorundasınız.",
+        "Yaz döneminde, özel öğrenciyken, yatay geçişten önce ya da önceki bir programda aldığınız derslerin sayılma koşullarını enstitü yönetim kurulu belirler."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "11/4",
+          "alinti": "Seminer, uzmanlık alan dersi ve tez çalışmasının ulusal kredisi yoktur; seminer, uzmanlık alan dersi ve tez çalışması, başarılı veya başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/1",
+          "alinti": "Lisansüstü programlara kayıt yaptıran öğrenciler, kayıt yaptırdığı programın gerektirdiği toplam kredinin en az yarısını kendi programından almak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "11/7",
+          "alinti": "Öğrenci, tez danışmanı atanmasını izleyen dönemden itibaren her yarıyıl için uzmanlık alan dersine ve tez önerisinin kabulünden sonra her yarıyıl için tez çalışmasına kayıt yaptırmak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "15/3",
+          "alinti": "(3) Tez danışmanı, enstitü yönetim kurulunca atandığı tarihten itibaren her yarıyıl ve yaz döneminde danışmanı olduğu öğrenci için, tüm diğer akademik ve idari yük ve görevlerine ek olarak kadrosunun bulunduğu anabilim/anasanat dalında, program açılmamış ise öğrencinin bulunduğu anabilim/anasanat dalında uzmanlık alan dersi açar. Her öğrenci, açılan uzmanlık alan dersini almakla yükümlüdür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/2",
+          "alinti": "(2) Öğrencinin yaz dönemi, özel öğrencilik, yatay geçiş ve daha önceki lisansüstü programlarda aldığı derslerin kabul edilme ve öğrencinin alması gereken toplam krediden düşülmesi şartları danışman/tez danışmanının görüşü ve ilgili anabilim/anasanat dalı akademik kurulunun önerisi üzerine enstitü yönetim kurulu tarafından belirlenir."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "alıntının sonu seminer ve tezin nasıl değerlendirildiğini söylüyor; seminer hücresinde yazıyor"
+      }
+    },
+    "kredi.dr ankara-yonetmelik 19/2": {
+      "ozet": "Derslerinizin toplamı en az 21 ulusal kredi olmalıdır; lisans dersleri bu toplama sayılmaz.",
+      "kosullar": [
+        "Programınızın gerektirdiği toplam kredinin en az yarısını kendi programınızdan almak zorundasınız.",
+        "Enstitü kurulu, alabileceğiniz derslere üst kredi sınırı koyabilir.",
+        "Danışmanınızın atanmasını izleyen dönemden itibaren her yarıyıl uzmanlık alan dersine kaydolmak zorundasınız.",
+        "Yeterlik sınavından sonra her yarıyıl tez çalışmasına kaydolmak zorundasınız.",
+        "Yaz döneminde, özel öğrenciyken, yatay geçişten önce ya da önceki bir programda aldığınız derslerin sayılma koşullarını enstitü yönetim kurulu belirler."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/8",
+          "alinti": "(8) Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/1",
+          "alinti": "Lisansüstü programlara kayıt yaptıran öğrenciler, kayıt yaptırdığı programın gerektirdiği toplam kredinin en az yarısını kendi programından almak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/9",
+          "alinti": "Öğrenci, tez danışmanı atanmasını izleyen dönemden itibaren her yarıyıl için uzmanlık alan dersine ve yeterlik sınavından sonra her yarıyıl için tez çalışmasına kayıt yaptırmak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/2",
+          "alinti": "(2) Öğrencinin yaz dönemi, özel öğrencilik, yatay geçiş ve daha önceki lisansüstü programlarda aldığı derslerin kabul edilme ve öğrencinin alması gereken toplam krediden düşülmesi şartları danışman/tez danışmanının görüşü ve ilgili anabilim/anasanat dalı akademik kurulunun önerisi üzerine enstitü yönetim kurulu tarafından belirlenir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/2",
+          "alinti": "Bu programda öğrencinin alabileceği derslere ait azami ulusal kredi ve AKTS kredisi birimin enstitü kurulunda karara bağlanabilir."
+        }
+      ]
+    },
+    "kredi.drl ankara-yonetmelik 19/3": {
+      "ozet": "Derslerinizin toplamı en az 42 ulusal kredi olmalıdır; lisans dersleri bu toplama sayılmaz.",
+      "kosullar": [
+        "Programınızın gerektirdiği toplam kredinin en az yarısını kendi programınızdan almak zorundasınız.",
+        "Enstitü kurulu, alabileceğiniz derslere üst kredi sınırı koyabilir.",
+        "Danışmanınızın atanmasını izleyen dönemden itibaren her yarıyıl uzmanlık alan dersine kaydolmak zorundasınız.",
+        "Yeterlik sınavından sonra her yarıyıl tez çalışmasına kaydolmak zorundasınız.",
+        "Yaz döneminde, özel öğrenciyken, yatay geçişten önce ya da önceki bir programda aldığınız derslerin sayılma koşullarını enstitü yönetim kurulu belirler."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/8",
+          "alinti": "(8) Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/1",
+          "alinti": "Lisansüstü programlara kayıt yaptıran öğrenciler, kayıt yaptırdığı programın gerektirdiği toplam kredinin en az yarısını kendi programından almak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/9",
+          "alinti": "Öğrenci, tez danışmanı atanmasını izleyen dönemden itibaren her yarıyıl için uzmanlık alan dersine ve yeterlik sınavından sonra her yarıyıl için tez çalışmasına kayıt yaptırmak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/2",
+          "alinti": "(2) Öğrencinin yaz dönemi, özel öğrencilik, yatay geçiş ve daha önceki lisansüstü programlarda aldığı derslerin kabul edilme ve öğrencinin alması gereken toplam krediden düşülmesi şartları danışman/tez danışmanının görüşü ve ilgili anabilim/anasanat dalı akademik kurulunun önerisi üzerine enstitü yönetim kurulu tarafından belirlenir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/3",
+          "alinti": "Bu programda öğrencinin alabileceği derslere ait azami ulusal kredi ve AKTS kredisi birimin enstitü kurulunda karara bağlanabilir."
+        }
+      ]
+    },
+    "dersSayisi.yl ankara-yonetmelik 11/4": {
+      "ozet": "Seminer hariç en az 7 ders almalısınız; uzmanlık alan dersi ve tez çalışması da ayrıca zorunludur.",
+      "kosullar": [
+        "Derslerin en çok ikisini lisans derslerinden seçebilirsiniz; bunlar lisansta almadığınız dersler olmalıdır.",
+        "Üniversitedeki öteki lisansüstü programlardan ya da başka kurumlardan en çok iki ders seçebilirsiniz; enstitü yönetim kurulu onaylamalıdır.",
+        "Başka bir yükseköğretim kurumundan aldığınız ders seçmeli ders sayılır.",
+        "Araştırma yöntemleri dersi lisansüstü eğitim sırasında verilmek zorundadır; hangi yarıyılda alacağınızı danışmanınıza sorun.",
+        "Akademik takvimdeki süre içinde, danışmanınızın onayıyla ders değiştirebilir, ekleyebilir ya da bırakabilirsiniz.",
+        "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz.",
+        "Tezsiz programdan geçtiyseniz oradaki dersleriniz kurul kararıyla sayılabilir; tezli programın zorunlu derslerini yine tamamlamalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "11/5",
+          "alinti": "Öğrencinin tezli yüksek lisans programı kapsamında alacağı derslerin en çok ikisi, lisans öğrenimi sırasında alınmamış olması kaydıyla, lisans derslerinden seçilebilir. Ayrıca enstitü anabilim/anasanat dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayı ile Üniversitedeki diğer lisansüstü programlar ya da diğer yükseköğretim kuramlarında verilmekte olan derslerden en fazla iki ders seçilebilir. Diğer yükseköğretim kurumlarından alınan bu dersler seçmeli ders kapsamında değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Araştırma yöntemleri dersinin lisansüstü eğitim sırasında verilmesi zorunludur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/3",
+          "alinti": "Akademik takvimde belirlenen süre içerisinde ders değişikliği, ders ekleme ve ders bırakma, tez danışmanı/danışman onayı ile yapılabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/2",
+          "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "10/2",
+          "alinti": "tezsiz yüksek lisans programında aldıkları dersler, ilgili anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun kararıyla tezli yüksek lisans programındaki derslerin yerine sayılabilir. Tezli yüksek lisans programına geçiş yapan öğrenci, program kapsamındaki zorunlu ders/dersler şartını sağlamakla yükümlüdür."
+        }
+      ],
+      "gerekce": {
+        "sart": "koşul cümlede \"lisansta almadığınız\" diye yazıyor",
+        "haric": "seminer cümlede ayrıca yazıyor"
+      }
+    },
+    "dersSayisi.dr ankara-yonetmelik 19/2": {
+      "ozet": "Seminer hariç en az 7 ders almalısınız; lisans dersleri bu sayıya girmez.",
+      "kosullar": [
+        "Başka yükseköğretim kurumlarından en çok iki ders seçebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun onayı gerekir.",
+        "Araştırma yöntemleri dersi lisansüstü eğitim sırasında verilmek zorundadır; hangi yarıyılda alacağınızı danışmanınıza sorun.",
+        "Akademik takvimdeki süre içinde, danışmanınızın onayıyla ders değiştirebilir, ekleyebilir ya da bırakabilirsiniz.",
+        "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/8",
+          "alinti": "(8) Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/5",
+          "alinti": "Doktora programlarında enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile diğer yükseköğretim kurumlarında verilmekte olan derslerden yüksek lisans derecesi ile kabul edilmiş öğrenci için en fazla iki, lisans derecesiyle kabul edilmiş öğrenci için en fazla dört ders seçilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Araştırma yöntemleri dersinin lisansüstü eğitim sırasında verilmesi zorunludur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/3",
+          "alinti": "Akademik takvimde belirlenen süre içerisinde ders değişikliği, ders ekleme ve ders bırakma, tez danışmanı/danışman onayı ile yapılabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/2",
+          "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
+        }
+      ]
+    },
+    "dersSayisi.drl ankara-yonetmelik 19/3": {
+      "ozet": "Seminer hariç en az 14 ders almalısınız; lisans dersleri bu sayıya girmez.",
+      "kosullar": [
+        "Başka yükseköğretim kurumlarından en çok dört ders seçebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun onayı gerekir.",
+        "Araştırma yöntemleri dersi lisansüstü eğitim sırasında verilmek zorundadır; hangi yarıyılda alacağınızı danışmanınıza sorun.",
+        "Akademik takvimdeki süre içinde, danışmanınızın onayıyla ders değiştirebilir, ekleyebilir ya da bırakabilirsiniz.",
+        "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/8",
+          "alinti": "(8) Lisans dersleri, ders yüküne ve doktora kredisine sayılmaz"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/5",
+          "alinti": "Doktora programlarında enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile diğer yükseköğretim kurumlarında verilmekte olan derslerden yüksek lisans derecesi ile kabul edilmiş öğrenci için en fazla iki, lisans derecesiyle kabul edilmiş öğrenci için en fazla dört ders seçilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "40/3",
+          "alinti": "Araştırma yöntemleri dersinin lisansüstü eğitim sırasında verilmesi zorunludur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "39/3",
+          "alinti": "Akademik takvimde belirlenen süre içerisinde ders değişikliği, ders ekleme ve ders bırakma, tez danışmanı/danışman onayı ile yapılabilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/2",
+          "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
+        }
+      ]
+    },
+    "akts.yl ankara-yonetmelik 11/4": {
+      "ozet": "Programı tamamlamak için toplam en az 120 AKTS gerekir; bunun en az 60 AKTS'si derslerinizden gelmelidir."
+    },
+    "akts.dr ankara-yonetmelik 19/2": {
+      "ozet": "Programı tamamlamak için toplam en az 240 AKTS gerekir; bunun en az 70 AKTS'si derslerinizden gelmelidir."
+    },
+    "akts.drl ankara-yonetmelik 19/3": {
+      "ozet": "Programı tamamlamak için toplam en az 300 AKTS gerekir."
+    },
+    "yeterlikSuresi.dr ankara-yonetmelik 24/2": {
+      "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz. İkinci sınavda da başarısız olursanız ya da altıncı yarıyılın sonuna kadar sınavı geçemezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınava girmek için önce zorunlu ve seçmeli derslerinizi ve seminerinizi tamamlamalısınız.",
+        "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıda başarılı olursanız alınırsınız.",
+        "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
+        "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
+        "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz.",
+        "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
+        "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/1",
+          "alinti": "(1) Yeterlik sınavı, zorunlu ve seçmeli derslerini ve seminerini tamamlayan öğrencinin"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/1",
+          "alinti": "Bir öğrenci bir eğitim-öğretim yılında en fazla iki kez yeterlik sınavına girer."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Yeterlik sınavı yazılı ve sözlü olarak iki bölüm hâlinde yapılır. Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/5",
+          "alinti": "Yeterlik sınavında başarısız olan öğrenci, başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Yazılı sınavı başarılı, sözlü sınavdan başarısız olan öğrenci, bir sonraki yarıyılda doğrudan sözlü sınava alınır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/5",
+          "alinti": "Bu sınavda da başarısız olan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-ç",
+          "alinti": "ç) Yüksek lisans diploması ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde en geç altıncı yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/6",
+          "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasında 41 inci maddeye göre işlem yapılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Sınav jürisi, öğrencinin yazılı ve sözlü sınavlardaki başarı durumunu değerlendirerek öğrencinin başarılı veya başarısız olduğuna oy çokluğu ile karar verir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "alinti": "doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/5",
+          "alinti": "75-79 B3"
+        }
+      ],
+      "gerekce": {
+        "sart": "kredi üst sınırı cümlede \"üçte birini aşmayan\" diye yazıyor"
+      }
+    },
+    "yeterlikSuresi.drl ankara-yonetmelik 24/2": {
+      "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz. İkinci sınavda da başarısız olursanız ya da sekizinci yarıyılın sonuna kadar sınavı geçemezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Sınava girmek için önce zorunlu ve seçmeli derslerinizi ve seminerinizi tamamlamalısınız.",
+        "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıda başarılı olursanız alınırsınız.",
+        "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
+        "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
+        "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz.",
+        "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
+        "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/1",
+          "alinti": "(1) Yeterlik sınavı, zorunlu ve seçmeli derslerini ve seminerini tamamlayan öğrencinin"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/1",
+          "alinti": "Bir öğrenci bir eğitim-öğretim yılında en fazla iki kez yeterlik sınavına girer."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Yeterlik sınavı yazılı ve sözlü olarak iki bölüm hâlinde yapılır. Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/5",
+          "alinti": "Yeterlik sınavında başarısız olan öğrenci, başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Yazılı sınavı başarılı, sözlü sınavdan başarısız olan öğrenci, bir sonraki yarıyılda doğrudan sözlü sınava alınır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/5",
+          "alinti": "Bu sınavda da başarısız olan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/6",
+          "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasında 41 inci maddeye göre işlem yapılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Sınav jürisi, öğrencinin yazılı ve sözlü sınavlardaki başarı durumunu değerlendirerek öğrencinin başarılı veya başarısız olduğuna oy çokluğu ile karar verir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "alinti": "doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/5",
+          "alinti": "75-79 B3"
+        }
+      ],
+      "gerekce": {
+        "sart": "kredi üst sınırı cümlede \"üçte birini aşmayan\" diye yazıyor"
+      }
+    },
+    "tezIzleme.dr ankara-yonetmelik 26/5": {
+      "ozet": "Öneriniz kabul edildikten sonra savunmanıza kadar tez izleme komiteniz her ocak-haziran ve temmuz-aralık arasında en az bir kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Toplantılar yılda en az iki kez yapılır; geçerli bir mazeretiniz olmadan toplantıya girmezseniz başarısız sayılırsınız.",
+        "Her toplantıdan en az on beş gün önce komite üyelerine yazılı rapor vermelisiniz; süresinde teslim etmediğiniz rapor başarısız (BŞZ) sayılır.",
+        "Komiteniz, yeterliği geçmenizden sonra bir ay içinde kurulur: danışmanınız, anabilim dalınızın içinden bir üye ve dışından bir üye.",
+        "Tez çalışmasından, uzmanlık alan dersinden ya da ikisinden üst üste iki kez veya aralıklı olarak üç kez başarısız (BŞZ) notu alırsanız ilişiğiniz kesilir.",
+        "Tez aşamasında haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl başarısız sayılırsınız."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "26/6",
+          "alinti": "(6) Tez izleme komitesi toplantısına geçerli bir mazereti olmaksızın girmeyen öğrenci başarısız sayılır. Tez izleme komitesi tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "26/5",
+          "alinti": "Öğrenci, toplantı tarihinden en az on beş gün önce tez izleme komitesi üyelerine yazılı bir rapor sunar."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-d",
+          "alinti": "d) BŞZ: Bilimsel hazırlık dersleri, dönem projesi, uzmanlık alan dersi, seminer, tez çalışması, tez izleme komitesi ve süresinde teslim edilmeyen tez izleme komitesi raporlarından başarısız."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "25/1",
+          "alinti": "Yeterlik sınavında başarılı bulunan doktora öğrencisinin tez önerisini değerlendirmek, tez çalışmasına rehberlik etmek görevini üstlenen ve biri tez danışmanı olmak üzere ilgili enstitü anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun onayı ile bir ay içinde tez izleme komitesi oluşturulur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "25/2",
+          "alinti": "Tez izleme komitesi üç öğretim üyesinden oluşur. Komitede tez danışmanından başka enstitü anabilim/anasanat dalı içinden ve dışından birer üye yer alır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-b",
+          "alinti": "b) Yüksek lisans veya doktora tez çalışması ve/veya uzmanlık alan dersinden üst üste iki kez veya aralıklı olarak üç kez başarısız (BŞZ) notu alan öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "(3) Senato tarafından belirlenen haklı ve geçerli bir nedeni olmadan bir yarıyıl kaydını yenilemeyen öğrenciler, o yarıyıl ders seçemezler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Tez aşamasında ise tez danışmanı/tez izleme komitesi tarafından o yarıyıl değerlendirme dışı bırakılarak başarısız sayılırlar."
+        }
+      ]
+    },
+    "tezIzleme.drl ankara-yonetmelik 26/5": "=tezIzleme.dr ankara-yonetmelik 26/5",
+    "tezIzlemeRaporu.dr ankara-yonetmelik 27/4": {
+      "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+      "kosullar": [
+        "Her raporda o dönem yaptığınız çalışmaları özetler ve bir sonraki dönemin çalışma planını yazarsınız.",
+        "Raporunuzu toplantı tarihinden en az on beş gün önce komite üyelerine vermelisiniz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "26/5",
+          "alinti": "Öğrenci, toplantı tarihinden en az on beş gün önce tez izleme komitesi üyelerine yazılı bir rapor sunar. Bu raporda ilgili dönemde yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı sunulur."
+        }
+      ]
+    },
+    "tezIzlemeRaporu.drl ankara-yonetmelik 27/4": "=tezIzlemeRaporu.dr ankara-yonetmelik 27/4",
+    "yayinSarti.yl ankara-yonetmelik 16/2": {
+      "ozet": "Savunmadan önce tezinizden ürettiğiniz taslak makaleyi danışmanınıza teslim etmelisiniz. Tezinizden yayın yaptıysanız ya da bir dergiye gönderdiyseniz bundan muafsınız.",
+      "kosullar": [
+        "Danışmanınız, taslak makalenin bir dergiye gönderilmek için yeterli olduğunu onaylamalıdır.",
+        "2025-2026 eğitim-öğretim yılından önce kaydolduysanız bu kural size uygulanmaz. Önceki kural bu metinde yazmıyor; enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/2",
+          "alinti": "Öğrenci tezden yayın üretmiş ya da yayımlanmak üzere herhangi bir dergiye tezden üretilmiş bir yayın göndermiş ise taslak makale koşulundan muaf tutulur"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/2",
+          "alinti": "taslak makalenin dergiye gönderilmek üzere yeterli olduğu onayı"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz"
+        }
+      ]
+    },
+    "yayinSarti.dr ankara-yonetmelik 27/2-a": {
+      "ozet": "Savunmaya girebilmek için şunlardan birini yayımlamış olmalısınız: WoS ya da Scopus dergilerinde tezinizden veya alanınızda bir makale ya da TR Dizin dergilerinde iki makale. Makale tezinizdense ilk isim siz olmalısınız.",
+      "kosullar": [
+        "Yayınlarınızı belgelemeden ve belgeler danışmanınızın onayıyla enstitüye gönderilmeden jüriniz kurulmaz, savunmaya giremezsiniz.",
+        "Makaleniz yayımlanmış ya da yayına kabul edilip DOI numarası almış olmalıdır; ikisinden biri yeter.",
+        "Makaleniz doktora öğreniminiz sırasında yayımlanmalıdır. WoS ya da Scopus dergisi, makalenin yayımlandığı yıl o dizinde taranıyor olmalıdır.",
+        "Makaleniz özgün araştırma ya da derleme olmalıdır; vaka, teknik not, editöre mektup, \"short\" ve \"brief communications\" sayılmaz.",
+        "Makalede enstitünüzün adı yazmalıdır; mezun olduktan sonra tezinizden çıkardığınız makalelerde de enstitünün adını yazarsınız.",
+        "Yayında birden çok doktora öğrencisinin adı varsa yayın yalnız biriniz için sayılır; öteki öğrencilerden feragat yazısı almalısınız.",
+        "2024-2025 eğitim-öğretim yılında kaydolduysanız bu şart size uygulanmaz. Size uygulanacak kural bu metinde yazmıyor; enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2",
+          "alinti": "(2) Tez savunma sınavı jürisinin kurulabilmesi ve doktora öğrencisinin tez savunma sınavına girebilmesi için, aşağıdaki yayın şartlarının yerine getirildiğinin öğrenci tarafından belgelenmesi ve ilgili belgelerin, tez danışmanının onayı üzerine"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-a",
+          "alinti": "doktora öğrencisinin mezun olabilmesi için, doktora öğrenimi sürecinde, yayımlandığı yıl Web of Science (All Databases) veya Scopus kapsamındaki dergilerde"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2",
+          "alinti": "Vaka, teknik not, editöre mektup, short communications ve brief communications, mezuniyet şartı olan makale/makaleler kapsamında yer almaz. Makalenin/makalelerin yayımlanmış veya DOI numarası almış olması (yayına kabul sonrası) gerekir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2",
+          "alinti": "Makalenin tez çalışmasından üretilmesi durumunda öğrencinin makalede ilk isim olması gerekir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-a",
+          "alinti": "Mezuniyet şartı olarak sunulan makalede/makalelerde ilgili enstitünün adı yazılır"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-c",
+          "alinti": "iki veya daha fazla doktora öğrencisinin isminin bulunduğu (a) ve (b) bentlerinde öngörülen yayın, diğer öğrencilerden feragat yazısı almak şartıyla, sadece bir doktora öğrencisinin mezuniyet şartı olarak kabul edilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-a",
+          "alinti": "Mezuniyet sonrasında doktora tezinden makale/makaleler üretilmesi durumunda da tezin yürütüldüğü enstitünün adı yazılır."
+        }
+      ],
+      "gerekce": {
+        "sart": "feragat yazısı koşulu ayrı maddede \"almalısınız\" diye yazıyor",
+        "kabul": "\"yayına kabul sonrası\" sözü DOI almış makaleyi anlatıyor; kabul yazısı tek başına yetmiyor, cümle DOI istiyor"
+      }
+    },
+    "yayinSarti.dr ankara-yonetmelik 27/2-b": {
+      "ozet": "Savunmaya girebilmek için WoS'un SCI Expanded ya da SSCI dergilerinde tezinizden en az bir ya da alanınızda en az iki makale yayımlamış olmalısınız; biri yeter. Makale tezinizdense ilk isim siz olmalısınız.",
+      "kosullar": [
+        "Yayınlarınızı belgelemeden ve belgeler danışmanınızın onayıyla enstitüye gönderilmeden jüriniz kurulmaz, savunmaya giremezsiniz.",
+        "Makaleniz yayımlanmış ya da yayına kabul edilip DOI numarası almış olmalıdır; ikisinden biri yeter.",
+        "Makaleniz doktora öğreniminiz sırasında yayımlanmalı ve dergi, yayımlandığı yıl bu dizinlerden birinde taranıyor olmalıdır.",
+        "Makaleniz özgün araştırma ya da derleme olmalıdır; vaka, teknik not, editöre mektup, \"short\" ve \"brief communications\" sayılmaz.",
+        "Makalede hem Üniversitenin hem enstitünüzün adı yazmalıdır; mezun olduktan sonra tezinizden çıkardığınız makalelerde de enstitünün adını yazarsınız.",
+        "Yayında birden çok doktora öğrencisinin adı varsa yayın yalnız biriniz için sayılır; öteki öğrencilerden feragat yazısı almalısınız.",
+        "2024-2025 eğitim-öğretim yılında kaydolduysanız bu şart size uygulanmaz. Size uygulanacak kural bu metinde yazmıyor; enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2",
+          "alinti": "(2) Tez savunma sınavı jürisinin kurulabilmesi ve doktora öğrencisinin tez savunma sınavına girebilmesi için, aşağıdaki yayın şartlarının yerine getirildiğinin öğrenci tarafından belgelenmesi ve ilgili belgelerin, tez danışmanının onayı üzerine"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-b",
+          "alinti": "doktora öğrencisinin mezun olabilmesi için, doktora öğrenimi sürecinde, yayımlandığı yıl Web of Science (SCI Expanded veya SSCI) kapsamındaki dergilerde"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2",
+          "alinti": "Vaka, teknik not, editöre mektup, short communications ve brief communications, mezuniyet şartı olan makale/makaleler kapsamında yer almaz. Makalenin/makalelerin yayımlanmış veya DOI numarası almış olması (yayına kabul sonrası) gerekir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2",
+          "alinti": "Makalenin tez çalışmasından üretilmesi durumunda öğrencinin makalede ilk isim olması gerekir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-b",
+          "alinti": "Mezuniyet şartı olarak sunulan makalede/makalelerde Üniversitenin ve ilgili enstitünün adı yazılır"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-c",
+          "alinti": "iki veya daha fazla doktora öğrencisinin isminin bulunduğu (a) ve (b) bentlerinde öngörülen yayın, diğer öğrencilerden feragat yazısı almak şartıyla, sadece bir doktora öğrencisinin mezuniyet şartı olarak kabul edilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-b",
+          "alinti": "Mezuniyet sonrasında doktora tezinden makale/makaleler üretilmesi durumunda da tezin yürütüldüğü enstitünün adı yazılır."
+        }
+      ],
+      "gerekce": {
+        "sart": "feragat yazısı koşulu ayrı maddede \"almalısınız\" diye yazıyor",
+        "kabul": "\"yayına kabul sonrası\" sözü DOI almış makaleyi anlatıyor; kabul yazısı tek başına yetmiyor, cümle DOI istiyor"
+      }
+    },
+    "yayinSarti.dr ankara-yonetmelik 27/3": {
+      "ozet": "Yayın şartının yanında, savunmadan önce tezinizden ürettiğiniz taslak makaleyi danışmanınıza teslim etmelisiniz. Tezinizden yayın yaptıysanız ya da bir dergiye gönderdiyseniz bundan muafsınız.",
+      "kosullar": [
+        "Danışmanınız, taslak makalenin bir dergiye gönderilmek için yeterli olduğunu onaylamalıdır.",
+        "2025-2026 eğitim-öğretim yılından önce kaydolduysanız bu kural size uygulanmaz. Önceki kural bu metinde yazmıyor; enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/3",
+          "alinti": "Öğrenci tezden yayın üretmiş ya da yayımlanmak üzere herhangi bir dergiye tezden üretilmiş bir yayın göndermiş ise taslak makale koşulundan muaf tutulur"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/3",
+          "alinti": "taslak makalenin dergiye gönderilmek üzere yeterli olduğu onayı"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz"
+        }
+      ]
+    },
+    "yayinSarti.dr ankara-yonetmelik 19/4": {
+      "ozet": "Mezun olmak için, tez konunuzla ilişkili Ar-Ge nitelikli bir projede en az bursiyer ya da araştırmacı olarak yer almış olmanız da gerekir.",
+      "kosullar": [
+        "Projede yer aldığınızı tez danışmanınız yazılı olarak beyan etmelidir.",
+        "Proje, Üniversitenin sahibi olduğu ya da katıldığı bir proje olmalıdır (TÜBİTAK, BAP, AB ve benzeri). Yürütücünün danışmanınız olması tercih edilir.",
+        "2025-2026 eğitim-öğretim yılından önce kaydolduysanız bu kural size uygulanmaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "19/4",
+          "alinti": "mezuniyet şartı olarak, tez danışmanının yazılı beyanı ile, tez konusu ile ilişkili olmak üzere"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz"
+        }
+      ]
+    },
+    "yayinSarti.dr ankara-yonetmelik GM1/2": {
+      "ozet": "Mezun olmak için alanınızda şunlardan birini yayımlamış olmalısınız: hakemli dergide bir makale, DOI numarası almış bir elektronik makale, bir kitap ya da bir kitap bölümü.",
+      "kosullar": [
+        "Dergi ulusal ya da uluslararası olabilir; makaleniz tek yazarlı ya da çok yazarlı olabilir.",
+        "Yeni kuraldaki dizin, ilk isim ve enstitü adı şartları bu yayında aranmaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM1/2",
+          "alinti": "Söz konusu öğrencilerin anılan yayınları, 27 nci maddenin ikinci fıkrasında belirtilen diğer şartlara tabi değildir"
+        }
+      ]
+    },
+    "yayinSarti.drl ankara-yonetmelik 27/2-a": "=yayinSarti.dr ankara-yonetmelik 27/2-a",
+    "yayinSarti.drl ankara-yonetmelik 27/2-b": "=yayinSarti.dr ankara-yonetmelik 27/2-b",
+    "yayinSarti.drl ankara-yonetmelik 27/3": "=yayinSarti.dr ankara-yonetmelik 27/3",
+    "yayinSarti.drl ankara-yonetmelik 19/4": "=yayinSarti.dr ankara-yonetmelik 19/4",
+    "yayinSarti.drl ankara-yonetmelik GM1/2": "=yayinSarti.dr ankara-yonetmelik GM1/2",
+    "benzerlik.yl ankara-sbe-tez-teslimi": {
+      "ozet": "Tezinizin Turnitin programındaki benzerlik oranı Senato kararına göre %10'u geçemez. Geçerse Sosyal Bilimler Enstitüsünde savunma jüriniz kurulmaz ve savunmaya alınmazsınız.",
+      "kosullar": [
+        "Savunmadan önce tezinizin 1 basılı ve 1 dijital nüshasını danışmanınıza teslim etmelisiniz; tezi Turnitin'e danışmanınız yükler.",
+        "Danışmanınız raporu ve imzaladığı Benzerlik Endeksi sayfasını CD'ye kaydedip size verir.",
+        "Kapak, iç sayfa, onay ve beyan sayfalarını enstitünün web sayfasındaki standarda göre hazırlamalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-sbe-benzerlik",
+          "madde": "duyuru",
+          "alinti": "benzerlik oranının %10’u aşması durumunda tez savunma jürisinin kurulmaması ve öğrencinin tez savunma sınavına alınmaması"
+        },
+        {
+          "kaynak": "ankara-sbe-tez-teslimi",
+          "madde": "2",
+          "alinti": "2- Tezin 1 adet basılı nüshası ile 1 adet dijital nüshası danışman öğretim üyesine teslim edilmelidir."
+        },
+        {
+          "kaynak": "ankara-sbe-tez-teslimi",
+          "madde": "3",
+          "alinti": "3-Tez danışmanı, hazırlanan tezin intihal yazılım program raporunu almak üzere Turnitin programına yüklemeli ve raporun 1 adet dijital nüshasını pdf formatlı olarak ve Turnitin raporunun en alt kısmında yer alan “Benzerlik Endeksi” sayfasını adı, soyadı, unvanını yazıp imzaladıktan sonra CD’ye kaydederek öğrenciye teslim etmelidir."
+        },
+        {
+          "kaynak": "ankara-sbe-tez-teslimi",
+          "madde": "1",
+          "alinti": "1-Tezin, Kapak, İç sayfa, Onay sayfası ve Beyân sayfası düzenlerinin Enstitümüzün web sayfasında yer alan standartta hazırlanması esastır."
+        }
+      ]
+    },
+    "benzerlik.dr ankara-sbe-tez-teslimi": {
+      "ozet": "Tezinizin Turnitin programındaki benzerlik oranı Senato kararına göre %10'u geçemez. Geçerse Sosyal Bilimler Enstitüsünde savunma jüriniz kurulmaz ve savunmaya alınmazsınız.",
+      "kosullar": [
+        "Savunmadan önce tezinizin 1 basılı ve 1 dijital nüshasını danışmanınıza teslim etmelisiniz; tezi Turnitin'e danışmanınız yükler.",
+        "Danışmanınız raporu ve imzaladığı Benzerlik Endeksi sayfasını CD'ye kaydedip size verir.",
+        "Kapak, iç sayfa, onay ve beyan sayfalarını enstitünün web sayfasındaki standarda göre hazırlamalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-sbe-benzerlik",
+          "madde": "duyuru",
+          "alinti": "benzerlik oranının %10’u aşması durumunda tez savunma jürisinin kurulmaması ve öğrencinin tez savunma sınavına alınmaması"
+        },
+        {
+          "kaynak": "ankara-sbe-tez-teslimi",
+          "madde": "2",
+          "alinti": "2- Tezin 1 adet basılı nüshası ile 1 adet dijital nüshası danışman öğretim üyesine teslim edilmelidir."
+        },
+        {
+          "kaynak": "ankara-sbe-tez-teslimi",
+          "madde": "3",
+          "alinti": "3-Tez danışmanı, hazırlanan tezin intihal yazılım program raporunu almak üzere Turnitin programına yüklemeli ve raporun 1 adet dijital nüshasını pdf formatlı olarak ve Turnitin raporunun en alt kısmında yer alan “Benzerlik Endeksi” sayfasını adı, soyadı, unvanını yazıp imzaladıktan sonra CD’ye kaydederek öğrenciye teslim etmelidir."
+        },
+        {
+          "kaynak": "ankara-sbe-tez-teslimi",
+          "madde": "1",
+          "alinti": "1-Tezin, Kapak, İç sayfa, Onay sayfası ve Beyân sayfası düzenlerinin Enstitümüzün web sayfasında yer alan standartta hazırlanması esastır."
+        }
+      ]
+    },
+    "benzerlik.drl ankara-sbe-tez-teslimi": "=benzerlik.dr ankara-sbe-tez-teslimi",
+    "teslimSavunma.yl ankara-yonetmelik 16/4": {
+      "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
+        "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
+        "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
+        "Jüri üyeleri tezinizde intihal saptarsa raporlar, karar verilmesi için enstitü yönetim kuruluna gönderilir.",
+        "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun.",
+        "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız. Anasanat dalındaysanız özgün çalışmanızı da jüri önünde ve halka açık olarak sunarsınız.",
+        "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir.",
+        "Üniversite içinden ya da dışından üye katılmadığı için jüri toplanamazsa on beş gün içinde yeni savunma tarihi belirlenir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/6",
+          "alinti": "(6) Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/1",
+          "alinti": "(1) Tezli yüksek lisans programında eğitim alan bir öğrenci, tezini ilgili enstitü kurulunun önerisi üzerine Senato tarafından onaylanan yazım kurallarına uygun biçimde yazar ve jüri önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/2",
+          "alinti": "Yüksek lisans tezinin savunulmasından önce öğrenci, tezin dijital kopyası ile birlikte istenen sayıda nüshasını ve tezden üretmiş olduğu taslak makaleyi tez danışmanına teslim eder."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/2",
+          "alinti": "Tez danışmanı, tezin yazım kurallarına uygun ve savunulabilir olduğuna ilişkin yazılı görüşü ve taslak makalenin dergiye gönderilmek üzere yeterli olduğu onayı ile birlikte anabilim/anasanat dalı akademik kurulu kararıyla belirlenmiş olan tez jüri önerisini, tez nüshalarını ve intihal yazılım programı raporunu anabilim/anasanat dalı başkanlığı aracılığıyla ilgili enstitüye gönderir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/2",
+          "alinti": "Jüri üyelerinin rapordaki verileri dikkate alarak yapacağı inceleme sonucunda intihal saptamaları durumunda gerekçesi ile birlikte karar verilmek üzere raporlar enstitü yönetim kuruluna gönderilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "6 ncı maddesiyle değiştirilen 16 ncı maddenin ikinci fıkrası, 8 inci maddesiyle değiştirilen 19 uncu maddenin dördüncü fıkrası, 12 nci maddesiyle değiştirilen 27 nci maddenin ikinci fıkrasının (a) ve (b) bentleri ile üçüncü fıkrası, 17 nci maddesiyle değiştirilen 35 inci maddenin ikinci fıkrası hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/4",
+          "alinti": "Tez savunma sınavı, tez çalışmasının sunumu ve bunu izleyen soru-cevap bölümlerinden oluşur. Anasanat dalı öğrencileri, tezlerini savunmanın yanı sıra özgün çalışmalarını/performanslarını da jüri üyeleri önünde ve halka açık olarak sunar."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Üniversite içinden en az bir ve Üniversite dışından en az bir jüri üyesinin katılımının sağlanamaması durumunda jüri toplanamaz ve on beş gün içerisinde yeni bir savunma tarihi belirlenir."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "\"başarısız bulunarak reddedilen\" sözü cümlede \"reddedilirse\" diye geçiyor"
+      }
+    },
+    "teslimSavunma.dr ankara-yonetmelik 27/6": {
+      "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ilişiğiniz kesilir.",
+      "kosullar": [
+        "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+        "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü savunmalısınız: önce sunar, sonra soruları yanıtlarsınız.",
+        "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
+        "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
+        "Jüri üyeleri tezinizde intihal saptarsa raporlar, karar verilmesi için enstitü yönetim kuruluna gönderilir.",
+        "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun.",
+        "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir.",
+        "Savunmadan önce yayın şartına da bakın: enstitünüze ve kayıt yılınıza göre değişir, ayrıntısı yayın şartı kartındadır."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/7",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/1",
+          "alinti": "(1) Doktora programındaki bir öğrenci, tezini ilgili enstitü kurulunun önerisi ile Senato tarafından onaylanan yazım kurallarına uygun biçimde yazar ve jüri önünde sözlü olarak savunur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/3",
+          "alinti": "Doktora tezinin savunulmasından önce öğrenci, tezin dijital kopyası ile birlikte istenen sayıda nüshasını ve tezden üretmiş olduğu taslak makaleyi tez danışmanına teslim eder."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/3",
+          "alinti": "Tez danışmanı, tezin yazım kurallarına uygun ve savunulabilir olduğuna ilişkin yazılı görüşü ve taslak makalenin dergiye gönderilmek üzere yeterli olduğu onayı ile birlikte anabilim/anasanat dalı akademik kurulu kararıyla belirlenmiş olan tez jüri önerisini, tez nüshalarını ve intihal yazılım programı raporunu anabilim/anasanat dalı başkanlığı aracılığıyla ilgili enstitüye gönderir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/3",
+          "alinti": "Jüri üyelerinin rapordaki verileri dikkate alarak yapacağı inceleme sonucunda intihal saptamaları durumunda gerekçesi ile birlikte karar verilmek üzere raporlar enstitü yönetim kuruluna gönderilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "6 ncı maddesiyle değiştirilen 16 ncı maddenin ikinci fıkrası, 8 inci maddesiyle değiştirilen 19 uncu maddenin dördüncü fıkrası, 12 nci maddesiyle değiştirilen 27 nci maddenin ikinci fıkrasının (a) ve (b) bentleri ile üçüncü fıkrası, 17 nci maddesiyle değiştirilen 35 inci maddenin ikinci fıkrası hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/6",
+          "alinti": "Tez savunma sınavı, tez çalışmasının sunumu ve bunu izleyen soru-cevap bölümünden oluşur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/6-c",
+          "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/4",
+          "alinti": "(4) Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-a",
+          "alinti": "yayımlandığı yıl Web of Science (All Databases) veya Scopus kapsamındaki dergilerde tez çalışmasından üretilen veya doktora eğitimi alınan alanda hazırlanan bir özgün araştırma/derleme makalesinin veya TR-Dizinde taranan dergilerde iki özgün araştırma/derleme makalesinin yayımlanmış olması gerekir."
+        }
+      ],
+      "gerekce": {
+        "basarisiz": "\"başarısız bulunarak reddedilen\" sözü cümlede \"reddedilirse\" diye geçiyor"
+      }
+    },
+    "teslimSavunma.drl ankara-yonetmelik 27/6": "=teslimSavunma.dr ankara-yonetmelik 27/6",
+    "juri.yl ankara-yonetmelik 16/3": {
+      "ozet": "Jüriniz, danışmanınız dahil üç ya da beş öğretim üyesinden oluşur; en az biri Üniversite dışındandır.",
+      "kosullar": [
+        "Üniversite içinden ya da dışından asıl bir üye katılamazsa yerine aynı taraftan belirlenmiş yedek üye girer.",
+        "Üniversite içinden ve dışından en az birer üyenin katılması sağlanamazsa jüri toplanamaz ve on beş gün içinde yeni savunma tarihi belirlenir.",
+        "Jüri üç kişiyse ikinci (eş) danışmanınız jüri üyesi olamaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Asıl jüri ile beraber Üniversite içinden ve dışından birer öğretim üyesi yedek jüri olarak belirlenir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Jüri; Üniversite içinden asıl jüri üyelerinden biri katılamadığında Üniversite içinden belirlenen yedek jüri üyesinin, Üniversite dışından asıl jüri üyesinin katılamaması durumunda da Üniversite dışından atanan yedek jüri üyesinin katılımı ile toplanır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Üniversite içinden en az bir ve Üniversite dışından en az bir jüri üyesinin katılımının sağlanamaması durumunda jüri toplanamaz ve on beş gün içerisinde yeni bir savunma tarihi belirlenir. Jürinin üç kişiden oluşması durumunda ikinci/eş tez danışmanı jüri üyesi olamaz."
+        }
+      ]
+    },
+    "juri.dr ankara-yonetmelik 27/5": {
+      "ozet": "Jüriniz, danışmanınız dahil beş öğretim üyesinden oluşur; üçü tez izleme komitenizdendir, en az ikisi Üniversite dışındandır.",
+      "kosullar": [
+        "Danışmanınızın oy hakkı olup olmadığına yönetim kurulu karar verir; oy hakkı yoksa jüri altı öğretim üyesinden oluşur.",
+        "Üniversite içinden ya da dışından asıl bir üye katılamazsa yerine aynı taraftan belirlenmiş yedek üye girer.",
+        "Üniversite içinden ve dışından en az birer üyenin katılması sağlanamazsa jüri toplanamaz ve on beş gün içinde yeni savunma tarihi belirlenir.",
+        "Varsa ikinci (eş) danışmanınız jüride oy hakkı olmadan yer alabilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/5",
+          "alinti": "Asıl jüri ile beraber Üniversite içinden ve dışından birer öğretim üyesi yedek jüri olarak belirlenir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/5",
+          "alinti": "Jüri; Üniversite içinden asıl jüri üyelerinden biri katılamadığında Üniversite içinden belirlenen yedek jüri üyesinin, Üniversite dışından asıl jüri üyesinin katılamaması durumunda da Üniversite dışından atanan yedek jüri üyesinin katılımı ile toplanır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/5",
+          "alinti": "Üniversite içinden en az bir ve Üniversite dışından en az bir jüri üyesinin katılımının sağlanamaması durumunda jüri toplanamaz ve on beş gün içerisinde yeni bir savunma tarihi belirlenir. Varsa ikinci/eş tez danışmanı oy hakkı olmaksızın jüride yer alabilir. Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+        }
+      ]
+    },
+    "juri.drl ankara-yonetmelik 27/5": "=juri.dr ankara-yonetmelik 27/5",
+    "duzeltme.yl ankara-yonetmelik 16/7": {
+      "ozet": "Jüri düzeltme isterse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu savunmada da başarısız olursanız ilişiğiniz kesilir.",
+      "kosullar": [
+        "Düzelttiğiniz tez için yeni bir intihal yazılım programı raporu almalısınız.",
+        "2025-2026'da ya da sonra kaydolduysanız düzeltilmiş tezin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
+        "Zorunlu nedenlerle aynı jüri kurulamazsa enstitü yönetim kurulunun oluşturduğu yeni jüri önünde savunursunuz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/7",
+          "alinti": "Bu savunma sınavı sonunda da başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/7",
+          "alinti": "Zorunlu nedenlerle aynı jürinin oluşturulamaması durumunda anabilim/anasanat dalı akademik kurulunun önerisi ile enstitü yönetim kurulunca farklı jüri üyeleri görevlendirilmek suretiyle oluşturulan yeni jüri önünde savunma sınavı yapılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/2",
+          "alinti": "Düzeltme verilen tezlerde ise öğrenci, tezini tamamlayarak düzeltilmiş dijital kopyası ile birlikte istenen sayıda nüshasını tez danışmanına teslim eder."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "6 ncı maddesiyle değiştirilen 16 ncı maddenin ikinci fıkrası, 8 inci maddesiyle değiştirilen 19 uncu maddenin dördüncü fıkrası, 12 nci maddesiyle değiştirilen 27 nci maddenin ikinci fıkrasının (a) ve (b) bentleri ile üçüncü fıkrası, 17 nci maddesiyle değiştirilen 35 inci maddenin ikinci fıkrası hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz."
+        }
+      ],
+      "gerekce": {
+        "muaf": "geçiş hükmü cümlede \"2025-2026'da ya da sonra kaydolduysanız\" diye yazıyor"
+      }
+    },
+    "duzeltme.dr ankara-yonetmelik 27/7": {
+      "ozet": "Jüri düzeltme isterse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Yine başarısız olur ya da haklı ve geçerli mazeretiniz olmadan sınava girmezseniz ilişiğiniz kesilir.",
+      "kosullar": [
+        "Düzelttiğiniz tez için yeni bir intihal yazılım programı raporu almalısınız.",
+        "2025-2026'da ya da sonra kaydolduysanız düzeltilmiş tezin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
+        "Zorunlu nedenlerle aynı jüri kurulamazsa enstitü yönetim kurulunun oluşturduğu yeni jüri önünde savunursunuz."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/7",
+          "alinti": "Bu savunma sınavı sonunda da başarısız bulunan veya haklı ve geçerli bir mazereti olmaksızın savunma sınavına girmeyen öğrencinin Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/7",
+          "alinti": "Zorunlu nedenlerle aynı jürinin oluşturulamaması durumunda anabilim/anasanat dalı akademik kurulunun önerisi ile enstitü yönetim kurulunca farklı jüri üyeleri görevlendirilmek suretiyle oluşturulan yeni jüri önünde savunma sınavı yapılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/3",
+          "alinti": "Düzeltme verilen tezlerde ise öğrenci, tezini tamamlayarak düzeltilmiş dijital kopyası ile birlikte istenen sayıda nüshasını tez danışmanına teslim eder."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "GM2/1",
+          "alinti": "6 ncı maddesiyle değiştirilen 16 ncı maddenin ikinci fıkrası, 8 inci maddesiyle değiştirilen 19 uncu maddenin dördüncü fıkrası, 12 nci maddesiyle değiştirilen 27 nci maddenin ikinci fıkrasının (a) ve (b) bentleri ile üçüncü fıkrası, 17 nci maddesiyle değiştirilen 35 inci maddenin ikinci fıkrası hükümleri 2025-2026 eğitim-öğretim yılı öncesinde kayıt yaptırmış olan öğrenciler hakkında uygulanmaz."
+        }
+      ],
+      "gerekce": {
+        "muaf": "geçiş hükmü cümlede \"2025-2026'da ya da sonra kaydolduysanız\" diye yazıyor"
+      }
+    },
+    "duzeltme.drl ankara-yonetmelik 27/7": "=duzeltme.dr ankara-yonetmelik 27/7",
+    "savunmaSonrasi.yl ankara-yonetmelik 17/1": {
+      "ozet": "Savunmaya girdiğiniz tarihten itibaren bir ay içinde tezinizin ciltlenmiş en az üç nüshasını ve dijital kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "İsterseniz enstitü yönetim kurulu teslim süresini en çok bir ay daha uzatabilir.",
+        "Teziniz, enstitünün tez yazım kılavuzundaki şekil şartlarına uygun bulunmalıdır.",
+        "Bu şartları yerine getirene kadar geçici mezuniyet belgenizi ve diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Tezin onay sayfasında danışmanınızın ve öteki jüri üyelerinin ıslak imzası bulunmalıdır; tezi başarısız bulan üyeler de imzalar.",
+        "Öteki şartlar da tamamsa mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği gündür.",
+        "Teziniz, tesliminden sonra üç ay içinde araştırmacıların yararlanması için dijital olarak Yükseköğretim Kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "17/1",
+          "alinti": "Enstitü yönetim kurulu, talep edilmesi durumunda teslim süresini en fazla bir ay daha uzatabilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "17/1",
+          "alinti": "tezi enstitünün tez yazım kılavuzunda belirtilen şekil şartları yönünden uygun bulunan"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "17/1",
+          "alinti": "Bu şartları yerine getirmeyen öğrenci, şartları yerine getirinceye kadar geçici mezuniyet belgesini ve diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması durumunda Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/8",
+          "alinti": "Kabul edilen tezlerde, tezin kabul/onay sayfasında tez danışmanının ve diğer jüri üyelerinin isimleri ve ıslak imzaları bulunur. Oy çokluğu ile kabul edilen tezlerde, tezi başarısız bulan jüri üyesi/üyeleri de kabul/onay sayfasını imzalar."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "17/2",
+          "alinti": "Mezuniyet için gerekli diğer şartları da sağlamak kaydıyla, mezuniyet tarihi tezin savunma sınavı jürisi tarafından imzalı nüshasının ilgili enstitüye teslim edildiği tarihtir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "17/3",
+          "alinti": "ezin tesliminden itibaren üç ay içinde yüksek lisans tezinin bir nüshası dijital olarak, bilimsel araştırma ve çalışmaların hizmetine sunulmak üzere enstitü tarafından Yükseköğretim Kurulu Başkanlığına gönderilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "öteki koşullar cümlede \"öteki şartlar da tamamsa\" diye yazıyor"
+      }
+    },
+    "savunmaSonrasi.dr ankara-yonetmelik 28/1": {
+      "ozet": "Savunmaya girdiğiniz tarihten itibaren bir ay içinde tezinizin ciltlenmiş en az üç nüshasını ve dijital kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "kosullar": [
+        "İsterseniz enstitü yönetim kurulu teslim süresini en çok bir ay daha uzatabilir.",
+        "Teziniz, enstitünün tez yazım kılavuzundaki şekil şartlarına uygun bulunmalıdır.",
+        "Bu şartları yerine getirene kadar geçici mezuniyet belgenizi ve diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Tezin onay sayfasında danışmanınızın ve öteki jüri üyelerinin ıslak imzası bulunmalıdır; tezi başarısız bulan üyeler de imzalar.",
+        "Öteki şartlar da tamamsa mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği gündür.",
+        "Teziniz, tesliminden sonra üç ay içinde araştırmacıların yararlanması için dijital olarak Yükseköğretim Kuruluna gönderilir."
+      ],
+      "sonuc": "ilisik-kesilir",
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "28/1",
+          "alinti": "Enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "28/1",
+          "alinti": "tezi enstitünün tez yazım kılavuzunda belirtilen şekil şartları yönünden uygun bulunan"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "28/1",
+          "alinti": "Bu şartları yerine getirmeyen öğrenci, şartları yerine getirinceye kadar geçici mezuniyet belgesini ve diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması durumunda Üniversite ile ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/8",
+          "alinti": "Kabul edilen tezlerde, tezin kabul/onay sayfasında tez danışmanının ve diğer jüri üyelerinin isimleri ve ıslak imzaları bulunur. Oy çokluğu ile kabul edilen tezlerde, tezi başarısız bulan jüri üyesi/üyeleri de kabul/onay sayfasını imzalar."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "28/2",
+          "alinti": "Mezuniyet için gerekli diğer şartları da sağlamak kaydıyla, mezuniyet tarihi, tezin savunma sınavı jürisi tarafından imzalı nüshasının ilgili enstitüye teslim edildiği tarihtir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "28/3",
+          "alinti": "ezin tesliminden itibaren üç ay içinde doktora tezinin dijital kopyası, bilimsel araştırma ve çalışmaların hizmetine sunulmak üzere Yükseköğretim Kurulu Başkanlığına gönderilir."
+        }
+      ],
+      "gerekce": {
+        "sart": "öteki koşullar cümlede \"öteki şartlar da tamamsa\" diye yazıyor"
+      }
+    },
+    "savunmaSonrasi.drl ankara-yonetmelik 28/1": "=savunmaSonrasi.dr ankara-yonetmelik 28/1",
+    "yapayZeka.yl ankara-yz-yonergesi 7/1-b": {
+      "ozet": "Tez, tez önerisi, seminer ve ödevlerinizde üretken yapay zekâ kullandıysanız bunu Beyan ve Doğrulama Formu ile beyan etmek zorundasınız; dil düzeltme, çeviri ve öğrenme desteği de buna girer.",
+      "kosullar": [
+        "Formda aracın adını, sürümünü, kullanım tarihini, hangi aşamada ve amaçla kullandığınızı, çıktıları nasıl doğruladığınızı ve katkı verdiği bölümleri yazarsınız.",
+        "Literatür tarama, kaynak özetleme, yöntem önerisi, kod, veri analizi, şekil ve sunum için aldığınız desteği de beyan etmelisiniz.",
+        "Doğru kullanımdan ve beyandan siz sorumlusunuz; aykırılık, niteliğine göre disiplin, ceza ve tazminat sorumluluğu doğurabilir.",
+        "Yapay zekâyı kurallara aykırı kullandığınız inceleme sonunda tespit edilirse çalışmanız başarılı sayılamaz.",
+        "Denetimde, Üniversitenin belirleyip internet sitesinde duyurduğu tespit araçlarının kullanılması esastır; aracın raporu tek başına kanıt sayılamaz.",
+        "Raporda ciddi bulgu çıkarsa yazılı, sözlü ya da her iki yolla açıklamanız istenir; taslak ve sürüm geçmişiniz incelenebilir, mülakat yapılabilir.",
+        "Yönergeden önce başlayıp bitmemiş çalışmalarınıza da, geldikleri aşamadan itibaren bu kurallar uygulanır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "4/1-ç",
+          "alinti": "ç) Lisansüstü Çalışma: Ankara Üniversitesine bağlı eğitim ve öğretim veren enstitülerde yürütülen tezli ve tezsiz yüksek lisans, doktora ve sanatta yeterlik programlarında hazırlanan tez önerileri ve tezleri, seminerleri, dönem projeleri ve ödevleri"
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/1-a",
+          "alinti": "a) Basit düzeyde kullanım: Dil bilgisi, yazım, imla ve anlatım kontrolü; biçimsel düzenleme, başlıklandırma veya akış önerisi; çeviri veya çeviri kalitesini iyileştirme; kavram açıklama, okuma kolaylaştırma veya öğrenme desteği."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/1-b",
+          "alinti": "b) Üst düzeyde kullanım: Literatür taraması stratejisi, anahtar kelime veya veri tabanı önerisi; araştırma problemi, soru veya hipotez geliştirmeye destek; kaynak önerisi, bibliyografik bilgi veya atıf biçimlendirme; kaynak özetleme, makale karşılaştırma veya kuramsal çerçeve desteği; bölüm düzenleme desteği;"
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/1-b",
+          "alinti": "yöntem tasarımı, ölçme aracı veya veri toplama planı önerisi; kodlama, yazılım geliştirme veya analiz kodu önerisi; veri analizi, istatistiksel yorum veya nitel kodlama desteği; şekil, tablo, grafik, görsel veya sunum materyali oluşturma."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/2",
+          "alinti": "(2) Lisansüstü çalışmalarda, birinci fıkrada öngörülen basit ve üst düzeyde kullanımlar; bilginin doğruluğu ve doğrulanabilirliği, kaynakların güvenilirliği, akademik dürüstlük ve intihal, veri gizliliği ve güvenliği, algoritmik önyargı, telif hakkı ve kullanım sürecinde şeffaflık gibi yönlerden çeşitli riskler taşıdığından, Yönerge’nin 7. maddesinin birinci fıkrasının (b) bendi uyarınca beyan zorunluluğuna tabi olup; beyanda bulunulmaksızın yapılan bu tür kullanımlar sorumluluğa yol açar."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "7/1-b",
+          "alinti": "Bu beyanda; kullanılan yapay zekâ aracının adı, sürümü ve kullanım tarihi; hangi araştırma aşamasında ve hangi amaçla kullanıldığı; çıktıların nasıl doğrulandığı ve çalışmanın hangi bölümlerine katkı sağladığı, Yönerge’ye ekli Beyan ve Doğrulama Formu doldurularak belirtilir."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "8/2",
+          "alinti": "Yapay zekâ tabanlı tespit/denetim araçlarından alınan raporlar/değerlendirmeler, yapay zekânın usulsüz kullanıldığına ilişkin olarak tek başına kanıt sayılamaz."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "8/3",
+          "alinti": "(3) Yapay zekâ tabanlı tespit/denetim araçlarının sonuçlarının usulsüz kullanım yönünde ciddi bir bulgu içermesi hâlinde; ilgili öğrenciden yazılı ve/veya sözlü olarak açıklamada bulunması istenir, gerektiğinde çalışmanın taslak ve sürüm geçmişi incelenir ve ihtiyaç duyulması durumunda öğrenciyle ayrıca mülakat yapılabilir."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "9/1",
+          "alinti": "(1) Lisansüstü çalışmalarda üretken yapay zekâ araçlarının usulüne uygun biçimde kullanılmasından ve bu kullanımın beyan edilmesinden, lisansüstü programa kayıtlı öğrenci sorumludur."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "9/1",
+          "alinti": "üretken yapay zekâ araçlarını usulüne uygun biçimde kullanmaması ve/veya bu kullanımını usulüne uygun biçimde beyan etmemesi, fiilin niteliğine göre, öğrencinin disiplin, ceza ve tazminat sorumluluğuna yol açabilir."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "9/1",
+          "alinti": "Lisansüstü çalışmasında üretken yapay zekâ araçlarını mevzuata uygun biçimde kullanmadığı, bu Yönerge’nin 8. maddesinin üçüncü fıkrasına göre tespit edilen öğrencinin söz konusu çalışması başarılı olarak değerlendirilemez."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "GM1",
+          "alinti": "(1) Bu Yönerge’nin yürürlüğe girdiği tarihten önce başlamış olup henüz tamamlanmamış lisansüstü çalışmalar hakkında, çalışmanın geldiği aşama dikkate alınmak suretiyle, çalışmanın geldiği aşamadan itibaren bu Yönerge hükümleri uygulanır."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "8/2",
+          "alinti": "Yapay zekâ tabanlı tespit/denetim araçlarından yararlanılması durumunda; söz konusu denetimin, kullanılması Üniversite tarafından uygun görülerek belirlenen ve Üniversite’nin ve ilgili birimlerinin resmî internet sitesinde duyurulan yapay zekâ tabanlı tespit/denetim araçlarıyla yapılması esastır."
+        }
+      ]
+    },
+    "yapayZeka.yl ankara-yz-yonergesi 6/3-f": {
+      "ozet": "Çalışmanızın tamamını ya da özgün bilimsel katkı gerektiren bölümlerini büyük ölçüde yapay zekâya ürettirmeniz yasaktır. Yasak bir kullanımı beyan etmeniz sizi sorumluluktan kurtarmaz.",
+      "kosullar": [
+        "Sahte kaynak üretmek; var olmayan eser, mevzuat, karar ya da atıflara yer vermek yasaktır.",
+        "Uydurma veri, görüşme, anket ya da veri seti ürettirip gerçek veri gibi sunmak yasaktır.",
+        "Danışmanı, jüriyi ya da etik kurul sürecini yapay zekâ çıktılarıyla yanıltmak yasaktır.",
+        "Yapay zekâyı benzerliği azaltmak, intihali gizlemek ya da tespit araçlarını aşmak için kullanmak yasaktır.",
+        "Gizli, kişisel, hassas ya da yayımlanmamış veriyi yetkisiz olarak kamuya açık yapay zekâ sistemlerine yüklemek yasaktır.",
+        "Kişisel verileri, etik kurul belgelerini, gizli ya da yayımlanmamış bilgileri ve araştırma verilerini bu sistemlere yükleyemez, onlarla işleyemezsiniz.",
+        "Kişisel veri ve telifli ya da sözleşmeyle korunan içerik barındırmayan anonimleştirilmiş bölümler bu yükleme yasağının dışındadır.",
+        "Gizliliği, kişisel verileri ve fikrî mülkiyet haklarını koruyacak önlemleri almalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/3",
+          "alinti": "a) Sahte kaynak üretme, b) Var olmayan eser, mevzuat, karar ya da atıflara yer verme, c) Gerçek veri gibi sunulmak üzere uydurma veri, görüşme/anket/veri seti ürettirme, ç) Jüri, danışman, etik kurul süreçlerini yapay zekâ çıktılarıyla yanıltma"
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/3",
+          "alinti": "d) Benzerlik azaltma, intihali gizleme veya tespit araçlarını aşma, e) Gizli, kişisel, hassas veya yayımlanmamış veriyi yetkisiz olarak kamuya açık üretken yapay zekâ sistemlerine yükleme, f) Çalışmanın tamamını veya özgün bilimsel katkı gerektiren bölümlerini büyük ölçüde yapay zekâ araçlarıyla üretme."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "7/1-c",
+          "alinti": "c) Lisansüstü çalışmalarda üretken yapay zekâ araçlarının kullanımında, gizliliğin sağlanması ile kişisel veriler ve fikrî mülkiyet haklarının korunmasına yönelik tedbirler alınır."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "7/1-ç",
+          "alinti": "ç) Öğrenciler, danışmanlar, tez izleme komitesi, jüri üyeleri ve ilgili akademik ve idari personel; kişisel veriler, etik kurul belgeleri, gizli/yayımlanmamış bilgi ve araştırma verilerini kamuya açık üretken yapay zekâ sistemlerine yükleyemez ve bu içerikler söz konusu sistemlerle işlenemez. Ancak kişisel veri ile üçüncü kişilere ait telifli veya sözleşmeyle korunan içerik barındırmayan anonimleştirilmiş bölümler bu hükmün kapsamı dışındadır."
+        }
+      ]
+    },
+    "yapayZeka.dr ankara-yz-yonergesi 7/1-b": {
+      "ozet": "Tez, tez önerisi, seminer ve ödevlerinizde üretken yapay zekâ kullandıysanız bunu Beyan ve Doğrulama Formu ile beyan etmek zorundasınız; dil düzeltme, çeviri ve öğrenme desteği de buna girer.",
+      "kosullar": [
+        "Formda aracın adını, sürümünü, kullanım tarihini, hangi aşamada ve amaçla kullandığınızı, çıktıları nasıl doğruladığınızı ve katkı verdiği bölümleri yazarsınız.",
+        "Literatür tarama, kaynak özetleme, yöntem önerisi, kod, veri analizi, şekil ve sunum için aldığınız desteği de beyan etmelisiniz.",
+        "Doğru kullanımdan ve beyandan siz sorumlusunuz; aykırılık, niteliğine göre disiplin, ceza ve tazminat sorumluluğu doğurabilir.",
+        "Yapay zekâyı kurallara aykırı kullandığınız inceleme sonunda tespit edilirse çalışmanız başarılı sayılamaz.",
+        "Denetimde, Üniversitenin belirleyip internet sitesinde duyurduğu tespit araçlarının kullanılması esastır; aracın raporu tek başına kanıt sayılamaz.",
+        "Raporda ciddi bulgu çıkarsa yazılı, sözlü ya da her iki yolla açıklamanız istenir; taslak ve sürüm geçmişiniz incelenebilir, mülakat yapılabilir.",
+        "Yönergeden önce başlayıp bitmemiş çalışmalarınıza da, geldikleri aşamadan itibaren bu kurallar uygulanır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "4/1-ç",
+          "alinti": "ç) Lisansüstü Çalışma: Ankara Üniversitesine bağlı eğitim ve öğretim veren enstitülerde yürütülen tezli ve tezsiz yüksek lisans, doktora ve sanatta yeterlik programlarında hazırlanan tez önerileri ve tezleri, seminerleri, dönem projeleri ve ödevleri"
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/1-a",
+          "alinti": "a) Basit düzeyde kullanım: Dil bilgisi, yazım, imla ve anlatım kontrolü; biçimsel düzenleme, başlıklandırma veya akış önerisi; çeviri veya çeviri kalitesini iyileştirme; kavram açıklama, okuma kolaylaştırma veya öğrenme desteği."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/1-b",
+          "alinti": "b) Üst düzeyde kullanım: Literatür taraması stratejisi, anahtar kelime veya veri tabanı önerisi; araştırma problemi, soru veya hipotez geliştirmeye destek; kaynak önerisi, bibliyografik bilgi veya atıf biçimlendirme; kaynak özetleme, makale karşılaştırma veya kuramsal çerçeve desteği; bölüm düzenleme desteği;"
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/1-b",
+          "alinti": "yöntem tasarımı, ölçme aracı veya veri toplama planı önerisi; kodlama, yazılım geliştirme veya analiz kodu önerisi; veri analizi, istatistiksel yorum veya nitel kodlama desteği; şekil, tablo, grafik, görsel veya sunum materyali oluşturma."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/2",
+          "alinti": "(2) Lisansüstü çalışmalarda, birinci fıkrada öngörülen basit ve üst düzeyde kullanımlar; bilginin doğruluğu ve doğrulanabilirliği, kaynakların güvenilirliği, akademik dürüstlük ve intihal, veri gizliliği ve güvenliği, algoritmik önyargı, telif hakkı ve kullanım sürecinde şeffaflık gibi yönlerden çeşitli riskler taşıdığından, Yönerge’nin 7. maddesinin birinci fıkrasının (b) bendi uyarınca beyan zorunluluğuna tabi olup; beyanda bulunulmaksızın yapılan bu tür kullanımlar sorumluluğa yol açar."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "7/1-b",
+          "alinti": "Bu beyanda; kullanılan yapay zekâ aracının adı, sürümü ve kullanım tarihi; hangi araştırma aşamasında ve hangi amaçla kullanıldığı; çıktıların nasıl doğrulandığı ve çalışmanın hangi bölümlerine katkı sağladığı, Yönerge’ye ekli Beyan ve Doğrulama Formu doldurularak belirtilir."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "8/2",
+          "alinti": "Yapay zekâ tabanlı tespit/denetim araçlarından alınan raporlar/değerlendirmeler, yapay zekânın usulsüz kullanıldığına ilişkin olarak tek başına kanıt sayılamaz."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "8/3",
+          "alinti": "(3) Yapay zekâ tabanlı tespit/denetim araçlarının sonuçlarının usulsüz kullanım yönünde ciddi bir bulgu içermesi hâlinde; ilgili öğrenciden yazılı ve/veya sözlü olarak açıklamada bulunması istenir, gerektiğinde çalışmanın taslak ve sürüm geçmişi incelenir ve ihtiyaç duyulması durumunda öğrenciyle ayrıca mülakat yapılabilir."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "9/1",
+          "alinti": "(1) Lisansüstü çalışmalarda üretken yapay zekâ araçlarının usulüne uygun biçimde kullanılmasından ve bu kullanımın beyan edilmesinden, lisansüstü programa kayıtlı öğrenci sorumludur."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "9/1",
+          "alinti": "üretken yapay zekâ araçlarını usulüne uygun biçimde kullanmaması ve/veya bu kullanımını usulüne uygun biçimde beyan etmemesi, fiilin niteliğine göre, öğrencinin disiplin, ceza ve tazminat sorumluluğuna yol açabilir."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "9/1",
+          "alinti": "Lisansüstü çalışmasında üretken yapay zekâ araçlarını mevzuata uygun biçimde kullanmadığı, bu Yönerge’nin 8. maddesinin üçüncü fıkrasına göre tespit edilen öğrencinin söz konusu çalışması başarılı olarak değerlendirilemez."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "GM1",
+          "alinti": "(1) Bu Yönerge’nin yürürlüğe girdiği tarihten önce başlamış olup henüz tamamlanmamış lisansüstü çalışmalar hakkında, çalışmanın geldiği aşama dikkate alınmak suretiyle, çalışmanın geldiği aşamadan itibaren bu Yönerge hükümleri uygulanır."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "8/2",
+          "alinti": "Yapay zekâ tabanlı tespit/denetim araçlarından yararlanılması durumunda; söz konusu denetimin, kullanılması Üniversite tarafından uygun görülerek belirlenen ve Üniversite’nin ve ilgili birimlerinin resmî internet sitesinde duyurulan yapay zekâ tabanlı tespit/denetim araçlarıyla yapılması esastır."
+        }
+      ]
+    },
+    "yapayZeka.dr ankara-yz-yonergesi 6/3-f": {
+      "ozet": "Çalışmanızın tamamını ya da özgün bilimsel katkı gerektiren bölümlerini büyük ölçüde yapay zekâya ürettirmeniz yasaktır. Yasak bir kullanımı beyan etmeniz sizi sorumluluktan kurtarmaz.",
+      "kosullar": [
+        "Sahte kaynak üretmek; var olmayan eser, mevzuat, karar ya da atıflara yer vermek yasaktır.",
+        "Uydurma veri, görüşme, anket ya da veri seti ürettirip gerçek veri gibi sunmak yasaktır.",
+        "Danışmanı, jüriyi ya da etik kurul sürecini yapay zekâ çıktılarıyla yanıltmak yasaktır.",
+        "Yapay zekâyı benzerliği azaltmak, intihali gizlemek ya da tespit araçlarını aşmak için kullanmak yasaktır.",
+        "Gizli, kişisel, hassas ya da yayımlanmamış veriyi yetkisiz olarak kamuya açık yapay zekâ sistemlerine yüklemek yasaktır.",
+        "Kişisel verileri, etik kurul belgelerini, gizli ya da yayımlanmamış bilgileri ve araştırma verilerini bu sistemlere yükleyemez, onlarla işleyemezsiniz.",
+        "Kişisel veri ve telifli ya da sözleşmeyle korunan içerik barındırmayan anonimleştirilmiş bölümler bu yükleme yasağının dışındadır.",
+        "Gizliliği, kişisel verileri ve fikrî mülkiyet haklarını koruyacak önlemleri almalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/3",
+          "alinti": "a) Sahte kaynak üretme, b) Var olmayan eser, mevzuat, karar ya da atıflara yer verme, c) Gerçek veri gibi sunulmak üzere uydurma veri, görüşme/anket/veri seti ürettirme, ç) Jüri, danışman, etik kurul süreçlerini yapay zekâ çıktılarıyla yanıltma"
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "6/3",
+          "alinti": "d) Benzerlik azaltma, intihali gizleme veya tespit araçlarını aşma, e) Gizli, kişisel, hassas veya yayımlanmamış veriyi yetkisiz olarak kamuya açık üretken yapay zekâ sistemlerine yükleme, f) Çalışmanın tamamını veya özgün bilimsel katkı gerektiren bölümlerini büyük ölçüde yapay zekâ araçlarıyla üretme."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "7/1-c",
+          "alinti": "c) Lisansüstü çalışmalarda üretken yapay zekâ araçlarının kullanımında, gizliliğin sağlanması ile kişisel veriler ve fikrî mülkiyet haklarının korunmasına yönelik tedbirler alınır."
+        },
+        {
+          "kaynak": "ankara-yz-yonergesi",
+          "madde": "7/1-ç",
+          "alinti": "ç) Öğrenciler, danışmanlar, tez izleme komitesi, jüri üyeleri ve ilgili akademik ve idari personel; kişisel veriler, etik kurul belgeleri, gizli/yayımlanmamış bilgi ve araştırma verilerini kamuya açık üretken yapay zekâ sistemlerine yükleyemez ve bu içerikler söz konusu sistemlerle işlenemez. Ancak kişisel veri ile üçüncü kişilere ait telifli veya sözleşmeyle korunan içerik barındırmayan anonimleştirilmiş bölümler bu hükmün kapsamı dışındadır."
+        }
+      ]
+    },
+    "yapayZeka.drl ankara-yz-yonergesi 7/1-b": "=yapayZeka.dr ankara-yz-yonergesi 7/1-b",
+    "yapayZeka.drl ankara-yz-yonergesi 6/3-f": "=yapayZeka.dr ankara-yz-yonergesi 6/3-f",
+    "kayitDondurma.yl ankara-yonetmelik 43/2": {
+      "ozet": "Haklı ve geçerli bir nedeniniz varsa öğrencilik haklarınız yüksek lisans süresi içinde en çok iki yarıyıl saklı tutulabilir. Bu sürenin azami süreden sayılıp sayılmadığı bu maddede yazmıyor; enstitünüze sorun.",
+      "kosullar": [
+        "Kayıt, devam, uygulama ya da sınav yükümlülüğünüzü yerine getiremiyorsanız kanıtlayıcı belgelerle başvurmalısınız; kararı enstitü yönetim kurulu verir.",
+        "Hangi nedenlerin haklı ve geçerli sayılacağını Senato belirler.",
+        "Haklı ve geçerli bir nedeniniz olmadan kaydınızı art arda iki dönem yenilemezseniz ilişiğiniz kesilir.",
+        "Tez aşamasında haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl başarısız sayılırsınız. Bu süre program sürenize sayılır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "43/1",
+          "alinti": "(1) Kayıt, devam, uygulama ve sınav gibi yükümlülüklerinden herhangi birini yerine getiremeyen öğrencinin hakları, kanıtlayıcı belgelerle yaptığı başvurusu üzerine Senato tarafından belirlenen haklı ve geçerli nedenler çerçevesinde değerlendirilerek, enstitü yönetim kurulu kararıyla saklı tutulur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-c",
+          "alinti": "c) Senato tarafından belirlenen esaslara göre haklı ve geçerli bir nedeni olmadan aynı programda kayıt yenileme işlemini art arda iki dönem yerine getirmeyen öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "(3) Senato tarafından belirlenen haklı ve geçerli bir nedeni olmadan bir yarıyıl kaydını yenilemeyen öğrenciler, o yarıyıl ders seçemezler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Tez aşamasında ise tez danışmanı/tez izleme komitesi tarafından o yarıyıl değerlendirme dışı bırakılarak başarısız sayılırlar."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Bu durumlarda geçen süreler, programın içinde değerlendirilir."
+        }
+      ]
+    },
+    "kayitDondurma.dr ankara-yonetmelik 43/2": {
+      "ozet": "Haklı ve geçerli bir nedeniniz varsa öğrencilik haklarınız doktora süresi içinde en çok dört yarıyıl saklı tutulabilir. Bu sürenin azami süreden sayılıp sayılmadığı bu maddede yazmıyor; enstitünüze sorun.",
+      "kosullar": [
+        "Kayıt, devam, uygulama ya da sınav yükümlülüğünüzü yerine getiremiyorsanız kanıtlayıcı belgelerle başvurmalısınız; kararı enstitü yönetim kurulu verir.",
+        "Hangi nedenlerin haklı ve geçerli sayılacağını Senato belirler.",
+        "Haklı ve geçerli bir nedeniniz olmadan kaydınızı art arda iki dönem yenilemezseniz ilişiğiniz kesilir.",
+        "Tez aşamasında haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl başarısız sayılırsınız. Bu süre program sürenize sayılır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "43/1",
+          "alinti": "(1) Kayıt, devam, uygulama ve sınav gibi yükümlülüklerinden herhangi birini yerine getiremeyen öğrencinin hakları, kanıtlayıcı belgelerle yaptığı başvurusu üzerine Senato tarafından belirlenen haklı ve geçerli nedenler çerçevesinde değerlendirilerek, enstitü yönetim kurulu kararıyla saklı tutulur."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1-c",
+          "alinti": "c) Senato tarafından belirlenen esaslara göre haklı ve geçerli bir nedeni olmadan aynı programda kayıt yenileme işlemini art arda iki dönem yerine getirmeyen öğrencilerin,"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "45/1",
+          "alinti": "lisans derecesi ile doktoraya başvuran ve şartlarını yerine getirdiği hâlde sekizinci yarıyıl sonuna kadar yeterlik sınavında başarılı olamayan doktora öğrencilerinin, ilişiği kesilir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "(3) Senato tarafından belirlenen haklı ve geçerli bir nedeni olmadan bir yarıyıl kaydını yenilemeyen öğrenciler, o yarıyıl ders seçemezler."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Tez aşamasında ise tez danışmanı/tez izleme komitesi tarafından o yarıyıl değerlendirme dışı bırakılarak başarısız sayılırlar."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "55/3",
+          "alinti": "Bu durumlarda geçen süreler, programın içinde değerlendirilir."
+        }
+      ]
+    },
+    "kayitDondurma.drl ankara-yonetmelik 43/2": "=kayitDondurma.dr ankara-yonetmelik 43/2"
+  },
+  "tarama": [
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "6a0bb334e6dc",
+      "bas": "4,00 katsayı üzerinden en az 2,00 veya 100 üzerinden eşdeğer",
+      "disi": "başvuru ve kabul koşulu (lisans mezuniyet ortalaması)"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "e08f3bdccf68",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı tamamlayamay",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "abcd959d1c91",
+      "bas": "Verilen süre sonunda da gerekli şartları yerine getirmeyen ö",
+      "disi": "tezsiz yüksek lisans programı"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "70417e989a09",
+      "bas": "(2) Dört yarıyıl sonunda öğretim planında yer alan kredili d",
+      "hucre": ["dersSuresi.yl", "azamiSure.yl", "seminer.yl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "1844aedd0789",
+      "bas": "(6) Tezi başarısız bulunarak reddedilen öğrencinin Üniversit",
+      "hucre": ["teslimSavunma.yl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "8de87b451f4a",
+      "bas": "Bu savunma sınavı sonunda da başarısız bulunan öğrencinin Ün",
+      "hucre": ["duzeltme.yl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "23b5f8482cf1",
+      "bas": "Bu şartları yerine getirmeyen öğrenci, şartları yerine getir",
+      "hucre": ["savunmaSonrasi.yl", "savunmaSonrasi.dr", "savunmaSonrasi.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "fd0df8bd2234",
+      "bas": "a) Tezli yüksek lisans diploması ile başvuran adayların yüks",
+      "disi": "başvuru ve kabul koşulu"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "6221b3f6ae5a",
+      "bas": "b) Lisans derecesiyle bütünleşik/lisans sonrası doktora prog",
+      "disi": "başvuru ve kabul koşulu"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "5875bd5b4a6b",
+      "bas": "c) Tıp, diş hekimliği, eczacılık ve veteriner fakülteleri il",
+      "disi": "başvuru ve kabul koşulu"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "1b65d0b8ab06",
+      "bas": "d) 6/2/2013 tarihinden önce tezsiz yüksek lisans programları",
+      "disi": "başvuru ve kabul koşulu"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "fb2db52cd247",
+      "bas": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan ö",
+      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "007ae4301516",
+      "bas": "(3) Kredili derslerini başarıyla bitiren, yeterlik sınavında",
+      "hucre": ["azamiSure.dr", "azamiSure.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "067068153746",
+      "bas": "Bu sınavda da başarısız olan öğrencinin Üniversite ile ilişi",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "60d50743d5eb",
+      "bas": "Tez önerisi bu savunmada da reddedilen öğrencinin Üniversite",
+      "hucre": ["tezOnerisi.dr", "tezOnerisi.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "c7ad0788a2b4",
+      "bas": "Tez izleme komitesi tarafından üst üste iki kez veya aralıkl",
+      "hucre": ["tezIzleme.dr", "tezIzleme.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "5474816fd4c9",
+      "bas": "Tezi başarısız bulunarak reddedilen öğrencinin Üniversite il",
+      "hucre": ["teslimSavunma.dr", "teslimSavunma.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "aa6e557925f6",
+      "bas": "Bu savunma sınavı sonunda da başarısız bulunan veya haklı ve",
+      "hucre": ["duzeltme.dr", "duzeltme.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "8b7fe673d94e",
+      "bas": "(2) Yüksek lisans derecesiyle sanatta yeterlik programına ba",
+      "disi": "sanatta yeterlik programı, başvuru koşulu"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "ad4082503c01",
+      "bas": "(3) Lisans derecesiyle sanatta yeterlik programına başvuran ",
+      "disi": "sanatta yeterlik programı, başvuru koşulu"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "e4b41d1a1643",
+      "bas": "(3) Kredili derslerini ve uygulamalarını başarı ile bitiren,",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "a16b79619b88",
+      "bas": "Sanatta yeterlik tezi ile sergi, proje, resital, konser, tem",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "3a83a89e2fe8",
+      "bas": "Bu savunma sınavı sonunda da başarısız bulunarak sanatta yet",
+      "disi": "sanatta yeterlik programı"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "6b7cce57c1ec",
+      "bas": "Bütün yarıyılların ortalaması olan genel akademik başarı not",
+      "disi": "üstün başarı derecesi; geçme ya da ilişik koşulu değil"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "a509b821a95a",
+      "bas": "İlişik kesme MADDE 45- (1) Enstitü yönetim kurulu kararıyla;",
+      "hucre": [
+        "dersSuresi.yl",
+        "azamiSure.yl",
+        "dersSuresi.dr",
+        "dersSuresi.drl",
+        "azamiSure.dr",
+        "azamiSure.drl",
+        "yeterlikSuresi.dr",
+        "yeterlikSuresi.drl",
+        "tezIzleme.dr",
+        "tezIzleme.drl",
+        "herYariyil.yl",
+        "herYariyil.dr",
+        "herYariyil.drl"
+      ]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "06d2e4eec957",
+      "bas": "a) İkinci ve daha sonraki herhangi bir yarıyıl sonunda genel",
+      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "86ddfb6b329e",
+      "bas": "ç) Yüksek lisans diploması ile doktoraya başvuran ve şartlar",
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "4b815992f85f",
+      "bas": "İlişik kesme sürecinde öğrenciler ilgili birimlerden alacakl",
+      "disi": "kendi isteğiyle ayrılma ve ilişik kesme belgesi işlemi"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "58dca6939c86",
+      "bas": "Bu süre dönem izinleri dışında uzatılamaz ve süre sonunda ba",
+      "hucre": ["azamiSure.dr", "azamiSure.drl", "azamiSure.yl"]
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "9b44288ae087",
+      "bas": "4,00 üzerinden en az 2,00 veya 100 üzerinden eşdeğeri, tezli",
+      "disi": "başvuru ve kabul koşulu (yurt dışı eğitimliler)"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "0a3bd57b3b06",
+      "bas": "7) Erkek adaylar için askerlikle ilişiğinin bulunmadığına da",
+      "disi": "askerlik beyanı; kayıt belgesi"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "9fc6b84a9700",
+      "bas": "(2) Öğrencilerin, 2547 sayılı Kanunun 54 üncü maddesi hüküml",
+      "disi": "disiplin cezasıyla çıkarma; süre ya da başarı koşulu değil"
+    },
+    {
+      "kaynak": "ankara-yonetmelik",
+      "ozu": "242f56d04343",
+      "bas": "(3) Öğrencilerin enstitü ile ilişiklerinin kesilmesi kendi t",
+      "disi": "öğrencinin kendi isteğiyle ayrılması"
+    }
+  ],
+  "kesik": [
+    {
+      "alan": "azamiSure",
+      "bas": "Ancak, ders başarı notları not çizelgesine “Başar",
+      "neden": "Hazırlık dersinin çizelgede başarılı ya da başarısız diye görünmesi geçme sınırını değiştirmez; cümle sınırı (C1, B3) söylüyor."
+    },
+    {
+      "alan": "tezIzleme",
+      "bas": "Bu durumlarda geçen süreler, programın içinde değ",
+      "neden": "Kayıtsız dönemin süreye sayılması normalSure ve azamiSure hücrelerinde yazıyor; burada yalnız o dönemin başarısız sayılması anlatılıyor."
+    },
+    {
+      "alan": "yapayZeka",
+      "bas": "Ancak kişisel veri ile üçüncü kişilere ait telifl",
+      "neden": "İstisna formla değil yükleme yasağıyla ilgili; aynı hücrenin yasaklar kaydında (6/3-f) alıntısıyla birlikte yazıyor."
+    },
+    {
+      "alan": "normalSure",
+      "bas": "Bu sürenin sonunda başarısız olan veya programı",
+      "neden": "Tezsiz programın kendi sonucu; alıntı yalnız geçişte aşılamayan azami süre (üç yarıyıl) için kullanıldı."
+    },
+    {
+      "alan": "tezKonusu",
+      "bas": "Bu durumda yeni bir tez izleme komitesi",
+      "neden": "komitenin yenilenmesi enstitünün işidir; tez konusunun süresini ya da hakkınızı değiştirmez"
+    }
+  ]
+}

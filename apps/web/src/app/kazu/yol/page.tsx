@@ -5,7 +5,7 @@ import { Betiksiz } from '../_bilesen/Betiksiz.tsx';
 import { kurVerisi } from '../_bilesen/kur-verisi.ts';
 import { Tanitim } from '../_bilesen/Tanitim.tsx';
 import { Yol } from '../_bilesen/Yol.tsx';
-import { kazuHesabiAcik } from '../../(kabuk)/_kabuk/yayin.ts';
+import { kazuHesabiAcik, kazuYorumuAcik } from '../../(kabuk)/_kabuk/yayin.ts';
 import { Kolaj } from '../../_kolaj/Kolaj.tsx';
 import '../kazu.css';
 
@@ -34,6 +34,7 @@ export default function KazuYol() {
         <Betiksiz />
         <Yol
           hesapAcik={kazuHesabiAcik()}
+          yorumAcik={kazuYorumuAcik()}
           veri={kurVerisi()}
           metin={{ hesap: tr.hesap.ac, ...Y.yukleme, yedekAc: Y.yedek.ac, yedekHata: Y.yedek.hata }}
           tanitim={

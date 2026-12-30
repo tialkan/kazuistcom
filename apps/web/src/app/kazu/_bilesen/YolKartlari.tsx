@@ -10,9 +10,9 @@ import {
   enstituAdresi,
   enstituKurali,
   ayEkle,
-  duzeltmeSonGun,
   geriDon,
   geriDonus,
+  juriDurumu,
   metinMaddeleri,
   NITELIKLER,
   niteligi,
@@ -20,13 +20,17 @@ import {
   oneriKarari,
   oneriKararSonGun,
   SAVUNMA_KARARLARI,
-  savunmaKarari,
+  SAVUNMA_TARIHI,
+  savunmaTarihi,
   savunmaKarariYaz,
   type AsamaId,
-  type GeriDonus,
+  type JuriDurumu,
   type Yolculuk,
 } from '../_cekirdek/yolculuk.ts';
-import { doldur, gun } from './asama-metni.ts';
+import { ulusalGecerli, type Alan } from '../_cekirdek/kurum-kurallari.ts';
+import { doldur, gun, sonGunMetni } from './asama-metni.ts';
+import { useKurum } from './KurumBaglami.tsx';
+import { OkunanKural } from './KurumKurallari.tsx';
 
 const Y = tr.yol;
 type Guncelle = (d: (onceki: Yolculuk) => Yolculuk) => void;
@@ -137,6 +141,12 @@ export function DonemKarti({
 }
 
 /** What only the institute can say. The card asks and keeps the answers with the page and the day they were read. */
+/** The read rules that answer a question of this card. */
+const OKUNAN: Partial<Record<(typeof ENSTITU_KURALLARI)[number], Alan>> = {
+  oran: 'benzerlik',
+  yayin: 'yayinSarti',
+  teslim: 'teslimSavunma',
+};
 export function EnstituKarti({
   y,
   guncelle,
@@ -158,15 +168,18 @@ export function EnstituKarti({
     <Kart {...kart} baslik={E.baslik} sayac={doldur(E.sayac, { n: dolu, toplam: ENSTITU_KURALLARI.length })}>
       <p className="kazu-soluk">{E.ne}</p>
       {ENSTITU_KURALLARI.map((k) => (
-        <label key={k} className="kazu-alan">
-          <span>{E.alan[k].etiket}</span>
-          <input
-            id={enstituNo(k)}
-            value={ham(k)}
-            placeholder={E.alan[k].ipucu}
-            onChange={(e) => yaz(k, e.target.value)}
-          />
-        </label>
+        <div key={k}>
+          <label className="kazu-alan">
+            <span>{E.alan[k].etiket}</span>
+            <input
+              id={enstituNo(k)}
+              value={ham(k)}
+              placeholder={E.alan[k].ipucu}
+              onChange={(e) => yaz(k, e.target.value)}
+            />
+          </label>
+          {OKUNAN[k] ? <OkunanKural alan={OKUNAN[k]} d={y.duzey} /> : null}
+        </div>
       ))}
       <label className="kazu-alan">
         <span>{E.adres}</span>
@@ -281,7 +294,9 @@ export function OneriKarari({
 }) {
   const K = Y.karar;
   const karar = oneriKarari(y);
+  const { bilgi } = useKurum();
   const son = oneriKararSonGun(y);
+  const ulusal = !bilgi || ulusalGecerli(bilgi.tur);
   return (
     <div className="kazu-yol__tarih">
       {basliksiz ? null : <h3>{K.baslik}</h3>}
@@ -315,41 +330,54 @@ export function OneriKarari({
           />
         </label>
       ) : null}
-      <p role="status">{karar && son ? doldur(K.son[karar], { tarih: gun(son) }) : null}</p>
+      <p role="status">
+        {karar && son
+          ? ulusal
+            ? `${doldur(K.son[karar], { tarih: gun(son) })} ${Y.kurum.tahmini}`
+            : Y.kurum.tarih.yok
+          : null}
+      </p>
     </div>
   );
 }
 
-/** The jury's decision; the limit for a corrected thesis follows from its date. */
+/**
+ * The jury's decision; the limit for a corrected thesis follows from its date. After a second defence the first decision
+ * is history: the field is empty again and offers what a second one can be.
+ */
 export function SavunmaKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle }) {
   const K = Y.savunmaKarar;
-  const karar = savunmaKarari(y);
-  const son = duzeltmeSonGun(y);
+  const j = juriDurumu(y);
+  const { bilgi } = useKurum();
+  const son = sonGunMetni('duzeltme', y.duzeltmeTarihi, y.duzey, bilgi);
+  const secenekler = SAVUNMA_KARARLARI.filter((k) => j !== 'yeniden' || k !== 'duzeltme');
   return (
     <div className="kazu-yol__tarih">
+      {j === 'yeniden' ? <p>{Y.juri.yenidenNot}</p> : null}
       <label className="kazu-alan">
         <span>{K.soru}</span>
         <select
-          value={karar ?? ''}
+          value={j === 'yok' || j === 'yeniden' ? '' : j}
           onChange={(e) => {
             const v = SAVUNMA_KARARLARI.find((k) => k === e.target.value) ?? null;
             guncelle((s) => savunmaKarariYaz(s, v));
           }}
         >
           <option value="">{K.yok}</option>
-          {SAVUNMA_KARARLARI.map((k) => (
+          {secenekler.map((k) => (
             <option key={k} value={k}>
               {K.secenek[k]}
             </option>
           ))}
         </select>
       </label>
-      {karar === 'duzeltme' ? (
+      {j === 'duzeltme' ? (
         <>
           <label className="kazu-alan">
             <span>{K.tarih}</span>
             <input
               type="date"
+              id={KARAR_TARIHI}
               value={y.duzeltmeTarihi}
               onChange={(e) => {
                 const v = e.target.value;
@@ -358,36 +386,76 @@ export function SavunmaKarari({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle
               }}
             />
           </label>
-          <p role="status">
-            {son ? doldur(Y.tarih.duzeltmeSon, { ...metinMaddeleri(y.duzey), tarih: gun(son) }) : null}
-          </p>
+          <p role="status">{son}</p>
+        </>
+      ) : null}
+      {j === 'kabul' ? (
+        <>
+          <label className="kazu-alan">
+            <span>{K.savunmaTarih}</span>
+            <input
+              type="date"
+              id={KARAR_TARIHI}
+              value={savunmaTarihi(y)}
+              onChange={(e) => {
+                const v = e.target.value;
+                guncelle((s) => alanYaz(s, SAVUNMA_TARIHI, v));
+              }}
+            />
+          </label>
+          <p role="status">{sonGunMetni('savunmaSonrasi', savunmaTarihi(y), y.duzey, bilgi)}</p>
         </>
       ) : null}
     </div>
   );
 }
+export const KARAR_TARIHI = 'kazu-karar-tarihi';
 
-/** Offers to open stages again after a decision that sends the student back. The student decides. */
+/** On the screen of the jury's decision: what "save" opens again, and the way out for a thesis defended again already. */
+export function DuzeltmeyeDonus({
+  y,
+  guncelle,
+  adi,
+}: {
+  y: Yolculuk;
+  guncelle: Guncelle;
+  adi: (id: AsamaId) => string;
+}) {
+  const teklif = geriDonus(y, 'sonrasi');
+  if (!teklif) return null;
+  return (
+    <div className="yol-uyari" role="note">
+      <p>{doldur(Y.juri.acilir, { liste: teklif.asamalar.map(adi).join(', ') })}</p>
+      <button
+        type="button"
+        className="kazu-metin-dugme"
+        onClick={() => guncelle((s) => geriDon(s, 'sonrasi', false))}
+      >
+        {Y.juri.hayir}
+      </button>
+    </div>
+  );
+}
+
+/** Stages to do again after the committee's decision on the proposal: offered, never done by itself. */
 export function GeriDonusTeklifi({
   y,
-  yer,
   guncelle,
   adi,
   onAcildi,
 }: {
   y: Yolculuk;
-  yer: GeriDonus['yer'];
   guncelle: Guncelle;
   adi: (id: AsamaId) => string;
   onAcildi: (y: Yolculuk) => void;
 }) {
-  const teklif = geriDonus(y, yer);
+  const teklif = geriDonus(y, 'oneri');
   if (!teklif) return null;
   const N = Y.donus;
   return (
     <div className="yol-uyari" role="note">
       <p>
-        <strong>{N.baslik}.</strong> {N[yer]}
+        <strong>{N.baslik}.</strong> {N.oneri}
       </p>
       <p>{doldur(N.asamalar, { liste: teklif.asamalar.map(adi).join(', ') })}</p>
       <p className="kazu-sor__eylem">
@@ -395,16 +463,16 @@ export function GeriDonusTeklifi({
           type="button"
           className="kazu-birincil"
           onClick={() => {
-            guncelle((s) => geriDon(s, yer, true));
-            onAcildi(geriDon(y, yer, true));
+            guncelle((s) => geriDon(s, 'oneri', true));
+            onAcildi(geriDon(y, 'oneri', true));
           }}
         >
           {N.ac}
         </button>
         <button
           type="button"
-          className="kazu-ikincil"
-          onClick={() => guncelle((s) => geriDon(s, yer, false))}
+          className="kazu-metin-dugme"
+          onClick={() => guncelle((s) => geriDon(s, 'oneri', false))}
         >
           {N.hayir}
         </button>
@@ -439,16 +507,32 @@ export function NitelikSec({ y, guncelle }: { y: Yolculuk; guncelle: Guncelle })
   );
 }
 
+/** Which of the consequences of the last stage belong to the decision; all of them while there is none. */
+const KARARIN_SONUCU: Partial<Record<JuriDurumu, readonly string[]>> = {
+  kabul: ['2'],
+  duzeltme: ['1'],
+  ret: ['1', 'yl', 'drl'],
+};
 /** Limits and consequences of a stage. The keys `yl` and `drl` hold for that programme only. */
-export function Sonuclar({ y, asama }: { y: Yolculuk; asama: string }) {
+export function Sonuclar({
+  y,
+  asama,
+  baslik = Y.sonucBaslik,
+}: {
+  y: Yolculuk;
+  asama: string;
+  baslik?: string;
+}) {
   // The master's proposal is the institute's matter; the regulation's articles are about the doctoral one.
   if (!(asama in Y.sonuc) || (asama === 'oneri' && y.duzey === 'yl')) return null;
   const liste = Object.entries(Y.sonuc[asama as keyof typeof Y.sonuc]).filter(
-    ([k]) => (k !== 'yl' && k !== 'drl') || k === y.duzey,
+    ([k]) =>
+      ((k !== 'yl' && k !== 'drl') || k === y.duzey) &&
+      (asama !== 'sonrasi' || KARARIN_SONUCU[juriDurumu(y)]?.includes(k) !== false),
   );
   return (
     <>
-      <h3>{Y.sonucBaslik}</h3>
+      <h3>{baslik}</h3>
       <ul className="yol-sonuc">
         {liste.map(([k, s]) => (
           <li key={k}>{doldur(s, metinMaddeleri(y.duzey))}</li>
