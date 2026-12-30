@@ -161,6 +161,53 @@ body:has(> main > .kazu) > :is(.kz-atla, .kabuk-ust, .kabuk-alt) {
 .kazu-giris__yol p:last-child {
   margin: 10px 0 0;
 }
+/* While the storage opens, where a draft was saved (page.tsx): the room its card will take, instead of the advice. */
+html[data-kazu-taslak] .kazu-giris[data-bekliyor] .kazu-giris__yol {
+  display: none;
+}
+html[data-kazu-taslak] .kazu-giris[data-bekliyor] .kazu-turler {
+  margin-top: 234px;
+}
+/* In the card's room, so that nothing moves here either. */
+html[data-kazu-taslak] .kazu-giris__sorun {
+  box-sizing: border-box;
+  min-height: 218px;
+}
+.kazu-giris__satir {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 4px;
+}
+.kazu-giris__satir > .kazu-metin-dugme {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+}
+/*
+ * The address of the desk (`#masa`, `#devam`): until the text is open the start screen is kept out of sight, by the
+ * address alone before any script runs and by the page after it.
+ */
+.kazu-hedef {
+  position: fixed;
+  top: 0;
+}
+.kazu-donuyor {
+  display: none;
+  grid-area: soru;
+}
+.kazu-hedef:target ~ .kazu-donuyor,
+.kazu-giris[data-donus='true'] > .kazu-donuyor {
+  display: block;
+}
+.kazu-hedef:target ~ .kazu-giris__kutu,
+.kazu-hedef:target ~ .kazu-giris__kutu ~ *,
+.kazu-giris[data-donus='true'] > .kazu-giris__kutu,
+.kazu-giris[data-donus='true'] > .kazu-giris__kutu ~ * {
+  display: none;
+}
 .kazu-tanitim {
   grid-area: tanitim;
   min-width: 0;

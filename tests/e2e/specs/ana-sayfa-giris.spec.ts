@@ -236,7 +236,7 @@ test('first visit: no "continue", and looking for a record leaves none behind', 
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
   // A database made here without its stores would make every later save on the desk fail.
   await taslakYaz(page);
-  await page.reload();
+  await page.goto('/kazu');
   await expect(page.getByText(GIZLI_BASLIK).first()).toBeVisible();
 });
 
@@ -319,15 +319,15 @@ test('a draft without a title is named by its kind and day, with the way to the 
   await page.keyboard.type(CUMLE);
   await expect(page.locator('.kazu-durum')).toContainText('Bu cihazda kaydedildi');
   await page.goto('/kazu');
-  await expect(
-    page.getByText(/^Bu cihazdaki taslağınız: Makale, adı yok, son açtığınız gün \d+ \S+ \d{4}$/),
-  ).toBeVisible();
+  const kart = page.locator('.kazu-giris__yol');
+  await expect(kart).toContainText(/Makale, adı yok\s*\d+ kelime · Son kayıt: \d+ \S+ \d{4}/);
   await page.getByRole('radio', { name: 'Makale' }).check();
   await expect(page.getByRole('link', { name: 'Tez yol haritamı aç' })).toBeVisible();
   // A draft from before the day was kept.
   await page.evaluate(() => localStorage.removeItem('kazu.taslak.tarih.v1'));
   await page.reload();
-  await expect(page.getByText('Bu cihazdaki taslağınız: Makale, adı yok')).toBeVisible();
+  await expect(kart).toContainText('Makale, adı yok');
+  await expect(kart).not.toContainText('Son kayıt');
 });
 
 test('blocked storage: the home page stays as it is', async ({ page }) => {

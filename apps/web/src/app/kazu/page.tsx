@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import tr from '@kazuist/i18n/tr/kazu.json';
 import yazim from '@kazuist/i18n/tr/kazu-yazim.json';
 import { Betiksiz } from './_bilesen/Betiksiz.tsx';
-import type { Tur } from './_bilesen/taslak.ts';
+import { TARIH, type Tur } from './_bilesen/taslak.ts';
 import { Tanitim } from './_bilesen/Tanitim.tsx';
 import { YazimMasasi, type GirisMetni } from './_bilesen/YazimMasasi.tsx';
 import { kazuHesabiAcik, kazuYorumuAcik } from '../(kabuk)/_kabuk/yayin.ts';
@@ -29,7 +30,6 @@ const metin: GirisMetni = {
   turler: TURLER.map((t) => [t, G.tur[t]] as const),
   kayitli: G.kayitli,
   adsizTur: G.adsizTur,
-  adsizTarih: G.adsizTarih,
   adsiz: G.adsiz,
   konu: G.konu,
   devam: G.devam,
@@ -45,21 +45,38 @@ const metin: GirisMetni = {
   hesap: tr.hesap.ac,
   yedek: yazim.yedek.ac,
   silOnay: yazim.ayrilan.silOnay,
+  donuyor: yazim.giris.donuyor,
+  yeni: yazim.giris.yeni,
+  kelime: yazim.giris.kelime,
+  sonKayit: yazim.giris.sonKayit,
+  bozuk: yazim.giris.bozuk,
+  okunamadi: yazim.giris.okunamadi,
+  indir: yazim.yedek.indir,
 };
 
+/**
+ * Before the first paint: a draft was saved here, so kazu.css keeps room for its card and nothing moves when the card
+ * arrives.
+ */
+const KART_YERI = `try{if(localStorage.getItem('${TARIH}'))document.documentElement.setAttribute('data-kazu-taslak','')}catch(e){}`;
+
 /** /kazu: every writing job starts here (ADR-0040). A plain text tool, no scene. */
-export default function Kazu() {
+export default async function Kazu() {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
-    <YazimMasasi
-      hesapAcik={kazuHesabiAcik()}
-      metin={metin}
-      betiksiz={<Betiksiz />}
-      tanitim={
-        <>
-          <Tanitim metin={tr.tanitim} yorum={kazuYorumuAcik()} />
-          <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" sonra />
-        </>
-      }
-    />
+    <>
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: KART_YERI }} />
+      <YazimMasasi
+        hesapAcik={kazuHesabiAcik()}
+        metin={metin}
+        betiksiz={<Betiksiz />}
+        tanitim={
+          <>
+            <Tanitim metin={tr.tanitim} yorum={kazuYorumuAcik()} />
+            <Kolaj ad="kazu" className="kolaj kazu-kolaj" boyut="(min-width: 60rem) 34rem, 10rem" sonra />
+          </>
+        }
+      />
+    </>
   );
 }

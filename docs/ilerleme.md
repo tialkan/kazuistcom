@@ -114,3 +114,7 @@ Karar, 17 Kasım 2026 (Tarık): ilk yayın yalnız BYOK. Üretimde `OPENROUTER_A
 Orkestra ADR-0029 ve açık kaynak yayın kapsamını incelemeye hazırladı. Ücretsiz özellikler/BYOK ve kredi tek gelir talimatı karar kaydında. ADR, lisans ve görünürlük onayları ayrıdır; plan/UI değişmedi, çalışma kapı bekliyor.
 
 Sonuç: ADR-0029 27 Ekim 2026’da kabul edildi; deponun açık kalması ve Apache-2.0 lisansı 15 Kasım 2026’da onaylandı (#96).
+
+## 30 Aralık 2026: yazım masasında yenileme (yazma/masa-yenileme)
+
+Yenileme, geri/ileri ve kapanan sekme artık metne dönüyor; başlangıç ekranı kayıtlı taslağı önce gösteriyor, okunamayan kaydı söylüyor. PR açık, birleştirilmedi.

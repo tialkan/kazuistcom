@@ -46,6 +46,21 @@
 - `kural()` enstitü seçilmemişse ayrı kuralı olan enstitüleri `eksikler` içinde söyler.
 - Kaynaktaki her ortalama ve ilişik cümlesi bir hücreye bağlıdır ya da neden dışarıda kaldığı yazılıdır (`tarama`); yeni üniversite de ister.
 
+## 30 Aralık 2026, yazma: yenileme artık metne dönüyor (yazma/masa-yenileme)
+
+- Masanın adresi `/kazu#masa`. Yenileme, sekmenin kapanıp açılması ve geri/ileri metne döner; "geri" başlangıç ekranını gösterir.
+  `/kazu#devam` bağlantıları aynı işi görür. Başlangıç ekranına yalnız adreste parça kalmayınca dönülür (sayfa içi atlama masayı kapatmaz).
+- İmleç yeri `history.state` içinde (`_editor/imlec.ts`); yeni sekmede ilk boş paragraf kuralı geçerli.
+- Başlangıç ekranında kayıtlı taslak birinci sırada; açılamayan ya da okunamayan kayıt boş belge olarak açılmaz, söylenir.
+- **Tuzak:** `belgeMi` artık her açılışın kapısı: `govde.type === 'doc'` olan kayıt ya da `govde` alanı olmayıp panel çalışması
+  (`calisma`, `iddia`) taşıyan eski kayıt açılır; başka her şey "açılamıyor" sayılır.
+- **Tuzak:** başlangıç ekranındaki sözcük sayısı editörsüz hesaplanır (`taslak.ts`, `kelimeSayisi`); editöre yeni satır içi düğüm
+  eklenirse `__tests__/kelime.test.ts` güncellenir.
+- **Tuzak:** dönen öğrencide kartın yeri ilk boyamadan önce ayrılır: `kazu/page.tsx` içindeki nonce'lu küçük betik ve
+  `kazu.css`'teki 234 ve 218 px. Kartın yüksekliği değişirse bu sayılar da değişir (e2e CLS testi Chromium'da yakalar). Kart tek
+  satırlık ada göre ölçülüdür; uzun adda küçük bir kayma kalır (320 px'te CLS 0,034).
+- Açık istek: `docs/istekler/yazma-masa-yenileme.md` (çerez metni, envanter, iki boşta metin).
+
 ## 30 Aralık 2026, on-yuz: ana sayfanın ilk karesi (on-yuz/ana-sayfa-lcp)
 
 - Gökyüzünün renkleri `karsilama.css` `--kzw-gok-renk` geçişidir ve ilk kareyle gelir; resmi sahne başlayınca `.kzw--gok` ekler,

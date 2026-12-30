@@ -20,12 +20,41 @@ export interface Yoldan {
   soru: string;
 }
 /** What the writing desk answers to: another tab asking for the draft, or the storage having moved on. */
-export type MasaOlaylari = KilitOlaylari & { eski(): void };
+export type MasaOlaylari = KilitOlaylari & {
+  eski(): void;
+  /** The student leaves the desk: stores what is unsaved. False keeps the desk, because it could not be stored. */
+  kapat(): Promise<boolean>;
+};
 
 export const oku = (yerel: TaslakKaydi) => yerel.oku() as Taslak | null;
 
+/**
+ * A stored record with something to show: a text, or the panel's work of a draft stored without one. Anything else
+ * must not be opened, because it would show as an empty page.
+ */
+export const belgeMi = (t: Taslak | null): t is Taslak =>
+  !!t && (t.govde ? (t.govde as { type?: unknown }).type === 'doc' : !!(t.calisma ?? t.iddia));
+
+type Dugum = { type?: string; text?: string; content?: Dugum[] };
+const SATIR_ICI = new Set(['text', 'hardBreak', 'dipnot']);
+/** Words of the running text, counted as the head of the desk counts them (_editor/icerik.ts, kelimeler). */
+export function kelimeSayisi(govde: unknown): number {
+  const say = (d: Dugum): number => {
+    const c = d.content ?? [];
+    // A line of text: its footnotes are counted apart and left out of it, a break separates words.
+    if (c.some((x) => SATIR_ICI.has(x.type ?? '')))
+      return c
+        .map((x) => (x.type === 'text' ? (x.text ?? '') : x.type === 'dipnot' ? '' : ' '))
+        .join('')
+        .split(/\s+/)
+        .filter(Boolean).length;
+    return c.reduce((t, x) => t + say(x), 0);
+  };
+  return say((govde ?? {}) as Dugum);
+}
+
 /** The day the draft was last saved on the desk, beside the draft: inside it the day would count as a change of the text. */
-const TARIH = 'kazu.taslak.tarih.v1';
+export const TARIH = 'kazu.taslak.tarih.v1';
 export const tarihYaz = (an = new Date()): void => {
   try {
     kutu()?.setItem(TARIH, new Intl.DateTimeFormat('sv-SE').format(an));

@@ -28,6 +28,7 @@ import { kimliklendir } from '../_editor/kimlik.ts';
 import { DoluUyarisi, SekmeUyarisi, YedekSatiri, type Devir } from '../_editor/Koruma.tsx';
 import type { SekmeKilidi } from '../_editor/sekme.ts';
 import type { TaslakKaydi } from '../_editor/taslak-kaydi.ts';
+import { imlecIzle, imlecOku } from '../_editor/imlec.ts';
 import { useDipnot } from '../_editor/useDipnot.ts';
 import { bosRapor, panoyuCevir, type PanoRaporu } from '../_editor/pano.ts';
 import { dusenler } from '../_editor/yapistirma.ts';
@@ -223,8 +224,10 @@ export function Masa({
       if (d.type.name === 'paragraph' && !d.content.size) boslar.push(p);
     });
     const yer = boslar.find((p) => !sonYazilan(bolumYeri(doc, p)?.baslik ?? '')) ?? boslar[0];
-    editor.commands.focus(yer === undefined ? 'end' : yer + 1);
+    // Back where the student was, when the page was only reloaded or left for a moment.
+    editor.commands.focus(imlecOku(doc) ?? (yer === undefined ? 'end' : yer + 1));
   }, [editor]);
+  useEffect(() => (editor ? imlecIzle(editor, () => location.hash === '#masa') : undefined), [editor]);
   // The on-screen keyboard and the panel do not fit on a phone together: while the text is written it gets the room.
   useGorunenAlan(
     useCallback(
@@ -353,6 +356,14 @@ export function Masa({
         salt();
         setKip('okuyan');
         return true;
+      },
+      async kapat() {
+        // A desk that only reads has nothing of its own to store.
+        if (!editor?.isEditable || degisti.current) return true;
+        kayitciRef.current?.simdi();
+        const oldu = await yerel.yaz(taslak());
+        if (!oldu) setDolu(true);
+        return oldu;
       },
       kaybedildi() {
         // Taken without asking: what is not stored yet is kept apart, the words the autosave has not seen included.
