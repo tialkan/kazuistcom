@@ -8,6 +8,8 @@
 - Denetim betiği provadaki ayarlarla (`KAZUIST_ENV=staging`) yereldeki üretim derlemesine karşı koştu: 10 geçti; `metin` geçmedi (künyedeki
   bilinen boşluklar), `tls` ölçülemedi (adres https değil).
 - Eski durağan sitede yazılan taslak, aynı adreste yeni sürümde geri geldi (yerelde, Chromium).
+- DNS yedeği artık depoya değil `~/Desktop/kazuist-dns-yedek/` klasörüne yazılır (`infra/scripts/dns-export`): depo herkese açık, kayıtlarda
+  sunucu adresi var. Depoya hiç yedek girmemişti.
 - CI eylemlerinin sekizi de etiketinin sha'sına sabit; güncelleme yolu `dagitim.md`, "Sabitlenmiş CI eylemleri".
 
 ## 30 Aralık 2026, tez-danismani: kapanış denetiminin küçük bulguları (tez-danismani/kucukler)

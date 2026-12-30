@@ -8,7 +8,7 @@ sağlık ve veri bütünlüğü yeniden test edilir.
 | Uygulama | Önceki `KAZUIST_IMAGE_TAG` (sha) | Coolify > kaynak > Environment Variables > eski sha > Deploy; ya da main'de `git revert` ve normal terfi |
 | Veri tabanı | Migration öncesi elle yedek (restic `postgres` anlık görüntüsü) | Önce ileri düzeltme (yeni migration); olmazsa geri yükleme (aşağıda) |
 | Ham arşiv | restic `raw-store` anlık görüntüsü | `yedek.md`, "Felaket kurtarma" adım 4 |
-| DNS | `docs/runbook/dns-yedek-<tarih>.json` ve `.zone` | Önceki değerleri Cloudflare'de elle yaz (Tarık onayıyla); MX, SPF, DKIM, DMARC'a dokunulmaz |
+| DNS | `~/Desktop/kazuist-dns-yedek/` içinde `dns-yedek-<tarih>.json` ve `.zone` (depoya girmez) | Önceki değerleri Cloudflare'de elle yaz (Tarık onayıyla); MX, SPF, DKIM, DMARC'a dokunulmaz |
 | Cloudflare ayarı | Değişiklik öncesi API cevabı | Aynı değeri geri yaz |
 | Coolify yapılandırması | restic `coolify` anlık görüntüsü (`source/.env`, `backups/`) | Coolify belgesindeki geri yükleme adımları, APP_KEY bu dosyadan |
 | Sağlayıcı güvenlik duvarı | Değişiklik öncesi kural listesi (ekran görüntüsü) | Aynı kuralları geri yaz |

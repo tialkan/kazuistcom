@@ -674,7 +674,7 @@ Hesapsız ilk yayın için, sırayla. Kalan her şeyi orkestra yapar. Parola, to
    açık olsun; yalnız "açık" ya da "yenilendi" yazın.
 2. **Sunucu.** https://console.hetzner.com, yeni proje `kazuist`:
    - Sol menü Firewalls > Create Firewall. Name `kazuist-uretim`. Inbound rules: 22/tcp yalnız sizin IP'niz; 80/tcp herkes; 443/tcp
-     yalnız sizin IP'niz; ICMP herkes.
+     yalnız sizin IP'niz; ICMP herkes. Sizin IP'niz bu Mac'in internete çıktığı adrestir; değişirse iki kural güncellenir.
    - Sol menü Servers > Add server. Location Nuremberg; Image Ubuntu 24.04; Type **CPX22** (Regular Performance: 2 vCPU, 4 GB RAM,
      80 GB disk); Networking'de Public IPv4 açık, IPv6 kapalı; SSH key: `~/.ssh/id_ed25519.pub` dosyasının içeriği; Firewalls `kazuist-uretim`;
      Backups kapalı; Name `kazuist-uretim-01`; CREATE & BUY NOW.
@@ -686,8 +686,8 @@ Hesapsız ilk yayın için, sırayla. Kalan her şeyi orkestra yapar. Parola, to
 3. **Coolify.** Orkestra "tünel açık" deyince http://localhost:8000 adresinde ilk hesabı açın. Profile > Two-factor authentication ile iki
    adımlı doğrulamayı kurun. Settings > Advanced > API access'i açın. Keys & Tokens > API Tokens > Create token: izinler `read`,
    `write`, `deploy`. Anahtarı `~/Desktop/kazuist-coolify.txt` dosyasına `COOLIFY_TOKEN=...` olarak kaydedin.
-4. **Prova adresi.** https://dash.cloudflare.com > kazuist.com > DNS > Records. Önce Import and Export > Export, inen dosyayı ve sayfanın
-   ekran görüntüsünü iletin. Sonra Add record: Type `A`, Name `prova`, IPv4 address sunucunun IP'si, Proxy status kapalı ("DNS only"),
+4. **Prova adresi.** https://dash.cloudflare.com > kazuist.com > DNS > Records. Önce Import and Export > Export; inen dosyayı ve sayfanın
+   ekran görüntüsünü `~/Desktop/kazuist-dns-yedek/` klasörüne koyun (sohbete değil, içinde sunucu adresi vardır). Sonra Add record: Type `A`, Name `prova`, IPv4 address sunucunun IP'si, Proxy status kapalı ("DNS only"),
    Save.
 5. **Hukuki metinler ve künye.** `docs/yol-haritasi.md` bölüm 6, iş 4, 6 ve 7.
 6. **Dış izleme servisi.** `izleme.md`'deki koşullara uyan bir servis seçin; bildirimin gideceği adresi oraya siz girin.
