@@ -1,6 +1,6 @@
 # İstek: üçüncü yürüyüşte değişen sözlerin hukuk okuması
 
-Kimden: tez-danismani (dal tez-danismani/yuruyus-3). Kime: hukuk-uyum. Durum: açık, metinler taslak.
+Kimden: tez-danismani (dal tez-danismani/yuruyus-3). Kime: hukuk-uyum. Durum: orkestra okudu (30 Aralık 2026), kesin hüküm veren söz bulmadı; hukuki metinler taslak ve onay bekler.
 
 `packages/i18n/tr/kazu.json`:
 
