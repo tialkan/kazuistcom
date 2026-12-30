@@ -102,6 +102,12 @@ ilişik keser (YÖK 21, İstanbul 53/14).
 - Ege, İstanbul, Kocaeli ve Dokuz Eylül "öngörülen" ortalama ya da koşul der, sayı vermez; cümle bunu söyler.
 - `sonuc` her zaman `ortalama` için değildir: Gazi yüksek lisansta 2,50 mezuniyet koşuludur, ilişiği kestiren derslerin bitmemesidir.
 
+**"Veya" ve "ve".** Alternatifli koşulda alıntı ikinci seçenekten önce biterse cümle tersine döner: İTÜ'de şartlı kabul alan ya puanı sunar ya da iki
+yarıyılda BB ortalama sağlar (Esaslar 28-j); biri yeter. Selçuk 27/2 ders, seminer ve öneriyi "ve" ile bağlar; yalnız önerinin verilmemesi ilişik keser mi, açık
+değildir. Kocaeli 36/4 dört bendi sayar, hepsini mi birini mi istediğini yazmaz.
+
+**Bahçeşehir'de lisansla doktora.** Üniversite doktoraya tezli yüksek lisansla öğrenci alır (20/2); on yarıyıllık lisans mezunu yüksek lisanslı sayılır (21/2).
+
 **Metnin kendi çelişkisi.** Erciyes 46/4 bütünleşik doktorada yeterlik için yedinci, 30/8 düzey ayırmadan beşinci yarıyıl diyor; ders sayısı
 44/3'te 16, 44/7'de 14. Değer yazılmadı. Yeni Dokuz Eylül metni doktorada 18/2'de "en az ilk üç" (bütünleşikte "dört"), 20/2'de en çok dört
 (altı) yarıyıl der; ilişik 20/2'ye bağlıdır, cümle ikisini de söyler.
@@ -113,7 +119,8 @@ Her yarıyıl başında (Eylül ve Şubat) ve bir kaynağın 180 günü dolunca:
    ayrıca aranır: değişiklik yeni adreste yayımlanır, betik onu göremez.
 2. Birleşik metin son değişiklikten eskiyse, değişen madde dışındakiler ancak bütün değişiklikler görüldüyse kalır; yoksa `okunmadi`.
 3. Değişen metni iki ayrı okuyucu `eval/kurum/sablon.md` ile, birbirinin çıktısını görmeden okur; `node eval/kurum/birlestir.ts` karşılaştırır.
-4. `node eval/kurum/dogrula.ts --yerel <metin dizini>` 0 hata vermelidir.
+4. Değişen fıkraların yükümlülük envanteri yenilenir (`sablon.md`, son bölüm); üçüncü bir okuyucu yeni cümleleri okur.
+5. `node eval/kurum/dogrula.ts --yerel <metin dizini>` 0 hata, `node eval/kurum/acik.ts <id> eval/kurum/ozetler/<id>.json <metin dizini>` 0 açık vermelidir.
 
 mevzuat.gov.tr otomatik istemciye cevap vermediği için kullanılmaz. `guncellik: "arama"` yazan kaynakta sonraki
 değişiklik aranıp bulunmamıştır; bu, eksiksizliği kanıtlamaz.
@@ -129,6 +136,12 @@ değişiklik aranıp bulunmamıştır; bu, eksiksizliği kanıtlamaz.
 - Üçüncü tur, cümlelerin koşul denetimi: yirmi üniversitede 942 cümle yazıldı, başka okuyucular kaynağa karşı okudu. Yazan ve okuyan
   16 ajan yaklaşık 4,5 milyon belirteç harcadı. İkinci okuyucular dört yanlış, 95 eksik buldu; en sık eksik, bilimsel hazırlığı
   bitiremeyenin ilişiğinin kesilmesiydi.
+- Dördüncü tur, metinden hücreye: hücreleri görmeyen okuyucular 5.522 satırlık yükümlülük envanteri çıkardı; 4.064'ü bir hücreye bağlı, kalanının
+  nedeni yazılı. Eşleyenler 1.249 yükümlülüğün ekranda olmadığını ya da yanlış durduğunu buldu: 2 yanlış, 414 yanıltan, 602 eksik, 231 küçük
+  (sınıflama eşleyenin yargısıdır). Üçüncü okuyucular 46 tane daha buldu (3'ü yanıltan) ve yeni yazılan cümlelerde 79 kusur düzeltti (3 yanlış,
+  25 yanıltan). Ders: yeni yazılan cümle de hata taşır, yazan dışında biri okumadan yayımlanmaz.
+- En sık atlananlar: her yarıyıl kayıt yenileme, devam zorunluluğu, geçme notu, uzmanlık alan ve tez dersi kaydı, nota itiraz ve mazeret süresi, yatay geçişte
+  geçen sürenin azami süreye sayılması, ÖBS'deki adrese tebligat.
 - Ölçülmeyen: ayrışan hücrelerin kararı ve değişiklik zincirinin çıkarılması. Altı üniversitede 51 ayrışma satırı çıktı; çoğu bir okumanın
   fazladan yazdığı ek kayıttır. İşin yavaş kısmı burasıdır, özellikle birleşik metni olmayan üniversitelerde.
 

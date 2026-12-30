@@ -6,6 +6,14 @@ import { enstituler, kural, KURALLAR } from '../../content/kurum/index.ts';
 import { ALAN_ADLARI, DUZEYLER, duz, sayiAlintida, sayiDeseni, YOK, yokla } from './alanlar.ts';
 import { birlestir } from './birlestir.ts';
 import { denetle, dosyadan, icerik, kuralDosyalari } from './dogrula.ts';
+import {
+  baglantiHatalari,
+  dilHatalari,
+  envanterDosyasi,
+  kesikHatalari,
+  nedenHatalari,
+  okumaHatalari,
+} from './envanter.ts';
 import { degerHatalari, okunanSayilar, ozetDosyasi, taramaHatalari } from './kosullar.ts';
 import { listeSemasi } from './sema.ts';
 import { denetle as tazelikDenetle, karsilastir, robotsIzin } from './tazelik.ts';
@@ -27,25 +35,25 @@ const hatasi = (degistir: (u: Universite) => void): string => {
 /** Quotes from texts that are not stored here (README, "Telif"); only `--yerel` checks them. */
 const BAKILAMAYAN: Record<string, number> = {
   'anadolu.json': 0,
-  'ankara.json': 36,
-  'asbu.json': 6,
-  'ataturk.json': 138,
+  'ankara.json': 72,
+  'asbu.json': 22,
+  'ataturk.json': 288,
   'bau.json': 0,
   'deu.json': 0,
   'ege.json': 0,
-  'erciyes.json': 32,
+  'erciyes.json': 75,
   'gazi.json': 0,
   'hacettepe.json': 0,
   'istanbul.json': 3,
-  'itu.json': 187,
+  'itu.json': 376,
   'kocaeli.json': 0,
   'marmara.json': 0,
   'neu.json': 0,
   'odtu.json': 0,
   'sakarya.json': 0,
   'selcuk.json': 0,
-  'uludag.json': 9,
-  'ytu.json': 191,
+  'uludag.json': 15,
+  'ytu.json': 433,
 };
 
 test('every rule file passes, and the number of quotes not checked here is known', () => {
@@ -307,4 +315,89 @@ test('a number the student reads is in a quote of its record', () => {
   assert.match(degerHatalari(v).join(), /85 is in no quote/);
   assert.deepEqual(okunanSayilar('İkinci savunmada da reddedilirse (22/5), 1.9.2026 günü'), []);
   assert.deepEqual(okunanSayilar('en az 60 AKTS’lik on dört ders'), [60, 14]);
+});
+
+const kaynakIds = (u: Universite) => u.kaynaklar.map((k) => k.id);
+const onceki = JSON.parse(readFileSync(new URL('./ornek/onceki.json', import.meta.url), 'utf8')) as Record<
+  'itu' | 'ytu',
+  Partial<Universite['alanlar']>
+>;
+const eskiHali = (id: 'itu' | 'ytu'): Universite => {
+  const u = structuredClone(KURALLAR[id] as Universite);
+  Object.assign(u.alanlar, onceki[id]);
+  return u;
+};
+
+test('every obligation of the texts is in a cell or has a reason to be left out', () => {
+  let satir = 0;
+  let bagli = 0;
+  for (const [id, u] of Object.entries(KURALLAR)) {
+    const e = envanterDosyasi(id);
+    assert.deepEqual(okumaHatalari(kaynakIds(u), e, metin), [], id);
+    assert.deepEqual(baglantiHatalari(u, e, metin), [], id);
+    satir += e.satirlar.length;
+    bagli += e.satirlar.filter((s) => s.hucre?.length).length;
+  }
+  console.log(`${satir} obligations, ${bagli} of them in a cell.`);
+});
+
+test('an obligation without a cell and a paragraph nobody read are refused', () => {
+  const u = KURALLAR.ytu as Universite;
+  const e = structuredClone(envanterDosyasi('ytu'));
+  const s = e.satirlar.find((x) => x.hucre?.length && !x.gosterilmiyor);
+  assert.ok(s);
+  delete s.hucre;
+  assert.match(baglantiHatalari(u, e, metin).join('\n'), /not connected for/);
+  const okunmayan = structuredClone(envanterDosyasi('ytu'));
+  okunmayan.satirlar = okunmayan.satirlar.filter(
+    (x) => !(x.kaynak === 'ytu-yonetmelik' && x.parca === '7/2'),
+  );
+  assert.match(
+    okumaHatalari(kaynakIds(u), okunmayan, metin).join('\n'),
+    /ytu-yonetmelik 7\/2: paragraph not/,
+  );
+});
+
+test('the week to hand the thesis to the jury, missing in the earlier data, is caught (audit B2)', () => {
+  const h = baglantiHatalari(eskiHali('ytu'), envanterDosyasi('ytu'), metin).filter((x) =>
+    x.startsWith('ytu-esaslar 30/3'),
+  );
+  console.log(h.join('\n'));
+  assert.ok(h.length > 0);
+});
+
+test('no quote stops before an alternative or an exception without a decision', () => {
+  for (const [id, u] of Object.entries(KURALLAR))
+    assert.deepEqual(kesikHatalari(u, ozetDosyasi(id).kesik ?? [], metin), [], id);
+});
+
+test('the quote cut before "veya" in the earlier data is caught (audit B1)', () => {
+  // The Senate rules are not stored here, so the test carries the one sentence the quote came from.
+  const parca = (k: string) => onceki.metin[k] ?? null;
+  const h = kesikHatalari(eskiHali('itu'), [], parca).filter((x) => x.startsWith('dersSuresi'));
+  console.log(h.join('\n'));
+  assert.match(h.join('\n'), /veya/);
+  assert.deepEqual(
+    kesikHatalari(KURALLAR.itu as Universite, [], parca).filter((x) => x.startsWith('dersSuresi')),
+    [],
+  );
+});
+
+test('a dismissal names its cause in the same sentence', () => {
+  for (const [id, u] of Object.entries(KURALLAR)) assert.deepEqual(dilHatalari(u), [], id);
+  const u = ornek();
+  const v = ilk(u.alanlar.azamiSure.yl);
+  v.sonuc = 'ilisik-kesilir';
+  v.kosullar = [];
+  v.ozet = 'Süre altı yarıyıldır. İlişiğiniz kesilir.';
+  assert.match(dilHatalari(u).join(), /does not name its cause/);
+  v.ozet = 'Süre altı yarıyıldır.';
+  assert.match(dilHatalari(u).join(), /is not explained/);
+});
+
+test('a cell without a value quotes its numbers and names the cause of a dismissal too', () => {
+  for (const [id, u] of Object.entries(KURALLAR)) assert.deepEqual(nedenHatalari(u), [], id);
+  const u = ornek();
+  u.alanlar.akts.drl = { durum: 'belirsiz', neden: 'En az 287 AKTS gerekir. İlişiğiniz kesilir.' };
+  assert.match(nedenHatalari(u).join(), /287 is in no quote.*does not name its cause/);
 });

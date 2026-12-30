@@ -3,13 +3,32 @@
     "tezKonusu.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Yönetmelik (15/1) tez konusunu ister, konu için ayrı bir süre yazmaz; iki okuma bunu farklı kaydetti."
+        "neden": "Tez konunuzu danışmanınızla birlikte belirler ve önerinizi bu konuya göre hazırlarsınız (15/1). Okunan metinlerde konu seçimi için bir son tarih yazmıyor; tarihi enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "15/1",
+            "alinti": "Öğrenci tez danışmanıyla beraber belirlediği tez konusu doğrultusunda hazırladığı tez önerisini, tez danışmanı ve anabilim/anasanat dalı akademik kurulu kararı ile enstitüye sunar. Tez danışmanı ve tez önerisi enstitü yönetim kurulunun onayı ile kesinleşir."
+          }
+        ]
       }
     },
     "tezOnerisi.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Yönetmelik (15/1) tez önerisini enstitüye sunmanızı ister ama süre yazmaz."
+        "neden": "Tez önerinizi hazırlayıp danışmanınızın ve akademik kurulun kararıyla enstitüye sunmanız gerekir; öneri enstitü yönetim kurulunun onayıyla kesinleşir (15/1). Öneriniz kabul edildikten sonra her yarıyıl tez çalışmasına kaydolmak zorundasınız (11/7). Metinde öneri için bir son tarih yazmıyor; tarihi enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "15/1",
+            "alinti": "Öğrenci tez danışmanıyla beraber belirlediği tez konusu doğrultusunda hazırladığı tez önerisini, tez danışmanı ve anabilim/anasanat dalı akademik kurulu kararı ile enstitüye sunar. Tez danışmanı ve tez önerisi enstitü yönetim kurulunun onayı ile kesinleşir."
+          },
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "11/7",
+            "alinti": "Öğrenci, tez danışmanı atanmasını izleyen dönemden itibaren her yarıyıl için uzmanlık alan dersine ve tez önerisinin kabulünden sonra her yarıyıl için tez çalışmasına kayıt yaptırmak zorundadır."
+          }
+        ]
       }
     },
     "yayinSarti.yl": {
@@ -35,6 +54,52 @@
           "neden": "Yeni yayın şartı size uygulanmaz (GM2/1); size uygulanan önceki hüküm okunan metinde yok."
         }
       ]
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz şunlardan en az birini yerine getirmelidir: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek ya da bilinen bir yöntemi yeni bir alana uygulamak (19/6). Öneriniz reddedilirse yeni bir konu seçebilirsiniz (26/4). Metinde konu seçimi için ayrı bir süre yazmıyor; tez önerinizi yeterlik sınavını geçtikten sonra en geç altı ay içinde savunursunuz (26/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "19/6",
+            "alinti": "(6) Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir."
+          },
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "26/4",
+            "alinti": "(4) Tez önerisi reddedilen öğrenci, yeni bir tez danışmanı ve/veya tez konusu seçme hakkına sahiptir."
+          },
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "26/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Teziniz şunlardan en az birini yerine getirmelidir: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek ya da bilinen bir yöntemi yeni bir alana uygulamak (19/6). Öneriniz reddedilirse yeni bir konu seçebilirsiniz (26/4). Metinde konu seçimi için ayrı bir süre yazmıyor; tez önerinizi yeterlik sınavını geçtikten sonra en geç altı ay içinde savunursunuz (26/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "19/6",
+            "alinti": "(6) Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir."
+          },
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "26/4",
+            "alinti": "(4) Tez önerisi reddedilen öğrenci, yeni bir tez danışmanı ve/veya tez konusu seçme hakkına sahiptir."
+          },
+          {
+            "kaynak": "ankara-yonetmelik",
+            "madde": "26/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      }
     }
   },
   "istanbul": {
@@ -42,7 +107,7 @@
       "eksikler": [
         {
           "kime": "2025-2026 bahar yarıyılından önce kaydolan doktora öğrencileri",
-          "neden": "53/16 size uygulanmaz (GM1/2); 54/1 yine de yayın şartını sayar. Enstitünüze yazılı sorun."
+          "neden": "Yeni yayın koşulları size uygulanmaz (GM1/2); ama tez teslimi maddesi yayın şartı arıyor (54/1). Bunun ne olduğunu enstitünüze yazılı sorun."
         }
       ]
     }
@@ -53,6 +118,32 @@
     },
     "yayinSarti.drl": {
       "ikinci": "GM4 birinci okumada iki parça, ikincide tek kayıt; içerik aynı."
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu ve danışmanınızı belirten bir dilekçeyle program yürütme kuruluna başvurursunuz (18/3); okunan metinlerde tez konusu için ayrı bir son tarih yazmıyor. Süreyi enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "itu-yonetmelik",
+            "madde": "18/3",
+            "alinti": "Doktora öğrencisi, çalışmak istediği tez konusu ve danışmanını belirten bir dilekçe ile program yürütme kuruluna başvurur."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu ve danışmanınızı belirten bir dilekçeyle program yürütme kuruluna başvurursunuz (18/3); okunan metinlerde tez konusu için ayrı bir son tarih yazmıyor. Süreyi enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "itu-yonetmelik",
+            "madde": "18/3",
+            "alinti": "Doktora öğrencisi, çalışmak istediği tez konusu ve danışmanını belirten bir dilekçe ile program yürütme kuruluna başvurur."
+          }
+        ]
+      }
     }
   },
   "asbu": {
@@ -66,6 +157,29 @@
       "hucre": {
         "durum": "belirsiz",
         "neden": "Sosyal Bilimler Enstitüsünde yönetim kurulu yapay zekâ beyanını zorunlu tutabilir (5/9); böyle bir karar alınıp alınmadığı okunan metinde yok."
+      }
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Doktorada tez konusu için ayrı bir son tarih yazmıyor; konunuz, yeterlikten sonra en geç altı ay içinde savunacağınız tez önerisiyle birlikte ele alınır (38/1). Tez konunuz, mücbir sebep dışında ikinci tez izleme komitesi toplantısından sonra değiştirilemez (38/1). Öneriniz reddedilirse yeni bir konu seçebilirsiniz (38/3).",
+        "dayanaklar": [
+          {
+            "kaynak": "asbu-yonetmelik",
+            "madde": "38/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "kaynak": "asbu-yonetmelik",
+            "madde": "38/1",
+            "alinti": "Doktorada seçilen tez konusu, mücbir sebep dışında ikinci tez izleme komitesi toplantısından sonra değiştirilemez."
+          },
+          {
+            "kaynak": "asbu-yonetmelik",
+            "madde": "38/3",
+            "alinti": "Tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir. Bu durumda yeni bir tez izleme komitesi atanabilir."
+          }
+        ]
       }
     }
   },
@@ -104,6 +218,282 @@
       "hucre": {
         "durum": "okunmadi",
         "neden": "Yönetmelikte oran yok; oranı koyabilecek öğrenci el kitabı ve tez kılavuzu okunamadı."
+      }
+    },
+    "danismanAtama.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez danışmanınızı program koordinatörü önerir; atama enstitü yönetim kurulu kararıyla kesinleşir (23/1). Okunan metinde doktorada danışmanın ne zamana kadar atanacağı yazmıyor; tarihi enstitünüze sorun. Tez danışmanınız atanana kadar size anabilim dalı başkanı ya da koordinatörü danışmanlık yapar (40/6). Teziniz birden fazla danışman gerektiriyorsa ikinci bir danışman atanabilir; bu kişi üniversite dışından, en az doktoralı biri olabilir. Kısmi zamanlı, doktoralı bir araştırmacı da danışmanınız olabilir; bunun için sizin isteğiniz, onun yazılı kabulü ve enstitü yönetim kurulu kararı gerekir. Üniversitede uygun öğretim üyesi yoksa başka bir üniversiteden öğretim üyesi seçilebilir (23/2).",
+        "dayanaklar": [
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/1",
+            "alinti": "Program koordinatörleri her öğrenci için kendi üniversite kadrosunda bulunan bir tez danışmanını ve danışmanla öğrencinin birlikte belirleyeceği tez konusu ile tez başlığını Enstitüye önerir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/1",
+            "alinti": "Tez danışmanı ve tez konusu Enstitü Yönetim Kurulu kararıyla kesinleşir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "40/6",
+            "alinti": "Danışmanlık görevi tez danışmanı atanıncaya kadar, Enstitü anabilim/anasanat dalı başkanı/koordinatörü tarafından yapılır."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/2",
+            "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda atanacak ikinci tez danışmanı, Üniversite kadrosu dışından da en az doktora derecesine sahip kişilerden olabilir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/2",
+            "alinti": "Üniversitede belirlenen niteliklere sahip öğretim üyesi bulunmaması halinde Senatonun belirlediği ilkeler çerçevesinde Enstitü Yönetim Kurulu tarafından başka bir yükseköğretim kurumundan öğretim üyesi danışman olarak seçilebilir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/2",
+            "alinti": "Ancak bu kişilerin danışman olarak görevlendirilebilmesi için öğrencinin talebi, ilgili araştırmacının yazılı muvafakati ve Enstitü Yönetim Kurulunun kararı şarttır."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/2",
+            "alinti": "2547 sayılı Kanunun ek 46 ncı maddesi kapsamında kısmi zamanlı olarak görevlendirilen en az doktora derecesine sahip araştırmacılar da tez danışmanı olarak seçilebilir."
+          }
+        ]
+      }
+    },
+    "danismanAtama.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez danışmanınızı program koordinatörü önerir; atama enstitü yönetim kurulu kararıyla kesinleşir (23/1). Okunan metinde doktorada danışmanın ne zamana kadar atanacağı yazmıyor; tarihi enstitünüze sorun. Tez danışmanınız atanana kadar size anabilim dalı başkanı ya da koordinatörü danışmanlık yapar (40/6). Teziniz birden fazla danışman gerektiriyorsa ikinci bir danışman atanabilir; bu kişi üniversite dışından, en az doktoralı biri olabilir. Kısmi zamanlı, doktoralı bir araştırmacı da danışmanınız olabilir; bunun için sizin isteğiniz, onun yazılı kabulü ve enstitü yönetim kurulu kararı gerekir. Üniversitede uygun öğretim üyesi yoksa başka bir üniversiteden öğretim üyesi seçilebilir (23/2).",
+        "dayanaklar": [
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/1",
+            "alinti": "Program koordinatörleri her öğrenci için kendi üniversite kadrosunda bulunan bir tez danışmanını ve danışmanla öğrencinin birlikte belirleyeceği tez konusu ile tez başlığını Enstitüye önerir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/1",
+            "alinti": "Tez danışmanı ve tez konusu Enstitü Yönetim Kurulu kararıyla kesinleşir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "40/6",
+            "alinti": "Danışmanlık görevi tez danışmanı atanıncaya kadar, Enstitü anabilim/anasanat dalı başkanı/koordinatörü tarafından yapılır."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/2",
+            "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda atanacak ikinci tez danışmanı, Üniversite kadrosu dışından da en az doktora derecesine sahip kişilerden olabilir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/2",
+            "alinti": "Üniversitede belirlenen niteliklere sahip öğretim üyesi bulunmaması halinde Senatonun belirlediği ilkeler çerçevesinde Enstitü Yönetim Kurulu tarafından başka bir yükseköğretim kurumundan öğretim üyesi danışman olarak seçilebilir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/2",
+            "alinti": "Ancak bu kişilerin danışman olarak görevlendirilebilmesi için öğrencinin talebi, ilgili araştırmacının yazılı muvafakati ve Enstitü Yönetim Kurulunun kararı şarttır."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/2",
+            "alinti": "2547 sayılı Kanunun ek 46 ncı maddesi kapsamında kısmi zamanlı olarak görevlendirilen en az doktora derecesine sahip araştırmacılar da tez danışmanı olarak seçilebilir."
+          }
+        ]
+      }
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu ve başlığını danışmanınızla birlikte belirlersiniz; program koordinatörü enstitüye önerir ve konu enstitü yönetim kurulu kararıyla kesinleşir (23/1). Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; bunlardan biri yeter (20/7). Okunan metinde konu için ayrı bir son tarih yazmıyor; tez önerinizi ise yeterlik sınavını geçtikten sonra en geç altı ay içinde savunursunuz (26/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/1",
+            "alinti": "Program koordinatörleri her öğrenci için kendi üniversite kadrosunda bulunan bir tez danışmanını ve danışmanla öğrencinin birlikte belirleyeceği tez konusu ile tez başlığını Enstitüye önerir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/1",
+            "alinti": "Tez danışmanı ve tez konusu Enstitü Yönetim Kurulu kararıyla kesinleşir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/7",
+            "alinti": "Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "26/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu ve başlığını danışmanınızla birlikte belirlersiniz; program koordinatörü enstitüye önerir ve konu enstitü yönetim kurulu kararıyla kesinleşir (23/1). Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; bunlardan biri yeter (20/7). Okunan metinde konu için ayrı bir son tarih yazmıyor; tez önerinizi ise yeterlik sınavını geçtikten sonra en geç altı ay içinde savunursunuz (26/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/1",
+            "alinti": "Program koordinatörleri her öğrenci için kendi üniversite kadrosunda bulunan bir tez danışmanını ve danışmanla öğrencinin birlikte belirleyeceği tez konusu ile tez başlığını Enstitüye önerir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "23/1",
+            "alinti": "Tez danışmanı ve tez konusu Enstitü Yönetim Kurulu kararıyla kesinleşir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/7",
+            "alinti": "Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "26/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "dersSayisi.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik ders sayısını (seminer dışında en az yedi) yalnız tezli yüksek lisans derecesiyle girenler için yazar (20/3). Hazırlık hariç on yarıyıllık bir lisanstan mezunsanız yüksek lisans derecesine sahip sayılırsınız (21/2); bu sayıyı esas alın ve enstitünüze doğrulatın. Başka bir lisansla girdiyseniz kaç ders alacağınızı enstitünüze sorun. Yine de kesin olan: araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders zorunludur; bu dersi yüksek lisansta aldıysanız muafsınız (40/5). Programın zorunlu derslerinin hepsini almalısınız; seçmeli derslerinizi danışmanınızla birlikte seçersiniz (40/6). Lisans dersleri ders yükünüze ve kredinize sayılmaz (20/5). Başka üniversitelerden en fazla iki ders seçebilirsiniz (20/4). Üniversitede özel öğrenciyken başardığınız en fazla dört dersi saydırabilirsiniz (37/3). Yarıyılın ilk on haftasında bir dersten çekilebilirsiniz: bir yarıyılda en çok bir, program boyunca dört ders. Tekrarlamak zorunda olduğunuz, daha önce çekildiğiniz ya da not ortalamasına katılmayan derslerden çekilemezsiniz. Ortalamaya katılmamak üzere aldığınız dersleri programınızın dersleri yerine saydıramazsınız (46/3).",
+        "dayanaklar": [
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/3",
+            "alinti": "Doktora programı, tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi, güz ve bahar yarıyıllarını kapsayan iki dönem için 60 AKTS’den az olmamak koşuluyla en az yedi ders"
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "40/5",
+            "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin lisansüstü eğitim sırasında verilmesi zorunludur."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "40/5",
+            "alinti": "Doktora programındaki öğrencilerden yüksek lisans eğitimleri sırasında söz konusu dersi almış olanlar bu dersten muaf tutulur."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "40/6",
+            "alinti": "Programın zorunlu dersleri o programdaki tüm öğrenciler tarafından alınması zorunludur."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "40/6",
+            "alinti": "Öğrencinin seçmeli derslerden hangisini alacağı dersin açılma koşuluna göre öğrenci ile birlikte öğrencinin danışmanı tarafından karar verilir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/5",
+            "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/4",
+            "alinti": "Doktora programlarında Enstitü anabilim/anasanat dalı koordinatörünün önerisi ve Enstitü Yönetim Kurulu onayı ile diğer yükseköğretim kurumlarında verilmekte olan derslerden en fazla iki ders seçilebilir."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "37/3",
+            "alinti": "Üniversitede özel öğrenci olarak aldığı ve başarılı olduğu lisansüstü derslerin muafiyet işlemlerinde, en fazla dört dersini Enstitü anabilim/anasanat dalı koordinatörlüğünün teklifi ve Enstitü Yönetim Kurulu kararı ile kaydoldukları programa transfer edebilirler."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "46/3",
+            "alinti": "f) (W) notu: Normal ders ekleme ve ders bırakma süresi bittikten sonra öğrencinin yarıyıl başından itibaren ilk on hafta içinde, çekildiği bir ders için kullanılır."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "46/3",
+            "alinti": "Bir yarıyılda en çok bir ders olmak üzere yüksek lisans ve doktora programı boyunca iki dersten, lisans eğitiminden sonra doktora programına kabul edilen öğrenciler için en çok dört dersten çekilme hakkı vardır."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "46/3",
+            "alinti": "Bir öğrenci, tekrarlamak zorunda olduğu, daha önce W aldığı veya not ortalamasına katılmayan derslerden çekilemez."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "46/3",
+            "alinti": "Bu statüdeki dersler öğrencinin kayıtlı olduğu program veya programlarla ilgili ders saydırma işlemlerinde kullanılmaz. Bu dersten başarısız olma durumu öğrencinin programına devamını engellemez."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "21/2",
+            "alinti": "Hazırlık sınıfları hariç, on yarıyıl süreli lisans eğitimi alanlar yüksek lisans derecesine sahip sayılır."
+          }
+        ]
+      }
+    },
+    "kredi.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik toplam krediyi (en az 21) yalnız tezli yüksek lisans derecesiyle girenler için yazar (20/3). Hazırlık hariç on yarıyıllık bir lisanstan mezunsanız yüksek lisans derecesine sahip sayılırsınız (21/2); bu sayıyı esas alın ve enstitünüze doğrulatın. Başka bir lisansla girdiyseniz kaç kredi alacağınızı enstitünüze sorun. Yine de kesin olan: önceki derslerinizden muafiyet istekleri, programa kaydolduğunuz ilk yarıyılın başında karara bağlanır. Muaf tutulan derslerin ulusal kredisi programın toplam ulusal kredisinin %50’sini geçemez; bu derslerin ağırlıklı not ortalaması en az 3,50, her birinin notu en az B ya da dengi olmalıdır (48/1). Daha önce bir diploma almak için kullandığınız dersleri muafiyet için kullanamazsınız (48/3).",
+        "dayanaklar": [
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/3",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi, güz ve bahar yarıyıllarını kapsayan iki dönem için 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS’den oluşur."
+          },
+          {
+            "kaynak": "bau-degisiklik-2025-05-14",
+            "madde": "48/1",
+            "alinti": "Öğrencilerin ders muafiyet talepleri programa kaydoldukları ilk yarıyılın başında ilgili anabilim/anasanat dalı koordinatörü önerisi ve Enstitü Yönetim Kurulu kararı ile sonuçlandırılır."
+          },
+          {
+            "kaynak": "bau-degisiklik-2025-05-14",
+            "madde": "48/1",
+            "alinti": "Muaf tutulan derslerin ulusal kredilerinin toplamı başvurulan programın toplam ulusal kredisinin en fazla %50’si kadar olabilir."
+          },
+          {
+            "kaynak": "bau-degisiklik-2025-05-14",
+            "madde": "48/1",
+            "alinti": "doktora programlarında 4,00 üzerinden 3,50’den az olamaz."
+          },
+          {
+            "kaynak": "bau-degisiklik-2025-05-14",
+            "madde": "48/1",
+            "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az C veya eşdeğeri, doktora programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az B veya eşdeğeri olmalıdır."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "48/3",
+            "alinti": "Bir diplomanın zorunluluğu olarak alınmış ve diploma verilişinde kullanılmış dersler muafiyet için kullanılamaz."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "21/2",
+            "alinti": "Hazırlık sınıfları hariç, on yarıyıl süreli lisans eğitimi alanlar yüksek lisans derecesine sahip sayılır."
+          }
+        ]
+      }
+    },
+    "akts.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "dayanaklar": [
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "20/3",
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam yirmi bir krediden ve bir eğitim-öğretim dönemi, güz ve bahar yarıyıllarını kapsayan iki dönem için 60 AKTS’den az olmamak koşuluyla en az yedi ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS’den oluşur."
+          },
+          {
+            "kaynak": "bau-yonetmelik",
+            "madde": "21/2",
+            "alinti": "Hazırlık sınıfları hariç, on yarıyıl süreli lisans eğitimi alanlar yüksek lisans derecesine sahip sayılır."
+          }
+        ],
+        "neden": "Yönetmelik toplam AKTS’yi (en az 240) yalnız tezli yüksek lisans derecesiyle girenler için yazar (20/3). Hazırlık hariç on yarıyıllık bir lisanstan mezunsanız yüksek lisans derecesine sahip sayılırsınız (21/2); bu sayıyı esas alın ve enstitünüze doğrulatın. Başka bir lisansla girdiyseniz kaç AKTS alacağınızı enstitünüze sorun."
       }
     }
   },
@@ -176,6 +566,66 @@
     },
     "akts.drl": {
       "ikinci": "Geçici 1/1 birinci okumada ana kayda, ikincide ayrı kayda yazılmış; içerik aynı."
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu danışmanınızla birlikte önerirsiniz (48/1). Okunan metinlerde konunun ne zamana kadar belirleneceği ayrıca yazmıyor; konuyu içeren tez önerinizi yeterlikten sonra en geç altı ay içinde savunursunuz (48/2). Konu için ayrı bir tarih olup olmadığını enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "erciyes-yonetmelik",
+            "madde": "48/1",
+            "alinti": "Doktora tez çalışması konusu, öğrenci ve danışmanı tarafından önerilir."
+          },
+          {
+            "kaynak": "erciyes-yonetmelik",
+            "madde": "48/2",
+            "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesinin önünde sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu danışmanınızla birlikte önerirsiniz (48/1). Okunan metinlerde konunun ne zamana kadar belirleneceği ayrıca yazmıyor; konuyu içeren tez önerinizi yeterlikten sonra en geç altı ay içinde savunursunuz (48/2). Konu için ayrı bir tarih olup olmadığını enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "erciyes-yonetmelik",
+            "madde": "48/1",
+            "alinti": "Doktora tez çalışması konusu, öğrenci ve danışmanı tarafından önerilir."
+          },
+          {
+            "kaynak": "erciyes-yonetmelik",
+            "madde": "48/2",
+            "alinti": "Doktora yeterlik sınavını başarıyla tamamlayan öğrenci, en geç altı ay içinde yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesinin önünde sözlü olarak savunur."
+          }
+        ]
+      }
+    },
+    "benzerlik.yl": {
+      "eksikler": [
+        {
+          "kime": "Sosyal Bilimler Enstitüsü dışındaki enstitülerin öğrencileri",
+          "neden": "Danışmanınız savunmadan önce teziniz için intihal raporu alır (42/1); okunan metinlerde en yüksek benzerlik oranı yazmıyor. Oranı enstitünüze sorun."
+        }
+      ]
+    },
+    "benzerlik.dr": {
+      "eksikler": [
+        {
+          "kime": "Sosyal Bilimler Enstitüsü dışındaki enstitülerin öğrencileri",
+          "neden": "Enstitü savunmadan önce teziniz için intihal raporu alır (49/3); okunan metinlerde en yüksek benzerlik oranı yazmıyor. Oranı enstitünüze sorun."
+        }
+      ]
+    },
+    "benzerlik.drl": {
+      "eksikler": [
+        {
+          "kime": "Sosyal Bilimler Enstitüsü dışındaki enstitülerin öğrencileri",
+          "neden": "Enstitü savunmadan önce teziniz için intihal raporu alır (49/3); okunan metinlerde en yüksek benzerlik oranı yazmıyor. Oranı enstitünüze sorun."
+        }
+      ]
     }
   },
   "ytu": {
@@ -213,25 +663,130 @@
           "neden": "Yayın şartında kaydolduğunuz dönemin Senato esasları uygulanır (GM1/3); o metin okunmadı."
         }
       ]
+    },
+    "benzerlik.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tezinizi intihal programına siz yüklersiniz ve enstitü teziniz için orijinallik raporu alır (esaslar 30/1-2). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "ytu-esaslar",
+            "madde": "30/1",
+            "alinti": "Öğrenci, Enstitünün tez yazım kurallarına uygun olarak tezini hazırlar ve mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+          },
+          {
+            "kaynak": "ytu-esaslar",
+            "madde": "30/2",
+            "alinti": "Enstitü söz konusu teze ilişkin orijinallik raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde intihal tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ye alınır."
+          },
+          {
+            "kaynak": "ytu-yonetmelik",
+            "madde": "10/2",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ye gönderilir."
+          }
+        ]
+      }
+    },
+    "benzerlik.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tezinizi intihal programına siz yüklersiniz ve enstitü teziniz için orijinallik raporu alır (esaslar 30/1-2). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "ytu-esaslar",
+            "madde": "30/1",
+            "alinti": "Öğrenci, Enstitünün tez yazım kurallarına uygun olarak tezini hazırlar ve mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+          },
+          {
+            "kaynak": "ytu-esaslar",
+            "madde": "30/2",
+            "alinti": "Enstitü söz konusu teze ilişkin orijinallik raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde intihal tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ye alınır."
+          },
+          {
+            "kaynak": "ytu-yonetmelik",
+            "madde": "23/2",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal kontrol programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ya gönderilir."
+          }
+        ]
+      }
+    },
+    "benzerlik.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tezinizi intihal programına siz yüklersiniz ve enstitü teziniz için orijinallik raporu alır (esaslar 30/1-2). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "ytu-esaslar",
+            "madde": "30/1",
+            "alinti": "Öğrenci, Enstitünün tez yazım kurallarına uygun olarak tezini hazırlar ve mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+          },
+          {
+            "kaynak": "ytu-esaslar",
+            "madde": "30/2",
+            "alinti": "Enstitü söz konusu teze ilişkin orijinallik raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde intihal tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ye alınır."
+          },
+          {
+            "kaynak": "ytu-yonetmelik",
+            "madde": "23/2",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal kontrol programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ya gönderilir."
+          }
+        ]
+      }
     }
   },
   "ataturk": {
     "benzerlik.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Teziniz için intihal raporu istenir (uygulama esasları 10/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+        "neden": "Enstitü teziniz için intihal raporu alır; gerçek bir intihal saptanırsa teziniz hakkında enstitü yönetim kurulu karar verir (uygulama esasları 10/2). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "atauni-uygulama-esaslari",
+            "madde": "10/2",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir."
+          },
+          {
+            "kaynak": "atauni-uygulama-esaslari",
+            "madde": "10/2",
+            "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez, enstitü yönetim kuruluna gönderilir."
+          }
+        ]
       }
     },
     "benzerlik.dr": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Teziniz için intihal raporu istenir (uygulama esasları 23/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+        "neden": "Enstitü teziniz için intihal raporu alır; gerçek bir intihal saptanırsa teziniz hakkında enstitü yönetim kurulu karar verir (uygulama esasları 23/2). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "atauni-uygulama-esaslari",
+            "madde": "23/2",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir."
+          },
+          {
+            "kaynak": "atauni-uygulama-esaslari",
+            "madde": "23/2",
+            "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez, enstitü yönetim kuruluna gönderilir."
+          }
+        ]
       }
     },
     "benzerlik.drl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Teziniz için intihal raporu istenir (uygulama esasları 23/2); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+        "neden": "Enstitü teziniz için intihal raporu alır; gerçek bir intihal saptanırsa teziniz hakkında enstitü yönetim kurulu karar verir (uygulama esasları 23/2). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "atauni-uygulama-esaslari",
+            "madde": "23/2",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir."
+          },
+          {
+            "kaynak": "atauni-uygulama-esaslari",
+            "madde": "23/2",
+            "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti hâlinde gerekçesi ile birlikte karar verilmek üzere tez, enstitü yönetim kuruluna gönderilir."
+          }
+        ]
       }
     },
     "tezKonusu.yl": {
@@ -267,13 +822,38 @@
           "neden": "29/4 size önceki hükümlerin uygulandığını yazar; o hükümler okunan metinlerde yok; enstitünüze sorun."
         }
       ]
+    },
+    "yayinSarti.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Okunan metin yüksek lisans için bir yayın şartı yazmıyor; ancak enstitü kurulu kararı ve Senato onayıyla ek şart getirilebilir (29/5) ve kaydolduğunuz dönemin kuralı uygulanır (29/4). Yayın şartı olup olmadığını enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "marmara-yonetmelik",
+            "madde": "29/5",
+            "alinti": "Anabilim/anasanat dalı başkanlığının önerisi, Enstitü Kurulunun kararı ve Senato onayı ile başka ilave şartlar getirilebilir."
+          },
+          {
+            "kaynak": "marmara-yonetmelik",
+            "madde": "29/4",
+            "alinti": "Öğrenciler, mezuniyet yayım şartı hususlarında kaydoldukları dönemdeki mevzuat hükümlerine tabidirler."
+          }
+        ]
+      }
     }
   },
   "sakarya": {
     "tezOnerisi.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın."
+        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "25/1",
+            "alinti": "Öğrencinin en geç ikinci yarıyıl sonuna kadar danışman ile belirlediği tez konusunu tez öneri formuna yazarak EABD/EASD başkanlığına teslim etmesi gerekir."
+          }
+        ]
       }
     },
     "benzerlik.yl": {
@@ -293,13 +873,56 @@
         "durum": "belirsiz",
         "neden": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
       }
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktorada tez konusu için ayrı bir süre yazmıyor; konunuz, tez öneriniz kabul edilince enstitü yönetim kurulunun kararıyla onaylanır (44/6). İzleme sınavlarında konunuz değişirse kurul kararından itibaren en geç altı ay içinde yeniden öneri savunmasına girmelisiniz (45/8).",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "44/6",
+            "alinti": "(6) Tez önerisinin kabul edilmesi durumunda tez konusu, EYK kararı ile onaylanır."
+          },
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "45/8",
+            "alinti": "(8) Tez önerisi savunma sınavı sonucunda tez konusu kabul edilen, ancak takip eden tez izleme sınavları sonucunda tez konusu değişikliğinin söz konusu olduğu hallerde, komite konuya ilişkin bir rapor hazırlar ve enstitüye sunar. EYK tarafından incelenen rapor uygun görüldüğü takdirde EYK kararı tarihi itibari ile en geç altı ay içerisinde öğrenci tez önerisi savunma sınavına girer."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktorada tez konusu için ayrı bir süre yazmıyor; konunuz, tez öneriniz kabul edilince enstitü yönetim kurulunun kararıyla onaylanır (44/6). İzleme sınavlarında konunuz değişirse kurul kararından itibaren en geç altı ay içinde yeniden öneri savunmasına girmelisiniz (45/8).",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "44/6",
+            "alinti": "(6) Tez önerisinin kabul edilmesi durumunda tez konusu, EYK kararı ile onaylanır."
+          },
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "45/8",
+            "alinti": "(8) Tez önerisi savunma sınavı sonucunda tez konusu kabul edilen, ancak takip eden tez izleme sınavları sonucunda tez konusu değişikliğinin söz konusu olduğu hallerde, komite konuya ilişkin bir rapor hazırlar ve enstitüye sunar. EYK tarafından incelenen rapor uygun görüldüğü takdirde EYK kararı tarihi itibari ile en geç altı ay içerisinde öğrenci tez önerisi savunma sınavına girer."
+          }
+        ]
+      }
     }
   },
   "gazi": {
     "seminer.drl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "28/2 lisans derecesiyle kabul edilenler için en az on beş ders sayar, semineri ayrıca anmaz; 9/3 seminerden söz eder ama zorunlu olup olmadığını yazmaz."
+        "neden": "Yönetmelik lisans derecesiyle kabul edilenlerden en az on beş ders ister, semineri ayrıca anmaz (28/2). Seminerin sizin için zorunlu olup olmadığı yazmıyor (9/3); enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "gazi-yonetmelik",
+            "madde": "28/2",
+            "alinti": "lisans derecesi ile kabul edilmiş öğrenciler için en az on beş ders, yeterlik sınavı"
+          }
+        ]
       }
     },
     "benzerlik.yl": {
@@ -332,7 +955,7 @@
       "eksikler": [
         {
           "kime": "2015-2016 eğitim-öğretim yılından önce kaydolanlar",
-          "neden": "18/2 ve 28/2 size uygulanmaz (GM1/3); size uygulanan kural okunan metinlerde yok; enstitünüze sorun."
+          "neden": "18/2 ve 28/2 size uygulanmaz (GM1/3); sizin için geçerli en az ders sayısı okunan metinlerde yok, enstitünüze sorun. Araştırma teknikleri ve yayın etiği dersi (9/4) ile başka kurumdan ders alma kuralları (9/7, 15/2) size de uygulanır."
         }
       ]
     },
@@ -349,6 +972,14 @@
         {
           "kime": "2015-2016 eğitim-öğretim yılından önce kaydolanlar",
           "neden": "18/2 ve 28/2 size uygulanmaz (GM1/3); size uygulanan kural okunan metinlerde yok; enstitünüze sorun."
+        }
+      ]
+    },
+    "akts": {
+      "eksikler": [
+        {
+          "kime": "2015-2016 eğitim-öğretim yılından önce kaydolanlar",
+          "neden": "9/5, 18/2 ve 28/2 size uygulanmaz (GM1/3); size uygulanan kredi kuralı okunan metinlerde yok; enstitünüze sorun."
         }
       ]
     }
@@ -372,7 +1003,7 @@
       "eksikler": [
         {
           "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
-          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48). Kesin olan: teziniz reddedilirse ilişiğiniz kesilir (48/4); danışmanınızın savunulabilir görüşü ve yayın belgeniz gerekir (48/5, 48/6)."
+          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48); enstitünüze sorun. Kesin olanlar: tezinizi yazım kurallarına uygun yazar, jüri önünde sözlü olarak savunursunuz (47/1). Savunmadan önce tezi danışmanınıza sunarsınız; danışmanınız savunulabilir görüşü ve yayın belgelerinizle enstitüye teslim eder (48/5). Savunmaya yüz yüze girersiniz (19/6). Teziniz reddedilirse ilişiğiniz kesilir (48/4)."
         }
       ]
     },
@@ -380,7 +1011,7 @@
       "eksikler": [
         {
           "kime": "2026-2027 bahar yarıyılı ve sonrasında savunacak doktora öğrencileri",
-          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48). Kesin olan: teziniz reddedilirse ilişiğiniz kesilir (48/4); danışmanınızın savunulabilir görüşü ve yayın belgeniz gerekir (48/5, 48/6)."
+          "neden": "Yeni yönetmelikte doktora tezinin tesliminden savunmaya kadar süre bulunamadı (47-48); enstitünüze sorun. Kesin olanlar: tezinizi yazım kurallarına uygun yazar, jüri önünde sözlü olarak savunursunuz (47/1). Savunmadan önce tezi danışmanınıza sunarsınız; danışmanınız savunulabilir görüşü ve yayın belgelerinizle enstitüye teslim eder (48/5). Savunmaya yüz yüze girersiniz (19/6). Teziniz reddedilirse ilişiğiniz kesilir (48/4)."
         }
       ]
     },
@@ -388,7 +1019,7 @@
       "eksikler": [
         {
           "kime": "2026-2027 bahar yarıyılı başlayana kadar bütünleşik doktora öğrencileri",
-          "neden": "Eski yönetmelik (35/3) lisans derecesiyle kabul edilenler için semineri açıkça yazmaz."
+          "neden": "Eski yönetmelik (35/3) semineri on dört dersin dışında tutar, ama almanızın zorunlu olduğunu açıkça yazmaz; enstitünüze sorun."
         }
       ]
     },
@@ -415,6 +1046,95 @@
           "neden": "Eski yönetmelikteki yayın şartı size uygulanmaz (eski GM1/1); size uygulanan başka bir şart okunan metinlerde yok; enstitünüze sorun."
         }
       ]
+    },
+    "benzerlik.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Savunmadan önce teziniz için intihal raporu gerekir. 2026-2027 baharına kadar danışman onaylı rapor tezle birlikte teslim edilir (eski 27/3); bahardan itibaren raporu enstitü alır (yeni 32/2). İntihal saptanırsa enstitü yönetim kurulu karar verir. Teslim edeceğiniz ciltli tezde de rapor bulunmalıdır (yeni 34/1, eski 29/1). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "27/2",
+            "alinti": "Tez/sanat çalışması raporuna ilişkin intihal raporu, jüri önerisi ile birlikte enstitü müdürlüğüne sunulur. Jüri üyelerinin, tez/sanat çalışmasında bir intihalin varlığı yönündeki görüşleri, enstitü yönetim kurulunca uygun bulunduğu takdirde, öğrenci savunma sınavına alınmaz."
+          },
+          {
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "27/3",
+            "alinti": "Tez/sanat çalışması raporunun ve danışman onaylı intihal raporunun, jüri üyelerine sunulmak üzere anabilim/anasanat dalı başkanlığına teslim edildiği tarihten itibaren en geç bir ay içinde jüri toplanarak öğrenciyi tez/sanat çalışması savunma sınavına alır."
+          },
+          {
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "29/1",
+            "alinti": "a) Enstitü tez yazım kurallarına uygun olarak hazırlanan ve şekil yönünden uygun bulunan tezin/sanat çalışması raporunun, savunma sınavına giriş tarihinden itibaren bir ay içinde enstitü tarafından belirlenen sayıda basılmış ve ciltlenmiş (intihal raporu bulunan) kopyasını,"
+          },
+          {
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "32/2",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+          },
+          {
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "34/1",
+            "alinti": "a) Enstitü tez yazım kurallarına uygun olarak hazırlanan ve şekil yönünden uygun bulunan tezin/sanat çalışması raporunun, savunma sınavına giriş tarihinden itibaren bir ay içinde intihâl raporunu içeren bir adet basılı ve ciltli nüshasını ve dijital kopyasını,"
+          }
+        ]
+      }
+    },
+    "benzerlik.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Savunmadan önce teziniz için intihal raporu gerekir. 2026-2027 baharına kadar rapor jüri önerisiyle birlikte enstitüye sunulur, kimin sunacağı yazmıyor (eski 43/3); bahardan itibaren raporu enstitü alır (yeni 48/5). İntihal saptanırsa enstitü yönetim kurulu karar verir. Teslim edeceğiniz ciltli tezde de rapor bulunmalıdır (yeni 49/1, eski 45/1). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/3",
+            "alinti": "Tez/sanat çalışması raporuna ilişkin intihal raporu, jüri önerisi ile birlikte enstitü müdürlüğüne sunulur. Jüri üyelerinin, tez/sanat çalışmasında bir intihalin varlığı yönündeki görüşleri, enstitü yönetim kurulunca uygun bulunduğu takdirde, öğrenci savunma sınavına alınmaz."
+          },
+          {
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "45/1",
+            "alinti": "a) Enstitü tez yazım kurallarına uygun olarak hazırlanan ve şekil yönünden uygun bulunan tez veya sanat çalışması raporunu, tez sınavına giriş tarihinden itibaren bir ay içinde enstitü tarafından belirlenen sayıda basılmış ve ciltlenmiş (intihal raporu bulunan) kopyasını,"
+          },
+          {
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "48/5",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+          },
+          {
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "49/1",
+            "alinti": "a) Enstitü tez yazım kurallarına uygun olarak hazırlanan ve şekil yönünden uygun bulunan tez çalışması tez sınavına giriş tarihinden itibaren bir ay içinde intihâl raporları bulunan basılmış ve ciltlenmiş bir nüshasını ve dijital kopyasını,"
+          }
+        ]
+      }
+    },
+    "benzerlik.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Savunmadan önce teziniz için intihal raporu gerekir. 2026-2027 baharına kadar rapor jüri önerisiyle birlikte enstitüye sunulur, kimin sunacağı yazmıyor (eski 43/3); bahardan itibaren raporu enstitü alır (yeni 48/5). İntihal saptanırsa enstitü yönetim kurulu karar verir. Teslim edeceğiniz ciltli tezde de rapor bulunmalıdır (yeni 49/1, eski 45/1). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "43/3",
+            "alinti": "Tez/sanat çalışması raporuna ilişkin intihal raporu, jüri önerisi ile birlikte enstitü müdürlüğüne sunulur. Jüri üyelerinin, tez/sanat çalışmasında bir intihalin varlığı yönündeki görüşleri, enstitü yönetim kurulunca uygun bulunduğu takdirde, öğrenci savunma sınavına alınmaz."
+          },
+          {
+            "kaynak": "hacettepe-eski-yonetmelik",
+            "madde": "45/1",
+            "alinti": "a) Enstitü tez yazım kurallarına uygun olarak hazırlanan ve şekil yönünden uygun bulunan tez veya sanat çalışması raporunu, tez sınavına giriş tarihinden itibaren bir ay içinde enstitü tarafından belirlenen sayıda basılmış ve ciltlenmiş (intihal raporu bulunan) kopyasını,"
+          },
+          {
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "48/5",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+          },
+          {
+            "kaynak": "hacettepe-yonetmelik",
+            "madde": "49/1",
+            "alinti": "a) Enstitü tez yazım kurallarına uygun olarak hazırlanan ve şekil yönünden uygun bulunan tez çalışması tez sınavına giriş tarihinden itibaren bir ay içinde intihâl raporları bulunan basılmış ve ciltlenmiş bir nüshasını ve dijital kopyasını,"
+          }
+        ]
+      }
     }
   },
   "kocaeli": {
@@ -450,7 +1170,33 @@
     "savunmaSonrasi": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Üniversite metni iki ay yazar (25/1, 37/1), YÖK yönetmeliği ise bir ay ve başvuruyla en çok bir ay uzatma verir (10/1, 23/2). Teslim edilmezse ilişik kesilir: bir ay içinde teslim edin ya da enstitünüze yazılı sorun."
+        "neden": "Üniversite metni tez sınavına giriş tarihinden itibaren iki ay verir; bu sürede teslim etmezseniz ilişiğiniz kesilir (25/1, 25/2, 37/1). YÖK yönetmeliği ise bir ay ve başvuruyla en çok bir ay uzatma verir (10/1, 23/2). Bir ay içinde teslim edin ya da enstitünüze yazılı sorun."
+      }
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Çalışmak istediğiniz doktora tez alanını ve danışmanı bir dilekçeyle anabilim dalı başkanlığına bildirirsiniz (32/1). Okunan metin tez konusu için ayrı bir son tarih yazmıyor; süreyi enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "32/1",
+            "alinti": "Doktora öğrencisi, çalışmak istediği doktora tez alanını ve tez danışmanını bir dilekçe ile anabilim dalı başkanlığına bildirir."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Çalışmak istediğiniz doktora tez alanını ve danışmanı bir dilekçeyle anabilim dalı başkanlığına bildirirsiniz (32/1). Okunan metin tez konusu için ayrı bir son tarih yazmıyor; süreyi enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "kocaeli-yonetmelik",
+            "madde": "32/1",
+            "alinti": "Doktora öğrencisi, çalışmak istediği doktora tez alanını ve tez danışmanını bir dilekçe ile anabilim dalı başkanlığına bildirir."
+          }
+        ]
       }
     }
   },
@@ -464,7 +1210,7 @@
     "tezKonusu.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Üniversite metni (27/2) tez önerisi için dört yarıyılı ilişik kesme sınırı olarak yazar; YÖK yönetmeliği (8/1) tez konusunu ikinci yarıyılın sonuna kadar ister. İkinci yarıyılı esas alın, enstitünüze sorun."
+        "neden": "YÖK yönetmeliği (8/1) tez konunuzun ikinci yarıyılın sonuna kadar belirlenmesini ister; üniversite metni (27/2) ise tez önerisi için dört yarıyıldan söz eder. Siz YÖK’ün verdiği ikinci yarıyılı esas alın ve enstitünüze sorun."
       }
     },
     "dersSayisi.yl": {
@@ -482,13 +1228,89 @@
           "neden": "En az yedi ders hükmü size uygulanmaz (GM1/3); size uygulanan sayı okunan metinlerde yok; enstitünüze sorun."
         }
       ]
+    },
+    "benzerlik.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Savunmadan önce teziniz için intihal raporu istenir (29/1-c); raporu danışmanınız onaylar ve tezinizle birlikte jüriye gider. Jüri gerçek bir intihal saptarsa teziniz karar için enstitü yönetim kuruluna gönderilir. Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "29/1-c",
+            "alinti": "Danışman, tezin savunulabilir olduğuna ilişkin görüşü ile birlikte teze ilişkin intihal yazılım programı raporunu ve tezi enstitüye gönderilmek üzere EAB/anasanat dalı başkanlığına teslim eder."
+          },
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "29/1-c",
+            "alinti": "Enstitü Yönetim Kurulunun kararı ile söz konusu teze ilişkin danışman tarafından onaylanan intihal yazılım programı raporu ve tez, EAB/anasanat dalı başkanlığı sorumluluğunda danışman veya öğrenci tarafından jüri üyelerine gönderilir."
+          },
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "29/1-c",
+            "alinti": "Jüriye gönderilen raporda gerçek bir intihalin jüri üyelerince de tespit edilmesi halinde tez, jüri üyeleri tarafından gerekçeli bir rapor ile birlikte karar verilmek üzere enstitü yönetim kuruluna gönderilir."
+          }
+        ]
+      }
+    },
+    "benzerlik.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Savunmadan önce teziniz için intihal raporu istenir (46/1-c); raporu danışmanınız onaylar ve tezinizle birlikte jüriye gider. Jüri gerçek bir intihal saptarsa teziniz karar için enstitü yönetim kuruluna gönderilir. Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "46/1-c",
+            "alinti": "Danışman, tezin savunulabilir olduğuna ilişkin görüşü ile birlikte teze ilişkin intihal yazılım programı raporunu ve tezi enstitüye teslim eder."
+          },
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "46/1-c",
+            "alinti": "Enstitü Yönetim Kurulunun kararı ile söz konusu teze ilişkin danışman tarafından onaylanan intihal yazılım programı raporu ve tez EAB/anasanat dalı başkanlığı sorumluluğunda danışman veya öğrenci tarafından jüri üyelerine gönderilir."
+          },
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "46/1-c",
+            "alinti": "Jüriye gönderilen raporda gerçek bir intihalin jüri üyelerince de tespit edilmesi halinde tez, jüri üyeleri tarafından gerekçeli bir rapor ile birlikte karar verilmek üzere enstitü yönetim kuruluna gönderilir."
+          }
+        ]
+      }
+    },
+    "benzerlik.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Savunmadan önce teziniz için intihal raporu istenir (46/1-c); raporu danışmanınız onaylar ve tezinizle birlikte jüriye gider. Jüri gerçek bir intihal saptarsa teziniz karar için enstitü yönetim kuruluna gönderilir. Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "46/1-c",
+            "alinti": "Danışman, tezin savunulabilir olduğuna ilişkin görüşü ile birlikte teze ilişkin intihal yazılım programı raporunu ve tezi enstitüye teslim eder."
+          },
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "46/1-c",
+            "alinti": "Enstitü Yönetim Kurulunun kararı ile söz konusu teze ilişkin danışman tarafından onaylanan intihal yazılım programı raporu ve tez EAB/anasanat dalı başkanlığı sorumluluğunda danışman veya öğrenci tarafından jüri üyelerine gönderilir."
+          },
+          {
+            "kaynak": "selcuk-yonetmelik",
+            "madde": "46/1-c",
+            "alinti": "Jüriye gönderilen raporda gerçek bir intihalin jüri üyelerince de tespit edilmesi halinde tez, jüri üyeleri tarafından gerekçeli bir rapor ile birlikte karar verilmek üzere enstitü yönetim kuruluna gönderilir."
+          }
+        ]
+      }
     }
   },
   "uludag": {
     "normalSure.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "26/1 dersler için en çok dört, program için en çok altı yarıyıl der; olağan süreyi ayrıca yazmaz."
+        "neden": "Metin dersler için en çok dört, program için en çok altı yarıyıl yazar; olağan süreyi ayrıca yazmaz (26/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "26/1",
+            "alinti": "dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır."
+          }
+        ]
       }
     },
     "yayinSarti": {
@@ -499,9 +1321,58 @@
         },
         {
           "kime": "Fen Bilimleri Enstitüsüne 2025-2026 güz yarıyılından önce kaydolanlar",
-          "neden": "Size önceki Senato kararları uygulanır; onlar okunmadı."
+          "neden": "2025-2026 güz yarıyılında başlayan yeni şart size uygulanmaz. Hangi Senato kararının uygulanacağı sayfada açık yazmıyor; enstitünüze sorun."
         }
       ]
+    },
+    "benzerlik.yl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Enstitü teziniz için intihal raporu alır; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider (29/1). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "29/1",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım raporunu alarak, danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+          }
+        ]
+      }
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Metin doktora tez konusu için ayrı bir son tarih yazmıyor; konunuzu tez önerinizle savunursunuz (39/1). Konuyu sonradan değiştirmek için tez izleme komitesinin teklifi, ilgili form ve enstitü yönetim kurulunun kararı gerekir (39/5).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/5",
+            "alinti": "konu ve/veya ad değişikliği söz konusu olması halinde tez izleme komitesinin teklifi ile yeni tez konusu ve/veya adı ilgili form doldurularak enstitü anabilim/anasanat dalı başkanlığının teklifiyle enstitüye sunulur ve enstitü yönetim kurulunca karara bağlanır."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Metin doktora tez konusu için ayrı bir son tarih yazmıyor; konunuzu tez önerinizle savunursunuz (39/1). Konuyu sonradan değiştirmek için tez izleme komitesinin teklifi, ilgili form ve enstitü yönetim kurulunun kararı gerekir (39/5).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/5",
+            "alinti": "konu ve/veya ad değişikliği söz konusu olması halinde tez izleme komitesinin teklifi ile yeni tez konusu ve/veya adı ilgili form doldurularak enstitü anabilim/anasanat dalı başkanlığının teklifiyle enstitüye sunulur ve enstitü yönetim kurulunca karara bağlanır."
+          }
+        ]
+      }
     }
   },
   "ege": {
@@ -547,7 +1418,19 @@
     "tezOnerisi.yl": {
       "hucre": {
         "durum": "belirsiz",
-        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez konusu önerisinin ikinci yarıyıl sonunda enstitüye sunulmasını ister (18/2). Süre için tez konusu satırına bakın."
+        "neden": "Metin yüksek lisansta öneri savunması saymaz; danışmanınızın tez konusu önerinizi en geç ikinci yarıyıl sonunda enstitüye sunmasını ister (18/2). Tez aşamasına başlamak için Senatonun belirlediği şartlar da gerekir; bunları enstitünüze sorun. Süre için tez konusu satırına bakın.",
+        "dayanaklar": [
+          {
+            "kaynak": "neu-degisiklik-2025-10-27",
+            "madde": "18/2",
+            "alinti": "Danışman, öğrencinin tez konusu önerisini en geç ikinci yarıyıl sonunda enstitüye sunar"
+          },
+          {
+            "kaynak": "neu-degisiklik-2025-10-27",
+            "madde": "18/2",
+            "alinti": "Ancak tez aşamasına başlanabilmesi için Senato tarafından belirlenen şartların sağlanması gereklidir."
+          }
+        ]
       }
     },
     "benzerlik.yl": {
@@ -566,6 +1449,42 @@
       "hucre": {
         "durum": "belirsiz",
         "neden": "Teziniz için benzerlik raporu istenir (31/3); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+      }
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu, tez konusu öneriniz içinde sunarsınız: yeterliği geçtikten sonra en geç altı ay içinde önerinizi tez izleme komitesi önünde sözlü olarak savunursunuz (30/1). Bundan önce konu için ayrı bir son tarih okunan metinde yazmıyor. Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; bunlardan biri yeter (25/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "neu-yonetmelik",
+            "madde": "30/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez konusu önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "kaynak": "neu-yonetmelik",
+            "madde": "25/1",
+            "alinti": "Doktora çalışması sonunda hazırlanacak tezin aşağıda belirtilen niteliklerden en az birini yerine getirmesi gerekir: a) Bilime yenilik getirme. b) Yeni bir bilimsel yöntem geliştirme. c) Bilinen bir yöntemi yeni bir alana uygulama."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu, tez konusu öneriniz içinde sunarsınız: yeterliği geçtikten sonra en geç altı ay içinde önerinizi tez izleme komitesi önünde sözlü olarak savunursunuz (30/1). Bundan önce konu için ayrı bir son tarih okunan metinde yazmıyor. Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; bunlardan biri yeter (25/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "neu-yonetmelik",
+            "madde": "30/1",
+            "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez konusu önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "kaynak": "neu-yonetmelik",
+            "madde": "25/1",
+            "alinti": "Doktora çalışması sonunda hazırlanacak tezin aşağıda belirtilen niteliklerden en az birini yerine getirmesi gerekir: a) Bilime yenilik getirme. b) Yeni bir bilimsel yöntem geliştirme. c) Bilinen bir yöntemi yeni bir alana uygulama."
+          }
+        ]
       }
     }
   },
@@ -599,6 +1518,98 @@
     },
     "yayinSarti.drl": {
       "birinci": "Aynı kayıtlar; muafiyet hükmü “yayın aranmaz” diye kodlanmadı."
+    },
+    "danismanAtama.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez danışmanınızı, sizin yazılı görüşünüzü alarak anabilim dalı başkanlığı önerir (33/1). Danışmanın en geç ne zaman atanacağı doktora için metinde yazmıyor; enstitünüze sorun. Danışmanınız atanana kadar danışmanlığınızı anabilim dalı başkanı ya da başkanlığın önerdiği öğretim elemanı yapar (13/1). Danışmanınız en az bir yüksek lisans tezini yönetip tamamlatmış olmalıdır; Eczacılık Fakültesinin anabilim dalları bunun dışındadır (33/2). Teziniz gerektiriyorsa danışmanınızın önerisiyle en az doktora derecesi olan ikinci bir danışman atanabilir (33/3).",
+        "dayanaklar": [
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "33/1",
+            "alinti": "Doktora programında; anabilim dalı başkanlığı, her öğrenci için öğrencinin yazılı görüşünü alarak Üniversite kadrosunda bulunan öğretim üyeleri arasından tez danışmanını önerir."
+          },
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "13/1",
+            "alinti": "Programa ilk kez kayıt yaptıran öğrencinin danışmanı, tez danışmanı atanana kadar anabilim/anasanat dalı başkanı veya anabilim/anasanat dalı başkanlığı tarafından önerilen öğretim elemanıdır."
+          },
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "33/2",
+            "alinti": "Eczacılık Fakültesinin anabilim dalları hâriç, bir öğretim üyesinin doktora programında tez danışmanı olarak atanabilmesi için en az bir yüksek lisans tezini yönetmiş ve başarıyla tamamlatmış olması gerekir."
+          },
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "33/3",
+            "alinti": "Tez çalışmasının niteliğinin birden fazla danışmanı gerektirdiği durumlarda tez danışmanının önerisiyle ikinci danışman, Enstitü Yönetim Kurulu tarafından Üniversite içinden veya Üniversite dışından da atanabilir. İkinci tez danışmanının, en az doktora derecesine sahip olması gerekir."
+          }
+        ]
+      }
+    },
+    "tezKonusu.dr": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Doktorada tez konusu için ayrı bir son tarih yazmıyor. Tez konunuz ve başlığınız tez önerinizle birlikte sunulur ve enstitü yönetim kurulunun onayıyla kesinleşir (36/2). Öneriniz reddedilirse yeni bir konu seçebilirsiniz (36/3).",
+        "dayanaklar": [
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "36/2",
+            "alinti": "Tez konusu ve tez başlığı önerisi, Enstitü Yönetim Kurulu onayıyla kesinleşir."
+          },
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "36/3",
+            "alinti": "Tez önerisi reddedilen öğrenci, yeni bir tez danışmanı ve/veya tez konusu seçme hakkına sahiptir. Böyle bir durumda yeni bir tez izleme komitesi atanabilir."
+          }
+        ]
+      }
+    },
+    "danismanAtama.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Tez danışmanınızı, sizin yazılı görüşünüzü alarak anabilim dalı başkanlığı önerir (33/1). Danışmanın en geç ne zaman atanacağı doktora için metinde yazmıyor; enstitünüze sorun. Danışmanınız atanana kadar danışmanlığınızı anabilim dalı başkanı ya da başkanlığın önerdiği öğretim elemanı yapar (13/1). Danışmanınız en az bir yüksek lisans tezini yönetip tamamlatmış olmalıdır; Eczacılık Fakültesinin anabilim dalları bunun dışındadır (33/2). Teziniz gerektiriyorsa danışmanınızın önerisiyle en az doktora derecesi olan ikinci bir danışman atanabilir (33/3).",
+        "dayanaklar": [
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "33/1",
+            "alinti": "Doktora programında; anabilim dalı başkanlığı, her öğrenci için öğrencinin yazılı görüşünü alarak Üniversite kadrosunda bulunan öğretim üyeleri arasından tez danışmanını önerir."
+          },
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "13/1",
+            "alinti": "Programa ilk kez kayıt yaptıran öğrencinin danışmanı, tez danışmanı atanana kadar anabilim/anasanat dalı başkanı veya anabilim/anasanat dalı başkanlığı tarafından önerilen öğretim elemanıdır."
+          },
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "33/2",
+            "alinti": "Eczacılık Fakültesinin anabilim dalları hâriç, bir öğretim üyesinin doktora programında tez danışmanı olarak atanabilmesi için en az bir yüksek lisans tezini yönetmiş ve başarıyla tamamlatmış olması gerekir."
+          },
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "33/3",
+            "alinti": "Tez çalışmasının niteliğinin birden fazla danışmanı gerektirdiği durumlarda tez danışmanının önerisiyle ikinci danışman, Enstitü Yönetim Kurulu tarafından Üniversite içinden veya Üniversite dışından da atanabilir. İkinci tez danışmanının, en az doktora derecesine sahip olması gerekir."
+          }
+        ]
+      }
+    },
+    "tezKonusu.drl": {
+      "hucre": {
+        "durum": "belirsiz",
+        "neden": "Doktorada tez konusu için ayrı bir son tarih yazmıyor. Tez konunuz ve başlığınız tez önerinizle birlikte sunulur ve enstitü yönetim kurulunun onayıyla kesinleşir (36/2). Öneriniz reddedilirse yeni bir konu seçebilirsiniz (36/3).",
+        "dayanaklar": [
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "36/2",
+            "alinti": "Tez konusu ve tez başlığı önerisi, Enstitü Yönetim Kurulu onayıyla kesinleşir."
+          },
+          {
+            "kaynak": "anadolu-yonetmelik",
+            "madde": "36/3",
+            "alinti": "Tez önerisi reddedilen öğrenci, yeni bir tez danışmanı ve/veya tez konusu seçme hakkına sahiptir. Böyle bir durumda yeni bir tez izleme komitesi atanabilir."
+          }
+        ]
+      }
     }
   }
 }

@@ -68,12 +68,16 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "7/2",
-            "ozet": "Kredili derslerinizi ve semineri dört yarıyıl sonunda başarıyla tamamlamamış ya da programın başarı koşullarını sağlamamışsanız ilişiğiniz kesilir. Mezuniyet için en az 3,00 ortalama aranır.",
+            "ozet": "Kredili derslerinizi ve semineri dört yarıyılda başarıyla tamamlamaz ya da programın başarı koşullarını sağlamazsanız ilişiğiniz kesilir. Mezun olmak için ortalamanız en az 3,00 olmalıdır.",
             "kosullar": [
               "Yönetmelik dört yarıyıldaki başarı koşullarını saymıyor; bunları programınıza sorun.",
-              "Ortalamanızı yükseltmek için dersleri yalnız ders alma süresi içinde tekrar alabilirsiniz; son not geçerlidir.",
-              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ALES/GRE/GMAT puanını sunmaz ya da en az BB ortalama sağlamazsanız ilişiğiniz kesilir.",
-              "İngilizce yeterliğiniz olmadan kaydolduysanız programa başlamadan en çok bir takvim yılı süreniz vardır; bu sürede belgelemezseniz ilişiğiniz kesilir."
+              "Ortalamanızı yükseltmek için aldığınız dersleri ders alma süresi içinde tekrar alabilirsiniz; son notunuz geçerli olur.",
+              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ya asgari ALES/GRE/GMAT puanını sunar ya da her dönem ders alıp en az BB ortalama sağlarsınız.",
+              "Şartlı kabul aldıysanız ve iki yarıyılda ne puanı sunar ne de BB ortalamayı sağlarsanız ilişiğiniz kesilir.",
+              "Kayıtta İngilizce yeterliğiniz yoksa en çok bir takvim yılı süreniz vardır; bu sürede belgeleyemezseniz ilişiğiniz kesilir. Bu süre programınızdan sayılmaz.",
+              "2025-2026’da başlayıp hâlen dil hazırlığında olan ve mezuniyetten sonra iki yarıyıl içinde başvurmuş bir İTÜ mezunuysanız belge muafiyeti isteyebilirsiniz.",
+              "Türk Musikisi Devlet Konservatuvarı mezunları bu muafiyetten yararlanamaz.",
+              "Ders notunuza, sonuç ilan edildikten sonra bir hafta içinde enstitüye yazılı olarak itiraz edebilirsiniz; geç kalan itiraz işleme alınmaz."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
@@ -91,13 +95,53 @@
               },
               {
                 "kaynak": "itu-senato-esaslari",
-                "madde": "itu-senato-esaslari 28-j",
+                "madde": "33",
+                "alinti": "öğrencilere, öğrencilik haklarından yararlanabilecekleri en çok bir takvim yılı süre verilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "33",
+                "alinti": "Bu süre yüksek lisans programı süresinden sayılmaz. Verilen süre içerisinde İngilizce yeterliğini kanıtlayan öğrenci öğrenimine başlar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "33",
+                "alinti": "Verilen süre sonunda İngilizce yeterliliğini belgelendiremeyen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "57",
+                "alinti": "Öğrenci bir dersin başarı notuna sonuçların ilan edilmesinden itibaren bir hafta içerisinde itiraz edebilir. İtiraz enstitüye yazılı olarak yapılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "57",
+                "alinti": "Belirtilen sürede yapılmayan itirazlar enstitü tarafından işleme alınmaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "GM9",
+                "alinti": "34. maddesinin \"k\" fıkrası hükümlerinden, öğrenime 2025-2026 Akademik Yılı içerisinde başlayıp halen \"yabancı dil hazırlık\" aşamasında olan öğrenciler de talep etmeleri halinde faydalanabilecektir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
+                "alinti": "Bazı durumlarda, uluslararası öğrenci kontenjanından başvuran adaylar, ALES, GRE/GMAT sonucunu sunmadan da başvuru yapabilir. Bu öğrenciler, programa kabul edildikleri durumda şartlı kabul almış sayılırlar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
+                "alinti": "İlgili öğrencilerin, kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri veya her dönem ders almak koşuluyla, iki yarıyıl sonunda en az BB not ortalamasını sağlamaları gerekmektedir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
                 "alinti": "Bu şartlardan birini sağlayamayan öğrencinin üniversiteyle ilişiği kesilir."
               },
               {
                 "kaynak": "itu-senato-esaslari",
-                "madde": "28/1-j",
-                "alinti": "kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri"
+                "madde": "34-k",
+                "alinti": "Türk Musikisi ve Devlet Konservatuarı hariç olmak üzere, İstanbul Teknik Üniversitesi lisans programlarından mezun olan ve mezuniyet tarihinden itibaren en fazla iki yarıyıl içinde yüksek lisans programına başvuran adaylardan, talep etmeleri hâlinde, yabancı dil yeterlik belgesi sunma yükümlülüğü aranmaz."
               }
             ]
           }
@@ -119,8 +163,10 @@
             "ozet": "Yüksek lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok dört yarıyılda başarıyla tamamlayamaz ya da Üniversitenin öngördüğü en az ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
               "Yönetmelik bu ortalamanın sayısını burada vermiyor; yeterlik sınavını düzenleyen maddede en az 3,00 yazıyor.",
-              "Ortalamanızı yükseltmek için dersleri yalnız ders alma süresi içinde tekrar alabilirsiniz; son not geçerlidir.",
-              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ALES/GRE/GMAT puanını sunmaz ya da en az BB ortalama sağlamazsanız ilişiğiniz kesilir."
+              "Ortalamanızı yükseltmek için aldığınız dersleri ders alma süresi içinde tekrar alabilirsiniz; son notunuz geçerli olur.",
+              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ya asgari ALES/GRE/GMAT puanını sunar ya da her dönem ders alıp en az BB ortalama sağlarsınız.",
+              "Şartlı kabul aldıysanız ve iki yarıyılda ne puanı sunar ne de BB ortalamayı sağlarsanız ilişiğiniz kesilir.",
+              "Ders notunuza, sonuç ilan edildikten sonra bir hafta içinde enstitüye yazılı olarak itiraz edebilirsiniz; geç kalan itiraz işleme alınmaz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır. Gerekli kredili dersleri azami süre içinde tamamlamayan öğrencilerin Üniversite ile ilişiği kesilir.",
@@ -142,13 +188,28 @@
               },
               {
                 "kaynak": "itu-senato-esaslari",
-                "madde": "itu-senato-esaslari 28-j",
-                "alinti": "Bu şartlardan birini sağlayamayan öğrencinin üniversiteyle ilişiği kesilir."
+                "madde": "57",
+                "alinti": "Öğrenci bir dersin başarı notuna sonuçların ilan edilmesinden itibaren bir hafta içerisinde itiraz edebilir. İtiraz enstitüye yazılı olarak yapılır."
               },
               {
                 "kaynak": "itu-senato-esaslari",
-                "madde": "28/1-j",
-                "alinti": "kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri"
+                "madde": "57",
+                "alinti": "Belirtilen sürede yapılmayan itirazlar enstitü tarafından işleme alınmaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
+                "alinti": "Bazı durumlarda, uluslararası öğrenci kontenjanından başvuran adaylar, ALES, GRE/GMAT sonucunu sunmadan da başvuru yapabilir. Bu öğrenciler, programa kabul edildikleri durumda şartlı kabul almış sayılırlar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
+                "alinti": "İlgili öğrencilerin, kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri veya her dönem ders almak koşuluyla, iki yarıyıl sonunda en az BB not ortalamasını sağlamaları gerekmektedir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
+                "alinti": "Bu şartlardan birini sağlayamayan öğrencinin üniversiteyle ilişiği kesilir."
               }
             ]
           }
@@ -170,9 +231,13 @@
             "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok altı yarıyılda başarıyla tamamlayamaz ya da Üniversitenin öngördüğü en az ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
               "Yönetmelik bu ortalamanın sayısını burada vermiyor; yeterlik sınavını düzenleyen maddede en az 3,00 yazıyor.",
-              "Ortalamanızı yükseltmek için dersleri yalnız ders alma süresi içinde tekrar alabilirsiniz; son not geçerlidir.",
-              "Dersleri tamamlayamazsanız, tezsiz yüksek lisansın kredi, proje ve diğer şartlarını sağladıysanız talebinizle tezsiz yüksek lisans diploması verilir.",
-              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ALES/GRE/GMAT puanını sunmaz ya da en az BB ortalama sağlamazsanız ilişiğiniz kesilir."
+              "Ortalamanızı yükseltmek için aldığınız dersleri ders alma süresi içinde tekrar alabilirsiniz; son notunuz geçerli olur.",
+              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ya asgari ALES/GRE/GMAT puanını sunar ya da her dönem ders alıp en az BB ortalama sağlarsınız.",
+              "Şartlı kabul aldıysanız ve iki yarıyılda ne puanı sunar ne de BB ortalamayı sağlarsanız ilişiğiniz kesilir.",
+              "Ders notunuza, sonuç ilan edildikten sonra bir hafta içinde enstitüye yazılı olarak itiraz edebilirsiniz; geç kalan itiraz işleme alınmaz.",
+              "En az yirmi bir kredilik dersi başardıysanız enstitüye dilekçeyle yüksek lisans programına geçmek için başvurabilirsiniz; kararı enstitü yönetim kurulu verir.",
+              "Senato Esaslarının bir maddesi ayrıca en az 3,00 ortalama ve aynı anabilim dalını yazıyor, ötekiler yazmıyor; ortalamanız düşükse enstitünüze sorun.",
+              "Yüksek lisansa geçerseniz diploma için o programın bütün koşullarını sağlamanız gerekir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır. Gerekli kredili dersleri azami süre içinde tamamlamayan öğrencilerin Üniversite ile ilişiği kesilir.",
@@ -193,19 +258,49 @@
                 "alinti": "Ağırlıklı genel not ortalamasını yükseltmek isteyen öğrenci ders alma süresi içinde aldığı dersleri tekrar alabilir. Tekrarlanan dersler için son alınan not geçerlidir"
               },
               {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "57",
+                "alinti": "Öğrenci bir dersin başarı notuna sonuçların ilan edilmesinden itibaren bir hafta içerisinde itiraz edebilir. İtiraz enstitüye yazılı olarak yapılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "57",
+                "alinti": "Belirtilen sürede yapılmayan itirazlar enstitü tarafından işleme alınmaz."
+              },
+              {
                 "kaynak": "itu-yonetmelik",
-                "madde": "17/4",
-                "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri halinde tezsiz yüksek lisans diploması verilir"
+                "madde": "16/4",
+                "alinti": "Doktora programına lisans derecesi ile kabul edilmiş ve en az yirmi bir kredilik dersini başarı ile tamamlamış bir öğrenci yüksek lisans programına geçebilir."
               },
               {
                 "kaynak": "itu-senato-esaslari",
-                "madde": "itu-senato-esaslari 28-j",
+                "madde": "11-d",
+                "alinti": "Doktora programına lisans derecesi ile kabul edilmiş ve en az yirmi bir kredilik dersini başarı ile tamamlamış bir öğrenci tezli yüksek lisans programına geçebilmek için bir dilekçe ile enstitüye başvurur. Öğrencinin yüksek lisans programlarına geçişi, enstitü yönetim kurulu kararı ile gerçekleşir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "40",
+                "alinti": "lisans derecesi ile kabul edilmiş ve en az yirmi bir kredilik dersini başarı ile tamamlamış ve ağırlıklı genel not ortalaması en az 3.00 olan öğrenci, isterse aynı enstitü anabilim/anasanat dalındaki yüksek lisans programına geçiş yapabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "40",
+                "alinti": "Bu öğrenci yüksek lisans diploması alabilmek için geçmek istediği yüksek lisans programının tüm koşullarını sağlamış olmalıdır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
+                "alinti": "Bazı durumlarda, uluslararası öğrenci kontenjanından başvuran adaylar, ALES, GRE/GMAT sonucunu sunmadan da başvuru yapabilir. Bu öğrenciler, programa kabul edildikleri durumda şartlı kabul almış sayılırlar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
+                "alinti": "İlgili öğrencilerin, kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri veya her dönem ders almak koşuluyla, iki yarıyıl sonunda en az BB not ortalamasını sağlamaları gerekmektedir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28-j",
                 "alinti": "Bu şartlardan birini sağlayamayan öğrencinin üniversiteyle ilişiği kesilir."
-              },
-              {
-                "kaynak": "itu-senato-esaslari",
-                "madde": "28/1-j",
-                "alinti": "kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri"
               }
             ]
           }
@@ -226,8 +321,95 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "7/1",
-            "ozet": "Programın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın dört yarıyıldır.",
-            "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+            "ozet": "Programınızın süresi dört yarıyıldır, en çok altı yarıyılda bitirirsiniz. Kayıt yaptırmadığınız dönemler de sayılır; bilimsel hazırlıkta geçen süre sayılmaz.",
+            "kosullar": [
+              "Her yarıyıl, akademik takvimdeki sürede kaydınızı yenilersiniz: ders aşamasında derslere, tez aşamasında hem teze hem uzmanlık alan dersine kaydolursunuz.",
+              "Uzmanlık alan dersi kredisizdir; teze kaydolduğunuz dönemden mezuniyetinize kadar her yarıyıl bu derse de kaydolursunuz.",
+              "Katkı payını ve/veya öğrenim ücretini süresinde ödemezseniz, mazeretiniz kabul edilmedikçe o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
+              "Dört yarıyılı aşarsanız her öğretim yılında katkı payı ödersiniz; tutarı yasal düzenlemeler belirler.",
+              "Yönetmelik tez kaydını ikinci yarıyılda (bütünleşik programda onuncu) ister; Senato Esasları üçüncü yarıyılı da yazıyor. Zamanını enstitünüze sorun.",
+              "Senato Esaslarına göre zorunlu ders kredilerinizi başarıyla tamamladıysanız teze üçüncü yarıyıldan önce de kaydolabilirsiniz.",
+              "Yönetmelik tez kaydıyla birlikte 100 iş günü staj yazıyor; bunun bütünleşik program dışında da arandığı açık değil, enstitünüze sorun.",
+              "Derslerinizi, semineri ve tezinizi başarıyla tamamladıysanız ve ortalamanız en az 3,00 ise daha kısa sürede mezun olabilirsiniz."
+            ],
+            "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Lisansüstü öğrencileri her yarıyıl başında, Senato kararlarına göre kayıtlarını yenilerler."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Öğrenciler, ders ve tez aşamasında her akademik yarıyıl/dönem, akademik takvimde belirlenen süre içinde kayıtlarını yenilemek zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Yüksek lisansta 4 yarıyılı, doktorada 8 yarıyılı, lisans mezuniyetiyle doktoraya başlayanlarda 10 yarıyılı aşanlar her öğretim yılında kanuni düzenlemelerle belirlenen miktarda katkı payı öderler."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Lisansüstü eğitiminde kayıt yenileme; ders alma aşamasında ders(ler)e, yeterlik aşamasında yeterliğe, tez aşamasında ise teze ve uzmanlık alan dersine kayıt yapılarak gerçekleştirilir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/5",
+                "alinti": "İlgili mevzuat hükümleri uyarınca belirlenen öğrenci katkı payı ve/veya öğrenim ücretleri, dönem başlarında akademik takvimde belirtilen tarihlerde ödenir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/5",
+                "alinti": "Mazeretleri enstitü yönetim kurulunca kabul edilenler hariç, süresi içinde katkı payı ve/veya öğrenim ücretini ödemeyenler o dönem için kayıt yaptıramaz/yeniletemez ve öğrencilik haklarından yararlanamaz."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Öğrenci, tez çalışmasına kayıt yaptırdığı dönem başından itibaren her yarıyıl tez çalışmasına ve danışmanınca açılan uzmanlık alan dersine kayıt yaptırmak zorundadır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Öğrencilerin danışmanları tarafından açılan ve tez çalışmasına yönelik olan uzmanlık alan dersleri kredisiz olarak açılır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Uzmanlık alan dersleri tez çalışması süresince devam eder. Tez çalışmasının iki danışman tarafından yönetildiği durumlarda uzmanlık alan dersleri ilk danışman tarafından açılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "55-a",
+                "alinti": "Tez kaydı yaptıran öğrenci, danışmanı tarafından açılan bu derslere de kayıt yaptırmak zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "55-a",
+                "alinti": "Bu dersler yıl boyunca ve akademik yarıyıllardan bağımsız olarak teze kayıtlı öğrencilerin mezuniyetine kadar devam eder."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "6/2",
+                "alinti": "Öğrenci, bütünleşik programın onuncu, yüksek lisans programının ise ikinci yarıyılında tez çalışmasına kaydolur ve eş zamanlı olarak 100 iş günü boyunca staj görür."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "3",
+                "alinti": "Bütünleşik programın onuncu, yüksek lisans programının ise ikinci yarıyılında tez çalışmasına öğrenci kaydolur ve eş zamanlı olarak 100 iş günü boyunca sanayi/sektör stajı görür."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "5-a",
+                "alinti": "Öğrenci üçüncü yarıyılın başından itibaren her yarıyıl tez çalışmasına kayıt yaptırabilir. Zorunlu ders kredilerini başarıyla tamamlayan öğrenciler daha önce de tez kaydı yaptırabilirler."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "3-b",
+                "alinti": "Derslerini, seminer dersini ve tez çalışmasını başarı ile tamamlamış ve ağırlıklı genel not ortalaması en az 3.00 olan öğrenciler daha kısa sürede mezun olabilirler."
+              }
+            ]
           }
         ]
       },
@@ -244,8 +426,83 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "17/1",
-            "ozet": "Programın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın sekiz yarıyıldır.",
-            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+            "ozet": "Programınızın süresi sekiz yarıyıldır, en çok on iki yarıyılda bitirirsiniz. Kayıt yaptırmadığınız dönemler de sayılır; bilimsel hazırlıkta geçen süre sayılmaz.",
+            "kosullar": [
+              "Her yarıyıl, akademik takvimdeki sürede kaydınızı yenilersiniz: aşamanıza göre derslere, yeterliğe ya da hem teze hem uzmanlık alan dersine kaydolursunuz.",
+              "Uzmanlık alan dersi kredisizdir; teze kaydolduğunuz dönemden mezuniyetinize kadar her yarıyıl bu derse de kaydolursunuz.",
+              "Katkı payını ve/veya öğrenim ücretini süresinde ödemezseniz, mazeretiniz kabul edilmedikçe o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
+              "Sekiz yarıyılı aşarsanız her öğretim yılında katkı payı ödersiniz; tutarı yasal düzenlemeler belirler.",
+              "Yatay geçişle geldiyseniz önceki kurumlardaki doktora süreniz de hesaba katılır; toplam süreniz İTÜ’nün azami süresini aşamaz.",
+              "Yatay geçişle geldiyseniz hangi aşamadan başlayacağınıza ve başardığınız yeterliğe yeniden girip girmeyeceğinize program yürütme kurulu karar verir."
+            ],
+            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Lisansüstü öğrencileri her yarıyıl başında, Senato kararlarına göre kayıtlarını yenilerler."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Öğrenciler, ders ve tez aşamasında her akademik yarıyıl/dönem, akademik takvimde belirlenen süre içinde kayıtlarını yenilemek zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Yüksek lisansta 4 yarıyılı, doktorada 8 yarıyılı, lisans mezuniyetiyle doktoraya başlayanlarda 10 yarıyılı aşanlar her öğretim yılında kanuni düzenlemelerle belirlenen miktarda katkı payı öderler."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Lisansüstü eğitiminde kayıt yenileme; ders alma aşamasında ders(ler)e, yeterlik aşamasında yeterliğe, tez aşamasında ise teze ve uzmanlık alan dersine kayıt yapılarak gerçekleştirilir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/5",
+                "alinti": "İlgili mevzuat hükümleri uyarınca belirlenen öğrenci katkı payı ve/veya öğrenim ücretleri, dönem başlarında akademik takvimde belirtilen tarihlerde ödenir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/5",
+                "alinti": "Mazeretleri enstitü yönetim kurulunca kabul edilenler hariç, süresi içinde katkı payı ve/veya öğrenim ücretini ödemeyenler o dönem için kayıt yaptıramaz/yeniletemez ve öğrencilik haklarından yararlanamaz."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Öğrenci, tez çalışmasına kayıt yaptırdığı dönem başından itibaren her yarıyıl tez çalışmasına ve danışmanınca açılan uzmanlık alan dersine kayıt yaptırmak zorundadır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Öğrencilerin danışmanları tarafından açılan ve tez çalışmasına yönelik olan uzmanlık alan dersleri kredisiz olarak açılır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Uzmanlık alan dersleri tez çalışması süresince devam eder. Tez çalışmasının iki danışman tarafından yönetildiği durumlarda uzmanlık alan dersleri ilk danışman tarafından açılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "55-a",
+                "alinti": "Tez kaydı yaptıran öğrenci, danışmanı tarafından açılan bu derslere de kayıt yaptırmak zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "55-a",
+                "alinti": "Bu dersler yıl boyunca ve akademik yarıyıllardan bağımsız olarak teze kayıtlı öğrencilerin mezuniyetine kadar devam eder."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "37-c",
+                "alinti": "Öğrenciye, İTÜ’deki doktora/sanatta yeterlik eğitimi için verilecek süre ile öğrencinin değişik kurumlarda doktora/sanatta yeterlik eğitiminde geçirdiği sürenin toplamı İTÜ yönetmeliklerinde doktora/sanatta yeterlik öğrencilerine verilen azami yasal süreden fazla olamaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "37-d",
+                "alinti": "Öğrencinin doktora/sanata yeterlik öğrenimine hangi aşamadan başlayacağına, yeterlik sınavına daha önce girmiş ve başarmış ise İTÜ' de tekrar girip girmeyeceğine program yürütme kurulu karar verir."
+              }
+            ]
           }
         ]
       },
@@ -262,8 +519,83 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "17/1",
-            "ozet": "Programın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın on yarıyıldır.",
-            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+            "ozet": "Programınızın süresi on yarıyıldır, en çok on dört yarıyılda bitirirsiniz. Kayıt yaptırmadığınız dönemler de sayılır; bilimsel hazırlıkta geçen süre sayılmaz.",
+            "kosullar": [
+              "Her yarıyıl, akademik takvimdeki sürede kaydınızı yenilersiniz: aşamanıza göre derslere, yeterliğe ya da hem teze hem uzmanlık alan dersine kaydolursunuz.",
+              "Uzmanlık alan dersi kredisizdir; teze kaydolduğunuz dönemden mezuniyetinize kadar her yarıyıl bu derse de kaydolursunuz.",
+              "Katkı payını ve/veya öğrenim ücretini süresinde ödemezseniz, mazeretiniz kabul edilmedikçe o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
+              "On yarıyılı aşarsanız her öğretim yılında katkı payı ödersiniz; tutarı yasal düzenlemeler belirler.",
+              "Yatay geçişle geldiyseniz önceki kurumlardaki doktora süreniz de hesaba katılır; toplam süreniz İTÜ’nün azami süresini aşamaz.",
+              "Yatay geçişle geldiyseniz hangi aşamadan başlayacağınıza ve başardığınız yeterliğe yeniden girip girmeyeceğinize program yürütme kurulu karar verir."
+            ],
+            "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Lisansüstü öğrencileri her yarıyıl başında, Senato kararlarına göre kayıtlarını yenilerler."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Öğrenciler, ders ve tez aşamasında her akademik yarıyıl/dönem, akademik takvimde belirlenen süre içinde kayıtlarını yenilemek zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Yüksek lisansta 4 yarıyılı, doktorada 8 yarıyılı, lisans mezuniyetiyle doktoraya başlayanlarda 10 yarıyılı aşanlar her öğretim yılında kanuni düzenlemelerle belirlenen miktarda katkı payı öderler."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "43",
+                "alinti": "Lisansüstü eğitiminde kayıt yenileme; ders alma aşamasında ders(ler)e, yeterlik aşamasında yeterliğe, tez aşamasında ise teze ve uzmanlık alan dersine kayıt yapılarak gerçekleştirilir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/5",
+                "alinti": "İlgili mevzuat hükümleri uyarınca belirlenen öğrenci katkı payı ve/veya öğrenim ücretleri, dönem başlarında akademik takvimde belirtilen tarihlerde ödenir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "36/5",
+                "alinti": "Mazeretleri enstitü yönetim kurulunca kabul edilenler hariç, süresi içinde katkı payı ve/veya öğrenim ücretini ödemeyenler o dönem için kayıt yaptıramaz/yeniletemez ve öğrencilik haklarından yararlanamaz."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Öğrenci, tez çalışmasına kayıt yaptırdığı dönem başından itibaren her yarıyıl tez çalışmasına ve danışmanınca açılan uzmanlık alan dersine kayıt yaptırmak zorundadır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Öğrencilerin danışmanları tarafından açılan ve tez çalışmasına yönelik olan uzmanlık alan dersleri kredisiz olarak açılır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "37/1",
+                "alinti": "Uzmanlık alan dersleri tez çalışması süresince devam eder. Tez çalışmasının iki danışman tarafından yönetildiği durumlarda uzmanlık alan dersleri ilk danışman tarafından açılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "55-a",
+                "alinti": "Tez kaydı yaptıran öğrenci, danışmanı tarafından açılan bu derslere de kayıt yaptırmak zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "55-a",
+                "alinti": "Bu dersler yıl boyunca ve akademik yarıyıllardan bağımsız olarak teze kayıtlı öğrencilerin mezuniyetine kadar devam eder."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "37-c",
+                "alinti": "Öğrenciye, İTÜ’deki doktora/sanatta yeterlik eğitimi için verilecek süre ile öğrencinin değişik kurumlarda doktora/sanatta yeterlik eğitiminde geçirdiği sürenin toplamı İTÜ yönetmeliklerinde doktora/sanatta yeterlik öğrencilerine verilen azami yasal süreden fazla olamaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "37-d",
+                "alinti": "Öğrencinin doktora/sanata yeterlik öğrenimine hangi aşamadan başlayacağına, yeterlik sınavına daha önce girmiş ve başarmış ise İTÜ' de tekrar girip girmeyeceğine program yürütme kurulu karar verir."
+              }
+            ]
           }
         ]
       }
@@ -282,12 +614,16 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "7/1",
-            "ozet": "Bilimsel hazırlık hariç en çok altı yarıyılda bitirmelisiniz; kayıtsız dönemler de sayılır. Bu sürede tez çalışmanızda başarısız olur ya da savunmaya girmezseniz ilişiğiniz kesilir.",
+            "ozet": "Programı, bilimsel hazırlık hariç en çok altı yarıyılda bitirirsiniz; kayıtsız dönemler de sayılır. Bu sürede tez çalışmanızda başarısız olur ya da savunmaya girmezseniz ilişiğiniz kesilir.",
             "kosullar": [
               "Azami sürenize ulaştıysanız tezinizi en geç bir sonraki yarıyılın ders kayıt tarihinden bir iş günü önce teslim etmelisiniz.",
-              "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
-              "Doktoraya geçip yeniden yüksek lisansa dönerseniz tezinizi en çok iki yarıyılda sunmalısınız; tamamlayamazsanız ilişiğiniz kesilir.",
-              "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+              "Afet ya da salgında tez aşamasındaysanız talebinizle bir dönem, yeniden başvurursanız bir dönem daha ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Teziniz başarısız bulunursa, tezsiz programın ders kredisini ve dönem projesini tamamlamış olmanız kaydıyla tezsiz yüksek lisans diploması isteyebilirsiniz.",
+              "Bunun için tezin başarısız olduğunu yazan talebi danışmanınızla imzalar, en erken üçüncü yarıyıl sonunda enstitüye verirsiniz; yönetim kurulu karar verir.",
+              "Kontenjan dışı doktoraya geçip yüksek lisansa döndüyseniz tezinizi en çok iki yarıyılda sunarsınız; tezinizi tamamlayamazsanız ilişiğiniz kesilir.",
+              "Bilimsel hazırlığa alındıysanız en çok bir takvim yılınız vardır, bunu yalnız dönem izinleri uzatır; hazırlığı süresinde bitiremezseniz ilişiğiniz kesilir.",
+              "Hazırlık derslerinin her birinden en az CC almalısınız; DD, DD+, DC ve DC+ notları hazırlıkta başarısız sayılır.",
+              "Hazırlık dersleri programınızın derslerinin yerine geçmez. Başaramadığınız dersin yerine izleyen yarıyılda, kurulun önerdiği başka bir dersi alabilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır.",
@@ -316,6 +652,51 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "36/3",
                 "alinti": "Bilimsel hazırlık öğretiminin birinci yılının sonunda, bilimsel hazırlık derslerini tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "9/7",
+                "alinti": "Tez çalışması başarısız bulunan öğrencilere talepleri halinde tezsiz yüksek lisans programının ders kredi yükü ve dönem projesi gereklerini yerine getirmiş olmak kaydıyla tezsiz yüksek lisans diploması verilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "6-f",
+                "alinti": "her ikisinin imzasını taşıyan bir talep yazısının enstitüye sunulması ve enstitü yönetim kurulu tarafından uygun görülmesi durumunda öğrenciye, tezsiz yüksek lisans programının asgari ders kredi yükü ve dönem projesi gereklerini yerine getirmiş olması kaydıyla tezsiz yüksek lisans diploması verilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "6-f",
+                "alinti": "Tez çalışmasının hem öğrenci hem de danışmanı tarafından başarısız olduğunu ifade eden ve her ikisinin imzasını taşıyan bir talep yazısının enstitüye sunulması ve enstitü yönetim kurulu tarafından uygun görülmesi durumunda"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "6-f",
+                "alinti": "Bu başvuru en erken üçüncü yarıyıl sonunda yapılabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-a",
+                "alinti": "Bilimsel hazırlık programlarında alınması zorunlu dersler, ilgili lisansüstü programını tamamlamak için gerekli görülen derslerin yerine geçemez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-b",
+                "alinti": "Ancak her dersin başarı notu en az CC olmalıdır. Lisans eğitiminde “koşullu geçer” notları olan (Değişik İbare:Üniversite Senatosu 28/09/2023 - 845) (DD,DD+,DC ve DC+) lisansüstü bilimsel hazırlık programında başarısız olarak değerlendirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-c",
+                "alinti": "Bilimsel hazırlık programında geçirilecek süre (güz ve bahar akademik yarıyılları) en çok bir takvim yılıdır. Yüksek lisans ile doktora/sanatta yeterlik programı sürelerine dahil edilmez ve dönem izinleri dışında uzatılamaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-c",
+                "alinti": "Bu süre içinde bilimsel hazırlık programını tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-d",
+                "alinti": "Öğrenci birinci yarıyıl alıp başaramadığı dersin yerine takip eden yarıyıl, program yürütme kurulunun teklif edeceği bir başka ders alabilir."
               }
             ]
           }
@@ -334,11 +715,15 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "17/1",
-            "ozet": "Bilimsel hazırlık hariç en çok on iki yarıyılda bitirmelisiniz; kayıtsız dönemler de sayılır. Tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on iki yarıyılda bitirirsiniz; kayıtsız dönemler de sayılır. Tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
               "Azami sürenize ulaştıysanız tezinizi en geç bir sonraki yarıyılın ders kayıt tarihinden bir iş günü önce teslim etmelisiniz.",
-              "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
-              "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+              "Afet ya da salgında tez aşamasındaysanız talebinizle bir dönem, yeniden başvurursanız bir dönem daha ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Bilimsel hazırlığa alındıysanız en çok bir takvim yılınız vardır, bunu yalnız dönem izinleri uzatır; hazırlığı süresinde bitiremezseniz ilişiğiniz kesilir.",
+              "Hazırlık derslerinin her birinden en az CC almalısınız; DD, DD+, DC ve DC+ notları hazırlıkta başarısız sayılır.",
+              "Hazırlık dersleri programınızın derslerinin yerine geçmez. Başaramadığınız dersin yerine izleyen yarıyılda, kurulun önerdiği başka bir dersi alabilirsiniz.",
+              "Yüksek lisanstan kontenjan dışı geçtiyseniz kurulun ve danışmanınızın uygun görüşüyle geri dönebilirsiniz; tezinizi en çok iki yarıyılda sunarsınız.",
+              "Yüksek lisansa dönüp tezinizi iki yarıyılda tamamlayamazsanız ilişiğiniz kesilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
@@ -362,6 +747,41 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "36/3",
                 "alinti": "Bilimsel hazırlık öğretiminin birinci yılının sonunda, bilimsel hazırlık derslerini tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-a",
+                "alinti": "Bilimsel hazırlık programlarında alınması zorunlu dersler, ilgili lisansüstü programını tamamlamak için gerekli görülen derslerin yerine geçemez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-b",
+                "alinti": "Ancak her dersin başarı notu en az CC olmalıdır. Lisans eğitiminde “koşullu geçer” notları olan (Değişik İbare:Üniversite Senatosu 28/09/2023 - 845) (DD,DD+,DC ve DC+) lisansüstü bilimsel hazırlık programında başarısız olarak değerlendirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-c",
+                "alinti": "Bilimsel hazırlık programında geçirilecek süre (güz ve bahar akademik yarıyılları) en çok bir takvim yılıdır. Yüksek lisans ile doktora/sanatta yeterlik programı sürelerine dahil edilmez ve dönem izinleri dışında uzatılamaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-c",
+                "alinti": "Bu süre içinde bilimsel hazırlık programını tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-d",
+                "alinti": "Öğrenci birinci yarıyıl alıp başaramadığı dersin yerine takip eden yarıyıl, program yürütme kurulunun teklif edeceği bir başka ders alabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "39-c",
+                "alinti": "Bu şekilde doktora/sanatta yeterlik öğretimine başlamış olan öğrenci, program yürütme kurulunun ve danışmanın uygun görüşü ile yeniden yüksek lisans programına dönebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "39-c",
+                "alinti": "Yüksek lisans diploması alabilmek için en çok iki yarıyıl içinde hazırladığı yüksek lisans tezini sunmak zorundadır. Bu süre sonunda tezini tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
               }
             ]
           }
@@ -380,12 +800,16 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "17/1",
-            "ozet": "Bilimsel hazırlık hariç en çok on dört yarıyılda bitirmelisiniz; kayıtsız dönemler de sayılır. Tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on dört yarıyılda bitirirsiniz; kayıtsız dönemler de sayılır. Tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
               "Azami sürenize ulaştıysanız tezinizi en geç bir sonraki yarıyılın ders kayıt tarihinden bir iş günü önce teslim etmelisiniz.",
-              "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
-              "Tezinizi tamamlayamazsanız, tezsiz yüksek lisansın kredi, proje ve diğer şartlarını sağladıysanız talebinizle tezsiz yüksek lisans diploması verilir.",
-              "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir."
+              "Afet ya da salgında tez aşamasındaysanız talebinizle bir dönem, yeniden başvurursanız bir dönem daha ek süre verilebilir; bu süre azami süreden sayılmaz.",
+              "Derslerinizi ya da tezinizi süresinde bitiremez veya tezde başarısız olursanız, kredi, proje gibi şartları sağladıysanız tezsiz diploma isteyebilirsiniz.",
+              "Tez aşamasında bunun için tezin başarısız olduğunu yazan talebi danışmanınızla imzalar, en erken yedinci yarıyıl sonunda verirsiniz; yönetim kurulu karar verir.",
+              "Bilimsel hazırlığa alındıysanız en çok bir takvim yılınız vardır, bunu yalnız dönem izinleri uzatır; hazırlığı süresinde bitiremezseniz ilişiğiniz kesilir.",
+              "Hazırlık dersleri programınızın derslerinin yerine geçmez; her birinden en az CC almalısınız. DD, DD+, DC ve DC+ başarısız sayılır.",
+              "Başaramadığınız hazırlık dersinin yerine izleyen yarıyılda, program yürütme kurulunun önerdiği başka bir dersi alabilirsiniz.",
+              "Yüksek lisanstan kontenjan dışı geçtiyseniz kurul ve danışman onayıyla geri dönebilirsiniz; dönüp tezinizi iki yarıyılda tamamlayamazsanız ilişiğiniz kesilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır.",
@@ -414,6 +838,61 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "36/3",
                 "alinti": "Bilimsel hazırlık öğretiminin birinci yılının sonunda, bilimsel hazırlık derslerini tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/11",
+                "alinti": "Lisans derecesi ile doktoraya kabul edilmiş olanlardan tezde başarılı olamayanlar için talepleri halinde tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olmak kaydıyla tezsiz yüksek lisans diploması verilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18-f",
+                "alinti": "her ikisinin imzasını taşıyan bir talep yazısının enstitüye sunulması ve enstitü yönetim kurulu tarafından uygun görülmesi durumunda öğrenciye, tezsiz yüksek lisans programının ders kredi yükü ve dönem projesi gereklerini yerine getirmiş olması kaydıyla tezsiz yüksek lisans diploması verilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18-f",
+                "alinti": "tez çalışmasının hem öğrenci hem de danışmanı tarafından başarısız olduğunu ifade eden ve her ikisinin imzasını taşıyan bir talep yazısının enstitüye sunulması ve enstitü yönetim kurulu tarafından uygun görülmesi durumunda"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18-f",
+                "alinti": "Bu başvuru tez aşamasında ve en erken yedinci yarıyıl sonunda yapılabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-a",
+                "alinti": "Bilimsel hazırlık programlarında alınması zorunlu dersler, ilgili lisansüstü programını tamamlamak için gerekli görülen derslerin yerine geçemez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-b",
+                "alinti": "Ancak her dersin başarı notu en az CC olmalıdır. Lisans eğitiminde “koşullu geçer” notları olan (Değişik İbare:Üniversite Senatosu 28/09/2023 - 845) (DD,DD+,DC ve DC+) lisansüstü bilimsel hazırlık programında başarısız olarak değerlendirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-c",
+                "alinti": "Bilimsel hazırlık programında geçirilecek süre (güz ve bahar akademik yarıyılları) en çok bir takvim yılıdır. Yüksek lisans ile doktora/sanatta yeterlik programı sürelerine dahil edilmez ve dönem izinleri dışında uzatılamaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-c",
+                "alinti": "Bu süre içinde bilimsel hazırlık programını tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "23-d",
+                "alinti": "Öğrenci birinci yarıyıl alıp başaramadığı dersin yerine takip eden yarıyıl, program yürütme kurulunun teklif edeceği bir başka ders alabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "39-c",
+                "alinti": "Bu şekilde doktora/sanatta yeterlik öğretimine başlamış olan öğrenci, program yürütme kurulunun ve danışmanın uygun görüşü ile yeniden yüksek lisans programına dönebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "39-c",
+                "alinti": "Yüksek lisans diploması alabilmek için en çok iki yarıyıl içinde hazırladığı yüksek lisans tezini sunmak zorundadır. Bu süre sonunda tezini tamamlayamayan öğrencinin Üniversite ile ilişiği kesilir."
               }
             ]
           }
@@ -435,7 +914,28 @@
             "kaynak": "itu-yonetmelik",
             "madde": "8/2",
             "ozet": "Danışmanınız en geç birinci yarıyılın sonuna kadar belirlenir.",
-            "alinti": "Danışmanlık yapacak öğretim üyesi en geç birinci yarıyılın sonuna kadar belirlenir."
+            "kosullar": [
+              "Danışmanınızı değiştirmek için program yürütme kuruluna yazılı başvurursunuz; yeni danışmanın onayı da gerekir, kararı enstitü yönetim kurulu verir.",
+              "Teziniz gerektiriyorsa eş danışman da atanabilir; öneriyi, gerekçesiyle birlikte danışmanınız yapar."
+            ],
+            "alinti": "Danışmanlık yapacak öğretim üyesi en geç birinci yarıyılın sonuna kadar belirlenir.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "8/4",
+                "alinti": "Tez çalışmasının niteliğinin gerektirdiği durumlarda ikinci bir danışman, eş danışman olarak atanabilir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "8/5",
+                "alinti": "Danışman değişikliği öğrencinin ve/veya danışmanın program yürütme kuruluna yazılı başvurusu, danışmanın, enstitü anabilim/anasanat dalı başkanının görüşü ve enstitü yönetim kurulunun kararı ile gerçekleşir. Danışman değişikliğinde yeni danışmanın onayı da aranır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "4-b",
+                "alinti": "Eş danışman talebi sırasında bunun gerekçelendirilmesi gerekmektedir."
+              }
+            ]
           },
           {
             "katman": "universite",
@@ -451,7 +951,10 @@
             "kosullar": [
               "Birinci yarıyılın ikinci haftasında çalışma alanınızı belirten bir dilekçeyi program yürütme kuruluna sunarsınız.",
               "Süresinde danışman seçmezseniz danışmanınızı program yürütme kurulu atar.",
-              "Danışmanınız belirlenmemişse ikinci yarıyıldan itibaren ders kaydı yapamazsınız."
+              "Danışmanınız İTÜ öğretim üyeleri arasından seçilir; teziniz gerektiriyorsa Üniversite Yönetim Kurulunun onayıyla başka üniversiteden de seçilebilir.",
+              "Danışmanınız belirlenmemişse ikinci yarıyıldan itibaren ders kaydı yapamazsınız.",
+              "Danışmanınız henüz atanmadıysa ilk yarıyıl ders kaydınızı program koordinatörüyle birlikte yaparsınız.",
+              "Tezinizi teslim edeceğiniz yarıyılda danışman değiştiremezsiniz."
             ],
             "alinti": "Danışman atanması, birinci yarıyılın dördüncü haftası sonunda ilgili enstitü yönetim kurulunun onayı ile kesinleşir.",
             "dayanaklar": [
@@ -469,6 +972,21 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "4-d",
                 "alinti": "Danışmanı belirlenmemiş öğrencilerin, ikinci yarıyıldan itibaren ders kayıtları yapılamaz"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "4-c",
+                "alinti": "Yüksek Lisans tezinin teslim edileceği yarıyıl içerisinde danışman değişikliği yapılamaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "4-e",
+                "alinti": "Tez çalışmasının niteliğine göre gerekli görülen durumlarda, Enstitü Yönetim Kurulunun teklifi ve Üniversite Yönetim Kurulunun onayı ile başka bir yükseköğretim kurumunda görev yapan öğretim üyeleri de danışman olarak seçilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "42",
+                "alinti": "Danışmanı atanmamış olan öğrencilerin ilk yarıyıl derslerine kayıtları program koordinatörü ile birlikte yapılır."
               }
             ]
           }
@@ -487,9 +1005,15 @@
             "uygulanir": null,
             "kaynak": "itu-senato-esaslari",
             "madde": "12-a",
-            "ozet": "Danışmanınızın atanması ders kayıt süresinin başlangıç tarihine kadar tamamlanmalıdır.",
+            "ozet": "Danışmanınızın atanması, ders kayıt süresinin başladığı tarihe kadar tamamlanmalıdır.",
             "kosullar": [
-              "Tez konunuzu ve danışmanınızı belirten bir dilekçeyle program yürütme kuruluna başvurursunuz."
+              "Çalışmak istediğiniz tez konusunu ve danışmanı belirten bir dilekçeyle program yürütme kuruluna başvurursunuz.",
+              "Danışmanınız İTÜ öğretim üyeleri arasından seçilir; teziniz gerektiriyorsa Üniversite Yönetim Kurulunun onayıyla başka üniversiteden de seçilebilir.",
+              "Seçeceğiniz danışmanın, başarıyla tamamlanmış en az bir yüksek lisans tezi yönetmiş olması gerekir.",
+              "Danışmanınız henüz atanmadıysa ilk yarıyıl ders kaydınızı program koordinatörüyle birlikte yaparsınız.",
+              "Danışmanınızı değiştirmek için yazılı başvurursunuz; kararı enstitü yönetim kurulu verir.",
+              "Tezinizi teslim edeceğiniz yarıyılda danışman değiştiremezsiniz.",
+              "Teziniz gerektiriyorsa eş danışman da atanabilir; öneriyi, gerekçesiyle birlikte danışmanınız yapar."
             ],
             "alinti": "a) Danışman atanmasının, ders kayıt süresinin başlangıç tarihine kadar tamamlanması gerekir.",
             "dayanaklar": [
@@ -497,6 +1021,51 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "18/3",
                 "alinti": "Doktora öğrencisi, çalışmak istediği tez konusu ve danışmanını belirten bir dilekçe ile program yürütme kuruluna başvurur"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "18/2",
+                "alinti": "Doktora programlarında öğretim üyelerinin tez yönetebilmesi için, başarı ile tamamlanmış en az bir yüksek lisans tezi yönetmiş olması gerekir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "18/4",
+                "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda eş danışman; danışman önerisi, program yürütme kurulu ve enstitü anabilim dalı başkanının uygun görüşü ile enstitü yönetim kurulu kararı ile atanır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "18/5",
+                "alinti": "Danışman değişikliği, öğrencinin ve/veya danışmanın yazılı başvurusu üzerine danışman öğretim üyelerinin, program yürütme kurulunun ve enstitü anabilim dalı başkanının görüşü alınarak enstitü yönetim kurulu kararı ile yapılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-b",
+                "alinti": "Danışman veya danışmanlar, program yürütme kurulunun önerisi ve ilgili enstitü yönetim kurulunun onayı ile üniversitede görev yapan öğretim üyeleri arasından seçilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-b",
+                "alinti": "Üniversite içinde görev yapan, doktora/sanatta yeterlik unvanına sahip kişiler, diğer üniversitelerde görev yapan öğretim üyeleri ve yükseköğretim kurumları dışındaki kurum ve kuruluşlarda görev yapan doktor unvanına sahip uzmanlar da eş danışman olarak atanabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-b",
+                "alinti": "Eş danışman atama talebinin gerekçelendirilmesi gerekmektedir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-c",
+                "alinti": "Doktora tezinin teslim edileceği yarıyıl içerisinde danışman değişikliği yapılamaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-e",
+                "alinti": "Tez çalışmasının niteliğine göre gerekli görülen durumlarda, Enstitü Yönetim Kurulunun teklifi ve Üniversite Yönetim Kurulunun onayı ile başka bir yükseköğretim kurumunda görev yapan öğretim üyeleri de danışman olarak seçilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "42",
+                "alinti": "Danışmanı atanmamış olan öğrencilerin ilk yarıyıl derslerine kayıtları program koordinatörü ile birlikte yapılır."
               }
             ]
           },
@@ -528,9 +1097,15 @@
             "uygulanir": null,
             "kaynak": "itu-senato-esaslari",
             "madde": "12-a",
-            "ozet": "Danışmanınızın atanması ders kayıt süresinin başlangıç tarihine kadar tamamlanmalıdır.",
+            "ozet": "Danışmanınızın atanması, ders kayıt süresinin başladığı tarihe kadar tamamlanmalıdır.",
             "kosullar": [
-              "Tez konunuzu ve danışmanınızı belirten bir dilekçeyle program yürütme kuruluna başvurursunuz."
+              "Çalışmak istediğiniz tez konusunu ve danışmanı belirten bir dilekçeyle program yürütme kuruluna başvurursunuz.",
+              "Danışmanınız İTÜ öğretim üyeleri arasından seçilir; teziniz gerektiriyorsa Üniversite Yönetim Kurulunun onayıyla başka üniversiteden de seçilebilir.",
+              "Seçeceğiniz danışmanın, başarıyla tamamlanmış en az bir yüksek lisans tezi yönetmiş olması gerekir.",
+              "Danışmanınız henüz atanmadıysa ilk yarıyıl ders kaydınızı program koordinatörüyle birlikte yaparsınız.",
+              "Danışmanınızı değiştirmek için yazılı başvurursunuz; kararı enstitü yönetim kurulu verir.",
+              "Tezinizi teslim edeceğiniz yarıyılda danışman değiştiremezsiniz.",
+              "Teziniz gerektiriyorsa eş danışman da atanabilir; öneriyi, gerekçesiyle birlikte danışmanınız yapar."
             ],
             "alinti": "a) Danışman atanmasının, ders kayıt süresinin başlangıç tarihine kadar tamamlanması gerekir.",
             "dayanaklar": [
@@ -538,6 +1113,51 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "18/3",
                 "alinti": "Doktora öğrencisi, çalışmak istediği tez konusu ve danışmanını belirten bir dilekçe ile program yürütme kuruluna başvurur"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "18/2",
+                "alinti": "Doktora programlarında öğretim üyelerinin tez yönetebilmesi için, başarı ile tamamlanmış en az bir yüksek lisans tezi yönetmiş olması gerekir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "18/4",
+                "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda eş danışman; danışman önerisi, program yürütme kurulu ve enstitü anabilim dalı başkanının uygun görüşü ile enstitü yönetim kurulu kararı ile atanır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "18/5",
+                "alinti": "Danışman değişikliği, öğrencinin ve/veya danışmanın yazılı başvurusu üzerine danışman öğretim üyelerinin, program yürütme kurulunun ve enstitü anabilim dalı başkanının görüşü alınarak enstitü yönetim kurulu kararı ile yapılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-b",
+                "alinti": "Danışman veya danışmanlar, program yürütme kurulunun önerisi ve ilgili enstitü yönetim kurulunun onayı ile üniversitede görev yapan öğretim üyeleri arasından seçilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-b",
+                "alinti": "Üniversite içinde görev yapan, doktora/sanatta yeterlik unvanına sahip kişiler, diğer üniversitelerde görev yapan öğretim üyeleri ve yükseköğretim kurumları dışındaki kurum ve kuruluşlarda görev yapan doktor unvanına sahip uzmanlar da eş danışman olarak atanabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-b",
+                "alinti": "Eş danışman atama talebinin gerekçelendirilmesi gerekmektedir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-c",
+                "alinti": "Doktora tezinin teslim edileceği yarıyıl içerisinde danışman değişikliği yapılamaz."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "12-e",
+                "alinti": "Tez çalışmasının niteliğine göre gerekli görülen durumlarda, Enstitü Yönetim Kurulunun teklifi ve Üniversite Yönetim Kurulunun onayı ile başka bir yükseköğretim kurumunda görev yapan öğretim üyeleri de danışman olarak seçilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "42",
+                "alinti": "Danışmanı atanmamış olan öğrencilerin ilk yarıyıl derslerine kayıtları program koordinatörü ile birlikte yapılır."
               }
             ]
           },
@@ -563,12 +1183,26 @@
         "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
       },
       "dr": {
-        "durum": "metinde-yok",
-        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu ve danışmanınızı belirten bir dilekçeyle program yürütme kuruluna başvurursunuz (18/3); okunan metinlerde tez konusu için ayrı bir son tarih yazmıyor. Süreyi enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "itu-yonetmelik",
+            "madde": "18/3",
+            "alinti": "Doktora öğrencisi, çalışmak istediği tez konusu ve danışmanını belirten bir dilekçe ile program yürütme kuruluna başvurur."
+          }
+        ]
       },
       "drl": {
-        "durum": "metinde-yok",
-        "bakilan": ["itu-yonetmelik", "itu-senato-esaslari", "itu-yz-beyani"]
+        "durum": "belirsiz",
+        "neden": "Tez konunuzu ve danışmanınızı belirten bir dilekçeyle program yürütme kuruluna başvurursunuz (18/3); okunan metinlerde tez konusu için ayrı bir son tarih yazmıyor. Süreyi enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "itu-yonetmelik",
+            "madde": "18/3",
+            "alinti": "Doktora öğrencisi, çalışmak istediği tez konusu ve danışmanını belirten bir dilekçe ile program yürütme kuruluna başvurur."
+          }
+        ]
       }
     },
     "tezOnerisi": {
@@ -589,11 +1223,16 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "21/1",
-            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz. Üst üste iki kez öneriyi süresinde vermez ya da başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz. Öneriyi üst üste iki kez süresinde vermez ya da üst üste iki kez başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Öneriyi süresinde vermez, savunmaz ya da reddedilirseniz yeni bir danışman ve tez konusu seçme hakkınız vardır.",
-              "Aynı danışmanla ve yeni konuyla üç ay, danışman ve konu değiştirirseniz altı ay içinde yeniden savunursunuz.",
-              "Komite düzeltme isterse bir ay süreniz vardır."
+              "Önerinizde araştırmanın amacı, yöntemi ve çok ayrıntılı bir çalışma planı yer alır; plan en az bir yıllık zaman planını da içermelidir.",
+              "Öneriyi araştırma projesi biçiminde yazar, bütün süreyi aylık dönemlerle planlar ve olası alternatif planı eklersiniz.",
+              "Öneriyi süresinde vermez, savunmaz ya da öneriniz reddedilirse yeni bir danışman ve tez konusu seçebilirsiniz.",
+              "Aynı danışmanla yeni bir konu seçerseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+              "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
+              "Tez izleme komiteniz yeterlikten sonra en geç bir ay içinde kurulur.",
+              "Komiteniz önerilirken danışmanınızla birlikte, tezin içeriğini anlatan en az yarım sayfalık bir yazıyı program yürütme kuruluna sunarsınız.",
+              "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini enstitüye ve tez izleme komitesine sunar ve tez izleme komitesi önünde sözlü olarak savunur.",
@@ -617,6 +1256,56 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "21/2",
                 "alinti": "Düzeltme için bir ay süre verilir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "20/1",
+                "alinti": "Yeterlik sınavında başarılı bulunan öğrenci için; danışmanın önerisi, program yürütme kurulunun ve enstitü anabilim dalı başkanının uygun görüşü ve enstitü yönetim kurulu kararı ile en geç bir ay içinde bir tez izleme komitesi oluşturulur."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "21/2",
+                "alinti": "Bu süre sonunda kabul veya red yönünde salt çoğunlukla verilen karar, enstitü anabilim/anasanat dalı başkanlığınca işlemin bitişini izleyen üç gün içinde enstitüye tutanakla bildirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "15-c",
+                "alinti": "Doktora tezi izleme komitesi önerisi sırasında, öğrenci ve danışman tarafından en az yarım sayfalık tezin içeriğini belirten bilgilendirici bir yazı program yürütme kuruluna sunulur."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16",
+                "alinti": "Öğrenci doktora tez önerisini, araştırmanın amacını, yöntemini ve çalışma planını kapsayacak şekilde yazılı olarak tez izleme komitesine sunar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-b",
+                "alinti": "Çalışma planı çok detaylı olmalı ve tezin tamamlanmasına kadar geçecek olan en az bir yıllık zaman planını da içermelidir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-c",
+                "alinti": "Tez önerisi bir araştırma projesi önerisi formatında kurgulanmalıdır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-d",
+                "alinti": "Zaman planlaması aylık periyotlar halinde, planlanan toplam süre için verilmelidir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-e",
+                "alinti": "Çalışma planında, olası alternatif plan da öneriye dahil edilmelidir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-f",
+                "alinti": "Tez önerisini süresi içinde birbirini takip eden iki akademik yarıyılda iki defa üst üste vermeyen veya izleme komitesi tarafından iki defa üst üste başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "16/1",
+                "alinti": "Doktora çalışmaları sonunda hazırlanacak tezin; a) Bilime yenilik getirmesi, b) Yeni bir bilimsel yöntem geliştirmesi, c) Bilinen bir yöntemi yeni bir alana uygulama, niteliklerinden birini yerine getirmesi gerekir."
               }
             ]
           }
@@ -635,11 +1324,16 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "21/1",
-            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz. Üst üste iki kez öneriyi süresinde vermez ya da başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde savunursunuz. Öneriyi üst üste iki kez süresinde vermez ya da üst üste iki kez başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Öneriyi süresinde vermez, savunmaz ya da reddedilirseniz yeni bir danışman ve tez konusu seçme hakkınız vardır.",
-              "Aynı danışmanla ve yeni konuyla üç ay, danışman ve konu değiştirirseniz altı ay içinde yeniden savunursunuz.",
-              "Komite düzeltme isterse bir ay süreniz vardır."
+              "Önerinizde araştırmanın amacı, yöntemi ve çok ayrıntılı bir çalışma planı yer alır; plan en az bir yıllık zaman planını da içermelidir.",
+              "Öneriyi araştırma projesi biçiminde yazar, bütün süreyi aylık dönemlerle planlar ve olası alternatif planı eklersiniz.",
+              "Öneriyi süresinde vermez, savunmaz ya da öneriniz reddedilirse yeni bir danışman ve tez konusu seçebilirsiniz.",
+              "Aynı danışmanla yeni bir konu seçerseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+              "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
+              "Tez izleme komiteniz yeterlikten sonra en geç bir ay içinde kurulur.",
+              "Komiteniz önerilirken danışmanınızla birlikte, tezin içeriğini anlatan en az yarım sayfalık bir yazıyı program yürütme kuruluna sunarsınız.",
+              "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini enstitüye ve tez izleme komitesine sunar ve tez izleme komitesi önünde sözlü olarak savunur.",
@@ -663,6 +1357,56 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "21/2",
                 "alinti": "Düzeltme için bir ay süre verilir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "20/1",
+                "alinti": "Yeterlik sınavında başarılı bulunan öğrenci için; danışmanın önerisi, program yürütme kurulunun ve enstitü anabilim dalı başkanının uygun görüşü ve enstitü yönetim kurulu kararı ile en geç bir ay içinde bir tez izleme komitesi oluşturulur."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "21/2",
+                "alinti": "Bu süre sonunda kabul veya red yönünde salt çoğunlukla verilen karar, enstitü anabilim/anasanat dalı başkanlığınca işlemin bitişini izleyen üç gün içinde enstitüye tutanakla bildirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "15-c",
+                "alinti": "Doktora tezi izleme komitesi önerisi sırasında, öğrenci ve danışman tarafından en az yarım sayfalık tezin içeriğini belirten bilgilendirici bir yazı program yürütme kuruluna sunulur."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16",
+                "alinti": "Öğrenci doktora tez önerisini, araştırmanın amacını, yöntemini ve çalışma planını kapsayacak şekilde yazılı olarak tez izleme komitesine sunar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-b",
+                "alinti": "Çalışma planı çok detaylı olmalı ve tezin tamamlanmasına kadar geçecek olan en az bir yıllık zaman planını da içermelidir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-c",
+                "alinti": "Tez önerisi bir araştırma projesi önerisi formatında kurgulanmalıdır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-d",
+                "alinti": "Zaman planlaması aylık periyotlar halinde, planlanan toplam süre için verilmelidir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-e",
+                "alinti": "Çalışma planında, olası alternatif plan da öneriye dahil edilmelidir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "16-f",
+                "alinti": "Tez önerisini süresi içinde birbirini takip eden iki akademik yarıyılda iki defa üst üste vermeyen veya izleme komitesi tarafından iki defa üst üste başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "16/1",
+                "alinti": "Doktora çalışmaları sonunda hazırlanacak tezin; a) Bilime yenilik getirmesi, b) Yeni bir bilimsel yöntem geliştirmesi, c) Bilinen bir yöntemi yeni bir alana uygulama, niteliklerinden birini yerine getirmesi gerekir."
               }
             ]
           }
@@ -683,7 +1427,7 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "7/2",
-            "ozet": "Seminer dersi zorunludur; dört yarıyıl sonunda başarıyla tamamlamamışsanız ilişiğiniz kesilir.",
+            "ozet": "Seminer dersi zorunludur. Dersi dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
             "sonuc": "ilisik-kesilir",
             "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde programın öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
           },
@@ -697,13 +1441,38 @@
             "uygulanir": null,
             "kaynak": "itu-senato-esaslari",
             "madde": "54-d",
-            "ozet": "Bilimsel Araştırma, Etik ve Seminer dersine en erken ikinci yarıyılınızda kayıt yaptırabilirsiniz. Ders kredisizdir.",
+            "ozet": "Kredisiz Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmanız zorunludur; derse en erken ikinci yarıyılınızda kaydolabilirsiniz.",
+            "kosullar": [
+              "Ders haftada iki saattir ve başarılı ya da başarısız olarak değerlendirilir.",
+              "Derse devamınız değerlendirilir; ders ölçütlerine eklendiyse sunumunuzun başarısı da değerlendirilir.",
+              "Ders, tez konunuz ya da alanınız hakkında yapacağınız sunumları da kapsar."
+            ],
             "alinti": "Öğrenciler Bilimsel Araştırma Etik ve Seminer dersine en erken, öğrenimlerinin ikinci yarıyılında kayıt yaptırabilirler.",
             "dayanaklar": [
               {
                 "kaynak": "itu-senato-esaslari",
+                "madde": "5-b",
+                "alinti": "Seminer dersi ve tez çalışması kredisiz olup başarılı veya başarısız olarak değerlendirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "54-c",
+                "alinti": "Her öğrenci Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmalıdır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "54-c",
+                "alinti": "Ders koordinatörü, öğrencileri derse devam ve ders başarı ölçütlerine eklendiği durumda sunumların başarısı bakımından değerlendirir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "54-b",
+                "alinti": "Dersin içeriği; bilimsel araştırma yapma, makale yazma teknikleri ve bu konularla ilgili etik ilkeler ile derse devam eden öğrencilerin tez konuları veya kendi alanları hakkındaki yapacakları sunumları kapsar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
                 "madde": "54-a",
-                "alinti": "Bu ders kredisiz olup"
+                "alinti": "Bu ders kredisiz olup, güz ve/veya bahar yarıyıllarında haftada iki saat (2+0) olarak düzenlenir."
               }
             ]
           }
@@ -723,12 +1492,27 @@
             "kaynak": "itu-senato-esaslari",
             "madde": "54-c",
             "ozet": "Kredisiz Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmanız zorunludur.",
+            "kosullar": [
+              "Ders haftada iki saattir.",
+              "Derse devamınız değerlendirilir; ders ölçütlerine eklendiyse sunumunuzun başarısı da değerlendirilir.",
+              "Ders, tez konunuz ya da alanınız hakkında yapacağınız sunumları da kapsar."
+            ],
             "alinti": "Her öğrenci Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmalıdır.",
             "dayanaklar": [
               {
                 "kaynak": "itu-senato-esaslari",
+                "madde": "54-c",
+                "alinti": "Ders koordinatörü, öğrencileri derse devam ve ders başarı ölçütlerine eklendiği durumda sunumların başarısı bakımından değerlendirir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "54-b",
+                "alinti": "Dersin içeriği; bilimsel araştırma yapma, makale yazma teknikleri ve bu konularla ilgili etik ilkeler ile derse devam eden öğrencilerin tez konuları veya kendi alanları hakkındaki yapacakları sunumları kapsar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
                 "madde": "54-a",
-                "alinti": "Bu ders kredisiz olup"
+                "alinti": "Bu ders kredisiz olup, güz ve/veya bahar yarıyıllarında haftada iki saat (2+0) olarak düzenlenir."
               }
             ]
           },
@@ -761,12 +1545,27 @@
             "kaynak": "itu-senato-esaslari",
             "madde": "54-c",
             "ozet": "Kredisiz Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmanız zorunludur.",
+            "kosullar": [
+              "Ders haftada iki saattir.",
+              "Derse devamınız değerlendirilir; ders ölçütlerine eklendiyse sunumunuzun başarısı da değerlendirilir.",
+              "Ders, tez konunuz ya da alanınız hakkında yapacağınız sunumları da kapsar."
+            ],
             "alinti": "Her öğrenci Bilimsel Araştırma, Etik ve Seminer dersine kayıt olmalıdır.",
             "dayanaklar": [
               {
                 "kaynak": "itu-senato-esaslari",
+                "madde": "54-c",
+                "alinti": "Ders koordinatörü, öğrencileri derse devam ve ders başarı ölçütlerine eklendiği durumda sunumların başarısı bakımından değerlendirir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "54-b",
+                "alinti": "Dersin içeriği; bilimsel araştırma yapma, makale yazma teknikleri ve bu konularla ilgili etik ilkeler ile derse devam eden öğrencilerin tez konuları veya kendi alanları hakkındaki yapacakları sunumları kapsar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
                 "madde": "54-a",
-                "alinti": "Bu ders kredisiz olup"
+                "alinti": "Bu ders kredisiz olup, güz ve/veya bahar yarıyıllarında haftada iki saat (2+0) olarak düzenlenir."
               }
             ]
           },
@@ -803,7 +1602,12 @@
             "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
             "kosullar": [
               "Kredilerinizin en az %40’ını zorunlu, en az %30’unu İngilizce derslerden almalısınız.",
-              "Mühendislik programındaysanız en az bir matematik dersi almalısınız."
+              "Türkçe-İngilizce programdaysanız, değişim programında başka bir yabancı dilde aldığınız eşdeğer dersler İngilizce ders sayılır.",
+              "Mühendislik programındaysanız en az bir matematik dersi almalısınız.",
+              "Yatay geçişle geldiyseniz yüksek lisansta en az BB ile başardığınız, eşdeğer sayılan derslerin kredisini kurul ve başkan onayıyla saydırabilirsiniz.",
+              "Programa girmeden önce özel öğrenciyken başardığınız derslerden muafiyet, almanız zorunlu toplam ders kredisinin %50’sini geçemez.",
+              "Yatay geçişle geldiyseniz kaydınızdan önceki altı yarıyılda asıl öğrenciyken başardığınız dersler, ölçütleri sağlarsa aktarılabilir ya da muaf tutulabilir.",
+              "Krediniz tamam, ortalamanız en az 3,75, tezinizle ilgili bir A1 makaleniz ve danışmanınızın olumlu görüşü varsa doktoraya kontenjan dışı geçebilirsiniz."
             ],
             "alinti": "Bu program; yedi adet dersten az olmamak kaydıyla en az yirmi bir kredilik dersler ile kredisiz dersler, bir seminer dersi ve tez çalışmasından oluşur.",
             "dayanaklar": [
@@ -821,6 +1625,46 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "52-c",
                 "alinti": "Mühendislik programlarına kayıtlı yüksek lisans öğrencileri en az bir matematik dersi almalıdır"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "42/1",
+                "alinti": "Türkçe-İngilizce yürütülen programlarda öğrenciler, mezuniyet için gerekli toplam kredilerinin en az %30'unu İngilizce verilen derslerden almak zorundadırlar."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "42/1",
+                "alinti": "Değişim programları çerçevesinde, eşdeğerliği kabul edilen ancak farklı yabancı dilde alınan dersler İngilizce ders kapsamında değerlendirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "36-d",
+                "alinti": "İTÜ içindeki veya dışındaki bir yüksek lisans programında en az BB ile başarılmış olan ve eşdeğerliği kabul edilen derslerin kredisi, program yürütme kurulu ve anabilim dalı başkanının onayı ile saydırılabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "36-e",
+                "alinti": "enstitüye asıl öğrenci olarak kaydolmadan önceki son altı yarıyıl içinde herhangi bir yükseköğretim kurumunun lisansüstü programlarından asıl öğrenci olarak alıp başardığı dersler, enstitünün ders başarı ölçütlerini sağlaması şartıyla,"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "36",
+                "alinti": "enstitünün ders başarı ölçütlerini sağlaması şartıyla, program yürütme kurulu/anabilim dalı başkanlığının teklifi ve enstitü yönetim kurulunun kararıyla kayıtlı olduğu programa kredi ve başarı notuyla birlikte aktarılabilir veya muaf tutulabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "24-g",
+                "alinti": "Lisansüstü programa kabul edilen öğrencilerin özel öğrenci olarak aldığı ve başarılı olduğu derslerin muafiyet işlemlerinde, muafiyet verilen dersler ilgili lisansüstü programda alınması zorunlu toplam ders kredisinin %50’sini geçemez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "39-a",
+                "alinti": "Tezli yüksek lisans programındaki gerekli bütün kredilerini tamamlayan ve ağırlıklı not ortalaması en az 3.75 olan öğrenci, İTÜ Akademik Yükseltme ve Atama Kriterlerinde A1 kategorisinde verilen uluslararası indeksli ve hakemli dergilerde"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "39-a",
+                "alinti": "A1 kategorisinde verilen uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayına kabul edilmiş tezi ile ilgili bir adet uluslararası makaleye sahip olduğu takdirde danışmanının da olumlu görüşü ile doktora/sanatta yeterlik programlarına kontenjan dışı kabul edilirler."
               }
             ]
           }
@@ -842,7 +1686,11 @@
             "ozet": "Tezli yüksek lisans derecesiyle doktorada en az yirmi bir kredilik ders almanız gerekir.",
             "kosullar": [
               "Kredilerinizin en az %50’sini anabilim dalınızın lisansüstü derslerinden, en az %30’unu İngilizce derslerden almalısınız.",
-              "Yüksek lisansta alıp başardığınız bir dersi doktorada yeniden alırsanız kredisiz sayılır."
+              "Yüksek lisansta başardığınız bir dersi doktorada yeniden alırsanız ders kredisiz sayılır.",
+              "Danışmanınızın önerisiyle lisans dersi de alabilirsiniz; bu dersler kredisizdir.",
+              "Türkçe-İngilizce programdaysanız, değişim programında başka bir yabancı dilde aldığınız eşdeğer dersler İngilizce ders sayılır.",
+              "Programa girmeden önce özel öğrenciyken başardığınız derslerden muafiyet, almanız zorunlu toplam ders kredisinin %50’sini geçemez.",
+              "Yatay geçişle geldiyseniz en az BB ile başardığınız ve eşdeğerliği kabul edilip onaylanan dersler çizelgenize M (muaf) olarak geçer."
             ],
             "alinti": "Doktora programı, tezli yüksek lisans derecesi olan öğrenciler için toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından, lisans derecesi ile kabul edilmiş olan öğrenciler için ise toplam kırk iki krediden az olmamak koşuluyla on dört adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından oluşur.",
             "dayanaklar": [
@@ -860,6 +1708,31 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "11-c",
                 "alinti": "Öğrencilerin yüksek lisans öğrenimleri sırasında alıp başardıkları dersleri doktora öğrenimleri sırasında almaları durumunda bu dersleri kredisiz sayılır"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "42/1",
+                "alinti": "Türkçe-İngilizce yürütülen programlarda öğrenciler, mezuniyet için gerekli toplam kredilerinin en az %30'unu İngilizce verilen derslerden almak zorundadırlar."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "42/1",
+                "alinti": "Değişim programları çerçevesinde, eşdeğerliği kabul edilen ancak farklı yabancı dilde alınan dersler İngilizce ders kapsamında değerlendirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "11-b",
+                "alinti": "Danışmanın önerisiyle kredisiz olarak lisans dersleri de alınabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "24-g",
+                "alinti": "Lisansüstü programa kabul edilen öğrencilerin özel öğrenci olarak aldığı ve başarılı olduğu derslerin muafiyet işlemlerinde, muafiyet verilen dersler ilgili lisansüstü programda alınması zorunlu toplam ders kredisinin %50’sini geçemez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "37-e",
+                "alinti": "Diğer kurumda alınan, program yürütme kurulu tarafından eşdeğerliliği kabul edilen, enstitü yönetim kurulu tarafından geçerliliği onaylanan ve en az BB ile başarılmış olan derslerin notları öğrencinin not çizelgesine M (MUAF) olarak geçer."
               }
             ]
           }
@@ -881,8 +1754,12 @@
             "ozet": "Lisans derecesiyle doktorada en az kırk iki kredilik ders almanız gerekir.",
             "kosullar": [
               "Kredilerinizin en az %50’sini anabilim dalınızın lisansüstü derslerinden, en az %30’unu İngilizce derslerden almalısınız.",
-              "Yüksek lisansta alıp başardığınız bir dersi doktorada yeniden alırsanız kredisiz sayılır.",
-              "Kredilerinizin en az %25’ini ilgili yüksek lisans programının zorunlu derslerinden seçmelisiniz."
+              "Kredilerinizin en az %25’ini ilgili yüksek lisans programının zorunlu derslerinden seçmelisiniz.",
+              "Yüksek lisansta başardığınız bir dersi doktorada yeniden alırsanız ders kredisiz sayılır.",
+              "Danışmanınızın önerisiyle lisans dersi de alabilirsiniz; bu dersler kredisizdir.",
+              "Türkçe-İngilizce programdaysanız, değişim programında başka bir yabancı dilde aldığınız eşdeğer dersler İngilizce ders sayılır.",
+              "Programa girmeden önce özel öğrenciyken başardığınız derslerden muafiyet, almanız zorunlu toplam ders kredisinin %50’sini geçemez.",
+              "Yatay geçişle geldiyseniz en az BB ile başardığınız ve eşdeğerliği kabul edilip onaylanan dersler çizelgenize M (muaf) olarak geçer."
             ],
             "alinti": "Doktora programı, tezli yüksek lisans derecesi olan öğrenciler için toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından, lisans derecesi ile kabul edilmiş olan öğrenciler için ise toplam kırk iki krediden az olmamak koşuluyla on dört adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından oluşur.",
             "dayanaklar": [
@@ -905,6 +1782,31 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "53-c",
                 "alinti": "almak zorunda oldukları toplam ders kredisinin en az %25’ini ilgili yüksek lisans programının zorunlu derslerinden seçmelidir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "42/1",
+                "alinti": "Türkçe-İngilizce yürütülen programlarda öğrenciler, mezuniyet için gerekli toplam kredilerinin en az %30'unu İngilizce verilen derslerden almak zorundadırlar."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "42/1",
+                "alinti": "Değişim programları çerçevesinde, eşdeğerliği kabul edilen ancak farklı yabancı dilde alınan dersler İngilizce ders kapsamında değerlendirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "11-b",
+                "alinti": "Danışmanın önerisiyle kredisiz olarak lisans dersleri de alınabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "24-g",
+                "alinti": "Lisansüstü programa kabul edilen öğrencilerin özel öğrenci olarak aldığı ve başarılı olduğu derslerin muafiyet işlemlerinde, muafiyet verilen dersler ilgili lisansüstü programda alınması zorunlu toplam ders kredisinin %50’sini geçemez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "37-e",
+                "alinti": "Diğer kurumda alınan, program yürütme kurulu tarafından eşdeğerliliği kabul edilen, enstitü yönetim kurulu tarafından geçerliliği onaylanan ve en az BB ile başarılmış olan derslerin notları öğrencinin not çizelgesine M (MUAF) olarak geçer."
               }
             ]
           }
@@ -925,8 +1827,80 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "6/1",
-            "ozet": "Seminer dersi dışında en az yedi ders almanız gerekir.",
-            "alinti": "Bu program; yedi adet dersten az olmamak kaydıyla en az yirmi bir kredilik dersler ile kredisiz dersler, bir seminer dersi ve tez çalışmasından oluşur."
+            "ozet": "Seminer dersi ve tez çalışması dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Danışmanınızın onayıyla İTÜ’nün diğer lisansüstü programlarından ders seçebilirsiniz.",
+              "Kurul kararıyla başka üniversitelerden, programınızla ilgili en çok iki seçmeli ders alabilirsiniz; İTÜ’de açılmış bir dersi dışarıdan alamazsınız.",
+              "2022-2023 bahar dönemi ve sonrasında başladıysanız LEE kodlu kariyer gelişimi derslerinden birini seçmeli ders olarak alabilirsiniz.",
+              "Akademik takvimdeki süreler içinde, danışmanınızın onayıyla ders değiştirebilir ya da dersten çekilebilirsiniz.",
+              "Yarıyıl sonu sınavına girebilmek için dersin size önceden duyurulan koşullarını sağlamanız gerekir.",
+              "Tez aşamasında yatay geçişle geldiyseniz programın zorunlu derslerini ve program yürütme kurulunun istediği dersleri almak zorundasınız.",
+              "Yatay geçişle geldiyseniz zorunlu dersleri önceden aldığınızı transkriptle belgeleyin; muafiyetinize enstitü yönetim kurulu karar verir.",
+              "Notu CB+, CB, CC+ ya da CC olan dersler koşullu geçer sayılır; metin koşulu yazmıyor, programınıza sorun. FF ve VF (vizesiz) başarısızdır."
+            ],
+            "alinti": "Bu program; yedi adet dersten az olmamak kaydıyla en az yirmi bir kredilik dersler ile kredisiz dersler, bir seminer dersi ve tez çalışmasından oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "5-c",
+                "alinti": "Öğrenci, danışmanının onayı ile üniversite bünyesindeki diğer lisansüstü programlardan ders seçebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "5-c",
+                "alinti": "Ayrıca danışmanının ve program yürütme kurulunun önerisi, enstitü anabilim/anasanat dalı başkanının uygun görüşü ve enstitü yönetim kurulunun kararı ile diğer yükseköğretim kurumlarında verilmekte olan, izlenen programla ilgili lisansüstü derslerinden en çok iki seçmeli ders alabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "5-c",
+                "alinti": "Diğer yükseköğrenim kurumlarından alınacak derslerin üniversitenin öğretim programlarında açılmamış olması gerekir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "52-d",
+                "alinti": "Öğrenimine 2022-2023 bahar dönemi ve sonrasında başlayan yüksek lisans öğrencileri LEE kodlu kariyer gelişimi grubunda yer alan derslerden birini seçmeli ders kapsamında alabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "44",
+                "alinti": "Öğrenci, akademik takvimde belirlenen süreler içinde danışmanının onayını alarak ders değişikliği yapabilir ve derslerden çekilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "56",
+                "alinti": "Bu koşullar program yürütme kurulunun onayı ve enstitü anabilim/anasanat dalı başkanının uygun görüşü ile kesinleşir ve enstitü anabilim/anasanat dalı başkanlığı tarafından öğrenciye duyurulur ve ilgili enstitüye bildirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "56",
+                "alinti": "Dersi veren öğretim üyesi yarıyıl içi çalışmalarının türlerini, sayısını ve başarı notuna katkısının hangi oranlarda olacağını ve yarıyıl sonu sınavına girebilme koşullarını, derslere kayıtların başlamasından önce program yürütme kuruluna bildirir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "36-b",
+                "alinti": "Tez aşamasından başvuran ve kabul edilen öğrenciler, ilgili programın zorunlu dersleri ile program yürütme kurulunun almasını istediği dersleri almak zorundadırlar."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "36-b",
+                "alinti": "Bulunduğu yüksek lisans programında, yatay geçiş yapılmak istenen programın zorunlu derslerini aldığını transkript ile belgeleyen öğrencilerin bu derslerden muaf olup olmayacakları, program yürütme kurulu önerisi, anabilim dalı görüşü ve enstitü yönetim kurulu kararı ile kesinleşir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Koşullu-geçer CB+"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Koşullu-geçer CC"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Başarısız FF 0.00 Vizesiz başarısız VF 0.00"
+              }
+            ]
           }
         ]
       },
@@ -945,7 +1919,13 @@
             "madde": "16/2",
             "ozet": "Tezli yüksek lisans derecesiyle doktorada seminer dışında en az yedi ders almanız gerekir.",
             "kosullar": [
-              "2022-2023 bahar dönemi ve sonrasında başladıysanız LEE kodlu kariyer gelişimi derslerinden birini alıp başarmanız zorunludur."
+              "İTÜ’nün diğer lisansüstü programlarından ders seçebilirsiniz.",
+              "Kurul kararıyla başka üniversitelerden en çok iki lisansüstü ders alabilirsiniz; İTÜ’de açılmış bir dersi dışarıdan alamazsınız.",
+              "2022-2023 bahar dönemi ve sonrasında başladıysanız LEE kodlu kariyer gelişimi derslerinden birini alıp başarmanız zorunludur.",
+              "Kariyer gelişimi grubundan birden fazla ders alırsanız dersler birbirinin yerine sayılır; ortalamanıza en son tekrar ettiğiniz ders katılır.",
+              "Akademik takvimdeki süreler içinde, danışmanınızın onayıyla ders değiştirebilir ya da dersten çekilebilirsiniz.",
+              "Yarıyıl sonu sınavına girebilmek için dersin size önceden duyurulan koşullarını sağlamanız gerekir.",
+              "Notu CB+, CB, CC+ ya da CC olan dersler koşullu geçer sayılır; metin koşulu yazmıyor, programınıza sorun. FF ve VF (vizesiz) başarısızdır."
             ],
             "alinti": "Doktora programı, tezli yüksek lisans derecesi olan öğrenciler için toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından, lisans derecesi ile kabul edilmiş olan öğrenciler için ise toplam kırk iki krediden az olmamak koşuluyla on dört adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından oluşur.",
             "dayanaklar": [
@@ -953,6 +1933,56 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "53-d",
                 "alinti": "Öğrenimine 2022-2023 bahar dönemi ve sonrasında başlayan doktora öğrencileri, LEE kodlu kariyer gelişimi grubunda yer alan derslerden birini alıp başarmak zorundadır"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "11-a",
+                "alinti": "Üniversite bünyesindeki diğer lisansüstü programlarından ders seçilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "11-a",
+                "alinti": "Ayrıca danışman ve program yürütme kurulunun önerisi, enstitü anabilim dalı başkanının uygun görüşü ve enstitü yönetim kurulunun kararı ile diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden en çok iki ders alınabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "11-a",
+                "alinti": "Diğer yükseköğretim kurumundan alınacak derslerin üniversitenin öğretim programlarında açılmamış olması gerekir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "53-d",
+                "alinti": "Bu gruptan birden fazla ders alınması durumunda dersler birbirinin yerine sayılacak ve en son tekrar edilen ders ortalamaya katılacaktır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "44",
+                "alinti": "Öğrenci, akademik takvimde belirlenen süreler içinde danışmanının onayını alarak ders değişikliği yapabilir ve derslerden çekilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "56",
+                "alinti": "Bu koşullar program yürütme kurulunun onayı ve enstitü anabilim/anasanat dalı başkanının uygun görüşü ile kesinleşir ve enstitü anabilim/anasanat dalı başkanlığı tarafından öğrenciye duyurulur ve ilgili enstitüye bildirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "56",
+                "alinti": "Dersi veren öğretim üyesi yarıyıl içi çalışmalarının türlerini, sayısını ve başarı notuna katkısının hangi oranlarda olacağını ve yarıyıl sonu sınavına girebilme koşullarını, derslere kayıtların başlamasından önce program yürütme kuruluna bildirir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Koşullu-geçer CB+"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Koşullu-geçer CC"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Başarısız FF 0.00 Vizesiz başarısız VF 0.00"
               }
             ]
           }
@@ -973,7 +2003,13 @@
             "madde": "16/2",
             "ozet": "Lisans derecesiyle doktorada seminer dışında, toplam 42 krediden az olmamak üzere on dört ders almanız gerekir.",
             "kosullar": [
-              "2022-2023 bahar dönemi ve sonrasında başladıysanız LEE kodlu kariyer gelişimi derslerinden birini alıp başarmanız zorunludur."
+              "İTÜ’nün diğer lisansüstü programlarından ders seçebilirsiniz.",
+              "Kurul kararıyla başka üniversitelerden en çok iki lisansüstü ders alabilirsiniz; İTÜ’de açılmış bir dersi dışarıdan alamazsınız.",
+              "2022-2023 bahar dönemi ve sonrasında başladıysanız LEE kodlu kariyer gelişimi derslerinden birini alıp başarmanız zorunludur.",
+              "Kariyer gelişimi grubundan birden fazla ders alırsanız dersler birbirinin yerine sayılır; ortalamanıza en son tekrar ettiğiniz ders katılır.",
+              "Akademik takvimdeki süreler içinde, danışmanınızın onayıyla ders değiştirebilir ya da dersten çekilebilirsiniz.",
+              "Yarıyıl sonu sınavına girebilmek için dersin size önceden duyurulan koşullarını sağlamanız gerekir.",
+              "Notu CB+, CB, CC+ ya da CC olan dersler koşullu geçer sayılır; metin koşulu yazmıyor, programınıza sorun. FF ve VF (vizesiz) başarısızdır."
             ],
             "alinti": "Doktora programı, tezli yüksek lisans derecesi olan öğrenciler için toplam yirmi bir krediden az olmamak koşuluyla en az yedi adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından, lisans derecesi ile kabul edilmiş olan öğrenciler için ise toplam kırk iki krediden az olmamak koşuluyla on dört adet ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışmasından oluşur.",
             "dayanaklar": [
@@ -981,6 +2017,56 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "53-d",
                 "alinti": "Öğrenimine 2022-2023 bahar dönemi ve sonrasında başlayan doktora öğrencileri, LEE kodlu kariyer gelişimi grubunda yer alan derslerden birini alıp başarmak zorundadır"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "11-a",
+                "alinti": "Üniversite bünyesindeki diğer lisansüstü programlarından ders seçilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "11-a",
+                "alinti": "Ayrıca danışman ve program yürütme kurulunun önerisi, enstitü anabilim dalı başkanının uygun görüşü ve enstitü yönetim kurulunun kararı ile diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden en çok iki ders alınabilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "11-a",
+                "alinti": "Diğer yükseköğretim kurumundan alınacak derslerin üniversitenin öğretim programlarında açılmamış olması gerekir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "53-d",
+                "alinti": "Bu gruptan birden fazla ders alınması durumunda dersler birbirinin yerine sayılacak ve en son tekrar edilen ders ortalamaya katılacaktır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "44",
+                "alinti": "Öğrenci, akademik takvimde belirlenen süreler içinde danışmanının onayını alarak ders değişikliği yapabilir ve derslerden çekilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "56",
+                "alinti": "Bu koşullar program yürütme kurulunun onayı ve enstitü anabilim/anasanat dalı başkanının uygun görüşü ile kesinleşir ve enstitü anabilim/anasanat dalı başkanlığı tarafından öğrenciye duyurulur ve ilgili enstitüye bildirilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "56",
+                "alinti": "Dersi veren öğretim üyesi yarıyıl içi çalışmalarının türlerini, sayısını ve başarı notuna katkısının hangi oranlarda olacağını ve yarıyıl sonu sınavına girebilme koşullarını, derslere kayıtların başlamasından önce program yürütme kuruluna bildirir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Koşullu-geçer CB+"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Koşullu-geçer CC"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "58",
+                "alinti": "Başarısız FF 0.00 Vizesiz başarısız VF 0.00"
               }
             ]
           }
@@ -1063,9 +2149,13 @@
             "madde": "19/2",
             "ozet": "En geç beşinci yarıyılın sonuna kadar yeterlik sınavına girmelisiniz; girmezseniz başarısız sayılırsınız. En az 3,00 ortalama aranır. İki kez başarısız olursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Sınava girmek için kredilerinizi tamamlamış olmanız gerekir.",
+              "Sınava kredilerinizi tamamladıktan sonra girersiniz; sınav yılda iki kez, güz ve bahar yarıyıllarının sonunda yapılır.",
               "Başarısız olursanız bir sonraki yarıyılda yeniden sınava alınırsınız; başvurup girmezseniz de başarısız sayılırsınız.",
-              "İki yazılı ve sözlü sınavın her birinden 100 üzerinden en az 50, genelinden 65 puan almanız gerekir."
+              "İki yazılının ve sözlünün her birinden 100 üzerinden en az 50 almalısınız; yazılının %65, sözlünün %35 ağırlığıyla ortalamanız 65 olmalıdır.",
+              "Yazılıda yeterli puanı alamasanız da sözlüye girebilirsiniz; sözlü, ikinci yazılıyı izleyen beş iş günü içinde yapılır ve en az 45 dakika sürer.",
+              "İzleyen yarıyılda girerseniz yalnız başarısız olduğunuz kısmı seçebilirsiniz; o yarıyılda girmezseniz sonraki sınavlarda tümünden sorumlu olursunuz.",
+              "Notunuzu yükseltmek için başardığınız kısma da yeniden girebilirsiniz; o zaman son notunuz geçerli olur.",
+              "Yüksek lisanstan kontenjan dışı geçtiyseniz sınava girmek için doktorada en az on iki kredi ya da dört ders almanız gerekir."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
@@ -1087,9 +2177,44 @@
                 "alinti": "I. ve II. yazılı sınav ile sözlü sınavın her birinden 100 üzerinden en az 50 (50/100) puan almaları gerekir"
               },
               {
+                "kaynak": "itu-yonetmelik",
+                "madde": "19/2",
+                "alinti": "Yeterlik sınavı güz ve bahar yarıyıllarının sonunda olmak üzere yılda iki kez yapılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-c",
+                "alinti": "Öğrenci yazılı sınavlarda yeterli puanı alamasa dahi, sözlü sınava girme hakkına sahiptir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-c",
+                "alinti": "Sözlü sınav, yazılı sınavın ikinci bölümünü izleyen beş iş günü içinde yapılır. Sınav süresi en az 45 dakikadır."
+              },
+              {
                 "kaynak": "itu-senato-esaslari",
                 "madde": "14-d",
-                "alinti": "Yazılı ve sözlü sınav ortalaması 65 puan olmalıdır"
+                "alinti": "Yazılı sınavların tüm sınav içindeki ağırlığı %65, sözlü sınavın tüm sınav içindeki ağırlığı %35’dir. Yazılı ve sözlü sınav ortalaması 65 puan olmalıdır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-g",
+                "alinti": "Öğrenci başarısız olursa, izleyen yarıyılda yeterlik sınavına tekrar girdiği takdirde, isterse sadece başarısız olduğu kısımdan sınava alınır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-g",
+                "alinti": "Ancak, öğrenci istediği takdirde, bir önceki sınavda başarılı olduğu sınavdan da notunu yükseltmek amacı ile tekrar sınava girebilir. Bu durumda en son aldığı not geçerli olur."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-g",
+                "alinti": "İzleyen dönemde yeterlik sınavına girmeyen öğrenci bu hakkını kaybeder ve sonraki sınavlarda sınavın tümünden sorumlu olur."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "39-a",
+                "alinti": "Bu öğrenciler, doktora programında en az on iki kredi veya dört ders almak koşulu ile doktora yeterlik sınavına alınır."
               }
             ]
           }
@@ -1110,10 +2235,14 @@
             "madde": "19/2",
             "ozet": "En geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmelisiniz; girmezseniz başarısız sayılırsınız. En az 3,00 ortalama aranır. İki kez başarısız olursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Sınava girmek için kredilerinizi tamamlamış olmanız gerekir.",
+              "Sınava kredilerinizi tamamladıktan sonra girersiniz; sınav yılda iki kez, güz ve bahar yarıyıllarının sonunda yapılır.",
               "Başarısız olursanız bir sonraki yarıyılda yeniden sınava alınırsınız; başvurup girmezseniz de başarısız sayılırsınız.",
-              "İki yazılı ve sözlü sınavın her birinden 100 üzerinden en az 50, genelinden 65 puan almanız gerekir.",
-              "Metin 3,00 koşulunun lisansla kabul edilenleri kapsayıp kapsamadığını açık yazmıyor; enstitünüze sorun."
+              "İki yazılının ve sözlünün her birinden 100 üzerinden en az 50 almalısınız; yazılının %65, sözlünün %35 ağırlığıyla ortalamanız 65 olmalıdır.",
+              "Yazılıda yeterli puanı alamasanız da sözlüye girebilirsiniz; sözlü, ikinci yazılıyı izleyen beş iş günü içinde yapılır ve en az 45 dakika sürer.",
+              "İzleyen yarıyılda girerseniz yalnız başarısız olduğunuz kısmı seçebilirsiniz; o yarıyılda girmezseniz sonraki sınavlarda tümünden sorumlu olursunuz.",
+              "Notunuzu yükseltmek için başardığınız kısma da yeniden girebilirsiniz; o zaman son notunuz geçerli olur.",
+              "Yüksek lisanstan kontenjan dışı geçtiyseniz sınava girmek için doktorada en az on iki kredi ya da dört ders almanız gerekir.",
+              "Metin 3,00 koşulunun lisansla kabul edilenleri de kapsayıp kapsamadığını açık yazmıyor; enstitünüze sorun."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
@@ -1135,9 +2264,44 @@
                 "alinti": "I. ve II. yazılı sınav ile sözlü sınavın her birinden 100 üzerinden en az 50 (50/100) puan almaları gerekir"
               },
               {
+                "kaynak": "itu-yonetmelik",
+                "madde": "19/2",
+                "alinti": "Yeterlik sınavı güz ve bahar yarıyıllarının sonunda olmak üzere yılda iki kez yapılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-c",
+                "alinti": "Öğrenci yazılı sınavlarda yeterli puanı alamasa dahi, sözlü sınava girme hakkına sahiptir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-c",
+                "alinti": "Sözlü sınav, yazılı sınavın ikinci bölümünü izleyen beş iş günü içinde yapılır. Sınav süresi en az 45 dakikadır."
+              },
+              {
                 "kaynak": "itu-senato-esaslari",
                 "madde": "14-d",
-                "alinti": "Yazılı ve sözlü sınav ortalaması 65 puan olmalıdır"
+                "alinti": "Yazılı sınavların tüm sınav içindeki ağırlığı %65, sözlü sınavın tüm sınav içindeki ağırlığı %35’dir. Yazılı ve sözlü sınav ortalaması 65 puan olmalıdır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-g",
+                "alinti": "Öğrenci başarısız olursa, izleyen yarıyılda yeterlik sınavına tekrar girdiği takdirde, isterse sadece başarısız olduğu kısımdan sınava alınır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-g",
+                "alinti": "Ancak, öğrenci istediği takdirde, bir önceki sınavda başarılı olduğu sınavdan da notunu yükseltmek amacı ile tekrar sınava girebilir. Bu durumda en son aldığı not geçerli olur."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-g",
+                "alinti": "İzleyen dönemde yeterlik sınavına girmeyen öğrenci bu hakkını kaybeder ve sonraki sınavlarda sınavın tümünden sorumlu olur."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "39-a",
+                "alinti": "Bu öğrenciler, doktora programında en az on iki kredi veya dört ders almak koşulu ile doktora yeterlik sınavına alınır."
               }
             ]
           }
@@ -1164,8 +2328,10 @@
             "madde": "17-a",
             "ozet": "Yılda iki kez rapor sunar, izleyen bir ay içinde komite önünde savunursunuz. Raporu zamanında vermez ya da üst üste iki veya aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Raporların biri Ocak-Haziran, öteki Temmuz-Aralık arasında verilir.",
-              "Raporda tez önerinizdeki zaman planına uyup uymadığınızı da ayrıntılı yazmanız gerekir."
+              "Rapor yükümlülüğünüz tez öneriniz kabul edilince başlar; raporların birini Ocak-Haziran, ötekini Temmuz-Aralık arasında verirsiniz.",
+              "Raporda tez konunuzla ilgili yaptığınız çalışmaları ve bundan sonraki çalışma planınızı yazarsınız.",
+              "Raporda, önerinizdeki zaman planına uyup uymadığınızı da altı aylık dönem için ayrıntılı yazarsınız.",
+              "Komiteniz üç öğretim üyesidir: danışmanınız, İTÜ’den bir üye ve başka bir yükseköğretim kurumundan bir üye."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Öğrenci, enstitüye Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez, tez çalışmasının gelişmesi ile ilgili yazılı bir rapor sunar ve bu raporu takip eden bir ay içerisinde tez izleme komitesi önünde savunur.",
@@ -1179,6 +2345,26 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "17-a",
                 "alinti": "tez önerisinde vermiş olduğu detaylı zaman planlamasına uyup uymadığını altı aylık dönem için detaylı olarak raporlamalıdır"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Tez önerisi kabul edilen öğrenci, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez tez çalışmasının gelişmesi ile ilgili enstitüye yazılı bir rapor sunarak bu raporu takip eden ve Senato tarafından belirlenen sürede tezini tez izleme komitesi önünde savunur."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Bu raporda tez konusu ile ilgili yaptığı çalışmaları ve yapacağı çalışma planını belirtir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Tez izleme komitesi tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "15-a",
+                "alinti": "Tez izleme komitesi biri öğrencinin tez danışmanı, biri Üniversite içinden, biri de başka bir yükseköğretim kurumundan olmak üzere üç öğretim üyesinden oluşur."
               }
             ]
           }
@@ -1199,8 +2385,10 @@
             "madde": "17-a",
             "ozet": "Yılda iki kez rapor sunar, izleyen bir ay içinde komite önünde savunursunuz. Raporu zamanında vermez ya da üst üste iki veya aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Raporların biri Ocak-Haziran, öteki Temmuz-Aralık arasında verilir.",
-              "Raporda tez önerinizdeki zaman planına uyup uymadığınızı da ayrıntılı yazmanız gerekir."
+              "Rapor yükümlülüğünüz tez öneriniz kabul edilince başlar; raporların birini Ocak-Haziran, ötekini Temmuz-Aralık arasında verirsiniz.",
+              "Raporda tez konunuzla ilgili yaptığınız çalışmaları ve bundan sonraki çalışma planınızı yazarsınız.",
+              "Raporda, önerinizdeki zaman planına uyup uymadığınızı da altı aylık dönem için ayrıntılı yazarsınız.",
+              "Komiteniz üç öğretim üyesidir: danışmanınız, İTÜ’den bir üye ve başka bir yükseköğretim kurumundan bir üye."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Öğrenci, enstitüye Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez, tez çalışmasının gelişmesi ile ilgili yazılı bir rapor sunar ve bu raporu takip eden bir ay içerisinde tez izleme komitesi önünde savunur.",
@@ -1214,6 +2402,26 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "17-a",
                 "alinti": "tez önerisinde vermiş olduğu detaylı zaman planlamasına uyup uymadığını altı aylık dönem için detaylı olarak raporlamalıdır"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Tez önerisi kabul edilen öğrenci, Ocak-Haziran ve Temmuz-Aralık ayları arasında birer defa olmak üzere yılda iki kez tez çalışmasının gelişmesi ile ilgili enstitüye yazılı bir rapor sunarak bu raporu takip eden ve Senato tarafından belirlenen sürede tezini tez izleme komitesi önünde savunur."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Bu raporda tez konusu ile ilgili yaptığı çalışmaları ve yapacağı çalışma planını belirtir."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Tez izleme komitesi tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "15-a",
+                "alinti": "Tez izleme komitesi biri öğrencinin tez danışmanı, biri Üniversite içinden, biri de başka bir yükseköğretim kurumundan olmak üzere üç öğretim üyesinden oluşur."
               }
             ]
           }
@@ -1280,9 +2488,10 @@
             },
             "kaynak": "itu-senato-esaslari",
             "madde": "6-a",
-            "ozet": "Tezinizi teslim etmek için ulusal ya da uluslararası bir konferanstan, tezden üretilmiş ve İTÜ adresli bir bildiri veya makale kabulü almış olmanız gerekir; biri yeterlidir.",
+            "ozet": "Tezinizi teslim edebilmek için, tezinizden ürettiğiniz ve İTÜ adresi taşıyan bir bildirinin ya da makalenin ulusal veya uluslararası bir konferansa kabul edilmiş olması gerekir; biri yeter.",
             "kosullar": [
-              "Anabilim dalınız, başvuru tarihlerinden önce ilan ettiyse ek mezuniyet şartları arayabilir."
+              "Anabilim dalınız, başvuru tarihlerinden önce ilan ettiyse ek mezuniyet şartları arayabilir.",
+              "2019-2020 bahar yarıyılından önce başladıysanız bu koşul size uygulanmaz."
             ],
             "alinti": "Öğrencinin yüksek lisans tezini teslim edebilmesi için ulusal veya uluslararası bir konferanstan tezden üretilen ve öğrencinin bağlı olduğu kurum ve kurumlar arasında İTÜ adresinin yazıldığı bir bildiri veya makale kabulü almış olması şartı aranır.",
             "dayanaklar": [
@@ -1312,13 +2521,14 @@
             },
             "kaynak": "itu-senato-esaslari",
             "madde": "18-a",
-            "ozet": "Tez teslimi için ikisi de gerekir: tezinizden üretilmiş, A1 kategorisindeki bir dergide yayımlanmış ya da kesin kabul almış bir uluslararası makale ve uluslararası konferansta sunulmuş bir bildiri.",
+            "ozet": "Tezinizi teslim edebilmek için tezinizden üretilmiş bir uluslararası makalenin A1 sınıfı bir dergide yayımlanması ya da kesin kabul alması ve uluslararası bir konferansta bildiri sunmanız gerekir.",
             "kosullar": [
-              "Makale tezinizden üretilmiş olmalı, bağlı olduğunuz kurumlar arasında İTÜ adresi yazmalıdır.",
+              "Makale ve bildiri birlikte aranır; biri ötekinin yerine geçmez.",
+              "Makalede, bağlı olduğunuz kurumlar arasında İTÜ adresi yazmalıdır.",
               "Dergi, İTÜ Atama Kriterlerinde anabilim dalınız için A1 sayılan, uluslararası indeksli ve hakemli bir dergi olmalıdır.",
-              "Bildiri tezinizle ilgili olmalıdır; kabul edilmesi yetmez, sunulmuş olması gerekir.",
-              "Derginin sınıfı, makalenin gönderildiği tarihe göre belirlenir.",
-              "Anabilim dalınız, Senato onayıyla bu asgari koşulun üzerinde yayın koşulu koyabilir; enstitünüze sorun."
+              "Bildiri tezinizle ilgili olmalıdır; kabul edilmesi yetmez, bildiriyi sunmuş olmanız gerekir.",
+              "Derginin sınıfı, makalenizi gönderdiğiniz tarihe göre belirlenir.",
+              "Anabilim dalınız, Senato onayıyla bu asgari koşulun üzerinde bir yayın koşulu koyabilir; enstitünüze sorun."
             ],
             "alinti": "İTÜ Akademik Yükseltme ve Atama Kriterlerinde A1 kategorisinde verilen uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kesin kabul edilmiş olması ve uluslararası bir konferansta teziyle ilgili bildiri sunmuş olması şartı aranır.",
             "dayanaklar": [
@@ -1353,12 +2563,13 @@
             },
             "kaynak": "itu-senato-esaslari",
             "madde": "18-a",
-            "ozet": "Sosyal Bilimler Enstitüsü dallarında makalenin, İTÜ Atama Kriterlerinde tanımlı uluslararası indeksli ve hakemli bir dergide yayımlanmış ya da yayına kabul almış olması aranır; A1 kategorisi anılmaz.",
+            "ozet": "Sosyal Bilimler Enstitüsü dallarındaysanız makaleniz, İTÜ Atama Kriterlerinde tanımlı uluslararası indeksli ve hakemli bir dergide yayımlanmış ya da yayına kabul almış olmalıdır.",
             "kosullar": [
+              "Metin bu dallar için derginin A1 sınıfında olmasını yazmıyor.",
               "Makale tezinizden üretilmiş olmalı, bağlı olduğunuz kurumlar arasında İTÜ adresi yazmalıdır.",
-              "Metin, tezle ilgili bildiriyi uluslararası konferansta sunma koşulunun bu dallarda aranıp aranmadığını açık yazmıyor; enstitünüze sorun.",
-              "Derginin sınıfı, makalenin gönderildiği tarihe göre belirlenir.",
-              "Anabilim dalınız, Senato onayıyla bu asgari koşulun üzerinde yayın koşulu koyabilir; enstitünüze sorun."
+              "Metin, uluslararası konferansta tezle ilgili bildiri sunma koşulunun bu dallarda da aranıp aranmadığını açık yazmıyor; enstitünüze sorun.",
+              "Derginin sınıfı, makalenizi gönderdiğiniz tarihe göre belirlenir.",
+              "Anabilim dalınız, Senato onayıyla bu asgari koşulun üzerinde bir yayın koşulu koyabilir; enstitünüze sorun."
             ],
             "alinti": "Sosyal Bilimler Enstitüsüne bağlı anabilim dalları için İTÜ Akademik Yükseltme ve Atama Kriterlerinde tanımlanmış uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kabul almış olma şartı aranır.",
             "dayanaklar": [
@@ -1376,6 +2587,11 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "18-b",
                 "alinti": "Her bir anabilim dalı, mezuniyet şartı olarak belirlenen minimum yayın kriterlerinin üzerinde yayın kriteri belirleyebilir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18-a",
+                "alinti": "ilgili anabilim dalı için İTÜ Akademik Yükseltme ve Atama Kriterlerinde A1 kategorisinde verilen uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kesin kabul edilmiş olması ve uluslararası bir konferansta teziyle ilgili bildiri sunmuş olması şartı aranır."
               }
             ]
           },
@@ -1393,11 +2609,12 @@
             },
             "kaynak": "itu-senato-esaslari",
             "madde": "GM4",
-            "ozet": "Tezinizden üretilmiş bir uluslararası makalenin Scopus Q1-Q3 ya da SCI, SCI-EXP, SSCI, AHCI dergisinde yayımlanmış veya kesin kabul almış olması gerekir; Sosyal Bilimler Enstitüsünde liste dala göre değişir.",
+            "ozet": "Tezinizden üretilmiş bir uluslararası makale, Scopus’ta Q1, Q2, Q3 sınıfı ya da SCI, SCI-EXP, SSCI, AHCI’de taranan bir dergide yayımlanmış veya kesin kabul almış olmalıdır.",
             "kosullar": [
-              "Konservatuvar: Q1, Q2, Q3, Q4, SSCI, SCI, AHCI ya da ULAKBİM.",
-              "İşletme-Ekonomi: Q1, Q2, Q3 ya da SCI, SCI-EXP, SSCI, AHCI.",
-              "Bilim, teknoloji ve sanat tarihi, hukuk, siyaset bilimi ve uluslararası ilişkiler: Q1, Q2, Q3, Q4, SSCI, SCI, AHCI ya da ULAKBİM."
+              "Sosyal Bilimler Enstitüsündeyseniz derginin hangi dizinde olacağı dalınıza göre değişir.",
+              "Konservatuvardaysanız makaleniz şunlardan birinde yayımlanmalı ya da kesin kabul almalıdır: Q1, Q2, Q3, Q4, SSCI, SCI, AHCI, ULAKBİM.",
+              "İşletme-Ekonomi dallarındaysanız makaleniz şunlardan birinde yayımlanmalı ya da kesin kabul almalıdır: Q1, Q2, Q3, SCI, SCI-EXP, SSCI, AHCI.",
+              "Bilim, teknoloji ve sanat tarihi, hukuk, siyaset bilimi ve uluslararası ilişkiler dallarında Q1, Q2, Q3, Q4, SSCI, SCI, AHCI, ULAKBİM’den biri aranır."
             ],
             "alinti": "tezden üretilmiş bir adet uluslararası bilimsel makalenin, Scopusta taranan, Q1, Q2 ve Q3 sınıfı dergilerde veya SCI, SCI-EXP, SSCI ve AHCI indekslerinde taranan dergilerde",
             "dayanaklar": [
@@ -1433,6 +2650,9 @@
             "kaynak": "itu-senato-esaslari",
             "madde": "GM5/1",
             "ozet": "Yayın koşulunuz, öğreniminize başladığınız yarıyılda geçerli olan İTÜ yönetmeliği ve Senato Esaslarına göre belirlenir.",
+            "kosullar": [
+              "Okunan metin o tarihteki koşulları yazmıyor; hangi koşulun size uygulandığını enstitünüze sorun."
+            ],
             "alinti": "Öğrenimine 2018-2019 Eğitim ve Öğretim yılı Güz yarıyılından önce başlayan öğrencilerin doktora tezlerini teslim edebilmesi için sağlamaları gereken asgari yayın koşullarının, öğrenime başladıkları yarıyıl itibariyle geçerli olan"
           },
           {
@@ -1450,6 +2670,9 @@
             "kaynak": "itu-senato-esaslari",
             "madde": "GM5/2",
             "ozet": "Af kanunuyla döndüyseniz yayın koşulunuz, intibakınızın yapıldığı ilk yarıyılda geçerli olan İTÜ yönetmeliği ve Senato Esaslarına göre belirlenir.",
+            "kosullar": [
+              "Okunan metin o tarihteki koşulları yazmıyor; hangi koşulun size uygulandığını enstitünüze sorun."
+            ],
             "alinti": "Af kanunlarıyla öğrenimine geri dönen öğrencilerin, doktora tezlerini teslim edebilmesi için asgari yayın koşullarının ilgili kanun doğrultusunda intibaklarının yapıldığı ilk yarıyılda geçerli olan"
           }
         ]
@@ -1471,13 +2694,14 @@
             },
             "kaynak": "itu-senato-esaslari",
             "madde": "18-a",
-            "ozet": "Tez teslimi için ikisi de gerekir: tezinizden üretilmiş, A1 kategorisindeki bir dergide yayımlanmış ya da kesin kabul almış bir uluslararası makale ve uluslararası konferansta sunulmuş bir bildiri.",
+            "ozet": "Tezinizi teslim edebilmek için tezinizden üretilmiş bir uluslararası makalenin A1 sınıfı bir dergide yayımlanması ya da kesin kabul alması ve uluslararası bir konferansta bildiri sunmanız gerekir.",
             "kosullar": [
-              "Makale tezinizden üretilmiş olmalı, bağlı olduğunuz kurumlar arasında İTÜ adresi yazmalıdır.",
+              "Makale ve bildiri birlikte aranır; biri ötekinin yerine geçmez.",
+              "Makalede, bağlı olduğunuz kurumlar arasında İTÜ adresi yazmalıdır.",
               "Dergi, İTÜ Atama Kriterlerinde anabilim dalınız için A1 sayılan, uluslararası indeksli ve hakemli bir dergi olmalıdır.",
-              "Bildiri tezinizle ilgili olmalıdır; kabul edilmesi yetmez, sunulmuş olması gerekir.",
-              "Derginin sınıfı, makalenin gönderildiği tarihe göre belirlenir.",
-              "Anabilim dalınız, Senato onayıyla bu asgari koşulun üzerinde yayın koşulu koyabilir; enstitünüze sorun."
+              "Bildiri tezinizle ilgili olmalıdır; kabul edilmesi yetmez, bildiriyi sunmuş olmanız gerekir.",
+              "Derginin sınıfı, makalenizi gönderdiğiniz tarihe göre belirlenir.",
+              "Anabilim dalınız, Senato onayıyla bu asgari koşulun üzerinde bir yayın koşulu koyabilir; enstitünüze sorun."
             ],
             "alinti": "İTÜ Akademik Yükseltme ve Atama Kriterlerinde A1 kategorisinde verilen uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kesin kabul edilmiş olması ve uluslararası bir konferansta teziyle ilgili bildiri sunmuş olması şartı aranır.",
             "dayanaklar": [
@@ -1512,12 +2736,13 @@
             },
             "kaynak": "itu-senato-esaslari",
             "madde": "18-a",
-            "ozet": "Sosyal Bilimler Enstitüsü dallarında makalenin, İTÜ Atama Kriterlerinde tanımlı uluslararası indeksli ve hakemli bir dergide yayımlanmış ya da yayına kabul almış olması aranır; A1 kategorisi anılmaz.",
+            "ozet": "Sosyal Bilimler Enstitüsü dallarındaysanız makaleniz, İTÜ Atama Kriterlerinde tanımlı uluslararası indeksli ve hakemli bir dergide yayımlanmış ya da yayına kabul almış olmalıdır.",
             "kosullar": [
+              "Metin bu dallar için derginin A1 sınıfında olmasını yazmıyor.",
               "Makale tezinizden üretilmiş olmalı, bağlı olduğunuz kurumlar arasında İTÜ adresi yazmalıdır.",
-              "Metin, tezle ilgili bildiriyi uluslararası konferansta sunma koşulunun bu dallarda aranıp aranmadığını açık yazmıyor; enstitünüze sorun.",
-              "Derginin sınıfı, makalenin gönderildiği tarihe göre belirlenir.",
-              "Anabilim dalınız, Senato onayıyla bu asgari koşulun üzerinde yayın koşulu koyabilir; enstitünüze sorun."
+              "Metin, uluslararası konferansta tezle ilgili bildiri sunma koşulunun bu dallarda da aranıp aranmadığını açık yazmıyor; enstitünüze sorun.",
+              "Derginin sınıfı, makalenizi gönderdiğiniz tarihe göre belirlenir.",
+              "Anabilim dalınız, Senato onayıyla bu asgari koşulun üzerinde bir yayın koşulu koyabilir; enstitünüze sorun."
             ],
             "alinti": "Sosyal Bilimler Enstitüsüne bağlı anabilim dalları için İTÜ Akademik Yükseltme ve Atama Kriterlerinde tanımlanmış uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kabul almış olma şartı aranır.",
             "dayanaklar": [
@@ -1535,6 +2760,11 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "18-b",
                 "alinti": "Her bir anabilim dalı, mezuniyet şartı olarak belirlenen minimum yayın kriterlerinin üzerinde yayın kriteri belirleyebilir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18-a",
+                "alinti": "ilgili anabilim dalı için İTÜ Akademik Yükseltme ve Atama Kriterlerinde A1 kategorisinde verilen uluslararası indeksli ve hakemli dergilerde yayımlanmış veya yayınlanmak üzere kesin kabul edilmiş olması ve uluslararası bir konferansta teziyle ilgili bildiri sunmuş olması şartı aranır."
               }
             ]
           },
@@ -1552,11 +2782,12 @@
             },
             "kaynak": "itu-senato-esaslari",
             "madde": "GM4",
-            "ozet": "Tezinizden üretilmiş bir uluslararası makalenin Scopus Q1-Q3 ya da SCI, SCI-EXP, SSCI, AHCI dergisinde yayımlanmış veya kesin kabul almış olması gerekir; Sosyal Bilimler Enstitüsünde liste dala göre değişir.",
+            "ozet": "Tezinizden üretilmiş bir uluslararası makale, Scopus’ta Q1, Q2, Q3 sınıfı ya da SCI, SCI-EXP, SSCI, AHCI’de taranan bir dergide yayımlanmış veya kesin kabul almış olmalıdır.",
             "kosullar": [
-              "Konservatuvar: Q1, Q2, Q3, Q4, SSCI, SCI, AHCI ya da ULAKBİM.",
-              "İşletme-Ekonomi: Q1, Q2, Q3 ya da SCI, SCI-EXP, SSCI, AHCI.",
-              "Bilim, teknoloji ve sanat tarihi, hukuk, siyaset bilimi ve uluslararası ilişkiler: Q1, Q2, Q3, Q4, SSCI, SCI, AHCI ya da ULAKBİM."
+              "Sosyal Bilimler Enstitüsündeyseniz derginin hangi dizinde olacağı dalınıza göre değişir.",
+              "Konservatuvardaysanız makaleniz şunlardan birinde yayımlanmalı ya da kesin kabul almalıdır: Q1, Q2, Q3, Q4, SSCI, SCI, AHCI, ULAKBİM.",
+              "İşletme-Ekonomi dallarındaysanız makaleniz şunlardan birinde yayımlanmalı ya da kesin kabul almalıdır: Q1, Q2, Q3, SCI, SCI-EXP, SSCI, AHCI.",
+              "Bilim, teknoloji ve sanat tarihi, hukuk, siyaset bilimi ve uluslararası ilişkiler dallarında Q1, Q2, Q3, Q4, SSCI, SCI, AHCI, ULAKBİM’den biri aranır."
             ],
             "alinti": "tezden üretilmiş bir adet uluslararası bilimsel makalenin, Scopusta taranan, Q1, Q2 ve Q3 sınıfı dergilerde veya SCI, SCI-EXP, SSCI ve AHCI indekslerinde taranan dergilerde",
             "dayanaklar": [
@@ -1592,6 +2823,9 @@
             "kaynak": "itu-senato-esaslari",
             "madde": "GM5/1",
             "ozet": "Yayın koşulunuz, öğreniminize başladığınız yarıyılda geçerli olan İTÜ yönetmeliği ve Senato Esaslarına göre belirlenir.",
+            "kosullar": [
+              "Okunan metin o tarihteki koşulları yazmıyor; hangi koşulun size uygulandığını enstitünüze sorun."
+            ],
             "alinti": "Öğrenimine 2018-2019 Eğitim ve Öğretim yılı Güz yarıyılından önce başlayan öğrencilerin doktora tezlerini teslim edebilmesi için sağlamaları gereken asgari yayın koşullarının, öğrenime başladıkları yarıyıl itibariyle geçerli olan"
           },
           {
@@ -1609,6 +2843,9 @@
             "kaynak": "itu-senato-esaslari",
             "madde": "GM5/2",
             "ozet": "Af kanunuyla döndüyseniz yayın koşulunuz, intibakınızın yapıldığı ilk yarıyılda geçerli olan İTÜ yönetmeliği ve Senato Esaslarına göre belirlenir.",
+            "kosullar": [
+              "Okunan metin o tarihteki koşulları yazmıyor; hangi koşulun size uygulandığını enstitünüze sorun."
+            ],
             "alinti": "Af kanunlarıyla öğrenimine geri dönen öğrencilerin, doktora tezlerini teslim edebilmesi için asgari yayın koşullarının ilgili kanun doğrultusunda intibaklarının yapıldığı ilk yarıyılda geçerli olan"
           }
         ]
@@ -1630,15 +2867,28 @@
             "madde": "6-a",
             "ozet": "Benzerlik tek kaynaktan %10 ve toplamda (tezden üretilen yayınlar ve kaynakça hariç) %20 ve üzerindeyse tezin teslim edilip edilemeyeceğine enstitü yönetim kurulu karar verir.",
             "kosullar": [
+              "Metin bu sınırların birlikte mi, ayrı ayrı mı arandığını açık yazmıyor; enstitünüze sorun.",
               "Kurul, oran konusunda sizin ve danışmanınızın gerekçelerini de göz önünde bulundurur.",
-              "Raporda gerçek bir intihal saptanırsa tez, oranı ne olursa olsun karar için enstitü yönetim kuruluna gönderilir."
+              "Savunmadan önce tezinizi, düzeltme aldıysanız düzeltilmiş tezinizi danışmanınıza sunarsınız; danışmanınız intihal raporunu alıp tezle birlikte enstitüye verir.",
+              "Raporda gerçek bir intihal saptanırsa tez, gerekçesiyle birlikte karar için enstitü yönetim kuruluna gönderilir.",
+              "İntihal raporu mavi ciltle birlikte yeniden sunulur."
             ],
             "alinti": "İntihal yazılım programı raporuna göre benzerlik oranı, tek bir kaynaktan sadece %10 ve toplamda (bu tezden üretilmiş yayınlar ve tezin kaynakçası hariç) %20 ve üzerinde olan tezlerin teslim edilip edilemeyeceğine, oran konusunda danışman ve öğrencinin gerekçeleri de göz önünde bulundurularak Enstitü Yönetim Kurulu tarafından karar verilir.",
             "dayanaklar": [
               {
                 "kaynak": "itu-yonetmelik",
-                "madde": "itu-yonetmelik 9/2",
-                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+                "madde": "9/2",
+                "alinti": "Yüksek lisans tezinin savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "9/2",
+                "alinti": "Danışman, söz konusu teze ilişkin intihal yazılım programı raporunu alarak tezle birlikte Enstitüye sunar. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "6-a",
+                "alinti": "Mavi ciltle beraber intihal raporu tekrar sunulur."
               }
             ]
           }
@@ -1663,15 +2913,28 @@
             "madde": "18-a",
             "ozet": "Benzerlik tek kaynaktan %10 ve toplamda (tezden üretilen yayınlar ve kaynakça hariç) %20 ve üzerindeyse tezin teslim edilip edilemeyeceğine enstitü yönetim kurulu karar verir.",
             "kosullar": [
+              "Metin bu sınırların birlikte mi, ayrı ayrı mı arandığını açık yazmıyor; enstitünüze sorun.",
               "Kurul, oran konusunda sizin ve danışmanınızın gerekçelerini de göz önünde bulundurur.",
-              "Raporda gerçek bir intihal saptanırsa tez, oranı ne olursa olsun karar için enstitü yönetim kuruluna gönderilir."
+              "Savunmadan önce tezinizi, düzeltme aldıysanız düzeltilmiş tezinizi danışmanınıza sunarsınız; danışmanınız intihal raporunu alıp tezle birlikte enstitüye verir.",
+              "Raporda gerçek bir intihal saptanırsa tez, gerekçesiyle birlikte karar için enstitü yönetim kuruluna gönderilir.",
+              "İntihal raporu siyah ciltle birlikte yeniden sunulur."
             ],
             "alinti": "İntihal yazılım programı raporuna göre benzerlik oranı, tek bir kaynaktan sadece %10 ve toplamda (bu tezden üretilmiş yayınlar ve tezin kaynakçası hariç) %20 ve üzerinde olan tezlerin teslim edilip edilemeyeceğine, oran konusunda danışman ve öğrencinin gerekçeleri de göz önünde bulundurularak Enstitü Yönetim Kurulu tarafından karar verilir.",
             "dayanaklar": [
               {
                 "kaynak": "itu-yonetmelik",
-                "madde": "itu-yonetmelik 23/2",
-                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+                "madde": "23/2",
+                "alinti": "Doktora tezinin savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/2",
+                "alinti": "Danışman, söz konusu teze ilişkin intihal yazılım programı raporunu alarak tezle birlikte Enstitüye sunar. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18-a",
+                "alinti": "Siyah ciltle beraber intihal raporu tekrar sunulur."
               }
             ]
           }
@@ -1696,15 +2959,28 @@
             "madde": "18-a",
             "ozet": "Benzerlik tek kaynaktan %10 ve toplamda (tezden üretilen yayınlar ve kaynakça hariç) %20 ve üzerindeyse tezin teslim edilip edilemeyeceğine enstitü yönetim kurulu karar verir.",
             "kosullar": [
+              "Metin bu sınırların birlikte mi, ayrı ayrı mı arandığını açık yazmıyor; enstitünüze sorun.",
               "Kurul, oran konusunda sizin ve danışmanınızın gerekçelerini de göz önünde bulundurur.",
-              "Raporda gerçek bir intihal saptanırsa tez, oranı ne olursa olsun karar için enstitü yönetim kuruluna gönderilir."
+              "Savunmadan önce tezinizi, düzeltme aldıysanız düzeltilmiş tezinizi danışmanınıza sunarsınız; danışmanınız intihal raporunu alıp tezle birlikte enstitüye verir.",
+              "Raporda gerçek bir intihal saptanırsa tez, gerekçesiyle birlikte karar için enstitü yönetim kuruluna gönderilir.",
+              "İntihal raporu siyah ciltle birlikte yeniden sunulur."
             ],
             "alinti": "İntihal yazılım programı raporuna göre benzerlik oranı, tek bir kaynaktan sadece %10 ve toplamda (bu tezden üretilmiş yayınlar ve tezin kaynakçası hariç) %20 ve üzerinde olan tezlerin teslim edilip edilemeyeceğine, oran konusunda danışman ve öğrencinin gerekçeleri de göz önünde bulundurularak Enstitü Yönetim Kurulu tarafından karar verilir.",
             "dayanaklar": [
               {
                 "kaynak": "itu-yonetmelik",
-                "madde": "itu-yonetmelik 23/2",
-                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+                "madde": "23/2",
+                "alinti": "Doktora tezinin savunmasından önce ve düzeltme verilen tezlerde ise düzeltme ile birlikte öğrenci tezini tamamlayarak danışmanına sunar."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/2",
+                "alinti": "Danışman, söz konusu teze ilişkin intihal yazılım programı raporunu alarak tezle birlikte Enstitüye sunar. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18-a",
+                "alinti": "Siyah ciltle beraber intihal raporu tekrar sunulur."
               }
             ]
           }
@@ -1727,11 +3003,13 @@
             "madde": "9/4",
             "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez sınavına alır. Teziniz reddedilirse Üniversite ile ilişiğiniz kesilir.",
             "kosullar": [
-              "Tezi teslim etmek için derslerinizi, yayın koşulunu ve tez çalışması dersini tamamlamış olmanız gerekir.",
-              "Sınav bir ay içinde yapılmazsa yedek jüri üyeleriyle izleyen iki hafta içinde yapılır.",
+              "Tezinizi tez yazım kılavuzuna uygun yazar, danışmanınıza onaylatır ve jüri önünde sözlü olarak savunursunuz.",
+              "Derslerinizi, yayın koşulunu ve tez çalışması dersini tamamladıktan sonra tezinizi yarıyılın herhangi bir zamanında teslim edebilirsiniz.",
               "Azami sürenize ulaştıysanız tezinizi en geç bir sonraki yarıyılın ders kayıt tarihinden bir iş günü önce teslim etmelisiniz.",
-              "Ret hâlinde talebinizle, yönetim kurulu kararıyla tezsiz yüksek lisansa geçebilirsiniz; krediyi ve dönem projesini tamamlayamazsanız ilişiğiniz kesilir.",
-              "Tezsiz programa geçerseniz önceki programda geçen süreniz azami süreye sayılır."
+              "Sınav bir ay içinde yapılmazsa yedek jüri üyeleriyle izleyen iki hafta içinde yapılır.",
+              "Jüri tezinizi başarısız bulursa, talebinizle ve yönetim kurulu kararıyla tezsiz yüksek lisans programına geçip öğreniminize devam edebilirsiniz.",
+              "Tezsiz programa geçip o programın kredisini ve dönem projesini başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+              "Tezsiz programa geçerseniz önceki programda geçen süreniz azami süreye sayılır; anabilim dalınız ek koşullar da koyabilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır.",
@@ -1770,6 +3048,31 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "38-e",
                 "alinti": "Tezsiz programa intibak ettirilen öğrenci için girmiş olduğu programda daha önce geldiği programdaki süresi azami süreye sayılır"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "9/1",
+                "alinti": "Öğrenci, Senato tarafından belirlenen tez yazım kılavuzuna uygun biçimde yazılan ve danışmanınca onaylanan tezini jüri önünde sözlü olarak savunmak zorundadır."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "9/2",
+                "alinti": "Öğrenci, Senato tarafından belirlenen yazım kurallarına uygun biçimde yazıldığı danışmanınca onaylanan tezini jüri önünde sözlü olarak savunmak zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "6",
+                "alinti": "Jüri üyeleri, tezin teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "38-b",
+                "alinti": "Anabilim Dalları, tezsiz programa geçiş yapan öğrencinin başarılı sayılabilmesi için ek koşullar belirleyebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "38",
+                "alinti": "Bu şekilde öğrenimine devam edecek öğrenci için Eğitim Öğretim Yönetmeliği ve Senato Esaslarının “Tezsiz Yüksek Lisans Programı” ile ilgili maddeleri uygulanır. d) Bu durumdaki öğrencinin tezsiz yüksek lisans programının gereklerini yerine getirmesi gerekir."
               }
             ]
           }
@@ -1790,9 +3093,11 @@
             "madde": "23/8",
             "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez sınavına alır. Teziniz reddedilirse Üniversite ile ilişiğiniz kesilir.",
             "kosullar": [
-              "2019-2020 bahar yarıyılı ve sonrasında başladıysanız, yeterlik jürisinin fazladan almanızı istediği dersleri de savunmadan önce başarmanız gerekir.",
-              "Azami sürenize ulaştıysanız tezinizi en geç bir sonraki yarıyılın ders kayıt tarihinden bir iş günü önce teslim etmelisiniz.",
-              "Tezi teslim etmek için derslerinizi, en az üç başarılı tez izleme raporunu, yayın koşulunu ve tez çalışması dersini tamamlamış olmanız gerekir."
+              "Tezinizi tez yazım kılavuzuna uygun yazar, danışmanınıza onaylatır ve jüri önünde sözlü olarak savunursunuz.",
+              "Derslerinizi, en az üç başarılı tez izleme raporunu, yayın koşulunu ve tez dersini tamamlayınca tezinizi yarıyılın herhangi bir zamanında verebilirsiniz.",
+              "2019-2020 baharında ya da sonra başladıysanız yeterlik jürisi, enstitü yönetim kurulu kabul ederse ek ders isteyebilir; bunları başarmadan savunamazsınız.",
+              "Bu ek dersler toplam kredinizin üçte birini geçemez.",
+              "Azami sürenize ulaştıysanız tezinizi en geç bir sonraki yarıyılın ders kayıt tarihinden bir iş günü önce teslim etmelisiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır.",
@@ -1826,6 +3131,26 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "itu-senato-esaslari 17-f",
                 "alinti": "Doktora tezinin teslim edilebilmesi için, en az üç tez izleme raporunun başarıyla sunulmuş olması gerekir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/1",
+                "alinti": "Öğrenci, Senatoca belirlenen tez yazım kılavuzu esaslarına uygun şekilde hazırladığı tezini, danışmanının görüşü ile birlikte enstitüye teslim eder."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/2",
+                "alinti": "Öğrenci, Senato tarafından belirlenen yazım kurallarına uygun biçimde yazıldığı danışmanınca onaylanan tezini jüri önünde sözlü olarak savunmak zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-h",
+                "alinti": "yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemesi ve ilgili Enstitü Yönetim Kurulunun da kabul etmesi şartıyla fazladan lisansüstü ders/dersler almasını isteyebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18",
+                "alinti": "Savunma sınavı sonunda tezi reddedilen öğrencinin Üniversite ile ilişiği kesilir."
               }
             ]
           }
@@ -1846,11 +3171,14 @@
             "madde": "23/8",
             "ozet": "Jüri, tezin kendisine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak sizi tez sınavına alır. Teziniz reddedilirse Üniversite ile ilişiğiniz kesilir.",
             "kosullar": [
-              "2019-2020 bahar yarıyılı ve sonrasında başladıysanız, yeterlik jürisinin fazladan almanızı istediği dersleri de savunmadan önce başarmanız gerekir.",
+              "Tezinizi tez yazım kılavuzuna uygun yazar, danışmanınıza onaylatır ve jüri önünde sözlü olarak savunursunuz.",
+              "Derslerinizi, en az üç başarılı tez izleme raporunu, yayın koşulunu ve tez dersini tamamlayınca tezinizi yarıyılın herhangi bir zamanında verebilirsiniz.",
+              "2019-2020 baharında ya da sonra başladıysanız yeterlik jürisi, enstitü yönetim kurulu kabul ederse ek ders isteyebilir; bunları başarmadan savunamazsınız.",
+              "Bu ek dersler toplam kredinizin üçte birini geçemez.",
               "Azami sürenize ulaştıysanız tezinizi en geç bir sonraki yarıyılın ders kayıt tarihinden bir iş günü önce teslim etmelisiniz.",
-              "Ret hâlinde talebinizle, yönetim kurulu kararıyla tezsiz yüksek lisansa geçebilirsiniz; krediyi ve dönem projesini tamamlayamazsanız ilişiğiniz kesilir.",
-              "Tezsiz programa geçerseniz önceki programda geçen süreniz azami süreye sayılır.",
-              "Tezi teslim etmek için derslerinizi, en az üç başarılı tez izleme raporunu, yayın koşulunu ve tez çalışması dersini tamamlamış olmanız gerekir."
+              "Jüri tezinizi başarısız bulursa, talebinizle ve yönetim kurulu kararıyla tezsiz yüksek lisans programına geçip öğreniminize devam edebilirsiniz.",
+              "Tezsiz programa geçip o programın kredisini ve dönem projesini başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+              "Tezsiz programa geçerseniz önceki programda geçen süreniz azami süreye sayılır; anabilim dalınız ek koşullar da koyabilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır.",
@@ -1904,6 +3232,36 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "itu-senato-esaslari 17-f",
                 "alinti": "Doktora tezinin teslim edilebilmesi için, en az üç tez izleme raporunun başarıyla sunulmuş olması gerekir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/1",
+                "alinti": "Öğrenci, Senatoca belirlenen tez yazım kılavuzu esaslarına uygun şekilde hazırladığı tezini, danışmanının görüşü ile birlikte enstitüye teslim eder."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/2",
+                "alinti": "Öğrenci, Senato tarafından belirlenen yazım kurallarına uygun biçimde yazıldığı danışmanınca onaylanan tezini jüri önünde sözlü olarak savunmak zorundadır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "14-h",
+                "alinti": "yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemesi ve ilgili Enstitü Yönetim Kurulunun da kabul etmesi şartıyla fazladan lisansüstü ders/dersler almasını isteyebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "18",
+                "alinti": "Savunma sınavı sonunda tezi reddedilen öğrencinin Üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "38-b",
+                "alinti": "Anabilim Dalları, tezsiz programa geçiş yapan öğrencinin başarılı sayılabilmesi için ek koşullar belirleyebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "38",
+                "alinti": "Bu şekilde öğrenimine devam edecek öğrenci için Eğitim Öğretim Yönetmeliği ve Senato Esaslarının “Tezsiz Yüksek Lisans Programı” ile ilgili maddeleri uygulanır. d) Bu durumdaki öğrencinin tezsiz yüksek lisans programının gereklerini yerine getirmesi gerekir."
               }
             ]
           }
@@ -1959,8 +3317,19 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "23/3",
-            "ozet": "Jüri, üçü tez izleme komitenizden, en az ikisi Üniversite dışından olmak üzere danışman dahil beş üyeden oluşur; danışmanın oy hakkı yoksa altı üyeden oluşur.",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+            "ozet": "Jüriniz danışmanınız dâhil beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır. Danışmanınızın oy hakkı yoksa jüri altı kişi olur.",
+            "kosullar": [
+              "Danışmanınızın oy hakkı olup olmadığına yönetim kurulu karar verir.",
+              "Eş danışmanınız jüride yer alabilir ama oy kullanamaz."
+            ],
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/4",
+                "alinti": "Eş danışman oy hakkı olmaksızın jüride yer alabilir."
+              }
+            ]
           }
         ]
       },
@@ -1977,8 +3346,19 @@
             "uygulanir": null,
             "kaynak": "itu-yonetmelik",
             "madde": "23/3",
-            "ozet": "Jüri, üçü tez izleme komitenizden, en az ikisi Üniversite dışından olmak üzere danışman dahil beş üyeden oluşur; danışmanın oy hakkı yoksa altı üyeden oluşur.",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur."
+            "ozet": "Jüriniz danışmanınız dâhil beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi Üniversite dışındandır. Danışmanınızın oy hakkı yoksa jüri altı kişi olur.",
+            "kosullar": [
+              "Danışmanınızın oy hakkı olup olmadığına yönetim kurulu karar verir.",
+              "Eş danışmanınız jüride yer alabilir ama oy kullanamaz."
+            ],
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi Üniversite dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur. Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşur.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/4",
+                "alinti": "Eş danışman oy hakkı olmaksızın jüride yer alabilir."
+              }
+            ]
           }
         ]
       }
@@ -1997,9 +3377,9 @@
             "uygulanir": null,
             "kaynak": "itu-senato-esaslari",
             "madde": "6-c",
-            "ozet": "Düzeltmede en fazla üç ay içinde tezinizi verip aynı jüri önünde yeniden savunursunuz. Düzeltilmiş tezi süresinde teslim etmez ya da yine reddedilirseniz ilişiğiniz kesilir.",
+            "ozet": "Düzeltme kararı alırsanız tezinizi en fazla üç ayda düzeltip aynı jüri önünde yeniden savunursunuz. Düzeltilmiş tezi süresinde vermezseniz ya da teziniz yine reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
-              "Mazeretiniz enstitü yönetim kurulunca kabul edilirse en fazla iki ay daha verilebilir.",
+              "Üç ayda düzeltemezseniz ve enstitü yönetim kurulu mazeretinizi kabul ederse en fazla iki ay daha verilebilir.",
               "Düzeltilmiş tezinizi danışmanınızın onayıyla enstitüye teslim edersiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -2014,6 +3394,11 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "6-c",
                 "alinti": "danışmanının onayıyla enstitüye teslim ettiği düzeltilmiş tezini aynı jüri önünde yeniden savunur"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "9/6",
+                "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde gereğini yaparak tezini aynı jüri önünde yeniden savunur."
               }
             ]
           }
@@ -2032,9 +3417,9 @@
             "uygulanir": null,
             "kaynak": "itu-senato-esaslari",
             "madde": "18-c",
-            "ozet": "Düzeltmede en fazla altı ay içinde tezinizi verip aynı jüri önünde yeniden savunursunuz. Düzeltilmiş tezi süresinde teslim etmez ya da yine reddedilirseniz ilişiğiniz kesilir.",
+            "ozet": "Düzeltme kararı alırsanız tezinizi en fazla altı ayda düzeltip aynı jüri önünde yeniden savunursunuz. Düzeltilmiş tezi süresinde vermezseniz ya da teziniz yine reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
-              "Mazeretiniz enstitü yönetim kurulunca kabul edilirse en fazla iki ay daha verilebilir.",
+              "Altı ayda düzeltemezseniz ve enstitü yönetim kurulu mazeretinizi kabul ederse en fazla iki ay daha verilebilir.",
               "Düzeltilmiş tezinizi danışmanınızın onayıyla enstitüye teslim edersiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -2049,6 +3434,16 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "18-c",
                 "alinti": "danışmanının onayıyla enstitüye teslim ettiği düzeltilmiş tezini aynı jüri önünde yeniden savunur"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/10",
+                "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gereğini yaparak danışmanının onayıyla enstitüye teslim ettiği düzeltilmiş tezini aynı jüri önünde yeniden savunur."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/10",
+                "alinti": "Düzeltme süresi sonunda düzeltilmiş tezini teslim etmeyen veya düzeltilmiş tezini teslim ettikten sonraki savunma sınavı sonunda da tezi kabul edilmeyen öğrencinin Üniversite ile ilişiği kesilir."
               }
             ]
           }
@@ -2067,9 +3462,9 @@
             "uygulanir": null,
             "kaynak": "itu-senato-esaslari",
             "madde": "18-c",
-            "ozet": "Düzeltmede en fazla altı ay içinde tezinizi verip aynı jüri önünde yeniden savunursunuz. Düzeltilmiş tezi süresinde teslim etmez ya da yine reddedilirseniz ilişiğiniz kesilir.",
+            "ozet": "Düzeltme kararı alırsanız tezinizi en fazla altı ayda düzeltip aynı jüri önünde yeniden savunursunuz. Düzeltilmiş tezi süresinde vermezseniz ya da teziniz yine reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
-              "Mazeretiniz enstitü yönetim kurulunca kabul edilirse en fazla iki ay daha verilebilir.",
+              "Altı ayda düzeltemezseniz ve enstitü yönetim kurulu mazeretinizi kabul ederse en fazla iki ay daha verilebilir.",
               "Düzeltilmiş tezinizi danışmanınızın onayıyla enstitüye teslim edersiniz."
             ],
             "sonuc": "ilisik-kesilir",
@@ -2084,6 +3479,16 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "18-c",
                 "alinti": "danışmanının onayıyla enstitüye teslim ettiği düzeltilmiş tezini aynı jüri önünde yeniden savunur"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/10",
+                "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gereğini yaparak danışmanının onayıyla enstitüye teslim ettiği düzeltilmiş tezini aynı jüri önünde yeniden savunur."
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "23/10",
+                "alinti": "Düzeltme süresi sonunda düzeltilmiş tezini teslim etmeyen veya düzeltilmiş tezini teslim ettikten sonraki savunma sınavı sonunda da tezi kabul edilmeyen öğrencinin Üniversite ile ilişiği kesilir."
               }
             ]
           }
@@ -2106,8 +3511,9 @@
             "madde": "10/1",
             "ozet": "Tezinizin son hâlini sınava giriş tarihinden itibaren bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Koşulları tamamlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Ciltli bir kopya ile iki elektronik kopyayı, danışmanınızın kabul yazısıyla birlikte vermeniz gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+              "Tez yazım kılavuzuna uygun ciltli bir kopyayı ve iki elektronik kopyayı, danışmanınızın kabul yazısıyla birlikte verirsiniz.",
+              "Bu koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasını teslim ettiğiniz tarihtir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "ciltlenmiş bir kopya yüksek lisans tezini ve tezin iki elektronik kopyasını tez danışmanının kabul yazısıyla birlikte tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eder. Enstitü yönetim kurulu talep halinde teslim süresini en fazla bir ay daha uzatabilir.",
@@ -2116,6 +3522,11 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "10/1",
                 "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "10/2",
+                "alinti": "Mezuniyet tezin sınav jüri komisyonu tarafından imzalı nüshasının teslim edildiği tarihtir."
               }
             ]
           }
@@ -2136,8 +3547,9 @@
             "madde": "24/1",
             "ozet": "Tezinizin son hâlini sınava giriş tarihinden itibaren bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Koşulları tamamlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Ciltli bir kopya ile iki elektronik kopyayı, danışmanınızın kabul yazısıyla birlikte vermeniz gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+              "Tez yazım kılavuzuna uygun ciltli bir kopyayı ve iki elektronik kopyayı, danışmanınızın kabul yazısıyla birlikte verirsiniz.",
+              "Bu koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasını teslim ettiğiniz tarihtir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "ciltlenmiş bir kopya doktora tezini ve tezin iki elektronik kopyasını tez danışmanının kabul yazısıyla birlikte tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eder. Enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir.",
@@ -2146,6 +3558,11 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "24/1",
                 "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Mezuniyet tarihi; tezin sınav jüri komisyonu tarafından imzalı nüshasının teslim edildiği tarihtir."
               }
             ]
           }
@@ -2166,8 +3583,9 @@
             "madde": "24/1",
             "ozet": "Tezinizin son hâlini sınava giriş tarihinden itibaren bir ay içinde teslim edersiniz; talebinizle en fazla bir ay uzatılabilir. Koşulları tamamlamadan azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Ciltli bir kopya ile iki elektronik kopyayı, danışmanınızın kabul yazısıyla birlikte vermeniz gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+              "Tez yazım kılavuzuna uygun ciltli bir kopyayı ve iki elektronik kopyayı, danışmanınızın kabul yazısıyla birlikte verirsiniz.",
+              "Bu koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasını teslim ettiğiniz tarihtir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "ciltlenmiş bir kopya doktora tezini ve tezin iki elektronik kopyasını tez danışmanının kabul yazısıyla birlikte tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eder. Enstitü yönetim kurulu başvuru üzerine teslim süresini en fazla bir ay daha uzatabilir.",
@@ -2176,6 +3594,11 @@
                 "kaynak": "itu-yonetmelik",
                 "madde": "24/1",
                 "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Mezuniyet tarihi; tezin sınav jüri komisyonu tarafından imzalı nüshasının teslim edildiği tarihtir."
               }
             ]
           }
@@ -2216,9 +3639,11 @@
             "ozet": "Üretici yapay zekâ kullanımını beyaz cilt tesliminde formla beyan etmeniz zorunludur; kullanmadıysanız da formu verirsiniz. Beyan etmemek etik ihlali sayılır.",
             "kosullar": [
               "Dil düzeltme ve çeviri araçları da üretici yapay zekâ sayılır.",
-              "Formu ıslak imzayla imzalayıp ÖBS’ye yüklemeniz gerekir; ıslak imzasız form işleme alınmaz.",
-              "Beyan ettiğiniz kullanım uygun bulunmazsa düzeltme istenir.",
-              "Programınıza genişletilmiş kullanım izni verilmişse formun 5. bölümünü yalnız izin verilen alanlarda doldurursunuz."
+              "Formda hangi aracı, tezin hangi bölümünde ve hangi amaçla kullandığınızı açıkça yazarsınız.",
+              "Formu ıslak imzayla imzalar, PDF olarak ÖBS’deki ilgili teslim adımına yüklersiniz; ıslak imzasız form işleme alınmaz.",
+              "Beyan ettiğiniz kullanım uygun bulunmazsa sizden düzeltme istenir.",
+              "Formun 5. bölümünü yalnız programınıza genişletilmiş kullanım izni verildiyse ve izin verilen alanlarda doldurursunuz.",
+              "Genişletilmiş kullanım izni olan programların ek koşulları enstitünün yayımladığı belgededir."
             ],
             "alinti": "Yüksek lisans: Beyaz cilt tesliminde Doktora: Tez önerisi, beyaz cilt ve siyah cilt teslimlerinin her birinde Üretici yapay zekâ kullanmayan öğrenciler de formu teslim eder ve bu durumu formda beyan eder.",
             "dayanaklar": [
@@ -2239,8 +3664,23 @@
               },
               {
                 "kaynak": "itu-yz-beyani",
+                "madde": "Amaç",
+                "alinti": "Tezlerde üretici yapay zekâdan hangi araçlarla, hangi bölümde ve hangi amaçla yararlanıldığının açıkça belirtilmesi ve bu kullanımın tez ile birlikte değerlendirilmesidir."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
+                "madde": "Nasıl teslim edilir?",
+                "alinti": "PDF biçiminde ÖBS'deki ilgili teslim adımına yükleyin."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
                 "madde": "Genişletilmiş kullanım",
-                "alinti": "Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur"
+                "alinti": "Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur. Diğer programlarda temel kullanım uygulanır."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
+                "madde": "Genişletilmiş kullanım",
+                "alinti": "Bazı programlarda anabilim dalı kararıyla genişletilmiş kullanıma izin verilmiştir. Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur."
               }
             ]
           }
@@ -2265,9 +3705,11 @@
             "ozet": "Üretici yapay zekâ kullanımını tez önerisi, beyaz cilt ve siyah cilt teslimlerinde formla beyan etmeniz zorunludur; kullanmadıysanız da formu verirsiniz. Beyan etmemek etik ihlali sayılır.",
             "kosullar": [
               "Dil düzeltme ve çeviri araçları da üretici yapay zekâ sayılır.",
-              "Formu ıslak imzayla imzalayıp ÖBS’ye yüklemeniz gerekir; ıslak imzasız form işleme alınmaz.",
-              "Beyan ettiğiniz kullanım uygun bulunmazsa düzeltme istenir.",
-              "Programınıza genişletilmiş kullanım izni verilmişse formun 5. bölümünü yalnız izin verilen alanlarda doldurursunuz."
+              "Formda hangi aracı, tezin hangi bölümünde ve hangi amaçla kullandığınızı açıkça yazarsınız.",
+              "Formu ıslak imzayla imzalar, PDF olarak ÖBS’deki ilgili teslim adımına yüklersiniz; ıslak imzasız form işleme alınmaz.",
+              "Beyan ettiğiniz kullanım uygun bulunmazsa sizden düzeltme istenir.",
+              "Formun 5. bölümünü yalnız programınıza genişletilmiş kullanım izni verildiyse ve izin verilen alanlarda doldurursunuz.",
+              "Genişletilmiş kullanım izni olan programların ek koşulları enstitünün yayımladığı belgededir."
             ],
             "alinti": "Yüksek lisans: Beyaz cilt tesliminde Doktora: Tez önerisi, beyaz cilt ve siyah cilt teslimlerinin her birinde Üretici yapay zekâ kullanmayan öğrenciler de formu teslim eder ve bu durumu formda beyan eder.",
             "dayanaklar": [
@@ -2288,8 +3730,23 @@
               },
               {
                 "kaynak": "itu-yz-beyani",
+                "madde": "Amaç",
+                "alinti": "Tezlerde üretici yapay zekâdan hangi araçlarla, hangi bölümde ve hangi amaçla yararlanıldığının açıkça belirtilmesi ve bu kullanımın tez ile birlikte değerlendirilmesidir."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
+                "madde": "Nasıl teslim edilir?",
+                "alinti": "PDF biçiminde ÖBS'deki ilgili teslim adımına yükleyin."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
                 "madde": "Genişletilmiş kullanım",
-                "alinti": "Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur"
+                "alinti": "Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur. Diğer programlarda temel kullanım uygulanır."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
+                "madde": "Genişletilmiş kullanım",
+                "alinti": "Bazı programlarda anabilim dalı kararıyla genişletilmiş kullanıma izin verilmiştir. Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur."
               }
             ]
           }
@@ -2314,9 +3771,11 @@
             "ozet": "Üretici yapay zekâ kullanımını tez önerisi, beyaz cilt ve siyah cilt teslimlerinde formla beyan etmeniz zorunludur; kullanmadıysanız da formu verirsiniz. Beyan etmemek etik ihlali sayılır.",
             "kosullar": [
               "Dil düzeltme ve çeviri araçları da üretici yapay zekâ sayılır.",
-              "Formu ıslak imzayla imzalayıp ÖBS’ye yüklemeniz gerekir; ıslak imzasız form işleme alınmaz.",
-              "Beyan ettiğiniz kullanım uygun bulunmazsa düzeltme istenir.",
-              "Programınıza genişletilmiş kullanım izni verilmişse formun 5. bölümünü yalnız izin verilen alanlarda doldurursunuz."
+              "Formda hangi aracı, tezin hangi bölümünde ve hangi amaçla kullandığınızı açıkça yazarsınız.",
+              "Formu ıslak imzayla imzalar, PDF olarak ÖBS’deki ilgili teslim adımına yüklersiniz; ıslak imzasız form işleme alınmaz.",
+              "Beyan ettiğiniz kullanım uygun bulunmazsa sizden düzeltme istenir.",
+              "Formun 5. bölümünü yalnız programınıza genişletilmiş kullanım izni verildiyse ve izin verilen alanlarda doldurursunuz.",
+              "Genişletilmiş kullanım izni olan programların ek koşulları enstitünün yayımladığı belgededir."
             ],
             "alinti": "Yüksek lisans: Beyaz cilt tesliminde Doktora: Tez önerisi, beyaz cilt ve siyah cilt teslimlerinin her birinde Üretici yapay zekâ kullanmayan öğrenciler de formu teslim eder ve bu durumu formda beyan eder.",
             "dayanaklar": [
@@ -2337,8 +3796,23 @@
               },
               {
                 "kaynak": "itu-yz-beyani",
+                "madde": "Amaç",
+                "alinti": "Tezlerde üretici yapay zekâdan hangi araçlarla, hangi bölümde ve hangi amaçla yararlanıldığının açıkça belirtilmesi ve bu kullanımın tez ile birlikte değerlendirilmesidir."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
+                "madde": "Nasıl teslim edilir?",
+                "alinti": "PDF biçiminde ÖBS'deki ilgili teslim adımına yükleyin."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
                 "madde": "Genişletilmiş kullanım",
-                "alinti": "Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur"
+                "alinti": "Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur. Diğer programlarda temel kullanım uygulanır."
+              },
+              {
+                "kaynak": "itu-yz-beyani",
+                "madde": "Genişletilmiş kullanım",
+                "alinti": "Bazı programlarda anabilim dalı kararıyla genişletilmiş kullanıma izin verilmiştir. Formun 5. bölümünü yalnızca bu programların öğrencileri, programları için izin verilen alanlarda doldurur."
               }
             ]
           }
@@ -2361,9 +3835,12 @@
             "madde": "49",
             "ozet": "Haklı ve geçerli nedenle bir defada en çok iki, toplamda en çok dört yarıyıl izin alabilirsiniz. İzinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz.",
             "kosullar": [
-              "Nedenlerini belgeleyerek, izin istediğiniz yarıyılın 4. haftasının sonuna kadar başvurmanız zorunludur.",
-              "Hastalık, doğal afet, tutukluluk gibi öngörülemeyen nedenlerde olaydan sonra en geç on beş gün içinde başvurursanız yarıyıl içinde de izin verilebilir.",
-              "İzinliyken öğreniminize devam edemez, izinli olduğunuz yarıyılın sınavlarına giremezsiniz."
+              "Nedeninizi belgeleyerek, izin istediğiniz yarıyılın 4. haftasının sonuna kadar başvurmanız zorunludur.",
+              "Hastalık, doğal afet, tutukluluk, mahkûmiyet ya da askerlik tecilinin kalkması gibi öngörülemeyen nedenlerle yarıyıl içinde de izin isteyebilirsiniz.",
+              "Öngörülemeyen bir nedenle izin için olaydan sonra en geç on beş gün içinde enstitünüze başvurur ve olayı belgelerle kanıtlarsınız.",
+              "Yarıyıl içinde izin verilirse yarıyılın başından itibaren izinli sayılırsınız.",
+              "İzinliyken öğreniminize devam edemez, izinli olduğunuz yarıyılın sınavlarına giremezsiniz.",
+              "İzniniz bitince öğreniminize, izne ayrıldığınız aşamadan devam edersiniz."
             ],
             "alinti": "öğrenciye bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl süre ile izin verilebilir.",
             "dayanaklar": [
@@ -2371,11 +3848,6 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "49",
                 "alinti": "izin için başvurunun, nedenlerinin açıklanması ve belgelenmesinin izin alınmak istenen yarıyılın 4. haftasının sonuna kadar yapılması zorunludur"
-              },
-              {
-                "kaynak": "itu-senato-esaslari",
-                "madde": "50",
-                "alinti": "önceden öngörülemeyen nedenlerle yarıyıl süresi içinde de izin verilebilir"
               },
               {
                 "kaynak": "itu-senato-esaslari",
@@ -2391,6 +3863,21 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "49",
                 "alinti": "İzinli sayılan öğrenci öğrenimine devam edemez ve izinli olduğu yarıyıla ait sınavlara giremez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "50",
+                "alinti": "Hastalık, doğal afetler, tutukluluk, mahkûmiyet ve askerlik tecilinin kaldırılması gibi önceden öngörülemeyen nedenlerle yarıyıl süresi içinde de izin verilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "50",
+                "alinti": "Belirtilen sebeplerin sınav döneminde ortaya çıkması halinde, aynı yarıyılda işlem yapılır. Yarıyıl içinde izin verilmesi halinde, öğrenci yarıyıl başından itibaren izinli sayılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "51",
+                "alinti": "Öğrenci, izninin bitiminde, izne ayrıldığı öğretim durumundan başlayarak öğrenciliğe devam eder."
               }
             ]
           },
@@ -2465,9 +3952,12 @@
             "madde": "49",
             "ozet": "Haklı ve geçerli nedenle bir defada en çok iki, toplamda en çok dört yarıyıl izin alabilirsiniz. İzinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz.",
             "kosullar": [
-              "Nedenlerini belgeleyerek, izin istediğiniz yarıyılın 4. haftasının sonuna kadar başvurmanız zorunludur.",
-              "Hastalık, doğal afet, tutukluluk gibi öngörülemeyen nedenlerde olaydan sonra en geç on beş gün içinde başvurursanız yarıyıl içinde de izin verilebilir.",
-              "İzinliyken öğreniminize devam edemez, izinli olduğunuz yarıyılın sınavlarına giremezsiniz."
+              "Nedeninizi belgeleyerek, izin istediğiniz yarıyılın 4. haftasının sonuna kadar başvurmanız zorunludur.",
+              "Hastalık, doğal afet, tutukluluk, mahkûmiyet ya da askerlik tecilinin kalkması gibi öngörülemeyen nedenlerle yarıyıl içinde de izin isteyebilirsiniz.",
+              "Öngörülemeyen bir nedenle izin için olaydan sonra en geç on beş gün içinde enstitünüze başvurur ve olayı belgelerle kanıtlarsınız.",
+              "Yarıyıl içinde izin verilirse yarıyılın başından itibaren izinli sayılırsınız.",
+              "İzinliyken öğreniminize devam edemez, izinli olduğunuz yarıyılın sınavlarına giremezsiniz.",
+              "İzniniz bitince öğreniminize, izne ayrıldığınız aşamadan devam edersiniz."
             ],
             "alinti": "öğrenciye bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl süre ile izin verilebilir.",
             "dayanaklar": [
@@ -2475,11 +3965,6 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "49",
                 "alinti": "izin için başvurunun, nedenlerinin açıklanması ve belgelenmesinin izin alınmak istenen yarıyılın 4. haftasının sonuna kadar yapılması zorunludur"
-              },
-              {
-                "kaynak": "itu-senato-esaslari",
-                "madde": "50",
-                "alinti": "önceden öngörülemeyen nedenlerle yarıyıl süresi içinde de izin verilebilir"
               },
               {
                 "kaynak": "itu-senato-esaslari",
@@ -2495,6 +3980,21 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "49",
                 "alinti": "İzinli sayılan öğrenci öğrenimine devam edemez ve izinli olduğu yarıyıla ait sınavlara giremez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "50",
+                "alinti": "Hastalık, doğal afetler, tutukluluk, mahkûmiyet ve askerlik tecilinin kaldırılması gibi önceden öngörülemeyen nedenlerle yarıyıl süresi içinde de izin verilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "50",
+                "alinti": "Belirtilen sebeplerin sınav döneminde ortaya çıkması halinde, aynı yarıyılda işlem yapılır. Yarıyıl içinde izin verilmesi halinde, öğrenci yarıyıl başından itibaren izinli sayılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "51",
+                "alinti": "Öğrenci, izninin bitiminde, izne ayrıldığı öğretim durumundan başlayarak öğrenciliğe devam eder."
               }
             ]
           },
@@ -2569,9 +4069,12 @@
             "madde": "49",
             "ozet": "Haklı ve geçerli nedenle bir defada en çok iki, toplamda en çok dört yarıyıl izin alabilirsiniz. İzinler, kararda belirtilmek şartıyla öğretim süresinden sayılmaz.",
             "kosullar": [
-              "Nedenlerini belgeleyerek, izin istediğiniz yarıyılın 4. haftasının sonuna kadar başvurmanız zorunludur.",
-              "Hastalık, doğal afet, tutukluluk gibi öngörülemeyen nedenlerde olaydan sonra en geç on beş gün içinde başvurursanız yarıyıl içinde de izin verilebilir.",
-              "İzinliyken öğreniminize devam edemez, izinli olduğunuz yarıyılın sınavlarına giremezsiniz."
+              "Nedeninizi belgeleyerek, izin istediğiniz yarıyılın 4. haftasının sonuna kadar başvurmanız zorunludur.",
+              "Hastalık, doğal afet, tutukluluk, mahkûmiyet ya da askerlik tecilinin kalkması gibi öngörülemeyen nedenlerle yarıyıl içinde de izin isteyebilirsiniz.",
+              "Öngörülemeyen bir nedenle izin için olaydan sonra en geç on beş gün içinde enstitünüze başvurur ve olayı belgelerle kanıtlarsınız.",
+              "Yarıyıl içinde izin verilirse yarıyılın başından itibaren izinli sayılırsınız.",
+              "İzinliyken öğreniminize devam edemez, izinli olduğunuz yarıyılın sınavlarına giremezsiniz.",
+              "İzniniz bitince öğreniminize, izne ayrıldığınız aşamadan devam edersiniz."
             ],
             "alinti": "öğrenciye bir defada en çok iki yarıyıl ve öğrenim süresi boyunca toplam olarak en çok dört yarıyıl süre ile izin verilebilir.",
             "dayanaklar": [
@@ -2579,11 +4082,6 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "49",
                 "alinti": "izin için başvurunun, nedenlerinin açıklanması ve belgelenmesinin izin alınmak istenen yarıyılın 4. haftasının sonuna kadar yapılması zorunludur"
-              },
-              {
-                "kaynak": "itu-senato-esaslari",
-                "madde": "50",
-                "alinti": "önceden öngörülemeyen nedenlerle yarıyıl süresi içinde de izin verilebilir"
               },
               {
                 "kaynak": "itu-senato-esaslari",
@@ -2599,6 +4097,21 @@
                 "kaynak": "itu-senato-esaslari",
                 "madde": "49",
                 "alinti": "İzinli sayılan öğrenci öğrenimine devam edemez ve izinli olduğu yarıyıla ait sınavlara giremez."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "50",
+                "alinti": "Hastalık, doğal afetler, tutukluluk, mahkûmiyet ve askerlik tecilinin kaldırılması gibi önceden öngörülemeyen nedenlerle yarıyıl süresi içinde de izin verilebilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "50",
+                "alinti": "Belirtilen sebeplerin sınav döneminde ortaya çıkması halinde, aynı yarıyılda işlem yapılır. Yarıyıl içinde izin verilmesi halinde, öğrenci yarıyıl başından itibaren izinli sayılır."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "51",
+                "alinti": "Öğrenci, izninin bitiminde, izne ayrıldığı öğretim durumundan başlayarak öğrenciliğe devam eder."
               }
             ]
           },

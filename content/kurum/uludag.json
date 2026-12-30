@@ -53,34 +53,104 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "26/1",
-            "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir.",
+            "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda başarıyla tamamlamalısınız. Bu dersleri süresinde tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Üniversitenin öngördüğü başarı koşullarını da bu sürede yerine getirmezseniz ilişiğiniz kesilir; yönetmelik bu koşulları yazmıyor, enstitünüze sorun.",
-              "Kayıt yaptırmadığınız yarıyıllar da süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "Bilimsel hazırlık programına alındıysanız ve süresinin sonunda başarısız olursanız da ilişiğiniz kesilir."
+              "Üniversitenin öngördüğü başarı koşullarını bu sürede sağlamazsanız da ilişiğiniz kesilir; koşullar yönetmelikte yazmıyor, enstitünüze sorun.",
+              "Bir dersten geçmek için en az 70 puan (CC) almalısınız.",
+              "Teorik derslerin %70'ine, uygulamalı derslerin %80'ine devam etmelisiniz; etmezseniz sınava alınmaz ve \"Devamsız\" (D) notu alırsınız.",
+              "D notu ortalamanıza FF olarak katılır; devamsızlıktan kaldıysanız bütünleme sınavına da giremezsiniz.",
+              "Yarıyıl sonu sınavında başarısız olursanız bütünleme sınavına girebilirsiniz; bütünleme notu yarıyıl sonu notunun yerine geçer.",
+              "Yarıyıl sonu ve bütünleme sınavları için mazeret sınavı yapılmaz; sınava girmezseniz FF alırsınız.",
+              "Kaldığınız ya da ön koşulunu sağlamadığınız dersi açıldığı ilk yarıyılda almalısınız; seçmeli dersin yerine yeni bir ders seçebilirsiniz.",
+              "Notunuzdaki maddi hatanın düzeltilmesi için, sonucun ilanından sonraki üç iş günü içinde enstitüye yazılı olarak başvurabilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına bakılmaksızın dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "26/2",
-                "alinti": "(2) Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen"
+                "madde": "24/2",
+                "alinti": "Enstitü anabilim/anasanat dalı tarafından belirlenen ders yükünü, tezli yüksek lisans ve doktora programında dört yarıyılda, tezsiz yüksek lisans programında üç yarıyılda, bütünleşik doktora programında ise altı yarıyılda tamamlamamış olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "26/2",
-                "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen;"
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "26/1",
-                "alinti": "(1) Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği yarıyıldan başlamak üzere"
+                "madde": "26/2",
+                "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-b",
-                "alinti": "Bilimsel hazırlık programı süresi sonunda başarısız olmak."
+                "madde": "21/1",
+                "alinti": "Öğrencinin bir dersten başarılı sayılabilmesi için o dersten başarı notu olarak yüksek lisansta en az 70 (CC), doktorada ise en az 75 (CB) alması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/2",
+                "alinti": "yüksek lisans ve bilimsel hazırlık programlarında AA, BA, BB, CB ve CC notlarını; doktora programında ise AA, BA, BB ve CB notlarını alan öğrenci o dersi başarmış sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Teorik ve uygulamalı derslere devam zorunludur. Teorik derslerde %70, uygulamalı derslerde %80 devam etmiş olma şartı aranır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Bu şartı sağlamayan öğrenciler sınava alınmaz ve öğrenciye “Devamsız” (D) notu verilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/3",
+                "alinti": "(Devamsız) notu; derse devam yükümlülüğünü veya ders uygulamalarına ilişkin koşulları yerine getirmeyen öğrenciye verilir. D notu, not ortalaması hesabına FF olarak dahil edilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/4",
+                "alinti": "Devamsızlık nedeniyle yarıyıl sonu sınavına girmeyen öğrenci, bütünleme sınavına da giremez."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "20/1",
+                "alinti": "Zorunlu sınavlar, yarıyıl sonu sınavı ve yarıyıl sonu sınavından başarısız olan öğrenciler için bütünleme sınavı olmak üzere iki türdür."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/4",
+                "alinti": "herhangi bir dersin yarıyıl sonu sınavında başarısız olan öğrenci, bütünleme sınavına girer. Bütünleme sınavının notu, yarıyıl sonu sınav notu yerine geçer."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/3",
+                "alinti": "FF (Başarısız) notu; derse devam yükümlülüğünü yerine getirip sınava girmeyen veya sınavdan başarısız olan öğrenciye verilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/7",
+                "alinti": "Yarıyıl sonu ve bütünleme sınavları için öğrenciye mazeret sınavı hakkı verilmez."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/5",
+                "alinti": "Zorunlu ve seçmeli derslerin sınavlarında başarısız olan, devamsızlıktan kalan veya ilgili dersin ön koşullarını yerine getirmeyen öğrenciler, ilgili ders/dersleri açıldığı ilk yarıyılda alır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/5",
+                "alinti": "Seçmeli dersten başarısız olunması halinde öğrenci onun yerine yeni bir ders seçebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "23/1",
+                "alinti": "Öğrenci, sınavların sayısal notlarındaki maddi hatanın düzeltilmesi için sınav sonucunun ilanını takip eden üç iş günü içinde enstitüye yazılı olarak başvurabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
               }
             ]
           }
@@ -99,9 +169,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "35/2",
-            "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda, en az 2,25 genel ortalamayla tamamlamalısınız. Tamamlayamazsanız ya da bu ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+            "ozet": "Kredili derslerinizi ve seminerinizi en çok dört yarıyılda, en az 2,25 genel not ortalamasıyla tamamlamalısınız. Dersleriniz eksik ya da ortalamanız düşük kalırsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Bilimsel hazırlık programına alındıysanız ve süresinin sonunda başarısız olursanız da ilişiğiniz kesilir."
+              "Bir dersten geçmek için en az 75 puan (CB) almalısınız.",
+              "Teorik derslerin %70'ine, uygulamalı derslerin %80'ine devam etmelisiniz; etmezseniz sınava alınmaz ve \"Devamsız\" (D) notu alırsınız.",
+              "D notu ortalamanıza FF olarak katılır; devamsızlıktan kaldıysanız bütünleme sınavına da giremezsiniz.",
+              "Yarıyıl sonu sınavında başarısız olursanız bütünleme sınavına girebilirsiniz; bütünleme notu yarıyıl sonu notunun yerine geçer.",
+              "Yarıyıl sonu ve bütünleme sınavları için mazeret sınavı yapılmaz; sınava girmezseniz FF alırsınız.",
+              "Kaldığınız ya da ön koşulunu sağlamadığınız dersi açıldığı ilk yarıyılda almalısınız; seçmeli dersin yerine yeni bir ders seçebilirsiniz.",
+              "Notunuzdaki maddi hatanın düzeltilmesi için, sonucun ilanından sonraki üç iş günü içinde enstitüye yazılı olarak başvurabilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 2.25,
@@ -109,18 +185,88 @@
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "35/2",
-                "alinti": "(2) Kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır"
+                "madde": "24/2",
+                "alinti": "Enstitü anabilim/anasanat dalı tarafından belirlenen ders yükünü, tezli yüksek lisans ve doktora programında dört yarıyılda, tezsiz yüksek lisans programında üç yarıyılda, bütünleşik doktora programında ise altı yarıyılda tamamlamamış olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/2",
-                "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-b",
-                "alinti": "Bilimsel hazırlık programı süresi sonunda başarısız olmak."
+                "madde": "35/2",
+                "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/1",
+                "alinti": "Öğrencinin bir dersten başarılı sayılabilmesi için o dersten başarı notu olarak yüksek lisansta en az 70 (CC), doktorada ise en az 75 (CB) alması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/2",
+                "alinti": "yüksek lisans ve bilimsel hazırlık programlarında AA, BA, BB, CB ve CC notlarını; doktora programında ise AA, BA, BB ve CB notlarını alan öğrenci o dersi başarmış sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Teorik ve uygulamalı derslere devam zorunludur. Teorik derslerde %70, uygulamalı derslerde %80 devam etmiş olma şartı aranır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Bu şartı sağlamayan öğrenciler sınava alınmaz ve öğrenciye “Devamsız” (D) notu verilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/3",
+                "alinti": "(Devamsız) notu; derse devam yükümlülüğünü veya ders uygulamalarına ilişkin koşulları yerine getirmeyen öğrenciye verilir. D notu, not ortalaması hesabına FF olarak dahil edilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/4",
+                "alinti": "Devamsızlık nedeniyle yarıyıl sonu sınavına girmeyen öğrenci, bütünleme sınavına da giremez."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "20/1",
+                "alinti": "Zorunlu sınavlar, yarıyıl sonu sınavı ve yarıyıl sonu sınavından başarısız olan öğrenciler için bütünleme sınavı olmak üzere iki türdür."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/4",
+                "alinti": "herhangi bir dersin yarıyıl sonu sınavında başarısız olan öğrenci, bütünleme sınavına girer. Bütünleme sınavının notu, yarıyıl sonu sınav notu yerine geçer."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/3",
+                "alinti": "FF (Başarısız) notu; derse devam yükümlülüğünü yerine getirip sınava girmeyen veya sınavdan başarısız olan öğrenciye verilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/7",
+                "alinti": "Yarıyıl sonu ve bütünleme sınavları için öğrenciye mazeret sınavı hakkı verilmez."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/5",
+                "alinti": "Zorunlu ve seçmeli derslerin sınavlarında başarısız olan, devamsızlıktan kalan veya ilgili dersin ön koşullarını yerine getirmeyen öğrenciler, ilgili ders/dersleri açıldığı ilk yarıyılda alır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/5",
+                "alinti": "Seçmeli dersten başarısız olunması halinde öğrenci onun yerine yeni bir ders seçebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "23/1",
+                "alinti": "Öğrenci, sınavların sayısal notlarındaki maddi hatanın düzeltilmesi için sınav sonucunun ilanını takip eden üç iş günü içinde enstitüye yazılı olarak başvurabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
               }
             ]
           }
@@ -139,9 +285,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "35/2",
-            "ozet": "Bütünleşik doktorada derslerinizi ve seminerinizi en çok altı yarıyılda, en az 2,25 genel ortalamayla tamamlamalısınız. Tamamlayamazsanız ya da bu ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+            "ozet": "Bütünleşik doktorada kredili derslerinizi ve seminerinizi en çok altı yarıyılda, en az 2,25 genel not ortalamasıyla tamamlamalısınız. Dersleriniz eksik ya da ortalamanız düşük kalırsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Bilimsel hazırlık programına alındıysanız ve süresinin sonunda başarısız olursanız da ilişiğiniz kesilir."
+              "Bir dersten geçmek için en az 75 puan (CB) almalısınız.",
+              "Teorik derslerin %70'ine, uygulamalı derslerin %80'ine devam etmelisiniz; etmezseniz sınava alınmaz ve \"Devamsız\" (D) notu alırsınız.",
+              "D notu ortalamanıza FF olarak katılır; devamsızlıktan kaldıysanız bütünleme sınavına da giremezsiniz.",
+              "Yarıyıl sonu sınavında başarısız olursanız bütünleme sınavına girebilirsiniz; bütünleme notu yarıyıl sonu notunun yerine geçer.",
+              "Yarıyıl sonu ve bütünleme sınavları için mazeret sınavı yapılmaz; sınava girmezseniz FF alırsınız.",
+              "Kaldığınız ya da ön koşulunu sağlamadığınız dersi açıldığı ilk yarıyılda almalısınız; seçmeli dersin yerine yeni bir ders seçebilirsiniz.",
+              "Notunuzdaki maddi hatanın düzeltilmesi için, sonucun ilanından sonraki üç iş günü içinde enstitüye yazılı olarak başvurabilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 2.25,
@@ -149,18 +301,88 @@
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "35/2",
-                "alinti": "(2) Kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır"
+                "madde": "24/2",
+                "alinti": "Enstitü anabilim/anasanat dalı tarafından belirlenen ders yükünü, tezli yüksek lisans ve doktora programında dört yarıyılda, tezsiz yüksek lisans programında üç yarıyılda, bütünleşik doktora programında ise altı yarıyılda tamamlamamış olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/2",
-                "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-b",
-                "alinti": "Bilimsel hazırlık programı süresi sonunda başarısız olmak."
+                "madde": "35/2",
+                "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/1",
+                "alinti": "Öğrencinin bir dersten başarılı sayılabilmesi için o dersten başarı notu olarak yüksek lisansta en az 70 (CC), doktorada ise en az 75 (CB) alması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/2",
+                "alinti": "yüksek lisans ve bilimsel hazırlık programlarında AA, BA, BB, CB ve CC notlarını; doktora programında ise AA, BA, BB ve CB notlarını alan öğrenci o dersi başarmış sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Teorik ve uygulamalı derslere devam zorunludur. Teorik derslerde %70, uygulamalı derslerde %80 devam etmiş olma şartı aranır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "19/1",
+                "alinti": "Bu şartı sağlamayan öğrenciler sınava alınmaz ve öğrenciye “Devamsız” (D) notu verilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/3",
+                "alinti": "(Devamsız) notu; derse devam yükümlülüğünü veya ders uygulamalarına ilişkin koşulları yerine getirmeyen öğrenciye verilir. D notu, not ortalaması hesabına FF olarak dahil edilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/4",
+                "alinti": "Devamsızlık nedeniyle yarıyıl sonu sınavına girmeyen öğrenci, bütünleme sınavına da giremez."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "20/1",
+                "alinti": "Zorunlu sınavlar, yarıyıl sonu sınavı ve yarıyıl sonu sınavından başarısız olan öğrenciler için bütünleme sınavı olmak üzere iki türdür."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/4",
+                "alinti": "herhangi bir dersin yarıyıl sonu sınavında başarısız olan öğrenci, bütünleme sınavına girer. Bütünleme sınavının notu, yarıyıl sonu sınav notu yerine geçer."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/3",
+                "alinti": "FF (Başarısız) notu; derse devam yükümlülüğünü yerine getirip sınava girmeyen veya sınavdan başarısız olan öğrenciye verilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/7",
+                "alinti": "Yarıyıl sonu ve bütünleme sınavları için öğrenciye mazeret sınavı hakkı verilmez."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/5",
+                "alinti": "Zorunlu ve seçmeli derslerin sınavlarında başarısız olan, devamsızlıktan kalan veya ilgili dersin ön koşullarını yerine getirmeyen öğrenciler, ilgili ders/dersleri açıldığı ilk yarıyılda alır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/5",
+                "alinti": "Seçmeli dersten başarısız olunması halinde öğrenci onun yerine yeni bir ders seçebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "23/1",
+                "alinti": "Öğrenci, sınavların sayısal notlarındaki maddi hatanın düzeltilmesi için sınav sonucunun ilanını takip eden üç iş günü içinde enstitüye yazılı olarak başvurabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
               }
             ]
           }
@@ -170,7 +392,14 @@
     "normalSure": {
       "yl": {
         "durum": "belirsiz",
-        "neden": "26/1 dersler için en çok dört, program için en çok altı yarıyıl der; olağan süreyi ayrıca yazmaz."
+        "neden": "Metin dersler için en çok dört, program için en çok altı yarıyıl yazar; olağan süreyi ayrıca yazmaz (26/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "26/1",
+            "alinti": "dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır."
+          }
+        ]
       },
       "dr": {
         "durum": "var",
@@ -185,8 +414,34 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "35/1",
-            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz programın süresi, bilimsel hazırlık hariç, sekiz yarıyıldır.",
-            "alinti": "sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl"
+            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; en çok on iki yarıyıl sürebilir.",
+            "kosullar": [
+              "Tez aşamasında da her yarıyıl başında kaydınızı yenilemelisiniz; yenilemezseniz derslere ve sınavlara giremez, öğrencilik haklarından yararlanamazsınız.",
+              "Katkı payı ya da öğrenim ücreti ödemekle yükümlüyseniz bunu kayıt yenileme süresi içinde ödemelisiniz."
+            ],
+            "alinti": "sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "35/1",
+                "alinti": "bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl;"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/1",
+                "alinti": "bütün öğrencilerin Senato tarafından akademik takvimde belirlenen süreler içerisinde her yarıyıl başında kayıtlarını yenilemeleri gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Kayıtlarını yenilemeyenler derslere devam edemez, sınavlara giremez ve diğer öğrencilik haklarından yararlanamazlar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/3",
+                "alinti": "Kayıt yenileme tarihinde katkı payı/öğrenim ücreti ödemekle yükümlü öğrencilerin, kayıt yenileme süresi içinde katkı payını/öğrenim ücretini ödemeleri gerekir."
+              }
+            ]
           }
         ]
       },
@@ -203,8 +458,39 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "35/1",
-            "ozet": "Bütünleşik doktora programının süresi, bilimsel hazırlık hariç, on yarıyıldır.",
-            "alinti": "bütünleşik doktora için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır"
+            "ozet": "Bütünleşik doktora programınızın süresi, bilimsel hazırlık hariç on yarıyıldır; en çok on dört yarıyıl sürebilir.",
+            "kosullar": [
+              "Tez aşamasında da her yarıyıl başında kaydınızı yenilemelisiniz; yenilemezseniz derslere ve sınavlara giremez, öğrencilik haklarından yararlanamazsınız.",
+              "Katkı payı ya da öğrenim ücreti ödemekle yükümlüyseniz bunu kayıt yenileme süresi içinde ödemelisiniz."
+            ],
+            "alinti": "bütünleşik doktora için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "35/1",
+                "alinti": "bütünleşik doktora için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "35/1",
+                "alinti": "Doktora programının süresi, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/1",
+                "alinti": "bütün öğrencilerin Senato tarafından akademik takvimde belirlenen süreler içerisinde her yarıyıl başında kayıtlarını yenilemeleri gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Kayıtlarını yenilemeyenler derslere devam edemez, sınavlara giremez ve diğer öğrencilik haklarından yararlanamazlar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/3",
+                "alinti": "Kayıt yenileme tarihinde katkı payı/öğrenim ücreti ödemekle yükümlü öğrencilerin, kayıt yenileme süresi içinde katkı payını/öğrenim ücretini ödemeleri gerekir."
+              }
+            ]
           }
         ]
       }
@@ -223,49 +509,84 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "26/1",
-            "ozet": "Programı en çok altı yarıyılda tamamlamalısınız. Tamamlayamazsanız, bu sürede tez çalışmanızda başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
+            "ozet": "Bilimsel hazırlık hariç, derslerinizi en çok dört, programı en çok altı yarıyılda tamamlamalısınız. Programı bitiremez, tezde başarısız olur ya da savunmaya girmezseniz ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız yarıyıllar da süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "En az bir dönemi tez aşamasında geçirmeniz zorunludur.",
-              "Tez danışmanlığı ya da uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Kayıt yaptırmadığınız yarıyıl da süreden sayılır. Enstitü yönetim kurulunun kabul ettiği bir mazeretiniz varsa sayılıp sayılmadığını enstitünüze sorun.",
+              "En az bir döneminizi tez aşamasında geçirmek zorundasınız.",
+              "Tez danışmanlığı ya da uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Teziniz reddedilirse, dalınızda açık tezsiz program varsa ve gereklerini yerine getirdiyseniz tezsiz yüksek lisans diploması isteyebilirsiniz.",
+              "Bilimsel hazırlığa alındıysanız derslerden geçmek için en az CC almalısınız; hazırlık süresinin sonunda başarısız olursanız ilişiğiniz kesilir.",
+              "YÖK'ün lisansüstü eğitim yönetmeliğinde ilişik kesme nedeni sayılan bir duruma girerseniz de ilişiğiniz kesilir.",
+              "Tez aşamasında da her yarıyıl başında kaydınızı yenilemelisiniz; yenilemezseniz derslere ve sınavlara giremez, öğrencilik haklarından yararlanamazsınız.",
+              "Katkı payı ya da öğrenim ücreti ödemekle yükümlüyseniz bunu kayıt yenileme süresi içinde ödemelisiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına bakılmaksızın dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Programı azami süresi içerisinde tamamlamamış olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "26/1",
+                "alinti": "süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği yarıyıldan başlamak üzere, her yarıyıl için öğrencinin kayıt yaptırıp yaptırmadığına bakılmaksızın dersler için en çok dört yarıyıldır ve program en çok altı yarıyılda tamamlanır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "26/2",
-                "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/2",
+                "alinti": "Enstitü yönetim kurulunca kabul edilmiş bir mazereti olmaksızın zamanında derse kaydını yaptırmayan öğrencinin o yarıyılı öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "26/1",
+                "alinti": "Öğrenci en az bir dönemini tez aşamasında geçirmek zorundadır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "24/2",
-                "alinti": "(2) Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
+                "alinti": "Yüksek lisans/doktora tez danışmanlığı dersi/uzmanlık alan derslerinden üst üste iki kez veya aralıklı olarak üç kez başarısız olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ı",
-                "alinti": "ı) Programı azami süresi içerisinde tamamlamamış olmak."
+                "madde": "29/10",
+                "alinti": "Tezi reddedilen öğrencinin talepte bulunması hâlinde, aynı enstitü anabilim dalında varsa açık olan tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olmak kaydıyla kendisine tezsiz yüksek lisans diploması verilebilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "26/1",
-                "alinti": "Öğrenci en az bir dönemini tez aşamasında geçirmek zorundadır"
+                "madde": "21/2",
+                "alinti": "yüksek lisans ve bilimsel hazırlık programlarında AA, BA, BB, CB ve CC notlarını; doktora programında ise AA, BA, BB ve CB notlarını alan öğrenci o dersi başarmış sayılır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ç",
-                "alinti": "ç) Yüksek lisans/doktora tez danışmanlığı dersi/uzmanlık alan derslerinden üst üste iki kez veya aralıklı olarak üç kez başarısız olmak."
+                "madde": "24/2",
+                "alinti": "Bilimsel hazırlık programı süresi sonunda başarısız olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "26/1",
-                "alinti": "(1) Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği yarıyıldan başlamak üzere"
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir: a) 20/4/2016 tarihli ve 29690 sayılı Resmî Gazete’de yayımlanan Lisansüstü Eğitim ve Öğretim Yönetmeliği hükümlerine göre ilişik kesme durumunda olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ı",
-                "alinti": "Programı azami süresi içerisinde tamamlamamış olmak."
+                "madde": "17/1",
+                "alinti": "bütün öğrencilerin Senato tarafından akademik takvimde belirlenen süreler içerisinde her yarıyıl başında kayıtlarını yenilemeleri gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Kayıtlarını yenilemeyenler derslere devam edemez, sınavlara giremez ve diğer öğrencilik haklarından yararlanamazlar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/3",
+                "alinti": "Kayıt yenileme tarihinde katkı payı/öğrenim ücreti ödemekle yükümlü öğrencilerin, kayıt yenileme süresi içinde katkı payını/öğrenim ücretini ödemeleri gerekir."
               }
             ]
           }
@@ -284,38 +605,55 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "35/1",
-            "ozet": "Programı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on iki yarıyılda tamamlamalısınız. Yeterliği ve tez önerisini geçmiş olsanız da tezinizi bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız dönemler de süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "Tez danışmanlığı ya da uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Kayıt yaptırmadığınız yarıyıl da süreden sayılır. Enstitü yönetim kurulunun kabul ettiği bir mazeretiniz varsa sayılıp sayılmadığını enstitünüze sorun.",
+              "Tez danışmanlığı ya da uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Bilimsel hazırlığa alındıysanız derslerden geçmek için en az CC almalısınız; hazırlık süresinin sonunda başarısız olursanız ilişiğiniz kesilir.",
+              "YÖK'ün lisansüstü eğitim yönetmeliğinde ilişik kesme nedeni sayılan bir duruma girerseniz de ilişiğiniz kesilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "35/3",
-                "alinti": "(3) Doktora programı için kredili derslerini başarıyla tamamlayan, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin enstitü ile ilişiği kesilir"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
                 "madde": "24/2",
-                "alinti": "(2) Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
+                "alinti": "Programı azami süresi içerisinde tamamlamamış olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ı",
-                "alinti": "ı) Programı azami süresi içerisinde tamamlamamış olmak."
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ç",
-                "alinti": "ç) Yüksek lisans/doktora tez danışmanlığı dersi/uzmanlık alan derslerinden üst üste iki kez veya aralıklı olarak üç kez başarısız olmak."
+                "madde": "35/3",
+                "alinti": "kredili derslerini başarıyla tamamlayan, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/1",
-                "alinti": "(1) Doktora programının süresi, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için"
+                "alinti": "bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl;"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/2",
+                "alinti": "Enstitü yönetim kurulunca kabul edilmiş bir mazereti olmaksızın zamanında derse kaydını yaptırmayan öğrencinin o yarıyılı öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Yüksek lisans/doktora tez danışmanlığı dersi/uzmanlık alan derslerinden üst üste iki kez veya aralıklı olarak üç kez başarısız olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/2",
+                "alinti": "yüksek lisans ve bilimsel hazırlık programlarında AA, BA, BB, CB ve CC notlarını; doktora programında ise AA, BA, BB ve CB notlarını alan öğrenci o dersi başarmış sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Bilimsel hazırlık programı süresi sonunda başarısız olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir: a) 20/4/2016 tarihli ve 29690 sayılı Resmî Gazete’de yayımlanan Lisansüstü Eğitim ve Öğretim Yönetmeliği hükümlerine göre ilişik kesme durumunda olmak."
               }
             ]
           }
@@ -334,49 +672,76 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "35/1",
-            "ozet": "Bütünleşik doktorayı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+            "ozet": "Bütünleşik doktorayı, bilimsel hazırlık hariç en çok on dört yarıyılda tamamlamalısınız. Yeterliği ve tez önerisini geçmiş olsanız da tezinizi bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız dönemler de süreye sayılır, bilimsel hazırlık sayılmaz.",
+              "Kayıt yaptırmadığınız yarıyıl da süreden sayılır. Enstitü yönetim kurulunun kabul ettiği bir mazeretiniz varsa sayılıp sayılmadığını enstitünüze sorun.",
               "Tez danışmanlığı ya da uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
-              "Bitiremez ya da tezde başarısız olursanız, dalınızda program varsa ve gereklerini yerine getirdiyseniz tezsiz yüksek lisans diploması isteyebilirsiniz."
+              "Ders ya da tezi süresinde bitiremez veya tezde kalırsanız, dalınızda tezsiz program varsa ve gerekleri tamamsa tezsiz yüksek lisans diploması isteyebilirsiniz.",
+              "Bilimsel hazırlığa alındıysanız derslerden geçmek için en az CC almalısınız; hazırlık süresinin sonunda başarısız olursanız ilişiğiniz kesilir.",
+              "YÖK'ün lisansüstü eğitim yönetmeliğinde ilişik kesme nedeni sayılan bir duruma girerseniz de ilişiğiniz kesilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "bütünleşik doktora için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "35/3",
-                "alinti": "(3) Doktora programı için kredili derslerini başarıyla tamamlayan, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin enstitü ile ilişiği kesilir"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
                 "madde": "24/2",
-                "alinti": "(2) Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
+                "alinti": "Programı azami süresi içerisinde tamamlamamış olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ı",
-                "alinti": "ı) Programı azami süresi içerisinde tamamlamamış olmak."
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ç",
-                "alinti": "ç) Yüksek lisans/doktora tez danışmanlığı dersi/uzmanlık alan derslerinden üst üste iki kez veya aralıklı olarak üç kez başarısız olmak."
+                "madde": "35/3",
+                "alinti": "kredili derslerini başarıyla tamamlayan, yeterlik sınavında başarılı bulunan ve tez önerisi kabul edilen, ancak tez çalışmasını birinci fıkrada belirtilen on iki veya on dört yarıyıl sonuna kadar tamamlayamayan öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/1",
-                "alinti": "(1) Doktora programının süresi, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için"
+                "alinti": "bütünleşik doktora için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/2",
+                "alinti": "Enstitü yönetim kurulunca kabul edilmiş bir mazereti olmaksızın zamanında derse kaydını yaptırmayan öğrencinin o yarıyılı öğrenim süresinden sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "35/1",
+                "alinti": "Doktora programının süresi, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Yüksek lisans/doktora tez danışmanlığı dersi/uzmanlık alan derslerinden üst üste iki kez veya aralıklı olarak üç kez başarısız olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/4",
-                "alinti": "(4) Bütünleşik doktora programına başvurmuş öğrencilerden, kredili dersleri ve/veya tez çalışmasını azami süresi içinde tamamlayamayan ya da doktora tezinde başarılı olamayanlara"
+                "alinti": "kredili dersleri ve/veya tez çalışmasını azami süresi içinde tamamlayamayan ya da doktora tezinde başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları"
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/4",
-                "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları ve ilgili anabilim dalında tezsiz yüksek lisans programı olması kaydıyla talepleri halinde tezsiz yüksek lisans diploması verilebilir"
+                "alinti": "başarılı olamayanlara tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları ve ilgili anabilim dalında tezsiz yüksek lisans programı olması kaydıyla talepleri halinde tezsiz yüksek lisans diploması verilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/11",
+                "alinti": "Lisans derecesi ile doktoraya kabul edilmiş olanlardan tezde/sanatta yeterlik çalışmasında başarılı olamayanlar için talep etmeleri halinde, 35 inci maddenin dördüncü fıkrasına göre ilgili anabilim dalında tezsiz yüksek lisans programı olması kaydıyla tezsiz yüksek lisans diploması verilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "21/2",
+                "alinti": "yüksek lisans ve bilimsel hazırlık programlarında AA, BA, BB, CB ve CC notlarını; doktora programında ise AA, BA, BB ve CB notlarını alan öğrenci o dersi başarmış sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Bilimsel hazırlık programı süresi sonunda başarısız olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir: a) 20/4/2016 tarihli ve 29690 sayılı Resmî Gazete’de yayımlanan Lisansüstü Eğitim ve Öğretim Yönetmeliği hükümlerine göre ilişik kesme durumunda olmak."
               }
             ]
           }
@@ -397,8 +762,56 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "27/1",
-            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye teklif edilir ve enstitü yönetim kurulu kararıyla kesinleşir.",
-            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde"
+            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye önerilir ve enstitü yönetim kurulunun kararıyla kesinleşir.",
+            "kosullar": [
+              "Danışmanınızın doktorası ya da doçentliği ilgili alanda olmalı; danışmanınız en az iki yarıyıl lisans dersi vermiş olmalıdır.",
+              "Üniversitede uygun nitelikte öğretim üyesi yoksa enstitü yönetim kurulu başka bir yükseköğretim kurumundan danışman seçebilir.",
+              "Teziniz birden fazla danışman gerektiriyorsa ikinci danışman atanabilir; üniversite dışından, en az doktora dereceli biri de olabilir.",
+              "Danışman değiştirmenin kuralları Senato esaslarındadır; o metin okunmadı. Danışmanınızı değiştirmek isterseniz enstitünüze sorun."
+            ],
+            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "27/1",
+                "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde; Sosyal Bilimler Enstitüsü ve Eğitim Bilimleri Enstitüsünde enstitü anabilim/anasanat dalı başkanlığı tarafından;"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "27/1",
+                "alinti": "Fen Bilimleri Enstitüsü ve Sağlık Bilimleri Enstitüsünde ise enstitü anabilim dalı kurulu kararı olarak enstitüye teklif edilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "27/1",
+                "alinti": "Öğrencinin danışmanı enstitü yönetim kurulunun kararı ile kesinleşir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "27/2",
+                "alinti": "Ayrıca, öğretim üyesinin danışman olarak atanabilmesi için doktorasının veya doçentliğinin ilgili alanda olması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "27/2",
+                "alinti": "Öğretim üyesinin danışman olmak için en az iki yarıyıl bir lisans programında ders vermiş olması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "27/2",
+                "alinti": "Üniversitede belirlenen niteliklere sahip öğretim üyesi bulunmaması halinde Senato tarafından belirlenen ilkeler çerçevesinde enstitü yönetim kurulu tarafından başka bir yükseköğretim kurumundan öğretim üyesi, danışman olarak seçilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "27/2",
+                "alinti": "Tez çalışmasının niteliğinin birden fazla danışman gerektirdiği durumlarda atanacak ikinci tez danışmanı, Üniversite kadrosu dışından da en az doktora derecesine sahip kişilerden olabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "27/4",
+                "alinti": "Danışman atanması ve değişikliği hususunda Senato esasları uygulanır."
+              }
+            ]
           }
         ]
       },
@@ -415,8 +828,63 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "36/1",
-            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye teklif edilir ve enstitü yönetim kurulu kararıyla kesinleşir.",
-            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde"
+            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye önerilir ve enstitü yönetim kurulunun kararıyla kesinleşir.",
+            "kosullar": [
+              "Danışmanınızın doktorası ya da doçentliği ilgili alanda olmalıdır.",
+              "Danışmanınız en az dört yarıyıl lisans ya da iki yarıyıl tezli yüksek lisans dersi vermiş olmalıdır.",
+              "Danışmanınız daha önce en az bir yüksek lisans tezini yönetip tamamlatmış olmalıdır; tıp, veteriner ve diş hekimliği fakülteleri hariçtir.",
+              "Üniversitede uygun nitelikte öğretim üyesi yoksa enstitü yönetim kurulu başka bir yükseköğretim kurumundan danışman seçebilir.",
+              "Teziniz birden fazla danışman gerektiriyorsa ikinci danışman atanabilir; üniversite dışından, en az doktora dereceli biri de olabilir.",
+              "Danışman değiştirmenin kuralları Senato esaslarındadır; o metin okunmadı. Danışmanınızı değiştirmek isterseniz enstitünüze sorun."
+            ],
+            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/1",
+                "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde; Sosyal Bilimler Enstitüsü ve Eğitim Bilimleri Enstitüsünde enstitü anabilim/anasanat dalı başkanlığı tarafından;"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/1",
+                "alinti": "Fen Bilimleri Enstitüsü ve Sağlık Bilimleri Enstitüsünde ise enstitü anabilim dalı kurulu kararı olarak enstitüye teklif edilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/1",
+                "alinti": "Öğrencinin danışmanı enstitü yönetim kurulunun kararı ile kesinleşir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Ayrıca, öğretim üyesinin danışman olarak atanabilmesi için doktorasının veya doçentliğinin ilgili alanda olması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Öğretim üyesinin danışman olmak için en az dört yarıyıl bir lisans ya da iki yarıyıl boyunca tezli yüksek lisans programında ders vermiş olması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/3",
+                "alinti": "Tıp, veteriner ve diş hekimliği fakülteleri hariç olmak üzere, öğretim üyelerinin doktora programlarında tez yönetebilmesi için daha önce başarıyla tamamlanmış en az bir yüksek lisans tezi yönetmiş olması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Üniversitede belirlenen niteliklere sahip öğretim üyesi bulunmaması halinde Senato tarafından belirlenen ilkeler çerçevesinde enstitü yönetim kurulu tarafından başka bir yükseköğretim kurumundan öğretim üyesi danışman olarak seçilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda atanacak ikinci tez danışmanı, Üniversite kadrosu dışından da en az doktora derecesine sahip kişilerden olabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/5",
+                "alinti": "Danışman atanması ve değişikliği ile ilgili diğer hususlarda Senato esasları uygulanır."
+              }
+            ]
           }
         ]
       },
@@ -433,8 +901,63 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "36/1",
-            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye teklif edilir ve enstitü yönetim kurulu kararıyla kesinleşir.",
-            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde"
+            "ozet": "Danışmanınız en geç birinci yarıyılın başındaki ders seçme sürecinde enstitüye önerilir ve enstitü yönetim kurulunun kararıyla kesinleşir.",
+            "kosullar": [
+              "Danışmanınızın doktorası ya da doçentliği ilgili alanda olmalıdır.",
+              "Danışmanınız en az dört yarıyıl lisans ya da iki yarıyıl tezli yüksek lisans dersi vermiş olmalıdır.",
+              "Danışmanınız daha önce en az bir yüksek lisans tezini yönetip tamamlatmış olmalıdır; tıp, veteriner ve diş hekimliği fakülteleri hariçtir.",
+              "Üniversitede uygun nitelikte öğretim üyesi yoksa enstitü yönetim kurulu başka bir yükseköğretim kurumundan danışman seçebilir.",
+              "Teziniz birden fazla danışman gerektiriyorsa ikinci danışman atanabilir; üniversite dışından, en az doktora dereceli biri de olabilir.",
+              "Danışman değiştirmenin kuralları Senato esaslarındadır; o metin okunmadı. Danışmanınızı değiştirmek isterseniz enstitünüze sorun."
+            ],
+            "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/1",
+                "alinti": "Her öğrenci için danışman en geç birinci yarıyıl başlangıcındaki ders seçme sürecinde; Sosyal Bilimler Enstitüsü ve Eğitim Bilimleri Enstitüsünde enstitü anabilim/anasanat dalı başkanlığı tarafından;"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/1",
+                "alinti": "Fen Bilimleri Enstitüsü ve Sağlık Bilimleri Enstitüsünde ise enstitü anabilim dalı kurulu kararı olarak enstitüye teklif edilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/1",
+                "alinti": "Öğrencinin danışmanı enstitü yönetim kurulunun kararı ile kesinleşir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Ayrıca, öğretim üyesinin danışman olarak atanabilmesi için doktorasının veya doçentliğinin ilgili alanda olması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Öğretim üyesinin danışman olmak için en az dört yarıyıl bir lisans ya da iki yarıyıl boyunca tezli yüksek lisans programında ders vermiş olması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/3",
+                "alinti": "Tıp, veteriner ve diş hekimliği fakülteleri hariç olmak üzere, öğretim üyelerinin doktora programlarında tez yönetebilmesi için daha önce başarıyla tamamlanmış en az bir yüksek lisans tezi yönetmiş olması gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Üniversitede belirlenen niteliklere sahip öğretim üyesi bulunmaması halinde Senato tarafından belirlenen ilkeler çerçevesinde enstitü yönetim kurulu tarafından başka bir yükseköğretim kurumundan öğretim üyesi danışman olarak seçilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/2",
+                "alinti": "Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda atanacak ikinci tez danışmanı, Üniversite kadrosu dışından da en az doktora derecesine sahip kişilerden olabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "36/5",
+                "alinti": "Danışman atanması ve değişikliği ile ilgili diğer hususlarda Senato esasları uygulanır."
+              }
+            ]
           }
         ]
       }
@@ -453,18 +976,72 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "28/1",
-            "ozet": "Danışmanınızla belirlediğiniz tez konusu önerisi en geç ikinci yarıyılın sonuna kadar enstitüye teklif edilir.",
-            "alinti": "Öğrencinin danışmanıyla beraber belirleyeceği tez konusu önerisi en geç ikinci yarıyılın sonuna kadar"
+            "ozet": "Tez konunuzu danışmanınızla birlikte belirlersiniz. Öneriniz en geç ikinci yarıyılın sonuna kadar enstitüye iletilir ve enstitü yönetim kurulunun kararıyla kesinleşir.",
+            "kosullar": [
+              "Konuyu ve/veya tez adını değiştirmek için yenisini danışmanınızın gözetiminde belirleyip ilgili formu doldurursunuz; kararı enstitü yönetim kurulu verir."
+            ],
+            "alinti": "Öğrencinin danışmanıyla beraber belirleyeceği tez konusu önerisi en geç ikinci yarıyılın sonuna kadar",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "28/1",
+                "alinti": "Öğrencinin danışmanıyla beraber belirleyeceği tez konusu önerisi en geç ikinci yarıyılın sonuna kadar Sosyal Bilimler Enstitüsü ve Eğitim Bilimleri Enstitüsünde, Enstitü anabilim/anasanat dalı başkanlığı tarafından;"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "28/1",
+                "alinti": "Fen Bilimleri Enstitüsü ve Sağlık Bilimleri Enstitüsünde ise enstitü anabilim dalı kurulu kararı olarak enstitüye teklif edilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "28/1",
+                "alinti": "Tez konusu önerisi, enstitü yönetim kurulunun kararı ile kesinleşir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "28/2",
+                "alinti": "Tez aşamasında konu ve/veya ad değişikliği söz konusu olması halinde danışmanın gözetiminde belirlenen yeni tez konusu ve/veya adı, ilgili form doldurularak"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "28/2",
+                "alinti": "Sosyal Bilimler Enstitüsü ve Eğitim Bilimleri Enstitüsünde, enstitü anabilim/anasanat dalı başkanlığı tarafından; Fen Bilimleri Enstitüsü ve Sağlık Bilimleri Enstitüsünde ise enstitü anabilim dalı kurulunun teklifiyle enstitüye sunulur ve enstitü yönetim kurulu tarafından karara bağlanır."
+              }
+            ]
           }
         ]
       },
       "dr": {
-        "durum": "metinde-yok",
-        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+        "durum": "belirsiz",
+        "neden": "Metin doktora tez konusu için ayrı bir son tarih yazmıyor; konunuzu tez önerinizle savunursunuz (39/1). Konuyu sonradan değiştirmek için tez izleme komitesinin teklifi, ilgili form ve enstitü yönetim kurulunun kararı gerekir (39/5).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/5",
+            "alinti": "konu ve/veya ad değişikliği söz konusu olması halinde tez izleme komitesinin teklifi ile yeni tez konusu ve/veya adı ilgili form doldurularak enstitü anabilim/anasanat dalı başkanlığının teklifiyle enstitüye sunulur ve enstitü yönetim kurulunca karara bağlanır."
+          }
+        ]
       },
       "drl": {
-        "durum": "metinde-yok",
-        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+        "durum": "belirsiz",
+        "neden": "Metin doktora tez konusu için ayrı bir son tarih yazmıyor; konunuzu tez önerinizle savunursunuz (39/1). Konuyu sonradan değiştirmek için tez izleme komitesinin teklifi, ilgili form ve enstitü yönetim kurulunun kararı gerekir (39/5).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/1",
+            "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+          },
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "39/5",
+            "alinti": "konu ve/veya ad değişikliği söz konusu olması halinde tez izleme komitesinin teklifi ile yeni tez konusu ve/veya adı ilgili form doldurularak enstitü anabilim/anasanat dalı başkanlığının teklifiyle enstitüye sunulur ve enstitü yönetim kurulunca karara bağlanır."
+          }
+        ]
       }
     },
     "tezOnerisi": {
@@ -485,20 +1062,37 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "39/1",
-            "ozet": "Yeterliği geçtikten sonra en geç altı ay içinde tez önerinizi savunursunuz; mazeretsiz girmezseniz öneriniz reddedilmiş sayılır. İkinci savunmada da reddedilir ya da süresinde girmezseniz ilişiğiniz kesilir.",
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci kez reddedilir ya da ikinci savunmaya süresinde girmezseniz ilişiğiniz kesilir.",
             "kosullar": [
-              "Yazılı raporunuzu savunmadan en az on beş gün önce tez izleme komitesi üyelerine dağıtırsınız.",
-              "Komite düzeltme için bir ay verebilir; düzeltmeyi mazeretsiz getirmezseniz öneriniz reddedilmiş sayılır.",
-              "Öneriniz reddedilirse aynı danışmanla üç ay içinde yeniden savunmaya alınırsınız.",
-              "Danışmanınızı ve tez konunuzu değiştirirseniz bu süre altı aydır."
+              "Öneriniz araştırmanın amacını, yöntemini ve çalışma planını kapsamalı; yazılı raporu savunmadan en az on beş gün önce komite üyelerine siz dağıtmalısınız.",
+              "Geçerli mazeretiniz olmadan savunmaya süresinde girmezseniz başarısız sayılırsınız ve öneriniz reddedilmiş sayılır.",
+              "Komite düzeltme için bir ay verebilir; düzeltmeyi geçerli mazeretiniz olmadan süresinde getirmezseniz öneriniz reddedilmiş sayılır.",
+              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; sizin için yeni bir izleme komitesi kurulur.",
+              "Aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
+              "Sonradan konuyu ve/veya tez adını değiştirmek için tez izleme komitesinin teklifi, ilgili form ve enstitü yönetim kurulunun kararı gerekir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Doktora tez önerisi ikinci kez reddedilmiş olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "39/1",
-                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır"
+                "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/4",
+                "alinti": "Tez/sanatta yeterlik çalışması önerisi bu savunmada da reddedilen ya da bu savunma sınavına belirtilen sürede girmeyen öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/1",
+                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
@@ -508,7 +1102,7 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "39/2",
-                "alinti": "Tez izleme komitesi gerekli gördüğünde düzeltme için bir ay süre verebilir"
+                "alinti": "Tez izleme komitesi tüm üyelerin katılımıyla toplanır ve tez/sanatta yeterlik çalışması önerisinin kabul veya reddine salt çoğunlukla karar verir. Tez izleme komitesi gerekli gördüğünde düzeltme için bir ay süre verebilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
@@ -518,12 +1112,17 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "39/4",
-                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez/sanatta yeterlik çalışması konusunu değiştiren öğrenci ise altı ay içinde tekrar tez/sanatta yeterlik çalışması önerisi savunmasına alınır"
+                "alinti": "Tez/sanatta yeterlik çalışması konusu önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez/sanatta yeterlik çalışması konusu seçme hakkına sahiptir. Böyle bir durumda yeni bir tez/sanatta yeterlik çalışması izleme komitesi oluşturulur."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "39/4",
-                "alinti": "Tez/sanatta yeterlik çalışması önerisi bu savunmada da reddedilen ya da bu savunma sınavına belirtilen sürede girmeyen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez/sanatta yeterlik çalışması konusunu değiştiren öğrenci ise altı ay içinde tekrar tez/sanatta yeterlik çalışması önerisi savunmasına alınır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/5",
+                "alinti": "konu ve/veya ad değişikliği söz konusu olması halinde tez izleme komitesinin teklifi ile yeni tez konusu ve/veya adı ilgili form doldurularak enstitü anabilim/anasanat dalı başkanlığının teklifiyle enstitüye sunulur ve enstitü yönetim kurulunca karara bağlanır."
               }
             ]
           }
@@ -542,20 +1141,37 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "39/1",
-            "ozet": "Yeterliği geçtikten sonra en geç altı ay içinde tez önerinizi savunursunuz; mazeretsiz girmezseniz öneriniz reddedilmiş sayılır. İkinci savunmada da reddedilir ya da süresinde girmezseniz ilişiğiniz kesilir.",
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci kez reddedilir ya da ikinci savunmaya süresinde girmezseniz ilişiğiniz kesilir.",
             "kosullar": [
-              "Yazılı raporunuzu savunmadan en az on beş gün önce tez izleme komitesi üyelerine dağıtırsınız.",
-              "Komite düzeltme için bir ay verebilir; düzeltmeyi mazeretsiz getirmezseniz öneriniz reddedilmiş sayılır.",
-              "Öneriniz reddedilirse aynı danışmanla üç ay içinde yeniden savunmaya alınırsınız.",
-              "Danışmanınızı ve tez konunuzu değiştirirseniz bu süre altı aydır."
+              "Öneriniz araştırmanın amacını, yöntemini ve çalışma planını kapsamalı; yazılı raporu savunmadan en az on beş gün önce komite üyelerine siz dağıtmalısınız.",
+              "Geçerli mazeretiniz olmadan savunmaya süresinde girmezseniz başarısız sayılırsınız ve öneriniz reddedilmiş sayılır.",
+              "Komite düzeltme için bir ay verebilir; düzeltmeyi geçerli mazeretiniz olmadan süresinde getirmezseniz öneriniz reddedilmiş sayılır.",
+              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; sizin için yeni bir izleme komitesi kurulur.",
+              "Aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
+              "Sonradan konuyu ve/veya tez adını değiştirmek için tez izleme komitesinin teklifi, ilgili form ve enstitü yönetim kurulunun kararı gerekir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Doktora tez önerisi ikinci kez reddedilmiş olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "39/1",
-                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır"
+                "alinti": "Doktora yeterlik/sanatta ön yeterlik sınavını başarıyla tamamlayan öğrenci en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/4",
+                "alinti": "Tez/sanatta yeterlik çalışması önerisi bu savunmada da reddedilen ya da bu savunma sınavına belirtilen sürede girmeyen öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/1",
+                "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
@@ -565,7 +1181,7 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "39/2",
-                "alinti": "Tez izleme komitesi gerekli gördüğünde düzeltme için bir ay süre verebilir"
+                "alinti": "Tez izleme komitesi tüm üyelerin katılımıyla toplanır ve tez/sanatta yeterlik çalışması önerisinin kabul veya reddine salt çoğunlukla karar verir. Tez izleme komitesi gerekli gördüğünde düzeltme için bir ay süre verebilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
@@ -575,12 +1191,17 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "39/4",
-                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez/sanatta yeterlik çalışması konusunu değiştiren öğrenci ise altı ay içinde tekrar tez/sanatta yeterlik çalışması önerisi savunmasına alınır"
+                "alinti": "Tez/sanatta yeterlik çalışması konusu önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez/sanatta yeterlik çalışması konusu seçme hakkına sahiptir. Böyle bir durumda yeni bir tez/sanatta yeterlik çalışması izleme komitesi oluşturulur."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "39/4",
-                "alinti": "Tez/sanatta yeterlik çalışması önerisi bu savunmada da reddedilen ya da bu savunma sınavına belirtilen sürede girmeyen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez/sanatta yeterlik çalışması konusunu değiştiren öğrenci ise altı ay içinde tekrar tez/sanatta yeterlik çalışması önerisi savunmasına alınır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/5",
+                "alinti": "konu ve/veya ad değişikliği söz konusu olması halinde tez izleme komitesinin teklifi ile yeni tez konusu ve/veya adı ilgili form doldurularak enstitü anabilim/anasanat dalı başkanlığının teklifiyle enstitüye sunulur ve enstitü yönetim kurulunca karara bağlanır."
               }
             ]
           }
@@ -601,19 +1222,30 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "25/2",
-            "ozet": "Seminer dersi zorunludur; dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "ozet": "Seminer dersi zorunludur. Semineri dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Seminer geçer ya da kalır olarak değerlendirilir; ortalamanıza katılmaz."],
             "sonuc": "ilisik-kesilir",
             "alinti": "enstitü anabilim/anasanat dalı başkanlığının öngördüğü zorunlu ve seçmeli en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "26/2",
-                "alinti": "(2) Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan"
+                "madde": "25/2",
+                "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla, enstitü anabilim/anasanat dalı başkanlığının öngördüğü zorunlu ve seçmeli en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "26/2",
-                "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde Üniversitenin öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen;"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "26/2",
+                "alinti": "azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "25/2",
+                "alinti": "Seminer dersi, uzmanlık alan dersi ve tez çalışması, geçer veya kalır olarak değerlendirilir. İlgili ders ve çalışmalar, ortalamaya katılmaz."
               }
             ]
           }
@@ -632,24 +1264,27 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "34/1-a",
-            "ozet": "Ders aşamasında en az sekiz dersin yanında seminer zorunludur; en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir. Ders aşamasından sonra da seminer öngörülür.",
+            "ozet": "Ders aşamasında en az sekiz dersin yanında seminer de zorunludur. Semineri en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Ders aşamasından sonraki yük de seminer, yeterlik sınavı ve tez çalışmasından oluşur."
+            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "ders aşamasında en az sekiz ders ve seminerden oluşması",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "35/2",
-                "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "34/1-a",
-                "alinti": "geri kalan yükün ders aşaması sonrası seminer, yeterlik sınavı ve tez çalışmasından sağlanması zorunludur"
+                "madde": "34/1",
+                "alinti": "Bu kredi yükünün bir eğitim-öğretim yılı için 60 AKTS’den az olmamak koşuluyla, ders aşamasında en az sekiz ders ve seminerden oluşması; geri kalan yükün ders aşaması sonrası seminer, yeterlik sınavı ve tez çalışmasından sağlanması zorunludur."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/2",
-                "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır"
+                "alinti": "Kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "35/2",
+                "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir."
               }
             ]
           }
@@ -668,19 +1303,24 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "34/1-b",
-            "ozet": "Seminer mezuniyet koşuludur; en çok altı yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "ozet": "Seminer mezuniyet koşuludur. Semineri en çok altı yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
             "sonuc": "ilisik-kesilir",
             "alinti": "en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "35/2",
-                "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir"
+                "madde": "34/1",
+                "alinti": "Bütünleşik doktora programındaki öğrenciler için mezuniyet koşulu, en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "35/2",
-                "alinti": "bütünleşik doktora için altı yarıyıldır"
+                "alinti": "Kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, bütünleşik doktora için altı yarıyıldır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "35/2",
+                "alinti": "Bu süreler içinde kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az 2,25 GANO şartını sağlayamayan öğrencinin enstitü ile ilişiği kesilir."
               }
             ]
           }
@@ -715,8 +1355,53 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "25/2",
-            "ozet": "Seminer dışında en az sekiz ders almanız gerekir.",
-            "alinti": "enstitü anabilim/anasanat dalı başkanlığının öngördüğü zorunlu ve seçmeli en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur"
+            "ozet": "Seminer dışında en az sekiz ders almanız gerekir. Bunlara ek olarak uzmanlık alan dersini her yarıyıl almalısınız.",
+            "kosullar": [
+              "Lisans öğreniminizde almadıysanız derslerinizin en çok ikisini lisans derslerinden seçebilirsiniz.",
+              "İsterseniz, danışman önerisi ve enstitü onayıyla her yarıyıl en çok iki seçmeli dersi başka dal, enstitü ya da yükseköğretim kurumundan alabilirsiniz.",
+              "Başka üniversite, enstitü ve anabilim dallarından program boyunca en çok dört ders alabilirsiniz.",
+              "Doktora programından ders alamazsınız.",
+              "Anabilim dalı başkanlığınız onaylarsa başka yükseköğretim kurumlarından özel öğrenci olarak lisansüstü ders alabilirsiniz.",
+              "Ders değiştirme, kredi aktarma, muafiyet ve başka yerden ders alma işlemlerinizi akademik takvimdeki süre içinde yapmalısınız."
+            ],
+            "alinti": "enstitü anabilim/anasanat dalı başkanlığının öngördüğü zorunlu ve seçmeli en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "25/2",
+                "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla, enstitü anabilim/anasanat dalı başkanlığının öngördüğü zorunlu ve seçmeli en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "25/3",
+                "alinti": "Öğrencinin tezli yüksek lisans programında alacağı derslerin en fazla ikisi, lisans öğrenimi sırasında alınmamış olması kaydıyla, lisans programındaki derslerden seçilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "25/3",
+                "alinti": "enstitü yönetim kurulunun onayı ile her yarıyıl için en fazla iki seçmeli dersini enstitünün diğer anabilim/anasanat dallarından ya da diğer enstitülerden veya diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden de alabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "25/3",
+                "alinti": "Tezli yüksek lisans eğitimleri sürecinde öğrenciler farklı yükseköğretim kurumlarından, aynı yükseköğretim kurumunun farklı enstitülerinden veya aynı enstitünün farklı anabilim/anasanat dallarından en fazla dört ders alabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "25/4",
+                "alinti": "Yüksek lisans öğrencileri doktora programından ders alamaz."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "7/1",
+                "alinti": "Bir yüksek lisans, doktora ya da sanatta yeterlik programına kayıtlı olan öğrenciler, diğer yükseköğretim kurumlarındaki lisansüstü derslere, kayıtlı olduğu enstitü anabilim/anasanat dalı başkanlığının onayı ile özel öğrenci olarak kabul edilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/1",
+                "alinti": "öğrencilerin kayıt yaptırdıkları ders ya da derslerin açılması durumu, ders değiştirme, kredi aktarma ve ders muafiyetleri, farklı üniversiteden/enstitüden ders alma durumları akademik takvimde belirlenen süre içinde yapılır ve Senato esasları uygulanır."
+              }
+            ]
           }
         ]
       },
@@ -734,7 +1419,58 @@
             "kaynak": "uludag-yonetmelik",
             "madde": "34/1-a",
             "ozet": "Ders aşamasında seminer dışında en az sekiz ders almanız gerekir.",
-            "alinti": "ders aşamasında en az sekiz ders ve seminerden oluşması"
+            "kosullar": [
+              "Başka enstitü ve yükseköğretim kurumlarının doktora derslerinden, enstitü yönetim kurulu kararıyla her yarıyıl en çok iki ders alabilirsiniz.",
+              "Yüksek lisansta almadıysanız derslerinizin en çok ikisini yüksek lisans derslerinden seçebilirsiniz.",
+              "İsterseniz, danışmanınızın teklifi ve anabilim dalı kurulunun kararıyla her yarıyıl en çok iki seçmeli dersi alan dışından alabilirsiniz.",
+              "Başka yükseköğretim kurumlarından, alan dışından ve/veya yüksek lisanstan aldığınız derslerin toplamı dördü geçemez.",
+              "Lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+              "Anabilim dalı başkanlığınız onaylarsa başka yükseköğretim kurumlarından özel öğrenci olarak lisansüstü ders alabilirsiniz.",
+              "Ders değiştirme, kredi aktarma, muafiyet ve başka yerden ders alma işlemlerinizi akademik takvimdeki süre içinde yapmalısınız."
+            ],
+            "alinti": "ders aşamasında en az sekiz ders ve seminerden oluşması",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Bu kredi yükünün bir eğitim-öğretim yılı için 60 AKTS’den az olmamak koşuluyla, ders aşamasında en az sekiz ders ve seminerden oluşması; geri kalan yükün ders aşaması sonrası seminer, yeterlik sınavı ve tez çalışmasından sağlanması zorunludur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Üniversitenin diğer enstitülerinde veya diğer yükseköğretim kurumlarında verilmekte olan doktora derslerinden, yüksek lisans derecesi ile kabul edilmiş öğrenciler her yarıyıl için en fazla iki ders, bütünleşik doktora öğrencileri için en fazla dört ders alınabilir. Bu dersler kredi yükünden sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Öğrencinin alacağı derslerin en çok ikisi, yüksek lisans öğrenimi sırasında alınmamış olması kaydıyla, yüksek lisans derslerinden seçilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Öğrenci talep etmesi halinde danışmanının teklifi ve enstitü anabilim dalı kurulunun kararı ile her yarıyıl için en fazla iki seçmeli dersini alan dışından da alabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Farklı yükseköğretim kurumlarından, alan dışından ve/veya yüksek lisanstan alınan ders sayısı toplamı dördü geçemez."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "7/1",
+                "alinti": "Bir yüksek lisans, doktora ya da sanatta yeterlik programına kayıtlı olan öğrenciler, diğer yükseköğretim kurumlarındaki lisansüstü derslere, kayıtlı olduğu enstitü anabilim/anasanat dalı başkanlığının onayı ile özel öğrenci olarak kabul edilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/1",
+                "alinti": "öğrencilerin kayıt yaptırdıkları ders ya da derslerin açılması durumu, ders değiştirme, kredi aktarma ve ders muafiyetleri, farklı üniversiteden/enstitüden ders alma durumları akademik takvimde belirlenen süre içinde yapılır ve Senato esasları uygulanır."
+              }
+            ]
           }
         ]
       },
@@ -752,7 +1488,58 @@
             "kaynak": "uludag-yonetmelik",
             "madde": "34/1-b",
             "ozet": "Bütünleşik doktorada seminer dışında en az on dört ders almanız gerekir.",
-            "alinti": "en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur"
+            "kosullar": [
+              "Başka enstitü ve kurumların doktora derslerinden en çok dört ders alabilirsiniz; sınırın yarıyıllık mı toplam mı olduğu açık değil, enstitünüze sorun.",
+              "Yüksek lisansta almadıysanız derslerinizin en çok ikisini yüksek lisans derslerinden seçebilirsiniz.",
+              "İsterseniz, danışmanınızın teklifi ve anabilim dalı kurulunun kararıyla her yarıyıl en çok iki seçmeli dersi alan dışından alabilirsiniz.",
+              "Başka yükseköğretim kurumlarından, alan dışından ve/veya yüksek lisanstan aldığınız derslerin toplamı dördü geçemez.",
+              "Lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+              "Anabilim dalı başkanlığınız onaylarsa başka yükseköğretim kurumlarından özel öğrenci olarak lisansüstü ders alabilirsiniz.",
+              "Ders değiştirme, kredi aktarma, muafiyet ve başka yerden ders alma işlemlerinizi akademik takvimdeki süre içinde yapmalısınız."
+            ],
+            "alinti": "en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Bütünleşik doktora programındaki öğrenciler için mezuniyet koşulu, en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Üniversitenin diğer enstitülerinde veya diğer yükseköğretim kurumlarında verilmekte olan doktora derslerinden, yüksek lisans derecesi ile kabul edilmiş öğrenciler her yarıyıl için en fazla iki ders, bütünleşik doktora öğrencileri için en fazla dört ders alınabilir. Bu dersler kredi yükünden sayılır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Öğrencinin alacağı derslerin en çok ikisi, yüksek lisans öğrenimi sırasında alınmamış olması kaydıyla, yüksek lisans derslerinden seçilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Öğrenci talep etmesi halinde danışmanının teklifi ve enstitü anabilim dalı kurulunun kararı ile her yarıyıl için en fazla iki seçmeli dersini alan dışından da alabilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Farklı yükseköğretim kurumlarından, alan dışından ve/veya yüksek lisanstan alınan ders sayısı toplamı dördü geçemez."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "7/1",
+                "alinti": "Bir yüksek lisans, doktora ya da sanatta yeterlik programına kayıtlı olan öğrenciler, diğer yükseköğretim kurumlarındaki lisansüstü derslere, kayıtlı olduğu enstitü anabilim/anasanat dalı başkanlığının onayı ile özel öğrenci olarak kabul edilebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "17/1",
+                "alinti": "öğrencilerin kayıt yaptırdıkları ders ya da derslerin açılması durumu, ders değiştirme, kredi aktarma ve ders muafiyetleri, farklı üniversiteden/enstitüden ders alma durumları akademik takvimde belirlenen süre içinde yapılır ve Senato esasları uygulanır."
+              }
+            ]
           }
         ]
       }
@@ -771,8 +1558,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "25/2",
-            "ozet": "Program en az 120 AKTS kredisinden oluşur.",
-            "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla"
+            "ozet": "Programı en az 120 AKTS krediyle tamamlamalısınız.",
+            "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "25/2",
+                "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla, enstitü anabilim/anasanat dalı başkanlığının öngördüğü zorunlu ve seçmeli en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur."
+              }
+            ]
           }
         ]
       },
@@ -789,8 +1583,20 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "34/1-a",
-            "ozet": "Mezun olabilmek için en az 240 AKTS’den başarılı olmanız gerekir.",
-            "alinti": "Doktora programına, tezli yüksek lisans derecesi ile kabul edilmiş öğrencilerin mezun olabilmeleri için en az 240 AKTS’den başarılı olmaları gerekir"
+            "ozet": "Mezun olmak için en az 240 AKTS'den başarılı olmalısınız. Ders aşamasındaki yükünüz bir eğitim-öğretim yılı için 60 AKTS'den az olamaz.",
+            "alinti": "Doktora programına, tezli yüksek lisans derecesi ile kabul edilmiş öğrencilerin mezun olabilmeleri için en az 240 AKTS’den başarılı olmaları gerekir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Doktora programına, tezli yüksek lisans derecesi ile kabul edilmiş öğrencilerin mezun olabilmeleri için en az 240 AKTS’den başarılı olmaları gerekir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Bu kredi yükünün bir eğitim-öğretim yılı için 60 AKTS’den az olmamak koşuluyla, ders aşamasında en az sekiz ders ve seminerden oluşması; geri kalan yükün ders aşaması sonrası seminer, yeterlik sınavı ve tez çalışmasından sağlanması zorunludur."
+              }
+            ]
           }
         ]
       },
@@ -807,8 +1613,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "34/1-b",
-            "ozet": "Bütünleşik doktorada mezuniyet için toplam en az 300 AKTS kredisi gerekir.",
-            "alinti": "en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur"
+            "ozet": "Bütünleşik doktorada mezun olmak için toplam en az 300 AKTS krediyi tamamlamalısınız.",
+            "alinti": "en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Bütünleşik doktora programındaki öğrenciler için mezuniyet koşulu, en az on dört ders, seminer, yeterlik sınavı ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur."
+              }
+            ]
           }
         ]
       }
@@ -831,45 +1644,72 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "37/2",
-            "ozet": "En geç beşinci yarıyılın sonuna kadar yeterlik sınavına girmelisiniz. İkinci kez başarısız olursanız ya da altıncı yarıyılın sonuna kadar başaramazsanız ilişiğiniz kesilir.",
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz. İkinci kez başarısız olursanız ya da altıncı yarıyılın sonuna kadar başaramazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Sınava girebilmek için derslerinizi ve seminerinizi başarıyla tamamlamış olmalısınız.",
+              "Derslerinizi ve seminerinizi başarıyla tamamladıktan sonra, izleyen yarıyılın sonuna kadar sınava girebilirsiniz.",
               "Beşinci yarıyılın sonuna kadar sınava girmezseniz ilk sınavdan başarısız sayılırsınız.",
-              "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız.",
-              "Yazılı ve sözlü sınavın her birinden 100 üzerinden en az 75 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız."
+              "Yazılı ve sözlü sınavın her birinden 100 üzerinden en az 75 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız.",
+              "Başarısız olursanız, bir sonraki yarıyılda başarısız olduğunuz bölüm ya da bölümlerden yeniden sınava alınırsınız.",
+              "Bir takvim yılında en çok iki kez yeterlik sınavına girebilirsiniz.",
+              "Sınavı geçseniz ve dersleriniz tamam olsa da jüri, toplam kredinin 1/3'ünü geçmeyen ek dersler almanızı enstitüye önerebilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Doktora yeterlik sınavında ikinci kez başarısız olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "37/2",
-                "alinti": "(2) Öğrenci, derslerini ve seminerini başarı ile tamamladıktan sonra izleyen yarıyılın sonuna kadar yeterlik sınavına girebilir"
+                "alinti": "Ancak, yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "37/3",
-                "alinti": "(3) Yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmezse ilk yeterlik sınavından başarısız olmuş sayılır"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "37/3",
-                "alinti": "Yüksek lisans derecesiyle kabul edilen öğrenci en geç altıncı yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç sekizinci yarıyılın sonuna kadar yeterlik sınavından başarılı olamazsa doktora programı ile ilişiği kesilir"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "37/6",
-                "alinti": "Öğrencinin başarılı sayılması için hem yazılı hem de sözlü sınavdan ayrı ayrı 100 (yüz) tam puan üzerinden en az 75 (yetmiş beş) puan alması şarttır"
+                "alinti": "Yüksek lisans derecesiyle kabul edilen öğrenci en geç altıncı yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç sekizinci yarıyılın sonuna kadar yeterlik sınavından başarılı olamazsa doktora programı ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "37/8",
-                "alinti": "(8) Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir"
+                "alinti": "Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/2",
+                "alinti": "Öğrenci, derslerini ve seminerini başarı ile tamamladıktan sonra izleyen yarıyılın sonuna kadar yeterlik sınavına girebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/3",
+                "alinti": "Yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmezse ilk yeterlik sınavından başarısız olmuş sayılır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "37/6",
-                "alinti": "Yazılı sınavdan başarısız olan öğrenci sözlü sınava alınmaz."
+                "alinti": "Öğrencinin başarılı sayılması için hem yazılı hem de sözlü sınavdan ayrı ayrı 100 (yüz) tam puan üzerinden en az 75 (yetmiş beş) puan alması şarttır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/6",
+                "alinti": "Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır. Yazılı sınavdan başarısız olan öğrenci sözlü sınava alınmaz."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/8",
+                "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/9",
+                "alinti": "Öğrenci, bir takvim yılında en fazla iki kez yeterlik sınavına girebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/10",
+                "alinti": "Jüri, yeterlik sınavını başaran bir öğrencinin ders yükünü tamamlamış olsa bile, toplam kredi miktarının 1/3’ünü geçmemek ve ders kapsamını belirtmek şartıyla eksik görülen konuyla ilgili ders/dersler almasını enstitüye önerebilir."
               }
             ]
           }
@@ -888,51 +1728,78 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "37/2",
-            "ozet": "En geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmelisiniz. İkinci kez başarısız olursanız ya da sekizinci yarıyılın sonuna kadar başaramazsanız ilişiğiniz kesilir.",
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz. İkinci kez başarısız olursanız ya da sekizinci yarıyılın sonuna kadar başaramazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Sınava girebilmek için derslerinizi ve seminerinizi başarıyla tamamlamış olmalısınız.",
+              "Derslerinizi ve seminerinizi başarıyla tamamladıktan sonra, izleyen yarıyılın sonuna kadar sınava girebilirsiniz.",
               "Yedinci yarıyılın sonuna kadar sınava girmezseniz ilk sınavdan başarısız sayılırsınız.",
-              "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız.",
-              "En az yedi dersinizi başardıysanız, yeterlikte başarısız olduğunuzda yüksek lisans programına geçebilirsiniz.",
-              "Yazılı ve sözlü sınavın her birinden 100 üzerinden en az 75 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız."
+              "Yazılı ve sözlü sınavın her birinden 100 üzerinden en az 75 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız.",
+              "Başarısız olursanız, bir sonraki yarıyılda başarısız olduğunuz bölüm ya da bölümlerden yeniden sınava alınırsınız.",
+              "Bir takvim yılında en çok iki kez yeterlik sınavına girebilirsiniz.",
+              "Sınavı geçseniz ve dersleriniz tamam olsa da jüri, toplam kredinin 1/3'ünü geçmeyen ek dersler almanızı enstitüye önerebilir.",
+              "En az yedi dersinizi başardıysanız, yeterlikte başarısız olduğunuzda yüksek lisans programına geçebilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Doktora yeterlik sınavında ikinci kez başarısız olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "37/2",
-                "alinti": "(2) Öğrenci, derslerini ve seminerini başarı ile tamamladıktan sonra izleyen yarıyılın sonuna kadar yeterlik sınavına girebilir"
+                "alinti": "Ancak, yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "37/3",
-                "alinti": "(3) Yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmezse ilk yeterlik sınavından başarısız olmuş sayılır"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "37/3",
-                "alinti": "Yüksek lisans derecesiyle kabul edilen öğrenci en geç altıncı yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç sekizinci yarıyılın sonuna kadar yeterlik sınavından başarılı olamazsa doktora programı ile ilişiği kesilir"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "37/6",
-                "alinti": "Öğrencinin başarılı sayılması için hem yazılı hem de sözlü sınavdan ayrı ayrı 100 (yüz) tam puan üzerinden en az 75 (yetmiş beş) puan alması şarttır"
+                "alinti": "Yüksek lisans derecesiyle kabul edilen öğrenci en geç altıncı yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç sekizinci yarıyılın sonuna kadar yeterlik sınavından başarılı olamazsa doktora programı ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "37/8",
-                "alinti": "(8) Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır. Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir"
+                "alinti": "Bu sınavda da başarısız olan öğrencinin doktora programı ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "37/11",
-                "alinti": "(11) Lisans derecesi ile doktora programına kabul edilmiş ve en az yedi dersini başarı ile tamamlamış ancak yeterlik sınavında başarısız olan öğrenci yüksek lisans programına geçebilir"
+                "madde": "37/2",
+                "alinti": "Öğrenci, derslerini ve seminerini başarı ile tamamladıktan sonra izleyen yarıyılın sonuna kadar yeterlik sınavına girebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/3",
+                "alinti": "Yüksek lisans derecesiyle kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesiyle kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmezse ilk yeterlik sınavından başarısız olmuş sayılır."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "37/6",
-                "alinti": "Yazılı sınavdan başarısız olan öğrenci sözlü sınava alınmaz."
+                "alinti": "Öğrencinin başarılı sayılması için hem yazılı hem de sözlü sınavdan ayrı ayrı 100 (yüz) tam puan üzerinden en az 75 (yetmiş beş) puan alması şarttır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/6",
+                "alinti": "Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır. Yazılı sınavdan başarısız olan öğrenci sözlü sınava alınmaz."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/8",
+                "alinti": "Yeterlik sınavında başarısız olan öğrenci başarısız olduğu bölüm/bölümlerden bir sonraki yarıyılda tekrar sınava alınır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/9",
+                "alinti": "Öğrenci, bir takvim yılında en fazla iki kez yeterlik sınavına girebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/10",
+                "alinti": "Jüri, yeterlik sınavını başaran bir öğrencinin ders yükünü tamamlamış olsa bile, toplam kredi miktarının 1/3’ünü geçmemek ve ders kapsamını belirtmek şartıyla eksik görülen konuyla ilgili ders/dersler almasını enstitüye önerebilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "37/11",
+                "alinti": "Lisans derecesi ile doktora programına kabul edilmiş ve en az yedi dersini başarı ile tamamlamış ancak yeterlik sınavında başarısız olan öğrenci yüksek lisans programına geçebilir."
               }
             ]
           }
@@ -957,23 +1824,40 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "39/3",
-            "ozet": "Tez izleme komiteniz Mayıs-Haziran ve Kasım-Aralık aylarında birer defa, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Tez izleme komiteniz Mayıs-Haziran ve Kasım-Aralık aylarında birer kez, yılda en az iki kez toplanır. Komite sizi üst üste iki ya da aralıklı üç kez başarısız bulursa ilişiğiniz kesilir.",
             "kosullar": [
-              "Yazılı raporunuzu toplantıdan en az on beş gün önce komite üyelerine sunarsınız.",
-              "Rapor sunmazsanız, geç sunarsanız ya da toplantıya katılmazsanız o dönem başarısız sayılırsınız."
+              "Toplantıdan en az on beş gün önce komite üyelerine, çalışmalarınızın özetini ve sonraki dönemin planını içeren yazılı bir rapor sunmalısınız.",
+              "Rapor sunmazsanız ya da toplantıya katılmazsanız o dönem başarısız sayılırsınız.",
+              "Tez izleme raporu enstitüye zamanında ulaşmazsa da o yarıyıl başarısız sayılırsınız; raporun anabilim dalınızca gönderildiğini izleyin.",
+              "Komiteniz, yeterlikten sonra en geç bir ay içinde danışmanınızın talebiyle kurulur ve üç öğretim üyesinden oluşur."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Mayıs-Haziran ve Kasım-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez olmak üzere tez dönemi devam ettiği süre boyunca toplanır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "39/3",
-                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir"
+                "madde": "24/2",
+                "alinti": "Doktora tez aşamasında, tez izleme komitesi tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız sayılmak"
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "39/3",
-                "alinti": "Öğrenci, toplantı tarihinden en az on beş gün önce komite üyelerine yazılı bir rapor sunar"
+                "alinti": "tez izleme komitesi, Mayıs-Haziran ve Kasım-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez olmak üzere tez dönemi devam ettiği süre boyunca toplanır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/3",
+                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/3",
+                "alinti": "Öğrenci, toplantı tarihinden en az on beş gün önce komite üyelerine yazılı bir rapor sunar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/3",
+                "alinti": "Bu raporda o ana kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
@@ -982,8 +1866,23 @@
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-h",
+                "madde": "24/2",
                 "alinti": "tez izleme raporu enstitüye zamanında sunulmamışsa ya da hiç sunulmamışsa; öğrenci, ilgili yarıyılda tez izleme çalışmasından başarısız sayılır"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/2",
+                "alinti": "Doktora tez dönemi devam ettiği süre boyunca tez izleme raporları, anabilim dalı başkanlığının üst yazısıyla enstitüye sunulur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "38/1",
+                "alinti": "Yeterlik sınavında başarılı olan öğrenci için danışmanın talebi, enstitü anabilim dalı başkanlığının teklifi ve enstitü yönetim kurulu kararı ile sınav tarihinden sonra en geç bir ay içinde tez izleme komitesi oluşturulur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "38/2",
+                "alinti": "Tez izleme komitesi üç öğretim üyesinden oluşur. Danışman dışındaki iki üyeden biri aynı enstitü anabilim dalından, diğer üye ise enstitü anabilim dalı dışındaki öğretim üyelerinden seçilir."
               }
             ]
           }
@@ -1002,23 +1901,40 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "39/3",
-            "ozet": "Tez izleme komiteniz Mayıs-Haziran ve Kasım-Aralık aylarında birer defa, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Tez izleme komiteniz Mayıs-Haziran ve Kasım-Aralık aylarında birer kez, yılda en az iki kez toplanır. Komite sizi üst üste iki ya da aralıklı üç kez başarısız bulursa ilişiğiniz kesilir.",
             "kosullar": [
-              "Yazılı raporunuzu toplantıdan en az on beş gün önce komite üyelerine sunarsınız.",
-              "Rapor sunmazsanız, geç sunarsanız ya da toplantıya katılmazsanız o dönem başarısız sayılırsınız."
+              "Toplantıdan en az on beş gün önce komite üyelerine, çalışmalarınızın özetini ve sonraki dönemin planını içeren yazılı bir rapor sunmalısınız.",
+              "Rapor sunmazsanız ya da toplantıya katılmazsanız o dönem başarısız sayılırsınız.",
+              "Tez izleme raporu enstitüye zamanında ulaşmazsa da o yarıyıl başarısız sayılırsınız; raporun anabilim dalınızca gönderildiğini izleyin.",
+              "Komiteniz, yeterlikten sonra en geç bir ay içinde danışmanınızın talebiyle kurulur ve üç öğretim üyesinden oluşur."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Mayıs-Haziran ve Kasım-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez olmak üzere tez dönemi devam ettiği süre boyunca toplanır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "39/3",
-                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir"
+                "madde": "24/2",
+                "alinti": "Doktora tez aşamasında, tez izleme komitesi tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız sayılmak"
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "39/3",
-                "alinti": "Öğrenci, toplantı tarihinden en az on beş gün önce komite üyelerine yazılı bir rapor sunar"
+                "alinti": "tez izleme komitesi, Mayıs-Haziran ve Kasım-Aralık ayları arasında birer defa olmak üzere yılda en az iki kez olmak üzere tez dönemi devam ettiği süre boyunca toplanır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/3",
+                "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/3",
+                "alinti": "Öğrenci, toplantı tarihinden en az on beş gün önce komite üyelerine yazılı bir rapor sunar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "39/3",
+                "alinti": "Bu raporda o ana kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
@@ -1027,8 +1943,23 @@
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-h",
+                "madde": "24/2",
                 "alinti": "tez izleme raporu enstitüye zamanında sunulmamışsa ya da hiç sunulmamışsa; öğrenci, ilgili yarıyılda tez izleme çalışmasından başarısız sayılır"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/2",
+                "alinti": "Doktora tez dönemi devam ettiği süre boyunca tez izleme raporları, anabilim dalı başkanlığının üst yazısıyla enstitüye sunulur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "38/1",
+                "alinti": "Yeterlik sınavında başarılı olan öğrenci için danışmanın talebi, enstitü anabilim dalı başkanlığının teklifi ve enstitü yönetim kurulu kararı ile sınav tarihinden sonra en geç bir ay içinde tez izleme komitesi oluşturulur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "38/2",
+                "alinti": "Tez izleme komitesi üç öğretim üyesinden oluşur. Danışman dışındaki iki üyeden biri aynı enstitü anabilim dalından, diğer üye ise enstitü anabilim dalı dışındaki öğretim üyelerinden seçilir."
               }
             ]
           }
@@ -1053,8 +1984,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "40/2",
-            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarıyla geçirmeniz gerekir.",
-            "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir"
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarıyla geçirmiş olmalısınız.",
+            "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/2",
+                "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir."
+              }
+            ]
           }
         ]
       },
@@ -1071,8 +2009,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "40/2",
-            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarıyla geçirmeniz gerekir.",
-            "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir"
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarıyla geçirmiş olmalısınız.",
+            "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/2",
+                "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir."
+              }
+            ]
           }
         ]
       }
@@ -1094,9 +2039,28 @@
             },
             "kaynak": "uludag-fbe-yayin-sarti",
             "madde": "",
-            "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a, b, c veya g maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
+            "ozet": "Mezuniyet için Senatonun 29 Mayıs 2025 tarihli kararındaki a, b, c veya g maddelerinden en az birini sağlamalısınız. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
+            "kosullar": [
+              "Bu şart 2025-2026 güz yarıyılından başlayarak yeni kaydolanlar içindir; önce kaydolduysanız size uygulanacak kararı enstitünüze sorun.",
+              "Yönetmeliğe göre Senato ek yayın ya da bilimsel/sanatsal faaliyet şartı koyabilir; başka bir şart olup olmadığını enstitünüze sorun."
+            ],
             "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin",
             "dayanaklar": [
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin, doktora programı için de a veya b maddelerinden en az birinin uygulanmasının uygun olduğuna oy birliği ile karar verildi."
+              },
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "2025-2026 eğitim ve öğretim yılı güz yarıyılından başlamak üzere yeni kayıt yaptıracak öğrencilerden itibaren"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "25/2",
+                "alinti": "Ayrıca, Senato kararı ile ilave yayın veya bilimsel/sanatsal faaliyet şartı konulabilir."
+              },
               {
                 "kaynak": "uludag-fbe-yayin-sarti",
                 "madde": "",
@@ -1112,7 +2076,7 @@
           },
           {
             "kime": "Fen Bilimleri Enstitüsüne 2025-2026 güz yarıyılından önce kaydolanlar",
-            "neden": "Size önceki Senato kararları uygulanır; onlar okunmadı."
+            "neden": "2025-2026 güz yarıyılında başlayan yeni şart size uygulanmaz. Hangi Senato kararının uygulanacağı sayfada açık yazmıyor; enstitünüze sorun."
           }
         ]
       },
@@ -1129,13 +2093,18 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "34/1-c",
-            "ozet": "Mezun olmak ve savunmaya alınmak için Senatonun belirlediği yayın veya bilimsel faaliyet şartını yerine getirmeniz gerekir. Şartın içeriği yönetmelikte yazmıyor; enstitünüze sorun.",
+            "ozet": "Mezun olmak ve savunmaya alınmak için Senatonun belirlediği yayın veya bilimsel faaliyet şartını yerine getirmelisiniz. Şartın içeriği yönetmelikte yazmıyor; enstitünüze sorun.",
             "alinti": "Öğrencinin mezun olabilmesi için ayrıca Senato kararı ile belirlenen yayın veya bilimsel faaliyet şartını yerine getirmesi zorunludur",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Öğrencinin mezun olabilmesi için ayrıca Senato kararı ile belirlenen yayın veya bilimsel faaliyet şartını yerine getirmesi zorunludur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "40/10",
-                "alinti": "adayın savunma sınavına alınabilmesi için gerekli yayın ve bilimsel faaliyet şartlarında Senato esasları uygulanır"
+                "alinti": "Tezlerdeki benzerlik oranlarının raporlanması ve adayın savunma sınavına alınabilmesi için gerekli yayın ve bilimsel faaliyet şartlarında Senato esasları uygulanır."
               }
             ]
           },
@@ -1152,9 +2121,22 @@
             },
             "kaynak": "uludag-fbe-yayin-sarti",
             "madde": "",
-            "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
+            "ozet": "Mezuniyet için Senatonun 29 Mayıs 2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamalısınız. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
+            "kosullar": [
+              "Bu şart 2025-2026 güz yarıyılından başlayarak yeni kaydolanlar içindir; önce kaydolduysanız size uygulanacak kararı enstitünüze sorun."
+            ],
             "alinti": "doktora programı için de a veya b maddelerinden en az birinin",
             "dayanaklar": [
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin, doktora programı için de a veya b maddelerinden en az birinin uygulanmasının uygun olduğuna oy birliği ile karar verildi."
+              },
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "2025-2026 eğitim ve öğretim yılı güz yarıyılından başlamak üzere yeni kayıt yaptıracak öğrencilerden itibaren"
+              },
               {
                 "kaynak": "uludag-fbe-yayin-sarti",
                 "madde": "",
@@ -1170,7 +2152,7 @@
           },
           {
             "kime": "Fen Bilimleri Enstitüsüne 2025-2026 güz yarıyılından önce kaydolanlar",
-            "neden": "Size önceki Senato kararları uygulanır; onlar okunmadı."
+            "neden": "2025-2026 güz yarıyılında başlayan yeni şart size uygulanmaz. Hangi Senato kararının uygulanacağı sayfada açık yazmıyor; enstitünüze sorun."
           }
         ]
       },
@@ -1187,13 +2169,18 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "34/1-c",
-            "ozet": "Mezun olmak ve savunmaya alınmak için Senatonun belirlediği yayın veya bilimsel faaliyet şartını yerine getirmeniz gerekir. Şartın içeriği yönetmelikte yazmıyor; enstitünüze sorun.",
+            "ozet": "Mezun olmak ve savunmaya alınmak için Senatonun belirlediği yayın veya bilimsel faaliyet şartını yerine getirmelisiniz. Şartın içeriği yönetmelikte yazmıyor; enstitünüze sorun.",
             "alinti": "Öğrencinin mezun olabilmesi için ayrıca Senato kararı ile belirlenen yayın veya bilimsel faaliyet şartını yerine getirmesi zorunludur",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "34/1",
+                "alinti": "Öğrencinin mezun olabilmesi için ayrıca Senato kararı ile belirlenen yayın veya bilimsel faaliyet şartını yerine getirmesi zorunludur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "40/10",
-                "alinti": "adayın savunma sınavına alınabilmesi için gerekli yayın ve bilimsel faaliyet şartlarında Senato esasları uygulanır"
+                "alinti": "Tezlerdeki benzerlik oranlarının raporlanması ve adayın savunma sınavına alınabilmesi için gerekli yayın ve bilimsel faaliyet şartlarında Senato esasları uygulanır."
               }
             ]
           },
@@ -1210,9 +2197,22 @@
             },
             "kaynak": "uludag-fbe-yayin-sarti",
             "madde": "",
-            "ozet": "Senatonun 29 Mayıs 2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamanız gerekir. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
+            "ozet": "Mezuniyet için Senatonun 29 Mayıs 2025 tarihli kararındaki a veya b maddelerinden en az birini sağlamalısınız. Maddelerin içeriği enstitünün sayfasında yazmıyor; kararı enstitünüzden isteyin.",
+            "kosullar": [
+              "Bu şart 2025-2026 güz yarıyılından başlayarak yeni kaydolanlar içindir; önce kaydolduysanız size uygulanacak kararı enstitünüze sorun."
+            ],
             "alinti": "doktora programı için de a veya b maddelerinden en az birinin",
             "dayanaklar": [
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin, doktora programı için de a veya b maddelerinden en az birinin uygulanmasının uygun olduğuna oy birliği ile karar verildi."
+              },
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "2025-2026 eğitim ve öğretim yılı güz yarıyılından başlamak üzere yeni kayıt yaptıracak öğrencilerden itibaren"
+              },
               {
                 "kaynak": "uludag-fbe-yayin-sarti",
                 "madde": "",
@@ -1228,23 +2228,44 @@
           },
           {
             "kime": "Fen Bilimleri Enstitüsüne 2025-2026 güz yarıyılından önce kaydolanlar",
-            "neden": "Size önceki Senato kararları uygulanır; onlar okunmadı."
+            "neden": "2025-2026 güz yarıyılında başlayan yeni şart size uygulanmaz. Hangi Senato kararının uygulanacağı sayfada açık yazmıyor; enstitünüze sorun."
           }
         ]
       }
     },
     "benzerlik": {
       "yl": {
-        "durum": "metinde-yok",
-        "bakilan": ["uludag-yonetmelik", "uludag-fbe-yayin-sarti"]
+        "durum": "belirsiz",
+        "neden": "Enstitü teziniz için intihal raporu alır; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider (29/1). Okunan metinlerde en yüksek benzerlik oranı yazmıyor; oranı enstitünüze sorun.",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "29/1",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım raporunu alarak, danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+          }
+        ]
       },
       "dr": {
         "durum": "okunmadi",
-        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (40/10). O karar okunmadı; enstitünüze sorun."
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (40/10). O karar okunmadı; enstitünüze sorun. Enstitü teziniz için intihal raporu alır, danışmanınıza ve jüriye gönderir; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider (40/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/1",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım raporunu alarak, danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+          }
+        ]
       },
       "drl": {
         "durum": "okunmadi",
-        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (40/10). O karar okunmadı; enstitünüze sorun."
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (40/10). O karar okunmadı; enstitünüze sorun. Enstitü teziniz için intihal raporu alır, danışmanınıza ve jüriye gönderir; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider (40/1).",
+        "dayanaklar": [
+          {
+            "kaynak": "uludag-yonetmelik",
+            "madde": "40/1",
+            "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım raporunu alarak, danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+          }
+        ]
       }
     },
     "teslimSavunma": {
@@ -1261,34 +2282,82 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "29/5",
-            "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunma sınavına alır. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde sizi savunma sınavına alır. Teziniz başarısız bulunup düzeltme verilmeden reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
-              "Danışmanınızın tezin savunulabilir olduğuna ilişkin görüş vermesi gerekir.",
-              "İntihal raporunda gerçek bir intihal saptanırsa tez, karar için enstitü yönetim kuruluna gider.",
-              "Teziniz reddedilirse, dalınızda açık program varsa ve gereklerini yerine getirdiyseniz tezsiz yüksek lisans diploması isteyebilirsiniz."
+              "Tezinizi enstitünün yazım kurallarına göre yazıp savunmadan önce danışmanınıza sunmalısınız.",
+              "Tez, danışmanınızın savunulabilir olduğuna ilişkin görüşüyle birlikte enstitüye teslim edilir.",
+              "Tezinizi jüri üyelerine geciktirmeden siz iletmelisiniz; dışarıdan gelen üyelere, tercihlerine göre posta ya da e-postayla gönderilir.",
+              "Enstitü intihal raporu alır; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider.",
+              "Savunmada tezinizi jüri önünde sunar, soruları yanıtlarsınız. Sınav dinleyicilere açıktır ama dinleyiciler soru soramaz.",
+              "Jüri kapalı toplanıp salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Jüri tarafından tezi düzeltme süresi verilmeksizin reddedilmiş olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/5",
+                "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez sınavına alır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/5",
+                "alinti": "Tez çalışması başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "29/8",
-                "alinti": "(8) Tezi başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "29/1",
-                "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim eder"
+                "alinti": "Yüksek lisans programındaki bir öğrenci, elde ettiği sonuçları enstitü yönetim kurulu tarafından kabul edilen tez yazım kurallarına uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "29/1",
-                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir"
+                "alinti": "Yüksek lisans tezinin savunulmasından önce; düzeltme verilen tezlerde ise, düzeltme sürecinden sonra öğrenci tezini tamamlayarak danışmanına sunar."
               },
               {
                 "kaynak": "uludag-yonetmelik",
-                "madde": "29/10",
-                "alinti": "(10) Tezi reddedilen öğrencinin talepte bulunması hâlinde, aynı enstitü anabilim dalında varsa açık olan tezsiz yüksek lisans programının ders kredi yükü, proje yazımı ve benzeri gereklerini yerine getirmiş olmak kaydıyla kendisine tezsiz yüksek lisans diploması verilebilir"
+                "madde": "29/1",
+                "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim eder."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/4",
+                "alinti": "Tezler, jüri üyelerine öğrenciler tarafından geciktirilmeksizin iletilir ve dışarıdan görevlendirilenlere ise ilgili öğretim üyesinin tercihine göre posta veya e-posta yoluyla gönderilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/1",
+                "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım raporunu alarak, danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/2",
+                "alinti": "Tezli yüksek lisans programına kayıtlı bir öğrenci, tezini jüri önünde sözlü olarak savunur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/5",
+                "alinti": "Tez sınavı, tez çalışmasının sunulması ve bunu izleyen soru-cevap bölümünden oluşur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/6",
+                "alinti": "Tez sınavı, öğretim elemanları, lisansüstü öğrenciler ve alanın uzmanlarından oluşan dinleyicilerin katılımına açık ortamlarda gerçekleştirilir. Ancak, dinleyiciler soru soramaz."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/6",
+                "alinti": "Sınavın tamamlanmasından sonra jüri, dinleyicilere kapalı olarak tez hakkında salt çoğunlukla kabul, ret veya düzeltme kararı verir."
               }
             ]
           }
@@ -1307,40 +2376,84 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "40/5",
-            "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunma sınavına alır. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde sizi savunma sınavına alır. Teziniz başarısız bulunup düzeltme verilmeden reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "Savunmadan önce en az üç tez izleme raporu dönemini başarıyla geçirmiş olmalısınız.",
-              "Danışmanınızın tezin savunulabilir olduğuna ilişkin görüş vermesi gerekir.",
-              "İntihal raporunda gerçek bir intihal saptanırsa tez, karar için enstitü yönetim kuruluna gider.",
-              "Savunmaya alınmak için Senatonun belirlediği yayın ve bilimsel faaliyet şartlarını da sağlamanız gerekir."
+              "Savunmaya alınmak için Senatonun yayın ya da bilimsel faaliyet konusunda koyduğu şartı da yerine getirmelisiniz.",
+              "Tezinizi enstitünün yazım kurallarına göre yazıp savunmadan önce danışmanınıza sunmalısınız.",
+              "Tez, danışmanınızın savunulabilir olduğuna ilişkin görüşüyle birlikte enstitüye teslim edilir.",
+              "Tezinizi jüri üyelerine geciktirmeden siz iletmelisiniz; dışarıdan gelen üyelere posta yoluyla gönderilir.",
+              "Enstitü intihal raporu alır; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider.",
+              "Savunmada tezinizi jüri önünde sunar, soruları yanıtlarsınız. Sınav dinleyicilere açıktır ama dinleyiciler soru soramaz.",
+              "Jüri kapalı toplanıp salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, söz konusu tezin/sanatta yeterlik çalışmasının kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez/sanatta yeterlik çalışması sınavına alır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Jüri tarafından tezi düzeltme süresi verilmeksizin reddedilmiş olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Jüri üyeleri, söz konusu tezin/sanatta yeterlik çalışmasının kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez/sanatta yeterlik çalışması sınavına alır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "40/8",
-                "alinti": "(8) Tezi/sanatta yeterlik çalışması başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Tezi/sanatta yeterlik çalışması başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "40/2",
-                "alinti": "(2) Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "40/1",
-                "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi enstitüye teslim eder"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "40/1",
-                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir"
+                "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "40/10",
-                "alinti": "adayın savunma sınavına alınabilmesi için gerekli yayın ve bilimsel faaliyet şartlarında Senato esasları uygulanır."
+                "alinti": "Tezlerdeki benzerlik oranlarının raporlanması ve adayın savunma sınavına alınabilmesi için gerekli yayın ve bilimsel faaliyet şartlarında Senato esasları uygulanır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Doktora programındaki bir öğrenci, elde ettiği sonuçları enstitü yönetim kurulu tarafından kabul edilen tez yazım kurallarına uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Doktora tezinin savunulmasından önce; düzeltme verilen tezlerde ise düzeltme sürecinden sonra öğrenci tezini tamamlayarak danışmanına sunar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim eder."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/4",
+                "alinti": "Tezler/sanatta yeterlik çalışmaları, jüri üyelerine öğrenciler tarafından geciktirilmeksizin iletilir ve dışarıdan görevlendirilenlere ise posta yoluyla gönderilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım raporunu alarak, danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Tez/sanatta yeterlik çalışması savunma sınavı, tezin/sanatta yeterlik çalışmasının sunulması ve bunu izleyen soru-cevap bölümünden oluşur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Tez/sanatta yeterlik çalışması savunma sınavı, öğretim elemanları, lisansüstü öğrenciler ve alanın uzmanlarından oluşan dinleyicilerin katılımına açık ortamlarda gerçekleştirilir. Ancak, dinleyiciler soru soramaz."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Sınavın tamamlanmasından sonra jüri, dinleyicilere kapalı olarak tez hakkında salt çoğunlukla kabul, ret veya düzeltme kararı verir."
               }
             ]
           }
@@ -1359,40 +2472,84 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "40/5",
-            "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde sizi savunma sınavına alır. Teziniz reddedilirse ilişiğiniz kesilir.",
+            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde sizi savunma sınavına alır. Teziniz başarısız bulunup düzeltme verilmeden reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "Savunmadan önce en az üç tez izleme raporu dönemini başarıyla geçirmiş olmalısınız.",
-              "Danışmanınızın tezin savunulabilir olduğuna ilişkin görüş vermesi gerekir.",
-              "İntihal raporunda gerçek bir intihal saptanırsa tez, karar için enstitü yönetim kuruluna gider.",
-              "Savunmaya alınmak için Senatonun belirlediği yayın ve bilimsel faaliyet şartlarını da sağlamanız gerekir."
+              "Savunmaya alınmak için Senatonun yayın ya da bilimsel faaliyet konusunda koyduğu şartı da yerine getirmelisiniz.",
+              "Tezinizi enstitünün yazım kurallarına göre yazıp savunmadan önce danışmanınıza sunmalısınız.",
+              "Tez, danışmanınızın savunulabilir olduğuna ilişkin görüşüyle birlikte enstitüye teslim edilir.",
+              "Tezinizi jüri üyelerine geciktirmeden siz iletmelisiniz; dışarıdan gelen üyelere posta yoluyla gönderilir.",
+              "Enstitü intihal raporu alır; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider.",
+              "Savunmada tezinizi jüri önünde sunar, soruları yanıtlarsınız. Sınav dinleyicilere açıktır ama dinleyiciler soru soramaz.",
+              "Jüri kapalı toplanıp salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, söz konusu tezin/sanatta yeterlik çalışmasının kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez/sanatta yeterlik çalışması sınavına alır",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Jüri tarafından tezi düzeltme süresi verilmeksizin reddedilmiş olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Jüri üyeleri, söz konusu tezin/sanatta yeterlik çalışmasının kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez/sanatta yeterlik çalışması sınavına alır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
                 "madde": "40/8",
-                "alinti": "(8) Tezi/sanatta yeterlik çalışması başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Tezi/sanatta yeterlik çalışması başarısız bulunarak reddedilen öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "40/2",
-                "alinti": "(2) Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "40/1",
-                "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşünü ve tezi enstitüye teslim eder"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "40/1",
-                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir"
+                "alinti": "Öğrencinin tezinin/sanatta yeterlik çalışmasının sonuçlanabilmesi için en az üç tez izleme komitesi raporu dönemini başarılı olarak geçirmiş olması gerekir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "40/10",
-                "alinti": "adayın savunma sınavına alınabilmesi için gerekli yayın ve bilimsel faaliyet şartlarında Senato esasları uygulanır."
+                "alinti": "Tezlerdeki benzerlik oranlarının raporlanması ve adayın savunma sınavına alınabilmesi için gerekli yayın ve bilimsel faaliyet şartlarında Senato esasları uygulanır."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Doktora programındaki bir öğrenci, elde ettiği sonuçları enstitü yönetim kurulu tarafından kabul edilen tez yazım kurallarına uygun biçimde yazar ve tezini jüri önünde sözlü olarak savunur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Doktora tezinin savunulmasından önce; düzeltme verilen tezlerde ise düzeltme sürecinden sonra öğrenci tezini tamamlayarak danışmanına sunar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Danışman tezin savunulabilir olduğuna ilişkin görüşüyle birlikte tezi enstitüye teslim eder."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/4",
+                "alinti": "Tezler/sanatta yeterlik çalışmaları, jüri üyelerine öğrenciler tarafından geciktirilmeksizin iletilir ve dışarıdan görevlendirilenlere ise posta yoluyla gönderilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Enstitü söz konusu teze ilişkin intihal yazılım raporunu alarak, danışmana ve jüri üyelerine gönderir. Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesiyle birlikte karar verilmek üzere tez enstitü yönetim kuruluna gönderilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Tez/sanatta yeterlik çalışması savunma sınavı, tezin/sanatta yeterlik çalışmasının sunulması ve bunu izleyen soru-cevap bölümünden oluşur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Tez/sanatta yeterlik çalışması savunma sınavı, öğretim elemanları, lisansüstü öğrenciler ve alanın uzmanlarından oluşan dinleyicilerin katılımına açık ortamlarda gerçekleştirilir. Ancak, dinleyiciler soru soramaz."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/5",
+                "alinti": "Sınavın tamamlanmasından sonra jüri, dinleyicilere kapalı olarak tez hakkında salt çoğunlukla kabul, ret veya düzeltme kararı verir."
               }
             ]
           }
@@ -1414,8 +2571,21 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "29/3",
-            "ozet": "Tez jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
-            "alinti": "Jüri, biri öğrencinin danışmanı, en az biri de kendi yükseköğretim kurumu dışından olmak üzere üç veya beş öğretim üyesinden oluşur"
+            "ozet": "Tez jüriniz üç veya beş öğretim üyesinden oluşur; biri danışmanınızdır, en az biri de üniversite dışındandır.",
+            "kosullar": ["Jüri üç kişiyse ikinci danışmanınız jüri üyesi olamaz."],
+            "alinti": "Jüri, biri öğrencinin danışmanı, en az biri de kendi yükseköğretim kurumu dışından olmak üzere üç veya beş öğretim üyesinden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/3",
+                "alinti": "Jüri, biri öğrencinin danışmanı, en az biri de kendi yükseköğretim kurumu dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/3",
+                "alinti": "Jürinin üç kişiden oluşması durumunda ikinci danışman jüri üyesi olamaz."
+              }
+            ]
           }
         ]
       },
@@ -1432,13 +2602,21 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "40/3",
-            "ozet": "Tez jüriniz beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanın oy hakkı yoksa altı kişi olabilir.",
+            "ozet": "Tez jüriniz danışmanınız dâhil beş öğretim üyesinden oluşur: üçü tez izleme komitenizdendir, en az ikisi üniversite dışındandır. Danışmanınızın oy hakkı yoksa jüri altı üyeli olabilir.",
+            "kosullar": [
+              "Danışmanınızın oy hakkına yönetim kurulu karar verir; ikinci danışmanınız jüride oy hakkı olmadan yer alabilir."
+            ],
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "40/3",
-                "alinti": "Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşabilir"
+                "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/3",
+                "alinti": "Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşabilir. Ayrıca, ikinci tez danışmanı oy hakkı olmaksızın jüride yer alabilir."
               }
             ]
           }
@@ -1457,13 +2635,21 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "40/3",
-            "ozet": "Tez jüriniz beş öğretim üyesinden oluşur: üçü tez izleme komitenizden, en az ikisi üniversite dışından; danışmanın oy hakkı yoksa altı kişi olabilir.",
+            "ozet": "Tez jüriniz danışmanınız dâhil beş öğretim üyesinden oluşur: üçü tez izleme komitenizdendir, en az ikisi üniversite dışındandır. Danışmanınızın oy hakkı yoksa jüri altı üyeli olabilir.",
+            "kosullar": [
+              "Danışmanınızın oy hakkına yönetim kurulu karar verir; ikinci danışmanınız jüride oy hakkı olmadan yer alabilir."
+            ],
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur",
             "dayanaklar": [
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "40/3",
-                "alinti": "Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşabilir"
+                "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dahil beş öğretim üyesinden oluşur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/3",
+                "alinti": "Danışmanın oy hakkı olup olmadığı hususunda ilgili yönetim kurulu karar verir. Danışmanın oy hakkı olmaması durumunda jüri altı öğretim üyesinden oluşabilir. Ayrıca, ikinci tez danışmanı oy hakkı olmaksızın jüride yer alabilir."
               }
             ]
           }
@@ -1484,9 +2670,10 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "29/9",
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Süresinde savunmazsanız ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Süresinde savunmazsanız ya da yine başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Düzelttiğiniz tezi bu süre içinde enstitüye teslim etmezseniz de ilişiğiniz kesilir."
+              "Düzelttiğiniz tezi yeniden savunmadan önce danışmanınıza sunmalısınız.",
+              "Düzelttiğiniz tezi verilen süre içinde enstitüye teslim etmezseniz de ilişiğiniz kesilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur",
@@ -1494,17 +2681,32 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "24/2",
-                "alinti": "(2) Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ğ",
-                "alinti": "ğ) Tez savunmasında düzeltme almış olup ilgili yönetim kurulu tarafından verilen ek süre sonunda (yüksek lisans için azami üç ay, doktora için azami altı ay) tezini ilgili enstitüye teslim etmemiş olmak."
+                "alinti": "Düzeltilmiş tezi jüri tarafından reddedilmiş olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "29/9",
-                "alinti": "Bu süre sonuna kadar tezini düzeltip savunmayan ya da bu savunma sonunda da başarısız bulunarak tezi kabul edilmeyen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç üç ay içinde düzeltmeleri yapılan tezi aynı jüri önünde yeniden savunur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/9",
+                "alinti": "Bu süre sonuna kadar tezini düzeltip savunmayan ya da bu savunma sonunda da başarısız bulunarak tezi kabul edilmeyen öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "29/1",
+                "alinti": "Yüksek lisans tezinin savunulmasından önce; düzeltme verilen tezlerde ise, düzeltme sürecinden sonra öğrenci tezini tamamlayarak danışmanına sunar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Tez savunmasında düzeltme almış olup ilgili yönetim kurulu tarafından verilen ek süre sonunda (yüksek lisans için azami üç ay, doktora için azami altı ay) tezini ilgili enstitüye teslim etmemiş olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
               }
             ]
           }
@@ -1523,9 +2725,10 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "40/9",
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Süresinde savunmazsanız ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Süresinde savunmazsanız ya da yine başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Düzelttiğiniz tezi bu süre içinde enstitüye teslim etmezseniz de ilişiğiniz kesilir."
+              "Düzelttiğiniz tezi yeniden savunmadan önce danışmanınıza sunmalısınız.",
+              "Düzelttiğiniz tezi verilen süre içinde enstitüye teslim etmezseniz de ilişiğiniz kesilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Tezi/sanatta yeterlik çalışması hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde düzeltmeleri yapılan tezini/sanatta yeterlik çalışmasını aynı jüri önünde yeniden savunur",
@@ -1533,17 +2736,32 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "24/2",
-                "alinti": "(2) Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ğ",
-                "alinti": "ğ) Tez savunmasında düzeltme almış olup ilgili yönetim kurulu tarafından verilen ek süre sonunda (yüksek lisans için azami üç ay, doktora için azami altı ay) tezini ilgili enstitüye teslim etmemiş olmak."
+                "alinti": "Düzeltilmiş tezi jüri tarafından reddedilmiş olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "40/9",
-                "alinti": "Bu süre sonuna kadar tezini düzeltip savunmayan ya da bu savunma sonunda da başarısız bulunarak tezi/sanatta yeterlik çalışması kabul edilmeyen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Tezi/sanatta yeterlik çalışması hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde düzeltmeleri yapılan tezini/sanatta yeterlik çalışmasını aynı jüri önünde yeniden savunur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/9",
+                "alinti": "Bu süre sonuna kadar tezini düzeltip savunmayan ya da bu savunma sonunda da başarısız bulunarak tezi/sanatta yeterlik çalışması kabul edilmeyen öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Doktora tezinin savunulmasından önce; düzeltme verilen tezlerde ise düzeltme sürecinden sonra öğrenci tezini tamamlayarak danışmanına sunar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Tez savunmasında düzeltme almış olup ilgili yönetim kurulu tarafından verilen ek süre sonunda (yüksek lisans için azami üç ay, doktora için azami altı ay) tezini ilgili enstitüye teslim etmemiş olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
               }
             ]
           }
@@ -1562,9 +2780,10 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "40/9",
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunursunuz. Süresinde savunmazsanız ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Süresinde savunmazsanız ya da yine başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Düzelttiğiniz tezi bu süre içinde enstitüye teslim etmezseniz de ilişiğiniz kesilir."
+              "Düzelttiğiniz tezi yeniden savunmadan önce danışmanınıza sunmalısınız.",
+              "Düzelttiğiniz tezi verilen süre içinde enstitüye teslim etmezseniz de ilişiğiniz kesilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Tezi/sanatta yeterlik çalışması hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde düzeltmeleri yapılan tezini/sanatta yeterlik çalışmasını aynı jüri önünde yeniden savunur",
@@ -1572,17 +2791,32 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "24/2",
-                "alinti": "(2) Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
-              },
-              {
-                "kaynak": "uludag-yonetmelik",
-                "madde": "24/2-ğ",
-                "alinti": "ğ) Tez savunmasında düzeltme almış olup ilgili yönetim kurulu tarafından verilen ek süre sonunda (yüksek lisans için azami üç ay, doktora için azami altı ay) tezini ilgili enstitüye teslim etmemiş olmak."
+                "alinti": "Düzeltilmiş tezi jüri tarafından reddedilmiş olmak."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "40/9",
-                "alinti": "Bu süre sonuna kadar tezini düzeltip savunmayan ya da bu savunma sonunda da başarısız bulunarak tezi/sanatta yeterlik çalışması kabul edilmeyen öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Tezi/sanatta yeterlik çalışması hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde düzeltmeleri yapılan tezini/sanatta yeterlik çalışmasını aynı jüri önünde yeniden savunur."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/9",
+                "alinti": "Bu süre sonuna kadar tezini düzeltip savunmayan ya da bu savunma sonunda da başarısız bulunarak tezi/sanatta yeterlik çalışması kabul edilmeyen öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Doktora tezinin savunulmasından önce; düzeltme verilen tezlerde ise düzeltme sürecinden sonra öğrenci tezini tamamlayarak danışmanına sunar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Tez savunmasında düzeltme almış olup ilgili yönetim kurulu tarafından verilen ek süre sonunda (yüksek lisans için azami üç ay, doktora için azami altı ay) tezini ilgili enstitüye teslim etmemiş olmak."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Aşağıda belirtilen durumlarda öğrencinin enstitüyle ilişiği kesilir:"
               }
             ]
           }
@@ -1603,12 +2837,14 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "48/1",
-            "ozet": "Tezinizin ciltli bir kopyasını savunmaya giriş tarihinden itibaren bir ay içinde enstitüye teslim edersiniz. Teslim etmezseniz diploma alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
+            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli bir kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Talep ederseniz enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
-              "Tezinizin şekil yönünden uygun bulunması ve Senatonun belirlediği diğer mezuniyet koşulları da aranır.",
-              "Koşulları yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
-              "Diploma için ayrıca enstitüye pdf kopyayı, anabilim dalı başkanlığına jüri üyesi sayısı kadar ciltli tezi teslim etmeniz gerekir."
+              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
+              "Tezinizin şekil yönünden uygun bulunması ve Senatonun belirlediği diğer mezuniyet koşullarını sağlamanız da gerekir; koşulları enstitünüze sorun.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyetinize karar verilince tezinizin PDF kopyasını ve ilişik kesme belgelerini enstitüye teslim etmelisiniz.",
+              "Diploma için ayrıca jüri üyesi sayısı kadar ciltli tezi anabilim dalı başkanlığına vermeli ve diğer mezuniyet işlemlerini tamamlamalısınız.",
+              "Mezuniyet tarihiniz bir fıkraya göre imzalı tezin teslim edilip onaylandığı, ötekine göre tez sınavının yapıldığı gündür; enstitünüze sorun."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
@@ -1616,22 +2852,37 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Enstitü yönetim kurulunca, teslim süresi talep halinde en fazla bir ay daha uzatılabilir"
+                "alinti": "Senato tarafından belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla, tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden ve tezi/sanatta yeterlik çalışması şekil yönünden uygun bulunan öğrenciye diploma verilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Senato tarafından belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla, tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden ve tezi/sanatta yeterlik çalışması şekil yönünden uygun bulunan öğrenciye diploma verilir"
+                "alinti": "Enstitü yönetim kurulunca, teslim süresi talep halinde en fazla bir ay daha uzatılabilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/2",
-                "alinti": "tezin pdf formatında kayıtlı bir adet elektronik kopyasını ve ilişik kesme evraklarını enstitüye, ayrıca jüri üyesi sayısı kadar ciltlenmiş tez çalışmalarını enstitü anabilim/anasanat dalı başkanlığına teslim etmeleri"
+                "alinti": "Mezuniyetine karar verilen öğrenciler, tezin pdf formatında kayıtlı bir adet elektronik kopyasını ve ilişik kesme evraklarını enstitüye,"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/2",
+                "alinti": "ayrıca jüri üyesi sayısı kadar ciltlenmiş tez çalışmalarını enstitü anabilim/anasanat dalı başkanlığına teslim etmeleri ve diğer mezuniyet işlemlerini tamamlamaları hâlinde diploma almaya hak kazanırlar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/4",
+                "alinti": "Tezli yüksek lisans ve doktora programlarında mezuniyet tarihi, tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye teslim edilerek yönetim kurulu tarafından onaylandığı tarihtir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/5",
+                "alinti": "tezli yüksek lisans ve doktora programlarında mezuniyet tarihi, sanatta yeterlik çalışmasının kabul edildiği tez sınavı tarihidir."
               }
             ]
           }
@@ -1650,12 +2901,14 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "48/1",
-            "ozet": "Tezinizin ciltli bir kopyasını savunmaya giriş tarihinden itibaren bir ay içinde enstitüye teslim edersiniz. Teslim etmezseniz diploma alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
+            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli bir kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Talep ederseniz enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
-              "Tezinizin şekil yönünden uygun bulunması ve Senatonun belirlediği diğer mezuniyet koşulları da aranır.",
-              "Koşulları yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
-              "Diploma için ayrıca enstitüye pdf kopyayı, anabilim dalı başkanlığına jüri üyesi sayısı kadar ciltli tezi teslim etmeniz gerekir."
+              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
+              "Tezinizin şekil yönünden uygun bulunması ve Senatonun belirlediği diğer mezuniyet koşullarını sağlamanız da gerekir; koşulları enstitünüze sorun.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyetinize karar verilince tezinizin PDF kopyasını ve ilişik kesme belgelerini enstitüye teslim etmelisiniz.",
+              "Diploma için ayrıca jüri üyesi sayısı kadar ciltli tezi anabilim dalı başkanlığına vermeli ve diğer mezuniyet işlemlerini tamamlamalısınız.",
+              "Mezuniyet tarihiniz bir fıkraya göre imzalı tezin teslim edilip onaylandığı, ötekine göre tez sınavının yapıldığı gündür; enstitünüze sorun."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
@@ -1663,22 +2916,37 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Enstitü yönetim kurulunca, teslim süresi talep halinde en fazla bir ay daha uzatılabilir"
+                "alinti": "Senato tarafından belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla, tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden ve tezi/sanatta yeterlik çalışması şekil yönünden uygun bulunan öğrenciye diploma verilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Senato tarafından belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla, tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden ve tezi/sanatta yeterlik çalışması şekil yönünden uygun bulunan öğrenciye diploma verilir"
+                "alinti": "Enstitü yönetim kurulunca, teslim süresi talep halinde en fazla bir ay daha uzatılabilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/2",
-                "alinti": "tezin pdf formatında kayıtlı bir adet elektronik kopyasını ve ilişik kesme evraklarını enstitüye, ayrıca jüri üyesi sayısı kadar ciltlenmiş tez çalışmalarını enstitü anabilim/anasanat dalı başkanlığına teslim etmeleri"
+                "alinti": "Mezuniyetine karar verilen öğrenciler, tezin pdf formatında kayıtlı bir adet elektronik kopyasını ve ilişik kesme evraklarını enstitüye,"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/2",
+                "alinti": "ayrıca jüri üyesi sayısı kadar ciltlenmiş tez çalışmalarını enstitü anabilim/anasanat dalı başkanlığına teslim etmeleri ve diğer mezuniyet işlemlerini tamamlamaları hâlinde diploma almaya hak kazanırlar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/4",
+                "alinti": "Tezli yüksek lisans ve doktora programlarında mezuniyet tarihi, tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye teslim edilerek yönetim kurulu tarafından onaylandığı tarihtir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/5",
+                "alinti": "tezli yüksek lisans ve doktora programlarında mezuniyet tarihi, sanatta yeterlik çalışmasının kabul edildiği tez sınavı tarihidir."
               }
             ]
           }
@@ -1697,12 +2965,14 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "48/1",
-            "ozet": "Tezinizin ciltli bir kopyasını savunmaya giriş tarihinden itibaren bir ay içinde enstitüye teslim edersiniz. Teslim etmezseniz diploma alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
+            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli bir kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Talep ederseniz enstitü yönetim kurulu süreyi en fazla bir ay uzatabilir.",
-              "Tezinizin şekil yönünden uygun bulunması ve Senatonun belirlediği diğer mezuniyet koşulları da aranır.",
-              "Koşulları yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
-              "Diploma için ayrıca enstitüye pdf kopyayı, anabilim dalı başkanlığına jüri üyesi sayısı kadar ciltli tezi teslim etmeniz gerekir."
+              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
+              "Tezinizin şekil yönünden uygun bulunması ve Senatonun belirlediği diğer mezuniyet koşullarını sağlamanız da gerekir; koşulları enstitünüze sorun.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyetinize karar verilince tezinizin PDF kopyasını ve ilişik kesme belgelerini enstitüye teslim etmelisiniz.",
+              "Diploma için ayrıca jüri üyesi sayısı kadar ciltli tezi anabilim dalı başkanlığına vermeli ve diğer mezuniyet işlemlerini tamamlamalısınız.",
+              "Mezuniyet tarihiniz bir fıkraya göre imzalı tezin teslim edilip onaylandığı, ötekine göre tez sınavının yapıldığı gündür; enstitünüze sorun."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
@@ -1710,22 +2980,37 @@
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Enstitü yönetim kurulunca, teslim süresi talep halinde en fazla bir ay daha uzatılabilir"
+                "alinti": "Senato tarafından belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla, tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden ve tezi/sanatta yeterlik çalışması şekil yönünden uygun bulunan öğrenciye diploma verilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde öğrencinin enstitü ile ilişiği kesilir"
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde öğrencinin enstitü ile ilişiği kesilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/1",
-                "alinti": "Senato tarafından belirlenen mezuniyet için gerekli diğer koşulları da sağlamak kaydıyla, tezinin ciltlenmiş bir kopyasını tez savunma sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden ve tezi/sanatta yeterlik çalışması şekil yönünden uygun bulunan öğrenciye diploma verilir"
+                "alinti": "Enstitü yönetim kurulunca, teslim süresi talep halinde en fazla bir ay daha uzatılabilir."
               },
               {
                 "kaynak": "uludag-yonetmelik",
                 "madde": "48/2",
-                "alinti": "tezin pdf formatında kayıtlı bir adet elektronik kopyasını ve ilişik kesme evraklarını enstitüye, ayrıca jüri üyesi sayısı kadar ciltlenmiş tez çalışmalarını enstitü anabilim/anasanat dalı başkanlığına teslim etmeleri"
+                "alinti": "Mezuniyetine karar verilen öğrenciler, tezin pdf formatında kayıtlı bir adet elektronik kopyasını ve ilişik kesme evraklarını enstitüye,"
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/2",
+                "alinti": "ayrıca jüri üyesi sayısı kadar ciltlenmiş tez çalışmalarını enstitü anabilim/anasanat dalı başkanlığına teslim etmeleri ve diğer mezuniyet işlemlerini tamamlamaları hâlinde diploma almaya hak kazanırlar."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/4",
+                "alinti": "Tezli yüksek lisans ve doktora programlarında mezuniyet tarihi, tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye teslim edilerek yönetim kurulu tarafından onaylandığı tarihtir."
+              },
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "48/5",
+                "alinti": "tezli yüksek lisans ve doktora programlarında mezuniyet tarihi, sanatta yeterlik çalışmasının kabul edildiği tez sınavı tarihidir."
               }
             ]
           }
@@ -1746,8 +3031,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "6/1",
-            "ozet": "Tezinizin dili programınızın dilidir; Senato kararıyla farklı bir dilde de yazılabilir.",
-            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir"
+            "ozet": "Tezinizi programınızın dilinde yazarsınız; farklı bir dilde yazmak için Senato kararı gerekir.",
+            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "6/1",
+                "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir."
+              }
+            ]
           }
         ]
       },
@@ -1764,8 +3056,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "6/1",
-            "ozet": "Tezinizin dili programınızın dilidir; Senato kararıyla farklı bir dilde de yazılabilir.",
-            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir"
+            "ozet": "Tezinizi programınızın dilinde yazarsınız; farklı bir dilde yazmak için Senato kararı gerekir.",
+            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "6/1",
+                "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir."
+              }
+            ]
           }
         ]
       },
@@ -1782,8 +3081,15 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "6/1",
-            "ozet": "Tezinizin dili programınızın dilidir; Senato kararıyla farklı bir dilde de yazılabilir.",
-            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir"
+            "ozet": "Tezinizi programınızın dilinde yazarsınız; farklı bir dilde yazmak için Senato kararı gerekir.",
+            "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "6/1",
+                "alinti": "Tezin/sanat çalışmasının dili, program dilidir. Ancak Senato kararı ile farklı bir dilde tez/sanat çalışması yapılabilir."
+              }
+            ]
           }
         ]
       }
@@ -1816,8 +3122,19 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "22/1",
-            "ozet": "Haklı nedeniniz varsa kaydınız bir defada en çok iki yarıyıl dondurulabilir; toplam üst sınır ve azami süreye etkisi bu maddede yazmıyor.",
-            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir"
+            "ozet": "Haklı ve geçerli nedeniniz varsa enstitü yönetim kurulu kaydınızı bir defada en çok iki yarıyıl dondurabilir.",
+            "kosullar": [
+              "Hangi nedenlerin kabul edildiği Senato esaslarındadır; o metin okunmadı, enstitünüze sorun.",
+              "Toplam üst sınır ve dondurulan sürenin azami süreden sayılıp sayılmadığı bu maddede yazmıyor; enstitünüze sorun."
+            ],
+            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir."
+              }
+            ]
           }
         ]
       },
@@ -1834,8 +3151,19 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "22/1",
-            "ozet": "Haklı nedeniniz varsa kaydınız bir defada en çok iki yarıyıl dondurulabilir; toplam üst sınır ve azami süreye etkisi bu maddede yazmıyor.",
-            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir"
+            "ozet": "Haklı ve geçerli nedeniniz varsa enstitü yönetim kurulu kaydınızı bir defada en çok iki yarıyıl dondurabilir.",
+            "kosullar": [
+              "Hangi nedenlerin kabul edildiği Senato esaslarındadır; o metin okunmadı, enstitünüze sorun.",
+              "Toplam üst sınır ve dondurulan sürenin azami süreden sayılıp sayılmadığı bu maddede yazmıyor; enstitünüze sorun."
+            ],
+            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir."
+              }
+            ]
           }
         ]
       },
@@ -1852,8 +3180,19 @@
             "uygulanir": null,
             "kaynak": "uludag-yonetmelik",
             "madde": "22/1",
-            "ozet": "Haklı nedeniniz varsa kaydınız bir defada en çok iki yarıyıl dondurulabilir; toplam üst sınır ve azami süreye etkisi bu maddede yazmıyor.",
-            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir"
+            "ozet": "Haklı ve geçerli nedeniniz varsa enstitü yönetim kurulu kaydınızı bir defada en çok iki yarıyıl dondurabilir.",
+            "kosullar": [
+              "Hangi nedenlerin kabul edildiği Senato esaslarındadır; o metin okunmadı, enstitünüze sorun.",
+              "Toplam üst sınır ve dondurulan sürenin azami süreden sayılıp sayılmadığı bu maddede yazmıyor; enstitünüze sorun."
+            ],
+            "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir",
+            "dayanaklar": [
+              {
+                "kaynak": "uludag-yonetmelik",
+                "madde": "22/1",
+                "alinti": "Öğrencinin, Senato esaslarına göre haklı ve geçerli nedenlerinin varlığı halinde enstitü yönetim kurulunca kaydının bir defada en çok iki yarıyıl dondurulmasına karar verilebilir."
+              }
+            ]
           }
         ]
       }

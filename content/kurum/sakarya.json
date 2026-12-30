@@ -56,10 +56,14 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "24/2",
-            "ozet": "Kredili derslerinizi ve seminer dersinizi dört yarıyıl sonunda başarıyla tamamlamazsanız ya da bu sürede en az 2,50 ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+            "ozet": "Kredili derslerinizi ve seminer dersinizi dört yarıyıl içinde başarıyla tamamlamazsanız ya da bu sürede en az 2,50 genel not ortalamasını sağlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Tez aşamasına geçmek için de ortalamanız en az 2,50 olmalıdır.",
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Tez aşamasına geçmek için de genel not ortalamanız en az 2,50 olmalıdır.",
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Sınava girmezseniz GR, devamsız kalırsanız DZ notu alırsınız; ikisinin karşılığı da 0,00’dır.",
+              "49 ve altı puan FF, yani başarısızdır. Daha yüksek notlardan hangisinin dersi geçirdiği okunan metinde yazmıyor; enstitünüze sorun.",
+              "Dersten geçme koşulları, devam, ders tekrarı ve sınav notuna itiraz Senato esaslarına bağlıdır; oranları ve süreleri enstitünüze sorun.",
+              "Ortalamanızı yükseltmek için bir dersi yeniden alırsanız son notunuz geçerli olur."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 2.5,
@@ -79,6 +83,26 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "23/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Başarısız FF 0,00 49 ve altı"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Girmedi GR 0,00 0,00 Devamsız DZ 0,00 0,00"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/2",
+                "alinti": "(2) Lisansüstü programlarla ilgili devam, sınavdan başarılı sayılma koşulları, ders tekrarı, sınav notuna itiraz ve öğretim üyesinin sınav sonucunu düzeltmesi ile ilgili hususlar Senatonun belirlediği esaslara göre yürütülür."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "18/3",
+                "alinti": "(3) Genel ağırlıklı not ortalamasının yükseltilmesi amacıyla tekrar alınan derslerde son not geçerlidir."
               }
             ]
           }
@@ -97,9 +121,13 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "41/2",
-            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamalı ve en az 3,00 ortalama sağlamalısınız; biri bile eksik kalırsa ilişiğiniz kesilir.",
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamalı ve en az 3,00 genel not ortalaması sağlamalısınız. Bu ikisinden biri bile eksik kalırsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Sınava girmezseniz GR, devamsız kalırsanız DZ notu alırsınız; ikisinin karşılığı da 0,00’dır.",
+              "49 ve altı puan FF, yani başarısızdır. Daha yüksek notlardan hangisinin dersi geçirdiği okunan metinde yazmıyor; enstitünüze sorun.",
+              "Dersten geçme koşulları, devam, ders tekrarı ve sınav notuna itiraz Senato esaslarına bağlıdır; oranları ve süreleri enstitünüze sorun.",
+              "Ortalamanızı yükseltmek için bir dersi yeniden alırsanız son notunuz geçerli olur."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
@@ -114,6 +142,26 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "40/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Başarısız FF 0,00 49 ve altı"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Girmedi GR 0,00 0,00 Devamsız DZ 0,00 0,00"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/2",
+                "alinti": "(2) Lisansüstü programlarla ilgili devam, sınavdan başarılı sayılma koşulları, ders tekrarı, sınav notuna itiraz ve öğretim üyesinin sınav sonucunu düzeltmesi ile ilgili hususlar Senatonun belirlediği esaslara göre yürütülür."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "18/3",
+                "alinti": "(3) Genel ağırlıklı not ortalamasının yükseltilmesi amacıyla tekrar alınan derslerde son not geçerlidir."
               }
             ]
           }
@@ -132,9 +180,13 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "41/2",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamalı ve en az 3,00 ortalama sağlamalısınız; biri bile eksik kalırsa ilişiğiniz kesilir.",
+            "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok altı yarıyılda bitirmeli ve en az 3,00 genel not ortalaması sağlamalısınız. İkisinden biri bile eksik kalırsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Sınava girmezseniz GR, devamsız kalırsanız DZ notu alırsınız; ikisinin karşılığı da 0,00’dır.",
+              "49 ve altı puan FF, yani başarısızdır. Daha yüksek notlardan hangisinin dersi geçirdiği okunan metinde yazmıyor; enstitünüze sorun.",
+              "Dersten geçme koşulları, devam, ders tekrarı ve sınav notuna itiraz Senato esaslarına bağlıdır; oranları ve süreleri enstitünüze sorun.",
+              "Ortalamanızı yükseltmek için bir dersi yeniden alırsanız son notunuz geçerli olur."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
@@ -149,6 +201,26 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "40/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Başarısız FF 0,00 49 ve altı"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/1",
+                "alinti": "Girmedi GR 0,00 0,00 Devamsız DZ 0,00 0,00"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "17/2",
+                "alinti": "(2) Lisansüstü programlarla ilgili devam, sınavdan başarılı sayılma koşulları, ders tekrarı, sınav notuna itiraz ve öğretim üyesinin sınav sonucunu düzeltmesi ile ilgili hususlar Senatonun belirlediği esaslara göre yürütülür."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "18/3",
+                "alinti": "(3) Genel ağırlıklı not ortalamasının yükseltilmesi amacıyla tekrar alınan derslerde son not geçerlidir."
               }
             ]
           }
@@ -169,14 +241,63 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "24/1",
-            "ozet": "Programınızın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın dört yarıyıldır.",
-            "kosullar": ["Programı en erken üç yarıyılda tamamlayabilirsiniz."],
+            "ozet": "Programınızın süresi, bilimsel hazırlık hariç dört yarıyıldır; en çok altı yarıyılda bitirebilirsiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
+            "kosullar": [
+              "Programı en erken üç yarıyılda tamamlayabilirsiniz.",
+              "Güz ve bahar yarıyılları başında, akademik takvimdeki tarihlerde katkı payını ve/veya öğrenim ücretini ödemek zorundasınız.",
+              "Süresinde ödemezseniz ve enstitü yönetim kurulu mazeretinizi kabul etmezse o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
+              "Kayıt yenileme, ders değiştirme, muafiyet, kredi aktarma ve başka yerden ders alma işlemlerini takvimdeki sürede yapmalısınız; esasları enstitünüze sorun.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans bunun dışındadır.",
+              "Enstitünün internet sayfasındaki eğitim ve sınav ilanları size şahsen yapılmış sayılır; bu ilanları izlemelisiniz.",
+              "Size özel işlemler, kayıtta yazılı bildirdiğiniz posta ya da e-posta adresine tebliğ edilir; adresiniz değişirse bunu yazılı bildirmelisiniz.",
+              "Kaydınızı yazılı başvuruyla sildirebilirsiniz; ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
+            ],
             "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl",
             "dayanaklar": [
               {
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "24/3",
                 "alinti": "Tezli yüksek lisans programı en erken üç yarıyılda tamamlanabilir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "13/1",
+                "alinti": "(1) Lisansüstü programlara kayıt hakkı kazanan ve kayıtlı öğrenciler, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde, katkı payı ve/veya öğrenim ücretini ödemekle yükümlüdür. Süresi içinde katkı payı veya öğrenim ücretini ödemeyen ve mazeretleri ilgili enstitü yönetim kurulunca kabul edilmeyen öğrenciler o dönem için kayıt yaptıramaz ve öğrencilik haklarından yararlanamaz."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "14/1",
+                "alinti": "(1) Lisansüstü programlara kayıt hakkı elde eden adaylar ile öğrenimine devam eden öğrencilerin kayıt yenileme işlemleri, öğrencilerin kayıt yaptırdıkları ders ya da derslerin açılması durumu, ders değiştirme, kredi aktarma ve ders muafiyetleri, farklı üniversiteden/enstitüden ders alma durumları akademik takvimde belirlenen süre içinde Senatonun belirlediği esaslara göre yürütülür."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "59/1",
+                "alinti": "(1) Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "60/1",
+                "alinti": "(1) Eğitim-öğretim, sınavlar ve benzeri konularda ilgili enstitünün elektronik sayfasında yapılan ilanlar öğrencinin şahsına yapılmış sayılır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "a) Kendi isteği ile kaydını sildirmek istediğini yazılı olarak beyan etmesi"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "24/1",
+                "alinti": "olup, program en çok altı yarıyılda tamamlanır"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "60/1",
+                "alinti": "Öğrenci hakkındaki diğer bireysel işlemler, ilk kayıtta öğrenci tarafından yazılı olarak beyan edilen veya daha sonra yazılı bildirimle değiştirilen posta veya elektronik posta adresine yollanmak suretiyle tebliğ edilir."
               }
             ]
           }
@@ -195,8 +316,59 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "41/1",
-            "ozet": "Programınızın süresi, bilimsel hazırlık hariç, kayıt yaptırıp yaptırmadığınıza bakılmaksızın sekiz yarıyıldır.",
-            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için sekiz yarıyıl olup azami tamamlama süresi on iki; lisans derecesi ile kabul edilenler için on yarıyıl"
+            "ozet": "Programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; en çok on iki yarıyılda bitirebilirsiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
+            "kosullar": [
+              "Güz ve bahar yarıyılları başında, akademik takvimdeki tarihlerde katkı payını ve/veya öğrenim ücretini ödemek zorundasınız.",
+              "Süresinde ödemezseniz ve enstitü yönetim kurulu mazeretinizi kabul etmezse o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
+              "Kayıt yenileme, ders değiştirme, muafiyet, kredi aktarma ve başka yerden ders alma işlemlerini takvimdeki sürede yapmalısınız; esasları enstitünüze sorun.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans bunun dışındadır.",
+              "Enstitünün internet sayfasındaki eğitim ve sınav ilanları size şahsen yapılmış sayılır; bu ilanları izlemelisiniz.",
+              "Size özel işlemler, kayıtta yazılı bildirdiğiniz posta ya da e-posta adresine tebliğ edilir; adresiniz değişirse bunu yazılı bildirmelisiniz.",
+              "Kaydınızı yazılı başvuruyla sildirebilirsiniz; ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
+            ],
+            "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için sekiz yarıyıl olup azami tamamlama süresi on iki; lisans derecesi ile kabul edilenler için on yarıyıl",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "13/1",
+                "alinti": "(1) Lisansüstü programlara kayıt hakkı kazanan ve kayıtlı öğrenciler, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde, katkı payı ve/veya öğrenim ücretini ödemekle yükümlüdür. Süresi içinde katkı payı veya öğrenim ücretini ödemeyen ve mazeretleri ilgili enstitü yönetim kurulunca kabul edilmeyen öğrenciler o dönem için kayıt yaptıramaz ve öğrencilik haklarından yararlanamaz."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "14/1",
+                "alinti": "(1) Lisansüstü programlara kayıt hakkı elde eden adaylar ile öğrenimine devam eden öğrencilerin kayıt yenileme işlemleri, öğrencilerin kayıt yaptırdıkları ders ya da derslerin açılması durumu, ders değiştirme, kredi aktarma ve ders muafiyetleri, farklı üniversiteden/enstitüden ders alma durumları akademik takvimde belirlenen süre içinde Senatonun belirlediği esaslara göre yürütülür."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "59/1",
+                "alinti": "(1) Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "60/1",
+                "alinti": "(1) Eğitim-öğretim, sınavlar ve benzeri konularda ilgili enstitünün elektronik sayfasında yapılan ilanlar öğrencinin şahsına yapılmış sayılır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "a) Kendi isteği ile kaydını sildirmek istediğini yazılı olarak beyan etmesi"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "41/1",
+                "alinti": "(1) Doktora programı, bilimsel hazırlıkta geçen süre hariç kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "60/1",
+                "alinti": "Öğrenci hakkındaki diğer bireysel işlemler, ilk kayıtta öğrenci tarafından yazılı olarak beyan edilen veya daha sonra yazılı bildirimle değiştirilen posta veya elektronik posta adresine yollanmak suretiyle tebliğ edilir."
+              }
+            ]
           }
         ]
       },
@@ -213,8 +385,59 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "41/1",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz programınızın süresi, bilimsel hazırlık hariç, on yarıyıldır.",
-            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır"
+            "ozet": "Lisans derecesiyle kabul edildiyseniz programınızın süresi, bilimsel hazırlık hariç on yarıyıldır; en çok on dört yarıyılda bitirebilirsiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
+            "kosullar": [
+              "Güz ve bahar yarıyılları başında, akademik takvimdeki tarihlerde katkı payını ve/veya öğrenim ücretini ödemek zorundasınız.",
+              "Süresinde ödemezseniz ve enstitü yönetim kurulu mazeretinizi kabul etmezse o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
+              "Kayıt yenileme, ders değiştirme, muafiyet, kredi aktarma ve başka yerden ders alma işlemlerini takvimdeki sürede yapmalısınız; esasları enstitünüze sorun.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans bunun dışındadır.",
+              "Enstitünün internet sayfasındaki eğitim ve sınav ilanları size şahsen yapılmış sayılır; bu ilanları izlemelisiniz.",
+              "Size özel işlemler, kayıtta yazılı bildirdiğiniz posta ya da e-posta adresine tebliğ edilir; adresiniz değişirse bunu yazılı bildirmelisiniz.",
+              "Kaydınızı yazılı başvuruyla sildirebilirsiniz; ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
+            ],
+            "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "13/1",
+                "alinti": "(1) Lisansüstü programlara kayıt hakkı kazanan ve kayıtlı öğrenciler, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde, katkı payı ve/veya öğrenim ücretini ödemekle yükümlüdür. Süresi içinde katkı payı veya öğrenim ücretini ödemeyen ve mazeretleri ilgili enstitü yönetim kurulunca kabul edilmeyen öğrenciler o dönem için kayıt yaptıramaz ve öğrencilik haklarından yararlanamaz."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "14/1",
+                "alinti": "(1) Lisansüstü programlara kayıt hakkı elde eden adaylar ile öğrenimine devam eden öğrencilerin kayıt yenileme işlemleri, öğrencilerin kayıt yaptırdıkları ders ya da derslerin açılması durumu, ders değiştirme, kredi aktarma ve ders muafiyetleri, farklı üniversiteden/enstitüden ders alma durumları akademik takvimde belirlenen süre içinde Senatonun belirlediği esaslara göre yürütülür."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "59/1",
+                "alinti": "(1) Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "60/1",
+                "alinti": "(1) Eğitim-öğretim, sınavlar ve benzeri konularda ilgili enstitünün elektronik sayfasında yapılan ilanlar öğrencinin şahsına yapılmış sayılır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "a) Kendi isteği ile kaydını sildirmek istediğini yazılı olarak beyan etmesi"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "41/1",
+                "alinti": "(1) Doktora programı, bilimsel hazırlıkta geçen süre hariç kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "60/1",
+                "alinti": "Öğrenci hakkındaki diğer bireysel işlemler, ilk kayıtta öğrenci tarafından yazılı olarak beyan edilen veya daha sonra yazılı bildirimle değiştirilen posta veya elektronik posta adresine yollanmak suretiyle tebliğ edilir."
+              }
+            ]
           }
         ]
       }
@@ -235,8 +458,10 @@
             "madde": "24/1",
             "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız. Bu sürede tez çalışmanızda başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır. Süre, programınızın derslerinin verildiği dönemden başlar.",
+              "Bilimsel hazırlığa alındıysanız hazırlıkta geçen süre bu süreden sayılmaz.",
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Başarısız olup programı bu sürede tamamlayamadığınız için kaydınız silinirse ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır",
@@ -255,6 +480,11 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "23/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "c) Öğrencinin ders ve tez dönemlerinde başarısız olması ve azami süreler içerisinde programları tamamlayamaması, durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
               }
             ]
           },
@@ -272,10 +502,12 @@
             },
             "kaynak": "sakarya-yonetmelik",
             "madde": "24/1",
-            "ozet": "2016-2017 eğitim-öğretim yılından önce kaydolduysanız altı yarıyıllık azami süreniz o yılın başından sayılır. Bu sürede tezinizde başarısız olur ya da savunmaya girmezseniz ilişiğiniz kesilir.",
+            "ozet": "2016-2017 eğitim-öğretim yılından önce kaydolduysanız altı yarıyıllık azami süreniz o yılın başından sayılır. Bu sürede tezinizde başarısız olursanız ya da savunmaya girmezseniz ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır. Süre, programınızın derslerinin verildiği dönemden başlar.",
+              "Bilimsel hazırlığa alındıysanız hazırlıkta geçen süre bu süreden sayılmaz.",
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Başarısız olup programı bu sürede tamamlayamadığınız için kaydınız silinirse ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır",
@@ -299,6 +531,11 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "23/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "c) Öğrencinin ders ve tez dönemlerinde başarısız olması ve azami süreler içerisinde programları tamamlayamaması, durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
               }
             ]
           }
@@ -319,8 +556,10 @@
             "madde": "41/1",
             "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır. Süre, programınızın derslerinin verildiği dönemden başlar.",
+              "Bilimsel hazırlığa alındıysanız hazırlıkta geçen süre bu süreden sayılmaz.",
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Başarısız olup programı bu sürede tamamlayamadığınız için kaydınız silinirse ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için sekiz yarıyıl olup azami tamamlama süresi on iki; lisans derecesi ile kabul edilenler için on yarıyıl",
@@ -339,6 +578,11 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "40/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "c) Öğrencinin ders ve tez dönemlerinde başarısız olması ve azami süreler içerisinde programları tamamlayamaması, durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
               }
             ]
           },
@@ -358,8 +602,10 @@
             "madde": "41/1",
             "ozet": "2016-2017 eğitim-öğretim yılından önce kaydolduysanız on iki yarıyıllık azami süreniz o yılın başından sayılır. Tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır. Süre, programınızın derslerinin verildiği dönemden başlar.",
+              "Bilimsel hazırlığa alındıysanız hazırlıkta geçen süre bu süreden sayılmaz.",
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Başarısız olup programı bu sürede tamamlayamadığınız için kaydınız silinirse ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için sekiz yarıyıl olup azami tamamlama süresi on iki; lisans derecesi ile kabul edilenler için on yarıyıl",
@@ -383,6 +629,11 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "40/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "c) Öğrencinin ders ve tez dönemlerinde başarısız olması ve azami süreler içerisinde programları tamamlayamaması, durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
               }
             ]
           }
@@ -403,8 +654,10 @@
             "madde": "41/1",
             "ozet": "Lisans derecesiyle kabul edildiyseniz programınızı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır. Süre, programınızın derslerinin verildiği dönemden başlar.",
+              "Bilimsel hazırlığa alındıysanız hazırlıkta geçen süre bu süreden sayılmaz.",
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Başarısız olup programı bu sürede tamamlayamadığınız için kaydınız silinirse ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
@@ -423,6 +676,11 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "40/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "c) Öğrencinin ders ve tez dönemlerinde başarısız olması ve azami süreler içerisinde programları tamamlayamaması, durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
               }
             ]
           },
@@ -442,8 +700,10 @@
             "madde": "41/1",
             "ozet": "Lisans derecesiyle ve 2016-2017 eğitim-öğretim yılından önce girdiyseniz on dört yarıyıllık azami süreniz o yılın başından sayılır. Tezinizi bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır, bilimsel hazırlık sayılmaz.",
-              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir."
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır. Süre, programınızın derslerinin verildiği dönemden başlar.",
+              "Bilimsel hazırlığa alındıysanız hazırlıkta geçen süre bu süreden sayılmaz.",
+              "Uzmanlık alan dersinden üst üste iki ya da aralıklı üç kez başarısız olursanız da ilişiğiniz kesilir.",
+              "Başarısız olup programı bu sürede tamamlayamadığınız için kaydınız silinirse ödediğiniz katkı payı ve öğrenim ücretleri geri verilmez."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
@@ -467,6 +727,11 @@
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "40/2",
                 "alinti": "Uzmanlık alan dersinden iki kez üst üste veya aralıklı üç kez başarısız olan öğrencinin enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "19/1",
+                "alinti": "c) Öğrencinin ders ve tez dönemlerinde başarısız olması ve azami süreler içerisinde programları tamamlayamaması, durumunda EYK kararıyla kaydı silinir ve ödemiş olduğu katkı payı ve öğrenim ücretleri iade edilmez."
               }
             ]
           }
@@ -476,15 +741,36 @@
     "danismanAtama": {
       "yl": {
         "durum": "okunmadi",
-        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (15/1). O karar okunmadı; enstitünüze sorun."
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (15/1). O karar okunmadı; enstitünüze sorun. Ortak danışman atanması ve danışman değişikliği de aynı esaslara bağlıdır.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "15/1",
+            "alinti": "(1) Danışman belirleme, ortak danışman atama ve danışman/proje danışmanı değişikliğiyle ilgili hususlar Senatonun belirlediği esaslara göre uygulanır."
+          }
+        ]
       },
       "dr": {
         "durum": "okunmadi",
-        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (15/1). O karar okunmadı; enstitünüze sorun."
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (15/1). O karar okunmadı; enstitünüze sorun. Ortak danışman atanması ve danışman değişikliği de aynı esaslara bağlıdır.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "15/1",
+            "alinti": "(1) Danışman belirleme, ortak danışman atama ve danışman/proje danışmanı değişikliğiyle ilgili hususlar Senatonun belirlediği esaslara göre uygulanır."
+          }
+        ]
       },
       "drl": {
         "durum": "okunmadi",
-        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (15/1). O karar okunmadı; enstitünüze sorun."
+        "neden": "Metin bu konuyu başka bir karara bırakıyor: Senato (15/1). O karar okunmadı; enstitünüze sorun. Ortak danışman atanması ve danışman değişikliği de aynı esaslara bağlıdır.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "15/1",
+            "alinti": "(1) Danışman belirleme, ortak danışman atama ve danışman/proje danışmanı değişikliğiyle ilgili hususlar Senatonun belirlediği esaslara göre uygulanır."
+          }
+        ]
       }
     },
     "tezKonusu": {
@@ -501,9 +787,13 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "25/1",
-            "ozet": "Danışmanınızla belirlediğiniz tez konusunu tez öneri formuyla en geç ikinci yarıyıl sonuna kadar anabilim dalı başkanlığına teslim etmelisiniz.",
+            "ozet": "Danışmanınızla belirlediğiniz tez konusunu tez öneri formuna yazıp en geç ikinci yarıyıl sonuna kadar anabilim dalı başkanlığına teslim etmelisiniz.",
             "kosullar": [
-              "Tez konusunu dönem içinde önerir ya da değiştirirseniz tezinizi en erken bir sonraki dönemde teslim edebilirsiniz."
+              "Önerdiğiniz konu, enstitü yönetim kurulunun kararıyla kesinleşir.",
+              "Konunuzu değiştirmek için danışmanınızın onayladığı tez öneri formunu akademik takvimdeki sürede anabilim dalı başkanlığına teslim etmelisiniz.",
+              "Konu değişikliği de enstitü yönetim kurulunun kararıyla kesinleşir.",
+              "Konuyu takvimdeki sürede önerir ya da değiştirirseniz tezinizi, enstitü yönetim kurulu kararından sonra en erken o dönemin sonunda teslim edebilirsiniz.",
+              "Konuyu dönem içinde önerir ya da değiştirirseniz tezinizi en erken bir sonraki dönemde teslim edebilirsiniz."
             ],
             "alinti": "(1) Öğrencinin en geç ikinci yarıyıl sonuna kadar danışman ile belirlediği tez konusunu tez öneri formuna yazarak EABD/EASD başkanlığına teslim etmesi gerekir",
             "dayanaklar": [
@@ -511,24 +801,70 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "25/4",
                 "alinti": "Dönem içerisinde tez konusu öneren veya değiştiren öğrenciler en erken takip eden dönemde tezini teslim edebilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "25/1",
+                "alinti": "Bölüm kurulu kararı ile ilgili enstitüye iletilen tez önerisi EYK kararı ile kesinleşir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "25/2",
+                "alinti": "(2) Tez konusu değişikliği için akademik takvimde belirtilen sürede danışmanın onayını taşıyan tez öneri formunu öğrencinin EABD/EASD başkanlığına teslim etmesi gerekir. Bölüm kurulu kararı ile ilgili enstitüye iletilen tez konusu değişikliği EYK kararı ile kesinleşir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "25/3",
+                "alinti": "(3) Akademik takvimde belirtilen süreler içerisinde tez konusu öneren veya değiştiren öğrenci, öğrenim süresi içinde EYK karar tarihinden itibaren en erken ilgili dönem sonunda tezini teslim edebilir."
               }
             ]
           }
         ]
       },
       "dr": {
-        "durum": "metinde-yok",
-        "bakilan": ["sakarya-yonetmelik", "sakarya-degisiklik-2019-05-31"]
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktorada tez konusu için ayrı bir süre yazmıyor; konunuz, tez öneriniz kabul edilince enstitü yönetim kurulunun kararıyla onaylanır (44/6). İzleme sınavlarında konunuz değişirse kurul kararından itibaren en geç altı ay içinde yeniden öneri savunmasına girmelisiniz (45/8).",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "44/6",
+            "alinti": "(6) Tez önerisinin kabul edilmesi durumunda tez konusu, EYK kararı ile onaylanır."
+          },
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "45/8",
+            "alinti": "(8) Tez önerisi savunma sınavı sonucunda tez konusu kabul edilen, ancak takip eden tez izleme sınavları sonucunda tez konusu değişikliğinin söz konusu olduğu hallerde, komite konuya ilişkin bir rapor hazırlar ve enstitüye sunar. EYK tarafından incelenen rapor uygun görüldüğü takdirde EYK kararı tarihi itibari ile en geç altı ay içerisinde öğrenci tez önerisi savunma sınavına girer."
+          }
+        ]
       },
       "drl": {
-        "durum": "metinde-yok",
-        "bakilan": ["sakarya-yonetmelik", "sakarya-degisiklik-2019-05-31"]
+        "durum": "belirsiz",
+        "neden": "Yönetmelik doktorada tez konusu için ayrı bir süre yazmıyor; konunuz, tez öneriniz kabul edilince enstitü yönetim kurulunun kararıyla onaylanır (44/6). İzleme sınavlarında konunuz değişirse kurul kararından itibaren en geç altı ay içinde yeniden öneri savunmasına girmelisiniz (45/8).",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "44/6",
+            "alinti": "(6) Tez önerisinin kabul edilmesi durumunda tez konusu, EYK kararı ile onaylanır."
+          },
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "45/8",
+            "alinti": "(8) Tez önerisi savunma sınavı sonucunda tez konusu kabul edilen, ancak takip eden tez izleme sınavları sonucunda tez konusu değişikliğinin söz konusu olduğu hallerde, komite konuya ilişkin bir rapor hazırlar ve enstitüye sunar. EYK tarafından incelenen rapor uygun görüldüğü takdirde EYK kararı tarihi itibari ile en geç altı ay içerisinde öğrenci tez önerisi savunma sınavına girer."
+          }
+        ]
       }
     },
     "tezOnerisi": {
       "yl": {
         "durum": "belirsiz",
-        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın."
+        "neden": "Metin yüksek lisansta öneri savunması saymaz; tez öneri formunun ikinci yarıyıl sonuna kadar teslimini ister (25/1). Süre için tez konusu satırına bakın.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "25/1",
+            "alinti": "Öğrencinin en geç ikinci yarıyıl sonuna kadar danışman ile belirlediği tez konusunu tez öneri formuna yazarak EABD/EASD başkanlığına teslim etmesi gerekir."
+          }
+        ]
       },
       "dr": {
         "durum": "var",
@@ -543,11 +879,16 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "44/1",
-            "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunursunuz. Öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
+            "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
-              "Kabul edilmiş bir mazeretiniz olmadan raporu süresinde sunmaz ya da sınava girmezseniz öneriniz reddedilmiş sayılır.",
-              "Öneriniz reddedilirse aynı danışmanla en geç üç ay, farklı danışmanla en geç altı ay içinde yeniden sınava girersiniz.",
-              "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine dağıtmanız gerekir."
+              "Öneriniz araştırmanızın amacını, yöntemini ve çalışma planını içermelidir.",
+              "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız.",
+              "Kabul edilmiş bir mazeretiniz olmadan raporu süresinde sunmazsanız ya da sınava girmezseniz öneriniz reddedilmiş sayılır.",
+              "Öneriniz reddedilirse aynı danışmanla en geç üç ay, farklı danışmanla en geç altı ay içinde yeniden savunmaya girmelisiniz.",
+              "Öneriniz kabul edilirse tez konunuz enstitü yönetim kurulunun kararıyla onaylanır.",
+              "Kabulden sonra izleme sınavlarında konunuz değişirse, enstitü yönetim kurulu kararından itibaren en geç altı ay içinde yeniden öneri savunmasına girmelisiniz.",
+              "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; bunlardan biri yeter.",
+              "Altı aydan fazla yurt dışında bulunmanız gerekiyorsa sınava enstitünün çevrim içi sistemi üzerinden katılabilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, sınav tarihini takip eden en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur",
@@ -571,6 +912,26 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "44/2",
                 "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/8",
+                "alinti": "(8) Tez önerisi savunma sınavı sonucunda tez konusu kabul edilen, ancak takip eden tez izleme sınavları sonucunda tez konusu değişikliğinin söz konusu olduğu hallerde, komite konuya ilişkin bir rapor hazırlar ve enstitüye sunar. EYK tarafından incelenen rapor uygun görüldüğü takdirde EYK kararı tarihi itibari ile en geç altı ay içerisinde öğrenci tez önerisi savunma sınavına girer."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "44/6",
+                "alinti": "(6) Tez önerisinin kabul edilmesi durumunda tez konusu, EYK kararı ile onaylanır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "38/2",
+                "alinti": "(2) Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden birini yerine getirmesi gerekir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "44/9",
+                "alinti": "altı aydan fazla yurt dışında bulunması gereken öğrenci sınava enstitü tarafından oluşturulan interaktif sistem üzerinden katılabilir."
               }
             ]
           }
@@ -589,11 +950,16 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "44/1",
-            "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunursunuz. Öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
+            "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
-              "Kabul edilmiş bir mazeretiniz olmadan raporu süresinde sunmaz ya da sınava girmezseniz öneriniz reddedilmiş sayılır.",
-              "Öneriniz reddedilirse aynı danışmanla en geç üç ay, farklı danışmanla en geç altı ay içinde yeniden sınava girersiniz.",
-              "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine dağıtmanız gerekir."
+              "Öneriniz araştırmanızın amacını, yöntemini ve çalışma planını içermelidir.",
+              "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız.",
+              "Kabul edilmiş bir mazeretiniz olmadan raporu süresinde sunmazsanız ya da sınava girmezseniz öneriniz reddedilmiş sayılır.",
+              "Öneriniz reddedilirse aynı danışmanla en geç üç ay, farklı danışmanla en geç altı ay içinde yeniden savunmaya girmelisiniz.",
+              "Öneriniz kabul edilirse tez konunuz enstitü yönetim kurulunun kararıyla onaylanır.",
+              "Kabulden sonra izleme sınavlarında konunuz değişirse, enstitü yönetim kurulu kararından itibaren en geç altı ay içinde yeniden öneri savunmasına girmelisiniz.",
+              "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; bunlardan biri yeter.",
+              "Altı aydan fazla yurt dışında bulunmanız gerekiyorsa sınava enstitünün çevrim içi sistemi üzerinden katılabilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, sınav tarihini takip eden en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez önerisini tez izleme komitesi önünde sözlü olarak savunur",
@@ -617,6 +983,26 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "44/2",
                 "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/8",
+                "alinti": "(8) Tez önerisi savunma sınavı sonucunda tez konusu kabul edilen, ancak takip eden tez izleme sınavları sonucunda tez konusu değişikliğinin söz konusu olduğu hallerde, komite konuya ilişkin bir rapor hazırlar ve enstitüye sunar. EYK tarafından incelenen rapor uygun görüldüğü takdirde EYK kararı tarihi itibari ile en geç altı ay içerisinde öğrenci tez önerisi savunma sınavına girer."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "44/6",
+                "alinti": "(6) Tez önerisinin kabul edilmesi durumunda tez konusu, EYK kararı ile onaylanır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "38/2",
+                "alinti": "(2) Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden birini yerine getirmesi gerekir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "44/9",
+                "alinti": "altı aydan fazla yurt dışında bulunması gereken öğrenci sınava enstitü tarafından oluşturulan interaktif sistem üzerinden katılabilir."
               }
             ]
           }
@@ -638,7 +1024,9 @@
             "kaynak": "sakarya-yonetmelik",
             "madde": "24/2",
             "ozet": "Seminer dersi zorunludur; en geç dört yarıyıl sonunda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
-            "kosullar": ["Seminer başarılı ya da başarısız olarak değerlendirilir, ortalamaya katılmaz."],
+            "kosullar": [
+              "Seminer, uzmanlık alan dersi ve tez çalışması başarılı ya da başarısız olarak değerlendirilir; genel not ortalamanıza katılmaz."
+            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(2) Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan",
             "dayanaklar": [
@@ -735,8 +1123,25 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "22/1",
-            "ozet": "Seminer dersi, uzmanlık alan dersi ve tez dışında en az sekiz ders almalısınız.",
-            "alinti": "(1) Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur"
+            "ozet": "Seminer, uzmanlık alan dersi ve tez dışında, anabilim dalı başkanlığının belirlediği zorunlu ve seçmeli derslerden en az sekiz ders almalısınız.",
+            "kosullar": [
+              "Uzmanlık alan dersini her yarıyıl almak zorundasınız.",
+              "En çok iki dersinizi, lisansta almadığınız lisans derslerinden seçebilirsiniz; danışmanınızın onayı ve enstitü yönetim kurulunun kararı gerekir.",
+              "Lisans eğitiminizde aldığınız dersler, yüksek lisans ders yükünüze ve kredinize sayılmaz."
+            ],
+            "alinti": "(1) Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "22/2",
+                "alinti": "(2) Öğrencinin alacağı derslerin en çok iki tanesi lisans öğrenimi sırasında alınmamış olması koşulu ve danışman onayı ve EYK kararı ile lisans derslerinden seçilebilir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "22/3",
+                "alinti": "(3) Öğrencinin lisans eğitimi sırasında almış olduğu dersler üst öğreniminde ders yüküne ve kredisine sayılmaz."
+              }
+            ]
           }
         ]
       },
@@ -753,8 +1158,19 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "39/1",
-            "ozet": "Seminer dersi, uzmanlık alan dersi ve tez dışında en az sekiz ders almalısınız.",
-            "alinti": "(1) Doktora programı; yüksek lisans derecesi ile kabul edilmiş öğrenciler için 240 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur"
+            "ozet": "Seminer, uzmanlık alan dersi ve tez dışında, anabilim dalı başkanlığının belirlediği zorunlu ve seçmeli derslerden en az sekiz ders almalısınız.",
+            "kosullar": [
+              "Uzmanlık alan dersini her yarıyıl almak zorundasınız.",
+              "Lisans ve yüksek lisans eğitiminizde aldığınız dersler, doktora ders yükünüze ve kredinize sayılmaz."
+            ],
+            "alinti": "(1) Doktora programı; yüksek lisans derecesi ile kabul edilmiş öğrenciler için 240 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "39/3",
+                "alinti": "(3) Öğrencinin lisans ve yüksek lisans eğitimi sırasında almış olduğu dersler üst öğreniminde ders yüküne ve kredisine sayılmaz."
+              }
+            ]
           }
         ]
       },
@@ -771,8 +1187,19 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "39/2",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz seminer dersi, uzmanlık alan dersi ve tez dışında en az on altı ders almalısınız.",
-            "alinti": "(2) Lisans derecesi ile kabul edilmiş öğrenciler için 300 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü en az on altı ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur"
+            "ozet": "Lisans derecesiyle kabul edildiyseniz seminer, uzmanlık alan dersi ve tez dışında, anabilim dalı başkanlığının belirlediği en az on altı ders almalısınız.",
+            "kosullar": [
+              "Uzmanlık alan dersini her yarıyıl almak zorundasınız.",
+              "Lisans ve yüksek lisans eğitiminizde aldığınız dersler, doktora ders yükünüze ve kredinize sayılmaz."
+            ],
+            "alinti": "(2) Lisans derecesi ile kabul edilmiş öğrenciler için 300 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü en az on altı ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "39/3",
+                "alinti": "(3) Öğrencinin lisans ve yüksek lisans eğitimi sırasında almış olduğu dersler üst öğreniminde ders yüküne ve kredisine sayılmaz."
+              }
+            ]
           }
         ]
       }
@@ -791,7 +1218,8 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "22/1",
-            "ozet": "Programınız en az 120 AKTS kredisinden oluşur.",
+            "ozet": "Mezun olmak için en az 120 AKTS kredisi tamamlamalısınız.",
+            "kosullar": ["Bu krediye dersler, seminer, uzmanlık alan dersi ve tez çalışması dahildir."],
             "alinti": "(1) Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur"
           }
         ]
@@ -809,7 +1237,10 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "39/1",
-            "ozet": "Programınız en az 240 AKTS kredisinden oluşur.",
+            "ozet": "Mezun olmak için en az 240 AKTS kredisi tamamlamalısınız.",
+            "kosullar": [
+              "Bu krediye dersler, seminer, uzmanlık alan dersi, yeterlik sınavı ve tez çalışması dahildir."
+            ],
             "alinti": "(1) Doktora programı; yüksek lisans derecesi ile kabul edilmiş öğrenciler için 240 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur"
           }
         ]
@@ -827,7 +1258,10 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "39/2",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz programınız en az 300 AKTS kredisinden oluşur.",
+            "ozet": "Lisans derecesiyle kabul edildiyseniz mezun olmak için en az 300 AKTS kredisi tamamlamalısınız.",
+            "kosullar": [
+              "Bu krediye dersler, seminer, uzmanlık alan dersi, yeterlik sınavı ve tez çalışması dahildir."
+            ],
             "alinti": "(2) Lisans derecesi ile kabul edilmiş öğrenciler için 300 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü en az on altı ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur"
           }
         ]
@@ -851,12 +1285,15 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "42/3",
-            "ozet": "Yeterlik sınavına en az 3,00 ortalamayla, en geç beşinci yarıyılın sonuna kadar girmelisiniz. Girmez, ortalamayı sağlayamaz ya da ikinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
+            "ozet": "Yeterlik sınavına en az 3,00 genel not ortalamasıyla, en geç beşinci yarıyılın sonuna kadar girmelisiniz. Girmezseniz, ortalamayı sağlayamazsanız ya da ikinci kez başarısız olursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmanız gerekir.",
-              "Başarılı sayılmak için yazılı ve sözlü sınavların her birinden 100 üzerinden en az 75 puan almanız gerekir.",
-              "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; bu sınava girmezseniz de ilişiğiniz kesilir.",
-              "Sınava akademik takvimdeki tarihlerde başvurmanız gerekir; geç başvuru değerlendirilmez."
+              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
+              "Sınavlar yılda iki kez, Mart-Nisan ve Ekim-Kasım aylarında yapılır.",
+              "Güz ve bahar yarıyılları başında, akademik takvimdeki tarihlerde enstitüye başvurmalısınız; bu tarihler dışındaki başvurular değerlendirilmez.",
+              "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıyı geçerseniz alınırsınız. Her ikisinden de 100 üzerinden en az 75 puan almalısınız.",
+              "Başarısız olduğunuz bölümden bir sonraki yarıyılda aynı jüri önünde yeniden sınava alınırsınız.",
+              "Bu ikinci sınava girmezseniz ya da başarısız olursanız, kaydınızı yenilemiş olsanız da olmasanız da ilişiğiniz kesilir.",
+              "Tarihi danışmanınız belirler, yedi gün önce enstitüye bildirir. İlan edilmeden ya da ilandakinden farklı tarih veya salonda yapılan sınav tekrarlanır."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
@@ -896,6 +1333,26 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "42/4",
                 "alinti": "Belirlenen tarih dışında yapılan başvurular değerlendirmeye alınmaz"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "42/2",
+                "alinti": "(2) Derslerini başarı ile tamamlayan öğrencilerin yeterlik sınavları Mart-Nisan ve Ekim-Kasım aylarında olmak üzere yılda iki kez yapılır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "42/4",
+                "alinti": "(4) Yeterlik sınavına girmek isteyen öğrenci, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde yeterlik sınavı başvurusunu ilgili enstitüye yapar."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "42/7",
+                "alinti": "(7) Doktora yeterlik sınavı, yazılı ve sözlü olarak iki bölüm halinde yapılır. Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "42/8",
+                "alinti": "(8) Yeterlik sınavı tarihi danışman tarafından belirlenerek, ilan edilmek üzere sınav tarihinden yedi gün önce yazılı olarak enstitüye bildirilir. Sınav, enstitü tarafından belirlenen salonda ve ilan edilen tarihte dinleyiciye açık olarak yapılır. Sınav tarihi ve salonu ilan edilmeden yapılan ve enstitü tarafından ilan edilen tarih ve salonda yapılmayan sınav tekrarlanır."
               }
             ]
           }
@@ -914,12 +1371,15 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "42/3",
-            "ozet": "Lisans derecesiyle girdiyseniz yeterlik sınavına en az 3,00 ortalamayla, en geç yedinci yarıyılın sonuna kadar girmelisiniz. Girmez, ortalamayı sağlayamaz ya da ikinci kez başarısız olursanız ilişiğiniz kesilir.",
+            "ozet": "Lisans derecesiyle girdiyseniz yeterliğe en az 3,00 genel not ortalamasıyla, en geç yedinci yarıyılın sonuna kadar girmelisiniz. Girmez, ortalamayı tutturamaz ya da ikinci kez kalırsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmanız gerekir.",
-              "Başarılı sayılmak için yazılı ve sözlü sınavların her birinden 100 üzerinden en az 75 puan almanız gerekir.",
-              "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; bu sınava girmezseniz de ilişiğiniz kesilir.",
-              "Sınava akademik takvimdeki tarihlerde başvurmanız gerekir; geç başvuru değerlendirilmez."
+              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
+              "Sınavlar yılda iki kez, Mart-Nisan ve Ekim-Kasım aylarında yapılır.",
+              "Güz ve bahar yarıyılları başında, akademik takvimdeki tarihlerde enstitüye başvurmalısınız; bu tarihler dışındaki başvurular değerlendirilmez.",
+              "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıyı geçerseniz alınırsınız. Her ikisinden de 100 üzerinden en az 75 puan almalısınız.",
+              "Başarısız olduğunuz bölümden bir sonraki yarıyılda aynı jüri önünde yeniden sınava alınırsınız.",
+              "Bu ikinci sınava girmezseniz ya da başarısız olursanız, kaydınızı yenilemiş olsanız da olmasanız da ilişiğiniz kesilir.",
+              "Tarihi danışmanınız belirler, yedi gün önce enstitüye bildirir. İlan edilmeden ya da ilandakinden farklı tarih veya salonda yapılan sınav tekrarlanır."
             ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
@@ -959,6 +1419,26 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "42/4",
                 "alinti": "Belirlenen tarih dışında yapılan başvurular değerlendirmeye alınmaz"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "42/2",
+                "alinti": "(2) Derslerini başarı ile tamamlayan öğrencilerin yeterlik sınavları Mart-Nisan ve Ekim-Kasım aylarında olmak üzere yılda iki kez yapılır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "42/4",
+                "alinti": "(4) Yeterlik sınavına girmek isteyen öğrenci, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde yeterlik sınavı başvurusunu ilgili enstitüye yapar."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "42/7",
+                "alinti": "(7) Doktora yeterlik sınavı, yazılı ve sözlü olarak iki bölüm halinde yapılır. Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "42/8",
+                "alinti": "(8) Yeterlik sınavı tarihi danışman tarafından belirlenerek, ilan edilmek üzere sınav tarihinden yedi gün önce yazılı olarak enstitüye bildirilir. Sınav, enstitü tarafından belirlenen salonda ve ilan edilen tarihte dinleyiciye açık olarak yapılır. Sınav tarihi ve salonu ilan edilmeden yapılan ve enstitü tarafından ilan edilen tarih ve salonda yapılmayan sınav tekrarlanır."
               }
             ]
           }
@@ -983,21 +1463,18 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "45/1",
-            "ozet": "Tez izleme komiteniz yılda iki kez, Ocak-Haziran ve Temmuz-Aralık arasında toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Tez izleme komiteniz yılda iki kez, Ocak-Haziran ve Temmuz-Aralık arasında birer kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Kabul edilmiş bir mazeretiniz olmadan raporu süresinde sunmaz ya da sınava girmezseniz o izleme başarısız sayılır.",
-              "Kayıt yenileyip çalışma yapmazsanız da izleme sınavından başarısız sayılırsınız.",
-              "Raporunuzu izleme sınavından en az bir ay önce komite üyelerine sunmanız gerekir.",
-              "İki izleme sınavı arasında en az dört ay olmalıdır."
+              "Yeterliği geçtikten sonra bir ay içinde komiteniz kurulur; danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesinden oluşur.",
+              "İzleme sınavından en az bir ay önce komite üyelerine bir rapor sunmalısınız; raporda yaptıklarınızın özeti ve sonraki dönemin planı yer almalıdır.",
+              "Raporu süresinde enstitüye de sunmalısınız. Kabul edilmiş mazeretiniz olmadan sunmaz ya da sınava girmezseniz o izleme başarısız sayılır.",
+              "Kaydınızı yenileyip çalışma yapmazsanız da izleme sınavından başarısız sayılırsınız.",
+              "İki izleme sınavı arasında en az dört ay olmalıdır.",
+              "Altı aydan fazla yurt dışında bulunmanız gerekiyorsa sınava enstitünün çevrim içi sistemi üzerinden katılabilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Tez önerisi kabul edilen öğrenci için tez izleme komitesi yılda iki kez toplanır",
             "dayanaklar": [
-              {
-                "kaynak": "sakarya-yonetmelik",
-                "madde": "45/7",
-                "alinti": "üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir"
-              },
               {
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "45/6",
@@ -1017,6 +1494,36 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "45/2",
                 "alinti": "İki izleme sınavı arasında en az dört ay süre olması gerekir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/1",
+                "alinti": "Bu toplantıların birincisi Ocak-Haziran, ikincisi Temmuz-Aralık ayları arasında yapılır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "43/1",
+                "alinti": "(1) Yeterlik sınavında başarılı bulunan öğrenci için, enstitünün talebi, ilgili EABD başkanlığının önerisi ve EYK onayı ile yeterlik sınavını takip eden bir ay içinde bir tez izleme komitesi oluşturulur."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "43/2",
+                "alinti": "(2) Tez izleme komitesi, EABD başkanlığınca önerilen altı öğretim üyesi içinden, danışmanından başka ilgili EABD içinden ve dışından birer üye olmak üzere sıralamaya bakılmaksızın EYK tarafından seçilen üç öğretim üyesinden oluşur."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/3",
+                "alinti": "Bu raporda o ana kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/7",
+                "alinti": "(7) Tez izleme sınavına katılarak veya mazeretsiz olarak tez izleme sınavına katılmayarak üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/11",
+                "alinti": "altı aydan fazla yurt dışında bulunması gereken öğrenci sınava enstitü tarafından oluşturulan interaktif sistem üzerinden katılabilir."
               }
             ]
           }
@@ -1035,21 +1542,18 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "45/1",
-            "ozet": "Tez izleme komiteniz yılda iki kez, Ocak-Haziran ve Temmuz-Aralık arasında toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Tez izleme komiteniz yılda iki kez, Ocak-Haziran ve Temmuz-Aralık arasında birer kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Kabul edilmiş bir mazeretiniz olmadan raporu süresinde sunmaz ya da sınava girmezseniz o izleme başarısız sayılır.",
-              "Kayıt yenileyip çalışma yapmazsanız da izleme sınavından başarısız sayılırsınız.",
-              "Raporunuzu izleme sınavından en az bir ay önce komite üyelerine sunmanız gerekir.",
-              "İki izleme sınavı arasında en az dört ay olmalıdır."
+              "Yeterliği geçtikten sonra bir ay içinde komiteniz kurulur; danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesinden oluşur.",
+              "İzleme sınavından en az bir ay önce komite üyelerine bir rapor sunmalısınız; raporda yaptıklarınızın özeti ve sonraki dönemin planı yer almalıdır.",
+              "Raporu süresinde enstitüye de sunmalısınız. Kabul edilmiş mazeretiniz olmadan sunmaz ya da sınava girmezseniz o izleme başarısız sayılır.",
+              "Kaydınızı yenileyip çalışma yapmazsanız da izleme sınavından başarısız sayılırsınız.",
+              "İki izleme sınavı arasında en az dört ay olmalıdır.",
+              "Altı aydan fazla yurt dışında bulunmanız gerekiyorsa sınava enstitünün çevrim içi sistemi üzerinden katılabilirsiniz."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Tez önerisi kabul edilen öğrenci için tez izleme komitesi yılda iki kez toplanır",
             "dayanaklar": [
-              {
-                "kaynak": "sakarya-yonetmelik",
-                "madde": "45/7",
-                "alinti": "üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir"
-              },
               {
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "45/6",
@@ -1069,6 +1573,36 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "45/2",
                 "alinti": "İki izleme sınavı arasında en az dört ay süre olması gerekir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/1",
+                "alinti": "Bu toplantıların birincisi Ocak-Haziran, ikincisi Temmuz-Aralık ayları arasında yapılır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "43/1",
+                "alinti": "(1) Yeterlik sınavında başarılı bulunan öğrenci için, enstitünün talebi, ilgili EABD başkanlığının önerisi ve EYK onayı ile yeterlik sınavını takip eden bir ay içinde bir tez izleme komitesi oluşturulur."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "43/2",
+                "alinti": "(2) Tez izleme komitesi, EABD başkanlığınca önerilen altı öğretim üyesi içinden, danışmanından başka ilgili EABD içinden ve dışından birer üye olmak üzere sıralamaya bakılmaksızın EYK tarafından seçilen üç öğretim üyesinden oluşur."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/3",
+                "alinti": "Bu raporda o ana kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/7",
+                "alinti": "(7) Tez izleme sınavına katılarak veya mazeretsiz olarak tez izleme sınavına katılmayarak üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin enstitü ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "45/11",
+                "alinti": "altı aydan fazla yurt dışında bulunması gereken öğrenci sınava enstitü tarafından oluşturulan interaktif sistem üzerinden katılabilir."
               }
             ]
           }
@@ -1093,9 +1627,9 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "46/1-c",
-            "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme komitesi raporu sunulmalıdır.",
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır.",
             "kosullar": [
-              "Komite tez konunuzu değiştirirse yeni bir tez önerisinde ve en az üç tez izleme sınavında başarılı olmanız gerekir."
+              "Komite tez konunuzu değiştirirse yeni bir tez önerisinde ve en az üç tez izleme sınavında başarılı olmak zorundasınız."
             ],
             "alinti": "En az üç başarılı tez izleme komitesi raporu sunulması",
             "dayanaklar": [
@@ -1121,9 +1655,9 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "46/1-c",
-            "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme komitesi raporu sunulmalıdır.",
+            "ozet": "Tezinizin sonuçlanabilmesi için en az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır.",
             "kosullar": [
-              "Komite tez konunuzu değiştirirse yeni bir tez önerisinde ve en az üç tez izleme sınavında başarılı olmanız gerekir."
+              "Komite tez konunuzu değiştirirse yeni bir tez önerisinde ve en az üç tez izleme sınavında başarılı olmak zorundasınız."
             ],
             "alinti": "En az üç başarılı tez izleme komitesi raporu sunulması",
             "dayanaklar": [
@@ -1151,7 +1685,7 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "26/1-c",
-            "ozet": "Tezinizin sonuçlandırılması için Senatonun belirlediği yüksek lisans yayın ve/veya proje koşullarını sağlamalısınız; koşulların içeriği bu metinde yoktur.",
+            "ozet": "Tezinizin sonuçlanması için Senatonun belirlediği yüksek lisans yayın ve/veya proje koşullarını sağlamalısınız. Okunan metin bu koşulların ne olduğunu yazmıyor; enstitünüze sorun.",
             "alinti": "Senato tarafından belirlenen yüksek lisans yayın ve/veya proje koşullarını sağlaması"
           }
         ]
@@ -1169,7 +1703,7 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "46/1-ç",
-            "ozet": "Tezinizin sonuçlandırılması için Senatonun belirlediği doktora yayın ve/veya proje koşullarını sağlamalısınız; koşulların içeriği bu metinde yoktur.",
+            "ozet": "Tezinizin sonuçlanması için Senatonun belirlediği doktora yayın ve/veya proje koşullarını sağlamalısınız. Okunan metin bu koşulların ne olduğunu yazmıyor; enstitünüze sorun.",
             "alinti": "Senato tarafından belirlenen doktora yayın ve/veya proje koşullarını sağlaması"
           }
         ]
@@ -1187,7 +1721,7 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "46/1-ç",
-            "ozet": "Tezinizin sonuçlandırılması için Senatonun belirlediği doktora yayın ve/veya proje koşullarını sağlamalısınız; koşulların içeriği bu metinde yoktur.",
+            "ozet": "Tezinizin sonuçlanması için Senatonun belirlediği doktora yayın ve/veya proje koşullarını sağlamalısınız. Okunan metin bu koşulların ne olduğunu yazmıyor; enstitünüze sorun.",
             "alinti": "Senato tarafından belirlenen doktora yayın ve/veya proje koşullarını sağlaması"
           }
         ]
@@ -1196,15 +1730,36 @@
     "benzerlik": {
       "yl": {
         "durum": "belirsiz",
-        "neden": "Teziniz için intihal raporu istenir (28/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+        "neden": "Teziniz için intihal raporu istenir (28/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun. Enstitü bu raporu danışmanınıza ve jüri üyelerine gönderir; raporda gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "28/1",
+            "alinti": "a) Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir. b) Danışman ve jüri üyeleri rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tezi enstitü yönetim kuruluna gönderir."
+          }
+        ]
       },
       "dr": {
         "durum": "belirsiz",
-        "neden": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+        "neden": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun. Enstitü bu raporu danışmanınıza ve jüri üyelerine gönderir; raporda gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "48/1",
+            "alinti": "a) Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir. b) Danışman ve jüri üyeleri rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tezi enstitü yönetim kuruluna gönderir."
+          }
+        ]
       },
       "drl": {
         "durum": "belirsiz",
-        "neden": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun."
+        "neden": "Teziniz için intihal raporu istenir (48/1-a); okunan metinlerde en yüksek oran yazmıyor. Oranı enstitünüze sorun. Enstitü bu raporu danışmanınıza ve jüri üyelerine gönderir; raporda gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider.",
+        "dayanaklar": [
+          {
+            "kaynak": "sakarya-yonetmelik",
+            "madde": "48/1",
+            "alinti": "a) Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir. b) Danışman ve jüri üyeleri rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tezi enstitü yönetim kuruluna gönderir."
+          }
+        ]
       }
     },
     "teslimSavunma": {
@@ -1221,11 +1776,14 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "28/1-c",
-            "ozet": "Tez jüriye teslim edildikten sonra en geç otuz gün içinde savunma sınavına alınırsınız. Sınava katılmaz ya da başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Teziniz jüriye teslim edildikten sonra en geç otuz gün içinde savunmaya alınırsınız. Savunmaya katılmazsanız ya da başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Danışmanınızın tezin savunulabilir olduğuna ilişkin görüş yazısı gerekir.",
-              "Teziniz yazım kılavuzuna uygun değilse savunma jürisi kurulmaz.",
-              "İntihal raporunda gerçek bir intihal saptanırsa tez, karar için enstitü yönetim kuruluna gönderilir."
+              "Tezinizi Senatonun tez yazım kılavuzuna uygun yazıp danışmanınıza sunmalısınız; kılavuza uymayan tez için savunma jürisi kurulmaz.",
+              "Tez, danışmanınızın “savunulabilir” görüş yazısıyla enstitüye teslim edilir. Metin, teslimi kimin yapacağını açık yazmıyor; danışmanınıza sorun.",
+              "Tezinizin sonuçlanması için Senatonun belirlediği yayın ve/veya proje koşullarını da sağlamalısınız.",
+              "Enstitü teziniz için intihal raporu alır; raporda gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gönderilir.",
+              "Tarihi danışmanınız belirler, en geç yedi gün önce enstitüye bildirir. İlansız ya da ilandakinden farklı tarih veya salonda yapılan savunma tekrarlanır.",
+              "Savunmada tezinizi sunar ve soruları yanıtlarsınız. Savunma dinleyicilere açıktır; soruları yalnız jüri üyeleri sorabilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "c) Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren yedi günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
@@ -1241,11 +1799,6 @@
                 "alinti": "Tez savunma sınavına katılmayan ya da savunma sınavı sonunda başarısız sayılan öğrencinin enstitü ile ilişiği kesilir"
               },
               {
-                "kaynak": "sakarya-yonetmelik",
-                "madde": "26/1-b",
-                "alinti": "Danışmanın tezin savunulabilir olduğuna ilişkin görüş yazısı ile birlikte tezi enstitüye teslim etmesi"
-              },
-              {
                 "kaynak": "sakarya-degisiklik-2019-05-31",
                 "madde": "27/1-d",
                 "alinti": "Tez yazım kılavuzuna uygun olarak yazılmayan tezlerin EYK tarafından savunma jürileri oluşturulmaz"
@@ -1254,6 +1807,26 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "28/1-b",
                 "alinti": "Danışman ve jüri üyeleri rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tezi enstitü yönetim kuruluna gönderir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "26/1-a",
+                "alinti": "a) Tezini Senato tarafından belirlenen tez yazım kılavuzuna uygun biçimde yazarak danışmanına sunması, b) Danışmanın tezin savunulabilir olduğuna ilişkin görüş yazısı ile birlikte tezi enstitüye teslim etmesi, c) Senato tarafından belirlenen yüksek lisans yayın ve/veya proje koşullarını sağlaması, ç) Tezini jüri önünde sözlü olarak savunması, gerekir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "28/1-a",
+                "alinti": "a) Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "28/1-d",
+                "alinti": "d) Tez savunma sınavı tarihi danışman tarafından belirlenerek, ilan edilmek üzere sınav tarihinden en geç yedi gün önce yazılı olarak enstitüye bildirilir. Sınav, enstitü tarafından belirlenen salonda ve ilan edilen tarihte dinleyiciye açık olarak yapılır. Sınav tarihi ve salonu ilan edilmeden yapılan ve enstitü tarafından ilan edilen tarih ve salonda yapılmayan sınav tekrarlanır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "28/1-e",
+                "alinti": "e) Tez savunma sınavı, tez çalışmasının sunulması ve bunu izleyen soru-cevap bölümlerinden oluşur. Sınav esnasında öğrenciye yalnız jüri üyeleri soru sorabilir."
               }
             ]
           },
@@ -1285,12 +1858,15 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "48/1-c",
-            "ozet": "Tez jüriye teslim edildikten sonra en geç otuz gün içinde savunma sınavına alınırsınız. Sınava katılmaz ya da başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Teziniz jüriye teslim edildikten sonra en geç otuz gün içinde savunmaya alınırsınız. Savunmaya katılmazsanız ya da başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "En az üç başarılı tez izleme raporu gerekir.",
-              "Danışmanınızın tezin savunulabilir olduğuna ilişkin görüş yazısı gerekir.",
-              "Teziniz yazım kılavuzuna uygun değilse savunma jürisi kurulmaz.",
-              "İntihal raporunda gerçek bir intihal saptanırsa tez, karar için enstitü yönetim kuruluna gönderilir."
+              "Tezinizi Senatonun tez yazım kılavuzuna uygun yazıp danışmanınıza sunmalısınız; kılavuza uymayan tez için savunma jürisi kurulmaz.",
+              "Tezinizi enstitüye teslim etmelisiniz; danışmanınızın, tezin savunulabilir olduğunu bildiren görüş yazısı da gerekir.",
+              "En az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır.",
+              "Tezinizin sonuçlanması için Senatonun belirlediği yayın ve/veya proje koşullarını da sağlamalısınız.",
+              "Enstitü teziniz için intihal raporu alır; raporda gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gönderilir.",
+              "Tarihi danışmanınız belirler, yedi gün önce enstitüye bildirir. İlansız ya da ilandakinden farklı tarih veya salonda yapılan savunma tekrarlanır.",
+              "Savunmada tezinizi sunar ve soruları yanıtlarsınız. Savunma dinleyicilere açıktır; soruları yalnız jüri üyeleri sorabilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "c) Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren on beş günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
@@ -1302,16 +1878,6 @@
               },
               {
                 "kaynak": "sakarya-yonetmelik",
-                "madde": "46/1-c",
-                "alinti": "En az üç başarılı tez izleme komitesi raporu sunulması"
-              },
-              {
-                "kaynak": "sakarya-yonetmelik",
-                "madde": "46/1-b",
-                "alinti": "Danışmanın tezin savunulabilir olduğuna ilişkin görüş yazısı ile birlikte tezi enstitüye teslim etmesi"
-              },
-              {
-                "kaynak": "sakarya-yonetmelik",
                 "madde": "47/1-ç",
                 "alinti": "Tez yazım kılavuzuna uygun olarak yazılmayan tezlerin EYK tarafından savunma jürileri oluşturulmaz"
               },
@@ -1319,6 +1885,26 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "48/1-b",
                 "alinti": "Danışman ve jüri üyeleri rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tezi enstitü yönetim kuruluna gönderir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "46/1-a",
+                "alinti": "a) Tezini Senato tarafından belirlenen tez yazım kılavuzuna uygun biçimde yazarak danışmanına sunması, b) Danışmanın tezin savunulabilir olduğuna ilişkin görüş yazısı ile birlikte tezi enstitüye teslim etmesi, c) En az üç başarılı tez izleme komitesi raporu sunulması, ç) Senato tarafından belirlenen doktora yayın ve/veya proje koşullarını sağlaması, d) Tezini enstitüye teslim edip jüri önünde sözlü olarak savunması, gerekir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "48/1-a",
+                "alinti": "a) Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "48/1-d",
+                "alinti": "d) Tez savunma sınavı tarihi danışman tarafından belirlenerek, ilan edilmek üzere sınav tarihinden yedi gün önce yazılı olarak enstitüye bildirilir. Sınav, enstitü tarafından belirlenen salonda ve ilan edilen tarihte dinleyiciye açık olarak yapılır. Sınav tarihi ve salonu ilan edilmeden yapılan ve enstitü tarafından ilan edilen tarih ve salonda yapılmayan sınav tekrarlanır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "48/1-e",
+                "alinti": "e) Tez savunma sınavı, tez çalışmasının sunulması ve bunu izleyen soru-cevap bölümlerinden oluşur. Sınav esnasında öğrenciye yalnız jüri üyeleri soru sorabilir."
               }
             ]
           },
@@ -1350,12 +1936,15 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "48/1-c",
-            "ozet": "Tez jüriye teslim edildikten sonra en geç otuz gün içinde savunma sınavına alınırsınız. Sınava katılmaz ya da başarısız bulunursanız ilişiğiniz kesilir.",
+            "ozet": "Teziniz jüriye teslim edildikten sonra en geç otuz gün içinde savunmaya alınırsınız. Savunmaya katılmazsanız ya da başarısız bulunursanız ilişiğiniz kesilir.",
             "kosullar": [
-              "En az üç başarılı tez izleme raporu gerekir.",
-              "Danışmanınızın tezin savunulabilir olduğuna ilişkin görüş yazısı gerekir.",
-              "Teziniz yazım kılavuzuna uygun değilse savunma jürisi kurulmaz.",
-              "İntihal raporunda gerçek bir intihal saptanırsa tez, karar için enstitü yönetim kuruluna gönderilir."
+              "Tezinizi Senatonun tez yazım kılavuzuna uygun yazıp danışmanınıza sunmalısınız; kılavuza uymayan tez için savunma jürisi kurulmaz.",
+              "Tezinizi enstitüye teslim etmelisiniz; danışmanınızın, tezin savunulabilir olduğunu bildiren görüş yazısı da gerekir.",
+              "En az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır.",
+              "Tezinizin sonuçlanması için Senatonun belirlediği yayın ve/veya proje koşullarını da sağlamalısınız.",
+              "Enstitü teziniz için intihal raporu alır; raporda gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gönderilir.",
+              "Tarihi danışmanınız belirler, yedi gün önce enstitüye bildirir. İlansız ya da ilandakinden farklı tarih veya salonda yapılan savunma tekrarlanır.",
+              "Savunmada tezinizi sunar ve soruları yanıtlarsınız. Savunma dinleyicilere açıktır; soruları yalnız jüri üyeleri sorabilir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "c) Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren on beş günden erken olmamak üzere en geç otuz gün içinde toplanarak öğrenciyi tez savunma sınavına alır",
@@ -1367,16 +1956,6 @@
               },
               {
                 "kaynak": "sakarya-yonetmelik",
-                "madde": "46/1-c",
-                "alinti": "En az üç başarılı tez izleme komitesi raporu sunulması"
-              },
-              {
-                "kaynak": "sakarya-yonetmelik",
-                "madde": "46/1-b",
-                "alinti": "Danışmanın tezin savunulabilir olduğuna ilişkin görüş yazısı ile birlikte tezi enstitüye teslim etmesi"
-              },
-              {
-                "kaynak": "sakarya-yonetmelik",
                 "madde": "47/1-ç",
                 "alinti": "Tez yazım kılavuzuna uygun olarak yazılmayan tezlerin EYK tarafından savunma jürileri oluşturulmaz"
               },
@@ -1384,6 +1963,26 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "48/1-b",
                 "alinti": "Danışman ve jüri üyeleri rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tezi enstitü yönetim kuruluna gönderir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "46/1-a",
+                "alinti": "a) Tezini Senato tarafından belirlenen tez yazım kılavuzuna uygun biçimde yazarak danışmanına sunması, b) Danışmanın tezin savunulabilir olduğuna ilişkin görüş yazısı ile birlikte tezi enstitüye teslim etmesi, c) En az üç başarılı tez izleme komitesi raporu sunulması, ç) Senato tarafından belirlenen doktora yayın ve/veya proje koşullarını sağlaması, d) Tezini enstitüye teslim edip jüri önünde sözlü olarak savunması, gerekir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "48/1-a",
+                "alinti": "a) Enstitü söz konusu teze ilişkin intihal yazılım programı raporunu alarak danışman ve jüri üyelerine gönderir."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "48/1-d",
+                "alinti": "d) Tez savunma sınavı tarihi danışman tarafından belirlenerek, ilan edilmek üzere sınav tarihinden yedi gün önce yazılı olarak enstitüye bildirilir. Sınav, enstitü tarafından belirlenen salonda ve ilan edilen tarihte dinleyiciye açık olarak yapılır. Sınav tarihi ve salonu ilan edilmeden yapılan ve enstitü tarafından ilan edilen tarih ve salonda yapılmayan sınav tekrarlanır."
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "48/1-e",
+                "alinti": "e) Tez savunma sınavı, tez çalışmasının sunulması ve bunu izleyen soru-cevap bölümlerinden oluşur. Sınav esnasında öğrenciye yalnız jüri üyeleri soru sorabilir."
               }
             ]
           },
@@ -1419,7 +2018,17 @@
             "kaynak": "sakarya-yonetmelik",
             "madde": "27/1-a",
             "ozet": "Tez jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
-            "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur"
+            "kosullar": [
+              "Ortak danışmanınız üç kişilik jüride görev alamaz, beş kişilik jüride yer alabilir."
+            ],
+            "alinti": "Jüri, biri öğrencinin tez danışmanı, en az biri de Üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "27/1-b",
+                "alinti": "Üç kişiden oluşan jürilerde ortak danışman jüride görev alamaz. c) Beş kişiden oluşan jürilerde ortak danışman jüride yer alabilir."
+              }
+            ]
           }
         ]
       },
@@ -1437,7 +2046,15 @@
             "kaynak": "sakarya-yonetmelik",
             "madde": "47/1-a",
             "ozet": "Tez jüriniz, üçü tez izleme komitenizden ve ikisi başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur.",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve ikisi başka bir yükseköğretim kurumunun öğretim üyesi olmak üzere beş kişiden oluşur"
+            "kosullar": ["Ortak danışmanınız jüride oy hakkı olmadan yer alabilir."],
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve ikisi başka bir yükseköğretim kurumunun öğretim üyesi olmak üzere beş kişiden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "47/1-b",
+                "alinti": "Ortak danışman oy hakkı olmaksızın jüride yer alabilir."
+              }
+            ]
           }
         ]
       },
@@ -1455,7 +2072,15 @@
             "kaynak": "sakarya-yonetmelik",
             "madde": "47/1-a",
             "ozet": "Tez jüriniz, üçü tez izleme komitenizden ve ikisi başka bir yükseköğretim kurumundan olmak üzere beş kişiden oluşur.",
-            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve ikisi başka bir yükseköğretim kurumunun öğretim üyesi olmak üzere beş kişiden oluşur"
+            "kosullar": ["Ortak danışmanınız jüride oy hakkı olmadan yer alabilir."],
+            "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve ikisi başka bir yükseköğretim kurumunun öğretim üyesi olmak üzere beş kişiden oluşur",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "47/1-b",
+                "alinti": "Ortak danışman oy hakkı olmaksızın jüride yer alabilir."
+              }
+            ]
           }
         ]
       }
@@ -1474,8 +2099,10 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "28/1-ğ",
-            "ozet": "Düzeltme kararı verilirse en fazla üç ay içinde tezinizi aynı jüri önünde yeniden savunursunuz. Bu sürede sınava katılmaz ya da yine başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": ["Düzeltilmiş tezinizi sınavdan en geç yedi gün önce jüriye teslim etmeniz gerekir."],
+            "ozet": "Düzeltme kararı verilirse tezinizi en fazla üç ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu sürede savunmaya katılmazsanız ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Düzelttiğiniz tezi, düzeltme sınavından en geç yedi gün önce jüriye teslim etmelisiniz."
+            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "ğ) Düzeltme kararının verilmesi halinde, tezin düzeltilmesi için öğrenciye en fazla üç ay süre tanınır",
             "dayanaklar": [
@@ -1506,10 +2133,8 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "48/1-g",
-            "ozet": "Düzeltme kararı verilirse en fazla altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz. Bu sürede sınava katılmaz ya da yine başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Düzeltilmiş tezinizi sınavdan en geç on beş gün önce jüriye teslim etmeniz gerekir."
-            ],
+            "ozet": "Düzeltme kararı verilirse tezinizi en fazla altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu sürede savunmaya katılmazsanız ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": ["Düzelttiğiniz tezi, sınavdan en geç on beş gün önce jüriye teslim etmelisiniz."],
             "sonuc": "ilisik-kesilir",
             "alinti": "g) Düzeltme kararının verilmesi halinde, tezin düzeltilmesi için öğrenciye en fazla altı ay süre tanınır",
             "dayanaklar": [
@@ -1540,10 +2165,8 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "48/1-g",
-            "ozet": "Düzeltme kararı verilirse en fazla altı ay içinde tezinizi aynı jüri önünde yeniden savunursunuz. Bu sürede sınava katılmaz ya da yine başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Düzeltilmiş tezinizi sınavdan en geç on beş gün önce jüriye teslim etmeniz gerekir."
-            ],
+            "ozet": "Düzeltme kararı verilirse tezinizi en fazla altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu sürede savunmaya katılmazsanız ya da yine başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": ["Düzelttiğiniz tezi, sınavdan en geç on beş gün önce jüriye teslim etmelisiniz."],
             "sonuc": "ilisik-kesilir",
             "alinti": "g) Düzeltme kararının verilmesi halinde, tezin düzeltilmesi için öğrenciye en fazla altı ay süre tanınır",
             "dayanaklar": [
@@ -1576,10 +2199,12 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "29/1",
-            "ozet": "Tezinizin dört ciltli ve elektronik kopyasını savunmadan sonra bir ay içinde teslim edersiniz; süre en fazla bir ay uzatılabilir. Etmezseniz diploma alamazsınız, azami süreniz dolunca ilişiğiniz kesilir.",
+            "ozet": "Savunmadan sonra bir ay içinde tezinizin ciltlenmiş dört kopyasını ve elektronik kopyasını teslim etmelisiniz. Teslim etmezseniz diploma alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Süre uzatımı için talepte bulunmanız gerekir.",
-              "Teslim edene kadar öğrencilik haklarından yararlanamazsınız."
+              "YÖK’ün istediği belgeleri de aynı bir ay içinde tamamlayıp enstitüye teslim etmelisiniz.",
+              "Başvurursanız enstitü yönetim kurulu teslim süresini en fazla bir ay daha uzatabilir.",
+              "Tezinizi ve belgelerinizi teslim edene kadar öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tezin enstitüye teslim edildiği tarihtir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Tezi kabul edilen öğrenci; tez savunma sınav tarihini takip eden bir ay içerisinde, tezinin dört adet ciltlenmiş ve elektronik ortamda kaydedilmiş kopyasını ve YÖK tarafından istenen belge ve dokümanları tamamlayarak enstitüye teslim eder",
@@ -1593,6 +2218,11 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "29/2",
                 "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "29/4",
+                "alinti": "(4) Mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye teslim edildiği tarihtir."
               }
             ]
           }
@@ -1611,10 +2241,12 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "49/1",
-            "ozet": "Tezinizin dört ciltli ve elektronik kopyasını savunmadan sonra bir ay içinde teslim edersiniz; süre en fazla bir ay uzatılabilir. Etmezseniz diploma alamazsınız, azami süreniz dolunca ilişiğiniz kesilir.",
+            "ozet": "Savunmadan sonra bir ay içinde tezinizin ciltlenmiş dört kopyasını ve elektronik kopyasını teslim etmelisiniz. Teslim etmezseniz diploma alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Süre uzatımı için talepte bulunmanız gerekir.",
-              "Teslim edene kadar öğrencilik haklarından yararlanamazsınız."
+              "YÖK’ün istediği belgeleri de aynı bir ay içinde tamamlayıp enstitüye teslim etmelisiniz.",
+              "Başvurursanız enstitü yönetim kurulu teslim süresini en fazla bir ay daha uzatabilir.",
+              "Tezinizi ve belgelerinizi teslim edene kadar öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tezin enstitüye teslim edildiği tarihtir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Tezi kabul edilen öğrenci; tez savunma sınav tarihini takip eden bir ay içerisinde, tezinin dört adet ciltlenmiş ve elektronik ortamda kaydedilmiş kopyasını ve YÖK tarafından istenen belge ve dokümanları tamamlayarak enstitüye teslim eder",
@@ -1628,6 +2260,11 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "49/2",
                 "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "49/4",
+                "alinti": "(4) Mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye teslim edildiği tarihtir."
               }
             ]
           }
@@ -1646,10 +2283,12 @@
             "uygulanir": null,
             "kaynak": "sakarya-degisiklik-2019-05-31",
             "madde": "49/1",
-            "ozet": "Tezinizin dört ciltli ve elektronik kopyasını savunmadan sonra bir ay içinde teslim edersiniz; süre en fazla bir ay uzatılabilir. Etmezseniz diploma alamazsınız, azami süreniz dolunca ilişiğiniz kesilir.",
+            "ozet": "Savunmadan sonra bir ay içinde tezinizin ciltlenmiş dört kopyasını ve elektronik kopyasını teslim etmelisiniz. Teslim etmezseniz diploma alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
             "kosullar": [
-              "Süre uzatımı için talepte bulunmanız gerekir.",
-              "Teslim edene kadar öğrencilik haklarından yararlanamazsınız."
+              "YÖK’ün istediği belgeleri de aynı bir ay içinde tamamlayıp enstitüye teslim etmelisiniz.",
+              "Başvurursanız enstitü yönetim kurulu teslim süresini en fazla bir ay daha uzatabilir.",
+              "Tezinizi ve belgelerinizi teslim edene kadar öğrencilik haklarından yararlanamazsınız.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tezin enstitüye teslim edildiği tarihtir."
             ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Tezi kabul edilen öğrenci; tez savunma sınav tarihini takip eden bir ay içerisinde, tezinin dört adet ciltlenmiş ve elektronik ortamda kaydedilmiş kopyasını ve YÖK tarafından istenen belge ve dokümanları tamamlayarak enstitüye teslim eder",
@@ -1663,6 +2302,11 @@
                 "kaynak": "sakarya-yonetmelik",
                 "madde": "49/2",
                 "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde enstitü ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "49/4",
+                "alinti": "(4) Mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının enstitüye teslim edildiği tarihtir."
               }
             ]
           }
@@ -1683,8 +2327,15 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "16/1",
-            "ozet": "Tezinizi farklı dillerde yazabilirsiniz; Türkçe dışındaki dillerde Senatonun belirlediği esaslara uymalısınız.",
-            "alinti": "(1) Tezler farklı dillerde yazılabilir"
+            "ozet": "Tezinizi farklı dillerde yazabilirsiniz. Türkçe dışındaki dillerde Senatonun belirlediği esaslara uymalısınız; bu esasları enstitünüze sorun.",
+            "alinti": "(1) Tezler farklı dillerde yazılabilir",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "16/2",
+                "alinti": "(2) Türkçe dışındaki dillerde yazılacak tezler için uyulması gereken hususlar Senatonun belirlediği esaslara göre uygulanır."
+              }
+            ]
           }
         ]
       },
@@ -1701,8 +2352,15 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "16/1",
-            "ozet": "Tezinizi farklı dillerde yazabilirsiniz; Türkçe dışındaki dillerde Senatonun belirlediği esaslara uymalısınız.",
-            "alinti": "(1) Tezler farklı dillerde yazılabilir"
+            "ozet": "Tezinizi farklı dillerde yazabilirsiniz. Türkçe dışındaki dillerde Senatonun belirlediği esaslara uymalısınız; bu esasları enstitünüze sorun.",
+            "alinti": "(1) Tezler farklı dillerde yazılabilir",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "16/2",
+                "alinti": "(2) Türkçe dışındaki dillerde yazılacak tezler için uyulması gereken hususlar Senatonun belirlediği esaslara göre uygulanır."
+              }
+            ]
           }
         ]
       },
@@ -1719,8 +2377,15 @@
             "uygulanir": null,
             "kaynak": "sakarya-yonetmelik",
             "madde": "16/1",
-            "ozet": "Tezinizi farklı dillerde yazabilirsiniz; Türkçe dışındaki dillerde Senatonun belirlediği esaslara uymalısınız.",
-            "alinti": "(1) Tezler farklı dillerde yazılabilir"
+            "ozet": "Tezinizi farklı dillerde yazabilirsiniz. Türkçe dışındaki dillerde Senatonun belirlediği esaslara uymalısınız; bu esasları enstitünüze sorun.",
+            "alinti": "(1) Tezler farklı dillerde yazılabilir",
+            "dayanaklar": [
+              {
+                "kaynak": "sakarya-yonetmelik",
+                "madde": "16/2",
+                "alinti": "(2) Türkçe dışındaki dillerde yazılacak tezler için uyulması gereken hususlar Senatonun belirlediği esaslara göre uygulanır."
+              }
+            ]
           }
         ]
       }

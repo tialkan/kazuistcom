@@ -1,0 +1,536 @@
+{
+  "aciklama": "The records as they stood at commit f5131df1, before the obligations were read from the text (audit findings B1 and B2). Never shown to a student.",
+  "itu": {
+    "dersSuresi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "7/2",
+            "ozet": "Kredili derslerinizi ve semineri dört yarıyıl sonunda başarıyla tamamlamamış ya da programın başarı koşullarını sağlamamışsanız ilişiğiniz kesilir. Mezuniyet için en az 3,00 ortalama aranır.",
+            "kosullar": [
+              "Yönetmelik dört yarıyıldaki başarı koşullarını saymıyor; bunları programınıza sorun.",
+              "Ortalamanızı yükseltmek için dersleri yalnız ders alma süresi içinde tekrar alabilirsiniz; son not geçerlidir.",
+              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ALES/GRE/GMAT puanını sunmaz ya da en az BB ortalama sağlamazsanız ilişiğiniz kesilir.",
+              "İngilizce yeterliğiniz olmadan kaydolduysanız programa başlamadan en çok bir takvim yılı süreniz vardır; bu sürede belgelemezseniz ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "ortalama": 3,
+            "alinti": "Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde programın öngördüğü başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "3-a",
+                "alinti": "Yüksek lisanstan mezuniyet için ağırlıklı genel not ortalamasının en az 3.00 olması, seminer dersi ve tez çalışmasının başarıyla tamamlanması gerekir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "59",
+                "alinti": "Ağırlıklı genel not ortalamasını yükseltmek isteyen öğrenci ders alma süresi içinde aldığı dersleri tekrar alabilir. Tekrarlanan dersler için son alınan not geçerlidir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "itu-senato-esaslari 28-j",
+                "alinti": "Bu şartlardan birini sağlayamayan öğrencinin üniversiteyle ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28/1-j",
+                "alinti": "kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri"
+              }
+            ]
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 4,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "17/2",
+            "ozet": "Yüksek lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok dört yarıyılda başarıyla tamamlayamaz ya da Üniversitenin öngördüğü en az ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Yönetmelik bu ortalamanın sayısını burada vermiyor; yeterlik sınavını düzenleyen maddede en az 3,00 yazıyor.",
+              "Ortalamanızı yükseltmek için dersleri yalnız ders alma süresi içinde tekrar alabilirsiniz; son not geçerlidir.",
+              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ALES/GRE/GMAT puanını sunmaz ya da en az BB ortalama sağlamazsanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır. Gerekli kredili dersleri azami süre içinde tamamlamayan öğrencilerin Üniversite ile ilişiği kesilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "17/2",
+                "alinti": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az genel not ortalamasını sağlayamayan öğrencinin Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "19/2",
+                "alinti": "ağırlıklı genel not ortalaması en az 3,00 olan"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "59",
+                "alinti": "Ağırlıklı genel not ortalamasını yükseltmek isteyen öğrenci ders alma süresi içinde aldığı dersleri tekrar alabilir. Tekrarlanan dersler için son alınan not geçerlidir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "itu-senato-esaslari 28-j",
+                "alinti": "Bu şartlardan birini sağlayamayan öğrencinin üniversiteyle ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28/1-j",
+                "alinti": "kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri"
+              }
+            ]
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 6,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "itu-yonetmelik",
+            "madde": "17/2",
+            "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi en çok altı yarıyılda başarıyla tamamlayamaz ya da Üniversitenin öngördüğü en az ortalamayı sağlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Yönetmelik bu ortalamanın sayısını burada vermiyor; yeterlik sınavını düzenleyen maddede en az 3,00 yazıyor.",
+              "Ortalamanızı yükseltmek için dersleri yalnız ders alma süresi içinde tekrar alabilirsiniz; son not geçerlidir.",
+              "Dersleri tamamlayamazsanız, tezsiz yüksek lisansın kredi, proje ve diğer şartlarını sağladıysanız talebinizle tezsiz yüksek lisans diploması verilir.",
+              "Uluslararası kontenjandan şartlı kabul aldıysanız iki yarıyılda ALES/GRE/GMAT puanını sunmaz ya da en az BB ortalama sağlamazsanız ilişiğiniz kesilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Doktora programı için gerekli kredili dersleri başarıyla tamamlamanın azami süresi yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır. Gerekli kredili dersleri azami süre içinde tamamlamayan öğrencilerin Üniversite ile ilişiği kesilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "17/2",
+                "alinti": "Bu süre içinde kredili derslerini başarıyla tamamlayamayan veya Üniversitenin öngördüğü en az genel not ortalamasını sağlayamayan öğrencinin Üniversite ile ilişiği kesilir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "19/2",
+                "alinti": "ağırlıklı genel not ortalaması en az 3,00 olan"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "59",
+                "alinti": "Ağırlıklı genel not ortalamasını yükseltmek isteyen öğrenci ders alma süresi içinde aldığı dersleri tekrar alabilir. Tekrarlanan dersler için son alınan not geçerlidir"
+              },
+              {
+                "kaynak": "itu-yonetmelik",
+                "madde": "17/4",
+                "alinti": "tezsiz yüksek lisans için gerekli kredi yükü, proje ve benzeri diğer şartları yerine getirmiş olmaları kaydıyla talepleri halinde tezsiz yüksek lisans diploması verilir"
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "itu-senato-esaslari 28-j",
+                "alinti": "Bu şartlardan birini sağlayamayan öğrencinin üniversiteyle ilişiği kesilir."
+              },
+              {
+                "kaynak": "itu-senato-esaslari",
+                "madde": "28/1-j",
+                "alinti": "kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "ytu": {
+    "teslimSavunma": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "ytu-yonetmelik",
+            "madde": "10/5",
+            "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde sizi savunmaya alır. Teziniz reddedilirse, savunmaya girmez ya da giriş şartlarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Mezuniyet için genel ortalamanız en az 2,50 olmalıdır.",
+              "Danışmanınız yayın şartını sağladığınızı ve tezin savunulabilir olduğunu onaylamalıdır.",
+              "Tezinizi mezuniyet takvimindeki süre içinde sisteme yüklemelisiniz; o yarıyılda tez ve uzmanlık alan dersi kaydınız olmalı.",
+              "Jüri önceden tezi savunmaya uygun bulmaz ya da yayınların tezden üretilmediğine karar verirse sınava alınmaz, başarısız sayılırsınız.",
+              "Teziniz reddedilirse, talebinizle ve aynı isimli tezsiz programın gereklerini yerine getirerek tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içerisinde toplanarak öğrenciyi tez sınavına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "10/7",
+                "alinti": "(7) Tezi başarısız bulunarak reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/3-b",
+                "alinti": "b) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/3",
+                "alinti": "öğrencilerin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-a",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 2.50/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "Danışman, öğrencinin mezuniyet yayın şartını sağladığını, tezin orijinal ve savunulabilir olduğunu taahhüt ederek sistem üzerinden onay verir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-ç",
+                "alinti": "ç) Mezun olunmak istenilen yarıyılda tez ve uzmanlık alan dersi kaydını yapmış olması gereklidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "(8) Öğrenci savunma sınavına alınmadan önce, tezin bilimsel olarak savunmaya uygun olmadığının veya yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "44/1",
+                "alinti": "(1) Tez çalışması başarısız bulunan tezli yüksek lisans veya lisans derecesi ile doktora programına kabul edilmiş öğrencinin talep etmesi durumunda, aynı isimli tezsiz yüksek lisans programının ders kredi yükü, proje yazımı, öğrenim ücreti ve diğer gereklerini yerine getirmesi şartı ile"
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "10/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ye gönderilir."
+              }
+            ]
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "ytu-yonetmelik",
+            "madde": "23/5",
+            "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde sizi savunmaya alır. Teziniz reddedilirse, savunmaya girmez ya da giriş şartlarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Mezuniyet için genel ortalamanız en az 3,00 olmalı ve en az üç başarılı tez izleme raporunuz bulunmalıdır.",
+              "Danışmanınız yayın şartını sağladığınızı ve tezin savunulabilir olduğunu onaylamalıdır.",
+              "Tezinizi mezuniyet takvimindeki süre içinde sisteme yüklemelisiniz; o yarıyılda tez ve uzmanlık alan dersi kaydınız olmalı.",
+              "Jüri önceden tezi savunmaya uygun bulmaz ya da yayınların tezden üretilmediğine karar verirse sınava alınmaz, başarısız sayılırsınız.",
+              "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/6",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-d",
+                "alinti": "d) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5",
+                "alinti": "öğrencilerin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-c",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 3.00/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-d",
+                "alinti": "d) Doktora/sanatta yeterlik programları için en az 3 (üç) tez izleme raporunun sunulması ve başarılı bulunması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "Danışman, öğrencinin mezuniyet yayın şartını sağladığını, tezin orijinal ve savunulabilir olduğunu taahhüt ederek sistem üzerinden onay verir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-ç",
+                "alinti": "ç) Mezun olunmak istenilen yarıyılda tez ve uzmanlık alan dersi kaydını yapmış olması gereklidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "(8) Öğrenci savunma sınavına alınmadan önce, tezin bilimsel olarak savunmaya uygun olmadığının veya yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ya gönderilir."
+              }
+            ]
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "ytu-yonetmelik",
+            "madde": "23/5",
+            "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde sizi savunmaya alır. Teziniz reddedilirse, savunmaya girmez ya da giriş şartlarını sağlamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Mezuniyet için genel ortalamanız en az 3,00 olmalı ve en az üç başarılı tez izleme raporunuz bulunmalıdır.",
+              "Danışmanınız yayın şartını sağladığınızı ve tezin savunulabilir olduğunu onaylamalıdır.",
+              "Tezinizi mezuniyet takvimindeki süre içinde sisteme yüklemelisiniz; o yarıyılda tez ve uzmanlık alan dersi kaydınız olmalı.",
+              "Jüri önceden tezi savunmaya uygun bulmaz ya da yayınların tezden üretilmediğine karar verirse sınava alınmaz, başarısız sayılırsınız.",
+              "Teziniz reddedilirse, talebinizle ve aynı isimli tezsiz programın gereklerini yerine getirerek tezsiz yüksek lisans diploması alabilirsiniz.",
+              "Enstitü tezinizin intihal raporunu alır; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gönderilir."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunmasına alır.",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/6",
+                "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5-d",
+                "alinti": "d) Tez savunma sınavına girmeyen ya da tez savunma sınavına girme şartlarını yerine getiremeyen,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/5",
+                "alinti": "öğrencilerin üniversite ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-c",
+                "alinti": "AKTS koşullarını sağlaması, AGNO değerinin en az 3.00/4.00 olması ve tez savunma sınavından başarılı olması,"
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-d",
+                "alinti": "d) Doktora/sanatta yeterlik programları için en az 3 (üç) tez izleme raporunun sunulması ve başarılı bulunması gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "Danışman, öğrencinin mezuniyet yayın şartını sağladığını, tezin orijinal ve savunulabilir olduğunu taahhüt ederek sistem üzerinden onay verir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/1",
+                "alinti": "mezuniyet takviminde belirlenen süreler içerisinde Enstitüye iletilmek üzere intihal yazılım programına, tezden üretilmiş yayınlarını ise e-Enstitüye yükler."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/1-ç",
+                "alinti": "ç) Mezun olunmak istenilen yarıyılda tez ve uzmanlık alan dersi kaydını yapmış olması gereklidir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/8",
+                "alinti": "(8) Öğrenci savunma sınavına alınmadan önce, tezin bilimsel olarak savunmaya uygun olmadığının veya yayınların tez çalışmasından üretilmediğinin oy çokluğu/oy birliği ile tespit edilmesi durumunda öğrenci tez savunma sınavına alınmayarak başarısız sayılır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "44/1",
+                "alinti": "(1) Tez çalışması başarısız bulunan tezli yüksek lisans veya lisans derecesi ile doktora programına kabul edilmiş öğrencinin talep etmesi durumunda, aynı isimli tezsiz yüksek lisans programının ders kredi yükü, proje yazımı, öğrenim ücreti ve diğer gereklerini yerine getirmesi şartı ile"
+              },
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "23/2",
+                "alinti": "Rapordaki verilerde gerçek bir intihalin tespiti halinde gerekçesi ile birlikte karar verilmek üzere tez EYK’ya gönderilir."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "savunmaSonrasi": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "ytu-yonetmelik",
+            "madde": "11/1",
+            "ozet": "Ciltli en az üç kopyayı tez sınavından itibaren bir ay içinde teslim etmelisiniz; süre en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Uzatma için dilekçeyle başvurmalısınız; danışmanınızın onayı gerekir.",
+              "Tez, şekil yönünden uygun bulunmalıdır.",
+              "Teslim edinceye kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "yüksek lisans tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "11/1",
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/4",
+                "alinti": "(4) Öğrencinin dilekçe ile başvurması ve danışmanın onayı halinde, tez teslim süresi EYK kararı ile en fazla 1 (bir) ay daha uzatılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/7",
+                "alinti": "(7) Tez sınavında başarılı olmakla birlikte belirlenen süreler içinde tezini teslim etmeyen veya şekil uygunluğunu sağlayamayan öğrenciler"
+              }
+            ]
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "ytu-yonetmelik",
+            "madde": "24/2",
+            "ozet": "Ciltli en az üç kopyayı tez sınavından itibaren bir ay içinde teslim etmelisiniz; süre en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Uzatma için dilekçeyle başvurmalısınız; danışmanınızın onayı gerekir.",
+              "Tez, şekil yönünden uygun bulunmalıdır.",
+              "Teslim edinceye kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/4",
+                "alinti": "(4) Öğrencinin dilekçe ile başvurması ve danışmanın onayı halinde, tez teslim süresi EYK kararı ile en fazla 1 (bir) ay daha uzatılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/7",
+                "alinti": "(7) Tez sınavında başarılı olmakla birlikte belirlenen süreler içinde tezini teslim etmeyen veya şekil uygunluğunu sağlayamayan öğrenciler"
+              }
+            ]
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "ytu-yonetmelik",
+            "madde": "24/2",
+            "ozet": "Ciltli en az üç kopyayı tez sınavından itibaren bir ay içinde teslim etmelisiniz; süre en fazla bir ay uzatılabilir. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Uzatma için dilekçeyle başvurmalısınız; danışmanınızın onayı gerekir.",
+              "Tez, şekil yönünden uygun bulunmalıdır.",
+              "Teslim edinceye kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız."
+            ],
+            "sonuc": "ilisik-kesilir",
+            "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde enstitüye teslim eden",
+            "dayanaklar": [
+              {
+                "kaynak": "ytu-yonetmelik",
+                "madde": "24/2",
+                "alinti": "Bu koşulları yerine getirmeyen öğrenci koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde ilişiği kesilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "40/4",
+                "alinti": "(4) Öğrencinin dilekçe ile başvurması ve danışmanın onayı halinde, tez teslim süresi EYK kararı ile en fazla 1 (bir) ay daha uzatılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "43/7",
+                "alinti": "(7) Tez sınavında başarılı olmakla birlikte belirlenen süreler içinde tezini teslim etmeyen veya şekil uygunluğunu sağlayamayan öğrenciler"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "metin": {
+    "itu-senato-esaslari": "kayıt oldukları tarihten itibaren iki yarıyıl sonuna kadar, kabul aldıkları programın gerektirdiği asgari ALES veya GRE/GMAT skorunu ibraz etmeleri veya her dönem ders almak koşuluyla, iki yarıyıl sonunda en az BB not ortalamasını sağlamaları gerekmektedir. Bu şartlardan birini sağlayamayan öğrencinin üniversiteyle ilişiği kesilir."
+  }
+}

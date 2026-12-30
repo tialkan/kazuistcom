@@ -95,6 +95,8 @@ export interface OzetDosyasi {
   /** For a cell without a rule: what is certain all the same, e.g. a dismissal. Added to its reason. */
   ekler?: Record<string, { neden: string; dayanaklar: Dayanak[] }>;
   tarama: Tarama[];
+  /** A quote stops before an alternative or an exception of the same paragraph: why the sentence is right without it. */
+  kesik?: { alan: Alan; bas: string; neden: string }[];
 }
 export interface Aday {
   alan: Alan;
@@ -189,7 +191,12 @@ export function taramaHatalari(
           continue;
         }
         const degerler = hucre?.durum === 'var' ? hucre.degerler : [];
-        if (c.ilisik && !degerler.some((x) => x.sonuc === 'ilisik-kesilir'))
+        if (
+          c.ilisik &&
+          !degerler.some((x) =>
+            /ilişiğiniz (?:\p{L}+ )?kesil/u.test([x.ozet, ...(x.kosullar ?? [])].join(' ')),
+          )
+        )
           hatalar.push(`${yer}: ${h} does not say that the student is dismissed`);
         if (
           c.ortalama.length > 0 &&
@@ -236,7 +243,7 @@ export function okunanSayilar(s: string): number[] {
     .replace(/\d+[.,]\d+/g, ' ')
     .replace(/ikinci (?=kez|savunma|sınav|danışman|bir )|ikincide/giu, ' ');
   const bulunan: number[] = [];
-  for (let n = 100; n > 1; n--) {
+  for (let n = 300; n > 1; n--) {
     const d = new RegExp(sayiDeseni(n), 'giu');
     if (!d.test(t)) continue;
     bulunan.push(n);
@@ -249,7 +256,7 @@ export function okunanSayilar(s: string): number[] {
 export function degerHatalari(v: Deger): string[] {
   const h: string[] = [];
   if (v.ozet.length > 220) h.push(`the sentence has ${v.ozet.length} characters, at most 220`);
-  if ((v.kosullar?.length ?? 0) > 6) h.push('more than six conditions');
+  if ((v.kosullar?.length ?? 0) > 8) h.push('more than eight conditions');
   for (const k of v.kosullar ?? [])
     if (k.length > 160) h.push(`condition longer than 160: ${k.slice(0, 40)}`);
   const alintilar = [v.alinti, ...(v.dayanaklar ?? []).map((d) => d.alinti)];

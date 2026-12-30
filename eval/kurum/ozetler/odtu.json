@@ -6,9 +6,19 @@
   },
   "kayitlar": {
     "dersSuresi.yl odtu-yonetmelik 31/2": {
-      "ozet": "Kredili, etik ve seminer derslerinizi en çok dört yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da genel not ortalamanız 3,00’ın altındaysa ilişiğiniz kesilir.",
+      "ozet": "Kredili, etik ve seminer derslerinizi dört yarıyılda en az 3,00 genel not ortalamasıyla tamamlamalısınız. Dersleriniz eksik ya da ortalamanız düşük kalırsa ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
       "ortalama": 3,
+      "kosullar": [
+        "Kredili bir dersten geçmek için en az CC, kredisiz bir dersten geçmek için S almalısınız.",
+        "Başarısız olduğunuz ya da müfredattaki yarıyılında almadığınız dersi, açıldığı ilk yarıyılda almak zorundasınız.",
+        "Tekrarlayacağınız seçmeli dersin yerine danışmanınızın uygun bulduğu dersi alabilirsiniz; zorunlu ders yalnız kendisiyle ya da eşdeğeriyle tekrarlanır.",
+        "Ortalamanızı yükseltmek için geçtiğiniz bir dersi, öğretim elemanının onayıyla tekrarlayabilirsiniz; önceki not dikkate alınmaz, son not geçerlidir.",
+        "Dersten çekilemezsiniz; kaydınızı süresinde tamamladıysanız dersi yalnız akademik takvimdeki ders ekleme bırakma tarihlerinde bırakabilirsiniz.",
+        "Devam ya da ders koşulunu sağlamaz veya hiç sınava girmezseniz NA alırsınız (FF sayılır). Öğretim elemanı mazeretinizi kabul ederse kaçan sınava telafi verilir.",
+        "Notta maddi hata varsa hemen öğretim elemanına başvurun; notların son veriliş tarihinden bir hafta sonra düzeltme, enstitü yönetim kurulu kararına bağlıdır.",
+        "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -17,138 +27,496 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "15/8",
-          "alinti": "bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+          "madde": "27/2",
+          "alinti": "(2) EABD tarafından belirlenen tez ve teze ilişkin dersler hariç olmak üzere müfredatta yer alan kredili kredisiz tüm ders yükünü; tezli yüksek lisans ve doktora programlarında dört yarıyılda, tezsiz yüksek lisans programında üç yarıyılda, lisans sonrası doktora programında altı yarıyılda tamamlayamamak ve/veya programların ders alma süresi sonunda genel not ortalaması 3,00’ın altında olmak."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "15/7",
-          "alinti": "lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+          "madde": "25/1-a",
+          "alinti": "a) Yüksek lisans programlarında kredili bir derste başarılı olmak için en az CC, doktora programlarında ise en az CB notu alınmış olması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-b",
+          "alinti": "b) Lisansüstü programlarda kredisiz bir derste başarılı olmak için S notu alınmış olması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-c, ç",
+          "alinti": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir dersten başarısız notu alan veya bir dersi müfredatta belirtilen yarıyılda almayan/ alamayan öğrenciler, bu dersi açıldığı ilk yarıyılda almak zorundadır. Tekrarlanacak seçmeli derslerin yerine müfredat çerçevesinde akademik danışman tarafından uygun bulunan dersler alınabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-d",
+          "alinti": "d) Öğrenciler, genel not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri dersi veren öğretim elemanının onayı ile tekrarlayabilir. Tekrarlanan derste önceki not dikkate alınmaz ve alınan son not geçerlidir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-f",
+          "alinti": "f) Müfredat gereği zorunlu olan bir ders, sadece aynı ders veya ilgili programın müfredatında eşdeğer olarak tanımlanmış bir ders ile tekrar edilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "18/8",
+          "alinti": "(8) Üniversitede lisansüstü programlarına kayıtlı öğrenciler, dersten çekilme işlemi yapamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/3",
+          "alinti": "(3) Yarıyıl kaydını kayıt tarihlerinde tamamlamış olan öğrenciler akademik takvimde belirtilen ders ekleme bırakma tarihlerinde ders ekleme, bırakma ve grup değişikliği yapabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Öğrenciler derslere, uygulamalara, sınavlara ve öğretim elemanının gerekli gördüğü tüm akademik çalışmalara katılmak zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/5",
+          "alinti": "(5) NA notu aşağıdaki nedenlerin herhangi birinden dolayı takdir olunur ve not ortalamaları hesabında FF notu işlemi görür: a) Ders izlencesinde belirtilen dersin, teorik ve uygulama saatlerine devam yükümlülüklerini yerine getirmemek. b) Ders izlencesinde belirtilen ders ile ilgili yükümlülükleri yerine getirmediği için yarıyıl sonu sınavına girmeye hak kazanamamak. c) Yarıyıl ara sınavları ve yarıyıl sonu sınavının hiçbirine katılmamak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "24/3",
+          "alinti": "(3) Notlarla ilgili herhangi bir maddi hata, dersi veren öğretim elemanının başvurusu ile yarıyıl veya yaz okulu sonu notlarının son veriliş tarihinden itibaren bir hafta içinde EABD’nin onayı ile yapılır. Bu süreyi aşan durumlarda maddi hata düzeltme işlemleri, dersin verildiği EABD’nin önerisi ve EABD’nin bağlı bulunduğu enstitü yönetim kurulu kararı ile yapılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/6-ç",
+          "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/6-d",
+          "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "22/7",
+          "alinti": "Herhangi bir dersin gereği olan yazılı sınav, proje teslimi, ödev teslimi, sözlü sunum gibi değerlendirmelere katılmayan öğrencilerden mazereti ilgili öğretim elemanı tarafından geçerli görülenlere telafi imkânı verilir."
         }
       ],
-      "kosullar": [
-        "Bilimsel hazırlığa alındıysanız formunuzdaki sürede, en az 2,50 ortalamayla bitirmelisiniz; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir."
-      ]
+      "gerekce": {
+        "haric": "hariç tutulan tez ve teze ilişkin derslerdir; cümle zaten yalnız kredili, etik ve seminer derslerini sayıyor"
+      }
     },
     "dersSuresi.dr odtu-yonetmelik 39/2": {
-      "ozet": "Kredili, etik ve seminer derslerinizi en çok dört yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da genel not ortalamanız 3,00’ın altındaysa yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
-      "kosullar": [
-        "Yüksek lisansınız başka anabilim dalındansa ve dalınızın birinci öğretim tezsiz programı varsa, onu bitirmek için bir yarıyıl isteyebilirsiniz.",
-        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir.",
-        "Bilimsel hazırlığa alındıysanız formunuzdaki sürede, en az 2,50 ortalamayla bitirmelisiniz; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir."
-      ],
+      "ozet": "Kredili, etik ve seminer derslerinizi dört yarıyılda en az 3,00 genel not ortalamasıyla tamamlamalısınız. Dersleriniz eksik ya da ortalamanız düşük kalırsa yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
       "ortalama": 3,
+      "kosullar": [
+        "Kredili bir dersten geçmek için en az CB, kredisiz bir dersten geçmek için S almalısınız.",
+        "Başarısız olduğunuz ya da müfredattaki yarıyılında almadığınız dersi, açıldığı ilk yarıyılda almak zorundasınız.",
+        "Tekrarlayacağınız seçmeli dersin yerine danışmanınızın uygun bulduğu dersi alabilirsiniz; zorunlu ders yalnız kendisiyle ya da eşdeğeriyle tekrarlanır.",
+        "Ortalamanızı yükseltmek için geçtiğiniz bir dersi, öğretim elemanının onayıyla tekrarlayabilirsiniz; önceki not dikkate alınmaz, son not geçerlidir.",
+        "Dersten çekilemezsiniz; kaydınızı süresinde tamamladıysanız dersi yalnız akademik takvimdeki ders ekleme bırakma tarihlerinde bırakabilirsiniz.",
+        "Devam ya da ders koşulunu sağlamaz veya hiç sınava girmezseniz NA alırsınız (FF sayılır). Öğretim elemanı mazeretinizi kabul ederse kaçan sınava telafi verilir.",
+        "Notta maddi hata varsa hemen öğretim elemanına başvurun; notların son veriliş tarihinden bir hafta sonra düzeltme, enstitü yönetim kurulu kararına bağlıdır.",
+        "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "40/6",
-          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan"
+          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan ve/veya genel not ortalaması 3,00’ın altında olan öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "40/6",
-          "alinti": "genel not ortalaması 3,00’ın altında olan öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir"
+          "madde": "27/2",
+          "alinti": "(2) EABD tarafından belirlenen tez ve teze ilişkin dersler hariç olmak üzere müfredatta yer alan kredili kredisiz tüm ders yükünü; tezli yüksek lisans ve doktora programlarında dört yarıyılda, tezsiz yüksek lisans programında üç yarıyılda, lisans sonrası doktora programında altı yarıyılda tamamlayamamak ve/veya programların ders alma süresi sonunda genel not ortalaması 3,00’ın altında olmak."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+          "madde": "25/1-a",
+          "alinti": "a) Yüksek lisans programlarında kredili bir derste başarılı olmak için en az CC, doktora programlarında ise en az CB notu alınmış olması gerekir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+          "madde": "25/1-b",
+          "alinti": "b) Lisansüstü programlarda kredisiz bir derste başarılı olmak için S notu alınmış olması gerekir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+          "madde": "25/1-c, ç",
+          "alinti": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir dersten başarısız notu alan veya bir dersi müfredatta belirtilen yarıyılda almayan/ alamayan öğrenciler, bu dersi açıldığı ilk yarıyılda almak zorundadır. Tekrarlanacak seçmeli derslerin yerine müfredat çerçevesinde akademik danışman tarafından uygun bulunan dersler alınabilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "15/8",
-          "alinti": "bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+          "madde": "25/1-d",
+          "alinti": "d) Öğrenciler, genel not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri dersi veren öğretim elemanının onayı ile tekrarlayabilir. Tekrarlanan derste önceki not dikkate alınmaz ve alınan son not geçerlidir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "15/7",
-          "alinti": "lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+          "madde": "25/1-f",
+          "alinti": "f) Müfredat gereği zorunlu olan bir ders, sadece aynı ders veya ilgili programın müfredatında eşdeğer olarak tanımlanmış bir ders ile tekrar edilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "18/8",
+          "alinti": "(8) Üniversitede lisansüstü programlarına kayıtlı öğrenciler, dersten çekilme işlemi yapamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/3",
+          "alinti": "(3) Yarıyıl kaydını kayıt tarihlerinde tamamlamış olan öğrenciler akademik takvimde belirtilen ders ekleme bırakma tarihlerinde ders ekleme, bırakma ve grup değişikliği yapabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Öğrenciler derslere, uygulamalara, sınavlara ve öğretim elemanının gerekli gördüğü tüm akademik çalışmalara katılmak zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/5",
+          "alinti": "(5) NA notu aşağıdaki nedenlerin herhangi birinden dolayı takdir olunur ve not ortalamaları hesabında FF notu işlemi görür: a) Ders izlencesinde belirtilen dersin, teorik ve uygulama saatlerine devam yükümlülüklerini yerine getirmemek. b) Ders izlencesinde belirtilen ders ile ilgili yükümlülükleri yerine getirmediği için yarıyıl sonu sınavına girmeye hak kazanamamak. c) Yarıyıl ara sınavları ve yarıyıl sonu sınavının hiçbirine katılmamak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "24/3",
+          "alinti": "(3) Notlarla ilgili herhangi bir maddi hata, dersi veren öğretim elemanının başvurusu ile yarıyıl veya yaz okulu sonu notlarının son veriliş tarihinden itibaren bir hafta içinde EABD’nin onayı ile yapılır. Bu süreyi aşan durumlarda maddi hata düzeltme işlemleri, dersin verildiği EABD’nin önerisi ve EABD’nin bağlı bulunduğu enstitü yönetim kurulu kararı ile yapılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/6-ç",
+          "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/6-d",
+          "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "22/7",
+          "alinti": "Herhangi bir dersin gereği olan yazılı sınav, proje teslimi, ödev teslimi, sözlü sunum gibi değerlendirmelere katılmayan öğrencilerden mazereti ilgili öğretim elemanı tarafından geçerli görülenlere telafi imkânı verilir."
         }
-      ]
+      ],
+      "gerekce": {
+        "haric": "hariç tutulan tez ve teze ilişkin derslerdir; cümle zaten yalnız kredili, etik ve seminer derslerini sayıyor"
+      }
     },
     "dersSuresi.drl odtu-yonetmelik 39/3": {
-      "ozet": "Kredili, etik ve seminer derslerinizi en çok altı yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da genel not ortalamanız 3,00’ın altındaysa yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
-      "kosullar": [
-        "Dalınızın birinci öğretim tezsiz yüksek lisans programı varsa, onu bitirmek için bir yarıyıl ek süre isteyebilirsiniz.",
-        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir.",
-        "Bilimsel hazırlığa alındıysanız formunuzdaki sürede, en az 2,50 ortalamayla bitirmelisiniz; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir."
-      ],
+      "ozet": "Kredili, etik ve seminer derslerinizi altı yarıyılda en az 3,00 genel not ortalamasıyla tamamlamalısınız. Dersleriniz eksik ya da ortalamanız düşük kalırsa yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
       "ortalama": 3,
+      "kosullar": [
+        "Kredili bir dersten geçmek için en az CB, kredisiz bir dersten geçmek için S almalısınız.",
+        "Başarısız olduğunuz ya da müfredattaki yarıyılında almadığınız dersi, açıldığı ilk yarıyılda almak zorundasınız.",
+        "Tekrarlayacağınız seçmeli dersin yerine danışmanınızın uygun bulduğu dersi alabilirsiniz; zorunlu ders yalnız kendisiyle ya da eşdeğeriyle tekrarlanır.",
+        "Ortalamanızı yükseltmek için geçtiğiniz bir dersi, öğretim elemanının onayıyla tekrarlayabilirsiniz; önceki not dikkate alınmaz, son not geçerlidir.",
+        "Dersten çekilemezsiniz; kaydınızı süresinde tamamladıysanız dersi yalnız akademik takvimdeki ders ekleme bırakma tarihlerinde bırakabilirsiniz.",
+        "Devam ya da ders koşulunu sağlamaz veya hiç sınava girmezseniz NA alırsınız (FF sayılır). Öğretim elemanı mazeretinizi kabul ederse kaçan sınava telafi verilir.",
+        "Notta maddi hata varsa hemen öğretim elemanına başvurun; notların son veriliş tarihinden bir hafta sonra düzeltme, enstitü yönetim kurulu kararına bağlıdır.",
+        "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "40/6",
-          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan"
+          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan ve/veya genel not ortalaması 3,00’ın altında olan öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "40/6",
-          "alinti": "genel not ortalaması 3,00’ın altında olan öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir"
+          "madde": "27/2",
+          "alinti": "(2) EABD tarafından belirlenen tez ve teze ilişkin dersler hariç olmak üzere müfredatta yer alan kredili kredisiz tüm ders yükünü; tezli yüksek lisans ve doktora programlarında dört yarıyılda, tezsiz yüksek lisans programında üç yarıyılda, lisans sonrası doktora programında altı yarıyılda tamamlayamamak ve/veya programların ders alma süresi sonunda genel not ortalaması 3,00’ın altında olmak."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+          "madde": "25/1-a",
+          "alinti": "a) Yüksek lisans programlarında kredili bir derste başarılı olmak için en az CC, doktora programlarında ise en az CB notu alınmış olması gerekir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+          "madde": "25/1-b",
+          "alinti": "b) Lisansüstü programlarda kredisiz bir derste başarılı olmak için S notu alınmış olması gerekir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+          "madde": "25/1-c, ç",
+          "alinti": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir dersten başarısız notu alan veya bir dersi müfredatta belirtilen yarıyılda almayan/ alamayan öğrenciler, bu dersi açıldığı ilk yarıyılda almak zorundadır. Tekrarlanacak seçmeli derslerin yerine müfredat çerçevesinde akademik danışman tarafından uygun bulunan dersler alınabilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "15/8",
-          "alinti": "bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+          "madde": "25/1-d",
+          "alinti": "d) Öğrenciler, genel not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri dersi veren öğretim elemanının onayı ile tekrarlayabilir. Tekrarlanan derste önceki not dikkate alınmaz ve alınan son not geçerlidir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "15/7",
-          "alinti": "lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+          "madde": "25/1-f",
+          "alinti": "f) Müfredat gereği zorunlu olan bir ders, sadece aynı ders veya ilgili programın müfredatında eşdeğer olarak tanımlanmış bir ders ile tekrar edilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "18/8",
+          "alinti": "(8) Üniversitede lisansüstü programlarına kayıtlı öğrenciler, dersten çekilme işlemi yapamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/3",
+          "alinti": "(3) Yarıyıl kaydını kayıt tarihlerinde tamamlamış olan öğrenciler akademik takvimde belirtilen ders ekleme bırakma tarihlerinde ders ekleme, bırakma ve grup değişikliği yapabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "22/1",
+          "alinti": "(1) Öğrenciler derslere, uygulamalara, sınavlara ve öğretim elemanının gerekli gördüğü tüm akademik çalışmalara katılmak zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/5",
+          "alinti": "(5) NA notu aşağıdaki nedenlerin herhangi birinden dolayı takdir olunur ve not ortalamaları hesabında FF notu işlemi görür: a) Ders izlencesinde belirtilen dersin, teorik ve uygulama saatlerine devam yükümlülüklerini yerine getirmemek. b) Ders izlencesinde belirtilen ders ile ilgili yükümlülükleri yerine getirmediği için yarıyıl sonu sınavına girmeye hak kazanamamak. c) Yarıyıl ara sınavları ve yarıyıl sonu sınavının hiçbirine katılmamak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "24/3",
+          "alinti": "(3) Notlarla ilgili herhangi bir maddi hata, dersi veren öğretim elemanının başvurusu ile yarıyıl veya yaz okulu sonu notlarının son veriliş tarihinden itibaren bir hafta içinde EABD’nin onayı ile yapılır. Bu süreyi aşan durumlarda maddi hata düzeltme işlemleri, dersin verildiği EABD’nin önerisi ve EABD’nin bağlı bulunduğu enstitü yönetim kurulu kararı ile yapılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/6-ç",
+          "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "23/6-d",
+          "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "22/7",
+          "alinti": "Herhangi bir dersin gereği olan yazılı sınav, proje teslimi, ödev teslimi, sözlü sunum gibi değerlendirmelere katılmayan öğrencilerden mazereti ilgili öğretim elemanı tarafından geçerli görülenlere telafi imkânı verilir."
         }
-      ]
+      ],
+      "gerekce": {
+        "haric": "hariç tutulan tez ve teze ilişkin derslerdir; cümle zaten yalnız kredili, etik ve seminer derslerini sayıyor"
+      }
     },
     "normalSure.yl odtu-yonetmelik 31/1": {
-      "ozet": "Programınızın süresi, bilimsel hazırlık hariç dört yarıyıldır."
-    },
-    "normalSure.dr odtu-yonetmelik 39/1": {
-      "ozet": "Programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır."
-    },
-    "normalSure.drl odtu-yonetmelik 39/1": {
-      "ozet": "Lisans derecesiyle kabul edildiyseniz programınızın süresi, bilimsel hazırlık hariç on yarıyıldır.",
+      "ozet": "Programınızın süresi, bilimsel hazırlık hariç dört yarıyıldır; en çok altı yarıyıl sürebilir. Mezuniyet koşullarını daha önce sağlarsanız erken mezun olabilirsiniz.",
+      "kosullar": [
+        "Her yarıyıl akademik takvimdeki kayıt tarihlerinde kaydınızı yenilemelisiniz; yenilemezseniz kayıtsız kalır, kayıtlı öğrenci haklarından yararlanamazsınız.",
+        "Kayıt için, yükümlüyseniz katkı payını ya da öğrenim ücretini ve geçmiş dönem borçlarınızı ödemeli, ayrıca yarıyıl kaydınızı yapmalısınız.",
+        "Kayıt tarihini kaçırdıysanız ders ekleme bırakma süresi bitene kadar mazeret belgenizle anabilim dalı başkanlığına başvurun; mazeretiniz kabul edilmelidir.",
+        "Kayıtsız bir yarıyıldan sonra dönmek için en geç kayıtların başladığı tarihe kadar Öğrenci İşleri Daire Başkanlığına başvurmalısınız.",
+        "Kuzey Kıbrıs Kampüsündeyseniz bu yönetmeliğin size nasıl uygulanacağını Senato ayrıca belirler; enstitünüze sorun.",
+        "İlişik kesme dâhil işlemler size ayrıca tebliğ edilmez; durumunuzu öğrenci bilgi sisteminden, iletileri üniversite e-postanızdan izlemelisiniz.",
+        "Enstitünün ilkelerine göre yalnız kendi anabilim dalınızın tezsiz ya da lisans sonrası doktora programına geçebilirsiniz; dönem kayıtları bitmeden başvurun.",
+        "Geçişte sayılan dersler için dönem eksiltilmez, süreniz kaldığı yerden devam eder; başka anabilim dalından ya da üniversiteden yatay geçiş yapılamaz."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "6/2",
           "alinti": "(2) Bilimsel hazırlık programında geçirilen süre programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/6",
+          "alinti": "(6) Öğrenciler, ilgili EABD’nin mezuniyet için gerekli koşulları sağlaması durumunda program süresinden önce mezun olabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/1",
+          "alinti": "MADDE 21- (1) Öğrenciler her yarıyıl, akademik takvimde ilan edilen kayıt tarihlerinde kayıtlarını yenilemekle yükümlüdür. Ancak, lisansüstü programına ilk kez kayıt yaptıran öğrenciler akademik takvimde belirtilen ders ekleme bırakma haftasında da kayıt yaptırabilir. Belirtilen tarihlerde kayıt yaptırmayan öğrenciler kayıtsız duruma düşer ve kayıtlı öğrencilerin yararlandığı haklardan yararlanamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/2",
+          "alinti": "(2) Yarıyıl kayıt işlemleri aşağıdaki aşamalardan oluşur: a) Öğrencinin, ödemekle yükümlüyse katkı payı veya öğrenim ücretini ödemesi ve geçmiş yarıyıllara ait diğer mali yükümlülüklerini yerine getirmesi. b) Öğrencinin yarıyıl kaydını yapması."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/5",
+          "alinti": "(5) Program süresi veya azami süresi içinde kayıtsız duruma düşen öğrencilerden yarıyıl kaydını yaptırmak isteyenler, gerekçelerini belirterek ve belgeleyerek ilgili EABDB’ye en geç o yarıyılın ders ekleme bırakma süresi bitimine kadar başvurur. Mazereti ilgili yönetim kurulunca uygun görülen ve gerekli kayıt koşullarını sağlamış olan öğrencinin yarıyıl kaydı ÖİDB tarafından yenilenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/6",
+          "alinti": "(6) Kayıtsız duruma düşen öğrenciler daha sonraki yarıyıllarda akademik takvimde ilan edilen kayıt tarihlerinde kayıt yaptırabilir. Ancak, bu öğrencilerin en geç kayıtların başladığı tarihe kadar ÖİDB’ye başvurmaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "53/1",
+          "alinti": "MADDE 53- (1) Bu Yönetmeliğin Kuzey Kıbrıs Kampüsünde yürütülen lisansüstü programlarına uygulanmasına ilişkin usul ve esaslar Senato tarafından belirlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "50/1",
+          "alinti": "MADDE 50- (1) Lisansüstü programlara kayıtlı olan öğrencilere ilişkin, ilgili akademik kurullar tarafından ÖİDB’ye iletilen tüm iş/işlemler ile programdan ilişik kesilme işlemleri öğrenci bilgi sistemine ÖİDB tarafından işlenir. Her öğrenci Üniversite tarafından sağlanan bireysel kullanıcı kodu ve şifresi ile öğrenci bilgi sistemine giriş yaparak akademik öğrencilik durumunu görüntüleyebilir. Öğrenciye ayrıca tebligat gönderilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "50/3",
+          "alinti": "(3) Öğrenci Üniversitemiz tarafından sağlanan e-posta adresine gönderilen tüm iletileri izlemekle yükümlüdür."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "14/1",
+          "alinti": "MADDE 14- (1) Lisansüstü programlar arası geçişler sadece aynı EABD’deki tezli ve tezsiz yüksek lisans programları arasında ve tezli yüksek lisans ile lisans sonrası doktora programları arasında, ilgili enstitü yönetim kurulu tarafından belirlenen ilkeler çerçevesinde yapılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Ancak, öğrencinin geçişinin yapılacağı programdaki öğrenim süresi, geçiş yaptığı programdan sayılan dersler için dönem eksiltme işlemi yapılmaksızın mevcut döneminden devam eder. Öğrencilerin programlar arası geçiş talepleri için, en geç ilgili dönemin kayıtlarının sonuna kadar gerekli belgeler ile ilgili EABD’ye başvurması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "14/2",
+          "alinti": "(2) Üniversitenin farklı EABD’deki lisansüstü programlardan veya bir başka yükseköğretim kurumunun lisansüstü programından yatay geçiş yapılamaz."
+        }
+      ]
+    },
+    "normalSure.dr odtu-yonetmelik 39/1": {
+      "ozet": "Programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; en çok on iki yarıyıl sürebilir. Mezuniyet koşullarını daha önce sağlarsanız erken mezun olabilirsiniz.",
+      "kosullar": [
+        "Her yarıyıl akademik takvimdeki kayıt tarihlerinde kaydınızı yenilemelisiniz; yenilemezseniz kayıtsız kalır, kayıtlı öğrenci haklarından yararlanamazsınız.",
+        "Kayıt için, yükümlüyseniz katkı payını ya da öğrenim ücretini ve geçmiş dönem borçlarınızı ödemeli, ayrıca yarıyıl kaydınızı yapmalısınız.",
+        "Kayıt tarihini kaçırdıysanız ders ekleme bırakma süresi bitene kadar mazeret belgenizle anabilim dalı başkanlığına başvurun; mazeretiniz kabul edilmelidir.",
+        "Kayıtsız bir yarıyıldan sonra dönmek için en geç kayıtların başladığı tarihe kadar Öğrenci İşleri Daire Başkanlığına başvurmalısınız.",
+        "Kuzey Kıbrıs Kampüsündeyseniz bu yönetmeliğin size nasıl uygulanacağını Senato ayrıca belirler; enstitünüze sorun.",
+        "İlişik kesme dâhil işlemler size ayrıca tebliğ edilmez; durumunuzu öğrenci bilgi sisteminden, iletileri üniversite e-postanızdan izlemelisiniz.",
+        "Başka bir anabilim dalındaki ya da başka bir üniversitedeki lisansüstü programdan yatay geçiş yapılamaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/2",
+          "alinti": "(2) Bilimsel hazırlık programında geçirilen süre programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/6",
+          "alinti": "(6) Öğrenciler, ilgili EABD’nin mezuniyet için gerekli koşulları sağlaması durumunda program süresinden önce mezun olabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/1",
+          "alinti": "MADDE 21- (1) Öğrenciler her yarıyıl, akademik takvimde ilan edilen kayıt tarihlerinde kayıtlarını yenilemekle yükümlüdür. Ancak, lisansüstü programına ilk kez kayıt yaptıran öğrenciler akademik takvimde belirtilen ders ekleme bırakma haftasında da kayıt yaptırabilir. Belirtilen tarihlerde kayıt yaptırmayan öğrenciler kayıtsız duruma düşer ve kayıtlı öğrencilerin yararlandığı haklardan yararlanamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/2",
+          "alinti": "(2) Yarıyıl kayıt işlemleri aşağıdaki aşamalardan oluşur: a) Öğrencinin, ödemekle yükümlüyse katkı payı veya öğrenim ücretini ödemesi ve geçmiş yarıyıllara ait diğer mali yükümlülüklerini yerine getirmesi. b) Öğrencinin yarıyıl kaydını yapması."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/5",
+          "alinti": "(5) Program süresi veya azami süresi içinde kayıtsız duruma düşen öğrencilerden yarıyıl kaydını yaptırmak isteyenler, gerekçelerini belirterek ve belgeleyerek ilgili EABDB’ye en geç o yarıyılın ders ekleme bırakma süresi bitimine kadar başvurur. Mazereti ilgili yönetim kurulunca uygun görülen ve gerekli kayıt koşullarını sağlamış olan öğrencinin yarıyıl kaydı ÖİDB tarafından yenilenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/6",
+          "alinti": "(6) Kayıtsız duruma düşen öğrenciler daha sonraki yarıyıllarda akademik takvimde ilan edilen kayıt tarihlerinde kayıt yaptırabilir. Ancak, bu öğrencilerin en geç kayıtların başladığı tarihe kadar ÖİDB’ye başvurmaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "53/1",
+          "alinti": "MADDE 53- (1) Bu Yönetmeliğin Kuzey Kıbrıs Kampüsünde yürütülen lisansüstü programlarına uygulanmasına ilişkin usul ve esaslar Senato tarafından belirlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "50/1",
+          "alinti": "MADDE 50- (1) Lisansüstü programlara kayıtlı olan öğrencilere ilişkin, ilgili akademik kurullar tarafından ÖİDB’ye iletilen tüm iş/işlemler ile programdan ilişik kesilme işlemleri öğrenci bilgi sistemine ÖİDB tarafından işlenir. Her öğrenci Üniversite tarafından sağlanan bireysel kullanıcı kodu ve şifresi ile öğrenci bilgi sistemine giriş yaparak akademik öğrencilik durumunu görüntüleyebilir. Öğrenciye ayrıca tebligat gönderilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "50/3",
+          "alinti": "(3) Öğrenci Üniversitemiz tarafından sağlanan e-posta adresine gönderilen tüm iletileri izlemekle yükümlüdür."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "14/2",
+          "alinti": "(2) Üniversitenin farklı EABD’deki lisansüstü programlardan veya bir başka yükseköğretim kurumunun lisansüstü programından yatay geçiş yapılamaz."
+        }
+      ]
+    },
+    "normalSure.drl odtu-yonetmelik 39/1": {
+      "ozet": "Lisans derecesiyle kabul edildiyseniz programınızın süresi, bilimsel hazırlık hariç on yarıyıldır; en çok on dört yarıyıl sürebilir. Mezuniyet koşullarını daha önce sağlarsanız erken mezun olabilirsiniz.",
+      "kosullar": [
+        "Her yarıyıl akademik takvimdeki kayıt tarihlerinde kaydınızı yenilemelisiniz; yenilemezseniz kayıtsız kalır, kayıtlı öğrenci haklarından yararlanamazsınız.",
+        "Kayıt için, yükümlüyseniz katkı payını ya da öğrenim ücretini ve geçmiş dönem borçlarınızı ödemeli, ayrıca yarıyıl kaydınızı yapmalısınız.",
+        "Kayıt tarihini kaçırdıysanız ders ekleme bırakma süresi bitene kadar mazeret belgenizle anabilim dalı başkanlığına başvurun; mazeretiniz kabul edilmelidir.",
+        "Kayıtsız bir yarıyıldan sonra dönmek için en geç kayıtların başladığı tarihe kadar Öğrenci İşleri Daire Başkanlığına başvurmalısınız.",
+        "Kuzey Kıbrıs Kampüsündeyseniz bu yönetmeliğin size nasıl uygulanacağını Senato ayrıca belirler; enstitünüze sorun.",
+        "İlişik kesme dâhil işlemler size ayrıca tebliğ edilmez; durumunuzu öğrenci bilgi sisteminden, iletileri üniversite e-postanızdan izlemelisiniz.",
+        "Enstitünün ilkelerine göre yalnız kendi anabilim dalınızın tezli yüksek lisans programına geçebilirsiniz; dönem kayıtları bitmeden başvurun.",
+        "Geçişte sayılan dersler için dönem eksiltilmez, süreniz kaldığı yerden devam eder; başka anabilim dalından ya da üniversiteden yatay geçiş yapılamaz."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/2",
+          "alinti": "(2) Bilimsel hazırlık programında geçirilen süre programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/6",
+          "alinti": "(6) Öğrenciler, ilgili EABD’nin mezuniyet için gerekli koşulları sağlaması durumunda program süresinden önce mezun olabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/1",
+          "alinti": "MADDE 21- (1) Öğrenciler her yarıyıl, akademik takvimde ilan edilen kayıt tarihlerinde kayıtlarını yenilemekle yükümlüdür. Ancak, lisansüstü programına ilk kez kayıt yaptıran öğrenciler akademik takvimde belirtilen ders ekleme bırakma haftasında da kayıt yaptırabilir. Belirtilen tarihlerde kayıt yaptırmayan öğrenciler kayıtsız duruma düşer ve kayıtlı öğrencilerin yararlandığı haklardan yararlanamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/2",
+          "alinti": "(2) Yarıyıl kayıt işlemleri aşağıdaki aşamalardan oluşur: a) Öğrencinin, ödemekle yükümlüyse katkı payı veya öğrenim ücretini ödemesi ve geçmiş yarıyıllara ait diğer mali yükümlülüklerini yerine getirmesi. b) Öğrencinin yarıyıl kaydını yapması."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/5",
+          "alinti": "(5) Program süresi veya azami süresi içinde kayıtsız duruma düşen öğrencilerden yarıyıl kaydını yaptırmak isteyenler, gerekçelerini belirterek ve belgeleyerek ilgili EABDB’ye en geç o yarıyılın ders ekleme bırakma süresi bitimine kadar başvurur. Mazereti ilgili yönetim kurulunca uygun görülen ve gerekli kayıt koşullarını sağlamış olan öğrencinin yarıyıl kaydı ÖİDB tarafından yenilenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/6",
+          "alinti": "(6) Kayıtsız duruma düşen öğrenciler daha sonraki yarıyıllarda akademik takvimde ilan edilen kayıt tarihlerinde kayıt yaptırabilir. Ancak, bu öğrencilerin en geç kayıtların başladığı tarihe kadar ÖİDB’ye başvurmaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "53/1",
+          "alinti": "MADDE 53- (1) Bu Yönetmeliğin Kuzey Kıbrıs Kampüsünde yürütülen lisansüstü programlarına uygulanmasına ilişkin usul ve esaslar Senato tarafından belirlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "50/1",
+          "alinti": "MADDE 50- (1) Lisansüstü programlara kayıtlı olan öğrencilere ilişkin, ilgili akademik kurullar tarafından ÖİDB’ye iletilen tüm iş/işlemler ile programdan ilişik kesilme işlemleri öğrenci bilgi sistemine ÖİDB tarafından işlenir. Her öğrenci Üniversite tarafından sağlanan bireysel kullanıcı kodu ve şifresi ile öğrenci bilgi sistemine giriş yaparak akademik öğrencilik durumunu görüntüleyebilir. Öğrenciye ayrıca tebligat gönderilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "50/3",
+          "alinti": "(3) Öğrenci Üniversitemiz tarafından sağlanan e-posta adresine gönderilen tüm iletileri izlemekle yükümlüdür."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "14/1",
+          "alinti": "MADDE 14- (1) Lisansüstü programlar arası geçişler sadece aynı EABD’deki tezli ve tezsiz yüksek lisans programları arasında ve tezli yüksek lisans ile lisans sonrası doktora programları arasında, ilgili enstitü yönetim kurulu tarafından belirlenen ilkeler çerçevesinde yapılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Ancak, öğrencinin geçişinin yapılacağı programdaki öğrenim süresi, geçiş yaptığı programdan sayılan dersler için dönem eksiltme işlemi yapılmaksızın mevcut döneminden devam eder. Öğrencilerin programlar arası geçiş talepleri için, en geç ilgili dönemin kayıtlarının sonuna kadar gerekli belgeler ile ilgili EABD’ye başvurması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "14/2",
+          "alinti": "(2) Üniversitenin farklı EABD’deki lisansüstü programlardan veya bir başka yükseköğretim kurumunun lisansüstü programından yatay geçiş yapılamaz."
         }
       ]
     },
     "azamiSure.yl odtu-yonetmelik 31/1": {
-      "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da bu sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
-      "kosullar": [
-        "Kayıtsız geçirdiğiniz yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli sayıldığınız yarıyıllar sayılmaz.",
-        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
-        "Doğum yaptıysanız talebinizle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
-        "Tez ya da teze ilişkin derslerden üst üste iki veya aralıklı üç kez başarısız (U) notu alırsanız da ilişiğiniz kesilir."
-      ],
+      "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız. Programı bu sürede tamamlayamazsanız ya da sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Kayıtsız geçen yarıyıllar ile değişim ya da uluslararası ortak programda geçen yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli yarıyıllar sayılmaz.",
+        "Tez aşamasında afet ya da salgın olursa isteğinizle bir dönem, yeniden başvurursanız bir dönem daha (en çok iki) ek süre verilebilir; azami süreye girmez.",
+        "Doğum yaptıysanız isteğinizle iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Tez ya da teze ilişkin derslerden üst üste iki veya aralıklı üç kez başarısız (U) notu alırsanız ilişiğiniz kesilir.",
+        "Bilimsel hazırlığa alındıysanız formunuzda yazan sürede (en çok iki yarıyıl) başarılı olmalısınız; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir.",
+        "Hazırlıkta lisans derslerinden en az CC, lisansüstünden en az CB ve 2,50 genel not ortalaması gerekir; bu dersler (NI alınanlar dışında) ders yükünüze sayılmaz.",
+        "Teziniz reddedilirse ve dalınızda birinci öğretim tezsiz program varsa, isteğinizle bir yarıyıl daha alıp tezsiz yüksek lisans diploması kazanabilirsiniz.",
+        "Bu ek yarıyılda tezsiz programın bütün gereklerini tamamlayamazsanız ilişiğiniz kesilir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -162,13 +530,23 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "6/4",
+          "alinti": "(4) Değişim programları ile uluslararası ortak programlar kapsamında yurt içi veya yurt dışı yükseköğretim kurumlarında geçirilen yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "6/5",
-          "alinti": "kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir"
+          "alinti": "(5) Öğrencilerin lisansüstü programa ilk kayıt yaptırdığı tarihten itibaren kayıtlı olduğu veya kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/7",
+          "alinti": "(7) Kayıtsız geçirilen yarıyıllar program süresi ve azami eğitim öğretim süresine dâhildir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "6/7",
-          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz"
+          "alinti": "(7) Afet ve salgınlarda tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -178,7 +556,7 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "27/1",
-          "alinti": "(1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir."
+          "alinti": "MADDE 27- (1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir. Bilimsel hazırlık programı kayıt formunda belirtilen bilimsel hazırlık programı süresi sonunda başarısız olmak."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -188,25 +566,63 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "34/2",
-          "alinti": "Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
+          "alinti": "(2) Öğrencilerin tez çalışmalarını azami süreleri içerisinde başarıyla tamamlamaları gerekir. Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "34/3",
           "alinti": "(3) Azami süre içinde tez ve/veya teze ilişkin derslerden üst üste iki veya aralıklı üç defa U notu alan öğrenci başarısız kabul edilir ve programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/3",
+          "alinti": "(3) Yüksek lisans veya doktora tez çalışması ile ilgili derslerden üst üste iki kez veya aralıklı olarak üç kez U notu almak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/4",
+          "alinti": "(4) Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır, ilgili süre bilimsel hazırlık programı kayıt formunda bir veya iki yarıyıl olarak belirtilir. Yaz okulu bu süreye dâhil değildir. Bilimsel hazırlık programında geçirilen süre, ilgili programın program süresine ve azami eğitim-öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/8",
+          "alinti": "(8) Bilimsel hazırlık programı kayıt formunda belirtilen bilimsel hazırlık süresi uzatılamaz ve bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/7",
+          "alinti": "(7) Bilimsel hazırlık öğrencilerinin lisansüstü bilimsel hazırlık programında başarılı sayılabilmeleri ve lisansüstü programa başlayabilmeleri için bilimsel hazırlık programının lisans derslerinden en az CC notu, lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/6-a",
+          "alinti": "NI statüsünde alınan dersler hariç bilimsel hazırlık programı kapsamında alınan dersler ilgili programın ders yüküne sayılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/9",
+          "alinti": "(9) Tezi reddedilen öğrenciye, talep etmesi halinde ve ilgili EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, tezsiz yüksek lisans programının ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/9",
+          "alinti": "Bu süre sonunda tezsiz yüksek lisans programının tüm gereklerini başarıyla tamamlayan öğrenciye tezsiz yüksek lisans diploması verilir. Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
         }
       ]
     },
     "azamiSure.dr odtu-yonetmelik 39/1": {
-      "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da bu sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
-      "kosullar": [
-        "Kayıtsız geçirdiğiniz yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli sayıldığınız yarıyıllar sayılmaz.",
-        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
-        "Doğum yaptıysanız talebinizle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
-        "Yüksek lisansınız başka anabilim dalındansa ve dalınızın birinci öğretim tezsiz programı varsa, onu bitirmek için bir yarıyıl isteyebilirsiniz.",
-        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir."
-      ],
+      "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız. Programı bu sürede tamamlayamazsanız ya da sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Kayıtsız geçen yarıyıllar ile değişim ya da uluslararası ortak programda geçen yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli yarıyıllar sayılmaz.",
+        "Tez aşamasında afet ya da salgın olursa isteğinizle bir dönem, yeniden başvurursanız bir dönem daha (en çok iki) ek süre verilebilir; azami süreye girmez.",
+        "Doğum yaptıysanız isteğinizle iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız formunuzda yazan sürede (en çok iki yarıyıl) başarılı olmalısınız; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir.",
+        "Hazırlıkta lisans derslerinden en az CC, lisansüstünden en az CB ve 2,50 genel not ortalaması gerekir; bu dersler (NI alınanlar dışında) ders yükünüze sayılmaz.",
+        "Derslerinizi ya da tezinizi süresinde bitiremez veya teziniz reddedilirse, isteğinizle bir yarıyıl daha alıp tezsiz yüksek lisans diploması kazanabilirsiniz.",
+        "Bunun için yüksek lisansınız başka bir anabilim dalından olmalı ve doktora yaptığınız dalda birinci öğretim tezsiz program bulunmalıdır.",
+        "Bu ek yarıyılda tezsiz programın bütün gereklerini tamamlayamazsanız ilişiğiniz kesilir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -220,13 +636,23 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "6/4",
+          "alinti": "(4) Değişim programları ile uluslararası ortak programlar kapsamında yurt içi veya yurt dışı yükseköğretim kurumlarında geçirilen yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "6/5",
-          "alinti": "kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir"
+          "alinti": "(5) Öğrencilerin lisansüstü programa ilk kayıt yaptırdığı tarihten itibaren kayıtlı olduğu veya kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/7",
+          "alinti": "(7) Kayıtsız geçirilen yarıyıllar program süresi ve azami eğitim öğretim süresine dâhildir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "6/7",
-          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz"
+          "alinti": "(7) Afet ve salgınlarda tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -236,7 +662,7 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "27/1",
-          "alinti": "(1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir."
+          "alinti": "MADDE 27- (1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir. Bilimsel hazırlık programı kayıt formunda belirtilen bilimsel hazırlık programı süresi sonunda başarısız olmak."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -246,35 +672,53 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/2",
-          "alinti": "Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
+          "alinti": "(2) Öğrencilerin tez çalışmalarını azami süreleri içerisinde başarıyla tamamlamaları gerekir. Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/4",
+          "alinti": "(4) Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır, ilgili süre bilimsel hazırlık programı kayıt formunda bir veya iki yarıyıl olarak belirtilir. Yaz okulu bu süreye dâhil değildir. Bilimsel hazırlık programında geçirilen süre, ilgili programın program süresine ve azami eğitim-öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/8",
+          "alinti": "(8) Bilimsel hazırlık programı kayıt formunda belirtilen bilimsel hazırlık süresi uzatılamaz ve bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/7",
+          "alinti": "(7) Bilimsel hazırlık öğrencilerinin lisansüstü bilimsel hazırlık programında başarılı sayılabilmeleri ve lisansüstü programa başlayabilmeleri için bilimsel hazırlık programının lisans derslerinden en az CC notu, lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/6-a",
+          "alinti": "NI statüsünde alınan dersler hariç bilimsel hazırlık programı kapsamında alınan dersler ilgili programın ders yüküne sayılmaz."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/8",
-          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere, talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/8",
-          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
-        },
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+          "alinti": "Bu süre sonunda tezsiz yüksek lisans programının tüm gereklerini başarıyla tamamlayan öğrenciye tezsiz yüksek lisans diploması verilir. Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
         }
       ]
     },
     "azamiSure.drl odtu-yonetmelik 39/1": {
-      "ozet": "Programınızı en çok on dört yarıyılda tamamlamalısınız. Tamamlayamazsanız ya da bu sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
-      "kosullar": [
-        "Kayıtsız geçirdiğiniz yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli sayıldığınız yarıyıllar sayılmaz.",
-        "Tez aşamasında afet ya da salgın nedeniyle, talebinizle en çok iki dönem ek süre verilebilir; azami süreden sayılmaz.",
-        "Doğum yaptıysanız talebinizle iki dönem ek süre verilebilir; azami süreden sayılmaz.",
-        "Dalınızın birinci öğretim tezsiz yüksek lisans programı varsa, onu bitirmek için bir yarıyıl ek süre isteyebilirsiniz.",
-        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir."
-      ],
+      "ozet": "Programınızı en çok on dört yarıyılda tamamlamalısınız. Programı bu sürede tamamlayamazsanız ya da sürenin sonunda tez savunmasına girmemişseniz ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Kayıtsız geçen yarıyıllar ile değişim ya da uluslararası ortak programda geçen yarıyıllar süreye sayılır; bilimsel hazırlık ve izinli yarıyıllar sayılmaz.",
+        "Tez aşamasında afet ya da salgın olursa isteğinizle bir dönem, yeniden başvurursanız bir dönem daha (en çok iki) ek süre verilebilir; azami süreye girmez.",
+        "Doğum yaptıysanız isteğinizle iki dönem ek süre verilebilir; bu süre azami süreden sayılmaz.",
+        "Bilimsel hazırlığa alındıysanız formunuzda yazan sürede (en çok iki yarıyıl) başarılı olmalısınız; süre uzatılamaz, başarısız olursanız ilişiğiniz kesilir.",
+        "Hazırlıkta lisans derslerinden en az CC, lisansüstünden en az CB ve 2,50 genel not ortalaması gerekir; bu dersler (NI alınanlar dışında) ders yükünüze sayılmaz.",
+        "Derslerinizi ya da tezinizi süresinde bitiremez veya teziniz reddedilirse, isteğinizle bir yarıyıl daha alıp tezsiz yüksek lisans diploması kazanabilirsiniz.",
+        "Bunun için doktora yaptığınız dalda birinci öğretim tezsiz yüksek lisans programı bulunmalıdır.",
+        "Bu ek yarıyılda tezsiz programın bütün gereklerini tamamlayamazsanız ilişiğiniz kesilir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -288,13 +732,23 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "6/4",
+          "alinti": "(4) Değişim programları ile uluslararası ortak programlar kapsamında yurt içi veya yurt dışı yükseköğretim kurumlarında geçirilen yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "6/5",
-          "alinti": "kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir"
+          "alinti": "(5) Öğrencilerin lisansüstü programa ilk kayıt yaptırdığı tarihten itibaren kayıtlı olduğu veya kayıt yenilememe nedeni ile kayıtsız olarak geçirdiği tüm yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/7",
+          "alinti": "(7) Kayıtsız geçirilen yarıyıllar program süresi ve azami eğitim öğretim süresine dâhildir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "6/7",
-          "alinti": "en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz"
+          "alinti": "(7) Afet ve salgınlarda tez aşamasındaki lisansüstü eğitim öğrencilerine talepleri halinde bir dönem, afet veya salgının aşamasına göre tekrar başvurmaları durumunda bir dönem daha olmak üzere en fazla iki dönem ek süre verilebilir, verilen bu ek süreler fiili eğitim öğretim süresine sayılır; azami eğitim öğretim süresine sayılmaz."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -304,7 +758,7 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "27/1",
-          "alinti": "(1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir."
+          "alinti": "MADDE 27- (1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir. Bilimsel hazırlık programı kayıt formunda belirtilen bilimsel hazırlık programı süresi sonunda başarısız olmak."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -314,41 +768,185 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/2",
-          "alinti": "Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
+          "alinti": "(2) Öğrencilerin tez çalışmalarını azami süreleri içerisinde başarıyla tamamlamaları gerekir. Azami süre sonunda tez savunmasına girmeyen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/4",
+          "alinti": "(4) Bilimsel hazırlık programında geçirilecek süre en çok iki yarıyıldır, ilgili süre bilimsel hazırlık programı kayıt formunda bir veya iki yarıyıl olarak belirtilir. Yaz okulu bu süreye dâhil değildir. Bilimsel hazırlık programında geçirilen süre, ilgili programın program süresine ve azami eğitim-öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/8",
+          "alinti": "(8) Bilimsel hazırlık programı kayıt formunda belirtilen bilimsel hazırlık süresi uzatılamaz ve bu süre sonunda başarısız olan öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/7",
+          "alinti": "(7) Bilimsel hazırlık öğrencilerinin lisansüstü bilimsel hazırlık programında başarılı sayılabilmeleri ve lisansüstü programa başlayabilmeleri için bilimsel hazırlık programının lisans derslerinden en az CC notu, lisansüstü derslerinden en az CB notu almaları ve programı 2,50 genel not ortalaması ile tamamlamaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "15/6-a",
+          "alinti": "NI statüsünde alınan dersler hariç bilimsel hazırlık programı kapsamında alınan dersler ilgili programın ders yüküne sayılmaz."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/8",
-          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere, talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/8",
-          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
-        },
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+          "alinti": "Bu süre sonunda tezsiz yüksek lisans programının tüm gereklerini başarıyla tamamlayan öğrenciye tezsiz yüksek lisans diploması verilir. Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
         }
       ]
     },
     "danismanAtama.yl odtu-yonetmelik 33/1": {
-      "ozet": "Tez danışmanınız en geç birinci yarıyılın sonuna kadar enstitüye önerilir ve enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "ozet": "Tez danışmanınız ODTÜ öğretim üyeleri arasından en geç birinci yarıyılın sonuna kadar enstitüye önerilir ve enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "kosullar": [
+        "Danışmanınız atandıktan sonraki dönemin başından itibaren her yarıyıl tez ve teze ilişkin derslere kaydolmak zorundasınız.",
+        "Tez danışmanınız atanana kadar size ilk yarıyıldan itibaren bir akademik danışman yol gösterir.",
+        "ODTÜ'de uygun bir öğretim üyesi yoksa danışmanınız Yükseköğretim Kurulunun ilkelerine göre seçilir.",
+        "Teziniz birden fazla danışman gerektiriyorsa, ODTÜ'den ya da dışından, en az doktora derecesi olan bir eş danışman atanabilir.",
+        "Danışman değiştirme koşullarını enstitü yönetim kurulu belirler; bu metinde yazmıyor, enstitünüze sorun."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "33/1",
           "alinti": "Tez danışmanı ve tez konusu ilgili enstitü yönetim kurulu onayı ile kesinleşir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "32/2",
+          "alinti": "(2) Öğrenci, tez danışmanı atanmasını izleyen dönem başından itibaren her yarıyıl tez ve teze ilişkin derslere kayıt yaptırmak zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "17/1",
+          "alinti": "MADDE 17- (1) EABDB’ler, lisansüstü programa kaydolan her öğrenciye ilk yarıyılından itibaren Üniversitenin tam zamanlı öğretim üyeleri veya doktora derecesine sahip öğretim elemanları arasından bir akademik danışman atar. Tez danışmanı atandıktan sonra, aynı zamanda akademik danışman görevini de üstlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "33/2",
+          "alinti": "(2) Tez danışmanı Üniversitenin öğretim üyeleri arasından seçilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "33/2",
+          "alinti": "Üniversite öğretim üyeleri arasında uygun birinin bulunmaması halinde tez danışmanı 20/4/2016 tarihli ve 29690 sayılı Resmî Gazete’de yayımlanan Lisansüstü Eğitim ve Öğretim Yönetmeliği ve Yükseköğretim Kurulu tarafından belirlenen diğer ilkeler çerçevesinde seçilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "33/3",
+          "alinti": "(3) Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda ikinci bir tez danışmanı eş danışman olarak ilgili EABD’nin önerisi ve ilgili enstitü yönetim kurulu kararıyla atanabilir. İkinci tez danışmanı, Üniversite kadrosunda bulunan veya Üniversite kadrosu dışından en az doktora derecesine sahip kişilerden olabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "33/4",
+          "alinti": "(4) Tez danışmanı ve eş danışmanın atanma ve değiştirilme koşulları ilgili enstitü yönetim kurulu tarafından belirlenir."
         }
       ]
     },
     "danismanAtama.dr odtu-yonetmelik 41/1": {
-      "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar enstitü yönetim kurulu kararıyla atanır."
+      "ozet": "Tez danışmanınız ODTÜ öğretim üyeleri arasından en geç ikinci yarıyılın sonuna kadar enstitü yönetim kurulu kararıyla atanır.",
+      "kosullar": [
+        "Danışmanınız atandıktan sonraki dönemin başından itibaren her yarıyıl tez ve teze ilişkin derslere kaydolmak zorundasınız.",
+        "Tez danışmanınız atanana kadar size ilk yarıyıldan itibaren bir akademik danışman yol gösterir.",
+        "ODTÜ'de uygun bir öğretim üyesi yoksa danışmanınız Yükseköğretim Kurulunun ilkelerine göre seçilir.",
+        "Danışmanınız daha önce en az bir yüksek lisans tezini yönetmiş ve bu tez başarıyla tamamlanmış olmalıdır.",
+        "Teziniz birden fazla danışman gerektiriyorsa, ODTÜ'den ya da dışından, en az doktora derecesi olan bir eş danışman atanabilir.",
+        "Danışman değiştirme koşullarını enstitü yönetim kurulu belirler; bu metinde yazmıyor, enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "(3) Öğrenci, tez danışmanı atanmasını izleyen dönem başından itibaren her yarıyıl tez ve teze ilişkin derslere kayıt yaptırmak zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "17/1",
+          "alinti": "MADDE 17- (1) EABDB’ler, lisansüstü programa kaydolan her öğrenciye ilk yarıyılından itibaren Üniversitenin tam zamanlı öğretim üyeleri veya doktora derecesine sahip öğretim elemanları arasından bir akademik danışman atar. Tez danışmanı atandıktan sonra, aynı zamanda akademik danışman görevini de üstlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/2",
+          "alinti": "(2) Tez danışmanı Üniversitenin öğretim üyeleri arasından seçilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Üniversite öğretim üyeleri arasında uygun birinin bulunmaması halinde tez danışmanı Lisansüstü Eğitim ve Öğretim Yönetmeliği ve Yükseköğretim Kurulu tarafından belirlenen diğer ilkeler çerçevesinde seçilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/3",
+          "alinti": "(3) Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda ikinci bir tez danışmanı eş danışman olarak ilgili EABD’nin önerisi ve enstitü yönetim kurulu kararıyla atanabilir. İkinci tez danışmanı, Üniversite kadrosunda bulunan veya Üniversite kadrosu dışından en az doktora derecesine sahip kişilerden olabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/4",
+          "alinti": "(4) Tez danışmanı ve eş danışmanın atanma ve değiştirilme koşulları ilgili enstitü yönetim kurulu tarafından belirlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/5",
+          "alinti": "(5) Doktora tezi yönetebilmek için en az bir yüksek lisans tezinin yönetilmiş ve başarıyla tamamlanmış olması gerekir."
+        }
+      ]
     },
-    "danismanAtama.drl odtu-yonetmelik 41/1": "=danismanAtama.dr odtu-yonetmelik 41/1",
+    "danismanAtama.drl odtu-yonetmelik 41/1": {
+      "ozet": "Tez danışmanınız ODTÜ öğretim üyeleri arasından en geç ikinci yarıyılın sonuna kadar enstitü yönetim kurulu kararıyla atanır.",
+      "kosullar": [
+        "Danışmanınız atandıktan sonraki dönemin başından itibaren her yarıyıl tez ve teze ilişkin derslere kaydolmak zorundasınız.",
+        "Tez danışmanınız atanana kadar size ilk yarıyıldan itibaren bir akademik danışman yol gösterir.",
+        "ODTÜ'de uygun bir öğretim üyesi yoksa danışmanınız Yükseköğretim Kurulunun ilkelerine göre seçilir.",
+        "Danışmanınız daha önce en az bir yüksek lisans tezini yönetmiş ve bu tez başarıyla tamamlanmış olmalıdır.",
+        "Teziniz birden fazla danışman gerektiriyorsa, ODTÜ'den ya da dışından, en az doktora derecesi olan bir eş danışman atanabilir.",
+        "Danışman değiştirme koşullarını enstitü yönetim kurulu belirler; bu metinde yazmıyor, enstitünüze sorun."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/3",
+          "alinti": "(3) Öğrenci, tez danışmanı atanmasını izleyen dönem başından itibaren her yarıyıl tez ve teze ilişkin derslere kayıt yaptırmak zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "17/1",
+          "alinti": "MADDE 17- (1) EABDB’ler, lisansüstü programa kaydolan her öğrenciye ilk yarıyılından itibaren Üniversitenin tam zamanlı öğretim üyeleri veya doktora derecesine sahip öğretim elemanları arasından bir akademik danışman atar. Tez danışmanı atandıktan sonra, aynı zamanda akademik danışman görevini de üstlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/2",
+          "alinti": "(2) Tez danışmanı Üniversitenin öğretim üyeleri arasından seçilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/2",
+          "alinti": "Üniversite öğretim üyeleri arasında uygun birinin bulunmaması halinde tez danışmanı Lisansüstü Eğitim ve Öğretim Yönetmeliği ve Yükseköğretim Kurulu tarafından belirlenen diğer ilkeler çerçevesinde seçilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/3",
+          "alinti": "(3) Tez çalışmasının niteliğinin birden fazla tez danışmanı gerektirdiği durumlarda ikinci bir tez danışmanı eş danışman olarak ilgili EABD’nin önerisi ve enstitü yönetim kurulu kararıyla atanabilir. İkinci tez danışmanı, Üniversite kadrosunda bulunan veya Üniversite kadrosu dışından en az doktora derecesine sahip kişilerden olabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/4",
+          "alinti": "(4) Tez danışmanı ve eş danışmanın atanma ve değiştirilme koşulları ilgili enstitü yönetim kurulu tarafından belirlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "41/5",
+          "alinti": "(5) Doktora tezi yönetebilmek için en az bir yüksek lisans tezinin yönetilmiş ve başarıyla tamamlanmış olması gerekir."
+        }
+      ]
+    },
     "tezKonusu.yl odtu-yonetmelik 33/1": {
-      "ozet": "Danışmanınızla belirlediğiniz tez konusu en geç birinci yarıyılın sonuna kadar enstitüye önerilir ve enstitü yönetim kurulunun onayıyla kesinleşir.",
+      "ozet": "Tez konunuzu danışmanınızla birlikte belirlersiniz. Konu en geç birinci yarıyılın sonuna kadar enstitüye önerilir ve enstitü yönetim kurulunun onayıyla kesinleşir.",
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -358,14 +956,18 @@
       ]
     },
     "tezOnerisi.dr odtu-yonetmelik 44/1": {
-      "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi izleme komitesi önünde sözlü ve İngilizce savunmalısınız. İkinci savunmada da reddedilirse ilişiğiniz kesilir.",
-      "kosullar": [
-        "Geçerli bir mazeretiniz olmadan altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
-        "Reddedilirse aynı danışmanla üç ay, danışmanınızı ve tez konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
-        "Düzeltme istenirse bir ay süreniz olur; sonunda öneri kabul ya da reddedilir.",
-        "Yazılı raporunuzu savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız."
-      ],
+      "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi izleme komitesi önünde sözlü ve İngilizce savunmalısınız. Öneriniz ikinci savunmada da reddedilirse ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatmalısınız.",
+        "Öneriyle ilgili yazılı raporunuzu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız.",
+        "Geçerli bir mazeretiniz olmadan altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+        "Komite düzeltme isterse bir ay süreniz olur; bu sürenin sonunda öneriniz kabul edilir ya da reddedilir.",
+        "Öneriniz reddedilirse yeni bir danışman, yeni bir tez konusu ya da ikisini birden seçme hakkınız vardır.",
+        "Reddedilen öneriden sonra aynı danışmanla üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+        "Yalnız danışmanınızı değiştirirseniz hangi sürenin geçerli olduğu metinde açık değildir; enstitünüze sorun.",
+        "Teziniz özgün olmalı; yeni bilgi, yeni bir araştırma yöntemi ya da bilinen bir yöntemin yeni bir uygulamasından en az birini getirmelidir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -374,8 +976,13 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "27/6",
+          "alinti": "(6) Tez önerisi ikinci kez reddedilmek."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "44/3",
-          "alinti": "Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
+          "alinti": "(3) Tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir. Bu durumda yeni bir TİK atanabilir. Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -385,24 +992,90 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "44/2",
-          "alinti": "Düzeltme için bir ay süre verilir."
+          "alinti": "Düzeltme için bir ay süre verilir. Bu süre sonunda kabul veya ret yönünde salt çoğunlukla verilen karar, EABDB tarafından tez önerisi savunmasını izleyen üç gün içinde ilgili enstitüye tutanakla bildirilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "44/1",
           "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "38/1",
+          "alinti": "Doktora çalışması sonunda hazırlanacak özgün tezin aşağıda belirtilen niteliklerden en az birini taşıması gerekir: a) Yeni bilgi üreterek bilime yenilik getirme. b) Yeni bir bilimsel araştırma yöntemi geliştirme ve uygulama. c) Bilinen bir yöntemin daha önce gerçekleştirilmemiş bir uygulamasını geliştirme ve uygulama."
         }
       ]
     },
-    "tezOnerisi.drl odtu-yonetmelik 44/1": "=tezOnerisi.dr odtu-yonetmelik 44/1",
-    "seminer.yl odtu-yonetmelik 31/2": {
-      "ozet": "Seminer dersi zorunludur; en çok dört yarıyılda başarıyla tamamlayamazsanız ilişiğiniz kesilir.",
+    "tezOnerisi.drl odtu-yonetmelik 44/1": {
+      "ozet": "Yeterlik sınavını geçtikten sonra en geç altı ay içinde tez önerinizi izleme komitesi önünde sözlü ve İngilizce savunmalısınız. Öneriniz ikinci savunmada da reddedilirse ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatmalısınız.",
+        "Öneriyle ilgili yazılı raporunuzu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtmalısınız.",
+        "Geçerli bir mazeretiniz olmadan altı ay içinde savunmaya girmezseniz başarısız sayılırsınız ve öneriniz reddedilir.",
+        "Komite düzeltme isterse bir ay süreniz olur; bu sürenin sonunda öneriniz kabul edilir ya da reddedilir.",
+        "Öneriniz reddedilirse yeni bir danışman, yeni bir tez konusu ya da ikisini birden seçme hakkınız vardır.",
+        "Reddedilen öneriden sonra aynı danışmanla üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
+        "Yalnız danışmanınızı değiştirirseniz hangi sürenin geçerli olduğu metinde açık değildir; enstitünüze sorun.",
+        "Teziniz özgün olmalı; yeni bilgi, yeni bir araştırma yöntemi ya da bilinen bir yöntemin yeni bir uygulamasından en az birini getirmelidir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/3",
+          "alinti": "Tez önerisi bu savunmada da reddedilen öğrencinin program ile ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/6",
+          "alinti": "(6) Tez önerisi ikinci kez reddedilmek."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/3",
+          "alinti": "(3) Tez önerisi reddedilen öğrenci, yeni bir danışman ve/veya tez konusu seçme hakkına sahiptir. Bu durumda yeni bir TİK atanabilir. Programa aynı danışmanla devam etmek isteyen öğrenci üç ay içinde, danışman ve tez konusunu değiştiren öğrenci ise altı ay içinde tekrar tez önerisi savunmasına alınır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/5",
+          "alinti": "(5) Tez önerisi savunmasına geçerli bir mazereti olmaksızın birinci fıkrada belirtilen sürede girmeyen öğrenci başarısız sayılarak tez önerisi reddedilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/2",
+          "alinti": "Düzeltme için bir ay süre verilir. Bu süre sonunda kabul veya ret yönünde salt çoğunlukla verilen karar, EABDB tarafından tez önerisi savunmasını izleyen üç gün içinde ilgili enstitüye tutanakla bildirilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/1",
+          "alinti": "Öğrenci, tez önerisi ile ilgili yazılı bir raporu sözlü savunmadan en az on beş gün önce komite üyelerine dağıtır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "38/1",
+          "alinti": "Doktora çalışması sonunda hazırlanacak özgün tezin aşağıda belirtilen niteliklerden en az birini taşıması gerekir: a) Yeni bilgi üreterek bilime yenilik getirme. b) Yeni bir bilimsel araştırma yöntemi geliştirme ve uygulama. c) Bilinen bir yöntemin daha önce gerçekleştirilmemiş bir uygulamasını geliştirme ve uygulama."
+        }
+      ]
+    },
+    "seminer.yl odtu-yonetmelik 31/2": {
+      "ozet": "Seminer dersi zorunludur. Dört yarıyılın sonuna kadar başarıyla tamamlayamazsanız ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "kosullar": ["Seminer kredisiz bir derstir; başarılı sayılmak için S notu almalısınız."],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "32/5",
           "alinti": "(5) Dört yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan ve/veya genel not ortalaması 3,00’ın altında olan öğrencinin kayıtlı olduğu programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "18/7",
+          "alinti": "(7) Seminer, kredisiz etik, uzmanlık alanı, dönem projesi, tez çalışması ve benzeri kredisiz derslerin haftalık teorik ve uygulamalı saatleri belirlenir, ancak bu derslere kredi değeri verilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-b",
+          "alinti": "b) Lisansüstü programlarda kredisiz bir derste başarılı olmak için S notu alınmış olması gerekir."
         }
       ],
       "gerekce": {
@@ -411,72 +1084,251 @@
       }
     },
     "seminer.dr odtu-yonetmelik 39/2": {
-      "ozet": "Seminer dersi zorunludur; en çok dört yarıyılda başarıyla tamamlayamazsanız yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
+      "ozet": "Seminer dersi zorunludur. Dört yarıyılın sonuna kadar başarıyla tamamlayamazsanız yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": ["Seminer kredisiz bir derstir; başarılı sayılmak için S notu almalısınız."],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "40/6",
-          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan"
+          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan ve/veya genel not ortalaması 3,00’ın altında olan öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "40/6",
-          "alinti": "öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir"
+          "madde": "18/7",
+          "alinti": "(7) Seminer, kredisiz etik, uzmanlık alanı, dönem projesi, tez çalışması ve benzeri kredisiz derslerin haftalık teorik ve uygulamalı saatleri belirlenir, ancak bu derslere kredi değeri verilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-b",
+          "alinti": "b) Lisansüstü programlarda kredisiz bir derste başarılı olmak için S notu alınmış olması gerekir."
         }
-      ]
+      ],
+      "gerekce": {
+        "ortalama": "ortalama sınırı ders süresi hücresinde yazılı, seminerin koşulu değil",
+        "3,00": "ortalama sınırı ders süresi hücresinde yazılı, seminerin koşulu değil"
+      }
     },
     "seminer.drl odtu-yonetmelik 39/3": {
-      "ozet": "Seminer dersi zorunludur; en çok altı yarıyılda başarıyla tamamlayamazsanız yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
+      "ozet": "Seminer dersi zorunludur. Altı yarıyılın sonuna kadar başarıyla tamamlayamazsanız yeterlik sınavına giremezsiniz ve ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": ["Seminer kredisiz bir derstir; başarılı sayılmak için S notu almalısınız."],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "40/6",
-          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan"
+          "alinti": "(6) Doktora programında dört yarıyıl sonunda, lisans sonrası doktora programında altı yarıyıl sonunda EABD tarafından belirlenen ders yükünü (kredili derslerini, etik ve seminer derslerini) başarıyla tamamlayamayan ve/veya genel not ortalaması 3,00’ın altında olan öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "40/6",
-          "alinti": "öğrenciler DYS’ye giremez ve kayıtlı oldukları programla ilişiği kesilir"
+          "madde": "18/7",
+          "alinti": "(7) Seminer, kredisiz etik, uzmanlık alanı, dönem projesi, tez çalışması ve benzeri kredisiz derslerin haftalık teorik ve uygulamalı saatleri belirlenir, ancak bu derslere kredi değeri verilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-b",
+          "alinti": "b) Lisansüstü programlarda kredisiz bir derste başarılı olmak için S notu alınmış olması gerekir."
         }
-      ]
+      ],
+      "gerekce": {
+        "ortalama": "ortalama sınırı ders süresi hücresinde yazılı, seminerin koşulu değil",
+        "3,00": "ortalama sınırı ders süresi hücresinde yazılı, seminerin koşulu değil"
+      }
     },
     "kredi.yl odtu-yonetmelik 32/1": {
-      "ozet": "En az yirmi bir kredilik ders almanız gerekir."
-    },
-    "kredi.dr odtu-yonetmelik 40/1": {
-      "ozet": "En az yirmi bir kredilik ders almanız gerekir."
-    },
-    "kredi.drl odtu-yonetmelik 40/2": {
-      "ozet": "En az kırk iki kredilik ders almanız gerekir."
-    },
-    "dersSayisi.yl odtu-yonetmelik 32/1": {
-      "ozet": "Etik ve seminer dersleri dışında en az yedi kredili ders almanız gerekir.",
+      "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
       "kosullar": [
-        "Lisansta almadığınız 3XX veya 4XX kodlu lisans derslerinden en çok ikisi ders yükünüze sayılır.",
-        "Başka üniversitelerden en fazla iki lisansüstü ders alabilirsiniz."
+        "Başka üniversitelerden saydırdığınız dersler, programınızın toplam kredisinin %50'sini geçemez; sayıma enstitü yönetim kurulu karar verir.",
+        "Daha önce mezun olduğunuz bir programda aldığınız dersler, Senatonun kurallarına göre programınıza sayılabilir; enstitünüze sorun.",
+        "Aynı anda ikinci bir lisansüstü programa kaydolamazsınız (tezsiz yüksek lisans dışında); bir dersi iki programa birden de saydıramazsınız.",
+        "Program dışı (NI) aldığınız ders, o yarıyıl kayıtlı olduğunuz programa ve ortalamanıza sayılmaz; kayıt süreci bitince NI statüsü değiştirilemez."
       ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "19/3",
+          "alinti": "(3) Üniversite dışındaki yükseköğretim kurumlarından alınan dersler, enstitü yönetim kurulu kararı ile öğrencinin kayıtlı olduğu programa sayılabilir; sayılan derslerin notu öğrencinin not ortalamasına katılmaz ve EX (muaf) notu ile değerlendirilir. Ancak bu sayım ilgili lisansüstü programındaki toplam kredi miktarının %50’sini geçemez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/4",
+          "alinti": "(4) Daha önce mezun olunan bir diploma programında alınan dersler, Senato tarafından belirlenen kurallar çerçevesinde kayıtlı olunan lisansüstü programa sayılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/5",
+          "alinti": "(5) Eş zamanlı olarak iki farklı lisansüstü programda alınan dersler iki programa birden sayılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "16/6",
+          "alinti": "(6) Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "20/1-a, b, c",
+          "alinti": "a) Bu dersler NI (not included) statüsünde alınır. b) NI statüsünde alınan derslerin statüsü, ilgili yarıyıla ait kayıt süreci bittikten sonra değiştirilmez. c) NI statüsünde alınan dersler, alındığı yarıyılda öğrencinin kayıtlı olduğu program ya da programlara saydırılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "20/1-e",
+          "alinti": "e) NI statüsünde alınan dersler, not ortalaması hesaplamalarında kullanılmaz."
+        }
+      ],
+      "gerekce": {
+        "muaf": "dışarıdan alınan dersin EX (muaf) işlenmesi ders sayısı hücresinde yazılı"
+      }
+    },
+    "kredi.dr odtu-yonetmelik 40/1": {
+      "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
+      "kosullar": [
+        "Başka üniversitelerden saydırdığınız dersler, programınızın toplam kredisinin %50'sini geçemez; sayıma enstitü yönetim kurulu karar verir.",
+        "Daha önce mezun olduğunuz bir programda aldığınız dersler, Senatonun kurallarına göre programınıza sayılabilir; enstitünüze sorun.",
+        "Aynı anda ikinci bir lisansüstü programa kaydolamazsınız (tezsiz yüksek lisans dışında); bir dersi iki programa birden de saydıramazsınız.",
+        "Program dışı (NI) aldığınız ders, o yarıyıl kayıtlı olduğunuz programa ve ortalamanıza sayılmaz; kayıt süreci bitince NI statüsü değiştirilemez."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/3",
+          "alinti": "(3) Üniversite dışındaki yükseköğretim kurumlarından alınan dersler, enstitü yönetim kurulu kararı ile öğrencinin kayıtlı olduğu programa sayılabilir; sayılan derslerin notu öğrencinin not ortalamasına katılmaz ve EX (muaf) notu ile değerlendirilir. Ancak bu sayım ilgili lisansüstü programındaki toplam kredi miktarının %50’sini geçemez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/4",
+          "alinti": "(4) Daha önce mezun olunan bir diploma programında alınan dersler, Senato tarafından belirlenen kurallar çerçevesinde kayıtlı olunan lisansüstü programa sayılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/5",
+          "alinti": "(5) Eş zamanlı olarak iki farklı lisansüstü programda alınan dersler iki programa birden sayılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "16/6",
+          "alinti": "(6) Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "20/1-a, b, c",
+          "alinti": "a) Bu dersler NI (not included) statüsünde alınır. b) NI statüsünde alınan derslerin statüsü, ilgili yarıyıla ait kayıt süreci bittikten sonra değiştirilmez. c) NI statüsünde alınan dersler, alındığı yarıyılda öğrencinin kayıtlı olduğu program ya da programlara saydırılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "20/1-e",
+          "alinti": "e) NI statüsünde alınan dersler, not ortalaması hesaplamalarında kullanılmaz."
+        }
+      ],
+      "gerekce": {
+        "muaf": "dışarıdan alınan dersin EX (muaf) işlenmesi ders sayısı hücresinde yazılı"
+      }
+    },
+    "kredi.drl odtu-yonetmelik 40/2": {
+      "ozet": "En az kırk iki kredilik ders almanız gerekir.",
+      "kosullar": [
+        "Başka üniversitelerden saydırdığınız dersler, programınızın toplam kredisinin %50'sini geçemez; sayıma enstitü yönetim kurulu karar verir.",
+        "Daha önce mezun olduğunuz bir programda aldığınız dersler, Senatonun kurallarına göre programınıza sayılabilir; enstitünüze sorun.",
+        "Aynı anda ikinci bir lisansüstü programa kaydolamazsınız (tezsiz yüksek lisans dışında); bir dersi iki programa birden de saydıramazsınız.",
+        "Program dışı (NI) aldığınız ders, o yarıyıl kayıtlı olduğunuz programa ve ortalamanıza sayılmaz; kayıt süreci bitince NI statüsü değiştirilemez."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/3",
+          "alinti": "(3) Üniversite dışındaki yükseköğretim kurumlarından alınan dersler, enstitü yönetim kurulu kararı ile öğrencinin kayıtlı olduğu programa sayılabilir; sayılan derslerin notu öğrencinin not ortalamasına katılmaz ve EX (muaf) notu ile değerlendirilir. Ancak bu sayım ilgili lisansüstü programındaki toplam kredi miktarının %50’sini geçemez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/4",
+          "alinti": "(4) Daha önce mezun olunan bir diploma programında alınan dersler, Senato tarafından belirlenen kurallar çerçevesinde kayıtlı olunan lisansüstü programa sayılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/5",
+          "alinti": "(5) Eş zamanlı olarak iki farklı lisansüstü programda alınan dersler iki programa birden sayılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "16/6",
+          "alinti": "(6) Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "20/1-a, b, c",
+          "alinti": "a) Bu dersler NI (not included) statüsünde alınır. b) NI statüsünde alınan derslerin statüsü, ilgili yarıyıla ait kayıt süreci bittikten sonra değiştirilmez. c) NI statüsünde alınan dersler, alındığı yarıyılda öğrencinin kayıtlı olduğu program ya da programlara saydırılmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "20/1-e",
+          "alinti": "e) NI statüsünde alınan dersler, not ortalaması hesaplamalarında kullanılmaz."
+        }
+      ],
+      "gerekce": {
+        "muaf": "dışarıdan alınan dersin EX (muaf) işlenmesi ders sayısı hücresinde yazılı"
+      }
+    },
+    "dersSayisi.yl odtu-yonetmelik 32/1": {
+      "ozet": "En az yedi kredili ders almanız, bunların yanında etik dersini ve bir seminer dersini tamamlamanız gerekir.",
+      "kosullar": [
+        "Lisansta almadığınız 3XX veya 4XX kodlu lisans derslerini alabilirsiniz; bunlardan en çok ikisi ders yükünüze sayılır.",
+        "Başka üniversitelerden en fazla iki lisansüstü ders alabilirsiniz; bunun için anabilim dalınızın önerisi ve yönetim kurulunun onayı gerekir.",
+        "Başka üniversiteden aldığınız ders programınıza sayılırsa notu ortalamanıza katılmaz; EX (muaf) olarak işlenir.",
+        "Zorunlu dersin yerine başka ders saydıramazsınız; müfredatta ona eşdeğer sayılan dersler bunun dışındadır.",
+        "Başarısız olduğunuz seçmeli dersin yerine, başka üniversiteden (Erasmus dâhil) alıp EX işlenen bir dersi saydıramazsınız.",
+        "Kredili bir zorunlu dersten muaf olursanız onun kredisi kadar seçmeli ders almalısınız."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "32/1",
+          "alinti": "en az yedi adet kredili ders, etik dersi, bir adet seminer dersi"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "32/3",
-          "alinti": "Ancak bu derslerden en çok iki tanesi programın ders yüküne sayılabilir."
+          "alinti": "(3) Tezli yüksek lisans programında lisans öğrenimi sırasında alınmamış olması koşuluyla, 3XX veya 4XX kodlu lisans dersleri alınabilir. Ancak bu derslerden en çok iki tanesi programın ders yüküne sayılabilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "32/4",
-          "alinti": "diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden en fazla iki ders alınabilir"
+          "alinti": "(4) EABD’nin önerisi ve ilgili yönetim kurulunun onayı ile diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden en fazla iki ders alınabilir. Alınan derslerin ilgili enstitü yönetim kurulu kararı ile öğrencinin ders yüküne sayılması durumunda; ilgili dersin notu öğrencinin not ortalamasına katılmaz ve EX (muaf) notu ile değerlendirilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/1",
+          "alinti": "Ancak, kayıtlı olunan programın müfredatında yer alan zorunlu dersin yerine (müfredatta zorunlu derse eşdeğer tutulan ders/dersler hariç) başka ders sayılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-e",
+          "alinti": "e) Müfredat gereği seçmeli statüde alınan ve başarısız notu olan bir ders yerine, diğer yükseköğretim kurumlarından (Erasmus programları dâhil) alınarak EX notu işlenen ders ile saydırma işlemi yapılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-g",
+          "alinti": "g) Müfredat gereği zorunlu olan kredili bir dersten muaf olunması durumunda muaf olunan dersin kredisi kadar seçmeli ders alınır."
         }
-      ]
+      ],
+      "gerekce": {
+        "sart": "\"lisansta almadığınız\" sözü bu koşulu söylüyor"
+      }
     },
     "dersSayisi.dr odtu-yonetmelik 40/1": {
-      "ozet": "Etik ve seminer dersleri dışında en az yedi kredili ders almanız gerekir.",
+      "ozet": "En az yedi kredili ders almanız, bunların yanında etik dersini ve bir seminer dersini tamamlamanız gerekir.",
       "kosullar": [
-        "Lisans dersleri ders yükünüze sayılmaz.",
-        "Başka üniversitelerden en fazla iki lisansüstü ders seçebilirsiniz."
+        "Aldığınız lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+        "Başka üniversitelerden en fazla iki lisansüstü ders alabilirsiniz; bunun için anabilim dalınızın önerisi ve yönetim kurulunun onayı gerekir.",
+        "Başka üniversiteden aldığınız ders programınıza sayılırsa notu ortalamanıza katılmaz; EX (muaf) olarak işlenir.",
+        "Zorunlu dersin yerine başka ders saydıramazsınız; müfredatta ona eşdeğer sayılan dersler bunun dışındadır.",
+        "Başarısız olduğunuz seçmeli dersin yerine, başka üniversiteden (Erasmus dâhil) alıp EX işlenen bir dersi saydıramazsınız.",
+        "Kredili bir zorunlu dersten muaf olursanız onun kredisi kadar seçmeli ders almalısınız."
       ],
       "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/1",
+          "alinti": "en az yedi adet kredili ders, etik dersi, bir adet seminer dersi"
+        },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "40/4",
@@ -485,17 +1337,41 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "40/5",
-          "alinti": "diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden doktora programları için en fazla iki, lisans sonrası doktora programları için en fazla dört ders seçilebilir"
+          "alinti": "(5) EABD’nin önerisi ve ilgili yönetim kurulunun onayı ile diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden doktora programları için en fazla iki, lisans sonrası doktora programları için en fazla dört ders seçilebilir. Alınan derslerin ilgili enstitü yönetim kurulu kararı ile öğrencinin ders yüküne sayılması durumunda; ilgili dersin notu öğrencinin not ortalamasına katılmaz ve EX (muaf) notu ile değerlendirilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/1",
+          "alinti": "Ancak, kayıtlı olunan programın müfredatında yer alan zorunlu dersin yerine (müfredatta zorunlu derse eşdeğer tutulan ders/dersler hariç) başka ders sayılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-e",
+          "alinti": "e) Müfredat gereği seçmeli statüde alınan ve başarısız notu olan bir ders yerine, diğer yükseköğretim kurumlarından (Erasmus programları dâhil) alınarak EX notu işlenen ders ile saydırma işlemi yapılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-g",
+          "alinti": "g) Müfredat gereği zorunlu olan kredili bir dersten muaf olunması durumunda muaf olunan dersin kredisi kadar seçmeli ders alınır."
         }
       ]
     },
     "dersSayisi.drl odtu-yonetmelik 40/2": {
-      "ozet": "Etik ve seminer dersleri dışında en az on dört kredili ders almanız gerekir.",
+      "ozet": "En az on dört kredili ders almanız, bunların yanında etik dersini ve bir seminer dersini tamamlamanız gerekir.",
       "kosullar": [
-        "Lisans dersleri ders yükünüze sayılmaz.",
-        "Başka üniversitelerden en fazla dört lisansüstü ders seçebilirsiniz."
+        "Aldığınız lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+        "Başka üniversitelerden en fazla dört lisansüstü ders alabilirsiniz; bunun için anabilim dalınızın önerisi ve yönetim kurulunun onayı gerekir.",
+        "Başka üniversiteden aldığınız ders programınıza sayılırsa notu ortalamanıza katılmaz; EX (muaf) olarak işlenir.",
+        "Zorunlu dersin yerine başka ders saydıramazsınız; müfredatta ona eşdeğer sayılan dersler bunun dışındadır.",
+        "Başarısız olduğunuz seçmeli dersin yerine, başka üniversiteden (Erasmus dâhil) alıp EX işlenen bir dersi saydıramazsınız.",
+        "Kredili bir zorunlu dersten muaf olursanız onun kredisi kadar seçmeli ders almalısınız."
       ],
       "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "40/2",
+          "alinti": "en az on dört adet kredili ders, etik dersi, bir adet seminer dersi"
+        },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "40/4",
@@ -504,7 +1380,22 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "40/5",
-          "alinti": "diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden doktora programları için en fazla iki, lisans sonrası doktora programları için en fazla dört ders seçilebilir"
+          "alinti": "(5) EABD’nin önerisi ve ilgili yönetim kurulunun onayı ile diğer yükseköğretim kurumlarında verilmekte olan lisansüstü derslerden doktora programları için en fazla iki, lisans sonrası doktora programları için en fazla dört ders seçilebilir. Alınan derslerin ilgili enstitü yönetim kurulu kararı ile öğrencinin ders yüküne sayılması durumunda; ilgili dersin notu öğrencinin not ortalamasına katılmaz ve EX (muaf) notu ile değerlendirilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "19/1",
+          "alinti": "Ancak, kayıtlı olunan programın müfredatında yer alan zorunlu dersin yerine (müfredatta zorunlu derse eşdeğer tutulan ders/dersler hariç) başka ders sayılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-e",
+          "alinti": "e) Müfredat gereği seçmeli statüde alınan ve başarısız notu olan bir ders yerine, diğer yükseköğretim kurumlarından (Erasmus programları dâhil) alınarak EX notu işlenen ders ile saydırma işlemi yapılamaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "25/1-g",
+          "alinti": "g) Müfredat gereği zorunlu olan kredili bir dersten muaf olunması durumunda muaf olunan dersin kredisi kadar seçmeli ders alınır."
         }
       ]
     },
@@ -518,16 +1409,19 @@
       "ozet": "Programınız en az 300 AKTS kredisinden oluşur."
     },
     "yeterlikSuresi.dr odtu-yonetmelik 42/5": {
-      "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz; derslerinizi bitirmiş ve en az 3,00 ortalama sağlamış olmanız gerekir. İki kez başarısız olursanız ilişiğiniz kesilir.",
-      "kosullar": [
-        "Etik ve seminer derslerini de başarıyla tamamlamış olmanız gerekir.",
-        "Kaldığınız bölümden bir sonraki yarıyılda yeniden sınava alınırsınız.",
-        "Sınavın herhangi bir aşamasına girmezseniz hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
-        "Jüri sınavı geçseniz de en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız.",
-        "Bu ek dersleri azami sürenin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir."
-      ],
+      "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar girmelisiniz. Önce etik ve seminer dâhil derslerinizi en az 3,00 genel not ortalamasıyla bitirmelisiniz. Sınavda iki kez başarısız olursanız ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
       "ortalama": 3,
+      "kosullar": [
+        "Sınav mayıs ve kasım aylarında yapılır. Başvuranlar enstitüye sınavdan bir ay önce bildirilir; son başvuru gününü anabilim dalı başkanlığına sorun.",
+        "Sınavın tümü İngilizcedir. Önce yazılı sınava girersiniz; sözlü sınava alınmak için yazılıda başarılı olmalısınız.",
+        "Geçme ölçütünü ve notun nasıl hesaplandığını doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun.",
+        "Başarısız olduğunuz bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+        "Sınavın herhangi bir aşamasına girmezseniz hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
+        "Sınavı geçseniz de jüri en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız.",
+        "Ek dersi açıldığı ilk dönemde almalısınız; BB'nin altında not ya da U alırsanız dersi her açıldığında yeniden almanız zorunludur.",
+        "Ek dersleri azami sürenizin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -546,37 +1440,65 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "27/4",
+          "alinti": "(4) Doktora yeterlik sınavında ikinci kez başarısız olmak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/4",
+          "alinti": "(4) DYS, mayıs ve kasım aylarında olmak üzere yılda iki kez yapılır. DYS’ye girmek için başvuran öğrencilerin adları sınavdan bir ay önce EABDB tarafından ilgili enstitüye bildirilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/7",
+          "alinti": "DYS’nin tümü İngilizce olarak yapılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/8",
+          "alinti": "(8) Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır. Sınavların formatı, ağırlıkları, başarı kriterleri ve notların hesaplanması doktora yeterlik komitesi tarafından belirlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "42/11",
           "alinti": "(11) DYS’nin herhangi bir aşamasında sınava girmeyen öğrenciler bu hakkını kullanmış ve o aşamada başarısız olmuş sayılır."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "42/9",
-          "alinti": "ders yükünü tamamlamış olsa bile en fazla kredili/kredisiz iki ders almasını isteyebilir"
+          "alinti": "(9) DYS jürisi, DYS’yi başaran bir öğrencinin, ders yükünü tamamlamış olsa bile en fazla kredili/kredisiz iki ders almasını isteyebilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "42/9",
-          "alinti": "Öğrenci, belirlenen derslerden en az BB/S notu almak zorundadır."
+          "alinti": "Öğrenci, belirlenen derslerden en az BB/S notu almak zorundadır. Öğrencinin, ilgili dersi açıldığı ilk dönemde alması gerekir; bu dersten BB altında not veya U notu alması durumunda ise takip eden dönemlerde dersin her açıldığında alınması zorunludur."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "42/9",
           "alinti": "Bu dersleri azami sürenin sonunda başarı ile tamamlayamayan öğrenci, tezini jüri önünde savunamaz ve programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/5",
+          "alinti": "(5) Doktora yeterlik sınavı jürisi tarafından belirlenen ve NI statüsünde alınan dersleri en az BB notu ile azami süre sonuna kadar başarı ile tamamlayamamak."
         }
       ]
     },
     "yeterlikSuresi.drl odtu-yonetmelik 42/5": {
-      "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz; derslerinizi bitirmiş ve en az 3,00 ortalama sağlamış olmanız gerekir. İki kez başarısız olursanız ilişiğiniz kesilir.",
-      "kosullar": [
-        "Etik ve seminer derslerini de başarıyla tamamlamış olmanız gerekir.",
-        "Kaldığınız bölümden bir sonraki yarıyılda yeniden sınava alınırsınız.",
-        "Sınavın herhangi bir aşamasına girmezseniz hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
-        "Jüri sınavı geçseniz de en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız.",
-        "Bu ek dersleri azami sürenin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir."
-      ],
+      "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar girmelisiniz. Önce etik ve seminer dâhil derslerinizi en az 3,00 genel not ortalamasıyla bitirmelisiniz. Sınavda iki kez başarısız olursanız ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
       "ortalama": 3,
+      "kosullar": [
+        "Sınav mayıs ve kasım aylarında yapılır. Başvuranlar enstitüye sınavdan bir ay önce bildirilir; son başvuru gününü anabilim dalı başkanlığına sorun.",
+        "Sınavın tümü İngilizcedir. Önce yazılı sınava girersiniz; sözlü sınava alınmak için yazılıda başarılı olmalısınız.",
+        "Geçme ölçütünü ve notun nasıl hesaplandığını doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun.",
+        "Başarısız olduğunuz bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+        "Sınavın herhangi bir aşamasına girmezseniz hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
+        "Sınavı geçseniz de jüri en fazla iki ek ders isteyebilir; bunlardan en az BB ya da S almalısınız.",
+        "Ek dersi açıldığı ilk dönemde almalısınız; BB'nin altında not ya da U alırsanız dersi her açıldığında yeniden almanız zorunludur.",
+        "Ek dersleri azami sürenizin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -595,34 +1517,60 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "27/4",
+          "alinti": "(4) Doktora yeterlik sınavında ikinci kez başarısız olmak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/4",
+          "alinti": "(4) DYS, mayıs ve kasım aylarında olmak üzere yılda iki kez yapılır. DYS’ye girmek için başvuran öğrencilerin adları sınavdan bir ay önce EABDB tarafından ilgili enstitüye bildirilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/7",
+          "alinti": "DYS’nin tümü İngilizce olarak yapılır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "42/8",
+          "alinti": "(8) Yazılı sınavda başarılı olan öğrenci sözlü sınava alınır. Sınavların formatı, ağırlıkları, başarı kriterleri ve notların hesaplanması doktora yeterlik komitesi tarafından belirlenir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "42/11",
           "alinti": "(11) DYS’nin herhangi bir aşamasında sınava girmeyen öğrenciler bu hakkını kullanmış ve o aşamada başarısız olmuş sayılır."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "42/9",
-          "alinti": "ders yükünü tamamlamış olsa bile en fazla kredili/kredisiz iki ders almasını isteyebilir"
+          "alinti": "(9) DYS jürisi, DYS’yi başaran bir öğrencinin, ders yükünü tamamlamış olsa bile en fazla kredili/kredisiz iki ders almasını isteyebilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "42/9",
-          "alinti": "Öğrenci, belirlenen derslerden en az BB/S notu almak zorundadır."
+          "alinti": "Öğrenci, belirlenen derslerden en az BB/S notu almak zorundadır. Öğrencinin, ilgili dersi açıldığı ilk dönemde alması gerekir; bu dersten BB altında not veya U notu alması durumunda ise takip eden dönemlerde dersin her açıldığında alınması zorunludur."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "42/9",
           "alinti": "Bu dersleri azami sürenin sonunda başarı ile tamamlayamayan öğrenci, tezini jüri önünde savunamaz ve programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/5",
+          "alinti": "(5) Doktora yeterlik sınavı jürisi tarafından belirlenen ve NI statüsünde alınan dersleri en az BB notu ile azami süre sonuna kadar başarı ile tamamlayamamak."
         }
       ]
     },
     "tezIzleme.dr odtu-yonetmelik 44/4": {
-      "ozet": "Tez izleme komiteniz ocak-haziran ve temmuz-aralık aralarında birer kez, yılda en az iki kez toplanır. Üst üste iki ya da aralıklı üç kez başarısız bulunursanız ilişiğiniz kesilir.",
+      "ozet": "Tez izleme komiteniz yılda en az iki kez, ocak-haziran ve temmuz-aralık arasında birer defa toplanır. Komite sizi üst üste iki ya da aralıklı üç kez başarısız bulursa ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
       "kosullar": [
         "İzleme, tez öneriniz kabul edildikten sonra başlar.",
-        "Yazılı raporunuzu toplantıdan en az bir ay önce komite üyelerine sunmalısınız.",
-        "Tez çalışması derslerinden üst üste iki ya da aralıklı üç kez U notu almak da ilişik kesme nedenidir."
+        "Her toplantıdan en az bir ay önce komite üyelerine yazılı rapor sunmalısınız; raporda yaptıklarınızın özeti ve sonraki dönemin çalışma planı yer alır.",
+        "Tez çalışmasıyla ilgili derslerden üst üste iki ya da aralıklı üç kez U notu alırsanız da ilişiğiniz kesilir.",
+        "Komite, yeterliği geçmenizden sonra bir ay içinde atanır: danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesi."
       ],
-      "sonuc": "ilisik-kesilir",
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
@@ -637,90 +1585,222 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "44/4",
-          "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar."
+          "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar. Bu raporda o ana kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "27/3",
           "alinti": "(3) Yüksek lisans veya doktora tez çalışması ile ilgili derslerden üst üste iki kez veya aralıklı olarak üç kez U notu almak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/1",
+          "alinti": "MADDE 27- (1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "43/1",
+          "alinti": "MADDE 43- (1) DYS’de başarılı olan öğrenci için ilgili EABDB’nin önerisi ve ilgili yönetim kurulunun onayı ile öğrencinin doktora tez önerisini onaylamak ve takip eden dönemlerde doktora tez çalışma sürecini izlemek amacıyla bir ay içinde doktora tez izleme komitesi atanır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "43/2",
+          "alinti": "(2) TİK üç öğretim üyesinden oluşur. Komitede tez danışmanından başka EABD içinden ve dışından birer üye yer alır."
         }
       ]
     },
-    "tezIzleme.drl odtu-yonetmelik 44/4": "=tezIzleme.dr odtu-yonetmelik 44/4",
-    "tezIzlemeRaporu.dr odtu-yonetmelik 44/6": {
-      "ozet": "Mezun olabilmek için tez önerisi savunması hariç, başarılı değerlendirilen en az üç tez izleme raporu sunmanız gerekir."
-    },
-    "tezIzlemeRaporu.drl odtu-yonetmelik 44/6": "=tezIzlemeRaporu.dr odtu-yonetmelik 44/6",
-    "benzerlik.yl odtu-yonetmelik 29/1-b": {
-      "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği azami oranı aşamaz; aşarsa tezinizi savunamazsınız.",
+    "tezIzleme.drl odtu-yonetmelik 44/4": {
+      "ozet": "Tez izleme komiteniz yılda en az iki kez, ocak-haziran ve temmuz-aralık arasında birer defa toplanır. Komite sizi üst üste iki ya da aralıklı üç kez başarısız bulursa ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
       "kosullar": [
-        "Raporu danışmanınızın onaylaması gerekir.",
-        "Düzeltmeden sonraki yeniden savunmada ve tezin son hâlini teslim ederken de benzerlik raporu aranır."
+        "İzleme, tez öneriniz kabul edildikten sonra başlar.",
+        "Her toplantıdan en az bir ay önce komite üyelerine yazılı rapor sunmalısınız; raporda yaptıklarınızın özeti ve sonraki dönemin çalışma planı yer alır.",
+        "Tez çalışmasıyla ilgili derslerden üst üste iki ya da aralıklı üç kez U notu alırsanız da ilişiğiniz kesilir.",
+        "Komite, yeterliği geçmenizden sonra bir ay içinde atanır: danışmanınız ile anabilim dalınızın içinden ve dışından birer öğretim üyesi."
       ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "29/1",
-          "alinti": "(1) Yüksek lisans ve doktora tezlerinin ilk kez veya tez jürisi tarafından verilen ek süre sonunda jüri önünde savunulabilmesi için;"
+          "madde": "44/4",
+          "alinti": "Komite tarafından üst üste iki kez veya aralıklı olarak üç kez başarısız bulunan öğrencinin programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "29/2-a",
-          "alinti": "a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması"
+          "madde": "44/4",
+          "alinti": "(4) Tez önerisi kabul edilen öğrenci için TİK"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "44/4",
+          "alinti": "Öğrenci, toplantı tarihinden en az bir ay önce komite üyelerine yazılı bir rapor sunar. Bu raporda o ana kadar yapılan çalışmaların özeti ve bir sonraki dönemde yapılacak çalışma planı belirtilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/3",
+          "alinti": "(3) Yüksek lisans veya doktora tez çalışması ile ilgili derslerden üst üste iki kez veya aralıklı olarak üç kez U notu almak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/1",
+          "alinti": "MADDE 27- (1) Aşağıdaki durumlar gerçekleştiğinde öğrencilerin kayıtlı oldukları programla ilişikleri ilgili enstitü yönetim kurulu kararı ile kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "43/1",
+          "alinti": "MADDE 43- (1) DYS’de başarılı olan öğrenci için ilgili EABDB’nin önerisi ve ilgili yönetim kurulunun onayı ile öğrencinin doktora tez önerisini onaylamak ve takip eden dönemlerde doktora tez çalışma sürecini izlemek amacıyla bir ay içinde doktora tez izleme komitesi atanır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "43/2",
+          "alinti": "(2) TİK üç öğretim üyesinden oluşur. Komitede tez danışmanından başka EABD içinden ve dışından birer üye yer alır."
+        }
+      ]
+    },
+    "tezIzlemeRaporu.dr odtu-yonetmelik 44/6": {
+      "ozet": "Mezun olabilmek için başarılı değerlendirilen en az üç tez izleme raporu sunmuş olmanız gerekir; tez önerisi savunması bu sayıya girmez.",
+      "gerekce": {
+        "haric": "\"bu sayıya girmez\" sözü hariç tutmayı söylüyor"
+      }
+    },
+    "tezIzlemeRaporu.drl odtu-yonetmelik 44/6": {
+      "ozet": "Mezun olabilmek için başarılı değerlendirilen en az üç tez izleme raporu sunmuş olmanız gerekir; tez önerisi savunması bu sayıya girmez.",
+      "gerekce": {
+        "haric": "\"bu sayıya girmez\" sözü hariç tutmayı söylüyor"
+      }
+    },
+    "benzerlik.yl odtu-yonetmelik 29/1-b": {
+      "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği en yüksek oranı aşarsa tezinizi savunamazsınız. Bu oran metinde yazmıyor; enstitünüze sorun.",
+      "kosullar": [
+        "Benzerlik raporunu, tezinizin kopyasını verdiğinizde danışmanınız alır, inceler ve onaylar.",
+        "Onaylı rapor, savunmadan önce tezinizle birlikte jüri üyelerine iletilmelidir.",
+        "Düzeltme süresinden sonraki savunmada ve tezin son hâlini teslim ederken de onaylı benzerlik raporu gerekir.",
+        "Tezinizde intihal saptanırsa hakkınızda 2547 sayılı Kanunun 54. maddesine göre disiplin işlemi yapılır."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/1-a",
+          "alinti": "MADDE 29- (1) Yüksek lisans ve doktora tezlerinin ilk kez veya tez jürisi tarafından verilen ek süre sonunda jüri önünde savunulabilmesi için; a) İntihal tespit yazılımı kullanılarak teze ait benzerlik raporunun tez danışmanı tarafından alınması,"
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "29/1-c",
-          "alinti": "c) Tez danışmanı tarafından incelenerek onaylanan raporun, tez ile birlikte jüri üyelerine iletilmesi"
+          "alinti": "c) Tez danışmanı tarafından incelenerek onaylanan raporun, tez ile birlikte jüri üyelerine iletilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/4-a",
+          "alinti": "a) Tezini tamamlayan öğrenci tezin bir kopyasını danışmanına teslim eder. Danışman teze ilişkin benzerlik kontrolünü yapıp raporunu hazırlar."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-a",
+          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında; a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/3",
+          "alinti": "(3) Tezde intihal yapıldığının tespit edilmesi halinde, öğrenci hakkında 2547 sayılı Kanunun 54 üncü maddesi kapsamında işlem yapılır."
         }
       ]
     },
     "benzerlik.dr odtu-yonetmelik 29/1-b": {
-      "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği azami oranı aşamaz; aşarsa tezinizi savunamazsınız.",
+      "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği en yüksek oranı aşarsa tezinizi savunamazsınız. Bu oran metinde yazmıyor; enstitünüze sorun.",
       "kosullar": [
-        "Raporu danışmanınızın onaylaması gerekir.",
-        "Düzeltmeden sonraki yeniden savunmada ve tezin son hâlini teslim ederken de benzerlik raporu aranır."
+        "Benzerlik raporunu, tezinizin kopyasını verdiğinizde danışmanınız alır, inceler ve onaylar.",
+        "Onaylı rapor, savunmadan önce tezinizle birlikte jüri üyelerine iletilmelidir.",
+        "Düzeltme süresinden sonraki savunmada ve tezin son hâlini teslim ederken de onaylı benzerlik raporu gerekir.",
+        "Tezinizde intihal saptanırsa hakkınızda 2547 sayılı Kanunun 54. maddesine göre disiplin işlemi yapılır."
       ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "29/1",
-          "alinti": "(1) Yüksek lisans ve doktora tezlerinin ilk kez veya tez jürisi tarafından verilen ek süre sonunda jüri önünde savunulabilmesi için;"
-        },
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "29/2-a",
-          "alinti": "a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması"
+          "madde": "29/1-a",
+          "alinti": "MADDE 29- (1) Yüksek lisans ve doktora tezlerinin ilk kez veya tez jürisi tarafından verilen ek süre sonunda jüri önünde savunulabilmesi için; a) İntihal tespit yazılımı kullanılarak teze ait benzerlik raporunun tez danışmanı tarafından alınması,"
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "29/1-c",
-          "alinti": "c) Tez danışmanı tarafından incelenerek onaylanan raporun, tez ile birlikte jüri üyelerine iletilmesi"
+          "alinti": "c) Tez danışmanı tarafından incelenerek onaylanan raporun, tez ile birlikte jüri üyelerine iletilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-a",
+          "alinti": "a) Tezini tamamlayan öğrenci tezin bir kopyasını danışmanına teslim eder. Danışman teze ilişkin benzerlik kontrolünü yapıp raporunu hazırlar."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-a",
+          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında; a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/3",
+          "alinti": "(3) Tezde intihal yapıldığının tespit edilmesi halinde, öğrenci hakkında 2547 sayılı Kanunun 54 üncü maddesi kapsamında işlem yapılır."
         }
       ]
     },
-    "benzerlik.drl odtu-yonetmelik 29/1-b": "=benzerlik.dr odtu-yonetmelik 29/1-b",
-    "teslimSavunma.yl odtu-yonetmelik 34/4-ç": {
-      "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+    "benzerlik.drl odtu-yonetmelik 29/1-b": {
+      "ozet": "Tezinizin benzerlik oranı, enstitü yönetim kurulunun belirlediği en yüksek oranı aşarsa tezinizi savunamazsınız. Bu oran metinde yazmıyor; enstitünüze sorun.",
       "kosullar": [
-        "Danışmanınız tez çalışmanızın tamamlandığını onaylamış olmalıdır.",
-        "Savunmaya girebileceğiniz en son tarih her yarıyıl akademik takvimde belirtilir.",
-        "Savunma İngilizce yapılır.",
-        "Teziniz reddedilirse, dalınızın birinci öğretim tezsiz programı varsa onu bitirmek için bir yarıyıl ek süre isteyebilirsiniz.",
-        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir.",
-        "Benzerlik raporu, onaylı teziniz ve jüri atama formu, jüri tarihinden bir ay önce enstitüye iletilmiş olmalıdır."
+        "Benzerlik raporunu, tezinizin kopyasını verdiğinizde danışmanınız alır, inceler ve onaylar.",
+        "Onaylı rapor, savunmadan önce tezinizle birlikte jüri üyelerine iletilmelidir.",
+        "Düzeltme süresinden sonraki savunmada ve tezin son hâlini teslim ederken de onaylı benzerlik raporu gerekir.",
+        "Tezinizde intihal saptanırsa hakkınızda 2547 sayılı Kanunun 54. maddesine göre disiplin işlemi yapılır."
       ],
-      "sonuc": "ilisik-kesilir",
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "34/5",
-          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
+          "madde": "29/1-a",
+          "alinti": "MADDE 29- (1) Yüksek lisans ve doktora tezlerinin ilk kez veya tez jürisi tarafından verilen ek süre sonunda jüri önünde savunulabilmesi için; a) İntihal tespit yazılımı kullanılarak teze ait benzerlik raporunun tez danışmanı tarafından alınması,"
         },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/1-c",
+          "alinti": "c) Tez danışmanı tarafından incelenerek onaylanan raporun, tez ile birlikte jüri üyelerine iletilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-a",
+          "alinti": "a) Tezini tamamlayan öğrenci tezin bir kopyasını danışmanına teslim eder. Danışman teze ilişkin benzerlik kontrolünü yapıp raporunu hazırlar."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-a",
+          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında; a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/3",
+          "alinti": "(3) Tezde intihal yapıldığının tespit edilmesi halinde, öğrenci hakkında 2547 sayılı Kanunun 54 üncü maddesi kapsamında işlem yapılır."
+        }
+      ]
+    },
+    "teslimSavunma.yl odtu-yonetmelik 34/4-ç": {
+      "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Danışmanınız tez çalışmanızın tamamlandığını onaylamalı, siz de tezinizin bir kopyasını danışmanınıza teslim etmelisiniz.",
+        "Benzerlik raporu, onaylı teziniz ve jüri atama formu, anabilim dalı başkanlığının onayıyla jüri tarihinden bir ay önce enstitüye iletilir.",
+        "Savunmaya girebileceğiniz son tarih her yarıyıl akademik takvimde yazar; savunmanızı bu tarihe kadar yapmalısınız.",
+        "Savunma İngilizcedir ve dinleyicilere açıktır: önce tezinizi sunar, sonra soruları yanıtlarsınız.",
+        "Jüri teziniz için salt çoğunlukla kabul, düzeltme ya da ret kararı verir."
+      ],
+      "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "34/4",
           "alinti": "(4) Tez çalışmasının tamamlandığı tez danışmanı tarafından onaylanan öğrenci"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/4-a",
+          "alinti": "a) Tezini tamamlayan öğrenci tezin bir kopyasını danışmanına teslim eder. Danışman teze ilişkin benzerlik kontrolünü yapıp raporunu hazırlar."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/4-a",
+          "alinti": "Benzerlik raporu, tezin onaylanmış kopyası ve tez jürisi atama formu EABDB’nin onayıyla ilgili enstitüye jüri tarihinden bir ay önce iletilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -730,42 +1810,38 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "34/4-ç",
-          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması"
+          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması, tez çalışmasının sunulması ile bunu izleyen soru-cevap bölümünden oluşur ve dinleyicilere açıktır."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "34/9",
-          "alinti": "(9) Tezi reddedilen öğrenciye, talep etmesi halinde ve ilgili EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, tezsiz yüksek lisans programının ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir."
+          "madde": "34/5",
+          "alinti": "(5) Tez savunmasının tamamlanmasından sonra jüri, dinleyicilere kapalı olarak, tez hakkında kabul, düzeltme veya ret kararını salt çoğunlukla verir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "34/9",
-          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+          "madde": "34/5",
+          "alinti": "Tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "34/4-a",
-          "alinti": "Benzerlik raporu, tezin onaylanmış kopyası ve tez jürisi atama formu EABDB’nin onayıyla ilgili enstitüye jüri tarihinden bir ay önce iletilir."
+          "madde": "27/7",
+          "alinti": "(7) Jüri değerlendirmesi sonucunda başarısız sayılarak tezi reddedilmek."
         }
       ]
     },
     "teslimSavunma.dr odtu-yonetmelik 45/3-ç": {
       "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
-      "kosullar": [
-        "Danışmanınız tez çalışmanızın tamamlandığını onaylamış olmalıdır.",
-        "Senatonun belirlediği yayın koşullarını da sağlamış olmanız gerekir.",
-        "Yeterlik jürisi ek ders istediyse bunları başarmadan tezinizi savunamazsınız.",
-        "Savunmaya girebileceğiniz en son tarih her yarıyıl akademik takvimde belirtilir; savunma İngilizce yapılır.",
-        "Teziniz reddedilirse, yüksek lisansınız başka daldansa ve dalınızın birinci öğretim tezsiz programı varsa, onu bitirmek için bir yarıyıl isteyebilirsiniz.",
-        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir."
-      ],
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Senatonun belirlediği yayın koşullarını sağlamış olmalısınız.",
+        "Danışmanınız tez çalışmanızın tamamlandığını onaylamalı, siz de tezinizin bir kopyasını danışmanınıza teslim etmelisiniz.",
+        "Benzerlik raporu, onaylı teziniz ve jüri atama formu, anabilim dalı başkanlığının onayıyla enstitüye iletilir.",
+        "Yeterlik jürisi ek ders istediyse ve bunları azami sürenizin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir.",
+        "Savunmaya girebileceğiniz son tarih her yarıyıl akademik takvimde yazar; savunmanızı bu tarihe kadar yapmalısınız.",
+        "Savunma İngilizcedir ve dinleyicilere açıktır: önce tezinizi sunar, sonra soruları yanıtlarsınız.",
+        "Jüri teziniz için salt çoğunlukla kabul, düzeltme ya da ret kararı verir."
+      ],
       "dayanaklar": [
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "45/4",
-          "alinti": "Tez savunma sınavında jüri tarafından başarısız bulunarak tezi reddedilen öğrencinin programla ilişiği kesilir."
-        },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/3",
@@ -778,48 +1854,54 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-a",
+          "alinti": "a) Tezini tamamlayan öğrenci tezin bir kopyasını danışmanına teslim eder. Danışman teze ilişkin benzerlik kontrolünü yapıp raporunu hazırlar."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-a",
+          "alinti": "Benzerlik raporu, tezin onaylanmış kopyası ve tez jürisi atama formu EABDB’nin onayıyla ilgili enstitüye iletilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "45/3-b",
           "alinti": "b) Öğrencilerin tez savunmasına girebilecekleri en son tarih her yarıyıl akademik takvimde belirtilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/3-ç",
-          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması"
+          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması, tez çalışmasının sunulması ile bunu izleyen soru-cevap bölümünden oluşur ve dinleyicilere açıktır."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+          "madde": "45/4",
+          "alinti": "(4) Tez savunmasının tamamlanmasından sonra jüri, dinleyicilere kapalı olarak, tez hakkında kabul, düzeltme veya ret kararını salt çoğunlukla verir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+          "madde": "45/4",
+          "alinti": "Tez savunma sınavında jüri tarafından başarısız bulunarak tezi reddedilen öğrencinin programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+          "madde": "27/7",
+          "alinti": "(7) Jüri değerlendirmesi sonucunda başarısız sayılarak tezi reddedilmek."
         }
       ]
     },
     "teslimSavunma.drl odtu-yonetmelik 45/3-ç": {
       "ozet": "Jüri, teziniz kendisine teslim edildikten sonra bir ay içinde sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
-      "kosullar": [
-        "Danışmanınız tez çalışmanızın tamamlandığını onaylamış olmalıdır.",
-        "Senatonun belirlediği yayın koşullarını da sağlamış olmanız gerekir.",
-        "Yeterlik jürisi ek ders istediyse bunları başarmadan tezinizi savunamazsınız.",
-        "Savunmaya girebileceğiniz en son tarih her yarıyıl akademik takvimde belirtilir; savunma İngilizce yapılır.",
-        "Teziniz reddedilirse, dalınızın birinci öğretim tezsiz yüksek lisans programı varsa, onu bitirmek için bir yarıyıl ek süre isteyebilirsiniz.",
-        "Bu ek yarıyılın sonunda başarısız olursanız ilişiğiniz kesilir."
-      ],
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Senatonun belirlediği yayın koşullarını sağlamış olmalısınız.",
+        "Danışmanınız tez çalışmanızın tamamlandığını onaylamalı, siz de tezinizin bir kopyasını danışmanınıza teslim etmelisiniz.",
+        "Benzerlik raporu, onaylı teziniz ve jüri atama formu, anabilim dalı başkanlığının onayıyla enstitüye iletilir.",
+        "Yeterlik jürisi ek ders istediyse ve bunları azami sürenizin sonuna kadar başaramazsanız tezinizi savunamazsınız ve ilişiğiniz kesilir.",
+        "Savunmaya girebileceğiniz son tarih her yarıyıl akademik takvimde yazar; savunmanızı bu tarihe kadar yapmalısınız.",
+        "Savunma İngilizcedir ve dinleyicilere açıktır: önce tezinizi sunar, sonra soruları yanıtlarsınız.",
+        "Jüri teziniz için salt çoğunlukla kabul, düzeltme ya da ret kararı verir."
+      ],
       "dayanaklar": [
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "45/4",
-          "alinti": "Tez savunma sınavında jüri tarafından başarısız bulunarak tezi reddedilen öğrencinin programla ilişiği kesilir."
-        },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/3",
@@ -832,60 +1914,103 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-a",
+          "alinti": "a) Tezini tamamlayan öğrenci tezin bir kopyasını danışmanına teslim eder. Danışman teze ilişkin benzerlik kontrolünü yapıp raporunu hazırlar."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-a",
+          "alinti": "Benzerlik raporu, tezin onaylanmış kopyası ve tez jürisi atama formu EABDB’nin onayıyla ilgili enstitüye iletilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
           "madde": "45/3-b",
           "alinti": "b) Öğrencilerin tez savunmasına girebilecekleri en son tarih her yarıyıl akademik takvimde belirtilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/3-ç",
-          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması"
+          "alinti": "İngilizce olarak yapılması zorunlu olan tez savunması, tez çalışmasının sunulması ile bunu izleyen soru-cevap bölümünden oluşur ve dinleyicilere açıktır."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "(8) Kredili derslerini ve/veya azami süre içinde tez çalışmasını tamamlayamayan veya doktora tezi jüri tarafından reddedilen lisans sonrası doktora öğrencilerine veya tezli yüksek lisans programından mezun olup farklı bir EABD’de doktora yapan öğrencilere"
+          "madde": "45/4",
+          "alinti": "(4) Tez savunmasının tamamlanmasından sonra jüri, dinleyicilere kapalı olarak, tez hakkında kabul, düzeltme veya ret kararını salt çoğunlukla verir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "talep etmeleri halinde ve kayıtlı olduğu doktora EABD’nin birinci öğretim tezsiz yüksek lisans programının olması durumunda, ders, proje ve benzeri gereklerini yerine getirmesi için bir yarıyıl ek süre verilir"
+          "madde": "45/4",
+          "alinti": "Tez savunma sınavında jüri tarafından başarısız bulunarak tezi reddedilen öğrencinin programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/8",
-          "alinti": "Bu süre sonunda başarısız olan öğrencinin ise programla ilişiği kesilir."
+          "madde": "27/7",
+          "alinti": "(7) Jüri değerlendirmesi sonucunda başarısız sayılarak tezi reddedilmek."
         }
       ]
     },
     "juri.yl odtu-yonetmelik 34/4-c": {
-      "ozet": "Jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur."
+      "ozet": "Jüriniz, biri danışmanınız ve en az biri üniversite dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
+      "kosullar": [
+        "Eş danışmanınız üç kişilik jüride yer alamaz; beş kişilik jüride, öğretim üyesiyse yer alabilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/4-c",
+          "alinti": "Jürinin üç kişiden oluşması durumunda eş danışmanı jüri üyesi olamaz. Jürinin beş kişiden oluşması ve eş danışmanın öğretim üyesi olması durumunda eş danışman jüri üyesi olabilir."
+        }
+      ]
     },
     "juri.dr odtu-yonetmelik 45/3-c": {
-      "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi üniversite dışından olmak üzere beş öğretim üyesinden oluşur."
-    },
-    "juri.drl odtu-yonetmelik 45/3-c": "=juri.dr odtu-yonetmelik 45/3-c",
-    "duzeltme.yl odtu-yonetmelik 34/6": {
-      "ozet": "Jüri düzeltme için en fazla üç ay verebilir; bu sürede aynı jüri önünde yeniden savunursunuz. Savunmazsanız ya da başarısız olursanız ilişiğiniz kesilir.",
+      "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi üniversite dışından olmak üzere beş öğretim üyesinden oluşur.",
       "kosullar": [
-        "Süre uzatılamaz ve düzeltme kararından sonra dönem izni verilmez.",
-        "Düzeltme süresinde kaydınızı yenilemek zorundasınız."
+        "Danışmanınızın oy hakkı vardır. İkinci danışmanınız varsa bu beş üyeye ek olarak, oy hakkı olmadan jüride yer alabilir."
       ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-c",
+          "alinti": "Danışmanın oy hakkı vardır. İkinci tez danışmanı beş öğretim üyesinden oluşan doktora tez jürisine ek olarak, oy hakkı olmaksızın jüride yer alabilir."
+        }
+      ]
+    },
+    "juri.drl odtu-yonetmelik 45/3-c": {
+      "ozet": "Jüriniz, üçü tez izleme komitenizden ve en az ikisi üniversite dışından olmak üzere beş öğretim üyesinden oluşur.",
+      "kosullar": [
+        "Danışmanınızın oy hakkı vardır. İkinci danışmanınız varsa bu beş üyeye ek olarak, oy hakkı olmadan jüride yer alabilir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-c",
+          "alinti": "Danışmanın oy hakkı vardır. İkinci tez danışmanı beş öğretim üyesinden oluşan doktora tez jürisine ek olarak, oy hakkı olmaksızın jüride yer alabilir."
+        }
+      ]
+    },
+    "duzeltme.yl odtu-yonetmelik 34/6": {
+      "ozet": "Jüri düzeltme isterse en fazla üç ay süre verebilir; bu sürede tezinizi düzeltip aynı jüri önünde yeniden savunursunuz. Süre sonunda savunmaya girmez ya da başarısız olursanız ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Jürinin verdiği düzeltme süresi uzatılamaz.",
+        "Düzeltme süresinde de yarıyıl kaydınızı yenilemek zorundasınız.",
+        "Teziniz için düzeltme kararı verildikten sonra dönem izni alamazsınız."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "34/6",
-          "alinti": "Düzeltme süresi sonunda savunmasını yapmayan ya da savunma sonunda tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
+          "alinti": "Öğrenci bu süre içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur. Jüri tarafından verilen düzeltme süresi uzatılamaz. Düzeltme süresi sonunda savunmasını yapmayan ya da savunma sonunda tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "34/6",
-          "alinti": "Öğrenci bu süre içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur. Jüri tarafından verilen düzeltme süresi uzatılamaz."
+          "madde": "27/8",
+          "alinti": "(8) Düzeltilmiş tezi jüri tarafından reddedilmek."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "21/4",
-          "alinti": "ek süre (düzeltme) kararı verilen öğrenciler, ek sürelerde (düzeltme süresinde) kayıtlarını yenilemek zorundadır"
+          "alinti": "(4) Lisansüstü programın herhangi bir aşamasında tezini jüri önünde savunan ve jüri tarafından ek süre (düzeltme) kararı verilen öğrenciler, ek sürelerde (düzeltme süresinde) kayıtlarını yenilemek zorundadır."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -895,27 +2020,28 @@
       ]
     },
     "duzeltme.dr odtu-yonetmelik 45/5": {
-      "ozet": "Jüri düzeltme için en fazla altı ay verir; bu sürede aynı jüri önünde yeniden savunursunuz. Savunmazsanız ya da başarısız olursanız ilişiğiniz kesilir.",
-      "kosullar": [
-        "Süre uzatılamaz ve düzeltme kararından sonra dönem izni verilmez.",
-        "Düzeltme süresinde kaydınızı yenilemek zorundasınız."
-      ],
+      "ozet": "Jüri düzeltme isterse en fazla altı ay süre verir; bu sürede tezinizi düzeltip aynı jüri önünde yeniden savunursunuz. Süre sonunda savunmaya girmez ya da başarısız olursanız ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Jürinin verdiği düzeltme süresi uzatılamaz.",
+        "Düzeltme süresinde de yarıyıl kaydınızı yenilemek zorundasınız.",
+        "Teziniz için düzeltme kararı verildikten sonra dönem izni alamazsınız."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/5",
-          "alinti": "Düzeltme süresi sonunda savunmasını yapmayan ya da savunma sonunda tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
+          "alinti": "Öğrenci bu süre içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur. Jüri tarafından verilen düzeltme süresi uzatılamaz. Düzeltme süresi sonunda savunmasını yapmayan ya da savunma sonunda tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/5",
-          "alinti": "Öğrenci bu süre içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur. Jüri tarafından verilen düzeltme süresi uzatılamaz."
+          "madde": "27/8",
+          "alinti": "(8) Düzeltilmiş tezi jüri tarafından reddedilmek."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "21/4",
-          "alinti": "ek süre (düzeltme) kararı verilen öğrenciler, ek sürelerde (düzeltme süresinde) kayıtlarını yenilemek zorundadır"
+          "alinti": "(4) Lisansüstü programın herhangi bir aşamasında tezini jüri önünde savunan ve jüri tarafından ek süre (düzeltme) kararı verilen öğrenciler, ek sürelerde (düzeltme süresinde) kayıtlarını yenilemek zorundadır."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -924,16 +2050,56 @@
         }
       ]
     },
-    "duzeltme.drl odtu-yonetmelik 45/5": "=duzeltme.dr odtu-yonetmelik 45/5",
-    "savunmaSonrasi.yl odtu-yonetmelik 34/7": {
-      "ozet": "Tezinizin onaylı kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
-      "kosullar": [
-        "Süre bitmeden başvurursanız enstitü yönetim kurulu onayıyla en fazla bir ay daha uzatılabilir.",
-        "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
-        "Benzerlik raporunu, yapay zekâ kullandıysanız etik beyan formunu da eklemelisiniz."
-      ],
+    "duzeltme.drl odtu-yonetmelik 45/5": {
+      "ozet": "Jüri düzeltme isterse en fazla altı ay süre verir; bu sürede tezinizi düzeltip aynı jüri önünde yeniden savunursunuz. Süre sonunda savunmaya girmez ya da başarısız olursanız ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Jürinin verdiği düzeltme süresi uzatılamaz.",
+        "Düzeltme süresinde de yarıyıl kaydınızı yenilemek zorundasınız.",
+        "Teziniz için düzeltme kararı verildikten sonra dönem izni alamazsınız."
+      ],
       "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/5",
+          "alinti": "Öğrenci bu süre içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur. Jüri tarafından verilen düzeltme süresi uzatılamaz. Düzeltme süresi sonunda savunmasını yapmayan ya da savunma sonunda tezi başarısız bulunarak reddedilen öğrencinin programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/8",
+          "alinti": "(8) Düzeltilmiş tezi jüri tarafından reddedilmek."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "21/4",
+          "alinti": "(4) Lisansüstü programın herhangi bir aşamasında tezini jüri önünde savunan ve jüri tarafından ek süre (düzeltme) kararı verilen öğrenciler, ek sürelerde (düzeltme süresinde) kayıtlarını yenilemek zorundadır."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
+        }
+      ]
+    },
+    "savunmaSonrasi.yl odtu-yonetmelik 34/7": {
+      "ozet": "Savunmada başarılı olursanız tezinizin onaylı kopyasını, savunmaya girdiğiniz tarihten itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Teslimden önce enstitü, tezinizin biçimini uygun bulmalıdır.",
+        "Onaylı benzerlik raporunu tezle birlikte önce anabilim dalı başkanlığına sunmalısınız; tez ve rapor onun onayıyla enstitüye teslim edilir.",
+        "Tezinizde üretken yapay zekâ kullandıysanız etik beyan formunu da eklemelisiniz.",
+        "Süre bitmeden başvurursanız, anabilim dalının önerisi ve enstitü yönetim kurulunun onayıyla süre en fazla bir ay daha uzatılabilir.",
+        "Tezinizi bu koşullarla teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Mezuniyet tarihiniz, jürinin imzaladığı tezin enstitüye teslim edildiği tarihtir.",
+        "Mezun olacağınız son yarıyılı ODTÜ'de geçirmelisiniz; yurt dışıyla yürütülen uluslararası ortak programlar bunun dışındadır.",
+        "Adınız ya da soyadınız değiştiyse mezuniyet tarihine kadar Öğrenci İşleri Daire Başkanlığına bildirin; diplomanız sonradan değiştirilmez."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "34/7",
+          "alinti": "format yönünden ilgili enstitü tarafından uygun bulunan yüksek lisans tezinin onaylanmış kopyasını, benzerlik raporunu ve Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, ilgili etik beyan formu ile birlikte"
+        },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "34/7",
@@ -946,20 +2112,55 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "34/7",
-          "alinti": "benzerlik raporunu ve Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, ilgili etik beyan formu ile birlikte"
+          "madde": "27/9",
+          "alinti": "(9) Tez savunmasında başarılı olan ve tezinin onaylanmış kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde veya ilgili yönetim kurulu tarafından verilen ek süre sonunda ilgili enstitüye teslim etmeyip azami süresi dolmak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-b, c",
+          "alinti": "b) Onaylı benzerlik raporunun, tezin onaylanmış kopyası ile birlikte ilgili EABDB’ye sunulması, c) EABDB’nin onayı ile birlikte tezin ve raporun enstitü müdürlüğüne teslim edilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "28/2-a",
+          "alinti": "a) Tezli yüksek lisans ve doktora programlarında, mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının ilgili enstitüye teslim edildiği tarihtir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "28/1-b",
+          "alinti": "b) Yurt dışındaki anlaşmalı yükseköğretim kurumları ile yürütülen uluslararası ortak lisansüstü programlar hariç olmak üzere kayıtlı olunan son yarıyılın Üniversitede geçirilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "46/7",
+          "alinti": "(7) Öğrencinin mezuniyet tarihinden önce gerçekleşen ad ve/veya soyadı değişikliğinin mezuniyet tarihine kadar ÖİDB’ye bildirilmemesi durumunda, diploma üzerinde yer alan bilgilerde herhangi bir değişiklik yapılmaz ve yeniden diploma düzenlenmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "46/6",
+          "alinti": "(6) Mezuniyet tarihinden sonra mezunun adı ve/veya soyadının değişmesi durumunda diploma üzerindeki bilgiler değiştirilmez veya yeni diploma düzenlenmez."
         }
       ]
     },
     "savunmaSonrasi.dr odtu-yonetmelik 45/6": {
-      "ozet": "Tezinizin onaylı kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
-      "kosullar": [
-        "Süre bitmeden başvurursanız enstitü yönetim kurulu onayıyla en fazla bir ay daha uzatılabilir.",
-        "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
-        "Benzerlik raporunu, yapay zekâ kullandıysanız etik beyan formunu da eklemelisiniz."
-      ],
+      "ozet": "Savunmada başarılı olursanız tezinizin onaylı kopyasını, savunmaya girdiğiniz tarihten itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
       "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Teslimden önce enstitü, tezinizin biçimini uygun bulmalıdır.",
+        "Onaylı benzerlik raporunu tezle birlikte önce anabilim dalı başkanlığına sunmalısınız; tez ve rapor onun onayıyla enstitüye teslim edilir.",
+        "Tezinizde üretken yapay zekâ kullandıysanız etik beyan formunu da eklemelisiniz.",
+        "Süre bitmeden başvurursanız, anabilim dalının önerisi ve enstitü yönetim kurulunun onayıyla süre en fazla bir ay daha uzatılabilir.",
+        "Tezinizi bu koşullarla teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Mezuniyet tarihiniz, jürinin imzaladığı tezin enstitüye teslim edildiği tarihtir.",
+        "Mezun olacağınız son yarıyılı ODTÜ'de geçirmelisiniz; yurt dışıyla yürütülen uluslararası ortak programlar bunun dışındadır.",
+        "Adınız ya da soyadınız değiştiyse mezuniyet tarihine kadar Öğrenci İşleri Daire Başkanlığına bildirin; diplomanız sonradan değiştirilmez."
+      ],
       "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/6",
+          "alinti": "format yönünden ilgili enstitü tarafından uygun bulunan doktora tezinin onaylanmış kopyasını, benzerlik raporunu ve Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, ilgili etik beyan formu ile birlikte"
+        },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "45/6",
@@ -972,76 +2173,204 @@
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "45/6",
-          "alinti": "benzerlik raporunu ve Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, ilgili etik beyan formu ile birlikte"
+          "madde": "27/9",
+          "alinti": "(9) Tez savunmasında başarılı olan ve tezinin onaylanmış kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde veya ilgili yönetim kurulu tarafından verilen ek süre sonunda ilgili enstitüye teslim etmeyip azami süresi dolmak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-b, c",
+          "alinti": "b) Onaylı benzerlik raporunun, tezin onaylanmış kopyası ile birlikte ilgili EABDB’ye sunulması, c) EABDB’nin onayı ile birlikte tezin ve raporun enstitü müdürlüğüne teslim edilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "28/2-a",
+          "alinti": "a) Tezli yüksek lisans ve doktora programlarında, mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının ilgili enstitüye teslim edildiği tarihtir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "28/1-b",
+          "alinti": "b) Yurt dışındaki anlaşmalı yükseköğretim kurumları ile yürütülen uluslararası ortak lisansüstü programlar hariç olmak üzere kayıtlı olunan son yarıyılın Üniversitede geçirilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "46/7",
+          "alinti": "(7) Öğrencinin mezuniyet tarihinden önce gerçekleşen ad ve/veya soyadı değişikliğinin mezuniyet tarihine kadar ÖİDB’ye bildirilmemesi durumunda, diploma üzerinde yer alan bilgilerde herhangi bir değişiklik yapılmaz ve yeniden diploma düzenlenmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "46/6",
+          "alinti": "(6) Mezuniyet tarihinden sonra mezunun adı ve/veya soyadının değişmesi durumunda diploma üzerindeki bilgiler değiştirilmez veya yeni diploma düzenlenmez."
         }
       ]
     },
-    "savunmaSonrasi.drl odtu-yonetmelik 45/6": "=savunmaSonrasi.dr odtu-yonetmelik 45/6",
+    "savunmaSonrasi.drl odtu-yonetmelik 45/6": {
+      "ozet": "Savunmada başarılı olursanız tezinizin onaylı kopyasını, savunmaya girdiğiniz tarihten itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+      "sonuc": "ilisik-kesilir",
+      "kosullar": [
+        "Teslimden önce enstitü, tezinizin biçimini uygun bulmalıdır.",
+        "Onaylı benzerlik raporunu tezle birlikte önce anabilim dalı başkanlığına sunmalısınız; tez ve rapor onun onayıyla enstitüye teslim edilir.",
+        "Tezinizde üretken yapay zekâ kullandıysanız etik beyan formunu da eklemelisiniz.",
+        "Süre bitmeden başvurursanız, anabilim dalının önerisi ve enstitü yönetim kurulunun onayıyla süre en fazla bir ay daha uzatılabilir.",
+        "Tezinizi bu koşullarla teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+        "Mezuniyet tarihiniz, jürinin imzaladığı tezin enstitüye teslim edildiği tarihtir.",
+        "Mezun olacağınız son yarıyılı ODTÜ'de geçirmelisiniz; yurt dışıyla yürütülen uluslararası ortak programlar bunun dışındadır.",
+        "Adınız ya da soyadınız değiştiyse mezuniyet tarihine kadar Öğrenci İşleri Daire Başkanlığına bildirin; diplomanız sonradan değiştirilmez."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/6",
+          "alinti": "format yönünden ilgili enstitü tarafından uygun bulunan doktora tezinin onaylanmış kopyasını, benzerlik raporunu ve Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, ilgili etik beyan formu ile birlikte"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/6",
+          "alinti": "Bu koşulları yerine getirmeyen öğrenci, koşulları yerine getirinceye kadar diplomasını alamaz, öğrencilik haklarından yararlanamaz ve azami süresinin dolması halinde programla ilişiği kesilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/6",
+          "alinti": "Öğrencinin tez teslim süresi bitmeden önce yaptığı uzatma talebi, ilgili EABD’nin önerisi ve ilgili enstitü yönetim kurulunun onayı ile tez teslim süresi en fazla bir ay daha uzatılabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "27/9",
+          "alinti": "(9) Tez savunmasında başarılı olan ve tezinin onaylanmış kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde veya ilgili yönetim kurulu tarafından verilen ek süre sonunda ilgili enstitüye teslim etmeyip azami süresi dolmak."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-b, c",
+          "alinti": "b) Onaylı benzerlik raporunun, tezin onaylanmış kopyası ile birlikte ilgili EABDB’ye sunulması, c) EABDB’nin onayı ile birlikte tezin ve raporun enstitü müdürlüğüne teslim edilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "28/2-a",
+          "alinti": "a) Tezli yüksek lisans ve doktora programlarında, mezuniyet tarihi tezin sınav jüri komisyonu tarafından imzalı nüshasının ilgili enstitüye teslim edildiği tarihtir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "28/1-b",
+          "alinti": "b) Yurt dışındaki anlaşmalı yükseköğretim kurumları ile yürütülen uluslararası ortak lisansüstü programlar hariç olmak üzere kayıtlı olunan son yarıyılın Üniversitede geçirilmesi, gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "46/7",
+          "alinti": "(7) Öğrencinin mezuniyet tarihinden önce gerçekleşen ad ve/veya soyadı değişikliğinin mezuniyet tarihine kadar ÖİDB’ye bildirilmemesi durumunda, diploma üzerinde yer alan bilgilerde herhangi bir değişiklik yapılmaz ve yeniden diploma düzenlenmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "46/6",
+          "alinti": "(6) Mezuniyet tarihinden sonra mezunun adı ve/veya soyadının değişmesi durumunda diploma üzerindeki bilgiler değiştirilmez veya yeni diploma düzenlenmez."
+        }
+      ]
+    },
     "tezDili.yl odtu-yonetmelik 34/4": {
-      "ozet": "Yüksek lisans tezinizi İngilizce yazmanız zorunludur; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+      "ozet": "Yüksek lisans tezinizi İngilizce yazmak zorundasınız; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+      "kosullar": [
+        "Tezinizi üniversitenin belirlediği yazım esaslarına uygun yazmalısınız.",
+        "Dersler de İngilizcedir; Türkçe ya da başka bir dilde yapılması zorunlu dersleri Senato belirler."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "5/1",
-          "alinti": "(1) Üniversitenin lisansüstü programlarında eğitim öğretim dili İngilizcedir."
+          "alinti": "MADDE 5- (1) Üniversitenin lisansüstü programlarında eğitim öğretim dili İngilizcedir. Türkçe veya başka bir dilde yapılması zorunlu olan dersler Senato tarafından belirlenir."
         }
       ]
     },
     "tezDili.dr odtu-yonetmelik 45/3": {
-      "ozet": "Doktora tezinizi İngilizce yazmanız zorunludur; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+      "ozet": "Doktora tezinizi İngilizce yazmak zorundasınız; üniversitenin lisansüstü eğitim dili İngilizcedir.",
+      "kosullar": [
+        "Tezinizi enstitünüzün tez yazım kılavuzuna uygun yazmalısınız.",
+        "Dersler de İngilizcedir; Türkçe ya da başka bir dilde yapılması zorunlu dersleri Senato belirler."
+      ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "5/1",
-          "alinti": "(1) Üniversitenin lisansüstü programlarında eğitim öğretim dili İngilizcedir."
+          "alinti": "MADDE 5- (1) Üniversitenin lisansüstü programlarında eğitim öğretim dili İngilizcedir. Türkçe veya başka bir dilde yapılması zorunlu olan dersler Senato tarafından belirlenir."
         }
       ]
     },
-    "tezDili.drl odtu-yonetmelik 45/3": "=tezDili.dr odtu-yonetmelik 45/3",
-    "yapayZeka.yl odtu-yonetmelik 34/4-a": {
-      "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formu eklemelisiniz.",
+    "tezDili.drl odtu-yonetmelik 45/3": {
+      "ozet": "Doktora tezinizi İngilizce yazmak zorundasınız; üniversitenin lisansüstü eğitim dili İngilizcedir.",
       "kosullar": [
-        "Form, savunmadan önce tez jürisi atanırken ve savunmadan sonra tezin son hâli teslim edilirken istenir."
+        "Tezinizi enstitünüzün tez yazım kılavuzuna uygun yazmalısınız.",
+        "Dersler de İngilizcedir; Türkçe ya da başka bir dilde yapılması zorunlu dersleri Senato belirler."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "5/1",
+          "alinti": "MADDE 5- (1) Üniversitenin lisansüstü programlarında eğitim öğretim dili İngilizcedir. Türkçe veya başka bir dilde yapılması zorunlu olan dersler Senato tarafından belirlenir."
+        }
+      ]
+    },
+    "yapayZeka.yl odtu-yonetmelik 34/4-a": {
+      "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, bunu akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formunu vermelisiniz.",
+      "kosullar": [
+        "Form iki kez istenir: savunmadan önce jüri evrakıyla, savunmadan sonra tezin son hâliyle birlikte."
       ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "29/2-a",
-          "alinti": "tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi"
+          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında; a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması, tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi"
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "29/2",
-          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında;"
+          "madde": "34/4-a",
+          "alinti": "Benzerlik raporu, tezin onaylanmış kopyası ve tez jürisi atama formu EABDB’nin onayıyla ilgili enstitüye jüri tarihinden bir ay önce iletilir."
         }
       ]
     },
     "yapayZeka.dr odtu-yonetmelik 45/3-a": {
-      "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formu eklemelisiniz.",
+      "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, bunu akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formunu vermelisiniz.",
       "kosullar": [
-        "Form, savunmadan önce tez jürisi atanırken ve savunmadan sonra tezin son hâli teslim edilirken istenir."
+        "Form iki kez istenir: savunmadan önce jüri evrakıyla, savunmadan sonra tezin son hâliyle birlikte."
       ],
       "dayanaklar": [
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "29/2-a",
-          "alinti": "tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi"
+          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında; a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması, tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi"
         },
         {
           "kaynak": "odtu-yonetmelik",
-          "madde": "29/2",
-          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında;"
+          "madde": "45/3-a",
+          "alinti": "Benzerlik raporu, tezin onaylanmış kopyası ve tez jürisi atama formu EABDB’nin onayıyla ilgili enstitüye iletilir."
         }
       ]
     },
-    "yapayZeka.drl odtu-yonetmelik 45/3-a": "=yapayZeka.dr odtu-yonetmelik 45/3-a",
-    "kayitDondurma.yl odtu-yonetmelik 48/1": {
-      "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde uzatılabilir. İzinli yarıyıllar program süresine ve azami süreye dâhil değildir.",
+    "yapayZeka.drl odtu-yonetmelik 45/3-a": {
+      "ozet": "Tez sürecinde üretken yapay zekâ aracı kullandıysanız, bunu akademik etik kurallara uygun kullandığınıza dair öğrenci beyan formunu vermelisiniz.",
       "kosullar": [
-        "Sağlık, askerlik, başka üniversitede eğitim gibi akademik, maddi ya da ailevi bir nedeniniz olmalı ve bunu belgelemelisiniz.",
-        "En geç o yarıyılın ders ekleme-bırakma süresi bitene kadar başvurmalısınız; beklenmedik durumlar bunun dışındadır.",
-        "Teziniz için düzeltme kararı verildiyse izin alamazsınız."
+        "Form iki kez istenir: savunmadan önce jüri evrakıyla, savunmadan sonra tezin son hâliyle birlikte."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "29/2-a",
+          "alinti": "(2) Tez savunma sınavında başarılı bulunarak tezin son halinin teslim edilmesi aşamasında; a) Tezin son haline ilişkin benzerlik raporunun danışman tarafından onaylanması, tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi"
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3-a",
+          "alinti": "Benzerlik raporu, tezin onaylanmış kopyası ve tez jürisi atama formu EABDB’nin onayıyla ilgili enstitüye iletilir."
+        }
+      ]
+    },
+    "kayitDondurma.yl odtu-yonetmelik 48/1": {
+      "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde bu süre uzatılabilir. İzinli yarıyıllar program sürenize ve azami sürenize sayılmaz.",
+      "kosullar": [
+        "Sağlık, askerlik, başka üniversitede eğitim gibi akademik, maddi ya da ailevi bir nedeniniz olmalıdır.",
+        "Ders alma sürenizin son döneminde almanız gereken zorunlu ders açılmazsa bu da izin nedenidir.",
+        "Mazeret belgelerinizle en geç ders ekleme bırakma süresinin sonuna kadar anabilim dalı başkanlığına başvurmalısınız; beklenmedik durumlar bunun dışındadır.",
+        "Kayıtların son gününden önce başvurursanız ücret ve ders kaydı aranmaz; sonra başvurursanız varsa ücretinizi ödemiş, ders kaydınızı yapmış olmalısınız.",
+        "Ders ekleme bırakma süresinin bitiminde çıkan bir nedenle izin isteyecekseniz o yarıyıl kayıtlı olmanız gerekir.",
+        "Teziniz için düzeltme kararı verildiyse izin alamazsınız.",
+        "İzin bitince takvimdeki tarihlerde yarıyıl kaydınızı yaptırın; erken dönmek için kayıtlar başlamadan önce anabilim dalı başkanlığına başvurmalısınız.",
+        "Kaydınızı sildirirseniz geri dönmek için programa yeniden başvurmanız ve olağan kabul koşullarını sağlamanız gerekir."
       ],
       "dayanaklar": [
         {
@@ -1052,22 +2381,12 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "48/1",
-          "alinti": "Zorunlu hallerde bu süre, izni veren ilgili yönetim kurulu tarafından uzatılabilir."
+          "alinti": "MADDE 48- (1) Öğrenciler; sağlık, askerlik, yurt içi veya yurt dışı yükseköğretim kurumlarında eğitim, ders alma süresinin son döneminde olup müfredatı gereği alması gereken zorunlu dersi, ilgili yarıyılda açılmaması gibi akademik, maddi ve ailevi nedenlerle, ilgili enstitü yönetim kurulu kararıyla en fazla dört yarıyıllık bir süre için izinli sayılabilirler."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "48/1",
-          "alinti": "Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
-        },
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "48/1",
-          "alinti": "sağlık, askerlik, yurt içi veya yurt dışı yükseköğretim kurumlarında eğitim"
-        },
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "48/1",
-          "alinti": "akademik, maddi ve ailevi nedenlerle"
+          "alinti": "Zorunlu hallerde bu süre, izni veren ilgili yönetim kurulu tarafından uzatılabilir. Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -1078,15 +2397,45 @@
           "kaynak": "odtu-yonetmelik",
           "madde": "48/2",
           "alinti": "Beklenmedik durumlar dışında ders ekleme-bırakma süresi bittikten sonra yapılacak başvurular işleme konulmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/3",
+          "alinti": "(3) Öğrencinin izin başvuru tarihi, dönem için kayıtların son tarihinden önce ise, izin başvurusu sırasında öğrencinin ödemekle yükümlüyse katkı payı/öğrenim ücretini ödemiş, ders kaydını yapmış olma şartı aranmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/3",
+          "alinti": "Öğrencinin izin başvuru tarihi, dönem için kayıtların son tarihinden sonra ancak ders ekleme bırakma süresi içindeyse, öğrencinin başvuru yapabilmesi için ödemekle yükümlüyse katkı payı/öğrenim ücretini ödemesi, ders kaydını yapmış olması beklenir; aksi halde öğrenci kayıtsız durumdadır ve izin işlemi yapılamaz. İlgili yarıyılın ders ekleme bırakma süresi bitiminde ortaya çıkan bir durum nedeniyle izin başvurusu yapılabilmesi için, öğrencinin kayıtlı olması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/5",
+          "alinti": "(5) İzin süresi biten öğrenciler akademik takvimde ilan edilen tarihlerde yarıyıl kaydını yaptırabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/6",
+          "alinti": "(6) İzin süresinin bitiminden önce öğrenimine dönmek isteyen öğrencilerin kayıtlar başlamadan önce ilgili EABDB’ye başvurmaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "49/2",
+          "alinti": "(2) Kayıt sildiren öğrencilerden tekrar öğrenimlerine dönmek isteyenler, ilgili programa yeniden başvuru yaparlar. Bu başvuru, ilgili EABDB tarafından lisansüstü programlara başvuru ve kabul koşulları çerçevesinde değerlendirilir. Öğrencilere yapılacak bilgilendirmeler"
         }
       ]
     },
     "kayitDondurma.dr odtu-yonetmelik 48/1": {
-      "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde uzatılabilir. İzinli yarıyıllar program süresine ve azami süreye dâhil değildir.",
+      "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde bu süre uzatılabilir. İzinli yarıyıllar program sürenize ve azami sürenize sayılmaz.",
       "kosullar": [
-        "Sağlık, askerlik, başka üniversitede eğitim gibi akademik, maddi ya da ailevi bir nedeniniz olmalı ve bunu belgelemelisiniz.",
-        "En geç o yarıyılın ders ekleme-bırakma süresi bitene kadar başvurmalısınız; beklenmedik durumlar bunun dışındadır.",
-        "Teziniz için düzeltme kararı verildiyse izin alamazsınız."
+        "Sağlık, askerlik, başka üniversitede eğitim gibi akademik, maddi ya da ailevi bir nedeniniz olmalıdır.",
+        "Ders alma sürenizin son döneminde almanız gereken zorunlu ders açılmazsa bu da izin nedenidir.",
+        "Mazeret belgelerinizle en geç ders ekleme bırakma süresinin sonuna kadar anabilim dalı başkanlığına başvurmalısınız; beklenmedik durumlar bunun dışındadır.",
+        "Kayıtların son gününden önce başvurursanız ücret ve ders kaydı aranmaz; sonra başvurursanız varsa ücretinizi ödemiş, ders kaydınızı yapmış olmalısınız.",
+        "Ders ekleme bırakma süresinin bitiminde çıkan bir nedenle izin isteyecekseniz o yarıyıl kayıtlı olmanız gerekir.",
+        "Teziniz için düzeltme kararı verildiyse izin alamazsınız.",
+        "İzin bitince takvimdeki tarihlerde yarıyıl kaydınızı yaptırın; erken dönmek için kayıtlar başlamadan önce anabilim dalı başkanlığına başvurmalısınız.",
+        "Kaydınızı sildirirseniz geri dönmek için programa yeniden başvurmanız ve olağan kabul koşullarını sağlamanız gerekir."
       ],
       "dayanaklar": [
         {
@@ -1097,22 +2446,12 @@
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "48/1",
-          "alinti": "Zorunlu hallerde bu süre, izni veren ilgili yönetim kurulu tarafından uzatılabilir."
+          "alinti": "MADDE 48- (1) Öğrenciler; sağlık, askerlik, yurt içi veya yurt dışı yükseköğretim kurumlarında eğitim, ders alma süresinin son döneminde olup müfredatı gereği alması gereken zorunlu dersi, ilgili yarıyılda açılmaması gibi akademik, maddi ve ailevi nedenlerle, ilgili enstitü yönetim kurulu kararıyla en fazla dört yarıyıllık bir süre için izinli sayılabilirler."
         },
         {
           "kaynak": "odtu-yonetmelik",
           "madde": "48/1",
-          "alinti": "Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
-        },
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "48/1",
-          "alinti": "sağlık, askerlik, yurt içi veya yurt dışı yükseköğretim kurumlarında eğitim"
-        },
-        {
-          "kaynak": "odtu-yonetmelik",
-          "madde": "48/1",
-          "alinti": "akademik, maddi ve ailevi nedenlerle"
+          "alinti": "Zorunlu hallerde bu süre, izni veren ilgili yönetim kurulu tarafından uzatılabilir. Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
         },
         {
           "kaynak": "odtu-yonetmelik",
@@ -1123,10 +2462,99 @@
           "kaynak": "odtu-yonetmelik",
           "madde": "48/2",
           "alinti": "Beklenmedik durumlar dışında ders ekleme-bırakma süresi bittikten sonra yapılacak başvurular işleme konulmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/3",
+          "alinti": "(3) Öğrencinin izin başvuru tarihi, dönem için kayıtların son tarihinden önce ise, izin başvurusu sırasında öğrencinin ödemekle yükümlüyse katkı payı/öğrenim ücretini ödemiş, ders kaydını yapmış olma şartı aranmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/3",
+          "alinti": "Öğrencinin izin başvuru tarihi, dönem için kayıtların son tarihinden sonra ancak ders ekleme bırakma süresi içindeyse, öğrencinin başvuru yapabilmesi için ödemekle yükümlüyse katkı payı/öğrenim ücretini ödemesi, ders kaydını yapmış olması beklenir; aksi halde öğrenci kayıtsız durumdadır ve izin işlemi yapılamaz. İlgili yarıyılın ders ekleme bırakma süresi bitiminde ortaya çıkan bir durum nedeniyle izin başvurusu yapılabilmesi için, öğrencinin kayıtlı olması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/5",
+          "alinti": "(5) İzin süresi biten öğrenciler akademik takvimde ilan edilen tarihlerde yarıyıl kaydını yaptırabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/6",
+          "alinti": "(6) İzin süresinin bitiminden önce öğrenimine dönmek isteyen öğrencilerin kayıtlar başlamadan önce ilgili EABDB’ye başvurmaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "49/2",
+          "alinti": "(2) Kayıt sildiren öğrencilerden tekrar öğrenimlerine dönmek isteyenler, ilgili programa yeniden başvuru yaparlar. Bu başvuru, ilgili EABDB tarafından lisansüstü programlara başvuru ve kabul koşulları çerçevesinde değerlendirilir. Öğrencilere yapılacak bilgilendirmeler"
         }
       ]
     },
-    "kayitDondurma.drl odtu-yonetmelik 48/1": "=kayitDondurma.dr odtu-yonetmelik 48/1"
+    "kayitDondurma.drl odtu-yonetmelik 48/1": {
+      "ozet": "Enstitü yönetim kurulu kararıyla en fazla dört yarıyıl izinli sayılabilirsiniz; zorunlu hâllerde bu süre uzatılabilir. İzinli yarıyıllar program sürenize ve azami sürenize sayılmaz.",
+      "kosullar": [
+        "Sağlık, askerlik, başka üniversitede eğitim gibi akademik, maddi ya da ailevi bir nedeniniz olmalıdır.",
+        "Ders alma sürenizin son döneminde almanız gereken zorunlu ders açılmazsa bu da izin nedenidir.",
+        "Mazeret belgelerinizle en geç ders ekleme bırakma süresinin sonuna kadar anabilim dalı başkanlığına başvurmalısınız; beklenmedik durumlar bunun dışındadır.",
+        "Kayıtların son gününden önce başvurursanız ücret ve ders kaydı aranmaz; sonra başvurursanız varsa ücretinizi ödemiş, ders kaydınızı yapmış olmalısınız.",
+        "Ders ekleme bırakma süresinin bitiminde çıkan bir nedenle izin isteyecekseniz o yarıyıl kayıtlı olmanız gerekir.",
+        "Teziniz için düzeltme kararı verildiyse izin alamazsınız.",
+        "İzin bitince takvimdeki tarihlerde yarıyıl kaydınızı yaptırın; erken dönmek için kayıtlar başlamadan önce anabilim dalı başkanlığına başvurmalısınız.",
+        "Kaydınızı sildirirseniz geri dönmek için programa yeniden başvurmanız ve olağan kabul koşullarını sağlamanız gerekir."
+      ],
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "6/3",
+          "alinti": "(3) İlgili yönetim kurulunca izinli sayılan yarıyıllar programın süresine ve azami eğitim öğretim süresine dâhil değildir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "MADDE 48- (1) Öğrenciler; sağlık, askerlik, yurt içi veya yurt dışı yükseköğretim kurumlarında eğitim, ders alma süresinin son döneminde olup müfredatı gereği alması gereken zorunlu dersi, ilgili yarıyılda açılmaması gibi akademik, maddi ve ailevi nedenlerle, ilgili enstitü yönetim kurulu kararıyla en fazla dört yarıyıllık bir süre için izinli sayılabilirler."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/1",
+          "alinti": "Zorunlu hallerde bu süre, izni veren ilgili yönetim kurulu tarafından uzatılabilir. Azami süresi içerisinde veya sonunda tez savunmasını yaparak tezi hakkında düzeltme kararı verilen lisansüstü öğrencilerine dönem izni verilmez."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/2",
+          "alinti": "(2) İzinli sayılmak isteyen öğrenci, mazeretini belirten belgeleri ile birlikte ilgili EABDB’ye en geç ilgili yarıyılın ders ekleme-bırakma süresi bitimine kadar başvurur."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/2",
+          "alinti": "Beklenmedik durumlar dışında ders ekleme-bırakma süresi bittikten sonra yapılacak başvurular işleme konulmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/3",
+          "alinti": "(3) Öğrencinin izin başvuru tarihi, dönem için kayıtların son tarihinden önce ise, izin başvurusu sırasında öğrencinin ödemekle yükümlüyse katkı payı/öğrenim ücretini ödemiş, ders kaydını yapmış olma şartı aranmaz."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/3",
+          "alinti": "Öğrencinin izin başvuru tarihi, dönem için kayıtların son tarihinden sonra ancak ders ekleme bırakma süresi içindeyse, öğrencinin başvuru yapabilmesi için ödemekle yükümlüyse katkı payı/öğrenim ücretini ödemesi, ders kaydını yapmış olması beklenir; aksi halde öğrenci kayıtsız durumdadır ve izin işlemi yapılamaz. İlgili yarıyılın ders ekleme bırakma süresi bitiminde ortaya çıkan bir durum nedeniyle izin başvurusu yapılabilmesi için, öğrencinin kayıtlı olması gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/5",
+          "alinti": "(5) İzin süresi biten öğrenciler akademik takvimde ilan edilen tarihlerde yarıyıl kaydını yaptırabilir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "48/6",
+          "alinti": "(6) İzin süresinin bitiminden önce öğrenimine dönmek isteyen öğrencilerin kayıtlar başlamadan önce ilgili EABDB’ye başvurmaları gerekir."
+        },
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "49/2",
+          "alinti": "(2) Kayıt sildiren öğrencilerden tekrar öğrenimlerine dönmek isteyenler, ilgili programa yeniden başvuru yaparlar. Bu başvuru, ilgili EABDB tarafından lisansüstü programlara başvuru ve kabul koşulları çerçevesinde değerlendirilir. Öğrencilere yapılacak bilgilendirmeler"
+        }
+      ]
+    }
   },
   "tarama": [
     {
@@ -1139,28 +2567,19 @@
       "kaynak": "odtu-yonetmelik",
       "ozu": "8be549f30d43",
       "bas": "(7) Bilimsel hazırlık öğrencilerinin lisansüstü bilimsel haz",
-      "disi": "bilimsel hazırlık programı"
+      "disi": "bilimsel hazırlığın kendi geçme koşulu; azamiSure hücresinin hazırlık maddesinde yazılı, programın ortalama sınırı değil"
     },
     {
       "kaynak": "odtu-yonetmelik",
       "ozu": "451593b3ab24",
       "bas": "(8) Bilimsel hazırlık programı kayıt formunda belirtilen bil",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["azamiSure.yl", "azamiSure.dr", "azamiSure.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
       "ozu": "f1d236467312",
       "bas": "İlişik kesilmesi MADDE 27- (1) Aşağıdaki durumlar gerçekleşt",
-      "hucre": [
-        "dersSuresi.yl",
-        "dersSuresi.dr",
-        "dersSuresi.drl",
-        "azamiSure.yl",
-        "azamiSure.dr",
-        "azamiSure.drl",
-        "tezIzleme.dr",
-        "tezIzleme.drl"
-      ]
+      "hucre": ["azamiSure.yl", "azamiSure.dr", "azamiSure.drl", "tezIzleme.dr", "tezIzleme.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1208,7 +2627,7 @@
       "kaynak": "odtu-yonetmelik",
       "ozu": "5ef5fe3ecd1b",
       "bas": "Bu süre sonunda başarısız olan öğrencinin ise programla iliş",
-      "hucre": ["teslimSavunma.yl", "teslimSavunma.dr", "teslimSavunma.drl"]
+      "hucre": ["azamiSure.yl", "azamiSure.dr", "azamiSure.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1268,7 +2687,30 @@
       "kaynak": "odtu-yonetmelik",
       "ozu": "f392b912efe5",
       "bas": "Öğrencilere yapılacak bilgilendirmeler MADDE 50- (1) Lisansü",
-      "disi": "ilişik kesme işleminin sisteme işlenmesi, koşul koymuyor"
+      "disi": "ilişik kesmenin sisteme işlenmesi, yeni bir ilişik kesme koşulu koymuyor; durumun sistemden izleneceği normalSure hücresinde"
     }
-  ]
+  ],
+  "ekler": {
+    "yayinSarti.dr": {
+      "neden": "Bu koşulları tezinizi savunmadan önce sağlamış olmanız gerekir.",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3",
+          "alinti": "(3) Senato tarafından belirlenen yayın koşullarını sağlayan ve tez çalışmasının tamamlandığı tez danışmanı tarafından onaylanan öğrenci elde ettiği sonuçları ilgili enstitü tez yazım kılavuzunda belirtilen esaslara uygun biçimde İngilizce olarak yazmak zorundadır."
+        }
+      ]
+    },
+    "yayinSarti.drl": {
+      "neden": "Bu koşulları tezinizi savunmadan önce sağlamış olmanız gerekir.",
+      "dayanaklar": [
+        {
+          "kaynak": "odtu-yonetmelik",
+          "madde": "45/3",
+          "alinti": "(3) Senato tarafından belirlenen yayın koşullarını sağlayan ve tez çalışmasının tamamlandığı tez danışmanı tarafından onaylanan öğrenci elde ettiği sonuçları ilgili enstitü tez yazım kılavuzunda belirtilen esaslara uygun biçimde İngilizce olarak yazmak zorundadır."
+        }
+      ]
+    }
+  },
+  "kesik": []
 }
