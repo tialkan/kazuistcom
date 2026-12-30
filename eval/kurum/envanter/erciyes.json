@@ -1257,7 +1257,7 @@
       "ne": "Sağlık sorunları nedeniyle öğrenime devam edemeyeceğiniz raporla belirlenirse enstitüyle ilişiğiniz kesilir.",
       "sonuc": "İlişiğiniz kesilir.",
       "alinti": "Yükseköğretim Kurumları Öğrenci Disiplin Yönetmeliğinin 9 uncu maddesi ile diğer mevzuat hükümlerine göre yükseköğretim kurumlarından çıkarma cezası almış olanların, sağlık sorunları nedeniyle öğrenime devam edemeyeceği raporla belirlenenlerin enstitü ile ilişikleri kesilir.",
-      "gosterilmiyor": "hücresi yok: öğrenime engel sağlık raporu, genel öğrencilik kuralı; hastalıkta kayıt dondurma kayitDondurma hücresinde"
+      "hucre": ["kayitDondurma.yl", "kayitDondurma.dr", "kayitDondurma.drl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",
@@ -1312,7 +1312,7 @@
       "sure": "3 ay içinde",
       "sonuc": "İlişiğiniz kesilir.",
       "alinti": "tezi hakkında düzeltme kararı verilip 3 ay içerisinde aynı jüri önünde tez savunma sınavından başarısız olup tezi reddedilen",
-      "hucre": ["teslimSavunma.yl", "duzeltme.yl"]
+      "hucre": ["duzeltme.yl"]
     },
     {
       "kaynak": "erciyes-yonetmelik",

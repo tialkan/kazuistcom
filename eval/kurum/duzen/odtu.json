@@ -521,15 +521,6 @@
     "sinif": "c"
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (45/3).",
-    "sinif": "c"
-  },
-  {
-    "cumle": "O karar okunmadı; enstitünüze sorun.",
-    "sinif": "c",
-    "ardindan": ["Metin bu konuyu başka bir karara bırakıyor: Senato (45/3)."]
-  },
-  {
     "cumle": "Bu koşulları tezinizi savunmadan önce sağlamış olmanız gerekir.",
     "sinif": "a",
     "ardindan": ["O karar okunmadı; enstitünüze sorun."]
@@ -681,5 +672,18 @@
   {
     "cumle": "Kaydınızı sildirirseniz geri dönmek için programa yeniden başvurmanız ve olağan kabul koşullarını sağlamanız gerekir.",
     "sinif": "b"
+  },
+  {
+    "cumle": "Tezde üretken yapay zekâ aracı kullandıysanız jüri evrakına, bunu etik kurallara uygun kullandığınıza dair beyan formunu da eklemelisiniz.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (45/3).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "O karar okunmadı; enstitünüze sorun.",
+    "sinif": "c",
+    "ardindan": ["Metin bu konuyu başka bir karara bırakıyor: Senato (45/3)."]
   }
 ]

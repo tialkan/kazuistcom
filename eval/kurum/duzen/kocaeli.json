@@ -434,7 +434,7 @@
     "sinif": "a"
   },
   {
-    "cumle": "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun.",
+    "cumle": "Yayın şartı 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun.",
     "sinif": "c"
   },
   {
@@ -520,14 +520,6 @@
     "ozeteBagli": true
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: enstitü (24/1-b).",
-    "sinif": "c"
-  },
-  {
-    "cumle": "O karar okunmadı; enstitünüze sorun.",
-    "sinif": "c"
-  },
-  {
     "cumle": "Kesin olan: tezinizi teslim ederken danışmanınızın, enstitünün belirlediği yazılımla hazırladığı benzerlik raporunu vermelisiniz.",
     "sinif": "a",
     "ardindan": ["O karar okunmadı; enstitünüze sorun."]
@@ -538,10 +530,6 @@
     "ardindan": [
       "Kesin olan: tezinizi teslim ederken danışmanınızın, enstitünün belirlediği yazılımla hazırladığı benzerlik raporunu vermelisiniz."
     ]
-  },
-  {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: enstitü (36/1-b).",
-    "sinif": "c"
   },
   {
     "cumle": "Tezinizi enstitünün yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
@@ -649,5 +637,33 @@
   {
     "cumle": "Kısa mazeretlerde en çok beş gün izin verilebilir; mazeretinizi olaydan sonra en geç on gün içinde enstitüye yazılı bildirip belgelemelisiniz.",
     "sinif": "b"
+  },
+  {
+    "cumle": "Yatay geçiş için en az bir yarıyıl bitmeli, ortalamanız en az 2,50, iki programın uyumu en az %70 olmalı; giriş koşullarına da uymalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Yatay geçiş için en az bir yarıyıl bitmeli, ortalamanız en az 3,00, iki programın uyumu en az %70 olmalı; giriş koşullarına da uymalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezli ve tezsiz yüksek lisans arasında, başvuru koşullarını sağlarsanız ilan edilen yatay geçiş kontenjanı içinde geçiş yapabilirsiniz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Tezinizi teslim edip savunmaya girmek için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: enstitü (24/1-b).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "O karar okunmadı; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: enstitü (36/1-b).",
+    "sinif": "c"
   }
 ]

@@ -239,7 +239,7 @@
       "ne": "En az bir yarıyılı tamamladıysanız ve başarılıysanız, enstitünün başka bir anabilim/anasanat dalına yatay geçişle kabul edilebilirsiniz; aynı yol başka üniversiteden gelenlere de açıktır.",
       "kime": "yatay geçiş yapmak isteyen öğrenci",
       "alinti": "Üniversitedeki aynı enstitünün bir başka anabilim/anasanat dalında veya başka bir yükseköğretim kurumunun eşdeğer enstitüsüne bağlı lisansüstü programında en az bir yarıyılı tamamlamış olan başarılı bir öğrenci, lisansüstü programlara yatay geçiş yoluyla kabul edilebilir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçiş başvurusunun koşulu; bu programı bitirmeye ilişkin değil. Geçişte ek süre verilmemesi ve tez aşamasında geçiş yasağı azamiSure'de"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -249,7 +249,7 @@
       "ne": "Yatay geçiş için başvuru tarihinde genel not ortalamanızın en az 2,5 olması gerekir.",
       "kime": "yatay geçiş yapmak isteyen öğrenci",
       "alinti": "a) Başvuru tarihinde, genel not ortalamasının yüksek lisans için en az 2,5, doktora için en az 3,0 olması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçiş başvurusunun koşulu; bu programı bitirmeye ilişkin değil. Geçişte ek süre verilmemesi ve tez aşamasında geçiş yasağı azamiSure'de"
+      "hucre": ["normalSure.yl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -259,7 +259,7 @@
       "ne": "Yatay geçiş için başvuru tarihinde genel not ortalamanızın en az 3,0 olması gerekir.",
       "kime": "yatay geçiş yapmak isteyen öğrenci",
       "alinti": "a) Başvuru tarihinde, genel not ortalamasının yüksek lisans için en az 2,5, doktora için en az 3,0 olması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçiş başvurusunun koşulu; bu programı bitirmeye ilişkin değil. Geçişte ek süre verilmemesi ve tez aşamasında geçiş yasağı azamiSure'de"
+      "hucre": ["normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -269,7 +269,7 @@
       "ne": "Yatay geçiş için iki program arasında yeterlilik, kazanım ve ders içeriği bakımından en az %70 uyum ve giriş koşulları bakımından uygunluk gerekir.",
       "kime": "yatay geçiş yapmak isteyen öğrenci",
       "alinti": "b) Devam etmekte olduğu lisansüstü öğretim programı ile geçiş yapacağı program arasında, program yeterlilikleri, öğrenme kazanımları ve ders içerikleri açısından en az %70 oranında uyumluluk ve giriş koşulları bakımından uygunluk olması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçiş başvurusunun koşulu; bu programı bitirmeye ilişkin değil. Geçişte ek süre verilmemesi ve tez aşamasında geçiş yasağı azamiSure'de"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -319,7 +319,7 @@
       "tur": "hak",
       "ne": "Başvuru koşullarını sağlarsanız, ilan edilen yatay geçiş kontenjanı içinde tezli ve tezsiz yüksek lisans programları arasında geçebilirsiniz.",
       "alinti": "Tezli ve tezsiz yüksek lisans programları arasında başvuru koşulları sağlanması halinde, ilan edilen yatay geçiş kontenjanı dâhilinde geçiş yapılabilir.",
-      "gosterilmiyor": "hücresi yok: tezli ve tezsiz program arasında kontenjanla geçiş; bu programı bitirmeye ilişkin değil"
+      "hucre": ["normalSure.yl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",

@@ -260,7 +260,9 @@
         "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
         "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
         "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız.",
-        "Dördüncü yarıyıl sonunda mezun olmak için kredili derslerinizi ve seminerinizi bitirmeli, tezde en az bir dönem geçirmeli ve 120 AKTS'yi tamamlamalısınız."
+        "Dördüncü yarıyıl sonunda mezun olmak için kredili derslerinizi ve seminerinizi bitirmeli, tezde en az bir dönem geçirmeli ve 120 AKTS'yi tamamlamalısınız.",
+        "Yatay geçiş için en az bir yarıyıl bitmeli, ortalamanız en az 2,50, iki programın uyumu en az %70 olmalı; giriş koşullarına da uymalısınız.",
+        "Tezli ve tezsiz yüksek lisans arasında, başvuru koşullarını sağlarsanız ilan edilen yatay geçiş kontenjanı içinde geçiş yapabilirsiniz."
       ],
       "dayanaklar": [
         {
@@ -307,8 +309,31 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "47/2",
           "alinti": "Öğrencinin yurt dışında başarısız olduğu dersler varsa, öğrenci bu derslerin yerine kendi anabilim/anasanat dalında tez danışmanının önerisi ve Enstitü Yönetim Kurulunun kararı ile AKTS kredi açığını kapatacak sayıda derse kayıt yapar."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Üniversitedeki aynı enstitünün bir başka anabilim/anasanat dalında veya başka bir yükseköğretim kurumunun eşdeğer enstitüsüne bağlı lisansüstü programında en az bir yarıyılı tamamlamış olan başarılı bir öğrenci, lisansüstü programlara yatay geçiş yoluyla kabul edilebilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "a) Başvuru tarihinde, genel not ortalamasının yüksek lisans için en az 2,5, doktora için en az 3,0 olması gerekir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "b) Devam etmekte olduğu lisansüstü öğretim programı ile geçiş yapacağı program arasında, program yeterlilikleri, öğrenme kazanımları ve ders içerikleri açısından en az %70 oranında uyumluluk ve giriş koşulları bakımından uygunluk olması gerekir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/6",
+          "alinti": "Tezli ve tezsiz yüksek lisans programları arasında başvuru koşulları sağlanması halinde, ilan edilen yatay geçiş kontenjanı dâhilinde geçiş yapılabilir."
         }
-      ]
+      ],
+      "gerekce": {
+        "3,00": "Alıntı iki düzeyin yatay geçiş ortalamasını birlikte veriyor; bu sınır öbür düzeyin."
+      }
     },
     "normalSure.dr kocaeli-yonetmelik 31/1": {
       "ozet": "Programın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; en çok on iki yarıyılda bitirmelisiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
@@ -317,7 +342,8 @@
         "Ders eklemek, bırakmak ya da değiştirmek için de takvimdeki süreye uymalı, anabilim dalınızın ve danışmanınızın onayını almalısınız.",
         "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
         "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
-        "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız."
+        "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız.",
+        "Yatay geçiş için en az bir yarıyıl bitmeli, ortalamanız en az 3,00, iki programın uyumu en az %70 olmalı; giriş koşullarına da uymalısınız."
       ],
       "dayanaklar": [
         {
@@ -359,8 +385,26 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "47/2",
           "alinti": "Öğrencinin yurt dışında başarısız olduğu dersler varsa, öğrenci bu derslerin yerine kendi anabilim/anasanat dalında tez danışmanının önerisi ve Enstitü Yönetim Kurulunun kararı ile AKTS kredi açığını kapatacak sayıda derse kayıt yapar."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Üniversitedeki aynı enstitünün bir başka anabilim/anasanat dalında veya başka bir yükseköğretim kurumunun eşdeğer enstitüsüne bağlı lisansüstü programında en az bir yarıyılı tamamlamış olan başarılı bir öğrenci, lisansüstü programlara yatay geçiş yoluyla kabul edilebilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "a) Başvuru tarihinde, genel not ortalamasının yüksek lisans için en az 2,5, doktora için en az 3,0 olması gerekir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "b) Devam etmekte olduğu lisansüstü öğretim programı ile geçiş yapacağı program arasında, program yeterlilikleri, öğrenme kazanımları ve ders içerikleri açısından en az %70 oranında uyumluluk ve giriş koşulları bakımından uygunluk olması gerekir."
         }
-      ]
+      ],
+      "gerekce": {
+        "2,50": "Alıntı iki düzeyin yatay geçiş ortalamasını birlikte veriyor; bu sınır öbür düzeyin."
+      }
     },
     "normalSure.drl kocaeli-yonetmelik 31/1": {
       "ozet": "Programın süresi, bilimsel hazırlık hariç on yarıyıldır; en çok on dört yarıyılda bitirmelisiniz. Kayıt yaptırmadığınız dönemler de sayılır.",
@@ -414,6 +458,21 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "47/2",
           "alinti": "Öğrencinin yurt dışında başarısız olduğu dersler varsa, öğrenci bu derslerin yerine kendi anabilim/anasanat dalında tez danışmanının önerisi ve Enstitü Yönetim Kurulunun kararı ile AKTS kredi açığını kapatacak sayıda derse kayıt yapar."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "Üniversitedeki aynı enstitünün bir başka anabilim/anasanat dalında veya başka bir yükseköğretim kurumunun eşdeğer enstitüsüne bağlı lisansüstü programında en az bir yarıyılı tamamlamış olan başarılı bir öğrenci, lisansüstü programlara yatay geçiş yoluyla kabul edilebilir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "a) Başvuru tarihinde, genel not ortalamasının yüksek lisans için en az 2,5, doktora için en az 3,0 olması gerekir."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "14/1",
+          "alinti": "b) Devam etmekte olduğu lisansüstü öğretim programı ile geçiş yapacağı program arasında, program yeterlilikleri, öğrenme kazanımları ve ders içerikleri açısından en az %70 oranında uyumluluk ve giriş koşulları bakımından uygunluk olması gerekir."
         }
       ],
       "kosullar": [
@@ -422,8 +481,12 @@
         "Aynı anda birden fazla lisansüstü programa kaydolamazsınız; tezsiz yüksek lisans programları bunun dışındadır.",
         "Erasmus gibi bir programla yurt dışında bir ya da iki yarıyıl okuyabilirsiniz; kaydınız sürer ve bu süre öğrenim sürenizden sayılır.",
         "Yurt dışında alacağınız dersler enstitü yönetim kurulu kararıyla kesinleşir; orada başarısız olursanız AKTS açığını burada ders alarak kapatmalısınız.",
-        "En az yedi dersinizi başardıysanız dilekçeyle yüksek lisansa geçebilirsiniz; danışmanınızın görüşü, kurulun onayı ve enstitü yönetim kurulu kararı gerekir."
-      ]
+        "En az yedi dersinizi başardıysanız dilekçeyle yüksek lisansa geçebilirsiniz; danışmanınızın görüşü, kurulun onayı ve enstitü yönetim kurulu kararı gerekir.",
+        "Yatay geçiş için en az bir yarıyıl bitmeli, ortalamanız en az 3,00, iki programın uyumu en az %70 olmalı; giriş koşullarına da uymalısınız."
+      ],
+      "gerekce": {
+        "2,50": "Alıntı iki düzeyin yatay geçiş ortalamasını birlikte veriyor; bu sınır öbür düzeyin."
+      }
     },
     "azamiSure.yl kocaeli-yonetmelik 22/1": {
       "ozet": "Programı, bilimsel hazırlık hariç en çok altı yarıyılda bitirmelisiniz. Bu süre içinde tezinizde başarısız olursanız ya da tez savunmasına girmezseniz ilişiğiniz kesilir.",
@@ -1371,7 +1434,7 @@
       "kosullar": [
         "Makale seçerseniz: ilgili alanda olmalı; hakemli bir dergide yayımlanmış ya da yayına kabul edilip DOI numarası almış olmalıdır.",
         "Yayını yüksek lisans eğitiminiz sırasında yapmış olmalısınız.",
-        "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+        "Yayın şartı 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
       ],
       "dayanaklar": [
         {
@@ -1401,7 +1464,7 @@
         "Patent seçerseniz tescilli olmalı; proje seçerseniz Senatonun uygun gördüğü, dış kaynakla fonlanan bir Ar-Ge projesinde en az bir yıl görev almalısınız.",
         "SCI-Expanded, SSCI ya da AHCI'de aynı nitelikte birden fazla yayınınız varsa ek çalışmadan muafsınız.",
         "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-        "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+        "Yayın şartı 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
       ],
       "dayanaklar": [
         {
@@ -1454,7 +1517,7 @@
         "Hakemli dergide çalışma: SCI dizini dışındaki hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş en az bir çalışma.",
         "Bildiri: bilimsel bir toplantıda sunulmuş, tam metni ya da özeti bildiri kitapçığında yayımlanmış çalışma.",
         "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-        "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+        "Yayın şartı 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
       ],
       "dayanaklar": [
         {
@@ -1496,7 +1559,7 @@
         "Bildirinizi bilimsel bir toplantıda sözlü sunmuş olmalısınız; tam metni yayımlanmış olmalıdır.",
         "Bu dizinlerdeki dergilerde ilk yazar olduğunuz birden fazla yayınınız varsa bildiri koşulundan muafsınız.",
         "Çalışmaları doktora eğitiminiz sırasında ve tezinizle ilgili alanda yapmış olmalısınız.",
-        "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+        "Yayın şartı 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
       ],
       "dayanaklar": [
         {
@@ -1541,7 +1604,8 @@
         "Tezinizle birlikte danışmanınızın \"savunulabilir\" beyanını içeren teslim belgesini ve enstitünün istediği öbür belgeleri enstitüye vermelisiniz.",
         "Danışmanınızın hazırladığı benzerlik raporunu da vermelisiniz; rapor, oranın enstitünün sınırları içinde kaldığını göstermelidir.",
         "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
-        "Savunmanın yerini, tarihini ve saatini enstitü ilan eder."
+        "Savunmanın yerini, tarihini ve saatini enstitü ilan eder.",
+        "Tezinizi teslim edip savunmaya girmek için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1574,6 +1638,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "24/5",
           "alinti": "jüri üyeleri tezin kendilerine teslim edildiği tarihten itibaren beş iş gününden erken olmamak koşuluyla, en geç bir ay içinde anabilim/anasanat dalı başkanının önerisi üzerine enstitü müdürlüğünce tespit edilerek ilan edilen yer, tarih ve saatte toplanarak öğrenciyi tez savunma sınavına alır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "24/3",
+          "alinti": "öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı; hakemli dergilerde yayımlanmış veya yayına kabul edilerek DOI numarası almış ilgili alanda en az bir makale veya sunulmuş bir bildiri veya tescil edilmiş bir patent gerekir."
         }
       ]
     },
@@ -1596,7 +1665,8 @@
         "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
         "Savunmanın yerini, tarihini ve saatini enstitü ilan eder.",
         "Tezinizin sonuçlanması için en az üç başarılı tez izleme raporunuz olmalıdır.",
-        "Pedagojik formasyon kapsamındaki dersleri azami süreniz içinde, tezinizi teslim etmeden önce başarmış olmalısınız."
+        "Pedagojik formasyon kapsamındaki dersleri azami süreniz içinde, tezinizi teslim etmeden önce başarmış olmalısınız.",
+        "Tezinizi teslim edip savunmaya girmek için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1639,6 +1709,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "36/7",
           "alinti": "beş iş gününden erken olmamak koşuluyla, öğrenci, jüri üyelerine tezin teslim edildiği andan itibaren en geç bir ay içinde, ilan edilen yer, tarih ve saatte sınava alınır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/3",
+          "alinti": "SCI-Expanded, SSCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi gerekir."
         }
       ]
     },
@@ -1666,7 +1741,8 @@
         "Yönetmelik tezi hangi tarihe kadar teslim edeceğinizi yazmıyor; enstitünüze sorun.",
         "Savunmanın yerini, tarihini ve saatini enstitü ilan eder.",
         "Tezinizin sonuçlanması için en az üç başarılı tez izleme raporunuz olmalıdır.",
-        "Pedagojik formasyon kapsamındaki dersleri azami süreniz içinde, tezinizi teslim etmeden önce başarmış olmalısınız."
+        "Pedagojik formasyon kapsamındaki dersleri azami süreniz içinde, tezinizi teslim etmeden önce başarmış olmalısınız.",
+        "Tezinizi teslim edip savunmaya girmek için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1709,6 +1785,11 @@
           "kaynak": "kocaeli-yonetmelik",
           "madde": "36/7",
           "alinti": "beş iş gününden erken olmamak koşuluyla, öğrenci, jüri üyelerine tezin teslim edildiği andan itibaren en geç bir ay içinde, ilan edilen yer, tarih ve saatte sınava alınır."
+        },
+        {
+          "kaynak": "kocaeli-yonetmelik",
+          "madde": "36/3",
+          "alinti": "SCI-Expanded, SSCI veya AHCI indekslerinde taranan dergilerde öğrencinin ilk yazarı olduğu ve danışmanın da yazarlar arasında yer aldığı yayımlanmış veya yayına kabul edilerek DOI numarası almış en az bir araştırma makalesi gerekir."
         }
       ]
     },

@@ -425,15 +425,6 @@
     "sinif": "c"
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (40/10).",
-    "sinif": "c"
-  },
-  {
-    "cumle": "O karar okunmadı; enstitünüze sorun.",
-    "sinif": "c",
-    "ardindan": ["Metin bu konuyu başka bir karara bırakıyor: Senato (40/10)."]
-  },
-  {
     "cumle": "Enstitü teziniz için intihal raporu alır, danışmanınıza ve jüriye gönderir; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider (40/1).",
     "sinif": "c"
   },
@@ -523,5 +514,18 @@
   {
     "cumle": "Toplam üst sınır ve dondurulan sürenin azami süreden sayılıp sayılmadığı bu maddede yazmıyor; enstitünüze sorun.",
     "sinif": "c"
+  },
+  {
+    "cumle": "Fen Bilimleri Enstitüsündeyseniz mezuniyet için yayın şartı da vardır; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (40/10).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "O karar okunmadı; enstitünüze sorun.",
+    "sinif": "c",
+    "ardindan": ["Metin bu konuyu başka bir karara bırakıyor: Senato (40/10)."]
   }
 ]

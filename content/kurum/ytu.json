@@ -385,7 +385,7 @@
               "Bu süre içinde tez savunmanızı başarmış ve yayın şartını sağlamış olmalısınız.",
               "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılabilir. Bitiremezseniz ilişiğiniz kesilir.",
               "Bilimsel hazırlıkta derslerden en az CC almalısınız. Bu dersler programınıza sayılmaz; yanında dönemde en fazla iki lisansüstü ders alabilirsiniz.",
-              "Yatay geçişle, tezsiz programdan ya da doktoradan geldiyseniz orada geçirdiğiniz süre de bu süreye sayılır.",
+              "Yatay geçişle, tezsizden ya da doktoradan geldiyseniz önceki süreniz bu süreye sayılır. Yatay geçiş en geç ikinci yarıyılın sonunda yapılabilir.",
               "İzinli yarıyıllarınızın süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
               "Tez aşamasında afet ya da salgın olursa isteğinizle bir dönem, yeniden başvurursanız bir dönem daha (en çok iki) ek süre verilebilir; azami süreden sayılmaz.",
               "Teziniz reddedilirse tezsiz yüksek lisans diploması isteyebilirsiniz; aynı isimli tezsiz programın ders, proje, ücret ve diğer gerekleri tamamlanmalıdır.",
@@ -482,6 +482,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "27/2",
                 "alinti": "kaydı silinen öğrencilerin aynı programa veya aynı isimli lisans derecesi ile doktora programına kayıt hakkı kazanmaları durumunda, Madde 19’da yer alan ders yükü tamamlama kurallarına uygun olacak şekilde aldığı dersler öğrencinin ders yüküne sayılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "12/1",
+                "alinti": "tezli yüksek lisans veya doktora programlarına kayıtlı olan öğrenciler, tezli yüksek lisans veya doktora programları için en geç ikinci yarıyılın sonunda Enstitünün lisansüstü programlarına yatay geçiş yoluyla kabul edilebilirler."
               }
             ]
           }
@@ -498,7 +503,7 @@
               "Bu süre içinde tez savunmanızı başarmış ve yayın şartını sağlamış olmalısınız.",
               "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılabilir. Bitiremezseniz ilişiğiniz kesilir.",
               "Hazırlıkta lisans derslerinden en az CC, yüksek lisanstan CB almalısınız; bunlar programınıza sayılmaz. Dönemde en fazla iki lisansüstü ders ekleyebilirsiniz.",
-              "Yatay geçişle geldiyseniz önceki üniversitenizde geçirdiğiniz süre de bu süreye sayılır.",
+              "Yatay geçişle geldiyseniz önceki üniversitenizde geçirdiğiniz süre bu süreye sayılır. Yatay geçiş en geç ikinci yarıyılın sonunda yapılabilir.",
               "Yayın şartı yüzünden kaydınız silinirse aynı danışman, program ve konuyla döndüğünüzde ders, yeterlik ve tez öneriniz sayılabilir.",
               "İzinli yarıyıllarınızın süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
               "Tez aşamasında afet ya da salgın olursa isteğinizle bir dönem, yeniden başvurursanız bir dönem daha (en çok iki) ek süre verilebilir; azami süreden sayılmaz.",
@@ -580,6 +585,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "27/2",
                 "alinti": "kaydı silinen öğrencilerin aynı programa veya aynı isimli lisans derecesi ile doktora programına kayıt hakkı kazanmaları durumunda, Madde 19’da yer alan ders yükü tamamlama kurallarına uygun olacak şekilde aldığı dersler öğrencinin ders yüküne sayılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "12/1",
+                "alinti": "tezli yüksek lisans veya doktora programlarına kayıtlı olan öğrenciler, tezli yüksek lisans veya doktora programları için en geç ikinci yarıyılın sonunda Enstitünün lisansüstü programlarına yatay geçiş yoluyla kabul edilebilirler."
               }
             ]
           }
@@ -596,7 +606,7 @@
               "Bu süre içinde tez savunmanızı başarmış ve yayın şartını sağlamış olmalısınız.",
               "Bilimsel hazırlığa alındıysanız bunu iki yarıyılda bitirmelisiniz; süre yalnız dönem izniyle uzatılabilir. Bitiremezseniz ilişiğiniz kesilir.",
               "Hazırlıkta lisans derslerinden en az CC, yüksek lisanstan CB almalısınız; bunlar programınıza sayılmaz. Dönemde en fazla iki lisansüstü ders ekleyebilirsiniz.",
-              "Yatay geçişle geldiyseniz önceki üniversitenizde geçirdiğiniz süre de bu süreye sayılır.",
+              "Yatay geçişle geldiyseniz önceki üniversitenizde geçirdiğiniz süre bu süreye sayılır. Yatay geçiş en geç ikinci yarıyılın sonunda yapılabilir.",
               "Yayın şartı yüzünden kaydınız silinirse aynı danışman, program ve konuyla döndüğünüzde ders, yeterlik ve tez öneriniz sayılabilir.",
               "Kaydınız silindikten sonra aynı programı yeniden kazanırsanız, önceden aldığınız dersler ders yükü kurallarına uygun biçimde yükünüze sayılabilir.",
               "Tez aşamasında afet ya da salgın olursa isteğinizle bir dönem, yeniden başvurursanız bir dönem daha (en çok iki) ek süre verilebilir; azami süreden sayılmaz.",
@@ -688,6 +698,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "27/2",
                 "alinti": "kaydı silinen öğrencilerin aynı programa veya aynı isimli lisans derecesi ile doktora programına kayıt hakkı kazanmaları durumunda, Madde 19’da yer alan ders yükü tamamlama kurallarına uygun olacak şekilde aldığı dersler öğrencinin ders yüküne sayılabilir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "12/1",
+                "alinti": "tezli yüksek lisans veya doktora programlarına kayıtlı olan öğrenciler, tezli yüksek lisans veya doktora programları için en geç ikinci yarıyılın sonunda Enstitünün lisansüstü programlarına yatay geçiş yoluyla kabul edilebilirler."
               }
             ]
           }
@@ -3295,7 +3310,7 @@
             "kosullar": [
               "Düzelttiğiniz tezi bu süre içinde danışmanınıza ve jüri üyelerine iletmeli, e-Enstitü üzerinden taahhüt onayı vermelisiniz; danışmanınız da onay verir.",
               "Düzeltme süresi yalnız bir kez verilir.",
-              "Tezi yeniden teslim ettikten sonra ilk savunmadaki süreler uygulanır."
+              "Düzelttiğiniz tezi jüriye teslim edince ikinci savunma da en geç bir ay içinde yapılır; ilk savunmadaki öbür süreler de uygulanır."
             ],
             "oncelikli": 0,
             "sayi": 3,
@@ -3337,6 +3352,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "30/11",
                 "alinti": "Tez, önerilen sınav tarihinde ve sınav yerinde aynı jüri önünde yeniden savunulur. Tezin ikinci kez teslimi sonrasındaki süreler için Madde 30-(4)’den itibaren ilgili hükümler uygulanır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/4",
+                "alinti": "Tez savunma sınavı, tezin jüri üyelerine tesliminden itibaren en geç 1 (bir) ay içinde Enstitülerin uygun göreceği sınav salonlarında yapılır."
               }
             ]
           }
@@ -3352,7 +3372,7 @@
             "kosullar": [
               "Düzelttiğiniz tezi bu süre içinde danışmanınıza ve jüri üyelerine iletmeli, e-Enstitü üzerinden taahhüt onayı vermelisiniz; danışmanınız da onay verir.",
               "Düzeltme süresi yalnız bir kez verilir.",
-              "Tezi yeniden teslim ettikten sonra ilk savunmadaki süreler uygulanır."
+              "Düzelttiğiniz tezi jüriye teslim edince ikinci savunma da en geç bir ay içinde yapılır; ilk savunmadaki öbür süreler de uygulanır."
             ],
             "oncelikli": 0,
             "sayi": 6,
@@ -3394,6 +3414,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "30/11",
                 "alinti": "Tez, önerilen sınav tarihinde ve sınav yerinde aynı jüri önünde yeniden savunulur. Tezin ikinci kez teslimi sonrasındaki süreler için Madde 30-(4)’den itibaren ilgili hükümler uygulanır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/4",
+                "alinti": "Tez savunma sınavı, tezin jüri üyelerine tesliminden itibaren en geç 1 (bir) ay içinde Enstitülerin uygun göreceği sınav salonlarında yapılır."
               }
             ]
           }
@@ -3409,7 +3434,7 @@
             "kosullar": [
               "Düzelttiğiniz tezi bu süre içinde danışmanınıza ve jüri üyelerine iletmeli, e-Enstitü üzerinden taahhüt onayı vermelisiniz; danışmanınız da onay verir.",
               "Düzeltme süresi yalnız bir kez verilir.",
-              "Tezi yeniden teslim ettikten sonra ilk savunmadaki süreler uygulanır."
+              "Düzelttiğiniz tezi jüriye teslim edince ikinci savunma da en geç bir ay içinde yapılır; ilk savunmadaki öbür süreler de uygulanır."
             ],
             "oncelikli": 0,
             "sayi": 6,
@@ -3451,6 +3476,11 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "30/11",
                 "alinti": "Tez, önerilen sınav tarihinde ve sınav yerinde aynı jüri önünde yeniden savunulur. Tezin ikinci kez teslimi sonrasındaki süreler için Madde 30-(4)’den itibaren ilgili hükümler uygulanır."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "30/4",
+                "alinti": "Tez savunma sınavı, tezin jüri üyelerine tesliminden itibaren en geç 1 (bir) ay içinde Enstitülerin uygun göreceği sınav salonlarında yapılır."
               }
             ]
           }
@@ -3628,7 +3658,7 @@
             "ozet": "Programınızın öğretim dili yabancı dil olmasa da tezinizi yabancı dilde yazabilirsiniz; anabilim dalı başkanının uygun görüşü ve enstitü yönetim kurulunun kararı gerekir.",
             "kosullar": [
               "Sizin ve danışmanınızın o dilde yeterliği olmalıdır.",
-              "Yabancı dilde öğretim yapan programların başvuruda aradığı dil puanını siz de sağlamalısınız.",
+              "Dil puanınız, o dilde öğretim yapan programların başvuru şartını karşılamalı: merkezî sınavdan en az 55 ya da dengi; program daha yükseğini isteyebilir.",
               "Savunma sunumunuzu da tezin dilinde hazırlamalısınız.",
               "Jüri üyeleriniz yabancı dilde ders verebilme şartını sağlamalıdır."
             ],
@@ -3656,6 +3686,16 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "29/4",
                 "alinti": "Yabancı dilde hazırlanacak çalışmalarda, tez öneri sınavının, tez izleme raporlarının, tez savunma sınav sunumunun ve tezin de ilgili dilde hazırlanması ve yapılması zorunludur."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "9/2",
+                "alinti": "ilgili programın eğitim dilinde Yükseköğretim Kurulu ile ÖSYM tarafından kabul edilen merkezi yabancı dil sınavlarından ilgili dil için en az 55 puan veya eş değerliği kabul edilen uluslararası yabancı dil sınavlarından muadil bir puan almış olmak veya lisansüstü programı için onaylanan yabancı dillerden birinin resmi dil olduğu bir ülkede ilgili dilde eğitim yapılan bir eğitim kurumundan lise, lisans veya lisansüstü diplomalarından birisine sahip olmak gerekir."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "9/4",
+                "alinti": "Anabilim/Anasanat Dalı Kurulunun görüşü, Enstitü Kurul kararı ve senatonun onayı ile her program için farklı taban puan değerleri belirlenebilir."
               }
             ]
           }
@@ -3670,7 +3710,7 @@
             "ozet": "Programınızın öğretim dili yabancı dil olmasa da tezinizi yabancı dilde yazabilirsiniz; anabilim dalı başkanının uygun görüşü ve enstitü yönetim kurulunun kararı gerekir.",
             "kosullar": [
               "Sizin, danışmanınızın ve tez izleme komitesi üyelerinin o dilde yeterliği olmalıdır.",
-              "Yabancı dilde öğretim yapan programların başvuruda aradığı dil puanını siz de sağlamalısınız.",
+              "Dil puanınız, o dilde öğretim yapan programların başvuru şartını karşılamalı: merkezî sınavdan en az 60 ya da dengi; program daha yükseğini isteyebilir.",
               "Tez önerisi sınavını, tez izleme raporlarını ve savunma sunumunu da tezin dilinde yapmalısınız.",
               "Jüri üyeleriniz yabancı dilde ders verebilme şartını sağlamalıdır."
             ],
@@ -3698,6 +3738,16 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "29/4",
                 "alinti": "Yabancı dilde hazırlanacak çalışmalarda, tez öneri sınavının, tez izleme raporlarının, tez savunma sınav sunumunun ve tezin de ilgili dilde hazırlanması ve yapılması zorunludur."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "9/3",
+                "alinti": "b) Yabancı dilde eğitim ve öğretim yapılan programlar için, ilgili doktora programının eğitim dilinde Yükseköğretim Kurulu ile ÖSYM tarafından kabul edilen merkezi yabancı dil sınav türlerinden ilgili dil için en az 60 puan veya eş değerliği kabul edilen uluslararası yabancı dil sınavlarından muadil bir puan almış olmak."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "9/4",
+                "alinti": "Anabilim/Anasanat Dalı Kurulunun görüşü, Enstitü Kurul kararı ve senatonun onayı ile her program için farklı taban puan değerleri belirlenebilir."
               }
             ]
           }
@@ -3712,7 +3762,7 @@
             "ozet": "Programınızın öğretim dili yabancı dil olmasa da tezinizi yabancı dilde yazabilirsiniz; anabilim dalı başkanının uygun görüşü ve enstitü yönetim kurulunun kararı gerekir.",
             "kosullar": [
               "Sizin, danışmanınızın ve tez izleme komitesi üyelerinin o dilde yeterliği olmalıdır.",
-              "Yabancı dilde öğretim yapan programların başvuruda aradığı dil puanını siz de sağlamalısınız.",
+              "Dil puanınız, o dilde öğretim yapan programların başvuru şartını karşılamalı: merkezî sınavdan en az 60 ya da dengi; program daha yükseğini isteyebilir.",
               "Tez önerisi sınavını, tez izleme raporlarını ve savunma sunumunu da tezin dilinde yapmalısınız.",
               "Jüri üyeleriniz yabancı dilde ders verebilme şartını sağlamalıdır."
             ],
@@ -3740,6 +3790,16 @@
                 "kaynak": "ytu-esaslar",
                 "madde": "29/4",
                 "alinti": "Yabancı dilde hazırlanacak çalışmalarda, tez öneri sınavının, tez izleme raporlarının, tez savunma sınav sunumunun ve tezin de ilgili dilde hazırlanması ve yapılması zorunludur."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "9/3",
+                "alinti": "b) Yabancı dilde eğitim ve öğretim yapılan programlar için, ilgili doktora programının eğitim dilinde Yükseköğretim Kurulu ile ÖSYM tarafından kabul edilen merkezi yabancı dil sınav türlerinden ilgili dil için en az 60 puan veya eş değerliği kabul edilen uluslararası yabancı dil sınavlarından muadil bir puan almış olmak."
+              },
+              {
+                "kaynak": "ytu-esaslar",
+                "madde": "9/4",
+                "alinti": "Anabilim/Anasanat Dalı Kurulunun görüşü, Enstitü Kurul kararı ve senatonun onayı ile her program için farklı taban puan değerleri belirlenebilir."
               }
             ]
           }
@@ -4087,7 +4147,7 @@
             "ozet": "Bir dersten geçmek için en az CB (60 puan) almalısınız. Seminer ile bilimsel etik dersinde de sınır budur, ama ikisi ortalamaya girmez.",
             "kosullar": [
               "Ders notunuz, not girişi bittikten sonra on beş iş günü içinde enstitüye iletilmezse FF olarak işlenir.",
-              "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, notu AA olmayan bir dersi en fazla bir kez daha alabilirsiniz; son not geçerli olur."
+              "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, başardığınız ama notu AA olmayan bir dersi bir kez daha alabilirsiniz; son not geçerlidir."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -4249,7 +4309,7 @@
             "ozet": "Bir dersten geçmek için en az BB (70 puan) almalısınız. Seminer ile bilimsel etik dersinde de sınır budur, ama ikisi ortalamaya girmez.",
             "kosullar": [
               "Ders notunuz, not girişi bittikten sonra on beş iş günü içinde enstitüye iletilmezse FF olarak işlenir.",
-              "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, notu AA olmayan bir dersi en fazla bir kez daha alabilirsiniz; son not geçerli olur."
+              "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, başardığınız ama notu AA olmayan bir dersi bir kez daha alabilirsiniz; son not geçerlidir."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -4410,7 +4470,7 @@
             "ozet": "Bir dersten geçmek için en az BB (70 puan) almalısınız. Seminer ile bilimsel etik dersinde de sınır budur, ama ikisi ortalamaya girmez.",
             "kosullar": [
               "Ders notunuz, not girişi bittikten sonra on beş iş günü içinde enstitüye iletilmezse FF olarak işlenir.",
-              "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, notu AA olmayan bir dersi en fazla bir kez daha alabilirsiniz; son not geçerli olur."
+              "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, başardığınız ama notu AA olmayan bir dersi bir kez daha alabilirsiniz; son not geçerlidir."
             ],
             "oncelikli": 0,
             "sayi": null,

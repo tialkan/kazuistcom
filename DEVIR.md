@@ -2,9 +2,11 @@
 
 - Yeni hücre `alanlar.herYariyil`: aşamaya bağlı olmayan yükümlülükler (276 cümle) oraya taşındı, öbür hücrelerden kalktı. Tip `TumAlan`; `Alan` 22 soru
   olarak kaldı. **Arayüz bu hücreyi göstermezse kayıt yenileme ve devam kuralı ekrandan kaybolur**: docs/istekler/universite-yonetmelikleri-duzen.md.
-- `Deger.oncelikli`: baştan kaç koşulun ilk bakışta görüneceği. Sıra ve ağırlık `eval/kurum/duzen/<id>.json` dosyasında; üçü geçen 47 kayıt
+- `Deger.oncelikli`: baştan kaç koşulun ilk bakışta görüneceği. Sıra ve ağırlık `eval/kurum/duzen/<id>.json` dosyasında; üçü geçen kayıtlar
   `duzen/cok-oncelikli.json`, kalkan 6 cümle `duzen/birlesen.json` dosyasında.
 - Test: düzen öncesi ve sonrası cümle kümesi listelenenler dışında aynıdır; ağırlığı yazılmamış cümle birleştirmeyi durdurur.
+- Üçüncü denetimin bulguları düzeltildi. Sözü yeni ya da değişen cümleler `duzen/degisen.json` dosyasında (denetçi bunu okur). Başka maddeye
+  gönderen her fıkra `eval/kurum/gondermeler.json` listesindedir; listesiz gönderme testi düşürür.
 
 ## 30 Aralık 2026, hukuk-uyum: öğrencinin gördüğü hukuki sözler (hukuk-uyum/ogrenci-metinleri)
 

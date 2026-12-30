@@ -106,7 +106,7 @@
       "sure": "en az bir yarıyıl tamamladıktan sonra, azami sürenin yarısı tamamlanmadan",
       "kime": "yatay geçiş isteyen ya da yapan öğrenci",
       "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir.",
-      "gosterilmiyor": "hücresi yok: bu üniversiteye ya da programa yatay geçiş başvurusunun koşulu ve takvimi; kayıtlı öğrencinin yükümlülüğü değil"
+      "hucre": ["azamiSure.yl", "azamiSure.dr"]
     },
     {
       "kaynak": "asbu-yonetmelik",
@@ -1862,7 +1862,7 @@
       "ne": "Engeliniz nedeniyle dersin gereklerinde güçlük çekerseniz danışmanınızın ve öğretim elemanının onayıyla uyarlama yapılır.",
       "kime": "engeli sağlık raporuyla kanıtlanmış öğrenci",
       "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr"]
     },
     {
       "kaynak": "asbu-yonetmelik",
@@ -1872,7 +1872,7 @@
       "ne": "Yine de dersin gereklerini yerine getiremiyorsanız, varsa eşdeğer başka bir ders alırsınız.",
       "kime": "engeli sağlık raporuyla kanıtlanmış öğrenci",
       "alinti": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğer olan başka bir ders alır.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr"]
     },
     {
       "kaynak": "asbu-yonetmelik",
@@ -1892,7 +1892,7 @@
       "ne": "Öğretim elemanının onayıyla sınav yeriniz, süreniz ve biçimi engelinize göre değiştirilebilir.",
       "kime": "engeli sağlık raporuyla kanıtlanmış öğrenci",
       "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr"]
     },
     {
       "kaynak": "asbu-yonetmelik",

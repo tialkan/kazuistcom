@@ -604,7 +604,7 @@
       "ne": "Üniversite içinden ve dışından en az birer jüri üyesi katılamazsa jüri toplanamaz ve on beş gün içinde yeni savunma tarihi belirlenir.",
       "sure": "on beş gün içerisinde",
       "alinti": "Üniversite içinden en az bir ve Üniversite dışından en az bir jüri üyesinin katılımının sağlanamaması durumunda jüri toplanamaz ve on beş gün içerisinde yeni bir savunma tarihi belirlenir.",
-      "hucre": ["juri.yl"]
+      "hucre": ["juri.yl", "teslimSavunma.yl"]
     },
     {
       "kaynak": "ankara-yonetmelik",
@@ -1391,7 +1391,7 @@
       "tur": "sonuc",
       "ne": "Yeterlik sınavında ağırlıklar ve not hesabı 41. maddeye göre yapılır.",
       "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasında 41 inci maddeye göre işlem yapılır.",
-      "gosterilmiyor": "yazılı ve sözlü notlarının hesabı jürinin işi; başarı kararını jüri verir, başarısızlığın sonucu yeterlikSuresi'nde"
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
     },
     {
       "kaynak": "ankara-yonetmelik",
@@ -1400,7 +1400,7 @@
       "tur": "sonuc",
       "ne": "Jüri, yazılı ve sözlüdeki durumunuza bakıp başarılı ya da başarısız olduğunuza oy çokluğuyla karar verir.",
       "alinti": "Sınav jürisi, öğrencinin yazılı ve sözlü sınavlardaki başarı durumunu değerlendirerek öğrencinin başarılı veya başarısız olduğuna oy çokluğu ile karar verir.",
-      "gosterilmiyor": "kararın oy çokluğuyla alınması jürinin işi; sınavın iki bölümü ve başarısızlığın sonucu yeterlikSuresi'nde"
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
     },
     {
       "kaynak": "ankara-yonetmelik",
@@ -2426,7 +2426,7 @@
       "ne": "Engellilik durumunuzu ve derecesini sağlık raporuyla kanıtlarsınız; ders alma kuralları (39. madde) sizin için de geçerlidir.",
       "kime": "engellilik durumu ve derecesi sağlık raporuyla kanıtlanmış öğrenciler",
       "alinti": "Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ankara-yonetmelik",
@@ -2436,7 +2436,7 @@
       "ne": "Dersin gereklerini yerine getirmekte engeliniz nedeniyle güçlük çekerseniz, danışman ve öğretim elemanı onayıyla derste uyarlama ve düzenleme yapılır.",
       "kime": "engellilik durumu ve derecesi sağlık raporuyla kanıtlanmış öğrenciler",
       "alinti": "engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ankara-yonetmelik",
@@ -2446,7 +2446,7 @@
       "ne": "Dersin gereklerini yine de yerine getiremiyorsanız, varsa eşdeğer başka bir ders alırsınız.",
       "kime": "engellilik durumu ve derecesi sağlık raporuyla kanıtlanmış öğrenciler",
       "alinti": "Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ankara-yonetmelik",
@@ -2456,7 +2456,7 @@
       "ne": "Sınavlara girmek zorundasınız; ancak öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayıyla sınavın yeri, süresi ve biçimi değiştirilebilir.",
       "kime": "engellilik durumu ve derecesi sağlık raporuyla kanıtlanmış öğrenciler",
       "alinti": "sınavlara girmek zorundadır; ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ankara-yonetmelik",

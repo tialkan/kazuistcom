@@ -194,14 +194,6 @@
     "sinif": "a"
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (17/2).",
-    "sinif": "c"
-  },
-  {
-    "cumle": "O karar okunmadı; enstitünüze sorun.",
-    "sinif": "c"
-  },
-  {
     "cumle": "Yine de kesin olan: danışmanınızı anabilim ya da bilim dalı başkanlığı kurul kararıyla belirler; atama enstitü yönetim kurulu kararıyla kesinleşir (17/1).",
     "sinif": "c",
     "ardindan": ["O karar okunmadı; enstitünüze sorun."]
@@ -390,10 +382,6 @@
     "sinif": "b"
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (30/6).",
-    "sinif": "c"
-  },
-  {
     "cumle": "Yine de kesin olan: yeterliği geçtikten sonra bir ay içinde, biri danışmanınız olmak üzere üç öğretim üyesinden oluşan tez izleme komiteniz kurulur (29/1).",
     "sinif": "c",
     "ardindan": ["O karar okunmadı; enstitünüze sorun."]
@@ -458,10 +446,6 @@
     "sinif": "b"
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (31/2).",
-    "sinif": "c"
-  },
-  {
     "cumle": "Yine de kesin olan: savunmaya girmek için yayın şartı aranıp aranmayacağını ve ölçütlerini Senato belirler.",
     "sinif": "c",
     "ardindan": ["O karar okunmadı; enstitünüze sorun."]
@@ -503,10 +487,6 @@
     "sinif": "c"
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (31/4).",
-    "sinif": "c"
-  },
-  {
     "cumle": "Yine de kesin olan: teziniz savunmada reddedilirse ilişiğiniz kesilir (31/5).",
     "sinif": "a",
     "ardindan": ["O karar okunmadı; enstitünüze sorun."]
@@ -524,10 +504,6 @@
     "sinif": "c"
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (19/3).",
-    "sinif": "c"
-  },
-  {
     "cumle": "Yine de kesin olan: düzeltmeleri süresinde yapıp tezinizi enstitüye teslim etmezseniz ilişiğiniz kesilir (19/4).",
     "sinif": "a",
     "ardindan": ["O karar okunmadı; enstitünüze sorun."]
@@ -540,10 +516,6 @@
     "cumle": "Yine de kesin olan: düzeltmeleri süresinde yapıp tezinizi enstitüye teslim etmezseniz ilişiğiniz kesilir (31/5).",
     "sinif": "a",
     "ardindan": ["O karar okunmadı; enstitünüze sorun."]
-  },
-  {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (20/6).",
-    "sinif": "c"
   },
   {
     "cumle": "Yine de kesin olan: diploma için savunmada başarılı olmanız ve Senatonun belirlediği öteki koşulları da sağlamanız gerekir (20/1).",
@@ -559,10 +531,6 @@
   },
   {
     "cumle": "Mezuniyet tarihiniz, tezin jüri imzalı nüshasının enstitüye teslim edildiği gündür (20/4).",
-    "sinif": "c"
-  },
-  {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (32/6).",
     "sinif": "c"
   },
   {
@@ -587,6 +555,42 @@
   },
   {
     "cumle": "Tez aşamasındaysanız ek süre de isteyebilirsiniz; verilen ek süre de azami süreden sayılmaz.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yeterliğin geçme ölçütü ve sonuçlandırılması Senato esaslarına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (17/2).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "O karar okunmadı; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (30/6).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (31/2).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (31/4).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (19/3).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (20/6).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (32/6).",
     "sinif": "c"
   }
 ]

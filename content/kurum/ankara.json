@@ -1343,7 +1343,6 @@
               "Derslerin en çok ikisini lisans derslerinden seçebilirsiniz; bunlar lisansta almadığınız dersler olmalıdır.",
               "Üniversitedeki öteki lisansüstü programlardan ya da başka kurumlardan en çok iki ders seçebilirsiniz; enstitü yönetim kurulu onaylamalıdır.",
               "Başka bir yükseköğretim kurumundan aldığınız ders seçmeli ders sayılır.",
-              "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz.",
               "Tezsiz programdan geçtiyseniz oradaki dersleriniz kurul kararıyla sayılabilir; tezli programın zorunlu derslerini yine tamamlamalısınız."
             ],
             "oncelikli": 0,
@@ -1368,21 +1367,6 @@
               },
               {
                 "kaynak": "ankara-yonetmelik",
-                "madde": "46/1",
-                "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
-                "madde": "46/1",
-                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
-                "madde": "46/2",
-                "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
                 "madde": "10/2",
                 "alinti": "tezsiz yüksek lisans programında aldıkları dersler, ilgili anabilim/anasanat dalı akademik kurulunun önerisi ve enstitü yönetim kurulunun kararıyla tezli yüksek lisans programındaki derslerin yerine sayılabilir. Tezli yüksek lisans programına geçiş yapan öğrenci, program kapsamındaki zorunlu ders/dersler şartını sağlamakla yükümlüdür."
               }
@@ -1399,8 +1383,7 @@
             "ozet": "Seminer hariç en az 7 ders almalısınız; lisans dersleri bu sayıya girmez.",
             "kosullar": [
               "Araştırma yöntemleri dersi lisansüstü eğitim sırasında verilmek zorundadır; hangi yarıyılda alacağınızı danışmanınıza sorun.",
-              "Başka yükseköğretim kurumlarından en çok iki ders seçebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun onayı gerekir.",
-              "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz."
+              "Başka yükseköğretim kurumlarından en çok iki ders seçebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun onayı gerekir."
             ],
             "oncelikli": 0,
             "sayi": 7,
@@ -1426,21 +1409,6 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "40/3",
                 "alinti": "Araştırma yöntemleri dersinin lisansüstü eğitim sırasında verilmesi zorunludur."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
-                "madde": "46/1",
-                "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
-                "madde": "46/1",
-                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
-                "madde": "46/2",
-                "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
               }
             ]
           }
@@ -1455,8 +1423,7 @@
             "ozet": "Seminer hariç en az 14 ders almalısınız; lisans dersleri bu sayıya girmez.",
             "kosullar": [
               "Araştırma yöntemleri dersi lisansüstü eğitim sırasında verilmek zorundadır; hangi yarıyılda alacağınızı danışmanınıza sorun.",
-              "Başka yükseköğretim kurumlarından en çok dört ders seçebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun onayı gerekir.",
-              "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz."
+              "Başka yükseköğretim kurumlarından en çok dört ders seçebilirsiniz; akademik kurulun önerisi ve enstitü yönetim kurulunun onayı gerekir."
             ],
             "oncelikli": 0,
             "sayi": 14,
@@ -1482,21 +1449,6 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "40/3",
                 "alinti": "Araştırma yöntemleri dersinin lisansüstü eğitim sırasında verilmesi zorunludur."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
-                "madde": "46/1",
-                "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
-                "madde": "46/1",
-                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
-              },
-              {
-                "kaynak": "ankara-yonetmelik",
-                "madde": "46/2",
-                "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
               }
             ]
           }
@@ -1579,12 +1531,13 @@
             "kosullar": [
               "Sınava girmek için önce zorunlu ve seçmeli derslerinizi ve seminerinizi tamamlamalısınız.",
               "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
+              "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun.",
               "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıda başarılı olursanız alınırsınız.",
               "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
               "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
               "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1639,6 +1592,26 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "24/6",
                 "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "24/4",
+                "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasında 41 inci maddeye göre işlem yapılır."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "24/4",
+                "alinti": "Sınav jürisi, öğrencinin yazılı ve sözlü sınavlardaki başarı durumunu değerlendirerek öğrencinin başarılı veya başarısız olduğuna oy çokluğu ile karar verir."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "41/2",
+                "alinti": "doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "41/5",
+                "alinti": "75-79 B3"
               }
             ]
           }
@@ -1654,12 +1627,13 @@
             "kosullar": [
               "Sınava girmek için önce zorunlu ve seçmeli derslerinizi ve seminerinizi tamamlamalısınız.",
               "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
+              "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun.",
               "Sınav yazılı ve sözlü iki bölümdür; sözlüye ancak yazılıda başarılı olursanız alınırsınız.",
               "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
               "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
               "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -1709,6 +1683,26 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "24/6",
                 "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "24/4",
+                "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasında 41 inci maddeye göre işlem yapılır."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "24/4",
+                "alinti": "Sınav jürisi, öğrencinin yazılı ve sözlü sınavlardaki başarı durumunu değerlendirerek öğrencinin başarılı veya başarısız olduğuna oy çokluğu ile karar verir."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "41/2",
+                "alinti": "doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "41/5",
+                "alinti": "75-79 B3"
               }
             ]
           }
@@ -2651,12 +2645,13 @@
             "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
-              "2025-2026'da ya da sonra kaydolduysanız savunmadan önce tezinizin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
+              "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
               "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
               "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir.",
               "Jüri üyeleri tezinizde intihal saptarsa raporlar, karar verilmesi için enstitü yönetim kuruluna gönderilir.",
               "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun.",
-              "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız. Anasanat dalındaysanız özgün çalışmanızı da jüri önünde ve halka açık olarak sunarsınız."
+              "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız. Anasanat dalındaysanız özgün çalışmanızı da jüri önünde ve halka açık olarak sunarsınız.",
+              "Üniversite içinden ya da dışından üye katılmadığı için jüri toplanamazsa on beş gün içinde yeni savunma tarihi belirlenir."
             ],
             "oncelikli": 0,
             "sayi": 1,
@@ -2708,6 +2703,11 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "41/6-c",
                 "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "16/3",
+                "alinti": "Üniversite içinden en az bir ve Üniversite dışından en az bir jüri üyesinin katılımının sağlanamaması durumunda jüri toplanamaz ve on beş gün içerisinde yeni bir savunma tarihi belirlenir."
               }
             ]
           }
@@ -2722,15 +2722,15 @@
             "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
-              "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
-              "2025-2026'da ya da sonra kaydolduysanız savunmadan önce tezinizin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
+              "Savunmadan önce yayın şartına da bakın: enstitünüze ve kayıt yılınıza göre değişir, ayrıntısı yayın şartı kartındadır.",
+              "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü savunmalısınız: önce sunar, sonra soruları yanıtlarsınız.",
+              "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
               "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
               "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir.",
               "Jüri üyeleri tezinizde intihal saptarsa raporlar, karar verilmesi için enstitü yönetim kuruluna gönderilir.",
-              "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun.",
-              "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız."
+              "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2785,6 +2785,11 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "27/4",
                 "alinti": "(4) Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir"
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "27/2-a",
+                "alinti": "yayımlandığı yıl Web of Science (All Databases) veya Scopus kapsamındaki dergilerde tez çalışmasından üretilen veya doktora eğitimi alınan alanda hazırlanan bir özgün araştırma/derleme makalesinin veya TR-Dizinde taranan dergilerde iki özgün araştırma/derleme makalesinin yayımlanmış olması gerekir."
               }
             ]
           }
@@ -2799,15 +2804,15 @@
             "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
-              "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
-              "2025-2026'da ya da sonra kaydolduysanız savunmadan önce tezinizin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
+              "Savunmadan önce yayın şartına da bakın: enstitünüze ve kayıt yılınıza göre değişir, ayrıntısı yayın şartı kartındadır.",
+              "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü savunmalısınız: önce sunar, sonra soruları yanıtlarsınız.",
+              "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
               "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
               "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir.",
               "Jüri üyeleri tezinizde intihal saptarsa raporlar, karar verilmesi için enstitü yönetim kuruluna gönderilir.",
-              "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun.",
-              "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız."
+              "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2862,6 +2867,11 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "27/4",
                 "alinti": "(4) Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir"
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "27/2-a",
+                "alinti": "yayımlandığı yıl Web of Science (All Databases) veya Scopus kapsamındaki dergilerde tez çalışmasından üretilen veya doktora eğitimi alınan alanda hazırlanan bir özgün araştırma/derleme makalesinin veya TR-Dizinde taranan dergilerde iki özgün araştırma/derleme makalesinin yayımlanmış olması gerekir."
               }
             ]
           }
@@ -4079,7 +4089,8 @@
             "ozet": "Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir; bu sınava dersin açıldığı ilk yarıyılda girersiniz. İkinci bir mazeret hakkı yoktur.",
             "kosullar": [
               "Sınav sonucuna, açıklandıktan sonra en geç beş iş günü içinde enstitü müdürlüğüne yazılı olarak itiraz edebilirsiniz.",
-              "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir."
+              "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir.",
+              "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -4110,6 +4121,21 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "40/7",
                 "alinti": "(7) Öğrencilerin sınavlara girebilmeleri için kuramsal derslerin %70’ine, uygulamaların ve/veya diğer öğrenim etkinliklerinin %80’ine devam etmiş olmaları gerekir. Dersin kuramsal ve uygulamalı olması durumunda bu derste %80 devam şartı aranır. Anabilim dalı akademik kurulu kararı ile ara sınav başarı şartı da aranabilir."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/1",
+                "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/1",
+                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/2",
+                "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
               }
             ]
           }
@@ -4258,7 +4284,8 @@
             "ozet": "Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir; bu sınava dersin açıldığı ilk yarıyılda girersiniz. İkinci bir mazeret hakkı yoktur.",
             "kosullar": [
               "Sınav sonucuna, açıklandıktan sonra en geç beş iş günü içinde enstitü müdürlüğüne yazılı olarak itiraz edebilirsiniz.",
-              "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir."
+              "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir.",
+              "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -4289,6 +4316,21 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "40/7",
                 "alinti": "(7) Öğrencilerin sınavlara girebilmeleri için kuramsal derslerin %70’ine, uygulamaların ve/veya diğer öğrenim etkinliklerinin %80’ine devam etmiş olmaları gerekir. Dersin kuramsal ve uygulamalı olması durumunda bu derste %80 devam şartı aranır. Anabilim dalı akademik kurulu kararı ile ara sınav başarı şartı da aranabilir."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/1",
+                "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/1",
+                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/2",
+                "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
               }
             ]
           }
@@ -4437,7 +4479,8 @@
             "ozet": "Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir; bu sınava dersin açıldığı ilk yarıyılda girersiniz. İkinci bir mazeret hakkı yoktur.",
             "kosullar": [
               "Sınav sonucuna, açıklandıktan sonra en geç beş iş günü içinde enstitü müdürlüğüne yazılı olarak itiraz edebilirsiniz.",
-              "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir."
+              "Anabilim dalınızın kurulu, sınava girebilmeniz için ara sınavda başarılı olmanızı da isteyebilir.",
+              "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -4468,6 +4511,21 @@
                 "kaynak": "ankara-yonetmelik",
                 "madde": "40/7",
                 "alinti": "(7) Öğrencilerin sınavlara girebilmeleri için kuramsal derslerin %70’ine, uygulamaların ve/veya diğer öğrenim etkinliklerinin %80’ine devam etmiş olmaları gerekir. Dersin kuramsal ve uygulamalı olması durumunda bu derste %80 devam şartı aranır. Anabilim dalı akademik kurulu kararı ile ara sınav başarı şartı da aranabilir."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/1",
+                "alinti": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan lisansüstü programlara kayıtlı engelli öğrenci, 39 uncu maddede yer alan ders almaya ilişkin hükümlere uymakla yükümlüdür."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/1",
+                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının/tez danışmanının ve dersin öğretim elemanının onayı ile söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır. Öğrenci dersin gerekliliklerini yerine getiremiyor ise varsa o derse eşdeğer olan bir başka ders alır."
+              },
+              {
+                "kaynak": "ankara-yonetmelik",
+                "madde": "46/2",
+                "alinti": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için, öğrencinin engeli temel alınarak dersi veren öğretim elemanı ve ilgili birimin engelli uyarlama mektubu onayı ile sınav yeri, süresi, biçimi değiştirilip uygun duruma getirilebilir."
               }
             ]
           }

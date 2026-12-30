@@ -401,17 +401,6 @@
     "sinif": "c"
   },
   {
-    "cumle": "Sınavı geçseniz de jüri, toplam ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa bu dersleri başarmak zorundasınız.",
-    "sinif": "b"
-  },
-  {
-    "cumle": "Bu ek derslerin notu genel not ortalamanıza dahil edilmez.",
-    "sinif": "c",
-    "ardindan": [
-      "Sınavı geçseniz de jüri, toplam ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa bu dersleri başarmak zorundasınız."
-    ]
-  },
-  {
     "cumle": "Yeterliği geçtikten sonra en geç bir ay içinde komiteniz kurulur; danışmanınızla birlikte üç öğretim üyesinden oluşur.",
     "sinif": "c"
   },
@@ -449,14 +438,6 @@
   },
   {
     "cumle": "Teziniz için intihal raporu istenir (34/3); okunan metinlerde en yüksek oran yazmıyor.",
-    "sinif": "c"
-  },
-  {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (21/5).",
-    "sinif": "c"
-  },
-  {
-    "cumle": "O karar okunmadı; enstitünüze sorun.",
     "sinif": "c"
   },
   {
@@ -504,7 +485,27 @@
     "sinif": "b"
   },
   {
+    "cumle": "Geçme ölçütünü doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Jürinizin kurulması için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (21/5).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "O karar okunmadı; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
     "cumle": "Metin bu konuyu başka bir karara bırakıyor: Senato (17/1).",
     "sinif": "c"
+  },
+  {
+    "cumle": "Sınavı geçseniz de jüri, ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa başarmalısınız, notu ortalamanıza katılmaz.",
+    "sinif": "b"
   }
 ]

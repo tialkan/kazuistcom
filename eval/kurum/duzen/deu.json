@@ -630,7 +630,7 @@
     "sinif": "b"
   },
   {
-    "cumle": "Ön Lisans ve Lisans Yönetmeliğinde (32/1) sayılan haklı ve geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız.",
+    "cumle": "Ön Lisans ve Lisans Yönetmeliğindeki (32/1) haklı bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız; geçerli hâlleri enstitünüze sorun.",
     "sinif": "a"
   },
   {
@@ -666,7 +666,7 @@
     }
   },
   {
-    "cumle": "Ön Lisans ve Lisans Yönetmeliğinde (32/1) sayılan haklı ve geçerli bir mazeretiniz olmadan toplantıya girmezseniz başarısız sayılırsınız.",
+    "cumle": "Ön Lisans ve Lisans Yönetmeliğindeki (32/1) haklı bir mazeretiniz olmadan toplantıya girmezseniz başarısız sayılırsınız; geçerli hâlleri enstitünüze sorun.",
     "sinif": "a"
   },
   {
@@ -749,19 +749,7 @@
     ]
   },
   {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: enstitü kurulu (11/3; eski yönetmelikte 9/3).",
-    "sinif": "c"
-  },
-  {
-    "cumle": "O karar okunmadı; enstitünüze sorun.",
-    "sinif": "c"
-  },
-  {
     "cumle": "Teziniz için intihal raporunu danışmanınız (7.10.2026 tarihinden önce kaydolduysanız enstitü) alır; okunan metinlerde en yüksek benzerlik oranı yazmıyor.",
-    "sinif": "c"
-  },
-  {
-    "cumle": "Metin bu konuyu başka bir karara bırakıyor: enstitü kurulu (25/2; eski yönetmelikte 23/2).",
     "sinif": "c"
   },
   {
@@ -842,6 +830,34 @@
   },
   {
     "cumle": "Haklı ve geçerli bir mazeretiniz varsa talebinizle süre en fazla bir ay uzatılabilir; mazeretler Ön Lisans ve Lisans Yönetmeliğinde (32/1) sayılır.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yeterliğin geçme ölçütü bu metinde yazmıyor; anabilim dalınıza sorun.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Enstitü yönetim kurulu makale ya da sunum şartı koymuş olabilir; savunmadan önce enstitünüze sorun, ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Savunma tarihine kadar yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Mezuniyet için yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: enstitü kurulu (11/3; eski yönetmelikte 9/3).",
+    "sinif": "c"
+  },
+  {
+    "cumle": "O karar okunmadı; enstitünüze sorun.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Metin bu konuyu başka bir karara bırakıyor: enstitü kurulu (25/2; eski yönetmelikte 23/2).",
     "sinif": "c"
   }
 ]

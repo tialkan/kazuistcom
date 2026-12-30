@@ -46,14 +46,34 @@ export interface Birlesen {
   neden: string;
 }
 export type Birlesenler = Record<string, Birlesen[]>;
-/** Records where more than three conditions are of the first weight, and why they stay so. */
-export type CokOncelikli = Record<string, { kayit: string; sayi: number }[]>;
+/**
+ * Records with more than three conditions in front. `sayi` is how many stand there, `ilk` how many of them are of the
+ * first weight; the others lean on one of those and cannot be parted from it.
+ */
+export interface CokOnde {
+  kayit: string;
+  sayi: number;
+  ilk: number;
+}
+export type CokOncelikli = Record<string, CokOnde[]>;
+
+/** A sentence whose wording is new or changed since the third audit (commit 2228691e); `eski` is empty for a new one. */
+export interface Degisen {
+  universite: string;
+  alan: TumAlan;
+  duzey: Duzey[];
+  eski: string[];
+  yeni: string;
+  kimDuzeltti: string;
+}
 
 const oku = <T>(ad: string) =>
   JSON.parse(readFileSync(new URL(`./duzen/${ad}.json`, import.meta.url), 'utf8')) as T;
 export const duzenDosyasi = (id: string) => oku<Cumle[]>(id);
 export const birlesenler = () => oku<Birlesenler>('birlesen');
 export const cokOncelikliler = () => oku<CokOncelikli>('cok-oncelikli');
+
+export const degisenler = () => oku<Degisen[]>('degisen');
 
 /** A cell without a value explains itself in one text. */
 export const nedenCumleleri = (s: string): string[] => s.split(/(?<=\.)\s+(?=\p{Lu})/u);
@@ -72,6 +92,7 @@ const ILISIK = /[iİ]lişiğiniz (?:\p{L}+ )?kesil/u;
 function sirala(
   cumleler: string[],
   bul: (s: string) => Cumle | undefined,
+  ozet?: string,
 ): { liste: string[]; onde: number } {
   const zincir = new Map<string, string[]>(cumleler.map((c) => [c, [c]]));
   const kok = new Map<string, string>(cumleler.map((c) => [c, c]));
@@ -88,7 +109,8 @@ function sirala(
   const s = (c: string) => bul(c)?.sinif ?? 'c';
   const gruplar = [...zincir.values()].map((g) => ({
     g,
-    ozetle: g.some((c) => bul(c)?.ozeteBagli) ? 0 : 1,
+    // Leans on the sentence above: either marked so, or that one is what it has to follow.
+    ozetle: g.some((c) => bul(c)?.ozeteBagli ?? (ozet && bul(c)?.ardindan?.includes(ozet))) ? 0 : 1,
     sinif: g.map(s).sort()[0] ?? 'c',
     // Among the first ones, those that name the end of the enrolment lead.
     ilisik: g.some((c) => s(c) === 'a' && ILISIK.test(c)) ? 0 : 1,
@@ -155,6 +177,7 @@ function herYariyil(
         const kosullar = sirala(
           liste.filter((c) => c !== ozet),
           bul,
+          ozet,
         );
         const [asil, ...diger] = tekil([ozet, ...kosullar.liste].flatMap((c) => alintisi.get(c) ?? []));
         if (!asil) throw new Error(`no quote for "${ozet}"`);
@@ -243,7 +266,7 @@ export function duzenle(
           if (b) kullanilan.add(b);
           return !b;
         });
-        const { liste, onde } = sirala(tek, bul);
+        const { liste, onde } = sirala(tek, bul, v.ozet);
         const ds = dayanaklar?.filter((q) => !giden.has(q));
         const { ozet, ...son } = on;
         return {
@@ -270,26 +293,28 @@ export function duzenle(
 }
 
 /** Every sentence of a university at a level, the ones above the conditions and the explanations included. */
-export function cumleler(u: Universite, d: Duzey): Set<string> {
-  const s = new Set<string>();
-  for (const x of Object.values(u.alanlar)) {
-    const h = x[d];
-    if (h.durum === 'var')
-      for (const v of h.degerler) for (const c of [v.ozet, ...(v.kosullar ?? [])]) s.add(c);
-    else if (DURUMSUZ(h)) for (const c of nedenCumleleri(h.neden)) s.add(c);
-  }
-  return s;
+export const cumleler = (u: Universite, d: Duzey): Set<string> =>
+  new Set(Object.values(u.alanlar).flatMap((x) => hucreCumleleri(x[d])));
+export function hucreCumleleri(h: Hucre): string[] {
+  if (h.durum === 'var') return h.degerler.flatMap((v) => [v.ozet, ...(v.kosullar ?? [])]);
+  return DURUMSUZ(h) ? nedenCumleleri(h.neden) : [];
 }
 
-/** Records with more than three conditions of the first weight. */
-export const cokOncelikliBul = (u: Universite): { kayit: string; sayi: number }[] =>
-  (Object.entries(u.alanlar) as [TumAlan, Record<Duzey, Hucre>][]).flatMap(([a, x]) =>
+/** Records with more than three conditions in front. */
+export const cokOncelikliBul = (u: Universite, duzen: Cumle[]): CokOnde[] => {
+  const ilkler = new Set(duzen.flatMap((c) => (c.sinif === 'a' ? [c.cumle] : [])));
+  return (Object.entries(u.alanlar) as [TumAlan, Record<Duzey, Hucre>][]).flatMap(([a, x]) =>
     DUZEYLER.flatMap((d) => {
       const h = x[d];
       return h.durum === 'var'
         ? h.degerler
             .filter((v) => (v.oncelikli ?? 0) > 3)
-            .map((v) => ({ kayit: `${a}.${d} ${v.kaynak} ${v.madde}`, sayi: v.oncelikli ?? 0 }))
+            .map((v) => ({
+              kayit: `${a}.${d} ${v.kaynak} ${v.madde}`,
+              sayi: v.oncelikli ?? 0,
+              ilk: (v.kosullar ?? []).slice(0, v.oncelikli).filter((c) => ilkler.has(c)).length,
+            }))
         : [];
     }),
   );
+};

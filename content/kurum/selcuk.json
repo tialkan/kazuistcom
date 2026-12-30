@@ -224,6 +224,7 @@
             "birimler": null,
             "ozet": "Programın süresi dört yarıyıldır; en çok altı yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
             "kosullar": [
+              "Yatay geçiş için en az bir yarıyıl ders almış ve o zamana kadar aldığınız bütün dersleri başarmış olmalısınız.",
               "Bütünleştirilmiş doktoraya geçmek isterseniz ikinci yarıyılın sonunda enstitüye başvurursunuz; en az 7 ders ve 21 krediyi tamamlamış olmalısınız.",
               "Bu geçiş için en az 80 ALES, hem lisansta hem yüksek lisansta en az 3,50 ortalama ve doktoranın yabancı dil koşulu da gerekir."
             ],
@@ -271,6 +272,11 @@
                 "kaynak": "selcuk-yonetmelik",
                 "madde": "26/1",
                 "alinti": "toplam 21 krediden az olmamak koşulu ile en az yedi ders"
+              },
+              {
+                "kaynak": "selcuk-yonetmelik",
+                "madde": "12/1",
+                "alinti": "Üniversitedeki veya diğer bir yükseköğretim kurumundaki bir lisansüstü programda en az bir yarıyıl ders alan ve o zamana kadar aldığı derslerin tümünden başarılı olan öğrenci gerekli belgelerle"
               }
             ]
           }
@@ -284,6 +290,7 @@
             "birimler": null,
             "ozet": "Programın süresi sekiz yarıyıldır; en çok on iki yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
             "kosullar": [
+              "Yatay geçiş için en az bir yarıyıl ders almış ve o zamana kadar aldığınız bütün dersleri başarmış olmalısınız.",
               "Üniversitede başka programa yatay geçişe dersler başlamadan en az 15 iş günü önce başvurun; tez teslim sürenize dört yarıyıldan az kaldıysa geçemezsiniz."
             ],
             "oncelikli": 0,
@@ -320,6 +327,11 @@
                 "kaynak": "selcuk-yonetmelik",
                 "madde": "12/4",
                 "alinti": "Azami normal tez teslim süresine tezli yüksek lisansta iki yarıyıl, doktorada dört yarıyıldan daha az süresi kalmış olanlar yatay geçiş talebinde bulunamazlar."
+              },
+              {
+                "kaynak": "selcuk-yonetmelik",
+                "madde": "12/1",
+                "alinti": "Üniversitedeki veya diğer bir yükseköğretim kurumundaki bir lisansüstü programda en az bir yarıyıl ders alan ve o zamana kadar aldığı derslerin tümünden başarılı olan öğrenci gerekli belgelerle"
               }
             ]
           }
@@ -333,6 +345,7 @@
             "birimler": null,
             "ozet": "Lisans derecesiyle kabul edildiyseniz programın süresi on yarıyıldır; en çok on dört yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
             "kosullar": [
+              "Yatay geçiş için en az bir yarıyıl ders almış ve o zamana kadar aldığınız bütün dersleri başarmış olmalısınız.",
               "Üniversitede başka programa yatay geçişe dersler başlamadan en az 15 iş günü önce başvurun; tez teslim sürenize dört yarıyıldan az kaldıysa geçemezsiniz."
             ],
             "oncelikli": 0,
@@ -374,6 +387,11 @@
                 "kaynak": "selcuk-yonetmelik",
                 "madde": "12/4",
                 "alinti": "Azami normal tez teslim süresine tezli yüksek lisansta iki yarıyıl, doktorada dört yarıyıldan daha az süresi kalmış olanlar yatay geçiş talebinde bulunamazlar."
+              },
+              {
+                "kaynak": "selcuk-yonetmelik",
+                "madde": "12/1",
+                "alinti": "Üniversitedeki veya diğer bir yükseköğretim kurumundaki bir lisansüstü programda en az bir yarıyıl ders alan ve o zamana kadar aldığı derslerin tümünden başarılı olan öğrenci gerekli belgelerle"
               }
             ]
           }
@@ -2490,12 +2508,12 @@
               "Bu başvuruyu yapmazsanız ya da mazeretiniz uygun görülmezse ilişiğiniz kesilir.",
               "Sanat içerikli programdaysanız teziniz kabul edildikten sonra en geç beş gün içinde aynı jürinin uygulama sınavına da girersiniz.",
               "Uygulama sınavında başarısız olursanız en geç üç ay içinde yeniden girersiniz; ikinci kez başarısız olursanız ilişiğiniz kesilir.",
+              "Savunma jürinizin kurulabilmesi için yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
               "Tezinizi yazım kurallarına göre yazıp danışmanınıza sunarsınız; danışmanınız savunulabilir bulursa intihal raporuyla anabilim dalı başkanlığına teslim eder.",
               "Enstitü yönetim kurulu kararından sonra tezi ve danışman onaylı intihal raporunu jüri üyelerine danışmanınız ya da siz gönderirsiniz.",
-              "Tez çalışması süreniz iki yarıyıldan az olamaz.",
-              "Tezinizi jüri önünde sözlü savunursunuz: önce sunar, sonra soruları yanıtlarsınız. Savunma en çok 90 dakika sürer."
+              "Tez çalışmanız en az iki yarıyıl sürmelidir. Jüri önünde sözlü savunmada tezinizi sunar, soruları yanıtlarsınız; savunma en çok 90 dakika sürer."
             ],
-            "oncelikli": 4,
+            "oncelikli": 5,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2550,6 +2568,11 @@
                 "kaynak": "selcuk-yonetmelik",
                 "madde": "29/1-ğ",
                 "alinti": "Uygulama sınavında başarısız bulunan öğrenci en geç üç ay içinde gereğini yaparak ikinci bir sınava girer. Uygulama sınavında ikinci kez başarısız olan öğrencinin ilgili program ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "selcuk-yonetmelik",
+                "madde": "29/1-b",
+                "alinti": "kongre veya sempozyumda poster ya da sözlü olarak sunulmuş olması veya bir adet bilimsel makalesinin kabul almış/yayımlanmış olması / bir adet kitap yazarlığı veya kitapta bölüm yazarlığı olması veya en az bir karma sanatsal etkinliğe katılmış olması şartlarından birini/birkaçını"
               }
             ]
           }
@@ -2566,11 +2589,12 @@
               "Sanat içerikli programdaysanız teziniz kabul edildikten sonra en geç beş gün içinde aynı jürinin uygulama sınavına da girersiniz.",
               "Uygulama sınavında başarısız olursanız ikinci sınav için en geç üç ay içinde başvurursunuz; ikinci kez başarısız olursanız ilişiğiniz kesilir.",
               "En az üç tez izleme komitesi raporunuz başarılı bulunmuş olmalıdır.",
+              "Savunma jürinizin kurulabilmesi için yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
               "Tezinizi yazım kurallarına göre yazıp danışmanınıza sunarsınız; danışmanınız savunulabilir bulursa intihal raporuyla enstitüye teslim eder.",
               "Enstitü yönetim kurulu kararından sonra tezi ve danışman onaylı intihal raporunu jüri üyelerine danışmanınız ya da siz gönderirsiniz.",
               "Tezinizi jüri önünde sözlü savunursunuz: önce sunar, sonra soruları yanıtlarsınız. Savunma en çok 120 dakika sürer."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2620,6 +2644,11 @@
                 "kaynak": "selcuk-yonetmelik",
                 "madde": "46/1-g",
                 "alinti": "Uygulama sınavında başarısız bulunan öğrenci en geç üç ay içinde gereğini yaparak ikinci bir sınav için başvuruda bulunur. Uygulama sınavında ikinci kez başarısız olan öğrencinin ilgili program ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "selcuk-yonetmelik",
+                "madde": "46/1-b",
+                "alinti": "en az bir adet bilimsel makalesinin SSCI, ESCI, SCI/SCI-expanded veya TR Dizin listesindeki dergilerde kabul almış/yayımlanmış olması veya bir adet kitap yazarlığı olması veya en az bir karma sanatsal etkinliğe katılmış olması şartlarından birini/birkaçını"
               }
             ]
           }
@@ -2636,11 +2665,12 @@
               "Sanat içerikli programdaysanız teziniz kabul edildikten sonra en geç beş gün içinde aynı jürinin uygulama sınavına da girersiniz.",
               "Uygulama sınavında başarısız olursanız ikinci sınav için en geç üç ay içinde başvurursunuz; ikinci kez başarısız olursanız ilişiğiniz kesilir.",
               "En az üç tez izleme komitesi raporunuz başarılı bulunmuş olmalıdır.",
+              "Savunma jürinizin kurulabilmesi için yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
               "Tezinizi yazım kurallarına göre yazıp danışmanınıza sunarsınız; danışmanınız savunulabilir bulursa intihal raporuyla enstitüye teslim eder.",
               "Enstitü yönetim kurulu kararından sonra tezi ve danışman onaylı intihal raporunu jüri üyelerine danışmanınız ya da siz gönderirsiniz.",
               "Tezinizi jüri önünde sözlü savunursunuz: önce sunar, sonra soruları yanıtlarsınız. Savunma en çok 120 dakika sürer."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2690,6 +2720,11 @@
                 "kaynak": "selcuk-yonetmelik",
                 "madde": "46/1-g",
                 "alinti": "Uygulama sınavında başarısız bulunan öğrenci en geç üç ay içinde gereğini yaparak ikinci bir sınav için başvuruda bulunur. Uygulama sınavında ikinci kez başarısız olan öğrencinin ilgili program ile ilişiği kesilir."
+              },
+              {
+                "kaynak": "selcuk-yonetmelik",
+                "madde": "46/1-b",
+                "alinti": "en az bir adet bilimsel makalesinin SSCI, ESCI, SCI/SCI-expanded veya TR Dizin listesindeki dergilerde kabul almış/yayımlanmış olması veya bir adet kitap yazarlığı olması veya en az bir karma sanatsal etkinliğe katılmış olması şartlarından birini/birkaçını"
               }
             ]
           }

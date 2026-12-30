@@ -10,11 +10,22 @@ import {
   baglantiHatalari,
   dilHatalari,
   envanterDosyasi,
+  gondermeDosyasi,
+  gondermeHatalari,
   kesikHatalari,
   nedenHatalari,
   okumaHatalari,
 } from './envanter.ts';
-import { birlesenler, cokOncelikliBul, cokOncelikliler, cumleler, duzenDosyasi, duzenle } from './duzen.ts';
+import {
+  birlesenler,
+  cokOncelikliBul,
+  cokOncelikliler,
+  cumleler,
+  degisenler,
+  duzenDosyasi,
+  duzenle,
+  hucreCumleleri,
+} from './duzen.ts';
 import { degerHatalari, okunanSayilar, ozetDosyasi, taramaHatalari } from './kosullar.ts';
 import { listeSemasi } from './sema.ts';
 import { denetle as tazelikDenetle, karsilastir, robotsIzin } from './tazelik.ts';
@@ -38,7 +49,7 @@ const BAKILAMAYAN: Record<string, number> = {
   'anadolu.json': 0,
   'ankara.json': 72,
   'asbu.json': 22,
-  'ataturk.json': 288,
+  'ataturk.json': 293,
   'bau.json': 0,
   'deu.json': 0,
   'ege.json': 0,
@@ -46,15 +57,15 @@ const BAKILAMAYAN: Record<string, number> = {
   'gazi.json': 0,
   'hacettepe.json': 0,
   'istanbul.json': 3,
-  'itu.json': 376,
+  'itu.json': 379,
   'kocaeli.json': 0,
   'marmara.json': 0,
   'neu.json': 0,
   'odtu.json': 0,
   'sakarya.json': 0,
   'selcuk.json': 0,
-  'uludag.json': 15,
-  'ytu.json': 442,
+  'uludag.json': 16,
+  'ytu.json': 454,
 };
 
 test('every rule file passes, and the number of quotes not checked here is known', () => {
@@ -444,7 +455,7 @@ test('a duty of every semester stands in its own cell only', () => {
 test('more than three conditions at a glance only where the list says so', () => {
   const liste = cokOncelikliler();
   for (const [id, u] of Object.entries(KURALLAR)) {
-    assert.deepEqual(cokOncelikliBul(u), liste[id] ?? [], id);
+    assert.deepEqual(cokOncelikliBul(u, duzenDosyasi(id)), liste[id] ?? [], id);
     for (const a of Object.values(u.alanlar))
       for (const h of Object.values(a))
         for (const v of h.durum === 'var' ? h.degerler : [])
@@ -461,4 +472,30 @@ test('a sentence without a weight and an entry for a sentence that is gone stop 
     duzenle(u, [...d, { cumle: 'Böyle bir cümle yok.', sinif: 'a' }], []).hatalar.join('\n'),
     /no such sentence/,
   );
+});
+
+test('an obligation that points to another article says what that article decides', () => {
+  const liste = gondermeDosyasi();
+  for (const [id, u] of Object.entries(KURALLAR))
+    assert.deepEqual(gondermeHatalari(u, envanterDosyasi(id), liste[id] ?? []), [], id);
+  // The third audit: 24/4 leaves the marks of the qualifying exam to article 41, and the cell did not say so (K1).
+  const u = structuredClone(KURALLAR.ankara as Universite);
+  for (const v of (u.alanlar.yeterlikSuresi.dr as Extract<Hucre, { durum: 'var' }>).degerler)
+    v.kosullar = v.kosullar?.filter((c) => !c.includes('B3'));
+  u.alanlar.yeterlikSuresi.drl = u.alanlar.yeterlikSuresi.dr;
+  const h = gondermeHatalari(u, envanterDosyasi('ankara'), liste.ankara ?? []);
+  assert.match(h.join('\n'), /24\/4 -> 41: "B3 .* is in no connected cell/);
+  assert.match(gondermeHatalari(u, envanterDosyasi('ankara'), []).join('\n'), /nobody said/);
+});
+
+test('every reworded sentence is in the list for the auditor, the old wording is gone', () => {
+  for (const g of degisenler()) {
+    const u = KURALLAR[g.universite];
+    assert.ok(u, g.universite);
+    assert.ok(g.kimDuzeltti);
+    for (const d of g.duzey) {
+      assert.ok(hucreCumleleri(u.alanlar[g.alan][d]).includes(g.yeni), `${g.universite}: ${g.yeni}`);
+      for (const e of g.eski) assert.ok(!cumleler(u, d).has(e), `${g.universite}: ${e}`);
+    }
+  }
 });

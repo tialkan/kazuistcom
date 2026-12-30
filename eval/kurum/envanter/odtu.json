@@ -1692,7 +1692,7 @@
       "ne": "Tezde üretken yapay zekâ kullandıysanız, jüri evrakına etik kurallara uygun kullandığınıza dair öğrenci beyan formunu eklersiniz.",
       "kime": "tezinde üretken yapay zekâ kullananlar",
       "alinti": "Tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi gerekir.",
-      "hucre": ["yapayZeka.yl"]
+      "hucre": ["yapayZeka.yl", "teslimSavunma.yl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1702,7 +1702,7 @@
       "ne": "Tezde üretken yapay zekâ kullandıysanız, jüri evrakına etik kurallara uygun kullandığınıza dair öğrenci beyan formunu eklersiniz.",
       "kime": "tezinde üretken yapay zekâ kullananlar",
       "alinti": "Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, bu araçların akademik etik kurallara uygun olarak kullanıldığına ilişkin öğrenci beyan formunun da eklenmesi gerekir.",
-      "hucre": ["yapayZeka.dr", "yapayZeka.drl"]
+      "hucre": ["yapayZeka.dr", "yapayZeka.drl", "teslimSavunma.dr", "teslimSavunma.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",

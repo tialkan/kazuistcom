@@ -1601,7 +1601,8 @@
         "Tezinizi jüri üyelerine geciktirmeden siz iletmelisiniz; dışarıdan gelen üyelere, tercihlerine göre posta ya da e-postayla gönderilir.",
         "Enstitü intihal raporu alır; gerçek bir intihal saptanırsa teziniz karar için enstitü yönetim kuruluna gider.",
         "Savunmada tezinizi jüri önünde sunar, soruları yanıtlarsınız. Sınav dinleyicilere açıktır ama dinleyiciler soru soramaz.",
-        "Jüri kapalı toplanıp salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
+        "Jüri kapalı toplanıp salt çoğunlukla kabul, ret ya da düzeltme kararı verir.",
+        "Fen Bilimleri Enstitüsündeyseniz mezuniyet için yayın şartı da vardır; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1669,6 +1670,11 @@
           "kaynak": "uludag-yonetmelik",
           "madde": "29/6",
           "alinti": "Sınavın tamamlanmasından sonra jüri, dinleyicilere kapalı olarak tez hakkında salt çoğunlukla kabul, ret veya düzeltme kararı verir."
+        },
+        {
+          "kaynak": "uludag-fbe-yayin-sarti",
+          "madde": "",
+          "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin"
         }
       ]
     },
@@ -2503,6 +2509,11 @@
       "alan": "tezIzleme",
       "bas": "Ancak tez izleme komitesi üyesi olamaz",
       "neden": "Yalnız ikinci danışmanın komitedeki yeri; öğrencinin yükümlülüğünü değiştirmez."
+    },
+    {
+      "alan": "teslimSavunma",
+      "bas": ", doktora programı için de a veya b",
+      "neden": "Devamı doktora programının şartı; bu cümle yüksek lisans hücresinde ve yalnız yayın şartının bulunduğunu söylüyor."
     }
   ]
 }

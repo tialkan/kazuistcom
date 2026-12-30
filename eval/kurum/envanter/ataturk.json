@@ -227,7 +227,7 @@
       "ne": "Yatay geçiş için en az bir yarıyılı bitirmiş, azami sürenin yarısını doldurmamış, disiplin cezası almamış, geçişe kadarki derslerin tümünü normal sürede başarmış olmanız gerekir; hepsi aranır.",
       "kime": "Yatay geçiş yapmak isteyenler",
       "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış",
-      "hucre": ["dersSuresi.yl", "azamiSure.dr", "azamiSure.drl"]
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -257,7 +257,7 @@
       "sure": "en geç ders kayıtlarından on gün öncesine kadar",
       "kime": "Yatay geçiş yapmak isteyenler",
       "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -882,7 +882,7 @@
       "ne": "Engeliniz nedeniyle dersin gereklerinde güçlük çekerseniz, danışmanın ve öğretim elemanının onayıyla ders size göre uyarlanır.",
       "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
       "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -912,7 +912,7 @@
       "ne": "Engelinize göre, öğretim elemanının onayıyla sınavın yeri, süresi ve biçimi değiştirilebilir.",
       "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
       "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -1237,7 +1237,7 @@
       "ne": "Derslerinizin en çok ikisini (ya da en çok 12 AKTS) lisans derslerinden seçebilirsiniz; bu dersleri lisansta almamış olmanız gerekir.",
       "sure": "en fazla iki ders veya en fazla 12 AKTS",
       "alinti": "Öğrencinin alacağı derslerin en fazla ikisi (veya en fazla 12 AKTS), lisans öğrenimi sırasında alınmamış olması kaydıyla, lisans derslerinden seçilebilir.",
-      "hucre": ["kredi.yl"]
+      "hucre": ["dersSayisi.yl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -1247,7 +1247,7 @@
       "ne": "Başka yükseköğretim kurumundan aldığınız en çok iki yüksek lisans dersi (ya da 12 AKTS), anabilim dalı önerisi ve yönetim kurulu onayıyla zorunlu krediye sayılır.",
       "sure": "en fazla iki ders veya en fazla 12 AKTS",
       "alinti": "Ayrıca enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarından alınan yüksek lisans derslerinden en fazla iki ders (veya en fazla 12 AKTS) zorunlu krediye sayılır.",
-      "hucre": ["kredi.yl"]
+      "hucre": ["dersSayisi.yl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -2554,7 +2554,7 @@
       "tur": "yapamaz",
       "ne": "Tez öneriniz kabul edildiyse yatay geçiş yapamazsınız; yönetmelik bunu yalnız doktora tez önerisi için söyler, bu metin ayrım yapmaz.",
       "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar.",
-      "hucre": ["dersSuresi.yl", "azamiSure.dr", "azamiSure.drl"]
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -2574,7 +2574,7 @@
       "ne": "Yatay geçiş için en az bir yarıyılı bitirmiş, azami sürenin yarısını doldurmamış, disiplin cezası almamış ve geçişe kadarki derslerin tümünü başarmış olmanız gerekir; hepsi aranır.",
       "kime": "Yatay geçiş yapmak isteyenler",
       "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış",
-      "hucre": ["dersSuresi.yl", "azamiSure.dr", "azamiSure.drl"]
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -2595,7 +2595,7 @@
       "sure": "en geç ders kayıtlarından on gün öncesine kadar",
       "kime": "Yatay geçiş yapmak isteyenler",
       "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",

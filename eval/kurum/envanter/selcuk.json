@@ -204,7 +204,7 @@
       "ne": "En az bir yarıyıl ders almış ve o zamana kadarki derslerin tümünü başarmışsanız, enstitü yönetim kurulu kararıyla bir lisansüstü programa yatay geçiş yapabilirsiniz.",
       "kime": "yatay geçiş yapan ya da yapmak isteyen öğrenci",
       "alinti": "Üniversitedeki veya diğer bir yükseköğretim kurumundaki bir lisansüstü programda en az bir yarıyıl ders alan ve o zamana kadar aldığı derslerin tümünden başarılı olan öğrenci gerekli belgelerle",
-      "gosterilmiyor": "hücresi yok: yatay geçişle başka programa girmek yeni bir başvurudur; hangi öğrencinin başvurabileceğini söylüyor"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "selcuk-yonetmelik",

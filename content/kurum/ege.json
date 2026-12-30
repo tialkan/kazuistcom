@@ -1978,7 +1978,7 @@
               "Makaleniz tez konunuzla ilgili ve Üniversite adresli olmalıdır.",
               "Makalenin ulusal ya da uluslararası hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş olması yeter.",
               "Bildiriniz ulusal ya da uluslararası hakemli bir toplantıda sunulmuş, tam metni ya da özeti bildiriler kitabında yayımlanmış olmalıdır.",
-              "Bu şartı sağlamadan geçen zaman tez sürenizden sayılır.",
+              "Yayın şartını sağlamadan geçen zaman tez sürenizden sayılır.",
               "Bildirinin de tez konunuzla ilgili ve Üniversite adresli olması gerekip gerekmediği açık yazmıyor; enstitünüze sorun.",
               "Uluslararası kurumlarla protokole dayalı bir yüksek lisans programındaysanız, aksi belirtilmedikçe bu şart size uygulanmaz.",
               "Senato, anabilim dalınızın önerisiyle ek koşullar da belirler; bunları enstitünüze sorun."
@@ -3098,10 +3098,11 @@
               "6 yarıyıllık azami süre içinde tez çalışmanızda başarısız olursanız ya da savunmaya girmezseniz ilişiğiniz kesilir.",
               "Öğretim planındaki bütün yükümlülüklerinizi ve Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını savunmadan önce yerine getirmelisiniz.",
               "Jüri oy çokluğuyla intihal saptarsa savunmanız başlatılmaz; kararı enstitü yönetim kurulu verir.",
+              "Tezinizi ilk teslim ederken yayın şartını da belgelemezseniz savunmaya alınmazsınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
               "Savunmaya alınmanız için jürinin en az çoğunlukla tezinizi savunulabilir bulması da gerekir.",
               "Savunmaya yüz yüze girersiniz; tezinizi sunar ve soruları yanıtlarsınız. Sınav en az 45, en fazla 90 dakika sürer."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3140,6 +3141,11 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "6/4",
                 "alinti": "Tezli yüksek lisans programının azami süresi 6 yarıyıldır. Azami süre içinde tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin programdan ilişiği kesilir."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "9/4",
+                "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz ve geçen zaman tez süresinden sayılır."
               }
             ]
           },
@@ -3190,10 +3196,11 @@
               "Savunmadan önce en az 3 başarılı tez izleme komitesi raporunuz olmalıdır.",
               "Öğretim planındaki bütün yükümlülüklerinizi ve Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını savunmadan önce yerine getirmelisiniz.",
               "Jüri oy çokluğuyla intihal saptarsa savunmanız başlatılmaz; kararı enstitü yönetim kurulu verir.",
+              "Tezinizi ilk teslim ederken yayın şartını da belgelemezseniz savunmaya alınmazsınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
               "Savunmaya alınmanız için jürinin en az çoğunlukla tezinizi savunulabilir bulması da gerekir.",
               "Savunmaya yüz yüze girersiniz; tezinizi sunar ve soruları yanıtlarsınız. Sınav en az 60, en fazla 120 dakika sürer."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3238,6 +3245,16 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "22/7",
                 "alinti": "Tez savunma sınavı yüz yüze yapılır. (Değişik cümle: RG-11.07.2024-32599) Ancak anabilim dalı teklifi ve enstitü yönetim kurulu onayı ile il dışı ve yurt dışında olan jüri üyeleri senkron şekilde uzaktan erişim yöntemi ile tez savunma sınavına katılabilir."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "23/7",
+                "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
+              },
+              {
+                "kaynak": "ege-onceki-yonetmelik",
+                "madde": "23/7",
+                "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
               }
             ]
           },
@@ -3294,10 +3311,11 @@
               "Savunmadan önce en az 3 başarılı tez izleme komitesi raporunuz olmalıdır.",
               "Öğretim planındaki bütün yükümlülüklerinizi ve Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını savunmadan önce yerine getirmelisiniz.",
               "Jüri oy çokluğuyla intihal saptarsa savunmanız başlatılmaz; kararı enstitü yönetim kurulu verir.",
+              "Tezinizi ilk teslim ederken yayın şartını da belgelemezseniz savunmaya alınmazsınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
               "Savunmaya alınmanız için jürinin en az çoğunlukla tezinizi savunulabilir bulması da gerekir.",
               "Savunmaya yüz yüze girersiniz; tezinizi sunar ve soruları yanıtlarsınız. Sınav en az 60, en fazla 120 dakika sürer."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3342,6 +3360,16 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "22/7",
                 "alinti": "Tez savunma sınavı yüz yüze yapılır. (Değişik cümle: RG-11.07.2024-32599) Ancak anabilim dalı teklifi ve enstitü yönetim kurulu onayı ile il dışı ve yurt dışında olan jüri üyeleri senkron şekilde uzaktan erişim yöntemi ile tez savunma sınavına katılabilir."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "23/7",
+                "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
+              },
+              {
+                "kaynak": "ege-onceki-yonetmelik",
+                "madde": "23/7",
+                "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
               }
             ]
           },
@@ -4316,9 +4344,9 @@
             "birimler": null,
             "ozet": "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
             "kosullar": [
+              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
-              "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz.",
-              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır."
+              "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -4347,6 +4375,11 @@
               },
               {
                 "kaynak": "ege-yonetmelik",
+                "madde": "41/4",
+                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
               },
@@ -4359,11 +4392,6 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "40/13",
                 "alinti": "İlanını izleyen üç iş günü içinde sınav sonuçlarına ilişkin itirazlar ilgili enstitü müdürlüğüne yapılır."
-              },
-              {
-                "kaynak": "ege-yonetmelik",
-                "madde": "41/4",
-                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
               }
             ]
           },
@@ -4514,9 +4542,9 @@
             "birimler": null,
             "ozet": "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
             "kosullar": [
+              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
-              "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz.",
-              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır."
+              "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -4545,6 +4573,11 @@
               },
               {
                 "kaynak": "ege-yonetmelik",
+                "madde": "41/4",
+                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
               },
@@ -4557,11 +4590,6 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "40/13",
                 "alinti": "İlanını izleyen üç iş günü içinde sınav sonuçlarına ilişkin itirazlar ilgili enstitü müdürlüğüne yapılır."
-              },
-              {
-                "kaynak": "ege-yonetmelik",
-                "madde": "41/4",
-                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
               }
             ]
           },
@@ -4712,9 +4740,9 @@
             "birimler": null,
             "ozet": "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
             "kosullar": [
+              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
-              "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz.",
-              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır."
+              "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -4743,6 +4771,11 @@
               },
               {
                 "kaynak": "ege-yonetmelik",
+                "madde": "41/4",
+                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
               },
@@ -4755,11 +4788,6 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "40/13",
                 "alinti": "İlanını izleyen üç iş günü içinde sınav sonuçlarına ilişkin itirazlar ilgili enstitü müdürlüğüne yapılır."
-              },
-              {
-                "kaynak": "ege-yonetmelik",
-                "madde": "41/4",
-                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
               }
             ]
           },

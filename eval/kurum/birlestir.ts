@@ -249,7 +249,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   yaz(
     './duzen/cok-oncelikli.json',
     Object.fromEntries(
-      universiteler.map((u) => [u.id, cokOncelikliBul(u)] as const).filter(([, l]) => l.length > 0),
+      universiteler
+        .map((u) => [u.id, cokOncelikliBul(u, duzenDosyasi(u.id))] as const)
+        .filter(([, l]) => l.length > 0),
     ),
   );
   console.log(`${universiteler.length} universities, ${ayrismalar.length} divergences.`);

@@ -601,23 +601,7 @@
     "sinif": "b"
   },
   {
-    "cumle": "Muaf tutulan derslerin ulusal kredisi, programın toplam ulusal kredisinin %50’sini geçemez.",
-    "sinif": "b"
-  },
-  {
-    "cumle": "Muaf tutulacak derslerin ağırlıklı not ortalaması en az 3,00, her birinin notu en az C ya da dengi olmalıdır.",
-    "sinif": "b"
-  },
-  {
-    "cumle": "Daha önce bir diploma almak için kullandığınız dersleri muafiyet için kullanamazsınız.",
-    "sinif": "b"
-  },
-  {
     "cumle": "Tez çalışması dersinden U (yetersiz) alırsanız dersi tekrar edersiniz; tekrar etmeden devamı olan tez dersini alamazsınız.",
-    "sinif": "b"
-  },
-  {
-    "cumle": "Muaf tutulacak derslerin ağırlıklı not ortalaması en az 3,50, her birinin notu en az B ya da dengi olmalıdır.",
     "sinif": "b"
   },
   {
@@ -702,10 +686,6 @@
       ],
       "ortak": []
     }
-  },
-  {
-    "cumle": "Ortalamaya katılmamak üzere (NI notuyla) aldığınız dersleri programınızın dersleri yerine saydıramazsınız.",
-    "sinif": "c"
   },
   {
     "cumle": "Araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders zorunludur; bu dersi yüksek lisansta aldıysanız muafsınız.",
@@ -1011,6 +991,22 @@
   },
   {
     "cumle": "Kaydınız dondurulmuşken başka bir kurumdan aldığınız dersleri programınıza saydıramazsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Geçme ölçütü ve notun hesabı Senato kararına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Muaf derslerin ulusal kredisi programın toplamının %50’sini geçemez; ortalamaları en az 3,00, her birinin notu en az C ya da dengi olmalıdır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Daha önce bir diploma almak için kullandığınız ya da ortalamaya katılmamak üzere (NI) aldığınız dersleri programınızın dersleri yerine saydıramazsınız.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Muaf derslerin ulusal kredisi programın toplamının %50’sini geçemez; ortalamaları en az 3,50, her birinin notu en az B ya da dengi olmalıdır.",
     "sinif": "b"
   }
 ]

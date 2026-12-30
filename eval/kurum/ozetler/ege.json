@@ -1570,7 +1570,7 @@
         "Makalenin ulusal ya da uluslararası hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş olması yeter.",
         "Bildiriniz ulusal ya da uluslararası hakemli bir toplantıda sunulmuş, tam metni ya da özeti bildiriler kitabında yayımlanmış olmalıdır.",
         "Bildirinin de tez konunuzla ilgili ve Üniversite adresli olması gerekip gerekmediği açık yazmıyor; enstitünüze sorun.",
-        "Bu şartı sağlamadan geçen zaman tez sürenizden sayılır.",
+        "Yayın şartını sağlamadan geçen zaman tez sürenizden sayılır.",
         "Uluslararası kurumlarla protokole dayalı bir yüksek lisans programındaysanız, aksi belirtilmedikçe bu şart size uygulanmaz.",
         "Senato, anabilim dalınızın önerisiyle ek koşullar da belirler; bunları enstitünüze sorun."
       ],
@@ -2062,7 +2062,8 @@
         "Jüri oy çokluğuyla intihal saptarsa savunmanız başlatılmaz; kararı enstitü yönetim kurulu verir.",
         "Savunmaya alınmanız için jürinin en az çoğunlukla tezinizi savunulabilir bulması da gerekir.",
         "Savunmaya yüz yüze girersiniz; tezinizi sunar ve soruları yanıtlarsınız. Sınav en az 45, en fazla 90 dakika sürer.",
-        "6 yarıyıllık azami süre içinde tez çalışmanızda başarısız olursanız ya da savunmaya girmezseniz ilişiğiniz kesilir."
+        "6 yarıyıllık azami süre içinde tez çalışmanızda başarısız olursanız ya da savunmaya girmezseniz ilişiğiniz kesilir.",
+        "Tezinizi ilk teslim ederken yayın şartını da belgelemezseniz savunmaya alınmazsınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
       ],
       "dayanaklar": [
         {
@@ -2094,6 +2095,11 @@
           "kaynak": "ege-yonetmelik",
           "madde": "6/4",
           "alinti": "Tezli yüksek lisans programının azami süresi 6 yarıyıldır. Azami süre içinde tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin programdan ilişiği kesilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "9/4",
+          "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz ve geçen zaman tez süresinden sayılır."
         }
       ],
       "gerekce": {
@@ -2128,7 +2134,8 @@
         "Öğretim planındaki bütün yükümlülüklerinizi ve Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını savunmadan önce yerine getirmelisiniz.",
         "Jüri oy çokluğuyla intihal saptarsa savunmanız başlatılmaz; kararı enstitü yönetim kurulu verir.",
         "Savunmaya alınmanız için jürinin en az çoğunlukla tezinizi savunulabilir bulması da gerekir.",
-        "Savunmaya yüz yüze girersiniz; tezinizi sunar ve soruları yanıtlarsınız. Sınav en az 60, en fazla 120 dakika sürer."
+        "Savunmaya yüz yüze girersiniz; tezinizi sunar ve soruları yanıtlarsınız. Sınav en az 60, en fazla 120 dakika sürer.",
+        "Tezinizi ilk teslim ederken yayın şartını da belgelemezseniz savunmaya alınmazsınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -2166,6 +2173,16 @@
           "kaynak": "ege-yonetmelik",
           "madde": "22/7",
           "alinti": "Tez savunma sınavı yüz yüze yapılır. (Değişik cümle: RG-11.07.2024-32599) Ancak anabilim dalı teklifi ve enstitü yönetim kurulu onayı ile il dışı ve yurt dışında olan jüri üyeleri senkron şekilde uzaktan erişim yöntemi ile tez savunma sınavına katılabilir."
+        },
+        {
+          "kaynak": "ege-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
+        },
+        {
+          "kaynak": "ege-onceki-yonetmelik",
+          "madde": "23/7",
+          "alinti": "Bu şartı sağlamayan öğrenci tez savunma sınavına alınmaz."
         }
       ],
       "gerekce": {

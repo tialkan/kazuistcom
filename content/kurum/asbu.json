@@ -222,6 +222,7 @@
               "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
               "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
               "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
+              "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır.",
               "Devlet Memurları Kanunundaki mazeret ve hastalık izinleri, doğum nedeniyle ücretsiz izin ve muvazzaf askerlikte geçen süreler azami sürenize eklenir."
             ],
             "oncelikli": 3,
@@ -289,6 +290,11 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "42/1",
                 "alinti": "104 üncü ve 105 inci maddelerinde belirtilen mazeret ve hastalık izinleri ile aynı Kanun uyarınca doğum nedeniyle kadın öğrenciye verilen ücretsiz izin ve muvazzaf askerlikte geçen süreler, azamî öğrenim süresine eklenir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "7/2",
+                "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
               }
             ]
           }
@@ -305,6 +311,7 @@
               "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
               "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
               "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
+              "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır.",
               "Devlet Memurları Kanunundaki mazeret ve hastalık izinleri, doğum nedeniyle ücretsiz izin ve muvazzaf askerlikte geçen süreler azami sürenize eklenir."
             ],
             "oncelikli": 1,
@@ -362,6 +369,11 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "42/1",
                 "alinti": "104 üncü ve 105 inci maddelerinde belirtilen mazeret ve hastalık izinleri ile aynı Kanun uyarınca doğum nedeniyle kadın öğrenciye verilen ücretsiz izin ve muvazzaf askerlikte geçen süreler, azamî öğrenim süresine eklenir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "7/2",
+                "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
               }
             ]
           }
@@ -838,10 +850,7 @@
               "Muaf tutulduğunuz derslerin kredisi, programın toplam kredisinin %50'sini geçemez; yatay geçiş bunun dışındadır.",
               "Daha önce doktora programında aldığınız bir ders de yüksek lisansta muafiyet sağlayabilir.",
               "Programınızda bilimsel araştırma teknikleri ve yayın etiği dersi bulunur. Sizin almanızın zorunlu olup olmadığı açık değil; enstitünüze sorun.",
-              "Danışmanınızın onayıyla kendi programınızın dışından da ders seçebilirsiniz.",
-              "Engeliniz sağlık raporuyla kanıtlıysa danışmanınızın ve öğretim elemanının onayıyla dersin gerekleri size göre uyarlanır.",
-              "Öğretim elemanının onayıyla sınavınızın yeri, süresi ve biçimi de engelinize göre değiştirilebilir.",
-              "Uyarlamaya rağmen engeliniz nedeniyle dersin gereklerini yerine getiremiyorsanız, varsa ona eşdeğer başka bir ders alırsınız."
+              "Danışmanınızın onayıyla kendi programınızın dışından da ders seçebilirsiniz."
             ],
             "oncelikli": 0,
             "sayi": 7,
@@ -877,21 +886,6 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "19/2",
                 "alinti": "Öğrenciler danışman onayı ile kendi programları dışında dersler seçebilir."
-              },
-              {
-                "kaynak": "asbu-yonetmelik",
-                "madde": "41/1",
-                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
-              },
-              {
-                "kaynak": "asbu-yonetmelik",
-                "madde": "41/2",
-                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
-              },
-              {
-                "kaynak": "asbu-yonetmelik",
-                "madde": "41/1",
-                "alinti": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğer olan başka bir ders alır."
               }
             ]
           }
@@ -909,10 +903,7 @@
               "Muaf tutulduğunuz derslerin kredisi, programın toplam kredisinin %50'sini geçemez; yatay geçiş bunun dışındadır.",
               "Programınızda bilimsel araştırma teknikleri ve yayın etiği dersi bulunur. Sizin almanızın zorunlu olup olmadığı açık değil; enstitünüze sorun.",
               "Danışmanınızın onayıyla kendi programınızın dışından da ders seçebilirsiniz.",
-              "Başka üniversitelerin doktora derslerinden en fazla iki ders seçebilirsiniz; anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayı gerekir.",
-              "Engeliniz sağlık raporuyla kanıtlıysa danışmanınızın ve öğretim elemanının onayıyla dersin gerekleri size göre uyarlanır.",
-              "Öğretim elemanının onayıyla sınavınızın yeri, süresi ve biçimi de engelinize göre değiştirilebilir.",
-              "Uyarlamaya rağmen engeliniz nedeniyle dersin gereklerini yerine getiremiyorsanız, varsa ona eşdeğer başka bir ders alırsınız."
+              "Başka üniversitelerin doktora derslerinden en fazla iki ders seçebilirsiniz; anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayı gerekir."
             ],
             "oncelikli": 0,
             "sayi": 7,
@@ -948,21 +939,6 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "34/2",
                 "alinti": "Doktora programlarında, enstitü anabilim dalı başkanlığının önerisi ve Enstitü Yönetim Kurulu onayı ile diğer yükseköğretim kurumlarında verilmekte olan doktora derslerinden en fazla iki ders seçilebilir."
-              },
-              {
-                "kaynak": "asbu-yonetmelik",
-                "madde": "41/1",
-                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
-              },
-              {
-                "kaynak": "asbu-yonetmelik",
-                "madde": "41/2",
-                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
-              },
-              {
-                "kaynak": "asbu-yonetmelik",
-                "madde": "41/1",
-                "alinti": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğer olan başka bir ders alır."
               }
             ]
           }
@@ -1176,6 +1152,8 @@
             "katman": "universite",
             "birimler": null,
             "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+            "kosullar": ["Tez izleme komitesi raporu süresinde gelmezse başarısız (BŞZ) notu alırsınız."],
+            "oncelikli": 1,
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -1183,7 +1161,14 @@
             "uygulanir": null,
             "kaynak": "asbu-yonetmelik",
             "madde": "39/3",
-            "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+            "alinti": "Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+            "dayanaklar": [
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "23/13",
+                "alinti": "Süresinde gelmeyen Tez İzleme Komitesi raporları için başarısız (BŞZ) notu verilir."
+              }
+            ]
           }
         ]
       },
@@ -1522,12 +1507,13 @@
             "ozet": "Savunmanız, tezin jüri üyelerine tesliminden itibaren bir ay içinde yapılır; savunmaya alınmak için genel not ortalamanız en az 2,50 olmalıdır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "Savunmaya alınmak için mezuniyete gerekli derslerin tümünü de başarmış olmalısınız.",
+              "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
               "Tezinizi Tez Yazım Kılavuzuna uygun yazıp savunmadan önce danışmanınıza sunarsınız; danışmanınız intihal raporu ve görüşüyle dal başkanlığına verir.",
               "Jüri eksik üyeyle toplanamaz. İlan edilen günde toplanamazsa en geç on beş gün içinde ikinci bir toplantı günü belirlenir.",
               "Jüri ikinci kez de toplanamazsa ne yapılacağına enstitü yönetim kurulu karar verir.",
               "Jüri sayısından bir fazla tez nüshası enstitüye teslim edilir; bunu kimin yapacağı metinde yazmıyor; enstitünüze sorun."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1593,6 +1579,11 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "28/8",
                 "alinti": "İkinci kez toplanamayan jüri konusunda yapılacak işleme Enstitü Yönetim Kurulu karar verir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "28/4",
+                "alinti": "Öğrencinin tez teslim tarihinden önce, kendisinin veya kendisiyle birlikte bir öğretim elemanının yazar olarak yer aldığı anabilim/anasanat dalının uygun göreceği bir kongre, konferans, sempozyum ve benzeri etkinlikte bildiri sunmuş olması veya"
               }
             ]
           }
@@ -1607,12 +1598,13 @@
             "ozet": "Savunmanız, tezin jüri üyelerine tesliminden itibaren bir ay içinde yapılır. Teziniz başarısız bulunarak reddedilirse enstitü ile ilişiğiniz kesilir.",
             "kosullar": [
               "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+              "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
               "Tezinizi Tez Yazım Kılavuzuna uygun yazıp savunmadan önce danışmanınıza sunarsınız; danışmanınız intihal raporu ve görüşüyle dal başkanlığına verir.",
               "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır.",
               "Jüri eksik üyeyle toplanamaz. İlan edilen günde toplanamazsa en geç on beş gün içinde ikinci bir toplantı günü belirlenir.",
               "Jüri ikinci kez de toplanamazsa ne yapılacağına enstitü yönetim kurulu karar verir."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1667,6 +1659,11 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "39/6",
                 "alinti": "İkinci kez toplanamayan jüriler konusunda yapılacak işleme Enstitü Yönetim Kurulu karar verir."
+              },
+              {
+                "kaynak": "asbu-degisiklik-2026-08-01",
+                "madde": "39/1",
+                "alinti": "yayımlamış olması veya yayın kabul yazısı almış olması gerekir"
               }
             ]
           }
@@ -2204,7 +2201,10 @@
             "kosullar": [
               "Ara sınavı kaçırırsanız mazeretiniz bitince en geç üç iş günü içinde dilekçeyle mazeret sınavı isteyin; haklı mazeretinizi akademik kurul kabul etmelidir.",
               "Dönem sonu sınavını mazeretle kaçırırsanız bütünlemeye girersiniz; ayrıca mazeret sınavı verilmez. Bütünlemenin de mazeret sınavı yoktur.",
-              "Sınav sonucuna, ilanından itibaren üç iş günü içinde anabilim dalı başkanlığına dilekçeyle itiraz edebilirsiniz."
+              "Sınav sonucuna, ilanından itibaren üç iş günü içinde anabilim dalı başkanlığına dilekçeyle itiraz edebilirsiniz.",
+              "Engeliniz sağlık raporuyla kanıtlıysa danışmanınızın ve öğretim elemanının onayıyla dersin gerekleri size göre uyarlanır.",
+              "Öğretim elemanının onayıyla sınavınızın yeri, süresi ve biçimi de engelinize göre değiştirilebilir.",
+              "Uyarlamaya rağmen engeliniz nedeniyle dersin gereklerini yerine getiremiyorsanız, varsa ona eşdeğer başka bir ders alırsınız."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -2240,6 +2240,21 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "25/1",
                 "alinti": "Sonuçlara, ilan tarihinden itibaren üç iş günü içerisinde ilgili bilim/anabilim dalı başkanlığına dilekçe ile itiraz edilebilir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "41/1",
+                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "41/2",
+                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "41/1",
+                "alinti": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğer olan başka bir ders alır."
               }
             ]
           },
@@ -2400,7 +2415,10 @@
             "kosullar": [
               "Ara sınavı kaçırırsanız mazeretiniz bitince en geç üç iş günü içinde dilekçeyle mazeret sınavı isteyin; haklı mazeretinizi akademik kurul kabul etmelidir.",
               "Dönem sonu sınavını mazeretle kaçırırsanız bütünlemeye girersiniz; ayrıca mazeret sınavı verilmez. Bütünlemenin de mazeret sınavı yoktur.",
-              "Sınav sonucuna, ilanından itibaren üç iş günü içinde anabilim dalı başkanlığına dilekçeyle itiraz edebilirsiniz."
+              "Sınav sonucuna, ilanından itibaren üç iş günü içinde anabilim dalı başkanlığına dilekçeyle itiraz edebilirsiniz.",
+              "Engeliniz sağlık raporuyla kanıtlıysa danışmanınızın ve öğretim elemanının onayıyla dersin gerekleri size göre uyarlanır.",
+              "Öğretim elemanının onayıyla sınavınızın yeri, süresi ve biçimi de engelinize göre değiştirilebilir.",
+              "Uyarlamaya rağmen engeliniz nedeniyle dersin gereklerini yerine getiremiyorsanız, varsa ona eşdeğer başka bir ders alırsınız."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -2436,6 +2454,21 @@
                 "kaynak": "asbu-yonetmelik",
                 "madde": "25/1",
                 "alinti": "Sonuçlara, ilan tarihinden itibaren üç iş günü içerisinde ilgili bilim/anabilim dalı başkanlığına dilekçe ile itiraz edilebilir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "41/1",
+                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "41/2",
+                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
+              },
+              {
+                "kaynak": "asbu-yonetmelik",
+                "madde": "41/1",
+                "alinti": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğer olan başka bir ders alır."
               }
             ]
           },

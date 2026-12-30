@@ -126,7 +126,23 @@
   },
   {
     "cumle": "Engelinizi sağlık raporuyla belgelediyseniz dersin ve sınavın size göre uyarlanmasını isteyebilirsiniz; öğretim elemanı, ders için danışmanınız da onaylar.",
-    "sinif": "c"
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "atauni-yonetmelik",
+          "madde": "28/1",
+          "bas": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmek"
+        },
+        {
+          "kaynak": "atauni-yonetmelik",
+          "madde": "28/2",
+          "bas": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi i"
+        }
+      ],
+      "ortak": []
+    }
   },
   {
     "cumle": "Azami süreniz yarılandıysa, tez öneriniz kabul edildiyse, disiplin cezanız ya da geçemediğiniz ders varsa yatay geçiş yapamazsınız; en az bir yarıyıl bitmeli.",
@@ -559,17 +575,6 @@
     "sinif": "a"
   },
   {
-    "cumle": "Jürinizin atanabilmesi için teziniz, sizin ya da danışmanınızın yürüttüğü, bir fon kuruluşunca desteklenen araştırma projesi kapsamında olmalıdır.",
-    "sinif": "a"
-  },
-  {
-    "cumle": "Savunmaya girmeden önce bu projede en az 6 ay görev almış olmanız şarttır.",
-    "sinif": "a",
-    "ardindan": [
-      "Jürinizin atanabilmesi için teziniz, sizin ya da danışmanınızın yürüttüğü, bir fon kuruluşunca desteklenen araştırma projesi kapsamında olmalıdır."
-    ]
-  },
-  {
     "cumle": "Teziniz bilime yenilik getirmeli, yeni bir yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
     "sinif": "b"
   },
@@ -644,5 +649,17 @@
     "cumle": "Ruhsal bozuklukta iki yılı aşarsanız yeniden sağlık raporu alınır; öğreniminize devam edip edemeyeceğinize enstitü yönetim kurulu karar verir.",
     "sinif": "c",
     "ardindan": ["Ruhsal bozuklukta tüm öğreniminiz boyunca en çok iki yıl dondurabilirsiniz."]
+  },
+  {
+    "cumle": "Yatay geçiş başvurunuzu en geç ders kayıtlarından on gün önce, geçmek istediğiniz enstitünün müdürlüğüne yapmalısınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Jüri atanması için teziniz, sizin ya da danışmanınızın fon destekli araştırma projesi kapsamında olmalı; savunmadan önce o projede en az 6 ay görev almalısınız.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Savunmadan önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
   }
 ]

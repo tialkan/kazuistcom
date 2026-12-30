@@ -534,7 +534,28 @@
   },
   {
     "cumle": "Sağlık raporuyla kanıtlanmış engeliniz varsa derste ve sınavda size uygun düzenleme isteyebilir, dersi yine yapamıyorsanız varsa eşdeğerini alabilirsiniz.",
-    "sinif": "c"
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "bas": "(1) Engellilik durumu ve derecesi sağlık raporu ile kanıtlanmış olan l"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/1",
+          "bas": "Ancak engeli nedeniyle herhangi bir dersin gerekliliklerini yerine get"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "46/2",
+          "bas": "ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi i"
+        }
+      ],
+      "ortak": []
+    }
   },
   {
     "cumle": "Tezsiz programdan geçtiyseniz oradaki dersleriniz kurul kararıyla sayılabilir; tezli programın zorunlu derslerini yine tamamlamalısınız.",
@@ -673,10 +694,6 @@
     "sinif": "b"
   },
   {
-    "cumle": "2025-2026'da ya da sonra kaydolduysanız savunmadan önce tezinizin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
-    "sinif": "b"
-  },
-  {
     "cumle": "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
     "sinif": "b"
   },
@@ -699,10 +716,6 @@
   {
     "cumle": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
     "sinif": "a"
-  },
-  {
-    "cumle": "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız.",
-    "sinif": "c"
   },
   {
     "cumle": "Üniversite içinden ya da dışından asıl bir üye katılamazsa yerine aynı taraftan belirlenmiş yedek üye girer.",
@@ -840,6 +853,26 @@
   },
   {
     "cumle": "Tez aşamasında haklı ve geçerli bir nedeniniz olmadan kaydınızı yenilemezseniz o yarıyıl başarısız sayılırsınız. Bu süre program sürenize sayılır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü savunmalısınız: önce sunar, sonra soruları yanıtlarsınız.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Üniversite içinden ya da dışından üye katılmadığı için jüri toplanamazsa on beş gün içinde yeni savunma tarihi belirlenir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Savunmadan önce yayın şartına da bakın: enstitünüze ve kayıt yılınıza göre değişir, ayrıntısı yayın şartı kartındadır.",
     "sinif": "a"
   }
 ]

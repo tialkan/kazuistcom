@@ -61,26 +61,6 @@
     }
   },
   {
-    "cumle": "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, notu AA olmayan bir dersi en fazla bir kez daha alabilirsiniz; son not geçerli olur.",
-    "sinif": "c",
-    "herYariyil": {
-      "konu": "not",
-      "alintilar": [
-        {
-          "kaynak": "ytu-esaslar",
-          "madde": "25/4",
-          "bas": "Alınan tüm dersler öğrenci not çizelgesinde bulunur. AGNO öğ"
-        },
-        {
-          "kaynak": "ytu-esaslar",
-          "madde": "25/5",
-          "bas": "Öğrenciler, AGNO’larını yükseltmek amacıyla başarılı oldukla"
-        }
-      ],
-      "ortak": []
-    }
-  },
-  {
     "cumle": "Dönem içi bir sınava ya da çalışmaya mazeretle katılamazsanız dilekçe ve belgelerinizi anabilim dalı başkanlığına sunun; mazeretin kabul edilmesi gerekir.",
     "sinif": "b",
     "herYariyil": {
@@ -341,10 +321,6 @@
     "ozeteBagli": true
   },
   {
-    "cumle": "Yatay geçişle, tezsiz programdan ya da doktoradan geldiyseniz orada geçirdiğiniz süre de bu süreye sayılır.",
-    "sinif": "b"
-  },
-  {
     "cumle": "İzinli yarıyıllarınızın süreye sayılıp sayılmayacağını enstitü yönetim kurulu belirler.",
     "sinif": "c"
   },
@@ -370,10 +346,6 @@
   {
     "cumle": "Kaydınız silindikten sonra aynı programı yeniden kazanırsanız, önceden aldığınız dersler ders yükü kurallarına uygun biçimde yükünüze sayılabilir.",
     "sinif": "c"
-  },
-  {
-    "cumle": "Yatay geçişle geldiyseniz önceki üniversitenizde geçirdiğiniz süre de bu süreye sayılır.",
-    "sinif": "b"
   },
   {
     "cumle": "Yayın şartı yüzünden kaydınız silinirse aynı danışman, program ve konuyla döndüğünüzde ders, yeterlik ve tez öneriniz sayılabilir.",
@@ -722,7 +694,7 @@
     "sinif": "b"
   },
   {
-    "cumle": "Tezi yeniden teslim ettikten sonra ilk savunmadaki süreler uygulanır.",
+    "cumle": "Düzelttiğiniz tezi jüriye teslim edince ikinci savunma da en geç bir ay içinde yapılır; ilk savunmadaki öbür süreler de uygulanır.",
     "sinif": "c"
   },
   {
@@ -747,10 +719,6 @@
   },
   {
     "cumle": "Sizin ve danışmanınızın o dilde yeterliği olmalıdır.",
-    "sinif": "b"
-  },
-  {
-    "cumle": "Yabancı dilde öğretim yapan programların başvuruda aradığı dil puanını siz de sağlamalısınız.",
     "sinif": "b"
   },
   {
@@ -795,5 +763,41 @@
   {
     "cumle": "İzniniz bitmeden dönmek isterseniz enstitüye dilekçe verebilirsiniz; başlama tarihinizi enstitü yönetim kurulu belirler.",
     "sinif": "c"
+  },
+  {
+    "cumle": "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, başardığınız ama notu AA olmayan bir dersi bir kez daha alabilirsiniz; son not geçerlidir.",
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "not",
+      "alintilar": [
+        {
+          "kaynak": "ytu-esaslar",
+          "madde": "25/4",
+          "bas": "Alınan tüm dersler öğrenci not çizelgesinde bulunur. AGNO öğ"
+        },
+        {
+          "kaynak": "ytu-esaslar",
+          "madde": "25/5",
+          "bas": "Öğrenciler, AGNO’larını yükseltmek amacıyla başarılı oldukla"
+        }
+      ],
+      "ortak": []
+    }
+  },
+  {
+    "cumle": "Yatay geçişle, tezsizden ya da doktoradan geldiyseniz önceki süreniz bu süreye sayılır. Yatay geçiş en geç ikinci yarıyılın sonunda yapılabilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Yatay geçişle geldiyseniz önceki üniversitenizde geçirdiğiniz süre bu süreye sayılır. Yatay geçiş en geç ikinci yarıyılın sonunda yapılabilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Dil puanınız, o dilde öğretim yapan programların başvuru şartını karşılamalı: merkezî sınavdan en az 55 ya da dengi; program daha yükseğini isteyebilir.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Dil puanınız, o dilde öğretim yapan programların başvuru şartını karşılamalı: merkezî sınavdan en az 60 ya da dengi; program daha yükseğini isteyebilir.",
+    "sinif": "b"
   }
 ]

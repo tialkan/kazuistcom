@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { TumAlan, Deger, Duzey, Hucre, Universite } from '../../content/kurum/tipler.ts';
 import { duz, sayiDeseni } from './alanlar.ts';
 import { dosyadan } from './dogrula.ts';
+import { hucreCumleleri } from './duzen.ts';
 import { okunanSayilar } from './kosullar.ts';
 
 export interface Satir {
@@ -292,6 +293,55 @@ export function kesikHatalari(
   if (u.kaynaklar.every((k) => metin(k.id) !== null))
     for (const r of kararlar) if (!kullanilan.has(r)) h.add(`kesik ${r.alan} "${r.bas}": nothing to explain`);
   return [...h];
+}
+
+/** An obligation that sends the reader to another article: what that article says is in a sentence, or why it is not. */
+export interface Gonderme {
+  kaynak: string;
+  madde: string;
+  gonderilen: string[];
+  /** Each of these stands in a cell the obligation is connected to. */
+  cumlede?: string[];
+  neden?: string;
+}
+export const gondermeDosyasi = () =>
+  JSON.parse(readFileSync(new URL('./gondermeler.json', import.meta.url), 'utf8')) as Record<
+    string,
+    Gonderme[]
+  >;
+const GONDERME =
+  /(?<!\d)(\d+)\s*(?:[ıiuü]?n[cç][ıiuü]|[ıiuü]nc[ıiuü])\s+(?:ve\s+\d+\s*\S+\s+)?madde|(?<!\p{L})madde\s+(\d+)/giu;
+export const gonderilenler = (alinti: string): string[] =>
+  [...new Set([...alinti.matchAll(GONDERME)].map((m) => m[1] ?? m[2] ?? ''))].sort();
+
+export function gondermeHatalari(u: Universite, e: Envanter, liste: Gonderme[]): string[] {
+  const h: string[] = [];
+  const kalan = new Set(liste);
+  const kumeler = new Map<string, Satir[]>();
+  for (const s of e.satirlar) {
+    const g = gonderilenler(s.alinti);
+    const k = `${s.kaynak} ${s.parca} -> ${g.join(',')}`;
+    if (g.length > 0) kumeler.set(k, [...(kumeler.get(k) ?? []), s]);
+  }
+  for (const [k, satirlar] of kumeler) {
+    const g = liste.find((x) => `${x.kaynak} ${x.madde} -> ${x.gonderilen.join(',')}` === k);
+    if (!g) {
+      h.push(`${k}: nobody said what the other article decides`);
+      continue;
+    }
+    kalan.delete(g);
+    if (!g.cumlede?.length && !dolu(g.neden)) h.push(`${k}: neither a sentence nor a reason`);
+    const okunan = satirlar
+      .flatMap((s) => s.hucre ?? [])
+      .flatMap((x) => {
+        const [a, d] = x.split('.') as [TumAlan, Duzey];
+        return hucreCumleleri(u.alanlar[a][d]);
+      })
+      .join('\n');
+    for (const c of g.cumlede ?? []) if (!okunan.includes(c)) h.push(`${k}: "${c}" is in no connected cell`);
+  }
+  for (const g of kalan) h.push(`${g.kaynak} ${g.madde} -> ${g.gonderilen.join(',')}: no such reference`);
+  return h;
 }
 
 const KOSUL_KIPI =

@@ -255,10 +255,6 @@
     }
   },
   {
-    "cumle": "Başka programa yatay geçiş için en az bir yarıyıl okumuş, her dersi başarmış, istenen başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
-    "sinif": "c"
-  },
-  {
     "cumle": "Yatay geçiş yaparsanız önceki eğitiminizde kullandığınız süre yeni programınızın süresine sayılır.",
     "sinif": "c"
   },
@@ -290,10 +286,6 @@
         }
       ]
     }
-  },
-  {
-    "cumle": "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersi başarmış, istenen başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
-    "sinif": "c"
   },
   {
     "cumle": "Yatay geçişte başardığınız en fazla iki dersi, enstitü yönetim kurulu kararıyla yeni programınıza taşıyabilirsiniz.",
@@ -839,5 +831,25 @@
     "ardindan": [
       "İzin ya da ek süre için dilekçe ve belgelerinizle, en geç ders ekleme-bırakma süresinin sonuna kadar ana bilim dalınıza başvurmalısınız."
     ]
+  },
+  {
+    "cumle": "Başka programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az C1 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az C1 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Başka programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az B2 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az B2 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "sinif": "c"
+  },
+  {
+    "cumle": "Savunmaya girmek için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
   }
 ]

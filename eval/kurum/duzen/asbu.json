@@ -468,21 +468,84 @@
   },
   {
     "cumle": "Engeliniz sağlık raporuyla kanıtlıysa danışmanınızın ve öğretim elemanının onayıyla dersin gerekleri size göre uyarlanır.",
-    "sinif": "c"
+    "sinif": "c",
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "bas": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmek"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/2",
+          "bas": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi i"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "bas": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğ"
+        }
+      ],
+      "ortak": []
+    }
   },
   {
     "cumle": "Öğretim elemanının onayıyla sınavınızın yeri, süresi ve biçimi de engelinize göre değiştirilebilir.",
     "sinif": "c",
     "ardindan": [
       "Engeliniz sağlık raporuyla kanıtlıysa danışmanınızın ve öğretim elemanının onayıyla dersin gerekleri size göre uyarlanır."
-    ]
+    ],
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "bas": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmek"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/2",
+          "bas": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi i"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "bas": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğ"
+        }
+      ],
+      "ortak": []
+    }
   },
   {
     "cumle": "Uyarlamaya rağmen engeliniz nedeniyle dersin gereklerini yerine getiremiyorsanız, varsa ona eşdeğer başka bir ders alırsınız.",
     "sinif": "c",
     "ardindan": [
       "Öğretim elemanının onayıyla sınavınızın yeri, süresi ve biçimi de engelinize göre değiştirilebilir."
-    ]
+    ],
+    "herYariyil": {
+      "konu": "sinav",
+      "alintilar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "bas": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmek"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/2",
+          "bas": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi i"
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "41/1",
+          "bas": "Öğrenci dersin gereklerini yerine getiremiyor ise, varsa o derse eşdeğ"
+        }
+      ],
+      "ortak": []
+    }
   },
   {
     "cumle": "Başka üniversitelerin doktora derslerinden en fazla iki ders seçebilirsiniz; anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayı gerekir.",
@@ -677,5 +740,13 @@
   {
     "cumle": "Dondurmak yerine kaydınızı sildirirseniz ödediğiniz ücret iade edilmez; dönmek için programa yeniden başvurur, kabul koşullarına göre değerlendirilirsiniz.",
     "sinif": "c"
+  },
+  {
+    "cumle": "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır.",
+    "sinif": "b"
+  },
+  {
+    "cumle": "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
   }
 ]

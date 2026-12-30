@@ -2039,6 +2039,7 @@
             "birimler": null,
             "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde sizi savunma sınavına alır. Teziniz başarısız bulunup düzeltme verilmeden reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
+              "Fen Bilimleri Enstitüsündeyseniz mezuniyet için yayın şartı da vardır; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
               "Tezinizi enstitünün yazım kurallarına göre yazıp savunmadan önce danışmanınıza sunmalısınız.",
               "Tez, danışmanınızın savunulabilir olduğuna ilişkin görüşüyle birlikte enstitüye teslim edilir.",
               "Tezinizi jüri üyelerine geciktirmeden siz iletmelisiniz; dışarıdan gelen üyelere, tercihlerine göre posta ya da e-postayla gönderilir.",
@@ -2046,7 +2047,7 @@
               "Savunmada tezinizi jüri önünde sunar, soruları yanıtlarsınız. Sınav dinleyicilere açıktır ama dinleyiciler soru soramaz.",
               "Jüri kapalı toplanıp salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2121,6 +2122,11 @@
                 "kaynak": "uludag-yonetmelik",
                 "madde": "29/6",
                 "alinti": "Sınavın tamamlanmasından sonra jüri, dinleyicilere kapalı olarak tez hakkında salt çoğunlukla kabul, ret veya düzeltme kararı verir."
+              },
+              {
+                "kaynak": "uludag-fbe-yayin-sarti",
+                "madde": "",
+                "alinti": "yüksek lisans programı öğrencileri için a, b, c veya g maddelerinden en az birinin"
               }
             ]
           }

@@ -2137,7 +2137,8 @@
       "kosullar": [
         "Tez yazım kılavuzuna uygun ciltli bir kopyayı ve iki elektronik kopyayı, danışmanınızın kabul yazısıyla birlikte verirsiniz.",
         "Bu koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
-        "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasını teslim ettiğiniz tarihtir."
+        "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasını teslim ettiğiniz tarihtir.",
+        "Mavi ciltli tezinizle birlikte intihal raporunu da yeniden sunmalısınız."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -2150,6 +2151,11 @@
           "kaynak": "itu-yonetmelik",
           "madde": "10/2",
           "alinti": "Mezuniyet tezin sınav jüri komisyonu tarafından imzalı nüshasının teslim edildiği tarihtir."
+        },
+        {
+          "kaynak": "itu-senato-esaslari",
+          "madde": "6",
+          "alinti": "Mavi ciltle beraber intihal raporu tekrar sunulur."
         }
       ]
     },
@@ -2158,7 +2164,8 @@
       "kosullar": [
         "Tez yazım kılavuzuna uygun ciltli bir kopyayı ve iki elektronik kopyayı, danışmanınızın kabul yazısıyla birlikte verirsiniz.",
         "Bu koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
-        "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasını teslim ettiğiniz tarihtir."
+        "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasını teslim ettiğiniz tarihtir.",
+        "Siyah ciltli tezinizle birlikte intihal raporunu da yeniden sunmalısınız."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -2171,6 +2178,11 @@
           "kaynak": "itu-yonetmelik",
           "madde": "24/2",
           "alinti": "Mezuniyet tarihi; tezin sınav jüri komisyonu tarafından imzalı nüshasının teslim edildiği tarihtir."
+        },
+        {
+          "kaynak": "itu-senato-esaslari",
+          "madde": "18",
+          "alinti": "Siyah ciltle beraber intihal raporu tekrar sunulur."
         }
       ]
     },

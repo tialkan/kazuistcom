@@ -375,7 +375,11 @@
   },
   {
     "cumle": "Tezsiz yüksek lisans için bir dönem ek süreniz olur; bu sürenin sonunda başarısız olursanız programla ilişiğiniz kesilir.",
-    "sinif": "a"
+    "sinif": "a",
+    "ardindan": [
+      "Teziniz reddedilirse, kredi yükü ve proje gibi şartları yerine getirmiş olmanız kaydıyla talebinizle tezsiz yüksek lisans diploması alabilirsiniz.",
+      "Teziniz reddedilirse, kredi ve proje gibi şartları sağladıysanız ve alanınızda program açıksa talebinizle tezsiz yüksek lisans diploması alabilirsiniz."
+    ]
   },
   {
     "cumle": "Daha önce geçirdiğiniz süre ile ders, tez ve benzeri konulardaki önceki başarısızlıklarınız sayılmaz.",
@@ -859,5 +863,13 @@
   {
     "cumle": "İki yarıyıl izin alıp ikinci yarıyılda dönmek isterseniz anabilim dalı başkanlığına dilekçeyle başvurmak zorundasınız.",
     "sinif": "b"
+  },
+  {
+    "cumle": "Sağlık sorununuz yüzünden öğrenime devam edemeyeceğiniz raporla belirlenirse enstitüyle ilişiğiniz kesilir.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Savunmaya girebilmek için tez çıktı (yayın) koşullarını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
   }
 ]

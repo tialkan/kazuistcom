@@ -353,7 +353,8 @@
         "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
         "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
         "Teziniz reddedilirse ve dalınızda tezsiz program varsa, isteğinizle onun yükümlülüklerini bir yarıyılda tamamlayıp tezsiz yüksek lisans diploması alabilirsiniz.",
-        "Bu bir yarıyıllık ek sürenin sonunda da başarısız olursanız programla ilişiğiniz kesilir."
+        "Bu bir yarıyıllık ek sürenin sonunda da başarısız olursanız programla ilişiğiniz kesilir.",
+        "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -411,6 +412,11 @@
           "kaynak": "asbu-yonetmelik",
           "madde": "42/1",
           "alinti": "104 üncü ve 105 inci maddelerinde belirtilen mazeret ve hastalık izinleri ile aynı Kanun uyarınca doğum nedeniyle kadın öğrenciye verilen ücretsiz izin ve muvazzaf askerlikte geçen süreler, azamî öğrenim süresine eklenir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "7/2",
+          "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
         }
       ]
     },
@@ -420,7 +426,8 @@
         "Devlet Memurları Kanunundaki mazeret ve hastalık izinleri, doğum nedeniyle ücretsiz izin ve muvazzaf askerlikte geçen süreler azami sürenize eklenir.",
         "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
         "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
-        "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz."
+        "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
+        "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -468,6 +475,11 @@
           "kaynak": "asbu-yonetmelik",
           "madde": "42/1",
           "alinti": "104 üncü ve 105 inci maddelerinde belirtilen mazeret ve hastalık izinleri ile aynı Kanun uyarınca doğum nedeniyle kadın öğrenciye verilen ücretsiz izin ve muvazzaf askerlikte geçen süreler, azamî öğrenim süresine eklenir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "7/2",
+          "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
         }
       ]
     },
@@ -980,7 +992,15 @@
       ]
     },
     "tezIzlemeRaporu.dr asbu-yonetmelik 39/3": {
-      "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir."
+      "ozet": "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir.",
+      "kosullar": ["Tez izleme komitesi raporu süresinde gelmezse başarısız (BŞZ) notu alırsınız."],
+      "dayanaklar": [
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "23/13",
+          "alinti": "Süresinde gelmeyen Tez İzleme Komitesi raporları için başarısız (BŞZ) notu verilir."
+        }
+      ]
     },
     "yayinSarti.yl asbu-yonetmelik 28/4": {
       "ozet": "Tezinizi teslim etmeden önce şunlardan biri yeter: sunulmuş bildiri; dergide yayımlanmış makale, çeviri ya da kitap incelemesi; uluslararası bilimsel kitap ya da bölümü. Yayın kabul yazısı da yeter.",
@@ -1194,7 +1214,8 @@
         "Tezinizi Tez Yazım Kılavuzuna uygun yazıp savunmadan önce danışmanınıza sunarsınız; danışmanınız intihal raporu ve görüşüyle dal başkanlığına verir.",
         "Jüri eksik üyeyle toplanamaz. İlan edilen günde toplanamazsa en geç on beş gün içinde ikinci bir toplantı günü belirlenir.",
         "Jüri ikinci kez de toplanamazsa ne yapılacağına enstitü yönetim kurulu karar verir.",
-        "Jüri sayısından bir fazla tez nüshası enstitüye teslim edilir; bunu kimin yapacağı metinde yazmıyor; enstitünüze sorun."
+        "Jüri sayısından bir fazla tez nüshası enstitüye teslim edilir; bunu kimin yapacağı metinde yazmıyor; enstitünüze sorun.",
+        "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır."
       ],
       "sonuc": "ilisik-kesilir",
       "ortalama": 2.5,
@@ -1253,6 +1274,11 @@
           "kaynak": "asbu-yonetmelik",
           "madde": "28/8",
           "alinti": "İkinci kez toplanamayan jüri konusunda yapılacak işleme Enstitü Yönetim Kurulu karar verir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "28/4",
+          "alinti": "Öğrencinin tez teslim tarihinden önce, kendisinin veya kendisiyle birlikte bir öğretim elemanının yazar olarak yer aldığı anabilim/anasanat dalının uygun göreceği bir kongre, konferans, sempozyum ve benzeri etkinlikte bildiri sunmuş olması veya"
         }
       ]
     },
@@ -1264,7 +1290,8 @@
         "Jüri eksik üyeyle toplanamaz. İlan edilen günde toplanamazsa en geç on beş gün içinde ikinci bir toplantı günü belirlenir.",
         "Jüri ikinci kez de toplanamazsa ne yapılacağına enstitü yönetim kurulu karar verir.",
         "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
-        "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır."
+        "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır.",
+        "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır."
       ],
       "dayanaklar": [
         {
@@ -1311,6 +1338,11 @@
           "kaynak": "asbu-yonetmelik",
           "madde": "39/6",
           "alinti": "İkinci kez toplanamayan jüriler konusunda yapılacak işleme Enstitü Yönetim Kurulu karar verir."
+        },
+        {
+          "kaynak": "asbu-degisiklik-2026-08-01",
+          "madde": "39/1",
+          "alinti": "yayımlamış olması veya yayın kabul yazısı almış olması gerekir"
         }
       ]
     },
@@ -1666,6 +1698,11 @@
       "alan": "seminer",
       "bas": "Ancak öğrencilerin yatay geçiş ve özel öğrencilikte",
       "neden": "İstisna yalnız en az iki yarıyıl ders alma şartı için; seminer koşulunu kaldırmıyor. tezKonusu hücresinde yazılı."
+    },
+    {
+      "alan": "teslimSavunma",
+      "bas": "ilgili anabilim/ana sanat dalının uygun göreceği",
+      "neden": "Cümle yalnız yayın şartının bulunduğunu ve zamanını söylüyor; sayılan seçenekler yayinSarti hücresinde."
     }
   ]
 }

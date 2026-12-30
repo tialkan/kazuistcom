@@ -241,7 +241,7 @@ export function okunanSayilar(s: string): number[] {
   let t = s
     .replace(/\d{1,2}\/\d{1,2}(?:-\p{L}+)?(?=[\s,;)]|$)|\d{1,2}[./]\d{1,2}[./]\d{4}|\d{4}-\d{4}|\dXX/gu, ' ')
     .replace(/\d+[.,]\d+/g, ' ')
-    .replace(/ikinci (?=kez|savunma|sınav|danışman|bir )|ikincide|bu iki(?= )/giu, ' ');
+    .replace(/ikinci (?=kez|savunma|sınav|danışman|bir )|ikincide|bu iki sınav/giu, ' ');
   const bulunan: number[] = [];
   for (let n = 300; n > 1; n--) {
     const d = new RegExp(sayiDeseni(n), 'giu');

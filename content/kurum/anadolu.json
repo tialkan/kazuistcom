@@ -2192,13 +2192,14 @@
             "kosullar": [
               "Güz döneminde tezinizi, bütünleme notlarının son teslim gününe kadar jüri önünde sözlü olarak savunmalısınız.",
               "Savunmaya girebilmeniz için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+              "Mezuniyet için yayın şartı da vardır; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
               "Bahar döneminde tezinizi bütünleme notlarının son teslim gününe kadar teslim etmeli ve en geç bir ay içinde savunmalısınız.",
               "Mücbir sebep varsa enstitü yönetim kurulu savunmanızın bu tarihlerin dışında yapılmasına karar verebilir.",
               "Tezinizi kılavuza göre yazıp danışmanınıza teslim edersiniz; danışmanınız uygunluğunu inceler ve savunulabilir olduğuna ilişkin yazılı görüşle enstitüye verir.",
               "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır.",
               "İntihal raporunda intihal olasılığı görülürse tez, karar için enstitü yönetim kuruluna gönderilir."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2263,6 +2264,11 @@
                 "kaynak": "anadolu-yonetmelik",
                 "madde": "37/6",
                 "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde belirlenmiş gün ve saatte toplanarak öğrenciyi sınava alır."
+              },
+              {
+                "kaynak": "anadolu-yonetmelik",
+                "madde": "37/13",
+                "alinti": "ilgili anabilim dalında en az bir makalesinin Enstitü Yönetim Kurulu tarafından belirlenmiş olan endekslerde taranan hakemli dergilerden birinde yayımlanması veya yayımlanmak üzere kabul edilmiş olması gerekir"
               }
             ]
           }
@@ -2278,13 +2284,14 @@
             "kosullar": [
               "Güz döneminde tezinizi, bütünleme notlarının son teslim gününe kadar jüri önünde sözlü olarak savunmalısınız.",
               "Savunmaya girebilmeniz için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
+              "Mezuniyet için yayın şartı da vardır; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
               "Bahar döneminde tezinizi bütünleme notlarının son teslim gününe kadar teslim etmeli ve en geç bir ay içinde savunmalısınız.",
               "Mücbir sebep varsa enstitü yönetim kurulu savunmanızın bu tarihlerin dışında yapılmasına karar verebilir.",
               "Tezinizi kılavuza göre yazıp danışmanınıza teslim edersiniz; danışmanınız uygunluğunu inceler ve savunulabilir olduğuna ilişkin yazılı görüşle enstitüye verir.",
               "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır.",
               "İntihal raporunda intihal olasılığı görülürse tez, karar için enstitü yönetim kuruluna gönderilir."
             ],
-            "oncelikli": 3,
+            "oncelikli": 4,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2349,6 +2356,11 @@
                 "kaynak": "anadolu-yonetmelik",
                 "madde": "37/6",
                 "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde belirlenmiş gün ve saatte toplanarak öğrenciyi sınava alır."
+              },
+              {
+                "kaynak": "anadolu-yonetmelik",
+                "madde": "37/13",
+                "alinti": "ilgili anabilim dalında en az bir makalesinin Enstitü Yönetim Kurulu tarafından belirlenmiş olan endekslerde taranan hakemli dergilerden birinde yayımlanması veya yayımlanmak üzere kabul edilmiş olması gerekir"
               }
             ]
           }

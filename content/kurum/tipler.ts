@@ -60,8 +60,8 @@ export interface Deger {
    */
   kosullar?: string[];
   /**
-   * How many of `kosullar`, from the first, must be seen at a glance: missing one ends the enrolment or costs a right.
-   * Usually at most three; the data say so when a rule has more. Given whenever `kosullar` is, 0 when none is of that
+   * How many of `kosullar`, from the first, must be seen at a glance: up to the last one whose neglect ends the enrolment
+   * or costs a right. A lighter one can stand among them because it explains the one before it. Usually at most three. Given whenever `kosullar` is, 0 when none is of that
    * weight. After them come dates and applications, then the rest.
    */
   oncelikli?: number;

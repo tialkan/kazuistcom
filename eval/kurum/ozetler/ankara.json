@@ -1305,7 +1305,8 @@
         "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
         "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
         "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz.",
-        "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız."
+        "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
+        "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1353,6 +1354,26 @@
           "kaynak": "ankara-yonetmelik",
           "madde": "24/6",
           "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasında 41 inci maddeye göre işlem yapılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Sınav jürisi, öğrencinin yazılı ve sözlü sınavlardaki başarı durumunu değerlendirerek öğrencinin başarılı veya başarısız olduğuna oy çokluğu ile karar verir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "alinti": "doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/5",
+          "alinti": "75-79 B3"
         }
       ],
       "gerekce": {
@@ -1367,7 +1388,8 @@
         "Geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız. Haklı mazeretiniz kabul edilirse mazeret sınavı hakkı verilebilir.",
         "Başarısız olduğunuz bölümden bir sonraki yarıyılda yeniden sınava alınırsınız; yazılıyı geçtiyseniz doğrudan sözlüye girersiniz.",
         "Bir eğitim-öğretim yılında en çok iki kez sınava girebilirsiniz.",
-        "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız."
+        "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmayan ek dersler isteyebilir; enstitünün belirlediği bu dersleri başarmak zorundasınız.",
+        "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1410,6 +1432,26 @@
           "kaynak": "ankara-yonetmelik",
           "madde": "24/6",
           "alinti": "Yeterlik sınavı jürisi, yeterlik sınavını başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam kredi miktarının üçte birini geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Öğrenci, ilgili enstitü kararıyla belirlenecek dersleri başarmak zorundadır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasında 41 inci maddeye göre işlem yapılır."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "24/4",
+          "alinti": "Sınav jürisi, öğrencinin yazılı ve sözlü sınavlardaki başarı durumunu değerlendirerek öğrencinin başarılı veya başarısız olduğuna oy çokluğu ile karar verir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/2",
+          "alinti": "doktora programında ise B3 ve yukarısında yer alan notlar başarılı, C1 ve aşağısında yer alan notlar başarısız olarak değerlendirilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "41/5",
+          "alinti": "75-79 B3"
         }
       ],
       "gerekce": {
@@ -1758,12 +1800,13 @@
       "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ilişiğiniz kesilir.",
       "kosullar": [
         "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
-        "2025-2026'da ya da sonra kaydolduysanız savunmadan önce tezinizin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
+        "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
         "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
         "Jüri üyeleri tezinizde intihal saptarsa raporlar, karar verilmesi için enstitü yönetim kuruluna gönderilir.",
         "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun.",
         "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız. Anasanat dalındaysanız özgün çalışmanızı da jüri önünde ve halka açık olarak sunarsınız.",
-        "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir."
+        "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir.",
+        "Üniversite içinden ya da dışından üye katılmadığı için jüri toplanamazsa on beş gün içinde yeni savunma tarihi belirlenir."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1806,6 +1849,11 @@
           "kaynak": "ankara-yonetmelik",
           "madde": "41/6-c",
           "alinti": "Yarıyıl sonu, yeterlik, tez ve benzeri sınavlara girmeyen öğrencilere Senatonun belirlediği ve enstitü yönetim kurulu tarafından kabul edilen haklı ve geçerli mazeretleri nedeniyle mazeret sınav hakkı verilebilir."
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "16/3",
+          "alinti": "Üniversite içinden en az bir ve Üniversite dışından en az bir jüri üyesinin katılımının sağlanamaması durumunda jüri toplanamaz ve on beş gün içerisinde yeni bir savunma tarihi belirlenir."
         }
       ],
       "gerekce": {
@@ -1816,13 +1864,13 @@
       "ozet": "Jüri, tezi teslim aldıktan sonra en geç bir ay içinde toplanıp sizi savunmaya alır. Teziniz reddedilirse ilişiğiniz kesilir.",
       "kosullar": [
         "Tezinizin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
-        "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
-        "2025-2026'da ya da sonra kaydolduysanız savunmadan önce tezinizin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz.",
+        "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü savunmalısınız: önce sunar, sonra soruları yanıtlarsınız.",
+        "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
         "Danışmanınız tezin yazım kurallarına uygun ve savunulabilir olduğuna yazılı görüş vermeli, bunu intihal raporu ve jüri önerisiyle enstitüye göndermelidir.",
         "Jüri üyeleri tezinizde intihal saptarsa raporlar, karar verilmesi için enstitü yönetim kuruluna gönderilir.",
         "2025-2026'dan önce kaydolduysanız teslim, danışman görüşü ve intihal incelemesi kuralları size bu biçimiyle uygulanmaz; enstitünüze sorun.",
-        "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız.",
-        "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir."
+        "Haklı ve geçerli mazeretiniz kabul edilirse giremediğiniz savunma için mazeret sınavı hakkı verilebilir.",
+        "Savunmadan önce yayın şartına da bakın: enstitünüze ve kayıt yılınıza göre değişir, ayrıntısı yayın şartı kartındadır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1870,6 +1918,11 @@
           "kaynak": "ankara-yonetmelik",
           "madde": "27/4",
           "alinti": "(4) Öğrencinin tezinin sonuçlanabilmesi için en az üç tez izleme komitesi raporu sunulması gerekir"
+        },
+        {
+          "kaynak": "ankara-yonetmelik",
+          "madde": "27/2-a",
+          "alinti": "yayımlandığı yıl Web of Science (All Databases) veya Scopus kapsamındaki dergilerde tez çalışmasından üretilen veya doktora eğitimi alınan alanda hazırlanan bir özgün araştırma/derleme makalesinin veya TR-Dizinde taranan dergilerde iki özgün araştırma/derleme makalesinin yayımlanmış olması gerekir."
         }
       ],
       "gerekce": {

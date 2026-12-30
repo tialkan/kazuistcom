@@ -2285,7 +2285,7 @@
       "tur": "yapamaz",
       "ne": "Bir diplomanın zorunluluğu olarak alınmış ve diploma verilirken kullanılmış dersleri muafiyet için kullanamazsınız.",
       "alinti": "Bir diplomanın zorunluluğu olarak alınmış ve diploma verilişinde kullanılmış dersler muafiyet için kullanılamaz.",
-      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+      "hucre": ["dersSayisi.dr", "dersSayisi.yl", "kredi.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2478,7 +2478,7 @@
       "tur": "sonuc",
       "ne": "Yazılı ve sözlü yeterlik sınavlarının ağırlıkları ile not hesabını Senato belirler; bu metinde yazmıyor.",
       "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasındaki kurallar Enstitü Yönetim Kurulunun önerisi ile Senatoca belirlenir.",
-      "gosterilmiyor": "Senato kararına gönderme: ağırlıkları metin yazmıyor, öğrenciye söylenecek bir sayı yok"
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2517,7 +2517,7 @@
       "ne": "Ders muafiyeti talebiniz programa kaydolduğunuz ilk yarıyılın başında, koordinatör önerisi ve Enstitü Yönetim Kurulu kararıyla sonuçlandırılır.",
       "sure": "programa kaydolunan ilk yarıyılın başında",
       "alinti": "Öğrencilerin ders muafiyet talepleri programa kaydoldukları ilk yarıyılın başında ilgili anabilim/anasanat dalı koordinatörü önerisi ve Enstitü Yönetim Kurulu kararı ile sonuçlandırılır.",
-      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+      "hucre": ["dersSayisi.dr", "kredi.drl", "dersSayisi.yl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2526,7 +2526,7 @@
       "tur": "sonuc",
       "ne": "Muaf tutulan derslerin ulusal kredisi programın toplam ulusal kredisinin en fazla %50’si olabilir.",
       "alinti": "Muaf tutulan derslerin ulusal kredilerinin toplamı başvurulan programın toplam ulusal kredisinin en fazla %50’si kadar olabilir.",
-      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+      "hucre": ["dersSayisi.dr", "kredi.drl", "dersSayisi.yl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2535,7 +2535,7 @@
       "tur": "yapmali",
       "ne": "Muafiyet için uygun bulunan derslerin ağırlıklı ortalaması 4,00 üzerinden en az 3,00 olmalıdır.",
       "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin ağırlıklı not ortalaması 4,00 üzerinden 3,00’ten, doktora programlarında 4,00 üzerinden 3,50’den az olamaz.",
-      "hucre": ["kredi.yl"]
+      "hucre": ["dersSayisi.yl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2544,7 +2544,7 @@
       "tur": "yapmali",
       "ne": "Muafiyet için uygun bulunan derslerin ağırlıklı ortalaması 4,00 üzerinden en az 3,50 olmalıdır.",
       "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin ağırlıklı not ortalaması 4,00 üzerinden 3,00’ten, doktora programlarında 4,00 üzerinden 3,50’den az olamaz.",
-      "hucre": ["kredi.dr", "kredi.drl"]
+      "hucre": ["dersSayisi.dr", "kredi.drl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2553,7 +2553,7 @@
       "tur": "yapmali",
       "ne": "Muafiyet için uygun bulunan bütün derslerin harf notu en az C veya eşdeğeri olmalıdır.",
       "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az C veya eşdeğeri, doktora programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az B veya eşdeğeri olmalıdır.",
-      "hucre": ["kredi.yl"]
+      "hucre": ["dersSayisi.yl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2562,7 +2562,7 @@
       "tur": "yapmali",
       "ne": "Muafiyet için uygun bulunan bütün derslerin harf notu en az B veya eşdeğeri olmalıdır.",
       "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az C veya eşdeğeri, doktora programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az B veya eşdeğeri olmalıdır.",
-      "hucre": ["kredi.dr", "kredi.drl"]
+      "hucre": ["dersSayisi.dr", "kredi.drl"]
     }
   ]
 }

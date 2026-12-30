@@ -1585,7 +1585,7 @@
       "ne": "İntihal raporunu mavi ciltle birlikte yeniden sunarsınız.",
       "sure": "mavi cilt tesliminde",
       "alinti": "Mavi ciltle beraber intihal raporu tekrar sunulur.",
-      "hucre": ["benzerlik.yl"]
+      "hucre": ["benzerlik.yl", "savunmaSonrasi.yl"]
     },
     {
       "kaynak": "itu-senato-esaslari",
@@ -2268,7 +2268,7 @@
       "ne": "İntihal raporunu siyah ciltle birlikte yeniden sunarsınız.",
       "sure": "siyah cilt tesliminde",
       "alinti": "Siyah ciltle beraber intihal raporu tekrar sunulur.",
-      "hucre": ["benzerlik.dr", "benzerlik.drl"]
+      "hucre": ["benzerlik.dr", "benzerlik.drl", "savunmaSonrasi.dr", "savunmaSonrasi.drl"]
     },
     {
       "kaynak": "itu-senato-esaslari",

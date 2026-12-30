@@ -93,11 +93,6 @@
             "katman": "universite",
             "birimler": null,
             "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyıl sonuna kadar başarıyla tamamlamaz ya da uygulama esaslarındaki başarı koşullarını yerine getirmezseniz ilişiğiniz kesilir.",
-            "kosullar": [
-              "Engelinizi sağlık raporuyla belgelediyseniz dersin ve sınavın size göre uyarlanmasını isteyebilirsiniz; öğretim elemanı, ders için danışmanınız da onaylar.",
-              "Azami süreniz yarılandıysa, tez öneriniz kabul edildiyse, disiplin cezanız ya da geçemediğiniz ders varsa yatay geçiş yapamazsınız; en az bir yarıyıl bitmeli."
-            ],
-            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -112,31 +107,6 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "8/2",
                 "alinti": "(2) Dört yarıyıl sonunda öğretim planında yer alan kredili derslerini ve seminer dersini başarıyla tamamlayamayan veya bu süre içerisinde bu uygulama esaslarında yer alan başarı koşullarını/ölçütlerini yerine getiremeyen; azami süreler içerisinde ise tez çalışmasında başarısız olan veya tez savunmasına girmeyen öğrencinin Üniversite ile ilişiği kesilir."
-              },
-              {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "28/1",
-                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
-              },
-              {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "28/2",
-                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
-              },
-              {
-                "kaynak": "atauni-uygulama-esaslari",
-                "madde": "35/4",
-                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış"
-              },
-              {
-                "kaynak": "atauni-uygulama-esaslari",
-                "madde": "35/2",
-                "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar."
-              },
-              {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "14/1",
-                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış"
               }
             ]
           }
@@ -149,10 +119,6 @@
             "katman": "universite",
             "birimler": null,
             "ozet": "Kredili derslerinizi en çok dört yarıyılda başarıyla tamamlamalısınız. Derslerinizi bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Engelinizi sağlık raporuyla belgelediyseniz dersin ve sınavın size göre uyarlanmasını isteyebilirsiniz; öğretim elemanı, ders için danışmanınız da onaylar."
-            ],
-            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -172,16 +138,6 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "18/2",
                 "alinti": "Bu sürede kredili derslerini başarıyla tamamlayamayan öğrencinin ilgili Enstitü ile ilişiği kesilir."
-              },
-              {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "28/1",
-                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
-              },
-              {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "28/2",
-                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
               }
             ]
           }
@@ -195,7 +151,6 @@
             "birimler": null,
             "ozet": "Kredili derslerinizi en çok altı yarıyılda başarıyla tamamlamalısınız. Derslerinizi bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
             "kosullar": [
-              "Engelinizi sağlık raporuyla belgelediyseniz dersin ve sınavın size göre uyarlanmasını isteyebilirsiniz; öğretim elemanı, ders için danışmanınız da onaylar.",
               "En az yedi dersinizi ve seminerinizi başardıysanız, uygulama esaslarındaki şartları sağlayarak yüksek lisans programına geçebilirsiniz."
             ],
             "oncelikli": 0,
@@ -220,16 +175,6 @@
                 "alinti": "Bu sürede kredili derslerini başarıyla tamamlayamayan öğrencinin ilgili Enstitü ile ilişiği kesilir."
               },
               {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "28/1",
-                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
-              },
-              {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "28/2",
-                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
-              },
-              {
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "20/7",
                 "alinti": "(7) Lisans derecesi ile doktora programına kabul edilmiş ve en az yedi dersi ile semineri başarı ile tamamlamış bir öğrenci bu uygulama esaslarında belirtilen şartları sağlaması şartıyla yüksek lisans programına geçebilir."
@@ -250,7 +195,9 @@
             "kosullar": [
               "Yabancı uyrukluysanız ya da lisansın tamamını yurt dışında okuduysanız, YÖK denkliğiniz kabul edilmez veya kurallara aykırı çıkarsa ilişiğiniz kesilir.",
               "Programınızda yabancı dil hazırlığı zorunluysa ve muaf değilseniz hazırlığa kaydolup devam etmelisiniz; o sırada ders, seminer ve tez yürütemezsiniz.",
-              "Yabancı uyrukluysanız ve B2 belgesiyle Türkçe hazırlığından şartlı muaf olduysanız, en geç bir öğretim yılı içinde C1 düzeyinde Türkçe belgesi sunmalısınız."
+              "Yabancı uyrukluysanız ve B2 belgesiyle Türkçe hazırlığından şartlı muaf olduysanız, en geç bir öğretim yılı içinde C1 düzeyinde Türkçe belgesi sunmalısınız.",
+              "Yatay geçiş başvurunuzu en geç ders kayıtlarından on gün önce, geçmek istediğiniz enstitünün müdürlüğüne yapmalısınız.",
+              "Azami süreniz yarılandıysa, tez öneriniz kabul edildiyse, disiplin cezanız ya da geçemediğiniz ders varsa yatay geçiş yapamazsınız; en az bir yarıyıl bitmeli."
             ],
             "oncelikli": 1,
             "sayi": 4,
@@ -296,6 +243,31 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "8/1",
                 "alinti": "MADDE 8 - (1) Tezli yüksek lisans programının süresi bilimsel hazırlıkta veya yabancı dil hazırlıkta geçen süre hariç, kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup, program en çok altı yarıyılda tamamlanır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/4",
+                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/2",
+                "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "14/1",
+                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/5",
+                "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "14/3",
+                "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir."
               }
             ]
           }
@@ -311,8 +283,10 @@
             "kosullar": [
               "Yabancı uyrukluysanız ya da lisansın tamamını yurt dışında okuduysanız, YÖK denkliğiniz kabul edilmez veya kurallara aykırı çıkarsa ilişiğiniz kesilir.",
               "Yabancı uyrukluysanız ve B2 belgesiyle Türkçe hazırlığından şartlı muaf olduysanız, en geç bir öğretim yılı içinde C1 düzeyinde Türkçe belgesi sunmalısınız.",
+              "Yatay geçiş başvurunuzu en geç ders kayıtlarından on gün önce, geçmek istediğiniz enstitünün müdürlüğüne yapmalısınız.",
               "Yabancı dil hazırlığındayken ders, seminer ve tez yürütemezsiniz; bu sürenin doktora sürenizden sayılıp sayılmadığı yazmıyor. Enstitünüze sorun.",
-              "Tıpta uzmanlık eğitimi verilen programlarda doktorayı, tıpta uzmanlığın en kısa süresinden önce bitiremezsiniz."
+              "Tıpta uzmanlık eğitimi verilen programlarda doktorayı, tıpta uzmanlığın en kısa süresinden önce bitiremezsiniz.",
+              "Azami süreniz yarılandıysa, tez öneriniz kabul edildiyse, disiplin cezanız ya da geçemediğiniz ders varsa yatay geçiş yapamazsınız; en az bir yarıyıl bitmeli."
             ],
             "oncelikli": 1,
             "sayi": 8,
@@ -358,6 +332,31 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "18/1",
                 "alinti": "MADDE 18 - (1) Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/4",
+                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/2",
+                "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "14/1",
+                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/5",
+                "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "14/3",
+                "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir."
               }
             ]
           }
@@ -373,8 +372,10 @@
             "kosullar": [
               "Yabancı uyrukluysanız ya da lisansın tamamını yurt dışında okuduysanız, YÖK denkliğiniz kabul edilmez veya kurallara aykırı çıkarsa ilişiğiniz kesilir.",
               "Yabancı uyrukluysanız ve B2 belgesiyle Türkçe hazırlığından şartlı muaf olduysanız, en geç bir öğretim yılı içinde C1 düzeyinde Türkçe belgesi sunmalısınız.",
+              "Yatay geçiş başvurunuzu en geç ders kayıtlarından on gün önce, geçmek istediğiniz enstitünün müdürlüğüne yapmalısınız.",
               "Yabancı dil hazırlığındayken ders, seminer ve tez yürütemezsiniz; bu sürenin doktora sürenizden sayılıp sayılmadığı yazmıyor. Enstitünüze sorun.",
-              "Tıpta uzmanlık eğitimi verilen programlarda doktorayı, tıpta uzmanlığın en kısa süresinden önce bitiremezsiniz."
+              "Tıpta uzmanlık eğitimi verilen programlarda doktorayı, tıpta uzmanlığın en kısa süresinden önce bitiremezsiniz.",
+              "Azami süreniz yarılandıysa, tez öneriniz kabul edildiyse, disiplin cezanız ya da geçemediğiniz ders varsa yatay geçiş yapamazsınız; en az bir yarıyıl bitmeli."
             ],
             "oncelikli": 1,
             "sayi": 10,
@@ -420,6 +421,31 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "18/1",
                 "alinti": "MADDE 18 - (1) Doktora programı, bilimsel hazırlıkta geçen süre hariç tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/4",
+                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/2",
+                "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "14/1",
+                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış"
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "35/5",
+                "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "14/3",
+                "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir."
               }
             ]
           }
@@ -553,8 +579,7 @@
               "Yabancı uyrukluysanız ve Türkçe hazırlığından muaf değilseniz, Türkçe için tanınan bir öğretim yılı bu süreden sayılmaz.",
               "Bilimsel hazırlıktaki dersler (en az 12, en çok 30 kredi) program derslerinizin yerine geçmez; kurul onayıyla program dersi de alabilirsiniz.",
               "2016-2017 öğretim yılından önce kaydolduysanız eski yönetmeliğe bağlısınız; ders ve tez dönemi azami süreleriniz 2016-2017 güz yarıyılından başlar.",
-              "Hazırlık sınıfı hariç on yarıyıl süren bir lisans programını bitirdiyseniz yüksek lisans derecesine sahip sayılırsınız.",
-              "Azami süreniz yarılandıysa, tez öneriniz kabul edildiyse, disiplin cezanız ya da geçemediğiniz ders varsa yatay geçiş yapamazsınız; en az bir yarıyıl bitmeli."
+              "Hazırlık sınıfı hariç on yarıyıl süren bir lisans programını bitirdiyseniz yüksek lisans derecesine sahip sayılırsınız."
             ],
             "oncelikli": 1,
             "sayi": 12,
@@ -641,21 +666,6 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "17/2",
                 "alinti": "(2) Hazırlık sınıfları hariç, on yarıyıl süreli lisans eğitimi alanlar yüksek lisans derecesine sahip sayılır."
-              },
-              {
-                "kaynak": "atauni-uygulama-esaslari",
-                "madde": "35/4",
-                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış"
-              },
-              {
-                "kaynak": "atauni-uygulama-esaslari",
-                "madde": "35/2",
-                "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar."
-              },
-              {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "14/1",
-                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış"
               }
             ]
           }
@@ -675,8 +685,7 @@
               "Yabancı uyrukluysanız ve Türkçe hazırlığından muaf değilseniz, Türkçe için tanınan bir öğretim yılı bu süreden sayılmaz.",
               "Bilimsel hazırlıktaki dersler (en az 12, en çok 30 kredi) program derslerinizin yerine geçmez; kurul onayıyla program dersi de alabilirsiniz.",
               "2016-2017 öğretim yılından önce kaydolduysanız eski yönetmeliğe bağlısınız; ders ve tez dönemi azami süreleriniz 2016-2017 güz yarıyılından başlar.",
-              "Ders ya da tezinizi süresinde bitiremez veya tezde kalırsanız, kredi, proje gibi şartları sağladıysanız tezsiz yüksek lisans diploması isteyebilirsiniz.",
-              "Azami süreniz yarılandıysa, tez öneriniz kabul edildiyse, disiplin cezanız ya da geçemediğiniz ders varsa yatay geçiş yapamazsınız; en az bir yarıyıl bitmeli."
+              "Ders ya da tezinizi süresinde bitiremez veya tezde kalırsanız, kredi, proje gibi şartları sağladıysanız tezsiz yüksek lisans diploması isteyebilirsiniz."
             ],
             "oncelikli": 1,
             "sayi": 14,
@@ -768,21 +777,6 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "23/7",
                 "alinti": "Lisans derecesi ile doktoraya kabul edilmiş olanlardan tezde başarılı olamayanlar için talepleri hâlinde bu uygulama esasları hükümlerine göre tezsiz yüksek lisans diploması verilir."
-              },
-              {
-                "kaynak": "atauni-uygulama-esaslari",
-                "madde": "35/4",
-                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış"
-              },
-              {
-                "kaynak": "atauni-uygulama-esaslari",
-                "madde": "35/2",
-                "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar."
-              },
-              {
-                "kaynak": "atauni-yonetmelik",
-                "madde": "14/1",
-                "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış"
               }
             ]
           }
@@ -1407,9 +1401,7 @@
             "ozet": "Toplam en az 21 kredilik ders almalısınız; seminer ve tez çalışması kredisizdir.",
             "kosullar": [
               "Bir yarıyılda, uzmanlık alan dersi hariç, en çok on beş kredi saatlik ders alabilirsiniz.",
-              "Uzmanlık alan dersi danışmanınız atanınca başlar ve öğreniminiz bitene kadar sürer; krediye ve ders sayısına katılmaz, yalnız AKTS'ye sayılır.",
-              "Derslerinizin en çok ikisini (ya da 12 AKTS'sini) lisans derslerinden seçebilirsiniz; bu dersleri lisansta almamış olmanız şarttır.",
-              "Başka üniversiteden en çok iki yüksek lisans dersiniz (ya da 12 AKTS) zorunlu krediye sayılır; enstitü yönetim kurulunun onayı gerekir."
+              "Uzmanlık alan dersi danışmanınız atanınca başlar ve öğreniminiz bitene kadar sürer; krediye ve ders sayısına katılmaz, yalnız AKTS'ye sayılır."
             ],
             "oncelikli": 0,
             "sayi": 21,
@@ -1445,16 +1437,6 @@
                 "kaynak": "atauni-yonetmelik",
                 "madde": "7/7",
                 "alinti": "(7) Uzmanlık alan dersi, kredi hesaplanmasında ve asgari ders sayısında dikkate alınmaz, bu dersler AKTS hesabında dikkate alınır."
-              },
-              {
-                "kaynak": "atauni-uygulama-esaslari",
-                "madde": "7/3",
-                "alinti": "(3) Öğrencinin alacağı derslerin en fazla ikisi (veya en fazla 12 AKTS), lisans öğrenimi sırasında alınmamış olması kaydıyla, lisans derslerinden seçilebilir."
-              },
-              {
-                "kaynak": "atauni-uygulama-esaslari",
-                "madde": "7/3",
-                "alinti": "Ayrıca enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarından alınan yüksek lisans derslerinden en fazla iki ders (veya en fazla 12 AKTS) zorunlu krediye sayılır.(2)"
               }
             ]
           }
@@ -1599,7 +1581,9 @@
               "Önceki lisansüstü derslerinizi saydırmak için, ders kaydı yaptırdığınız yarıyılın ikinci haftasının sonuna kadar enstitüye dilekçe vermelisiniz.",
               "Dilekçeye not dökümünüzü ve onaylı ders içeriklerini eklemelisiniz; karar çıkana kadar muafiyet istediğiniz derslere devam edersiniz.",
               "Dersin sayılması için notunuz en az CC ya da karşılığı olmalıdır; yalnız başarılı/başarısız diye değerlendirilen derslerde bu sınır aranmaz.",
-              "Derslerinizi, enstitü yönetim kurulunun onayladığı dersler arasından danışmanınızla birlikte seçersiniz."
+              "Derslerinizi, enstitü yönetim kurulunun onayladığı dersler arasından danışmanınızla birlikte seçersiniz.",
+              "Derslerinizin en çok ikisini (ya da 12 AKTS'sini) lisans derslerinden seçebilirsiniz; bu dersleri lisansta almamış olmanız şarttır.",
+              "Başka üniversiteden en çok iki yüksek lisans dersiniz (ya da 12 AKTS) zorunlu krediye sayılır; enstitü yönetim kurulunun onayı gerekir."
             ],
             "oncelikli": 0,
             "sayi": 7,
@@ -1665,6 +1649,16 @@
                 "kaynak": "atauni-yonetmelik",
                 "madde": "27/3",
                 "alinti": "(3) Diğer lisansüstü programlardan alınan derslerin muaf olarak sayılabilmesi için; muafiyet talebinde bulunulan dersin/derslerin başarı notunun, bu Yönetmeliğin 22 nci maddesinde belirlenen harf notlarından yüksek lisans için en az CC harf notu veya karşılığı, doktora için en az CB harf notu veya karşılığı olması gerekir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "7/3",
+                "alinti": "(3) Öğrencinin alacağı derslerin en fazla ikisi (veya en fazla 12 AKTS), lisans öğrenimi sırasında alınmamış olması kaydıyla, lisans derslerinden seçilebilir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "7/3",
+                "alinti": "Ayrıca enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarından alınan yüksek lisans derslerinden en fazla iki ders (veya en fazla 12 AKTS) zorunlu krediye sayılır.(2)"
               }
             ]
           }
@@ -2633,8 +2627,8 @@
             "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanır ve sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "Tezinizin sonuçlanması için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
-              "Jürinizin atanabilmesi için teziniz, sizin ya da danışmanınızın yürüttüğü, bir fon kuruluşunca desteklenen araştırma projesi kapsamında olmalıdır.",
-              "Savunmaya girmeden önce bu projede en az 6 ay görev almış olmanız şarttır.",
+              "Jüri atanması için teziniz, sizin ya da danışmanınızın fon destekli araştırma projesi kapsamında olmalı; savunmadan önce o projede en az 6 ay görev almalısınız.",
+              "Savunmadan önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
               "Savunmadan önce tamamladığınız tezi danışmanınıza sunmalısınız; danışmanınız \"savunulabilir\" görüşüyle tezi enstitüye teslim eder.",
               "Tezinizi enstitünün yazım kurallarına göre yazmalı ve istenen sayıda nüshayı danışmanınıza vermelisiniz. Sayı metinde yazmıyor; enstitünüze sorun.",
               "Teziniz bilime yenilik getirmeli, yeni bir yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
@@ -2706,6 +2700,11 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "16/6",
                 "alinti": "(6) Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/8",
+                "alinti": "01 Ocak 2025 tarihinden itibaren tez savunmasına girecek doktora öğrencilerinin Üniversite Senatosu’nun 24.10.2024 tarih ve 24/115 sayılı Senato Kararıyla belirlenen yayın yapma şartını yerine getirmesi gerekir"
               }
             ]
           }
@@ -2720,8 +2719,8 @@
             "ozet": "Jüri, tez kendisine teslim edildikten sonra en geç bir ay içinde toplanır ve sizi savunmaya alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "Tezinizin sonuçlanması için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
-              "Jürinizin atanabilmesi için teziniz, sizin ya da danışmanınızın yürüttüğü, bir fon kuruluşunca desteklenen araştırma projesi kapsamında olmalıdır.",
-              "Savunmaya girmeden önce bu projede en az 6 ay görev almış olmanız şarttır.",
+              "Jüri atanması için teziniz, sizin ya da danışmanınızın fon destekli araştırma projesi kapsamında olmalı; savunmadan önce o projede en az 6 ay görev almalısınız.",
+              "Savunmadan önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
               "Savunmadan önce tamamladığınız tezi danışmanınıza sunmalısınız; danışmanınız \"savunulabilir\" görüşüyle tezi enstitüye teslim eder.",
               "Tezinizi enstitünün yazım kurallarına göre yazmalı ve istenen sayıda nüshayı danışmanınıza vermelisiniz. Sayı metinde yazmıyor; enstitünüze sorun.",
               "Teziniz bilime yenilik getirmeli, yeni bir yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
@@ -2793,6 +2792,11 @@
                 "kaynak": "atauni-uygulama-esaslari",
                 "madde": "16/6",
                 "alinti": "(6) Doktora çalışması sonunda hazırlanacak tezin, bilime yenilik getirme, yeni bir bilimsel yöntem geliştirme, bilinen bir yöntemi yeni bir alana uygulama niteliklerinden en az birini yerine getirmesi gerekir."
+              },
+              {
+                "kaynak": "atauni-uygulama-esaslari",
+                "madde": "23/8",
+                "alinti": "01 Ocak 2025 tarihinden itibaren tez savunmasına girecek doktora öğrencilerinin Üniversite Senatosu’nun 24.10.2024 tarih ve 24/115 sayılı Senato Kararıyla belirlenen yayın yapma şartını yerine getirmesi gerekir"
               }
             ]
           }
@@ -3609,7 +3613,8 @@
             "birimler": null,
             "ozet": "Ara sınavı ya da bütünlemeyi kabul edilen bir mazeretle kaçırırsanız mazeret sınavına girersiniz; kısa sınavlarda ve yarıyıl sonu sınavında bu hak yoktur.",
             "kosullar": [
-              "Sınav sonucunuza, ilanından sonra en geç üç iş günü içinde enstitüye dilekçe vererek itiraz edebilirsiniz; yalnız maddi hata olup olmadığına bakılır."
+              "Sınav sonucunuza, ilanından sonra en geç üç iş günü içinde enstitüye dilekçe vererek itiraz edebilirsiniz; yalnız maddi hata olup olmadığına bakılır.",
+              "Engelinizi sağlık raporuyla belgelediyseniz dersin ve sınavın size göre uyarlanmasını isteyebilirsiniz; öğretim elemanı, ders için danışmanınız da onaylar."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -3640,6 +3645,16 @@
                 "kaynak": "atauni-degisiklik-2026-04-11",
                 "madde": "26/2",
                 "alinti": "MADDE 10- Aynı Yönetmeliğin 26 ncı maddesinin birinci fıkrası aşağıdaki şekilde değiştirilmiş ve aynı maddenin ikinci fıkrasında yer alan “beş iş günü” ibaresi “üç iş günü” şeklinde değiştirilmiştir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "28/1",
+                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "28/2",
+                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
               }
             ]
           },
@@ -3778,7 +3793,8 @@
             "birimler": null,
             "ozet": "Ara sınavı ya da bütünlemeyi kabul edilen bir mazeretle kaçırırsanız mazeret sınavına girersiniz; kısa sınavlarda ve yarıyıl sonu sınavında bu hak yoktur.",
             "kosullar": [
-              "Sınav sonucunuza, ilanından sonra en geç üç iş günü içinde enstitüye dilekçe vererek itiraz edebilirsiniz; yalnız maddi hata olup olmadığına bakılır."
+              "Sınav sonucunuza, ilanından sonra en geç üç iş günü içinde enstitüye dilekçe vererek itiraz edebilirsiniz; yalnız maddi hata olup olmadığına bakılır.",
+              "Engelinizi sağlık raporuyla belgelediyseniz dersin ve sınavın size göre uyarlanmasını isteyebilirsiniz; öğretim elemanı, ders için danışmanınız da onaylar."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -3809,6 +3825,16 @@
                 "kaynak": "atauni-degisiklik-2026-04-11",
                 "madde": "26/2",
                 "alinti": "MADDE 10- Aynı Yönetmeliğin 26 ncı maddesinin birinci fıkrası aşağıdaki şekilde değiştirilmiş ve aynı maddenin ikinci fıkrasında yer alan “beş iş günü” ibaresi “üç iş günü” şeklinde değiştirilmiştir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "28/1",
+                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "28/2",
+                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
               }
             ]
           },
@@ -3947,7 +3973,8 @@
             "birimler": null,
             "ozet": "Ara sınavı ya da bütünlemeyi kabul edilen bir mazeretle kaçırırsanız mazeret sınavına girersiniz; kısa sınavlarda ve yarıyıl sonu sınavında bu hak yoktur.",
             "kosullar": [
-              "Sınav sonucunuza, ilanından sonra en geç üç iş günü içinde enstitüye dilekçe vererek itiraz edebilirsiniz; yalnız maddi hata olup olmadığına bakılır."
+              "Sınav sonucunuza, ilanından sonra en geç üç iş günü içinde enstitüye dilekçe vererek itiraz edebilirsiniz; yalnız maddi hata olup olmadığına bakılır.",
+              "Engelinizi sağlık raporuyla belgelediyseniz dersin ve sınavın size göre uyarlanmasını isteyebilirsiniz; öğretim elemanı, ders için danışmanınız da onaylar."
             ],
             "oncelikli": 0,
             "sayi": null,
@@ -3978,6 +4005,16 @@
                 "kaynak": "atauni-degisiklik-2026-04-11",
                 "madde": "26/2",
                 "alinti": "MADDE 10- Aynı Yönetmeliğin 26 ncı maddesinin birinci fıkrası aşağıdaki şekilde değiştirilmiş ve aynı maddenin ikinci fıkrasında yer alan “beş iş günü” ibaresi “üç iş günü” şeklinde değiştirilmiştir."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "28/1",
+                "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır."
+              },
+              {
+                "kaynak": "atauni-yonetmelik",
+                "madde": "28/2",
+                "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir."
               }
             ]
           },
