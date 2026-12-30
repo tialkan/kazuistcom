@@ -41,8 +41,9 @@ başlayan öğrenci o an ne yapacağını bu yığından kendisi bulmak zorunday
 - Jüri kararı bir dallanmadır: karar yok, kabul, düzeltme, ret. Son aşama yalnız kabulle biter; işaret tek başına yetmez. Düzeltmede
   teslim ve savunma tarihiyle birlikte yeniden açılır, ikinci savunmanın kararı ayrıca sorulur.
 - En uzun süre bu yarıyıl doluyorsa ya da dolduysa ilk iş enstitüye gönderilecek sorudur; öğrenci sorduğunu söyleyince olağan iş döner.
-- İki ekran boyu sınırının tek istisnası ret kararının ekranıdır (375 px'te yaklaşık 1900 px; okunmuş üniversitede kural kartıyla 2550).
-  Bir soru ekranı değildir; sonuç, itiraz ve hazır sorular kapalı kutuya konmaz.
+- İki ekran boyu sınırının istisnası jüri kararının ekranıdır. 375 px'te üniversite seçilmemişken kabul 683, düzeltme 1057, ret 1876 px'tir;
+  retteki sonuç, itiraz ve hazır sorular kapalı kutuya konmaz. Kuralı okunmuş on dokuz üniversitede, karar yazılınca açık gelen kural kartı
+  birincil düğmenin altına eklenir: kabul 1209 ile 2401, düzeltme 1583 ile 2650, ret 2246 ile 3469 px (30 Aralık 2026 ölçümü).
 
 ## Sonuçlar
 

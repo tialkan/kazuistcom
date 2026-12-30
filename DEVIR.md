@@ -2,7 +2,8 @@
 
 - Jüri kararı `juriDurumu(y)`'den okunur (`yok`, `kabul`, `duzeltme`, `ret`, `yeniden`). Son aşamayı yalnız kabul bitirir: bitmiş mi diye
   `y.tamam` yerine `asamaBitti(y, id)` sorulur. Düzeltmeyi `duzeltmeyeBasla` başlatır, karar tarihi olmadan başlamaz.
-- `kazu.yariyil.v1`: yarıyıl sayısının söylendiği gün. Sayı 60 günü geçince ya da tarih hiç yoksa kart bir kez sorar, aynı gün yinelemez.
+- `kazu.yariyil.v1`: yarıyıl sayısının söylendiği gün. Tarih hiç yoksa ya da son söylenmesinin üstünden 60 gün geçmişse kart
+  bir kez sorar; cevapsız kalırsa da 60 gün susar.
   Yalnız cihazda; hesap kopyasına ve yedeğe girmez. Takvim tahmini yoktur.
 - `kazu.kur.v1`: bitmemiş kurulumun yanıtları. Harita çıkınca silinir.
 - Masanın durumu salt okunur (`masa-durumu.ts`); işareti yalnız öğrenci koyar. Masa kodu değişmedi.
