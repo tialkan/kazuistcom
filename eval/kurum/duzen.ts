@@ -329,10 +329,10 @@ export const cokOncelikliBul = (u: Universite, duzen: Cumle[]): CokOnde[] => {
 /** The enrolment ends, a right or a period is lost, an exam is closed, a mark falls, a course of the jury has to be passed: such a condition stands in front. */
 const KAYIP = [
   /[iİ]lişiğiniz (?:\p{L}+ )?kesil|[kK]ayd(?:ınız|ı) silin|dersleriniz silinir/u,
-  /haklarından (?:da )?yararlanama|hakkınızı (?:kaybe|yitir)|yeni hak verilmez|kaybedersiniz/u,
+  /haklarından (?:da )?yararlanama|haklarınızı kullanama|hakkınızı (?:kaybe|yitir)|yeni hak verilmez|kaybedersiniz/u,
   /sınav\p{L}* (?:da )?(?:giremez|alınmaz)|savunamaz|geçersiz sayılır|iptal edilir|kaydınız yenilenmez/u,
-  /(?:FF|U|N \(girmedi\)|harf) (?:olur|notuna dönüşür)|sıfır sayılır|tümünden sorumlu|devamsız kalırsanız/u,
-  /yaptırmazsanız .*öğrenim sürenizden sayılır/u,
+  /(?:FF|U|N \(girmedi\)|harf) (?:olur|olarak işlenir|notuna (?:dönüşür|çevrilir))|sıfır sayılır|tümünden sorumlu|devamsız kalırsanız/u,
+  /(?:yaptırmazsanız|bu sırada|sağlamadan) .*sürenizden sayılır/u,
   /iş günü içinde mazeretinizi|[Mm]azeret belgenizi/u,
   /^Sınavı geçseniz.* (?:başarmak|geçmek) zorundasınız/u,
 ];

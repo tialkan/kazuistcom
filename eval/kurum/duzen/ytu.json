@@ -103,7 +103,7 @@
   },
   {
     "cumle": "Ders notunuz, not girişi bittikten sonra on beş iş günü içinde enstitüye iletilmezse FF olarak işlenir.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "not",
       "alintilar": [
@@ -114,7 +114,11 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Bir dersten geçmek için en az CB (60 puan) almalısınız. Seminer ile bilimsel etik dersinde de sınır budur, ama ikisi ortalamaya girmez.",
+      "Bir dersten geçmek için en az BB (70 puan) almalısınız. Seminer ile bilimsel etik dersinde de sınır budur, ama ikisi ortalamaya girmez."
+    ]
   },
   {
     "cumle": "Programınızın eğitim dili yabancı dilse bütün derslerinizi o dilde almalısınız.",
