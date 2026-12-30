@@ -1,3 +1,13 @@
+## 30 Aralık 2026, tez-danismani: kapanış denetiminin küçük bulguları (tez-danismani/kucukler)
+
+- Yarıyıl adıyla değişen kuralda (`donemSiniri`, `donemGecisi`) gün hesaplanmaz; kartın başında "… başladıysa alttaki metne bakın" yazar.
+- `KuralGorunumu.kayitBelli`: kayıt tarihi cevaplanmış ve kalan bütün metinler o cevaba aitse kart "tarihe göre değişir" demez.
+- Kayıt sorusu notların önünde, kısa düğmelerle durur; ölçülen sekiz haritada 390x844'e sığar.
+- `kosulBol` artık `{acik, kalan, son}` döner; tez aşamasında açık duran hazırlık koşulları `son`dadır ve hep görünür.
+- Süresi geçen düzeltmede yarıyıl sorusu "Şimdi" kartının altına iner. Savunma işaretliyse (teslim süresi) yarıyıl zaten sorulmaz.
+- Ret kartı ulusal ret maddesiyle başlar; üniversitenin metni "Düzeltme kararı da aldıysanız" başlığıyla altındadır. Veride ret için
+  ayrı alan yoktur.
+
 ## 30 Aralık 2026, tez-danismani: üçüncü yürüyüşün on bulgusu (tez-danismani/yuruyus-3)
 
 - Kural verisinde `uygulanir.kime`, `eksikler[].kime` ya da `herYariyil` özeti değişince `kurum-ayrimi.test.ts` düşer. Bu istenen

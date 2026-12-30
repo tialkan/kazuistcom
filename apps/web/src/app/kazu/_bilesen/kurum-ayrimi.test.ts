@@ -4,11 +4,13 @@ import { enstituler, KURALLAR, LISTE } from '../../../../../../content/kurum/ind
 import {
   ayrimTurleri,
   dersKurali,
+  donemSiniri,
   kayitSiniri,
   kesenKosul,
   kosulYerleri,
 } from '../_cekirdek/kurum-ayrimi.ts';
 import {
+  donemGecisi,
   kapaliKonu,
   kayitSinirlari,
   konuSayisi,
@@ -276,6 +278,22 @@ describe('the sentence over a rule that parts the students', () => {
   });
 });
 
+describe('a text that ends with a term', () => {
+  it('is said to be over for a student whose term has begun, where the next text stands below it', () => {
+    const l = HEPSI.filter((x) => donemGecisi(x.g));
+    expect([...new Set(l.map((x) => x.id))]).toEqual(['hacettepe']);
+    for (const { alan, d, g } of l) {
+      expect(donemGecisi(g)).toBe('2026-2027 bahar yarıyılı');
+      const yon = g.degerler.flatMap((x) => (x.uygulanir && donemSiniri(x.uygulanir.kime)?.yon) || []);
+      expect(yon.lastIndexOf('once'), `${alan} ${d}`).toBeLessThan(yon.indexOf('sonra'));
+    }
+    // No day is known, so none is written.
+    expect(K.donemGecisi).toBe('{donem} başladıysa alttaki metne bakın.');
+    expect(donemSiniri('1 Şubat 2027 tarihinden itibaren')).toBeNull();
+    expect(donemSiniri('7.10.2026 tarihinden önce kayıt olan öğrenciler')).toBeNull();
+  });
+});
+
 describe('the date of enrolment, asked once', () => {
   const GUN = '2026-10-07';
   it('is asked about only where a text stands on either side of it', () => {
@@ -318,6 +336,14 @@ describe('the date of enrolment, asked once', () => {
     const cevaplar: KurumBilgisi['kayit'][] = [{ [GUN]: 'emin-degil' }, { '2020-2021': 'once' }];
     for (const kayit of cevaplar) expect(bul('deu', 'azamiSure', 'yl', kayit ? { kayit } : {})).toEqual(g);
   });
+  it('once answered, no rule says that it depends on the date', () => {
+    for (const yon of ['once', 'sonra'] as const)
+      for (const { alan, d } of HEPSI.filter((x) => x.id === 'deu')) {
+        const y = bul('deu', alan, d, { kayit: { [GUN]: yon } });
+        if (y.degerler.length && !y.eksikler.length) expect(ayrimSozu(y), `${alan} ${d}`).toBeNull();
+      }
+    expect(ayrimSozu(bul('deu', 'herYariyil', 'yl', { kayit: { [GUN]: 'emin-degil' } }))).toBe(K.ayrim.kayit);
+  });
   it('no limit is calculated from the answer', () => {
     for (const { alan, d } of HEPSI.filter((x) => x.id === 'deu' && x.alan !== 'herYariyil'))
       for (const birim of ['yariyil', 'ay'] as const)
@@ -354,8 +380,10 @@ describe('the conditions of the longest duration once the courses are finished',
       for (const kisa of [true, false]) {
         const once = kosulBol(v, kisa);
         const tez = kosulBol(v, kisa, true);
-        expect([...tez.acik, ...tez.kalan].sort(), yer).toEqual([...(v.kosullar ?? [])].sort());
-        for (const k of once.acik.filter(kesenKosul)) expect(tez.acik, yer).toContain(k);
+        expect([...tez.acik, ...tez.kalan, ...tez.son].sort(), yer).toEqual([...(v.kosullar ?? [])].sort());
+        for (const k of once.acik.filter(kesenKosul)) expect([...tez.acik, ...tez.son], yer).toContain(k);
+        // Those of the preparatory year stand behind every other one, in sight.
+        expect(tez.acik.join('\n'), yer).not.toMatch(/^Bilimsel hazırlığa alındı/m);
       }
   });
   it.each(['hacettepe', 'deu'])(
@@ -363,8 +391,8 @@ describe('the conditions of the longest duration once the courses are finished',
     (id) => {
       for (const v of bul(id, 'azamiSure', 'yl').degerler) {
         expect(kosulBol(v, true).acik.join()).not.toMatch(/tezsiz/);
-        const { acik } = kosulBol(v, true, true);
-        const yer = (r: RegExp) => acik.findIndex((k) => r.test(k));
+        const { acik, son } = kosulBol(v, true, true);
+        const yer = (r: RegExp) => [...acik, ...son].findIndex((k) => r.test(k));
         expect(yer(/tezsiz.*diploma/)).toBeGreaterThan(-1);
         expect(yer(/tezsiz.*diploma/)).toBeLessThan(yer(/^Bilimsel hazırlığa alındı/));
       }

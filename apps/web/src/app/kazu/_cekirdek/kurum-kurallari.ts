@@ -1,5 +1,12 @@
 import type { Alan, Dayanak, ListeUniversitesi } from '../../../../../../content/kurum/tipler.ts';
-import { dersKurali, kayitSiniri, kesenKosul, kosulYerleri, type KayitCevabi } from './kurum-ayrimi.ts';
+import {
+  donemSiniri,
+  dersKurali,
+  kayitSiniri,
+  kesenKosul,
+  kosulYerleri,
+  type KayitCevabi,
+} from './kurum-ayrimi.ts';
 import type {
   KuralAlani,
   PaketDegeri as Deger,
@@ -111,6 +118,8 @@ export interface KuralGorunumu {
   degerler: readonly Deger[];
   /** Texts for the other side of a date the student has answered about. */
   uygulanmayan?: readonly Deger[];
+  /** Every text left is for the date of enrolment the student has named: nothing depends on it any more. */
+  kayitBelli?: boolean;
   /** For whom the texts say nothing. */
   eksikler: readonly { kime: string; neden: string }[];
   /** Why there is no text to show; null when there is one. */
@@ -149,6 +158,12 @@ const baskasina = (k: KurumBilgisi, kime: string | undefined): boolean => {
   return !!c && c !== 'emin-degil' && c !== s.yon;
 };
 
+/** The student has said that this sentence is about them. */
+const kendisine = (k: KurumBilgisi, kime: string): boolean => {
+  const s = kayitSiniri(kime);
+  return !!s && k.kayit?.[s.sinir] === s.yon;
+};
+
 export function kuralGorunumu(k: KurumBilgisi, alan: KuralAlani, d: Duzey): KuralGorunumu {
   const b = hucre(k, alan, d);
   const h = b?.h;
@@ -156,6 +171,7 @@ export function kuralGorunumu(k: KurumBilgisi, alan: KuralAlani, d: Duzey): Kura
   const degerler = hepsi.filter((x) => !baskasina(k, x.uygulanir?.kime));
   const uygulanmayan = hepsi.filter((x) => baskasina(k, x.uygulanir?.kime));
   const eksikler = h?.durum === 'var' ? (h.eksikler ?? []).filter((x) => !baskasina(k, x.kime)) : [];
+  const ayrilan = degerler.flatMap((x) => (x.uygulanir ? [x.uygulanir.kime] : []));
   const bos = { neden: null, enstituler: [], soz: null, kaynaklar: [] };
   const yok: KuralGorunumu['yok'] = degerler.length
     ? null
@@ -172,6 +188,7 @@ export function kuralGorunumu(k: KurumBilgisi, alan: KuralAlani, d: Duzey): Kura
     alan,
     degerler,
     uygulanmayan,
+    kayitBelli: ayrilan.length > 0 && !eksikler.length && ayrilan.every((x) => kendisine(k, x)),
     eksikler,
     yok,
     ayri: degerler.length && k.enstitu === null ? (b?.baska ?? []) : [],
@@ -203,6 +220,14 @@ export function kayitSinirlari(kurallar: readonly KuralGorunumu[]): string[] {
   return [...new Set(l)];
 }
 
+/** The term with which one text of this rule ends for everybody and another begins; null where none does. */
+export function donemGecisi(g: KuralGorunumu): string | null {
+  const l = g.degerler.flatMap((d) => (d.uygulanir && donemSiniri(d.uygulanir.kime)) || []);
+  return (
+    l.find((x) => x.yon === 'once' && l.some((z) => z.sinir === x.sinir && z.yon === 'sonra'))?.sinir ?? null
+  );
+}
+
 /** How many subjects of every semester a student has: the texts of another date or term repeat them. */
 export function konuSayisi(l: readonly Deger[]): number {
   const n = new Map<string, number>();
@@ -215,19 +240,18 @@ export const kapaliKonu = (d: Deger, dersBitti: boolean): boolean =>
 
 /**
  * The conditions seen at first sight and those behind "the other conditions". None is ever left out. The data put them in
- * order for a student at the beginning; `tezde`, those of the thesis come forward and those of the preparatory year go
- * back, but one that ends the enrolment is never closed by this.
+ * order for a student at the beginning; `tezde`, those of the thesis come forward. Those of the preparatory year that were
+ * in sight go behind all others, the closed ones too, and stay in sight (`son`).
  */
 export function kosulBol(d: Pick<Deger, 'kosullar' | 'oncelikli'>, kisa: boolean, tezde = false) {
   const l = d.kosullar ?? [];
   // Data without `oncelikli`: all open at a question, all closed on the map.
   const n = d.oncelikli ?? (kisa ? 0 : l.length);
-  if (!tezde) return { acik: l.slice(0, n), kalan: l.slice(n) };
+  if (!tezde) return { acik: l.slice(0, n), kalan: l.slice(n), son: [] };
   const yer = kosulYerleri(l);
-  const once = l.filter((k, i) => yer[i] === 'tez' || (i < n && yer[i] === null));
-  const sonra = l.filter((k, i) => i < n && yer[i] === 'hazirlik' && kesenKosul(k));
-  const acik = [...once, ...sonra];
-  return { acik, kalan: l.filter((k) => !acik.includes(k)) };
+  const acik = l.filter((k, i) => yer[i] === 'tez' || (i < n && yer[i] === null));
+  const son = l.filter((_, i) => i < n && yer[i] === 'hazirlik');
+  return { acik, kalan: l.filter((k) => !acik.includes(k) && !son.includes(k)), son };
 }
 
 /** What a limit may be calculated from. */
