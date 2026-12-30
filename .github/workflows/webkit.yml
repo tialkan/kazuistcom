@@ -5,7 +5,15 @@ name: webkit
 # the docker job nor stands between main and its images, so a red run here is read by a person. It is not real Safari.
 on:
   pull_request:
-    paths: ['apps/web/**', 'packages/**', 'content/**', 'tests/e2e/**', pnpm-lock.yaml, .github/workflows/webkit.yml]
+    paths:
+      [
+        'apps/web/**',
+        'packages/**',
+        'content/**',
+        'tests/e2e/**',
+        pnpm-lock.yaml,
+        .github/workflows/webkit.yml,
+      ]
   workflow_dispatch:
   push:
     branches: [altyapi/bakim-1]

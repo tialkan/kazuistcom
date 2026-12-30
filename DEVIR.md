@@ -2,7 +2,9 @@
 
 - Safari motorundaki testler ayrı iş akışında: `.github/workflows/webkit.yml`. Zorunlu değildir; kırmızıysa bir insan bakar. İki açık not
   `docs/istekler/altyapi-e2e-webkit.md` içinde.
-- `services/worker-py` `ner` eki: transformers 5.27.1, gliner 0.2.31. Yalnız yerel; üretim imajındaki `ner-runtime` paketleri değişmedi.
+- `services/worker-py` `ner` eki: transformers 5.27.1, gliner 0.2.31. Düzeltilmiş her sürüm huggingface-hub 2.x ister; o,
+  `tokenizers` üzerinden üretim imajına da girer (hub 2.8.0, httpx2, httpcore2, truststore, hf-xet 1.8.2; certifi ve httpx çıkar). worker-py
+  onu çalışırken yüklemez, model dosyadan açılır. onnxruntime, tokenizers ve numpy aynı.
   Gerçek modellerle dışa aktarma yeniden ölçülmedi, model dosyaları bu makinede yok.
 - worker-py boş ortam değişkenini tanımsız sayar. `.env.example`'da `KAZUIST_HESAP` ve `KAZUIST_DIZIN` var.
 
