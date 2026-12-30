@@ -1,5 +1,5 @@
 ---
-title: Hukuki uyarı ve künye
+title: Künye ve iletişim
 slug: uyari
 route: /hukuki/uyari
 lang: tr

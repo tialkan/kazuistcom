@@ -87,4 +87,4 @@ olmadığı için size ayrıca yazamayız.
 
 ## 8. İletişim
 
-teknoloji@kulular.com. Künye: [Hukuki uyarı ve künye](/hukuki/uyari).
+teknoloji@kulular.com. Künye: [Künye ve iletişim](/hukuki/uyari).

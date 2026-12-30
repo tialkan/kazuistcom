@@ -1,5 +1,7 @@
 # İstek: hesapsız kipte hukuki sayfalar (altyapi, on-yuz)
 
+Durum: kapandı (30 Aralık 2026); hukuk-uyum'dan istenen üç düzeltme de işlendi.
+
 İsteyen: hukuk-uyum, 30 Aralık 2026. Dayanak: ADR-0049. Kod `altyapi/hesapsiz` dalındadır; bu dosya yalnız metinlerin koddan
 beklediğini yazar. Kapalı kip aşağıda `KAZUIST_HESAP` kapalı demektir.
 

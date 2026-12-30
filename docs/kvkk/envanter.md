@@ -46,7 +46,7 @@ aynıdır.
 
 | # | Veri kategorisi | Alanlar | Amaç | Hukuki sebep | Saklama | Konum ve alıcı | Rol | m.9 |
 |---|---|---|---|---|---|---|---|---|
-| A1 | Sayfa isteği | IP adresi; tarayıcının istekle gönderdiği teknik bilgi | Sayfayı göndermek | 5/2-f | Yalnız istek sürerken. Erişim kaydı tutulmaz, işlem sınırı sayacı yoktur, hata kaydında IP yoktur (`packages/log/src/index.ts` `logRequestError`). Provada ölçülür | Hetzner Online GmbH, Nürnberg (Almanya) | VS | ADR-0049 madde 5: geçici işleme istisna edildi, bir dayanak iddia edilmez (aktarim.md) |
+| A1 | Sayfa isteği | IP adresi; tarayıcının istekle gönderdiği teknik bilgi | Sayfayı göndermek | 5/2-f | Yalnız istek sürerken. Erişim kaydı tutulmaz, işlem sınırı sayacı yoktur, hata kaydında IP yoktur (`apps/web/src/server/hata-kaydi.ts`). Provada ölçülür | Hetzner Online GmbH, Nürnberg (Almanya) | VS | ADR-0049 madde 5: geçici işleme istisna edildi, bir dayanak iddia edilmez (aktarim.md) |
 | A2 | KVKK başvurusu, kaldırma talebi ve öteki iletiler | Ad, imza, adres, e-posta, telefon, varsa kimlik numarası, talep, cevabımız | Talebi cevaplamak ve cevabı ispatlamak | 5/2-ç (m.13), 5/2-e | Sonuçtan sonra üç yıl; kimlik numarası sonuçlanınca silinir ya da okunmaz hâle getirilir; başvuru içermeyen ileti işi bitince silinir (öneri, gerekçe aşağıda) | teknoloji@kulular.com kutusu ve şirketin erişimi sınırlı kaydı [DOĞRULANACAK: kutunun sağlayıcısı ve ülkesi, kaydın yeri; Tarık] | VS | Sağlayıcı öğrenilince (aktarim.md) |
 
 Cihazda kalanlar ve tarayıcıdan doğrudan giden istek (hesaplı düzende de aynıdır):
