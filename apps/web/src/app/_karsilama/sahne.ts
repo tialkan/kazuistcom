@@ -55,8 +55,10 @@ export function sahneKur(k: HTMLElement, s: SahneSecenek): () => void {
   const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // secondary images wait for the scene to start, so the mountain and sky get the bandwidth first
   for (const im of k.querySelectorAll<HTMLImageElement>('img[data-src]')) im.src = im.dataset.src ?? '';
+  // the sky's picture over its colours (karsilama.css); it is part of the picture, not of the motion
+  k.classList.add('kzw--gok');
   if (!azHareket) k.classList.add('kzw--canli');
-  durdur.push(() => k.classList.remove('kzw--canli'));
+  durdur.push(() => k.classList.remove('kzw--canli', 'kzw--gok'));
 
   // sand grains: tiny and faint
   const cv = $<HTMLCanvasElement>('.kzw-kum');
