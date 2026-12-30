@@ -166,7 +166,7 @@
       "ne": "Kayıt yenileme, ders değişikliği, ders ekleme ve bırakma işlemlerini akademik takvimde belirtilen süre içinde yaparsınız.",
       "sure": "akademik takvimde belirtilen süre içinde",
       "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -177,20 +177,7 @@
       "sure": "akademik takvimde belirtilen süre içinde",
       "sonuc": "O dönem öğrencilik haklarından yararlanamazsınız.",
       "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler.",
-      "hucre": [
-        "normalSure.yl",
-        "normalSure.dr",
-        "normalSure.drl",
-        "seminer.yl",
-        "seminer.dr",
-        "seminer.drl",
-        "tezOnerisi.dr",
-        "tezOnerisi.drl",
-        "yeterlikSuresi.dr",
-        "yeterlikSuresi.drl",
-        "tezIzlemeRaporu.dr",
-        "tezIzlemeRaporu.drl"
-      ]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -200,7 +187,7 @@
       "ne": "Kayıt yenilemezseniz veya mali yükümlülüğünüzü yerine getirmezseniz yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırsınız.",
       "sonuc": "Yeterlik ve tez izleme raporundan başarısız sayılırsınız.",
       "alinti": "Yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırlar.",
-      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl", "tezIzlemeRaporu.dr", "tezIzlemeRaporu.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -304,7 +291,7 @@
       "ne": "Sınavlara girebilmek için teorik derslerin %70'ine, uygulama ve laboratuvarların %80'ine devam etmiş olmanız gerekir.",
       "sonuc": "O dersten başarısız sayılırsınız.",
       "alinti": "Öğrencilerin sınavlara girebilmeleri için teorik derslerin %70’ine, uygulama ve laboratuvar çalışmalarının %80’ine devam etmiş olmaları gerekir. Devam şartını yerine getirmeyen öğrenci o dersten başarısız sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -314,7 +301,7 @@
       "ne": "Sağlık raporunuz olsa da devam zorunluluğunu yerine getiremezseniz devamsız sayılır, dersten kalırsınız.",
       "sonuc": "O dersten başarısız sayılırsınız.",
       "alinti": "Sağlık raporları da dahil devam zorunluluğunu yerine getiremeyen öğrenciler, devamsız olarak işlem görür ve o dersten başarısız sayılırlar.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -324,7 +311,7 @@
       "ne": "Her ders için her yarıyıl bir genel sınav yapılır; başarısız olursanız bir ek genel sınav hakkınız vardır.",
       "sure": "akademik takvimde belirtilen süreler içinde",
       "alinti": "Her ders için her yarıyılda akademik takvimde belirtilen süreler içinde bir genel sınav yapılır. Başarısız olan öğrencilere bir ek genel sınav yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -333,7 +320,7 @@
       "tur": "yapmali",
       "ne": "Sınavlarda başarılı olmak için 100 üzerinden en az 70 almanız gerekir.",
       "alinti": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans öğrencilerinin 100 tam puan üzerinden en az 70, doktora öğrencilerinin 75 puan almaları şarttır.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -342,7 +329,7 @@
       "tur": "yapmali",
       "ne": "Sınavlarda başarılı olmak için 100 üzerinden 75 almanız gerekir.",
       "alinti": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans öğrencilerinin 100 tam puan üzerinden en az 70, doktora öğrencilerinin 75 puan almaları şarttır.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -360,7 +347,7 @@
       "tur": "yapamaz",
       "ne": "Genel ve ek genel sınavlar için mazeret sınavı isteyemezsiniz; yapılmaz.",
       "alinti": "Genel ve ek genel sınavlar için mazeret sınavı yapılmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -379,7 +366,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz dersi tekrar alabilir veya danışman ve başkanlık teklifi ile enstitü yönetim kurulu kabulüyle, dersin yarıyılına bakılmaksızın başka ders seçebilirsiniz.",
       "alinti": "Aldığı derslerden başarısız olan öğrenci, aynı dersi tekrar alabileceği gibi danışmanının ve bilim/anabilim/anasanat dalı başkanlığının teklifi ve enstitü yönetim kurulunun kabulüyle, dersin bulunduğu yarıyıl dikkate alınmaksızın başka bir ders de seçebilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",
@@ -1026,7 +1013,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans hariç.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "neu-yonetmelik",

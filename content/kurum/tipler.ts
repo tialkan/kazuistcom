@@ -29,6 +29,12 @@ export type Alan =
   | 'yapayZeka'
   | 'kayitDondurma';
 
+/**
+ * The questions above, and the duties of every semester whatever the stage: enrolment, attendance, pass marks, exams,
+ * notices. In `herYariyil` each record is one subject; several stand side by side and all of them hold.
+ */
+export type TumAlan = Alan | 'herYariyil';
+
 export type Birim =
   'yariyil' | 'ay' | 'gun' | 'kredi' | 'ders' | 'akts' | 'yilda-kez' | 'rapor' | 'yuzde' | 'uye';
 
@@ -53,6 +59,12 @@ export interface Deger {
    * them hold together unless a phrase says otherwise. Always show them under `ozet`: without them it is incomplete.
    */
   kosullar?: string[];
+  /**
+   * How many of `kosullar`, from the first, must be seen at a glance: up to the last one whose neglect ends the enrolment
+   * or costs a right. A lighter one can stand among them because it explains the one before it. Usually at most three. Given whenever `kosullar` is, 0 when none is of that
+   * weight. After them come dates and applications, then the rest.
+   */
+  oncelikli?: number;
   /**
    * What the regulation itself says happens to a student who misses this limit or the condition in `ozet`. Only
    * dismissal is coded; `ozet` says it too, and for which failure: not always for the average in `ortalama`. Absent means that no text we read says so, not that nothing happens.
@@ -134,7 +146,7 @@ export interface Universite {
   /** Warning for one level, e.g. the university does not take bachelor graduates into the doctorate. */
   duzeyNotlari: Partial<Record<Duzey, string>>;
   kaynaklar: Kaynak[];
-  alanlar: Record<Alan, Record<Duzey, Hucre>>;
+  alanlar: Record<TumAlan, Record<Duzey, Hucre>>;
 }
 
 export interface ListeUniversitesi {

@@ -239,7 +239,7 @@
       "ne": "En az bir yarıyılı tamamladıysanız ve başarılıysanız, enstitünün başka bir anabilim/anasanat dalına yatay geçişle kabul edilebilirsiniz; aynı yol başka üniversiteden gelenlere de açıktır.",
       "kime": "yatay geçiş yapmak isteyen öğrenci",
       "alinti": "Üniversitedeki aynı enstitünün bir başka anabilim/anasanat dalında veya başka bir yükseköğretim kurumunun eşdeğer enstitüsüne bağlı lisansüstü programında en az bir yarıyılı tamamlamış olan başarılı bir öğrenci, lisansüstü programlara yatay geçiş yoluyla kabul edilebilir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçiş başvurusunun koşulu; bu programı bitirmeye ilişkin değil. Geçişte ek süre verilmemesi ve tez aşamasında geçiş yasağı azamiSure'de"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -249,7 +249,7 @@
       "ne": "Yatay geçiş için başvuru tarihinde genel not ortalamanızın en az 2,5 olması gerekir.",
       "kime": "yatay geçiş yapmak isteyen öğrenci",
       "alinti": "a) Başvuru tarihinde, genel not ortalamasının yüksek lisans için en az 2,5, doktora için en az 3,0 olması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçiş başvurusunun koşulu; bu programı bitirmeye ilişkin değil. Geçişte ek süre verilmemesi ve tez aşamasında geçiş yasağı azamiSure'de"
+      "hucre": ["normalSure.yl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -259,7 +259,7 @@
       "ne": "Yatay geçiş için başvuru tarihinde genel not ortalamanızın en az 3,0 olması gerekir.",
       "kime": "yatay geçiş yapmak isteyen öğrenci",
       "alinti": "a) Başvuru tarihinde, genel not ortalamasının yüksek lisans için en az 2,5, doktora için en az 3,0 olması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçiş başvurusunun koşulu; bu programı bitirmeye ilişkin değil. Geçişte ek süre verilmemesi ve tez aşamasında geçiş yasağı azamiSure'de"
+      "hucre": ["normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -269,7 +269,7 @@
       "ne": "Yatay geçiş için iki program arasında yeterlilik, kazanım ve ders içeriği bakımından en az %70 uyum ve giriş koşulları bakımından uygunluk gerekir.",
       "kime": "yatay geçiş yapmak isteyen öğrenci",
       "alinti": "b) Devam etmekte olduğu lisansüstü öğretim programı ile geçiş yapacağı program arasında, program yeterlilikleri, öğrenme kazanımları ve ders içerikleri açısından en az %70 oranında uyumluluk ve giriş koşulları bakımından uygunluk olması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçiş başvurusunun koşulu; bu programı bitirmeye ilişkin değil. Geçişte ek süre verilmemesi ve tez aşamasında geçiş yasağı azamiSure'de"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -319,7 +319,7 @@
       "tur": "hak",
       "ne": "Başvuru koşullarını sağlarsanız, ilan edilen yatay geçiş kontenjanı içinde tezli ve tezsiz yüksek lisans programları arasında geçebilirsiniz.",
       "alinti": "Tezli ve tezsiz yüksek lisans programları arasında başvuru koşulları sağlanması halinde, ilan edilen yatay geçiş kontenjanı dâhilinde geçiş yapılabilir.",
-      "gosterilmiyor": "hücresi yok: tezli ve tezsiz program arasında kontenjanla geçiş; bu programı bitirmeye ilişkin değil"
+      "hucre": ["normalSure.yl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -339,7 +339,7 @@
       "ne": "Her yarıyıl akademik takvimdeki süre içinde kaydınızı yenilersiniz.",
       "sure": "her yarıyıl, akademik takvimde belirlenen süre içerisinde",
       "alinti": "Öğrencilerin, her yarıyıl, akademik takvimde belirlenen süre içerisinde kayıt yenilemeleri ve bu işlemin ilgili danışmanlar tarafından öğrenci bilgi sisteminde onaylanması gerekir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -349,7 +349,7 @@
       "ne": "Kayıt yenilemenizin danışmanınız tarafından öğrenci bilgi sisteminde onaylanması gerekir.",
       "sure": "akademik takvimde belirlenen süre içerisinde",
       "alinti": "Öğrencilerin, her yarıyıl, akademik takvimde belirlenen süre içerisinde kayıt yenilemeleri ve bu işlemin ilgili danışmanlar tarafından öğrenci bilgi sisteminde onaylanması gerekir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -359,7 +359,7 @@
       "ne": "Anabilim/anasanat dalı ve danışman onayı ile ders değiştirebilir, ders ekleyebilir ve ders bırakabilirsiniz.",
       "sure": "akademik takvimde belirlenen süre içinde",
       "alinti": "Akademik takvimde belirlenen süre içinde anabilim/anasanat dalı ve danışman onayı ile ders değişikliği, ders ekleme ve ders bırakma işlemleri yapılabilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -442,7 +442,7 @@
       "ne": "Teorik derslerin en az %70’ine, diğer öğretim türlerinin en az %80’ine devam edersiniz; uzmanlık alan dersi bu zorunluluğun dışındadır.",
       "sonuc": "Devam koşulunu sağlamayana D notu verilir (16/11-b).",
       "alinti": "Derslere devam zorunluluğu, uzmanlık alan dersleri hariç teorik dersler için en az %70 ve diğer öğretim türleri için en az %80’dir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -470,7 +470,7 @@
       "tur": "sonuc",
       "ne": "Yarıyıl sonu sınavına girebilme koşullarını ve notun hangi oranlarda oluşacağını dersin öğretim üyesi belirler; koşullar derse göre değişebilir.",
       "alinti": "yarıyıl içi çalışmalarının türü, sayısı, yarıyıl sonu sınavına girebilme koşulları ile yarıyıl içi çalışmaları ve yarıyıl sonu sınavının başarı puanına katkısının hangi oranlarda olacağı, ilgili öğretim üyesi tarafından belirlenir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -508,7 +508,7 @@
       "tur": "sonuc",
       "ne": "75-79 puan CB, 80-84 BB, 85-89 BA, 90-100 AA notudur; 0-74 puan FF olur ve katsayısı 0’dır.",
       "alinti": "90-100 AA 4,0 85-89 BA 3,5 80-84 BB 3,0 75-79 CB 2,5 0-74 FF 0",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -517,7 +517,7 @@
       "tur": "yapmali",
       "ne": "Bir dersi geçmek için en az CB harf notu almanız gerekir.",
       "alinti": "a) Doktora, tezli ve tezsiz yüksek lisans programlarında CB veya üzeri harf notlarından birini alan öğrenci ilgili dersten başarılı sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -526,7 +526,7 @@
       "tur": "sonuc",
       "ne": "Devam koşullarını sağlamazsanız dersten D (devamsız) notu alırsınız.",
       "alinti": "b) D harf notu, devam koşullarını sağlamayan öğrencilere verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -535,7 +535,7 @@
       "tur": "sonuc",
       "ne": "Yarıyıl içi, yarıyıl sonu sınavlarına ve diğer değerlendirmelere girmezseniz E (eksik) notu alırsınız.",
       "alinti": "c) E harf notu, yarıyıl içi ve yarıyıl sonu sınavları ile diğer değerlendirmelere girmeyen öğrencilere verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -546,7 +546,7 @@
       "sure": "dönem sonuna kadar",
       "sonuc": "Gidermezseniz dönem sonunda N (girmedi) notu verilir.",
       "alinti": "e) N harf notu, E harf notu verilmesine neden olan eksiklik dönem sonuna kadar giderilmezse, ilgili dönem sonunda öğrencilere verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -574,7 +574,7 @@
       "tur": "sonuc",
       "ne": "Başarı puanınızın yalnız tam sayı kısmı alınır, yuvarlama yapılmaz.",
       "alinti": "Bir dersin dönem sonu başarı puanının hesaplanmasında, elde edilen puanın tam sayı kısmı alınarak harf notuna çevrilir, yuvarlama işlemi yapılmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -594,7 +594,7 @@
       "ne": "Sınav evrakınızın yeniden incelenmesini enstitü müdürlüğüne dilekçe vererek isteyebilirsiniz.",
       "sure": "sınav sonuçlarının duyurulmasından itibaren yedi iş günü içinde, mesai saati bitimine kadar",
       "alinti": "Öğrenci, sınav sonuçlarının duyurulmasından itibaren yedi iş günü içinde, mesai saati bitimine kadar bağlı olduğu enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının yeniden incelenmesini isteyebilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -612,7 +612,7 @@
       "tur": "hak",
       "ne": "İtirazınızı sürdürürseniz, dersin öğretim üyesinin yer almadığı en az üç öğretim üyeli bir komisyon evrakı yeniden inceler.",
       "alinti": "Öğrencinin itirazının devamı halinde, ilgili Enstitü Yönetim Kurulu kararı ile oluşturulan, sorumlu öğretim üyesinin dâhil olmadığı, ilgili alandan en az üç öğretim üyesinden oluşan bir komisyonca",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -649,7 +649,7 @@
       "tur": "sonuc",
       "ne": "Tekrar ettiğiniz dersin son harf notu genel ortalamaya girer; başarısız olduğunuz dersin notu ortalamada dikkate alınmaz.",
       "alinti": "Genel not ortalamasında, tekrar edilen derslerden alınan en son harf notu esas alınır. Öğrencinin başarısız olduğu dersin notu ortalama hesabında dikkate alınmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",
@@ -2631,7 +2631,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans programları bu yasağın dışındadır.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "kocaeli-yonetmelik",

@@ -73,6 +73,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminer dersinizi en çok dört yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Ders döneminiz en az iki yarıyıl sürer; önceki derslerinizi saydırdıysanız (intibak) bu sınır uygulanmaz."
+            ],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -80,14 +85,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "16/3",
-            "ozet": "Kredili derslerinizi ve seminer dersinizi en çok dört yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Bir dersten geçmek için sınavda 100 üzerinden en az 70 almalısınız.",
-              "Sınava girebilmek için teorik derslerin %70’ine, uygulama ve laboratuvarın %80’ine devam etmelisiniz; etmezseniz, sağlık raporunuz olsa bile dersten kalırsınız.",
-              "Genel sınavda başarısız olursanız bir ek genel sınav hakkınız vardır. Bu iki sınav için mazeret sınavı yapılmaz.",
-              "Kaldığınız dersi yeniden alabilir ya da danışmanınızın ve anabilim dalının teklifi, enstitü yönetim kurulunun kabulüyle başka bir ders seçebilirsiniz.",
-              "Ders döneminiz en az iki yarıyıl sürer; önceki derslerinizi saydırdıysanız (intibak) bu sınır uygulanmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(3) Tezli yüksek lisans programı için gerekli kredili derslerin ve seminer dersinin başarıyla tamamlanmasına yönelik azami süre dört yarıyıldır",
             "dayanaklar": [
@@ -95,36 +92,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "16/3",
                 "alinti": "Bu süre içinde kredili derslerini ve seminerini başarıyla tamamlayamayan öğrencinin program ile ilişiği kesilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/4",
-                "alinti": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans öğrencilerinin 100 tam puan üzerinden en az 70, doktora öğrencilerinin 75 puan almaları şarttır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/3",
-                "alinti": "(3) Öğrencilerin sınavlara girebilmeleri için teorik derslerin %70’ine, uygulama ve laboratuvar çalışmalarının %80’ine devam etmiş olmaları gerekir. Devam şartını yerine getirmeyen öğrenci o dersten başarısız sayılır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/3",
-                "alinti": "Sağlık raporları da dahil devam zorunluluğunu yerine getiremeyen öğrenciler, devamsız olarak işlem görür ve o dersten başarısız sayılırlar."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/4",
-                "alinti": "Her ders için her yarıyılda akademik takvimde belirtilen süreler içinde bir genel sınav yapılır. Başarısız olan öğrencilere bir ek genel sınav yapılır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/5",
-                "alinti": "Genel ve ek genel sınavlar için mazeret sınavı yapılmaz."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/6",
-                "alinti": "Aldığı derslerden başarısız olan öğrenci, aynı dersi tekrar alabileceği gibi danışmanının ve bilim/anabilim/anasanat dalı başkanlığının teklifi ve enstitü yönetim kurulunun kabulüyle, dersin bulunduğu yarıyıl dikkate alınmaksızın başka bir ders de seçebilir."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -141,6 +108,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminer dersinizi en çok dört yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Ders döneminiz en az iki yarıyıl sürer; önceki derslerinizi saydırdıysanız (intibak) bu sınır uygulanmaz."
+            ],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -148,14 +120,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "26/3",
-            "ozet": "Kredili derslerinizi ve seminer dersinizi en çok dört yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Bir dersten geçmek için sınavda 100 üzerinden en az 75 almalısınız.",
-              "Sınava girebilmek için teorik derslerin %70’ine, uygulama ve laboratuvarın %80’ine devam etmelisiniz; etmezseniz, sağlık raporunuz olsa bile dersten kalırsınız.",
-              "Genel sınavda başarısız olursanız bir ek genel sınav hakkınız vardır. Bu iki sınav için mazeret sınavı yapılmaz.",
-              "Kaldığınız dersi yeniden alabilir ya da danışmanınızın ve anabilim dalının teklifi, enstitü yönetim kurulunun kabulüyle başka bir ders seçebilirsiniz.",
-              "Ders döneminiz en az iki yarıyıl sürer; önceki derslerinizi saydırdıysanız (intibak) bu sınır uygulanmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(3) Doktora programı için gerekli kredili derslerini ve seminer dersini başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
             "dayanaklar": [
@@ -163,36 +127,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "26/3",
                 "alinti": "Bu süre içinde kredili dersleri ve seminerini başarıyla tamamlayamayan öğrencinin program ile ilişiği kesilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/4",
-                "alinti": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans öğrencilerinin 100 tam puan üzerinden en az 70, doktora öğrencilerinin 75 puan almaları şarttır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/3",
-                "alinti": "(3) Öğrencilerin sınavlara girebilmeleri için teorik derslerin %70’ine, uygulama ve laboratuvar çalışmalarının %80’ine devam etmiş olmaları gerekir. Devam şartını yerine getirmeyen öğrenci o dersten başarısız sayılır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/3",
-                "alinti": "Sağlık raporları da dahil devam zorunluluğunu yerine getiremeyen öğrenciler, devamsız olarak işlem görür ve o dersten başarısız sayılırlar."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/4",
-                "alinti": "Her ders için her yarıyılda akademik takvimde belirtilen süreler içinde bir genel sınav yapılır. Başarısız olan öğrencilere bir ek genel sınav yapılır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/5",
-                "alinti": "Genel ve ek genel sınavlar için mazeret sınavı yapılmaz."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/6",
-                "alinti": "Aldığı derslerden başarısız olan öğrenci, aynı dersi tekrar alabileceği gibi danışmanının ve bilim/anabilim/anasanat dalı başkanlığının teklifi ve enstitü yönetim kurulunun kabulüyle, dersin bulunduğu yarıyıl dikkate alınmaksızın başka bir ders de seçebilir."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -209,6 +143,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi ve seminerinizi en çok altı yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Ders döneminiz en az üç yarıyıl sürer; önceki derslerinizi saydırdıysanız (intibak) bu sınır uygulanmaz."
+            ],
+            "oncelikli": 0,
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -216,14 +155,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "26/3",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz kredili derslerinizi ve seminerinizi en çok altı yarıyılda başarıyla tamamlamalısınız; tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Bir dersten geçmek için sınavda 100 üzerinden en az 75 almalısınız.",
-              "Sınava girebilmek için teorik derslerin %70’ine, uygulama ve laboratuvarın %80’ine devam etmelisiniz; etmezseniz, sağlık raporunuz olsa bile dersten kalırsınız.",
-              "Genel sınavda başarısız olursanız bir ek genel sınav hakkınız vardır. Bu iki sınav için mazeret sınavı yapılmaz.",
-              "Kaldığınız dersi yeniden alabilir ya da danışmanınızın ve anabilim dalının teklifi, enstitü yönetim kurulunun kabulüyle başka bir ders seçebilirsiniz.",
-              "Ders döneminiz en az üç yarıyıl sürer; önceki derslerinizi saydırdıysanız (intibak) bu sınır uygulanmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(3) Doktora programı için gerekli kredili derslerini ve seminer dersini başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
             "dayanaklar": [
@@ -231,36 +162,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "26/3",
                 "alinti": "Bu süre içinde kredili dersleri ve seminerini başarıyla tamamlayamayan öğrencinin program ile ilişiği kesilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/4",
-                "alinti": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans öğrencilerinin 100 tam puan üzerinden en az 70, doktora öğrencilerinin 75 puan almaları şarttır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/3",
-                "alinti": "(3) Öğrencilerin sınavlara girebilmeleri için teorik derslerin %70’ine, uygulama ve laboratuvar çalışmalarının %80’ine devam etmiş olmaları gerekir. Devam şartını yerine getirmeyen öğrenci o dersten başarısız sayılır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/3",
-                "alinti": "Sağlık raporları da dahil devam zorunluluğunu yerine getiremeyen öğrenciler, devamsız olarak işlem görür ve o dersten başarısız sayılırlar."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/4",
-                "alinti": "Her ders için her yarıyılda akademik takvimde belirtilen süreler içinde bir genel sınav yapılır. Başarısız olan öğrencilere bir ek genel sınav yapılır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/5",
-                "alinti": "Genel ve ek genel sınavlar için mazeret sınavı yapılmaz."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "13/6",
-                "alinti": "Aldığı derslerden başarısız olan öğrenci, aynı dersi tekrar alabileceği gibi danışmanının ve bilim/anabilim/anasanat dalı başkanlığının teklifi ve enstitü yönetim kurulunun kabulüyle, dersin bulunduğu yarıyıl dikkate alınmaksızın başka bir ders de seçebilir."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -279,6 +180,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programınızın süresi dört yarıyıldır; en çok altı yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -286,35 +188,12 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "16/1",
-            "ozet": "Programınızın süresi dört yarıyıldır; en çok altı yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
-            "kosullar": [
-              "Her dönem kaydınızı akademik takvimdeki sürede yenilemek ve varsa mali yükümlülüğünüzü yerine getirmek zorundasınız.",
-              "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz.",
-              "Ders ekleme, bırakma ve değiştirme işlemlerini de akademik takvimdeki sürede yapmalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bu yasağın dışındadır.",
-              "E-postanızı ve öğrenci otomasyon sistemini düzenli izleyin: resmî bildirim kuralı 2024 yılında değişti, yeni metni okunamadı; geçerli yolu enstitünüze sorun."
-            ],
             "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olunan programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup azami tamamlama süresi altı yarıyıldır",
             "dayanaklar": [
               {
                 "kaynak": "neu-yonetmelik",
                 "madde": "10/3",
-                "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
                 "alinti": "Bu durumlarda geçen süreler programlar için öngörülen azami öğrenim süresinin hesabında dikkate alınır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "40/1",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
               }
             ]
           }
@@ -326,6 +205,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programınızın süresi sekiz yarıyıldır; en çok on iki yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
             "sayi": 8,
             "birim": "yariyil",
             "kod": null,
@@ -333,14 +213,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "26/1",
-            "ozet": "Programınızın süresi sekiz yarıyıldır; en çok on iki yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
-            "kosullar": [
-              "Her dönem kaydınızı akademik takvimdeki sürede yenilemek ve varsa mali yükümlülüğünüzü yerine getirmek zorundasınız.",
-              "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz.",
-              "Ders ekleme, bırakma ve değiştirme işlemlerini de akademik takvimdeki sürede yapmalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bu yasağın dışındadır.",
-              "E-postanızı ve öğrenci otomasyon sistemini düzenli izleyin: resmî bildirim kuralı 2024 yılında değişti, yeni metni okunamadı; geçerli yolu enstitünüze sorun."
-            ],
             "alinti": "bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
             "dayanaklar": [
               {
@@ -351,22 +223,7 @@
               {
                 "kaynak": "neu-yonetmelik",
                 "madde": "10/3",
-                "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
                 "alinti": "Bu durumlarda geçen süreler programlar için öngörülen azami öğrenim süresinin hesabında dikkate alınır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "40/1",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
               }
             ]
           }
@@ -378,6 +235,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Lisans derecesiyle kabul edildiyseniz programınızın süresi on yarıyıldır; en çok on dört yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
             "sayi": 10,
             "birim": "yariyil",
             "kod": null,
@@ -385,14 +243,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "26/1",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz programınızın süresi on yarıyıldır; en çok on dört yarıyılda tamamlamalısınız. Bilimsel hazırlık bu süreye sayılmaz; kayıt yaptırmadığınız dönemler sayılır.",
-            "kosullar": [
-              "Her dönem kaydınızı akademik takvimdeki sürede yenilemek ve varsa mali yükümlülüğünüzü yerine getirmek zorundasınız.",
-              "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz.",
-              "Ders ekleme, bırakma ve değiştirme işlemlerini de akademik takvimdeki sürede yapmalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bu yasağın dışındadır.",
-              "E-postanızı ve öğrenci otomasyon sistemini düzenli izleyin: resmî bildirim kuralı 2024 yılında değişti, yeni metni okunamadı; geçerli yolu enstitünüze sorun."
-            ],
             "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
             "dayanaklar": [
               {
@@ -408,22 +258,7 @@
               {
                 "kaynak": "neu-yonetmelik",
                 "madde": "10/3",
-                "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
                 "alinti": "Bu durumlarda geçen süreler programlar için öngörülen azami öğrenim süresinin hesabında dikkate alınır."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "40/1",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
               }
             ]
           }
@@ -437,6 +272,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Savunmayı geçseniz de diploma için Senatonun aradığı koşulları azami süreniz dolana kadar yerine getirmezseniz ilişiğiniz kesilir.",
+              "Bilimsel hazırlığa alındıysanız bunu art arda en çok iki yarıyılda başarmalısınız; başaramazsanız ilişiğiniz kesilir. Bu süre hiçbir nedenle uzatılmaz.",
+              "Süreniz bahar yarıyılında doluyor ve yalnız tez savunmanız kaldıysa savunma için son gün temmuz ayının son iş günüdür.",
+              "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık, kayıt dondurma ve tez aşamasında verilen ek süre sayılmaz.",
+              "Azami süreniz son yarıyılınızın sonunda dolar; yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
+              "Tez aşamasındaysanız ek süre isteyebilirsiniz; kararı, Senatonun esaslarına göre enstitü yönetim kurulu verir."
+            ],
+            "oncelikli": 3,
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -444,15 +289,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "16/1",
-            "ozet": "Programınızı en çok altı yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık, kayıt dondurma ve tez aşamasında verilen ek süre sayılmaz.",
-              "Tez aşamasındaysanız ek süre isteyebilirsiniz; kararı, Senatonun esaslarına göre enstitü yönetim kurulu verir.",
-              "Azami süreniz son yarıyılınızın sonunda dolar; yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
-              "Süreniz bahar yarıyılında doluyor ve yalnız tez savunmanız kaldıysa savunma için son gün temmuz ayının son iş günüdür.",
-              "Savunmayı geçseniz de diploma için Senatonun aradığı koşulları azami süreniz dolana kadar yerine getirmezseniz ilişiğiniz kesilir.",
-              "Bilimsel hazırlığa alındıysanız bunu art arda en çok iki yarıyılda başarmalısınız; başaramazsanız ilişiğiniz kesilir. Bu süre hiçbir nedenle uzatılmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Tezli yüksek lisans programının süresi bilimsel hazırlıkta geçen süre hariç, kayıt olunan programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırıp yaptırmadığına bakılmaksızın dört yarıyıl olup azami tamamlama süresi altı yarıyıldır",
             "dayanaklar": [
@@ -511,6 +347,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Savunmayı geçseniz de diploma için Senatonun aradığı koşulları azami süreniz dolana kadar yerine getirmezseniz ilişiğiniz kesilir.",
+              "Bilimsel hazırlığa alındıysanız bunu art arda en çok iki yarıyılda başarmalısınız; başaramazsanız ilişiğiniz kesilir. Bu süre hiçbir nedenle uzatılmaz.",
+              "Süreniz bahar yarıyılında doluyor ve yalnız tez savunmanız kaldıysa savunma için son gün temmuz ayının son iş günüdür.",
+              "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık, kayıt dondurma ve tez aşamasında verilen ek süre sayılmaz.",
+              "Azami süreniz son yarıyılınızın sonunda dolar; yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
+              "Tez aşamasındaysanız ek süre isteyebilirsiniz; kararı, Senatonun esaslarına göre enstitü yönetim kurulu verir."
+            ],
+            "oncelikli": 3,
             "sayi": 12,
             "birim": "yariyil",
             "kod": null,
@@ -518,15 +364,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "26/1",
-            "ozet": "Programınızı en çok on iki yarıyılda tamamlamalısınız; tez çalışmanızı bu sürenin sonuna kadar tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık, kayıt dondurma ve tez aşamasında verilen ek süre sayılmaz.",
-              "Tez aşamasındaysanız ek süre isteyebilirsiniz; kararı, Senatonun esaslarına göre enstitü yönetim kurulu verir.",
-              "Azami süreniz son yarıyılınızın sonunda dolar; yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
-              "Süreniz bahar yarıyılında doluyor ve yalnız tez savunmanız kaldıysa savunma için son gün temmuz ayının son iş günüdür.",
-              "Savunmayı geçseniz de diploma için Senatonun aradığı koşulları azami süreniz dolana kadar yerine getirmezseniz ilişiğiniz kesilir.",
-              "Bilimsel hazırlığa alındıysanız bunu art arda en çok iki yarıyılda başarmalısınız; başaramazsanız ilişiğiniz kesilir. Bu süre hiçbir nedenle uzatılmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
             "dayanaklar": [
@@ -590,6 +427,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Lisans derecesiyle kabul edildiyseniz programınızı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Savunmayı geçseniz de diploma için Senatonun aradığı koşulları azami süreniz dolana kadar yerine getirmezseniz ilişiğiniz kesilir.",
+              "Bilimsel hazırlığa alındıysanız bunu art arda en çok iki yarıyılda başarmalısınız; başaramazsanız ilişiğiniz kesilir. Bu süre hiçbir nedenle uzatılmaz.",
+              "Süreniz bahar yarıyılında doluyor ve yalnız tez savunmanız kaldıysa savunma için son gün temmuz ayının son iş günüdür.",
+              "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık, kayıt dondurma ve tez aşamasında verilen ek süre sayılmaz.",
+              "Azami süreniz son yarıyılınızın sonunda dolar; yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
+              "Tez aşamasındaysanız ek süre isteyebilirsiniz; kararı, Senatonun esaslarına göre enstitü yönetim kurulu verir."
+            ],
+            "oncelikli": 3,
             "sayi": 14,
             "birim": "yariyil",
             "kod": null,
@@ -597,15 +444,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "26/1",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz programınızı en çok on dört yarıyılda tamamlamalısınız; tez çalışmanızı bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Kayıt yaptırmadığınız dönemler süreye sayılır; bilimsel hazırlık, kayıt dondurma ve tez aşamasında verilen ek süre sayılmaz.",
-              "Tez aşamasındaysanız ek süre isteyebilirsiniz; kararı, Senatonun esaslarına göre enstitü yönetim kurulu verir.",
-              "Azami süreniz son yarıyılınızın sonunda dolar; yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
-              "Süreniz bahar yarıyılında doluyor ve yalnız tez savunmanız kaldıysa savunma için son gün temmuz ayının son iş günüdür.",
-              "Savunmayı geçseniz de diploma için Senatonun aradığı koşulları azami süreniz dolana kadar yerine getirmezseniz ilişiğiniz kesilir.",
-              "Bilimsel hazırlığa alındıysanız bunu art arda en çok iki yarıyılda başarmalısınız; başaramazsanız ilişiğiniz kesilir. Bu süre hiçbir nedenle uzatılmaz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
             "dayanaklar": [
@@ -697,6 +535,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Danışmanınız ilk yarıyılın başında anabilim dalı kurul kararıyla belirlenir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
+            "kosullar": [
+              "Teziniz birden fazla danışman gerektiriyorsa ikinci bir danışman atanabilir; bu kişi üniversite dışından, en az doktoralı biri olabilir.",
+              "Danışmanınızı değiştirmek isterseniz izlenecek yolu enstitünüze sorun; bunu Senato belirler ve okunan metin ayrıntı vermiyor."
+            ],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -704,11 +548,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "27/1",
-            "ozet": "Danışmanınız ilk yarıyılın başında anabilim dalı kurul kararıyla belirlenir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
-            "kosullar": [
-              "Teziniz birden fazla danışman gerektiriyorsa ikinci bir danışman atanabilir; bu kişi üniversite dışından, en az doktoralı biri olabilir.",
-              "Danışmanınızı değiştirmek isterseniz izlenecek yolu enstitünüze sorun; bunu Senato belirler ve okunan metin ayrıntı vermiyor."
-            ],
             "alinti": "başkanlığı ilk yarıyılın başında bilim/anabilim/anasanat dalı kurul kararı ile her öğrenci için bir danışman belirler ve enstitüye bildirir",
             "dayanaklar": [
               {
@@ -736,6 +575,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Danışmanınız ilk yarıyılın başında anabilim dalı kurul kararıyla belirlenir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
+            "kosullar": [
+              "Teziniz birden fazla danışman gerektiriyorsa ikinci bir danışman atanabilir; bu kişi üniversite dışından, en az doktoralı biri olabilir.",
+              "Danışmanınızı değiştirmek isterseniz izlenecek yolu enstitünüze sorun; bunu Senato belirler ve okunan metin ayrıntı vermiyor."
+            ],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -743,11 +588,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "27/1",
-            "ozet": "Danışmanınız ilk yarıyılın başında anabilim dalı kurul kararıyla belirlenir; atama enstitü yönetim kurulu kararıyla kesinleşir.",
-            "kosullar": [
-              "Teziniz birden fazla danışman gerektiriyorsa ikinci bir danışman atanabilir; bu kişi üniversite dışından, en az doktoralı biri olabilir.",
-              "Danışmanınızı değiştirmek isterseniz izlenecek yolu enstitünüze sorun; bunu Senato belirler ve okunan metin ayrıntı vermiyor."
-            ],
             "alinti": "başkanlığı ilk yarıyılın başında bilim/anabilim/anasanat dalı kurul kararı ile her öğrenci için bir danışman belirler ve enstitüye bildirir",
             "dayanaklar": [
               {
@@ -777,6 +617,14 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Danışmanınız tez konusu önerinizi en geç ikinci yarıyıl sonunda enstitüye sunar. Tez aşamasına başlamak için Senatonun belirlediği şartları da sağlamalısınız; bu şartları enstitünüze sorun.",
+            "kosullar": [
+              "Anket, görüşme, gözlem, deney gibi yollarla katılımcılardan veri toplayacaksanız etik kurul onayı almanız zorunludur.",
+              "İnsan ya da hayvanlarla, onların materyal veya verileriyle ya da gerektiğinde geçmişe dönük (retrospektif) çalışacaksanız da etik kurul onayı zorunludur.",
+              "Danışmanınızın atanmasını izleyen yarıyıldan itibaren her yarıyıl tez dönemi için kayıt yaptırmak zorundasınız.",
+              "Tez konunuz, danışmanınızın teklifi, anabilim dalı başkanlığının onayı ve enstitü yönetim kurulunun kararıyla değiştirilebilir; bunun için ek süre verilmez."
+            ],
+            "oncelikli": 2,
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -784,13 +632,6 @@
             "uygulanir": null,
             "kaynak": "neu-degisiklik-2025-10-27",
             "madde": "18/2",
-            "ozet": "Danışmanınız tez konusu önerinizi en geç ikinci yarıyıl sonunda enstitüye sunar. Tez aşamasına başlamak için Senatonun belirlediği şartları da sağlamalısınız; bu şartları enstitünüze sorun.",
-            "kosullar": [
-              "Danışmanınızın atanmasını izleyen yarıyıldan itibaren her yarıyıl tez dönemi için kayıt yaptırmak zorundasınız.",
-              "Tez konunuz, danışmanınızın teklifi, anabilim dalı başkanlığının onayı ve enstitü yönetim kurulunun kararıyla değiştirilebilir; bunun için ek süre verilmez.",
-              "Anket, görüşme, gözlem, deney gibi yollarla katılımcılardan veri toplayacaksanız etik kurul onayı almanız zorunludur.",
-              "İnsan ya da hayvanlarla, onların materyal veya verileriyle ya da gerektiğinde geçmişe dönük (retrospektif) çalışacaksanız da etik kurul onayı zorunludur."
-            ],
             "alinti": "Danışman, öğrencinin tez konusu önerisini en geç ikinci yarıyıl sonunda enstitüye sunar",
             "dayanaklar": [
               {
@@ -888,6 +729,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterliği geçtikten sonra en geç altı ay içinde tez konusu önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Anket, görüşme, gözlem, deney gibi yollarla katılımcılardan veri toplayacaksanız etik kurul onayı almanız zorunludur.",
+              "İnsan ya da hayvanlarla, onların materyal veya verileriyle ya da gerektiğinde geçmişe dönük (retrospektif) çalışacaksanız da etik kurul onayı zorunludur.",
+              "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatmalısınız.",
+              "Komite önerinizi kabul edebilir, düzeltme isteyebilir ya da reddedebilir; düzeltme için ne kadar süreniz olduğu okunan metinde yazmıyor.",
+              "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
+              "Öneriniz ilk kez reddedilirse yeni bir danışman, yeni bir tez konusu ya da ikisini birden seçebilirsiniz."
+            ],
+            "oncelikli": 2,
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -895,16 +746,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "30/1",
-            "ozet": "Yeterliği geçtikten sonra en geç altı ay içinde tez konusu önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatmalısınız.",
-              "Komite önerinizi kabul edebilir, düzeltme isteyebilir ya da reddedebilir; düzeltme için ne kadar süreniz olduğu okunan metinde yazmıyor.",
-              "Öneriniz ilk kez reddedilirse yeni bir danışman, yeni bir tez konusu ya da ikisini birden seçebilirsiniz.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem tez konusu önerisi veremezsiniz.",
-              "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
-              "Anket, görüşme, gözlem, deney gibi yollarla katılımcılardan veri toplayacaksanız etik kurul onayı almanız zorunludur.",
-              "İnsan ya da hayvanlarla, onların materyal veya verileriyle ya da gerektiğinde geçmişe dönük (retrospektif) çalışacaksanız da etik kurul onayı zorunludur."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez konusu önerisini tez izleme komitesi önünde sözlü olarak savunur",
             "dayanaklar": [
@@ -922,11 +763,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "30/3",
                 "alinti": "Tez konusu önerisinin ikinci kez reddedilmesi halinde öğrencinin programla ilişiği kesilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -953,6 +789,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterliği geçtikten sonra en geç altı ay içinde tez konusu önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Anket, görüşme, gözlem, deney gibi yollarla katılımcılardan veri toplayacaksanız etik kurul onayı almanız zorunludur.",
+              "İnsan ya da hayvanlarla, onların materyal veya verileriyle ya da gerektiğinde geçmişe dönük (retrospektif) çalışacaksanız da etik kurul onayı zorunludur.",
+              "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatmalısınız.",
+              "Komite önerinizi kabul edebilir, düzeltme isteyebilir ya da reddedebilir; düzeltme için ne kadar süreniz olduğu okunan metinde yazmıyor.",
+              "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
+              "Öneriniz ilk kez reddedilirse yeni bir danışman, yeni bir tez konusu ya da ikisini birden seçebilirsiniz."
+            ],
+            "oncelikli": 2,
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -960,16 +806,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "30/1",
-            "ozet": "Yeterliği geçtikten sonra en geç altı ay içinde tez konusu önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz ikinci kez reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Önerinizde araştırmanızın amacını, yöntemini ve çalışma planını anlatmalısınız.",
-              "Komite önerinizi kabul edebilir, düzeltme isteyebilir ya da reddedebilir; düzeltme için ne kadar süreniz olduğu okunan metinde yazmıyor.",
-              "Öneriniz ilk kez reddedilirse yeni bir danışman, yeni bir tez konusu ya da ikisini birden seçebilirsiniz.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem tez konusu önerisi veremezsiniz.",
-              "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
-              "Anket, görüşme, gözlem, deney gibi yollarla katılımcılardan veri toplayacaksanız etik kurul onayı almanız zorunludur.",
-              "İnsan ya da hayvanlarla, onların materyal veya verileriyle ya da gerektiğinde geçmişe dönük (retrospektif) çalışacaksanız da etik kurul onayı zorunludur."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, yapacağı araştırmanın amacını, yöntemini ve çalışma planını kapsayan tez konusu önerisini tez izleme komitesi önünde sözlü olarak savunur",
             "dayanaklar": [
@@ -987,11 +823,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "30/3",
                 "alinti": "Tez konusu önerisinin ikinci kez reddedilmesi halinde öğrencinin programla ilişiği kesilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -1020,6 +851,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Seminer dersi zorunludur, kredisizdir; en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Seminer başarılı ya da başarısız olarak değerlendirilir."],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1027,11 +861,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "16/3",
-            "ozet": "Seminer dersi zorunludur, kredisizdir; en çok dört yarıyılda başarıyla tamamlamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Seminer başarılı ya da başarısız olarak değerlendirilir.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem seminer veremezsiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(3) Tezli yüksek lisans programı için gerekli kredili derslerin ve seminer dersinin başarıyla tamamlanmasına yönelik azami süre dört yarıyıldır",
             "dayanaklar": [
@@ -1049,11 +878,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "13/4",
                 "alinti": "Bilimsel hazırlık, uzmanlık alanı dersi ve seminer ise “başarılı” ya da “başarısız” şeklinde değerlendirilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
               }
             ]
           }
@@ -1065,6 +889,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Seminer dersi zorunludur; yeterlik sınavından önce ve en çok dört yarıyılda başarıyla tamamlamalısınız. Bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Seminer başarılı ya da başarısız olarak değerlendirilir."],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1072,11 +899,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "26/3",
-            "ozet": "Seminer dersi zorunludur; yeterlik sınavından önce ve en çok dört yarıyılda başarıyla tamamlamalısınız. Bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Seminer başarılı ya da başarısız olarak değerlendirilir.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem seminer veremezsiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(3) Doktora programı için gerekli kredili derslerini ve seminer dersini başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
             "dayanaklar": [
@@ -1094,11 +916,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "13/4",
                 "alinti": "Bilimsel hazırlık, uzmanlık alanı dersi ve seminer ise “başarılı” ya da “başarısız” şeklinde değerlendirilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
               }
             ]
           }
@@ -1110,6 +927,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Seminer dersi zorunludur; lisans derecesiyle kabul edildiyseniz yeterlikten önce ve en çok altı yarıyılda başarıyla tamamlamalısınız. Bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Seminer başarılı ya da başarısız olarak değerlendirilir."],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1117,11 +937,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "26/3",
-            "ozet": "Seminer dersi zorunludur; lisans derecesiyle kabul edildiyseniz yeterlikten önce ve en çok altı yarıyılda başarıyla tamamlamalısınız. Bu sürede tamamlayamazsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Seminer başarılı ya da başarısız olarak değerlendirilir.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem seminer veremezsiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(3) Doktora programı için gerekli kredili derslerini ve seminer dersini başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
             "dayanaklar": [
@@ -1139,11 +954,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "13/4",
                 "alinti": "Bilimsel hazırlık, uzmanlık alanı dersi ve seminer ise “başarılı” ya da “başarısız” şeklinde değerlendirilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
               }
             ]
           }
@@ -1157,6 +967,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "En az 24 kredilik ders almalısınız; seminer dersi, uzmanlık alanı dersi ve tez çalışması kredisizdir.",
             "sayi": 24,
             "birim": "kredi",
             "kod": null,
@@ -1164,7 +975,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "15/2",
-            "ozet": "En az 24 kredilik ders almalısınız; seminer dersi, uzmanlık alanı dersi ve tez çalışması kredisizdir.",
             "alinti": "(2) Tezli yüksek lisans programı toplam 24 krediden az olmamak koşuluyla en az sekiz ders, bir seminer dersi, uzmanlık alanı dersi ve tez çalışmasından oluşur",
             "dayanaklar": [
               {
@@ -1177,6 +987,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Sağlık alanlarında enstitü yönetim kurulu ders ve seminer sayısını artırabilir; bu durumda toplam kredi 27’den az olamaz.",
             "sayi": 27,
             "birim": "kredi",
             "kod": null,
@@ -1188,7 +999,6 @@
             },
             "kaynak": "neu-degisiklik-2026-07-11",
             "madde": "15/2",
-            "ozet": "Sağlık alanlarında enstitü yönetim kurulu ders ve seminer sayısını artırabilir; bu durumda toplam kredi 27’den az olamaz.",
             "alinti": "“Sağlık alanlarında tezli yüksek lisans programının içeriği ve öğrenci yeterliği göz önünde bulundurularak bilim/anabilim dalı kurulunun önerisi ve enstitü yönetim kurulu kararı ile 27 krediden az olmamak üzere ders ve seminer sayıları artırılabilir"
           }
         ]
@@ -1199,6 +1009,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz en az 24 kredi almalısınız.",
             "sayi": 24,
             "birim": "kredi",
             "kod": null,
@@ -1206,12 +1017,12 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "25/2",
-            "ozet": "Tezli yüksek lisans derecesiyle kabul edildiyseniz en az 24 kredi almalısınız.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 24 krediden ve bir eğitim-öğretim yılı toplam 60 AKTS kredisinden az olmamak koşuluyla en az sekiz ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur"
           },
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Sağlık alanlarında enstitü yönetim kurulu ders ve seminer sayısını artırabilir; bu durumda toplam kredi 30’dan az olamaz.",
             "sayi": 30,
             "birim": "kredi",
             "kod": null,
@@ -1223,7 +1034,6 @@
             },
             "kaynak": "neu-degisiklik-2026-07-11",
             "madde": "25/2",
-            "ozet": "Sağlık alanlarında enstitü yönetim kurulu ders ve seminer sayısını artırabilir; bu durumda toplam kredi 30’dan az olamaz.",
             "alinti": "“Sağlık alanlarında doktora programının içeriği ve öğrenci yeterliği göz önünde bulundurularak bilim/anabilim dalı kurulunun önerisi ve enstitü yönetim kurulu kararı ile 30 krediden az olmamak üzere ders ve seminer sayıları artırılabilir"
           }
         ]
@@ -1234,6 +1044,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Lisans derecesiyle kabul edildiyseniz en az 48 kredi almalısınız.",
+            "kosullar": [
+              "Sağlık alanlarında enstitü yönetim kurulu ders ve seminer sayısını artırabilir; kaç kredi almanız gerektiğini enstitünüze sorun."
+            ],
+            "oncelikli": 0,
             "sayi": 48,
             "birim": "kredi",
             "kod": null,
@@ -1241,10 +1056,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "25/2",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz en az 48 kredi almalısınız.",
-            "kosullar": [
-              "Sağlık alanlarında enstitü yönetim kurulu ders ve seminer sayısını artırabilir; kaç kredi almanız gerektiğini enstitünüze sorun."
-            ],
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az 48 kredilik 16 ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması olmak üzere en az 300 AKTS kredisinden oluşur",
             "dayanaklar": [
               {
@@ -1264,13 +1075,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 8,
-            "birim": "ders",
-            "kod": null,
-            "yok": "daha-siki",
-            "uygulanir": null,
-            "kaynak": "neu-yonetmelik",
-            "madde": "15/2",
             "ozet": "Seminer dersi, uzmanlık alanı dersi ve tez dışında en az sekiz ders almalısınız.",
             "kosullar": [
               "Bilimsel araştırma teknikleri ile araştırma ve yayın etiğini içeren bir dersi en az bir kez almanız zorunludur.",
@@ -1278,6 +1082,14 @@
               "Anabilim dalı başkanlığınızın onayıyla başka üniversitelerin lisansüstü derslerine özel öğrenci olarak başvurabilirsiniz.",
               "Başka üniversitelerden kaç ders seçebileceğinizi enstitünüze sorun: bu kural 2024 yılında değişti ve yeni metni okunamadı."
             ],
+            "oncelikli": 2,
+            "sayi": 8,
+            "birim": "ders",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "15/2",
             "alinti": "(2) Tezli yüksek lisans programı toplam 24 krediden az olmamak koşuluyla en az sekiz ders, bir seminer dersi, uzmanlık alanı dersi ve tez çalışmasından oluşur",
             "dayanaklar": [
               {
@@ -1305,13 +1117,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 8,
-            "birim": "ders",
-            "kod": null,
-            "yok": "daha-siki",
-            "uygulanir": null,
-            "kaynak": "neu-yonetmelik",
-            "madde": "25/2",
             "ozet": "Seminer dersi, uzmanlık alanı dersi ve tez dışında en az sekiz ders almalısınız.",
             "kosullar": [
               "Bilimsel araştırma teknikleri ile araştırma ve yayın etiğini içeren bir dersi en az bir kez almanız zorunludur.",
@@ -1319,6 +1124,14 @@
               "Anabilim dalı başkanlığınızın onayıyla başka üniversitelerin lisansüstü derslerine özel öğrenci olarak başvurabilirsiniz.",
               "Başka üniversitelerden kaç ders seçebileceğinizi enstitünüze sorun: bu kural 2024 yılında değişti ve yeni metni okunamadı."
             ],
+            "oncelikli": 2,
+            "sayi": 8,
+            "birim": "ders",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "25/2",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 24 krediden ve bir eğitim-öğretim yılı toplam 60 AKTS kredisinden az olmamak koşuluyla en az sekiz ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur",
             "dayanaklar": [
               {
@@ -1346,13 +1159,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 16,
-            "birim": "ders",
-            "kod": null,
-            "yok": "daha-siki",
-            "uygulanir": null,
-            "kaynak": "neu-yonetmelik",
-            "madde": "25/2",
             "ozet": "Lisans derecesiyle kabul edildiyseniz seminer dersi, uzmanlık alanı dersi ve tez dışında en az 16 ders almalısınız.",
             "kosullar": [
               "Bilimsel araştırma teknikleri ile araştırma ve yayın etiğini içeren bir dersi en az bir kez almanız zorunludur.",
@@ -1360,6 +1166,14 @@
               "Anabilim dalı başkanlığınızın onayıyla başka üniversitelerin lisansüstü derslerine özel öğrenci olarak başvurabilirsiniz.",
               "Başka üniversitelerden kaç ders seçebileceğinizi enstitünüze sorun: bu kural 2024 yılında değişti ve yeni metni okunamadı."
             ],
+            "oncelikli": 2,
+            "sayi": 16,
+            "birim": "ders",
+            "kod": null,
+            "yok": "daha-siki",
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "25/2",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az 48 kredilik 16 ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması olmak üzere en az 300 AKTS kredisinden oluşur",
             "dayanaklar": [
               {
@@ -1389,6 +1203,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Dersler, seminer, uzmanlık alanı dersi ve tez çalışmasıyla toplam en az 120 AKTS tamamlamalısınız; bir eğitim-öğretim yılı 60 AKTS’den az olamaz.",
             "sayi": 120,
             "birim": "akts",
             "kod": null,
@@ -1396,7 +1211,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "15/2",
-            "ozet": "Dersler, seminer, uzmanlık alanı dersi ve tez çalışmasıyla toplam en az 120 AKTS tamamlamalısınız; bir eğitim-öğretim yılı 60 AKTS’den az olamaz.",
             "alinti": "Tezli yüksek lisans programı bir eğitim-öğretim yılı toplam 60 AKTS kredisinden az olmamak koşuluyla uzmanlık alanı dersi, seminer dersi, alınan diğer dersler ve tez çalışması olmak üzere toplam en az 120 AKTS kredisinden oluşur"
           }
         ]
@@ -1407,6 +1221,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Toplam en az 240 AKTS tamamlamalısınız; bir eğitim-öğretim yılı 60 AKTS’den az olamaz.",
             "sayi": 240,
             "birim": "akts",
             "kod": null,
@@ -1414,7 +1229,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "25/2",
-            "ozet": "Toplam en az 240 AKTS tamamlamalısınız; bir eğitim-öğretim yılı 60 AKTS’den az olamaz.",
             "alinti": "tezli yüksek lisans derecesi ile kabul edilmiş öğrenciler için toplam 24 krediden ve bir eğitim-öğretim yılı toplam 60 AKTS kredisinden az olmamak koşuluyla en az sekiz ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur"
           }
         ]
@@ -1425,6 +1239,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Lisans derecesiyle kabul edildiyseniz toplam en az 300 AKTS tamamlamalısınız.",
             "sayi": 300,
             "birim": "akts",
             "kod": null,
@@ -1432,7 +1247,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "25/2",
-            "ozet": "Lisans derecesiyle kabul edildiyseniz toplam en az 300 AKTS tamamlamalısınız.",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az 48 kredilik 16 ders, uzmanlık alanı dersi, seminer dersi, yeterlik sınavı ve tez çalışması olmak üzere en az 300 AKTS kredisinden oluşur"
           }
         ]
@@ -1454,6 +1268,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterliğe en geç beşinci yarıyılın sonuna kadar girmelisiniz; girmezseniz birinci sınavdan başarısız sayılırsınız. İkinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız. Sınava girişin öteki koşullarını ve sınav tarihlerini Senato belirler; enstitünüze sorun.",
+              "Sınavı geçseniz de jüri, toplam kredinin üçte birini geçmemek üzere ek ders isteyebilir; enstitü yönetim kurulunun belirlediği dersleri başarmak zorundasınız.",
+              "Başarısız olursanız, başarısız olduğunuz bölümden ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+              "Sınava girmeniz için son gün olan yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
+              "Yeterliğin geçme ölçütü ve sonuçlandırılması Senato esaslarına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
+              "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz."
+            ],
+            "oncelikli": 2,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1461,15 +1285,6 @@
             "uygulanir": null,
             "kaynak": "neu-degisiklik-2024-12-02",
             "madde": "28/2",
-            "ozet": "Yeterliğe en geç beşinci yarıyılın sonuna kadar girmelisiniz; girmezseniz birinci sınavdan başarısız sayılırsınız. İkinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız. Sınava girişin öteki koşullarını ve sınav tarihlerini Senato belirler; enstitünüze sorun.",
-              "Başarısız olursanız, başarısız olduğunuz bölümden ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
-              "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz yeterlikten başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
-              "Sınavı geçseniz de jüri, toplam kredinin üçte birini geçmemek üzere ek ders isteyebilir; enstitü yönetim kurulunun belirlediği dersleri başarmak zorundasınız.",
-              "Sınava girmeniz için son gün olan yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(2) Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır",
             "dayanaklar": [
@@ -1497,16 +1312,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "28/1",
                 "alinti": "Bir öğrenci bir yılda en fazla iki kez yeterlik sınavına girer."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırlar."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -1533,6 +1338,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Lisans derecesiyle girdiyseniz yeterliğe en geç yedinci yarıyılın sonuna kadar girmelisiniz; girmezseniz birinci sınavdan başarısız sayılırsınız. İkincide de başarısızsanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız. Sınava girişin öteki koşullarını ve sınav tarihlerini Senato belirler; enstitünüze sorun.",
+              "Sınavı geçseniz de jüri, toplam kredinin üçte birini geçmemek üzere ek ders isteyebilir; enstitü yönetim kurulunun belirlediği dersleri başarmak zorundasınız.",
+              "Başarısız olursanız, başarısız olduğunuz bölümden ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
+              "Sınava girmeniz için son gün olan yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür.",
+              "Yeterliğin geçme ölçütü ve sonuçlandırılması Senato esaslarına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
+              "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz."
+            ],
+            "oncelikli": 2,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -1540,15 +1355,6 @@
             "uygulanir": null,
             "kaynak": "neu-degisiklik-2024-12-02",
             "madde": "28/2",
-            "ozet": "Lisans derecesiyle girdiyseniz yeterliğe en geç yedinci yarıyılın sonuna kadar girmelisiniz; girmezseniz birinci sınavdan başarısız sayılırsınız. İkincide de başarısızsanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız. Sınava girişin öteki koşullarını ve sınav tarihlerini Senato belirler; enstitünüze sorun.",
-              "Başarısız olursanız, başarısız olduğunuz bölümden ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
-              "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz yeterlikten başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
-              "Sınavı geçseniz de jüri, toplam kredinin üçte birini geçmemek üzere ek ders isteyebilir; enstitü yönetim kurulunun belirlediği dersleri başarmak zorundasınız.",
-              "Sınava girmeniz için son gün olan yarıyıl sonu, akademik takvimde bütünleme notlarının sisteme son giriş günüdür."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(2) Yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilen öğrenci en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girmek zorundadır",
             "dayanaklar": [
@@ -1576,16 +1382,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "28/1",
                 "alinti": "Bir öğrenci bir yılda en fazla iki kez yeterlik sınavına girer."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırlar."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -1676,6 +1472,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizin sonuçlanması için, tez önerisi raporu hariç en az üç tez izleme raporu vermelisiniz. Üst üste iki ya da aralıklı üç kez başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Raporunuzu süresinde hazırlayıp komite önünde sunmazsanız başarısız sayılırsınız.",
+              "Tez önerisi raporu ile ilk tez izleme raporunu aynı yarıyılda veremezsiniz.",
+              "Savunma tarihi için, son raporunuzu verdikten en erken bir ay sonra enstitüye başvurabilirsiniz.",
+              "Tez hazırlama süreniz üç yarıyıldan ve on sekiz aydan az olamaz.",
+              "Teziniz sonuçlanana kadar tez izleme raporu sunmayı sürdürmelisiniz."
+            ],
+            "oncelikli": 1,
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -1683,15 +1488,6 @@
             "uygulanir": null,
             "kaynak": "neu-degisiklik-2024-12-02",
             "madde": "31/1",
-            "ozet": "Tezinizin sonuçlanması için, tez önerisi raporu hariç en az üç tez izleme raporu vermelisiniz. Üst üste iki ya da aralıklı üç kez başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Raporunuzu süresinde hazırlayıp komite önünde sunmazsanız başarısız sayılırsınız.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz izleme raporundan başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
-              "Tez önerisi raporu ile ilk tez izleme raporunu aynı yarıyılda veremezsiniz.",
-              "Savunma tarihi için, son raporunuzu verdikten en erken bir ay sonra enstitüye başvurabilirsiniz.",
-              "Tez hazırlama süreniz üç yarıyıldan ve on sekiz aydan az olamaz.",
-              "Teziniz sonuçlanana kadar tez izleme raporu sunmayı sürdürmelisiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Öğrencinin tezinin sonuçlanabilmesi için tez önerisi raporu hariç en az üç tez izleme komitesi raporu vermesi gerekir",
             "dayanaklar": [
@@ -1704,16 +1500,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "30/4",
                 "alinti": "Üst üste iki kez veya aralıklı olarak üç kez başarısız olan öğrencinin program ile ilişiği kesilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırlar."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -1750,6 +1536,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizin sonuçlanması için, tez önerisi raporu hariç en az üç tez izleme raporu vermelisiniz. Üst üste iki ya da aralıklı üç kez başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Raporunuzu süresinde hazırlayıp komite önünde sunmazsanız başarısız sayılırsınız.",
+              "Tez önerisi raporu ile ilk tez izleme raporunu aynı yarıyılda veremezsiniz.",
+              "Savunma tarihi için, son raporunuzu verdikten en erken bir ay sonra enstitüye başvurabilirsiniz.",
+              "Tez hazırlama süreniz üç yarıyıldan ve on sekiz aydan az olamaz.",
+              "Teziniz sonuçlanana kadar tez izleme raporu sunmayı sürdürmelisiniz."
+            ],
+            "oncelikli": 1,
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -1757,15 +1552,6 @@
             "uygulanir": null,
             "kaynak": "neu-degisiklik-2024-12-02",
             "madde": "31/1",
-            "ozet": "Tezinizin sonuçlanması için, tez önerisi raporu hariç en az üç tez izleme raporu vermelisiniz. Üst üste iki ya da aralıklı üç kez başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Raporunuzu süresinde hazırlayıp komite önünde sunmazsanız başarısız sayılırsınız.",
-              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz izleme raporundan başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
-              "Tez önerisi raporu ile ilk tez izleme raporunu aynı yarıyılda veremezsiniz.",
-              "Savunma tarihi için, son raporunuzu verdikten en erken bir ay sonra enstitüye başvurabilirsiniz.",
-              "Tez hazırlama süreniz üç yarıyıldan ve on sekiz aydan az olamaz.",
-              "Teziniz sonuçlanana kadar tez izleme raporu sunmayı sürdürmelisiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(1) Öğrencinin tezinin sonuçlanabilmesi için tez önerisi raporu hariç en az üç tez izleme komitesi raporu vermesi gerekir",
             "dayanaklar": [
@@ -1778,16 +1564,6 @@
                 "kaynak": "neu-yonetmelik",
                 "madde": "30/4",
                 "alinti": "Üst üste iki kez veya aralıklı olarak üç kez başarısız olan öğrencinin program ile ilişiği kesilir."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
-              },
-              {
-                "kaynak": "neu-yonetmelik",
-                "madde": "10/3",
-                "alinti": "Yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırlar."
               },
               {
                 "kaynak": "neu-yonetmelik",
@@ -1924,6 +1700,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez jüriye teslim edildikten sonra en geç bir ay içinde savunmaya alınırsınız. Teziniz reddedilirse ya da düzeltilmiş tezi süresinde teslim etmezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Tezinizi tez yazım kurallarına göre yazıp danışmanınıza teslim edersiniz.",
+              "Danışmanınız, tezinizin yazım kurallarına uygun ve savunulabilir olduğunu yazılı olarak bildirir; tezi benzerlik raporuyla birlikte enstitüye gönderir."
+            ],
+            "oncelikli": 0,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -1931,11 +1713,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "19/2",
-            "ozet": "Tez jüriye teslim edildikten sonra en geç bir ay içinde savunmaya alınırsınız. Teziniz reddedilirse ya da düzeltilmiş tezi süresinde teslim etmezseniz ilişiğiniz kesilir.",
-            "kosullar": [
-              "Tezinizi tez yazım kurallarına göre yazıp danışmanınıza teslim edersiniz.",
-              "Danışmanınız, tezinizin yazım kurallarına uygun ve savunulabilir olduğunu yazılı olarak bildirir; tezi benzerlik raporuyla birlikte enstitüye gönderir."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "(2) Jüri üyeleri tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde enstitü yönetim kurulu ile belirlenen tarihte toplanarak öğrenciyi tez savunma sınavına alır",
             "dayanaklar": [
@@ -2142,6 +1919,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi Türkçe yazarsınız. Programınız yabancı dilde öğretim yapıyorsa tezin yazımına ilişkin esasları enstitü yönetim kurulu belirler; enstitünüze sorun.",
             "sayi": null,
             "birim": null,
             "kod": "turkce",
@@ -2149,7 +1927,6 @@
             "uygulanir": null,
             "kaynak": "neu-degisiklik-2024-12-02",
             "madde": "14/1",
-            "ozet": "Tezinizi Türkçe yazarsınız. Programınız yabancı dilde öğretim yapıyorsa tezin yazımına ilişkin esasları enstitü yönetim kurulu belirler; enstitünüze sorun.",
             "alinti": "(1) Tez ve proje yazım dili Türkçe’dir",
             "dayanaklar": [
               {
@@ -2167,6 +1944,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi Türkçe yazarsınız. Programınız yabancı dilde öğretim yapıyorsa tezin yazımına ilişkin esasları enstitü yönetim kurulu belirler; enstitünüze sorun.",
             "sayi": null,
             "birim": null,
             "kod": "turkce",
@@ -2174,7 +1952,6 @@
             "uygulanir": null,
             "kaynak": "neu-degisiklik-2024-12-02",
             "madde": "14/1",
-            "ozet": "Tezinizi Türkçe yazarsınız. Programınız yabancı dilde öğretim yapıyorsa tezin yazımına ilişkin esasları enstitü yönetim kurulu belirler; enstitünüze sorun.",
             "alinti": "(1) Tez ve proje yazım dili Türkçe’dir",
             "dayanaklar": [
               {
@@ -2192,6 +1969,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tezinizi Türkçe yazarsınız. Programınız yabancı dilde öğretim yapıyorsa tezin yazımına ilişkin esasları enstitü yönetim kurulu belirler; enstitünüze sorun.",
             "sayi": null,
             "birim": null,
             "kod": "turkce",
@@ -2199,7 +1977,6 @@
             "uygulanir": null,
             "kaynak": "neu-degisiklik-2024-12-02",
             "madde": "14/1",
-            "ozet": "Tezinizi Türkçe yazarsınız. Programınız yabancı dilde öğretim yapıyorsa tezin yazımına ilişkin esasları enstitü yönetim kurulu belirler; enstitünüze sorun.",
             "alinti": "(1) Tez ve proje yazım dili Türkçe’dir",
             "dayanaklar": [
               {
@@ -2248,6 +2025,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kayıt dondurma isteğinizi, Senatonun belirlediği esaslara göre enstitü yönetim kurulu karara bağlar. Kayıt dondurduğunuz süre azami süreden sayılmaz.",
+            "kosullar": [
+              "Kaç dönem dondurabileceğiniz, hangi nedenlerin kabul edildiği ve hangi belgelerin istendiği okunan metinde yazmıyor; enstitünüze sorun.",
+              "Tez aşamasındaysanız ek süre de isteyebilirsiniz; verilen ek süre de azami süreden sayılmaz."
+            ],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -2255,11 +2038,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "10/4",
-            "ozet": "Kayıt dondurma isteğinizi, Senatonun belirlediği esaslara göre enstitü yönetim kurulu karara bağlar. Kayıt dondurduğunuz süre azami süreden sayılmaz.",
-            "kosullar": [
-              "Kaç dönem dondurabileceğiniz, hangi nedenlerin kabul edildiği ve hangi belgelerin istendiği okunan metinde yazmıyor; enstitünüze sorun.",
-              "Tez aşamasındaysanız ek süre de isteyebilirsiniz; verilen ek süre de azami süreden sayılmaz."
-            ],
             "alinti": "Kayıt dondurma ve tez aşamasındaki öğrencilere verilen ek süreler azami süreden sayılmaz",
             "dayanaklar": [
               {
@@ -2277,6 +2055,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kayıt dondurma isteğinizi, Senatonun belirlediği esaslara göre enstitü yönetim kurulu karara bağlar. Kayıt dondurduğunuz süre azami süreden sayılmaz.",
+            "kosullar": [
+              "Kaç dönem dondurabileceğiniz, hangi nedenlerin kabul edildiği ve hangi belgelerin istendiği okunan metinde yazmıyor; enstitünüze sorun.",
+              "Tez aşamasındaysanız ek süre de isteyebilirsiniz; verilen ek süre de azami süreden sayılmaz."
+            ],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -2284,11 +2068,6 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "10/4",
-            "ozet": "Kayıt dondurma isteğinizi, Senatonun belirlediği esaslara göre enstitü yönetim kurulu karara bağlar. Kayıt dondurduğunuz süre azami süreden sayılmaz.",
-            "kosullar": [
-              "Kaç dönem dondurabileceğiniz, hangi nedenlerin kabul edildiği ve hangi belgelerin istendiği okunan metinde yazmıyor; enstitünüze sorun.",
-              "Tez aşamasındaysanız ek süre de isteyebilirsiniz; verilen ek süre de azami süreden sayılmaz."
-            ],
             "alinti": "Kayıt dondurma ve tez aşamasındaki öğrencilere verilen ek süreler azami süreden sayılmaz",
             "dayanaklar": [
               {
@@ -2306,6 +2085,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kayıt dondurma isteğinizi, Senatonun belirlediği esaslara göre enstitü yönetim kurulu karara bağlar. Kayıt dondurduğunuz süre azami süreden sayılmaz.",
+            "kosullar": [
+              "Kaç dönem dondurabileceğiniz, hangi nedenlerin kabul edildiği ve hangi belgelerin istendiği okunan metinde yazmıyor; enstitünüze sorun.",
+              "Tez aşamasındaysanız ek süre de isteyebilirsiniz; verilen ek süre de azami süreden sayılmaz."
+            ],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -2313,17 +2098,356 @@
             "uygulanir": null,
             "kaynak": "neu-yonetmelik",
             "madde": "10/4",
-            "ozet": "Kayıt dondurma isteğinizi, Senatonun belirlediği esaslara göre enstitü yönetim kurulu karara bağlar. Kayıt dondurduğunuz süre azami süreden sayılmaz.",
-            "kosullar": [
-              "Kaç dönem dondurabileceğiniz, hangi nedenlerin kabul edildiği ve hangi belgelerin istendiği okunan metinde yazmıyor; enstitünüze sorun.",
-              "Tez aşamasındaysanız ek süre de isteyebilirsiniz; verilen ek süre de azami süreden sayılmaz."
-            ],
             "alinti": "Kayıt dondurma ve tez aşamasındaki öğrencilere verilen ek süreler azami süreden sayılmaz",
             "dayanaklar": [
               {
                 "kaynak": "neu-yonetmelik",
                 "madde": "10/4",
                 "alinti": "Kayıt dondurma ve tez aşamasındaki öğrencilerin ek süre talepleri Senato tarafından belirlenen esaslar kapsamında değerlendirilerek enstitü yönetim kurullarınca karara bağlanır."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "herYariyil": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her dönem kaydınızı akademik takvimdeki sürede yenilemek ve varsa mali yükümlülüğünüzü yerine getirmek zorundasınız.",
+            "kosullar": [
+              "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bu yasağın dışındadır.",
+              "E-postanızı ve öğrenci otomasyon sistemini düzenli izleyin: resmî bildirim kuralı 2024 yılında değişti, yeni metni okunamadı; geçerli yolu enstitünüze sorun."
+            ],
+            "oncelikli": 1,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "10/3",
+            "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınava girebilmek için teorik derslerin %70’ine, uygulama ve laboratuvarın %80’ine devam etmelisiniz; etmezseniz, sağlık raporunuz olsa bile dersten kalırsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/3",
+            "alinti": "(3) Öğrencilerin sınavlara girebilmeleri için teorik derslerin %70’ine, uygulama ve laboratuvar çalışmalarının %80’ine devam etmiş olmaları gerekir. Devam şartını yerine getirmeyen öğrenci o dersten başarısız sayılır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/3",
+                "alinti": "Sağlık raporları da dahil devam zorunluluğunu yerine getiremeyen öğrenciler, devamsız olarak işlem görür ve o dersten başarısız sayılırlar."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir dersten geçmek için sınavda 100 üzerinden en az 70 almalısınız.",
+            "kosullar": [
+              "Kaldığınız dersi yeniden alabilir ya da danışmanınızın ve anabilim dalının teklifi, enstitü yönetim kurulunun kabulüyle başka bir ders seçebilirsiniz.",
+              "Ders ekleme, bırakma ve değiştirme işlemlerini de akademik takvimdeki sürede yapmalısınız."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/4",
+            "alinti": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans öğrencilerinin 100 tam puan üzerinden en az 70, doktora öğrencilerinin 75 puan almaları şarttır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/6",
+                "alinti": "Aldığı derslerden başarısız olan öğrenci, aynı dersi tekrar alabileceği gibi danışmanının ve bilim/anabilim/anasanat dalı başkanlığının teklifi ve enstitü yönetim kurulunun kabulüyle, dersin bulunduğu yarıyıl dikkate alınmaksızın başka bir ders de seçebilir."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Genel sınavda başarısız olursanız bir ek genel sınav hakkınız vardır. Bu iki sınav için mazeret sınavı yapılmaz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/4",
+            "alinti": "Her ders için her yarıyılda akademik takvimde belirtilen süreler içinde bir genel sınav yapılır. Başarısız olan öğrencilere bir ek genel sınav yapılır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/5",
+                "alinti": "Genel ve ek genel sınavlar için mazeret sınavı yapılmaz."
+              }
+            ]
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her dönem kaydınızı akademik takvimdeki sürede yenilemek ve varsa mali yükümlülüğünüzü yerine getirmek zorundasınız.",
+            "kosullar": [
+              "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz.",
+              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz yeterlikten başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
+              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz izleme raporundan başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bu yasağın dışındadır.",
+              "E-postanızı ve öğrenci otomasyon sistemini düzenli izleyin: resmî bildirim kuralı 2024 yılında değişti, yeni metni okunamadı; geçerli yolu enstitünüze sorun."
+            ],
+            "oncelikli": 3,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "10/3",
+            "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırlar."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Bu durumlarda geçen süreler programlar için öngörülen azami öğrenim süresinin hesabında dikkate alınır."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınava girebilmek için teorik derslerin %70’ine, uygulama ve laboratuvarın %80’ine devam etmelisiniz; etmezseniz, sağlık raporunuz olsa bile dersten kalırsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/3",
+            "alinti": "(3) Öğrencilerin sınavlara girebilmeleri için teorik derslerin %70’ine, uygulama ve laboratuvar çalışmalarının %80’ine devam etmiş olmaları gerekir. Devam şartını yerine getirmeyen öğrenci o dersten başarısız sayılır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/3",
+                "alinti": "Sağlık raporları da dahil devam zorunluluğunu yerine getiremeyen öğrenciler, devamsız olarak işlem görür ve o dersten başarısız sayılırlar."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir dersten geçmek için sınavda 100 üzerinden en az 75 almalısınız.",
+            "kosullar": [
+              "Kaldığınız dersi yeniden alabilir ya da danışmanınızın ve anabilim dalının teklifi, enstitü yönetim kurulunun kabulüyle başka bir ders seçebilirsiniz.",
+              "Ders ekleme, bırakma ve değiştirme işlemlerini de akademik takvimdeki sürede yapmalısınız."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/4",
+            "alinti": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans öğrencilerinin 100 tam puan üzerinden en az 70, doktora öğrencilerinin 75 puan almaları şarttır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/6",
+                "alinti": "Aldığı derslerden başarısız olan öğrenci, aynı dersi tekrar alabileceği gibi danışmanının ve bilim/anabilim/anasanat dalı başkanlığının teklifi ve enstitü yönetim kurulunun kabulüyle, dersin bulunduğu yarıyıl dikkate alınmaksızın başka bir ders de seçebilir."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Genel sınavda başarısız olursanız bir ek genel sınav hakkınız vardır. Bu iki sınav için mazeret sınavı yapılmaz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/4",
+            "alinti": "Her ders için her yarıyılda akademik takvimde belirtilen süreler içinde bir genel sınav yapılır. Başarısız olan öğrencilere bir ek genel sınav yapılır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/5",
+                "alinti": "Genel ve ek genel sınavlar için mazeret sınavı yapılmaz."
+              }
+            ]
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her dönem kaydınızı akademik takvimdeki sürede yenilemek ve varsa mali yükümlülüğünüzü yerine getirmek zorundasınız.",
+            "kosullar": [
+              "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz.",
+              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz yeterlikten başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
+              "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz izleme raporundan başarısız sayılırsınız; o dönem azami sürenize de sayılır.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans programları bu yasağın dışındadır.",
+              "E-postanızı ve öğrenci otomasyon sistemini düzenli izleyin: resmî bildirim kuralı 2024 yılında değişti, yeni metni okunamadı; geçerli yolu enstitünüze sorun."
+            ],
+            "oncelikli": 3,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "10/3",
+            "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Akademik takvimde belirtilen süre içerisinde varsa mali yükümlülüklerini yerine getirmeyen veya kayıt yenileme işlemlerini tamamlamayan öğrenciler söz konusu dönemde öğrencilik haklarından yararlanamaz, seminer, proje, tez konusu önerisi veremezler."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Yeterlik sınavından ve tez izleme komitesi raporundan başarısız sayılırlar."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Bu durumlarda geçen süreler programlar için öngörülen azami öğrenim süresinin hesabında dikkate alınır."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "40/1",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınava girebilmek için teorik derslerin %70’ine, uygulama ve laboratuvarın %80’ine devam etmelisiniz; etmezseniz, sağlık raporunuz olsa bile dersten kalırsınız.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/3",
+            "alinti": "(3) Öğrencilerin sınavlara girebilmeleri için teorik derslerin %70’ine, uygulama ve laboratuvar çalışmalarının %80’ine devam etmiş olmaları gerekir. Devam şartını yerine getirmeyen öğrenci o dersten başarısız sayılır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/3",
+                "alinti": "Sağlık raporları da dahil devam zorunluluğunu yerine getiremeyen öğrenciler, devamsız olarak işlem görür ve o dersten başarısız sayılırlar."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bir dersten geçmek için sınavda 100 üzerinden en az 75 almalısınız.",
+            "kosullar": [
+              "Kaldığınız dersi yeniden alabilir ya da danışmanınızın ve anabilim dalının teklifi, enstitü yönetim kurulunun kabulüyle başka bir ders seçebilirsiniz.",
+              "Ders ekleme, bırakma ve değiştirme işlemlerini de akademik takvimdeki sürede yapmalısınız."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/4",
+            "alinti": "Sınavlarda başarılı olmak için tezli ve tezsiz yüksek lisans öğrencilerinin 100 tam puan üzerinden en az 70, doktora öğrencilerinin 75 puan almaları şarttır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/6",
+                "alinti": "Aldığı derslerden başarısız olan öğrenci, aynı dersi tekrar alabileceği gibi danışmanının ve bilim/anabilim/anasanat dalı başkanlığının teklifi ve enstitü yönetim kurulunun kabulüyle, dersin bulunduğu yarıyıl dikkate alınmaksızın başka bir ders de seçebilir."
+              },
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "10/3",
+                "alinti": "Kayıt işlemini tamamlayan öğrenciler kayıt yenileme, ders değişikliği, ders ekleme ve ders bırakma işlemlerini akademik takvimde belirtilen süre içerisinde yapmak zorundadır."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Genel sınavda başarısız olursanız bir ek genel sınav hakkınız vardır. Bu iki sınav için mazeret sınavı yapılmaz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "neu-yonetmelik",
+            "madde": "13/4",
+            "alinti": "Her ders için her yarıyılda akademik takvimde belirtilen süreler içinde bir genel sınav yapılır. Başarısız olan öğrencilere bir ek genel sınav yapılır.",
+            "dayanaklar": [
+              {
+                "kaynak": "neu-yonetmelik",
+                "madde": "13/5",
+                "alinti": "Genel ve ek genel sınavlar için mazeret sınavı yapılmaz."
               }
             ]
           }

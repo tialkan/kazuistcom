@@ -98,7 +98,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans programları hariçtir.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -242,7 +242,7 @@
       "tur": "hak",
       "ne": "Öğretim planındaki derslerden hangilerini alacağınıza danışmanınızla birlikte karar verirsiniz.",
       "alinti": "Öğretim planındaki derslerden hangilerinin öğrenciler tarafından seçileceğine, öğrenci ve danışmanı birlikte karar verir.",
-      "hucre": ["dersSayisi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -251,7 +251,7 @@
       "tur": "yapmali",
       "ne": "Kaydınızın tamamlanması için mali yükümlülüğünüzü yerine getirmeniz ve üniversitenin bilgi sisteminde (BYS) danışman onayı almanız gerekir; ikisi de aranır.",
       "alinti": "Ders kaydının tamamlanabilmesi için mali yükümlülüklerin yerine getirilmiş olması ve BYS’de danışman onayının alınması gerekir.",
-      "hucre": ["normalSure.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -785,7 +785,7 @@
       "tur": "hak",
       "ne": "Öğretim planındaki derslerden hangilerini alacağınıza danışmanınızla birlikte karar verirsiniz.",
       "alinti": "Öğretim planındaki derslerden hangilerinin öğrenciler tarafından seçileceğine, öğrenci ve danışmanı birlikte karar verir.",
-      "hucre": ["dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -794,7 +794,7 @@
       "tur": "yapmali",
       "ne": "Kaydınızın tamamlanması için mali yükümlülüğünüzü yerine getirmeniz ve üniversitenin bilgi sisteminde (BYS) danışman onayı almanız gerekir; ikisi de aranır.",
       "alinti": "Kaydın tamamlanabilmesi için mali yükümlülüklerin yerine getirilmiş olması ve BYS’de danışman onayı gerekir.",
-      "hucre": ["normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -1794,7 +1794,7 @@
       "ne": "Her yarıyıl ders ya da lisansüstü tez kaydınızı yaptırırsınız.",
       "sure": "akademik takvimde belirtilen süre içinde, her yarıyıl",
       "alinti": "Öğrenciler her yarıyıl akademik takvimde belirtilen süre içinde ders/lisansüstü tez kaydı tez, eser metni, sanatta yeterlik çalışması, dönem projesi dersi ve benzeri yaptırır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -1804,7 +1804,7 @@
       "ne": "Ders ya da tez kaydını yaptırmazsanız program kapsamındaki çalışmalara katılamazsınız.",
       "sonuc": "Program çalışmalarına katılamazsınız.",
       "alinti": "Ders/lisansüstü tez kaydını yaptırmayan öğrenci, program kapsamındaki çalışmalara katılamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -1814,7 +1814,7 @@
       "ne": "Kaydolduğunuz seçmeli ders açılamazsa açık olan başka bir seçmeli derse kaydolabilirsiniz.",
       "sure": "akademik takvimde belirtilen süreler içinde",
       "alinti": "Seçmeli bir dersin açılamaması hâlinde; bu derse kaydolan öğrenciler, açık bulunan seçmeli derslerden başka birine, akademik takvimde belirtilen süreler içinde kaydolabilir.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr", "dersSayisi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -1832,7 +1832,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz zorunlu dersi yeniden alabilir ya da danışman onayıyla aynı zorunlu havuzdan eş değer veya benzer bir ders seçebilirsiniz.",
       "alinti": "Başarısız olunan zorunlu dersler tekrar alınabileceği gibi aynı zorunlu ders havuzu içinde yer alan eş değer veya benzer bir ders de danışmanın onayı ile alınabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -1841,7 +1841,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz seçmeli dersi yeniden alabilir ya da seçmeli havuzdan aynı kredili başka bir ders seçebilirsiniz.",
       "alinti": "Seçmeli derste başarısız olunması hâlinde öğrenci, aynı dersi seçebileceği gibi seçmeli ders havuzunda yer alan ve aynı krediye sahip olan başka bir dersi de seçebilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -1869,7 +1869,7 @@
       "ne": "Teorik derslerin en az %70'ine, uygulamalı derslerin en az %80'ine devam etmeniz zorunludur.",
       "sonuc": "O dersin yarıyıl sonu sınavına giremezsiniz.",
       "alinti": "Teorik derslerde toplam ders süresinin en az %70’i, uygulamalı derslerde ise en az %80’i oranında devam zorunluluğu uygulanır. Bu şartı sağlamayan öğrenci, o dersin yarıyıl sonu sınavına giremez.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -1925,7 +1925,7 @@
       "ne": "Sınav sonucuna enstitüye yazılı başvurarak itiraz edebilirsiniz.",
       "sure": "ilan tarihinden itibaren beş iş günü içinde",
       "alinti": "Öğrenciler sınav sonuçlarına, ilan tarihinden itibaren beş iş günü içinde Enstitüye yazılı olarak başvurarak itiraz edebilirler.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -1982,7 +1982,7 @@
       "ne": "Yarıyıl sonu sınavına girmezseniz FG, devamsız kalırsanız DZ alırsınız; ikisi de başarısız sayılır ve katsayısı 0,00'dır.",
       "sonuc": "Dersten başarısız sayılırsınız.",
       "alinti": "Yarıyıl sonu sınavına girmedi Yarıyıl sonu sınavına girmedi -- FG 0,00 (başarısız) (başarısız) -- DZ 0,00 Devamsız (başarısız)",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -2162,7 +2162,7 @@
       "tur": "sonuc",
       "ne": "Kendi isteğinizle ayrılır, çıkarılır, kaydınız silinir ya da mezun olursanız o yarıyıl için yatırdığınız katkı payı veya öğrenim ücreti geri ödenmez.",
       "alinti": "Kayıt sonrası Üniversiteden kendi isteği ile ayrılan, çıkarılan, kaydı silinen veya mezun olan öğrencilerin o yarıyıl için yatırmış oldukları öğrenci katkı payı veya öğrenim ücreti iade edilmez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -2267,7 +2267,7 @@
       "tur": "yapmali",
       "ne": "Bilgi sisteminde kayıtlı ya da kayıtta beyan ettiğiniz e-posta adresine gelen iletileri takip etmekle yükümlüsünüz.",
       "alinti": "Öğrenciler, öğrenci işleri bilgi sistemine kayıtlı veya kayıt esnasında beyan edilen e-posta adresine gönderilen iletileri takip etmekle yükümlüdür.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "marmara-yonetmelik",
@@ -2296,7 +2296,7 @@
       "ne": "20.4.2016'dan önce aynı anda birden fazla lisansüstü programa kayıtlıysanız tek program sınırı size uygulanmaz.",
       "kime": "20.4.2016 öncesinde birden fazla programa kayıtlı olanlar",
       "alinti": "20/4/2016 tarihinden önce aynı anda birden fazla lisansüstü programa kayıtlı olan öğrenciler hakkında 10 uncu maddenin dördüncü fıkrası hükümleri uygulanmaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     }
   ]
 }

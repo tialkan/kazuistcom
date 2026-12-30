@@ -90,3 +90,18 @@ Alanlar (sayının birimi köşeli parantezde):
 
 Cümle: ilişik kesilmesi aynı cümlede sebebini söyler; "veya" ile sayılan şeyler "biri yeter" ya da "hepsi gerekir" diye okunur; metin açık değilse
 açık olmadığı yazılır; bilimsel hazırlık ve tezsiz diploma cümlesi düzey başına bir hücrededir.
+
+# Koşulların düzeni (cümleler bittikten sonra)
+
+Cümlenin sözü değişmez; `duzen/<id>.json` yalnız yerini söyler. Sözü sonradan değişen ya da yeni yazılan cümle `duzen/degisen.json` listesine girer.
+
+Bir fıkra başka maddeye gönderiyorsa (geçme notu, süre, jüri, itiraz) gönderilen maddenin sonucu cümlede yazar; `gondermeler.json` hangi sözle
+yazdığını ya da neden yazılmadığını söyler. Metin ölçütü vermiyorsa "bu metinde yazmıyor; anabilim dalınıza sorun" denir.
+
+- `a`: kaçırılırsa ilişik kesen ya da hak kaybettiren (başarısız sayılma, savunmaya alınmama). `b`: süre, başvuru, belge. `c`: kalanı.
+- Kaydın `oncelikli` sayısı, son `a` koşuluna kadar baştan sayılan koşullardır; `a` koşuluna dayandığı için arada duran hafif cümle de sayılır.
+  Üçü geçerse sayı düşürülmez, kayıt `cok-oncelikli.json` dosyasına düşer: `sayi` öndeki koşul, `ilk` bunların kaçının `a` olduğu.
+- "Bu ek sürede" gibi başka cümleye dayanan cümleye `ardindan`, "bu süre", "bu dersler" ile özete dayanana `ozeteBagli` yazılır. Böyle bir cümle
+  araya başka cümle girerse yanlış okunur; hafif de olsa dayandığının ardında kalır, `oncelikli` sayısına girebilir.
+- `herYariyil`: aşamaya bağlı olmayan yükümlülük (kayıt yenileme, devam, geçme notu, sınav mazereti ve itirazı, tebligat). Öbür hücrelerden kalkar.
+- Yeni cümle yazılınca `birlestir.ts` ağırlığını sorar ve ağırlıksız cümleyle durur.

@@ -1,0 +1,467 @@
+[
+  {
+    "universite": "anadolu",
+    "alan": "teslimSavunma",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Mezuniyet için yayın şartı da vardır; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ankara",
+    "alan": "teslimSavunma",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [
+      "2025-2026'da ya da sonra kaydolduysanız savunmadan önce tezinizin dijital kopyasını ve istenen sayıda nüshasını danışmanınıza teslim etmelisiniz."
+    ],
+    "yeni": "2025-2026'da ya da sonra kaydolduysanız savunmadan önce danışmanınıza tezinizin dijital kopyasını, istenen sayıda nüshasını ve taslak makalenizi verin.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ankara",
+    "alan": "teslimSavunma",
+    "duzey": ["yl"],
+    "eski": [],
+    "yeni": "Üniversite içinden ya da dışından üye katılmadığı için jüri toplanamazsa on beş gün içinde yeni savunma tarihi belirlenir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ankara",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Yazılı ve sözlü notunuz 41. maddeye göre hesaplanır; doktorada B3 (75 puan) ve üstü başarılıdır. Kararı jüri verir; yeterlikteki sınırı enstitünüze sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ankara",
+    "alan": "teslimSavunma",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Savunmadan önce yayın şartına da bakın: enstitünüze ve kayıt yılınıza göre değişir, ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ankara",
+    "alan": "teslimSavunma",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü olarak savunmalısınız.",
+      "Sınavda tezinizi sunar, ardından soruları yanıtlarsınız."
+    ],
+    "yeni": "Tezinizi Senatonun onayladığı yazım kurallarına uygun yazmalı ve jüri önünde sözlü savunmalısınız: önce sunar, sonra soruları yanıtlarsınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "asbu",
+    "alan": "azamiSure",
+    "duzey": ["yl", "dr"],
+    "eski": [],
+    "yeni": "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "asbu",
+    "alan": "teslimSavunma",
+    "duzey": ["yl", "dr"],
+    "eski": [],
+    "yeni": "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ataturk",
+    "alan": "normalSure",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [],
+    "yeni": "Yatay geçiş başvurunuzu en geç ders kayıtlarından on gün önce, geçmek istediğiniz enstitünün müdürlüğüne yapmalısınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ataturk",
+    "alan": "teslimSavunma",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Jürinizin atanabilmesi için teziniz, sizin ya da danışmanınızın yürüttüğü, bir fon kuruluşunca desteklenen araştırma projesi kapsamında olmalıdır.",
+      "Savunmaya girmeden önce bu projede en az 6 ay görev almış olmanız şarttır."
+    ],
+    "yeni": "Jüri atanması için teziniz, sizin ya da danışmanınızın fon destekli araştırma projesi kapsamında olmalı; savunmadan önce o projede en az 6 ay görev almalısınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ataturk",
+    "alan": "teslimSavunma",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Savunmadan önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "bau",
+    "alan": "dersSayisi",
+    "duzey": ["yl"],
+    "eski": [
+      "Muaf tutulan derslerin ulusal kredisi, programın toplam ulusal kredisinin %50’sini geçemez.",
+      "Muaf tutulacak derslerin ağırlıklı not ortalaması en az 3,00, her birinin notu en az C ya da dengi olmalıdır."
+    ],
+    "yeni": "Muaf derslerin ulusal kredisi programın toplamının %50’sini geçemez; ortalamaları en az 3,00, her birinin notu en az C ya da dengi olmalıdır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "bau",
+    "alan": "dersSayisi",
+    "duzey": ["yl", "dr"],
+    "eski": [
+      "Daha önce bir diploma almak için kullandığınız dersleri muafiyet için kullanamazsınız.",
+      "Ortalamaya katılmamak üzere (NI notuyla) aldığınız dersleri programınızın dersleri yerine saydıramazsınız."
+    ],
+    "yeni": "Daha önce bir diploma almak için kullandığınız ya da ortalamaya katılmamak üzere (NI) aldığınız dersleri programınızın dersleri yerine saydıramazsınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "bau",
+    "alan": "dersSayisi",
+    "duzey": ["dr"],
+    "eski": [
+      "Muaf tutulan derslerin ulusal kredisi, programın toplam ulusal kredisinin %50’sini geçemez.",
+      "Muaf tutulacak derslerin ağırlıklı not ortalaması en az 3,50, her birinin notu en az B ya da dengi olmalıdır."
+    ],
+    "yeni": "Muaf derslerin ulusal kredisi programın toplamının %50’sini geçemez; ortalamaları en az 3,50, her birinin notu en az B ya da dengi olmalıdır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "bau",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Geçme ölçütü ve notun hesabı Senato kararına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "deu",
+    "alan": "teslimSavunma",
+    "duzey": ["yl"],
+    "eski": [],
+    "yeni": "Enstitü yönetim kurulu makale ya da sunum şartı koymuş olabilir; savunmadan önce enstitünüze sorun, ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "deu",
+    "alan": "teslimSavunma",
+    "duzey": ["yl"],
+    "eski": [],
+    "yeni": "Savunma tarihine kadar yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "deu",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Yeterliğin geçme ölçütü bu metinde yazmıyor; anabilim dalınıza sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "deu",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Ön Lisans ve Lisans Yönetmeliğinde (32/1) sayılan haklı ve geçerli bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız."
+    ],
+    "yeni": "Ön Lisans ve Lisans Yönetmeliğindeki (32/1) haklı bir mazeretiniz olmadan sınava girmezseniz başarısız sayılırsınız; geçerli hâlleri enstitünüze sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "deu",
+    "alan": "tezIzleme",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Ön Lisans ve Lisans Yönetmeliğinde (32/1) sayılan haklı ve geçerli bir mazeretiniz olmadan toplantıya girmezseniz başarısız sayılırsınız."
+    ],
+    "yeni": "Ön Lisans ve Lisans Yönetmeliğindeki (32/1) haklı bir mazeretiniz olmadan toplantıya girmezseniz başarısız sayılırsınız; geçerli hâlleri enstitünüze sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "deu",
+    "alan": "teslimSavunma",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Mezuniyet için yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ege",
+    "alan": "yayinSarti",
+    "duzey": ["yl"],
+    "eski": ["Bu şartı sağlamadan geçen zaman tez sürenizden sayılır."],
+    "yeni": "Yayın şartını sağlamadan geçen zaman tez sürenizden sayılır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ege",
+    "alan": "teslimSavunma",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [],
+    "yeni": "Tezinizi ilk teslim ederken yayın şartını da belgelemezseniz savunmaya alınmazsınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "erciyes",
+    "alan": "teslimSavunma",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [],
+    "yeni": "Savunmaya girebilmek için tez çıktı (yayın) koşullarını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "erciyes",
+    "alan": "kayitDondurma",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [],
+    "yeni": "Sağlık sorununuz yüzünden öğrenime devam edemeyeceğiniz raporla belirlenirse enstitüyle ilişiğiniz kesilir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "gazi",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Sınavı geçseniz de jüri, toplam ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa bu dersleri başarmak zorundasınız.",
+      "Bu ek derslerin notu genel not ortalamanıza dahil edilmez."
+    ],
+    "yeni": "Sınavı geçseniz de jüri, ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa başarmalısınız, notu ortalamanıza katılmaz.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "gazi",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Geçme ölçütünü doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "gazi",
+    "alan": "teslimSavunma",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Jürinizin kurulması için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "normalSure",
+    "duzey": ["yl"],
+    "eski": [
+      "Başka programa yatay geçiş için en az bir yarıyıl okumuş, her dersi başarmış, istenen başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir."
+    ],
+    "yeni": "Başka programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az C1 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "normalSure",
+    "duzey": ["yl"],
+    "eski": [
+      "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersi başarmış, istenen başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir."
+    ],
+    "yeni": "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az C1 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "normalSure",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Başka programa yatay geçiş için en az bir yarıyıl okumuş, her dersi başarmış, istenen başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir."
+    ],
+    "yeni": "Başka programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az B2 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "normalSure",
+    "duzey": ["dr", "drl"],
+    "eski": [
+      "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersi başarmış, istenen başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir."
+    ],
+    "yeni": "Eşdeğer programa yatay geçiş için en az bir yarıyıl okumuş, her dersten en az B2 almış, başarı ve kabul koşullarını sağlamış olmalısınız; kontenjan da gerekir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "hacettepe",
+    "alan": "teslimSavunma",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Savunmaya girmek için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "itu",
+    "alan": "savunmaSonrasi",
+    "duzey": ["yl"],
+    "eski": [],
+    "yeni": "Mavi ciltli tezinizle birlikte intihal raporunu da yeniden sunmalısınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "itu",
+    "alan": "savunmaSonrasi",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Siyah ciltli tezinizle birlikte intihal raporunu da yeniden sunmalısınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "normalSure",
+    "duzey": ["yl"],
+    "eski": [],
+    "yeni": "Yatay geçiş için en az bir yarıyıl bitmeli, ortalamanız en az 2,50, iki programın uyumu en az %70 olmalı; giriş koşullarına da uymalısınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "normalSure",
+    "duzey": ["yl"],
+    "eski": [],
+    "yeni": "Tezli ve tezsiz yüksek lisans arasında, başvuru koşullarını sağlarsanız ilan edilen yatay geçiş kontenjanı içinde geçiş yapabilirsiniz.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "yayinSarti",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [
+      "Bu kural 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun."
+    ],
+    "yeni": "Yayın şartı 18.9.2023 ve sonrasında kaydolanlar içindir. Daha önce kaydolduysanız eski yönetmeliğin kuralı uygulanır; o kuralı enstitünüze sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "teslimSavunma",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [],
+    "yeni": "Tezinizi teslim edip savunmaya girmek için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "kocaeli",
+    "alan": "normalSure",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Yatay geçiş için en az bir yarıyıl bitmeli, ortalamanız en az 3,00, iki programın uyumu en az %70 olmalı; giriş koşullarına da uymalısınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "marmara",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Sözlü sınavın geçme puanı bu metinde yazmıyor; anabilim dalınıza sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "neu",
+    "alan": "yeterlikSuresi",
+    "duzey": ["dr", "drl"],
+    "eski": [],
+    "yeni": "Yeterliğin geçme ölçütü ve sonuçlandırılması Senato esaslarına bırakılmıştır; bu metinde yazmıyor, anabilim dalınıza sorun.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "odtu",
+    "alan": "teslimSavunma",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [],
+    "yeni": "Tezde üretken yapay zekâ aracı kullandıysanız jüri evrakına, bunu etik kurallara uygun kullandığınıza dair beyan formunu da eklemelisiniz.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "selcuk",
+    "alan": "normalSure",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [],
+    "yeni": "Yatay geçiş için en az bir yarıyıl ders almış ve o zamana kadar aldığınız bütün dersleri başarmış olmalısınız.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "selcuk",
+    "alan": "teslimSavunma",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [],
+    "yeni": "Savunma jürinizin kurulabilmesi için yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "selcuk",
+    "alan": "teslimSavunma",
+    "duzey": ["yl"],
+    "eski": [
+      "Tez çalışması süreniz iki yarıyıldan az olamaz.",
+      "Tezinizi jüri önünde sözlü savunursunuz: önce sunar, sonra soruları yanıtlarsınız. Savunma en çok 90 dakika sürer."
+    ],
+    "yeni": "Tez çalışmanız en az iki yarıyıl sürmelidir. Jüri önünde sözlü savunmada tezinizi sunar, soruları yanıtlarsınız; savunma en çok 90 dakika sürer.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "uludag",
+    "alan": "teslimSavunma",
+    "duzey": ["yl"],
+    "eski": [],
+    "yeni": "Fen Bilimleri Enstitüsündeyseniz mezuniyet için yayın şartı da vardır; kime uygulandığı ve ayrıntısı yayın şartı kartındadır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ytu",
+    "alan": "azamiSure",
+    "duzey": ["yl"],
+    "eski": [
+      "Yatay geçişle, tezsiz programdan ya da doktoradan geldiyseniz orada geçirdiğiniz süre de bu süreye sayılır."
+    ],
+    "yeni": "Yatay geçişle, tezsizden ya da doktoradan geldiyseniz önceki süreniz bu süreye sayılır. Yatay geçiş en geç ikinci yarıyılın sonunda yapılabilir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ytu",
+    "alan": "duzeltme",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": ["Tezi yeniden teslim ettikten sonra ilk savunmadaki süreler uygulanır."],
+    "yeni": "Düzelttiğiniz tezi jüriye teslim edince ikinci savunma da en geç bir ay içinde yapılır; ilk savunmadaki öbür süreler de uygulanır.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ytu",
+    "alan": "tezDili",
+    "duzey": ["yl"],
+    "eski": ["Yabancı dilde öğretim yapan programların başvuruda aradığı dil puanını siz de sağlamalısınız."],
+    "yeni": "Dil puanınız, o dilde öğretim yapan programların başvuru şartını karşılamalı: merkezî sınavdan en az 55 ya da dengi; program daha yükseğini isteyebilir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ytu",
+    "alan": "herYariyil",
+    "duzey": ["yl", "dr", "drl"],
+    "eski": [
+      "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, notu AA olmayan bir dersi en fazla bir kez daha alabilirsiniz; son not geçerli olur."
+    ],
+    "yeni": "Ortalamaya yalnız başardığınız dersler girer. Yükseltmek için, başardığınız ama notu AA olmayan bir dersi bir kez daha alabilirsiniz; son not geçerlidir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ytu",
+    "alan": "azamiSure",
+    "duzey": ["dr", "drl"],
+    "eski": ["Yatay geçişle geldiyseniz önceki üniversitenizde geçirdiğiniz süre de bu süreye sayılır."],
+    "yeni": "Yatay geçişle geldiyseniz önceki üniversitenizde geçirdiğiniz süre bu süreye sayılır. Yatay geçiş en geç ikinci yarıyılın sonunda yapılabilir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  },
+  {
+    "universite": "ytu",
+    "alan": "tezDili",
+    "duzey": ["dr", "drl"],
+    "eski": ["Yabancı dilde öğretim yapan programların başvuruda aradığı dil puanını siz de sağlamalısınız."],
+    "yeni": "Dil puanınız, o dilde öğretim yapan programların başvuru şartını karşılamalı: merkezî sınavdan en az 60 ya da dengi; program daha yükseğini isteyebilir.",
+    "kimDuzeltti": "universite-yonetmelikleri"
+  }
+]

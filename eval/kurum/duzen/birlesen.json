@@ -1,0 +1,55 @@
+{
+  "deu": [
+    {
+      "cumle": "Kaydınızı yenilemezseniz savunmaya giremez ve başarısız sayılırsınız.",
+      "alan": "herYariyil",
+      "yerine": [
+        "Kaydınızı yenilemezseniz o dönem derslere ve tez savunmasına giremez, bunlardan başarısız sayılır, öğrencilik haklarından yararlanamazsınız.",
+        "Kaydınızı yenilemezseniz o dönem derse, yeterliğe, tez önerisi, izleme ve savunmaya giremez, başarısız sayılır, öğrencilik haklarından yararlanamazsınız."
+      ],
+      "neden": "Aynı kural; herYariyil içindeki cümle bu aşamayı da sayıyor."
+    },
+    {
+      "cumle": "Kaydınızı yenilemezseniz sınava giremez ve başarısız sayılırsınız.",
+      "alan": "herYariyil",
+      "yerine": [
+        "Kaydınızı yenilemezseniz o dönem derse, yeterliğe, tez önerisi, izleme ve savunmaya giremez, başarısız sayılır, öğrencilik haklarından yararlanamazsınız."
+      ],
+      "neden": "Aynı kural; herYariyil içindeki cümle bu aşamayı da sayıyor."
+    },
+    {
+      "cumle": "Kaydınızı yenilemezseniz tez izlemeye giremez ve başarısız sayılırsınız.",
+      "alan": "herYariyil",
+      "yerine": [
+        "Kaydınızı yenilemezseniz o dönem derse, yeterliğe, tez önerisi, izleme ve savunmaya giremez, başarısız sayılır, öğrencilik haklarından yararlanamazsınız."
+      ],
+      "neden": "Aynı kural; herYariyil içindeki cümle bu aşamayı da sayıyor."
+    }
+  ],
+  "neu": [
+    {
+      "cumle": "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem tez konusu önerisi veremezsiniz.",
+      "alan": "herYariyil",
+      "yerine": [
+        "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz."
+      ],
+      "neden": "Aynı kural; herYariyil içindeki cümle bu aşamayı da sayıyor."
+    },
+    {
+      "cumle": "Kaydınızı süresinde yenilemezseniz ya da mali yükümlülüğünüzü yerine getirmezseniz o dönem seminer veremezsiniz.",
+      "alan": "herYariyil",
+      "yerine": [
+        "Bunları süresinde yapmazsanız o dönem öğrencilik haklarından yararlanamaz; seminer, proje ve tez konusu önerisi veremezsiniz."
+      ],
+      "neden": "Aynı kural; herYariyil içindeki cümle bu aşamayı da sayıyor."
+    }
+  ],
+  "ytu": [
+    {
+      "cumle": "Teziniz şekil yönünden uygun bulunmalıdır.",
+      "alan": "savunmaSonrasi",
+      "yerine": "ozet",
+      "neden": "Özet, şekli uygun bulunmayan tezin sonucunu da söyleyerek aynı koşulu eksiksiz taşıyor."
+    }
+  ]
+}

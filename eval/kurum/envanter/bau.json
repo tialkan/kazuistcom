@@ -1727,7 +1727,7 @@
       "ne": "Derslere akademik takvime göre kayıt yaptırmak zorundasınız.",
       "sure": "akademik takvime göre",
       "alinti": "Öğrenciler akademik takvime göre kayıt yaptırmak zorundadırlar.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -1745,7 +1745,7 @@
       "tur": "yapmali",
       "ne": "Derslere, laboratuvar ve uygulamalara devam etmek; her sınava ve öğretim elemanının öngördüğü diğer çalışmalara katılmakla yükümlüsünüz.",
       "alinti": "Öğrenciler, Enstitünün belirlediği esaslar doğrultusunda derslere, laboratuvar ve uygulamalara devam etmek, yarıyıl/yıl içinde her türlü sınava ve dersi veren öğretim elemanının öngördüğü diğer çalışmalara katılmakla yükümlüdürler.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr"],
+      "hucre": ["dersSuresi.yl", "herYariyil.dr"],
       "gosterilmiyor": "drl için: devam etmemenin sonucu 42/1’in izleyen satırlarında, dersSuresi.drl ek cümlesinde yazılı"
     },
     {
@@ -1755,7 +1755,7 @@
       "tur": "sonuc",
       "ne": "Devam yükümlülüğünü yerine getirmezseniz, sağlık raporu veya disiplin uzaklaştırması dâhil gerekçe ne olursa olsun dersten başarısız sayılırsınız.",
       "alinti": "Sağlık raporuyla belgelenmiş sağlık sorunları ve disiplin cezasıyla uzaklaştırma dahil, hangi gerekçeyle olursa olsun, bir dersin devam yükümlülüğünü yerine getirmeyen öğrenci, o dersten başarısız sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -1764,7 +1764,7 @@
       "tur": "yapamaz",
       "ne": "Devamsızsanız yarıyıl/yıl sonu sınavına giremezsiniz; notunuz devamsız (NA) olur.",
       "alinti": "Bu öğrenciler yarıyıl/yıl sonu sınavına giremezler ve yarıyıl/yıl sonu notları devamsız (NA) olarak değerlendirilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2016,7 +2016,7 @@
       "ne": "Öğretim elemanının izni olmadan sınav salonuna hiçbir elektronik haberleşme cihazı sokamazsınız.",
       "sonuc": "Kullanın ya da kullanmayın, kopya işlemi görür.",
       "alinti": "Ders öğretim elemanının izni olmadan sınav salonlarına hiçbir türde elektronik sistem haberleşme cihazı sokulamaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2025,7 +2025,7 @@
       "tur": "sonuc",
       "ne": "İzinsiz soktuğunuz elektronik cihaz, kullanılsın veya kullanılmasın kopya işlemi görür.",
       "alinti": "Sokulması halinde kullanılsın veya kullanılmasın kopya işlemi görür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2035,7 +2035,7 @@
       "ne": "Final, bütünleme, mazeret/telafi ve ek sınav sonundaki ders notunuza, dersin bağlı olduğu bölüm veya program başkanlığına yazılı itiraz edebilirsiniz.",
       "sure": "notlar ilan edildikten sonra üç iş günü içerisinde",
       "alinti": "Yarıyıl/yıl sonu final, bütünleme, mazeret/telafi ve ek sınav sonunda ders başarı notlarına itirazı olan öğrenci, dersin kodunun bağlı bulunduğu ilgili akademik birimin bölüm veya program başkanlığına, notlar ilan edildikten sonra üç iş günü içerisinde yazılı olarak itirazda bulunur.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2091,7 +2091,7 @@
       "sure": "bir sonraki yarıyılın ders kayıtları başlamadan önce",
       "sonuc": "Not bildirilmezse I notu F veya U notuna dönüşür.",
       "alinti": "Bu durumdaki öğrencilerin başarı notları, bir sonraki yarıyılın ders kayıtları başlamadan önce verilir. Bu süre içerisinde not bildiriminde bulunulmamış I notları F veya U notuna dönüşür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr"],
+      "hucre": ["herYariyil.yl", "herYariyil.dr"],
       "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
     },
     {
@@ -2175,7 +2175,7 @@
       "ne": "Ders ekleme-bırakma süresi bittikten sonra ilk on hafta içinde bir dersten çekilebilirsiniz (W).",
       "sure": "yarıyıl başından itibaren ilk on hafta içinde",
       "alinti": "f) (W) notu: Normal ders ekleme ve ders bırakma süresi bittikten sonra öğrencinin yarıyıl başından itibaren ilk on hafta içinde, çekildiği bir ders için kullanılır.",
-      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2184,7 +2184,7 @@
       "tur": "yapamaz",
       "ne": "Tekrarlamak zorunda olduğunuz, daha önce W aldığınız veya not ortalamasına katılmayan derslerden çekilemezsiniz.",
       "alinti": "Bir öğrenci, tekrarlamak zorunda olduğu, daha önce W aldığı veya not ortalamasına katılmayan derslerden çekilemez.",
-      "hucre": ["dersSayisi.dr", "dersSayisi.drl", "dersSayisi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2193,7 +2193,7 @@
       "tur": "hak",
       "ne": "Bir yarıyılda en çok bir ders olmak üzere program boyunca en çok iki dersten çekilebilirsiniz.",
       "alinti": "Bir yarıyılda en çok bir ders olmak üzere yüksek lisans ve doktora programı boyunca iki dersten, lisans eğitiminden sonra doktora programına kabul edilen öğrenciler için en çok dört dersten çekilme hakkı vardır.",
-      "hucre": ["dersSayisi.yl", "dersSayisi.dr"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2202,7 +2202,7 @@
       "tur": "hak",
       "ne": "Lisanstan sonra doktoraya kabul edildiyseniz, bir yarıyılda en çok bir ders olmak üzere en çok dört dersten çekilebilirsiniz.",
       "alinti": "Bir yarıyılda en çok bir ders olmak üzere yüksek lisans ve doktora programı boyunca iki dersten, lisans eğitiminden sonra doktora programına kabul edilen öğrenciler için en çok dört dersten çekilme hakkı vardır.",
-      "hucre": ["dersSayisi.drl"]
+      "hucre": ["herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2285,7 +2285,7 @@
       "tur": "yapamaz",
       "ne": "Bir diplomanın zorunluluğu olarak alınmış ve diploma verilirken kullanılmış dersleri muafiyet için kullanamazsınız.",
       "alinti": "Bir diplomanın zorunluluğu olarak alınmış ve diploma verilişinde kullanılmış dersler muafiyet için kullanılamaz.",
-      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+      "hucre": ["dersSayisi.dr", "dersSayisi.yl", "kredi.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2333,7 +2333,7 @@
       "tur": "yapmali",
       "ne": "Bir dersi geçmek için en az C notu almanız gerekir.",
       "alinti": "Bir dersten başarılı sayılabilmek için; o dersten yarıyıl notu olarak yüksek lisans öğrencisinin en az (C), doktora öğrencisinin ise en az (B) notu almış olması gerekir.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2342,7 +2342,7 @@
       "tur": "yapmali",
       "ne": "Bir dersi geçmek için en az B notu almanız gerekir.",
       "alinti": "Bir dersten başarılı sayılabilmek için; o dersten yarıyıl notu olarak yüksek lisans öğrencisinin en az (C), doktora öğrencisinin ise en az (B) notu almış olması gerekir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2351,7 +2351,7 @@
       "tur": "yapmali",
       "ne": "Başarısız olduğunuz dersleri tekrar etmek zorundasınız.",
       "alinti": "Öğrenciler, başarısız oldukları dersleri tekrar etmek zorundadırlar.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2360,7 +2360,7 @@
       "tur": "hak",
       "ne": "Genel not ortalamanızı yükseltmek için bazı dersleri isteğe bağlı tekrarlayabilirsiniz.",
       "alinti": "Genel not ortalamalarını yükseltmek amacıyla bazı dersler öğrencinin isteğine bağlı olarak tekrarlanabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr"],
+      "hucre": ["herYariyil.yl", "herYariyil.dr"],
       "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
     },
     {
@@ -2370,7 +2370,7 @@
       "tur": "hak",
       "ne": "Tekrar edeceğiniz seçmeli ders açılmazsa danışmanın teklifi ve koordinatörün onayı ile başka bir seçmeli derse kaydolabilirsiniz.",
       "alinti": "Başarısız olunan veya tekrar edilmek istenen seçmeli dersin açılmaması durumunda danışmanın teklifi ve Enstitü program koordinatörünün onayı ile öğrenci başka bir seçmeli derse kayıt yaptırabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr"],
+      "hucre": ["herYariyil.yl", "herYariyil.dr"],
       "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
     },
     {
@@ -2381,7 +2381,7 @@
       "ne": "En fazla üç yarıyıl önce aldığınız bir dersi tekrar edebilirsiniz; daha eskisini tekrar edemezsiniz.",
       "sure": "en fazla üç yarıyıl önce alınmış ders",
       "alinti": "Ders tekrarında en fazla üç yarıyıl önce alınmış bir ders tekrar edilebilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr"],
+      "hucre": ["herYariyil.yl", "herYariyil.dr"],
       "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
     },
     {
@@ -2392,7 +2392,7 @@
       "ne": "F veya NA aldığınız dersi ilk açıldığı yarıyılda/dönemde almak zorundasınız.",
       "sure": "ilk açıldığı yarıyılda/dönemde",
       "alinti": "(F) veya (NA) alınmış bir dersin ilk açıldığı yarıyılda/dönemde alınması zorunludur.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2401,7 +2401,7 @@
       "tur": "hak",
       "ne": "B-, C, C+ aldığınız dersleri belirtilen zaman içinde tekrar edebilirsiniz.",
       "alinti": "Yüksek lisans programında (B-), (C), (C+) ve doktora programında (B+), (B) notları alınmış dersler belirtilen zaman içerisinde tekrar edilebilir.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2410,7 +2410,7 @@
       "tur": "hak",
       "ne": "B+ ve B aldığınız dersleri belirtilen zaman içinde tekrar edebilirsiniz.",
       "alinti": "Yüksek lisans programında (B-), (C), (C+) ve doktora programında (B+), (B) notları alınmış dersler belirtilen zaman içerisinde tekrar edilebilir.",
-      "hucre": ["dersSuresi.dr"],
+      "hucre": ["herYariyil.dr"],
       "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
     },
     {
@@ -2420,7 +2420,7 @@
       "tur": "sonuc",
       "ne": "Tekrar ettiğiniz derste son aldığınız not geçerlidir.",
       "alinti": "Tekrar edilen derslerden son alınan notlar geçerlidir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr"],
+      "hucre": ["herYariyil.yl", "herYariyil.dr"],
       "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
     },
     {
@@ -2439,7 +2439,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans programları bu yasağın dışındadır.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2478,7 +2478,7 @@
       "tur": "sonuc",
       "ne": "Yazılı ve sözlü yeterlik sınavlarının ağırlıkları ile not hesabını Senato belirler; bu metinde yazmıyor.",
       "alinti": "Sınavların ağırlıkları ile notlarının hesaplanmasındaki kurallar Enstitü Yönetim Kurulunun önerisi ile Senatoca belirlenir.",
-      "gosterilmiyor": "Senato kararına gönderme: ağırlıkları metin yazmıyor, öğrenciye söylenecek bir sayı yok"
+      "hucre": ["yeterlikSuresi.dr", "yeterlikSuresi.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2497,7 +2497,7 @@
       "tur": "yapmali",
       "ne": "Lisansüstü öğretim ücretlidir; öğretim ücretini bir akademik yıl için ödersiniz.",
       "alinti": "Lisansüstü öğretim ücretlidir. Eğitim-öğretim ücreti bir akademik yıl için alınır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2517,7 +2517,7 @@
       "ne": "Ders muafiyeti talebiniz programa kaydolduğunuz ilk yarıyılın başında, koordinatör önerisi ve Enstitü Yönetim Kurulu kararıyla sonuçlandırılır.",
       "sure": "programa kaydolunan ilk yarıyılın başında",
       "alinti": "Öğrencilerin ders muafiyet talepleri programa kaydoldukları ilk yarıyılın başında ilgili anabilim/anasanat dalı koordinatörü önerisi ve Enstitü Yönetim Kurulu kararı ile sonuçlandırılır.",
-      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+      "hucre": ["dersSayisi.dr", "kredi.drl", "dersSayisi.yl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2526,7 +2526,7 @@
       "tur": "sonuc",
       "ne": "Muaf tutulan derslerin ulusal kredisi programın toplam ulusal kredisinin en fazla %50’si olabilir.",
       "alinti": "Muaf tutulan derslerin ulusal kredilerinin toplamı başvurulan programın toplam ulusal kredisinin en fazla %50’si kadar olabilir.",
-      "hucre": ["kredi.dr", "kredi.drl", "kredi.yl"]
+      "hucre": ["dersSayisi.dr", "kredi.drl", "dersSayisi.yl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2535,7 +2535,7 @@
       "tur": "yapmali",
       "ne": "Muafiyet için uygun bulunan derslerin ağırlıklı ortalaması 4,00 üzerinden en az 3,00 olmalıdır.",
       "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin ağırlıklı not ortalaması 4,00 üzerinden 3,00’ten, doktora programlarında 4,00 üzerinden 3,50’den az olamaz.",
-      "hucre": ["kredi.yl"]
+      "hucre": ["dersSayisi.yl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2544,7 +2544,7 @@
       "tur": "yapmali",
       "ne": "Muafiyet için uygun bulunan derslerin ağırlıklı ortalaması 4,00 üzerinden en az 3,50 olmalıdır.",
       "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin ağırlıklı not ortalaması 4,00 üzerinden 3,00’ten, doktora programlarında 4,00 üzerinden 3,50’den az olamaz.",
-      "hucre": ["kredi.dr", "kredi.drl"]
+      "hucre": ["dersSayisi.dr", "kredi.drl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2553,7 +2553,7 @@
       "tur": "yapmali",
       "ne": "Muafiyet için uygun bulunan bütün derslerin harf notu en az C veya eşdeğeri olmalıdır.",
       "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az C veya eşdeğeri, doktora programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az B veya eşdeğeri olmalıdır.",
-      "hucre": ["kredi.yl"]
+      "hucre": ["dersSayisi.yl"]
     },
     {
       "kaynak": "bau-degisiklik-2025-05-14",
@@ -2562,7 +2562,7 @@
       "tur": "yapmali",
       "ne": "Muafiyet için uygun bulunan bütün derslerin harf notu en az B veya eşdeğeri olmalıdır.",
       "alinti": "Yüksek lisans programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az C veya eşdeğeri, doktora programlarında muafiyeti uygun bulunan tüm derslerin harf notu en az B veya eşdeğeri olmalıdır.",
-      "hucre": ["kredi.dr", "kredi.drl"]
+      "hucre": ["dersSayisi.dr", "kredi.drl"]
     }
   ]
 }

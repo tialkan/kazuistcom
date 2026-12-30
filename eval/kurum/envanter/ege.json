@@ -193,7 +193,7 @@
       "tur": "sonuc",
       "ne": "Danışmanınız atanıncaya kadar danışmanlığınızı anabilim/anasanat dalı başkanı yapar.",
       "alinti": "Danışmanlık görevi danışmanı atanıncaya kadar, enstitü anabilim/anasanat dalı başkanı tarafından yapılır.",
-      "hucre": ["danismanAtama.yl"]
+      "hucre": ["herYariyil.yl", "danismanAtama.yl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -239,7 +239,7 @@
       "tur": "sonuc",
       "ne": "Alacağınız dersleri danışmanınız belirler; kayıt yenilemeniz için danışman onayı gerekir. Danışmanınız derslere devamınızı ve durumunuzu da izler.",
       "alinti": "Danışmanın; öğrencinin öğrenimi süresince alacağı dersleri belirleme, kayıt yenileme onayı vererek bu derslere devamını ve öğrenim durumunu izleme",
-      "hucre": ["danismanAtama.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -248,7 +248,7 @@
       "tur": "sonuc",
       "ne": "Alacağınız dersleri danışmanınız belirler; kayıt yenilemeniz için danışman onayı gerekir. Danışmanınız derslere devamınızı ve durumunuzu da izler.",
       "alinti": "Danışmanın; öğrencinin öğrenimi süresince alacağı dersleri belirleme, kayıt yenileme onayı vererek bu derslere devamını ve öğrenim durumunu izleme, dönem projesinin yürütülmesini sağlama, gerektiğinde idare ile ilişkilerinde aracılık etme ve akademik problemleriyle ilgilenme yükümlülüğü vardır.",
-      "hucre": ["danismanAtama.dr", "danismanAtama.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -958,7 +958,7 @@
       "tur": "sonuc",
       "ne": "Danışmanınız atanıncaya kadar danışmanlığınızı anabilim/anasanat dalı başkanı yapar.",
       "alinti": "Danışmanlık görevi danışmanı atanıncaya kadar, enstitü anabilim/anasanat dalı başkanı tarafından yapılır.",
-      "hucre": ["danismanAtama.dr", "danismanAtama.drl"]
+      "hucre": ["herYariyil.dr", "danismanAtama.dr", "herYariyil.drl", "danismanAtama.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2318,7 +2318,7 @@
       "sure": "her yarıyıl başında",
       "sonuc": "O dönemde öğrencilik haklarından yararlanamazsınız; dönem azami sürenizden sayılır.",
       "alinti": "Öğrenci, her yarıyıl başında kaydını yenilemek zorundadır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2328,9 +2328,9 @@
       "ne": "Kayıt yenilemediğiniz dönemde öğrencilik haklarından yararlanamazsınız ve bu dönem azami sürenizden sayılır.",
       "alinti": "Öğrenci, kaydını yenilemediği dönemde öğrencilik haklarından yararlanamaz. Kayıt yenilenmeyen dönemler azami öğrenim süresinden sayılır.",
       "hucre": [
-        "normalSure.yl",
-        "normalSure.dr",
-        "normalSure.drl",
+        "herYariyil.yl",
+        "herYariyil.dr",
+        "herYariyil.drl",
         "azamiSure.yl",
         "azamiSure.dr",
         "azamiSure.drl"
@@ -2352,7 +2352,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kaydolamaz ve devam edemezsiniz; tezsiz yüksek lisans programları hariç.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2397,7 +2397,14 @@
       "tur": "yapmali",
       "ne": "Seçmeli derslerinize danışmanınızla birlikte karar verirsiniz; danışman atanıncaya kadar danışmanlığı anabilim dalı başkanı yapar.",
       "alinti": "Öğretim planlarında yer alan seçmeli dersler içinden hangilerinin ilgili öğrencilerin ders programlarında yer alacağına, öğrenci ile birlikte öğrencinin danışmanı karar verir. Danışmanlık görevi danışmanı atanıncaya kadar, enstitü anabilim/anasanat dalı başkanı tarafından yapılır.",
-      "hucre": ["danismanAtama.yl", "danismanAtama.dr", "danismanAtama.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "danismanAtama.yl",
+        "herYariyil.dr",
+        "danismanAtama.dr",
+        "herYariyil.drl",
+        "danismanAtama.drl"
+      ]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2417,7 +2424,7 @@
       "ne": "Danışmanınızın onayıyla ders ekleyebilir ve çıkarabilirsiniz.",
       "sure": "her yarıyılın ikinci haftasında",
       "alinti": "Her yarıyılın ikinci haftasında danışmanın onayıyla ders ekleme ve çıkarma işlemleri yapılabilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2426,7 +2433,7 @@
       "tur": "yapmali",
       "ne": "Kayıt yenileme işlemini siz yaparsınız; danışmanınız kayıt yenileme onayından sorumludur.",
       "alinti": "Kayıt yenileme işlemi öğrenci tarafından yapılır ve kayıt yenileme onayından da danışman sorumludur.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2437,7 +2444,7 @@
       "sure": "beşinci hafta sonuna kadar",
       "kime": "Kayıt yenilemeyi süresinde yapmamış, belgelenebilir mazereti olan öğrenci",
       "alinti": "Kayıt yenileme işlemlerini süresi içinde yapmayan öğrencilerden belgelenebilir mazereti bulunanların, geçen sürenin devamsızlıktan sayılması şartıyla beşinci hafta sonuna kadar ders ekleme ve çıkarma işlemlerinin yapılıp yapılmamasına ilgili enstitü yönetim kurulu karar verir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2447,7 +2454,7 @@
       "ne": "Kayıt yenileme sizden kaynaklanmayan nedenle yapılamadıysa, derse devamınızı belgelemek koşuluyla, kurul kararı ve onayla aynı dönemde ders ekleyip çıkarabilirsiniz.",
       "sure": "aynı eğitim-öğretim dönemi içinde",
       "alinti": "Kayıt yenileme işlemlerinin öğrenciden kaynaklanmayan nedenlerle yapılamaması durumunda, öğrencinin derse devamının belgelendirilmesi koşuluyla aynı eğitimöğretim dönemi içerisinde",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2456,7 +2463,7 @@
       "tur": "sonuc",
       "ne": "Sizden kaynaklanmayan bu gecikmede ders ekleme ve çıkarma, anabilim dalı başkanlığının gerekçeli kurul kararı ve enstitü yönetim kurulunun onayıyla yapılır.",
       "alinti": "öğrencinin derse devamının belgelendirilmesi koşuluyla aynı eğitimöğretim dönemi içerisinde ilgili anabilim/anasanat dalı başkanlığının gerekçeli kurul kararı ve enstitü yönetim kurulunun onayı ile ders ekleme ve çıkarma işlemleri yapılabilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2500,7 +2507,7 @@
       "tur": "sonuc",
       "ne": "Danışmanınız yurt dışı görev, hastalık, idari izin gibi nedenle yoksa ders değiştirme, ekleme ve bırakma onayını anabilim dalı başkanı verebilir.",
       "alinti": "Yurt dışı görevlendirme, hastalık, idari izin gibi danışmanın bulunamadığı durumlarda; danışmanın yerine ilgili anabilim/anasanat dalı başkanı süresi içinde ders değiştirme, ekleme, bırakma onayı işlemleri yapabilir.",
-      "hucre": ["danismanAtama.yl", "danismanAtama.dr", "danismanAtama.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2573,7 +2580,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten başarılı sayılmak için notunuz en az CC olmalıdır.",
       "alinti": "Yüksek lisans programına kayıtlı bir öğrencinin bir dersten başarılı sayılabilmesi için ders başarı notunun en az CC olması gerekir.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2582,7 +2589,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten başarılı sayılmak için notunuz en az CB olmalıdır.",
       "alinti": "Doktora veya Sanatta yeterlik programına kayıtlı bir öğrencinin bir dersten başarılı sayılabilmesi için ders başarı notunun en az CB olması gerekir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2592,7 +2599,7 @@
       "ne": "Finale girebilmek için teorik ders saatlerinin en az %70’ine, tamamen veya kısmen uygulamalı ders saatlerinin en az %80’ine devam edersiniz.",
       "sonuc": "O dersin final sınavına giremezsiniz.",
       "alinti": "Öğrencinin kayıtlandığı bir dersin final sınavına girebilmesi için teorik ders saatlerinin en az %70’ine, tamamen veya kısmen uygulamalı ders saatlerinin ise %80’ine devam etmesi gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2601,7 +2608,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz zorunlu veya seçmeli derse, açıldığı yarıyılda veya yaz okulunda yeniden kaydolabilirsiniz.",
       "alinti": "Öğrenci başarısız olduğu zorunlu/seçmeli derslere, o derslerin açıldığı yarıyılda veya yaz okulunda tekrar kayıt yaptırabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2610,7 +2617,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz seçmeli ders yerine danışmanınızın onayladığı başka bir seçmeli dersi alabilirsiniz.",
       "alinti": "Seçmeli dersler yerine danışmanının onayladığı başka bir seçmeli derse de kayıtlanabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2658,7 +2665,7 @@
       "ne": "Sınav sonucunuza enstitü müdürlüğüne başvurarak itiraz edebilirsiniz.",
       "sure": "sonucun ilanını izleyen üç iş günü içinde",
       "alinti": "İlanını izleyen üç iş günü içinde sınav sonuçlarına ilişkin itirazlar ilgili enstitü müdürlüğüne yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2687,7 +2694,7 @@
       "tur": "yapamaz",
       "ne": "Mazeret sınavı yalnız ara sınav ve final için vardır; bütünleme yapılırsa final yerine bütünleme için yapılır.",
       "alinti": "Mazeret sınavları, sadece ara sınav ve final sınavları için geçerlidir. Bütünleme sınavı yapıldığı takdirde mazeret sınavı final yerine bütünleme sınavı için yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2696,7 +2703,7 @@
       "tur": "sonuc",
       "ne": "Mazeret sınavına alınıp alınmayacağınıza enstitü yönetim kurulu karar verir; tarihini, yerini ve biçimini ilan eder.",
       "alinti": "Öğrencinin bir dersten mazeret sınavına alınıp alınmayacağını enstitü yönetim kurulu karara bağlayıp, mazeret sınavının hangi tarihte, nerede ve ne şekilde yapılacağını tespit ve ilan eder.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2705,7 +2712,7 @@
       "tur": "yapmali",
       "ne": "Hastalık nedeniyle sınava giremediyseniz durumunuzu hastaneden alınmış sağlık raporuyla belgelersiniz.",
       "alinti": "Hastalık nedeniyle sınavlara giremeyen öğrencilerin durumlarını, hastaneler tarafından verilen sağlık raporu ile belgelemeleri gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2714,7 +2721,7 @@
       "tur": "hak",
       "ne": "Yakınınızın ölümü, doğal afet ve benzeri mazeretinizi belgelerseniz, tüm sınavlarınız için mazeret sınavı hakkınıza enstitü yönetim kurulu karar verir.",
       "alinti": "Yakınlarının ölümü, doğal afet ve benzeri durumlardaki mazeretlerini belgeleyen öğrencilerin tüm sınavları için mazeret sınavı hakkından yararlanıp yararlanamayacağı enstitü yönetim kurulunda karara bağlanır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2725,7 +2732,7 @@
       "sure": "belgenin düzenlendiği tarihi izleyen beş iş günü içinde",
       "sonuc": "Süreyi aşarsanız başvurunuz işleme konulmaz.",
       "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2734,7 +2741,7 @@
       "tur": "sonuc",
       "ne": "Mazeret sınavına girmezseniz size yeni bir mazeret sınavı hakkı verilmez.",
       "alinti": "Mazeret sınavına girmeyen öğrencilere yeni bir mazeret sınav hakkı verilmez.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2743,7 +2750,7 @@
       "tur": "hak",
       "ne": "Türkiye’yi, Üniversiteyi ve ilgili birimi temsil için sosyal, kültürel, sportif faaliyette görevlendirildiyseniz katılamadığınız her sınav için mazeret sınavı hakkınız vardır.",
       "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2914,7 +2921,7 @@
       "tur": "sonuc",
       "ne": "Enstitünün duyuru panolarında, internet sayfalarında ve benzeri yerlerde yaptığı ilanlar size bizzat yapılmış sayılır; duyuruları izleyin.",
       "alinti": "Enstitü tarafından, eğitim-öğretim, sınavlar ve benzeri konularda, enstitü veya Üniversite duyuru panolarında/internet sayfalarında ve benzeri yerlerde açık olarak yapılan ilan ve duyurular öğrencinin şahsına yapılmış sayılır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",
@@ -2933,7 +2940,7 @@
       "ne": "Adresinizi doğru ve eksiksiz bildirir, adres değişikliğini enstitüye haber verirsiniz.",
       "sonuc": "Eski adresinize yapılan tebligat size yapılmış sayılır; hak talep edemezsiniz.",
       "alinti": "Yanlış veya eksik adres bildiren veya adres değişikliklerini enstitüye bildirmeyen öğrencilerin, enstitüde bulunan adresine yapılan tebligat kendilerine yapılmış sayılır, öğrenci tebligat konusunda hiçbir hak talebinde bulunamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "ege-yonetmelik",

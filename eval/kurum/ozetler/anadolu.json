@@ -1695,7 +1695,8 @@
         "Mücbir sebep varsa enstitü yönetim kurulu savunmanızın bu tarihlerin dışında yapılmasına karar verebilir.",
         "İntihal raporunda intihal olasılığı görülürse tez, karar için enstitü yönetim kuruluna gönderilir.",
         "Savunmaya girebilmeniz için en az üç tez izleme komitesi raporu sunulmuş olmalıdır.",
-        "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır."
+        "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır.",
+        "Mezuniyet için yayın şartı da vardır; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -1753,6 +1754,11 @@
           "kaynak": "anadolu-yonetmelik",
           "madde": "37/6",
           "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde belirlenmiş gün ve saatte toplanarak öğrenciyi sınava alır."
+        },
+        {
+          "kaynak": "anadolu-yonetmelik",
+          "madde": "37/13",
+          "alinti": "ilgili anabilim dalında en az bir makalesinin Enstitü Yönetim Kurulu tarafından belirlenmiş olan endekslerde taranan hakemli dergilerden birinde yayımlanması veya yayımlanmak üzere kabul edilmiş olması gerekir"
         }
       ]
     },

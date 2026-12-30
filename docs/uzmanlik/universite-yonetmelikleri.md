@@ -140,6 +140,12 @@ değişiklik aranıp bulunmamıştır; bu, eksiksizliği kanıtlamaz.
   nedeni yazılı. Eşleyenler 1.249 yükümlülüğün ekranda olmadığını ya da yanlış durduğunu buldu: 2 yanlış, 414 yanıltan, 602 eksik, 231 küçük
   (sınıflama eşleyenin yargısıdır). Üçüncü okuyucular 46 tane daha buldu (3'ü yanıltan) ve yeni yazılan cümlelerde 79 kusur düzeltti (3 yanlış,
   25 yanıltan). Ders: yeni yazılan cümle de hata taşır, yazan dışında biri okumadan yayımlanmaz.
+- Beşinci tur, düzen: 276 cümle `herYariyil` hücresine taşındı, koşullar önem sırasına girdi. `herYariyil` dışındaki kayıtlarda ortanca uzunluk
+  622 harften 492'ye, sekiz koşullu kayıt 201'den 125'e indi (denetim düzeltmeleri dahil). Ders: sırası değişen cümledeki "bu süre" başka süreyi
+  göstermeye başlayabilir; 18 cümle bu yüzden özetin hemen ardına bağlandı.
+- Üçüncü denetim (0 yanlış, 100 hücrede 1 yanıltan): Ankara'da yeterlik fıkrası not hesabını 41. maddeye bırakıyordu, hücre bunu söylemiyordu.
+  Aynı sınıf bütün veride arandı: 94 gönderme listelendi (`gondermeler.json`), Hacettepe yatay geçiş notu ile Yıldız Teknik dil puanı da eklendi.
+  Ders: başka maddeye gönderen fıkra, gönderilen madde okunmadan bitmiş sayılmaz.
 - En sık atlananlar: her yarıyıl kayıt yenileme, devam zorunluluğu, geçme notu, uzmanlık alan ve tez dersi kaydı, nota itiraz ve mazeret süresi, yatay geçişte
   geçen sürenin azami süreye sayılması, ÖBS'deki adrese tebligat.
 - Ölçülmeyen: ayrışan hücrelerin kararı ve değişiklik zincirinin çıkarılması. Altı üniversitede 51 ayrışma satırı çıktı; çoğu bir okumanın

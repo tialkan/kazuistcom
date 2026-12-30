@@ -449,7 +449,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans programları hariçtir.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["kredi.yl", "kredi.dr", "kredi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -550,7 +550,7 @@
       "tur": "yapamaz",
       "ne": "Kayıtlı olduğunuz dersten çekilme işlemi yapamazsınız.",
       "alinti": "Üniversitede lisansüstü programlarına kayıtlı öğrenciler, dersten çekilme işlemi yapamaz.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -613,7 +613,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda iki lisansüstü programdaysanız aldığınız dersi iki programa birden saydıramazsınız.",
       "alinti": "Eş zamanlı olarak iki farklı lisansüstü programda alınan dersler iki programa birden sayılamaz.",
-      "hucre": ["kredi.yl", "kredi.dr", "kredi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -707,7 +707,7 @@
       "sure": "her yarıyıl, akademik takvimdeki kayıt tarihlerinde",
       "sonuc": "Kayıtsız duruma düşer, kayıtlı öğrencilerin haklarından yararlanamazsınız.",
       "alinti": "Öğrenciler her yarıyıl, akademik takvimde ilan edilen kayıt tarihlerinde kayıtlarını yenilemekle yükümlüdür.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -727,7 +727,7 @@
       "tur": "sonuc",
       "ne": "Belirtilen tarihlerde kayıt yaptırmazsanız kayıtsız duruma düşer, kayıtlı öğrencilerin haklarından yararlanamazsınız.",
       "alinti": "Belirtilen tarihlerde kayıt yaptırmayan öğrenciler kayıtsız duruma düşer ve kayıtlı öğrencilerin yararlandığı haklardan yararlanamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -736,7 +736,7 @@
       "tur": "yapmali",
       "ne": "Yarıyıl kaydı için, yükümlüyseniz katkı payı veya öğrenim ücretini öder ve geçmiş yarıyıllardan kalan mali yükümlülüklerinizi yerine getirirsiniz.",
       "alinti": "a) Öğrencinin, ödemekle yükümlüyse katkı payı veya öğrenim ücretini ödemesi ve geçmiş yarıyıllara ait diğer mali yükümlülüklerini yerine getirmesi.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -745,7 +745,7 @@
       "tur": "yapmali",
       "ne": "Ödeme yetmez; yarıyıl kaydınızı da ayrıca yaparsınız.",
       "alinti": "b) Öğrencinin yarıyıl kaydını yapması.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -755,7 +755,7 @@
       "ne": "Kaydınızı kayıt tarihlerinde tamamladıysanız ders ekleme bırakma tarihlerinde ders ekleyebilir, bırakabilir ve grup değiştirebilirsiniz.",
       "sure": "akademik takvimdeki ders ekleme bırakma tarihlerinde",
       "alinti": "Yarıyıl kaydını kayıt tarihlerinde tamamlamış olan öğrenciler akademik takvimde belirtilen ders ekleme bırakma tarihlerinde ders ekleme, bırakma ve grup değişikliği yapabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -774,7 +774,7 @@
       "ne": "Kayıtsız kaldıysanız gerekçenizi yazıp belgeleyerek en geç o yarıyılın ders ekleme bırakma süresinin sonuna kadar anabilim dalı başkanlığına başvurabilirsiniz.",
       "sure": "en geç o yarıyılın ders ekleme bırakma süresi bitimine kadar",
       "alinti": "Program süresi veya azami süresi içinde kayıtsız duruma düşen öğrencilerden yarıyıl kaydını yaptırmak isteyenler, gerekçelerini belirterek ve belgeleyerek ilgili EABDB’ye en geç o yarıyılın ders ekleme bırakma süresi bitimine kadar başvurur.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -783,7 +783,7 @@
       "tur": "sonuc",
       "ne": "Yönetim kurulu mazeretinizi uygun görür ve kayıt koşullarını sağlamış olursanız yarıyıl kaydınız yenilenir.",
       "alinti": "Mazereti ilgili yönetim kurulunca uygun görülen ve gerekli kayıt koşullarını sağlamış olan öğrencinin yarıyıl kaydı ÖİDB tarafından yenilenir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -793,7 +793,7 @@
       "ne": "Kayıtsız kaldıktan sonraki yarıyıllarda kayıt tarihlerinde yeniden kayıt yaptırabilirsiniz.",
       "sure": "akademik takvimdeki kayıt tarihlerinde",
       "alinti": "Kayıtsız duruma düşen öğrenciler daha sonraki yarıyıllarda akademik takvimde ilan edilen kayıt tarihlerinde kayıt yaptırabilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -803,7 +803,7 @@
       "ne": "Kayıtsız kaldıktan sonra yeniden kayıt için en geç kayıtların başladığı tarihe kadar ÖİDB'ye başvurmanız gerekir.",
       "sure": "en geç kayıtların başladığı tarihe kadar",
       "alinti": "Ancak, bu öğrencilerin en geç kayıtların başladığı tarihe kadar ÖİDB’ye başvurmaları gerekir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -821,7 +821,7 @@
       "tur": "yapmali",
       "ne": "Derslere, uygulamalara, sınavlara ve öğretim elemanının gerekli gördüğü tüm akademik çalışmalara katılmak zorundasınız.",
       "alinti": "Öğrenciler derslere, uygulamalara, sınavlara ve öğretim elemanının gerekli gördüğü tüm akademik çalışmalara katılmak zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -896,7 +896,7 @@
       "tur": "hak",
       "ne": "Sınav, proje, ödev veya sunuma katılamazsanız ve öğretim elemanı mazeretinizi geçerli görürse size telafi imkânı verilir.",
       "alinti": "Herhangi bir dersin gereği olan yazılı sınav, proje teslimi, ödev teslimi, sözlü sunum gibi değerlendirmelere katılmayan öğrencilerden mazereti ilgili öğretim elemanı tarafından geçerli görülenlere telafi imkânı verilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -923,7 +923,7 @@
       "tur": "sonuc",
       "ne": "Ders izlencesindeki devam yükümlülüğünü yerine getirmezseniz NA alırsınız; ortalamada FF sayılır.",
       "alinti": "NA notu aşağıdaki nedenlerin herhangi birinden dolayı takdir olunur ve not ortalamaları hesabında FF notu işlemi görür: a) Ders izlencesinde belirtilen dersin, teorik ve uygulama saatlerine devam yükümlülüklerini yerine getirmemek.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -932,7 +932,7 @@
       "tur": "sonuc",
       "ne": "Ders yükümlülüklerini yerine getirmediğiniz için yarıyıl sonu sınavına girme hakkı kazanamazsanız NA alırsınız.",
       "alinti": "b) Ders izlencesinde belirtilen ders ile ilgili yükümlülükleri yerine getirmediği için yarıyıl sonu sınavına girmeye hak kazanamamak.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -941,7 +941,7 @@
       "tur": "sonuc",
       "ne": "Ara sınavların ve yarıyıl sonu sınavının hiçbirine katılmazsanız NA alırsınız.",
       "alinti": "c) Yarıyıl ara sınavları ve yarıyıl sonu sınavının hiçbirine katılmamak.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -979,7 +979,7 @@
       "sure": "bir hafta içinde",
       "sonuc": "I notu kendiliğinden FF veya U olur.",
       "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -989,7 +989,7 @@
       "ne": "Özel durumlarda I notunun süresi, anabilim dalı önerisi ve enstitü yönetim kurulu kararıyla en geç sonraki yarıyılın kayıt başlangıcına kadar uzatılabilir.",
       "sure": "en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar",
       "alinti": "Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -998,7 +998,7 @@
       "tur": "sonuc",
       "ne": "Süresinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U olur.",
       "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1026,7 +1026,7 @@
       "ne": "Nottaki maddi hata, öğretim elemanının başvurusuyla son not tarihinden itibaren bir hafta içinde düzeltilir. Metin öğrenci için ayrı bir itiraz yolu yazmıyor.",
       "sure": "bir hafta içinde",
       "alinti": "Notlarla ilgili herhangi bir maddi hata, dersi veren öğretim elemanının başvurusu ile yarıyıl veya yaz okulu sonu notlarının son veriliş tarihinden itibaren bir hafta içinde EABD’nin onayı ile yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1035,7 +1035,7 @@
       "tur": "sonuc",
       "ne": "Bir haftayı geçen maddi hata düzeltmesi, anabilim dalı önerisi ve enstitü yönetim kurulu kararıyla yapılır.",
       "alinti": "Bu süreyi aşan durumlarda maddi hata düzeltme işlemleri, dersin verildiği EABD’nin önerisi ve EABD’nin bağlı bulunduğu enstitü yönetim kurulu kararı ile yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1044,7 +1044,7 @@
       "tur": "yapmali",
       "ne": "Kredili bir dersten başarılı olmak için en az CC almanız gerekir.",
       "alinti": "a) Yüksek lisans programlarında kredili bir derste başarılı olmak için en az CC, doktora programlarında ise en az CB notu alınmış olması gerekir.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1053,7 +1053,7 @@
       "tur": "yapmali",
       "ne": "Kredili bir dersten başarılı olmak için en az CB almanız gerekir.",
       "alinti": "a) Yüksek lisans programlarında kredili bir derste başarılı olmak için en az CC, doktora programlarında ise en az CB notu alınmış olması gerekir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1062,7 +1062,17 @@
       "tur": "yapmali",
       "ne": "Kredisiz bir dersten başarılı olmak için S almanız gerekir.",
       "alinti": "b) Lisansüstü programlarda kredisiz bir derste başarılı olmak için S notu alınmış olması gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl", "seminer.yl", "seminer.dr", "seminer.drl"]
+      "hucre": [
+        "herYariyil.yl",
+        "dersSuresi.yl",
+        "herYariyil.dr",
+        "dersSuresi.dr",
+        "herYariyil.drl",
+        "dersSuresi.drl",
+        "seminer.yl",
+        "seminer.dr",
+        "seminer.drl"
+      ]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1072,7 +1082,7 @@
       "ne": "Başarısız olduğunuz dersi tekrarlamanız ve açıldığı ilk yarıyılda almanız zorunludur.",
       "sure": "dersin açıldığı ilk yarıyılda",
       "alinti": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir dersten başarısız notu alan veya bir dersi müfredatta belirtilen yarıyılda almayan/ alamayan öğrenciler, bu dersi açıldığı ilk yarıyılda almak zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1082,7 +1092,7 @@
       "ne": "Müfredattaki yarıyılında almadığınız ya da alamadığınız dersi, açıldığı ilk yarıyılda almak zorundasınız.",
       "sure": "dersin açıldığı ilk yarıyılda",
       "alinti": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir dersten başarısız notu alan veya bir dersi müfredatta belirtilen yarıyılda almayan/ alamayan öğrenciler, bu dersi açıldığı ilk yarıyılda almak zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1091,7 +1101,7 @@
       "tur": "hak",
       "ne": "Tekrarlayacağınız seçmeli dersin yerine, müfredat çerçevesinde danışmanınızın uygun bulduğu başka dersi alabilirsiniz.",
       "alinti": "Tekrarlanacak seçmeli derslerin yerine müfredat çerçevesinde akademik danışman tarafından uygun bulunan dersler alınabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1100,7 +1110,7 @@
       "tur": "hak",
       "ne": "Ortalamanızı yükseltmek için başarılı olduğunuz dersi, dersi veren öğretim elemanının onayıyla tekrarlayabilirsiniz.",
       "alinti": "d) Öğrenciler, genel not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri dersi veren öğretim elemanının onayı ile tekrarlayabilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1109,7 +1119,7 @@
       "tur": "sonuc",
       "ne": "Tekrarladığınız derste önceki not dikkate alınmaz; son not geçerlidir.",
       "alinti": "Tekrarlanan derste önceki not dikkate alınmaz ve alınan son not geçerlidir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1127,7 +1137,7 @@
       "tur": "yapmali",
       "ne": "Zorunlu dersi yalnız aynı dersle veya müfredatta eşdeğer tanımlanmış bir dersle tekrar edebilirsiniz.",
       "alinti": "f) Müfredat gereği zorunlu olan bir ders, sadece aynı ders veya ilgili programın müfredatında eşdeğer olarak tanımlanmış bir ders ile tekrar edilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1682,7 +1692,7 @@
       "ne": "Tezde üretken yapay zekâ kullandıysanız, jüri evrakına etik kurallara uygun kullandığınıza dair öğrenci beyan formunu eklersiniz.",
       "kime": "tezinde üretken yapay zekâ kullananlar",
       "alinti": "Tez sürecinde Üretken Yapay Zekâ/Generative AI araçları kullanılmış ise, bu araçların akademik etik kurallara uygun olarak kullanıldığına dair öğrenci beyan formunun da eklenmesi gerekir.",
-      "hucre": ["yapayZeka.yl"]
+      "hucre": ["yapayZeka.yl", "teslimSavunma.yl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -1692,7 +1702,7 @@
       "ne": "Tezde üretken yapay zekâ kullandıysanız, jüri evrakına etik kurallara uygun kullandığınıza dair öğrenci beyan formunu eklersiniz.",
       "kime": "tezinde üretken yapay zekâ kullananlar",
       "alinti": "Üretken Yapay Zekâ/Generative AI araçları kullanılmışsa, bu araçların akademik etik kurallara uygun olarak kullanıldığına ilişkin öğrenci beyan formunun da eklenmesi gerekir.",
-      "hucre": ["yapayZeka.dr", "yapayZeka.drl"]
+      "hucre": ["yapayZeka.dr", "yapayZeka.drl", "teslimSavunma.dr", "teslimSavunma.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -2895,7 +2905,7 @@
       "tur": "yapmali",
       "ne": "Öğrencilik durumunuzu, ilişik kesme dâhil, öğrenci bilgi sisteminden kendiniz izlersiniz; size ayrıca tebligat gönderilmez.",
       "alinti": "Her öğrenci Üniversite tarafından sağlanan bireysel kullanıcı kodu ve şifresi ile öğrenci bilgi sistemine giriş yaparak akademik öğrencilik durumunu görüntüleyebilir. Öğrenciye ayrıca tebligat gönderilmez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -2904,7 +2914,7 @@
       "tur": "sonuc",
       "ne": "Programdan ilişiğinizin kesilmesi dâhil hakkınızdaki işlemler öğrenci bilgi sistemine işlenir.",
       "alinti": "Lisansüstü programlara kayıtlı olan öğrencilere ilişkin, ilgili akademik kurullar tarafından ÖİDB’ye iletilen tüm iş/işlemler ile programdan ilişik kesilme işlemleri öğrenci bilgi sistemine ÖİDB tarafından işlenir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",
@@ -2922,7 +2932,7 @@
       "tur": "yapmali",
       "ne": "Üniversitenin verdiği e-posta adresine gelen tüm iletileri izlemekle yükümlüsünüz.",
       "alinti": "Öğrenci Üniversitemiz tarafından sağlanan e-posta adresine gönderilen tüm iletileri izlemekle yükümlüdür.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "odtu-yonetmelik",

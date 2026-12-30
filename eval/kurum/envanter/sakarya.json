@@ -84,7 +84,7 @@
       "ne": "Güz ve bahar yarıyılları başında katkı payını ve/veya öğrenim ücretini ödersiniz.",
       "sure": "akademik takvimde belirtilen tarihlerde",
       "alinti": "Lisansüstü programlara kayıt hakkı kazanan ve kayıtlı öğrenciler, güz ve bahar yarıyılları başında, akademik takvimde belirtilen tarihlerde, katkı payı ve/veya öğrenim ücretini ödemekle yükümlüdür.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -93,7 +93,7 @@
       "tur": "sonuc",
       "ne": "Süresinde ödemez ve mazeretinizi enstitü yönetim kuruluna kabul ettiremezseniz o dönem kayıt yaptıramaz, öğrencilik haklarından yararlanamazsınız.",
       "alinti": "Süresi içinde katkı payı veya öğrenim ücretini ödemeyen ve mazeretleri ilgili enstitü yönetim kurulunca kabul edilmeyen öğrenciler o dönem için kayıt yaptıramaz ve öğrencilik haklarından yararlanamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -103,7 +103,7 @@
       "ne": "Kayıt yenileme, ders değiştirme, kredi aktarma, muafiyet ve başka üniversite ya da enstitüden ders alma işlemleri süresinde yapılır; ayrıntıları Senato esasları belirler.",
       "sure": "akademik takvimde belirlenen süre içinde",
       "alinti": "ders değiştirme, kredi aktarma ve ders muafiyetleri, farklı üniversiteden/enstitüden ders alma durumları akademik takvimde belirlenen süre içinde Senatonun belirlediği esaslara göre yürütülür.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -139,7 +139,7 @@
       "tur": "sonuc",
       "ne": "Her dersin yarıyıl sonu notu harfle verilir; 49 ve altı FF, yani başarısızdır. Dersten geçme notu bu maddede ayrıca yazmıyor.",
       "alinti": "Başarısız FF 0,00 49 ve altı",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -148,7 +148,7 @@
       "tur": "sonuc",
       "ne": "Sınava girmezseniz GR, devamsız kalırsanız DZ notu alırsınız; ikisinin de karşılığı 0,00’dır.",
       "alinti": "Girmedi GR 0,00 0,00 Devamsız DZ 0,00 0,00",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -157,7 +157,7 @@
       "tur": "sonuc",
       "ne": "Devam, sınavda başarı koşulları, ders tekrarı ve sınav notuna itiraz Senato esaslarına göre yürütülür; süre ve oranlar bu metinde yazmıyor.",
       "alinti": "Lisansüstü programlarla ilgili devam, sınavdan başarılı sayılma koşulları, ders tekrarı, sınav notuna itiraz ve öğretim üyesinin sınav sonucunu düzeltmesi ile ilgili hususlar Senatonun belirlediği esaslara göre yürütülür.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -184,7 +184,7 @@
       "tur": "sonuc",
       "ne": "Ortalamanızı yükseltmek için yeniden aldığınız derste son not geçerlidir.",
       "alinti": "Genel ağırlıklı not ortalamasının yükseltilmesi amacıyla tekrar alınan derslerde son not geçerlidir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -1319,7 +1319,7 @@
       "tur": "yapamaz",
       "ne": "Aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edemezsiniz; tezsiz yüksek lisans bu yasağın dışındadır.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -1328,7 +1328,7 @@
       "tur": "sonuc",
       "ne": "Enstitünün elektronik sayfasındaki eğitim-öğretim, sınav ve benzeri ilanlar size şahsen yapılmış sayılır.",
       "alinti": "Eğitim-öğretim, sınavlar ve benzeri konularda ilgili enstitünün elektronik sayfasında yapılan ilanlar öğrencinin şahsına yapılmış sayılır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -1337,7 +1337,7 @@
       "tur": "sonuc",
       "ne": "Hakkınızdaki diğer bireysel işlemler, ilk kayıtta yazılı beyan ettiğiniz posta veya e-posta adresinize gönderilerek tebliğ edilir.",
       "alinti": "Öğrenci hakkındaki diğer bireysel işlemler, ilk kayıtta öğrenci tarafından yazılı olarak beyan edilen veya daha sonra yazılı bildirimle değiştirilen posta veya elektronik posta adresine yollanmak suretiyle tebliğ edilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -1346,7 +1346,7 @@
       "tur": "yapmali",
       "ne": "Tebligat adresinizi değiştirmek için enstitüye yazılı bildirimde bulunursunuz; tebligat bildirdiğiniz posta veya e-posta adresine yapılır.",
       "alinti": "Öğrenci hakkındaki diğer bireysel işlemler, ilk kayıtta öğrenci tarafından yazılı olarak beyan edilen veya daha sonra yazılı bildirimle değiştirilen posta veya elektronik posta adresine yollanmak suretiyle tebliğ edilir.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "sakarya-yonetmelik",
@@ -1375,7 +1375,7 @@
       "tur": "yapmali",
       "ne": "En az sekiz ders, seminer dersi ve tez çalışmasını toplam en az 120 AKTS ile tamamlarsınız; zorunlu ve seçimlik dersleri başkanlık belirler.",
       "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur.",
-      "hucre": ["dersSayisi.yl", "akts.yl"]
+      "hucre": ["herYariyil.yl", "dersSayisi.yl", "akts.yl"]
     },
     {
       "kaynak": "sakarya-degisiklik-2019-05-31",
@@ -1385,7 +1385,7 @@
       "ne": "Uzmanlık alan dersini her yarıyıl alırsınız.",
       "sure": "her yarıyıl",
       "alinti": "Tezli yüksek lisans programı, 120 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders ile seminer dersi, her yarıyıl alınacak uzmanlık alan dersi ve tez çalışmasından oluşur.",
-      "hucre": ["dersSayisi.yl"]
+      "hucre": ["herYariyil.yl", "dersSayisi.yl"]
     },
     {
       "kaynak": "sakarya-degisiklik-2019-05-31",
@@ -1433,7 +1433,7 @@
       "tur": "yapmali",
       "ne": "En az sekiz ders, seminer dersi, yeterlik sınavı ve tez çalışmasını toplam en az 240 AKTS ile tamamlarsınız; zorunlu ve seçimlik dersleri başkanlık belirler.",
       "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için 240 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur.",
-      "hucre": ["dersSayisi.dr", "akts.dr", "seminer.dr"]
+      "hucre": ["herYariyil.dr", "dersSayisi.dr", "akts.dr", "seminer.dr"]
     },
     {
       "kaynak": "sakarya-degisiklik-2019-05-31",
@@ -1443,7 +1443,7 @@
       "ne": "Uzmanlık alan dersini her yarıyıl alırsınız.",
       "sure": "her yarıyıl",
       "alinti": "yüksek lisans derecesi ile kabul edilmiş öğrenciler için 240 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü zorunlu ve seçimlik en az sekiz ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur.",
-      "hucre": ["dersSayisi.dr"]
+      "hucre": ["herYariyil.dr", "dersSayisi.dr"]
     },
     {
       "kaynak": "sakarya-degisiklik-2019-05-31",
@@ -1452,7 +1452,7 @@
       "tur": "yapmali",
       "ne": "En az on altı ders, seminer dersi, yeterlik sınavı ve tez çalışmasını toplam en az 300 AKTS ile tamamlarsınız; dersleri başkanlık belirler.",
       "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için 300 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü en az on altı ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur.",
-      "hucre": ["dersSayisi.drl", "akts.drl", "seminer.drl"]
+      "hucre": ["herYariyil.drl", "dersSayisi.drl", "akts.drl", "seminer.drl"]
     },
     {
       "kaynak": "sakarya-degisiklik-2019-05-31",
@@ -1462,7 +1462,7 @@
       "ne": "Uzmanlık alan dersini her yarıyıl alırsınız.",
       "sure": "her yarıyıl",
       "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için 300 AKTS kredisinden az olmamak koşuluyla, EABD/EASD başkanlığının öngördüğü en az on altı ders, seminer dersi, her yarıyıl alınacak uzmanlık alan dersi, yeterlik sınavı ve tez çalışmasından oluşur.",
-      "hucre": ["dersSayisi.drl"]
+      "hucre": ["herYariyil.drl", "dersSayisi.drl"]
     },
     {
       "kaynak": "sakarya-degisiklik-2019-05-31",

@@ -134,7 +134,7 @@
       "tur": "yapamaz",
       "ne": "Tezsiz yüksek lisans hariç, aynı anda birden fazla yurt içi lisansüstü programa kaydolamaz ve devam edemezsiniz.",
       "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla yurt içi lisansüstü programa kayıt yaptırılamaz ve devam edilemez.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -360,7 +360,7 @@
       "sonuc": "O dönem kaydınızı yenileyemez, öğrencilik haklarından yararlanamazsınız.",
       "kime": "katkı payı ya da öğrenim ücreti yükümlüsü olanlar",
       "alinti": "Yükümlülüğü olan öğrenciler 2547 sayılı Kanunun 46 ncı maddesi ve ilgili diğer mevzuat hükümleri uyarınca belirlenen öğrenci katkı payı ve/veya öğrenim ücretini, akademik takvimde belirlenen tarihler arasında öder.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -370,7 +370,7 @@
       "ne": "Ücreti süresinde ödemezseniz o dönem kayıt yaptıramaz, yenileyemez ve öğrencilik haklarından yararlanamazsınız; mazereti enstitü yönetim kurulunca kabul edilenler hariç.",
       "kime": "katkı payı ya da öğrenim ücreti yükümlüsü olanlar",
       "alinti": "Mazeretleri ilgili enstitü yönetim kurulunca kabul edilenler hariç, süresi içinde katkı payı ve/veya öğrenim ücretini ödemeyenler o dönem için kayıt yaptıramaz, yenileyemez ve öğrencilik haklarından yararlanamaz.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -616,7 +616,7 @@
       "sure": "makul süre içinde",
       "sonuc": "Eski adresinize yapılan tebligat size yapılmış sayılır.",
       "alinti": "Üniversiteye kayıt esnasında bildirdikleri adresi değiştirdikleri halde, bunu kayıtlı olduğu birime makul süre içinde yazılı olarak bildirmeyen veya yanlış ya da eksik bildiren öğrencilerin birimlerindeki mevcut adreslerine tebligat yapılması halinde, kendilerine tebligat yapılmış sayılır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -759,7 +759,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz seçmeli dersi yeniden seçebilir veya danışmanınızın onayıyla başka programdaki eşdeğer seçmeli ve/veya zorunlu bir dersi seçebilirsiniz.",
       "alinti": "Seçmeli derslerden başarılı olamayan öğrenciler, aynı dersleri tekrar seçebilir veya danışmanlarının onayıyla diğer programlarda yer alan bu derslere eşdeğer seçmeli ve/veya zorunlu dersleri de seçebilir.",
-      "hucre": ["kredi.yl", "kredi.dr", "kredi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1092,7 +1092,7 @@
       "sure": "teorik en az %70, uygulama en az %80",
       "sonuc": "Dersin sınavlarına giremez, devamsızlıktan başarısız sayılırsınız.",
       "alinti": "Lisansüstü programlarda öğrenciler almış oldukları teorik derslerin en az %70’ine, teorik ders dışındaki her türlü uygulama çalışmasının ise en az %80’ine devam etmek zorundadır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1101,7 +1101,7 @@
       "tur": "sonuc",
       "ne": "Devam oranlarından herhangi birini sağlamazsanız dersin ara ve yarıyıl sonu sınavlarına giremez, devamsızlıktan başarısız sayılırsınız.",
       "alinti": "Bir derste bu oranlardan herhangi birisini sağlayamayan öğrenci, bu dersin ara sınav ve yarıyıl sonu sınavlarına giremez ve bu dersten devamsızlık nedeni ile başarısız sayılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1110,7 +1110,7 @@
       "tur": "yapmali",
       "ne": "Devamsızlıktan kaldığınız zorunlu dersi tekrar alırken devam koşulunu sağlamanız gerekir.",
       "alinti": "Devamsızlık nedeniyle zorunlu bir dersten başarısız olan öğrencilerin ders tekrarında bu dersin devam koşulunu sağlamaları gerekir.",
-      "hucre": ["kredi.yl", "kredi.dr", "kredi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1119,7 +1119,7 @@
       "tur": "yapmali",
       "ne": "Devamsızlıktan kaldığınız seçmeli dersi ya da danışman onayıyla yerine aldığınız dersi tekrarlarken devam koşulunu sağlamak zorundasınız.",
       "alinti": "Devamsızlık nedeniyle seçmeli bir dersten başarısız olan öğrencilerin ise bu seçmeli dersin veya danışmanının onayıyla yerine aldıkları seçmeli dersin tekrarında devam koşulunu sağlamaları zorunludur.",
-      "hucre": ["kredi.yl", "kredi.dr", "kredi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1200,7 +1200,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten geçmek için yarıyıl sonu sınavından en az 60 almanız gerekir; enstitü kurulu bu notu yükseltebilir.",
       "alinti": "Bir lisansüstü dersinden başarılı olmak için, o dersin yarıyıl sonu sınavından alınan notun en az 60 olması gerekir. Bu not ilgili enstitü kurulu kararı ile yükseltilebilir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1209,7 +1209,7 @@
       "tur": "yapmali",
       "ne": "Dersten geçmek için nihai başarı notunuzun 100 üzerinden en az 65 olması gerekir.",
       "alinti": "Tezli ve tezsiz yüksek lisans programlarında nihai başarı notu, 100 puan üzerinden en az 65 puan; doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1218,7 +1218,7 @@
       "tur": "yapmali",
       "ne": "Dersten geçmek için nihai başarı notunuzun 100 üzerinden en az 75 olması gerekir.",
       "alinti": "doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1254,7 +1254,7 @@
       "tur": "hak",
       "ne": "Koşulları yerine getirdiğiniz hâlde bitirme sınavına giremez ya da girip başarısız (FF) olursanız bütünleme sınavına girebilirsiniz.",
       "alinti": "Bütünleme sınavı ise koşulları yerine getirmesine rağmen bitirme sınavına giremeyen veya girdiği halde başarısız (FF) harf notu alan öğrenciler için bitirme sınavından sonra yapılan sınavdır.",
-      "hucre": ["kredi.yl", "kredi.dr", "kredi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1264,7 +1264,7 @@
       "ne": "Ara sınava geçerli bir nedenle giremediyseniz mazeretinizi belgeleyip dilekçeyle enstitünüze bildirmeniz gerekir.",
       "sure": "ara sınavların bitim tarihinden itibaren on iş günü içinde",
       "alinti": "Ara sınava geçerli mazeretleri nedeniyle giremeyen öğrencilerin, bu mazeretlerini belgelemeleri koşuluyla ara sınavların bitim tarihinden itibaren on iş günü içinde ilgili enstitüye bir dilekçe ile bildirmeleri gerekir.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1274,7 +1274,7 @@
       "ne": "Mazeretiniz enstitü yönetim kurulunca kabul edilirse mazeret sınavına girebilirsiniz; sınav en geç bitirme sınavları başlayana kadar yapılır.",
       "sure": "en geç bitirme sınavlarının başlangıcına kadar",
       "alinti": "Mazeretleri ilgili enstitü yönetim kurulu tarafından kabul edilen öğrenciler, mazeret sınavına girebilir. Mazeret sınavları en geç bitirme sınavlarının başlangıç tarihine kadar yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"],
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"],
       "gosterilmiyor": "mazeret sınavına girme hakkı dersSuresi hücresinde; sınavın bitirme sınavlarından önce yapılması enstitünün takvimidir"
     },
     {
@@ -1303,7 +1303,7 @@
       "tur": "hak",
       "ne": "Başarısız olduğunuz seçmeli dersi tekrar alabilir ya da danışmanınızın onayıyla eşdeğer kabul edilen başka bir seçmeli ders alabilirsiniz.",
       "alinti": "Seçmeli derslerden başarısız olan öğrenciler ise, aynı dersleri tekrar alabilecekleri gibi danışmanlarının onayıyla bu derslere eşdeğer kabul edilen başka seçmeli dersleri de alabilirler.",
-      "hucre": ["kredi.yl", "kredi.dr", "kredi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1312,7 +1312,7 @@
       "tur": "hak",
       "ne": "Genel not ortalamanızı yükseltmek için başardığınız dersleri danışmanınızın onayıyla tekrar alabilirsiniz; yüksek olan not geçerlidir.",
       "alinti": "Ayrıca öğrenciler AGNO’larını yükseltmek amacıyla başarılı oldukları aynı zorunlu ve seçmeli dersleri de danışmanlarının onayıyla tekrar alabilir. Tekrarlanan derslerde yüksek olan not geçerlidir.",
-      "hucre": ["akts.yl", "akts.dr", "akts.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",
@@ -1370,7 +1370,7 @@
       "ne": "Sınav sonucuna maddi hata nedeniyle, ilanından itibaren beş iş günü içinde enstitünüze dilekçeyle itiraz edebilirsiniz.",
       "sure": "ilandan itibaren beş iş günü içinde",
       "alinti": "Öğrenciler, maddi hatalar nedeniyle sınav sonuçlarına itiraz edebilir. İtiraz, sınav sonuçlarının ilanından itibaren beş iş günü içinde ilgili enstitüye dilekçe ile başvurmak suretiyle yapılır.",
-      "hucre": ["dersSuresi.yl", "dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "istanbul-yonetmelik",

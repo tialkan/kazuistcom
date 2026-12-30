@@ -31,6 +31,14 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyılda bitirmelisiniz; bitiremez ya da Senatonun başarı koşullarını sağlayamazsanız ilişiğiniz kesilir. Mezuniyet için genel not ortalamanız en az 2,50 olmalıdır.",
+            "kosullar": [
+              "Ortalamanız 2,50'nin altındaysa, bu düzeye çıkana kadar derslerinizi bu dört yarıyıl içinde kısmen ya da tamamen yeniden alırsınız.",
+              "Bir dersten geçmek için en az CC (65 puan) almalısınız; mezuniyet için yukarıdaki ortalama ayrıca aranır.",
+              "Senatonun başarı koşulları yönetmelikte yazmıyor; enstitünüze sorun.",
+              "Ortalamanızı yükseltmek için BB ve altındaki notlarla geçtiğiniz dersleri yeniden alabilirsiniz; en son aldığınız not geçerlidir."
+            ],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -38,17 +46,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "14/4",
-            "ozet": "Kredili derslerinizi ve seminerinizi dört yarıyılda bitirmelisiniz; bitiremez ya da Senatonun başarı koşullarını sağlayamazsanız ilişiğiniz kesilir. Mezuniyet için genel not ortalamanız en az 2,50 olmalıdır.",
-            "kosullar": [
-              "Senatonun başarı koşulları yönetmelikte yazmıyor; enstitünüze sorun.",
-              "Ortalamanız 2,50'nin altındaysa, bu düzeye çıkana kadar derslerinizi bu dört yarıyıl içinde kısmen ya da tamamen yeniden alırsınız.",
-              "Bir dersten geçmek için en az CC (65 puan) almalısınız; mezuniyet için yukarıdaki ortalama ayrıca aranır.",
-              "Teorik derslerin en az %70'ine, uygulamalı derslerin en az %80'ine devam etmelisiniz; etmezseniz o dersin yarıyıl sonu sınavına giremezsiniz.",
-              "Devamsız kalırsanız ya da yarıyıl sonu sınavına girmezseniz o dersten başarısız sayılırsınız.",
-              "Kaldığınız dersi yeniden alabilir; zorunlu dersin yerine danışman onayıyla havuzdan benzerini, seçmelinin yerine aynı kredili başka bir ders seçebilirsiniz.",
-              "Ortalamanızı yükseltmek için BB ve altındaki notlarla geçtiğiniz dersleri yeniden alabilirsiniz; en son aldığınız not geçerlidir.",
-              "Sınav sonucuna, ilanından başlayarak beş iş günü içinde enstitüye yazılı başvurup itiraz edebilirsiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 2.5,
             "alinti": "Dört yarıyıl sonunda kredili derslerini ve semineri başarıyla tamamlayamayan",
@@ -80,26 +77,6 @@
               },
               {
                 "kaynak": "marmara-yonetmelik",
-                "madde": "48/8",
-                "alinti": "Teorik derslerde toplam ders süresinin en az %70’i, uygulamalı derslerde ise en az %80’i oranında devam zorunluluğu uygulanır. Bu şartı sağlamayan öğrenci, o dersin yarıyıl sonu sınavına giremez."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "49/9",
-                "alinti": "Yarıyıl sonu sınavına girmedi Yarıyıl sonu sınavına girmedi -- FG 0,00 (başarısız) (başarısız) -- DZ 0,00 Devamsız (başarısız)"
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/5",
-                "alinti": "Başarısız olunan zorunlu dersler tekrar alınabileceği gibi aynı zorunlu ders havuzu içinde yer alan eş değer veya benzer bir ders de danışmanın onayı ile alınabilir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/6",
-                "alinti": "Seçmeli derste başarısız olunması hâlinde öğrenci, aynı dersi seçebileceği gibi seçmeli ders havuzunda yer alan ve aynı krediye sahip olan başka bir dersi de seçebilir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
                 "madde": "48/7",
                 "alinti": "Öğrenciler genel not ortalamalarını yükseltmek amacıyla, BB ve altındaki notlarla başarılı oldukları dersleri tekrar alabilirler."
               },
@@ -107,11 +84,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "48/7",
                 "alinti": "Dersin tekrarlandığı yarıyılda alınan en son başarı harf notu geçerlidir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "49/5",
-                "alinti": "Öğrenciler sınav sonuçlarına, ilan tarihinden itibaren beş iş günü içinde Enstitüye yazılı olarak başvurarak itiraz edebilirler."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -128,6 +100,14 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kredili derslerinizi en çok dört yarıyılda bitirmelisiniz; bitiremez ya da Senatonun diğer şartlarını sağlayamazsanız ilişiğiniz kesilir. Mezuniyet için genel not ortalamanız en az 3,00 olmalıdır.",
+            "kosullar": [
+              "Ortalamanız 3,00'ın altındaysa, bu düzeye çıkana kadar daha önce aldığınız dersleri yeniden alırsınız.",
+              "Bir dersten geçmek için en az CB (75 puan) almalısınız; mezuniyet için yukarıdaki ortalama ayrıca aranır.",
+              "Senatonun belirlediği diğer şartlar yönetmelikte yazmıyor; enstitünüze sorun.",
+              "Ortalamanızı yükseltmek için BB ve altındaki notlarla geçtiğiniz dersleri yeniden alabilirsiniz; en son aldığınız not geçerlidir."
+            ],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -135,17 +115,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "24/3",
-            "ozet": "Kredili derslerinizi en çok dört yarıyılda bitirmelisiniz; bitiremez ya da Senatonun diğer şartlarını sağlayamazsanız ilişiğiniz kesilir. Mezuniyet için genel not ortalamanız en az 3,00 olmalıdır.",
-            "kosullar": [
-              "Senatonun belirlediği diğer şartlar yönetmelikte yazmıyor; enstitünüze sorun.",
-              "Ortalamanız 3,00'ın altındaysa, bu düzeye çıkana kadar daha önce aldığınız dersleri yeniden alırsınız.",
-              "Bir dersten geçmek için en az CB (75 puan) almalısınız; mezuniyet için yukarıdaki ortalama ayrıca aranır.",
-              "Teorik derslerin en az %70'ine, uygulamalı derslerin en az %80'ine devam etmelisiniz; etmezseniz o dersin yarıyıl sonu sınavına giremezsiniz.",
-              "Devamsız kalırsanız ya da yarıyıl sonu sınavına girmezseniz o dersten başarısız sayılırsınız.",
-              "Kaldığınız dersi yeniden alabilir; zorunlu dersin yerine danışman onayıyla havuzdan benzerini, seçmelinin yerine aynı kredili başka bir ders seçebilirsiniz.",
-              "Ortalamanızı yükseltmek için BB ve altındaki notlarla geçtiğiniz dersleri yeniden alabilirsiniz; en son aldığınız not geçerlidir.",
-              "Sınav sonucuna, ilanından başlayarak beş iş günü içinde enstitüye yazılı başvurup itiraz edebilirsiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
             "alinti": "kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl",
@@ -177,26 +146,6 @@
               },
               {
                 "kaynak": "marmara-yonetmelik",
-                "madde": "48/8",
-                "alinti": "Teorik derslerde toplam ders süresinin en az %70’i, uygulamalı derslerde ise en az %80’i oranında devam zorunluluğu uygulanır. Bu şartı sağlamayan öğrenci, o dersin yarıyıl sonu sınavına giremez."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "49/9",
-                "alinti": "Yarıyıl sonu sınavına girmedi Yarıyıl sonu sınavına girmedi -- FG 0,00 (başarısız) (başarısız) -- DZ 0,00 Devamsız (başarısız)"
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/5",
-                "alinti": "Başarısız olunan zorunlu dersler tekrar alınabileceği gibi aynı zorunlu ders havuzu içinde yer alan eş değer veya benzer bir ders de danışmanın onayı ile alınabilir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/6",
-                "alinti": "Seçmeli derste başarısız olunması hâlinde öğrenci, aynı dersi seçebileceği gibi seçmeli ders havuzunda yer alan ve aynı krediye sahip olan başka bir dersi de seçebilir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
                 "madde": "48/7",
                 "alinti": "Öğrenciler genel not ortalamalarını yükseltmek amacıyla, BB ve altındaki notlarla başarılı oldukları dersleri tekrar alabilirler."
               },
@@ -204,11 +153,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "48/7",
                 "alinti": "Dersin tekrarlandığı yarıyılda alınan en son başarı harf notu geçerlidir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "49/5",
-                "alinti": "Öğrenciler sınav sonuçlarına, ilan tarihinden itibaren beş iş günü içinde Enstitüye yazılı olarak başvurarak itiraz edebilirler."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -225,6 +169,14 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kredili derslerinizi en çok altı yarıyılda bitirmelisiniz; bitiremez ya da Senatonun diğer şartlarını sağlayamazsanız ilişiğiniz kesilir. Mezuniyet için genel not ortalamanız en az 3,00 olmalıdır.",
+            "kosullar": [
+              "Ortalamanız 3,00'ın altındaysa, bu düzeye çıkana kadar daha önce aldığınız dersleri yeniden alırsınız.",
+              "Bir dersten geçmek için en az CB (75 puan) almalısınız; mezuniyet için yukarıdaki ortalama ayrıca aranır.",
+              "Senatonun belirlediği diğer şartlar yönetmelikte yazmıyor; enstitünüze sorun.",
+              "Ortalamanızı yükseltmek için BB ve altındaki notlarla geçtiğiniz dersleri yeniden alabilirsiniz; en son aldığınız not geçerlidir."
+            ],
+            "oncelikli": 0,
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -232,17 +184,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "24/3",
-            "ozet": "Kredili derslerinizi en çok altı yarıyılda bitirmelisiniz; bitiremez ya da Senatonun diğer şartlarını sağlayamazsanız ilişiğiniz kesilir. Mezuniyet için genel not ortalamanız en az 3,00 olmalıdır.",
-            "kosullar": [
-              "Senatonun belirlediği diğer şartlar yönetmelikte yazmıyor; enstitünüze sorun.",
-              "Ortalamanız 3,00'ın altındaysa, bu düzeye çıkana kadar daha önce aldığınız dersleri yeniden alırsınız.",
-              "Bir dersten geçmek için en az CB (75 puan) almalısınız; mezuniyet için yukarıdaki ortalama ayrıca aranır.",
-              "Teorik derslerin en az %70'ine, uygulamalı derslerin en az %80'ine devam etmelisiniz; etmezseniz o dersin yarıyıl sonu sınavına giremezsiniz.",
-              "Devamsız kalırsanız ya da yarıyıl sonu sınavına girmezseniz o dersten başarısız sayılırsınız.",
-              "Kaldığınız dersi yeniden alabilir; zorunlu dersin yerine danışman onayıyla havuzdan benzerini, seçmelinin yerine aynı kredili başka bir ders seçebilirsiniz.",
-              "Ortalamanızı yükseltmek için BB ve altındaki notlarla geçtiğiniz dersleri yeniden alabilirsiniz; en son aldığınız not geçerlidir.",
-              "Sınav sonucuna, ilanından başlayarak beş iş günü içinde enstitüye yazılı başvurup itiraz edebilirsiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
             "alinti": "kredili dersleri başarıyla tamamlamanın azami süresi tezli yüksek lisans derecesi ile kabul edilenler için dört yarıyıl, lisans derecesi ile kabul edilenler için altı yarıyıldır",
@@ -274,26 +215,6 @@
               },
               {
                 "kaynak": "marmara-yonetmelik",
-                "madde": "48/8",
-                "alinti": "Teorik derslerde toplam ders süresinin en az %70’i, uygulamalı derslerde ise en az %80’i oranında devam zorunluluğu uygulanır. Bu şartı sağlamayan öğrenci, o dersin yarıyıl sonu sınavına giremez."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "49/9",
-                "alinti": "Yarıyıl sonu sınavına girmedi Yarıyıl sonu sınavına girmedi -- FG 0,00 (başarısız) (başarısız) -- DZ 0,00 Devamsız (başarısız)"
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/5",
-                "alinti": "Başarısız olunan zorunlu dersler tekrar alınabileceği gibi aynı zorunlu ders havuzu içinde yer alan eş değer veya benzer bir ders de danışmanın onayı ile alınabilir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/6",
-                "alinti": "Seçmeli derste başarısız olunması hâlinde öğrenci, aynı dersi seçebileceği gibi seçmeli ders havuzunda yer alan ve aynı krediye sahip olan başka bir dersi de seçebilir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
                 "madde": "48/7",
                 "alinti": "Öğrenciler genel not ortalamalarını yükseltmek amacıyla, BB ve altındaki notlarla başarılı oldukları dersleri tekrar alabilirler."
               },
@@ -301,11 +222,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "48/7",
                 "alinti": "Dersin tekrarlandığı yarıyılda alınan en son başarı harf notu geçerlidir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "49/5",
-                "alinti": "Öğrenciler sınav sonuçlarına, ilan tarihinden itibaren beş iş günü içinde Enstitüye yazılı olarak başvurarak itiraz edebilirler."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -324,6 +240,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programınızın süresi, bilimsel hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır. Bütün koşulları daha erken sağlasanız da üç yarıyıl dolmadan mezun olamazsınız.",
+            "kosullar": [
+              "Bir lisansüstü programda en az bir yarıyılı başarıyla tamamladıysanız başka bir programa yatay geçişle kabul edilebilirsiniz.",
+              "Tezli ve tezsiz yüksek lisans arasında geçiş Senatonun esaslarına göre yapılır; koşullar yönetmelikte yazmıyor, enstitünüze sorun."
+            ],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -331,16 +253,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "14/1",
-            "ozet": "Programınızın süresi, bilimsel hazırlık hariç dört yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır. Bütün koşulları daha erken sağlasanız da üç yarıyıl dolmadan mezun olamazsınız.",
-            "kosullar": [
-              "Her yarıyıl akademik takvimdeki sürede ders ya da tez kaydı yaptırmalısınız; yaptırmazsanız program kapsamındaki çalışmalara katılamazsınız.",
-              "Kaydınızın tamamlanması için hem mali yükümlülüğünüzü yerine getirmeli hem de bilgi sisteminde (BYS) danışmanınızın onayını almalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans ve 20.4.2016'dan önceki çift kayıtlar bunun dışındadır.",
-              "Bilgi sisteminde kayıtlı ya da kayıtta bildirdiğiniz e-posta adresine gelen iletileri izlemekle yükümlüsünüz.",
-              "Kendi isteğinizle ayrılır, çıkarılır ya da mezun olursanız o yarıyıl için yatırdığınız katkı payı veya öğrenim ücreti geri ödenmez.",
-              "Bir lisansüstü programda en az bir yarıyılı başarıyla tamamladıysanız başka bir programa yatay geçişle kabul edilebilirsiniz.",
-              "Tezli ve tezsiz yüksek lisans arasında geçiş Senatonun esaslarına göre yapılır; koşullar yönetmelikte yazmıyor, enstitünüze sorun."
-            ],
             "alinti": "dört yarıyıl olup program en çok altı yarıyılda tamamlanır",
             "dayanaklar": [
               {
@@ -352,41 +264,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "14/1",
                 "alinti": "Tezli yüksek lisans programlarının tamamlanma süresi, bilimsel hazırlıkta geçen süre hariç, kayıtlı olunan programda derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın dört yarıyıl olup program en çok altı yarıyılda tamamlanır."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/2",
-                "alinti": "Öğrenciler her yarıyıl akademik takvimde belirtilen süre içinde ders/lisansüstü tez kaydı tez, eser metni, sanatta yeterlik çalışması, dönem projesi dersi ve benzeri yaptırır."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/2",
-                "alinti": "Ders/lisansüstü tez kaydını yaptırmayan öğrenci, program kapsamındaki çalışmalara katılamaz."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "15/4",
-                "alinti": "Ders kaydının tamamlanabilmesi için mali yükümlülüklerin yerine getirilmiş olması ve BYS’de danışman onayının alınması gerekir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "10/4",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "Geçici 1/1",
-                "alinti": "20/4/2016 tarihinden önce aynı anda birden fazla lisansüstü programa kayıtlı olan öğrenciler hakkında 10 uncu maddenin dördüncü fıkrası hükümleri uygulanmaz."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "56/2",
-                "alinti": "Öğrenciler, öğrenci işleri bilgi sistemine kayıtlı veya kayıt esnasında beyan edilen e-posta adresine gönderilen iletileri takip etmekle yükümlüdür."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "52/2",
-                "alinti": "Kayıt sonrası Üniversiteden kendi isteği ile ayrılan, çıkarılan, kaydı silinen veya mezun olan öğrencilerin o yarıyıl için yatırmış oldukları öğrenci katkı payı veya öğrenim ücreti iade edilmez."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -413,6 +290,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır. Bütün koşulları daha erken sağlasanız da altı yarıyıl dolmadan mezun olamazsınız.",
+            "kosullar": [
+              "Bir lisansüstü programda en az bir yarıyılı başarıyla tamamladıysanız yatay geçişle kabul edilebilirsiniz; doktorada bu, yeterlik sınavına kadar mümkündür."
+            ],
+            "oncelikli": 0,
             "sayi": 8,
             "birim": "yariyil",
             "kod": null,
@@ -420,15 +302,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "24/1",
-            "ozet": "Programınızın süresi, bilimsel hazırlık hariç sekiz yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır. Bütün koşulları daha erken sağlasanız da altı yarıyıl dolmadan mezun olamazsınız.",
-            "kosullar": [
-              "Her yarıyıl akademik takvimdeki sürede ders ya da tez kaydı yaptırmalısınız; yaptırmazsanız program kapsamındaki çalışmalara katılamazsınız.",
-              "Kaydınızın tamamlanması için hem mali yükümlülüğünüzü yerine getirmeli hem de bilgi sisteminde (BYS) danışmanınızın onayını almalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans ve 20.4.2016'dan önceki çift kayıtlar bunun dışındadır.",
-              "Bilgi sisteminde kayıtlı ya da kayıtta bildirdiğiniz e-posta adresine gelen iletileri izlemekle yükümlüsünüz.",
-              "Kendi isteğinizle ayrılır, çıkarılır ya da mezun olursanız o yarıyıl için yatırdığınız katkı payı veya öğrenim ücreti geri ödenmez.",
-              "Bir lisansüstü programda en az bir yarıyılı başarıyla tamamladıysanız yatay geçişle kabul edilebilirsiniz; doktorada bu, yeterlik sınavına kadar mümkündür."
-            ],
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
             "dayanaklar": [
               {
@@ -440,41 +313,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "24/1",
                 "alinti": "bilimsel hazırlıkta geçen süre hariç, tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl;"
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/2",
-                "alinti": "Öğrenciler her yarıyıl akademik takvimde belirtilen süre içinde ders/lisansüstü tez kaydı tez, eser metni, sanatta yeterlik çalışması, dönem projesi dersi ve benzeri yaptırır."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/2",
-                "alinti": "Ders/lisansüstü tez kaydını yaptırmayan öğrenci, program kapsamındaki çalışmalara katılamaz."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "25/5",
-                "alinti": "Kaydın tamamlanabilmesi için mali yükümlülüklerin yerine getirilmiş olması ve BYS’de danışman onayı gerekir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "10/4",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "Geçici 1/1",
-                "alinti": "20/4/2016 tarihinden önce aynı anda birden fazla lisansüstü programa kayıtlı olan öğrenciler hakkında 10 uncu maddenin dördüncü fıkrası hükümleri uygulanmaz."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "56/2",
-                "alinti": "Öğrenciler, öğrenci işleri bilgi sistemine kayıtlı veya kayıt esnasında beyan edilen e-posta adresine gönderilen iletileri takip etmekle yükümlüdür."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "52/2",
-                "alinti": "Kayıt sonrası Üniversiteden kendi isteği ile ayrılan, çıkarılan, kaydı silinen veya mezun olan öğrencilerin o yarıyıl için yatırmış oldukları öğrenci katkı payı veya öğrenim ücreti iade edilmez."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -496,6 +334,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programınızın süresi, bilimsel hazırlık hariç on yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır. Bütün koşulları daha erken sağlasanız da sekiz yarıyıl dolmadan mezun olamazsınız.",
+            "kosullar": [
+              "Bir lisansüstü programda en az bir yarıyılı başarıyla tamamladıysanız yatay geçişle kabul edilebilirsiniz; doktorada bu, yeterlik sınavına kadar mümkündür."
+            ],
+            "oncelikli": 0,
             "sayi": 10,
             "birim": "yariyil",
             "kod": null,
@@ -503,15 +346,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "24/1",
-            "ozet": "Programınızın süresi, bilimsel hazırlık hariç on yarıyıldır; kayıt yaptırmadığınız dönemler de sayılır. Bütün koşulları daha erken sağlasanız da sekiz yarıyıl dolmadan mezun olamazsınız.",
-            "kosullar": [
-              "Her yarıyıl akademik takvimdeki sürede ders ya da tez kaydı yaptırmalısınız; yaptırmazsanız program kapsamındaki çalışmalara katılamazsınız.",
-              "Kaydınızın tamamlanması için hem mali yükümlülüğünüzü yerine getirmeli hem de bilgi sisteminde (BYS) danışmanınızın onayını almalısınız.",
-              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans ve 20.4.2016'dan önceki çift kayıtlar bunun dışındadır.",
-              "Bilgi sisteminde kayıtlı ya da kayıtta bildirdiğiniz e-posta adresine gelen iletileri izlemekle yükümlüsünüz.",
-              "Kendi isteğinizle ayrılır, çıkarılır ya da mezun olursanız o yarıyıl için yatırdığınız katkı payı veya öğrenim ücreti geri ödenmez.",
-              "Bir lisansüstü programda en az bir yarıyılı başarıyla tamamladıysanız yatay geçişle kabul edilebilirsiniz; doktorada bu, yeterlik sınavına kadar mümkündür."
-            ],
             "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
             "dayanaklar": [
               {
@@ -523,41 +357,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "24/1",
                 "alinti": "kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl; lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/2",
-                "alinti": "Öğrenciler her yarıyıl akademik takvimde belirtilen süre içinde ders/lisansüstü tez kaydı tez, eser metni, sanatta yeterlik çalışması, dönem projesi dersi ve benzeri yaptırır."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/2",
-                "alinti": "Ders/lisansüstü tez kaydını yaptırmayan öğrenci, program kapsamındaki çalışmalara katılamaz."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "25/5",
-                "alinti": "Kaydın tamamlanabilmesi için mali yükümlülüklerin yerine getirilmiş olması ve BYS’de danışman onayı gerekir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "10/4",
-                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "Geçici 1/1",
-                "alinti": "20/4/2016 tarihinden önce aynı anda birden fazla lisansüstü programa kayıtlı olan öğrenciler hakkında 10 uncu maddenin dördüncü fıkrası hükümleri uygulanmaz."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "56/2",
-                "alinti": "Öğrenciler, öğrenci işleri bilgi sistemine kayıtlı veya kayıt esnasında beyan edilen e-posta adresine gönderilen iletileri takip etmekle yükümlüdür."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "52/2",
-                "alinti": "Kayıt sonrası Üniversiteden kendi isteği ile ayrılan, çıkarılan, kaydı silinen veya mezun olan öğrencilerin o yarıyıl için yatırmış oldukları öğrenci katkı payı veya öğrenim ücreti iade edilmez."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -586,6 +385,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı, bilimsel hazırlık hariç en çok altı yarıyılda bitirmelisiniz. Bu sürede tezinizde başarısız olursanız ya da savunmaya girmezseniz ilişiğiniz kesilir.",
+            "kosullar": [
+              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+              "Bilimsel hazırlığa alındıysanız en çok iki yarıyıl süreniz vardır. Süre dönem izinleri dışında uzatılamaz; sonunda başarılı olamazsanız ilişiğiniz kesilir.",
+              "Türkçe öğrenme şartıyla kabul edildiyseniz istenen puanı en geç bir akademik yıl sonuna kadar almalısınız; alamazsanız öğrencilik hakkınızı kaybedersiniz.",
+              "Teziniz reddedilirse, enstitünüzde aynı adlı tezsiz program varsa ve gereklerini yerine getirdiyseniz tezsiz yüksek lisans diploması isteyebilirsiniz.",
+              "Hazırlıkta geçen süre program sürenizden, yaz öğretimi de hazırlık sürenizden sayılmaz; hazırlık dersleri kredinize ve ortalamanıza katılmaz.",
+              "Hazırlıktaki derslerin devam ve geçme koşulları, o dersin verildiği programın kurallarına bağlıdır.",
+              "Hazırlıktayken enstitüye başvurup, anabilim dalınız uygun görürse ve dersler çakışmıyorsa programınızdan her yarıyıl en çok iki ders alabilirsiniz."
+            ],
+            "oncelikli": 3,
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -593,16 +403,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "14/1",
-            "ozet": "Programı, bilimsel hazırlık hariç en çok altı yarıyılda bitirmelisiniz. Bu sürede tezinizde başarısız olursanız ya da savunmaya girmezseniz ilişiğiniz kesilir.",
-            "kosullar": [
-              "Kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
-              "Teziniz reddedilirse, enstitünüzde aynı adlı tezsiz program varsa ve gereklerini yerine getirdiyseniz tezsiz yüksek lisans diploması isteyebilirsiniz.",
-              "Bilimsel hazırlığa alındıysanız en çok iki yarıyıl süreniz vardır. Süre dönem izinleri dışında uzatılamaz; sonunda başarılı olamazsanız ilişiğiniz kesilir.",
-              "Hazırlıkta geçen süre program sürenizden, yaz öğretimi de hazırlık sürenizden sayılmaz; hazırlık dersleri kredinize ve ortalamanıza katılmaz.",
-              "Hazırlıktaki derslerin devam ve geçme koşulları, o dersin verildiği programın kurallarına bağlıdır.",
-              "Hazırlıktayken enstitüye başvurup, anabilim dalınız uygun görürse ve dersler çakışmıyorsa programınızdan her yarıyıl en çok iki ders alabilirsiniz.",
-              "Türkçe öğrenme şartıyla kabul edildiyseniz istenen puanı en geç bir akademik yıl sonuna kadar almalısınız; alamazsanız öğrencilik hakkınızı kaybedersiniz."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "dört yarıyıl olup program en çok altı yarıyılda tamamlanır",
             "dayanaklar": [
@@ -676,6 +476,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on iki yarıyılda bitirmelisiniz; kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+            "kosullar": [
+              "Yönetmelik, tezini bu sürede bitiremeyenin durumunu ayrıca yazmıyor; süreniz dolmadan enstitünüze sorun.",
+              "Bilimsel hazırlığa alındıysanız en çok iki yarıyıl süreniz vardır. Süre dönem izinleri dışında uzatılamaz; sonunda başarılı olamazsanız ilişiğiniz kesilir.",
+              "Türkçe öğrenme şartıyla kabul edildiyseniz istenen puanı en geç bir akademik yıl sonuna kadar almalısınız; alamazsanız öğrencilik hakkınızı kaybedersiniz.",
+              "Hazırlıkta geçen süre program sürenizden, yaz öğretimi de hazırlık sürenizden sayılmaz; hazırlık dersleri kredinize ve ortalamanıza katılmaz.",
+              "Hazırlıktaki derslerin devam ve geçme koşulları, o dersin verildiği programın kurallarına bağlıdır.",
+              "Hazırlıktayken enstitüye başvurup, anabilim dalınız uygun görürse ve dersler çakışmıyorsa programınızdan her yarıyıl en çok iki ders alabilirsiniz."
+            ],
+            "oncelikli": 3,
             "sayi": 12,
             "birim": "yariyil",
             "kod": null,
@@ -683,15 +493,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "24/1",
-            "ozet": "Programı, bilimsel hazırlık hariç en çok on iki yarıyılda bitirmelisiniz; kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
-            "kosullar": [
-              "Yönetmelik, tezini bu sürede bitiremeyenin durumunu ayrıca yazmıyor; süreniz dolmadan enstitünüze sorun.",
-              "Bilimsel hazırlığa alındıysanız en çok iki yarıyıl süreniz vardır. Süre dönem izinleri dışında uzatılamaz; sonunda başarılı olamazsanız ilişiğiniz kesilir.",
-              "Hazırlıkta geçen süre program sürenizden, yaz öğretimi de hazırlık sürenizden sayılmaz; hazırlık dersleri kredinize ve ortalamanıza katılmaz.",
-              "Hazırlıktaki derslerin devam ve geçme koşulları, o dersin verildiği programın kurallarına bağlıdır.",
-              "Hazırlıktayken enstitüye başvurup, anabilim dalınız uygun görürse ve dersler çakışmıyorsa programınızdan her yarıyıl en çok iki ders alabilirsiniz.",
-              "Türkçe öğrenme şartıyla kabul edildiyseniz istenen puanı en geç bir akademik yıl sonuna kadar almalısınız; alamazsanız öğrencilik hakkınızı kaybedersiniz."
-            ],
             "alinti": "tezli yüksek lisans derecesi ile kabul edilenler için kayıt olduğu programa ilişkin derslerin verildiği dönemden başlamak üzere, her dönem için kayıt yaptırılıp yaptırılmadığına bakılmaksızın sekiz yarıyıl olup azami tamamlama süresi on iki yarıyıl",
             "dayanaklar": [
               {
@@ -749,6 +550,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı, bilimsel hazırlık hariç en çok on dört yarıyılda bitirmelisiniz; kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
+            "kosullar": [
+              "Yönetmelik, tezini bu sürede bitiremeyenin durumunu ayrıca yazmıyor; süreniz dolmadan enstitünüze sorun.",
+              "Bilimsel hazırlığa alındıysanız en çok iki yarıyıl süreniz vardır. Süre dönem izinleri dışında uzatılamaz; sonunda başarılı olamazsanız ilişiğiniz kesilir.",
+              "Türkçe öğrenme şartıyla kabul edildiyseniz istenen puanı en geç bir akademik yıl sonuna kadar almalısınız; alamazsanız öğrencilik hakkınızı kaybedersiniz.",
+              "Dersleri ya da tezi süresinde bitiremez veya tezde başarısız olursanız, gereklerini yerine getirdiğiniz tezsiz yüksek lisans diplomasını isteyebilirsiniz.",
+              "Hazırlıkta geçen süre program sürenizden, yaz öğretimi de hazırlık sürenizden sayılmaz; hazırlık dersleri kredinize ve ortalamanıza katılmaz.",
+              "Hazırlıktaki derslerin devam ve geçme koşulları, o dersin verildiği programın kurallarına bağlıdır.",
+              "Hazırlıktayken enstitüye başvurup, anabilim dalınız uygun görürse ve dersler çakışmıyorsa programınızdan her yarıyıl en çok iki ders alabilirsiniz."
+            ],
+            "oncelikli": 3,
             "sayi": 14,
             "birim": "yariyil",
             "kod": null,
@@ -756,16 +568,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "24/1",
-            "ozet": "Programı, bilimsel hazırlık hariç en çok on dört yarıyılda bitirmelisiniz; kayıt yaptırmadığınız dönemler de bu süreden sayılır.",
-            "kosullar": [
-              "Yönetmelik, tezini bu sürede bitiremeyenin durumunu ayrıca yazmıyor; süreniz dolmadan enstitünüze sorun.",
-              "Dersleri ya da tezi süresinde bitiremez veya tezde başarısız olursanız, gereklerini yerine getirdiğiniz tezsiz yüksek lisans diplomasını isteyebilirsiniz.",
-              "Bilimsel hazırlığa alındıysanız en çok iki yarıyıl süreniz vardır. Süre dönem izinleri dışında uzatılamaz; sonunda başarılı olamazsanız ilişiğiniz kesilir.",
-              "Hazırlıkta geçen süre program sürenizden, yaz öğretimi de hazırlık sürenizden sayılmaz; hazırlık dersleri kredinize ve ortalamanıza katılmaz.",
-              "Hazırlıktaki derslerin devam ve geçme koşulları, o dersin verildiği programın kurallarına bağlıdır.",
-              "Hazırlıktayken enstitüye başvurup, anabilim dalınız uygun görürse ve dersler çakışmıyorsa programınızdan her yarıyıl en çok iki ders alabilirsiniz.",
-              "Türkçe öğrenme şartıyla kabul edildiyseniz istenen puanı en geç bir akademik yıl sonuna kadar almalısınız; alamazsanız öğrencilik hakkınızı kaybedersiniz."
-            ],
             "alinti": "lisans derecesi ile kabul edilenler için on yarıyıl olup azami tamamlama süresi on dört yarıyıldır",
             "dayanaklar": [
               {
@@ -840,6 +642,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Danışmanınızı anabilim dalı başkanlığı en geç birinci yarıyılın sonuna kadar enstitüye önerir; danışman, enstitü yönetim kurulunun onayıyla kesinleşir.",
+            "kosullar": [
+              "Gerekçenizi yazarak enstitüden danışman değişikliği isteyebilirsiniz; yeni danışman, enstitü yönetim kurulu kararıyla bir ay içinde atanır.",
+              "Danışmanınız atanana kadar size anabilim dalı başkanı ya da program koordinatörü danışmanlık yapar.",
+              "Danışmanınız altı aydan uzun süre il ya da yurt dışında görevlendirilir veya sağlık raporu alırsa, yeni danışman için başvurabilirsiniz.",
+              "Danışmanınız emekli olur ya da üniversiteden ayrılırsa on iş günü içinde başvurup onay alarak görevini sürdürebilir; yoksa size yeni danışman atanır.",
+              "Teziniz gerektirirse ikinci danışman atanabilir; üniversite dışından, en az doktora dereceli biri de olabilir.",
+              "Kısmi zamanlı, doktoralı bir araştırmacının danışmanınız olması için sizin talebiniz, onun yazılı onayı ve enstitü yönetim kurulu kararı gerekir.",
+              "Birinci dereceden akrabanız danışmanınız olamaz; sınav jürinizde ve tez izleme komitenizde de görev alamaz."
+            ],
+            "oncelikli": 0,
             "sayi": 1,
             "birim": "yariyil",
             "kod": null,
@@ -847,16 +660,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "15/1",
-            "ozet": "Danışmanınızı anabilim dalı başkanlığı en geç birinci yarıyılın sonuna kadar enstitüye önerir; danışman, enstitü yönetim kurulunun onayıyla kesinleşir.",
-            "kosullar": [
-              "Danışmanınız atanana kadar size anabilim dalı başkanı ya da program koordinatörü danışmanlık yapar.",
-              "Gerekçenizi yazarak enstitüden danışman değişikliği isteyebilirsiniz; yeni danışman, enstitü yönetim kurulu kararıyla bir ay içinde atanır.",
-              "Danışmanınız altı aydan uzun süre il ya da yurt dışında görevlendirilir veya sağlık raporu alırsa, yeni danışman için başvurabilirsiniz.",
-              "Danışmanınız emekli olur ya da üniversiteden ayrılırsa on iş günü içinde başvurup onay alarak görevini sürdürebilir; yoksa size yeni danışman atanır.",
-              "Teziniz gerektirirse ikinci danışman atanabilir; üniversite dışından, en az doktora dereceli biri de olabilir.",
-              "Kısmi zamanlı, doktoralı bir araştırmacının danışmanınız olması için sizin talebiniz, onun yazılı onayı ve enstitü yönetim kurulu kararı gerekir.",
-              "Birinci dereceden akrabanız danışmanınız olamaz; sınav jürinizde ve tez izleme komitenizde de görev alamaz."
-            ],
             "alinti": "her öğrenci için Üniversite kadrosundan tam zamanlı bir öğretim üyesini danışman olarak en geç birinci yarıyılın sonuna kadar",
             "dayanaklar": [
               {
@@ -924,17 +727,10 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 2,
-            "birim": "yariyil",
-            "kod": null,
-            "yok": "ayni",
-            "uygulanir": null,
-            "kaynak": "marmara-yonetmelik",
-            "madde": "25/1",
             "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar, anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun kararıyla atanır.",
             "kosullar": [
-              "Danışmanınız atanana kadar size anabilim dalı başkanı ya da program koordinatörü danışmanlık yapar.",
               "Gerekçenizi yazarak enstitüden danışman değişikliği isteyebilirsiniz; yeni danışman, enstitü yönetim kurulu kararıyla bir ay içinde atanır.",
+              "Danışmanınız atanana kadar size anabilim dalı başkanı ya da program koordinatörü danışmanlık yapar.",
               "Danışmanınız altı aydan uzun süre il ya da yurt dışında görevlendirilir veya sağlık raporu alırsa, yeni danışman için başvurabilirsiniz.",
               "Danışmanınız emekli olur ya da üniversiteden ayrılırsa on iş günü içinde başvurup onay alarak görevini sürdürebilir; yoksa size yeni danışman atanır.",
               "Teziniz gerektirirse ikinci danışman atanabilir; üniversite dışından, en az doktora dereceli biri de olabilir.",
@@ -942,6 +738,14 @@
               "Birinci dereceden akrabanız danışmanınız olamaz; sınav jürinizde ve tez izleme komitenizde de görev alamaz.",
               "Danışmanınız daha önce en az bir yüksek lisans tezini yönetip tamamlatmış olmalıdır; tıp, diş hekimliği, veteriner ve eczacılık dalları hariçtir."
             ],
+            "oncelikli": 0,
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "25/1",
             "alinti": "en geç ikinci yarıyılın sonuna kadar tez danışmanı olarak atanır",
             "dayanaklar": [
               {
@@ -1009,17 +813,10 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 2,
-            "birim": "yariyil",
-            "kod": null,
-            "yok": "ayni",
-            "uygulanir": null,
-            "kaynak": "marmara-yonetmelik",
-            "madde": "25/1",
             "ozet": "Tez danışmanınız en geç ikinci yarıyılın sonuna kadar, anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun kararıyla atanır.",
             "kosullar": [
-              "Danışmanınız atanana kadar size anabilim dalı başkanı ya da program koordinatörü danışmanlık yapar.",
               "Gerekçenizi yazarak enstitüden danışman değişikliği isteyebilirsiniz; yeni danışman, enstitü yönetim kurulu kararıyla bir ay içinde atanır.",
+              "Danışmanınız atanana kadar size anabilim dalı başkanı ya da program koordinatörü danışmanlık yapar.",
               "Danışmanınız altı aydan uzun süre il ya da yurt dışında görevlendirilir veya sağlık raporu alırsa, yeni danışman için başvurabilirsiniz.",
               "Danışmanınız emekli olur ya da üniversiteden ayrılırsa on iş günü içinde başvurup onay alarak görevini sürdürebilir; yoksa size yeni danışman atanır.",
               "Teziniz gerektirirse ikinci danışman atanabilir; üniversite dışından, en az doktora dereceli biri de olabilir.",
@@ -1027,6 +824,14 @@
               "Birinci dereceden akrabanız danışmanınız olamaz; sınav jürinizde ve tez izleme komitenizde de görev alamaz.",
               "Danışmanınız daha önce en az bir yüksek lisans tezini yönetip tamamlatmış olmalıdır; tıp, diş hekimliği, veteriner ve eczacılık dalları hariçtir."
             ],
+            "oncelikli": 0,
+            "sayi": 2,
+            "birim": "yariyil",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "25/1",
             "alinti": "en geç ikinci yarıyılın sonuna kadar tez danışmanı olarak atanır",
             "dayanaklar": [
               {
@@ -1096,6 +901,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez konunuzu danışmanınızla birlikte belirlersiniz. Anabilim dalı başkanlığı konuyu en geç ikinci yarıyılın sonuna kadar enstitüye önerir; konu, enstitü yönetim kurulunun onayıyla kesinleşir.",
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -1103,7 +909,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "15/1",
-            "ozet": "Tez konunuzu danışmanınızla birlikte belirlersiniz. Anabilim dalı başkanlığı konuyu en geç ikinci yarıyılın sonuna kadar enstitüye önerir; konu, enstitü yönetim kurulunun onayıyla kesinleşir.",
             "alinti": "öğrencinin danışmanıyla beraber belirlediği tez konusunu da en geç ikinci yarıyılın sonuna kadar Enstitüye önerir",
             "dayanaklar": [
               {
@@ -1135,6 +940,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz reddedilir, yeniden savunmada da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan öneriyi süresinde yazılı vermez ve savunmazsanız başarısız sayılırsınız.",
+              "Öneriniz tezin amacını, yöntemini ve çalışma planını kapsamalı; yazılı raporu savunmadan en az on beş gün önce komite üyelerine siz dağıtmalısınız.",
+              "Komite düzeltme isterse önerinizi bir ay içinde düzeltip yeniden sunarsınız; bu kez yalnız kabul ya da ret kararı verilir.",
+              "Aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
+              "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak.",
+              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; tez izleme komiteniz de yenilenebilir."
+            ],
+            "oncelikli": 1,
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1142,15 +957,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "28/1",
-            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz reddedilir, yeniden savunmada da reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Öneriniz tezin amacını, yöntemini ve çalışma planını kapsamalı; yazılı raporu savunmadan en az on beş gün önce komite üyelerine siz dağıtmalısınız.",
-              "Geçerli mazeretiniz olmadan öneriyi süresinde yazılı vermez ve savunmazsanız başarısız sayılırsınız.",
-              "Komite düzeltme isterse önerinizi bir ay içinde düzeltip yeniden sunarsınız; bu kez yalnız kabul ya da ret kararı verilir.",
-              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; tez izleme komiteniz de yenilenebilir.",
-              "Aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
-              "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, hazırlayacağı tezin amacını, yöntemini ve çalışma planını kapsayan detaylı tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
             "dayanaklar": [
@@ -1204,6 +1010,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz reddedilir, yeniden savunmada da reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan öneriyi süresinde yazılı vermez ve savunmazsanız başarısız sayılırsınız.",
+              "Öneriniz tezin amacını, yöntemini ve çalışma planını kapsamalı; yazılı raporu savunmadan en az on beş gün önce komite üyelerine siz dağıtmalısınız.",
+              "Komite düzeltme isterse önerinizi bir ay içinde düzeltip yeniden sunarsınız; bu kez yalnız kabul ya da ret kararı verilir.",
+              "Aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
+              "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak.",
+              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; tez izleme komiteniz de yenilenebilir."
+            ],
+            "oncelikli": 1,
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -1211,15 +1027,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "28/1",
-            "ozet": "Yeterlikten sonra en geç altı ay içinde tez önerinizi tez izleme komitesi önünde sözlü olarak savunmalısınız. Öneriniz reddedilir, yeniden savunmada da reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Öneriniz tezin amacını, yöntemini ve çalışma planını kapsamalı; yazılı raporu savunmadan en az on beş gün önce komite üyelerine siz dağıtmalısınız.",
-              "Geçerli mazeretiniz olmadan öneriyi süresinde yazılı vermez ve savunmazsanız başarısız sayılırsınız.",
-              "Komite düzeltme isterse önerinizi bir ay içinde düzeltip yeniden sunarsınız; bu kez yalnız kabul ya da ret kararı verilir.",
-              "Öneriniz reddedilirse yeni bir danışman ve/veya tez konusu seçebilirsiniz; tez izleme komiteniz de yenilenebilir.",
-              "Aynı danışmanla devam ederseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunmaya alınırsınız.",
-              "Teziniz şunlardan en az birini yapmalıdır: bilime yenilik getirmek, yeni bir bilimsel yöntem geliştirmek, bilinen bir yöntemi yeni bir alana uygulamak."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Doktora yeterlik sınavını başarı ile tamamlayan öğrenci, en geç altı ay içinde, hazırlayacağı tezin amacını, yöntemini ve çalışma planını kapsayan detaylı tez önerisini tez izleme komitesi önünde sözlü olarak savunur.",
             "dayanaklar": [
@@ -1275,6 +1082,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Bir seminer dersi almanız zorunludur. Semineri dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
+            "kosullar": ["Seminer harf notuyla değil, başarılı ya da başarısız olarak değerlendirilir."],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1282,8 +1092,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "13/1",
-            "ozet": "Bir seminer dersi almanız zorunludur. Semineri dört yarıyıl sonuna kadar başarıyla tamamlamazsanız ilişiğiniz kesilir.",
-            "kosullar": ["Seminer harf notuyla değil, başarılı ya da başarısız olarak değerlendirilir."],
             "sonuc": "ilisik-kesilir",
             "alinti": "en az yedi ders, bir seminer dersi ve tez çalışması ya da yüksek lisans tezi yerine geçebilecek özgün bir eser çalışması ve bu çalışmaya bağlı kalarak hazırlanan eser metni çalışması ile birlikte en az 120 AKTS krediden oluşur.",
             "dayanaklar": [
@@ -1317,6 +1125,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için derslerinizle birlikte seminerinizi de tamamlamış olmalısınız.",
+            "kosullar": ["Seminer harf notuyla değil, başarılı ya da başarısız olarak değerlendirilir."],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1324,8 +1135,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "26/1",
-            "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için derslerinizle birlikte seminerinizi de tamamlamış olmalısınız.",
-            "kosullar": ["Seminer harf notuyla değil, başarılı ya da başarısız olarak değerlendirilir."],
             "alinti": "Yeterlik sınavı, doktora programlarında derslerini ve seminerini tamamlayan öğrencinin",
             "dayanaklar": [
               {
@@ -1353,6 +1162,9 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için derslerinizle birlikte seminerinizi de tamamlamış olmalısınız.",
+            "kosullar": ["Seminer harf notuyla değil, başarılı ya da başarısız olarak değerlendirilir."],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": "zorunlu",
@@ -1360,8 +1172,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "26/1",
-            "ozet": "Seminer zorunludur; yeterlik sınavına girebilmek için derslerinizle birlikte seminerinizi de tamamlamış olmalısınız.",
-            "kosullar": ["Seminer harf notuyla değil, başarılı ya da başarısız olarak değerlendirilir."],
             "alinti": "Yeterlik sınavı, doktora programlarında derslerini ve seminerini tamamlayan öğrencinin",
             "dayanaklar": [
               {
@@ -1395,6 +1205,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
             "sayi": 21,
             "birim": "kredi",
             "kod": null,
@@ -1402,7 +1213,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "23/1",
-            "ozet": "En az yirmi bir kredilik ders almanız gerekir.",
             "alinti": "toplam yirmi bir krediden ve bir eğitim ve öğretim dönemi 60 AKTS krediden az olmamak koşuluyla en az yedi ders, seminer",
             "dayanaklar": [
               {
@@ -1420,6 +1230,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "En az kırk iki kredilik ders almanız gerekir.",
             "sayi": 42,
             "birim": "kredi",
             "kod": null,
@@ -1427,7 +1238,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "23/1",
-            "ozet": "En az kırk iki kredilik ders almanız gerekir.",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders",
             "dayanaklar": [
               {
@@ -1447,6 +1257,14 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Seminer dışında en az yedi ders almanız gerekir. Bu derslerden biri, bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren ders olmalıdır.",
+            "kosullar": [
+              "Tez kaydı yaptırınca danışmanınızın açtığı kredisiz uzmanlık alan derslerine de kaydolmak zorundasınız; bu dersler mezuniyetinize kadar sürer.",
+              "Enstitüye kaydolmadan önceki son beş yılda (özel öğrenciyken de) aldığınız lisansüstü dersler, enstitü yönetim kurulu kararıyla programınıza sayılabilir.",
+              "Başka üniversitelerden özel öğrenci olarak ders alabilirsiniz; önce anabilim dalı başkanlığının onayı ve enstitü yönetim kurulunun kararı gerekir.",
+              "Engeliniz sağlık raporuyla belgeliyse dersler ve sınavlar gerekli onaylarla size göre uyarlanabilir; kredinin en az yarısını kendi programınızdan almalısınız."
+            ],
+            "oncelikli": 0,
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -1454,14 +1272,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "13/1",
-            "ozet": "Seminer dışında en az yedi ders almanız gerekir. Bu derslerden biri, bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren ders olmalıdır.",
-            "kosullar": [
-              "Alacağınız dersleri danışmanınızla seçersiniz. Seçmeli ders açılmazsa akademik takvimdeki süre içinde açık olan başka bir seçmeliye kaydolabilirsiniz.",
-              "Tez kaydı yaptırınca danışmanınızın açtığı kredisiz uzmanlık alan derslerine de kaydolmak zorundasınız; bu dersler mezuniyetinize kadar sürer.",
-              "Enstitüye kaydolmadan önceki son beş yılda (özel öğrenciyken de) aldığınız lisansüstü dersler, enstitü yönetim kurulu kararıyla programınıza sayılabilir.",
-              "Başka üniversitelerden özel öğrenci olarak ders alabilirsiniz; önce anabilim dalı başkanlığının onayı ve enstitü yönetim kurulunun kararı gerekir.",
-              "Engeliniz sağlık raporuyla belgeliyse dersler ve sınavlar gerekli onaylarla size göre uyarlanabilir; kredinin en az yarısını kendi programınızdan almalısınız."
-            ],
             "alinti": "bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren bir ders dâhil, en az yedi ders, bir seminer dersi",
             "dayanaklar": [
               {
@@ -1478,16 +1288,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "48/12",
                 "alinti": "Bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir dersin lisansüstü eğitim sırasında alınması zorunludur."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "15/4",
-                "alinti": "Öğretim planındaki derslerden hangilerinin öğrenciler tarafından seçileceğine, öğrenci ve danışmanı birlikte karar verir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/3",
-                "alinti": "Seçmeli bir dersin açılamaması hâlinde; bu derse kaydolan öğrenciler, açık bulunan seçmeli derslerden başka birine, akademik takvimde belirtilen süreler içinde kaydolabilir."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -1544,6 +1344,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
+            "kosullar": [
+              "Lisansüstü eğitiminizde bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir ders almak zorundasınız.",
+              "Aldığınız lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+              "Tez kaydı yaptırınca danışmanınızın açtığı kredisiz uzmanlık alan derslerine de kaydolmak zorundasınız; bu dersler mezuniyetinize kadar sürer.",
+              "Başka yükseköğretim kurumlarından en çok iki ders seçebilirsiniz; başkanlığın önerisi ve enstitü yönetim kurulunun onayı gerekir.",
+              "Enstitüye kaydolmadan önceki son beş yılda (özel öğrenciyken de) aldığınız lisansüstü dersler, enstitü yönetim kurulu kararıyla programınıza sayılabilir.",
+              "Engeliniz sağlık raporuyla belgeliyse dersler ve sınavlar gerekli onaylarla size göre uyarlanabilir; kredinin en az yarısını kendi programınızdan almalısınız."
+            ],
+            "oncelikli": 0,
             "sayi": 7,
             "birim": "ders",
             "kod": null,
@@ -1551,16 +1361,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "23/1",
-            "ozet": "Seminer dışında en az yedi ders almanız gerekir.",
-            "kosullar": [
-              "Lisansüstü eğitiminizde bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir ders almak zorundasınız.",
-              "Başka yükseköğretim kurumlarından en çok iki ders seçebilirsiniz; başkanlığın önerisi ve enstitü yönetim kurulunun onayı gerekir.",
-              "Aldığınız lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
-              "Alacağınız dersleri danışmanınızla seçersiniz. Seçmeli ders açılmazsa akademik takvimdeki süre içinde açık olan başka bir seçmeliye kaydolabilirsiniz.",
-              "Tez kaydı yaptırınca danışmanınızın açtığı kredisiz uzmanlık alan derslerine de kaydolmak zorundasınız; bu dersler mezuniyetinize kadar sürer.",
-              "Enstitüye kaydolmadan önceki son beş yılda (özel öğrenciyken de) aldığınız lisansüstü dersler, enstitü yönetim kurulu kararıyla programınıza sayılabilir.",
-              "Engeliniz sağlık raporuyla belgeliyse dersler ve sınavlar gerekli onaylarla size göre uyarlanabilir; kredinin en az yarısını kendi programınızdan almalısınız."
-            ],
             "alinti": "toplam yirmi bir krediden ve bir eğitim ve öğretim dönemi 60 AKTS krediden az olmamak koşuluyla en az yedi ders, seminer",
             "dayanaklar": [
               {
@@ -1582,16 +1382,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "23/2",
                 "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "25/5",
-                "alinti": "Öğretim planındaki derslerden hangilerinin öğrenciler tarafından seçileceğine, öğrenci ve danışmanı birlikte karar verir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/3",
-                "alinti": "Seçmeli bir dersin açılamaması hâlinde; bu derse kaydolan öğrenciler, açık bulunan seçmeli derslerden başka birine, akademik takvimde belirtilen süreler içinde kaydolabilir."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -1643,6 +1433,16 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Seminer dışında en az on dört ders almanız gerekir.",
+            "kosullar": [
+              "Lisansüstü eğitiminizde bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir ders almak zorundasınız.",
+              "Aldığınız lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
+              "Tez kaydı yaptırınca danışmanınızın açtığı kredisiz uzmanlık alan derslerine de kaydolmak zorundasınız; bu dersler mezuniyetinize kadar sürer.",
+              "Başka yükseköğretim kurumlarından en çok dört ders seçebilirsiniz; başkanlığın önerisi ve enstitü yönetim kurulunun onayı gerekir.",
+              "Enstitüye kaydolmadan önceki son beş yılda (özel öğrenciyken de) aldığınız lisansüstü dersler, enstitü yönetim kurulu kararıyla programınıza sayılabilir.",
+              "Engeliniz sağlık raporuyla belgeliyse dersler ve sınavlar gerekli onaylarla size göre uyarlanabilir; kredinin en az yarısını kendi programınızdan almalısınız."
+            ],
+            "oncelikli": 0,
             "sayi": 14,
             "birim": "ders",
             "kod": null,
@@ -1650,16 +1450,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "23/1",
-            "ozet": "Seminer dışında en az on dört ders almanız gerekir.",
-            "kosullar": [
-              "Lisansüstü eğitiminizde bilimsel araştırma teknikleri ile araştırma ve yayın etiği konularını içeren en az bir ders almak zorundasınız.",
-              "Başka yükseköğretim kurumlarından en çok dört ders seçebilirsiniz; başkanlığın önerisi ve enstitü yönetim kurulunun onayı gerekir.",
-              "Aldığınız lisans dersleri ders yükünüze ve doktora kredinize sayılmaz.",
-              "Alacağınız dersleri danışmanınızla seçersiniz. Seçmeli ders açılmazsa akademik takvimdeki süre içinde açık olan başka bir seçmeliye kaydolabilirsiniz.",
-              "Tez kaydı yaptırınca danışmanınızın açtığı kredisiz uzmanlık alan derslerine de kaydolmak zorundasınız; bu dersler mezuniyetinize kadar sürer.",
-              "Enstitüye kaydolmadan önceki son beş yılda (özel öğrenciyken de) aldığınız lisansüstü dersler, enstitü yönetim kurulu kararıyla programınıza sayılabilir.",
-              "Engeliniz sağlık raporuyla belgeliyse dersler ve sınavlar gerekli onaylarla size göre uyarlanabilir; kredinin en az yarısını kendi programınızdan almalısınız."
-            ],
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders",
             "dayanaklar": [
               {
@@ -1681,16 +1471,6 @@
                 "kaynak": "marmara-yonetmelik",
                 "madde": "23/2",
                 "alinti": "Lisans dersleri ders yüküne ve doktora kredisine sayılmaz."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "25/5",
-                "alinti": "Öğretim planındaki derslerden hangilerinin öğrenciler tarafından seçileceğine, öğrenci ve danışmanı birlikte karar verir."
-              },
-              {
-                "kaynak": "marmara-yonetmelik",
-                "madde": "48/3",
-                "alinti": "Seçmeli bir dersin açılamaması hâlinde; bu derse kaydolan öğrenciler, açık bulunan seçmeli derslerden başka birine, akademik takvimde belirtilen süreler içinde kaydolabilir."
               },
               {
                 "kaynak": "marmara-yonetmelik",
@@ -1744,6 +1524,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı en az 120 AKTS krediyle tamamlamalısınız. Bu toplam derslerinizi, seminerinizi ve tezinizi ya da tez yerine geçen eser çalışmanızı kapsar.",
             "sayi": 120,
             "birim": "akts",
             "kod": null,
@@ -1751,7 +1532,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "13/1",
-            "ozet": "Programı en az 120 AKTS krediyle tamamlamalısınız. Bu toplam derslerinizi, seminerinizi ve tezinizi ya da tez yerine geçen eser çalışmanızı kapsar.",
             "alinti": "eser metni çalışması ile birlikte en az 120 AKTS krediden oluşur",
             "dayanaklar": [
               {
@@ -1769,6 +1549,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı en az 240 AKTS krediyle tamamlamalısınız. Bir eğitim ve öğretim dönemi 60 AKTS'den az olamaz.",
             "sayi": 240,
             "birim": "akts",
             "kod": null,
@@ -1776,7 +1557,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "23/1",
-            "ozet": "Programı en az 240 AKTS krediyle tamamlamalısınız. Bir eğitim ve öğretim dönemi 60 AKTS'den az olamaz.",
             "alinti": "yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere en az 240 AKTS kredisinden oluşur",
             "dayanaklar": [
               {
@@ -1794,6 +1574,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Programı toplam en az 300 AKTS krediyle tamamlamalısınız.",
             "sayi": 300,
             "birim": "akts",
             "kod": null,
@@ -1801,7 +1582,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "23/1",
-            "ozet": "Programı toplam en az 300 AKTS krediyle tamamlamalısınız.",
             "alinti": "Lisans derecesi ile kabul edilmiş öğrenciler için de en az kırk iki kredilik on dört ders, seminer, yeterlik sınavı, tez önerisi ve tez çalışması olmak üzere toplam en az 300 AKTS kredisinden oluşur",
             "dayanaklar": [
               {
@@ -1825,6 +1605,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar, en az 3,00 genel not ortalamasıyla girmelisiniz; girmezseniz başarısız sayılırsınız. İkinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınavı geçseniz de jüri, program kredisinin üçte birini aşmayan ek dersler isteyebilir; bunları azami sürede başaramazsanız ilişiğiniz kesilir.",
+              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
+              "Yazılı sınavdan 100 üzerinden en az 75 almalısınız; sözlü sınava ancak yazılıda başarılı olursanız alınırsınız.",
+              "Sınavın herhangi bir aşamasına girmezseniz başarısız sayılırsınız.",
+              "Başarısız olursanız, bir sonraki yarıyılda başarısız olduğunuz bölüm ya da bölümlerden yeniden sınava alınırsınız.",
+              "Sözlü sınavın geçme puanı bu metinde yazmıyor; anabilim dalınıza sorun.",
+              "Güz ve bahar dönemlerinde olmak üzere bir yılda en çok iki kez yeterlik sınavına girebilirsiniz."
+            ],
+            "oncelikli": 4,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1832,15 +1623,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "26/3",
-            "ozet": "Yeterlik sınavına en geç beşinci yarıyılın sonuna kadar, en az 3,00 genel not ortalamasıyla girmelisiniz; girmezseniz başarısız sayılırsınız. İkinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
-              "Yazılı sınavdan 100 üzerinden en az 75 almalısınız; sözlü sınava ancak yazılıda başarılı olursanız alınırsınız.",
-              "Sınavın herhangi bir aşamasına girmezseniz başarısız sayılırsınız.",
-              "Başarısız olursanız, bir sonraki yarıyılda başarısız olduğunuz bölüm ya da bölümlerden yeniden sınava alınırsınız.",
-              "Güz ve bahar dönemlerinde olmak üzere bir yılda en çok iki kez yeterlik sınavına girebilirsiniz.",
-              "Sınavı geçseniz de jüri, program kredisinin üçte birini aşmayan ek dersler isteyebilir; bunları azami sürede başaramazsanız ilişiğiniz kesilir."
-            ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
             "alinti": "yüksek lisans derecesi ile kabul edilen öğrenci en geç beşinci yarıyılın, lisans derecesi ile kabul edilen öğrenci ise en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girer",
@@ -1905,6 +1687,17 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar, en az 3,00 genel not ortalamasıyla girmelisiniz; girmezseniz başarısız sayılırsınız. İkinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
+            "kosullar": [
+              "Sınavı geçseniz de jüri, program kredisinin üçte birini aşmayan ek dersler isteyebilir; bunları azami sürede başaramazsanız ilişiğiniz kesilir.",
+              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
+              "Yazılı sınavdan 100 üzerinden en az 75 almalısınız; sözlü sınava ancak yazılıda başarılı olursanız alınırsınız.",
+              "Sınavın herhangi bir aşamasına girmezseniz başarısız sayılırsınız.",
+              "Başarısız olursanız, bir sonraki yarıyılda başarısız olduğunuz bölüm ya da bölümlerden yeniden sınava alınırsınız.",
+              "Sözlü sınavın geçme puanı bu metinde yazmıyor; anabilim dalınıza sorun.",
+              "Güz ve bahar dönemlerinde olmak üzere bir yılda en çok iki kez yeterlik sınavına girebilirsiniz."
+            ],
+            "oncelikli": 4,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -1912,15 +1705,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "26/3",
-            "ozet": "Yeterlik sınavına en geç yedinci yarıyılın sonuna kadar, en az 3,00 genel not ortalamasıyla girmelisiniz; girmezseniz başarısız sayılırsınız. İkinci sınavda da başarısız olursanız ilişiğiniz kesilir.",
-            "kosullar": [
-              "Sınavdan önce derslerinizi ve seminerinizi tamamlamış olmalısınız.",
-              "Yazılı sınavdan 100 üzerinden en az 75 almalısınız; sözlü sınava ancak yazılıda başarılı olursanız alınırsınız.",
-              "Sınavın herhangi bir aşamasına girmezseniz başarısız sayılırsınız.",
-              "Başarısız olursanız, bir sonraki yarıyılda başarısız olduğunuz bölüm ya da bölümlerden yeniden sınava alınırsınız.",
-              "Güz ve bahar dönemlerinde olmak üzere bir yılda en çok iki kez yeterlik sınavına girebilirsiniz.",
-              "Sınavı geçseniz de jüri, program kredisinin üçte birini aşmayan ek dersler isteyebilir; bunları azami sürede başaramazsanız ilişiğiniz kesilir."
-            ],
             "sonuc": "ilisik-kesilir",
             "ortalama": 3,
             "alinti": "lisans derecesi ile kabul edilen öğrenci ise en geç yedinci yarıyılın sonuna kadar yeterlik sınavına girer",
@@ -1991,6 +1775,13 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık dönemlerinde altı ay arayla, yılda iki kez toplanır. Komite sizi üst üste iki ya da aralıklı üç kez başarısız bulursa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan toplantıya katılmazsanız o dönem başarısız sayılırsınız.",
+              "Toplantıdan en az bir ay önce komite üyelerine, yaptığınız çalışmaların özetini ve sonraki dönemin planını içeren yazılı bir rapor sunmalısınız.",
+              "Komite, yeterlikten sonra bir ay içinde kurulur; danışmanınız ile anabilim dalınızın içinden ve dışından birer üyeden oluşur."
+            ],
+            "oncelikli": 1,
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -1998,12 +1789,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "28/4",
-            "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık dönemlerinde altı ay arayla, yılda iki kez toplanır. Komite sizi üst üste iki ya da aralıklı üç kez başarısız bulursa ilişiğiniz kesilir.",
-            "kosullar": [
-              "Toplantıdan en az bir ay önce komite üyelerine, yaptığınız çalışmaların özetini ve sonraki dönemin planını içeren yazılı bir rapor sunmalısınız.",
-              "Geçerli mazeretiniz olmadan toplantıya katılmazsanız o dönem başarısız sayılırsınız.",
-              "Komite, yeterlikten sonra bir ay içinde kurulur; danışmanınız ile anabilim dalınızın içinden ve dışından birer üyeden oluşur."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık dönemlerinde olmak üzere yılda iki defa altı ay aralıklarla toplanarak",
             "dayanaklar": [
@@ -2047,6 +1832,13 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık dönemlerinde altı ay arayla, yılda iki kez toplanır. Komite sizi üst üste iki ya da aralıklı üç kez başarısız bulursa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Geçerli mazeretiniz olmadan toplantıya katılmazsanız o dönem başarısız sayılırsınız.",
+              "Toplantıdan en az bir ay önce komite üyelerine, yaptığınız çalışmaların özetini ve sonraki dönemin planını içeren yazılı bir rapor sunmalısınız.",
+              "Komite, yeterlikten sonra bir ay içinde kurulur; danışmanınız ile anabilim dalınızın içinden ve dışından birer üyeden oluşur."
+            ],
+            "oncelikli": 1,
             "sayi": 2,
             "birim": "yilda-kez",
             "kod": null,
@@ -2054,12 +1846,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "28/4",
-            "ozet": "Tez izleme komiteniz Ocak-Haziran ve Temmuz-Aralık dönemlerinde altı ay arayla, yılda iki kez toplanır. Komite sizi üst üste iki ya da aralıklı üç kez başarısız bulursa ilişiğiniz kesilir.",
-            "kosullar": [
-              "Toplantıdan en az bir ay önce komite üyelerine, yaptığınız çalışmaların özetini ve sonraki dönemin planını içeren yazılı bir rapor sunmalısınız.",
-              "Geçerli mazeretiniz olmadan toplantıya katılmazsanız o dönem başarısız sayılırsınız.",
-              "Komite, yeterlikten sonra bir ay içinde kurulur; danışmanınız ile anabilim dalınızın içinden ve dışından birer üyeden oluşur."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "tez izleme komitesi, Ocak-Haziran ve Temmuz-Aralık dönemlerinde olmak üzere yılda iki defa altı ay aralıklarla toplanarak",
             "dayanaklar": [
@@ -2109,6 +1895,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunmaya girebilmek için en az üç farklı tez izleme toplantısında başarılı olmalı ve son toplantıda teziniz için savunulabilir kararı almalısınız.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -2116,7 +1903,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/2",
-            "ozet": "Savunmaya girebilmek için en az üç farklı tez izleme toplantısında başarılı olmalı ve son toplantıda teziniz için savunulabilir kararı almalısınız.",
             "alinti": "en az üç farklı tez izleme komitesi toplantısında başarılı olmuş ve son toplantıda tez hakkında savunulabilir kararı almış öğrenciler tez savunma sınavına girebilir",
             "dayanaklar": [
               {
@@ -2134,6 +1920,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunmaya girebilmek için en az üç farklı tez izleme toplantısında başarılı olmalı ve son toplantıda teziniz için savunulabilir kararı almalısınız.",
             "sayi": 3,
             "birim": "rapor",
             "kod": null,
@@ -2141,7 +1928,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/2",
-            "ozet": "Savunmaya girebilmek için en az üç farklı tez izleme toplantısında başarılı olmalı ve son toplantıda teziniz için savunulabilir kararı almalısınız.",
             "alinti": "en az üç farklı tez izleme komitesi toplantısında başarılı olmuş ve son toplantıda tez hakkında savunulabilir kararı almış öğrenciler tez savunma sınavına girebilir",
             "dayanaklar": [
               {
@@ -2177,6 +1963,17 @@
           {
             "katman": "enstitu",
             "birimler": ["Fen Bilimleri Enstitüsü", "Sağlık Bilimleri Enstitüsü"],
+            "ozet": "Savunmaya girebilmek için doktora tez çalışmanızdan ürettiğiniz en az bir araştırma makalesi SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
+            "kosullar": [
+              "Fen Bilimleri ve Sağlık Bilimleri Enstitülerinde TR Dizin bu listede sayılmaz.",
+              "Makaleniz henüz yayımlanmadıysa derginin yayına kabul belgesi yeter.",
+              "Doktora tezi yerine, tez çalışmanızdan hazırladığınız en az üç makaleyi sunabilirsiniz; süreç ayrı uygulama esaslarına bağlıdır, enstitünüze sorun.",
+              "Tez yerine sunacağınız makaleler SCI, SCI-Expanded, SSCI ya da AHCI'de yayımlanmış veya basıma kabul edilip DOI almış olmalıdır.",
+              "Bu makaleleri doktora öğreniminiz sırasında önemli katkınızla hazırlamalısınız; danışmanınızın adı da yer almalı ve başka bir tezde kullanılmamış olmalıdır.",
+              "Bu kural yönetmeliğin 12.08.2024 tarihindeki yayımından sonra kaydolanlar içindir; önce kaydolduysanız kaydolduğunuz dönemin kuralı uygulanır.",
+              "Anabilim dalınız, enstitü kurulu kararı ve Senato onayıyla ek şart getirmiş olabilir; enstitünüze sorun."
+            ],
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2188,16 +1985,6 @@
             },
             "kaynak": "marmara-yonetmelik",
             "madde": "29/1",
-            "ozet": "Savunmaya girebilmek için doktora tez çalışmanızdan ürettiğiniz en az bir araştırma makalesi SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
-            "kosullar": [
-              "Makaleniz henüz yayımlanmadıysa derginin yayına kabul belgesi yeter.",
-              "Fen Bilimleri ve Sağlık Bilimleri Enstitülerinde TR Dizin bu listede sayılmaz.",
-              "Bu kural yönetmeliğin 12.08.2024 tarihindeki yayımından sonra kaydolanlar içindir; önce kaydolduysanız kaydolduğunuz dönemin kuralı uygulanır.",
-              "Anabilim dalınız, enstitü kurulu kararı ve Senato onayıyla ek şart getirmiş olabilir; enstitünüze sorun.",
-              "Doktora tezi yerine, tez çalışmanızdan hazırladığınız en az üç makaleyi sunabilirsiniz; süreç ayrı uygulama esaslarına bağlıdır, enstitünüze sorun.",
-              "Tez yerine sunacağınız makaleler SCI, SCI-Expanded, SSCI ya da AHCI'de yayımlanmış veya basıma kabul edilip DOI almış olmalıdır.",
-              "Bu makaleleri doktora öğreniminiz sırasında önemli katkınızla hazırlamalısınız; danışmanınızın adı da yer almalı ve başka bir tezde kullanılmamış olmalıdır."
-            ],
             "alinti": "doktora tez çalışması kapsamında ürettiği en az bir araştırma makalesinin, SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde yayımlanması veya yayına kabul belgesi almış olması zorunludur",
             "dayanaklar": [
               {
@@ -2268,6 +2055,17 @@
               "Orta Doğu ve İslam Ülkeleri Araştırmaları Enstitüsü",
               "Türkiyat Araştırmaları Enstitüsü"
             ],
+            "ozet": "Savunmaya girebilmek için doktora tezinizden ürettiğiniz en az bir araştırma makalesi SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin kapsamındaki bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
+            "kosullar": [
+              "Makaleniz henüz yayımlanmadıysa derginin yayına kabul belgesi yeter.",
+              "Doktora tezi yerine, tez çalışmanızdan hazırladığınız en az üç makaleyi sunabilirsiniz; süreç ayrı uygulama esaslarına bağlıdır, enstitünüze sorun.",
+              "Tez yerine sunacağınız makaleler SCI, SCI-Expanded, SSCI ya da AHCI'de yayımlanmış veya basıma kabul edilip DOI almış olmalıdır.",
+              "Bu makaleleri doktora öğreniminiz sırasında önemli katkınızla hazırlamalısınız; danışmanınızın adı da yer almalı ve başka bir tezde kullanılmamış olmalıdır.",
+              "Senatonun belirlediği uluslararası alan endekslerinde taranan dergiler de sayılır; listeyi enstitünüze sorun.",
+              "Bu kural yönetmeliğin 12.08.2024 tarihindeki yayımından sonra kaydolanlar içindir; önce kaydolduysanız kaydolduğunuz dönemin kuralı uygulanır.",
+              "Anabilim dalınız, enstitü kurulu kararı ve Senato onayıyla ek şart getirmiş olabilir; enstitünüze sorun."
+            ],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2279,16 +2077,6 @@
             },
             "kaynak": "marmara-yonetmelik",
             "madde": "29/2",
-            "ozet": "Savunmaya girebilmek için doktora tezinizden ürettiğiniz en az bir araştırma makalesi SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin kapsamındaki bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
-            "kosullar": [
-              "Makaleniz henüz yayımlanmadıysa derginin yayına kabul belgesi yeter.",
-              "Senatonun belirlediği uluslararası alan endekslerinde taranan dergiler de sayılır; listeyi enstitünüze sorun.",
-              "Bu kural yönetmeliğin 12.08.2024 tarihindeki yayımından sonra kaydolanlar içindir; önce kaydolduysanız kaydolduğunuz dönemin kuralı uygulanır.",
-              "Anabilim dalınız, enstitü kurulu kararı ve Senato onayıyla ek şart getirmiş olabilir; enstitünüze sorun.",
-              "Doktora tezi yerine, tez çalışmanızdan hazırladığınız en az üç makaleyi sunabilirsiniz; süreç ayrı uygulama esaslarına bağlıdır, enstitünüze sorun.",
-              "Tez yerine sunacağınız makaleler SCI, SCI-Expanded, SSCI ya da AHCI'de yayımlanmış veya basıma kabul edilip DOI almış olmalıdır.",
-              "Bu makaleleri doktora öğreniminiz sırasında önemli katkınızla hazırlamalısınız; danışmanınızın adı da yer almalı ve başka bir tezde kullanılmamış olmalıdır."
-            ],
             "alinti": "en az bir araştırma makalesinin SSCI, SCI, SCI-Expanded, AHCI veya ULAKBİM TR Dizin kapsamındaki dergilerde veya Senato tarafından belirlenen uluslararası alan endekslerinde taranan dergilerde yayınlanması veya yayına kabul belgesi almış olması zorunludur",
             "dayanaklar": [
               {
@@ -2357,6 +2145,17 @@
           {
             "katman": "enstitu",
             "birimler": ["Fen Bilimleri Enstitüsü", "Sağlık Bilimleri Enstitüsü"],
+            "ozet": "Savunmaya girebilmek için doktora tez çalışmanızdan ürettiğiniz en az bir araştırma makalesi SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
+            "kosullar": [
+              "Fen Bilimleri ve Sağlık Bilimleri Enstitülerinde TR Dizin bu listede sayılmaz.",
+              "Makaleniz henüz yayımlanmadıysa derginin yayına kabul belgesi yeter.",
+              "Doktora tezi yerine, tez çalışmanızdan hazırladığınız en az üç makaleyi sunabilirsiniz; süreç ayrı uygulama esaslarına bağlıdır, enstitünüze sorun.",
+              "Tez yerine sunacağınız makaleler SCI, SCI-Expanded, SSCI ya da AHCI'de yayımlanmış veya basıma kabul edilip DOI almış olmalıdır.",
+              "Bu makaleleri doktora öğreniminiz sırasında önemli katkınızla hazırlamalısınız; danışmanınızın adı da yer almalı ve başka bir tezde kullanılmamış olmalıdır.",
+              "Bu kural yönetmeliğin 12.08.2024 tarihindeki yayımından sonra kaydolanlar içindir; önce kaydolduysanız kaydolduğunuz dönemin kuralı uygulanır.",
+              "Anabilim dalınız, enstitü kurulu kararı ve Senato onayıyla ek şart getirmiş olabilir; enstitünüze sorun."
+            ],
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2368,16 +2167,6 @@
             },
             "kaynak": "marmara-yonetmelik",
             "madde": "29/1",
-            "ozet": "Savunmaya girebilmek için doktora tez çalışmanızdan ürettiğiniz en az bir araştırma makalesi SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
-            "kosullar": [
-              "Makaleniz henüz yayımlanmadıysa derginin yayına kabul belgesi yeter.",
-              "Fen Bilimleri ve Sağlık Bilimleri Enstitülerinde TR Dizin bu listede sayılmaz.",
-              "Bu kural yönetmeliğin 12.08.2024 tarihindeki yayımından sonra kaydolanlar içindir; önce kaydolduysanız kaydolduğunuz dönemin kuralı uygulanır.",
-              "Anabilim dalınız, enstitü kurulu kararı ve Senato onayıyla ek şart getirmiş olabilir; enstitünüze sorun.",
-              "Doktora tezi yerine, tez çalışmanızdan hazırladığınız en az üç makaleyi sunabilirsiniz; süreç ayrı uygulama esaslarına bağlıdır, enstitünüze sorun.",
-              "Tez yerine sunacağınız makaleler SCI, SCI-Expanded, SSCI ya da AHCI'de yayımlanmış veya basıma kabul edilip DOI almış olmalıdır.",
-              "Bu makaleleri doktora öğreniminiz sırasında önemli katkınızla hazırlamalısınız; danışmanınızın adı da yer almalı ve başka bir tezde kullanılmamış olmalıdır."
-            ],
             "alinti": "doktora tez çalışması kapsamında ürettiği en az bir araştırma makalesinin, SCI, SCI-Expanded, SSCI veya AHCI kapsamındaki dergilerde yayımlanması veya yayına kabul belgesi almış olması zorunludur",
             "dayanaklar": [
               {
@@ -2448,6 +2237,17 @@
               "Orta Doğu ve İslam Ülkeleri Araştırmaları Enstitüsü",
               "Türkiyat Araştırmaları Enstitüsü"
             ],
+            "ozet": "Savunmaya girebilmek için doktora tezinizden ürettiğiniz en az bir araştırma makalesi SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin kapsamındaki bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
+            "kosullar": [
+              "Makaleniz henüz yayımlanmadıysa derginin yayına kabul belgesi yeter.",
+              "Doktora tezi yerine, tez çalışmanızdan hazırladığınız en az üç makaleyi sunabilirsiniz; süreç ayrı uygulama esaslarına bağlıdır, enstitünüze sorun.",
+              "Tez yerine sunacağınız makaleler SCI, SCI-Expanded, SSCI ya da AHCI'de yayımlanmış veya basıma kabul edilip DOI almış olmalıdır.",
+              "Bu makaleleri doktora öğreniminiz sırasında önemli katkınızla hazırlamalısınız; danışmanınızın adı da yer almalı ve başka bir tezde kullanılmamış olmalıdır.",
+              "Senatonun belirlediği uluslararası alan endekslerinde taranan dergiler de sayılır; listeyi enstitünüze sorun.",
+              "Bu kural yönetmeliğin 12.08.2024 tarihindeki yayımından sonra kaydolanlar içindir; önce kaydolduysanız kaydolduğunuz dönemin kuralı uygulanır.",
+              "Anabilim dalınız, enstitü kurulu kararı ve Senato onayıyla ek şart getirmiş olabilir; enstitünüze sorun."
+            ],
+            "oncelikli": 0,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -2459,16 +2259,6 @@
             },
             "kaynak": "marmara-yonetmelik",
             "madde": "29/2",
-            "ozet": "Savunmaya girebilmek için doktora tezinizden ürettiğiniz en az bir araştırma makalesi SSCI, SCI, SCI-Expanded, AHCI veya TR Dizin kapsamındaki bir dergide yayımlanmış ya da yayına kabul edilmiş olmalıdır.",
-            "kosullar": [
-              "Makaleniz henüz yayımlanmadıysa derginin yayına kabul belgesi yeter.",
-              "Senatonun belirlediği uluslararası alan endekslerinde taranan dergiler de sayılır; listeyi enstitünüze sorun.",
-              "Bu kural yönetmeliğin 12.08.2024 tarihindeki yayımından sonra kaydolanlar içindir; önce kaydolduysanız kaydolduğunuz dönemin kuralı uygulanır.",
-              "Anabilim dalınız, enstitü kurulu kararı ve Senato onayıyla ek şart getirmiş olabilir; enstitünüze sorun.",
-              "Doktora tezi yerine, tez çalışmanızdan hazırladığınız en az üç makaleyi sunabilirsiniz; süreç ayrı uygulama esaslarına bağlıdır, enstitünüze sorun.",
-              "Tez yerine sunacağınız makaleler SCI, SCI-Expanded, SSCI ya da AHCI'de yayımlanmış veya basıma kabul edilip DOI almış olmalıdır.",
-              "Bu makaleleri doktora öğreniminiz sırasında önemli katkınızla hazırlamalısınız; danışmanınızın adı da yer almalı ve başka bir tezde kullanılmamış olmalıdır."
-            ],
             "alinti": "en az bir araştırma makalesinin SSCI, SCI, SCI-Expanded, AHCI veya ULAKBİM TR Dizin kapsamındaki dergilerde veya Senato tarafından belirlenen uluslararası alan endekslerinde taranan dergilerde yayınlanması veya yayına kabul belgesi almış olması zorunludur",
             "dayanaklar": [
               {
@@ -2589,6 +2379,13 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanıp sizi savunma sınavına alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
+            "kosullar": [
+              "Enstitü intihal saptarsa danışmanınızın istediği düzeltmeleri yapmalısınız; yapmazsanız savunma sınavına giremezsiniz.",
+              "Savunmada tezinizi sözlü olarak sunar, ardından soruları yanıtlarsınız. Sınav dinleyicilere açıktır; jüri kararını kapalı görüşmeyle verir.",
+              "Jüri salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
+            ],
+            "oncelikli": 1,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2596,12 +2393,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "16/5",
-            "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanıp sizi savunma sınavına alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
-            "kosullar": [
-              "Enstitü intihal saptarsa danışmanınızın istediği düzeltmeleri yapmalısınız; yapmazsanız savunma sınavına giremezsiniz.",
-              "Savunmada tezinizi sözlü olarak sunar, ardından soruları yanıtlarsınız. Sınav dinleyicilere açıktır; jüri kararını kapalı görüşmeyle verir.",
-              "Jüri salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, söz konusu çalışmanın kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi savunma sınavına alır.",
             "dayanaklar": [
@@ -2640,6 +2431,12 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Danışmanınızın savunulabilir bulduğu tezi, yedekler dâhil bütün jüri üyelerine savunmadan en geç on beş gün önce siz teslim etmelisiniz.",
+            "kosullar": [
+              "Tezinizi Senatonun yazım kurallarına göre yazıp savunmadan önce danışmanınıza sunmalısınız.",
+              "Tez, ancak danışmanınız savunulabilir bulursa enstitüye teslim edilir."
+            ],
+            "oncelikli": 0,
             "sayi": 15,
             "birim": "gun",
             "kod": "en-erken",
@@ -2647,11 +2444,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "16/4",
-            "ozet": "Danışmanınızın savunulabilir bulduğu tezi, yedekler dâhil bütün jüri üyelerine savunmadan en geç on beş gün önce siz teslim etmelisiniz.",
-            "kosullar": [
-              "Tezinizi Senatonun yazım kurallarına göre yazıp savunmadan önce danışmanınıza sunmalısınız.",
-              "Tez, ancak danışmanınız savunulabilir bulursa enstitüye teslim edilir."
-            ],
             "alinti": "savunma sınavı tarihinden en geç on beş gün önce teslim eder",
             "dayanaklar": [
               {
@@ -2679,13 +2471,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 1,
-            "birim": "ay",
-            "kod": null,
-            "yok": "ayni",
-            "uygulanir": null,
-            "kaynak": "marmara-yonetmelik",
-            "madde": "31/7",
             "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanıp sizi savunma sınavına alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "En az üç farklı tez izleme toplantısında başarılı olmalı, sonuncusunda \"savunulabilir\" kararı almalısınız.",
@@ -2694,6 +2479,14 @@
               "Savunmada tezinizi sözlü olarak sunar, ardından soruları yanıtlarsınız. Sınav dinleyicilere açıktır; jüri kararını kapalı görüşmeyle verir.",
               "Jüri salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
             ],
+            "oncelikli": 3,
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "31/7",
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır.",
             "dayanaklar": [
@@ -2742,6 +2535,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Danışmanınızın savunulabilir bulduğu tezi, yedekler dâhil bütün jüri üyelerine savunmadan en geç on beş gün önce siz teslim etmelisiniz.",
+            "kosullar": [
+              "Tezinizi Senatonun yazım kurallarına göre yazmalısınız; tez, ancak danışmanınız savunulabilir bulursa enstitüye teslim edilir."
+            ],
+            "oncelikli": 0,
             "sayi": 15,
             "birim": "gun",
             "kod": "en-erken",
@@ -2749,10 +2547,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/6",
-            "ozet": "Danışmanınızın savunulabilir bulduğu tezi, yedekler dâhil bütün jüri üyelerine savunmadan en geç on beş gün önce siz teslim etmelisiniz.",
-            "kosullar": [
-              "Tezinizi Senatonun yazım kurallarına göre yazmalısınız; tez, ancak danışmanınız savunulabilir bulursa enstitüye teslim edilir."
-            ],
             "alinti": "savunma sınavı tarihinden en geç on beş gün önce teslim eder",
             "dayanaklar": [
               {
@@ -2780,13 +2574,6 @@
           {
             "katman": "universite",
             "birimler": null,
-            "sayi": 1,
-            "birim": "ay",
-            "kod": null,
-            "yok": "ayni",
-            "uygulanir": null,
-            "kaynak": "marmara-yonetmelik",
-            "madde": "31/7",
             "ozet": "Jüri, teziniz kendisine teslim edildikten sonra en geç bir ay içinde toplanıp sizi savunma sınavına alır. Teziniz başarısız bulunup reddedilirse ilişiğiniz kesilir.",
             "kosullar": [
               "En az üç farklı tez izleme toplantısında başarılı olmalı, sonuncusunda \"savunulabilir\" kararı almalısınız.",
@@ -2795,6 +2582,14 @@
               "Savunmada tezinizi sözlü olarak sunar, ardından soruları yanıtlarsınız. Sınav dinleyicilere açıktır; jüri kararını kapalı görüşmeyle verir.",
               "Jüri salt çoğunlukla kabul, ret ya da düzeltme kararı verir."
             ],
+            "oncelikli": 3,
+            "sayi": 1,
+            "birim": "ay",
+            "kod": null,
+            "yok": "ayni",
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "31/7",
             "sonuc": "ilisik-kesilir",
             "alinti": "Jüri üyeleri, söz konusu tezin kendilerine teslim edildiği tarihten itibaren en geç bir ay içinde toplanarak öğrenciyi tez savunma sınavına alır.",
             "dayanaklar": [
@@ -2843,6 +2638,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Danışmanınızın savunulabilir bulduğu tezi, yedekler dâhil bütün jüri üyelerine savunmadan en geç on beş gün önce siz teslim etmelisiniz.",
+            "kosullar": [
+              "Tezinizi Senatonun yazım kurallarına göre yazmalısınız; tez, ancak danışmanınız savunulabilir bulursa enstitüye teslim edilir."
+            ],
+            "oncelikli": 0,
             "sayi": 15,
             "birim": "gun",
             "kod": "en-erken",
@@ -2850,10 +2650,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/6",
-            "ozet": "Danışmanınızın savunulabilir bulduğu tezi, yedekler dâhil bütün jüri üyelerine savunmadan en geç on beş gün önce siz teslim etmelisiniz.",
-            "kosullar": [
-              "Tezinizi Senatonun yazım kurallarına göre yazmalısınız; tez, ancak danışmanınız savunulabilir bulursa enstitüye teslim edilir."
-            ],
             "alinti": "savunma sınavı tarihinden en geç on beş gün önce teslim eder",
             "dayanaklar": [
               {
@@ -2883,6 +2679,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Jüriniz üç veya beş öğretim üyesinden oluşur; biri danışmanınızdır, en az biri de üniversite kadrosu dışındandır.",
+            "kosullar": [
+              "Jüri üç kişiyse ikinci danışmanınız jüri üyesi olamaz; toplantıya oy hakkı olmadan katılabilir."
+            ],
+            "oncelikli": 0,
             "sayi": 3,
             "sayilar": [3, 5],
             "birim": "uye",
@@ -2891,10 +2692,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "16/3",
-            "ozet": "Jüriniz üç veya beş öğretim üyesinden oluşur; biri danışmanınızdır, en az biri de üniversite kadrosu dışındandır.",
-            "kosullar": [
-              "Jüri üç kişiyse ikinci danışmanınız jüri üyesi olamaz; toplantıya oy hakkı olmadan katılabilir."
-            ],
             "alinti": "Jüri, biri öğrencinin danışmanı, en az biri de Üniversite kadrosunun dışından olmak üzere üç veya beş öğretim üyesinden oluşur.",
             "dayanaklar": [
               {
@@ -2917,6 +2714,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Jüriniz danışmanınız dâhil beş öğretim üyesinden oluşur: üçü tez izleme komitenizdendir, en az ikisi üniversite dışındandır. Danışmanınıza oy hakkı tanınmazsa jüri altı üyeli olur.",
+            "kosullar": [
+              "Danışmanınızın oy hakkına enstitü yönetim kurulu karar verir; ikinci danışmanınız jüride oy hakkı olmadan yer alabilir."
+            ],
+            "oncelikli": 0,
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -2924,10 +2726,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/5",
-            "ozet": "Jüriniz danışmanınız dâhil beş öğretim üyesinden oluşur: üçü tez izleme komitenizdendir, en az ikisi üniversite dışındandır. Danışmanınıza oy hakkı tanınmazsa jüri altı üyeli olur.",
-            "kosullar": [
-              "Danışmanınızın oy hakkına enstitü yönetim kurulu karar verir; ikinci danışmanınız jüride oy hakkı olmadan yer alabilir."
-            ],
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
             "dayanaklar": [
               {
@@ -2950,6 +2748,11 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Jüriniz danışmanınız dâhil beş öğretim üyesinden oluşur: üçü tez izleme komitenizdendir, en az ikisi üniversite dışındandır. Danışmanınıza oy hakkı tanınmazsa jüri altı üyeli olur.",
+            "kosullar": [
+              "Danışmanınızın oy hakkına enstitü yönetim kurulu karar verir; ikinci danışmanınız jüride oy hakkı olmadan yer alabilir."
+            ],
+            "oncelikli": 0,
             "sayi": 5,
             "birim": "uye",
             "kod": null,
@@ -2957,10 +2760,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/5",
-            "ozet": "Jüriniz danışmanınız dâhil beş öğretim üyesinden oluşur: üçü tez izleme komitenizdendir, en az ikisi üniversite dışındandır. Danışmanınıza oy hakkı tanınmazsa jüri altı üyeli olur.",
-            "kosullar": [
-              "Danışmanınızın oy hakkına enstitü yönetim kurulu karar verir; ikinci danışmanınız jüride oy hakkı olmadan yer alabilir."
-            ],
             "alinti": "Jüri, üçü öğrencinin tez izleme komitesinde yer alan öğretim üyeleri ve en az ikisi kendi yükseköğretim kurumu dışından olmak üzere danışman dâhil beş öğretim üyesinden oluşur.",
             "dayanaklar": [
               {
@@ -2985,6 +2784,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
             "sayi": 3,
             "birim": "ay",
             "kod": null,
@@ -2992,7 +2792,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "16/9",
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç üç ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
             "sonuc": "ilisik-kesilir",
             "alinti": "düzeltme kararı verilen öğrenci en geç üç ay içinde gerekli düzeltmeleri yaparak tezi/eser çalışmasını aynı jüri önünde yeniden savunur",
             "dayanaklar": [
@@ -3016,6 +2815,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -3023,7 +2823,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/9",
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
             "sonuc": "ilisik-kesilir",
             "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
             "dayanaklar": [
@@ -3047,6 +2846,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
             "sayi": 6,
             "birim": "ay",
             "kod": null,
@@ -3054,7 +2854,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/9",
-            "ozet": "Düzeltme kararı verilirse tezinizi en geç altı ay içinde düzeltip aynı jüri önünde yeniden savunmalısınız. Bu savunmada da başarısız bulunursanız ilişiğiniz kesilir.",
             "sonuc": "ilisik-kesilir",
             "alinti": "Tezi hakkında düzeltme kararı verilen öğrenci en geç altı ay içinde gerekli düzeltmeleri yaparak tezini aynı jüri önünde yeniden savunur.",
             "dayanaklar": [
@@ -3080,6 +2879,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
+            ],
+            "oncelikli": 1,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3087,14 +2895,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "17/1",
-            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
-            "kosullar": [
-              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
-              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
-              "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
-              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "ciltlenmiş en az üç kopyasını tez/eser çalışması sınavına giriş tarihinden itibaren bir ay içinde ilgili Enstitüye teslim eden",
             "dayanaklar": [
@@ -3133,6 +2933,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
+            ],
+            "oncelikli": 1,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3140,14 +2949,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "32/1",
-            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
-            "kosullar": [
-              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
-              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
-              "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
-              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde ilgili Enstitüye teslim eden",
             "dayanaklar": [
@@ -3186,6 +2987,15 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
+            "kosullar": [
+              "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
+              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
+              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
+              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
+            ],
+            "oncelikli": 1,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3193,14 +3003,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "32/1",
-            "ozet": "Savunmayı geçince, sınava girdiğiniz tarihten başlayarak bir ay içinde tezinizin ciltli en az üç kopyasını enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
-            "kosullar": [
-              "Süre yetmezse uzatma isteyebilirsiniz; enstitü yönetim kurulu en çok bir ay daha verebilir.",
-              "Tezinizin şekil yönünden de uygun bulunması gerekir.",
-              "Senatonun belirlediği diğer mezuniyet koşullarını da sağlamalısınız; yönetmelik bunları yazmıyor, enstitünüze sorun.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz ve öğrencilik haklarından yararlanamazsınız.",
-              "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye teslim edildiği tarihtir."
-            ],
             "sonuc": "ilisik-kesilir",
             "alinti": "doktora tezinin ciltlenmiş en az üç kopyasını tez sınavına giriş tarihinden itibaren bir ay içinde ilgili Enstitüye teslim eden",
             "dayanaklar": [
@@ -3241,6 +3043,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Yüksek lisans tezinizi programın eğitim dilinde hazırlarsınız.",
             "sayi": null,
             "birim": null,
             "kod": "program-dili",
@@ -3248,7 +3051,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "16/2",
-            "ozet": "Yüksek lisans tezinizi programın eğitim dilinde hazırlarsınız.",
             "alinti": "Yüksek lisans tezi/eser metni, programın eğitim dilinde hazırlanır.",
             "dayanaklar": [
               {
@@ -3266,6 +3068,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Doktora tezinizi programın eğitim dilinde hazırlarsınız.",
             "sayi": null,
             "birim": null,
             "kod": "program-dili",
@@ -3273,7 +3076,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/4",
-            "ozet": "Doktora tezinizi programın eğitim dilinde hazırlarsınız.",
             "alinti": "Doktora tezi, programın eğitim dilinde hazırlanır.",
             "dayanaklar": [
               {
@@ -3291,6 +3093,7 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Doktora tezinizi programın eğitim dilinde hazırlarsınız.",
             "sayi": null,
             "birim": null,
             "kod": "program-dili",
@@ -3298,7 +3101,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "31/4",
-            "ozet": "Doktora tezinizi programın eğitim dilinde hazırlarsınız.",
             "alinti": "Doktora tezi, programın eğitim dilinde hazırlanır.",
             "dayanaklar": [
               {
@@ -3332,6 +3134,18 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kaydınızı en çok iki yarıyıl (bilimsel hazırlıkta bir yarıyıl) dondurabilirsiniz. Neden sürerse ya da sayılan başka bir neden çıkarsa süre aynı yolla uzatılabilir.",
+            "kosullar": [
+              "Nedenin ortaya çıkmasından sonra iki ay içinde siz ya da kanuni temsilciniz enstitüye başvurmalıdır; kararı enstitü yönetim kurulu verir.",
+              "Sağlık sorununu tam teşekküllü kamu hastanesinden alınan heyet raporuyla belgelemelisiniz.",
+              "Dondurma bitince enstitünün belirlediği yükümlülükleri yerine getirip kaydınızın açılmasını istemek zorundasınız.",
+              "Doğal afet, YÖK kararıyla öğrenime ara verilmesi ve askere alınma da nedendir.",
+              "Eşinizin ya da birinci derece hısmınızın ağır hastalığında, ona bakacak başka kimse yoksa kaydınızı dondurabilirsiniz.",
+              "Tutukluluk ile öğrenciliği sona erdirmeyen mahkûmiyet de nedendir; enstitü yönetim kurulu başka nedenleri de kabul edebilir.",
+              "Askerlik, tutukluluk ve mahkûmiyette kayıt, bu durumun süresi kadar dondurulabilir.",
+              "Yönetmelik, dondurulan sürenin azami süreden sayılıp sayılmadığını yazmıyor; enstitünüze sorun."
+            ],
+            "oncelikli": 0,
             "sayi": 2,
             "birim": "yariyil",
             "kod": null,
@@ -3339,17 +3153,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "50/3",
-            "ozet": "Kaydınızı en çok iki yarıyıl (bilimsel hazırlıkta bir yarıyıl) dondurabilirsiniz. Neden sürerse ya da sayılan başka bir neden çıkarsa süre aynı yolla uzatılabilir.",
-            "kosullar": [
-              "Nedenin ortaya çıkmasından sonra iki ay içinde siz ya da kanuni temsilciniz enstitüye başvurmalıdır; kararı enstitü yönetim kurulu verir.",
-              "Sağlık sorununu tam teşekküllü kamu hastanesinden alınan heyet raporuyla belgelemelisiniz.",
-              "Doğal afet, YÖK kararıyla öğrenime ara verilmesi ve askere alınma da nedendir.",
-              "Eşinizin ya da birinci derece hısmınızın ağır hastalığında, ona bakacak başka kimse yoksa kaydınızı dondurabilirsiniz.",
-              "Tutukluluk ile öğrenciliği sona erdirmeyen mahkûmiyet de nedendir; enstitü yönetim kurulu başka nedenleri de kabul edebilir.",
-              "Askerlik, tutukluluk ve mahkûmiyette kayıt, bu durumun süresi kadar dondurulabilir.",
-              "Dondurma bitince enstitünün belirlediği yükümlülükleri yerine getirip kaydınızın açılmasını istemek zorundasınız.",
-              "Yönetmelik, dondurulan sürenin azami süreden sayılıp sayılmadığını yazmıyor; enstitünüze sorun."
-            ],
             "alinti": "tezli yüksek lisansta iki yarıyıl",
             "dayanaklar": [
               {
@@ -3412,6 +3215,18 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kaydınızı en çok dört yarıyıl (bilimsel hazırlıkta bir yarıyıl) dondurabilirsiniz. Neden sürerse ya da sayılan başka bir neden çıkarsa süre aynı yolla uzatılabilir.",
+            "kosullar": [
+              "Nedenin ortaya çıkmasından sonra iki ay içinde siz ya da kanuni temsilciniz enstitüye başvurmalıdır; kararı enstitü yönetim kurulu verir.",
+              "Sağlık sorununu tam teşekküllü kamu hastanesinden alınan heyet raporuyla belgelemelisiniz.",
+              "Dondurma bitince enstitünün belirlediği yükümlülükleri yerine getirip kaydınızın açılmasını istemek zorundasınız.",
+              "Doğal afet, YÖK kararıyla öğrenime ara verilmesi ve askere alınma da nedendir.",
+              "Eşinizin ya da birinci derece hısmınızın ağır hastalığında, ona bakacak başka kimse yoksa kaydınızı dondurabilirsiniz.",
+              "Tutukluluk ile öğrenciliği sona erdirmeyen mahkûmiyet de nedendir; enstitü yönetim kurulu başka nedenleri de kabul edebilir.",
+              "Askerlik, tutukluluk ve mahkûmiyette kayıt, bu durumun süresi kadar dondurulabilir.",
+              "Yönetmelik, dondurulan sürenin azami süreden sayılıp sayılmadığını yazmıyor; enstitünüze sorun."
+            ],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -3419,17 +3234,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "50/3",
-            "ozet": "Kaydınızı en çok dört yarıyıl (bilimsel hazırlıkta bir yarıyıl) dondurabilirsiniz. Neden sürerse ya da sayılan başka bir neden çıkarsa süre aynı yolla uzatılabilir.",
-            "kosullar": [
-              "Nedenin ortaya çıkmasından sonra iki ay içinde siz ya da kanuni temsilciniz enstitüye başvurmalıdır; kararı enstitü yönetim kurulu verir.",
-              "Sağlık sorununu tam teşekküllü kamu hastanesinden alınan heyet raporuyla belgelemelisiniz.",
-              "Doğal afet, YÖK kararıyla öğrenime ara verilmesi ve askere alınma da nedendir.",
-              "Eşinizin ya da birinci derece hısmınızın ağır hastalığında, ona bakacak başka kimse yoksa kaydınızı dondurabilirsiniz.",
-              "Tutukluluk ile öğrenciliği sona erdirmeyen mahkûmiyet de nedendir; enstitü yönetim kurulu başka nedenleri de kabul edebilir.",
-              "Askerlik, tutukluluk ve mahkûmiyette kayıt, bu durumun süresi kadar dondurulabilir.",
-              "Dondurma bitince enstitünün belirlediği yükümlülükleri yerine getirip kaydınızın açılmasını istemek zorundasınız.",
-              "Yönetmelik, dondurulan sürenin azami süreden sayılıp sayılmadığını yazmıyor; enstitünüze sorun."
-            ],
             "alinti": "tezli yüksek lisansta iki yarıyıl, doktora/sanatta yeterlikte dört yarıyıldır",
             "dayanaklar": [
               {
@@ -3492,6 +3296,18 @@
           {
             "katman": "universite",
             "birimler": null,
+            "ozet": "Kaydınızı en çok dört yarıyıl (bilimsel hazırlıkta bir yarıyıl) dondurabilirsiniz. Neden sürerse ya da sayılan başka bir neden çıkarsa süre aynı yolla uzatılabilir.",
+            "kosullar": [
+              "Nedenin ortaya çıkmasından sonra iki ay içinde siz ya da kanuni temsilciniz enstitüye başvurmalıdır; kararı enstitü yönetim kurulu verir.",
+              "Sağlık sorununu tam teşekküllü kamu hastanesinden alınan heyet raporuyla belgelemelisiniz.",
+              "Dondurma bitince enstitünün belirlediği yükümlülükleri yerine getirip kaydınızın açılmasını istemek zorundasınız.",
+              "Doğal afet, YÖK kararıyla öğrenime ara verilmesi ve askere alınma da nedendir.",
+              "Eşinizin ya da birinci derece hısmınızın ağır hastalığında, ona bakacak başka kimse yoksa kaydınızı dondurabilirsiniz.",
+              "Tutukluluk ile öğrenciliği sona erdirmeyen mahkûmiyet de nedendir; enstitü yönetim kurulu başka nedenleri de kabul edebilir.",
+              "Askerlik, tutukluluk ve mahkûmiyette kayıt, bu durumun süresi kadar dondurulabilir.",
+              "Yönetmelik, dondurulan sürenin azami süreden sayılıp sayılmadığını yazmıyor; enstitünüze sorun."
+            ],
+            "oncelikli": 0,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -3499,17 +3315,6 @@
             "uygulanir": null,
             "kaynak": "marmara-yonetmelik",
             "madde": "50/3",
-            "ozet": "Kaydınızı en çok dört yarıyıl (bilimsel hazırlıkta bir yarıyıl) dondurabilirsiniz. Neden sürerse ya da sayılan başka bir neden çıkarsa süre aynı yolla uzatılabilir.",
-            "kosullar": [
-              "Nedenin ortaya çıkmasından sonra iki ay içinde siz ya da kanuni temsilciniz enstitüye başvurmalıdır; kararı enstitü yönetim kurulu verir.",
-              "Sağlık sorununu tam teşekküllü kamu hastanesinden alınan heyet raporuyla belgelemelisiniz.",
-              "Doğal afet, YÖK kararıyla öğrenime ara verilmesi ve askere alınma da nedendir.",
-              "Eşinizin ya da birinci derece hısmınızın ağır hastalığında, ona bakacak başka kimse yoksa kaydınızı dondurabilirsiniz.",
-              "Tutukluluk ile öğrenciliği sona erdirmeyen mahkûmiyet de nedendir; enstitü yönetim kurulu başka nedenleri de kabul edebilir.",
-              "Askerlik, tutukluluk ve mahkûmiyette kayıt, bu durumun süresi kadar dondurulabilir.",
-              "Dondurma bitince enstitünün belirlediği yükümlülükleri yerine getirip kaydınızın açılmasını istemek zorundasınız.",
-              "Yönetmelik, dondurulan sürenin azami süreden sayılıp sayılmadığını yazmıyor; enstitünüze sorun."
-            ],
             "alinti": "tezli yüksek lisansta iki yarıyıl, doktora/sanatta yeterlikte dört yarıyıldır",
             "dayanaklar": [
               {
@@ -3563,6 +3368,413 @@
                 "alinti": "Öğrenci, Enstitü tarafından belirlenen yükümlülükleri yerine getirerek kaydının açılmasını talep etmek zorundadır."
               }
             ]
+          }
+        ]
+      }
+    },
+    "herYariyil": {
+      "yl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her yarıyıl akademik takvimdeki sürede ders ya da tez kaydı yaptırmalısınız; yaptırmazsanız program kapsamındaki çalışmalara katılamazsınız.",
+            "kosullar": [
+              "Kaydınızın tamamlanması için hem mali yükümlülüğünüzü yerine getirmeli hem de bilgi sisteminde (BYS) danışmanınızın onayını almalısınız.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans ve 20.4.2016'dan önceki çift kayıtlar bunun dışındadır.",
+              "Kendi isteğinizle ayrılır, çıkarılır ya da mezun olursanız o yarıyıl için yatırdığınız katkı payı veya öğrenim ücreti geri ödenmez."
+            ],
+            "oncelikli": 1,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/2",
+            "alinti": "Öğrenciler her yarıyıl akademik takvimde belirtilen süre içinde ders/lisansüstü tez kaydı tez, eser metni, sanatta yeterlik çalışması, dönem projesi dersi ve benzeri yaptırır.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/2",
+                "alinti": "Ders/lisansüstü tez kaydını yaptırmayan öğrenci, program kapsamındaki çalışmalara katılamaz."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "15/4",
+                "alinti": "Ders kaydının tamamlanabilmesi için mali yükümlülüklerin yerine getirilmiş olması ve BYS’de danışman onayının alınması gerekir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "10/4",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "Geçici 1/1",
+                "alinti": "20/4/2016 tarihinden önce aynı anda birden fazla lisansüstü programa kayıtlı olan öğrenciler hakkında 10 uncu maddenin dördüncü fıkrası hükümleri uygulanmaz."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "52/2",
+                "alinti": "Kayıt sonrası Üniversiteden kendi isteği ile ayrılan, çıkarılan, kaydı silinen veya mezun olan öğrencilerin o yarıyıl için yatırmış oldukları öğrenci katkı payı veya öğrenim ücreti iade edilmez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teorik derslerin en az %70'ine, uygulamalı derslerin en az %80'ine devam etmelisiniz; etmezseniz o dersin yarıyıl sonu sınavına giremezsiniz.",
+            "kosullar": [
+              "Devamsız kalırsanız ya da yarıyıl sonu sınavına girmezseniz o dersten başarısız sayılırsınız."
+            ],
+            "oncelikli": 1,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/8",
+            "alinti": "Teorik derslerde toplam ders süresinin en az %70’i, uygulamalı derslerde ise en az %80’i oranında devam zorunluluğu uygulanır. Bu şartı sağlamayan öğrenci, o dersin yarıyıl sonu sınavına giremez.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "49/9",
+                "alinti": "Yarıyıl sonu sınavına girmedi Yarıyıl sonu sınavına girmedi -- FG 0,00 (başarısız) (başarısız) -- DZ 0,00 Devamsız (başarısız)"
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kaldığınız dersi yeniden alabilir; zorunlu dersin yerine danışman onayıyla havuzdan benzerini, seçmelinin yerine aynı kredili başka bir ders seçebilirsiniz.",
+            "kosullar": [
+              "Alacağınız dersleri danışmanınızla seçersiniz. Seçmeli ders açılmazsa akademik takvimdeki süre içinde açık olan başka bir seçmeliye kaydolabilirsiniz."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/5",
+            "alinti": "Başarısız olunan zorunlu dersler tekrar alınabileceği gibi aynı zorunlu ders havuzu içinde yer alan eş değer veya benzer bir ders de danışmanın onayı ile alınabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/6",
+                "alinti": "Seçmeli derste başarısız olunması hâlinde öğrenci, aynı dersi seçebileceği gibi seçmeli ders havuzunda yer alan ve aynı krediye sahip olan başka bir dersi de seçebilir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "15/4",
+                "alinti": "Öğretim planındaki derslerden hangilerinin öğrenciler tarafından seçileceğine, öğrenci ve danışmanı birlikte karar verir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/3",
+                "alinti": "Seçmeli bir dersin açılamaması hâlinde; bu derse kaydolan öğrenciler, açık bulunan seçmeli derslerden başka birine, akademik takvimde belirtilen süreler içinde kaydolabilir."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınav sonucuna, ilanından başlayarak beş iş günü içinde enstitüye yazılı başvurup itiraz edebilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "49/5",
+            "alinti": "Öğrenciler sınav sonuçlarına, ilan tarihinden itibaren beş iş günü içinde Enstitüye yazılı olarak başvurarak itiraz edebilirler."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bilgi sisteminde kayıtlı ya da kayıtta bildirdiğiniz e-posta adresine gelen iletileri izlemekle yükümlüsünüz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "56/2",
+            "alinti": "Öğrenciler, öğrenci işleri bilgi sistemine kayıtlı veya kayıt esnasında beyan edilen e-posta adresine gönderilen iletileri takip etmekle yükümlüdür."
+          }
+        ]
+      },
+      "dr": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her yarıyıl akademik takvimdeki sürede ders ya da tez kaydı yaptırmalısınız; yaptırmazsanız program kapsamındaki çalışmalara katılamazsınız.",
+            "kosullar": [
+              "Kaydınızın tamamlanması için hem mali yükümlülüğünüzü yerine getirmeli hem de bilgi sisteminde (BYS) danışmanınızın onayını almalısınız.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans ve 20.4.2016'dan önceki çift kayıtlar bunun dışındadır.",
+              "Kendi isteğinizle ayrılır, çıkarılır ya da mezun olursanız o yarıyıl için yatırdığınız katkı payı veya öğrenim ücreti geri ödenmez."
+            ],
+            "oncelikli": 1,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/2",
+            "alinti": "Öğrenciler her yarıyıl akademik takvimde belirtilen süre içinde ders/lisansüstü tez kaydı tez, eser metni, sanatta yeterlik çalışması, dönem projesi dersi ve benzeri yaptırır.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/2",
+                "alinti": "Ders/lisansüstü tez kaydını yaptırmayan öğrenci, program kapsamındaki çalışmalara katılamaz."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "25/5",
+                "alinti": "Kaydın tamamlanabilmesi için mali yükümlülüklerin yerine getirilmiş olması ve BYS’de danışman onayı gerekir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "10/4",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "Geçici 1/1",
+                "alinti": "20/4/2016 tarihinden önce aynı anda birden fazla lisansüstü programa kayıtlı olan öğrenciler hakkında 10 uncu maddenin dördüncü fıkrası hükümleri uygulanmaz."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "52/2",
+                "alinti": "Kayıt sonrası Üniversiteden kendi isteği ile ayrılan, çıkarılan, kaydı silinen veya mezun olan öğrencilerin o yarıyıl için yatırmış oldukları öğrenci katkı payı veya öğrenim ücreti iade edilmez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teorik derslerin en az %70'ine, uygulamalı derslerin en az %80'ine devam etmelisiniz; etmezseniz o dersin yarıyıl sonu sınavına giremezsiniz.",
+            "kosullar": [
+              "Devamsız kalırsanız ya da yarıyıl sonu sınavına girmezseniz o dersten başarısız sayılırsınız."
+            ],
+            "oncelikli": 1,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/8",
+            "alinti": "Teorik derslerde toplam ders süresinin en az %70’i, uygulamalı derslerde ise en az %80’i oranında devam zorunluluğu uygulanır. Bu şartı sağlamayan öğrenci, o dersin yarıyıl sonu sınavına giremez.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "49/9",
+                "alinti": "Yarıyıl sonu sınavına girmedi Yarıyıl sonu sınavına girmedi -- FG 0,00 (başarısız) (başarısız) -- DZ 0,00 Devamsız (başarısız)"
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kaldığınız dersi yeniden alabilir; zorunlu dersin yerine danışman onayıyla havuzdan benzerini, seçmelinin yerine aynı kredili başka bir ders seçebilirsiniz.",
+            "kosullar": [
+              "Alacağınız dersleri danışmanınızla seçersiniz. Seçmeli ders açılmazsa akademik takvimdeki süre içinde açık olan başka bir seçmeliye kaydolabilirsiniz."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/5",
+            "alinti": "Başarısız olunan zorunlu dersler tekrar alınabileceği gibi aynı zorunlu ders havuzu içinde yer alan eş değer veya benzer bir ders de danışmanın onayı ile alınabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/6",
+                "alinti": "Seçmeli derste başarısız olunması hâlinde öğrenci, aynı dersi seçebileceği gibi seçmeli ders havuzunda yer alan ve aynı krediye sahip olan başka bir dersi de seçebilir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "25/5",
+                "alinti": "Öğretim planındaki derslerden hangilerinin öğrenciler tarafından seçileceğine, öğrenci ve danışmanı birlikte karar verir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/3",
+                "alinti": "Seçmeli bir dersin açılamaması hâlinde; bu derse kaydolan öğrenciler, açık bulunan seçmeli derslerden başka birine, akademik takvimde belirtilen süreler içinde kaydolabilir."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınav sonucuna, ilanından başlayarak beş iş günü içinde enstitüye yazılı başvurup itiraz edebilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "49/5",
+            "alinti": "Öğrenciler sınav sonuçlarına, ilan tarihinden itibaren beş iş günü içinde Enstitüye yazılı olarak başvurarak itiraz edebilirler."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bilgi sisteminde kayıtlı ya da kayıtta bildirdiğiniz e-posta adresine gelen iletileri izlemekle yükümlüsünüz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "56/2",
+            "alinti": "Öğrenciler, öğrenci işleri bilgi sistemine kayıtlı veya kayıt esnasında beyan edilen e-posta adresine gönderilen iletileri takip etmekle yükümlüdür."
+          }
+        ]
+      },
+      "drl": {
+        "durum": "var",
+        "degerler": [
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Her yarıyıl akademik takvimdeki sürede ders ya da tez kaydı yaptırmalısınız; yaptırmazsanız program kapsamındaki çalışmalara katılamazsınız.",
+            "kosullar": [
+              "Kaydınızın tamamlanması için hem mali yükümlülüğünüzü yerine getirmeli hem de bilgi sisteminde (BYS) danışmanınızın onayını almalısınız.",
+              "Aynı anda birden fazla lisansüstü programa kayıtlı olamazsınız; tezsiz yüksek lisans ve 20.4.2016'dan önceki çift kayıtlar bunun dışındadır.",
+              "Kendi isteğinizle ayrılır, çıkarılır ya da mezun olursanız o yarıyıl için yatırdığınız katkı payı veya öğrenim ücreti geri ödenmez."
+            ],
+            "oncelikli": 1,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/2",
+            "alinti": "Öğrenciler her yarıyıl akademik takvimde belirtilen süre içinde ders/lisansüstü tez kaydı tez, eser metni, sanatta yeterlik çalışması, dönem projesi dersi ve benzeri yaptırır.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/2",
+                "alinti": "Ders/lisansüstü tez kaydını yaptırmayan öğrenci, program kapsamındaki çalışmalara katılamaz."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "25/5",
+                "alinti": "Kaydın tamamlanabilmesi için mali yükümlülüklerin yerine getirilmiş olması ve BYS’de danışman onayı gerekir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "10/4",
+                "alinti": "Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptırılamaz ve devam edilemez."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "Geçici 1/1",
+                "alinti": "20/4/2016 tarihinden önce aynı anda birden fazla lisansüstü programa kayıtlı olan öğrenciler hakkında 10 uncu maddenin dördüncü fıkrası hükümleri uygulanmaz."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "52/2",
+                "alinti": "Kayıt sonrası Üniversiteden kendi isteği ile ayrılan, çıkarılan, kaydı silinen veya mezun olan öğrencilerin o yarıyıl için yatırmış oldukları öğrenci katkı payı veya öğrenim ücreti iade edilmez."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Teorik derslerin en az %70'ine, uygulamalı derslerin en az %80'ine devam etmelisiniz; etmezseniz o dersin yarıyıl sonu sınavına giremezsiniz.",
+            "kosullar": [
+              "Devamsız kalırsanız ya da yarıyıl sonu sınavına girmezseniz o dersten başarısız sayılırsınız."
+            ],
+            "oncelikli": 1,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/8",
+            "alinti": "Teorik derslerde toplam ders süresinin en az %70’i, uygulamalı derslerde ise en az %80’i oranında devam zorunluluğu uygulanır. Bu şartı sağlamayan öğrenci, o dersin yarıyıl sonu sınavına giremez.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "49/9",
+                "alinti": "Yarıyıl sonu sınavına girmedi Yarıyıl sonu sınavına girmedi -- FG 0,00 (başarısız) (başarısız) -- DZ 0,00 Devamsız (başarısız)"
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Kaldığınız dersi yeniden alabilir; zorunlu dersin yerine danışman onayıyla havuzdan benzerini, seçmelinin yerine aynı kredili başka bir ders seçebilirsiniz.",
+            "kosullar": [
+              "Alacağınız dersleri danışmanınızla seçersiniz. Seçmeli ders açılmazsa akademik takvimdeki süre içinde açık olan başka bir seçmeliye kaydolabilirsiniz."
+            ],
+            "oncelikli": 0,
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "48/5",
+            "alinti": "Başarısız olunan zorunlu dersler tekrar alınabileceği gibi aynı zorunlu ders havuzu içinde yer alan eş değer veya benzer bir ders de danışmanın onayı ile alınabilir.",
+            "dayanaklar": [
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/6",
+                "alinti": "Seçmeli derste başarısız olunması hâlinde öğrenci, aynı dersi seçebileceği gibi seçmeli ders havuzunda yer alan ve aynı krediye sahip olan başka bir dersi de seçebilir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "25/5",
+                "alinti": "Öğretim planındaki derslerden hangilerinin öğrenciler tarafından seçileceğine, öğrenci ve danışmanı birlikte karar verir."
+              },
+              {
+                "kaynak": "marmara-yonetmelik",
+                "madde": "48/3",
+                "alinti": "Seçmeli bir dersin açılamaması hâlinde; bu derse kaydolan öğrenciler, açık bulunan seçmeli derslerden başka birine, akademik takvimde belirtilen süreler içinde kaydolabilir."
+              }
+            ]
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Sınav sonucuna, ilanından başlayarak beş iş günü içinde enstitüye yazılı başvurup itiraz edebilirsiniz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "49/5",
+            "alinti": "Öğrenciler sınav sonuçlarına, ilan tarihinden itibaren beş iş günü içinde Enstitüye yazılı olarak başvurarak itiraz edebilirler."
+          },
+          {
+            "katman": "universite",
+            "birimler": null,
+            "ozet": "Bilgi sisteminde kayıtlı ya da kayıtta bildirdiğiniz e-posta adresine gelen iletileri izlemekle yükümlüsünüz.",
+            "sayi": null,
+            "birim": null,
+            "kod": null,
+            "yok": null,
+            "uygulanir": null,
+            "kaynak": "marmara-yonetmelik",
+            "madde": "56/2",
+            "alinti": "Öğrenciler, öğrenci işleri bilgi sistemine kayıtlı veya kayıt esnasında beyan edilen e-posta adresine gönderilen iletileri takip etmekle yükümlüdür."
           }
         ]
       }

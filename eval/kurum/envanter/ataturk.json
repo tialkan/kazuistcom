@@ -227,7 +227,7 @@
       "ne": "Yatay geçiş için en az bir yarıyılı bitirmiş, azami sürenin yarısını doldurmamış, disiplin cezası almamış, geçişe kadarki derslerin tümünü normal sürede başarmış olmanız gerekir; hepsi aranır.",
       "kime": "Yatay geçiş yapmak isteyenler",
       "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış",
-      "hucre": ["dersSuresi.yl", "azamiSure.dr", "azamiSure.drl"]
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -257,7 +257,7 @@
       "sure": "en geç ders kayıtlarından on gün öncesine kadar",
       "kime": "Yatay geçiş yapmak isteyenler",
       "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -565,7 +565,7 @@
       "tur": "yapmali",
       "ne": "Bir dersin sınavına girebilmek için o derse en az %70 devam etmeniz gerekir.",
       "alinti": "Lisansüstü programlarda alınan derslerden sınava girebilmek için %70 devam şartı aranır.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -611,7 +611,7 @@
       "tur": "hak",
       "ne": "Ara sınava ya da bütünlemeye giremezseniz ve enstitü yönetim kurulu mazeretinizi uygun görürse mazeret sınavına girersiniz.",
       "alinti": "İlgili enstitü yönetim kurulunun uygun göreceği mazeretler sebebiyle, ara sınavlara ve bütünleme sınavlarına giremeyen lisansüstü öğrencilere, enstitü yönetim kurulunca mazeret sınav hakkı verilir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -620,7 +620,7 @@
       "tur": "yapamaz",
       "ne": "Kısa süreli sınavlar ile yarıyıl sonu sınavları için mazeret sınavı isteyemezsiniz.",
       "alinti": "Kısa süreli sınavlar ile yarıyıl sonu sınavları için mazeret sınav hakkı verilmez.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -649,7 +649,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten geçmek için 100 üzerinden en az 65 başarı notu almanız gerekir.",
       "alinti": "Tezli ve tezsiz yüksek lisans programlarında başarı notu, 100 puan üzerinden en az 65 puan; doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır.",
-      "hucre": ["dersSuresi.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -658,7 +658,7 @@
       "tur": "yapmali",
       "ne": "Bir dersten geçmek için 100 üzerinden en az 75 başarı notu almanız gerekir.",
       "alinti": "Tezli ve tezsiz yüksek lisans programlarında başarı notu, 100 puan üzerinden en az 65 puan; doktora ve sanatta yeterlik programlarında ise 100 puan üzerinden en az 75 puandır.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -723,7 +723,7 @@
       "ne": "Genel not ortalamanızı yükseltmek için başarılı olduğunuz bir dersi bir kez tekrarlayabilirsiniz.",
       "sure": "bir kez",
       "alinti": "Öğrenciler, genel not ortalamalarını yükseltmek amacıyla başarılı oldukları dersleri bir kez tekrarlayabilir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -732,7 +732,7 @@
       "tur": "sonuc",
       "ne": "Tekrarladığınız derste ortalamaya en son aldığınız not girer.",
       "alinti": "Başarı ortalaması hesabında tekrarlanan dersler için öğrencinin aldığı en son not geçerlidir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -741,7 +741,7 @@
       "tur": "yapmali",
       "ne": "Not yükseltmek için tekrarladığınız dersten başarısız olursanız dersi yeniden almak ve başarmak zorundasınız.",
       "alinti": "Öğrenciler, not ortalamasını yükseltmek için tekrar ettikleri derslerden başarısız olmaları halinde bu dersleri tekrar almak ve başarmak zorundadırlar.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -768,7 +768,7 @@
       "tur": "hak",
       "ne": "Sınav sonucunuza dilekçeyle itiraz edebilir, sınav evrakınızın ve/veya başarı notunuzun incelenmesini enstitü müdürlüğünden isteyebilirsiniz; süre 11.4.2026 değişikliğindedir.",
       "alinti": "içinde ilgili enstitü müdürlüğüne dilekçe ile başvurarak sınav evrakının ve/veya başarı notunun incelenmesini isteyebilir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -777,7 +777,7 @@
       "tur": "sonuc",
       "ne": "İtirazınız yalnız maddi hata yönünden incelenir; enstitü sınav evrakınızı ve/veya notunuzu dersin öğretim üyesine yeniden inceletebilir.",
       "alinti": "Enstitü yönetimi bu sınav evrakını ve/veya başarı notunu, maddi hata yönünden ilgili öğretim üyesine yeniden inceletebilir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -882,7 +882,7 @@
       "ne": "Engeliniz nedeniyle dersin gereklerinde güçlük çekerseniz, danışmanın ve öğretim elemanının onayıyla ders size göre uyarlanır.",
       "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
       "alinti": "Ancak engeli nedeniyle herhangi bir dersin gereklerini yerine getirmekte güçlük çekmesi durumunda, danışmanının ve dersin öğretim elemanının onayıyla söz konusu güçlüklerin giderilmesine ilişkin değişiklikler, uyarlamalar, düzenlemeler yapılarak öğrencinin dersi alması sağlanır.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -912,7 +912,7 @@
       "ne": "Engelinize göre, öğretim elemanının onayıyla sınavın yeri, süresi ve biçimi değiştirilebilir.",
       "kime": "Engeli sağlık raporuyla kanıtlanmış öğrenciler",
       "alinti": "Ancak öğrencinin performansının en iyi şekilde değerlendirilebilmesi için öğrencinin engeli temel alınarak dersi veren öğretim elemanı onayı ile sınav yeri, süresi, biçimi değiştirilip uygun hale getirilebilir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-yonetmelik",
@@ -981,7 +981,7 @@
       "ne": "Ders kaydınızı Senatonun her yıl kabul ettiği akademik takvime göre yaparsınız.",
       "sure": "akademik takvimdeki kayıt süresi içinde",
       "alinti": "Ders kayıt işlemleri, her yıl Senato tarafından kabul edilen akademik takvime göre yapılır.",
-      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -991,7 +991,7 @@
       "ne": "Her yarıyıl dersleriniz, semineriniz ve teziniz için mali yükümlülüğünüzü yerine getirip Öğrenci Bilgi Sisteminden (ÖBS) ders kaydı yaptırmak zorundasınız.",
       "sure": "her yarıyıl",
       "alinti": "Öğrenciler, her yarıyıl ilgili mevzuat hükümleri kapsamında mali yükümlülüklerini yerine getirerek alacakları dersler veya yapacakları seminer ve tez gibi çalışmalar için Öğrenci Bilgi Sistemi (ÖBS) üzerinden ders kaydı yaptırmak zorundadır.",
-      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1001,7 +1001,7 @@
       "ne": "Ders kaydını akademik takvimdeki sürede yaptırmazsanız o yarıyılda/yılda derslere devam edemez, sınavlara giremez ve öğrencilik haklarından yararlanamazsınız.",
       "sonuc": "O yarıyılda/yılda derslere, sınavlara ve öğrencilik haklarına erişemezsiniz.",
       "alinti": "Akademik takvimde belirtilen sürelerde ders kaydını yaptırmayan öğrenciler, o yarıyılda/yılda derslere devam edemezler, sınavlara giremezler ve öğrencilik haklarından yararlanamazlar.",
-      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1026,7 +1026,7 @@
       "tur": "hak",
       "ne": "Ders kaydını süresinde yaptıramadıysanız haklı ve geçerli mazeretinizle kayıt yenilemeye yönetim kurulu karar verir; mazeretli geçen süre devamsızlıktan sayılır.",
       "alinti": "Süresi içinde ders kaydını yaptıramayanlardan haklı ve geçerli mazereti olan öğrencilerin, mazeretli olarak geçen sürenin devamsızlıktan sayılması şartıyla ders kayıtlarının yenilenmesine ilgili yönetim kurulu tarafından karar verilir.",
-      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1035,7 +1035,7 @@
       "tur": "sonuc",
       "ne": "Ders kaydınızı danışmanınız kontrol eder ve öğrenci bilgi sistemi üzerinden onaylar.",
       "alinti": "Ders kaydı yapan öğrencinin ders kayıt bilgileri danışman tarafından kontrol edilip, öğrenci bilgi sistemi üzerinden onaylanır.",
-      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1044,7 +1044,7 @@
       "tur": "yapmali",
       "ne": "Ders kaydınızın doğru yapılmasından birinci derecede siz sorumlusunuz.",
       "alinti": "Ders kayıt işleminden birinci derecede öğrenci sorumludur.",
-      "hucre": ["normalSure.dr", "normalSure.drl", "normalSure.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1094,7 +1094,7 @@
       "ne": "Dersin devam şartını yerine getirmezseniz Z (Devamsız) notu alır ve dersin devamından başarısız sayılırsınız.",
       "sonuc": "Dersin devamından başarısız sayılırsınız.",
       "alinti": "Z (Devamsız) harf notu, dersin devam yükümlülüğüne ilişkin şartların yerine getirilmemesi durumunda kullanılır ve Z harf notu verilen öğrenci dersin devamından başarısız sayılır.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1113,7 +1113,7 @@
       "ne": "FF ya da Z aldığınız dersi, açıldığı ilk dönemde yeniden almak zorundasınız.",
       "sure": "dersin açıldığı ilk dönemde",
       "alinti": "Bir dersten FF veya Z harf notu alan öğrenciler, bu dersi açıldığı ilk dönemde almak zorundadırlar.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1122,7 +1122,7 @@
       "tur": "hak",
       "ne": "Tekrarlayacağınız ders seçmeliyse yerine, danışmanınızın uygun bulduğu aynı kredi değerinde başka bir ders alabilirsiniz.",
       "alinti": "Tekrarlanacak seçmeli derslerin yerine danışman tarafından uygun bulunan aynı kredi değerinde başka dersler alınabilir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1141,7 +1141,7 @@
       "ne": "Sınav sonucuna itiraz ve inceleme isteği için süreniz üç iş günüdür; önceki beş iş günü değiştirilmiştir.",
       "sure": "sonucun ilanından itibaren en geç üç iş günü içinde",
       "alinti": "aynı maddenin ikinci fıkrasında yer alan “beş iş günü” ibaresi “üç iş günü” şeklinde değiştirilmiştir.",
-      "hucre": ["dersSuresi.dr", "dersSuresi.drl", "dersSuresi.yl"]
+      "hucre": ["herYariyil.dr", "herYariyil.drl", "herYariyil.yl"]
     },
     {
       "kaynak": "atauni-degisiklik-2026-04-11",
@@ -1190,7 +1190,7 @@
       "ne": "ÖBS'deki posta adresi, e-posta ve cep telefonu bilgilerinizi doğru girmeniz ve değişince güncellemeniz beklenir.",
       "sonuc": "Güncellemezseniz ya da yanlış, eksik kaydettiyseniz eski bilgilerinize yapılan tebligat size yapılmış sayılır.",
       "alinti": "posta adresleri, elektronik posta adresleri veya cep telefon numaralarında değişiklik olması durumunda bunları güncellememiş olan veya yanlış ve eksik kaydetmiş bulunan öğrenciler için mevcut bilgilerine yapılmış bilgilendirme ve tebligat kendilerine yapılmış sayılır.",
-      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -1227,7 +1227,7 @@
       "ne": "En geç danışmanınızın atanmasını izleyen dönemden başlayarak her yarıyıl tez dönemi için kayıt yaptırmak zorundasınız.",
       "sure": "en geç danışman atanmasını izleyen dönemden itibaren her yarıyıl",
       "alinti": "Öğrenci, en geç danışman atanmasını izleyen dönemden itibaren her yarıyıl tez dönemi için kayıt yaptırmak zorundadır.",
-      "hucre": ["normalSure.yl"]
+      "hucre": ["herYariyil.yl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -1237,7 +1237,7 @@
       "ne": "Derslerinizin en çok ikisini (ya da en çok 12 AKTS) lisans derslerinden seçebilirsiniz; bu dersleri lisansta almamış olmanız gerekir.",
       "sure": "en fazla iki ders veya en fazla 12 AKTS",
       "alinti": "Öğrencinin alacağı derslerin en fazla ikisi (veya en fazla 12 AKTS), lisans öğrenimi sırasında alınmamış olması kaydıyla, lisans derslerinden seçilebilir.",
-      "hucre": ["kredi.yl"]
+      "hucre": ["dersSayisi.yl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -1247,7 +1247,7 @@
       "ne": "Başka yükseköğretim kurumundan aldığınız en çok iki yüksek lisans dersi (ya da 12 AKTS), anabilim dalı önerisi ve yönetim kurulu onayıyla zorunlu krediye sayılır.",
       "sure": "en fazla iki ders veya en fazla 12 AKTS",
       "alinti": "Ayrıca enstitü ana bilim/ana sanat dalı başkanlığının önerisi ve enstitü yönetim kurulu onayı ile diğer yükseköğretim kurumlarından alınan yüksek lisans derslerinden en fazla iki ders (veya en fazla 12 AKTS) zorunlu krediye sayılır.",
-      "hucre": ["kredi.yl"]
+      "hucre": ["dersSayisi.yl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -2554,7 +2554,7 @@
       "tur": "yapamaz",
       "ne": "Tez öneriniz kabul edildiyse yatay geçiş yapamazsınız; yönetmelik bunu yalnız doktora tez önerisi için söyler, bu metin ayrım yapmaz.",
       "alinti": "Tez önerisi kabul edilmiş olan öğrenciler yatay geçiş yapamazlar.",
-      "hucre": ["dersSuresi.yl", "azamiSure.dr", "azamiSure.drl"]
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -2574,7 +2574,7 @@
       "ne": "Yatay geçiş için en az bir yarıyılı bitirmiş, azami sürenin yarısını doldurmamış, disiplin cezası almamış ve geçişe kadarki derslerin tümünü başarmış olmanız gerekir; hepsi aranır.",
       "kime": "Yatay geçiş yapmak isteyenler",
       "alinti": "en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü başarmış",
-      "hucre": ["dersSuresi.yl", "azamiSure.dr", "azamiSure.drl"]
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",
@@ -2595,7 +2595,7 @@
       "sure": "en geç ders kayıtlarından on gün öncesine kadar",
       "kime": "Yatay geçiş yapmak isteyenler",
       "alinti": "Yatay geçiş için başvuruların en geç ders kayıtlarından on gün öncesine kadar ilgili enstitü müdürlüklerine yapılması gerekir.",
-      "gosterilmiyor": "hücresi yok: başka programa yatay geçişin koşulu; bu ekran kayıtlı olunan programın kurallarını gösterir"
+      "hucre": ["normalSure.yl", "normalSure.dr", "normalSure.drl"]
     },
     {
       "kaynak": "atauni-uygulama-esaslari",

@@ -955,8 +955,8 @@
         "Başarısız olduğunuz aşama için bir sonraki yarıyılda yeniden sınava alınırsınız.",
         "Ortalamanız 3,00’ın altındaysa danışmanınızın uygun gördüğü dersleri almalısınız; bu sırada geçen süre azami sürenizden sayılır.",
         "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız sınava giriş için ders ve ortalama koşulu uygulanmaz.",
-        "Sınavı geçseniz de jüri, toplam ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa bu dersleri başarmak zorundasınız.",
-        "Bu ek derslerin notu genel not ortalamanıza dahil edilmez."
+        "Sınavı geçseniz de jüri, ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa başarmalısınız, notu ortalamanıza katılmaz.",
+        "Geçme ölçütünü doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun."
       ],
       "dayanaklar": [
         {
@@ -1013,6 +1013,11 @@
           "kaynak": "gazi-yonetmelik",
           "madde": "31/6",
           "alinti": "(6) Doktora yeterlik sınavı jürisi, sınavı başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam ders kredisinin 1/3’ünü geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Doktora yeterlik komitesi tarafından onaylanan bu dersler, ana bilim/bilim dalı başkanlığı aracılığıyla ilgili enstitüye iletilir. Öğrenci aldığı dersleri başarmak zorundadır. Jüri önerisi ile alınan derslerin başarı notu AGNO’ya dâhil edilmez."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/5",
+          "alinti": "Sınavların formatı, ağırlıkları, başarı kriterleri ve notların hesaplanması doktora yeterlik komitesi tarafından belirlenir."
         }
       ]
     },
@@ -1027,8 +1032,8 @@
         "Başarısız olduğunuz aşama için bir sonraki yarıyılda yeniden sınava alınırsınız.",
         "Ortalamanız 3,00’ın altındaysa danışmanınızın uygun gördüğü dersleri almalısınız; bu sırada geçen süre azami sürenizden sayılır.",
         "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız sınava giriş için ders ve ortalama koşulu uygulanmaz.",
-        "Sınavı geçseniz de jüri, toplam ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa bu dersleri başarmak zorundasınız.",
-        "Bu ek derslerin notu genel not ortalamanıza dahil edilmez."
+        "Sınavı geçseniz de jüri, ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa başarmalısınız, notu ortalamanıza katılmaz.",
+        "Geçme ölçütünü doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun."
       ],
       "dayanaklar": [
         {
@@ -1085,6 +1090,11 @@
           "kaynak": "gazi-yonetmelik",
           "madde": "31/6",
           "alinti": "(6) Doktora yeterlik sınavı jürisi, sınavı başaran bir öğrencinin, ders yükünü tamamlamış olsa bile, toplam ders kredisinin 1/3’ünü geçmemek şartıyla fazladan ders/dersler almasını isteyebilir. Doktora yeterlik komitesi tarafından onaylanan bu dersler, ana bilim/bilim dalı başkanlığı aracılığıyla ilgili enstitüye iletilir. Öğrenci aldığı dersleri başarmak zorundadır. Jüri önerisi ile alınan derslerin başarı notu AGNO’ya dâhil edilmez."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "31/5",
+          "alinti": "Sınavların formatı, ağırlıkları, başarı kriterleri ve notların hesaplanması doktora yeterlik komitesi tarafından belirlenir."
         }
       ]
     },
@@ -1197,7 +1207,8 @@
         "Tezinizi Senatonun onayladığı tez yazım kurallarına uygun yazmalısınız.",
         "Tezinizin sonuçlanması için enstitüye en az üç başarılı tez izleme komitesi raporu sunulmuş olmalıdır.",
         "Enstitü tezinizin intihal raporunu alıp danışmanınıza ve jüriye gönderir; gerçek intihal saptanırsa tez karar için enstitü yönetim kuruluna gider.",
-        "Savunmada tezinizi sunar, ardından soruları yanıtlarsınız; savunma öğretim elemanlarına, lisansüstü öğrencilere ve alan uzmanlarına açıktır."
+        "Savunmada tezinizi sunar, ardından soruları yanıtlarsınız; savunma öğretim elemanlarına, lisansüstü öğrencilere ve alan uzmanlarına açıktır.",
+        "Jürinizin kurulması için yayın şartını da sağlamalısınız; kime uygulandığı ve ayrıntısı yayın şartı kartındadır."
       ],
       "dayanaklar": [
         {
@@ -1229,6 +1240,11 @@
           "kaynak": "gazi-yonetmelik",
           "madde": "34/6",
           "alinti": "Tez savunma sınavı, tez çalışmasının sunulması ve bunu izleyen soru-cevap bölümünden oluşur. Tez savunma sınavı, öğretim elemanları, lisansüstü öğrenciler ve alanın uzmanlarından oluşan dinleyicilerin katılımına açık ortamlarda gerçekleştirilir."
+        },
+        {
+          "kaynak": "gazi-yonetmelik",
+          "madde": "34/2",
+          "alinti": "en az bir ulusal ya da uluslararası hakemli bir dergide yayıma kabul edilmiş/yayımlanmış bir bilimsel makale, patent ya da faydalı model hazırlama şartlarından birini yerine getirdiğini"
         }
       ]
     },
