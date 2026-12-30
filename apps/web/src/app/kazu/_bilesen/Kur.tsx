@@ -29,6 +29,7 @@ import {
   listede,
 } from './kurum.ts';
 import { UniversiteSec, useKurumPaketi } from './KurumSec.tsx';
+import { yariyilSoylendi } from './yariyil-gunu.ts';
 import { kurOku, kurSakla } from './kur-kaydi.ts';
 
 export interface KurCevabi {
@@ -207,6 +208,7 @@ export function Kur({
   const bitir = () => {
     if (!c.duzey || !c.yariyil) return;
     kurumYaz(c.kurum);
+    yariyilSoylendi(c.yariyil);
     onKur({
       duzey: c.duzey,
       yariyil: c.yariyil,

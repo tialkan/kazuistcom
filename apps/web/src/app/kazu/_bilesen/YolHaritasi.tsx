@@ -86,7 +86,6 @@ import { KazuYuzu } from './KazuYuzu.tsx';
 import { Kur, type KurCevabi } from './Kur.tsx';
 import { KurumSaglayici, useKurum } from './KurumBaglami.tsx';
 import { SureIsi, YariyilSorusu } from './KararKartlari.tsx';
-import { yariyilSoylendi } from './yariyil-gunu.ts';
 import { AsamaninKurallari, KARARIN_KURALI, KurumKarti, KurumSayfasi } from './KurumKurallari.tsx';
 import { KuralIsi } from './Kural.tsx';
 import { OradaAc } from './OradaAc.tsx';
@@ -252,7 +251,6 @@ export function YolHaritasi({
     const oldu = sakla(son.current);
     setKayitHatasi(!oldu && !yerel.eski);
     if (oldu) kurSil();
-    yariyilSoylendi(son.current.yariyil);
   }, [kurulum, yerel]);
   const [kurNo, setKurNo] = useState(0);
   /** The question the change of the programme opens on, when a button of the map named one. */
@@ -401,7 +399,6 @@ export function YolHaritasi({
               }}
               onKur={(c) => {
                 guncelle(kur(son.current, c.duzey, c.yariyil, c.bitenler, c));
-                yariyilSoylendi(c.yariyil);
                 formuKapat();
               }}
             />
@@ -567,7 +564,11 @@ function Harita({
           y={y}
           guncelle={guncelle}
           onKarar={() => git({ t: 'soru', asama: 'sonrasi', soru: 'karar' })}
-          onSonraki={(yeni) => git({ t: 'liste', asama: simdiki(yeni)?.id ?? 'sonrasi' })}
+          onSonraki={(yeni) => {
+            const sonraki = simdiki(yeni);
+            // With nothing left, the first screen says that the way is finished.
+            git(sonraki ? { t: 'liste', asama: sonraki.id } : { t: 'harita' });
+          }}
           onAsama={(id) => git({ t: 'liste', asama: id })}
           onDuzeltme={() => duzeltmeye(true)}
           onEnstitu={yollar.enstituye}

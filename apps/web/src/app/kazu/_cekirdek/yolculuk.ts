@@ -228,13 +228,13 @@ function veriGecildi(y: Yolculuk): boolean {
 
 /**
  * There is a text somebody can ask changes of: the student is at the proposal or has passed it. Before that the button is
- * a word a beginner cannot place, and with everything done it has nothing to stand for.
+ * a word a beginner cannot place, and with everything done or the thesis rejected it has nothing to stand for.
  */
 export function duzeltmeGelir(y: Yolculuk): boolean {
   const sira = ASAMALAR[y.duzey].map((a) => a.id);
   const metinli = sira.slice(sira.indexOf('oneri')).filter((id) => id !== 'dersler');
   const s = simdiki(y);
-  return !!s && metinli.some((id) => id === s.id || y.tamam[id]);
+  return !!s && juriDurumu(y) !== 'ret' && metinli.some((id) => id === s.id || y.tamam[id]);
 }
 
 /** A finished stage. The last one is finished by a thesis that was accepted and by nothing else, whatever was ticked. */

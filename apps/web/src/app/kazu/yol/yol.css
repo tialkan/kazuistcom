@@ -739,14 +739,18 @@ a.yol-konu-bul {
 .yol-yariyil p {
   margin: 0 0 8px;
 }
-.yol-son-gun {
+p.yol-son-gun {
+  margin-bottom: 12px;
   font-weight: 600;
 }
 .yol-hazir-soru {
-  margin: 0 0 12px;
+  margin: 12px 0;
   padding: 10px 14px;
   border-left: 4px solid var(--kz-color-border);
   background: var(--kz-color-surface-muted);
+}
+.yol-ret > .kazu-ikincil {
+  margin: 12px 0;
 }
 .yol-ret h3 {
   margin: 16px 0 4px;

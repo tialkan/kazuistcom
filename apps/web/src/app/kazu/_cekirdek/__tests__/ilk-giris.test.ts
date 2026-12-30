@@ -110,7 +110,8 @@ describe('what a beginner cannot place yet', () => {
     expect(duzeltmeGelir(kur(null, 'dr', 2, ['danisman', 'konu']))).toBe(false);
     expect(duzeltmeGelir(kur(null, 'dr', 5, ['danisman', 'konu', 'dersler', 'yeterlik']))).toBe(true);
     const hepsi = asamalar('yl').map((a) => a.id);
-    expect(duzeltmeGelir(savunmaKarariYaz(kur(null, 'yl', 6, hepsi), 'kabul'))).toBe(false);
+    for (const k of ['kabul', 'ret'] as const)
+      expect(duzeltmeGelir(savunmaKarariYaz(kur(null, 'yl', 6, hepsi), k)), k).toBe(false);
   });
   it('nor is there a monthly meeting', () => {
     expect(donemIsleri(YL)).not.toContain('gorusme');
