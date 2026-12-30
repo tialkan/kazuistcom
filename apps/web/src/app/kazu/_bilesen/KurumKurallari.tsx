@@ -10,6 +10,7 @@ import {
   eskidi,
   haritaKurallari,
   HER_YARIYIL,
+  donemGecisi,
   herYariyil,
   kapaliKonu,
   kayitSinirlari,
@@ -27,6 +28,7 @@ import {
 } from '../_cekirdek/kurum-kurallari.ts';
 import {
   juriDurumu,
+  metinMaddeleri,
   simdiki,
   type AsamaId,
   type Duzey,
@@ -83,8 +85,8 @@ const sayisi = (g: KuralGorunumu) =>
 export function ayrimSozu(g: KuralGorunumu): string | null {
   const ayrilan = g.degerler.filter((d) => d.uygulanir);
   if (!ayrilan.length) return null;
-  // The student has answered, and what is left is one text: whom it is for stands on it.
-  if (g.uygulanmayan?.length && g.degerler.length === 1 && !g.eksikler.length) return null;
+  // The student has answered: whom each text left is for stands on it.
+  if (g.kayitBelli) return null;
   // Different subjects that hold together, some of them not for everybody.
   if (g.alan === HER_YARIYIL && ayrilan.length < g.degerler.length) return K.kosulluKonu;
   const turler = ayrimlari([
@@ -163,7 +165,7 @@ interface SozOzellikleri {
 
 /** The first conditions in sight, the others one tap away. How many those are is said: without them the rule is incomplete. */
 function Kosullar({ d, kisa, tezde }: { d: Deger; kisa: boolean; tezde: boolean }) {
-  const { acik, kalan } = kosulBol(d, kisa, tezde);
+  const { acik, kalan, son } = kosulBol(d, kisa, tezde);
   const maddeler = (l: readonly string[]) => (
     <ul className="kural__ozet">
       {l.map((x, i) => (
@@ -187,6 +189,7 @@ function Kosullar({ d, kisa, tezde }: { d: Deger; kisa: boolean; tezde: boolean 
           {maddeler(kalan)}
         </details>
       ) : null}
+      {son.length ? maddeler(son) : null}
     </>
   );
 }
@@ -282,6 +285,7 @@ export function Kural({
   const ulusal =
     'ulusal' in A && g.ulusal ? { metin: doldur(A.ulusal, { n: g.ulusal[0] }), m: g.ulusal[1] } : null;
   const ayrim = ayrimSozu(g);
+  const gecis = donemGecisi(g);
   const surekli = g.alan === HER_YARIYIL;
   const tezde = dersBitti && g.alan === 'azamiSure';
   const metinler = (l: readonly Deger[]) =>
@@ -300,6 +304,11 @@ export function Kural({
   return (
     <div className="kural">
       {ayrim ? <p>{ayrim}</p> : null}
+      {gecis ? (
+        <p>
+          <strong>{doldur(K.donemGecisi, { donem: gecis })}</strong>
+        </p>
+      ) : null}
       {metinler(g.degerler.filter((d) => !kapali.includes(d)))}
       {kapali.length ? (
         <details>
@@ -351,12 +360,11 @@ export function Kural({
   );
 }
 
+const sinirTuru = (sinir: string) =>
+  sinir.includes(' ') ? 'donem' : /^\d{4}-\d{2}-\d{2}$/.test(sinir) ? 'gun' : 'yil';
 const kayitAdi = (sinir: string, yon: 'once' | 'sonra') => {
-  const S = K.kayitSor;
-  const gunMu = sinir.length === 10 && !sinir.includes(' ');
-  return doldur((gunMu ? S.gun : sinir.includes(' ') ? S.donem : S.yil)[yon], {
-    sinir: gunMu ? gun(sinir) : sinir,
-  });
+  const tur = sinirTuru(sinir);
+  return doldur(K.kayitSor[tur][yon], { sinir: tur === 'gun' ? gun(sinir) : sinir });
 };
 /**
  * "When did you enrol?", asked once where the texts part the students by a date. The answer stays in this browser with
@@ -372,6 +380,7 @@ function KayitSorusu({ kurallar }: { kurallar: readonly KuralGorunumu[] }) {
   const gorunen = hepsi.filter((x) => kurum.kayit?.[x] || x === ilkAcik);
   return gorunen.map((sinir) => {
     const c = kurum.kayit?.[sinir];
+    const soru = doldur(S.soru, { once: kayitAdi(sinir, 'once') });
     const yaz = (v: KayitCevabi | null) => {
       sec(kayitla(kurum, sinir, v));
       document.getElementById(`${no}-${sinir}`)?.focus();
@@ -383,7 +392,7 @@ function KayitSorusu({ kurallar }: { kurallar: readonly KuralGorunumu[] }) {
         className="kurum-kayit"
         role="group"
         tabIndex={-1}
-        aria-label={S.soru}
+        aria-label={soru}
       >
         {c ? (
           <p>
@@ -395,12 +404,12 @@ function KayitSorusu({ kurallar }: { kurallar: readonly KuralGorunumu[] }) {
         ) : (
           <>
             <p>
-              <strong>{S.soru}</strong> {S.neden}
+              <strong>{soru}</strong> {S.neden}
             </p>
             <p className="kazu-sor__eylem">
               {(['once', 'sonra'] as const).map((yon) => (
                 <button key={yon} type="button" className="kazu-ikincil" onClick={() => yaz(yon)}>
-                  {kayitAdi(sinir, yon)}
+                  {yon === 'once' ? S.onceKisa : S.sonraKisa[sinirTuru(sinir)]}
                 </button>
               ))}
               <button type="button" className="kazu-metin-dugme" onClick={() => yaz('emin-degil')}>
@@ -487,10 +496,11 @@ export function KurumKarti({
           <p>
             <strong>{kurum.ad}</strong>
           </p>
+          {/* Before the notes: a question below the first screen is not seen. */}
+          {paket ? <KayitSorusu kurallar={[...kurallar, ...(surekli ? [surekli] : [])]} /> : null}
           <Uyarilar duzey={y.duzey} haritada />
           {paket ? (
             <>
-              <KayitSorusu kurallar={[...kurallar, ...(surekli ? [surekli] : [])]} />
               <IlisikNe kurallar={kurallar} />
               <div className="yol-kartlar">
                 {kurallar.map((g) => {
@@ -599,9 +609,16 @@ export function AsamaninKurallari({
       <Uyarilar duzey={d} kisa />
       <KayitSorusu kurallar={kurallar} />
       <IlisikNe kurallar={kurallar} />
+      {/* What was decided comes first; the university's own text is about a correction and what follows after it. */}
+      {juri === 'ret' && ulusalGecerli(bilgi.tur) ? (
+        <p>
+          <strong>{doldur(K.ulusal, { madde: metinMaddeleri(d).ret })}</strong> {K.retNe}{' '}
+          <Dis href={YONETMELIK}>{K.ulusalKaynak}</Dis>
+        </p>
+      ) : null}
       {kurallar.map((g) => (
         <div key={g.alan}>
-          <h3>{K.alan[g.alan].ad}</h3>
+          <h3>{juri === 'ret' ? K.retteDuzeltme : K.alan[g.alan].ad}</h3>
           <Kural g={g} u={bilgi.u} dersBitti={!!y.tamam.dersler} />
         </div>
       ))}

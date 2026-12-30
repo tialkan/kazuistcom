@@ -13,3 +13,11 @@ Kimden: tez-danismani (dal tez-danismani/yuruyus-3). Kime: hukuk-uyum. Durum: a�
 
 `content/hukuki/tr/cerezler.md`: `kazu.kurum.v1` satırına kayıt tarihi cevabı, `kazu.yol.v1` satırına kabul edilen savunmanın tarihi
 eklendi. `docs/kvkk/envanter.md` satır 32 de öyle. İkisi de onay bekler.
+
+Ek (dal tez-danismani/kucukler), aynı dosyada:
+
+- `kurum.retNe`, `kurum.retteDuzeltme`: ret kartının ilk cümlesi ve üniversite metninin başlığı.
+- `kurum.donemGecisi`: "... başladıysa alttaki metne bakın."
+- `kurum.kayitSor.soru`, `neden`, `onceKisa`, `sonraKisa`: soru sınır tarihini kendisi söyler, düğmeler kısaldı.
+- `asama.izinler.is.{2,onamBilgi,onamVeli,onamKayit}`, `alan.kurul`, `izin.meb.baslik`: 142 sözcüklük ekran kısaldı. "Açık rıza olmadan toplanan veriyi
+  yayımlamak etik ihlaldir" ve "Bakanlığın okul ya da kurumu" anlamı koruyor mu?

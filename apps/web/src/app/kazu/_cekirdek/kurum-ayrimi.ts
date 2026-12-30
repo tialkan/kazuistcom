@@ -51,6 +51,17 @@ export function kayitSiniri(kime: string): { sinir: string; yon: KayitYonu } | n
   return y ? { sinir: [y[1], y[2]?.toLocaleLowerCase('tr-TR')].filter(Boolean).join(' '), yon } : null;
 }
 
+/**
+ * A term with which a text ends or begins for everybody, as the data name it. The day a term begins is in no text that
+ * was read, so none is made up: the student says whether it has begun.
+ */
+export function donemSiniri(kime: string): { sinir: string; yon: KayitYonu } | null {
+  const [tur, ...baska] = ayrimTurleri(kime);
+  const y = /^(\d{4}-\d{4} (?:güz|bahar) yarıyılı) (başlayana kadar|başından itibaren) /u.exec(kime);
+  if (tur !== 'donem' || baska.length || !y?.[1]) return null;
+  return { sinir: y[1], yon: y[2] === 'başlayana kadar' ? 'once' : 'sonra' };
+}
+
 /** A condition that ends the enrolment. */
 const KESEN = /ilişi[kğ]|kaydınız silin/iu;
 const HAZIRLIK =

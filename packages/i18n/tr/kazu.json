@@ -802,8 +802,8 @@
           },
           "kurul": {
             "soru": "Hangi kurula başvuracaksınız?",
-            "neden": "Yetkili kurul üniversiteye ve alana göre değişir.",
-            "bitis": "Başvurulacak yerin tam adını yazdığınızda biter."
+            "neden": "Kurul üniversiteye ve alana göre değişir.",
+            "bitis": "Adını yazınca biter."
           },
           "basvuru": {
             "soru": "Başvurunuzu yaptınız mı?",
@@ -1158,7 +1158,7 @@
         "yayin": "Aşama tamamlandı olarak işaretlendi. Enstitünüz yayımlanmış kaynak için de bir belge istiyor mu, danışmanınıza sorun. Veri kaynağınız değişirse buraya dönüp cevabınızı değiştirin."
       },
       "meb": {
-        "baslik": "Millî Eğitim Bakanlığına bağlı okul ya da kurumda çalışacaksanız",
+        "baslik": "Millî Eğitim Bakanlığının okul ya da kurumunda çalışacaksanız",
         "ne": "Etik kurul onayından ayrı olarak Bakanlığın uygulama izni gerekir. Kuralları Bakanlığın Araştırma Uygulama İzinleri Yönergesi koyar:",
         "liste": {
           "1": "Başvuru yalnız Bakanlığın çevrim içi sisteminden yapılır (m. 5/1). Etik kurul onayı ve enstitünüzün onayladığı tez önerisi başvuruya eklenir (m. 6/2 ve 7/1).",
@@ -1487,13 +1487,13 @@
         "is": {
           "arac": "Veri toplama aracınızın (anket, test, görüşme soruları, kayıt formu) son hâli hazır mı? Uzman görüşünü ve düzeltmeleri başvurudan önce bitirin; onaydan sonra aracı kendiliğinizden değiştiremezsiniz. Deneme uygulaması yapacaksanız bunun için de izin gerekip gerekmediğini denemeden önce kurula sorun.",
           "1": "Kimden ya da nereden, hangi araçla veri alacağınızı yazın.",
-          "2": "Danışmanınıza ve enstitünüze sorun: hangi kurula ya da kuruma başvurulur, onay tez önerisinden önce mi istenir?",
+          "2": "Danışmanınıza ve enstitünüze sorun: nereye başvurulur, onay öneriden önce mi?",
           "3": "Başvuruyu yapın ve tarihini yazın.",
           "4": "İzin gecikirse izleyeceğiniz ikinci yolu yazın.",
           "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın. Birden çok izin varsa son gelenin tarihini, hepsinin sayısını yazın.",
-          "onamBilgi": "Katılımcı bilgilendirme ve onam metnini hazırlayın. Anket ve tutum araştırmasında açık rıza alınmadan toplanan veriyi yayımlamak etik ihlaldir; görüşme, gözlem ve testte ne istendiğini kurula sorun.",
-          "onamVeli": "Reşit olmayan katılımcı varsa veli onamını hazırlayın, çocuğun kendi onayını kurula sorun. Yoksa işaretleyip geçin.",
-          "onamKayit": "Ses ya da görüntü kaydı alacaksanız ayrı kayıt onayı hazırlayın. Almayacaksanız işaretleyip geçin.",
+          "onamBilgi": "Bilgilendirme ve onam metnini hazırlayın. Anket ve tutum araştırmasında açık rıza olmadan toplanan veriyi yayımlamak etik ihlaldir; görüşme, gözlem ve testte gerekeni kurula sorun.",
+          "onamVeli": "Reşit olmayan katılımcı varsa veli onamını hazırlayın, çocuğun kendi onayını kurula sorun. Yoksa işaretleyin.",
+          "onamKayit": "Ses ya da görüntü kaydı için ayrı onay hazırlayın. Yoksa işaretleyin.",
           "hepsi": "Gereken bütün izinler yazılı geldi: çalışmanıza göre etik kurul onayı, araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni, Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni."
         },
         "alan": {
@@ -1502,8 +1502,7 @@
             "ipucu": "Kaç kişi, hangi grup, anket mi görüşme mi? Katılımcı adı yazmayın."
           },
           "kurul": {
-            "etiket": "Hangi kurula ya da kuruma başvuruyorsunuz?",
-            "ipucu": "Kurulun ya da kurumun tam adı."
+            "etiket": "Kurulun ya da kurumun tam adı"
           },
           "basvuru": {
             "etiket": "Başvuru tarihi"
@@ -2150,8 +2149,8 @@
         "kisi": "aşağıda yazan kişisel durumunuza"
       },
       "kayitSor": {
-        "soru": "Programınıza ne zaman kaydoldunuz?",
-        "neden": "Üniversitenizin metni öğrencileri bu tarihe göre ayırıyor. Bir kez seçin, bütün kurallarda size uygulanan metni açık gösterelim.",
+        "soru": "Programınıza {once} mi kaydoldunuz?",
+        "neden": "Size uygulanan metin buna göre değişir.",
         "gun": {
           "once": "{sinir} tarihinden önce",
           "sonra": "{sinir} tarihinde ya da sonra"
@@ -2167,7 +2166,13 @@
         "emin": "Emin değilim",
         "cevap": "Kaydolduğunuz tarih: {cevap}.",
         "eminCevap": "Kaydolduğunuz tarihten emin değilsiniz. Bu yüzden iki metni de gösteriyoruz; hangisinin size uygulandığını enstitünüze sorun.",
-        "degistir": "Kayıt tarihimi değiştir"
+        "degistir": "Kayıt tarihimi değiştir",
+        "onceKisa": "Önce",
+        "sonraKisa": {
+          "gun": "O gün ya da sonra",
+          "yil": "O yıl ya da sonra",
+          "donem": "O dönem ya da sonra"
+        }
       },
       "uygulanmayan": "Size uygulanmayan metin ({n})",
       "dersKonulari": "Ders ve sınav kuralları ({n})",
@@ -2176,7 +2181,10 @@
       "yedekte": {
         "yok": "Üniversite seçimi yedekte yoktur. Üniversitenizi yeniden seçin.",
         "baska": "Üniversite seçimi yedekte yoktur; bu tarayıcıda {ad} seçili duruyor. Sizinki bu değilse üniversitenizi yeniden seçin."
-      }
+      },
+      "donemGecisi": "{donem} başladıysa alttaki metne bakın.",
+      "retNe": "Tezi reddedilen öğrencinin programla ilişiği kesilir.",
+      "retteDuzeltme": "Düzeltme kararı da aldıysanız"
     },
     "konulu": {
       "is": "Konunuzu, sorunuzu ve elinizdeki kaynağı danışman adayına götürecek biçimde birkaç cümleyle yazın."

@@ -611,8 +611,9 @@ test('Hacettepe: a rule that changes with a term is not said to go by the date o
   const sure = kural(page, 'En uzun süre');
   await sure.locator('summary').first().click();
   await expect(sure).toContainText('Bu kural belli bir tarihte bütün öğrenciler için değişiyor');
+  await expect(sure).toContainText('2026-2027 bahar yarıyılı başladıysa alttaki metne bakın.');
   await expect(sure).toContainText('2026-2027 bahar yarıyılı başlayana kadar tüm öğrenciler.');
-  await expect(kart(page)).not.toContainText('Programınıza ne zaman kaydoldunuz?');
+  await expect(kart(page)).not.toContainText('önce mi kaydoldunuz?');
   await hepsi(page);
   for (const s of await kart(page).locator('.kural > p:first-child').allTextContents())
     if (s.includes('kaydolduğunuz tarihe')) expect(s).toContain('yeterlik sınavına');
@@ -624,12 +625,16 @@ test('Dokuz Eylül: the date of enrolment is asked once, holds for every rule an
   page,
 }) => {
   const u = await kurulu(page, 'deu', dersli);
-  const soru = kart(page).getByRole('group', { name: 'Programınıza ne zaman kaydoldunuz?' });
+  const soru = kart(page).getByRole('group', { name: /^Programınıza .* önce mi kaydoldunuz\?$/ });
   await expect(soru).toHaveCount(1);
   const sure = kural(page, 'En uzun süre');
   await expect(sure.locator('summary').first()).toContainText('2 metin');
-  await soru.getByRole('button', { name: '7 Ekim 2026 tarihinden önce' }).click();
+  // On the first screen of a phone.
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const x of await soru.getByRole('button').all()) await expect(x).toBeInViewport({ ratio: 1 });
+  await soru.getByRole('button', { name: 'Önce', exact: true }).click();
   await expect(soru).toBeFocused();
+  await expect(page.locator('.kazu-yol')).not.toContainText('kaydolduğunuz tarihe göre');
   await temiz(page, 'answered');
   await sure.locator('summary').first().click();
   const baska = sure.locator('details').filter({ hasText: 'Size uygulanmayan metin (1)' });
@@ -678,7 +683,7 @@ test('Dokuz Eylül: the date of enrolment is asked once, holds for every rule an
 
 test('Selçuk: a second date of enrolment is asked about after the first', async ({ page }) => {
   await kurulu(page, 'selcuk', { ...dersli, duzey: 'dr' });
-  const soru = kart(page).getByRole('group', { name: 'Programınıza ne zaman kaydoldunuz?' });
+  const soru = kart(page).getByRole('group', { name: /^Programınıza .* önce mi kaydoldunuz\?$/ });
   await expect(soru).toHaveCount(1);
   await soru.getByRole('button', { name: 'Emin değilim' }).click();
   await expect(soru).toHaveCount(2);

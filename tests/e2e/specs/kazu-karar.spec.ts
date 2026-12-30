@@ -294,6 +294,26 @@ test('a university with thirty days: the shorter limit is said, and why', async 
   await expect(simdi(page).locator('.yol-son-gun')).toContainText(/14 Şubat 2027.*15 Şubat 2027.*daha kısa/);
 });
 
+test('a last day that is behind comes before the question about the semester', async ({ page }) => {
+  await sabit(page, '2027-04-10');
+  const y = savundu('yl', {
+    alanlar: { 'sonrasi.karar': 'duzeltme', 'sonrasi.yenidenAcildi': 'duzeltme' },
+    duzeltmeTarihi: '2026-12-20',
+  });
+  const tamam = Object.fromEntries(
+    Object.entries(y.tamam).filter(([id]) => id !== 'teslim' && id !== 'savunma'),
+  );
+  await ac(page, { ...y, tamam }, '2026-10-10');
+  const soru = simdi(page).getByText(/^Hâlâ \d+\. yarıyılda/);
+  await expect(soru.first()).toBeVisible();
+  const sure = await simdi(page)
+    .getByText(/süreniz dolmuş/)
+    .first()
+    .boundingBox();
+  const yariyil = await soru.first().boundingBox();
+  expect((sure?.y ?? NaN) + (sure?.height ?? NaN)).toBeLessThanOrEqual(yariyil?.y ?? NaN);
+});
+
 test('the time for the correction is behind: defended or not is the first job', async ({ page }, info) => {
   await sabit(page, '2027-04-10');
   const y = savundu('yl', {
@@ -346,6 +366,8 @@ test('a decision at a university whose rules were read, and at one the national 
     .first();
   await expect(retKurali).not.toHaveAttribute('open', '');
   await retKurali.locator('summary').first().click();
+  await expect(retKurali.locator('strong').first()).toContainText('Ulusal yönetmelik (m. 9/7)');
+  await expect(retKurali.locator('h3')).toHaveText('Düzeltme kararı da aldıysanız');
   const kural = page.locator('.yol-soru details').filter({ hasText: 'Üniversitenizin kuralı' }).first();
   await expect(retKurali).toContainText(/ilişi/i);
   // The article of the university's own text stands beside the national one.

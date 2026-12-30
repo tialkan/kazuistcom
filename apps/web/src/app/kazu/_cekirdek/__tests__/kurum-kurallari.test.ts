@@ -171,15 +171,15 @@ describe('the conditions seen at first sight', () => {
   const kosullar = ['A', 'B', 'C'];
   it('are those the data put first, on the map and at the question', () => {
     for (const kisa of [true, false]) {
-      expect(kosulBol({ kosullar, oncelikli: 2 }, kisa)).toEqual({ acik: ['A', 'B'], kalan: ['C'] });
-      expect(kosulBol({ kosullar, oncelikli: 0 }, kisa)).toEqual({ acik: [], kalan: kosullar });
-      expect(kosulBol({ kosullar, oncelikli: 5 }, kisa)).toEqual({ acik: kosullar, kalan: [] });
-      expect(kosulBol({}, kisa)).toEqual({ acik: [], kalan: [] });
+      expect(kosulBol({ kosullar, oncelikli: 2 }, kisa)).toEqual({ acik: ['A', 'B'], kalan: ['C'], son: [] });
+      expect(kosulBol({ kosullar, oncelikli: 0 }, kisa)).toEqual({ acik: [], kalan: kosullar, son: [] });
+      expect(kosulBol({ kosullar, oncelikli: 5 }, kisa)).toEqual({ acik: kosullar, kalan: [], son: [] });
+      expect(kosulBol({}, kisa)).toEqual({ acik: [], kalan: [], son: [] });
     }
   });
   it('are all or none while the data do not say', () => {
-    expect(kosulBol({ kosullar }, false)).toEqual({ acik: kosullar, kalan: [] });
-    expect(kosulBol({ kosullar }, true)).toEqual({ acik: [], kalan: kosullar });
+    expect(kosulBol({ kosullar }, false)).toEqual({ acik: kosullar, kalan: [], son: [] });
+    expect(kosulBol({ kosullar }, true)).toEqual({ acik: [], kalan: kosullar, son: [] });
   });
 });
 

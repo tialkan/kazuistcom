@@ -681,6 +681,16 @@ function Harita({
       {soruBasligi(is)}
     </button>
   ) : null;
+  /** A day that is behind comes before everything else on the card. */
+  const gecti = !!kararSon?.gecti;
+  const yariyilSorusu = (
+    <YariyilSorusu
+      y={y}
+      guncelle={guncelle}
+      onBaska={() => git({ t: 'program' })}
+      onCevap={(m) => git({ t: 'harita' }, { mesaj: m })}
+    />
+  );
   return (
     <>
       <p role="status" className="yol-bildirim">
@@ -691,12 +701,7 @@ function Harita({
         <h2 id={BASLIK} tabIndex={-1}>
           {Y.simdi}
         </h2>
-        <YariyilSorusu
-          y={y}
-          guncelle={guncelle}
-          onBaska={() => git({ t: 'program' })}
-          onCevap={(m) => git({ t: 'harita' }, { mesaj: m })}
-        />
+        {gecti ? null : yariyilSorusu}
         {kararSon && !gecen ? <p className="yol-son-gun">{kararSon.metin}</p> : null}
         {savunmaGunuYok ? (
           <p className="yol-son-gun">
@@ -938,6 +943,7 @@ function Harita({
             </button>
           ) : null}
         </p>
+        {gecti ? yariyilSorusu : null}
       </section>
       {juri === 'ret' ? null : <Serit y={y} />}
       <KurumKarti y={y} simdi={simdi?.id ?? null} git={git} />
