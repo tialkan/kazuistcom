@@ -297,9 +297,9 @@ test('without an institute the student is told which institutes have a rule of t
 });
 
 test('a number the student reads is in a quote of its record', () => {
-  const v = structuredClone(
-    (KURALLAR.marmara!.alanlar.juri.dr as Extract<Hucre, { durum: 'var' }>).degerler[0]!,
-  );
+  const juri = KURALLAR.marmara?.alanlar.juri.dr;
+  assert.ok(juri?.durum === 'var' && juri.degerler[0]);
+  const v = structuredClone(juri.degerler[0]);
   assert.deepEqual(degerHatalari(v), []);
   v.kosullar = [...(v.kosullar ?? []), 'Bir dersten en az 85 puan almalısınız.'];
   assert.match(degerHatalari(v).join(), /85 is in no quote/);
