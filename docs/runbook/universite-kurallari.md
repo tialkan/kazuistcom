@@ -30,9 +30,17 @@ resmî adres alınır; öğrencinin adı, numarası ve durumu depoya, PR'a ya da
    | Metin iki anlama geliyor | Hücre `belirsiz`; iki okumayı da söyle, enstitüye sorulacak soruyu yaz |
    | Cümle doğru | Değişiklik yok; hangi maddeye dayandığı bildirene yazılır |
 
-4. **Geri çek.** `eval/kurum/kararlar.json` içinde `<id>` altına `"<alan>.<düzey>": { "hucre": { "durum": "belirsiz", "neden": "..." } }` yaz.
-   `neden` öğrencinin okuyacağı cümledir: neyin açık olmadığını ve kime soracağını söyler. `birlestir.ts` artık kullanılmayan özet, sıra
-   ve envanter bağlarını adıyla sayar; onlar da kaldırılır ya da `gosterilmiyor` nedeni alır. Aynı kural öbür düzeyde ve başka hücrede de aranır.
+4. **Geri çek.** Önce daralt: yanlış olan tek cümleyse yalnız o cümle çıkarılır, hücre durur. Bütün hücre çekilecekse, 30.12.2026'da bir hücrede
+   baştan sona denenen sıra şudur (`<alan>.<düzey>` örneği `azamiSure.yl`):
+   1. `kararlar.json`, `<id>` altına `"<alan>.<düzey>": { "hucre": { "durum": "belirsiz", "neden": "..." } }`. `neden` öğrencinin okuyacağı
+      cümledir: neyin açık olmadığını, kime soracağını ve kesin olanları ("ilişiğiniz kesilir" gibi) `dayanaklar` ile söyler.
+   2. `duzen/<id>.json`: `neden`'in her cümlesine `{ "cumle", "sinif" }`. Eksikse `birlestir.ts` durur ("no weight for") ve hiçbir şey yazmaz.
+   3. `envanter/<id>.json`: hücreye bağlı satırlardan `<alan>.<düzey>` silinir, `gosterilmiyor` nedeni yazılır.
+   4. `ozetler/<id>.json`, `tarama`: aynı bağ silinir; bağı kalmayan satıra `disi` nedeni yazılır.
+   5. `duzey-farki.json`: hücre öbür düzeylerde duruyorsa doğan farklara neden yazılır.
+
+   3, 4 ve 5'i `birlestir.ts` söylemez; eksik satırları `kurum.test.ts` adıyla sayar. Geri alırken aynı satırlar geri bağlanır. Aynı kural öbür
+   düzeyde ve başka hücrede de aranır.
 5. **Üret ve denetle.**
 
    ```bash
@@ -55,7 +63,7 @@ resmî adres alınır; öğrencinin adı, numarası ve durumu depoya, PR'a ya da
 
 | Ne zaman | İş |
 |---|---|
-| Her ayın ilk iş günü | `node eval/kurum/tazelik.ts`; Resmî Gazete'de yirmi üniversitenin lisansüstü yönetmeliği aranır; aşağıdaki elle bakılanlar |
+| Her ayın ilk iş günü (ADR-0050 yarıyıl başını ister; aylık bakış bu runbook'un ekidir) | `node eval/kurum/tazelik.ts`; Resmî Gazete'de yirmi üniversitenin lisansüstü yönetmeliği aranır; aşağıdaki elle bakılanlar |
 | Eylül ve Şubat başı, dersler başlamadan | Aynı iş ve ayrıca bütün `sayfa` kaynakları, senato esasları, YÖK yönetmeliği; `okumaTarihi` yenilenir |
 | Hacettepe'nin 2026-2027 bahar yarıyılı başlamadan bir hafta önce ve başladığı gün | Aşağıdaki geçiş |
 | Bir kaynağın okunmasının üstünden 180 gün geçince | Yeniden okunur; ADR-0050 madde 5 gereği ekranda uyarı çıkar. 30.12.2026 okuması için 28.06.2027 |
@@ -78,7 +86,8 @@ benzerlik duyurusu (ham özeti yok). mevzuat.gov.tr kullanılmaz.
 2. Neyin kime, hangi tarihten beri uygulandığını geçici maddeden oku. Eski kural bir kesim için sürüyorsa iki kayıt durur, `uygulanir` ayırır.
 3. Değişen maddeyi iki ayrı okuyucu `eval/kurum/sablon.md` ile okur; envanter satırları yenilenir.
 4. Okuma bitene kadar değişen acil kural geri çekilir (yukarıda adım 4).
-5. `node eval/kurum/dogrula.ts --yerel <metin dizini>` 0 hata, `node eval/kurum/acik.ts <id> eval/kurum/ozetler/<id>.json <metin dizini>` 0 açık vermelidir.
+5. `node eval/kurum/dogrula.ts --yerel <metin dizini>` 0 hata, `node eval/kurum/acik.ts <id> eval/kurum/ozetler/<id>.json <metin dizini>` 0 açık vermelidir. Uyarı
+   veren her kaynak için `tazelik.ts` ayrıca `ayni` demelidir: alıntıları duran bir metnin başka maddesi değişmiş olabilir.
 
 `dogrula.ts` iletileri kaynağın değişmesiyle metin çıkarma farkını ayırır:
 

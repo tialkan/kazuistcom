@@ -71,7 +71,7 @@ Bağımsız denetçinin kendi çıkardığı metinlerde beş ileti çıktı; iki
 | Kaynak | Ham dosya | Fark |
 |---|---|---|
 | Atatürk ve Yıldız Teknik uygulama esasları | aynı | Yalnız boşluk ve satır sonu; boşluklar atılınca iki metin aynı |
-| Erciyes tez çıktı kararı (2024) | aynı | Denetçinin metninde kararın başlık bölümü de var |
+| Erciyes tez çıktı kararı (2024) | aynı | Denetçinin metninde kararın görüşme bölümü ve imza listesi de var |
 | İTÜ senato esasları | aynı | Denetçinin metninde sitenin başlığı ve menüsü de var |
 | Uludağ Fen Bilimleri yayın şartı sayfası | farklı | Sayfadaki "Okunma Sayısı" sayacı (36652 iken 36654) ham özeti her açılışta değiştirir; bizim metinde ayrıca menü ve alt bilgi var. Kural bölümü boşluk dışında aynı |
 
