@@ -168,6 +168,29 @@ def test_main_without_database_url_exits_non_zero() -> None:
     assert main({}) == 1
 
 
+def test_main_reads_blank_variables_as_unset(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A compose file and the Coolify panel hand over an unset variable as an empty string."""
+    import core.main as module
+
+    seen: List[tuple] = []
+
+    class Server:
+        def shutdown(self) -> None:
+            seen.append(("shutdown",))
+
+    def health(_beat, host, port):
+        seen.append((host, port))
+        return Server()
+
+    monkeypatch.setattr(module, "start_health_server", health)
+    monkeypatch.setattr(module.signal, "signal", lambda *_: None)
+    blank = ("KAZUIST_POLL_SECONDS", "KAZUIST_HEALTH_HOST", "KAZUIST_HEALTH_PORT", "KAZUIST_INTERNAL_PORT")
+    # Port 1 refuses the connection: main ends after the health server started.
+    env = {"DATABASE_URL": "postgresql://x@127.0.0.1:1/x?connect_timeout=2", **{name: "" for name in blank}}
+    assert main(env) == 1
+    assert seen == [("127.0.0.1", 8000), ("shutdown",)]
+
+
 def test_worker_id_is_unique_per_process_even_with_the_same_pid() -> None:
     """Every container runs the worker as the same PID; two of them share the queue during a deployment."""
     from core.main import create_worker_id

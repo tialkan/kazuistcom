@@ -189,15 +189,15 @@ def main(env: Optional[Mapping[str, str]] = None) -> int:
         return 1
     consumer = JobConsumer(create_worker_id("worker-py"), handlers)
     heartbeat = Heartbeat(max_age=max(60.0, poll * 6))
-    health = start_health_server(heartbeat, env.get("KAZUIST_HEALTH_HOST", "127.0.0.1"),
-                                 int(env.get("KAZUIST_HEALTH_PORT", "8000")))
+    health = start_health_server(heartbeat, env.get("KAZUIST_HEALTH_HOST") or "127.0.0.1",
+                                 int(env.get("KAZUIST_HEALTH_PORT") or "8000"))
     internal_port = env.get("KAZUIST_INTERNAL_PORT")
     if internal_port:
         import uvicorn
 
         from .api import create_app
 
-        config = uvicorn.Config(create_app(rt), host=env.get("KAZUIST_INTERNAL_HOST", "127.0.0.1"),
+        config = uvicorn.Config(create_app(rt), host=env.get("KAZUIST_INTERNAL_HOST") or "127.0.0.1",
                                 port=int(internal_port), log_level="warning")
         threading.Thread(target=uvicorn.Server(config).run, name="internal-api", daemon=True).start()
 
