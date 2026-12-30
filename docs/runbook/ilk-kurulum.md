@@ -47,10 +47,10 @@ veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz 
 
    ```bash
    git fetch origin && sha=$(git rev-parse origin/main)
-   git cat-file -e "$sha:apps/web/scripts/kurum-paketi.ts" && git show "$sha:apps/web/next.config.ts" | grep -c lansman   # 1 ya da üstü
+   git cat-file -e "${sha}:apps/web/scripts/kurum-paketi.ts" && git show "${sha}:apps/web/next.config.ts" | grep -c lansman   # 1 ya da üstü
    gh run list --branch main --workflow ci --limit 3          # bu commit: completed, success
    for i in web maintenance; do
-     t=$(curl -fsS "https://ghcr.io/token?scope=repository:tialkan/kazuist-$i:pull" | jq -r .token)
+     t=$(curl -fsS "https://ghcr.io/token?scope=repository:tialkan/kazuist-${i}:pull" | jq -r .token)
      curl -s -o /dev/null -w "$i %{http_code}\n" -H "Authorization: Bearer $t" \
        -H 'Accept: application/vnd.oci.image.index.v1+json' "https://ghcr.io/v2/tialkan/kazuist-$i/manifests/$sha"
    done                                                       # ikisi de 200
