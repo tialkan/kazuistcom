@@ -1,6 +1,6 @@
 import type {
   Alan,
-  Deger,
+  Deger as VeriDegeri,
   Hucre,
   ListeUniversitesi,
   Universite,
@@ -14,6 +14,9 @@ export type { Alan, ListeUniversitesi, Universite };
  * may be shown, and whether it allows a calculation. Nothing here reads whom a rule binds (`kime` is a sentence of the
  * source) or guesses the year of enrolment: a rule that parts the students is shown with all its parts.
  */
+
+/** `sonuc`: what follows when the rule is not kept, where the data say it. */
+export type Deger = VeriDegeri & { sonuc?: string | null };
 
 /** Rules a stage needs, the one to read first in front. */
 export const ASAMA_KURALLARI: Readonly<Record<AsamaId, readonly Alan[]>> = {

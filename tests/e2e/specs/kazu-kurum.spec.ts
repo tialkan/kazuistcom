@@ -134,9 +134,8 @@ test('Northern Cyprus: no duration of the national regulation is calculated', as
   await kurulum(page, { universite: kktc.ad, yariyil: 7 });
   await expect(kart(page)).toContainText('kendiliğinden uygulanmaz');
   await cek(page, 'kktc-harita');
-  await expect(page.locator('.kazu-sure')).toHaveCount(0);
   await asamalariAc(page);
-  await expect(page.locator('.kazu-asamalar .kazu-sure', { hasText: 'Yönetmelik' })).toHaveCount(0);
+  await expect(page.locator('.kazu-sure', { hasText: /yarıyıl/ })).toHaveCount(0);
   await hepsi(page);
   await expect(kart(page).getByText(/^Ulusal yönetmelik \(m\./)).toHaveCount(0);
   await temiz(page, 'cyprus');

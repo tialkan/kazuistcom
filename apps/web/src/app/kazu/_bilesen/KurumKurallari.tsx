@@ -63,6 +63,11 @@ function Kural({ g, u }: { g: KuralGorunumu; u: Universite | null }) {
         return (
           <div key={i} className="kural__metin">
             <p className="kural__ozet">{d.ozet}</p>
+            {d.sonuc ? (
+              <p className="kural__ozet">
+                <strong>{K.sonuc}</strong> {d.sonuc}
+              </p>
+            ) : null}
             <p>
               <strong>{K.kime}</strong>{' '}
               {[
@@ -74,7 +79,7 @@ function Kural({ g, u }: { g: KuralGorunumu; u: Universite | null }) {
             </p>
             {kaynak ? (
               <p className="kazu-soluk">
-                <Dis href={kaynak.url}>{doldur(K.yer, { ad: kaynak.ad, madde: d.madde })}</Dis>{' '}
+                <Dis href={kaynak.url}>{doldur(K.yer, { ad: kaynak.ad, madde: d.madde })}</Dis>.{' '}
                 {doldur(K.okundu, { tarih: tarih(kaynak.okumaTarihi) })}{' '}
                 {d.yok === 'daha-siki' ? K.dahaSiki : null}
               </p>
