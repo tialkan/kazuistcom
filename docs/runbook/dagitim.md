@@ -8,7 +8,7 @@ terfi). Kaynağın yapısı `coolify.md`'de, ilk kurulum `ilk-kurulum.md`'dedir.
 ```text
 PR -> CI: node, python, gitleaks, docker (imajlar yalnız derlenir ve test edilir, itilmez)
    -> main'e birleştirme
-   -> CI main: aynı dört iş, sonra "publish": linux/amd64 imajları GHCR'ye, etiket <sha> ve main
+   -> CI main: aynı dört iş ve arm64, sonra "push" (iki mimari, etiketsiz) ve "publish": tek etikette amd64 ve arm64, <sha> ve main
    -> elle terfi (Tarık onayı): Coolify'da KAZUIST_IMAGE_TAG=<sha>, Deploy
         postgres ve valkey sağlıklı -> migrate çıkış 0 -> web, worker-node, worker-py, maintenance
    -> /api/version commit'i <sha>, /api/health 200, dış kabul testleri
@@ -20,7 +20,7 @@ migrate ve worker-node hesaplı yığının (`docker-compose.launch.yml`), worke
 Kurallar:
 
 - Sunucuda derleme yapılmaz; Coolify yalnız GHCR'den imaj çeker. Testten geçmemiş commit'in imajı yoktur (`publish`
-  dört işe bağlıdır).
+  o dört işe ve `arm64` işine bağlıdır).
 - Üretimde etiket her zaman tam sha'dır. Aynı sha için ikinci dağıtım açılmaz.
 - Migration `migrate` hizmetidir (`infra/docker/worker-node/Dockerfile`, hedef `migrate`); web ve işçiler
   `service_completed_successfully` ile ona bağlıdır. Başarısız migration dağıtımı durdurur, çalışan sürüm değişmez.
@@ -43,8 +43,10 @@ Kurallar:
 Derleme bağlamı depo köküdür; `.dockerignore` `apps/web/**/_kanit` ekran görüntülerini (yaklaşık 29 MB),
 `infra/backup`'ı ve belgeleri dışarıda bırakır (CI imajın içinde arar). Derleme argümanları CI'da verilir:
 `GIT_COMMIT` (sha), `BUILT_AT` (commit zamanı; aynı commit aynı katmanları üretir), `APP_VERSION`
-(`apps/web/package.json`). Hedef mimari `linux/amd64`'tür (x86 sunucu); ADR-0033 madde 4'teki arm64 derlemesi Arm
-sunucu seçilirse eklenir.
+(`apps/web/package.json`). Her etiket `linux/amd64` ve `linux/arm64` taşır; sunucu kendininkini çeker. İkisi de kendi
+türünde makinede derlenir, öykünme yoktur. `arm64` işi web ve maintenance'ı `docker-compose.hesapsiz.yml` ile Arm makinede açar ve yayın
+denetimini koşar; zorunlu dört işten değildir ama kırmızıysa hiçbir imaj yayımlanmaz. worker-node, migrate ve worker-py Arm'da yalnız
+açılış denemesinden geçer (`infra/scripts/imaj-denetimi.sh`); hesaplı yığın Arm'da denenmedi.
 
 ## worker-py model birimleri
 

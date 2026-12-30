@@ -1,3 +1,12 @@
+## 30 Aralık 2026, altyapi: Arm64 imajları (altyapi/arm64)
+
+- `ci.yml`: `arm64` işi web ve maintenance'ı Arm makinede derler, `docker-compose.hesapsiz.yml` ile açar, yayın denetimini koşar. main'de
+  `push` iki mimariyi etiketsiz iter, `publish` tek etikette birleştirir. Zorunlu dört işin adı ve `docker` işi değişmedi.
+- `arm64` kırmızıysa hiçbir imaj yayımlanmaz (dal önbelleği dolu olduğu için Arm önbelleğini yalnız main yazar).
+- GHCR'ye gerçek itme ve birleştirme ancak main'deki ilk koşuda görülür; komutlar koşucudaki bir kayıt sunucusuna karşı denendi. İlk koşuda
+  `publish` işlerine ve `ilk-kurulum.md` adım 1'deki mimari listesine bakılır.
+- CX33, CAX21 ve CPX22 üçü de olur (ADR-0049 değişiklik notu). Hesaplı yığın Arm'da denenmedi.
+
 ## 30 Aralık 2026, altyapi: bakım (altyapi/bakim-1)
 
 - Safari motorundaki testler ayrı iş akışında: `.github/workflows/webkit.yml`. Zorunlu değildir; kırmızıysa bir insan bakar. İki açık not

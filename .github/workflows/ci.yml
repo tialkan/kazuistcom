@@ -907,6 +907,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: One tag for amd64 and arm64
         run: |
+          test -s digests/amd64 && test -s digests/arm64
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/kazuist-${{ matrix.name }}"
           docker buildx imagetools create -t "$image:$GITHUB_SHA" -t "$image:main" \
             "$image@$(cat digests/amd64)" "$image@$(cat digests/arm64)"

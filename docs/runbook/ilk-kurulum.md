@@ -12,7 +12,7 @@ Kurulum günü bu sayfalar yeniden okunur; eski blog komutları kullanılmaz.
 İlk yayın hesapsızdır ve "Hesapsız kurulum" bölümünden kurulur. Belgenin geri kalanı hesaplı düzenindir.
 
 Sunucu 30 Aralık 2026'da henüz alınmadı. İlk yayının sunucu tipi ve fiyatı "Tarık'tan gerekenler" bölümündedir. Hesaplı düzen
-daha büyük sunucu ister: x86, 4 vCPU, 8 GB RAM, 160 GB disk (`infra/docker-compose.launch.yml`; `docs/uzmanlik/altyapi.md`, "Sunucu").
+daha büyük sunucu ister: 4 vCPU, 8 GB RAM, 160 GB disk (`infra/docker-compose.launch.yml`; `docs/uzmanlik/altyapi.md`, "Sunucu").
 
 ## Hesapsız kurulum (ilk yayın, ADR-0049)
 
@@ -51,10 +51,12 @@ veri birimi, yedek ve gizli değer yoktur. Hesap bu dosyada panelden açılamaz 
    gh run list --branch main --workflow ci --limit 3          # bu commit: completed, success
    for i in web maintenance; do
      t=$(curl -fsS "https://ghcr.io/token?scope=repository:tialkan/kazuist-${i}:pull" | jq -r .token)
-     curl -s -o /dev/null -w "$i %{http_code}\n" -H "Authorization: Bearer $t" \
-       -H 'Accept: application/vnd.oci.image.index.v1+json' "https://ghcr.io/v2/tialkan/kazuist-$i/manifests/$sha"
-   done                                                       # ikisi de 200
+     curl -fsS -H "Authorization: Bearer $t" -H 'Accept: application/vnd.oci.image.index.v1+json' \
+       "https://ghcr.io/v2/tialkan/kazuist-$i/manifests/$sha" | jq -c "[\"$i\", .manifests[].platform.architecture]"
+   done                                                       # ikisinde de amd64 ve arm64 ("unknown" kaynak kaydıdır)
    ```
+
+   Arm sunucuda (CAX21) geri dönülecek önceki sürüm de arm64 taşımalıdır; CI'a `arm64` işi eklenmeden önceki imajlar yalnız amd64'tür.
 
 2. **Temel güvenlik ve Coolify:** bölüm 1 ve 2 aynen. "Erişim günlüğü: kapalı" denetimi `kapalı` yazmalı; bu denetim her Coolify
    güncellemesinden sonra yinelenir.
@@ -235,7 +237,7 @@ hesaplı düzenindir.
    8000, 6001, 6002 (Coolify paneli) açılmaz; panele SSH tüneliyle girilir (adım 2). Docker'ın yayımladığı portlar
    ufw'yi atlayabilir (Coolify güvenlik duvarı belgesi); bu yüzden asıl koruma sunucunun dışındaki
    sağlayıcı duvarıdır. Böyle bir duvarı olmayan sağlayıcı seçilmez.
-4. Sunucu siparişi: Ubuntu 24.04, x86, 4 vCPU, 8 GB RAM, 160 GB disk; SSH anahtarı ve güvenlik duvarı yukarıdakiler; ad
+4. Sunucu siparişi: Ubuntu 24.04, 4 vCPU, 8 GB RAM, 160 GB disk; SSH anahtarı ve güvenlik duvarı yukarıdakiler; ad
    `kazuist-uretim-01`; otomatik sunucu yedeği (Backups) kapalı, çünkü kendi saklama süresi vardır (`yedek.md`,
    "Saklama"). Hetzner: Servers > Add Server, Location Nuremberg, Type CPX32. Satın alma ve ödeme Tarık'ındır.
 5. IPv4 adresini ve SSH kullanıcısını (`root`) `~/Desktop/kazuist-uretim.txt` dosyasına yazın (`SUNUCU_IP=...`,
@@ -250,7 +252,8 @@ set -a; . ~/Desktop/kazuist-uretim.txt; set +a
 ssh "$SSH_USER@$SUNUCU_IP" 'cat /etc/os-release | head -2; uname -m; df -h /; df -ih /; free -h; timedatectl'
 ```
 
-Beklenen: Ubuntu 24.04, `x86_64`, disk ve RAM sipariş edilenle aynı. Çıktı not edilir (geri dönüş noktası).
+Beklenen: Ubuntu 24.04; CX33 ve CPX22'de `x86_64`, CAX21'de `aarch64` (Coolify ikisini de destekler: kurulum belgesi, "amd64 or arm64");
+disk ve RAM sipariş edilenle aynı. Çıktı not edilir (geri dönüş noktası).
 
 Sunucuda (ilk SSH oturumu açık kalır; ikinci bir oturumla denenmeden kapatılmaz):
 
@@ -678,13 +681,18 @@ Hesapsız ilk yayın için, sırayla. Kalan her şeyi orkestra yapar. Parola, to
 2. **Sunucu.** https://console.hetzner.com, yeni proje `kazuist`:
    - Sol menü Firewalls > Create Firewall. Name `kazuist-uretim`. Inbound rules: 22/tcp yalnız sizin IP'niz; 80/tcp herkes; 443/tcp
      yalnız sizin IP'niz; ICMP herkes. Sizin IP'niz bu Mac'in internete çıktığı adrestir; değişirse iki kural güncellenir.
-   - Sol menü Servers > Add server. Location Nuremberg; Image Ubuntu 24.04; Type **CPX22** (Regular Performance: 2 vCPU, 4 GB RAM,
-     80 GB disk); Networking'de Public IPv4 açık, IPv6 kapalı; SSH key: `~/.ssh/id_ed25519.pub` dosyasının içeriği; Firewalls `kazuist-uretim`;
+   - Sol menü Servers > Add server. Location Nuremberg; Image Ubuntu 24.04; Type aşağıdaki üç tipten biri; Networking'de Public IPv4 açık, IPv6 kapalı; SSH key: `~/.ssh/id_ed25519.pub` dosyasının içeriği; Firewalls `kazuist-uretim`;
      Backups kapalı; Name `kazuist-uretim-01`; CREATE & BUY NOW.
-   - Fiyat: Nürnberg'de ayda 19,99 EUR, KDV hariç
-     (https://www.hetzner.com/cloud/regular-performance/, 30 Aralık 2026). ADR-0049'un ilk tercihi CX33 (8,99 EUR, KDV hariç) o gün
-     sayfada "not available" işaretliydi (https://www.hetzner.com/cloud/cost-optimized/); sipariş ekranında seçilebiliyorsa onu alın.
-     Ödenecek tutar ve stok sipariş ekranında kesinleşir.
+   - Type: üçü de yeter. Sipariş ekranında açık olan ilkini seçin; tutar ve stok orada kesinleşir.
+
+     | Tip | İşlemci, bellek, disk | Nürnberg, ay, KDV hariç | 30 Aralık 2026'da Hetzner sayfasında |
+     |---|---|---|---|
+     | CX33 | 4 vCPU x86, 8 GB, 80 GB | 8,99 EUR | "not available" (https://www.hetzner.com/cloud/cost-optimized/) |
+     | CAX21 | 4 vCPU Arm64, 8 GB, 80 GB | 10,99 EUR | "not available" (aynı sayfa) |
+     | CPX22 | 2 vCPU x86, 4 GB, 80 GB | 19,99 EUR | İşaret yok (https://www.hetzner.com/cloud/regular-performance/) |
+
+     Sonradan büyütme yalnız aynı işlemci türünde olur: Arm sunucu x86'ya çevrilemez, yenisi kurulur. Hesapsız yayında bu kolaydır, sunucuda
+     veri yoktur.
    - `~/Desktop/kazuist-uretim.txt` dosyasına iki satır: `SUNUCU_IP=...` ve `SSH_USER=root`. Sohbete "sunucu hazır" yazın.
 3. **Coolify.** Orkestra "tünel açık" deyince http://localhost:8000 adresinde ilk hesabı açın. Profile > Two-factor authentication ile iki
    adımlı doğrulamayı kurun. Settings > Advanced > API access'i açın. Keys & Tokens > API Tokens > Create token: izinler `read`,
