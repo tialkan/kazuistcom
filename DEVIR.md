@@ -1,3 +1,13 @@
+## 30 Aralık 2026, universite-yonetmelikleri: metinden hücreye yükümlülük envanteri (kurum/veri-3)
+
+- Yirmi üniversitenin metni, hücreleri görmeyen okuyucularca fıkra fıkra yeniden okundu: 5.522 yükümlülük `eval/kurum/envanter/`, 4.064'ü bir hücreye bağlı,
+  kalanının nedeni yazılı. Ekranda olmayan ya da yanlış duran 1.249 yükümlülük bulundu, 416'sı öğrenciyi yanıltacak türdendi. Sayılar:
+  `docs/uzmanlik/universite-yonetmelikleri.md`, "Ölçülen emek".
+- Test düşer: envanterde bağlanmamış satır, okunmamış fıkra, "veya" ya da "ancak" öncesinde kesilmiş alıntı, sebebini söylemeyen ilişik cümlesi. İTÜ ve
+  Yıldız Teknik'in eski kayıtları (`eval/kurum/ornek/onceki.json`) bu testlerde yakalanır.
+- **Arayüz için değişen:** `kosullar` en çok sekiz madde, veri 4,5 MB; `sonuc` sayının sonucu diye yazılmaz (`docs/istekler/universite-yonetmelikleri-kosullar.md`).
+- Dokuz Eylül'ün 17.4.2023 ve 6.11.2023 değişiklikleri kaynak oldu: eski yönetmelik öğrencisinden tümüyle yabancı dilde programda Türkçe belgesi istenmez.
+
 ## 30 Aralık 2026, universite-yonetmelikleri: cümleler koşul düşürmesin (kurum/veri-3)
 
 - Kök neden giderildi: `birlestir.ts` artık iki okumanın cümlesini ve kapsamını da karşılaştırır. Ortalama, ilişik kesme, istisna, yayın koşulu

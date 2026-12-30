@@ -74,3 +74,19 @@ Alanlar (sayının birimi köşeli parantezde):
 - Bir öğrenci kümesine uygulanan kural metinde yok ama var olduğu anlaşılıyorsa (eski hüküm gibi) son mesajında "EKSİK:" satırıyla yaz.
 - Sıkça atlanan ek kayıtlar yazılmasın: yalnız alanın kendisini cevaplayan hüküm Kayit olur; doğum/afet ek süresi gibi istisnalar yazılmaz
   (bunlar ayrıca ele alınıyor). Farklı kayıt yılı ya da enstitü için farklı kural yazılır.
+
+# Yükümlülük envanteri (iki okumadan sonra)
+
+İki okuma alan alan sorduğu için alanı olmayan yükümlülüğü ikisi de atlayabilir. Envanter bunun içindir; iki ayrı kişi yapar.
+
+1. **Okuyucu**, yalnız metni görür; hücreleri ve cümleleri görmez. `node eval/kurum/envanter.ts --metin <kaynak> [metin dizini]` metni fıkra fıkra yazar.
+   Her fıkra için öğrencinin yapacağı (`yapmali`), yapamayacağı (`yapamaz`), isteyebileceği (`hak`) ve başına geleceği (`sonuc`) ayrı satırdır:
+   `ne`, varsa `sure`, `sonuc`, `kime`, en çok 300 karakter birebir `alinti`. Öğrenciyi ilgilendirmeyen fıkra `disi` altında nedeniyle yazılır.
+   Süre içermeyen yükümlülüğe özellikle bakılır: belge, imza, kayıt, devam, bildirim, izin, itiraz.
+   Denetim: `node eval/kurum/envanter.ts --okuma <id> <dosya> [metin dizini]`.
+2. **Eşleyen**, her satırı hücreye bağlar (`hucre`: "alan.düzey") ya da `gosterilmiyor` ile nedenini yazar. "Yer yok" ve "hücresi yok", bilmeyenin hak, dönem ya da
+   kayıt kaybedeceği hükümde neden değildir; en yakın hücreye koşul olarak girer.
+3. **Üçüncü okuyucu**, yazmadığı cümleleri ve `gosterilmiyor` nedenlerini metne karşı okur.
+
+Cümle: ilişik kesilmesi aynı cümlede sebebini söyler; "veya" ile sayılan şeyler "biri yeter" ya da "hepsi gerekir" diye okunur; metin açık değilse
+açık olmadığı yazılır; bilimsel hazırlık ve tezsiz diploma cümlesi düzey başına bir hücrededir.
