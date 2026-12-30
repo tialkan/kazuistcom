@@ -105,7 +105,7 @@ test('a university whose rules were read: from the choice to the rule, its artic
   await temiz(page, 'map');
   await hepsi(page);
   await expect(page.getByRole('heading', { name: 'Üniversitemin kuralları' })).toBeFocused();
-  await expect(kart(page)).toContainText('Son söz her zaman enstitünüzündür.');
+  await expect(kart(page)).toContainText('Size nasıl uygulanacağını enstitünüzden doğrulayın.');
   const yayin = kurallar(okunmus.kural ?? '').alanlar.yayinSarti?.yl.degerler?.[0];
   if (yayin) await expect(kart(page)).toContainText(yayin.ozet);
   await temiz(page, 'all rules');

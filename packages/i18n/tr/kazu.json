@@ -538,9 +538,9 @@
         "kalan": "Yönetmelikteki en uzun süre {son}. yarıyılın sonunda doluyor; bu yarıyıldan sonra {kalan} yarıyılınız var (m. {madde}).",
         "bu": "Yönetmelikteki en uzun süre bu yarıyılın sonunda doluyor (m. {madde}).",
         "gecti": "Yönetmelikteki en uzun süre geçmiş görünüyor (m. {madde}). Durumunuzu enstitünüze sorun.",
-        "kurum": "Üniversiteniz daha kısa süre koyabilir. Son söz enstitünüzündür.",
+        "kurum": "Üniversiteniz daha kısa süre koyabilir. Süreyi enstitünüzden doğrulayın.",
         "kurumBu": "Üniversitenizin metnindeki en uzun süre {son}. yarıyılın sonunda doluyor (m. {madde}). Bu tahminidir, enstitünüzden doğrulayın.",
-        "kurumAyni": "Üniversitenizin metni de aynı süreyi yazıyor (m. {madde}). Son söz enstitünüzündür.",
+        "kurumAyni": "Üniversitenizin metni de aynı süreyi yazıyor (m. {madde}). Süreyi enstitünüzden doğrulayın.",
         "kurumMetin": "Yukarıdaki sınır ulusal yönetmeliğindir. Üniversitenizin metni bu konuda öğrencileri ayırıyor ya da başka türlü yazıyor; yol haritanızda göreceksiniz.",
         "ulusalYok": "Seçtiğiniz kurumda Türkiye'deki lisansüstü yönetmeliğinin süreleri kendiliğinden uygulanmaz. Bu yüzden süre hesaplamadık; en uzun süreyi enstitünüze sorun."
       },
@@ -1055,12 +1055,12 @@
       "oneri": {
         "1": "Düzeltme kararında bir ay süre verilir. Sürenin sonunda öneri kabul ya da reddedilir (Yönetmelik m. 21/2).",
         "2": "Ret kararında aynı danışmanla üç ay, danışmanınızı ve tez konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz (Yönetmelik m. 21/3). Yalnız birini değiştirecekseniz süreyi enstitünüze sorun.",
-        "3": "Öneri ikinci savunmada da reddedilirse programla ilişiğiniz kesilir (Yönetmelik m. 21/3).",
+        "3": "Öneri ikinci savunmada da reddedilirse programla ilişiğiniz kesilir (Yönetmelik m. 21/3). Böyle bir karar size bildirilirse başvuru ve dava sürelerini hemen öğrenin; süre kaçarsa hakkınızı kaybedebilirsiniz.",
         "4": "Geçerli bir mazeretiniz olmadan altı ay içinde savunmaya girmezseniz öneriniz reddedilmiş sayılır (Yönetmelik m. 21/5)."
       },
       "izleme": {
         "1": "Komite, yeterlik sınavını geçtikten sonra bir ay içinde kurulur (Yönetmelik m. 20/1).",
-        "2": "Komite çalışmanızı üst üste iki kez ya da aralıklı olarak üç kez başarısız bulursa programla ilişiğiniz kesilir (Yönetmelik m. 21/4)."
+        "2": "Komite çalışmanızı üst üste iki kez ya da aralıklı olarak üç kez başarısız bulursa programla ilişiğiniz kesilir (Yönetmelik m. 21/4). Böyle bir karar size bildirilirse başvuru ve dava sürelerini hemen öğrenin; süre kaçarsa hakkınızı kaybedebilirsiniz."
       },
       "teslim": {
         "1": "Savunmaya azami süre dolmadan girmeniz gerekir (Yönetmelik m. {azami}). Teslim gününüzü bu tarihten geriye sayarak bulun.",
@@ -1155,7 +1155,7 @@
         "insan": "Başvurulacak kurul üniversiteye ve alana göre değişir (YÖK Etik Yönergesi m. 6/1 ve 6/2). Sağlık alanında girişimsel olmayan araştırmalara başka bir kurul bakabilir; insan üzerinde deney ve klinik araştırma ayrı bir kurula gider. Kurulun tam adını başvurudan önce enstitünüze sorun. Araştırmayı bir kurumda yapacaksanız o kurumdan da yazılı izin alın (m. 4/2-ı); sırasını kurula sorun. Millî Eğitim Bakanlığına bağlı okulda Bakanlık izni, etik kurul onayından sonra istenir (Araştırma Uygulama İzinleri Yönergesi m. 6/2).",
         "kapali": "Veriyi elinde tutan kurumdan yazılı izin alın. Hasta dosyası gibi kişileri tanıtan kaynaklarda etik kurul onayını başvurulacak kurula sorun; veri eskiden toplanmış olsa da onay istenebilir. Hayvan deneyinde yerel etik kurul onayı zorunludur (Hayvan Deneyleri Etik Kurulları Yönetmeliği m. 11/1).",
         "uretim": "Hayvanla çalışıyorsanız \"Kapalı bir kaynaktan\", insandan alınan örnekle çalışıyorsanız \"İnsandan\" seçeneğini de işaretleyin. Başka canlı örnek, koruma alanı ya da izne bağlı cihaz kullanıyorsanız gereken izni danışmanınıza sorun.",
-        "acik": "Veri setinin kullanım koşulunu okuyun. Kişilere ait içerik varsa kurul onayı gerekip gerekmediğini danışmanınıza ve enstitünüze sorun.",
+        "acik": "Veri setinin kullanım koşulunu okuyun. Herkese açık bir paylaşım da kişisel veri olabilir. Kişilere ait içerik varsa kurul onayı gerekip gerekmediğini danışmanınıza ve enstitünüze sorun.",
         "yayin": "Aşama tamamlandı olarak işaretlendi. Enstitünüz yayımlanmış kaynak için de bir belge istiyor mu, danışmanınıza sorun. Veri kaynağınız değişirse buraya dönüp cevabınızı değiştirin."
       },
       "meb": {
@@ -1201,7 +1201,7 @@
         }
       },
       "kaynakUyari": "Yazılı izin gelmeden veri toplamaya başlamayın.",
-      "onamDayanak": "Onam: anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir (YÖK Etik Yönergesi m. 4/2-g). Millî Eğitim Bakanlığına yapılan başvurunun formlarında veli onamı ve kayıt onayı da vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3). Başka yerde neyin istendiğini kurula sorun."
+      "onamDayanak": "Onam: anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir (YÖK Etik Yönergesi m. 4/2-g). Millî Eğitim Bakanlığına yapılan başvurunun formlarında veli onamı ve kayıt onayı da vardır (Araştırma Uygulama İzinleri Yönergesi m. 6/2, Ek-2 ve Ek-3). Başka yerde neyin istendiğini kurula sorun. Ad, ses kaydı ya da sağlık bilgisi gibi kişisel veri toplayacaksanız onamdan ayrı aydınlatma metni gerekip gerekmediğini de kurula ve üniversitenizin kişisel veri birimine sorun."
     },
     "yontem": {
       "soru": "Sorunuzu neyle cevaplayacaksınız?",
@@ -1492,8 +1492,8 @@
           "3": "Başvuruyu yapın ve tarihini yazın.",
           "4": "İzin gecikirse izleyeceğiniz ikinci yolu yazın.",
           "5": "İzin yazılı olarak gelince tarihini ve sayısını yazın. Birden çok izin varsa son gelenin tarihini, hepsinin sayısını yazın.",
-          "onamBilgi": "Katılımcı bilgilendirme ve onam metnini hazırlayın. Anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir. Görüşme, gözlem ve testte neyin istendiğini kurula sorun.",
-          "onamVeli": "Reşit olmayan katılımcınız varsa veli onamını hazırlayın. Yoksa kutuyu işaretleyip geçin.",
+          "onamBilgi": "Katılımcı bilgilendirme ve onam metnini hazırlayın: araştırmanın amacı, katılımın gönüllü olduğu, katılımcının nasıl vazgeçebileceği, verinin nerede ve ne kadar duracağı, size nasıl ulaşılacağı. Kurulun formu varsa onu kullanın. Anket ve tutum araştırmasında katılımcının açık rızası alınmadan elde edilen veriyi yayımlamak etik ihlaldir. Görüşme, gözlem ve testte neyin istendiğini kurula sorun.",
+          "onamVeli": "Reşit olmayan katılımcınız yoksa kutuyu işaretleyip geçin. Varsa veli onamını hazırlayın ve çocuğun kendi onayının nasıl alınacağını kurula sorun.",
           "onamKayit": "Ses ya da görüntü kaydı alacaksanız ayrı bir kayıt onayı hazırlayın. Almayacaksanız kutuyu işaretleyip geçin.",
           "hepsi": "Gereken bütün izinler yazılı geldi: çalışmanıza göre etik kurul onayı, araştırmayı yapacağınız ya da veriyi elinde tutan kurumun izni, Millî Eğitim Bakanlığına bağlı okul ya da kurumda Bakanlık izni."
         },
@@ -1528,7 +1528,7 @@
         "is": {
           "1": "Aracınızı ya da işlem adımlarınızı küçük bir örnekte deneyin, neyi değiştirdiğinizi yazın.",
           "2": "Çözümleme adımlarınızı veriye bakmadan önce yazın, danışmanınıza gösterin.",
-          "3": "Ham verinin nerede duracağını ve kimin erişeceğini belirleyin, ikinci bir kopya alın. Verinin ne kadar saklanacağını enstitünüze, izin aldıysanız izni veren kurula da sorun.",
+          "3": "Ham verinin nerede duracağını ve kimin erişeceğini belirleyin, ikinci bir kopya alın. Katılımcı adlarını yanıtlardan ayrı tutun. Verinin ne kadar saklanacağını enstitünüze, izin aldıysanız izni veren kurula da sorun.",
           "4": "İlk küçük parçayı çözümleyip danışmanınızla birlikte bakın: veri ne söylüyor, siz ne düşünüyorsunuz? Sonra devam edin.",
           "5": "Plandan ayrıldığınız her yeri tarihiyle ve nedeniyle yazın.",
           "onam": "Her katılımcıyı bilgilendirin ve açık rızasını alın; kurula sunduğunuz metni kullanın. Veli onamı ve kayıt izni gibi kurulun istediği onaylar gelmeden başlamayın."
@@ -1923,7 +1923,7 @@
       "enstituSoru": "Enstitünüz",
       "enstituSecilmedi": "Seçilmedi",
       "bolum": "Bölümünüzün ayrı kuralı olabilir; bölüm kurallarını henüz okumadık. Anabilim dalı başkanlığınıza sorun.",
-      "sonSoz": "Son söz her zaman enstitünüzündür.",
+      "sonSoz": "Kuralı yanlış ya da eksik okumuş olabiliriz. Size nasıl uygulanacağını enstitünüzden doğrulayın.",
       "gecmis": "Bu tarih geride kaldı. Savunduysanız sorun yok; savunmadıysanız durumunuzu enstitünüze sorun.",
       "tahmini": "Bu tarih tahminidir, enstitünüzden doğrulayın.",
       "adimda": "Üniversitenizin kuralı",
@@ -1953,7 +1953,7 @@
       "kosullar": "Koşulları:",
       "sonucBasligi": "Ne olur?",
       "sonuc": {
-        "ilisik-kesilir": "Metin, yukarıda anlatılan durumda ilişiğinizin kesileceğini yazıyor. Bu durum her zaman sürenin aşılması değildir."
+        "ilisik-kesilir": "Metin, yukarıda anlatılan durumda ilişiğinizin kesileceğini yazıyor. Bu durum her zaman sürenin aşılması değildir. Böyle bir karar size bildirilirse başvuru ve dava sürelerini hemen öğrenin; süre kaçarsa hakkınızı kaybedebilirsiniz."
       },
       "dahaSiki": "Ulusal sınırdan daha sıkı.",
       "sozu": "Metnin kendi sözü",
@@ -2131,19 +2131,19 @@
       "acilir": "Kaydettiğinizde şu aşamalar yeniden açılır: {liste}. Yazdıklarınız durur, yalnız tamamlandı ve iş işaretleri kalkar.",
       "acildi": "Tezi yeniden teslim edip yeniden savunacaksınız. Önce jürinin istediklerini yazın.",
       "hayir": "Gerek yok, yeniden savundum",
-      "sureDe": "En uzun süreniz de doluyor. Düzeltme süresinin bununla birlikte nasıl işleyeceğini enstitünüze sorun.",
+      "sureDe": "En uzun süreniz de doluyor. Düzeltme süresinin bununla birlikte nasıl işleyeceğini bekletmeden enstitünüze yazılı olarak sorun.",
       "ret": {
         "kart": "Jüri tezinizi reddetti.",
-        "kartNe": "Bu zor bir haber. Bugün her şeyi çözmeniz gerekmez. Önce kararın yazılı metnini isteyin ve başvuru sürelerini sorun.",
+        "kartNe": "Bu zor bir haber. Her şeyi bugün çözmeniz gerekmez, ama iki işi bekletmeyin: kararın yazılı metnini isteyin, başvuru ve dava sürelerini öğrenin. Süre kaçarsa hakkınızı kaybedebilirsiniz.",
         "git": "Ne olacağını ve ne soracağınızı görün",
-        "giris": "Bu zor bir haber. Bugün her şeyi çözmeniz gerekmez. Danışmanınızla ya da güvendiğiniz biriyle konuşun, sonra şu iki işi yapın: kararın yazılı metnini isteyin, başvuru sürelerini sorun.",
+        "giris": "Bu zor bir haber. Danışmanınızla ya da güvendiğiniz biriyle konuşun. Her şeyi bugün çözmeniz gerekmez, ama iki işi bekletmeyin: kararın yazılı metnini isteyin, başvuru ve dava sürelerini öğrenin.",
         "sonuc": "Bu kararla ne olur?",
         "ulusalYok": "Türkiye'deki lisansüstü yönetmeliği kurumunuzda kendiliğinden uygulanmaz. Kararın sonucunu enstitünüze sorun.",
         "itiraz": "Karara itiraz edebilir misiniz?",
-        "itirazNe": "Okuduğumuz ulusal yönetmelikte jüri kararına itirazı düzenleyen bir hüküm bulamadık. Bu, itiraz yolu olmadığı anlamına gelmez. Başvuru süreleri kısa olabilir ve biz süre söyleyemeyiz. Kararı öğrenir öğrenmez enstitünüze sorun. Hukuki yardıma ihtiyacınız varsa bir avukata ya da baronun adli yardım bürosuna başvurun.",
+        "itirazNe": "Okuduğumuz ulusal yönetmelikte jüri kararına itirazı düzenleyen bir hüküm bulamadık. Bu, itiraz yolu olmadığı anlamına gelmez. Üniversiteye başvuru ve mahkemede dava yolu açık olabilir. Bu yolların süresi kısa olabilir ve işlemeye başlamış olabilir; süre kaçarsa hakkınızı kaybedebilirsiniz. Sizin için son günü biz söyleyemeyiz. Kararı öğrenir öğrenmez enstitünüze sorun, ama cevabı beklemeyin: soru sormanın süreyi durduracağına güvenmeyin. Aynı günlerde bir avukata danışın. Avukat ücretini karşılayamıyorsanız baronun adli yardım bürosuna sorun.",
         "sorular": {
           "1": "Jürinin gerekçeli kararını ve savunma tutanağını yazılı olarak nasıl alabilirim?",
-          "2": "Bu karara itiraz edebilir miyim? Nereye, hangi biçimde ve en geç hangi gün başvurmam gerekir?",
+          "2": "Bu karar bana hangi tarihte bildirilmiş sayılıyor? Karara karşı nereye, hangi biçimde ve en geç hangi gün başvurabilirim?",
           "3": "İlişiğim kesilecek mi, kesilecekse hangi tarihte? Bu tarihe kadar öğrenciliğim sürüyor mu?",
           "4": "Tamamladığım dersleri gösteren belgeyi nasıl alırım? Programa yeniden başvurursam bu dersler sayılır mı?",
           "diploma": "Tezsiz yüksek lisans diploması isteyebilir miyim? Eksik koşulum varsa hangisi?"
@@ -2154,8 +2154,8 @@
     "sureIs": {
       "bu": "Son yarıyılınızda görünüyorsunuz. Önce sürenizi netleştirin.",
       "gecti": "En uzun süreniz dolmuş görünüyor. Önce durumunuzu öğrenin.",
-      "ne": "Hesap yalnız girdiğiniz yarıyıldan çıkar, sizin durumunuz farklı olabilir. Bugün yapacağınız tek iş enstitünüze şu soruyu göndermek:",
-      "sonuc": "Yönetmelik, süresi içinde bitiremeyen öğrencinin ilişiğinin kesileceğini yazar (Yönetmelik m. {azami}). Size nasıl uygulanacağını enstitünüz söyler.",
+      "ne": "Hesap yalnız girdiğiniz yarıyıldan çıkar, sizin durumunuz farklı olabilir. İlk işiniz enstitünüze şu soruyu göndermek:",
+      "sonuc": "Yönetmelik, süresi içinde bitiremeyen öğrencinin ilişiğinin kesileceğini yazar (Yönetmelik m. {azami}). Size nasıl uygulanacağını enstitünüze sorun. İlişik kesme kararı size bildirilirse bekletmeyin: başvuru ve dava süreleri kısa olabilir, kaçarsa hakkınızı kaybedebilirsiniz. Bir avukata danışın.",
       "soruBu": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. {n}. yarıyıldayım. En uzun sürem hangi tarihte doluyor, o tarihe kadar neyi bitirmem gerekiyor? Ek süre ya da süreden sayılmayan yarıyıl hakkım var mı? Dayandığı maddeyle birlikte yazılı cevap rica ederim.",
       "soruGecti": "Merhaba, lisansüstü öğrencisiyim. Programım: {program}. {n}. yarıyıldayım. En uzun sürem doldu mu? Dolduysa kaydım sürüyor mu, ek süre ya da süreden sayılmayan yarıyıl hakkım var mı, şimdi ne yapmalıyım? Dayandığı maddeyle birlikte yazılı cevap rica ederim.",
       "kopyala": "Soruyu kopyala",

@@ -1,3 +1,12 @@
+## 30 Aralık 2026, hukuk-uyum: öğrencinin gördüğü hukuki sözler (hukuk-uyum/ogrenci-metinleri)
+
+- Ret ve ilişik kesme sözleri artık iki işi bekletmemeyi, süre kaçarsa hakkın kaybedilebileceğini ve enstitünün cevabını beklemeden
+  avukata danışmayı söyler. Gün sayısı yazılmaz; `juri-karari.test.ts` bunu tutar.
+- "Son söz enstitünüzündür" kalktı: enstitünün kararına karşı da başvuru olabilir. Yerine "Kuralı yanlış ya da eksik okumuş olabiliriz.
+  Size nasıl uygulanacağını enstitünüzden doğrulayın." yazar. ADR-0050 madde 5 eski cümleyi anar; mimar günceller.
+- Koşullar 3 ve 8: okunan üniversite kuralı yanlış ya da eski olabilir; doğrulama istemek sorumluluğumuzu kaldırmaz.
+- Onam metninin içeriği, çocuğun kendi onayı ve kişisel veri için ayrı aydınlatma sorusu eklendi. Metinler taslaktır.
+
 ## 30 Aralık 2026, tez-danismani: ikinci yürüyüşün on dört bulgusu (tez-danismani/yuruyus-2)
 
 - Jüri kararı `juriDurumu(y)`'den okunur (`yok`, `kabul`, `duzeltme`, `ret`, `yeniden`). Son aşamayı yalnız kabul bitirir: bitmiş mi diye

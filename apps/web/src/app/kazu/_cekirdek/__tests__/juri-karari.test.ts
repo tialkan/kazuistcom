@@ -104,6 +104,10 @@ describe('the words after a rejection', () => {
     expect(JSON.stringify(ret)).not.toMatch(/\d+ (?:gün|ay)|altmış|otuz/i);
     expect(ret.itirazNe).toMatch(/anlamına gelmez.*enstitünüze sorun/);
     expect(JSON.stringify(ret)).not.toMatch(/cilt/i);
+    // Waiting for the institute can cost the right, so the words say so and do not send the student there alone.
+    expect(ret.itirazNe).toMatch(/hakkınızı kaybedebilirsiniz.*cevabı beklemeyin.*avukata/);
+    expect(ret.kartNe).toMatch(/bekletmeyin.*hakkınızı kaybedebilirsiniz/);
+    expect(tr.yol.sureIs.sonuc).toMatch(/İlişik kesme kararı.*hakkınızı kaybedebilirsiniz/);
   });
 });
 

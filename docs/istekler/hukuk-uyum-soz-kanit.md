@@ -1,6 +1,6 @@
 # Hukuki metinlerdeki sözler ve kanıtları
 
-hukuk-uyum, 30 Aralık 2026. Metin sürümü 2026-12-30.1, taslak (hesapsız ilk yayın, ADR-0049). 26 Aralık'taki satırların dosya ve
+hukuk-uyum, 30 Aralık 2026. Metin sürümü 2026-12-30.1 (aydinlatma, gizlilik, cerezler ve kosullar .2), taslak (hesapsız ilk yayın, ADR-0049). 26 Aralık'taki satırların dosya ve
 satır numaraları yeniden okunmadı. Yeni satırların kanıtı `altyapi/hesapsiz` ve `tez-danismani/konu-yedegi` birleşince yazılır.
 Metin ya da kod değişince satır aynı değişiklikte güncellenir. `content/hukuki/README.md`'deki eski tablonun yerine geçer.
 
@@ -117,7 +117,12 @@ Bu bölümdeki sözler 2026-12-26.1 sürümündedir (C sürümü, `content/hukuk
 | Yargı kararı ve makale yayımlanmaz | gizlilik 5, kaldirma 1 | `/ara` ve uçları 404: `E/dar-yayin.spec.ts:57` | test |
 | Hiçbir şey satılmaz | kosullar 1, gizlilik 3 | `apps/web/src/server/billing/acik.ts` `odemeAcik` | kod; iyzico anahtarı girilirse değişir |
 | Kullanıcılar arası paylaşım yok | kosullar 2 | ADR-0031; böyle bir sayfa yok | kod |
-| Süreler yönetmelikteki en uzun sürelerdir | kosullar 3 | `K/yolculuk.ts:6` (yönetmelik adresi) | kod |
+| Okunan üniversite kuralının kaynağı ve okuma tarihi gösterilir; okunmayan söylenir | kosullar 3 | `B/KurumKurallari.tsx` `Kural`, `Uyarilar`; ADR-0050 | kod |
+| Bildirilen yanlış kural denetlenir, düzeltilir | kosullar 3 | Ekibin işi; sayfada bildirim düğmesi yok | elle |
+| Ret kararında süre hesaplanmaz | kosullar 3 | `K/__tests__/juri-karari.test.ts` "claim no period" | test |
+| Üniversite seçimi yalnız kendi kaydında durur | cerezler 2, gizlilik 1, aydinlatma 2 | `E/kazu-kurum.spec.ts:207` | test |
+| Yarıyıl günü ve bitmemiş kurulum yalnız cihazda; kurulum bitince silinir | cerezler 2 | `B/yariyil-gunu.ts`, `B/kur-kaydi.ts`; `E/kazu-karar.spec.ts:393` | silinmesi test, gerisi kod |
+| Genel süreler yönetmelikteki en uzun sürelerdir | kosullar 3 | `K/yolculuk.ts:6` (yönetmelik adresi) | kod |
 | Talep formu yok, yol e-posta | kaldirma 2, basvuru | Sitede form ve bağlantı yok | kod |
 
 ## Sunucu, yedek ve ekibin sözleri
