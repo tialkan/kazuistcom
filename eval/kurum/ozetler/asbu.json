@@ -354,7 +354,7 @@
         "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
         "Teziniz reddedilirse ve dalınızda tezsiz program varsa, isteğinizle onun yükümlülüklerini bir yarıyılda tamamlayıp tezsiz yüksek lisans diploması alabilirsiniz.",
         "Bu bir yarıyıllık ek sürenin sonunda da başarısız olursanız programla ilişiğiniz kesilir.",
-        "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır."
+        "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 2,50 olmalı; disiplin cezası olmamalıdır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -417,6 +417,11 @@
           "kaynak": "asbu-yonetmelik",
           "madde": "7/2",
           "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "7/3",
+          "alinti": "öğrenim gördüğü yüksek lisans genel not ortalamasının 4,00 üzerinden en az 2,50"
         }
       ]
     },
@@ -427,7 +432,7 @@
         "Bilimsel hazırlığa alındıysanız bunu en çok iki yarıyılda tamamlamalısınız; tamamlayamazsanız lisansüstü programdan kaydınız silinir.",
         "Hazırlığı başarıyla tamamlamadan lisansüstü ders alamazsınız; hazırlık dersleri programınızın derslerinin yerine geçmez, ortalamanıza katılmaz.",
         "Hazırlıkta devam, sınav ve geçme notu için aldığınız derslerin düzeyine ait kurallar uygulanır; kaydınızı en çok bir yarıyıl dondurabilirsiniz.",
-        "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır."
+        "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 3,00 olmalı; disiplin cezası olmamalıdır."
       ],
       "sonuc": "ilisik-kesilir",
       "dayanaklar": [
@@ -480,6 +485,11 @@
           "kaynak": "asbu-yonetmelik",
           "madde": "7/2",
           "alinti": "öğrencinin en az bir yarıyılını tamamlamış, bulunduğu programın tamamlanabilmesi için azami öğrenim süresinin yarısını henüz tamamlamamış, disiplin cezası almamış, ayrılacağı lisansüstü programındaki geçiş yapacağı yarıyıla kadar olan derslerinin tümünü normal süresi içinde başarmış olması gerekir."
+        },
+        {
+          "kaynak": "asbu-yonetmelik",
+          "madde": "7/3",
+          "alinti": "öğrenim gördüğü doktora genel not ortalamasının 4,00 üzerinden en az 3,00 olması gerekir."
         }
       ]
     },

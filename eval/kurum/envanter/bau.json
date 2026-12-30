@@ -2091,8 +2091,7 @@
       "sure": "bir sonraki yarıyılın ders kayıtları başlamadan önce",
       "sonuc": "Not bildirilmezse I notu F veya U notuna dönüşür.",
       "alinti": "Bu durumdaki öğrencilerin başarı notları, bir sonraki yarıyılın ders kayıtları başlamadan önce verilir. Bu süre içerisinde not bildiriminde bulunulmamış I notları F veya U notuna dönüşür.",
-      "hucre": ["herYariyil.yl", "herYariyil.dr"],
-      "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2360,8 +2359,7 @@
       "tur": "hak",
       "ne": "Genel not ortalamanızı yükseltmek için bazı dersleri isteğe bağlı tekrarlayabilirsiniz.",
       "alinti": "Genel not ortalamalarını yükseltmek amacıyla bazı dersler öğrencinin isteğine bağlı olarak tekrarlanabilir.",
-      "hucre": ["herYariyil.yl", "herYariyil.dr"],
-      "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2370,8 +2368,7 @@
       "tur": "hak",
       "ne": "Tekrar edeceğiniz seçmeli ders açılmazsa danışmanın teklifi ve koordinatörün onayı ile başka bir seçmeli derse kaydolabilirsiniz.",
       "alinti": "Başarısız olunan veya tekrar edilmek istenen seçmeli dersin açılmaması durumunda danışmanın teklifi ve Enstitü program koordinatörünün onayı ile öğrenci başka bir seçmeli derse kayıt yaptırabilir.",
-      "hucre": ["herYariyil.yl", "herYariyil.dr"],
-      "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2381,8 +2378,7 @@
       "ne": "En fazla üç yarıyıl önce aldığınız bir dersi tekrar edebilirsiniz; daha eskisini tekrar edemezsiniz.",
       "sure": "en fazla üç yarıyıl önce alınmış ders",
       "alinti": "Ders tekrarında en fazla üç yarıyıl önce alınmış bir ders tekrar edilebilir.",
-      "hucre": ["herYariyil.yl", "herYariyil.dr"],
-      "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2410,8 +2406,7 @@
       "tur": "hak",
       "ne": "B+ ve B aldığınız dersleri belirtilen zaman içinde tekrar edebilirsiniz.",
       "alinti": "Yüksek lisans programında (B-), (C), (C+) ve doktora programında (B+), (B) notları alınmış dersler belirtilen zaman içerisinde tekrar edilebilir.",
-      "hucre": ["herYariyil.dr"],
-      "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
+      "hucre": ["herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",
@@ -2420,8 +2415,7 @@
       "tur": "sonuc",
       "ne": "Tekrar ettiğiniz derste son aldığınız not geçerlidir.",
       "alinti": "Tekrar edilen derslerden son alınan notlar geçerlidir.",
-      "hucre": ["herYariyil.yl", "herYariyil.dr"],
-      "gosterilmiyor": "drl için: süre hücresi belirsiz; ek cümlede yalnız devam, geçme notu, tekrar ve itiraz yazılı, bu ayrıntı yazılmadı"
+      "hucre": ["herYariyil.yl", "herYariyil.dr", "herYariyil.drl"]
     },
     {
       "kaynak": "bau-yonetmelik",

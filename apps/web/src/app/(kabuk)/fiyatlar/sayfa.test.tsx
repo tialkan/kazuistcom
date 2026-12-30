@@ -43,7 +43,12 @@ describe('/fiyatlar sales state', () => {
         for (const p of paketler) expect(h).not.toContain(p.ad);
         // The allowance is a sourced summary: said only where the server gives one.
         expect(h.includes(ortak().fiyatlar.kapali.gunluk)).toBe(on && !moduller);
-        expect(generateMetadata().description).toBe(ortak().fiyatlar.kapali.aciklama);
+        const { aciklama, aciklamaYorum } = ortak().fiyatlar.kapali;
+        vi.stubEnv('KAZUIST_KAZU_YORUM', '');
+        expect(generateMetadata().description).toBe(`${aciklama} ${aciklamaYorum}`);
+        vi.stubEnv('KAZUIST_KAZU_YORUM', '0');
+        expect(generateMetadata().description).toBe(aciklama);
+        vi.stubEnv('KAZUIST_KAZU_YORUM', '');
       }
   });
 

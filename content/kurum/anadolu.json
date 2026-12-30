@@ -1652,11 +1652,11 @@
             "kosullar": [
               "Bu süre içinde sınava girmezseniz ilk hakkınızdan başarısız sayılırsınız.",
               "Hem yazılıdan hem sözlü ya da performans sınavından 100 üzerinden en az 70 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız.",
-              "Başarısız olduğunuz yazılı ya da sözlü sınava (ikisiyse ikisine de) bir sonraki yarıyılda yeniden girersiniz.",
               "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmamak koşuluyla ek ders isteyebilir; bu dersleri alıp başarmak zorundasınız.",
+              "Başarısız olduğunuz yazılı ya da sözlü sınava (ikisiyse ikisine de) bir sonraki yarıyılda yeniden girersiniz.",
               "Sınava bir yarıyılda bir kez, yılda en fazla iki kez girebilirsiniz; sınav dönem sonu sınavlarının tarihleri arasında yapılır."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1721,13 +1721,13 @@
             "kosullar": [
               "Bu süre içinde sınava girmezseniz ilk hakkınızdan başarısız sayılırsınız.",
               "Hem yazılıdan hem sözlü ya da performans sınavından 100 üzerinden en az 70 puan almalısınız; yazılıda başarısız olursanız sözlüye alınmazsınız.",
-              "Başarısız olduğunuz yazılı ya da sözlü sınava (ikisiyse ikisine de) bir sonraki yarıyılda yeniden girersiniz.",
               "Sınavı geçseniz de jüri, toplam kredinizin üçte birini aşmamak koşuluyla ek ders isteyebilir; bu dersleri alıp başarmak zorundasınız.",
+              "Başarısız olduğunuz yazılı ya da sözlü sınava (ikisiyse ikisine de) bir sonraki yarıyılda yeniden girersiniz.",
               "Sınava bir yarıyılda bir kez, yılda en fazla iki kez girebilirsiniz; sınav dönem sonu sınavlarının tarihleri arasında yapılır.",
               "En az 7 dersinizi başardıysanız anabilim dalı başkanlığının önerisi ve enstitü yönetim kurulunun onayıyla tezli ya da tezsiz yüksek lisansa geçebilirsiniz.",
               "Yüksek lisansa geçerseniz doktorada geçirdiğiniz süre yeni programınızın süresinden sayılır; başardığınız dersler sayılabilir."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -2602,11 +2602,11 @@
             "ozet": "Tezinizin ciltli bir kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Enstitü yönetim kurulu bu süreyi en fazla bir ay daha uzatabilir.",
-              "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
               "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
+              "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
               "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının enstitüye teslim edildiği gündür."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2650,12 +2650,12 @@
             "ozet": "Tezinizin ciltli bir kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Enstitü yönetim kurulu bu süreyi en fazla bir ay daha uzatabilir.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Teziniz kabul edilince tezinizi danışmanınıza verirsiniz; danışmanınız kılavuza uygunluk görüşüyle bir kopyasını enstitüye gönderir.",
               "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının enstitüye teslim edildiği gündür."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -2709,12 +2709,12 @@
             "ozet": "Tezinizin ciltli bir kopyasını savunma sınavından itibaren bir ay içinde enstitüye teslim etmelisiniz. Teslim etmeden azami süreniz dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Enstitü yönetim kurulu bu süreyi en fazla bir ay daha uzatabilir.",
+              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Teziniz kabul edilince tezinizi danışmanınıza verirsiniz; danışmanınız kılavuza uygunluk görüşüyle bir kopyasını enstitüye gönderir.",
               "Tezinizin şekil yönünden tez yazım kılavuzuna uygun bulunması gerekir.",
-              "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
               "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının enstitüye teslim edildiği gündür."
             ],
-            "oncelikli": 0,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3023,11 +3023,11 @@
             "birimler": null,
             "ozet": "CC'nin altında ya da YZ aldıysanız veya hakkınız varken finale girmediyseniz bütünlemeye girebilirsiniz; bu derste final ve bütünlemenin mazeret sınavı yoktur.",
             "kosullar": [
-              "Haklı nedenle ara sınavı ya da bütünlemesiz dönem sonu sınavını kaçırırsanız, sınavlar bitince üç iş günü içinde belgeli dilekçeyle enstitüye başvurun.",
               "Proje, uygulama gibi derslerin bütünlemesi yoktur; EK (eksik) aldıysanız bütünleme sınavına kadar tamamlayın, tamamlamasanız da harf notuna çevrilir.",
+              "Haklı nedenle ara sınavı ya da bütünlemesiz dönem sonu sınavını kaçırırsanız, sınavlar bitince üç iş günü içinde belgeli dilekçeyle enstitüye başvurun.",
               "Sınav sonucuna yalnız maddi hata nedeniyle, ilanından sonra beş iş günü içinde enstitüye dilekçeyle itiraz edebilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3049,16 +3049,6 @@
               },
               {
                 "kaynak": "anadolu-yonetmelik",
-                "madde": "18/5",
-                "alinti": "Bütünleme sınav hakkı verilmeyen dönem sonu ve dönem içinde yapılan ara sınavdan/sınavlardan herhangi birine Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak katılamayan öğrenciye Enstitü Yönetim Kurulu kararıyla mazeret sınav hakkı verilir."
-              },
-              {
-                "kaynak": "anadolu-yonetmelik",
-                "madde": "18/5",
-                "alinti": "Mazeret sınavına girmek isteyen öğrenci, sınavların sona erdiği tarihi izleyen üç iş günü içinde mazeretini gösterir belgenin ekli olduğu bir dilekçe ile Enstitü Müdürlüğüne başvurmak zorundadır."
-              },
-              {
-                "kaynak": "anadolu-yonetmelik",
                 "madde": "19/6",
                 "alinti": "Bütünleme sınavı hakkı olmayan dersten EK harf notu verilen öğrenci; eksiklerini, bütünleme sınavına kadar tamamlamak zorundadır."
               },
@@ -3071,6 +3061,16 @@
                 "kaynak": "anadolu-yonetmelik",
                 "madde": "18/1",
                 "alinti": "Laboratuvar, uygulama, atölye ve stüdyo dersleriyle dönem içi projeler, seminer, yeterlik, tez önerisi, tez, uzmanlık alan dersi, bitirme projeleri gibi dönem içinde yapılan uygulamalara/çalışmalara göre dönem sonu sınav notu verilen dersler için bütünleme sınavı yapılmaz."
+              },
+              {
+                "kaynak": "anadolu-yonetmelik",
+                "madde": "18/5",
+                "alinti": "Bütünleme sınav hakkı verilmeyen dönem sonu ve dönem içinde yapılan ara sınavdan/sınavlardan herhangi birine Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak katılamayan öğrenciye Enstitü Yönetim Kurulu kararıyla mazeret sınav hakkı verilir."
+              },
+              {
+                "kaynak": "anadolu-yonetmelik",
+                "madde": "18/5",
+                "alinti": "Mazeret sınavına girmek isteyen öğrenci, sınavların sona erdiği tarihi izleyen üç iş günü içinde mazeretini gösterir belgenin ekli olduğu bir dilekçe ile Enstitü Müdürlüğüne başvurmak zorundadır."
               },
               {
                 "kaynak": "anadolu-yonetmelik",
@@ -3181,11 +3181,11 @@
             "birimler": null,
             "ozet": "CC'nin altında ya da YZ aldıysanız veya hakkınız varken finale girmediyseniz bütünlemeye girebilirsiniz; bu derste final ve bütünlemenin mazeret sınavı yoktur.",
             "kosullar": [
-              "Haklı nedenle ara sınavı ya da bütünlemesiz dönem sonu sınavını kaçırırsanız, sınavlar bitince üç iş günü içinde belgeli dilekçeyle enstitüye başvurun.",
               "Proje, uygulama gibi derslerin bütünlemesi yoktur; EK (eksik) aldıysanız bütünleme sınavına kadar tamamlayın, tamamlamasanız da harf notuna çevrilir.",
+              "Haklı nedenle ara sınavı ya da bütünlemesiz dönem sonu sınavını kaçırırsanız, sınavlar bitince üç iş günü içinde belgeli dilekçeyle enstitüye başvurun.",
               "Sınav sonucuna yalnız maddi hata nedeniyle, ilanından sonra beş iş günü içinde enstitüye dilekçeyle itiraz edebilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3207,16 +3207,6 @@
               },
               {
                 "kaynak": "anadolu-yonetmelik",
-                "madde": "18/5",
-                "alinti": "Bütünleme sınav hakkı verilmeyen dönem sonu ve dönem içinde yapılan ara sınavdan/sınavlardan herhangi birine Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak katılamayan öğrenciye Enstitü Yönetim Kurulu kararıyla mazeret sınav hakkı verilir."
-              },
-              {
-                "kaynak": "anadolu-yonetmelik",
-                "madde": "18/5",
-                "alinti": "Mazeret sınavına girmek isteyen öğrenci, sınavların sona erdiği tarihi izleyen üç iş günü içinde mazeretini gösterir belgenin ekli olduğu bir dilekçe ile Enstitü Müdürlüğüne başvurmak zorundadır."
-              },
-              {
-                "kaynak": "anadolu-yonetmelik",
                 "madde": "19/6",
                 "alinti": "Bütünleme sınavı hakkı olmayan dersten EK harf notu verilen öğrenci; eksiklerini, bütünleme sınavına kadar tamamlamak zorundadır."
               },
@@ -3229,6 +3219,16 @@
                 "kaynak": "anadolu-yonetmelik",
                 "madde": "18/1",
                 "alinti": "Laboratuvar, uygulama, atölye ve stüdyo dersleriyle dönem içi projeler, seminer, yeterlik, tez önerisi, tez, uzmanlık alan dersi, bitirme projeleri gibi dönem içinde yapılan uygulamalara/çalışmalara göre dönem sonu sınav notu verilen dersler için bütünleme sınavı yapılmaz."
+              },
+              {
+                "kaynak": "anadolu-yonetmelik",
+                "madde": "18/5",
+                "alinti": "Bütünleme sınav hakkı verilmeyen dönem sonu ve dönem içinde yapılan ara sınavdan/sınavlardan herhangi birine Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak katılamayan öğrenciye Enstitü Yönetim Kurulu kararıyla mazeret sınav hakkı verilir."
+              },
+              {
+                "kaynak": "anadolu-yonetmelik",
+                "madde": "18/5",
+                "alinti": "Mazeret sınavına girmek isteyen öğrenci, sınavların sona erdiği tarihi izleyen üç iş günü içinde mazeretini gösterir belgenin ekli olduğu bir dilekçe ile Enstitü Müdürlüğüne başvurmak zorundadır."
               },
               {
                 "kaynak": "anadolu-yonetmelik",
@@ -3339,11 +3339,11 @@
             "birimler": null,
             "ozet": "CC'nin altında ya da YZ aldıysanız veya hakkınız varken finale girmediyseniz bütünlemeye girebilirsiniz; bu derste final ve bütünlemenin mazeret sınavı yoktur.",
             "kosullar": [
-              "Haklı nedenle ara sınavı ya da bütünlemesiz dönem sonu sınavını kaçırırsanız, sınavlar bitince üç iş günü içinde belgeli dilekçeyle enstitüye başvurun.",
               "Proje, uygulama gibi derslerin bütünlemesi yoktur; EK (eksik) aldıysanız bütünleme sınavına kadar tamamlayın, tamamlamasanız da harf notuna çevrilir.",
+              "Haklı nedenle ara sınavı ya da bütünlemesiz dönem sonu sınavını kaçırırsanız, sınavlar bitince üç iş günü içinde belgeli dilekçeyle enstitüye başvurun.",
               "Sınav sonucuna yalnız maddi hata nedeniyle, ilanından sonra beş iş günü içinde enstitüye dilekçeyle itiraz edebilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3365,16 +3365,6 @@
               },
               {
                 "kaynak": "anadolu-yonetmelik",
-                "madde": "18/5",
-                "alinti": "Bütünleme sınav hakkı verilmeyen dönem sonu ve dönem içinde yapılan ara sınavdan/sınavlardan herhangi birine Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak katılamayan öğrenciye Enstitü Yönetim Kurulu kararıyla mazeret sınav hakkı verilir."
-              },
-              {
-                "kaynak": "anadolu-yonetmelik",
-                "madde": "18/5",
-                "alinti": "Mazeret sınavına girmek isteyen öğrenci, sınavların sona erdiği tarihi izleyen üç iş günü içinde mazeretini gösterir belgenin ekli olduğu bir dilekçe ile Enstitü Müdürlüğüne başvurmak zorundadır."
-              },
-              {
-                "kaynak": "anadolu-yonetmelik",
                 "madde": "19/6",
                 "alinti": "Bütünleme sınavı hakkı olmayan dersten EK harf notu verilen öğrenci; eksiklerini, bütünleme sınavına kadar tamamlamak zorundadır."
               },
@@ -3387,6 +3377,16 @@
                 "kaynak": "anadolu-yonetmelik",
                 "madde": "18/1",
                 "alinti": "Laboratuvar, uygulama, atölye ve stüdyo dersleriyle dönem içi projeler, seminer, yeterlik, tez önerisi, tez, uzmanlık alan dersi, bitirme projeleri gibi dönem içinde yapılan uygulamalara/çalışmalara göre dönem sonu sınav notu verilen dersler için bütünleme sınavı yapılmaz."
+              },
+              {
+                "kaynak": "anadolu-yonetmelik",
+                "madde": "18/5",
+                "alinti": "Bütünleme sınav hakkı verilmeyen dönem sonu ve dönem içinde yapılan ara sınavdan/sınavlardan herhangi birine Senato tarafından belirlenmiş haklı ve geçerli nedenlerden birine dayalı olarak katılamayan öğrenciye Enstitü Yönetim Kurulu kararıyla mazeret sınav hakkı verilir."
+              },
+              {
+                "kaynak": "anadolu-yonetmelik",
+                "madde": "18/5",
+                "alinti": "Mazeret sınavına girmek isteyen öğrenci, sınavların sona erdiği tarihi izleyen üç iş günü içinde mazeretini gösterir belgenin ekli olduğu bir dilekçe ile Enstitü Müdürlüğüne başvurmak zorundadır."
               },
               {
                 "kaynak": "anadolu-yonetmelik",

@@ -1,5 +1,5 @@
 ---
-title: KVKK başvuru formu
+title: KVKK başvurusu
 slug: basvuru
 route: /hukuki/basvuru
 lang: tr

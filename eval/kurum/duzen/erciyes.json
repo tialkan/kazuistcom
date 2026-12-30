@@ -140,7 +140,7 @@
   },
   {
     "cumle": "Not yükseltmek için bütünlemeye girecekseniz en az üç gün önce ÖBİSİS’ten bildirin, yoksa sınavınız geçersiz sayılır. Düşük de olsa son notunuz geçerlidir.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "sinav",
       "alintilar": [
@@ -156,7 +156,10 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Ara sınavı kaçırdıysanız mazeretiniz bitince bir hafta içinde mazeret sınavı isteyin. Öteki sınavlarda bu hak yok; finali kaçırırsanız bütünlemeye girersiniz."
+    ]
   },
   {
     "cumle": "Önceki lisansüstü programınızda almadıysanız, derslerinizden biri araştırma teknikleri ile araştırma ve yayın etiği konularını içermelidir.",
@@ -228,7 +231,7 @@
   },
   {
     "cumle": "Kaydınızı yenilemediğiniz dönemde öğrencilik haklarından da yararlanamazsınız.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "kayit",
       "alintilar": [
@@ -615,7 +618,7 @@
   },
   {
     "cumle": "Sınavı geçseniz de jüri sizden ek ders isteyebilir (toplam kredinizin en çok üçte biri); bu dersleri başarmak zorundasınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Yönetmelik bu sınava mazeretle giremeyenler için ayrı bir hak yazmıyor; mazeretiniz varsa hemen enstitünüze sorun.",
@@ -650,7 +653,7 @@
   },
   {
     "cumle": "Sınavı geçseniz de jüri sizden, toplam kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; bu dersleri başarmak zorundasınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Toplantıdan en az bir ay önce üyelere yazılı rapor sunmalısınız; raporda o ana kadarki çalışmalarınız ve sonraki dönemin planı yer almalıdır.",
@@ -757,7 +760,7 @@
   },
   {
     "cumle": "Tez konunuz kabul edilince dönem başından itibaren iki yarıyıl uzmanlık alan dersi 1-2 ile tez çalışması dersi 1-2’ye kaydolmalı ve bunları geçmelisiniz.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Tezinizi tamamlayıp danışmanınıza sunmalısınız; danışmanınız intihal raporuyla birlikte enstitüye ve jüriye gönderir.",
@@ -793,7 +796,7 @@
   },
   {
     "cumle": "Öneriniz kabul edilince, izleyen dönemden başlayarak uzmanlık alan dersi 1-4 ile tez çalışması dersi 1-4’ü almalı ve geçmelisiniz.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Yazım kurallarına uygun tezinizi danışmanınıza sunmalısınız; enstitü intihal raporu alır, gerçek intihal saptanırsa yönetim kurulu karar verir.",
@@ -833,7 +836,7 @@
   },
   {
     "cumle": "Teslim edinceye kadar mezuniyet işlemleriniz yapılmaz; diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Tezinizin elektronik kopyası ile YÖK’ün ve kurumun istediği belgeleri de vermelisiniz; azami sürede tamamlamazsanız ilişiğiniz kesilir.",
@@ -854,11 +857,11 @@
   },
   {
     "cumle": "Kaydınız donduğu sürede derslere devam edemez, sınavlara giremez, öğrencilik haklarından yararlanamazsınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "İzniniz bitince normal kayıt döneminde kaydınızı yaptırmalısınız; yaptırmazsanız geçen süre öğrenim sürenizden sayılır.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "İki yarıyıl izin alıp ikinci yarıyılda dönmek isterseniz anabilim dalı başkanlığına dilekçeyle başvurmak zorundasınız.",

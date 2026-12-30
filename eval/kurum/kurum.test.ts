@@ -9,6 +9,8 @@ import { denetle, dosyadan, icerik, kuralDosyalari } from './dogrula.ts';
 import {
   baglantiHatalari,
   dilHatalari,
+  duzeyFarkiDosyasi,
+  duzeyFarklari,
   envanterDosyasi,
   gondermeDosyasi,
   gondermeHatalari,
@@ -17,6 +19,8 @@ import {
   okumaHatalari,
 } from './envanter.ts';
 import {
+  agirlikHatalari,
+  arkadakiler,
   birlesenler,
   cokOncelikliBul,
   cokOncelikliler,
@@ -105,7 +109,7 @@ test('a number past the national limit is refused', () => {
 });
 
 test('a changed source text, an unknown source, code or host is refused', () => {
-  assert.match(denetle(ornek(), (id) => `${metin(id) ?? ''} `).hatalar.join(), /text changed/);
+  assert.match(denetle(ornek(), (id) => `${metin(id) ?? ''} `).hatalar.join(), /stored text was edited/);
   assert.match(
     hatasi((u) => (ilk(u.alanlar.azamiSure.yl).kaynak = 'yok-boyle')),
     /unknown source/,
@@ -486,6 +490,58 @@ test('an obligation that points to another article says what that article decide
   const h = gondermeHatalari(u, envanterDosyasi('ankara'), liste.ankara ?? []);
   assert.match(h.join('\n'), /24\/4 -> 41: "B3 .* is in no connected cell/);
   assert.match(gondermeHatalari(u, envanterDosyasi('ankara'), []).join('\n'), /nobody said/);
+});
+
+test('a rule that leaves out a level says why, and a level without a reason is refused', () => {
+  const liste = duzeyFarkiDosyasi();
+  for (const id of Object.keys(KURALLAR)) {
+    const yazilan = liste[id] ?? [];
+    assert.deepEqual(
+      yazilan.map(({ neden: _, ...f }) => f),
+      duzeyFarklari(envanterDosyasi(id)),
+      `${id}: read the difference, then write it and its reason to duzey-farki.json`,
+    );
+    for (const f of yazilan) {
+      assert.ok(f.neden.length > 20, `${id} ${f.parca}: ${f.ne}`);
+      assert.doesNotMatch(f.neden, /ayrıntı yazılmadı/, `${id} ${f.parca}: ${f.ne}`);
+    }
+  }
+  // The fourth audit: BAU said it to two levels and left the third out (B1).
+  const e = structuredClone(envanterDosyasi('bau'));
+  const s = e.satirlar.find((x) => x.parca === '46/3' && x.ne.startsWith('Eksik (I)'));
+  assert.ok(s?.hucre?.includes('herYariyil.drl'));
+  s.hucre = s.hucre.filter((x) => x !== 'herYariyil.drl');
+  const [fark] = duzeyFarklari(e).filter((f) => f.ne === s.ne);
+  assert.deepEqual(fark?.yok, ['drl']);
+});
+
+test('a condition that costs the enrolment or a right stands in front, or the list says why not', () => {
+  const liste = arkadakiler();
+  for (const [id, u] of Object.entries(KURALLAR)) assert.deepEqual(agirlikHatalari(id, u, liste), [], id);
+  // The fourth audit: article 39/11 of Ege stood behind (B2).
+  const u = structuredClone(KURALLAR.ege as Universite);
+  for (const v of (u.alanlar.dersSuresi.yl as Extract<Hucre, { durum: 'var' }>).degerler)
+    if (v.kosullar) v.oncelikli = 0;
+  assert.match(agirlikHatalari('ege', u, liste).join('\n'), /kaydı silinir/);
+});
+
+test('another way of extracting a text is a warning, a missing quote is an error', () => {
+  const ytu = KURALLAR.ytu as Universite;
+  const id = 'ytu-esaslar';
+  const alintilar = (v: unknown): string[] =>
+    v && typeof v === 'object'
+      ? [
+          ...('alinti' in v && typeof v.alinti === 'string' ? [v.alinti] : []),
+          ...Object.values(v).flatMap(alintilar),
+        ]
+      : [];
+  const hepsi = alintilar(ytu.alanlar).join('\n');
+  const oku = (m: string) => (k: string) => (k === id ? m : metin(k));
+  const baska = denetle(ytu, oku(hepsi));
+  assert.deepEqual(baska.hatalar, []);
+  assert.match(baska.uyarilar.join('\n'), /ytu-esaslar: the text differs, every quote is in it/);
+  const eksik = denetle(ytu, oku('boş'));
+  assert.match(eksik.hatalar.join('\n'), /ytu-esaslar: the text differs and quotes are missing/);
 });
 
 test('every reworded sentence is in the list for the auditor, the old wording is gone', () => {

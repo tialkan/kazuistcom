@@ -98,9 +98,13 @@ Cümlenin sözü değişmez; `duzen/<id>.json` yalnız yerini söyler. Sözü so
 Bir fıkra başka maddeye gönderiyorsa (geçme notu, süre, jüri, itiraz) gönderilen maddenin sonucu cümlede yazar; `gondermeler.json` hangi sözle
 yazdığını ya da neden yazılmadığını söyler. Metin ölçütü vermiyorsa "bu metinde yazmıyor; anabilim dalınıza sorun" denir.
 
-- `a`: kaçırılırsa ilişik kesen ya da hak kaybettiren (başarısız sayılma, savunmaya alınmama). `b`: süre, başvuru, belge. `c`: kalanı.
+- `a`: kaçırılırsa ilişik kesen ya da hak kaybettiren (başarısız sayılma, savunmaya ya da sınava alınmama, kaydın silinmesi, haklardan yararlanamama, eksik notun
+  FF'ye dönmesi, sınava girmek ya da tezi vermek için bitirilecek dersler, jürinin istediği ek ders). Üniversiteden üniversiteye değişmez. Bir
+  yükümlülük yerine gelmediği için sürenin işlemesi de `a`'dır; yalnız neyin süreye sayıldığını anlatan cümle değildir. `b`: süre, başvuru, belge. `c`: kalanı.
 - Kaydın `oncelikli` sayısı, son `a` koşuluna kadar baştan sayılan koşullardır; `a` koşuluna dayandığı için arada duran hafif cümle de sayılır.
   Üçü geçerse sayı düşürülmez, kayıt `cok-oncelikli.json` dosyasına düşer: `sayi` öndeki koşul, `ilk` bunların kaçının `a` olduğu.
+- Kayıp anlatan koşul arkada kalacaksa nedeni `arkada.json`'a yazılır. Seyrek bir kayıp hücrenin ana kuralının önüne geçiyorsa (eksik not, geçme
+  notu) ağırlığı düşmez; `ardindan` ile ana kuralın ardına konur.
 - "Bu ek sürede" gibi başka cümleye dayanan cümleye `ardindan`, "bu süre", "bu dersler" ile özete dayanana `ozeteBagli` yazılır. Böyle bir cümle
   araya başka cümle girerse yanlış okunur; hafif de olsa dayandığının ardında kalır, `oncelikli` sayısına girebilir.
 - `herYariyil`: aşamaya bağlı olmayan yükümlülük (kayıt yenileme, devam, geçme notu, sınav mazereti ve itirazı, tebligat). Öbür hücrelerden kalkar.

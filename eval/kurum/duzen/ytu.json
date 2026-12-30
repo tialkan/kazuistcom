@@ -103,7 +103,7 @@
   },
   {
     "cumle": "Ders notunuz, not girişi bittikten sonra on beş iş günü içinde enstitüye iletilmezse FF olarak işlenir.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "not",
       "alintilar": [
@@ -114,7 +114,11 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Bir dersten geçmek için en az CB (60 puan) almalısınız. Seminer ile bilimsel etik dersinde de sınır budur, ama ikisi ortalamaya girmez.",
+      "Bir dersten geçmek için en az BB (70 puan) almalısınız. Seminer ile bilimsel etik dersinde de sınır budur, ama ikisi ortalamaya girmez."
+    ]
   },
   {
     "cumle": "Programınızın eğitim dili yabancı dilse bütün derslerinizi o dilde almalısınız.",
@@ -540,7 +544,7 @@
   },
   {
     "cumle": "Sınava girmek için kredili ve kredisiz derslerinizi, seminer dersi dâhil, tamamlamış olmalısınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Yazılıdan en az 70, sözlüden en az 50, ikisinin ortalamasında en az 70 puan gerekir; yazılıyı geçemezseniz sözlüye giremezsiniz.",
@@ -556,7 +560,7 @@
   },
   {
     "cumle": "Sınavı geçseniz de jüri, toplam kredinin üçte birini aşmayan ek ders isteyebilir; enstitü kararıyla belirlenen bu dersleri başarmak zorundasınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "İtirazınızın sonucuna, size bildirilmesinden itibaren yedi gün içinde enstitüye dilekçe vererek yeniden itiraz edebilirsiniz.",
@@ -747,7 +751,7 @@
   },
   {
     "cumle": "Hastalık, doğum ve askerlikte belgeyle yarıyıl içinde de izin verilebilir; o yarıyılın başından izinli sayılırsınız ve kayıtlı dersleriniz silinir.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Öteki mazeretlerde izin yarıyıl başında verilir; yalnız akademik takvimdeki ders kayıt tarihlerinde başvurabilirsiniz.",
@@ -758,7 +762,7 @@
   },
   {
     "cumle": "İzinliyken öğrenime devam edemez, izinli yarıyılı izleyen sınav dönemindeki yarıyıl sonu sınavlarına giremezsiniz.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "İzniniz bitmeden dönmek isterseniz enstitüye dilekçe verebilirsiniz; başlama tarihinizi enstitü yönetim kurulu belirler.",

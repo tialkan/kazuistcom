@@ -14,7 +14,9 @@ const f = t.fiyatlar;
 
 export const generateMetadata = (): Metadata => ({
   title: f.baslik,
-  description: odemeAcik() ? f.aciklama : f.kapali.aciklama,
+  description: odemeAcik()
+    ? f.aciklama
+    : [f.kapali.aciklama, ...(kazuYorumuAcik() ? [f.kapali.aciklamaYorum] : [])].join(' '),
 });
 
 /**

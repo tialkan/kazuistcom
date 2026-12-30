@@ -73,6 +73,13 @@ export const duzenDosyasi = (id: string) => oku<Cumle[]>(id);
 export const birlesenler = () => oku<Birlesenler>('birlesen');
 export const cokOncelikliler = () => oku<CokOncelikli>('cok-oncelikli');
 
+/** A sentence that names a loss and still stands behind the first ones, with the reason. */
+export interface Arkada {
+  universite: string;
+  cumle: string;
+  neden: string;
+}
+export const arkadakiler = () => oku<Arkada[]>('arkada');
 export const degisenler = () => oku<Degisen[]>('degisen');
 
 /** A cell without a value explains itself in one text. */
@@ -86,7 +93,7 @@ const tekil = (ds: Dayanak[]) => [
   ...new Map(ds.map((d) => [`${d.kaynak}|${d.madde}|${d.alinti}`, d])).values(),
 ];
 
-const ILISIK = /[iİ]lişiğiniz (?:\p{L}+ )?kesil/u;
+const ILISIK = /[iİ]lişiğiniz (?:\p{L}+ )?kesil|[kK]aydınız silinir/u;
 
 /** Sentences in the order of their weight, and how many from the start are of the first. */
 function sirala(
@@ -318,3 +325,31 @@ export const cokOncelikliBul = (u: Universite, duzen: Cumle[]): CokOnde[] => {
     }),
   );
 };
+
+/** The enrolment ends, a right or a period is lost, an exam is closed, a mark falls, a course of the jury has to be passed: such a condition stands in front. */
+const KAYIP = [
+  /[iİ]lişiğiniz (?:\p{L}+ )?kesil|[kK]ayd(?:ınız|ı) silin|dersleriniz silinir/u,
+  /haklarından (?:da )?yararlanama|haklarınızı kullanama|hakkınızı (?:kaybe|yitir)|yeni hak verilmez|kaybedersiniz/u,
+  /sınav\p{L}* (?:da )?(?:giremez|alınmaz)|savunamaz|geçersiz sayılır|iptal edilir|kaydınız yenilenmez/u,
+  /(?:FF|U|N \(girmedi\)|harf) (?:olur|olarak işlenir|notuna (?:dönüşür|çevrilir))|sıfır sayılır|tümünden sorumlu|devamsız kalırsanız/u,
+  /(?:yaptırmazsanız|bu sırada|sağlamadan) .*sürenizden sayılır/u,
+  /iş günü içinde mazeretinizi|[Mm]azeret belgenizi/u,
+  /^Sınavı geçseniz.* (?:başarmak|geçmek) zorundasınız/u,
+];
+export function agirlikHatalari(id: string, u: Universite, arkada: Arkada[]): string[] {
+  const h = new Set<string>();
+  const nedenli = new Set(
+    arkada.filter((a) => a.universite === id && a.neden.length > 20).map((a) => a.cumle),
+  );
+  const gorulen = new Set<string>();
+  for (const [a, x] of Object.entries(u.alanlar))
+    for (const hucre of Object.values(x))
+      for (const v of hucre.durum === 'var' ? hucre.degerler : [])
+        for (const c of (v.kosullar ?? []).slice(v.oncelikli ?? 0)) {
+          if (!KAYIP.some((k) => k.test(c))) continue;
+          gorulen.add(c);
+          if (!nedenli.has(c)) h.add(`${id} ${a}: a loss stands behind: ${c}`);
+        }
+  for (const c of nedenli) if (!gorulen.has(c)) h.add(`${id}: listed and not behind: ${c}`);
+  return [...h];
+}

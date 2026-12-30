@@ -70,7 +70,7 @@
   },
   {
     "cumle": "Dönem sonu sınavına girme hakkınız olup başarısızsanız bütünlemeye girebilirsiniz. Hakkınız olan sınava girmezseniz GR alırsınız; ortalamada FF sayılır.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "sinav",
       "alintilar": [
@@ -708,7 +708,7 @@
   },
   {
     "cumle": "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Mezuniyet tarihiniz, tezinizin jüri imzalı nüshasının teslim edildiği gündür.",
@@ -727,7 +727,7 @@
   },
   {
     "cumle": "Kaydınızı bir yarıyıldan az donduramazsınız; dondurduğunuz sürede öğreniminize devam edemez, sınavlara giremezsiniz.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Dondurma süresi bitince izleyen yarıyılın başında ders kaydınızı yaptırmalısınız; kaldığınız yarıyıldan devam edersiniz.",
@@ -742,11 +742,15 @@
     "sinif": "c"
   },
   {
-    "cumle": "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenizin yarısı dolmamış, dersleriniz süresinde başarılmış olmalı; disiplin cezanız bulunmamalıdır.",
+    "cumle": "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
+    "sinif": "a"
+  },
+  {
+    "cumle": "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 2,50 olmalı; disiplin cezası olmamalıdır.",
     "sinif": "b"
   },
   {
-    "cumle": "Tezinizi teslim etmeden önce yayın şartını da sağlamalısınız; ayrıntısı yayın şartı kartındadır.",
-    "sinif": "a"
+    "cumle": "Yatay geçiş için en az bir yarıyıl bitmiş, azami sürenin yarısı dolmamış, dersler süresinde geçilmiş, ortalama en az 3,00 olmalı; disiplin cezası olmamalıdır.",
+    "sinif": "b"
   }
 ]

@@ -114,13 +114,13 @@ değildir. Kocaeli 36/4 dört bendi sayar, hepsini mi birini mi istediğini yazm
 
 ## 4. Yenileme yöntemi
 
-Her yarıyıl başında (Eylül ve Şubat) ve bir kaynağın 180 günü dolunca:
+Takvim, sorumlular ve yanlış kural bildirimi: `docs/runbook/universite-kurallari.md`. Her yarıyıl başında (Eylül ve Şubat) ve bir kaynağın 180 günü dolunca:
 1. `node eval/kurum/tazelik.ts` değişen kaynakları listeler; sha256 aynıysa yalnız `okumaTarihi` yenilenir. Resmî Gazete'de yeni değişiklik
    ayrıca aranır: değişiklik yeni adreste yayımlanır, betik onu göremez.
 2. Birleşik metin son değişiklikten eskiyse, değişen madde dışındakiler ancak bütün değişiklikler görüldüyse kalır; yoksa `okunmadi`.
 3. Değişen metni iki ayrı okuyucu `eval/kurum/sablon.md` ile, birbirinin çıktısını görmeden okur; `node eval/kurum/birlestir.ts` karşılaştırır.
 4. Değişen fıkraların yükümlülük envanteri yenilenir (`sablon.md`, son bölüm); üçüncü bir okuyucu yeni cümleleri okur.
-5. `node eval/kurum/dogrula.ts --yerel <metin dizini>` 0 hata, `node eval/kurum/acik.ts <id> eval/kurum/ozetler/<id>.json <metin dizini>` 0 açık vermelidir.
+5. `node eval/kurum/dogrula.ts --yerel <metin dizini>` 0 hata, `node eval/kurum/acik.ts <id> eval/kurum/ozetler/<id>.json <metin dizini>` 0 açık vermelidir. `dogrula` uyarı verdiyse `tazelik.ts` o kaynağa `ayni` demelidir.
 
 mevzuat.gov.tr otomatik istemciye cevap vermediği için kullanılmaz. `guncellik: "arama"` yazan kaynakta sonraki
 değişiklik aranıp bulunmamıştır; bu, eksiksizliği kanıtlamaz.
@@ -146,6 +146,9 @@ değişiklik aranıp bulunmamıştır; bu, eksiksizliği kanıtlamaz.
 - Üçüncü denetim (0 yanlış, 100 hücrede 1 yanıltan): Ankara'da yeterlik fıkrası not hesabını 41. maddeye bırakıyordu, hücre bunu söylemiyordu.
   Aynı sınıf bütün veride arandı: 94 gönderme listelendi (`gondermeler.json`), Hacettepe yatay geçiş notu ile Yıldız Teknik dil puanı da eklendi.
   Ders: başka maddeye gönderen fıkra, gönderilen madde okunmadan bitmiş sayılmaz.
+- Dördüncü denetim (0 yanlış, 1 yanıltan): Bahçeşehir'de üç cümle iki düzeyde yazılı, lisansla doktorada yoktu. Envanterdeki "bu ayrıntı
+  yazılmadı" sözü bir neden değildi. 440 düzey farkı listelendi (`duzey-farki.json`); 288'inde alıntı düzeyin adını yazıyor, kalan 152'si
+  gözle okundu ve yeni eksik görülmedi. Liste envanteri denetler; envanterin yanlış düzey yazdığı satırı bulamaz.
 - En sık atlananlar: her yarıyıl kayıt yenileme, devam zorunluluğu, geçme notu, uzmanlık alan ve tez dersi kaydı, nota itiraz ve mazeret süresi, yatay geçişte
   geçen sürenin azami süreye sayılması, ÖBS'deki adrese tebligat.
 - Ölçülmeyen: ayrışan hücrelerin kararı ve değişiklik zincirinin çıkarılması. Altı üniversitede 51 ayrışma satırı çıktı; çoğu bir okumanın

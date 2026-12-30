@@ -60,7 +60,7 @@
   },
   {
     "cumle": "Eksik (E) notunuzu, dönem sonu harf notlarının kesinleşmesinden sonra üç hafta içinde düzelttirmezseniz not FF olur.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "not",
       "alintilar": [
@@ -71,7 +71,11 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Bir dersten geçmek için harf notunuz en az CC olmalıdır; ham başarı puanınız 25’in altındaysa FF alır, başarısız sayılırsınız.",
+      "Bir dersten geçmek için harf notunuz en az CB olmalıdır; ham başarı puanınız 25’in altındaysa FF alır, başarısız sayılırsınız."
+    ]
   },
   {
     "cumle": "Kredinizi tamamladığınız hâlde ortalamanız yetmiyorsa yeni ders almalısınız. Ders de tekrarlayabilirsiniz; en son aldığınız not geçerli olur.",
@@ -103,7 +107,7 @@
   },
   {
     "cumle": "Ortalamanız 3,00’ın altındaysa danışmanınızın uygun gördüğü dersleri almalısınız; bu sırada geçen süre azami sürenizden sayılır.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Bir dersten geçmek için harf notunuz en az CB olmalıdır; ham başarı puanınız 25’in altındaysa FF alır, başarısız sayılırsınız.",
@@ -506,6 +510,6 @@
   },
   {
     "cumle": "Sınavı geçseniz de jüri, ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa başarmalısınız, notu ortalamanıza katılmaz.",
-    "sinif": "b"
+    "sinif": "a"
   }
 ]

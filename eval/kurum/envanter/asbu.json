@@ -116,7 +116,7 @@
       "ne": "Yüksek lisansta yatay geçiş için genel not ortalamanızın 4,00 üzerinden en az 2,50 olması gerekir.",
       "kime": "yatay geçiş isteyen ya da yapan öğrenci",
       "alinti": "Öğrencinin yüksek lisans düzeyinde yatay geçişi için; öğrenim gördüğü yüksek lisans genel not ortalamasının 4,00 üzerinden en az 2,50, doktora düzeyinde ise; öğrenim gördüğü doktora genel not ortalamasının 4,00 üzerinden en az 3,00 olması gerekir.",
-      "gosterilmiyor": "hücresi yok: bu üniversiteye ya da programa yatay geçiş başvurusunun koşulu ve takvimi; kayıtlı öğrencinin yükümlülüğü değil"
+      "hucre": ["azamiSure.yl"]
     },
     {
       "kaynak": "asbu-yonetmelik",
@@ -126,7 +126,7 @@
       "ne": "Doktorada yatay geçiş için genel not ortalamanızın 4,00 üzerinden en az 3,00 olması gerekir.",
       "kime": "yatay geçiş isteyen ya da yapan öğrenci",
       "alinti": "Öğrencinin yüksek lisans düzeyinde yatay geçişi için; öğrenim gördüğü yüksek lisans genel not ortalamasının 4,00 üzerinden en az 2,50, doktora düzeyinde ise; öğrenim gördüğü doktora genel not ortalamasının 4,00 üzerinden en az 3,00 olması gerekir.",
-      "gosterilmiyor": "hücresi yok: bu üniversiteye ya da programa yatay geçiş başvurusunun koşulu ve takvimi; kayıtlı öğrencinin yükümlülüğü değil"
+      "hucre": ["azamiSure.dr"]
     },
     {
       "kaynak": "asbu-yonetmelik",

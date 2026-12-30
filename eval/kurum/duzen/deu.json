@@ -120,7 +120,7 @@
   },
   {
     "cumle": "E (eksik) notu alırsanız eksiklerinizi, notların enstitüye tesliminden sonra bir ay içinde tamamlamalısınız; yoksa notunuz FF olur.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "not",
       "alintilar": [
@@ -136,7 +136,8 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": ["Bir dersten başarılı sayılmak için en az CB (75 puan) almalısınız."]
   },
   {
     "cumle": "Genel not ortalamanızı yükseltmek için geçtiğiniz dersi enstitü yönetim kurulu kararıyla tekrarlayabilirsiniz; son aldığınız not geçerli olur.",
@@ -623,7 +624,7 @@
   },
   {
     "cumle": "Sınavı geçseniz de jüri, toplam kredinin en çok üçte biri kadar ek ders isteyebilir; enstitü yönetim kurulunun belirlediği dersleri geçmek zorundasınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Sınav yalnız ocak-şubat ve temmuz-ağustos aylarında yapılır.",
@@ -714,7 +715,7 @@
   },
   {
     "cumle": "Koşulları yerine getirene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Makale ve bildiri tezinizle ilgili olmalı. Makale WOS/SCOPUS indeksli dergide yayımlanmış veya kesin kabul almış olmalı; hakeme gönderilmesi yetmez.",
@@ -814,7 +815,7 @@
   },
   {
     "cumle": "Teslim edene kadar diplomanızı alamaz, öğrencilik haklarından yararlanamazsınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Talebinizle enstitü yönetim kurulu teslim süresini en fazla bir ay uzatabilir.",

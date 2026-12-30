@@ -1,6 +1,6 @@
 # İstek: Kazu yorumu kapatılınca kalan yerler
 
-Durum: açık.
+Durum: koddaki iş bitti; kalan satırlar yalnız yorumun kapatılacağı gün uygulanır.
 
 1. İsteyen: yz-gecidi, dal `yz-gecidi/ilk-olcum`, 30 Aralık 2026.
 2. Gerekçe: `KAZUIST_KAZU_YORUM=0` (ADR-0049, değişiklik notu) yorum bölümünü, saklı yorumları ve hesapsız yayında
@@ -18,7 +18,6 @@ Durum: açık.
 
 | Yer | Söz | İstenen |
 |---|---|---|
-| `packages/i18n/tr/ortak.json`, `fiyatlar.kapali.aciklama` (sayfa açıklaması) | "Yapay zekâ yorumu isteğe bağlıdır ve kendi OpenRouter anahtarınızla çalışır." | Ayar kapalıyken basılmasın. Sayfadaki bölüm ve düğme bu dalda kalktı |
 | `apps/web/public/llms.txt`, "Fiyatlar" satırı ve "Kazu adlı yardımcı" maddesi | Yorumun var olduğunu söyler | Kapatma günü iki satır çıkar |
 | `content/hukuki/tr/gizlilik.md` ve `yapay-zeka.md`, anahtarı silme cümleleri | "Kendi YZ anahtarınız" sayfasını (`/hesap/yz-anahtari`) gösterir | Kapatma günü sayfa 404 verir; "sekmeyi kapatın" yeterlidir. Metin elle güncellenir |
 

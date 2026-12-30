@@ -104,7 +104,7 @@
   },
   {
     "cumle": "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
-    "sinif": "b",
+    "sinif": "a",
     "herYariyil": {
       "konu": "sinav",
       "alintilar": [
@@ -120,7 +120,10 @@
         }
       ],
       "ortak": []
-    }
+    },
+    "ardindan": [
+      "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir."
+    ]
   },
   {
     "cumle": "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz.",
@@ -139,7 +142,7 @@
   },
   {
     "cumle": "Yönetmelik, başka programdan ya da tez aşamasında ders alıp başarısız olanın \"kaydı silinir\" diyor. Hangi kaydın silineceği açık değil; enstitünüze sorun.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Yönetmelik en az genel not ortalamasının kaç olduğunu yazmıyor; sayıyı enstitünüze sorun.",
@@ -535,7 +538,7 @@
   },
   {
     "cumle": "Sınavı geçseniz ve ders yükünüz tamam olsa bile jüri, toplam kredinin üçte birini aşmayan ek ders isteyebilir; bu dersleri başarmak zorundasınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Sınav süreci danışmanınızın yazısıyla başlar; sınava yüz yüze girersiniz.",
@@ -579,7 +582,7 @@
   },
   {
     "cumle": "Yayın şartını sağlamadan geçen zaman tez sürenizden sayılır.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Uluslararası kurumlarla protokole dayalı bir yüksek lisans programındaysanız, aksi belirtilmedikçe bu şart size uygulanmaz.",
@@ -808,7 +811,7 @@
   },
   {
     "cumle": "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
-    "sinif": "b"
+    "sinif": "a"
   },
   {
     "cumle": "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının anabilim dalı başkanlığınca enstitüye iletildiği tarihtir.",

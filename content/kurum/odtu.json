@@ -3288,13 +3288,13 @@
             "birimler": null,
             "ozet": "Kredili bir dersten geçmek için en az CC, kredisiz bir dersten geçmek için S almalısınız.",
             "kosullar": [
+              "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir.",
               "Başarısız olduğunuz ya da müfredattaki yarıyılında almadığınız dersi, açıldığı ilk yarıyılda almak zorundasınız.",
               "Dersten çekilemezsiniz; kaydınızı süresinde tamamladıysanız dersi yalnız akademik takvimdeki ders ekleme bırakma tarihlerinde bırakabilirsiniz.",
-              "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir.",
               "Tekrarlayacağınız seçmeli dersin yerine danışmanınızın uygun bulduğu dersi alabilirsiniz; zorunlu ders yalnız kendisiyle ya da eşdeğeriyle tekrarlanır.",
               "Ortalamanızı yükseltmek için geçtiğiniz bir dersi, öğretim elemanının onayıyla tekrarlayabilirsiniz; önceki not dikkate alınmaz, son not geçerlidir."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3311,6 +3311,16 @@
               },
               {
                 "kaynak": "odtu-yonetmelik",
+                "madde": "23/6-ç",
+                "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
+              },
+              {
+                "kaynak": "odtu-yonetmelik",
+                "madde": "23/6-d",
+                "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
+              },
+              {
+                "kaynak": "odtu-yonetmelik",
                 "madde": "25/1-c, ç",
                 "alinti": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir dersten başarısız notu alan veya bir dersi müfredatta belirtilen yarıyılda almayan/ alamayan öğrenciler, bu dersi açıldığı ilk yarıyılda almak zorundadır. Tekrarlanacak seçmeli derslerin yerine müfredat çerçevesinde akademik danışman tarafından uygun bulunan dersler alınabilir."
               },
@@ -3323,16 +3333,6 @@
                 "kaynak": "odtu-yonetmelik",
                 "madde": "21/3",
                 "alinti": "(3) Yarıyıl kaydını kayıt tarihlerinde tamamlamış olan öğrenciler akademik takvimde belirtilen ders ekleme bırakma tarihlerinde ders ekleme, bırakma ve grup değişikliği yapabilir."
-              },
-              {
-                "kaynak": "odtu-yonetmelik",
-                "madde": "23/6-ç",
-                "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
-              },
-              {
-                "kaynak": "odtu-yonetmelik",
-                "madde": "23/6-d",
-                "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
               },
               {
                 "kaynak": "odtu-yonetmelik",
@@ -3461,13 +3461,13 @@
             "birimler": null,
             "ozet": "Kredili bir dersten geçmek için en az CB, kredisiz bir dersten geçmek için S almalısınız.",
             "kosullar": [
+              "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir.",
               "Başarısız olduğunuz ya da müfredattaki yarıyılında almadığınız dersi, açıldığı ilk yarıyılda almak zorundasınız.",
               "Dersten çekilemezsiniz; kaydınızı süresinde tamamladıysanız dersi yalnız akademik takvimdeki ders ekleme bırakma tarihlerinde bırakabilirsiniz.",
-              "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir.",
               "Tekrarlayacağınız seçmeli dersin yerine danışmanınızın uygun bulduğu dersi alabilirsiniz; zorunlu ders yalnız kendisiyle ya da eşdeğeriyle tekrarlanır.",
               "Ortalamanızı yükseltmek için geçtiğiniz bir dersi, öğretim elemanının onayıyla tekrarlayabilirsiniz; önceki not dikkate alınmaz, son not geçerlidir."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3484,6 +3484,16 @@
               },
               {
                 "kaynak": "odtu-yonetmelik",
+                "madde": "23/6-ç",
+                "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
+              },
+              {
+                "kaynak": "odtu-yonetmelik",
+                "madde": "23/6-d",
+                "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
+              },
+              {
+                "kaynak": "odtu-yonetmelik",
                 "madde": "25/1-c, ç",
                 "alinti": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir dersten başarısız notu alan veya bir dersi müfredatta belirtilen yarıyılda almayan/ alamayan öğrenciler, bu dersi açıldığı ilk yarıyılda almak zorundadır. Tekrarlanacak seçmeli derslerin yerine müfredat çerçevesinde akademik danışman tarafından uygun bulunan dersler alınabilir."
               },
@@ -3496,16 +3506,6 @@
                 "kaynak": "odtu-yonetmelik",
                 "madde": "21/3",
                 "alinti": "(3) Yarıyıl kaydını kayıt tarihlerinde tamamlamış olan öğrenciler akademik takvimde belirtilen ders ekleme bırakma tarihlerinde ders ekleme, bırakma ve grup değişikliği yapabilir."
-              },
-              {
-                "kaynak": "odtu-yonetmelik",
-                "madde": "23/6-ç",
-                "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
-              },
-              {
-                "kaynak": "odtu-yonetmelik",
-                "madde": "23/6-d",
-                "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
               },
               {
                 "kaynak": "odtu-yonetmelik",
@@ -3634,13 +3634,13 @@
             "birimler": null,
             "ozet": "Kredili bir dersten geçmek için en az CB, kredisiz bir dersten geçmek için S almalısınız.",
             "kosullar": [
+              "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir.",
               "Başarısız olduğunuz ya da müfredattaki yarıyılında almadığınız dersi, açıldığı ilk yarıyılda almak zorundasınız.",
               "Dersten çekilemezsiniz; kaydınızı süresinde tamamladıysanız dersi yalnız akademik takvimdeki ders ekleme bırakma tarihlerinde bırakabilirsiniz.",
-              "Eksik (I) notunuz, notların son verildiği günden itibaren bir hafta içinde harfe çevrilmezse FF ya da U olur; özel durumda sonraki kayıtlara dek uzatılabilir.",
               "Tekrarlayacağınız seçmeli dersin yerine danışmanınızın uygun bulduğu dersi alabilirsiniz; zorunlu ders yalnız kendisiyle ya da eşdeğeriyle tekrarlanır.",
               "Ortalamanızı yükseltmek için geçtiğiniz bir dersi, öğretim elemanının onayıyla tekrarlayabilirsiniz; önceki not dikkate alınmaz, son not geçerlidir."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -3657,6 +3657,16 @@
               },
               {
                 "kaynak": "odtu-yonetmelik",
+                "madde": "23/6-ç",
+                "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
+              },
+              {
+                "kaynak": "odtu-yonetmelik",
+                "madde": "23/6-d",
+                "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
+              },
+              {
+                "kaynak": "odtu-yonetmelik",
                 "madde": "25/1-c, ç",
                 "alinti": "c) Başarısız olunan derslerin tekrarlanması gerekir. ç) Bir dersten başarısız notu alan veya bir dersi müfredatta belirtilen yarıyılda almayan/ alamayan öğrenciler, bu dersi açıldığı ilk yarıyılda almak zorundadır. Tekrarlanacak seçmeli derslerin yerine müfredat çerçevesinde akademik danışman tarafından uygun bulunan dersler alınabilir."
               },
@@ -3669,16 +3679,6 @@
                 "kaynak": "odtu-yonetmelik",
                 "madde": "21/3",
                 "alinti": "(3) Yarıyıl kaydını kayıt tarihlerinde tamamlamış olan öğrenciler akademik takvimde belirtilen ders ekleme bırakma tarihlerinde ders ekleme, bırakma ve grup değişikliği yapabilir."
-              },
-              {
-                "kaynak": "odtu-yonetmelik",
-                "madde": "23/6-ç",
-                "alinti": "I notunun, yarıyıl veya yaz okulu notlarının son veriliş tarihinden itibaren bir hafta içinde harf notuna çevrilmesi gerekir. Ancak, özel durumlarda bu süre en geç bir sonraki yarıyılın kayıtlarının başlama tarihine kadar uzatılabilir ve bu süre sonunda harf notuna çevrilmesi gerekir."
-              },
-              {
-                "kaynak": "odtu-yonetmelik",
-                "madde": "23/6-d",
-                "alinti": "d) Süresi içinde harf notuna çevrilmeyen I notu kendiliğinden FF veya U notuna dönüşür."
               },
               {
                 "kaynak": "odtu-yonetmelik",

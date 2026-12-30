@@ -1083,11 +1083,11 @@
             "kosullar": [
               "Önerinizde araştırmanın amacı, yöntemi ve çok ayrıntılı bir çalışma planı yer alır; plan en az bir yıllık zaman planını da içermelidir.",
               "Öneriyi araştırma projesi biçiminde yazar, bütün süreyi aylık dönemlerle planlar ve olası alternatif planı eklersiniz.",
+              "Öneriyi süresinde vermez, savunmaz ya da öneriniz reddedilirse yeni bir danışman ve tez konusu seçebilirsiniz.",
               "Aynı danışmanla yeni bir konu seçerseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
               "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
               "Komiteniz önerilirken danışmanınızla birlikte, tezin içeriğini anlatan en az yarım sayfalık bir yazıyı program yürütme kuruluna sunarsınız.",
               "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
-              "Öneriyi süresinde vermez, savunmaz ya da öneriniz reddedilirse yeni bir danışman ve tez konusu seçebilirsiniz.",
               "Tez izleme komiteniz yeterlikten sonra en geç bir ay içinde kurulur."
             ],
             "oncelikli": 0,
@@ -1185,11 +1185,11 @@
             "kosullar": [
               "Önerinizde araştırmanın amacı, yöntemi ve çok ayrıntılı bir çalışma planı yer alır; plan en az bir yıllık zaman planını da içermelidir.",
               "Öneriyi araştırma projesi biçiminde yazar, bütün süreyi aylık dönemlerle planlar ve olası alternatif planı eklersiniz.",
+              "Öneriyi süresinde vermez, savunmaz ya da öneriniz reddedilirse yeni bir danışman ve tez konusu seçebilirsiniz.",
               "Aynı danışmanla yeni bir konu seçerseniz üç ay, danışmanınızı ve konunuzu değiştirirseniz altı ay içinde yeniden savunursunuz.",
               "Komite düzeltme isterse bir ay süreniz vardır; bu sürenin sonunda öneriniz kabul ya da reddedilir.",
               "Komiteniz önerilirken danışmanınızla birlikte, tezin içeriğini anlatan en az yarım sayfalık bir yazıyı program yürütme kuruluna sunarsınız.",
               "Teziniz bilime yenilik getirmeli, yeni bir bilimsel yöntem geliştirmeli ya da bilinen bir yöntemi yeni bir alana uygulamalıdır; biri yeter.",
-              "Öneriyi süresinde vermez, savunmaz ya da öneriniz reddedilirse yeni bir danışman ve tez konusu seçebilirsiniz.",
               "Tez izleme komiteniz yeterlikten sonra en geç bir ay içinde kurulur."
             ],
             "oncelikli": 0,
@@ -1919,13 +1919,13 @@
             "kosullar": [
               "Sınava kredilerinizi tamamladıktan sonra girersiniz; sınav yılda iki kez, güz ve bahar yarıyıllarının sonunda yapılır.",
               "Başarısız olursanız bir sonraki yarıyılda yeniden sınava alınırsınız; başvurup girmezseniz de başarısız sayılırsınız.",
-              "İki yazılının ve sözlünün her birinden 100 üzerinden en az 50 almalısınız; yazılının %65, sözlünün %35 ağırlığıyla ortalamanız 65 olmalıdır.",
               "İzleyen yarıyılda girerseniz yalnız başarısız olduğunuz kısmı seçebilirsiniz; o yarıyılda girmezseniz sonraki sınavlarda tümünden sorumlu olursunuz.",
+              "İki yazılının ve sözlünün her birinden 100 üzerinden en az 50 almalısınız; yazılının %65, sözlünün %35 ağırlığıyla ortalamanız 65 olmalıdır.",
               "Yüksek lisanstan kontenjan dışı geçtiyseniz sınava girmek için doktorada en az on iki kredi ya da dört ders almanız gerekir.",
               "Yazılıda yeterli puanı alamasanız da sözlüye girebilirsiniz; sözlü, ikinci yazılıyı izleyen beş iş günü içinde yapılır ve en az 45 dakika sürer.",
               "Notunuzu yükseltmek için başardığınız kısma da yeniden girebilirsiniz; o zaman son notunuz geçerli olur."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -2006,14 +2006,14 @@
             "kosullar": [
               "Sınava kredilerinizi tamamladıktan sonra girersiniz; sınav yılda iki kez, güz ve bahar yarıyıllarının sonunda yapılır.",
               "Başarısız olursanız bir sonraki yarıyılda yeniden sınava alınırsınız; başvurup girmezseniz de başarısız sayılırsınız.",
-              "İki yazılının ve sözlünün her birinden 100 üzerinden en az 50 almalısınız; yazılının %65, sözlünün %35 ağırlığıyla ortalamanız 65 olmalıdır.",
               "İzleyen yarıyılda girerseniz yalnız başarısız olduğunuz kısmı seçebilirsiniz; o yarıyılda girmezseniz sonraki sınavlarda tümünden sorumlu olursunuz.",
+              "İki yazılının ve sözlünün her birinden 100 üzerinden en az 50 almalısınız; yazılının %65, sözlünün %35 ağırlığıyla ortalamanız 65 olmalıdır.",
               "Yüksek lisanstan kontenjan dışı geçtiyseniz sınava girmek için doktorada en az on iki kredi ya da dört ders almanız gerekir.",
               "Yazılıda yeterli puanı alamasanız da sözlüye girebilirsiniz; sözlü, ikinci yazılıyı izleyen beş iş günü içinde yapılır ve en az 45 dakika sürer.",
               "Notunuzu yükseltmek için başardığınız kısma da yeniden girebilirsiniz; o zaman son notunuz geçerli olur.",
               "Metin 3,00 koşulunun lisansla kabul edilenleri de kapsayıp kapsamadığını açık yazmıyor; enstitünüze sorun."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,

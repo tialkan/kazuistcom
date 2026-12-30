@@ -50,7 +50,7 @@
             "kosullar": [
               "Yönetmelik, başka programdan ya da tez aşamasında ders alıp başarısız olanın \"kaydı silinir\" diyor. Hangi kaydın silineceği açık değil; enstitünüze sorun."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -86,7 +86,7 @@
               "Yönetmelik, başka programdan ya da tez aşamasında ders alıp başarısız olanın \"kaydı silinir\" diyor. Hangi kaydın silineceği açık değil; enstitünüze sorun.",
               "Yönetmelik en az genel not ortalamasının kaç olduğunu yazmıyor; sayıyı enstitünüze sorun."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -127,7 +127,7 @@
               "Yönetmelik, başka programdan ya da tez aşamasında ders alıp başarısız olanın \"kaydı silinir\" diyor. Hangi kaydın silineceği açık değil; enstitünüze sorun.",
               "Yönetmelik en az genel not ortalamasının kaç olduğunu yazmıyor; sayıyı enstitünüze sorun."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -1655,12 +1655,12 @@
             "kosullar": [
               "Sınava girebilmek için derslerinizi ve seminerinizi başarıyla tamamlamış olmalısınız.",
               "Önce yazılı sınavı geçmelisiniz; hem yazılıdan hem sözlüden 100 üzerinden en az 75 puan almanız gerekir.",
-              "Sınavda başarısız olursanız, kaldığınız bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
               "Sınavı geçseniz ve ders yükünüz tamam olsa bile jüri, toplam kredinin üçte birini aşmayan ek ders isteyebilir; bu dersleri başarmak zorundasınız.",
+              "Sınavda başarısız olursanız, kaldığınız bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
               "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
               "Sınav süreci danışmanınızın yazısıyla başlar; sınava yüz yüze girersiniz."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1730,13 +1730,13 @@
             "kosullar": [
               "Sınava girebilmek için derslerinizi ve seminerinizi başarıyla tamamlamış olmalısınız.",
               "Önce yazılı sınavı geçmelisiniz; hem yazılıdan hem sözlüden 100 üzerinden en az 75 puan almanız gerekir.",
-              "Sınavda başarısız olursanız, kaldığınız bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
               "Sınavı geçseniz ve ders yükünüz tamam olsa bile jüri, toplam kredinin üçte birini aşmayan ek ders isteyebilir; bu dersleri başarmak zorundasınız.",
+              "Sınavda başarısız olursanız, kaldığınız bölüm ya da bölümlerden bir sonraki yarıyılda yeniden sınava alınırsınız.",
               "Bir yılda en fazla iki kez yeterlik sınavına girebilirsiniz.",
               "Sınav süreci danışmanınızın yazısıyla başlar; sınava yüz yüze girersiniz.",
               "En az 7 ders, 21 kredi ve 60 AKTS tamamladıysanız, dalınızda varsa aynı isimli tezli yüksek lisansa geçmeyi isteyebilirsiniz; kurul kararı ve onayı gerekir."
             ],
-            "oncelikli": 2,
+            "oncelikli": 3,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -1976,14 +1976,14 @@
             "ozet": "Tezinizi ilk teslim ederken ya başlıca yazarı olduğunuz hakemli dergi makaleniz ya da ilk yazarı olduğunuz hakemli toplantı bildiriniz olmalıdır; yoksa savunmaya alınmazsınız.",
             "kosullar": [
               "Makaleniz tez konunuzla ilgili ve Üniversite adresli olmalıdır.",
+              "Yayın şartını sağlamadan geçen zaman tez sürenizden sayılır.",
               "Makalenin ulusal ya da uluslararası hakemli bir dergide yayımlanmış ya da yayına kabul edilmiş olması yeter.",
               "Bildiriniz ulusal ya da uluslararası hakemli bir toplantıda sunulmuş, tam metni ya da özeti bildiriler kitabında yayımlanmış olmalıdır.",
-              "Yayın şartını sağlamadan geçen zaman tez sürenizden sayılır.",
               "Bildirinin de tez konunuzla ilgili ve Üniversite adresli olması gerekip gerekmediği açık yazmıyor; enstitünüze sorun.",
               "Uluslararası kurumlarla protokole dayalı bir yüksek lisans programındaysanız, aksi belirtilmedikçe bu şart size uygulanmaz.",
               "Senato, anabilim dalınızın önerisiyle ek koşullar da belirler; bunları enstitünüze sorun."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": null,
             "birim": null,
             "kod": "var",
@@ -3657,13 +3657,13 @@
             "ozet": "Tezinizin bir ciltli ve iki elektronik kopyasını savunmadan sonra bir ay içinde enstitüye teslim etmelisiniz. Teslim etmezseniz diplomanızı alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Diploma için Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını da sağlamalısınız.",
+              "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
               "Tezle birlikte danışmanınızın kabul yazısını vermelisiniz; tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Onaylanan tezin ciltli ya da elektronik birer kopyasını jüri üyelerine teslim etmeli, teslim belgesini enstitüye vermelisiniz.",
-              "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
               "Talep ederseniz enstitü yönetim kurulu, danışmanınızın önerisi ve anabilim dalı kararıyla teslim süresini en fazla bir ay daha uzatabilir.",
               "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının anabilim dalı başkanlığınca enstitüye iletildiği tarihtir."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3717,15 +3717,15 @@
             "ozet": "Tezinizin kopyalarını savunmadan sonra bir ay içinde enstitüye teslim etmelisiniz. Teslim etmezseniz diplomanızı alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Diploma için Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını da sağlamalısınız.",
+              "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
               "Kaç kopya vereceğiniz açık değil: bir fıkra bir ciltli ve iki elektronik, öteki fıkra beş ciltli kopya istiyor. Teslimden önce enstitünüze sorun.",
               "Tezle birlikte danışmanınızın kabul yazısını vermelisiniz; tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Onaylanan tezin birer kopyasını jüri üyelerine teslim etmeli, teslim belgesini enstitüye vermelisiniz.",
               "Jüri kopyaları için bir fıkra ciltli ya da elektronik, öteki yalnız ciltli diyor; ciltli kopya ikisine de uyar.",
-              "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
               "Talep ederseniz enstitü yönetim kurulu, danışmanınızın önerisi ve anabilim dalı kararıyla teslim süresini en fazla bir ay daha uzatabilir.",
               "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye iletildiği tarihtir."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -3789,15 +3789,15 @@
             "ozet": "Tezinizin kopyalarını savunmadan sonra bir ay içinde enstitüye teslim etmelisiniz. Teslim etmezseniz diplomanızı alamazsınız; azami süreniz de dolarsa ilişiğiniz kesilir.",
             "kosullar": [
               "Diploma için Senatonun enstitünüz için belirlediği diğer mezuniyet koşullarını da sağlamalısınız.",
+              "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
               "Kaç kopya vereceğiniz açık değil: bir fıkra bir ciltli ve iki elektronik, öteki fıkra beş ciltli kopya istiyor. Teslimden önce enstitünüze sorun.",
               "Tezle birlikte danışmanınızın kabul yazısını vermelisiniz; tezinizin şekil yönünden de uygun bulunması gerekir.",
               "Onaylanan tezin birer kopyasını jüri üyelerine teslim etmeli, teslim belgesini enstitüye vermelisiniz.",
               "Jüri kopyaları için bir fıkra ciltli ya da elektronik, öteki yalnız ciltli diyor; ciltli kopya ikisine de uyar.",
-              "Teslim koşullarını yerine getirene kadar öğrencilik haklarından yararlanamazsınız.",
               "Talep ederseniz enstitü yönetim kurulu, danışmanınızın önerisi ve anabilim dalı kararıyla teslim süresini en fazla bir ay daha uzatabilir.",
               "Mezuniyet tarihiniz, jürinin imzaladığı tez nüshasının enstitüye iletildiği tarihtir."
             ],
-            "oncelikli": 1,
+            "oncelikli": 2,
             "sayi": 1,
             "birim": "ay",
             "kod": null,
@@ -4344,11 +4344,11 @@
             "birimler": null,
             "ozet": "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
             "kosullar": [
-              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
+              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -4375,11 +4375,6 @@
               },
               {
                 "kaynak": "ege-yonetmelik",
-                "madde": "41/4",
-                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
-              },
-              {
-                "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
               },
@@ -4387,6 +4382,11 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazeret sınavına girmeyen öğrencilere yeni bir mazeret sınav hakkı verilmez."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "41/4",
+                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
               },
               {
                 "kaynak": "ege-yonetmelik",
@@ -4542,11 +4542,11 @@
             "birimler": null,
             "ozet": "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
             "kosullar": [
-              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
+              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -4573,11 +4573,6 @@
               },
               {
                 "kaynak": "ege-yonetmelik",
-                "madde": "41/4",
-                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
-              },
-              {
-                "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
               },
@@ -4585,6 +4580,11 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazeret sınavına girmeyen öğrencilere yeni bir mazeret sınav hakkı verilmez."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "41/4",
+                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
               },
               {
                 "kaynak": "ege-yonetmelik",
@@ -4740,11 +4740,11 @@
             "birimler": null,
             "ozet": "Hastalık (hastane raporuyla), yakın ölümü, afet gibi belgeli mazeretle kaçırdığınız ara sınav ya da finalin mazeret sınavına enstitü yönetim kurulu karar verir.",
             "kosullar": [
-              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Mazeret belgenizi, düzenlendiği tarihi izleyen beş iş günü içinde enstitüye vermelisiniz. Mazeret sınavına da girmezseniz yeni hak verilmez.",
+              "Bütünleme varsa mazeret sınavı final yerine onun için açılır. Üniversiteyi temsille görevliyken kaçırdığınız her sınav için mazeret sınavı hakkınız vardır.",
               "Sınav sonucunuza, ilanını izleyen üç iş günü içinde enstitü müdürlüğüne başvurarak itiraz edebilirsiniz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -4771,11 +4771,6 @@
               },
               {
                 "kaynak": "ege-yonetmelik",
-                "madde": "41/4",
-                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
-              },
-              {
-                "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazerete gerekçe olan belgelerin, düzenlendiği tarihi izleyen beş iş günü içerisinde enstitü müdürlüğüne verilmesi gerekir. Bu sürenin aşılması halinde, başvurular işleme konulmaz."
               },
@@ -4783,6 +4778,11 @@
                 "kaynak": "ege-yonetmelik",
                 "madde": "41/3",
                 "alinti": "Mazeret sınavına girmeyen öğrencilere yeni bir mazeret sınav hakkı verilmez."
+              },
+              {
+                "kaynak": "ege-yonetmelik",
+                "madde": "41/4",
+                "alinti": "Sosyal, kültürel ve sportif faaliyetlerde Türkiye’yi, Üniversiteyi ve ilgili akademik birimi temsil etmek için görevlendirilen öğrencilere, katılamadıkları her sınav için mazeret sınav hakkı verilir."
               },
               {
                 "kaynak": "ege-yonetmelik",

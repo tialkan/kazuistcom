@@ -1,6 +1,16 @@
 {
   "ankara": [
     {
+      "kayit": "yeterlikSuresi.dr ankara-yonetmelik 24/2",
+      "sayi": 4,
+      "ilk": 4
+    },
+    {
+      "kayit": "yeterlikSuresi.drl ankara-yonetmelik 24/2",
+      "sayi": 4,
+      "ilk": 4
+    },
+    {
       "kayit": "tezIzleme.dr ankara-yonetmelik 26/5",
       "sayi": 4,
       "ilk": 4
@@ -48,14 +58,24 @@
   ],
   "istanbul": [
     {
-      "kayit": "yeterlikSuresi.dr istanbul-yonetmelik 51/2",
+      "kayit": "tezOnerisi.dr istanbul-yonetmelik 53/7",
       "sayi": 4,
       "ilk": 4
     },
     {
-      "kayit": "yeterlikSuresi.drl istanbul-yonetmelik 51/2",
+      "kayit": "tezOnerisi.drl istanbul-yonetmelik 53/7",
       "sayi": 4,
       "ilk": 4
+    },
+    {
+      "kayit": "yeterlikSuresi.dr istanbul-yonetmelik 51/2",
+      "sayi": 5,
+      "ilk": 5
+    },
+    {
+      "kayit": "yeterlikSuresi.drl istanbul-yonetmelik 51/2",
+      "sayi": 5,
+      "ilk": 5
     },
     {
       "kayit": "yayinSarti.dr istanbul-yonetmelik 53/16",
@@ -94,19 +114,24 @@
   ],
   "erciyes": [
     {
+      "kayit": "yeterlikSuresi.dr erciyes-yonetmelik 46/4",
+      "sayi": 4,
+      "ilk": 4
+    },
+    {
       "kayit": "teslimSavunma.yl erciyes-yonetmelik 41/3",
-      "sayi": 5,
-      "ilk": 5
+      "sayi": 6,
+      "ilk": 6
     },
     {
       "kayit": "teslimSavunma.dr erciyes-yonetmelik 50/2",
-      "sayi": 5,
-      "ilk": 5
+      "sayi": 6,
+      "ilk": 6
     },
     {
       "kayit": "teslimSavunma.drl erciyes-yonetmelik 50/2",
-      "sayi": 5,
-      "ilk": 5
+      "sayi": 6,
+      "ilk": 6
     }
   ],
   "ytu": [
@@ -175,6 +200,28 @@
       "kayit": "azamiSure.drl sakarya-yonetmelik 41/1",
       "sayi": 4,
       "ilk": 1
+    },
+    {
+      "kayit": "yeterlikSuresi.dr sakarya-degisiklik-2019-05-31 42/3",
+      "sayi": 4,
+      "ilk": 3
+    },
+    {
+      "kayit": "yeterlikSuresi.drl sakarya-degisiklik-2019-05-31 42/3",
+      "sayi": 4,
+      "ilk": 3
+    }
+  ],
+  "gazi": [
+    {
+      "kayit": "yeterlikSuresi.dr gazi-yonetmelik 31/3",
+      "sayi": 4,
+      "ilk": 4
+    },
+    {
+      "kayit": "yeterlikSuresi.drl gazi-yonetmelik 31/3",
+      "sayi": 4,
+      "ilk": 4
     }
   ],
   "odtu": [
@@ -196,12 +243,12 @@
     {
       "kayit": "yeterlikSuresi.dr odtu-yonetmelik 42/5",
       "sayi": 4,
-      "ilk": 2
+      "ilk": 3
     },
     {
       "kayit": "yeterlikSuresi.drl odtu-yonetmelik 42/5",
       "sayi": 4,
-      "ilk": 2
+      "ilk": 3
     }
   ],
   "kocaeli": [
@@ -222,16 +269,26 @@
     },
     {
       "kayit": "teslimSavunma.dr kocaeli-yonetmelik 36/7",
+      "sayi": 5,
+      "ilk": 5
+    },
+    {
+      "kayit": "teslimSavunma.drl kocaeli-yonetmelik 36/7",
+      "sayi": 5,
+      "ilk": 5
+    }
+  ],
+  "selcuk": [
+    {
+      "kayit": "yeterlikSuresi.dr selcuk-yonetmelik 43/1-a",
       "sayi": 4,
       "ilk": 4
     },
     {
-      "kayit": "teslimSavunma.drl kocaeli-yonetmelik 36/7",
+      "kayit": "yeterlikSuresi.drl selcuk-yonetmelik 43/1-a",
       "sayi": 4,
       "ilk": 4
-    }
-  ],
-  "selcuk": [
+    },
     {
       "kayit": "teslimSavunma.yl selcuk-yonetmelik 29/1-c",
       "sayi": 5,
@@ -298,13 +355,13 @@
   "deu": [
     {
       "kayit": "yayinSarti.dr deu-yonetmelik 25/7",
-      "sayi": 5,
-      "ilk": 2
+      "sayi": 6,
+      "ilk": 3
     },
     {
       "kayit": "yayinSarti.drl deu-yonetmelik 25/7",
-      "sayi": 5,
-      "ilk": 2
+      "sayi": 6,
+      "ilk": 3
     }
   ],
   "anadolu": [

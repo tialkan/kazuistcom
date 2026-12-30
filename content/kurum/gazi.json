@@ -114,7 +114,7 @@
               "Ortalamanızı yükseltmek için ders tekrarlayabilirsiniz; tekrarladığınız dersten en son aldığınız not geçerli olur.",
               "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız bu ortalama sınırı uygulanmaz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 4,
             "birim": "yariyil",
             "kod": null,
@@ -182,7 +182,7 @@
               "Ortalamanızı yükseltmek için ders tekrarlayabilirsiniz; tekrarladığınız dersten en son aldığınız not geçerli olur.",
               "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız bu ortalama sınırı uygulanmaz."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": 6,
             "birim": "yariyil",
             "kod": null,
@@ -1275,14 +1275,14 @@
             "kosullar": [
               "Sınava girebilmek için tüm derslerinizi başarıyla tamamlamış olmalısınız.",
               "Sınavın bir aşamasına girmezseniz o hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
-              "Sınav yılda iki kez, akademik takvimdeki tarihlerde yapılır. Yazılı ve sözlüden oluşur; sözlüye ancak yazılıyı geçerseniz alınırsınız.",
-              "Başarısız olduğunuz aşama için bir sonraki yarıyılda yeniden sınava alınırsınız.",
               "Ortalamanız 3,00’ın altındaysa danışmanınızın uygun gördüğü dersleri almalısınız; bu sırada geçen süre azami sürenizden sayılır.",
               "Sınavı geçseniz de jüri, ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa başarmalısınız, notu ortalamanıza katılmaz.",
+              "Sınav yılda iki kez, akademik takvimdeki tarihlerde yapılır. Yazılı ve sözlüden oluşur; sözlüye ancak yazılıyı geçerseniz alınırsınız.",
+              "Başarısız olduğunuz aşama için bir sonraki yarıyılda yeniden sınava alınırsınız.",
               "Geçme ölçütünü doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun.",
               "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız sınava giriş için ders ve ortalama koşulu uygulanmaz."
             ],
-            "oncelikli": 2,
+            "oncelikli": 4,
             "sayi": 5,
             "birim": "yariyil",
             "kod": null,
@@ -1368,14 +1368,14 @@
             "kosullar": [
               "Sınava girebilmek için tüm derslerinizi başarıyla tamamlamış olmalısınız.",
               "Sınavın bir aşamasına girmezseniz o hakkınızı kullanmış ve o aşamada başarısız olmuş sayılırsınız.",
-              "Sınav yılda iki kez, akademik takvimdeki tarihlerde yapılır. Yazılı ve sözlüden oluşur; sözlüye ancak yazılıyı geçerseniz alınırsınız.",
-              "Başarısız olduğunuz aşama için bir sonraki yarıyılda yeniden sınava alınırsınız.",
               "Ortalamanız 3,00’ın altındaysa danışmanınızın uygun gördüğü dersleri almalısınız; bu sırada geçen süre azami sürenizden sayılır.",
               "Sınavı geçseniz de jüri, ders kredinizin üçte birini geçmemek şartıyla ek ders isteyebilir; komite onaylarsa başarmalısınız, notu ortalamanıza katılmaz.",
+              "Sınav yılda iki kez, akademik takvimdeki tarihlerde yapılır. Yazılı ve sözlüden oluşur; sözlüye ancak yazılıyı geçerseniz alınırsınız.",
+              "Başarısız olduğunuz aşama için bir sonraki yarıyılda yeniden sınava alınırsınız.",
               "Geçme ölçütünü doktora yeterlik komitesi belirler; bu metinde yazmıyor, anabilim dalınıza sorun.",
               "2013-2014 eğitim-öğretim yılından önce kayıt yaptırdıysanız sınava giriş için ders ve ortalama koşulu uygulanmaz."
             ],
-            "oncelikli": 2,
+            "oncelikli": 4,
             "sayi": 7,
             "birim": "yariyil",
             "kod": null,
@@ -2398,11 +2398,11 @@
             "birimler": null,
             "ozet": "Bir dersten geçmek için harf notunuz en az CC olmalıdır; ham başarı puanınız 25’in altındaysa FF alır, başarısız sayılırsınız.",
             "kosullar": [
-              "Zorunlu derslerinizi başarmak zorundasınız. Kaldığınız seçmeli dersi tekrar alabilir ya da yerine başka bir ders seçebilirsiniz.",
               "Eksik (E) notunuzu, dönem sonu harf notlarının kesinleşmesinden sonra üç hafta içinde düzelttirmezseniz not FF olur.",
+              "Zorunlu derslerinizi başarmak zorundasınız. Kaldığınız seçmeli dersi tekrar alabilir ya da yerine başka bir ders seçebilirsiniz.",
               "Takvimdeki ekle-bırak tarihlerinde ders değiştirirseniz bunu danışmanınızla, danışmanınız yoksa anabilim dalı başkanıyla yapıp kayıt onayını almalısınız."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -2419,13 +2419,13 @@
               },
               {
                 "kaynak": "gazi-yonetmelik",
-                "madde": "11/3",
-                "alinti": "(3) Öğrenci zorunlu derslerini başarmakla yükümlüdür. Başarısız olduğu seçmeli bir dersi tekrar alabilir, yerine başka bir dersi seçebilir."
+                "madde": "11/6",
+                "alinti": "3) E: Eksik, (Dönem sonu/yılsonu sınav başarı harf notlarının kesinleşmesini takip eden üç hafta içerisinde düzeltilmeyen (E) notu (FF)’ye dönüştürülür.)"
               },
               {
                 "kaynak": "gazi-yonetmelik",
-                "madde": "11/6",
-                "alinti": "3) E: Eksik, (Dönem sonu/yılsonu sınav başarı harf notlarının kesinleşmesini takip eden üç hafta içerisinde düzeltilmeyen (E) notu (FF)’ye dönüştürülür.)"
+                "madde": "11/3",
+                "alinti": "(3) Öğrenci zorunlu derslerini başarmakla yükümlüdür. Başarısız olduğu seçmeli bir dersi tekrar alabilir, yerine başka bir dersi seçebilir."
               },
               {
                 "kaynak": "gazi-yonetmelik",
@@ -2557,11 +2557,11 @@
             "birimler": null,
             "ozet": "Bir dersten geçmek için harf notunuz en az CB olmalıdır; ham başarı puanınız 25’in altındaysa FF alır, başarısız sayılırsınız.",
             "kosullar": [
-              "Zorunlu derslerinizi başarmak zorundasınız. Kaldığınız seçmeli dersi tekrar alabilir ya da yerine başka bir ders seçebilirsiniz.",
               "Eksik (E) notunuzu, dönem sonu harf notlarının kesinleşmesinden sonra üç hafta içinde düzelttirmezseniz not FF olur.",
+              "Zorunlu derslerinizi başarmak zorundasınız. Kaldığınız seçmeli dersi tekrar alabilir ya da yerine başka bir ders seçebilirsiniz.",
               "Takvimdeki ekle-bırak tarihlerinde ders değiştirirseniz bunu danışmanınızla, danışmanınız yoksa anabilim dalı başkanıyla yapıp kayıt onayını almalısınız."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -2578,13 +2578,13 @@
               },
               {
                 "kaynak": "gazi-yonetmelik",
-                "madde": "11/3",
-                "alinti": "(3) Öğrenci zorunlu derslerini başarmakla yükümlüdür. Başarısız olduğu seçmeli bir dersi tekrar alabilir, yerine başka bir dersi seçebilir."
+                "madde": "11/6",
+                "alinti": "3) E: Eksik, (Dönem sonu/yılsonu sınav başarı harf notlarının kesinleşmesini takip eden üç hafta içerisinde düzeltilmeyen (E) notu (FF)’ye dönüştürülür.)"
               },
               {
                 "kaynak": "gazi-yonetmelik",
-                "madde": "11/6",
-                "alinti": "3) E: Eksik, (Dönem sonu/yılsonu sınav başarı harf notlarının kesinleşmesini takip eden üç hafta içerisinde düzeltilmeyen (E) notu (FF)’ye dönüştürülür.)"
+                "madde": "11/3",
+                "alinti": "(3) Öğrenci zorunlu derslerini başarmakla yükümlüdür. Başarısız olduğu seçmeli bir dersi tekrar alabilir, yerine başka bir dersi seçebilir."
               },
               {
                 "kaynak": "gazi-yonetmelik",
@@ -2716,11 +2716,11 @@
             "birimler": null,
             "ozet": "Bir dersten geçmek için harf notunuz en az CB olmalıdır; ham başarı puanınız 25’in altındaysa FF alır, başarısız sayılırsınız.",
             "kosullar": [
-              "Zorunlu derslerinizi başarmak zorundasınız. Kaldığınız seçmeli dersi tekrar alabilir ya da yerine başka bir ders seçebilirsiniz.",
               "Eksik (E) notunuzu, dönem sonu harf notlarının kesinleşmesinden sonra üç hafta içinde düzelttirmezseniz not FF olur.",
+              "Zorunlu derslerinizi başarmak zorundasınız. Kaldığınız seçmeli dersi tekrar alabilir ya da yerine başka bir ders seçebilirsiniz.",
               "Takvimdeki ekle-bırak tarihlerinde ders değiştirirseniz bunu danışmanınızla, danışmanınız yoksa anabilim dalı başkanıyla yapıp kayıt onayını almalısınız."
             ],
-            "oncelikli": 0,
+            "oncelikli": 1,
             "sayi": null,
             "birim": null,
             "kod": null,
@@ -2737,13 +2737,13 @@
               },
               {
                 "kaynak": "gazi-yonetmelik",
-                "madde": "11/3",
-                "alinti": "(3) Öğrenci zorunlu derslerini başarmakla yükümlüdür. Başarısız olduğu seçmeli bir dersi tekrar alabilir, yerine başka bir dersi seçebilir."
+                "madde": "11/6",
+                "alinti": "3) E: Eksik, (Dönem sonu/yılsonu sınav başarı harf notlarının kesinleşmesini takip eden üç hafta içerisinde düzeltilmeyen (E) notu (FF)’ye dönüştürülür.)"
               },
               {
                 "kaynak": "gazi-yonetmelik",
-                "madde": "11/6",
-                "alinti": "3) E: Eksik, (Dönem sonu/yılsonu sınav başarı harf notlarının kesinleşmesini takip eden üç hafta içerisinde düzeltilmeyen (E) notu (FF)’ye dönüştürülür.)"
+                "madde": "11/3",
+                "alinti": "(3) Öğrenci zorunlu derslerini başarmakla yükümlüdür. Başarısız olduğu seçmeli bir dersi tekrar alabilir, yerine başka bir dersi seçebilir."
               },
               {
                 "kaynak": "gazi-yonetmelik",
