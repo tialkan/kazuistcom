@@ -1,3 +1,10 @@
+## 30 Aralık 2026, orkestra: sunucu alındı
+
+- Hetzner CAX21 (Arm64, 4 vCPU, 8 GB, 80 GB), Falkenstein; adı `kazuist`, Ubuntu 24.04. `ilk-kurulum.md` bölüm 1 uygulandı: yalnız
+  anahtarla SSH, ufw, 2 GB takas, güncellemeler. Sağlayıcı duvarı `kazuist-uretim` bağlı. Coolify henüz bağlı değil.
+- Hukuki taslaklar, aktarım (satır A1'in alıcısı) ve envanter sunucunun yerini Falkenstein olarak yazar.
+- Hetzner projesindeki eski CPX32'de uygulama, veri birimi ve veri tabanı yok; silinmesi Tarık'ın onayını bekler.
+
 ## 30 Aralık 2026, altyapi: Arm64 imajları (altyapi/arm64)
 
 - `ci.yml`: `arm64` işi web ve maintenance'ı Arm makinede derler, `docker-compose.hesapsiz.yml` ile açar, yayın denetimini koşar. main'de

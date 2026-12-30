@@ -19,7 +19,7 @@ Bu politika, Kazuist'in kişisel verileri nasıl koruduğunu anlatır. Yasal bil
 
 ## 1. İlkeler
 
-- Site, Hetzner Online GmbH'nin Almanya'daki (Nürnberg) veri merkezinde çalışır. Bir sayfayı açtığınızda IP adresiniz bu
+- Site, Hetzner Online GmbH'nin Almanya'daki (Falkenstein) veri merkezinde çalışır. Bir sayfayı açtığınızda IP adresiniz bu
   sunucuya ulaşır. Onu kaydetmeyiz. Ayrıntı: [aydınlatma metni](/hukuki/aydinlatma), 2. ve 5. bölümler.
 - Sitede hesap yoktur. Sunucumuzda kullanıcı veri tabanı bulunmaz.
 - Reklam yoktur; verileriniz satılmaz ve reklam amacıyla paylaşılmaz.
