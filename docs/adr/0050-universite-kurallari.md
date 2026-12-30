@@ -20,7 +20,9 @@ kuraldan iyidir.
    Hangi katmanın okunduğu ekranda yazar; bölüm düzeyinde kural bulunamadıysa bu da söylenir.
 4. Kapsam adım adım büyür. Bütün üniversiteler listede çıkar. Yönetmeliği okunmamış üniversitede YÖK'ün sınırları, resmî sayfanın
    bağlantısı ve öğrencinin kendi kuralını yazabileceği alan gösterilir. Okunmamış kural varmış gibi gösterilmez.
-5. Veri 180 günden eskiyse ekranda uyarı çıkar. Son söz her zaman enstitünündür ve bu cümle süre gösterilen her yerde durur.
+5. Veri 180 günden eskiyse ekranda uyarı çıkar. Süre gösterilen her yerde öğrenciden kuralı enstitüsünden
+   doğrulaması istenir ve özetin yanlış, eksik ya da eski olabileceği söylenir (hukuk-uyum, 30 Aralık 2026: "son söz enstitünündür"
+   sözü, karara karşı başvuru yolu yokmuş izlenimi verdiği için kalktı).
 6. Seçim yalnız tarayıcıda saklanır. Hangi üniversitenin seçildiği sunucudan istenen dosya adından anlaşılmamalıdır; kural paketi tek parça
    yüklenir. Seçim, öğrenci ayrıca istemedikçe yapay zekâya gönderilmez.
 7. Yönetmelikler resmî yayın organından ve üniversitenin kendi sitesinden okunur. Kimlik gizleyerek ya da engel aşarak veri alınmaz.
